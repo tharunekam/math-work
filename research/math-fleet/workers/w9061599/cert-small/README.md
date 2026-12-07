@@ -1,5 +1,13 @@
-# Finite-16 refutation
+# Exact finite-16 refutation
 
-The target is the first decision-list branch at the pinned reduction blob `d78e26c49aa29808c34ac961199a8d8c4bc2269e`. All four disjuncts generate clauses. The independent SAT refutation retains 768 original clauses and 212 reverse unit propagation steps including the empty clause. The explicit Lean text instantiates the row hypotheses and turns each unit implication into a constructive negative literal or a positive literal by classical contradiction. Its UTF-8 size is 471054 bytes. Its remaining placeholder count is zero. The uncompressed arithmetic certificate records the signs and source of every initial row, the chronological learned rows, and the propagation reasons used in each negative-assumption derivation. The independent V8 replay checks all signs before rendering the Lean source.
+The candidate imports the pinned reduction defining the target and proves its exact first branch. The final source keeps all four official witness alternatives. It has 320,469 UTF-8 bytes and zero proof placeholders.
 
-Native kernel and stock checker receipts are pending. No submission is made from this working directory.
+The independent certificate has 742 original clauses, 200 learned clauses including the empty clause, and 4300 chronological unit implications. The original clauses come from ten fixed literals, instantiated four-point packet axioms, and the negations of the four witness predicates. The generator also found a satisfying model after deletion of any single vertex in the induced 15-vertex instance.
+
+The Lean source supplies each original clause as a mathematical implication and reconstructs the learned clauses using classical contradiction. Shared global literals and ordering inequalities are proved once. The final theorem needs no external SAT solver, tactic oracle, custom axiom or supplemental import.
+
+```bash
+node replay.mjs independent-rup.json
+```
+
+A native Lean and official checker receipt must be recorded separately before publication.

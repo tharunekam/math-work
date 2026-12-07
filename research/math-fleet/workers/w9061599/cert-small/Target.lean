@@ -47,12 +47,134 @@ private theorem packet3B {a b c d : Bool}
 
 private theorem fromNegation {P : Prop} (h : (¬ P) → False) : P := Classical.byContradiction h
 
+private theorem up1x0 {P0 : Prop} (f : (¬ P0) → False) : P0 := fromNegation (fun z => f z)
+
+private theorem un3x0 {P0 P1 P2 : Prop} (f : P0 → P1 → P2 → False) (h1 : P1) (h2 : P2) : ¬ P0 := fun z => f z h1 h2
+
+private theorem un1x0 {P0 : Prop} (f : P0 → False) : ¬ P0 := fun z => f z
+
+private theorem un3x2 {P0 P1 P2 : Prop} (f : P0 → P1 → P2 → False) (h0 : P0) (h1 : P1) : ¬ P2 := fun z => f h0 h1 z
+
+private theorem up3x1 {P0 P1 P2 : Prop} (f : P0 → (¬ P1) → P2 → False) (h0 : P0) (h2 : P2) : P1 := fromNegation (fun z => f h0 z h2)
+
+private theorem un3x1 {P0 P1 P2 : Prop} (f : P0 → P1 → P2 → False) (h0 : P0) (h2 : P2) : ¬ P1 := fun z => f h0 z h2
+
+private theorem up4x2 {P0 P1 P2 P3 : Prop} (f : P0 → P1 → (¬ P2) → P3 → False) (h0 : P0) (h1 : P1) (h3 : P3) : P2 := fromNegation (fun z => f h0 h1 z h3)
+
+private theorem up3x0 {P0 P1 P2 : Prop} (f : (¬ P0) → P1 → P2 → False) (h1 : P1) (h2 : P2) : P0 := fromNegation (fun z => f z h1 h2)
+
+private theorem up4x3 {P0 P1 P2 P3 : Prop} (f : P0 → P1 → P2 → (¬ P3) → False) (h0 : P0) (h1 : P1) (h2 : P2) : P3 := fromNegation (fun z => f h0 h1 h2 z)
+
+private theorem un4x1 {P0 P1 P2 P3 : Prop} (f : P0 → P1 → P2 → P3 → False) (h0 : P0) (h2 : P2) (h3 : P3) : ¬ P1 := fun z => f h0 z h2 h3
+
+private theorem up4x0 {P0 P1 P2 P3 : Prop} (f : (¬ P0) → P1 → P2 → P3 → False) (h1 : P1) (h2 : P2) (h3 : P3) : P0 := fromNegation (fun z => f z h1 h2 h3)
+
+private theorem up4x1 {P0 P1 P2 P3 : Prop} (f : P0 → (¬ P1) → P2 → P3 → False) (h0 : P0) (h2 : P2) (h3 : P3) : P1 := fromNegation (fun z => f h0 z h2 h3)
+
+private theorem un4x0 {P0 P1 P2 P3 : Prop} (f : P0 → P1 → P2 → P3 → False) (h1 : P1) (h2 : P2) (h3 : P3) : ¬ P0 := fun z => f z h1 h2 h3
+
+private theorem up3x2 {P0 P1 P2 : Prop} (f : P0 → P1 → (¬ P2) → False) (h0 : P0) (h1 : P1) : P2 := fromNegation (fun z => f h0 h1 z)
+
+private theorem up2x0 {P0 P1 : Prop} (f : (¬ P0) → P1 → False) (h1 : P1) : P0 := fromNegation (fun z => f z h1)
+
+private theorem un2x1 {P0 P1 : Prop} (f : P0 → P1 → False) (h0 : P0) : ¬ P1 := fun z => f h0 z
+
+private theorem un2x0 {P0 P1 : Prop} (f : P0 → P1 → False) (h1 : P1) : ¬ P0 := fun z => f z h1
+
+private theorem un4x3 {P0 P1 P2 P3 : Prop} (f : P0 → P1 → P2 → P3 → False) (h0 : P0) (h1 : P1) (h2 : P2) : ¬ P3 := fun z => f h0 h1 h2 z
+
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 10000000 in
 theorem main : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4_R1_H1_R1.H1 := by
   intro h hp f0 f1 f2 f3 _unused0 f4 f5 _unused1 f6 f7 f8 f9
   apply Classical.byContradiction
   intro hn
+  have lt0 : (4 : Fin 16) < 7 := by decide
+  have lt1 : (7 : Fin 16) < 10 := by decide
+  have lt2 : (10 : Fin 16) < 12 := by decide
+  have lt3 : (4 : Fin 16) < 5 := by decide
+  have lt4 : (5 : Fin 16) < 11 := by decide
+  have lt5 : (11 : Fin 16) < 12 := by decide
+  have lt6 : (1 : Fin 16) < 6 := by decide
+  have lt7 : (6 : Fin 16) < 12 := by decide
+  have lt8 : (12 : Fin 16) < 13 := by decide
+  have lt9 : (13 : Fin 16) < 14 := by decide
+  have lt10 : (14 : Fin 16) < 15 := by decide
+  have lt11 : (3 : Fin 16) < 4 := by decide
+  have lt12 : (4 : Fin 16) < 12 := by decide
+  have lt13 : (0 : Fin 16) < 10 := by decide
+  have lt14 : (2 : Fin 16) < 3 := by decide
+  have lt15 : (3 : Fin 16) < 8 := by decide
+  have lt16 : (8 : Fin 16) < 11 := by decide
+  have lt17 : (3 : Fin 16) < 5 := by decide
+  have lt18 : (5 : Fin 16) < 7 := by decide
+  have lt19 : (7 : Fin 16) < 8 := by decide
+  have lt20 : (3 : Fin 16) < 12 := by decide
+  have lt21 : (3 : Fin 16) < 6 := by decide
+  have lt22 : (6 : Fin 16) < 9 := by decide
+  have lt23 : (9 : Fin 16) < 10 := by decide
+  have lt24 : (10 : Fin 16) < 13 := by decide
+  have lt25 : (6 : Fin 16) < 10 := by decide
+  have lt26 : (10 : Fin 16) < 15 := by decide
+  have lt27 : (7 : Fin 16) < 9 := by decide
+  have lt28 : (9 : Fin 16) < 12 := by decide
+  have lt29 : (12 : Fin 16) < 15 := by decide
+  have lt30 : (7 : Fin 16) < 13 := by decide
+  have lt31 : (0 : Fin 16) < 3 := by decide
+  have lt32 : (0 : Fin 16) < 1 := by decide
+  have lt33 : (1 : Fin 16) < 4 := by decide
+  have lt34 : (4 : Fin 16) < 9 := by decide
+  have lt35 : (4 : Fin 16) < 15 := by decide
+  have lt36 : (4 : Fin 16) < 8 := by decide
+  have lt37 : (8 : Fin 16) < 10 := by decide
+  have lt38 : (11 : Fin 16) < 13 := by decide
+  have lt39 : (3 : Fin 16) < 10 := by decide
+  have lt40 : (4 : Fin 16) < 6 := by decide
+  have lt41 : (1 : Fin 16) < 3 := by decide
+  have lt42 : (1 : Fin 16) < 2 := by decide
+  have lt43 : (2 : Fin 16) < 7 := by decide
+  have lt44 : (6 : Fin 16) < 7 := by decide
+  have lt45 : (2 : Fin 16) < 4 := by decide
+  have lt46 : (1 : Fin 16) < 5 := by decide
+  have lt47 : (3 : Fin 16) < 9 := by decide
+  have lt48 : (2 : Fin 16) < 5 := by decide
+  have lt49 : (5 : Fin 16) < 8 := by decide
+  have lt50 : (6 : Fin 16) < 8 := by decide
+  have lt51 : (5 : Fin 16) < 6 := by decide
+  have lt52 : (5 : Fin 16) < 10 := by decide
+  have lt53 : (8 : Fin 16) < 12 := by decide
+  have lt54 : (9 : Fin 16) < 11 := by decide
+  have lt55 : (5 : Fin 16) < 9 := by decide
+  have lt56 : (3 : Fin 16) < 7 := by decide
+  have lt57 : (8 : Fin 16) < 13 := by decide
+  have lt58 : (4 : Fin 16) < 11 := by decide
+  have lt59 : (2 : Fin 16) < 8 := by decide
+  have lt60 : (10 : Fin 16) < 11 := by decide
+  have lt61 : (9 : Fin 16) < 15 := by decide
+  have lt62 : (2 : Fin 16) < 6 := by decide
+  have lt63 : (11 : Fin 16) < 15 := by decide
+  have lt64 : (1 : Fin 16) < 9 := by decide
+  have lt65 : (7 : Fin 16) < 12 := by decide
+  have lt66 : (6 : Fin 16) < 15 := by decide
+  have lt67 : (2 : Fin 16) < 9 := by decide
+  have lt68 : (6 : Fin 16) < 11 := by decide
+  have lt69 : (1 : Fin 16) < 12 := by decide
+  have lt70 : (0 : Fin 16) < 2 := by decide
+  have lt71 : (0 : Fin 16) < 4 := by decide
+  have lt72 : (7 : Fin 16) < 11 := by decide
+  have lt73 : (9 : Fin 16) < 14 := by decide
+  have lt74 : (6 : Fin 16) < 14 := by decide
+  have lt75 : (4 : Fin 16) < 10 := by decide
+  have lt76 : (1 : Fin 16) < 10 := by decide
+  have lt77 : (9 : Fin 16) < 13 := by decide
+  have lt78 : (12 : Fin 16) < 14 := by decide
+  have lt79 : (8 : Fin 16) < 9 := by decide
+  have lt80 : (0 : Fin 16) < 6 := by decide
+  have lt81 : (0 : Fin 16) < 9 := by decide
+  have lt82 : (5 : Fin 16) < 13 := by decide
+  have lt83 : (5 : Fin 16) < 12 := by decide
+  have lt84 : (3 : Fin 16) < 11 := by decide
+  have lt85 : (13 : Fin 16) < 15 := by decide
   let v0 := h 0 1 2 = true
   let v1 := h 0 1 3 = true
   let v2 := h 0 1 4 = true
@@ -310,5964 +432,3933 @@ theorem main : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H
   let v254 := h 10 12 15 = true
   let v255 := h 10 13 14 = true
   let v256 := h 11 12 13 = true
-  let v257 := h 11 12 14 = true
-  let v258 := h 11 13 14 = true
-  let v259 := h 12 13 14 = true
-  let v260 := h 12 13 15 = true
-  let v261 := h 12 14 15 = true
-  let v262 := h 13 14 15 = true
-  have c0 : v191 → False := fun a => Bool.noConfusion (f0.symm.trans a)
-  have c1 : v212 → False := fun a => Bool.noConfusion (f1.symm.trans a)
-  have c2 : (¬ v228) → False := fun a => a f3
-  have c3 : v259 → False := f4
-  have c4 : (¬ v199) → False := fun a => a f5
-  have c5 : v22 → False := f6
-  have c6 : v214 → False := f7
-  have c7 : (¬ v165) → False := fun a => a f8.1
-  have c8 : (¬ v258) → False := fun a => a f8.2
-  have c9 : (¬ v219) → False := fun a => a f9
-  have c10 : (¬ v1) → v6 → (¬ v22) → False := packet0A (hp 0 1 2 3 (by decide) (by decide) (by decide))
-  have c11 : (¬ v0) → v1 → (¬ v22) → False := packet2A (hp 0 1 2 3 (by decide) (by decide) (by decide))
-  have c12 : (¬ v1) → v2 → (¬ v29) → False := packet2A (hp 0 1 3 4 (by decide) (by decide) (by decide))
-  have c13 : (¬ v1) → v3 → (¬ v10) → False := packet3A (hp 0 1 3 5 (by decide) (by decide) (by decide))
-  have c14 : (¬ v1) → v4 → (¬ v31) → False := packet2A (hp 0 1 3 6 (by decide) (by decide) (by decide))
-  have c15 : (¬ v4) → v5 → (¬ v46) → False := packet2A (hp 0 1 6 12 (by decide) (by decide) (by decide))
-  have c16 : (¬ v6) → v8 → (¬ v54) → False := packet2A (hp 0 2 3 6 (by decide) (by decide) (by decide))
-  have c17 : (¬ v11) → v12 → (¬ v106) → False := packet2A (hp 0 3 6 12 (by decide) (by decide) (by decide))
-  have c18 : (¬ v13) → v14 → (¬ v135) → False := packet2A (hp 0 4 6 9 (by decide) (by decide) (by decide))
-  have c19 : (¬ v14) → v15 → (¬ v154) → False := packet2A (hp 0 4 9 12 (by decide) (by decide) (by decide))
-  have c20 : (¬ v17) → v19 → (¬ v200) → False := packet2A (hp 0 6 9 12 (by decide) (by decide) (by decide))
-  have c21 : (¬ v22) → v29 → (¬ v52) → False := packet1A (hp 1 2 3 4 (by decide) (by decide) (by decide))
-  have c22 : (¬ v22) → v23 → (¬ v29) → False := packet3A (hp 1 2 3 4 (by decide) (by decide) (by decide))
-  have c23 : (¬ v22) → v31 → (¬ v54) → False := packet1A (hp 1 2 3 6 (by decide) (by decide) (by decide))
-  have c24 : (¬ v29) → v32 → (¬ v88) → False := packet2A (hp 1 3 4 7 (by decide) (by decide) (by decide))
-  have c25 : (¬ v31) → v43 → (¬ v103) → False := packet1A (hp 1 3 6 9 (by decide) (by decide) (by decide))
-  have c26 : (¬ v31) → v33 → (¬ v43) → False := packet3A (hp 1 3 6 9 (by decide) (by decide) (by decide))
-  have c27 : (¬ v33) → v34 → (¬ v49) → False := packet3A (hp 1 3 9 12 (by decide) (by decide) (by decide))
-  have c28 : (¬ v36) → v38 → (¬ v43) → False := packet3A (hp 1 4 6 9 (by decide) (by decide) (by decide))
-  have c29 : (¬ v43) → v49 → (¬ v200) → False := packet1A (hp 1 6 9 12 (by decide) (by decide) (by decide))
-  have c30 : (¬ v43) → v46 → (¬ v200) → False := packet2A (hp 1 6 9 12 (by decide) (by decide) (by decide))
-  have c31 : (¬ v44) → v46 → (¬ v204) → False := packet2A (hp 1 6 10 12 (by decide) (by decide) (by decide))
-  have c32 : (¬ v47) → v49 → (¬ v238) → False := packet2A (hp 1 9 10 12 (by decide) (by decide) (by decide))
-  have c33 : (¬ v48) → v49 → (¬ v241) → False := packet2A (hp 1 9 11 12 (by decide) (by decide) (by decide))
-  have c34 : (¬ v52) → v54 → (¬ v62) → False := packet3A (hp 2 3 4 6 (by decide) (by decide) (by decide))
-  have c35 : v52 → (¬ v64) → v89 → False := packet1B (hp 2 3 4 8 (by decide) (by decide) (by decide))
-  have c36 : v59 → (¬ v66) → v92 → False := packet0B (hp 2 3 4 11 (by decide) (by decide) (by decide))
-  have c37 : (¬ v53) → v54 → (¬ v95) → False := packet2A (hp 2 3 5 6 (by decide) (by decide) (by decide))
-  have c38 : v53 → (¬ v70) → v97 → False := packet1B (hp 2 3 5 8 (by decide) (by decide) (by decide))
-  have c39 : v59 → (¬ v73) → v100 → False := packet0B (hp 2 3 5 11 (by decide) (by decide) (by decide))
-  have c40 : v54 → (¬ v74) → v102 → False := packet1B (hp 2 3 6 7 (by decide) (by decide) (by decide))
-  have c41 : v54 → (¬ v55) → v74 → False := packet3B (hp 2 3 6 7 (by decide) (by decide) (by decide))
-  have c42 : (¬ v54) → v78 → (¬ v106) → False := packet1A (hp 2 3 6 12 (by decide) (by decide) (by decide))
-  have c43 : v56 → (¬ v79) → v109 → False := packet0B (hp 2 3 7 8 (by decide) (by decide) (by decide))
-  have c44 : v55 → (¬ v56) → v79 → False := packet3B (hp 2 3 7 8 (by decide) (by decide) (by decide))
-  have c45 : v59 → (¬ v83) → v114 → False := packet0B (hp 2 3 8 11 (by decide) (by decide) (by decide))
-  have c46 : v61 → (¬ v70) → v128 → False := packet1B (hp 2 4 5 8 (by decide) (by decide) (by decide))
-  have c47 : v62 → (¬ v63) → v134 → False := packet2B (hp 2 4 6 7 (by decide) (by decide) (by decide))
-  have c48 : v69 → (¬ v79) → v171 → False := packet1B (hp 2 5 7 8 (by decide) (by decide) (by decide))
-  have c49 : (¬ v75) → v85 → (¬ v200) → False := packet1A (hp 2 6 9 12 (by decide) (by decide) (by decide))
-  have c50 : (¬ v90) → v103 → (¬ v135) → False := packet0A (hp 3 4 6 9 (by decide) (by decide) (by decide))
-  have c51 : (¬ v87) → v103 → (¬ v135) → False := packet1A (hp 3 4 6 9 (by decide) (by decide) (by decide))
-  have c52 : (¬ v87) → v106 → (¬ v138) → False := packet1A (hp 3 4 6 12 (by decide) (by decide) (by decide))
-  have c53 : (¬ v88) → v110 → (¬ v142) → False := packet1A (hp 3 4 7 9 (by decide) (by decide) (by decide))
-  have c54 : (¬ v90) → v93 → (¬ v118) → False := packet3A (hp 3 4 9 12 (by decide) (by decide) (by decide))
-  have c55 : v96 → (¬ v97) → v171 → False := packet2B (hp 3 5 7 8 (by decide) (by decide) (by decide))
-  have c56 : (¬ v96) → v110 → (¬ v172) → False := packet1A (hp 3 5 7 9 (by decide) (by decide) (by decide))
-  have c57 : (¬ v97) → v101 → (¬ v115) → False := packet3A (hp 3 5 8 12 (by decide) (by decide) (by decide))
-  have c58 : (¬ v103) → v118 → (¬ v200) → False := packet1A (hp 3 6 9 12 (by decide) (by decide) (by decide))
-  have c59 : (¬ v103) → v106 → (¬ v200) → False := packet2A (hp 3 6 9 12 (by decide) (by decide) (by decide))
-  have c60 : (¬ v103) → v120 → (¬ v202) → False := packet1A (hp 3 6 9 15 (by decide) (by decide) (by decide))
-  have c61 : (¬ v104) → v123 → (¬ v206) → False := packet1A (hp 3 6 10 15 (by decide) (by decide) (by decide))
-  have c62 : (¬ v105) → v106 → (¬ v207) → False := packet2A (hp 3 6 11 12 (by decide) (by decide) (by decide))
-  have c63 : (¬ v118) → v121 → (¬ v238) → False := packet0A (hp 3 9 10 12 (by decide) (by decide) (by decide))
-  have c64 : (¬ v116) → v118 → (¬ v238) → False := packet2A (hp 3 9 10 12 (by decide) (by decide) (by decide))
-  have c65 : (¬ v116) → v118 → (¬ v121) → False := packet3A (hp 3 9 10 12 (by decide) (by decide) (by decide))
-  have c66 : (¬ v117) → v118 → (¬ v241) → False := packet2A (hp 3 9 11 12 (by decide) (by decide) (by decide))
-  have c67 : (¬ v117) → v119 → (¬ v242) → False := packet2A (hp 3 9 11 13 (by decide) (by decide) (by decide))
-  have c68 : v128 → (¬ v141) → v171 → False := packet0B (hp 4 5 7 8 (by decide) (by decide) (by decide))
-  have c69 : v127 → (¬ v141) → v171 → False := packet1B (hp 4 5 7 8 (by decide) (by decide) (by decide))
-  have c70 : v127 → (¬ v128) → v171 → False := packet2B (hp 4 5 7 8 (by decide) (by decide) (by decide))
-  have c71 : (¬ v135) → v154 → (¬ v200) → False := packet1A (hp 4 6 9 12 (by decide) (by decide) (by decide))
-  have c72 : (¬ v135) → v138 → (¬ v200) → False := packet2A (hp 4 6 9 12 (by decide) (by decide) (by decide))
-  have c73 : (¬ v135) → v156 → (¬ v202) → False := packet1A (hp 4 6 9 15 (by decide) (by decide) (by decide))
-  have c74 : (¬ v136) → v160 → (¬ v206) → False := packet1A (hp 4 6 10 15 (by decide) (by decide) (by decide))
-  have c75 : (¬ v138) → v164 → (¬ v210) → False := packet1A (hp 4 6 12 15 (by decide) (by decide) (by decide))
-  have c76 : v143 → (¬ v148) → v213 → False := packet0B (hp 4 7 8 10 (by decide) (by decide) (by decide))
-  have c77 : (¬ v154) → v158 → (¬ v238) → False := packet0A (hp 4 9 10 12 (by decide) (by decide) (by decide))
-  have c78 : (¬ v152) → v154 → (¬ v238) → False := packet2A (hp 4 9 10 12 (by decide) (by decide) (by decide))
-  have c79 : (¬ v153) → v154 → (¬ v241) → False := packet2A (hp 4 9 11 12 (by decide) (by decide) (by decide))
-  have c80 : v161 → (¬ v162) → v256 → False := packet2B (hp 4 11 12 13 (by decide) (by decide) (by decide))
-  have c81 : v165 → (¬ v166) → v198 → False := packet2B (hp 5 6 9 10 (by decide) (by decide) (by decide))
-  have c82 : v165 → (¬ v182) → v199 → False := packet1B (hp 5 6 9 11 (by decide) (by decide) (by decide))
-  have c83 : v165 → (¬ v167) → v199 → False := packet2B (hp 5 6 9 11 (by decide) (by decide) (by decide))
-  have c84 : v173 → (¬ v177) → v213 → False := packet0B (hp 5 7 8 10 (by decide) (by decide) (by decide))
-  have c85 : v174 → (¬ v189) → v226 → False := packet1B (hp 5 7 12 13 (by decide) (by decide) (by decide))
-  have c86 : v178 → (¬ v184) → v229 → False := packet0B (hp 5 8 10 11 (by decide) (by decide) (by decide))
-  have c87 : v177 → (¬ v178) → v229 → False := packet2B (hp 5 8 10 11 (by decide) (by decide) (by decide))
-  have c88 : v185 → (¬ v186) → v189 → False := packet3B (hp 5 10 12 13 (by decide) (by decide) (by decide))
-  have c89 : v187 → (¬ v188) → v256 → False := packet2B (hp 5 11 12 13 (by decide) (by decide) (by decide))
-  have c90 : (¬ v191) → v192 → (¬ v213) → False := packet2A (hp 6 7 8 10 (by decide) (by decide) (by decide))
-  have c91 : (¬ v191) → v196 → (¬ v214) → False := packet1A (hp 6 7 8 11 (by decide) (by decide) (by decide))
-  have c92 : (¬ v191) → v193 → (¬ v214) → False := packet2A (hp 6 7 8 11 (by decide) (by decide) (by decide))
-  have c93 : (¬ v193) → v194 → (¬ v207) → False := packet3A (hp 6 7 11 12 (by decide) (by decide) (by decide))
-  have c94 : (¬ v193) → v195 → (¬ v208) → False := packet3A (hp 6 7 11 13 (by decide) (by decide) (by decide))
-  have c95 : (¬ v196) → v197 → (¬ v207) → False := packet3A (hp 6 8 11 12 (by decide) (by decide) (by decide))
-  have c96 : (¬ v198) → v199 → (¬ v237) → False := packet2A (hp 6 9 10 11 (by decide) (by decide) (by decide))
-  have c97 : (¬ v198) → v200 → (¬ v204) → False := packet3A (hp 6 9 10 12 (by decide) (by decide) (by decide))
-  have c98 : (¬ v198) → v206 → (¬ v240) → False := packet1A (hp 6 9 10 15 (by decide) (by decide) (by decide))
-  have c99 : (¬ v203) → v205 → (¬ v208) → False := packet3A (hp 6 10 11 13 (by decide) (by decide) (by decide))
-  have c100 : (¬ v214) → v215 → (¬ v224) → False := packet3A (hp 7 8 11 12 (by decide) (by decide) (by decide))
-  have c101 : v218 → (¬ v221) → v237 → False := packet0B (hp 7 9 10 11 (by decide) (by decide) (by decide))
-  have c102 : (¬ v217) → v219 → (¬ v238) → False := packet2A (hp 7 9 10 12 (by decide) (by decide) (by decide))
-  have c103 : (¬ v218) → v219 → (¬ v241) → False := packet2A (hp 7 9 11 12 (by decide) (by decide) (by decide))
-  have c104 : v224 → (¬ v225) → v256 → False := packet2B (hp 7 11 12 13 (by decide) (by decide) (by decide))
-  have c105 : v232 → (¬ v233) → v256 → False := packet2B (hp 8 11 12 13 (by decide) (by decide) (by decide))
-  have c106 : v233 → (¬ v236) → v258 → False := packet1B (hp 8 11 13 14 (by decide) (by decide) (by decide))
-  have c107 : (¬ v244) → v247 → (¬ v259) → False := packet1A (hp 9 12 13 14 (by decide) (by decide) (by decide))
-  have c108 : (¬ v244) → v245 → (¬ v259) → False := packet2A (hp 9 12 13 14 (by decide) (by decide) (by decide))
-  have c109 : (¬ v245) → v248 → (¬ v261) → False := packet1A (hp 9 12 14 15 (by decide) (by decide) (by decide))
-  have c110 : v249 → (¬ v250) → v256 → False := packet2B (hp 10 11 12 13 (by decide) (by decide) (by decide))
-  have c111 : (¬ v257) → v258 → (¬ v259) → False := packet0A (hp 11 12 13 14 (by decide) (by decide) (by decide))
-  have c112 : (¬ v256) → v258 → (¬ v259) → False := packet1A (hp 11 12 13 14 (by decide) (by decide) (by decide))
-  have c113 : v0 → v23 → v61 → False := fun a b c => hn (.inl ⟨0, 1, 2, 4, 5, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c114 : v0 → v23 → v64 → False := fun a b c => hn (.inl ⟨0, 1, 2, 4, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c115 : v0 → v23 → v66 → False := fun a b c => hn (.inl ⟨0, 1, 2, 4, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c116 : v0 → v24 → v70 → False := fun a b c => hn (.inl ⟨0, 1, 2, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c117 : v0 → v24 → v73 → False := fun a b c => hn (.inl ⟨0, 1, 2, 5, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c118 : v0 → v25 → v74 → False := fun a b c => hn (.inl ⟨0, 1, 2, 6, 7, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c119 : v0 → v26 → v79 → False := fun a b c => hn (.inl ⟨0, 1, 2, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c120 : v0 → v27 → v83 → False := fun a b c => hn (.inl ⟨0, 1, 2, 8, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c121 : v1 → v29 → v86 → False := fun a b c => hn (.inl ⟨0, 1, 3, 4, 5, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c122 : v1 → v29 → v89 → False := fun a b c => hn (.inl ⟨0, 1, 3, 4, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c123 : v1 → v29 → v92 → False := fun a b c => hn (.inl ⟨0, 1, 3, 4, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c124 : v1 → v30 → v97 → False := fun a b c => hn (.inl ⟨0, 1, 3, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c125 : v1 → v30 → v100 → False := fun a b c => hn (.inl ⟨0, 1, 3, 5, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c126 : v1 → v31 → v102 → False := fun a b c => hn (.inl ⟨0, 1, 3, 6, 7, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c127 : v1 → v32 → v109 → False := fun a b c => hn (.inl ⟨0, 1, 3, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c128 : v2 → v35 → v128 → False := fun a b c => hn (.inl ⟨0, 1, 4, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c129 : v2 → v36 → v134 → False := fun a b c => hn (.inl ⟨0, 1, 4, 6, 7, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c130 : v2 → v37 → v141 → False := fun a b c => hn (.inl ⟨0, 1, 4, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c131 : v4 → v43 → v199 → False := fun a b c => hn (.inl ⟨0, 1, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c132 : v6 → v52 → v89 → False := fun a b c => hn (.inl ⟨0, 2, 3, 4, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c133 : v6 → v53 → v97 → False := fun a b c => hn (.inl ⟨0, 2, 3, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c134 : v6 → v54 → v102 → False := fun a b c => hn (.inl ⟨0, 2, 3, 6, 7, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c135 : v6 → v55 → v109 → False := fun a b c => hn (.inl ⟨0, 2, 3, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c136 : v7 → v61 → v128 → False := fun a b c => hn (.inl ⟨0, 2, 4, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c137 : v7 → v63 → v141 → False := fun a b c => hn (.inl ⟨0, 2, 4, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c138 : v10 → v96 → v171 → False := fun a b c => hn (.inl ⟨0, 3, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c139 : v23 → v61 → v128 → False := fun a b c => hn (.inl ⟨1, 2, 4, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c140 : v23 → v62 → v134 → False := fun a b c => hn (.inl ⟨1, 2, 4, 6, 7, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c141 : v23 → v63 → v141 → False := fun a b c => hn (.inl ⟨1, 2, 4, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c142 : v24 → v69 → v171 → False := fun a b c => hn (.inl ⟨1, 2, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c143 : v24 → v70 → v177 → False := fun a b c => hn (.inl ⟨1, 2, 5, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c144 : v24 → v70 → v178 → False := fun a b c => hn (.inl ⟨1, 2, 5, 8, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c145 : v24 → v72 → v184 → False := fun a b c => hn (.inl ⟨1, 2, 5, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c146 : v25 → v75 → v199 → False := fun a b c => hn (.inl ⟨1, 2, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c147 : v26 → v79 → v213 → False := fun a b c => hn (.inl ⟨1, 2, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c148 : v26 → v81 → v221 → False := fun a b c => hn (.inl ⟨1, 2, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c149 : v27 → v82 → v229 → False := fun a b c => hn (.inl ⟨1, 2, 8, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c150 : v27 → v83 → v234 → False := fun a b c => hn (.inl ⟨1, 2, 8, 11, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c151 : v29 → v86 → v131 → False := fun a b c => hn (.inl ⟨1, 3, 4, 5, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c152 : v30 → v96 → v171 → False := fun a b c => hn (.inl ⟨1, 3, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c153 : v35 → v127 → v171 → False := fun a b c => hn (.inl ⟨1, 4, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c154 : v52 → v86 → v128 → False := fun a b c => hn (.inl ⟨2, 3, 4, 5, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c155 : v52 → v87 → v134 → False := fun a b c => hn (.inl ⟨2, 3, 4, 6, 7, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c156 : v52 → v88 → v141 → False := fun a b c => hn (.inl ⟨2, 3, 4, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c157 : v52 → v89 → v148 → False := fun a b c => hn (.inl ⟨2, 3, 4, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c158 : v52 → v89 → v149 → False := fun a b c => hn (.inl ⟨2, 3, 4, 8, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c159 : v52 → v91 → v157 → False := fun a b c => hn (.inl ⟨2, 3, 4, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c160 : v53 → v96 → v171 → False := fun a b c => hn (.inl ⟨2, 3, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c161 : v53 → v97 → v177 → False := fun a b c => hn (.inl ⟨2, 3, 5, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c162 : v53 → v97 → v178 → False := fun a b c => hn (.inl ⟨2, 3, 5, 8, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c163 : v53 → v98 → v182 → False := fun a b c => hn (.inl ⟨2, 3, 5, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c164 : v53 → v99 → v184 → False := fun a b c => hn (.inl ⟨2, 3, 5, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c165 : v54 → v103 → v199 → False := fun a b c => hn (.inl ⟨2, 3, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c166 : v54 → v106 → v209 → False := fun a b c => hn (.inl ⟨2, 3, 6, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c167 : v55 → v109 → v213 → False := fun a b c => hn (.inl ⟨2, 3, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c168 : v55 → v110 → v218 → False := fun a b c => hn (.inl ⟨2, 3, 7, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c169 : v55 → v111 → v221 → False := fun a b c => hn (.inl ⟨2, 3, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c170 : v56 → v113 → v229 → False := fun a b c => hn (.inl ⟨2, 3, 8, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c171 : v56 → v115 → v235 → False := fun a b c => hn (.inl ⟨2, 3, 8, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c172 : v57 → v116 → v237 → False := fun a b c => hn (.inl ⟨2, 3, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c173 : v61 → v127 → v171 → False := fun a b c => hn (.inl ⟨2, 4, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c174 : v61 → v128 → v177 → False := fun a b c => hn (.inl ⟨2, 4, 5, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c175 : v61 → v128 → v178 → False := fun a b c => hn (.inl ⟨2, 4, 5, 8, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c176 : v61 → v130 → v184 → False := fun a b c => hn (.inl ⟨2, 4, 5, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c177 : v61 → v132 → v189 → False := fun a b c => hn (.inl ⟨2, 4, 5, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c178 : v61 → v133 → v190 → False := fun a b c => hn (.inl ⟨2, 4, 5, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c179 : v62 → v135 → v199 → False := fun a b c => hn (.inl ⟨2, 4, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c180 : v63 → v141 → v213 → False := fun a b c => hn (.inl ⟨2, 4, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c181 : v63 → v143 → v221 → False := fun a b c => hn (.inl ⟨2, 4, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c182 : v63 → v145 → v226 → False := fun a b c => hn (.inl ⟨2, 4, 7, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c183 : v63 → v146 → v227 → False := fun a b c => hn (.inl ⟨2, 4, 7, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c184 : v64 → v148 → v229 → False := fun a b c => hn (.inl ⟨2, 4, 8, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c185 : v64 → v150 → v235 → False := fun a b c => hn (.inl ⟨2, 4, 8, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c186 : v64 → v151 → v236 → False := fun a b c => hn (.inl ⟨2, 4, 8, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c187 : v68 → v165 → v199 → False := fun a b c => hn (.inl ⟨2, 5, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c188 : v69 → v171 → v213 → False := fun a b c => hn (.inl ⟨2, 5, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c189 : v69 → v173 → v221 → False := fun a b c => hn (.inl ⟨2, 5, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c190 : v69 → v174 → v226 → False := fun a b c => hn (.inl ⟨2, 5, 7, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c191 : v69 → v175 → v227 → False := fun a b c => hn (.inl ⟨2, 5, 7, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c192 : v70 → v177 → v229 → False := fun a b c => hn (.inl ⟨2, 5, 8, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c193 : v70 → v178 → v234 → False := fun a b c => hn (.inl ⟨2, 5, 8, 11, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c194 : v70 → v179 → v235 → False := fun a b c => hn (.inl ⟨2, 5, 8, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c195 : v70 → v180 → v236 → False := fun a b c => hn (.inl ⟨2, 5, 8, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c196 : v80 → v219 → v244 → False := fun a b c => hn (.inl ⟨2, 7, 9, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c197 : v81 → v222 → v252 → False := fun a b c => hn (.inl ⟨2, 7, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c198 : v81 → v223 → v255 → False := fun a b c => hn (.inl ⟨2, 7, 10, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c199 : v82 → v230 → v252 → False := fun a b c => hn (.inl ⟨2, 8, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c200 : v86 → v127 → v171 → False := fun a b c => hn (.inl ⟨3, 4, 5, 7, 8, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c201 : v86 → v129 → v182 → False := fun a b c => hn (.inl ⟨3, 4, 5, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c202 : v87 → v135 → v199 → False := fun a b c => hn (.inl ⟨3, 4, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c203 : v87 → v138 → v209 → False := fun a b c => hn (.inl ⟨3, 4, 6, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c204 : v88 → v141 → v213 → False := fun a b c => hn (.inl ⟨3, 4, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c205 : v88 → v142 → v219 → False := fun a b c => hn (.inl ⟨3, 4, 7, 9, 12, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c206 : v88 → v143 → v221 → False := fun a b c => hn (.inl ⟨3, 4, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c207 : v90 → v152 → v237 → False := fun a b c => hn (.inl ⟨3, 4, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c208 : v95 → v165 → v199 → False := fun a b c => hn (.inl ⟨3, 5, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c209 : v96 → v171 → v213 → False := fun a b c => hn (.inl ⟨3, 5, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c210 : v96 → v172 → v219 → False := fun a b c => hn (.inl ⟨3, 5, 7, 9, 12, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c211 : v96 → v173 → v221 → False := fun a b c => hn (.inl ⟨3, 5, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c212 : v96 → v174 → v226 → False := fun a b c => hn (.inl ⟨3, 5, 7, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c213 : v96 → v175 → v227 → False := fun a b c => hn (.inl ⟨3, 5, 7, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c214 : v97 → v177 → v229 → False := fun a b c => hn (.inl ⟨3, 5, 8, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c215 : v98 → v181 → v237 → False := fun a b c => hn (.inl ⟨3, 5, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c216 : v99 → v185 → v252 → False := fun a b c => hn (.inl ⟨3, 5, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c217 : v110 → v219 → v244 → False := fun a b c => hn (.inl ⟨3, 7, 9, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c218 : v111 → v222 → v252 → False := fun a b c => hn (.inl ⟨3, 7, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c219 : v111 → v223 → v255 → False := fun a b c => hn (.inl ⟨3, 7, 10, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c220 : v114 → v232 → v256 → False := fun a b c => hn (.inl ⟨3, 8, 11, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c221 : v126 → v165 → v199 → False := fun a b c => hn (.inl ⟨4, 5, 6, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c222 : v127 → v171 → v213 → False := fun a b c => hn (.inl ⟨4, 5, 7, 8, 10, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c223 : v127 → v172 → v218 → False := fun a b c => hn (.inl ⟨4, 5, 7, 9, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c224 : v127 → v173 → v221 → False := fun a b c => hn (.inl ⟨4, 5, 7, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c225 : v127 → v174 → v226 → False := fun a b c => hn (.inl ⟨4, 5, 7, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c226 : v127 → v175 → v227 → False := fun a b c => hn (.inl ⟨4, 5, 7, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c227 : v128 → v177 → v229 → False := fun a b c => hn (.inl ⟨4, 5, 8, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c228 : v128 → v179 → v235 → False := fun a b c => hn (.inl ⟨4, 5, 8, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c229 : v128 → v180 → v236 → False := fun a b c => hn (.inl ⟨4, 5, 8, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c230 : v129 → v181 → v237 → False := fun a b c => hn (.inl ⟨4, 5, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c231 : v142 → v217 → v237 → False := fun a b c => hn (.inl ⟨4, 7, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c232 : v142 → v219 → v244 → False := fun a b c => hn (.inl ⟨4, 7, 9, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c233 : v143 → v222 → v252 → False := fun a b c => hn (.inl ⟨4, 7, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c234 : v143 → v223 → v255 → False := fun a b c => hn (.inl ⟨4, 7, 10, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c235 : v144 → v225 → v258 → False := fun a b c => hn (.inl ⟨4, 7, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c236 : v147 → v228 → v237 → False := fun a b c => hn (.inl ⟨4, 8, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c237 : v148 → v229 → v251 → False := fun a b c => hn (.inl ⟨4, 8, 10, 11, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c238 : v148 → v230 → v252 → False := fun a b c => hn (.inl ⟨4, 8, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c239 : v149 → v232 → v256 → False := fun a b c => hn (.inl ⟨4, 8, 11, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c240 : v149 → v233 → v258 → False := fun a b c => hn (.inl ⟨4, 8, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c241 : v162 → v258 → v262 → False := fun a b c => hn (.inl ⟨4, 11, 13, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c242 : v165 → v198 → v237 → False := fun a b c => hn (.inl ⟨5, 6, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c243 : v165 → v198 → v238 → False := fun a b c => hn (.inl ⟨5, 6, 9, 10, 12, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c244 : v165 → v198 → v239 → False := fun a b c => hn (.inl ⟨5, 6, 9, 10, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c245 : v165 → v199 → v241 → False := fun a b c => hn (.inl ⟨5, 6, 9, 11, 12, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c246 : v165 → v199 → v243 → False := fun a b c => hn (.inl ⟨5, 6, 9, 11, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c247 : v165 → v200 → v244 → False := fun a b c => hn (.inl ⟨5, 6, 9, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c248 : v165 → v201 → v247 → False := fun a b c => hn (.inl ⟨5, 6, 9, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c249 : v166 → v205 → v255 → False := fun a b c => hn (.inl ⟨5, 6, 10, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c250 : v167 → v207 → v256 → False := fun a b c => hn (.inl ⟨5, 6, 11, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c251 : v167 → v208 → v258 → False := fun a b c => hn (.inl ⟨5, 6, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c252 : v171 → v215 → v235 → False := fun a b c => hn (.inl ⟨5, 7, 8, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c253 : v171 → v216 → v236 → False := fun a b c => hn (.inl ⟨5, 7, 8, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c254 : v172 → v217 → v237 → False := fun a b c => hn (.inl ⟨5, 7, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c255 : v172 → v219 → v244 → False := fun a b c => hn (.inl ⟨5, 7, 9, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c256 : v173 → v222 → v252 → False := fun a b c => hn (.inl ⟨5, 7, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c257 : v173 → v223 → v255 → False := fun a b c => hn (.inl ⟨5, 7, 10, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c258 : v176 → v228 → v237 → False := fun a b c => hn (.inl ⟨5, 8, 9, 10, 11, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c259 : v177 → v229 → v251 → False := fun a b c => hn (.inl ⟨5, 8, 10, 11, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c260 : v177 → v230 → v252 → False := fun a b c => hn (.inl ⟨5, 8, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c261 : v178 → v232 → v256 → False := fun a b c => hn (.inl ⟨5, 8, 11, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c262 : v178 → v233 → v258 → False := fun a b c => hn (.inl ⟨5, 8, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c263 : v185 → v253 → v261 → False := fun a b c => hn (.inl ⟨5, 10, 12, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c264 : v186 → v255 → v262 → False := fun a b c => hn (.inl ⟨5, 10, 13, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c265 : v188 → v258 → v262 → False := fun a b c => hn (.inl ⟨5, 11, 13, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c266 : v199 → v242 → v258 → False := fun a b c => hn (.inl ⟨6, 9, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c267 : v221 → v249 → v257 → False := fun a b c => hn (.inl ⟨7, 10, 11, 12, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c268 : v221 → v250 → v258 → False := fun a b c => hn (.inl ⟨7, 10, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c269 : v225 → v258 → v262 → False := fun a b c => hn (.inl ⟨7, 11, 13, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c270 : v228 → v238 → v252 → False := fun a b c => hn (.inl ⟨8, 9, 10, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c271 : v228 → v239 → v255 → False := fun a b c => hn (.inl ⟨8, 9, 10, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c272 : v229 → v249 → v256 → False := fun a b c => hn (.inl ⟨8, 10, 11, 12, 13, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c273 : v229 → v250 → v258 → False := fun a b c => hn (.inl ⟨8, 10, 11, 13, 14, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c274 : v230 → v252 → v260 → False := fun a b c => hn (.inl ⟨8, 10, 12, 13, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c275 : v233 → v258 → v262 → False := fun a b c => hn (.inl ⟨8, 11, 13, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c276 : v250 → v258 → v262 → False := fun a b c => hn (.inl ⟨10, 11, 13, 14, 15, by decide, by decide, by decide, by decide, a, b, c⟩)
-  have c277 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v87) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 6, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c278 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v90) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c279 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v91) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 10, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c280 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c281 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v94) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c282 : (¬ v0) → (¬ v22) → (¬ v53) → (¬ v95) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 5, 6, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c283 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v103) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c284 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v104) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 10, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c285 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c286 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v107) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c287 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v108) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c288 : (¬ v0) → (¬ v22) → (¬ v55) → (¬ v110) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 7, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c289 : (¬ v0) → (¬ v22) → (¬ v57) → (¬ v118) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c290 : (¬ v0) → (¬ v22) → (¬ v57) → (¬ v120) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c291 : (¬ v0) → (¬ v22) → (¬ v58) → (¬ v121) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c292 : (¬ v0) → (¬ v22) → (¬ v58) → (¬ v123) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c293 : (¬ v0) → (¬ v22) → (¬ v60) → (¬ v125) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c294 : (¬ v0) → (¬ v23) → (¬ v61) → (¬ v126) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 4, 5, 6, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c295 : (¬ v0) → (¬ v23) → (¬ v65) → (¬ v154) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 4, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c296 : (¬ v1) → (¬ v29) → (¬ v87) → (¬ v139) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 4, 6, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c297 : (¬ v1) → (¬ v29) → (¬ v91) → (¬ v160) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 4, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c298 : (¬ v1) → (¬ v31) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c299 : (¬ v1) → (¬ v31) → (¬ v103) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 6, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c300 : (¬ v1) → (¬ v31) → (¬ v106) → (¬ v210) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 6, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c301 : (¬ v2) → (¬ v36) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 4, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c302 : (¬ v2) → (¬ v36) → (¬ v135) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 4, 6, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c303 : (¬ v2) → (¬ v38) → (¬ v152) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 4, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c304 : (¬ v4) → (¬ v43) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c305 : (¬ v4) → (¬ v43) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c306 : (¬ v4) → (¬ v43) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c307 : (¬ v4) → (¬ v46) → (¬ v209) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c308 : (¬ v5) → (¬ v51) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c309 : (¬ v6) → (¬ v52) → (¬ v90) → (¬ v156) → False := fun a b c d => hn (.inr (.inl ⟨0, 2, 3, 4, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c310 : (¬ v6) → (¬ v54) → (¬ v104) → (¬ v206) → False := fun a b c d => hn (.inr (.inl ⟨0, 2, 3, 6, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c311 : (¬ v6) → (¬ v57) → (¬ v119) → (¬ v247) → False := fun a b c d => hn (.inr (.inl ⟨0, 2, 3, 9, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c312 : (¬ v9) → (¬ v87) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 4, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c313 : (¬ v9) → (¬ v87) → (¬ v135) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 4, 6, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c314 : (¬ v11) → (¬ v103) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c315 : (¬ v11) → (¬ v103) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c316 : (¬ v11) → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c317 : (¬ v12) → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c318 : (¬ v13) → (¬ v134) → (¬ v191) → (¬ v212) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 7, 8, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c319 : (¬ v13) → (¬ v135) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c320 : (¬ v13) → (¬ v135) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c321 : (¬ v13) → (¬ v135) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c322 : (¬ v15) → (¬ v163) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c323 : (¬ v16) → (¬ v191) → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 7, 8, 11, 13, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c324 : (¬ v17) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 9, 10, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c325 : (¬ v17) → (¬ v200) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c326 : (¬ v18) → (¬ v204) → (¬ v252) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c327 : (¬ v19) → (¬ v209) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c328 : (¬ v20) → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨0, 9, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c329 : (¬ v21) → (¬ v252) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨0, 10, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c330 : (¬ v22) → (¬ v52) → (¬ v86) → (¬ v126) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 5, 6, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c331 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v135) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c332 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v136) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 10, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c333 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v138) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c334 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v140) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c335 : (¬ v22) → (¬ v52) → (¬ v88) → (¬ v142) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 7, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c336 : (¬ v22) → (¬ v52) → (¬ v90) → (¬ v154) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c337 : (¬ v22) → (¬ v52) → (¬ v91) → (¬ v158) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c338 : (¬ v22) → (¬ v52) → (¬ v93) → (¬ v164) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c339 : (¬ v22) → (¬ v53) → (¬ v95) → (¬ v168) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 6, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c340 : (¬ v22) → (¬ v53) → (¬ v95) → (¬ v169) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 6, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c341 : (¬ v22) → (¬ v53) → (¬ v95) → (¬ v170) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 6, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c342 : (¬ v22) → (¬ v53) → (¬ v96) → (¬ v172) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 7, 9, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c343 : (¬ v22) → (¬ v54) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c344 : (¬ v22) → (¬ v54) → (¬ v103) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c345 : (¬ v22) → (¬ v54) → (¬ v104) → (¬ v204) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c346 : (¬ v22) → (¬ v54) → (¬ v107) → (¬ v211) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c347 : (¬ v22) → (¬ v57) → (¬ v117) → (¬ v243) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 9, 11, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c348 : (¬ v23) → (¬ v61) → (¬ v126) → (¬ v168) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 4, 5, 6, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c349 : (¬ v23) → (¬ v62) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 4, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c350 : (¬ v23) → (¬ v62) → (¬ v139) → (¬ v211) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 4, 6, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c351 : (¬ v25) → (¬ v75) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c352 : (¬ v25) → (¬ v75) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c353 : (¬ v25) → (¬ v75) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c354 : (¬ v25) → (¬ v78) → (¬ v209) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c355 : (¬ v29) → (¬ v87) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 4, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c356 : (¬ v29) → (¬ v87) → (¬ v135) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 4, 6, 9, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c357 : (¬ v30) → (¬ v96) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 5, 7, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c358 : (¬ v31) → (¬ v103) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c359 : (¬ v31) → (¬ v103) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c360 : (¬ v31) → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c361 : (¬ v34) → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c362 : (¬ v36) → (¬ v135) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c363 : (¬ v36) → (¬ v135) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c364 : (¬ v36) → (¬ v135) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c365 : (¬ v38) → (¬ v152) → (¬ v237) → (¬ v249) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 9, 10, 11, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c366 : (¬ v39) → (¬ v163) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c367 : (¬ v42) → (¬ v191) → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 7, 8, 11, 13, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c368 : (¬ v43) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 9, 10, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c369 : (¬ v43) → (¬ v200) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c370 : (¬ v46) → (¬ v209) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c371 : (¬ v49) → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨1, 9, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c372 : (¬ v50) → (¬ v252) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨1, 10, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c373 : (¬ v60) → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨2, 3, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c374 : (¬ v75) → (¬ v200) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨2, 6, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c375 : (¬ v85) → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨2, 9, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c376 : (¬ v86) → (¬ v127) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 5, 7, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c377 : (¬ v87) → (¬ v135) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c378 : (¬ v87) → (¬ v135) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 6, 9, 10, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c379 : (¬ v87) → (¬ v135) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 6, 9, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c380 : (¬ v93) → (¬ v163) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c381 : (¬ v98) → (¬ v183) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨3, 5, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c382 : (¬ v103) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨3, 6, 9, 10, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c383 : (¬ v103) → (¬ v200) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨3, 6, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c384 : (¬ v106) → (¬ v209) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨3, 6, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c385 : (¬ v118) → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨3, 9, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c386 : (¬ v121) → (¬ v252) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨3, 10, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c387 : (¬ v135) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨4, 6, 9, 10, 12, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c388 : (¬ v135) → (¬ v200) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨4, 6, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c389 : (¬ v138) → (¬ v209) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨4, 6, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c390 : (¬ v154) → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨4, 9, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c391 : (¬ v158) → (¬ v252) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨4, 10, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c392 : (¬ v191) → (¬ v213) → (¬ v230) → (¬ v253) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 8, 10, 12, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c393 : (¬ v191) → (¬ v215) → (¬ v235) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 8, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c394 : (¬ v192) → (¬ v222) → (¬ v252) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c395 : (¬ v194) → (¬ v226) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c396 : (¬ v197) → (¬ v235) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨6, 8, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c397 : (¬ v198) → (¬ v238) → (¬ v252) → (¬ v259) → False := fun a b c d => hn (.inr (.inl ⟨6, 9, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c398 : (¬ v200) → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨6, 9, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c399 : (¬ v204) → (¬ v252) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨6, 10, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c400 : (¬ v238) → (¬ v252) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inl ⟨9, 10, 12, 13, 14, 15, by decide, by decide, by decide, by decide, by decide, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
-  have c401 : v1 → v30 → (¬ v7) → (¬ v61) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 5, 1, 3, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c402 : v2 → v35 → (¬ v6) → (¬ v53) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 5, 1, 4, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c403 : v9 → v86 → (¬ v0) → (¬ v24) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 5, 3, 4, 1, 2, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c404 : v2 → v36 → (¬ v6) → (¬ v54) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 6, 1, 4, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c405 : v7 → v62 → (¬ v10) → (¬ v95) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 6, 2, 4, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c406 : v4 → (¬ v6) → (¬ v52) → (¬ v87) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 1, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c407 : v4 → (¬ v6) → (¬ v53) → (¬ v95) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 1, 2, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c408 : v4 → (¬ v7) → (¬ v61) → (¬ v126) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 1, 2, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c409 : v11 → (¬ v0) → (¬ v23) → (¬ v62) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 3, 1, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c410 : v11 → (¬ v0) → (¬ v24) → (¬ v68) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 3, 1, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c411 : v11 → (¬ v2) → (¬ v35) → (¬ v126) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 3, 1, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c412 : v13 → (¬ v0) → (¬ v22) → (¬ v54) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 4, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c413 : v13 → (¬ v0) → (¬ v24) → (¬ v68) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 4, 1, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c414 : v1 → v32 → (¬ v7) → (¬ v63) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 1, 3, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c415 : v2 → v37 → (¬ v6) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 1, 4, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c416 : v9 → v88 → (¬ v0) → (¬ v26) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 3, 4, 1, 2, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c417 : v11 → v102 → (¬ v0) → (¬ v26) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 3, 6, 1, 2, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c418 : v11 → v102 → (¬ v7) → (¬ v63) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 3, 6, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c419 : v13 → v134 → (¬ v0) → (¬ v26) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 4, 6, 1, 2, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c420 : v13 → v134 → (¬ v6) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 4, 6, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c421 : v16 → (¬ v0) → (¬ v22) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 7, 6, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c422 : v16 → (¬ v0) → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 7, 6, 1, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c423 : v9 → v89 → (¬ v0) → (¬ v27) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 8, 3, 4, 1, 2, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c424 : v10 → v97 → (¬ v0) → (¬ v27) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 8, 3, 5, 1, 2, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c425 : v14 → (¬ v0) → (¬ v26) → (¬ v80) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 4, 1, 2, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c426 : v17 → (¬ v0) → (¬ v22) → (¬ v57) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c427 : v17 → (¬ v0) → (¬ v24) → (¬ v71) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c428 : v17 → (¬ v1) → (¬ v32) → (¬ v110) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 3, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c429 : v17 → (¬ v2) → (¬ v37) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c430 : v17 → (¬ v3) → (¬ v40) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c431 : v17 → (¬ v9) → (¬ v88) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 3, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c432 : v17 → (¬ v10) → (¬ v96) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 3, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c433 : v18 → (¬ v0) → (¬ v22) → (¬ v58) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 10, 6, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c434 : v5 → (¬ v6) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c435 : v5 → (¬ v6) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 3, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c436 : v5 → (¬ v6) → (¬ v57) → (¬ v118) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 3, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c437 : v5 → (¬ v7) → (¬ v65) → (¬ v154) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 4, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c438 : v5 → (¬ v11) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 3, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c439 : v5 → (¬ v13) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c440 : v12 → (¬ v0) → (¬ v23) → (¬ v67) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c441 : v12 → (¬ v0) → (¬ v25) → (¬ v78) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 2, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c442 : v12 → (¬ v0) → (¬ v28) → (¬ v85) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 2, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c443 : v12 → (¬ v2) → (¬ v38) → (¬ v154) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 4, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c444 : v12 → (¬ v13) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c445 : v15 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 4, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c446 : v15 → (¬ v1) → (¬ v33) → (¬ v118) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 4, 1, 3, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c447 : v15 → (¬ v6) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 4, 2, 3, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c448 : v19 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 6, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c449 : v19 → (¬ v1) → (¬ v30) → (¬ v101) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 6, 1, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c450 : v19 → (¬ v6) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 6, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c451 : v20 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c452 : v20 → (¬ v1) → (¬ v31) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 3, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c453 : v20 → (¬ v2) → (¬ v36) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 4, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c454 : v20 → (¬ v3) → (¬ v41) → (¬ v185) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 5, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c455 : v20 → (¬ v4) → (¬ v45) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 6, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c456 : v20 → (¬ v8) → (¬ v77) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 2, 6, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c457 : v20 → (¬ v9) → (¬ v87) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 3, 4, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c458 : v20 → (¬ v11) → (¬ v104) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 3, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c459 : v20 → (¬ v11) → (¬ v105) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 3, 6, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c460 : v20 → (¬ v16) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c461 : v21 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 1, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c462 : v21 → (¬ v1) → (¬ v29) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 1, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c463 : v21 → (¬ v4) → (¬ v43) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 1, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c464 : v21 → (¬ v6) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 2, 3, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c465 : v21 → (¬ v11) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 3, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c466 : v21 → (¬ v13) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c467 : v31 → (¬ v23) → (¬ v61) → (¬ v126) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 6, 3, 2, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c468 : v36 → (¬ v22) → (¬ v53) → (¬ v95) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 6, 4, 2, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c469 : v29 → v88 → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 3, 4, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c470 : v31 → v102 → (¬ v23) → (¬ v63) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 3, 6, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c471 : v31 → v102 → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 3, 6, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c472 : v36 → v134 → (¬ v22) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 4, 6, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c473 : v36 → v134 → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 4, 6, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c474 : v42 → (¬ v22) → (¬ v52) → (¬ v88) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 7, 6, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c475 : v42 → (¬ v22) → (¬ v53) → (¬ v96) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 7, 6, 2, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c476 : v42 → (¬ v23) → (¬ v61) → (¬ v127) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 7, 6, 2, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c477 : v32 → v109 → (¬ v23) → (¬ v64) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 3, 7, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c478 : v32 → v109 → (¬ v24) → (¬ v70) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 3, 7, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c479 : v37 → v141 → (¬ v22) → (¬ v56) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 4, 7, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c480 : v37 → v141 → (¬ v24) → (¬ v70) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 4, 7, 2, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c481 : v40 → v171 → (¬ v23) → (¬ v64) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 5, 7, 2, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c482 : v33 → (¬ v24) → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 3, 2, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c483 : v38 → (¬ v24) → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 4, 2, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c484 : v43 → (¬ v22) → (¬ v52) → (¬ v90) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c485 : v43 → (¬ v22) → (¬ v53) → (¬ v98) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c486 : v43 → (¬ v22) → (¬ v55) → (¬ v110) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 3, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c487 : v43 → (¬ v23) → (¬ v61) → (¬ v129) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c488 : v43 → (¬ v23) → (¬ v63) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c489 : v43 → (¬ v23) → (¬ v64) → (¬ v147) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c490 : v43 → (¬ v24) → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c491 : v43 → (¬ v24) → (¬ v70) → (¬ v176) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c492 : v43 → (¬ v29) → (¬ v88) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 3, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c493 : v43 → (¬ v30) → (¬ v96) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 3, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c494 : v43 → (¬ v35) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c495 : v28 → v84 → (¬ v37) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 2, 9, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c496 : v31 → v104 → (¬ v26) → (¬ v81) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 3, 6, 2, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c497 : v33 → v116 → (¬ v26) → (¬ v81) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 3, 9, 2, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c498 : v38 → v152 → (¬ v26) → (¬ v81) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 4, 9, 2, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c499 : v43 → v198 → (¬ v27) → (¬ v82) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 2, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c500 : v43 → v198 → (¬ v29) → (¬ v91) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c501 : v43 → v198 → (¬ v30) → (¬ v99) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c502 : v43 → v198 → (¬ v32) → (¬ v111) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 3, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c503 : v41 → (¬ v23) → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 5, 2, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c504 : v44 → (¬ v22) → (¬ v53) → (¬ v99) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 6, 2, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c505 : v44 → (¬ v26) → (¬ v80) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 6, 2, 7, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c506 : v47 → (¬ v22) → (¬ v53) → (¬ v99) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 2, 3, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c507 : v47 → (¬ v22) → (¬ v55) → (¬ v111) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 2, 3, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c508 : v47 → (¬ v24) → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 2, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c509 : v47 → (¬ v29) → (¬ v88) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 3, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c510 : v47 → (¬ v35) → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c511 : v43 → v199 → (¬ v22) → (¬ v59) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 11, 6, 9, 2, 3, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c512 : v45 → (¬ v23) → (¬ v63) → (¬ v144) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 6, 2, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c513 : v48 → (¬ v22) → (¬ v56) → (¬ v114) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 9, 2, 3, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c514 : v48 → (¬ v23) → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 9, 2, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c515 : v48 → (¬ v29) → (¬ v89) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 9, 3, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c516 : v34 → (¬ v23) → (¬ v62) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 3, 2, 4, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c517 : v34 → (¬ v25) → (¬ v75) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 3, 2, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c518 : v34 → (¬ v36) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 3, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c519 : v39 → (¬ v25) → (¬ v75) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 4, 2, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c520 : v39 → (¬ v31) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 4, 3, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c521 : v46 → (¬ v32) → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 6, 3, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c522 : v49 → (¬ v22) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 3, 4, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c523 : v49 → (¬ v22) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 3, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c524 : v49 → (¬ v23) → (¬ v62) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 4, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c525 : v49 → (¬ v25) → (¬ v76) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c526 : v49 → (¬ v26) → (¬ v81) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c527 : v49 → (¬ v29) → (¬ v87) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 4, 6, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c528 : v49 → (¬ v30) → (¬ v96) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c529 : v49 → (¬ v31) → (¬ v104) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c530 : v49 → (¬ v32) → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c531 : v49 → (¬ v36) → (¬ v137) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 4, 6, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c532 : v49 → (¬ v37) → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 4, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c533 : v49 → (¬ v42) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c534 : v50 → (¬ v25) → (¬ v75) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 10, 2, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c535 : v50 → (¬ v31) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 10, 3, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c536 : v50 → (¬ v36) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 10, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c537 : v51 → (¬ v25) → (¬ v75) → (¬ v201) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 2, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c538 : v51 → (¬ v25) → (¬ v76) → (¬ v205) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 2, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c539 : v51 → (¬ v30) → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c540 : v51 → (¬ v31) → (¬ v103) → (¬ v201) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c541 : v51 → (¬ v31) → (¬ v104) → (¬ v205) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c542 : v51 → (¬ v32) → (¬ v111) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c543 : v51 → (¬ v37) → (¬ v143) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 4, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c544 : v51 → (¬ v47) → (¬ v237) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c545 : v54 → v102 → (¬ v61) → (¬ v127) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 7, 3, 6, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c546 : v55 → v109 → (¬ v61) → (¬ v128) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 8, 3, 7, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c547 : v52 → v90 → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 9, 3, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c548 : v57 → (¬ v61) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 9, 3, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c549 : v57 → (¬ v74) → (¬ v191) → (¬ v212) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 9, 3, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c550 : v75 → (¬ v61) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 9, 6, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c551 : v54 → v104 → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 6, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c552 : v54 → v104 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 6, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c553 : v54 → v104 → (¬ v70) → (¬ v177) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 6, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c554 : v57 → v116 → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 9, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c555 : v57 → v116 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c556 : v65 → v152 → (¬ v55) → (¬ v111) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 4, 9, 3, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c557 : v65 → v152 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 4, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c558 : v71 → v181 → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 5, 9, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c559 : v75 → v198 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 6, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c560 : v54 → v105 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 3, 6, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c561 : v55 → v112 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 3, 7, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c562 : v57 → v117 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 3, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c563 : v62 → v137 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 4, 6, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c564 : v75 → v199 → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 9, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c565 : v75 → v199 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c566 : v75 → v199 → (¬ v79) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 9, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c567 : v76 → v203 → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 10, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c568 : v76 → v203 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 10, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c569 : v81 → v221 → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 7, 10, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c570 : v81 → v221 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 7, 10, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c571 : v77 → (¬ v61) → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 11, 6, 4, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c572 : v57 → v118 → (¬ v72) → (¬ v185) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 5, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c573 : v57 → v118 → (¬ v81) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c574 : v57 → v118 → (¬ v82) → (¬ v230) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 8, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c575 : v57 → v118 → (¬ v83) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c576 : v58 → v121 → (¬ v69) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 10, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c577 : v58 → v121 → (¬ v70) → (¬ v179) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 10, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c578 : v80 → v219 → (¬ v66) → (¬ v161) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 7, 9, 4, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c579 : v80 → v219 → (¬ v73) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 7, 9, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c580 : v60 → (¬ v62) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c581 : v60 → (¬ v69) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 5, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c582 : v60 → (¬ v75) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 6, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c583 : v60 → (¬ v84) → (¬ v237) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c584 : v78 → (¬ v62) → (¬ v136) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 6, 4, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c585 : v85 → (¬ v74) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 9, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c586 : v57 → v119 → (¬ v81) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c587 : v58 → v122 → (¬ v69) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 10, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c588 : v60 → v124 → (¬ v69) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 12, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c589 : v60 → v124 → (¬ v79) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 12, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c590 : v60 → v124 → (¬ v81) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 12, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c591 : v63 → v146 → (¬ v73) → (¬ v188) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 4, 7, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c592 : v67 → v163 → (¬ v79) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 4, 12, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c593 : v67 → v163 → (¬ v81) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 4, 12, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c594 : v69 → v175 → (¬ v66) → (¬ v162) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 5, 7, 4, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c595 : v78 → v209 → (¬ v69) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 6, 12, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c596 : v90 → (¬ v102) → (¬ v191) → (¬ v212) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 9, 4, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c597 : v103 → (¬ v86) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 9, 6, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c598 : v103 → (¬ v86) → (¬ v128) → (¬ v176) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 9, 6, 4, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c599 : v87 → v136 → (¬ v96) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 4, 6, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c600 : v90 → v152 → (¬ v96) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 4, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c601 : v103 → v198 → (¬ v86) → (¬ v130) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c602 : v103 → v198 → (¬ v88) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c603 : v103 → v198 → (¬ v89) → (¬ v148) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c604 : v103 → v198 → (¬ v96) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c605 : v103 → v198 → (¬ v97) → (¬ v177) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c606 : v104 → (¬ v86) → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 6, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c607 : v104 → (¬ v88) → (¬ v142) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 6, 4, 7, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c608 : v104 → (¬ v96) → (¬ v172) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 6, 5, 7, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c609 : v116 → (¬ v86) → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 9, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c610 : v90 → v153 → (¬ v97) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 4, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c611 : v99 → v184 → (¬ v89) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 5, 10, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c612 : v103 → v199 → (¬ v89) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 6, 9, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c613 : v103 → v199 → (¬ v97) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 6, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c614 : v103 → v199 → (¬ v109) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 6, 9, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c615 : v117 → (¬ v86) → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 11, 9, 4, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c616 : v117 → (¬ v102) → (¬ v191) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 11, 9, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c617 : v90 → v154 → (¬ v96) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c618 : v90 → v154 → (¬ v97) → (¬ v179) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c619 : v90 → v154 → (¬ v100) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c620 : v90 → v154 → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c621 : v90 → v154 → (¬ v113) → (¬ v230) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 8, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c622 : v90 → v154 → (¬ v114) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c623 : v91 → v158 → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 10, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c624 : v98 → v183 → (¬ v92) → (¬ v161) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 5, 9, 4, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c625 : v98 → v183 → (¬ v113) → (¬ v230) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 5, 9, 8, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c626 : v99 → v185 → (¬ v89) → (¬ v150) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 5, 10, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c627 : v103 → v200 → (¬ v86) → (¬ v132) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 9, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c628 : v103 → v200 → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c629 : v104 → v204 → (¬ v88) → (¬ v145) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 10, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c630 : v104 → v204 → (¬ v96) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 10, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c631 : v110 → v219 → (¬ v92) → (¬ v161) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 7, 9, 4, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c632 : v110 → v219 → (¬ v100) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 7, 9, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c633 : v93 → (¬ v96) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 4, 5, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c634 : v93 → (¬ v103) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 4, 6, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c635 : v93 → (¬ v116) → (¬ v237) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 4, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c636 : v106 → (¬ v88) → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 6, 4, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c637 : v106 → (¬ v96) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 6, 5, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c638 : v106 → (¬ v98) → (¬ v181) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 6, 5, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c639 : v118 → (¬ v87) → (¬ v136) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 9, 4, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c640 : v118 → (¬ v88) → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 9, 4, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c641 : v118 → (¬ v104) → (¬ v203) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 9, 6, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c642 : v121 → (¬ v86) → (¬ v127) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 10, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c643 : v121 → (¬ v87) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 10, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c644 : v90 → v155 → (¬ v109) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 9, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c645 : v91 → v159 → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 10, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c646 : v93 → v163 → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 12, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c647 : v93 → v163 → (¬ v109) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 12, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c648 : v93 → v163 → (¬ v111) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 12, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c649 : v101 → v189 → (¬ v88) → (¬ v146) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 5, 12, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c650 : v104 → v205 → (¬ v88) → (¬ v146) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 10, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c651 : v106 → v209 → (¬ v86) → (¬ v133) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 4, 5, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c652 : v106 → v209 → (¬ v88) → (¬ v146) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 4, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c653 : v106 → v209 → (¬ v89) → (¬ v151) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 4, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c654 : v106 → v209 → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c655 : v106 → v209 → (¬ v97) → (¬ v180) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c656 : v106 → v209 → (¬ v109) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c657 : v106 → v209 → (¬ v111) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c658 : v106 → v209 → (¬ v112) → (¬ v225) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 7, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c659 : v119 → (¬ v87) → (¬ v137) → (¬ v208) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 9, 4, 6, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c660 : v124 → (¬ v86) → (¬ v127) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c661 : v124 → (¬ v87) → (¬ v135) → (¬ v201) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 6, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c662 : v124 → (¬ v87) → (¬ v136) → (¬ v205) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 6, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c663 : v124 → (¬ v87) → (¬ v137) → (¬ v208) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 6, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c664 : v124 → (¬ v88) → (¬ v141) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c665 : v124 → (¬ v88) → (¬ v143) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c666 : v124 → (¬ v96) → (¬ v173) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 5, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c667 : v124 → (¬ v102) → (¬ v191) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c668 : v124 → (¬ v103) → (¬ v198) → (¬ v239) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 6, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c669 : v124 → (¬ v104) → (¬ v203) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 6, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c670 : v124 → (¬ v116) → (¬ v237) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c671 : v107 → (¬ v88) → (¬ v146) → (¬ v227) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 4, 7, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c672 : v107 → (¬ v96) → (¬ v175) → (¬ v227) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 5, 7, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c673 : v107 → (¬ v101) → (¬ v189) → (¬ v259) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 5, 12, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c674 : v107 → (¬ v118) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 9, 12, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c675 : v94 → (¬ v103) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 4, 6, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c676 : v94 → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 4, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c677 : v94 → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 4, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c678 : v108 → (¬ v110) → (¬ v217) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 7, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c679 : v108 → (¬ v110) → (¬ v220) → (¬ v248) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 7, 9, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c680 : v108 → (¬ v116) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c681 : v108 → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c682 : v120 → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c683 : v123 → (¬ v124) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c684 : v125 → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 12, 6, 9, 12, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c685 : v125 → (¬ v119) → (¬ v247) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 12, 9, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c686 : v125 → (¬ v122) → (¬ v255) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 12, 10, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c687 : v135 → v198 → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 10, 6, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c688 : v135 → v198 → (¬ v128) → (¬ v177) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 10, 6, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c689 : v136 → (¬ v127) → (¬ v172) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 10, 6, 5, 7, 9, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c690 : v152 → (¬ v134) → (¬ v191) → (¬ v213) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 10, 9, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c691 : v135 → v199 → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 6, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c692 : v135 → v199 → (¬ v141) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 6, 9, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c693 : v136 → v203 → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 6, 10, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c694 : v143 → v221 → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 7, 10, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c695 : v129 → v183 → (¬ v149) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 5, 9, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c696 : v135 → v200 → (¬ v127) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 6, 9, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c697 : v135 → v200 → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 6, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c698 : v136 → v204 → (¬ v127) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 6, 10, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c699 : v142 → v219 → (¬ v128) → (¬ v179) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 9, 5, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c700 : v142 → v219 → (¬ v131) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 9, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c701 : v142 → v219 → (¬ v157) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c702 : v143 → v222 → (¬ v131) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 10, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c703 : v138 → (¬ v127) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 6, 5, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c704 : v138 → (¬ v129) → (¬ v181) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 6, 5, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c705 : v154 → (¬ v134) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 9, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c706 : v154 → (¬ v136) → (¬ v203) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 9, 6, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c707 : v158 → (¬ v134) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 10, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c708 : v127 → v175 → (¬ v149) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 5, 7, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c709 : v138 → v209 → (¬ v127) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 6, 12, 5, 7, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c710 : v138 → v209 → (¬ v141) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 6, 12, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c711 : v138 → v209 → (¬ v143) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 6, 12, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c712 : v148 → v231 → (¬ v131) → (¬ v188) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 8, 10, 5, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c713 : v163 → (¬ v127) → (¬ v173) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 5, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c714 : v163 → (¬ v134) → (¬ v191) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 6, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c715 : v163 → (¬ v135) → (¬ v198) → (¬ v239) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 6, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c716 : v163 → (¬ v152) → (¬ v237) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c717 : v139 → (¬ v154) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 14, 6, 9, 12, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c718 : v140 → (¬ v142) → (¬ v217) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 6, 7, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c719 : v140 → (¬ v152) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c720 : v140 → (¬ v163) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 6, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c721 : v156 → (¬ v163) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c722 : v160 → (¬ v163) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c723 : v164 → (¬ v155) → (¬ v247) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 12, 9, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c724 : v164 → (¬ v159) → (¬ v255) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 12, 10, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c725 : v165 → v199 → (¬ v171) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 11, 6, 9, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c726 : v165 → v199 → (¬ v173) → (¬ v221) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 11, 6, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c727 : v165 → v199 → (¬ v177) → (¬ v229) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 11, 6, 9, 8, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c728 : v165 → v200 → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 6, 9, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c729 : v165 → v200 → (¬ v184) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 6, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c730 : v172 → v219 → (¬ v178) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 7, 9, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c731 : v172 → v219 → (¬ v184) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 7, 9, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c732 : v173 → v222 → (¬ v178) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 7, 10, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c733 : v168 → v209 → (¬ v173) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 13, 6, 12, 7, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c734 : v168 → v209 → (¬ v181) → (¬ v239) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 13, 6, 12, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c735 : v169 → (¬ v183) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 14, 6, 9, 12, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c736 : v169 → (¬ v185) → (¬ v252) → (¬ v259) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 14, 6, 10, 12, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c737 : v165 → v202 → (¬ v190) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 15, 6, 9, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c738 : v170 → (¬ v172) → (¬ v217) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 15, 6, 7, 9, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c739 : v170 → (¬ v181) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 15, 6, 9, 10, 12, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c740 : v170 → (¬ v189) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 15, 6, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c741 : v199 → (¬ v191) → (¬ v213) → (¬ v229) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 11, 9, 7, 8, 10, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c742 : v200 → (¬ v191) → (¬ v214) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 12, 9, 7, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c743 : v200 → (¬ v192) → (¬ v221) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 12, 9, 7, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c744 : v204 → (¬ v191) → (¬ v214) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 12, 10, 7, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c745 : v204 → v252 → (¬ v191) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨6, 13, 10, 12, 7, 8, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c746 : v209 → (¬ v191) → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 13, 12, 7, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c747 : v202 → (¬ v195) → (¬ v227) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 9, 7, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c748 : v202 → (¬ v205) → (¬ v255) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 9, 10, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c749 : v202 → (¬ v209) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c750 : v206 → (¬ v195) → (¬ v227) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 10, 7, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c751 : v206 → (¬ v209) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c752 : v210 → (¬ v195) → (¬ v227) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 12, 7, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c753 : v210 → (¬ v205) → (¬ v255) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 12, 10, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c754 : v211 → (¬ v191) → (¬ v214) → (¬ v234) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 14, 7, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c755 : v211 → (¬ v192) → (¬ v221) → (¬ v251) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 14, 7, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c756 : v211 → (¬ v200) → (¬ v244) → (¬ v260) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 14, 9, 12, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c757 : v217 → v238 → (¬ v214) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 12, 9, 10, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c758 : v219 → v244 → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 13, 9, 12, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c759 : v219 → v244 → (¬ v221) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 13, 9, 12, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c760 : v222 → v252 → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 13, 10, 12, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c761 : v220 → (¬ v213) → (¬ v231) → (¬ v255) → False := fun a b c d => hn (.inr (.inr (.inr ⟨7, 14, 9, 8, 10, 13, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c762 : v219 → v246 → (¬ v227) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 9, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c763 : v222 → v254 → (¬ v227) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c764 : v227 → v262 → (¬ v214) → (¬ v234) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 13, 14, 8, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c765 : v227 → v262 → (¬ v221) → (¬ v251) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 13, 14, 10, 11, by decide, by decide, by decide, by decide, by decide, by decide, a, b, boolFalse c, boolFalse d⟩)))
-  have c766 : v240 → (¬ v244) → (¬ v259) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨9, 15, 10, 12, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c767 : v246 → (¬ v239) → (¬ v255) → (¬ v262) → False := fun a b c d => hn (.inr (.inr (.inr ⟨9, 15, 12, 10, 13, 14, by decide, by decide, by decide, by decide, by decide, by decide, a, boolFalse b, boolFalse c, boolFalse d⟩)))
-  have c768 : v200 → v252 → v103 → v52 → v198 → v141 → v0 → v89 → v42 → v128 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v64 := fromNegation (fun z => c35 a3 z a7)
-    have u6 : v256 := fromNegation (fun z => c112 z u4 u1)
-    have u7 : ¬ v23 := fun z => c114 a6 z u5
-    have u8 : ¬ v86 := fun z => c154 a3 z a9
-    have u9 : ¬ v88 := fun z => c156 a3 z a5
-    have u10 : ¬ v148 := fun z => c157 a3 a7 z
-    have u11 : v130 := fromNegation (fun z => c601 a2 a4 u8 z)
-    have u12 : v143 := fromNegation (fun z => c602 a2 a4 u9 z)
-    have u13 : ¬ v213 := fun z => c76 u12 u10 z
-    have u14 : ¬ v192 := fun z => c90 u0 z u13
-    have u15 : ¬ v222 := fun z => c233 u12 z a1
-    have u16 : v173 := fromNegation (fun z => c728 u3 a0 z u15)
-    have u17 : v229 := fromNegation (fun z => c741 u2 u0 u13 z)
-    have u18 : ¬ v249 := fun z => c272 u17 z u6
-    have u19 : v184 := fromNegation (fun z => c729 u3 a0 z u18)
-    have u20 : v221 := fromNegation (fun z => c743 a0 u14 z u18)
-    have u21 : ¬ v61 := fun z => c176 z u11 u19
-    have u22 : ¬ v127 := fun z => c224 z u16 u20
-    exact c476 a8 u7 u21 u22
-  have c769 : v200 → v252 → v103 → v198 → v42 → v135 → v0 → v89 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u8 : ¬ v126 := fun z => c221 z u5 u2
-    have u9 : v128 := fromNegation (fun z => c691 a5 u2 z a8)
-    have u10 : v141 := fromNegation (fun z => c692 a5 u2 z u4)
-    have u11 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u12 : ¬ v52 := fun z => c768 a0 a1 a2 z a3 u10 a6 a7 a4 u9
-    have u13 : v86 := fromNegation (fun z => c330 u3 u12 z u8)
-    have u14 : v88 := fromNegation (fun z => c474 a4 u3 u12 z)
-    have u15 : ¬ v127 := fun z => c200 u13 z u11
-    have u16 : ¬ v213 := fun z => c204 u14 u10 z
-    have u17 : v173 := fromNegation (fun z => c687 a5 a3 u15 z)
-    have u18 : v229 := fromNegation (fun z => c741 u2 u0 u16 z)
-    have u19 : ¬ v192 := fun z => c90 u0 z u16
-    have u20 : ¬ v222 := fun z => c256 u17 z a1
-    have u21 : ¬ v249 := fun z => c272 u18 z u7
-    have u22 : v143 := fromNegation (fun z => c697 a5 a0 z u20)
-    have u23 : v221 := fromNegation (fun z => c743 a0 u19 z u21)
-    exact c206 u14 u22 u23
-  have c770 : v20 → v49 → (¬ v262) → v0 → (¬ v135) → (¬ v222) → v90 → (¬ v96) → v87 → v200 → v134 → v97 → v173 → v226 → v88 → v154 → v111 → v42 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u7 : v53 := fromNegation (fun z => c475 a17 u3 z a7)
-    have u8 : v174 := fromNegation (fun z => c617 a6 a15 a7 z)
-    have u9 : v70 := fromNegation (fun z => c38 u7 z a11)
-    have u10 : ¬ v24 := fun z => c116 a3 z u9
-    have u11 : ¬ v6 := fun z => c133 z u7 a11
-    have u12 : ¬ v177 := fun z => c161 u7 a11 z
-    have u13 : ¬ v69 := fun z => c190 z u8 a13
-    have u14 : ¬ v36 := fun z => c473 z a10 u10 u13
-    have u15 : v229 := fromNegation (fun z => c727 u4 u2 u12 z)
-    have u16 : ¬ v213 := fun z => c84 a12 u12 z
-    have u17 : ¬ v192 := fun z => c90 u0 z u16
-    have u18 : ¬ v249 := fun z => c272 u15 z u6
-    have u19 : v221 := fromNegation (fun z => c743 a9 u17 z u18)
-    have u20 : ¬ v55 := fun z => c169 z a16 u19
-    have u21 : ¬ v143 := fun z => c206 a14 z u19
-    have u22 : v37 := fromNegation (fun z => c532 a1 z u21 a5)
-    have u23 : ¬ v2 := fun z => c415 z u22 u11 u20
-    have u24 : v138 := fromNegation (fun z => c453 a0 u23 u14 z)
-    have u25 : ¬ v209 := fun z => c203 a8 u24 z
-    have u26 : v202 := fromNegation (fun z => c302 u23 u14 a4 z)
-    exact c749 u26 u25 u1 a2
-  have c771 : v20 → v200 → (¬ v262) → v0 → v173 → v49 → v90 → (¬ v135) → v134 → v97 → v226 → v87 → v154 → v88 → v42 → v252 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u7 : ¬ v222 := fun z => c256 a4 z a15
-    have u8 : v111 := fromNegation (fun z => c620 a6 a12 z u7)
-    have u9 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u10 : v96 := fromNegation (fun z => c770 a0 a5 a2 a3 a7 u7 a6 z a11 a1 a8 a9 a4 a10 a13 a12 u8 a14)
-    have u11 : ¬ v213 := fun z => c209 u10 u9 z
-    have u12 : ¬ v221 := fun z => c211 u10 a4 z
-    have u13 : v229 := fromNegation (fun z => c741 u2 u0 u11 z)
-    have u14 : ¬ v192 := fun z => c90 u0 z u11
-    have u15 : ¬ v249 := fun z => c272 u13 z u6
-    exact c743 a1 u14 u12 u15
-  have c772 : v20 → v200 → v0 → (¬ v262) → v103 → v198 → v49 → v134 → v109 → v226 → v97 → v154 → v42 → v89 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v95 := fun z => c208 z u4 u1
-    have u6 : ¬ v126 := fun z => c221 z u4 u1
-    have u7 : ¬ v238 := fun z => c243 u4 a5 z
-    have u8 : v252 := fromNegation (fun z => c400 u7 z u0 a3)
-    have u9 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u10 : ¬ v135 := fun z => c769 a1 u8 a4 a5 a12 z a2 a13 a14
-    have u11 : v47 := fromNegation (fun z => c32 z a6 u7)
-    have u12 : v90 := fromNegation (fun z => c50 z a4 u10)
-    have u13 : v87 := fromNegation (fun z => c51 z a4 u10)
-    have u14 : v152 := fromNegation (fun z => c78 z a11 u7)
-    have u15 : ¬ v52 := fun z => c155 z u13 a7
-    have u16 : v86 := fromNegation (fun z => c330 u2 u15 z u6)
-    have u17 : v88 := fromNegation (fun z => c474 a12 u2 u15 z)
-    have u18 : ¬ v173 := fun z => c771 a0 a1 a3 a2 z a6 u12 u10 a7 a10 a9 u13 a11 u17 a12 u8
-    have u19 : ¬ v127 := fun z => c200 u16 z u9
-    have u20 : v35 := fromNegation (fun z => c510 u11 z u19 u18)
-    have u21 : v96 := fromNegation (fun z => c600 u12 u14 z u18)
-    have u22 : v222 := fromNegation (fun z => c728 u4 a1 u18 z)
-    have u23 : ¬ v53 := fun z => c160 z u21 u9
-    have u24 : ¬ v111 := fun z => c218 z u22 u8
-    have u25 : ¬ v36 := fun z => c468 z u2 u23 u5
-    have u26 : v55 := fromNegation (fun z => c507 u11 u2 z u24)
-    have u27 : ¬ v6 := fun z => c135 z u26 a8
-    have u28 : ¬ v2 := fun z => c402 z u20 u27 u23
-    have u29 : v138 := fromNegation (fun z => c453 a0 u28 u25 z)
-    have u30 : ¬ v209 := fun z => c203 u13 u29 z
-    have u31 : v202 := fromNegation (fun z => c302 u28 u25 u10 z)
-    exact c749 u31 u30 u0 a3
-  have c773 : v204 → (¬ v54) → v36 → (¬ v24) → v226 → v97 → v134 → (¬ v206) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v95 := fun z => c208 z u3 u0
-    have u5 : v53 := fromNegation (fun z => c468 a2 u1 z u4)
-    have u6 : v69 := fromNegation (fun z => c473 a2 a6 a3 z)
-    have u7 : v171 := fromNegation (fun z => c725 u3 u0 z u2)
-    have u8 : ¬ v6 := fun z => c133 z u5 a5
-    have u9 : ¬ v96 := fun z => c160 u5 z u7
-    have u10 : ¬ v174 := fun z => c190 u6 z a4
-    have u11 : v104 := fromNegation (fun z => c310 u8 a1 z a7)
-    exact c630 u11 a0 u9 u10
-  have c774 : (¬ v240) → v226 → v42 → (¬ v87) → (¬ v198) → (¬ v96) → v237 → (¬ v173) → (¬ v24) → v128 → v204 → (¬ v54) → (¬ v206) → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v22 := fun z => c5 z
-    have u1 : v219 := fromNegation (fun z => c9 z)
-    have u2 : v53 := fromNegation (fun z => c475 a2 u0 z a5)
-    have u3 : ¬ v6 := fun z => c133 z u2 a13
-    have u4 : v104 := fromNegation (fun z => c310 u3 a11 z a12)
-    have u5 : v174 := fromNegation (fun z => c630 u4 a10 a5 z)
-    have u6 : ¬ v69 := fun z => c190 z u5 a1
-    have u7 : ¬ v127 := fun z => c225 z u5 a1
-    have u8 : v86 := fromNegation (fun z => c606 u4 z u7 a7)
-    have u9 : ¬ v52 := fun z => c154 z u8 a9
-    have u10 : v140 := fromNegation (fun z => c334 u0 u9 a3 z)
-    have u11 : ¬ v4 := fun z => c406 z u3 u9 a3
-    have u12 : v88 := fromNegation (fun z => c474 a2 u0 u9 z)
-    have u13 : ¬ v142 := fun z => c205 u12 z u1
-    have u14 : v43 := fromNegation (fun z => c305 u11 z a4 a0)
-    have u15 : v172 := fromNegation (fun z => c490 u14 a8 u6 z)
-    have u16 : v217 := fromNegation (fun z => c718 u10 u13 z a0)
-    exact c254 u15 u16 a6
-  have c775 : (¬ v240) → v226 → (¬ v54) → v204 → (¬ v198) → (¬ v206) → v96 → (¬ v23) → v141 → v89 → v237 → v200 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v219 := fromNegation (fun z => c9 z)
-    have u5 : ¬ v95 := fun z => c208 z u3 u0
-    have u6 : ¬ v172 := fun z => c210 a6 z u4
-    have u7 : ¬ v174 := fun z => c212 a6 z a1
-    have u8 : ¬ v126 := fun z => c221 z u3 u0
-    have u9 : v127 := fromNegation (fun z => c696 a12 a11 z u7)
-    have u10 : v171 := fromNegation (fun z => c725 u3 u0 z u2)
-    have u11 : ¬ v53 := fun z => c160 z a6 u10
-    have u12 : ¬ v86 := fun z => c200 z u9 u10
-    have u13 : v52 := fromNegation (fun z => c330 u1 z u12 u8)
-    have u14 : v170 := fromNegation (fun z => c341 u1 u11 u5 z)
-    have u15 : v217 := fromNegation (fun z => c738 u14 u6 z a0)
-    have u16 : ¬ v6 := fun z => c132 z u13 a9
-    have u17 : ¬ v88 := fun z => c156 u13 z a8
-    have u18 : ¬ v142 := fun z => c231 z u15 a10
-    have u19 : v104 := fromNegation (fun z => c310 u16 a2 z a5)
-    have u20 : ¬ v4 := fun z => c407 z u16 u11 u5
-    have u21 : v145 := fromNegation (fun z => c629 u19 a3 u17 z)
-    have u22 : ¬ v63 := fun z => c182 z u21 a1
-    have u23 : v43 := fromNegation (fun z => c305 u20 z a4 a0)
-    exact c488 u23 a7 u22 u18
-  have c776 : v200 → v42 → v0 → v103 → v226 → (¬ v178) → v134 → (¬ v240) → (¬ v149) → (¬ v25) → v20 → (¬ v262) → v49 → v154 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v219 := fromNegation (fun z => c9 z)
-    have u5 : ¬ v54 := fun z => c165 z a3 u0
-    have u6 : ¬ v241 := fun z => c245 u3 u0 z
-    have u7 : v89 := fromNegation (fun z => c612 a3 u0 z a8)
-    have u8 : v97 := fromNegation (fun z => c613 a3 u0 z a5)
-    have u9 : v109 := fromNegation (fun z => c614 a3 u0 z u2)
-    have u10 : ¬ v198 := fun z => c772 a10 a0 a2 a11 a3 z a12 a6 u9 a4 u8 a13 a1 u7 a5
-    have u11 : v237 := fromNegation (fun z => c96 u10 u0 z)
-    have u12 : v204 := fromNegation (fun z => c97 u10 a0 z)
-    have u13 : ¬ v206 := fun z => c98 u10 z a7
-    have u14 : v218 := fromNegation (fun z => c103 z u4 u6)
-    have u15 : v75 := fromNegation (fun z => c352 a9 z u10 a7)
-    have u16 : v64 := fromNegation (fun z => c564 u15 u0 z a8)
-    have u17 : v70 := fromNegation (fun z => c565 u15 u0 z a5)
-    have u18 : v221 := fromNegation (fun z => c101 u14 z u11)
-    have u19 : ¬ v23 := fun z => c114 a2 z u16
-    have u20 : ¬ v24 := fun z => c116 a2 z u17
-    have u21 : ¬ v36 := fun z => c773 u12 u5 z u20 a4 u8 a6 u13
-    have u22 : v135 := fromNegation (fun z => c363 u21 z u10 a7)
-    have u23 : v128 := fromNegation (fun z => c691 u22 u0 z a5)
-    have u24 : v141 := fromNegation (fun z => c692 u22 u0 z u2)
-    have u25 : ¬ v96 := fun z => c775 a7 a4 u5 u12 u10 u13 z u19 u24 u7 u11 a0 u22
-    have u26 : ¬ v87 := fun z => c202 z u22 u0
-    have u27 : v53 := fromNegation (fun z => c475 a1 u1 z u25)
-    have u28 : v173 := fromNegation (fun z => c774 a7 a4 a1 u26 u10 u25 u11 z u20 u23 u12 u5 u13 u8)
-    have u29 : ¬ v6 := fun z => c133 z u27 u8
-    have u30 : ¬ v69 := fun z => c189 z u28 u18
-    have u31 : ¬ v127 := fun z => c224 z u28 u18
-    have u32 : v104 := fromNegation (fun z => c310 u29 u5 z u13)
-    have u33 : v61 := fromNegation (fun z => c476 a1 u19 z u31)
-    have u34 : v174 := fromNegation (fun z => c630 u32 u12 u25 z)
-    have u35 : v189 := fromNegation (fun z => c85 u34 z a4)
-    have u36 : ¬ v132 := fun z => c177 u33 z u35
-    have u37 : v86 := fromNegation (fun z => c627 a3 a0 z u36)
-    have u38 : ¬ v52 := fun z => c154 z u37 u23
-    have u39 : v140 := fromNegation (fun z => c334 u1 u38 u26 z)
-    have u40 : ¬ v4 := fun z => c406 z u29 u38 u26
-    have u41 : v88 := fromNegation (fun z => c474 a1 u1 u38 z)
-    have u42 : ¬ v142 := fun z => c205 u41 z u4
-    have u43 : v43 := fromNegation (fun z => c305 u40 z u10 a7)
-    have u44 : v172 := fromNegation (fun z => c490 u43 u20 u30 z)
-    have u45 : v217 := fromNegation (fun z => c718 u39 u42 z a7)
-    exact c254 u44 u45 u11
-  have c777 : v200 → v143 → v141 → v88 → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : v256 := fromNegation (fun z => c112 z u3 u1)
-    have u5 : ¬ v213 := fun z => c204 a3 a2 z
-    have u6 : ¬ v221 := fun z => c206 a3 a1 z
-    have u7 : v229 := fromNegation (fun z => c741 u2 u0 u5 z)
-    have u8 : ¬ v192 := fun z => c90 u0 z u5
-    have u9 : ¬ v249 := fun z => c272 u7 z u4
-    exact c743 a0 u8 u6 u9
-  have c778 : v49 → (¬ v149) → v173 → v0 → (¬ v180) → (¬ v222) → (¬ v86) → v42 → v200 → v56 → (¬ v127) → (¬ v216) → (¬ v54) → v53 → (¬ v262) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u7 : v202 := fromNegation (fun z => c344 u3 a12 a15 z)
-    have u8 : v106 := fromNegation (fun z => c523 a0 u3 a12 z)
-    have u9 : v190 := fromNegation (fun z => c737 u4 u7 z a14)
-    have u10 : v209 := fromNegation (fun z => c749 u7 z u1 a14)
-    have u11 : v133 := fromNegation (fun z => c651 u8 u10 a6 z)
-    have u12 : v97 := fromNegation (fun z => c655 u8 u10 z a4)
-    have u13 : v109 := fromNegation (fun z => c656 u8 u10 z a11)
-    have u14 : v79 := fromNegation (fun z => c43 a9 z u13)
-    have u15 : ¬ v26 := fun z => c119 a3 z u14
-    have u16 : ¬ v177 := fun z => c161 a13 u12 z
-    have u17 : ¬ v61 := fun z => c178 z u11 u9
-    have u18 : v23 := fromNegation (fun z => c476 a7 z u17 a10)
-    have u19 : v81 := fromNegation (fun z => c526 a0 u15 z a5)
-    have u20 : v229 := fromNegation (fun z => c727 u4 u2 u16 z)
-    have u21 : ¬ v213 := fun z => c84 a2 u16 z
-    have u22 : ¬ v192 := fun z => c90 u0 z u21
-    have u23 : ¬ v64 := fun z => c114 a3 u18 z
-    have u24 : ¬ v249 := fun z => c272 u20 z u6
-    have u25 : ¬ v221 := fun z => c569 u19 z u23 a1
-    exact c743 a8 u22 u25 u24
-  have c779 : v49 → (¬ v103) → v143 → v20 → (¬ v222) → (¬ v262) → v135 → v200 → v102 → v0 → v173 → (¬ v127) → v74 → (¬ v149) → v42 → v56 → v53 → (¬ v216) → (¬ v180) → (¬ v86) → v226 → v128 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v256 := fromNegation (fun z => c112 z u4 u1)
-    have u6 : v174 := fromNegation (fun z => c696 a6 a7 a11 z)
-    have u7 : v54 := fromNegation (fun z => c778 a0 a13 a10 a9 a18 a4 a19 a14 a7 a15 a11 a17 z a16 a5 a1)
-    have u8 : v55 := fromNegation (fun z => c41 u7 z a12)
-    have u9 : ¬ v69 := fun z => c190 z u6 a20
-    have u10 : v61 := fromNegation (fun z => c545 u7 a8 z a11)
-    have u11 : v70 := fromNegation (fun z => c46 u10 z a21)
-    have u12 : ¬ v24 := fun z => c116 a9 z u11
-    have u13 : ¬ v7 := fun z => c136 z u10 a21
-    have u14 : ¬ v177 := fun z => c174 u10 a21 z
-    have u15 : ¬ v31 := fun z => c471 z a8 u12 u9
-    have u16 : v229 := fromNegation (fun z => c727 u3 u2 u14 z)
-    have u17 : ¬ v213 := fun z => c84 a10 u14 z
-    have u18 : ¬ v192 := fun z => c90 u0 z u17
-    have u19 : ¬ v249 := fun z => c272 u16 z u5
-    have u20 : v221 := fromNegation (fun z => c743 a7 u18 z u19)
-    have u21 : ¬ v111 := fun z => c169 u8 z u20
-    have u22 : ¬ v63 := fun z => c181 z a2 u20
-    have u23 : v32 := fromNegation (fun z => c530 a0 z u21 a4)
-    have u24 : ¬ v1 := fun z => c414 z u23 u13 u22
-    have u25 : v106 := fromNegation (fun z => c452 a3 u24 u15 z)
-    have u26 : ¬ v209 := fun z => c166 u7 u25 z
-    have u27 : v202 := fromNegation (fun z => c299 u24 u15 a1 z)
-    exact c749 u27 u26 u1 a5
-  have c780 : v20 → v49 → v0 → (¬ v103) → v135 → (¬ v262) → v102 → v173 → (¬ v180) → v74 → (¬ v149) → v42 → v56 → v200 → (¬ v216) → v53 → v226 → v128 → v141 → v252 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u8 : ¬ v222 := fun z => c256 a7 z a19
-    have u9 : v143 := fromNegation (fun z => c697 a4 a13 z u8)
-    have u10 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u11 : ¬ v88 := fun z => c777 a13 u9 a18 z
-    have u12 : v52 := fromNegation (fun z => c474 a11 u3 z u11)
-    have u13 : ¬ v86 := fun z => c154 u12 z a17
-    have u14 : v127 := fromNegation (fun z => c779 a1 a3 u9 a0 u8 a5 a4 a13 a6 a2 a7 z a9 a10 a11 a12 a15 a14 a8 u13 a16 a17)
-    have u15 : ¬ v213 := fun z => c222 u14 u10 z
-    have u16 : ¬ v221 := fun z => c224 u14 a7 z
-    have u17 : v229 := fromNegation (fun z => c741 u2 u0 u15 z)
-    have u18 : ¬ v192 := fun z => c90 u0 z u15
-    have u19 : ¬ v249 := fun z => c272 u17 z u7
-    exact c743 a13 u18 u16 u19
-  have c781 : v54 → v118 → (¬ v178) → v0 → (¬ v173) → (¬ v249) → (¬ v69) → v76 → v47 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : v24 := fromNegation (fun z => c508 a8 z a6 a4)
-    have u1 : ¬ v104 := fun z => c552 a0 z a6 a4
-    have u2 : v203 := fromNegation (fun z => c641 a1 u1 z a5)
-    have u3 : ¬ v70 := fun z => c116 a3 u0 z
-    exact c568 a7 u2 u3 a2
-  have c782 : v20 → (¬ v262) → v30 → (¬ v103) → (¬ v143) → v54 → (¬ v31) → v141 → (¬ v61) → v49 → (¬ v204) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v104 := fromNegation (fun z => c529 a9 a6 z a10)
-    have u2 : v63 := fromNegation (fun z => c551 a5 u1 z a4)
-    have u3 : ¬ v7 := fun z => c137 z u2 a7
-    have u4 : ¬ v1 := fun z => c401 z a2 u3 a8
-    have u5 : v106 := fromNegation (fun z => c452 a0 u4 a6 z)
-    have u6 : ¬ v209 := fun z => c166 a5 u5 z
-    have u7 : v202 := fromNegation (fun z => c299 u4 a6 a3 z)
-    exact c749 u7 u6 u0 a1
-  have c783 : v76 → (¬ v149) → v118 → v0 → v30 → (¬ v81) → v141 → (¬ v249) → (¬ v262) → (¬ v103) → v20 → v54 → (¬ v61) → (¬ v143) → v49 → (¬ v204) → (¬ v178) → (¬ v173) → v47 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v126 := fun z => c221 z u2 u0
-    have u4 : v171 := fromNegation (fun z => c725 u2 u0 z u1)
-    have u5 : v69 := fromNegation (fun z => c781 a11 a2 a16 a3 a17 a7 z a0 a18)
-    have u6 : v31 := fromNegation (fun z => c782 a10 a8 a4 a9 a13 a11 z a6 a12 a14 a15)
-    have u7 : v79 := fromNegation (fun z => c48 u5 z u4)
-    have u8 : ¬ v26 := fun z => c119 a3 z u7
-    have u9 : v23 := fromNegation (fun z => c467 u6 z a12 u3)
-    have u10 : ¬ v104 := fun z => c496 u6 z u8 a5
-    have u11 : v203 := fromNegation (fun z => c641 a2 u10 z a7)
-    have u12 : ¬ v64 := fun z => c114 a3 u9 z
-    exact c567 a0 u11 u12 a1
-  have c784 : v49 → v76 → v0 → (¬ v103) → (¬ v149) → v118 → (¬ v96) → v135 → v20 → (¬ v262) → (¬ v204) → (¬ v178) → v47 → v226 → v252 → v198 → v141 → v200 → v102 → v128 → v74 → v42 → v56 → (¬ v216) → (¬ v180) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u8 : ¬ v193 := fun z => c92 u0 z u4
-    have u9 : v257 := fromNegation (fun z => c111 z u6 u1)
-    have u10 : ¬ v208 := fun z => c251 u7 z u6
-    have u11 : v53 := fromNegation (fun z => c475 a21 u3 z a6)
-    have u12 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u13 : ¬ v173 := fun z => c780 a8 a0 a2 a3 a7 a9 a18 z a24 a20 a4 a21 a22 a17 a23 u11 a13 a19 a16 a14
-    have u14 : ¬ v195 := fun z => c94 u8 z u10
-    have u15 : v127 := fromNegation (fun z => c687 a7 a15 z u13)
-    have u16 : v221 := fromNegation (fun z => c726 u5 u2 u13 z)
-    have u17 : v222 := fromNegation (fun z => c728 u5 a17 u13 z)
-    have u18 : ¬ v61 := fun z => c173 z u15 u12
-    have u19 : ¬ v81 := fun z => c197 z u17 a14
-    have u20 : ¬ v174 := fun z => c225 u15 z a13
-    have u21 : ¬ v143 := fun z => c233 z u17 a14
-    have u22 : ¬ v249 := fun z => c267 u16 z u9
-    have u23 : v30 := fromNegation (fun z => c528 a0 z a6 u20)
-    have u24 : ¬ v54 := fun z => c783 a1 a4 a5 a2 u23 u19 a16 u22 a9 a3 a8 z u18 u21 a0 a10 a11 u13 a12
-    have u25 : v202 := fromNegation (fun z => c344 u3 u24 a3 z)
-    have u26 : v106 := fromNegation (fun z => c523 a0 u3 u24 z)
-    have u27 : v227 := fromNegation (fun z => c747 u25 u14 z a9)
-    have u28 : v209 := fromNegation (fun z => c749 u25 z u1 a9)
-    have u29 : ¬ v175 := fun z => c226 u15 z u27
-    exact c654 u26 u28 a6 u29
-  have c785 : v20 → v47 → v0 → v135 → v252 → v200 → (¬ v149) → (¬ v262) → v49 → (¬ v103) → v226 → v118 → v76 → (¬ v204) → (¬ v178) → v198 → v102 → v74 → v42 → v56 → (¬ v216) → v236 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u8 : ¬ v193 := fun z => c92 u0 z u4
-    have u9 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u10 : ¬ v95 := fun z => c208 z u5 u2
-    have u11 : ¬ v126 := fun z => c221 z u5 u2
-    have u12 : ¬ v208 := fun z => c251 u7 z u6
-    have u13 : v128 := fromNegation (fun z => c691 a3 u2 z a14)
-    have u14 : v141 := fromNegation (fun z => c692 a3 u2 z u4)
-    have u15 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u16 : ¬ v195 := fun z => c94 u8 z u12
-    have u17 : ¬ v180 := fun z => c229 u13 z a21
-    have u18 : v96 := fromNegation (fun z => c784 a8 a12 a2 a9 a6 a11 z a3 a0 a7 a13 a14 a1 a10 a4 a15 u14 a5 a16 u13 a17 a18 a19 a20 u17)
-    have u19 : ¬ v10 := fun z => c138 z u18 u15
-    have u20 : ¬ v53 := fun z => c160 z u18 u15
-    have u21 : ¬ v213 := fun z => c209 u18 u15 z
-    have u22 : ¬ v174 := fun z => c212 u18 z a10
-    have u23 : v99 := fromNegation (fun z => c506 a1 u3 u20 z)
-    have u24 : v127 := fromNegation (fun z => c696 a3 a5 z u22)
-    have u25 : v229 := fromNegation (fun z => c741 u2 u0 u21 z)
-    have u26 : ¬ v54 := fun z => c37 u20 z u10
-    have u27 : ¬ v192 := fun z => c90 u0 z u21
-    have u28 : ¬ v86 := fun z => c200 z u24 u15
-    have u29 : ¬ v185 := fun z => c216 u23 z a4
-    have u30 : ¬ v249 := fun z => c272 u25 z u9
-    have u31 : v52 := fromNegation (fun z => c330 u3 z u28 u11)
-    have u32 : v202 := fromNegation (fun z => c344 u3 u26 a9 z)
-    have u33 : v106 := fromNegation (fun z => c523 a8 u3 u26 z)
-    have u34 : v184 := fromNegation (fun z => c729 u5 a5 z u30)
-    have u35 : v221 := fromNegation (fun z => c743 a5 u27 z u30)
-    have u36 : v227 := fromNegation (fun z => c747 u32 u16 z a7)
-    have u37 : v209 := fromNegation (fun z => c749 u32 z u1 a7)
-    have u38 : ¬ v88 := fun z => c156 u31 z u14
-    have u39 : ¬ v173 := fun z => c211 u18 z u35
-    have u40 : v89 := fromNegation (fun z => c611 u23 u34 z a6)
-    have u41 : v146 := fromNegation (fun z => c652 u33 u37 u38 z)
-    have u42 : v222 := fromNegation (fun z => c728 u5 a5 u39 z)
-    have u43 : v64 := fromNegation (fun z => c35 u31 z u40)
-    have u44 : ¬ v23 := fun z => c114 a2 z u43
-    have u45 : ¬ v63 := fun z => c183 z u41 u36
-    have u46 : ¬ v143 := fun z => c233 z u42 a4
-    have u47 : ¬ v41 := fun z => c503 z u44 u45 u46
-    have u48 : v29 := fromNegation (fun z => c509 a1 z u38 u46)
-    have u49 : ¬ v1 := fun z => c122 z u48 u40
-    have u50 : v3 := fromNegation (fun z => c454 a0 z u47 u29)
-    exact c13 u49 u50 u19
-  have c786 : v20 → v127 → (¬ v143) → v0 → v184 → (¬ v149) → v252 → v227 → v47 → v209 → v106 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v126 := fun z => c221 z u3 u0
-    have u5 : ¬ v175 := fun z => c226 a1 z a7
-    have u6 : v96 := fromNegation (fun z => c654 a10 a9 z u5)
-    have u7 : v171 := fromNegation (fun z => c725 u3 u0 z u2)
-    have u8 : v141 := fromNegation (fun z => c69 a1 z u7)
-    have u9 : ¬ v10 := fun z => c138 z u6 u7
-    have u10 : ¬ v53 := fun z => c160 z u6 u7
-    have u11 : ¬ v86 := fun z => c200 z a1 u7
-    have u12 : v52 := fromNegation (fun z => c330 u1 z u11 u4)
-    have u13 : v99 := fromNegation (fun z => c506 a8 u1 u10 z)
-    have u14 : v89 := fromNegation (fun z => c611 u13 a4 z a5)
-    have u15 : v64 := fromNegation (fun z => c35 u12 z u14)
-    have u16 : ¬ v23 := fun z => c114 a3 z u15
-    have u17 : ¬ v88 := fun z => c156 u12 z u8
-    have u18 : ¬ v185 := fun z => c216 u13 z a6
-    have u19 : v29 := fromNegation (fun z => c509 a8 z u17 a2)
-    have u20 : v146 := fromNegation (fun z => c652 a10 a9 u17 z)
-    have u21 : ¬ v1 := fun z => c122 z u19 u14
-    have u22 : ¬ v63 := fun z => c183 z u20 a7
-    have u23 : ¬ v41 := fun z => c503 z u16 u22 a2
-    have u24 : ¬ v3 := fun z => c13 u21 z u9
-    exact c454 a0 u24 u23 u18
-  have c787 : v20 → v227 → (¬ v53) → (¬ v127) → v35 → v209 → (¬ v6) → v42 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v95 := fun z => c208 z u2 u0
-    have u4 : ¬ v2 := fun z => c402 z a4 a6 a2
-    have u5 : ¬ v36 := fun z => c468 z u1 a2 u3
-    have u6 : v96 := fromNegation (fun z => c475 a7 u1 a2 z)
-    have u7 : ¬ v175 := fun z => c213 u6 z a1
-    have u8 : v138 := fromNegation (fun z => c453 a0 u4 u5 z)
-    exact c709 u8 a5 a3 u7
-  have c788 : v20 → v47 → (¬ v54) → v0 → (¬ v216) → (¬ v173) → (¬ v135) → (¬ v143) → v55 → v236 → v154 → (¬ v249) → (¬ v178) → v76 → v42 → v116 → v184 → (¬ v149) → v252 → (¬ v262) → v49 → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : ¬ v31 := fun z => c23 u3 z a2
-    have u8 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u9 : ¬ v193 := fun z => c92 u0 z u4
-    have u10 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u11 : ¬ v207 := fun z => c250 u8 z u10
-    have u12 : ¬ v208 := fun z => c251 u8 z u6
-    have u13 : v202 := fromNegation (fun z => c344 u3 a2 a21 z)
-    have u14 : v106 := fromNegation (fun z => c523 a20 u3 a2 z)
-    have u15 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u16 : ¬ v204 := fun z => c745 z a18 u0 a4
-    have u17 : v209 := fromNegation (fun z => c749 u13 z u1 a19)
-    have u18 : ¬ v195 := fun z => c94 u9 z u12
-    have u19 : v104 := fromNegation (fun z => c345 u3 a2 z u16)
-    have u20 : v109 := fromNegation (fun z => c656 u14 u17 z a4)
-    have u21 : v227 := fromNegation (fun z => c747 u13 u18 z a19)
-    have u22 : ¬ v127 := fun z => c786 a0 z a7 a3 a16 a17 a18 u21 a1 u17 u14
-    have u23 : ¬ v6 := fun z => c135 z a8 u20
-    have u24 : v35 := fromNegation (fun z => c510 a1 z u22 a5)
-    have u25 : v86 := fromNegation (fun z => c606 u19 z u22 a5)
-    have u26 : v53 := fromNegation (fun z => c787 a0 u21 z u22 u24 u17 u23 a14)
-    have u27 : ¬ v96 := fun z => c160 u26 z u15
-    have u28 : v175 := fromNegation (fun z => c654 u14 u17 u27 z)
-    have u29 : ¬ v69 := fun z => c191 z u28 u21
-    have u30 : v24 := fromNegation (fun z => c508 a1 z u29 a5)
-    have u31 : ¬ v70 := fun z => c116 a3 u30 z
-    have u32 : ¬ v112 := fun z => c561 a8 z u31 a12
-    have u33 : ¬ v203 := fun z => c568 a13 z u31 a12
-    have u34 : v225 := fromNegation (fun z => c658 u14 u17 u32 z)
-    have u35 : v136 := fromNegation (fun z => c706 a10 z u33 a11)
-    have u36 : ¬ v97 := fun z => c38 u26 u31 z
-    have u37 : ¬ v144 := fun z => c235 z u34 u6
-    have u38 : ¬ v87 := fun z => c599 z u35 u27 a5
-    have u39 : v180 := fromNegation (fun z => c655 u14 u17 u36 z)
-    have u40 : v138 := fromNegation (fun z => c52 u38 u14 z)
-    have u41 : ¬ v128 := fun z => c229 z u39 a9
-    have u42 : v52 := fromNegation (fun z => c331 u3 z u38 a6)
-    have u43 : v61 := fromNegation (fun z => c546 a8 u20 z u41)
-    have u44 : v141 := fromNegation (fun z => c710 u40 u17 z a4)
-    have u45 : ¬ v23 := fun z => c113 a3 z u43
-    have u46 : ¬ v88 := fun z => c156 u42 z u44
-    have u47 : v29 := fromNegation (fun z => c509 a1 z u46 a7)
-    have u48 : v146 := fromNegation (fun z => c652 u14 u17 u46 z)
-    have u49 : ¬ v1 := fun z => c121 z u47 u25
-    have u50 : ¬ v63 := fun z => c183 z u48 u21
-    have u51 : ¬ v45 := fun z => c512 z u45 u50 u37
-    have u52 : ¬ v4 := fun z => c14 u49 z u7
-    exact c455 a0 u52 u51 u11
-  have c789 : (¬ v202) → (¬ v103) → v118 → (¬ v26) → (¬ v81) → (¬ v249) → v86 → (¬ v178) → (¬ v135) → (¬ v204) → v134 → (¬ v6) → (¬ v90) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v156 := fun z => c73 a8 z a0
-    have u1 : v52 := fromNegation (fun z => c309 a11 z a12 u0)
-    have u2 : ¬ v128 := fun z => c154 u1 a6 z
-    have u3 : ¬ v87 := fun z => c155 u1 z a10
-    have u4 : v29 := fromNegation (fun z => c356 z u3 a8 a0)
-    have u5 : v136 := fromNegation (fun z => c639 a2 u3 z a9)
-    have u6 : ¬ v203 := fun z => c693 u5 z u2 a7
-    have u7 : ¬ v1 := fun z => c121 z u4 a6
-    have u8 : v31 := fromNegation (fun z => c299 u7 z a1 a0)
-    have u9 : ¬ v104 := fun z => c496 u8 z a3 a4
-    exact c641 a2 u9 u6 a5
-  have c790 : v20 → (¬ v81) → v118 → v52 → (¬ v249) → (¬ v26) → v86 → (¬ v106) → (¬ v178) → v49 → (¬ v138) → (¬ v204) → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v128 := fun z => c154 a3 a6 z
-    have u1 : ¬ v87 := fun z => c155 a3 z a12
-    have u2 : v29 := fromNegation (fun z => c527 a9 z u1 a10)
-    have u3 : v136 := fromNegation (fun z => c639 a2 u1 z a11)
-    have u4 : ¬ v203 := fun z => c693 u3 z u0 a8
-    have u5 : ¬ v1 := fun z => c121 z u2 a6
-    have u6 : v31 := fromNegation (fun z => c452 a0 u5 z a7)
-    have u7 : ¬ v104 := fun z => c496 u6 z a5 a1
-    exact c641 a2 u7 u4 a4
-  have c791 : v49 → v20 → (¬ v262) → (¬ v26) → (¬ v204) → v69 → (¬ v6) → (¬ v96) → (¬ v90) → v118 → (¬ v249) → (¬ v178) → (¬ v81) → v134 → v54 → (¬ v127) → (¬ v103) → (¬ v135) → v116 → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u8 : ¬ v193 := fun z => c92 u0 z u4
-    have u9 : ¬ v208 := fun z => c251 u7 z u6
-    have u10 : v86 := fromNegation (fun z => c609 a18 z a15 a19)
-    have u11 : v202 := fromNegation (fun z => c789 z a16 a9 a3 a12 a10 u10 a11 a17 a4 a13 a6 a8)
-    have u12 : ¬ v195 := fun z => c94 u8 z u9
-    have u13 : v227 := fromNegation (fun z => c747 u11 u12 z a2)
-    have u14 : v209 := fromNegation (fun z => c749 u11 z u1 a2)
-    have u15 : ¬ v106 := fun z => c166 a14 z u14
-    have u16 : ¬ v175 := fun z => c191 a5 z u13
-    have u17 : ¬ v138 := fun z => c709 z u14 a15 u16
-    have u18 : ¬ v52 := fun z => c790 a1 a12 a9 z a10 a3 u10 u15 a11 a0 u17 a4 a13
-    have u19 : v156 := fromNegation (fun z => c309 a6 u18 a8 z)
-    have u20 : v93 := fromNegation (fun z => c522 a0 u3 u18 z)
-    have u21 : ¬ v163 := fun z => c646 u20 z a7 u16
-    exact c721 u19 u21 u1 a2
-  have c792 : v76 → (¬ v149) → v118 → v0 → (¬ v204) → (¬ v262) → (¬ v103) → v20 → v49 → (¬ v173) → (¬ v178) → v47 → v134 → (¬ v135) → v116 → v152 → v226 → v102 → (¬ v216) → v236 → v154 → v42 → v252 → v200 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v257 := fromNegation (fun z => c111 z u5 u0)
-    have u7 : ¬ v95 := fun z => c208 z u4 u1
-    have u8 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u9 : v221 := fromNegation (fun z => c726 u4 u1 a9 z)
-    have u10 : v222 := fromNegation (fun z => c728 u4 a23 a9 z)
-    have u11 : ¬ v81 := fun z => c197 z u10 a22
-    have u12 : ¬ v111 := fun z => c218 z u10 a22
-    have u13 : ¬ v143 := fun z => c233 z u10 a22
-    have u14 : ¬ v249 := fun z => c267 u9 z u6
-    have u15 : v55 := fromNegation (fun z => c507 a11 u2 z u12)
-    have u16 : v184 := fromNegation (fun z => c729 u4 a23 z u14)
-    have u17 : v54 := fromNegation (fun z => c788 a7 a11 z a3 a18 a9 a13 u13 u15 a19 a20 u14 a10 a0 a21 a14 u16 a1 a22 a5 a8 a6)
-    have u18 : v53 := fromNegation (fun z => c37 z u17 u7)
-    have u19 : ¬ v6 := fun z => c134 z u17 a17
-    have u20 : ¬ v96 := fun z => c160 u18 z u8
-    have u21 : ¬ v90 := fun z => c600 z a15 u20 a9
-    have u22 : v69 := fromNegation (fun z => c781 u17 a2 a10 a3 a9 u14 z a0 a11)
-    have u23 : v79 := fromNegation (fun z => c48 u22 z u8)
-    have u24 : ¬ v26 := fun z => c119 a3 z u23
-    have u25 : ¬ v174 := fun z => c190 u22 z a16
-    have u26 : v30 := fromNegation (fun z => c528 a8 z u20 u25)
-    have u27 : v127 := fromNegation (fun z => c791 a8 a7 a5 u24 a4 u22 u19 u20 u21 a2 u14 a10 u11 a12 u17 z a6 a13 a14 a9)
-    have u28 : v141 := fromNegation (fun z => c69 u27 z u8)
-    have u29 : ¬ v61 := fun z => c173 z u27 u8
-    exact c783 a0 a1 a2 a3 u26 u11 u28 u14 a5 a6 a7 u17 u29 u13 a8 a4 a10 a9 a11
-  have c793 : v200 → (¬ v249) → v127 → v173 → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v221 := fun z => c224 a2 a3 z
-    have u5 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u6 : v192 := fromNegation (fun z => c743 a0 z u4 a1)
-    have u7 : v213 := fromNegation (fun z => c90 u0 u6 z)
-    exact c222 a2 u5 u7
-  have c794 : v20 → v49 → v0 → (¬ v103) → v52 → v128 → v54 → v102 → v55 → v173 → v200 → (¬ v249) → v118 → (¬ v222) → (¬ v262) → v61 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v23 := fun z => c113 a2 z a15
-    have u6 : ¬ v7 := fun z => c136 z a15 a5
-    have u7 : ¬ v177 := fun z => c174 a15 a5 z
-    have u8 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u9 : v141 := fromNegation (fun z => c68 a5 z u8)
-    have u10 : ¬ v213 := fun z => c84 a9 u7 z
-    have u11 : ¬ v192 := fun z => c90 u0 z u10
-    have u12 : ¬ v88 := fun z => c156 a4 z u9
-    have u13 : v143 := fromNegation (fun z => c640 a12 u12 z a13)
-    have u14 : v221 := fromNegation (fun z => c743 a10 u11 z a11)
-    have u15 : ¬ v111 := fun z => c169 a8 z u14
-    have u16 : ¬ v63 := fun z => c181 z u13 u14
-    have u17 : ¬ v31 := fun z => c470 z a7 u5 u16
-    have u18 : v32 := fromNegation (fun z => c530 a1 z u15 a13)
-    have u19 : ¬ v1 := fun z => c414 z u18 u6 u16
-    have u20 : v106 := fromNegation (fun z => c452 a0 u19 u17 z)
-    have u21 : ¬ v209 := fun z => c166 a6 u20 z
-    have u22 : v202 := fromNegation (fun z => c299 u19 u17 a3 z)
-    exact c749 u22 u21 u1 a14
-  have c795 : (¬ v103) → v102 → (¬ v209) → v0 → (¬ v69) → (¬ v178) → (¬ v1) → v54 → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : v167 := fromNegation (fun z => c83 u2 z u1)
-    have u5 : v256 := fromNegation (fun z => c112 z u3 u0)
-    have u6 : ¬ v207 := fun z => c250 u4 z u5
-    have u7 : v106 := fromNegation (fun z => c384 z a2 u0 a8)
-    have u8 : ¬ v202 := fun z => c749 z a2 u0 a8
-    have u9 : v105 := fromNegation (fun z => c62 z u7 u6)
-    have u10 : v31 := fromNegation (fun z => c299 a6 z a0 u8)
-    have u11 : v24 := fromNegation (fun z => c471 u10 a1 z a4)
-    have u12 : v70 := fromNegation (fun z => c560 a7 u9 z a5)
-    exact c116 a3 u11 u12
-  have c796 : v49 → v143 → (¬ v247) → (¬ v178) → v0 → v86 → (¬ v23) → v117 → (¬ v216) → v54 → v102 → v20 → (¬ v6) → (¬ v103) → (¬ v262) → (¬ v249) → v48 → (¬ v149) → v52 → v200 → (¬ v87) → (¬ v128) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v167 := fromNegation (fun z => c83 u3 z u1)
-    have u6 : ¬ v208 := fun z => c251 u5 z u4
-    have u7 : ¬ v221 := fun z => c694 a1 z a21 a3
-    have u8 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u9 : v192 := fromNegation (fun z => c743 a19 z u7 a15)
-    have u10 : v213 := fromNegation (fun z => c90 u0 u9 z)
-    have u11 : ¬ v69 := fun z => c188 z u8 u10
-    have u12 : v148 := fromNegation (fun z => c76 a1 z u10)
-    have u13 : ¬ v89 := fun z => c157 a18 z u12
-    have u14 : v29 := fromNegation (fun z => c515 a16 z u13 a17)
-    have u15 : ¬ v1 := fun z => c121 z u14 a5
-    have u16 : v209 := fromNegation (fun z => c795 a13 a10 z a4 u11 a3 u15 a9 a14)
-    have u17 : ¬ v106 := fun z => c166 a9 z u16
-    have u18 : v31 := fromNegation (fun z => c452 a11 u15 z u17)
-    have u19 : v63 := fromNegation (fun z => c470 u18 a10 a6 z)
-    have u20 : v24 := fromNegation (fun z => c471 u18 a10 z u11)
-    have u21 : ¬ v70 := fun z => c116 a4 u20 z
-    have u22 : ¬ v141 := fun z => c180 u19 z u10
-    have u23 : ¬ v57 := fun z => c562 z a7 u21 a3
-    have u24 : ¬ v138 := fun z => c710 z u16 u22 a8
-    have u25 : v119 := fromNegation (fun z => c311 a12 u23 z a2)
-    have u26 : v62 := fromNegation (fun z => c524 a0 a6 z u24)
-    have u27 : ¬ v137 := fun z => c563 u26 z u21 a3
-    exact c659 u25 a20 u27 u6
-  have c797 : v62 → v117 → (¬ v247) → (¬ v70) → (¬ v6) → (¬ v178) → (¬ v87) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : v165 := fromNegation (fun z => c7 z)
-    have u2 : v258 := fromNegation (fun z => c8 z)
-    have u3 : v167 := fromNegation (fun z => c83 u1 z u0)
-    have u4 : ¬ v208 := fun z => c251 u3 z u2
-    have u5 : ¬ v57 := fun z => c562 z a1 a3 a5
-    have u6 : ¬ v137 := fun z => c563 a0 z a3 a5
-    have u7 : ¬ v119 := fun z => c659 z a6 u6 u4
-    exact c311 a4 u5 u7 a2
-  have c798 : v200 → v69 → (¬ v249) → v173 → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v221 := fun z => c189 a1 a3 z
-    have u5 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u6 : v192 := fromNegation (fun z => c743 a0 z u4 a2)
-    have u7 : v213 := fromNegation (fun z => c90 u0 u6 z)
-    exact c188 a1 u5 u7
-  have c799 : (¬ v138) → v117 → (¬ v69) → (¬ v87) → (¬ v247) → v0 → (¬ v6) → (¬ v178) → v88 → v49 → (¬ v23) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : v62 := fromNegation (fun z => c524 a9 a10 z a0)
-    have u1 : v29 := fromNegation (fun z => c527 a9 z a3 a0)
-    have u2 : v70 := fromNegation (fun z => c797 u0 a1 a4 z a6 a7 a3)
-    have u3 : ¬ v24 := fun z => c116 a5 z u2
-    exact c469 u1 a8 u3 a2
-  have c800 : (¬ v103) → v0 → (¬ v247) → (¬ v69) → v52 → (¬ v178) → (¬ v135) → v102 → (¬ v262) → (¬ v216) → (¬ v6) → (¬ v249) → v117 → v49 → v54 → v118 → (¬ v222) → v20 → v48 → (¬ v149) → v200 → (¬ v23) → v55 → v173 → v61 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v87 := fun z => c155 a4 z a25
-    have u2 : ¬ v128 := fun z => c794 a17 a13 a1 a0 a4 z a14 a7 a22 a23 a20 a11 a15 a16 a8 a24
-    have u3 : v86 := fromNegation (fun z => c615 a12 z u2 a5)
-    have u4 : ¬ v143 := fun z => c796 a13 z a2 a5 a1 u3 a21 a12 a9 a14 a7 a17 a10 a0 a8 a11 a18 a19 a4 a20 u1 u2
-    have u5 : v88 := fromNegation (fun z => c640 a15 z u4 a16)
-    have u6 : v138 := fromNegation (fun z => c799 z a12 a3 u1 a2 a1 a10 a5 u5 a13 a21)
-    have u7 : ¬ v141 := fun z => c156 a4 u5 z
-    have u8 : ¬ v209 := fun z => c710 u6 z u7 a9
-    have u9 : ¬ v202 := fun z => c749 z u8 u0 a8
-    have u10 : v1 := fromNegation (fun z => c795 a0 a7 u8 a1 a3 a5 z a14 a8)
-    have u11 : ¬ v29 := fun z => c121 u10 z u3
-    exact c356 u11 u1 a6 u9
-  have c801 : v20 → v200 → v0 → (¬ v209) → v49 → v87 → (¬ v135) → v134 → v173 → v226 → (¬ v262) → v154 → v88 → v42 → v252 → v235 → (¬ v6) → (¬ v52) → v54 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v95 := fun z => c208 z u3 u1
-    have u5 : ¬ v241 := fun z => c245 u3 u1 z
-    have u6 : ¬ v222 := fun z => c256 a8 z a14
-    have u7 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u8 : ¬ v202 := fun z => c749 z a3 u0 a10
-    have u9 : v53 := fromNegation (fun z => c37 z a18 u4)
-    have u10 : ¬ v156 := fun z => c73 a6 z u8
-    have u11 : v153 := fromNegation (fun z => c79 z a11 u5)
-    have u12 : ¬ v96 := fun z => c160 u9 z u7
-    have u13 : v90 := fromNegation (fun z => c309 a16 a17 z u10)
-    have u14 : v97 := fromNegation (fun z => c610 u13 u11 z a19)
-    have u15 : v111 := fromNegation (fun z => c620 u13 a11 z u6)
-    exact c770 a0 a4 a10 a2 a6 u6 u13 u12 a5 a1 a7 u14 a8 a9 a12 a11 u15 a13
-  have c802 : v20 → v200 → v0 → v173 → v49 → v87 → (¬ v135) → v134 → v90 → v226 → (¬ v262) → v154 → v88 → v42 → v252 → v153 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
-    have u0 : v97 := fromNegation (fun z => c610 a8 a15 z a16)
-    exact c771 a0 a1 a10 a2 a3 a4 a8 a6 a7 u0 a9 a5 a11 a12 a13 a14
-  have c803 : v20 → v49 → v0 → v102 → (¬ v222) → (¬ v69) → v54 → (¬ v178) → v200 → (¬ v249) → v56 → (¬ v216) → (¬ v262) → v173 → (¬ v135) → v134 → v226 → v154 → v42 → v252 → v153 → v235 → (¬ v103) → (¬ v247) → v117 → v118 → v48 → (¬ v149) → (¬ v127) → v74 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v55 := fromNegation (fun z => c41 a6 z a29)
-    have u4 : ¬ v6 := fun z => c134 z a6 a3
-    have u5 : v61 := fromNegation (fun z => c545 a6 a3 z a28)
-    have u6 : ¬ v23 := fun z => c113 a2 z u5
-    have u7 : ¬ v52 := fun z => c800 a22 a2 a23 a5 z a7 a14 a3 a12 a11 u4 a9 a24 a1 a6 a25 a4 a0 a26 a27 a8 u6 u3 a13 u5 a15
-    have u8 : v87 := fromNegation (fun z => c331 u2 u7 z a14)
-    have u9 : v88 := fromNegation (fun z => c474 a18 u2 u7 z)
-    have u10 : v93 := fromNegation (fun z => c522 a1 u2 u7 z)
-    have u11 : v209 := fromNegation (fun z => c801 a0 a8 a2 z a1 u8 a14 a15 a13 a16 a12 a17 u9 a18 a19 a21 u4 u7 a6 a7)
-    have u12 : ¬ v90 := fun z => c802 a0 a8 a2 a13 a1 u8 a14 a15 z a16 a12 a17 u9 a18 a19 a20 a7
-    have u13 : ¬ v106 := fun z => c166 a6 z u11
-    have u14 : v156 := fromNegation (fun z => c309 u4 u7 u12 z)
-    have u15 : v163 := fromNegation (fun z => c721 u14 z u1 a12)
-    have u16 : v109 := fromNegation (fun z => c647 u10 u15 z a11)
-    have u17 : v79 := fromNegation (fun z => c43 a10 z u16)
-    have u18 : ¬ v26 := fun z => c119 a2 z u17
-    have u19 : ¬ v213 := fun z => c167 u3 u16 z
-    have u20 : v81 := fromNegation (fun z => c526 a1 u18 z a4)
-    have u21 : ¬ v192 := fun z => c90 u0 z u19
-    have u22 : v221 := fromNegation (fun z => c743 a8 u21 z a9)
-    have u23 : ¬ v111 := fun z => c169 u3 z u22
-    have u24 : v32 := fromNegation (fun z => c530 a1 z u23 a4)
-    have u25 : v70 := fromNegation (fun z => c570 u20 u22 z a7)
-    have u26 : ¬ v24 := fun z => c116 a2 z u25
-    have u27 : ¬ v1 := fun z => c127 z u24 u16
-    have u28 : v31 := fromNegation (fun z => c452 a0 u27 z u13)
-    exact c471 u28 a3 u26 a5
-  have c804 : v200 → v81 → v0 → (¬ v69) → (¬ v178) → (¬ v249) → v36 → v134 → v109 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v55 := fromNegation (fun z => c472 a6 a7 u1 z)
-    have u3 : v24 := fromNegation (fun z => c473 a6 a7 z a3)
-    have u4 : ¬ v70 := fun z => c116 a2 u3 z
-    have u5 : ¬ v213 := fun z => c167 u2 a8 z
-    have u6 : ¬ v221 := fun z => c570 a1 z u4 a4
-    have u7 : v192 := fromNegation (fun z => c743 a0 z u6 a5)
-    exact c90 u0 u7 u5
-  have c805 : v213 → v97 → v42 → v173 → False := fun a0 a1 a2 a3 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v177 := fromNegation (fun z => c84 a3 z a0)
-    have u5 : ¬ v53 := fun z => c161 z a1 u4
-    have u6 : v96 := fromNegation (fun z => c475 a2 u1 u5 z)
-    have u7 : v171 := fromNegation (fun z => c725 u3 u0 z u2)
-    exact c209 u6 u7 a0
-  have c806 : v200 → v42 → v106 → (¬ v52) → (¬ v249) → v209 → v49 → v173 → (¬ v222) → v109 → v236 → v137 → (¬ v178) → v134 → v20 → (¬ v36) → (¬ v135) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v29 := fun z => c21 u1 z a3
-    have u3 : ¬ v23 := fun z => c22 u1 z u2
-    have u4 : v87 := fromNegation (fun z => c331 u1 a3 z a16)
-    have u5 : ¬ v138 := fun z => c203 u4 z a5
-    have u6 : v2 := fromNegation (fun z => c453 a14 z a15 u5)
-    have u7 : v62 := fromNegation (fun z => c524 a6 u3 z u5)
-    have u8 : v70 := fromNegation (fun z => c563 u7 a11 z a12)
-    have u9 : v1 := fromNegation (fun z => c12 z u6 u2)
-    have u10 : v63 := fromNegation (fun z => c47 u7 z a13)
-    have u11 : ¬ v32 := fun z => c127 u9 z a9
-    have u12 : ¬ v180 := fun z => c195 u8 z a10
-    have u13 : v111 := fromNegation (fun z => c530 a6 u11 z a8)
-    have u14 : v97 := fromNegation (fun z => c655 a2 a5 z u12)
-    have u15 : ¬ v213 := fun z => c805 z u14 a1 a7
-    have u16 : ¬ v192 := fun z => c90 u0 z u15
-    have u17 : v221 := fromNegation (fun z => c743 a0 u16 z a4)
-    have u18 : ¬ v55 := fun z => c169 z u13 u17
-    have u19 : ¬ v143 := fun z => c181 u10 z u17
-    have u20 : ¬ v96 := fun z => c211 z a7 u17
-    have u21 : v53 := fromNegation (fun z => c475 a1 u1 z u20)
-    have u22 : v37 := fromNegation (fun z => c532 a6 z u19 a8)
-    have u23 : ¬ v6 := fun z => c133 z u21 u14
-    exact c415 u6 u22 u23 u18
-  have c807 : v49 → v200 → v173 → v128 → v52 → (¬ v222) → v42 → v0 → v56 → (¬ v149) → (¬ v216) → (¬ v127) → v53 → (¬ v262) → (¬ v103) → (¬ v54) → v236 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
-    have u0 : ¬ v86 := fun z => c154 a4 z a3
-    have u1 : ¬ v180 := fun z => c229 a3 z a16
-    exact c778 a0 a9 a2 a7 u1 a5 u0 a6 a1 a8 a11 a10 a15 a12 a13 a14
-  have c808 : v20 → v48 → v0 → v173 → (¬ v222) → (¬ v149) → v236 → v200 → v117 → v49 → (¬ v178) → (¬ v249) → v42 → v56 → (¬ v216) → (¬ v262) → (¬ v103) → v118 → v134 → (¬ v135) → v102 → v226 → v154 → v252 → v153 → v235 → (¬ v247) → v74 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u8 : ¬ v193 := fun z => c92 u0 z u4
-    have u9 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u10 : ¬ v207 := fun z => c250 u7 z u9
-    have u11 : ¬ v208 := fun z => c251 u7 z u6
-    have u12 : ¬ v127 := fun z => c793 a7 a11 z a3
-    have u13 : ¬ v69 := fun z => c798 a7 z a11 a3
-    have u14 : ¬ v54 := fun z => c803 a0 a9 a2 a20 a4 u13 z a10 a7 a11 a13 a14 a15 a3 a19 a18 a21 a22 a12 a23 a24 a25 a16 a26 a8 a17 a1 a5 u12 a27
-    have u15 : ¬ v195 := fun z => c94 u8 z u11
-    have u16 : v202 := fromNegation (fun z => c344 u3 u14 a16 z)
-    have u17 : v106 := fromNegation (fun z => c523 a9 u3 u14 z)
-    have u18 : v227 := fromNegation (fun z => c747 u16 u15 z a15)
-    have u19 : v209 := fromNegation (fun z => c749 u16 z u1 a15)
-    have u20 : v109 := fromNegation (fun z => c656 u17 u19 z a14)
-    have u21 : v79 := fromNegation (fun z => c43 a13 z u20)
-    have u22 : ¬ v26 := fun z => c119 a2 z u21
-    have u23 : v81 := fromNegation (fun z => c526 a9 u22 z a4)
-    have u24 : ¬ v36 := fun z => c804 a7 u23 a2 u13 a10 a11 z a18 u20
-    have u25 : v137 := fromNegation (fun z => c531 a9 u24 z u10)
-    have u26 : v52 := fromNegation (fun z => c806 a7 a12 u17 z a11 u19 a9 a3 a4 u20 a6 u25 a10 a18 a0 u24 a19)
-    have u27 : ¬ v87 := fun z => c155 u26 z a18
-    have u28 : v138 := fromNegation (fun z => c52 u27 u17 z)
-    have u29 : v175 := fromNegation (fun z => c709 u28 u19 u12 z)
-    have u30 : v141 := fromNegation (fun z => c710 u28 u19 z a14)
-    have u31 : ¬ v88 := fun z => c156 u26 z u30
-    have u32 : ¬ v96 := fun z => c213 z u29 u18
-    have u33 : v53 := fromNegation (fun z => c475 a12 u3 z u32)
-    have u34 : v143 := fromNegation (fun z => c636 u17 u31 z a4)
-    have u35 : ¬ v128 := fun z => c807 a9 a7 a3 z u26 a4 a12 a2 a13 a5 a14 u12 u33 a15 a16 u14 a6
-    have u36 : v86 := fromNegation (fun z => c615 a8 z u35 a10)
-    have u37 : ¬ v221 := fun z => c694 u34 z u35 a10
-    have u38 : v192 := fromNegation (fun z => c743 a7 z u37 a11)
-    have u39 : v213 := fromNegation (fun z => c90 u0 u38 z)
-    have u40 : v148 := fromNegation (fun z => c76 u34 z u39)
-    have u41 : ¬ v89 := fun z => c157 u26 z u40
-    have u42 : v29 := fromNegation (fun z => c515 a1 z u41 a5)
-    have u43 : v151 := fromNegation (fun z => c653 u17 u19 u41 z)
-    have u44 : ¬ v1 := fun z => c121 z u42 u36
-    have u45 : ¬ v64 := fun z => c186 z u43 a6
-    have u46 : v23 := fromNegation (fun z => c514 a1 z u45 a5)
-    have u47 : ¬ v6 := fun z => c10 u44 z u3
-    have u48 : ¬ v8 := fun z => c16 u47 z u14
-    have u49 : ¬ v61 := fun z => c113 a2 u46 z
-    have u50 : v77 := fromNegation (fun z => c456 a0 u48 z u10)
-    exact c571 u50 u49 u35 a10
-  have c809 : v20 → (¬ v178) → (¬ v54) → v0 → (¬ v128) → (¬ v89) → v48 → (¬ v149) → v236 → v86 → v106 → v209 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v167 := fromNegation (fun z => c83 u3 z u1)
-    have u6 : v256 := fromNegation (fun z => c112 z u4 u0)
-    have u7 : ¬ v207 := fun z => c250 u5 z u6
-    have u8 : v29 := fromNegation (fun z => c515 a6 z a5 a7)
-    have u9 : v151 := fromNegation (fun z => c653 a10 a11 a5 z)
-    have u10 : ¬ v1 := fun z => c121 z u8 a9
-    have u11 : ¬ v64 := fun z => c186 z u9 a8
-    have u12 : v23 := fromNegation (fun z => c514 a6 z u11 a7)
-    have u13 : ¬ v6 := fun z => c10 u10 z u2
-    have u14 : ¬ v8 := fun z => c16 u13 z a2
-    have u15 : ¬ v61 := fun z => c113 a3 u12 z
-    have u16 : v77 := fromNegation (fun z => c456 a0 u14 z u7)
-    exact c571 u16 u15 a4 a1
-  have c810 : (¬ v223) → v209 → v106 → v52 → v213 → v89 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v87 := fun z => c155 a3 z a6
-    have u1 : ¬ v148 := fun z => c157 a3 a5 z
-    have u2 : v138 := fromNegation (fun z => c52 u0 a2 z)
-    have u3 : ¬ v143 := fun z => c76 z u1 a4
-    exact c711 u2 a1 u3 a0
-  have c811 : v49 → (¬ v135) → (¬ v54) → v213 → v134 → (¬ v178) → v20 → v0 → v48 → (¬ v149) → v236 → (¬ v262) → (¬ v222) → v117 → v76 → v56 → (¬ v216) → (¬ v97) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : ¬ v31 := fun z => c23 u3 z a2
-    have u8 : ¬ v43 := fun z => c25 u7 z a18
-    have u9 : v200 := fromNegation (fun z => c29 u8 a0 z)
-    have u10 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u11 : ¬ v196 := fun z => c91 u0 z u4
-    have u12 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u13 : ¬ v207 := fun z => c250 u10 z u12
-    have u14 : ¬ v208 := fun z => c251 u10 z u6
-    have u15 : v202 := fromNegation (fun z => c344 u3 a2 a18 z)
-    have u16 : v106 := fromNegation (fun z => c523 a0 u3 a2 z)
-    have u17 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u18 : v209 := fromNegation (fun z => c749 u15 z u1 a11)
-    have u19 : ¬ v197 := fun z => c95 u11 z u13
-    have u20 : v235 := fromNegation (fun z => c396 u19 z u1 a11)
-    have u21 : v180 := fromNegation (fun z => c655 u16 u18 a17 z)
-    have u22 : v109 := fromNegation (fun z => c656 u16 u18 z a16)
-    have u23 : v79 := fromNegation (fun z => c43 a15 z u22)
-    have u24 : ¬ v26 := fun z => c119 a7 z u23
-    have u25 : ¬ v55 := fun z => c167 z u22 a3
-    have u26 : ¬ v70 := fun z => c195 z u21 a10
-    have u27 : ¬ v128 := fun z => c229 z u21 a10
-    have u28 : ¬ v215 := fun z => c252 u17 z u20
-    have u29 : ¬ v36 := fun z => c472 z a4 u3 u25
-    have u30 : v81 := fromNegation (fun z => c526 a0 u24 z a12)
-    have u31 : v137 := fromNegation (fun z => c531 a0 u29 z u13)
-    have u32 : v42 := fromNegation (fun z => c533 a0 z u0 u28)
-    have u33 : ¬ v62 := fun z => c563 z u31 u26 a5
-    have u34 : ¬ v203 := fun z => c568 a14 z u26 a5
-    have u35 : v86 := fromNegation (fun z => c615 a13 z u27 a5)
-    have u36 : v89 := fromNegation (fun z => c809 a6 a5 a2 a7 u27 z a8 a9 a10 u35 u16 u18)
-    have u37 : ¬ v205 := fun z => c99 u34 z u14
-    have u38 : v255 := fromNegation (fun z => c748 u15 u37 z a11)
-    have u39 : ¬ v223 := fun z => c198 u30 z u38
-    have u40 : ¬ v52 := fun z => c810 u39 u18 u16 z a3 u36 a4
-    have u41 : ¬ v29 := fun z => c21 u3 z u40
-    have u42 : ¬ v23 := fun z => c22 u3 z u41
-    have u43 : v88 := fromNegation (fun z => c474 u32 u3 u40 z)
-    have u44 : v138 := fromNegation (fun z => c524 a0 u42 u33 z)
-    have u45 : v141 := fromNegation (fun z => c710 u44 u18 z a16)
-    have u46 : v143 := fromNegation (fun z => c711 u44 u18 z u39)
-    exact c777 u9 u46 u45 u43
-  have c812 : v49 → (¬ v262) → (¬ v6) → (¬ v216) → (¬ v109) → (¬ v90) → (¬ v52) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v156 := fromNegation (fun z => c309 a2 a6 a5 z)
-    have u3 : v93 := fromNegation (fun z => c522 a0 u1 a6 z)
-    have u4 : ¬ v163 := fun z => c647 u3 z a4 a3
-    exact c721 u2 u4 u0 a1
-  have c813 : v49 → v117 → v0 → (¬ v87) → (¬ v247) → (¬ v6) → (¬ v178) → v209 → (¬ v23) → (¬ v216) → v31 → v213 → v102 → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : v63 := fromNegation (fun z => c470 a10 a12 a8 z)
-    have u1 : v24 := fromNegation (fun z => c471 a10 a12 z a13)
-    have u2 : ¬ v70 := fun z => c116 a2 u1 z
-    have u3 : ¬ v141 := fun z => c180 u0 z a11
-    have u4 : ¬ v138 := fun z => c710 z a7 u3 a9
-    have u5 : ¬ v62 := fun z => c797 z a1 a4 u2 a5 a6 a3
-    exact c524 a0 a8 u5 u4
-  have c814 : v49 → v48 → v54 → (¬ v216) → v209 → v52 → v213 → (¬ v87) → (¬ v149) → (¬ v23) → v20 → (¬ v204) → v86 → (¬ v247) → (¬ v6) → (¬ v178) → v117 → v0 → v102 → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : v165 := fromNegation (fun z => c7 z)
-    have u2 : ¬ v103 := fun z => c165 a2 z u0
-    have u3 : ¬ v106 := fun z => c166 a2 z a4
-    have u4 : ¬ v31 := fun z => c813 a0 a16 a17 a7 a13 a14 a15 a4 a9 a3 z a6 a18 a19
-    have u5 : ¬ v43 := fun z => c25 u4 z u2
-    have u6 : v200 := fromNegation (fun z => c29 u5 a0 z)
-    have u7 : v198 := fromNegation (fun z => c97 z u6 a11)
-    have u8 : ¬ v238 := fun z => c243 u1 u7 z
-    have u9 : v1 := fromNegation (fun z => c452 a10 z u4 u3)
-    have u10 : v47 := fromNegation (fun z => c32 z a0 u8)
-    have u11 : ¬ v29 := fun z => c121 u9 z a12
-    have u12 : v89 := fromNegation (fun z => c515 a1 u11 z a8)
-    have u13 : v138 := fromNegation (fun z => c527 a0 u11 a7 z)
-    have u14 : v141 := fromNegation (fun z => c710 u13 a4 z a3)
-    have u15 : ¬ v88 := fun z => c156 a5 z u14
-    have u16 : ¬ v148 := fun z => c157 a5 u12 z
-    have u17 : v143 := fromNegation (fun z => c509 u10 u11 u15 z)
-    exact c76 u17 u16 a6
-  have c815 : v49 → v48 → v0 → (¬ v178) → (¬ v103) → (¬ v262) → (¬ v216) → v102 → v198 → (¬ v149) → v20 → (¬ v247) → v117 → v134 → v74 → v236 → v56 → v153 → v42 → v200 → v118 → v226 → v154 → v235 → (¬ v25) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u7 : ¬ v238 := fun z => c243 u4 a8 z
-    have u8 : v252 := fromNegation (fun z => c400 u7 z u1 a5)
-    have u9 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u10 : ¬ v204 := fun z => c745 z u8 u0 a6
-    have u11 : v47 := fromNegation (fun z => c32 z a0 u7)
-    have u12 : v116 := fromNegation (fun z => c64 z a20 u7)
-    have u13 : v152 := fromNegation (fun z => c78 z a22 u7)
-    have u14 : v76 := fromNegation (fun z => c525 a0 a24 z u10)
-    have u15 : ¬ v135 := fun z => c785 a10 u11 a2 z u8 a19 a9 a5 a0 a4 a21 a20 u14 u10 a3 a8 a7 a14 a18 a16 a6 a15
-    have u16 : v173 := fromNegation (fun z => c792 u14 a9 a20 a2 u10 a5 a4 a10 a0 z a3 u11 a13 u15 u12 u13 a21 a7 a6 a15 a22 a18 u8 a19)
-    have u17 : ¬ v222 := fun z => c256 u16 z u8
-    have u18 : v249 := fromNegation (fun z => c808 a10 a1 a2 u16 u17 a9 a15 a19 a12 a0 a3 z a18 a16 a6 a5 a4 a20 a13 u15 a7 a21 a22 u8 a17 a23 a11 a14)
-    have u19 : ¬ v229 := fun z => c272 z u18 u6
-    have u20 : v177 := fromNegation (fun z => c727 u4 u2 z u19)
-    have u21 : v213 := fromNegation (fun z => c741 u2 u0 z u19)
-    have u22 : ¬ v97 := fun z => c805 u21 z a18 u16
-    have u23 : v54 := fromNegation (fun z => c811 a0 u15 z u21 a13 a3 a10 a2 a1 a9 a15 a5 u17 a12 u14 a16 a6 u22 a4)
-    have u24 : v55 := fromNegation (fun z => c41 u23 z a14)
-    have u25 : ¬ v6 := fun z => c134 z u23 a7
-    have u26 : ¬ v109 := fun z => c167 u24 z u21
-    have u27 : ¬ v69 := fun z => c188 z u9 u21
-    have u28 : ¬ v127 := fun z => c222 z u9 u21
-    have u29 : v61 := fromNegation (fun z => c545 u23 a7 z u28)
-    have u30 : ¬ v90 := fun z => c610 z a17 u22 a3
-    have u31 : v52 := fromNegation (fun z => c812 a0 a5 u25 a6 u26 u30 z)
-    have u32 : ¬ v23 := fun z => c113 a2 z u29
-    have u33 : ¬ v87 := fun z => c155 u31 z a13
-    have u34 : ¬ v128 := fun z => c174 u29 z u20
-    have u35 : v86 := fromNegation (fun z => c615 a12 z u34 a3)
-    have u36 : ¬ v209 := fun z => c814 a0 a1 u23 a6 z u31 u21 u33 a9 u32 a10 u10 u35 a11 u25 a3 a12 a2 a7 u27
-    have u37 : ¬ v202 := fun z => c749 z u36 u1 a5
-    have u38 : v1 := fromNegation (fun z => c795 a4 a7 u36 a2 u27 a3 z u23 a5)
-    have u39 : ¬ v29 := fun z => c121 u38 z u35
-    exact c356 u39 u33 u15 u37
-  have c816 : v49 → (¬ v240) → (¬ v262) → v0 → v134 → v154 → v200 → v226 → v102 → (¬ v149) → (¬ v178) → (¬ v216) → v48 → v20 → (¬ v247) → v117 → v74 → v236 → v56 → v153 → v42 → v118 → v235 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u8 : ¬ v193 := fun z => c92 u0 z u4
-    have u9 : ¬ v25 := fun z => c118 a3 z a16
-    have u10 : ¬ v95 := fun z => c208 z u5 u2
-    have u11 : ¬ v126 := fun z => c221 z u5 u2
-    have u12 : ¬ v208 := fun z => c251 u7 z u6
-    have u13 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u14 : ¬ v103 := fun z => c776 a6 a20 a3 z a7 a10 a4 a1 a9 u9 a13 a2 a0 a5
-    have u15 : ¬ v198 := fun z => c815 a0 a12 a3 a10 u14 a2 a11 a8 z a9 a13 a14 a15 a4 a16 a17 a18 a19 a20 a6 a21 a7 a5 a22 u9
-    have u16 : ¬ v195 := fun z => c94 u8 z u12
-    have u17 : v75 := fromNegation (fun z => c352 u9 z u15 a1)
-    have u18 : v31 := fromNegation (fun z => c359 z u14 u15 a1)
-    have u19 : v64 := fromNegation (fun z => c564 u17 u2 z a9)
-    have u20 : v70 := fromNegation (fun z => c565 u17 u2 z a10)
-    have u21 : v54 := fromNegation (fun z => c23 u3 u18 z)
-    have u22 : v53 := fromNegation (fun z => c37 z u21 u10)
-    have u23 : ¬ v23 := fun z => c114 a3 z u19
-    have u24 : ¬ v24 := fun z => c116 a3 z u20
-    have u25 : ¬ v6 := fun z => c134 z u21 a8
-    have u26 : ¬ v96 := fun z => c160 u22 z u13
-    have u27 : v61 := fromNegation (fun z => c467 u18 u23 z u11)
-    have u28 : v69 := fromNegation (fun z => c471 u18 a8 u24 z)
-    have u29 : ¬ v127 := fun z => c173 u27 z u13
-    have u30 : ¬ v174 := fun z => c190 u28 z a7
-    have u31 : ¬ v90 := fun z => c617 z a5 u26 u30
-    have u32 : ¬ v135 := fun z => c696 z a6 u29 u30
-    have u33 : v87 := fromNegation (fun z => c378 z u32 u15 a1)
-    have u34 : ¬ v52 := fun z => c155 z u33 a4
-    have u35 : v156 := fromNegation (fun z => c309 u25 u34 u31 z)
-    have u36 : v93 := fromNegation (fun z => c522 a0 u3 u34 z)
-    have u37 : v163 := fromNegation (fun z => c721 u35 z u1 a2)
-    have u38 : v202 := fromNegation (fun z => c73 u32 u35 z)
-    have u39 : v175 := fromNegation (fun z => c646 u36 u37 u26 z)
-    have u40 : v227 := fromNegation (fun z => c747 u38 u16 z a2)
-    exact c191 u28 u39 u40
-  have c817 : v200 → v90 → (¬ v238) → v55 → v154 → (¬ v249) → (¬ v177) → (¬ v96) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v152 := fromNegation (fun z => c78 z a4 a2)
-    have u3 : v252 := fromNegation (fun z => c400 a2 z u1 a8)
-    have u4 : v173 := fromNegation (fun z => c600 a1 u2 a7 z)
-    have u5 : ¬ v213 := fun z => c84 u4 a6 z
-    have u6 : ¬ v192 := fun z => c90 u0 z u5
-    have u7 : ¬ v222 := fun z => c256 u4 z u3
-    have u8 : v111 := fromNegation (fun z => c620 a1 a4 z u7)
-    have u9 : v221 := fromNegation (fun z => c743 a0 u6 z a5)
-    exact c169 a3 u8 u9
-  have c818 : (¬ v240) → v200 → (¬ v0) → (¬ v52) → v55 → v154 → (¬ v96) → (¬ v262) → v53 → v153 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v256 := fromNegation (fun z => c112 z u4 u0)
-    have u6 : v87 := fromNegation (fun z => c277 a2 u2 a3 z)
-    have u7 : v90 := fromNegation (fun z => c278 a2 u2 a3 z)
-    have u8 : v94 := fromNegation (fun z => c281 a2 u2 a3 z)
-    have u9 : v97 := fromNegation (fun z => c610 u7 a9 z a10)
-    have u10 : ¬ v177 := fun z => c161 a8 u9 z
-    have u11 : ¬ v135 := fun z => c202 u6 z u1
-    have u12 : v229 := fromNegation (fun z => c727 u3 u1 u10 z)
-    have u13 : ¬ v249 := fun z => c272 u12 z u5
-    have u14 : v238 := fromNegation (fun z => c817 a1 u7 z a4 a5 u13 u10 a6 a7)
-    have u15 : ¬ v198 := fun z => c243 u3 z u14
-    have u16 : v13 := fromNegation (fun z => c320 z u11 u15 a0)
-    have u17 : v54 := fromNegation (fun z => c412 u16 a2 u2 z)
-    have u18 : v103 := fromNegation (fun z => c675 u8 z u15 a0)
-    exact c165 u17 u18 u1
-  have c819 : (¬ v262) → (¬ v86) → v103 → v173 → v222 → v217 → v221 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v127 := fun z => c224 z a3 a6
-    have u4 : ¬ v252 := fun z => c256 a3 a4 z
-    have u5 : v238 := fromNegation (fun z => c400 z u4 u0 a0)
-    have u6 : v172 := fromNegation (fun z => c597 a2 a1 u3 z)
-    have u7 : ¬ v198 := fun z => c243 u2 z u5
-    have u8 : ¬ v237 := fun z => c254 u6 a5 z
-    exact c96 u7 u1 u8
-  have c820 : v200 → (¬ v54) → v226 → (¬ v96) → (¬ v262) → v55 → v52 → (¬ v178) → (¬ v110) → (¬ v240) → (¬ v87) → (¬ v0) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u8 : ¬ v95 := fun z => c208 z u5 u2
-    have u9 : v53 := fromNegation (fun z => c282 a11 u3 z u8)
-    have u10 : v103 := fromNegation (fun z => c283 a11 u3 a1 z)
-    have u11 : v104 := fromNegation (fun z => c284 a11 u3 a1 z)
-    have u12 : v108 := fromNegation (fun z => c287 a11 u3 a1 z)
-    have u13 : v97 := fromNegation (fun z => c613 u10 u2 z a7)
-    have u14 : v109 := fromNegation (fun z => c614 u10 u2 z u4)
-    have u15 : v217 := fromNegation (fun z => c678 u12 a8 z a9)
-    have u16 : v135 := fromNegation (fun z => c51 a10 u10 z)
-    have u17 : ¬ v177 := fun z => c161 u9 u13 z
-    have u18 : ¬ v213 := fun z => c167 a5 u14 z
-    have u19 : v128 := fromNegation (fun z => c691 u16 u2 z a7)
-    have u20 : v229 := fromNegation (fun z => c727 u5 u2 u17 z)
-    have u21 : ¬ v192 := fun z => c90 u0 z u18
-    have u22 : ¬ v86 := fun z => c154 a6 z u19
-    have u23 : ¬ v249 := fun z => c272 u20 z u7
-    have u24 : v221 := fromNegation (fun z => c743 a0 u21 z u23)
-    have u25 : ¬ v111 := fun z => c169 a5 z u24
-    have u26 : v222 := fromNegation (fun z => c628 u10 a0 u25 z)
-    have u27 : ¬ v173 := fun z => c819 a4 u22 u10 z u26 u15 u24
-    have u28 : ¬ v198 := fun z => c604 u10 z a3 u27
-    have u29 : v127 := fromNegation (fun z => c606 u11 u22 z u27)
-    have u30 : v204 := fromNegation (fun z => c97 u28 a0 z)
-    have u31 : ¬ v174 := fun z => c225 u29 z a2
-    exact c630 u11 u30 a3 u31
-  have c821 : (¬ v240) → (¬ v103) → (¬ v0) → (¬ v173) → (¬ v23) → v135 → (¬ v62) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v126 := fun z => c221 z u2 u0
-    have u4 : v61 := fromNegation (fun z => c294 a2 a4 z u3)
-    have u5 : ¬ v11 := fun z => c409 z a2 a4 a6
-    have u6 : v171 := fromNegation (fun z => c725 u2 u0 z u1)
-    have u7 : ¬ v127 := fun z => c173 u4 z u6
-    have u8 : v198 := fromNegation (fun z => c315 u5 a1 z a0)
-    exact c687 a5 u8 u7 a3
-  have c822 : v120 → v60 → v127 → (¬ v69) → (¬ v262) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v202 := fromNegation (fun z => c60 a5 a0 z)
-    have u7 : v167 := fromNegation (fun z => c83 u4 z u2)
-    have u8 : ¬ v193 := fun z => c92 u0 z u3
-    have u9 : ¬ v208 := fun z => c251 u7 z u5
-    have u10 : v124 := fromNegation (fun z => c682 a0 z u1 a4)
-    have u11 : ¬ v195 := fun z => c94 u8 z u9
-    have u12 : v175 := fromNegation (fun z => c588 a1 u10 a3 z)
-    have u13 : v227 := fromNegation (fun z => c747 u6 u11 z a4)
-    exact c226 a2 u12 u13
-  have c823 : (¬ v240) → (¬ v0) → v118 → (¬ v173) → (¬ v174) → (¬ v69) → v60 → v127 → (¬ v262) → (¬ v103) → v54 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v22 := fun z => c5 z
-    have u1 : v165 := fromNegation (fun z => c7 z)
-    have u2 : ¬ v104 := fun z => c552 a10 z a5 a3
-    have u3 : ¬ v120 := fun z => c822 z a6 a7 a5 a8 a9
-    have u4 : v57 := fromNegation (fun z => c290 a1 u0 z u3)
-    have u5 : ¬ v116 := fun z => c555 u4 z a5 a3
-    have u6 : v238 := fromNegation (fun z => c64 u5 a2 z)
-    have u7 : v121 := fromNegation (fun z => c65 u5 a2 z)
-    have u8 : ¬ v198 := fun z => c243 u1 z u6
-    have u9 : ¬ v58 := fun z => c576 z u7 a5 a4
-    have u10 : ¬ v206 := fun z => c98 u8 z a0
-    have u11 : v123 := fromNegation (fun z => c292 a1 u0 u9 z)
-    exact c61 u2 u11 u10
-  have c824 : v20 → (¬ v240) → (¬ v173) → v54 → (¬ v216) → (¬ v262) → (¬ v103) → v222 → (¬ v0) → v118 → v135 → v60 → v226 → v102 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v62 := fun z => c179 z a10 u2
-    have u6 : ¬ v68 := fun z => c187 z u4 u2
-    have u7 : v128 := fromNegation (fun z => c691 a10 u2 z a14)
-    have u8 : v141 := fromNegation (fun z => c692 a10 u2 z u3)
-    have u9 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u10 : v23 := fromNegation (fun z => c821 a1 a6 a8 a2 z a10 u5)
-    have u11 : ¬ v61 := fun z => c139 u10 z u7
-    have u12 : ¬ v63 := fun z => c141 u10 z u8
-    have u13 : v127 := fromNegation (fun z => c545 a3 a13 u11 z)
-    have u14 : ¬ v174 := fun z => c225 u13 z a12
-    have u15 : v69 := fromNegation (fun z => c823 a1 a8 a9 a2 u14 z a11 u13 a5 a6 a3)
-    have u16 : ¬ v24 := fun z => c142 z u15 u9
-    have u17 : ¬ v11 := fun z => c410 z a8 u16 u6
-    have u18 : v198 := fromNegation (fun z => c315 u17 a6 z a1)
-    have u19 : ¬ v238 := fun z => c243 u4 u18 z
-    have u20 : v252 := fromNegation (fun z => c400 u19 z u1 a5)
-    have u21 : ¬ v204 := fun z => c745 z u20 u0 a4
-    have u22 : ¬ v143 := fun z => c233 z a7 u20
-    have u23 : v104 := fromNegation (fun z => c458 a0 u17 z u21)
-    exact c551 a3 u23 u12 u22
-  have c825 : (¬ v240) → v20 → v127 → (¬ v0) → (¬ v143) → v54 → (¬ v204) → v118 → (¬ v173) → v60 → (¬ v262) → (¬ v103) → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v68 := fun z => c187 z u2 u0
-    have u4 : ¬ v126 := fun z => c221 z u2 u0
-    have u5 : ¬ v174 := fun z => c225 a2 z a12
-    have u6 : v171 := fromNegation (fun z => c725 u2 u0 z u1)
-    have u7 : v69 := fromNegation (fun z => c823 a0 a3 a7 a8 u5 z a9 a2 a10 a11 a5)
-    have u8 : v141 := fromNegation (fun z => c69 a2 z u6)
-    have u9 : ¬ v24 := fun z => c142 z u7 u6
-    have u10 : ¬ v61 := fun z => c173 z a2 u6
-    have u11 : v23 := fromNegation (fun z => c294 a3 z u10 u4)
-    have u12 : ¬ v11 := fun z => c410 z a3 u9 u3
-    have u13 : v104 := fromNegation (fun z => c458 a1 u12 z a6)
-    have u14 : v63 := fromNegation (fun z => c551 a5 u13 z a4)
-    exact c141 u11 u14 u8
-  have c826 : v20 → (¬ v262) → v118 → (¬ v173) → (¬ v0) → v54 → (¬ v87) → (¬ v178) → v52 → (¬ v240) → v60 → (¬ v103) → v226 → (¬ v216) → v102 → v200 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v167 := fromNegation (fun z => c83 u4 z u2)
-    have u7 : ¬ v193 := fun z => c92 u0 z u3
-    have u8 : v257 := fromNegation (fun z => c111 z u5 u1)
-    have u9 : ¬ v208 := fun z => c251 u6 z u5
-    have u10 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u11 : v221 := fromNegation (fun z => c726 u4 u2 a3 z)
-    have u12 : v222 := fromNegation (fun z => c728 u4 a15 a3 z)
-    have u13 : ¬ v135 := fun z => c824 a0 a9 a3 a5 a13 a1 a11 u12 a4 a2 z a10 a12 a14 a7
-    have u14 : ¬ v195 := fun z => c94 u7 z u9
-    have u15 : ¬ v249 := fun z => c267 u11 z u8
-    have u16 : v198 := fromNegation (fun z => c378 a6 u13 z a9)
-    have u17 : ¬ v238 := fun z => c243 u4 u16 z
-    have u18 : v252 := fromNegation (fun z => c400 u17 z u1 a1)
-    have u19 : ¬ v204 := fun z => c745 z u18 u0 a13
-    have u20 : v116 := fromNegation (fun z => c64 z a2 u17)
-    have u21 : ¬ v143 := fun z => c233 z u12 u18
-    have u22 : v136 := fromNegation (fun z => c639 a2 a6 z u19)
-    have u23 : ¬ v127 := fun z => c825 a9 a0 z a4 u21 a5 u19 a2 a3 a10 a1 a11 a12
-    have u24 : v86 := fromNegation (fun z => c609 u20 z u23 a3)
-    have u25 : ¬ v128 := fun z => c154 a8 u24 z
-    have u26 : ¬ v203 := fun z => c693 u22 z u25 a7
-    have u27 : v104 := fromNegation (fun z => c641 a2 z u26 u15)
-    have u28 : v69 := fromNegation (fun z => c552 a5 u27 z a3)
-    have u29 : ¬ v24 := fun z => c142 z u28 u10
-    have u30 : ¬ v9 := fun z => c403 z u24 a4 u29
-    have u31 : v138 := fromNegation (fun z => c457 a0 u30 a6 z)
-    have u32 : v202 := fromNegation (fun z => c313 u30 a6 u13 z)
-    have u33 : v227 := fromNegation (fun z => c747 u32 u14 z a1)
-    have u34 : v209 := fromNegation (fun z => c749 u32 z u1 a1)
-    have u35 : ¬ v175 := fun z => c191 u28 z u33
-    exact c709 u31 u34 u23 u35
-  have c827 : v200 → v69 → v173 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u7 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u8 : v249 := fromNegation (fun z => c798 a0 a1 z a2)
-    have u9 : ¬ v213 := fun z => c188 a1 u7 z
-    have u10 : ¬ v229 := fun z => c272 z u8 u6
-    exact c741 u2 u0 u9 u10
-  have c828 : v20 → (¬ v229) → v117 → (¬ v216) → (¬ v0) → (¬ v262) → v60 → v54 → (¬ v178) → v102 → v24 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v167 := fromNegation (fun z => c83 u4 z u2)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v207 := fun z => c250 u6 z u7
-    have u9 : v177 := fromNegation (fun z => c727 u4 u2 z a1)
-    have u10 : v213 := fromNegation (fun z => c741 u2 u0 z a1)
-    have u11 : ¬ v70 := fun z => c143 a10 z u9
-    have u12 : ¬ v105 := fun z => c560 a7 z u11 a8
-    have u13 : ¬ v57 := fun z => c562 z a2 u11 a8
-    have u14 : v120 := fromNegation (fun z => c290 a4 u3 u13 z)
-    have u15 : v11 := fromNegation (fun z => c459 a0 z u12 u8)
-    have u16 : v124 := fromNegation (fun z => c682 u14 z u1 a5)
-    have u17 : v26 := fromNegation (fun z => c417 u15 a9 a4 z)
-    have u18 : v79 := fromNegation (fun z => c589 a6 u16 z a3)
-    exact c147 u17 u18 u10
-  have c829 : v60 → (¬ v81) → v118 → v173 → (¬ v262) → (¬ v103) → (¬ v0) → (¬ v205) → (¬ v222) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v57 := fun z => c573 z a2 a1 a8
-    have u3 : v120 := fromNegation (fun z => c290 a6 u1 u2 z)
-    have u4 : v124 := fromNegation (fun z => c682 u3 z u0 a4)
-    have u5 : v202 := fromNegation (fun z => c60 a5 u3 z)
-    have u6 : v223 := fromNegation (fun z => c590 a0 u4 a1 z)
-    have u7 : v255 := fromNegation (fun z => c748 u5 a7 z a4)
-    exact c257 a3 u6 u7
-  have c830 : v20 → (¬ v262) → v118 → (¬ v128) → (¬ v87) → (¬ v216) → (¬ v0) → v221 → v60 → v173 → (¬ v103) → (¬ v222) → (¬ v135) → v52 → (¬ v178) → v136 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : v167 := fromNegation (fun z => c83 u2 z u1)
-    have u5 : ¬ v208 := fun z => c251 u4 z u3
-    have u6 : ¬ v203 := fun z => c693 a15 z a3 a14
-    have u7 : ¬ v143 := fun z => c694 z a7 a3 a14
-    have u8 : ¬ v205 := fun z => c99 u6 z u5
-    have u9 : v88 := fromNegation (fun z => c640 a2 z u7 a11)
-    have u10 : v81 := fromNegation (fun z => c829 a8 z a2 a9 a1 a10 a6 u8 a11)
-    have u11 : ¬ v26 := fun z => c148 z u10 a7
-    have u12 : ¬ v141 := fun z => c156 a13 u9 z
-    have u13 : ¬ v9 := fun z => c416 z u9 a6 u11
-    have u14 : v138 := fromNegation (fun z => c457 a0 u13 a4 z)
-    have u15 : ¬ v209 := fun z => c710 u14 z u12 a5
-    have u16 : ¬ v202 := fun z => c749 z u15 u0 a1
-    exact c313 u13 a4 a12 u16
-  have c831 : (¬ v262) → (¬ v1) → (¬ v31) → (¬ v103) → v54 → v20 → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v202 := fromNegation (fun z => c299 a1 a2 a3 z)
-    have u2 : v106 := fromNegation (fun z => c452 a5 a1 a2 z)
-    have u3 : v209 := fromNegation (fun z => c749 u1 z u0 a0)
-    exact c166 a4 u2 u3
-  have c832 : v31 → v118 → v221 → v102 → (¬ v135) → v52 → v61 → (¬ v262) → v20 → (¬ v87) → (¬ v216) → (¬ v0) → v60 → v173 → (¬ v103) → (¬ v178) → (¬ v240) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v198 := fromNegation (fun z => c378 a9 a4 z a16)
-    have u6 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u7 : ¬ v238 := fun z => c243 u4 u5 z
-    have u8 : v252 := fromNegation (fun z => c400 u7 z u1 a7)
-    have u9 : ¬ v204 := fun z => c745 z u8 u0 a10
-    have u10 : ¬ v222 := fun z => c256 a13 z u8
-    have u11 : v136 := fromNegation (fun z => c639 a1 a9 z u9)
-    have u12 : v128 := fromNegation (fun z => c830 a8 a7 a1 z a9 a10 a11 a2 a12 a13 a14 u10 a4 a5 a15 u11)
-    have u13 : v141 := fromNegation (fun z => c68 u12 z u6)
-    have u14 : ¬ v23 := fun z => c139 z a6 u12
-    have u15 : ¬ v88 := fun z => c156 a5 z u13
-    have u16 : v63 := fromNegation (fun z => c470 a0 a3 u14 z)
-    have u17 : v143 := fromNegation (fun z => c640 a1 u15 z u10)
-    exact c181 u16 u17 a2
-  have c833 : v200 → False := fun a0 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u9 : ¬ v196 := fun z => c91 u0 z u4
-    have u10 : ¬ v193 := fun z => c92 u0 z u4
-    have u11 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u12 : ¬ v95 := fun z => c208 z u5 u2
-    have u13 : ¬ v241 := fun z => c245 u5 u2 z
-    have u14 : ¬ v244 := fun z => c247 u5 a0 z
-    have u15 : ¬ v207 := fun z => c250 u8 z u11
-    have u16 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u17 : v232 := fromNegation (fun z => c742 a0 u0 u4 z)
-    have u18 : ¬ v194 := fun z => c93 u10 z u15
-    have u19 : ¬ v197 := fun z => c95 u9 z u15
-    have u20 : v218 := fromNegation (fun z => c103 z u7 u13)
-    have u21 : v233 := fromNegation (fun z => c105 u17 z u11)
-    have u22 : v236 := fromNegation (fun z => c106 u21 z u6)
-    have u23 : ¬ v247 := fun z => c107 u14 z u1
-    have u24 : ¬ v114 := fun z => c220 z u17 u11
-    have u25 : ¬ v149 := fun z => c239 z u17 u11
-    have u26 : ¬ v216 := fun z => c253 u16 z u22
-    have u27 : ¬ v178 := fun z => c261 z u17 u11
-    have u28 : ¬ v262 := fun z => c275 u21 u6 z
-    have u29 : v20 := fromNegation (fun z => c328 z u14 u1 u28)
-    have u30 : v49 := fromNegation (fun z => c371 z u14 u1 u28)
-    have u31 : v85 := fromNegation (fun z => c375 z u14 u1 u28)
-    have u32 : v118 := fromNegation (fun z => c385 z u14 u1 u28)
-    have u33 : v154 := fromNegation (fun z => c390 z u14 u1 u28)
-    have u34 : v226 := fromNegation (fun z => c395 u18 z u1 u28)
-    have u35 : v235 := fromNegation (fun z => c396 u19 z u1 u28)
-    have u36 : ¬ v240 := fun z => c766 z u14 u1 u28
-    have u37 : v48 := fromNegation (fun z => c33 z u30 u13)
-    have u38 : v117 := fromNegation (fun z => c66 z u32 u13)
-    have u39 : v153 := fromNegation (fun z => c79 z u33 u13)
-    have u40 : ¬ v215 := fun z => c252 u16 z u35
-    have u41 : v16 := fromNegation (fun z => c460 u29 z u0 u40)
-    have u42 : v56 := fromNegation (fun z => c513 u37 u3 z u24)
-    have u43 : v42 := fromNegation (fun z => c533 u30 z u0 u40)
-    have u44 : v74 := fromNegation (fun z => c585 u31 z u0 u40)
-    have u45 : v102 := fromNegation (fun z => c616 u38 z u0 u4)
-    have u46 : v134 := fromNegation (fun z => c705 u33 z u0 u40)
-    have u47 : ¬ v0 := fun z => c816 u30 u36 u28 z u46 u33 a0 u34 u45 u25 u27 u26 u37 u29 u23 u38 u44 u22 u42 u39 u43 u32 u35
-    have u48 : ¬ v1 := fun z => c11 u47 z u3
-    have u49 : v53 := fromNegation (fun z => c282 u47 u3 z u12)
-    have u50 : v55 := fromNegation (fun z => c421 u41 u47 u3 z)
-    have u51 : v60 := fromNegation (fun z => c451 u29 u47 u3 z)
-    have u52 : ¬ v96 := fun z => c160 u49 z u16
-    have u53 : ¬ v110 := fun z => c168 u50 z u20
-    have u54 : v52 := fromNegation (fun z => c818 u36 a0 u47 z u50 u33 u52 u28 u49 u39 u27)
-    have u55 : ¬ v87 := fun z => c155 u54 z u46
-    have u56 : v54 := fromNegation (fun z => c820 a0 z u34 u52 u28 u50 u54 u27 u53 u36 u55 u47)
-    have u57 : ¬ v103 := fun z => c165 u56 z u2
-    have u58 : v173 := fromNegation (fun z => c826 u29 u28 u32 z u47 u56 u55 u27 u54 u36 u51 u57 u34 u26 u45 a0)
-    have u59 : ¬ v69 := fun z => c827 a0 z u58
-    have u60 : v31 := fromNegation (fun z => c831 u28 u48 z u57 u56 u29)
-    have u61 : v24 := fromNegation (fun z => c422 u41 u47 z u59)
-    have u62 : v229 := fromNegation (fun z => c828 u29 z u38 u26 u47 u28 u51 u56 u27 u45 u61)
-    have u63 : ¬ v177 := fun z => c87 z u27 u62
-    have u64 : ¬ v249 := fun z => c272 u62 z u11
-    have u65 : ¬ v127 := fun z => c793 a0 u64 z u58
-    have u66 : ¬ v213 := fun z => c84 u58 u63 z
-    have u67 : ¬ v192 := fun z => c90 u0 z u66
-    have u68 : v61 := fromNegation (fun z => c545 u56 u45 z u65)
-    have u69 : v221 := fromNegation (fun z => c743 a0 u67 z u64)
-    have u70 : v135 := fromNegation (fun z => c832 u60 u32 u69 u45 z u54 u68 u28 u29 u55 u26 u47 u51 u58 u57 u27 u36)
-    have u71 : ¬ v62 := fun z => c179 z u70 u2
-    have u72 : v128 := fromNegation (fun z => c691 u70 u2 z u27)
-    have u73 : v141 := fromNegation (fun z => c692 u70 u2 z u4)
-    have u74 : ¬ v23 := fun z => c139 z u68 u72
-    have u75 : ¬ v88 := fun z => c156 u54 z u73
-    have u76 : ¬ v11 := fun z => c409 z u47 u74 u71
-    have u77 : v63 := fromNegation (fun z => c470 u60 u45 u74 z)
-    have u78 : ¬ v143 := fun z => c181 u77 z u69
-    have u79 : v198 := fromNegation (fun z => c315 u76 u57 z u36)
-    have u80 : v222 := fromNegation (fun z => c640 u32 u75 u78 z)
-    have u81 : ¬ v238 := fun z => c243 u5 u79 z
-    have u82 : ¬ v252 := fun z => c256 u58 u80 z
-    exact c400 u81 u82 u1 u28
-  have c834 : (¬ v0) → v173 → (¬ v172) → v57 → (¬ v252) → v128 → (¬ v62) → (¬ v103) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : v219 := fromNegation (fun z => c9 z)
-    have u4 : ¬ v241 := fun z => c245 u2 u1 z
-    have u5 : v21 := fromNegation (fun z => c329 z a4 u0 a8)
-    have u6 : v238 := fromNegation (fun z => c400 z a4 u0 a8)
-    have u7 : ¬ v200 := fun z => c833 z
-    have u8 : v218 := fromNegation (fun z => c103 z u3 u4)
-    have u9 : ¬ v198 := fun z => c243 u2 z u6
-    have u10 : v11 := fromNegation (fun z => c465 u5 z a7 u7)
-    have u11 : v237 := fromNegation (fun z => c96 u9 u1 z)
-    have u12 : v221 := fromNegation (fun z => c101 u8 z u11)
-    have u13 : ¬ v127 := fun z => c224 z a1 u12
-    have u14 : v23 := fromNegation (fun z => c409 u10 a0 z a6)
-    have u15 : v61 := fromNegation (fun z => c548 a3 z u13 a2)
-    exact c139 u14 u15 a5
-  have c835 : v244 → v127 → v173 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : ¬ v221 := fun z => c224 a1 a2 z
-    have u7 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u8 : v250 := fromNegation (fun z => c759 u5 a0 u6 z)
-    have u9 : ¬ v213 := fun z => c222 a1 u7 z
-    have u10 : ¬ v229 := fun z => c273 z u8 u4
-    exact c741 u1 u0 u9 u10
-  have c836 : v31 → (¬ v0) → v173 → (¬ v262) → (¬ v216) → v244 → (¬ v103) → (¬ v106) → v61 → v135 → v57 → (¬ v172) → v52 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : ¬ v62 := fun z => c179 z a9 u3
-    have u9 : ¬ v200 := fun z => c247 u5 z a5
-    have u10 : v128 := fromNegation (fun z => c691 a9 u3 z a13)
-    have u11 : v141 := fromNegation (fun z => c692 a9 u3 z u4)
-    have u12 : v252 := fromNegation (fun z => c834 a1 a2 a11 a10 z u10 u8 a6 a3)
-    have u13 : ¬ v23 := fun z => c139 z a8 u10
-    have u14 : ¬ v88 := fun z => c156 a12 z u11
-    have u15 : ¬ v177 := fun z => c174 a8 u10 z
-    have u16 : ¬ v238 := fun z => c270 u1 z u12
-    have u17 : ¬ v11 := fun z => c409 z a1 u13 u8
-    have u18 : v229 := fromNegation (fun z => c727 u5 u3 u15 z)
-    have u19 : ¬ v12 := fun z => c17 u17 z a7
-    have u20 : ¬ v250 := fun z => c273 u18 z u6
-    have u21 : v198 := fromNegation (fun z => c314 u17 a6 z u16)
-    have u22 : v246 := fromNegation (fun z => c316 u17 a6 u9 z)
-    have u23 : v124 := fromNegation (fun z => c317 u19 z u2 a3)
-    have u24 : v102 := fromNegation (fun z => c667 u23 z u0 a4)
-    have u25 : v221 := fromNegation (fun z => c759 u7 a5 z u20)
-    have u26 : ¬ v239 := fun z => c244 u5 u21 z
-    have u27 : v63 := fromNegation (fun z => c470 a0 u24 u13 z)
-    have u28 : v255 := fromNegation (fun z => c767 u22 u26 z a3)
-    have u29 : ¬ v143 := fun z => c181 u27 z u25
-    have u30 : ¬ v223 := fun z => c257 a2 z u28
-    exact c665 u23 u14 u29 u30
-  have c837 : v163 → (¬ v223) → v221 → (¬ v0) → (¬ v135) → v134 → (¬ v23) → v12 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : v67 := fromNegation (fun z => c440 a7 a3 a6 z)
-    have u1 : v81 := fromNegation (fun z => c593 u0 a0 z a1)
-    have u2 : ¬ v200 := fun z => c833 z
-    have u3 : ¬ v26 := fun z => c148 z u1 a2
-    have u4 : ¬ v13 := fun z => c419 z a5 a3 u3
-    exact c444 a7 u4 a4 u2
-  have c838 : v93 → (¬ v262) → (¬ v0) → (¬ v80) → v213 → (¬ v154) → (¬ v216) → v79 → v55 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v26 := fun z => c147 z a7 a4
-    have u2 : ¬ v109 := fun z => c167 a8 z a4
-    have u3 : ¬ v14 := fun z => c425 z a2 u1 a3
-    have u4 : ¬ v163 := fun z => c647 a0 z u2 a6
-    have u5 : ¬ v15 := fun z => c19 u3 z a5
-    exact c322 u5 u4 u0 a1
-  have c839 : (¬ v0) → (¬ v80) → (¬ v52) → (¬ v103) → v221 → (¬ v262) → (¬ v111) → v173 → (¬ v154) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v91 := fromNegation (fun z => c279 a0 u2 a2 z)
-    have u5 : v93 := fromNegation (fun z => c280 a0 u2 a2 z)
-    have u6 : v94 := fromNegation (fun z => c281 a0 u2 a2 z)
-    have u7 : v124 := fromNegation (fun z => c677 u6 z u1 a5)
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : ¬ v158 := fun z => c623 u4 z a3 u8
-    have u10 : v246 := fromNegation (fun z => c676 u6 a3 u8 z)
-    have u11 : v252 := fromNegation (fun z => c391 u9 z u1 a5)
-    have u12 : ¬ v238 := fun z => c270 u0 z u11
-    have u13 : v198 := fromNegation (fun z => c634 u5 a3 z u12)
-    have u14 : ¬ v239 := fun z => c244 u3 u13 z
-    have u15 : v255 := fromNegation (fun z => c767 u10 u14 z a5)
-    have u16 : ¬ v223 := fun z => c257 a7 z u15
-    have u17 : ¬ v163 := fun z => c648 u5 z a6 u16
-    have u18 : v15 := fromNegation (fun z => c322 z u17 u1 a5)
-    have u19 : v60 := fromNegation (fun z => c445 u18 a0 u2 z)
-    have u20 : v81 := fromNegation (fun z => c590 u19 u7 z u16)
-    have u21 : v14 := fromNegation (fun z => c19 z u18 a8)
-    have u22 : ¬ v26 := fun z => c148 z u20 a4
-    exact c425 u21 a0 u22 a1
-  have c840 : (¬ v223) → (¬ v262) → (¬ v0) → v57 → v9 → v221 → (¬ v23) → (¬ v135) → (¬ v87) → v134 → v163 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : ¬ v12 := fun z => c837 a10 a0 a5 a2 a7 a9 a6 z
-    have u5 : v124 := fromNegation (fun z => c317 u4 z u0 a1)
-    have u6 : v62 := fromNegation (fun z => c349 a6 z a7 u3)
-    have u7 : v201 := fromNegation (fun z => c661 u5 a8 a7 z)
-    have u8 : v63 := fromNegation (fun z => c47 u6 z a9)
-    have u9 : ¬ v143 := fun z => c181 u8 z a5
-    have u10 : ¬ v247 := fun z => c248 u2 u7 z
-    have u11 : v88 := fromNegation (fun z => c665 u5 z u9 a0)
-    have u12 : v26 := fromNegation (fun z => c416 a4 u11 a2 z)
-    have u13 : ¬ v81 := fun z => c148 u12 z a5
-    have u14 : ¬ v119 := fun z => c586 a3 z u13 a0
-    have u15 : ¬ v60 := fun z => c590 z u5 u13 a0
-    have u16 : ¬ v125 := fun z => c685 z u14 u10 a1
-    exact c293 a2 u1 u15 u16
-  have c841 : (¬ v262) → v61 → (¬ v0) → v57 → v173 → (¬ v178) → v221 → (¬ v135) → (¬ v216) → (¬ v118) → (¬ v172) → (¬ v80) → (¬ v154) → (¬ v103) → v55 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v111 := fun z => c169 a14 z a6
-    have u6 : ¬ v69 := fun z => c189 z a4 a6
-    have u7 : ¬ v200 := fun z => c833 z
-    have u8 : v52 := fromNegation (fun z => c839 a2 a11 z a13 a6 a0 u5 a4 a12)
-    have u9 : ¬ v90 := fun z => c547 u8 z u6 a10
-    have u10 : ¬ v93 := fun z => c54 u9 z a9
-    have u11 : v163 := fromNegation (fun z => c380 u10 z u2 a0)
-    have u12 : v134 := fromNegation (fun z => c714 u11 z u0 a8)
-    have u13 : ¬ v87 := fun z => c155 u8 z u12
-    have u14 : v9 := fromNegation (fun z => c312 z u13 a7 u7)
-    have u15 : v246 := fromNegation (fun z => c379 u13 a7 u7 z)
-    have u16 : ¬ v121 := fun z => c643 z u13 a7 u7
-    have u17 : v252 := fromNegation (fun z => c386 u16 z u2 a0)
-    have u18 : ¬ v238 := fun z => c270 u1 z u17
-    have u19 : v198 := fromNegation (fun z => c377 u13 a7 z u18)
-    have u20 : ¬ v239 := fun z => c244 u4 u19 z
-    have u21 : v255 := fromNegation (fun z => c767 u15 u20 z a0)
-    have u22 : ¬ v223 := fun z => c257 a4 z u21
-    have u23 : v23 := fromNegation (fun z => c840 u22 a0 a2 a3 u14 a6 z a7 u13 u12 u11)
-    have u24 : ¬ v128 := fun z => c139 u23 a1 z
-    have u25 : ¬ v62 := fun z => c140 u23 z u12
-    have u26 : ¬ v60 := fun z => c580 z u25 a7 u7
-    have u27 : ¬ v143 := fun z => c694 z a6 u24 a5
-    have u28 : v125 := fromNegation (fun z => c293 a2 u3 u26 z)
-    have u29 : v124 := fromNegation (fun z => c373 u26 z u2 a0)
-    have u30 : v201 := fromNegation (fun z => c661 u29 u13 a7 z)
-    have u31 : v88 := fromNegation (fun z => c665 u29 z u27 u22)
-    have u32 : ¬ v247 := fun z => c248 u4 u30 z
-    have u33 : v26 := fromNegation (fun z => c416 u14 u31 a2 z)
-    have u34 : v119 := fromNegation (fun z => c685 u28 z u32 a0)
-    have u35 : ¬ v81 := fun z => c148 u33 z a6
-    exact c586 a3 u34 u35 u22
-  have c842 : (¬ v60) → (¬ v262) → (¬ v69) → (¬ v178) → v31 → (¬ v87) → v177 → (¬ v135) → v57 → (¬ v216) → (¬ v0) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : ¬ v242 := fun z => c266 u2 z u5
-    have u7 : v125 := fromNegation (fun z => c293 a10 u3 a0 z)
-    have u8 : v124 := fromNegation (fun z => c373 a0 z u1 a1)
-    have u9 : v201 := fromNegation (fun z => c661 u8 a5 a7 z)
-    have u10 : v102 := fromNegation (fun z => c667 u8 z u0 a9)
-    have u11 : ¬ v247 := fun z => c248 u4 u9 z
-    have u12 : v24 := fromNegation (fun z => c471 a4 u10 z a2)
-    have u13 : v119 := fromNegation (fun z => c685 u7 z u11 a1)
-    have u14 : v117 := fromNegation (fun z => c67 z u13 u6)
-    have u15 : ¬ v70 := fun z => c143 u12 z a6
-    exact c562 a8 u14 u15 a3
-  have c843 : (¬ v79) → (¬ v0) → (¬ v23) → (¬ v262) → v60 → (¬ v216) → v163 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v124 := fun z => c589 a4 z a0 a5
-    have u2 : ¬ v67 := fun z => c592 z a6 a0 a5
-    have u3 : v12 := fromNegation (fun z => c317 z u1 u0 a3)
-    exact c440 u3 a1 a2 u2
-  have c844 : (¬ v216) → v213 → (¬ v0) → (¬ v262) → v52 → (¬ v135) → (¬ v178) → v177 → (¬ v69) → v31 → v57 → (¬ v118) → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v90 := fun z => c547 a4 z a8 a12
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : ¬ v93 := fun z => c54 u2 z a11
-    have u5 : v163 := fromNegation (fun z => c380 u4 z u1 a3)
-    have u6 : v134 := fromNegation (fun z => c714 u5 z u0 a0)
-    have u7 : ¬ v87 := fun z => c155 a4 z u6
-    have u8 : v9 := fromNegation (fun z => c312 z u7 a5 u3)
-    have u9 : v60 := fromNegation (fun z => c842 z a3 a8 a6 a9 u7 a7 a5 a10 a0 a2)
-    have u10 : v62 := fromNegation (fun z => c580 u9 z a5 u3)
-    have u11 : v63 := fromNegation (fun z => c47 u10 z u6)
-    have u12 : ¬ v23 := fun z => c140 z u10 u6
-    have u13 : ¬ v141 := fun z => c180 u11 z a1
-    have u14 : v79 := fromNegation (fun z => c843 z a2 u12 a3 u9 a0 u5)
-    have u15 : ¬ v26 := fun z => c147 z u14 a1
-    have u16 : ¬ v88 := fun z => c416 u8 z a2 u15
-    have u17 : ¬ v13 := fun z => c419 z u6 a2 u15
-    have u18 : ¬ v12 := fun z => c444 z u17 a5 u3
-    have u19 : ¬ v124 := fun z => c664 z u16 u13 a0
-    exact c317 u18 u19 u1 a3
-  have c845 : (¬ v262) → v57 → (¬ v0) → (¬ v216) → (¬ v80) → v55 → (¬ v178) → v173 → v61 → (¬ v118) → (¬ v172) → v244 → v31 → (¬ v135) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : ¬ v200 := fun z => c247 u5 z a11
-    have u9 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u10 : ¬ v154 := fun z => c71 a13 z u8
-    have u11 : ¬ v221 := fun z => c841 a0 a8 a2 a1 a7 a6 z a13 a3 a9 a10 a4 u10 a14 a5
-    have u12 : v250 := fromNegation (fun z => c759 u7 a11 u11 z)
-    have u13 : ¬ v229 := fun z => c273 z u12 u6
-    have u14 : v177 := fromNegation (fun z => c727 u5 u2 z u13)
-    have u15 : v213 := fromNegation (fun z => c741 u2 u0 z u13)
-    have u16 : ¬ v109 := fun z => c167 a5 z u15
-    have u17 : ¬ v69 := fun z => c188 z u9 u15
-    have u18 : ¬ v52 := fun z => c844 a3 u15 a2 a0 z a13 a6 u14 u17 a12 a1 a9 a10
-    have u19 : v93 := fromNegation (fun z => c280 a2 u3 u18 z)
-    have u20 : v94 := fromNegation (fun z => c281 a2 u3 u18 z)
-    have u21 : ¬ v163 := fun z => c647 u19 z u16 a3
-    have u22 : v124 := fromNegation (fun z => c677 u20 z u1 a0)
-    have u23 : ¬ v79 := fun z => c838 u19 a0 a2 a4 u15 u10 a3 z a5
-    have u24 : v15 := fromNegation (fun z => c322 z u21 u1 a0)
-    have u25 : v60 := fromNegation (fun z => c445 u24 a2 u3 z)
-    exact c589 u25 u22 u23 a3
-  have c846 : v31 → (¬ v0) → v54 → (¬ v262) → (¬ v216) → v244 → (¬ v103) → (¬ v106) → v173 → v57 → (¬ v172) → (¬ v178) → (¬ v80) → v55 → (¬ v118) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v127 := fun z => c835 a5 z a8
-    have u3 : v61 := fromNegation (fun z => c548 a9 z u2 a10)
-    have u4 : v135 := fromNegation (fun z => c845 a3 a9 a1 a4 a12 a13 a11 a8 u3 a14 a10 a5 a0 z a6)
-    have u5 : ¬ v87 := fun z => c202 z u4 u0
-    have u6 : v52 := fromNegation (fun z => c277 a1 u1 z u5)
-    exact c836 a0 a1 a8 a3 a4 a5 a6 a7 u3 u4 a9 a10 u6 a11
-  have c847 : (¬ v103) → (¬ v0) → v135 → (¬ v173) → (¬ v238) → (¬ v23) → (¬ v62) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v126 := fun z => c221 z u2 u0
-    have u4 : v61 := fromNegation (fun z => c294 a1 a5 z u3)
-    have u5 : ¬ v11 := fun z => c409 z a1 a5 a6
-    have u6 : v171 := fromNegation (fun z => c725 u2 u0 z u1)
-    have u7 : ¬ v127 := fun z => c173 u4 z u6
-    have u8 : v198 := fromNegation (fun z => c314 u5 a0 z a4)
-    exact c687 a2 u8 u7 a3
-  have c848 : v125 → (¬ v103) → v58 → (¬ v69) → (¬ v262) → (¬ v175) → v124 → (¬ v250) → v57 → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : v165 := fromNegation (fun z => c7 z)
-    have u2 : ¬ v116 := fun z => c555 a8 z a3 a9
-    have u3 : ¬ v122 := fun z => c587 a2 z a3 a5
-    have u4 : v237 := fromNegation (fun z => c670 a6 u2 z a7)
-    have u5 : v255 := fromNegation (fun z => c686 a0 u3 z a4)
-    have u6 : ¬ v198 := fun z => c242 u1 z u4
-    have u7 : ¬ v239 := fun z => c271 u0 z u5
-    exact c668 a6 a1 u6 u7
-  have c849 : (¬ v262) → (¬ v0) → v128 → (¬ v103) → (¬ v250) → v141 → (¬ v173) → (¬ v172) → v57 → (¬ v60) → v135 → (¬ v62) → (¬ v118) → (¬ v96) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v219 := fromNegation (fun z => c9 z)
-    have u9 : ¬ v68 := fun z => c187 z u6 u3
-    have u10 : v54 := fromNegation (fun z => c283 a1 u4 z a3)
-    have u11 : v125 := fromNegation (fun z => c293 a1 u4 a9 z)
-    have u12 : v124 := fromNegation (fun z => c373 a9 z u2 a0)
-    have u13 : v244 := fromNegation (fun z => c385 a12 z u2 a0)
-    have u14 : ¬ v21 := fun z => c461 z a1 u4 a9
-    have u15 : v223 := fromNegation (fun z => c666 u12 a13 a6 z)
-    have u16 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u17 : v233 := fromNegation (fun z => c758 u8 u13 u5 z)
-    have u18 : ¬ v200 := fun z => c833 z
-    have u19 : v236 := fromNegation (fun z => c106 u17 z u7)
-    have u20 : ¬ v216 := fun z => c253 u16 z u19
-    have u21 : v252 := fromNegation (fun z => c329 u14 z u2 a0)
-    have u22 : v102 := fromNegation (fun z => c667 u12 z u0 u20)
-    have u23 : v246 := fromNegation (fun z => c684 u11 a3 u18 z)
-    have u24 : v227 := fromNegation (fun z => c762 u8 u23 z a0)
-    have u25 : ¬ v238 := fun z => c270 u1 z u21
-    have u26 : v23 := fromNegation (fun z => c847 a3 a1 a10 a6 u25 z a11)
-    have u27 : ¬ v121 := fun z => c63 a12 z u25
-    have u28 : ¬ v61 := fun z => c139 u26 z a2
-    have u29 : ¬ v63 := fun z => c141 u26 z a5
-    have u30 : v58 := fromNegation (fun z => c291 a1 u4 z u27)
-    have u31 : v127 := fromNegation (fun z => c545 u10 u22 u28 z)
-    have u32 : ¬ v175 := fun z => c226 u31 z u24
-    have u33 : v69 := fromNegation (fun z => c848 u11 a3 u30 z a0 u32 u12 a4 a8 a6)
-    have u34 : ¬ v24 := fun z => c142 z u33 u16
-    have u35 : ¬ v11 := fun z => c410 z a1 u34 u9
-    have u36 : v198 := fromNegation (fun z => c314 u35 a3 z u25)
-    have u37 : ¬ v237 := fun z => c242 u6 u36 z
-    have u38 : ¬ v239 := fun z => c244 u6 u36 z
-    have u39 : v116 := fromNegation (fun z => c670 u12 z u37 a4)
-    have u40 : v255 := fromNegation (fun z => c767 u23 u38 z a0)
-    have u41 : ¬ v143 := fun z => c234 z u15 u40
-    exact c554 a8 u39 u29 u41
-  have c850 : (¬ v103) → (¬ v11) → (¬ v63) → (¬ v262) → (¬ v173) → (¬ v250) → v57 → (¬ v96) → (¬ v106) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v12 := fun z => c17 a1 z a8
-    have u4 : v124 := fromNegation (fun z => c317 u3 z u1 a3)
-    have u5 : v223 := fromNegation (fun z => c666 u4 a7 a4 z)
-    have u6 : ¬ v200 := fun z => c833 z
-    have u7 : v246 := fromNegation (fun z => c316 a1 a0 u6 z)
-    have u8 : ¬ v21 := fun z => c465 z a1 a0 u6
-    have u9 : v252 := fromNegation (fun z => c329 u8 z u1 a3)
-    have u10 : ¬ v238 := fun z => c270 u0 z u9
-    have u11 : v198 := fromNegation (fun z => c314 a1 a0 z u10)
-    have u12 : ¬ v237 := fun z => c242 u2 u11 z
-    have u13 : ¬ v239 := fun z => c244 u2 u11 z
-    have u14 : v116 := fromNegation (fun z => c670 u4 z u12 a5)
-    have u15 : v255 := fromNegation (fun z => c767 u7 u13 z a3)
-    have u16 : ¬ v143 := fun z => c234 z u5 u15
-    exact c554 a6 u14 a2 u16
-  have c851 : v124 → (¬ v262) → (¬ v0) → (¬ v103) → (¬ v69) → (¬ v174) → (¬ v104) → v222 → v127 → (¬ v250) → (¬ v116) → v60 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v167 := fromNegation (fun z => c83 u6 z u3)
-    have u9 : ¬ v193 := fun z => c92 u0 z u5
-    have u10 : ¬ v208 := fun z => c251 u8 z u7
-    have u11 : v175 := fromNegation (fun z => c588 a11 a0 a4 z)
-    have u12 : v237 := fromNegation (fun z => c670 a0 a10 z a9)
-    have u13 : ¬ v195 := fun z => c94 u9 z u10
-    have u14 : ¬ v227 := fun z => c226 a8 u11 z
-    have u15 : ¬ v198 := fun z => c242 u6 z u12
-    have u16 : ¬ v206 := fun z => c750 z u13 u14 a1
-    have u17 : ¬ v254 := fun z => c763 a7 z u14 a1
-    have u18 : ¬ v123 := fun z => c61 a6 z u16
-    have u19 : v58 := fromNegation (fun z => c292 a2 u4 z u18)
-    have u20 : v238 := fromNegation (fun z => c382 a3 u15 z u17)
-    have u21 : ¬ v121 := fun z => c576 u19 z a4 a5
-    have u22 : ¬ v252 := fun z => c270 u1 u20 z
-    exact c386 u21 u22 u2 a1
-  have c852 : v12 → v209 → (¬ v0) → (¬ v198) → v127 → (¬ v69) → v222 → (¬ v262) → v60 → (¬ v238) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : v254 := fromNegation (fun z => c382 a10 a3 a9 z)
-    have u2 : v75 := fromNegation (fun z => c582 a8 z a3 a9)
-    have u3 : v227 := fromNegation (fun z => c763 a6 u1 z a7)
-    have u4 : ¬ v25 := fun z => c146 z u2 u0
-    have u5 : ¬ v175 := fun z => c226 a4 z u3
-    have u6 : v78 := fromNegation (fun z => c441 a0 a2 u4 z)
-    exact c595 u6 a1 a5 u5
-  have c853 : v60 → (¬ v103) → (¬ v0) → (¬ v249) → (¬ v173) → v141 → (¬ v262) → v209 → (¬ v250) → v54 → v57 → v23 → (¬ v96) → (¬ v106) → v226 → (¬ v172) → v128 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : ¬ v61 := fun z => c139 a11 z a16
-    have u7 : ¬ v63 := fun z => c141 a11 z a5
-    have u8 : ¬ v68 := fun z => c187 z u5 u2
-    have u9 : ¬ v126 := fun z => c221 z u5 u2
-    have u10 : v127 := fromNegation (fun z => c548 a10 u6 z a15)
-    have u11 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v11 := fromNegation (fun z => c850 a1 z u7 a6 a4 a8 a10 a12 a13)
-    have u14 : ¬ v35 := fun z => c153 z u10 u11
-    have u15 : ¬ v174 := fun z => c225 u10 z a14
-    have u16 : v24 := fromNegation (fun z => c410 u13 a2 z u8)
-    have u17 : v2 := fromNegation (fun z => c411 u13 z u14 u9)
-    have u18 : ¬ v37 := fun z => c130 u17 z a5
-    have u19 : ¬ v69 := fun z => c142 u16 z u11
-    have u20 : ¬ v104 := fun z => c552 a9 z u19 a4
-    have u21 : ¬ v116 := fun z => c555 a10 z u19 a4
-    have u22 : v222 := fromNegation (fun z => c581 a0 u19 a4 z)
-    have u23 : ¬ v124 := fun z => c851 z a6 a2 a1 u19 u15 u20 u22 u10 a8 u21 a0
-    have u24 : v12 := fromNegation (fun z => c317 z u23 u1 a6)
-    have u25 : ¬ v123 := fun z => c683 z u23 u1 a6
-    have u26 : v58 := fromNegation (fun z => c292 a2 u3 z u25)
-    have u27 : ¬ v121 := fun z => c576 u26 z u19 u15
-    have u28 : v252 := fromNegation (fun z => c386 u27 z u1 a6)
-    have u29 : ¬ v143 := fun z => c233 z u22 u28
-    have u30 : ¬ v238 := fun z => c270 u0 z u28
-    have u31 : v198 := fromNegation (fun z => c852 u24 a7 a2 z u10 u19 u22 a6 a0 u30 a1)
-    have u32 : ¬ v237 := fun z => c242 u5 u31 z
-    have u33 : ¬ v75 := fun z => c559 z u31 u19 a4
-    have u34 : v84 := fromNegation (fun z => c583 a0 z u32 a3)
-    have u35 : ¬ v85 := fun z => c49 u33 z u12
-    have u36 : v28 := fromNegation (fun z => c442 u24 a2 z u35)
-    exact c495 u36 u34 u18 u29
-  have c854 : (¬ v262) → (¬ v0) → v135 → (¬ v103) → (¬ v173) → (¬ v249) → v209 → (¬ v250) → v54 → v57 → (¬ v96) → (¬ v106) → v226 → (¬ v172) → (¬ v118) → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : ¬ v62 := fun z => c179 z a2 u2
-    have u5 : v128 := fromNegation (fun z => c691 a2 u2 z a15)
-    have u6 : v141 := fromNegation (fun z => c692 a2 u2 z u3)
-    have u7 : ¬ v200 := fun z => c833 z
-    have u8 : v60 := fromNegation (fun z => c849 a0 a1 u5 a3 a7 u6 a4 a13 a9 z a2 u4 a14 a10)
-    have u9 : ¬ v23 := fun z => c853 u8 a3 a1 a5 a4 u6 a0 a6 a7 a8 a9 z a10 a11 a12 a13 u5
-    have u10 : ¬ v11 := fun z => c409 z a1 u9 u4
-    have u11 : ¬ v21 := fun z => c465 z u10 a3 u7
-    have u12 : v238 := fromNegation (fun z => c847 a3 a1 a2 a4 z u9 u4)
-    have u13 : ¬ v252 := fun z => c270 u0 u12 z
-    exact c329 u11 u13 u1 a0
-  have c855 : (¬ v103) → (¬ v0) → (¬ v215) → (¬ v252) → (¬ v135) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v121 := fromNegation (fun z => c386 z a3 u1 a5)
-    have u4 : v158 := fromNegation (fun z => c391 z a3 u1 a5)
-    have u5 : v134 := fromNegation (fun z => c707 u4 z u0 a2)
-    have u6 : ¬ v200 := fun z => c833 z
-    have u7 : ¬ v91 := fun z => c623 z u4 a0 u6
-    have u8 : v87 := fromNegation (fun z => c643 u3 z a4 u6)
-    have u9 : ¬ v52 := fun z => c155 z u8 u5
-    exact c279 a1 u2 u9 u7
-  have c856 : (¬ v103) → (¬ v0) → (¬ v238) → (¬ v262) → (¬ v216) → (¬ v198) → (¬ v135) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v87 := fromNegation (fun z => c377 z a6 a5 a2)
-    have u4 : ¬ v93 := fun z => c634 z a0 a5 a2
-    have u5 : v52 := fromNegation (fun z => c280 a1 u2 z u4)
-    have u6 : v163 := fromNegation (fun z => c380 u4 z u1 a3)
-    have u7 : v134 := fromNegation (fun z => c714 u6 z u0 a4)
-    exact c155 u5 u3 u7
-  have c857 : v62 → (¬ v0) → (¬ v173) → (¬ v154) → (¬ v69) → (¬ v250) → (¬ v237) → (¬ v216) → (¬ v262) → (¬ v249) → v57 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v116 := fun z => c555 a10 z a4 a2
-    have u3 : ¬ v93 := fun z => c635 z u2 a6 a9
-    have u4 : v163 := fromNegation (fun z => c380 u3 z u1 a8)
-    have u5 : v134 := fromNegation (fun z => c714 u4 z u0 a7)
-    have u6 : v152 := fromNegation (fun z => c716 u4 z a6 a5)
-    have u7 : ¬ v23 := fun z => c140 z a0 u5
-    have u8 : v65 := fromNegation (fun z => c295 a1 u7 z a3)
-    exact c557 u8 u6 a4 a2
-  have c858 : v62 → (¬ v0) → (¬ v173) → (¬ v96) → (¬ v262) → (¬ v154) → (¬ v237) → (¬ v250) → (¬ v135) → (¬ v216) → (¬ v249) → v57 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : ¬ v68 := fun z => c187 z u6 u3
-    have u8 : ¬ v126 := fun z => c221 z u6 u3
-    have u9 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u10 : ¬ v200 := fun z => c833 z
-    have u11 : v69 := fromNegation (fun z => c857 a0 a1 a2 a5 z a7 a6 a9 a4 a10 a11)
-    have u12 : ¬ v24 := fun z => c142 z u11 u9
-    have u13 : ¬ v13 := fun z => c413 z a1 u12 u7
-    have u14 : ¬ v12 := fun z => c444 z u13 a8 u10
-    have u15 : ¬ v14 := fun z => c18 u13 z a8
-    have u16 : ¬ v15 := fun z => c19 u15 z a5
-    have u17 : v124 := fromNegation (fun z => c317 u14 z u2 a4)
-    have u18 : v134 := fromNegation (fun z => c318 u13 z u0 u1)
-    have u19 : v163 := fromNegation (fun z => c322 u16 z u2 a4)
-    have u20 : v116 := fromNegation (fun z => c670 u17 z a6 a7)
-    have u21 : v152 := fromNegation (fun z => c716 u19 z a6 a7)
-    have u22 : ¬ v23 := fun z => c140 z a0 u18
-    have u23 : v61 := fromNegation (fun z => c294 a1 u22 z u8)
-    have u24 : ¬ v90 := fun z => c600 z u21 a3 a2
-    have u25 : ¬ v127 := fun z => c173 u23 z u9
-    have u26 : v52 := fromNegation (fun z => c278 a1 u4 z u24)
-    have u27 : v86 := fromNegation (fun z => c609 u20 z u25 a2)
-    have u28 : ¬ v87 := fun z => c155 u26 z u18
-    have u29 : v9 := fromNegation (fun z => c312 z u28 a8 u10)
-    exact c403 u29 u27 a1 u12
-  have c859 : (¬ v103) → (¬ v0) → (¬ v216) → (¬ v262) → (¬ v96) → (¬ v215) → v226 → (¬ v172) → (¬ v178) → v244 → (¬ v80) → v55 → (¬ v1) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v257 := fromNegation (fun z => c111 z u7 u2)
-    have u9 : ¬ v200 := fun z => c247 u6 z a9
-    have u10 : v54 := fromNegation (fun z => c283 a1 u4 z a0)
-    have u11 : v31 := fromNegation (fun z => c298 a12 z a0 u9)
-    have u12 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u13 : ¬ v118 := fun z => c58 a0 z u9
-    have u14 : ¬ v106 := fun z => c59 a0 z u9
-    have u15 : v57 := fromNegation (fun z => c289 a1 u4 z u13)
-    have u16 : v209 := fromNegation (fun z => c384 u14 z u2 a3)
-    have u17 : ¬ v173 := fun z => c846 u11 a1 u10 a3 a2 a9 a0 u14 z u15 a7 a8 a10 a11 u13
-    have u18 : v221 := fromNegation (fun z => c726 u6 u3 u17 z)
-    have u19 : ¬ v249 := fun z => c267 u18 z u8
-    have u20 : ¬ v250 := fun z => c268 u18 z u7
-    have u21 : ¬ v135 := fun z => c854 a3 a1 z a0 u17 u19 u16 u20 u10 u15 a4 u14 a6 a7 u13 a8
-    have u22 : v252 := fromNegation (fun z => c855 a0 a1 a5 z u21 a3)
-    have u23 : ¬ v154 := fun z => c71 u21 z u9
-    have u24 : ¬ v238 := fun z => c270 u1 z u22
-    have u25 : v198 := fromNegation (fun z => c856 a0 a1 u24 a3 a2 z u21)
-    have u26 : ¬ v237 := fun z => c242 u6 u25 z
-    have u27 : ¬ v239 := fun z => c244 u6 u25 z
-    have u28 : ¬ v62 := fun z => c858 z a1 u17 a4 a3 u23 u26 u20 u21 a2 u19 u15
-    have u29 : v52 := fromNegation (fun z => c34 z u10 u28)
-    have u30 : v23 := fromNegation (fun z => c349 z u28 u21 u9)
-    have u31 : ¬ v60 := fun z => c580 z u28 u21 u9
-    have u32 : v125 := fromNegation (fun z => c293 a1 u4 u31 z)
-    have u33 : v124 := fromNegation (fun z => c373 u31 z u2 a3)
-    have u34 : ¬ v15 := fun z => c445 z a1 u4 u31
-    have u35 : v223 := fromNegation (fun z => c666 u33 a4 u17 z)
-    have u36 : v116 := fromNegation (fun z => c670 u33 z u26 u20)
-    have u37 : v246 := fromNegation (fun z => c684 u32 a0 u9 z)
-    have u38 : v255 := fromNegation (fun z => c767 u37 u27 z a3)
-    have u39 : ¬ v143 := fun z => c234 z u35 u38
-    have u40 : v163 := fromNegation (fun z => c322 u34 z u2 a3)
-    have u41 : v63 := fromNegation (fun z => c554 u15 u36 z u39)
-    have u42 : v69 := fromNegation (fun z => c555 u15 u36 z u17)
-    have u43 : v134 := fromNegation (fun z => c714 u40 z u0 a2)
-    have u44 : ¬ v141 := fun z => c141 u30 u41 z
-    have u45 : ¬ v24 := fun z => c142 z u42 u12
-    have u46 : ¬ v87 := fun z => c155 u29 z u43
-    have u47 : v9 := fromNegation (fun z => c312 z u46 u21 u9)
-    have u48 : ¬ v86 := fun z => c403 u47 z a1 u45
-    have u49 : v127 := fromNegation (fun z => c609 u36 u48 z u17)
-    exact c69 u49 u44 u12
-  have c860 : (¬ v135) → (¬ v13) → (¬ v198) → (¬ v262) → False := fun a0 a1 a2 a3 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v238 := fromNegation (fun z => c319 a1 a0 a2 z)
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : ¬ v252 := fun z => c270 u0 u2 z
-    have u5 : v21 := fromNegation (fun z => c329 z u4 u1 a3)
-    exact c466 u5 a1 a0 u3
-  have c861 : (¬ v262) → (¬ v0) → v69 → (¬ v96) → v222 → (¬ v238) → (¬ v198) → v106 → (¬ v71) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u5 : ¬ v200 := fun z => c833 z
-    have u6 : ¬ v24 := fun z => c142 z a2 u4
-    have u7 : ¬ v17 := fun z => c427 z a1 u6 a8
-    have u8 : ¬ v19 := fun z => c20 u7 z u5
-    have u9 : v254 := fromNegation (fun z => c324 u7 a6 a5 z)
-    have u10 : v209 := fromNegation (fun z => c327 u8 z u0 a0)
-    have u11 : v175 := fromNegation (fun z => c654 a7 u10 a3 z)
-    have u12 : v227 := fromNegation (fun z => c763 a4 u9 z a0)
-    exact c191 a2 u11 u12
-  have c862 : (¬ v262) → (¬ v175) → (¬ v0) → (¬ v69) → v124 → (¬ v96) → v106 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v60 := fun z => c588 z a4 a3 a1
-    have u3 : ¬ v209 := fun z => c654 a6 z a5 a1
-    have u4 : v19 := fromNegation (fun z => c327 z u3 u0 a0)
-    exact c448 u4 a2 u1 u2
-  have c863 : (¬ v262) → (¬ v173) → (¬ v0) → v108 → v124 → (¬ v96) → v106 → (¬ v98) → v104 → v226 → (¬ v172) → v103 → (¬ v178) → (¬ v13) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : ¬ v126 := fun z => c221 z u5 u2
-    have u7 : ¬ v198 := fun z => c604 a11 z a5 a1
-    have u8 : v222 := fromNegation (fun z => c637 a6 a5 a1 z)
-    have u9 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u10 : v135 := fromNegation (fun z => c860 z a13 u7 a0)
-    have u11 : ¬ v87 := fun z => c202 z u10 u2
-    have u12 : v52 := fromNegation (fun z => c277 a2 u3 z u11)
-    have u13 : v128 := fromNegation (fun z => c691 u10 u2 z a12)
-    have u14 : v141 := fromNegation (fun z => c692 u10 u2 z u4)
-    have u15 : ¬ v86 := fun z => c154 u12 z u13
-    have u16 : v127 := fromNegation (fun z => c597 a11 u15 z a10)
-    have u17 : ¬ v61 := fun z => c173 z u16 u9
-    have u18 : ¬ v174 := fun z => c225 u16 z a9
-    have u19 : v23 := fromNegation (fun z => c294 a2 z u17 u6)
-    have u20 : ¬ v204 := fun z => c630 a8 z a5 u18
-    have u21 : ¬ v63 := fun z => c141 u19 z u14
-    have u22 : v252 := fromNegation (fun z => c399 u20 z u1 a0)
-    have u23 : ¬ v143 := fun z => c233 z u8 u22
-    have u24 : ¬ v238 := fun z => c270 u0 z u22
-    have u25 : v181 := fromNegation (fun z => c638 a6 a7 z u24)
-    have u26 : ¬ v71 := fun z => c558 z u25 u21 u23
-    have u27 : ¬ v69 := fun z => c861 a0 a2 z a5 u8 u24 u7 a6 u26
-    have u28 : v175 := fromNegation (fun z => c862 a0 z a2 u27 a4 a5 a6)
-    have u29 : ¬ v227 := fun z => c226 u16 u28 z
-    have u30 : ¬ v254 := fun z => c763 u8 z u29 a0
-    have u31 : v17 := fromNegation (fun z => c324 z u7 u24 u30)
-    have u32 : v57 := fromNegation (fun z => c426 u31 a2 u3 z)
-    have u33 : ¬ v116 := fun z => c554 u32 z u21 u23
-    exact c680 a3 u33 u24 u30
-  have c864 : (¬ v0) → (¬ v178) → v135 → v86 → False := fun a0 a1 a2 a3 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v87 := fun z => c202 z a2 u0
-    have u3 : v52 := fromNegation (fun z => c277 a0 u1 z u2)
-    have u4 : v128 := fromNegation (fun z => c691 a2 u0 z a1)
-    exact c154 u3 a3 u4
-  have c865 : (¬ v262) → (¬ v0) → (¬ v178) → (¬ v172) → v244 → v226 → (¬ v216) → (¬ v215) → (¬ v80) → (¬ v110) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : ¬ v1 := fun z => c11 a1 z u2
-    have u8 : v182 := fromNegation (fun z => c82 u4 z u1)
-    have u9 : ¬ v95 := fun z => c208 z u4 u1
-    have u10 : ¬ v200 := fun z => c247 u4 z a4
-    have u11 : v53 := fromNegation (fun z => c282 a1 u2 z u9)
-    have u12 : v55 := fromNegation (fun z => c288 a1 u2 z a9)
-    have u13 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u14 : ¬ v96 := fun z => c160 u11 z u13
-    have u15 : ¬ v98 := fun z => c163 u11 z u8
-    have u16 : v103 := fromNegation (fun z => c859 z a1 a6 a0 u14 a7 a5 a3 a2 a4 a8 u12 u7)
-    have u17 : ¬ v54 := fun z => c165 z u16 u1
-    have u18 : v104 := fromNegation (fun z => c284 a1 u2 u17 z)
-    have u19 : v106 := fromNegation (fun z => c285 a1 u2 u17 z)
-    have u20 : v108 := fromNegation (fun z => c287 a1 u2 u17 z)
-    have u21 : ¬ v13 := fun z => c412 z a1 u2 u17
-    have u22 : v97 := fromNegation (fun z => c613 u16 u1 z a2)
-    have u23 : v124 := fromNegation (fun z => c681 u20 z u0 a0)
-    have u24 : v173 := fromNegation (fun z => c863 a0 z a1 u20 u23 u14 u19 u15 u18 a5 a3 u16 a2 u21)
-    have u25 : ¬ v177 := fun z => c161 u11 u22 z
-    have u26 : v229 := fromNegation (fun z => c727 u4 u1 u25 z)
-    have u27 : ¬ v127 := fun z => c835 a4 z u24
-    have u28 : ¬ v250 := fun z => c273 u26 z u5
-    have u29 : v86 := fromNegation (fun z => c597 u16 z u27 a3)
-    have u30 : v221 := fromNegation (fun z => c759 u6 a4 z u28)
-    have u31 : ¬ v135 := fun z => c864 a1 a2 z u29
-    have u32 : ¬ v138 := fun z => c72 u31 z u10
-    have u33 : ¬ v111 := fun z => c169 u12 z u30
-    have u34 : v246 := fromNegation (fun z => c321 u21 u31 u10 z)
-    have u35 : v209 := fromNegation (fun z => c389 u32 z u0 a0)
-    have u36 : v223 := fromNegation (fun z => c657 u19 u35 u33 z)
-    have u37 : v198 := fromNegation (fun z => c860 u31 u21 z a0)
-    have u38 : ¬ v239 := fun z => c244 u4 u37 z
-    have u39 : ¬ v255 := fun z => c257 u24 u36 z
-    exact c767 u34 u38 u39 a0
-  have c866 : v209 → (¬ v239) → v106 → v173 → (¬ v262) → (¬ v135) → v53 → (¬ v69) → v88 → (¬ v237) → v244 → (¬ v172) → v0 → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v70 := fromNegation (fun z => c38 a6 z a13)
-    have u8 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u9 : ¬ v24 := fun z => c116 a12 z u7
-    have u10 : ¬ v6 := fun z => c133 z a6 a13
-    have u11 : ¬ v177 := fun z => c161 a6 a13 z
-    have u12 : ¬ v200 := fun z => c247 u4 z a10
-    have u13 : ¬ v29 := fun z => c469 z a8 u9 a7
-    have u14 : ¬ v38 := fun z => c483 z u9 a7 a11
-    have u15 : v229 := fromNegation (fun z => c727 u4 u2 u11 z)
-    have u16 : ¬ v23 := fun z => c22 u3 z u13
-    have u17 : ¬ v213 := fun z => c84 a3 u11 z
-    have u18 : ¬ v249 := fun z => c272 u15 z u8
-    have u19 : ¬ v250 := fun z => c273 u15 z u5
-    have u20 : v62 := fromNegation (fun z => c349 u16 z a5 u12)
-    have u21 : v152 := fromNegation (fun z => c365 u14 z a9 u18)
-    have u22 : v134 := fromNegation (fun z => c690 u21 z u0 u17)
-    have u23 : v221 := fromNegation (fun z => c759 u6 a10 z u19)
-    have u24 : v63 := fromNegation (fun z => c47 u20 z u22)
-    have u25 : ¬ v143 := fun z => c181 u24 z u23
-    have u26 : ¬ v36 := fun z => c473 z u22 u9 a7
-    have u27 : v2 := fromNegation (fun z => c301 z u26 a5 u12)
-    have u28 : v246 := fromNegation (fun z => c364 u26 a5 u12 z)
-    have u29 : v255 := fromNegation (fun z => c767 u28 a1 z a4)
-    have u30 : ¬ v223 := fun z => c257 a3 z u29
-    have u31 : v111 := fromNegation (fun z => c657 a2 a0 z u30)
-    have u32 : ¬ v55 := fun z => c169 z u31 u23
-    have u33 : ¬ v37 := fun z => c415 u27 z u10 u32
-    have u34 : ¬ v13 := fun z => c420 z u22 u10 u32
-    have u35 : ¬ v5 := fun z => c439 z u34 a5 u12
-    have u36 : ¬ v51 := fun z => c543 z u33 u25 u30
-    exact c308 u35 u36 u1 a4
-  have c867 : v244 → v96 → v173 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : ¬ v221 := fun z => c211 a1 a2 z
-    have u7 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u8 : v250 := fromNegation (fun z => c759 u5 a0 u6 z)
-    have u9 : ¬ v213 := fun z => c209 a1 u7 z
-    have u10 : ¬ v229 := fun z => c273 z u8 u4
-    exact c741 u1 u0 u9 u10
-  have c868 : (¬ v135) → (¬ v6) → v109 → (¬ v54) → v173 → v198 → (¬ v262) → (¬ v29) → (¬ v143) → (¬ v24) → (¬ v69) → v221 → (¬ v213) → v209 → v53 → v88 → v244 → (¬ v172) → v0 → v97 → (¬ v38) → (¬ v249) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v237 := fun z => c242 u2 a5 z
-    have u4 : ¬ v239 := fun z => c244 u2 a5 z
-    have u5 : ¬ v200 := fun z => c247 u2 z a16
-    have u6 : v152 := fromNegation (fun z => c365 a20 z u3 a21)
-    have u7 : v134 := fromNegation (fun z => c690 u6 z u0 a12)
-    have u8 : ¬ v106 := fun z => c866 a13 u4 z a4 a6 a0 a14 a10 a15 u3 a16 a17 a18 a19
-    have u9 : ¬ v5 := fun z => c435 z a1 a3 u8
-    have u10 : ¬ v36 := fun z => c473 z u7 a9 a10
-    have u11 : v2 := fromNegation (fun z => c301 z u10 a0 u5)
-    have u12 : v51 := fromNegation (fun z => c308 u9 z u1 a6)
-    have u13 : v246 := fromNegation (fun z => c364 u10 a0 u5 z)
-    have u14 : v255 := fromNegation (fun z => c767 u13 u4 z a6)
-    have u15 : v1 := fromNegation (fun z => c12 z u11 a7)
-    have u16 : ¬ v32 := fun z => c127 u15 z a2
-    have u17 : ¬ v223 := fun z => c257 a4 z u14
-    have u18 : v111 := fromNegation (fun z => c542 u12 u16 z u17)
-    have u19 : v37 := fromNegation (fun z => c543 u12 z a8 u17)
-    have u20 : ¬ v55 := fun z => c169 z u18 a11
-    exact c415 u11 u19 a1 u20
-  have c869 : (¬ v135) → (¬ v152) → (¬ v54) → (¬ v238) → (¬ v6) → (¬ v38) → (¬ v198) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v2 := fromNegation (fun z => c303 z a5 a1 a3)
-    have u1 : v36 := fromNegation (fun z => c362 z a0 a6 a3)
-    exact c404 u0 u1 a4 a2
-  have c870 : (¬ v135) → (¬ v54) → (¬ v215) → (¬ v262) → v173 → v90 → v109 → v209 → v244 → (¬ v172) → v0 → v97 → (¬ v142) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u2)
-    have u9 : ¬ v200 := fun z => c247 u5 z a8
-    have u10 : ¬ v96 := fun z => c867 a8 z a4
-    have u11 : v53 := fromNegation (fun z => c342 u4 z u10 a9)
-    have u12 : v70 := fromNegation (fun z => c38 u11 z a11)
-    have u13 : ¬ v24 := fun z => c116 a10 z u12
-    have u14 : ¬ v6 := fun z => c133 z u11 a11
-    have u15 : ¬ v177 := fun z => c161 u11 a11 z
-    have u16 : v229 := fromNegation (fun z => c727 u5 u3 u15 z)
-    have u17 : ¬ v213 := fun z => c84 a4 u15 z
-    have u18 : ¬ v249 := fun z => c272 u16 z u8
-    have u19 : ¬ v250 := fun z => c273 u16 z u6
-    have u20 : v221 := fromNegation (fun z => c759 u7 a8 z u19)
-    have u21 : ¬ v69 := fun z => c189 z a4 u20
-    have u22 : ¬ v38 := fun z => c483 z u13 u21 a9
-    have u23 : ¬ v52 := fun z => c547 z a5 u21 a9
-    have u24 : ¬ v29 := fun z => c21 u4 z u23
-    have u25 : v88 := fromNegation (fun z => c335 u4 u23 z a12)
-    have u26 : ¬ v143 := fun z => c206 u25 z u20
-    have u27 : ¬ v198 := fun z => c868 a0 u14 a6 a1 a4 z a3 u24 u26 u13 u21 u20 u17 a7 u11 u25 a8 a9 a10 a11 u22 u18
-    have u28 : v237 := fromNegation (fun z => c96 u27 u3 z)
-    have u29 : ¬ v152 := fun z => c207 a5 z u28
-    have u30 : v238 := fromNegation (fun z => c869 a0 u29 a1 z u14 u22 u27)
-    have u31 : ¬ v252 := fun z => c270 u1 u30 z
-    have u32 : v50 := fromNegation (fun z => c372 z u31 u2 a3)
-    have u33 : v158 := fromNegation (fun z => c391 z u31 u2 a3)
-    have u34 : v36 := fromNegation (fun z => c536 u32 z a0 u9)
-    have u35 : v134 := fromNegation (fun z => c707 u33 z u0 a2)
-    exact c473 u34 u35 u13 u21
-  have c871 : (¬ v135) → v97 → (¬ v69) → v0 → (¬ v215) → (¬ v252) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v95 := fun z => c208 z u4 u2
-    have u6 : v50 := fromNegation (fun z => c372 z a5 u1 a6)
-    have u7 : v158 := fromNegation (fun z => c391 z a5 u1 a6)
-    have u8 : v134 := fromNegation (fun z => c707 u7 z u0 a4)
-    have u9 : ¬ v200 := fun z => c833 z
-    have u10 : v36 := fromNegation (fun z => c536 u6 z a0 u9)
-    have u11 : v53 := fromNegation (fun z => c468 u10 u3 z u5)
-    have u12 : v24 := fromNegation (fun z => c473 u10 u8 z a2)
-    have u13 : v70 := fromNegation (fun z => c38 u11 z a1)
-    exact c116 a3 u12 u13
-  have c872 : (¬ v135) → (¬ v152) → (¬ v54) → v0 → (¬ v172) → (¬ v69) → (¬ v198) → v97 → (¬ v215) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v95 := fun z => c208 z u3 u1
-    have u5 : v252 := fromNegation (fun z => c871 a0 a7 a5 a3 a8 z a9)
-    have u6 : ¬ v238 := fun z => c270 u0 z u5
-    have u7 : v36 := fromNegation (fun z => c362 z a0 a6 u6)
-    have u8 : v53 := fromNegation (fun z => c468 u7 u2 z u4)
-    have u9 : v70 := fromNegation (fun z => c38 u8 z a7)
-    have u10 : ¬ v24 := fun z => c116 a3 z u9
-    have u11 : ¬ v6 := fun z => c133 z u8 a7
-    have u12 : ¬ v38 := fun z => c483 z u10 a5 a4
-    exact c869 a0 a1 a2 u6 u11 u12 a6
-  have c873 : (¬ v262) → v254 → v106 → (¬ v96) → v69 → v209 → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v222 := fromNegation (fun z => c637 a2 a3 a6 z)
-    have u1 : v175 := fromNegation (fun z => c654 a2 a5 a3 z)
-    have u2 : v227 := fromNegation (fun z => c763 u0 a1 z a0)
-    exact c191 a4 u1 u2
-  have c874 : (¬ v106) → (¬ v227) → v97 → (¬ v173) → (¬ v96) → (¬ v31) → v254 → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v167 := fromNegation (fun z => c83 u3 z u1)
-    have u6 : ¬ v193 := fun z => c92 u0 z u2
-    have u7 : ¬ v208 := fun z => c251 u5 z u4
-    have u8 : ¬ v222 := fun z => c763 z a6 a1 a7
-    have u9 : ¬ v195 := fun z => c94 u6 z u7
-    have u10 : v30 := fromNegation (fun z => c357 z a4 a3 u8)
-    have u11 : ¬ v210 := fun z => c752 z u9 a1 a7
-    have u12 : ¬ v1 := fun z => c124 z u10 a2
-    exact c300 u12 a5 a0 u11
-  have c875 : (¬ v262) → v97 → (¬ v31) → v69 → (¬ v173) → v87 → (¬ v198) → (¬ v135) → (¬ v238) → (¬ v216) → (¬ v54) → v209 → (¬ v154) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : ¬ v158 := fun z => c77 a12 z a8
-    have u8 : ¬ v95 := fun z => c208 z u6 u3
-    have u9 : v36 := fromNegation (fun z => c362 z a7 a6 a8)
-    have u10 : v254 := fromNegation (fun z => c387 a7 a6 a8 z)
-    have u11 : v53 := fromNegation (fun z => c468 u9 u4 z u8)
-    have u12 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u13 : ¬ v6 := fun z => c133 z u11 a1
-    have u14 : ¬ v96 := fun z => c160 u11 z u12
-    have u15 : ¬ v106 := fun z => c873 a0 u10 z u14 a3 a11 a4
-    have u16 : v227 := fromNegation (fun z => c874 u15 z a1 a4 u14 a2 u10 a0)
-    have u17 : ¬ v175 := fun z => c191 a3 z u16
-    have u18 : ¬ v15 := fun z => c447 z u13 a10 u15
-    have u19 : v163 := fromNegation (fun z => c322 u18 z u2 a0)
-    have u20 : ¬ v93 := fun z => c646 z u19 u14 u17
-    have u21 : v134 := fromNegation (fun z => c714 u19 z u0 a9)
-    have u22 : v239 := fromNegation (fun z => c715 u19 a7 a6 z)
-    have u23 : ¬ v52 := fun z => c155 z a5 u21
-    have u24 : ¬ v255 := fun z => c271 u1 u22 z
-    have u25 : v91 := fromNegation (fun z => c337 u4 u23 z u7)
-    have u26 : v164 := fromNegation (fun z => c338 u4 u23 u20 z)
-    have u27 : ¬ v159 := fun z => c645 u25 z u14 u17
-    exact c724 u26 u27 u24 a0
-  have c876 : (¬ v135) → (¬ v54) → v209 → v97 → (¬ v262) → v226 → (¬ v215) → (¬ v198) → (¬ v173) → (¬ v31) → v87 → (¬ v216) → (¬ v154) → v0 → (¬ v172) → v90 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v167 := fromNegation (fun z => c83 u6 z u3)
-    have u9 : ¬ v193 := fun z => c92 u0 z u5
-    have u10 : v237 := fromNegation (fun z => c96 a7 u3 z)
-    have u11 : ¬ v152 := fun z => c207 a15 z u10
-    have u12 : ¬ v95 := fun z => c208 z u6 u3
-    have u13 : ¬ v208 := fun z => c251 u8 z u7
-    have u14 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u15 : ¬ v200 := fun z => c833 z
-    have u16 : v69 := fromNegation (fun z => c872 a0 u11 a1 a13 a14 z a7 a3 a6 a4)
-    have u17 : v238 := fromNegation (fun z => c875 a4 a3 a9 u16 a8 a10 a7 a0 z a11 a1 a2 a12)
-    have u18 : ¬ v195 := fun z => c94 u9 z u13
-    have u19 : ¬ v24 := fun z => c142 z u16 u14
-    have u20 : ¬ v252 := fun z => c270 u1 u17 z
-    have u21 : v21 := fromNegation (fun z => c329 z u20 u2 a4)
-    have u22 : v50 := fromNegation (fun z => c372 z u20 u2 a4)
-    have u23 : v158 := fromNegation (fun z => c391 z u20 u2 a4)
-    have u24 : v204 := fromNegation (fun z => c399 z u20 u2 a4)
-    have u25 : v36 := fromNegation (fun z => c536 u22 z a0 u15)
-    have u26 : v134 := fromNegation (fun z => c707 u23 z u0 a6)
-    have u27 : v206 := fromNegation (fun z => c773 u24 a1 u25 u19 a5 a3 u26 z)
-    have u28 : v53 := fromNegation (fun z => c468 u25 u4 z u12)
-    have u29 : v227 := fromNegation (fun z => c750 u27 u18 z a4)
-    have u30 : ¬ v6 := fun z => c133 z u28 a3
-    have u31 : ¬ v96 := fun z => c160 u28 z u14
-    have u32 : ¬ v175 := fun z => c191 u16 z u29
-    have u33 : v106 := fromNegation (fun z => c464 u21 u30 a1 z)
-    exact c654 u33 a2 u31 u32
-  have c877 : (¬ v262) → (¬ v127) → (¬ v237) → (¬ v53) → (¬ v46) → (¬ v173) → (¬ v6) → (¬ v250) → v2 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v95 := fun z => c208 z u2 u1
-    have u4 : ¬ v35 := fun z => c402 a8 z a6 a3
-    have u5 : ¬ v4 := fun z => c407 z a6 a3 u3
-    have u6 : ¬ v47 := fun z => c510 z u4 a1 a5
-    have u7 : ¬ v51 := fun z => c544 z u6 a2 a7
-    have u8 : ¬ v5 := fun z => c15 u5 z a4
-    exact c308 u8 u7 u0 a0
-  have c878 : (¬ v262) → (¬ v53) → v109 → (¬ v173) → (¬ v52) → (¬ v154) → (¬ v250) → (¬ v111) → (¬ v237) → v2 → (¬ v249) → (¬ v36) → v198 → (¬ v10) → (¬ v135) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v29 := fun z => c21 u2 z a4
-    have u6 : ¬ v23 := fun z => c22 u2 z u5
-    have u7 : ¬ v95 := fun z => c208 z u4 u1
-    have u8 : ¬ v126 := fun z => c221 z u4 u1
-    have u9 : v86 := fromNegation (fun z => c330 u2 a4 z u8)
-    have u10 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v1 := fromNegation (fun z => c12 z a9 u5)
-    have u13 : ¬ v32 := fun z => c127 u12 z a2
-    have u14 : ¬ v127 := fun z => c200 u9 z u10
-    have u15 : v62 := fromNegation (fun z => c349 u6 z a14 u11)
-    have u16 : ¬ v7 := fun z => c405 z u15 a13 u7
-    have u17 : ¬ v43 := fun z => c502 z a12 u13 a7
-    have u18 : ¬ v38 := fun z => c28 a11 z u17
-    have u19 : ¬ v46 := fun z => c30 u17 z u11
-    have u20 : v152 := fromNegation (fun z => c365 u18 z a8 a10)
-    have u21 : v6 := fromNegation (fun z => c877 a0 u14 a8 a1 u19 a3 z a6 a9)
-    have u22 : ¬ v55 := fun z => c135 u21 z a2
-    have u23 : ¬ v47 := fun z => c507 z u2 u22 a7
-    have u24 : ¬ v51 := fun z => c544 z u23 a8 a6
-    have u25 : ¬ v65 := fun z => c556 z u20 u22 a7
-    have u26 : v5 := fromNegation (fun z => c308 z u24 u0 a0)
-    exact c437 u26 u16 u25 a5
-  have c879 : (¬ v262) → v89 → v103 → (¬ v172) → (¬ v135) → v109 → (¬ v54) → v97 → v226 → (¬ v215) → (¬ v31) → (¬ v216) → v0 → v244 → (¬ v142) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v90 := fromNegation (fun z => c50 z a2 a4)
-    have u8 : v87 := fromNegation (fun z => c51 z a2 a4)
-    have u9 : v257 := fromNegation (fun z => c111 z u6 u1)
-    have u10 : ¬ v95 := fun z => c208 z u5 u2
-    have u11 : ¬ v200 := fun z => c247 u5 z a13
-    have u12 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u13 : ¬ v154 := fun z => c71 a4 z u11
-    have u14 : ¬ v138 := fun z => c72 a4 z u11
-    have u15 : v209 := fromNegation (fun z => c389 u14 z u1 a0)
-    have u16 : ¬ v173 := fun z => c870 a4 a6 a9 a0 z u7 a5 u15 a13 a3 a12 a7 a14
-    have u17 : v198 := fromNegation (fun z => c876 a4 a6 u15 a7 a0 a8 a9 z u16 a10 u8 a11 u13 a12 a3 u7)
-    have u18 : ¬ v237 := fun z => c242 u5 u17 z
-    have u19 : ¬ v239 := fun z => c244 u5 u17 z
-    have u20 : v96 := fromNegation (fun z => c604 a2 u17 z u16)
-    have u21 : v221 := fromNegation (fun z => c726 u5 u2 u16 z)
-    have u22 : ¬ v10 := fun z => c138 z u20 u12
-    have u23 : ¬ v53 := fun z => c160 z u20 u12
-    have u24 : ¬ v213 := fun z => c209 u20 u12 z
-    have u25 : ¬ v249 := fun z => c267 u21 z u9
-    have u26 : ¬ v250 := fun z => c268 u21 z u6
-    have u27 : v168 := fromNegation (fun z => c339 u3 u23 u10 z)
-    have u28 : ¬ v36 := fun z => c468 z u3 u23 u10
-    have u29 : v223 := fromNegation (fun z => c733 u27 u15 u16 z)
-    have u30 : v2 := fromNegation (fun z => c301 z u28 a4 u11)
-    have u31 : v246 := fromNegation (fun z => c364 u28 a4 u11 z)
-    have u32 : v255 := fromNegation (fun z => c767 u31 u19 z a0)
-    have u33 : ¬ v111 := fun z => c219 z u29 u32
-    have u34 : ¬ v143 := fun z => c234 z u29 u32
-    have u35 : v88 := fromNegation (fun z => c602 a2 u17 z u34)
-    have u36 : v52 := fromNegation (fun z => c878 a0 u23 a5 u16 z u13 u26 u33 u18 u30 u25 u28 u17 u22 a4)
-    have u37 : ¬ v6 := fun z => c132 z u36 a1
-    have u38 : ¬ v134 := fun z => c155 u36 u8 z
-    have u39 : ¬ v141 := fun z => c156 u36 u35 z
-    have u40 : ¬ v35 := fun z => c402 u30 z u37 u23
-    have u41 : ¬ v152 := fun z => c690 z u38 u0 u24
-    have u42 : ¬ v127 := fun z => c69 z u39 u12
-    have u43 : v38 := fromNegation (fun z => c365 z u41 u18 u25)
-    have u44 : ¬ v43 := fun z => c494 z u40 u42 a3
-    exact c28 u28 u43 u44
-  have c880 : (¬ v262) → v221 → v103 → (¬ v142) → v198 → (¬ v173) → v0 → v141 → v89 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v95 := fun z => c208 z u4 u1
-    have u6 : ¬ v126 := fun z => c221 z u4 u1
-    have u7 : ¬ v239 := fun z => c244 u4 a4 z
-    have u8 : v96 := fromNegation (fun z => c604 a2 a4 z a5)
-    have u9 : v127 := fromNegation (fun z => c687 a9 a4 z a5)
-    have u10 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : ¬ v53 := fun z => c160 z u8 u10
-    have u13 : ¬ v86 := fun z => c200 z u9 u10
-    have u14 : v52 := fromNegation (fun z => c330 u2 z u13 u6)
-    have u15 : v168 := fromNegation (fun z => c339 u2 u12 u5 z)
-    have u16 : v64 := fromNegation (fun z => c35 u14 z a8)
-    have u17 : ¬ v23 := fun z => c114 a6 z u16
-    have u18 : ¬ v6 := fun z => c132 z u14 a8
-    have u19 : ¬ v88 := fun z => c156 u14 z a7
-    have u20 : ¬ v4 := fun z => c407 z u18 u12 u5
-    have u21 : v143 := fromNegation (fun z => c602 a2 a4 u19 z)
-    have u22 : ¬ v63 := fun z => c181 z u21 a1
-    have u23 : ¬ v43 := fun z => c488 z u17 u22 a3
-    have u24 : ¬ v46 := fun z => c30 u23 z u11
-    have u25 : v246 := fromNegation (fun z => c306 u20 u23 u11 z)
-    have u26 : v209 := fromNegation (fun z => c307 u20 u24 z u0)
-    have u27 : v223 := fromNegation (fun z => c733 u15 u26 a5 z)
-    have u28 : v255 := fromNegation (fun z => c767 u25 u7 z a0)
-    exact c234 u21 u27 u28
-  have c881 : v209 → (¬ v238) → v106 → v69 → (¬ v198) → v237 → (¬ v262) → (¬ v96) → (¬ v173) → (¬ v61) → (¬ v23) → (¬ v98) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : v181 := fromNegation (fun z => c638 a2 a11 z a1)
-    have u1 : ¬ v254 := fun z => c873 a6 z a2 a7 a3 a0 a8
-    have u2 : ¬ v129 := fun z => c230 z u0 a5
-    have u3 : v43 := fromNegation (fun z => c368 z a4 a1 u1)
-    exact c487 u3 a10 a9 u2
-  have c882 : (¬ v43) → v97 → (¬ v106) → v51 → v127 → (¬ v173) → (¬ v31) → (¬ v96) → (¬ v262) → (¬ v198) → (¬ v238) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : v4 := fromNegation (fun z => c304 z a0 a9 a10)
-    have u1 : v254 := fromNegation (fun z => c368 a0 a9 a10 z)
-    have u2 : v227 := fromNegation (fun z => c874 a2 z a1 a5 a7 a6 u1 a8)
-    have u3 : v1 := fromNegation (fun z => c14 z u0 a6)
-    have u4 : ¬ v30 := fun z => c124 u3 z a1
-    have u5 : ¬ v175 := fun z => c226 a4 z u2
-    exact c539 a3 u4 a7 u5
-  have c883 : (¬ v262) → v168 → (¬ v31) → (¬ v96) → v69 → v237 → (¬ v238) → v97 → (¬ v61) → (¬ v23) → (¬ v88) → (¬ v172) → (¬ v142) → v127 → (¬ v173) → (¬ v198) → (¬ v54) → (¬ v6) → v209 → (¬ v98) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v167 := fromNegation (fun z => c83 u6 z u3)
-    have u9 : ¬ v193 := fun z => c92 u0 z u5
-    have u10 : ¬ v208 := fun z => c251 u8 z u7
-    have u11 : v103 := fromNegation (fun z => c358 a2 z a15 a6)
-    have u12 : v252 := fromNegation (fun z => c397 a15 a6 z u2)
-    have u13 : ¬ v204 := fun z => c745 z u12 u0 a20
-    have u14 : v233 := fromNegation (fun z => c746 a18 u0 u5 z)
-    have u15 : ¬ v106 := fun z => c881 a18 a6 z a4 a15 a5 a0 a3 a14 a8 a9 a19
-    have u16 : ¬ v195 := fun z => c94 u9 z u10
-    have u17 : ¬ v149 := fun z => c240 z u14 u7
-    have u18 : v104 := fromNegation (fun z => c345 u4 a16 z u13)
-    have u19 : ¬ v5 := fun z => c435 z a17 a16 u15
-    have u20 : v89 := fromNegation (fun z => c612 u11 u3 z u17)
-    have u21 : v51 := fromNegation (fun z => c308 u19 z u2 a0)
-    have u22 : v43 := fromNegation (fun z => c882 z a7 u15 u21 a13 a14 a2 a3 a0 a15 a6)
-    have u23 : v129 := fromNegation (fun z => c487 u22 a9 a8 z)
-    have u24 : v63 := fromNegation (fun z => c488 u22 a9 z a12)
-    have u25 : v29 := fromNegation (fun z => c492 u22 z a10 a12)
-    have u26 : ¬ v1 := fun z => c122 z u25 u20
-    have u27 : ¬ v181 := fun z => c230 u23 z a5
-    have u28 : v210 := fromNegation (fun z => c300 u26 a2 u15 z)
-    have u29 : v239 := fromNegation (fun z => c734 a1 a18 u27 z)
-    have u30 : v227 := fromNegation (fun z => c752 u28 u16 z a0)
-    have u31 : ¬ v146 := fun z => c183 u24 z u30
-    have u32 : ¬ v255 := fun z => c271 u1 u29 z
-    have u33 : ¬ v205 := fun z => c650 u18 z a10 u31
-    exact c753 u28 u33 u32 a0
-  have c884 : v209 → v69 → (¬ v54) → (¬ v96) → v52 → (¬ v262) → (¬ v6) → (¬ v31) → v237 → v97 → (¬ v172) → (¬ v142) → (¬ v173) → (¬ v198) → (¬ v174) → (¬ v98) → (¬ v216) → v103 → v0 → v141 → v128 → v89 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v64 := fromNegation (fun z => c35 a4 z a21)
-    have u8 : v167 := fromNegation (fun z => c83 u5 z u3)
-    have u9 : ¬ v193 := fun z => c92 u0 z u4
-    have u10 : ¬ v23 := fun z => c114 a18 z u7
-    have u11 : ¬ v86 := fun z => c154 a4 z a20
-    have u12 : ¬ v88 := fun z => c156 a4 z a19
-    have u13 : ¬ v126 := fun z => c221 z u5 u3
-    have u14 : ¬ v208 := fun z => c251 u8 z u6
-    have u15 : v127 := fromNegation (fun z => c597 a17 u11 z a10)
-    have u16 : v171 := fromNegation (fun z => c725 u5 u3 z u4)
-    have u17 : ¬ v195 := fun z => c94 u9 z u14
-    have u18 : ¬ v61 := fun z => c173 z u15 u16
-    have u19 : v168 := fromNegation (fun z => c348 u10 u18 u13 z)
-    have u20 : v238 := fromNegation (fun z => c883 a5 u19 a7 a3 a1 a8 z a9 u18 u10 u12 a10 a11 u15 a12 a13 a2 a6 a0 a15 a16)
-    have u21 : ¬ v252 := fun z => c270 u1 u20 z
-    have u22 : v21 := fromNegation (fun z => c329 z u21 u2 a5)
-    have u23 : v204 := fromNegation (fun z => c399 z u21 u2 a5)
-    have u24 : v106 := fromNegation (fun z => c464 u22 a6 a2 z)
-    have u25 : ¬ v104 := fun z => c630 z u23 a3 a14
-    have u26 : v175 := fromNegation (fun z => c654 u24 a0 a3 z)
-    have u27 : ¬ v227 := fun z => c191 a1 u26 z
-    have u28 : v206 := fromNegation (fun z => c310 a6 a2 u25 z)
-    exact c750 u28 u17 u27 a5
-  have c885 : (¬ v262) → (¬ v96) → (¬ v87) → (¬ v54) → v69 → v209 → (¬ v174) → (¬ v173) → (¬ v6) → (¬ v198) → (¬ v31) → v237 → v97 → (¬ v172) → (¬ v142) → (¬ v98) → (¬ v216) → v103 → v0 → v141 → v128 → v89 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : ¬ v126 := fun z => c221 z u5 u2
-    have u7 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u8 : ¬ v52 := fun z => c884 a5 a4 a3 a1 z a0 a8 a10 a11 a12 a13 a14 a7 a9 a6 a15 a16 a17 a18 a19 a20 a21
-    have u9 : v86 := fromNegation (fun z => c330 u3 u8 z u6)
-    have u10 : v136 := fromNegation (fun z => c332 u3 u8 a2 z)
-    have u11 : v138 := fromNegation (fun z => c333 u3 u8 a2 z)
-    have u12 : v140 := fromNegation (fun z => c334 u3 u8 a2 z)
-    have u13 : ¬ v4 := fun z => c406 z a8 u8 a2
-    have u14 : ¬ v127 := fun z => c200 u9 z u7
-    have u15 : ¬ v204 := fun z => c698 u10 z u14 a6
-    have u16 : v222 := fromNegation (fun z => c703 u11 u14 a7 z)
-    have u17 : v175 := fromNegation (fun z => c709 u11 a5 u14 z)
-    have u18 : ¬ v227 := fun z => c191 a4 u17 z
-    have u19 : v252 := fromNegation (fun z => c399 u15 z u1 a0)
-    have u20 : ¬ v254 := fun z => c763 u16 z u18 a0
-    have u21 : ¬ v238 := fun z => c270 u0 z u19
-    have u22 : v43 := fromNegation (fun z => c304 u13 z a9 u21)
-    have u23 : v90 := fromNegation (fun z => c484 u22 u3 u8 z)
-    have u24 : ¬ v152 := fun z => c600 u23 z a1 a7
-    exact c719 u12 u24 u21 u20
-  have c886 : (¬ v262) → (¬ v52) → v43 → (¬ v96) → v69 → v222 → (¬ v238) → v237 → v19 → (¬ v6) → (¬ v87) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v140 := fromNegation (fun z => c334 u1 a1 a10 z)
-    have u3 : v93 := fromNegation (fun z => c450 a8 a9 a1 z)
-    have u4 : v90 := fromNegation (fun z => c484 a2 u1 a1 z)
-    have u5 : v163 := fromNegation (fun z => c720 u2 z u0 a0)
-    have u6 : ¬ v152 := fun z => c207 u4 z a7
-    have u7 : v175 := fromNegation (fun z => c646 u3 u5 a3 z)
-    have u8 : v254 := fromNegation (fun z => c719 u2 u6 a6 z)
-    have u9 : v227 := fromNegation (fun z => c763 a5 u8 z a0)
-    exact c191 a4 u7 u9
-  have c887 : (¬ v262) → v89 → v103 → v69 → v237 → v0 → v128 → (¬ v172) → (¬ v96) → (¬ v87) → (¬ v174) → (¬ v54) → (¬ v173) → (¬ v198) → (¬ v31) → v97 → (¬ v142) → (¬ v216) → v141 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v182 := fromNegation (fun z => c82 u5 z u2)
-    have u7 : v53 := fromNegation (fun z => c342 u3 z a8 a7)
-    have u8 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u9 : ¬ v200 := fun z => c833 z
-    have u10 : ¬ v6 := fun z => c133 z u7 a15
-    have u11 : ¬ v98 := fun z => c163 u7 z u6
-    have u12 : ¬ v209 := fun z => c885 a0 a8 a9 a11 a3 z a10 a12 u10 a13 a14 a4 a15 a7 a16 u11 a17 a2 a5 a18 a6 a1
-    have u13 : v19 := fromNegation (fun z => c327 z u12 u1 a0)
-    have u14 : v46 := fromNegation (fun z => c370 z u12 u1 a0)
-    have u15 : v106 := fromNegation (fun z => c384 z u12 u1 a0)
-    have u16 : v222 := fromNegation (fun z => c637 u15 a8 a12 z)
-    have u17 : ¬ v206 := fun z => c751 z u12 u1 a0
-    have u18 : v43 := fromNegation (fun z => c30 z u14 u9)
-    have u19 : v104 := fromNegation (fun z => c310 u10 a11 z u17)
-    have u20 : ¬ v204 := fun z => c630 u19 z a8 a10
-    have u21 : v252 := fromNegation (fun z => c399 u20 z u1 a0)
-    have u22 : ¬ v238 := fun z => c270 u0 z u21
-    have u23 : v181 := fromNegation (fun z => c638 u15 u11 z u22)
-    have u24 : v52 := fromNegation (fun z => c886 a0 z u18 a8 a3 u16 u22 a4 u13 u10 a9)
-    have u25 : v64 := fromNegation (fun z => c35 u24 z a1)
-    have u26 : ¬ v23 := fun z => c114 a5 z u25
-    have u27 : ¬ v86 := fun z => c154 u24 z a6
-    have u28 : ¬ v129 := fun z => c230 z u23 a4
-    have u29 : v61 := fromNegation (fun z => c487 u18 u26 z u28)
-    have u30 : v127 := fromNegation (fun z => c597 a2 u27 z a7)
-    exact c173 u29 u30 u8
-  have c888 : v189 → v89 → (¬ v209) → v221 → (¬ v238) → (¬ v30) → (¬ v142) → v0 → v141 → (¬ v262) → v170 → v237 → (¬ v53) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v182 := fromNegation (fun z => c82 u3 z u1)
-    have u5 : ¬ v126 := fun z => c221 z u3 u1
-    have u6 : v19 := fromNegation (fun z => c327 z a2 u0 a9)
-    have u7 : v46 := fromNegation (fun z => c370 z a2 u0 a9)
-    have u8 : v106 := fromNegation (fun z => c384 z a2 u0 a9)
-    have u9 : v138 := fromNegation (fun z => c389 z a2 u0 a9)
-    have u10 : ¬ v200 := fun z => c833 z
-    have u11 : v43 := fromNegation (fun z => c30 z u7 u10)
-    have u12 : v98 := fromNegation (fun z => c485 u11 u2 a12 z)
-    have u13 : ¬ v181 := fun z => c215 u12 z a11
-    have u14 : v129 := fromNegation (fun z => c704 u9 z u13 a4)
-    have u15 : v254 := fromNegation (fun z => c739 a10 u13 a4 z)
-    have u16 : ¬ v86 := fun z => c201 z u14 u4
-    have u17 : v52 := fromNegation (fun z => c330 u2 z u16 u5)
-    have u18 : v64 := fromNegation (fun z => c35 u17 z a1)
-    have u19 : ¬ v23 := fun z => c114 a7 z u18
-    have u20 : ¬ v88 := fun z => c156 u17 z a8
-    have u21 : v63 := fromNegation (fun z => c488 u11 u19 z a6)
-    have u22 : v29 := fromNegation (fun z => c492 u11 z u20 a6)
-    have u23 : ¬ v1 := fun z => c122 z u22 a1
-    have u24 : ¬ v143 := fun z => c181 u21 z a3
-    have u25 : v101 := fromNegation (fun z => c449 u6 u23 a5 z)
-    have u26 : v222 := fromNegation (fun z => c636 u8 u20 u24 z)
-    have u27 : v146 := fromNegation (fun z => c649 u25 a0 u20 z)
-    have u28 : v227 := fromNegation (fun z => c763 u26 u15 z a9)
-    exact c183 u21 u27 u28
-  have c889 : (¬ v262) → v63 → v106 → v209 → (¬ v88) → v254 → (¬ v143) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v222 := fromNegation (fun z => c636 a2 a4 a6 z)
-    have u1 : v146 := fromNegation (fun z => c652 a2 a3 a4 z)
-    have u2 : v227 := fromNegation (fun z => c763 u0 a5 z a0)
-    exact c183 a1 u1 u2
-  have c890 : (¬ v262) → v170 → v104 → v52 → (¬ v31) → (¬ v238) → v209 → v168 → v89 → v237 → v221 → (¬ v142) → (¬ v53) → (¬ v198) → v0 → v141 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v64 := fromNegation (fun z => c35 a3 z a8)
-    have u8 : v167 := fromNegation (fun z => c83 u5 z u2)
-    have u9 : ¬ v193 := fun z => c92 u0 z u4
-    have u10 : ¬ v23 := fun z => c114 a14 z u7
-    have u11 : ¬ v6 := fun z => c132 z a3 a8
-    have u12 : ¬ v88 := fun z => c156 a3 z a15
-    have u13 : ¬ v95 := fun z => c208 z u5 u2
-    have u14 : ¬ v208 := fun z => c251 u8 z u6
-    have u15 : ¬ v4 := fun z => c407 z u11 a12 u13
-    have u16 : ¬ v195 := fun z => c94 u9 z u14
-    have u17 : v43 := fromNegation (fun z => c304 u15 z a13 a5)
-    have u18 : v98 := fromNegation (fun z => c485 u17 u3 a12 z)
-    have u19 : v63 := fromNegation (fun z => c488 u17 u10 z a11)
-    have u20 : v29 := fromNegation (fun z => c492 u17 z u12 a11)
-    have u21 : ¬ v1 := fun z => c122 z u20 a8
-    have u22 : ¬ v143 := fun z => c181 u19 z a10
-    have u23 : ¬ v181 := fun z => c215 u18 z a9
-    have u24 : v239 := fromNegation (fun z => c734 a7 a6 u23 z)
-    have u25 : v254 := fromNegation (fun z => c739 a1 u23 a5 z)
-    have u26 : ¬ v106 := fun z => c889 a0 u19 z a6 u12 u25 u22
-    have u27 : ¬ v255 := fun z => c271 u1 u24 z
-    have u28 : v210 := fromNegation (fun z => c300 u21 a4 u26 z)
-    have u29 : v227 := fromNegation (fun z => c752 u28 u16 z a0)
-    have u30 : v205 := fromNegation (fun z => c753 u28 z u27 a0)
-    have u31 : ¬ v146 := fun z => c183 u19 z u29
-    exact c650 a2 u30 u12 u31
-  have c891 : (¬ v262) → (¬ v53) → v69 → (¬ v198) → (¬ v238) → v237 → (¬ v173) → (¬ v87) → (¬ v31) → v168 → v170 → v89 → v221 → (¬ v142) → v0 → v141 → v189 → (¬ v30) → (¬ v54) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v182 := fromNegation (fun z => c82 u5 z u2)
-    have u7 : ¬ v126 := fun z => c221 z u5 u2
-    have u8 : v252 := fromNegation (fun z => c397 a3 a4 z u1)
-    have u9 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u10 : ¬ v204 := fun z => c745 z u8 u0 a19
-    have u11 : v209 := fromNegation (fun z => c888 a16 a11 z a12 a4 a17 a13 a14 a15 a0 a10 a5 a1)
-    have u12 : v104 := fromNegation (fun z => c345 u3 a18 z u10)
-    have u13 : ¬ v52 := fun z => c890 a0 a10 u12 z a8 a4 u11 a9 a11 a5 a12 a13 a1 a3 a14 a15
-    have u14 : v86 := fromNegation (fun z => c330 u3 u13 z u7)
-    have u15 : v138 := fromNegation (fun z => c333 u3 u13 a7 z)
-    have u16 : ¬ v127 := fun z => c200 u14 z u9
-    have u17 : ¬ v129 := fun z => c201 u14 z u6
-    have u18 : v222 := fromNegation (fun z => c703 u15 u16 a6 z)
-    have u19 : v181 := fromNegation (fun z => c704 u15 u17 z a4)
-    have u20 : v175 := fromNegation (fun z => c709 u15 u11 u16 z)
-    have u21 : ¬ v227 := fun z => c191 a2 u20 z
-    have u22 : ¬ v98 := fun z => c215 z u19 a5
-    have u23 : ¬ v43 := fun z => c485 z u3 a1 u22
-    have u24 : ¬ v254 := fun z => c763 u18 z u21 a0
-    exact c368 u23 a3 a4 u24
-  have c892 : v204 → (¬ v52) → (¬ v174) → (¬ v87) → False := fun a0 a1 a2 a3 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v126 := fun z => c221 z u3 u0
-    have u5 : v86 := fromNegation (fun z => c330 u1 a1 z u4)
-    have u6 : v136 := fromNegation (fun z => c332 u1 a1 a3 z)
-    have u7 : v127 := fromNegation (fun z => c698 u6 a0 z a2)
-    have u8 : v171 := fromNegation (fun z => c725 u3 u0 z u2)
-    exact c200 u5 u7 u8
-  have c893 : v226 → (¬ v198) → (¬ v54) → (¬ v142) → v89 → v0 → v141 → v69 → (¬ v87) → (¬ v262) → v237 → (¬ v173) → (¬ v31) → v221 → (¬ v216) → v103 → v128 → (¬ v172) → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v167 := fromNegation (fun z => c83 u6 z u3)
-    have u9 : ¬ v193 := fun z => c92 u0 z u5
-    have u10 : ¬ v174 := fun z => c190 a7 z a0
-    have u11 : ¬ v95 := fun z => c208 z u6 u3
-    have u12 : ¬ v208 := fun z => c251 u8 z u7
-    have u13 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u14 : ¬ v200 := fun z => c833 z
-    have u15 : v96 := fromNegation (fun z => c887 a9 a4 a15 a7 a10 a5 a16 a17 z a8 u10 a2 a11 a1 a12 a18 a3 a14 a6)
-    have u16 : ¬ v195 := fun z => c94 u9 z u12
-    have u17 : ¬ v30 := fun z => c152 z u15 u13
-    have u18 : ¬ v53 := fun z => c160 z u15 u13
-    have u19 : v168 := fromNegation (fun z => c339 u4 u18 u11 z)
-    have u20 : v170 := fromNegation (fun z => c341 u4 u18 u11 z)
-    have u21 : v189 := fromNegation (fun z => c740 u20 z u2 a9)
-    have u22 : v238 := fromNegation (fun z => c891 a9 u18 a7 a1 z a10 a11 a8 a12 u19 u20 a4 a13 a3 a5 a6 u21 u17 a2 a14)
-    have u23 : ¬ v252 := fun z => c270 u1 u22 z
-    have u24 : v21 := fromNegation (fun z => c329 z u23 u2 a9)
-    have u25 : v204 := fromNegation (fun z => c399 z u23 u2 a9)
-    have u26 : v52 := fromNegation (fun z => c892 u25 z u10 a8)
-    have u27 : v64 := fromNegation (fun z => c35 u26 z a4)
-    have u28 : ¬ v23 := fun z => c114 a5 z u27
-    have u29 : ¬ v6 := fun z => c132 z u26 a4
-    have u30 : ¬ v88 := fun z => c156 u26 z a6
-    have u31 : ¬ v4 := fun z => c407 z u29 u18 u11
-    have u32 : v43 := fromNegation (fun z => c463 u24 u31 z u14)
-    have u33 : v106 := fromNegation (fun z => c464 u24 u29 a2 z)
-    have u34 : v63 := fromNegation (fun z => c488 u32 u28 z a3)
-    have u35 : ¬ v145 := fun z => c182 u34 z a0
-    have u36 : ¬ v104 := fun z => c629 z u25 u30 u35
-    have u37 : v206 := fromNegation (fun z => c310 u29 a2 u36 z)
-    have u38 : v227 := fromNegation (fun z => c750 u37 u16 z a9)
-    have u39 : v209 := fromNegation (fun z => c751 u37 z u2 a9)
-    have u40 : ¬ v146 := fun z => c183 u34 z u38
-    exact c652 u33 u39 u30 u40
-  have c894 : v204 → v146 → (¬ v54) → (¬ v262) → v63 → (¬ v6) → (¬ v88) → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v167 := fromNegation (fun z => c83 u3 z u1)
-    have u6 : ¬ v193 := fun z => c92 u0 z u2
-    have u7 : ¬ v145 := fun z => c182 a4 z a7
-    have u8 : ¬ v227 := fun z => c183 a4 a1 z
-    have u9 : ¬ v208 := fun z => c251 u5 z u4
-    have u10 : ¬ v104 := fun z => c629 z a0 a6 u7
-    have u11 : ¬ v195 := fun z => c94 u6 z u9
-    have u12 : v206 := fromNegation (fun z => c310 a5 a2 u10 z)
-    exact c750 u12 u11 u8 a3
-  have c895 : v204 → (¬ v54) → v209 → (¬ v262) → v52 → v21 → (¬ v142) → v226 → (¬ v172) → v103 → v0 → v141 → v128 → v89 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v64 := fromNegation (fun z => c35 a4 z a13)
-    have u6 : v167 := fromNegation (fun z => c83 u3 z u1)
-    have u7 : ¬ v193 := fun z => c92 u0 z u2
-    have u8 : ¬ v23 := fun z => c114 a10 z u5
-    have u9 : ¬ v6 := fun z => c132 z a4 a13
-    have u10 : ¬ v86 := fun z => c154 a4 z a12
-    have u11 : ¬ v88 := fun z => c156 a4 z a11
-    have u12 : ¬ v95 := fun z => c208 z u3 u1
-    have u13 : ¬ v208 := fun z => c251 u6 z u4
-    have u14 : v106 := fromNegation (fun z => c464 a5 u9 a1 z)
-    have u15 : v127 := fromNegation (fun z => c597 a9 u10 z a8)
-    have u16 : v146 := fromNegation (fun z => c652 u14 a2 u11 z)
-    have u17 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u18 : ¬ v200 := fun z => c833 z
-    have u19 : ¬ v63 := fun z => c894 a0 u16 a1 a3 z u9 u11 a7
-    have u20 : ¬ v195 := fun z => c94 u7 z u13
-    have u21 : ¬ v174 := fun z => c225 u15 z a7
-    have u22 : ¬ v43 := fun z => c488 z u8 u19 a6
-    have u23 : v4 := fromNegation (fun z => c463 a5 z u22 u18)
-    have u24 : v53 := fromNegation (fun z => c407 u23 u9 z u12)
-    have u25 : ¬ v96 := fun z => c160 u24 z u17
-    have u26 : ¬ v104 := fun z => c630 z a0 u25 u21
-    have u27 : v175 := fromNegation (fun z => c654 u14 a2 u25 z)
-    have u28 : ¬ v227 := fun z => c226 u15 u27 z
-    have u29 : v206 := fromNegation (fun z => c310 u9 a1 u26 z)
-    exact c750 u29 u20 u28 a3
-  have c896 : (¬ v69) → v21 → (¬ v87) → (¬ v52) → v0 → v97 → (¬ v172) → v226 → v204 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v22 := fun z => c5 z
-    have u1 : ¬ v200 := fun z => c833 z
-    have u2 : v174 := fromNegation (fun z => c892 a8 a3 z a2)
-    have u3 : ¬ v96 := fun z => c212 z u2 a7
-    have u4 : v53 := fromNegation (fun z => c342 u0 z u3 a6)
-    have u5 : v70 := fromNegation (fun z => c38 u4 z a5)
-    have u6 : ¬ v24 := fun z => c116 a4 z u5
-    have u7 : ¬ v6 := fun z => c133 z u4 a5
-    have u8 : ¬ v4 := fun z => c406 z u7 a3 a2
-    have u9 : v43 := fromNegation (fun z => c463 a1 u8 z u1)
-    exact c490 u9 u6 a0 a6
-  have c897 : (¬ v262) → (¬ v252) → (¬ v54) → (¬ v69) → (¬ v142) → v0 → (¬ v172) → v103 → v141 → v128 → v89 → v226 → (¬ v87) → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v21 := fromNegation (fun z => c329 z a1 u0 a0)
-    have u2 : v204 := fromNegation (fun z => c399 z a1 u0 a0)
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : v52 := fromNegation (fun z => c896 a3 u1 a12 z a5 a13 a6 a11 u2)
-    have u5 : v64 := fromNegation (fun z => c35 u4 z a10)
-    have u6 : ¬ v23 := fun z => c114 a5 z u5
-    have u7 : ¬ v6 := fun z => c132 z u4 a10
-    have u8 : ¬ v88 := fun z => c156 u4 z a8
-    have u9 : ¬ v209 := fun z => c895 u2 a2 z a0 u4 u1 a4 a11 a6 a7 a5 a8 a9 a10
-    have u10 : v46 := fromNegation (fun z => c370 z u9 u0 a0)
-    have u11 : ¬ v206 := fun z => c751 z u9 u0 a0
-    have u12 : v43 := fromNegation (fun z => c30 z u10 u3)
-    have u13 : v104 := fromNegation (fun z => c310 u7 a2 z u11)
-    have u14 : v63 := fromNegation (fun z => c488 u12 u6 z a4)
-    have u15 : v145 := fromNegation (fun z => c629 u13 u2 u8 z)
-    exact c182 u14 u15 a11
-  have c898 : (¬ v69) → v128 → v43 → (¬ v129) → (¬ v23) → (¬ v172) → v0 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : v61 := fromNegation (fun z => c487 a2 a4 z a3)
-    have u1 : v24 := fromNegation (fun z => c490 a2 z a0 a5)
-    have u2 : v70 := fromNegation (fun z => c46 u0 z a1)
-    exact c116 a6 u1 u2
-  have c899 : (¬ v262) → v97 → (¬ v87) → (¬ v52) → (¬ v198) → (¬ v172) → (¬ v238) → v0 → v128 → (¬ v69) → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v29 := fun z => c21 u2 z a3
-    have u6 : ¬ v23 := fun z => c22 u2 z u5
-    have u7 : v182 := fromNegation (fun z => c82 u4 z u1)
-    have u8 : ¬ v126 := fun z => c221 z u4 u1
-    have u9 : v86 := fromNegation (fun z => c330 u2 a3 z u8)
-    have u10 : v138 := fromNegation (fun z => c333 u2 a3 a2 z)
-    have u11 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : ¬ v127 := fun z => c200 u9 z u11
-    have u14 : ¬ v129 := fun z => c201 u9 z u7
-    have u15 : v222 := fromNegation (fun z => c703 u10 u13 a10 z)
-    have u16 : ¬ v43 := fun z => c898 a9 a8 z u14 u6 a5 a7
-    have u17 : ¬ v46 := fun z => c30 u16 z u12
-    have u18 : v4 := fromNegation (fun z => c304 z u16 a4 a6)
-    have u19 : v254 := fromNegation (fun z => c368 u16 a4 a6 z)
-    have u20 : v209 := fromNegation (fun z => c370 u17 z u0 a0)
-    have u21 : v6 := fromNegation (fun z => c406 u18 z a3 a2)
-    have u22 : v175 := fromNegation (fun z => c709 u10 u20 u13 z)
-    have u23 : v227 := fromNegation (fun z => c763 u15 u19 z a0)
-    have u24 : ¬ v53 := fun z => c133 u21 z a1
-    have u25 : ¬ v96 := fun z => c213 z u22 u23
-    exact c342 u2 u24 u25 a5
-  have c900 : v209 → v127 → (¬ v54) → (¬ v262) → (¬ v96) → (¬ v6) → (¬ v173) → v97 → (¬ v31) → (¬ v198) → (¬ v238) → (¬ v172) → (¬ v69) → v0 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v53 := fromNegation (fun z => c342 u1 z a4 a11)
-    have u3 : v70 := fromNegation (fun z => c38 u2 z a7)
-    have u4 : ¬ v24 := fun z => c116 a13 z u3
-    have u5 : ¬ v43 := fun z => c490 z u4 a12 a11
-    have u6 : v4 := fromNegation (fun z => c304 z u5 a9 a10)
-    have u7 : v254 := fromNegation (fun z => c368 u5 a9 a10 z)
-    have u8 : v1 := fromNegation (fun z => c14 z u6 a8)
-    have u9 : ¬ v30 := fun z => c124 u8 z a7
-    have u10 : v222 := fromNegation (fun z => c357 u9 a4 a6 z)
-    have u11 : v227 := fromNegation (fun z => c763 u10 u7 z a3)
-    have u12 : ¬ v175 := fun z => c226 a1 z u11
-    have u13 : ¬ v51 := fun z => c539 z u9 a4 u12
-    have u14 : ¬ v106 := fun z => c654 z a0 a4 u12
-    have u15 : v5 := fromNegation (fun z => c308 z u13 u0 a3)
-    exact c435 u15 a5 a2 u14
-  have c901 : v209 → v89 → v168 → (¬ v262) → v52 → (¬ v31) → (¬ v238) → v104 → v237 → v221 → (¬ v142) → (¬ v198) → v0 → v141 → (¬ v6) → (¬ v54) → v127 → (¬ v173) → v97 → (¬ v172) → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v95 := fun z => c208 z u3 u0
-    have u5 : v171 := fromNegation (fun z => c725 u3 u0 z u2)
-    have u6 : v96 := fromNegation (fun z => c900 a0 a16 a15 a3 z a14 a17 a18 a5 a11 a6 a19 a20 a12)
-    have u7 : ¬ v53 := fun z => c160 z u6 u5
-    have u8 : v170 := fromNegation (fun z => c341 u1 u7 u4 z)
-    exact c890 a3 u8 a7 a4 a5 a6 a0 a2 a1 a8 a9 a10 u7 a11 a12 a13
-  have c902 : (¬ v262) → (¬ v142) → v97 → v0 → v141 → v89 → (¬ v172) → (¬ v173) → (¬ v31) → (¬ v54) → v103 → v128 → (¬ v87) → (¬ v216) → v226 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : ¬ v95 := fun z => c208 z u6 u3
-    have u8 : ¬ v126 := fun z => c221 z u6 u3
-    have u9 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u10 : v221 := fromNegation (fun z => c726 u6 u3 a7 z)
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : ¬ v198 := fun z => c880 a0 u10 a10 a1 z a7 a3 a4 a5 a15
-    have u13 : v237 := fromNegation (fun z => c96 u12 u3 z)
-    have u14 : ¬ v69 := fun z => c893 a14 u12 a9 a1 a5 a3 a4 z a12 a0 u13 a7 a8 u10 a13 a10 a11 a6 a2
-    have u15 : v252 := fromNegation (fun z => c897 a0 z a9 u14 a1 a3 a6 a10 a4 a11 a5 a14 a12 a2)
-    have u16 : ¬ v238 := fun z => c270 u1 z u15
-    have u17 : ¬ v204 := fun z => c745 z u15 u0 a13
-    have u18 : v52 := fromNegation (fun z => c899 a0 a2 a12 z u12 a6 u16 a3 a11 u14 a7)
-    have u19 : v64 := fromNegation (fun z => c35 u18 z a5)
-    have u20 : ¬ v23 := fun z => c114 a3 z u19
-    have u21 : ¬ v6 := fun z => c132 z u18 a5
-    have u22 : ¬ v86 := fun z => c154 u18 z a11
-    have u23 : v104 := fromNegation (fun z => c345 u4 a9 z u17)
-    have u24 : v127 := fromNegation (fun z => c597 a10 u22 z a6)
-    have u25 : ¬ v61 := fun z => c173 z u24 u9
-    have u26 : v168 := fromNegation (fun z => c348 u20 u25 u8 z)
-    have u27 : ¬ v209 := fun z => c901 z a5 u26 a0 u18 a8 u16 u23 u13 u10 a1 u12 a3 a4 u21 a9 u24 a7 a2 a6 u14
-    have u28 : v46 := fromNegation (fun z => c370 z u27 u2 a0)
-    have u29 : v43 := fromNegation (fun z => c30 z u28 u11)
-    have u30 : v24 := fromNegation (fun z => c490 u29 z u14 a6)
-    have u31 : ¬ v70 := fun z => c116 a3 u30 z
-    have u32 : ¬ v53 := fun z => c38 z u31 a2
-    have u33 : v170 := fromNegation (fun z => c341 u4 u32 u7 z)
-    have u34 : v96 := fromNegation (fun z => c342 u4 u32 z a6)
-    have u35 : v189 := fromNegation (fun z => c740 u33 z u2 a0)
-    have u36 : v30 := fromNegation (fun z => c888 u35 a5 u27 u10 u16 z a1 a3 a4 a0 u33 u13 u32)
-    exact c152 u36 u34 u9
-  have c903 : (¬ v262) → v103 → (¬ v172) → (¬ v142) → v0 → v226 → v244 → (¬ v216) → (¬ v178) → (¬ v215) → (¬ v149) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : ¬ v54 := fun z => c165 z a1 u2
-    have u9 : ¬ v200 := fun z => c247 u5 z a6
-    have u10 : v89 := fromNegation (fun z => c612 a1 u2 z a10)
-    have u11 : v97 := fromNegation (fun z => c613 a1 u2 z a8)
-    have u12 : v109 := fromNegation (fun z => c614 a1 u2 z u4)
-    have u13 : ¬ v31 := fun z => c23 u3 z u8
-    have u14 : v135 := fromNegation (fun z => c879 a0 u10 a1 a2 z u12 u8 u11 a5 a9 u13 a7 a4 a6 a3)
-    have u15 : ¬ v87 := fun z => c202 z u14 u2
-    have u16 : v128 := fromNegation (fun z => c691 u14 u2 z a8)
-    have u17 : v141 := fromNegation (fun z => c692 u14 u2 z u4)
-    have u18 : v173 := fromNegation (fun z => c902 a0 a3 u11 a4 u17 u10 a2 z u13 u8 a1 u16 u15 a7 a5 u14)
-    have u19 : ¬ v127 := fun z => c835 a6 z u18
-    have u20 : ¬ v96 := fun z => c867 a6 z u18
-    have u21 : v53 := fromNegation (fun z => c342 u3 z u20 a2)
-    have u22 : v86 := fromNegation (fun z => c597 a1 z u19 a2)
-    have u23 : v70 := fromNegation (fun z => c38 u21 z u11)
-    have u24 : ¬ v24 := fun z => c116 a4 z u23
-    have u25 : ¬ v6 := fun z => c133 z u21 u11
-    have u26 : ¬ v52 := fun z => c154 z u22 u16
-    have u27 : ¬ v177 := fun z => c161 u21 u11 z
-    have u28 : v138 := fromNegation (fun z => c333 u3 u26 u15 z)
-    have u29 : v88 := fromNegation (fun z => c335 u3 u26 z a3)
-    have u30 : ¬ v4 := fun z => c406 z u25 u26 u15
-    have u31 : v229 := fromNegation (fun z => c727 u5 u2 u27 z)
-    have u32 : ¬ v250 := fun z => c273 u31 z u6
-    have u33 : v221 := fromNegation (fun z => c759 u7 a6 z u32)
-    have u34 : ¬ v69 := fun z => c189 z u18 u33
-    have u35 : ¬ v143 := fun z => c206 u29 z u33
-    have u36 : ¬ v43 := fun z => c490 z u24 u34 a2
-    have u37 : v252 := fromNegation (fun z => c897 a0 z u8 u34 a3 a4 a2 a1 u17 u16 u10 a5 u15 u11)
-    have u38 : ¬ v46 := fun z => c30 u36 z u9
-    have u39 : ¬ v238 := fun z => c270 u0 z u37
-    have u40 : v198 := fromNegation (fun z => c304 u30 u36 z u39)
-    have u41 : v246 := fromNegation (fun z => c306 u30 u36 u9 z)
-    have u42 : v209 := fromNegation (fun z => c307 u30 u38 z u1)
-    have u43 : v223 := fromNegation (fun z => c711 u28 u42 u35 z)
-    have u44 : ¬ v239 := fun z => c244 u5 u40 z
-    have u45 : ¬ v255 := fun z => c257 u18 u43 z
-    exact c767 u41 u44 u45 a0
-  have c904 : (¬ v223) → (¬ v216) → v90 → (¬ v262) → v163 → (¬ v111) → (¬ v103) → (¬ v31) → (¬ v52) → (¬ v6) → v1 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v93 := fun z => c648 z a4 a5 a0
-    have u4 : v164 := fromNegation (fun z => c338 u1 a8 u3 z)
-    have u5 : ¬ v5 := fun z => c434 z a9 a8 u3
-    have u6 : v51 := fromNegation (fun z => c308 u5 z u0 a3)
-    have u7 : v201 := fromNegation (fun z => c540 u6 a7 a6 z)
-    have u8 : v32 := fromNegation (fun z => c542 u6 z a5 a0)
-    have u9 : ¬ v109 := fun z => c127 a10 u8 z
-    have u10 : ¬ v247 := fun z => c248 u2 u7 z
-    have u11 : ¬ v155 := fun z => c644 a2 z u9 a1
-    exact c723 u4 u11 u10 a3
-  have c905 : (¬ v262) → (¬ v239) → v173 → (¬ v52) → (¬ v6) → v90 → (¬ v216) → v55 → v244 → (¬ v31) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : ¬ v200 := fun z => c247 u4 z a8
-    have u8 : v1 := fromNegation (fun z => c298 z a9 a10 u7)
-    have u9 : v246 := fromNegation (fun z => c360 a9 a10 u7 z)
-    have u10 : ¬ v39 := fun z => c520 z a9 a10 u7
-    have u11 : v255 := fromNegation (fun z => c767 u9 a1 z a0)
-    have u12 : ¬ v223 := fun z => c257 a2 z u11
-    have u13 : v163 := fromNegation (fun z => c366 u10 z u1 a0)
-    have u14 : v111 := fromNegation (fun z => c904 u12 a6 a5 a0 u13 z a10 a9 a3 a4 u8)
-    have u15 : ¬ v221 := fun z => c169 a7 u14 z
-    have u16 : v250 := fromNegation (fun z => c759 u6 a8 u15 z)
-    have u17 : ¬ v229 := fun z => c273 z u16 u5
-    have u18 : v213 := fromNegation (fun z => c741 u2 u0 z u17)
-    have u19 : ¬ v109 := fun z => c167 a7 z u18
-    have u20 : ¬ v155 := fun z => c644 a5 z u19 a6
-    have u21 : ¬ v93 := fun z => c647 z u13 u19 a6
-    have u22 : v164 := fromNegation (fun z => c338 u3 a3 u21 z)
-    have u23 : ¬ v5 := fun z => c434 z a4 a3 u21
-    have u24 : v247 := fromNegation (fun z => c723 u22 u20 z a0)
-    have u25 : ¬ v201 := fun z => c248 u4 z u24
-    have u26 : v51 := fromNegation (fun z => c308 u23 z u1 a0)
-    exact c540 u26 a9 a10 u25
-  have c906 : (¬ v75) → (¬ v6) → (¬ v25) → (¬ v262) → (¬ v109) → v90 → (¬ v52) → (¬ v216) → v163 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v155 := fun z => c644 a5 z a4 a7
-    have u4 : ¬ v93 := fun z => c647 z a8 a4 a7
-    have u5 : v164 := fromNegation (fun z => c338 u1 a6 u4 z)
-    have u6 : ¬ v5 := fun z => c434 z a1 a6 u4
-    have u7 : v247 := fromNegation (fun z => c723 u5 u3 z a3)
-    have u8 : ¬ v201 := fun z => c248 u2 z u7
-    have u9 : v51 := fromNegation (fun z => c308 u6 z u0 a3)
-    exact c537 u9 a2 a0 u8
-  have c907 : (¬ v262) → v198 → v173 → (¬ v25) → (¬ v6) → (¬ v178) → v55 → v54 → v244 → (¬ v52) → (¬ v216) → v90 → v0 → v102 → (¬ v69) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : v166 := fromNegation (fun z => c81 u3 z a1)
-    have u7 : ¬ v239 := fun z => c244 u3 a1 z
-    have u8 : ¬ v200 := fun z => c247 u3 z a8
-    have u9 : v31 := fromNegation (fun z => c905 a0 u7 a2 a9 a4 a11 a10 a6 a8 z a15)
-    have u10 : v24 := fromNegation (fun z => c471 u9 a13 z a14)
-    have u11 : ¬ v70 := fun z => c116 a12 u10 z
-    have u12 : ¬ v75 := fun z => c565 z u2 u11 a5
-    have u13 : v246 := fromNegation (fun z => c353 a3 u12 u8 z)
-    have u14 : ¬ v34 := fun z => c517 z a3 u12 u8
-    have u15 : ¬ v39 := fun z => c519 z a3 u12 u8
-    have u16 : v255 := fromNegation (fun z => c767 u13 u7 z a0)
-    have u17 : ¬ v205 := fun z => c249 u6 z u16
-    have u18 : ¬ v223 := fun z => c257 a2 z u16
-    have u19 : v124 := fromNegation (fun z => c361 u14 z u1 a0)
-    have u20 : v163 := fromNegation (fun z => c366 u15 z u1 a0)
-    have u21 : v109 := fromNegation (fun z => c906 u12 a4 a3 a0 z a11 a9 a10 u20)
-    have u22 : ¬ v213 := fun z => c167 a6 u21 z
-    have u23 : v229 := fromNegation (fun z => c741 u2 u0 u22 z)
-    have u24 : ¬ v177 := fun z => c87 z a5 u23
-    have u25 : ¬ v250 := fun z => c273 u23 z u4
-    have u26 : ¬ v104 := fun z => c553 a7 z u11 u24
-    have u27 : v203 := fromNegation (fun z => c669 u19 u26 z u25)
-    have u28 : v221 := fromNegation (fun z => c759 u5 a8 z u25)
-    have u29 : ¬ v111 := fun z => c169 a6 z u28
-    have u30 : ¬ v76 := fun z => c568 z u27 u11 a5
-    have u31 : ¬ v93 := fun z => c648 z u20 u29 u18
-    have u32 : ¬ v5 := fun z => c434 z a4 a9 u31
-    have u33 : ¬ v51 := fun z => c538 z a3 u30 u17
-    exact c308 u32 u33 u1 a0
-  have c908 : (¬ v103) → (¬ v198) → (¬ v31) → (¬ v262) → False := fun a0 a1 a2 a3 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v238 := fromNegation (fun z => c358 a2 a0 a1 z)
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : ¬ v252 := fun z => c270 u0 u2 z
-    have u5 : v50 := fromNegation (fun z => c372 z u4 u1 a3)
-    exact c535 u5 a2 a0 u3
-  have c909 : (¬ v69) → (¬ v103) → (¬ v52) → v0 → v173 → (¬ v178) → (¬ v262) → v54 → v244 → (¬ v216) → (¬ v6) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : v228 := fromNegation (fun z => c2 z)
-    have u3 : ¬ v259 := fun z => c3 z
-    have u4 : v199 := fromNegation (fun z => c4 z)
-    have u5 : ¬ v22 := fun z => c5 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v62 := fromNegation (fun z => c34 a2 a7 z)
-    have u8 : ¬ v135 := fun z => c179 u7 z u4
-    have u9 : ¬ v200 := fun z => c247 u6 z a8
-    have u10 : ¬ v154 := fun z => c71 u8 z u9
-    have u11 : v90 := fromNegation (fun z => c336 u5 a2 z u10)
-    have u12 : v102 := fromNegation (fun z => c596 u11 z u0 u1)
-    have u13 : v74 := fromNegation (fun z => c40 a7 z u12)
-    have u14 : v55 := fromNegation (fun z => c41 a7 z u13)
-    have u15 : ¬ v25 := fun z => c118 a3 z u13
-    have u16 : ¬ v198 := fun z => c907 a6 z a4 u15 a10 a5 u14 a7 a8 a2 a9 u11 a3 u12 a0 a1
-    have u17 : v31 := fromNegation (fun z => c908 a1 u16 z a6)
-    have u18 : v24 := fromNegation (fun z => c471 u17 u12 z a0)
-    have u19 : ¬ v70 := fun z => c116 a3 u18 z
-    have u20 : ¬ v75 := fun z => c565 z u4 u19 a5
-    have u21 : v238 := fromNegation (fun z => c351 u15 u20 u16 z)
-    have u22 : ¬ v50 := fun z => c534 z u15 u20 u9
-    have u23 : ¬ v252 := fun z => c270 u2 u21 z
-    exact c372 u22 u23 u3 a6
-  have c910 : v54 → (¬ v172) → (¬ v127) → (¬ v61) → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : ¬ v243 := fun z => c246 u4 u1 z
-    have u6 : ¬ v102 := fun z => c545 a0 z a3 a2
-    have u7 : ¬ v57 := fun z => c548 z a3 a2 a1
-    have u8 : ¬ v117 := fun z => c616 z u6 u0 u3
-    exact c347 u2 u7 u8 u5
-  have c911 : v31 → (¬ v69) → (¬ v216) → (¬ v172) → (¬ v24) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : ¬ v102 := fun z => c471 a0 z a4 a1
-    have u3 : ¬ v33 := fun z => c482 z a4 a1 a3
-    have u4 : ¬ v43 := fun z => c490 z a4 a1 a3
-    have u5 : ¬ v124 := fun z => c667 z u2 u0 a2
-    have u6 : ¬ v200 := fun z => c833 z
-    have u7 : ¬ v49 := fun z => c29 u4 z u6
-    have u8 : v34 := fromNegation (fun z => c361 z u5 u1 a5)
-    exact c27 u3 u8 u7
-  have c912 : (¬ v74) → v54 → False := fun a0 a1 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : ¬ v102 := fun z => c40 a1 a0 z
-    have u7 : ¬ v243 := fun z => c246 u5 u2 z
-    have u8 : ¬ v57 := fun z => c549 z a0 u0 u1
-    have u9 : ¬ v117 := fun z => c616 z u6 u0 u4
-    exact c347 u3 u8 u9 u7
-  have c913 : (¬ v178) → (¬ v70) → (¬ v62) → v61 → v0 → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v128 := fun z => c46 a3 a1 z
-    have u2 : ¬ v23 := fun z => c113 a4 z a3
-    have u3 : ¬ v135 := fun z => c691 z u0 u1 a0
-    have u4 : ¬ v200 := fun z => c833 z
-    exact c349 u2 a2 u3 u4
-  have c914 : v31 → (¬ v69) → (¬ v25) → (¬ v87) → (¬ v118) → (¬ v178) → v54 → (¬ v6) → (¬ v96) → v244 → (¬ v172) → v0 → (¬ v262) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v167 := fromNegation (fun z => c83 u5 z u3)
-    have u9 : ¬ v126 := fun z => c221 z u5 u3
-    have u10 : ¬ v200 := fun z => c247 u5 z a9
-    have u11 : ¬ v208 := fun z => c251 u8 z u6
-    have u12 : v171 := fromNegation (fun z => c725 u5 u3 z u4)
-    have u13 : v233 := fromNegation (fun z => c758 u7 a9 u4 z)
-    have u14 : v24 := fromNegation (fun z => c911 a0 a1 a13 a10 z a12)
-    have u15 : ¬ v70 := fun z => c116 a11 u14 z
-    have u16 : ¬ v149 := fun z => c240 z u13 u6
-    have u17 : ¬ v75 := fun z => c565 z u3 u15 a5
-    have u18 : v246 := fromNegation (fun z => c353 a2 u17 u10 z)
-    have u19 : ¬ v34 := fun z => c517 z a2 u17 u10
-    have u20 : ¬ v50 := fun z => c534 z a2 u17 u10
-    have u21 : v124 := fromNegation (fun z => c361 u19 z u2 a12)
-    have u22 : v252 := fromNegation (fun z => c372 u20 z u2 a12)
-    have u23 : v137 := fromNegation (fun z => c663 u21 a3 z u11)
-    have u24 : v102 := fromNegation (fun z => c667 u21 z u0 a13)
-    have u25 : ¬ v238 := fun z => c270 u1 z u22
-    have u26 : v198 := fromNegation (fun z => c351 a2 u17 z u25)
-    have u27 : ¬ v62 := fun z => c563 z u23 u15 a5
-    have u28 : ¬ v61 := fun z => c913 a5 u15 u27 z a11
-    have u29 : v166 := fromNegation (fun z => c81 u5 z u26)
-    have u30 : ¬ v237 := fun z => c242 u5 u26 z
-    have u31 : ¬ v239 := fun z => c244 u5 u26 z
-    have u32 : v23 := fromNegation (fun z => c467 a0 z u28 u9)
-    have u33 : v127 := fromNegation (fun z => c545 a6 u24 u28 z)
-    have u34 : v255 := fromNegation (fun z => c767 u18 u31 z a12)
-    have u35 : ¬ v173 := fun z => c835 a9 u33 z
-    have u36 : v141 := fromNegation (fun z => c69 u33 z u12)
-    have u37 : ¬ v64 := fun z => c114 a11 u32 z
-    have u38 : ¬ v63 := fun z => c141 u32 z u36
-    have u39 : ¬ v205 := fun z => c249 u29 z u34
-    have u40 : ¬ v104 := fun z => c552 a6 z a1 u35
-    have u41 : v223 := fromNegation (fun z => c666 u21 a8 u35 z)
-    have u42 : v221 := fromNegation (fun z => c726 u5 u3 u35 z)
-    have u43 : ¬ v143 := fun z => c234 z u41 u34
-    have u44 : ¬ v250 := fun z => c268 u42 z u6
-    have u45 : v203 := fromNegation (fun z => c669 u21 u40 z u44)
-    have u46 : v116 := fromNegation (fun z => c670 u21 z u30 u44)
-    have u47 : ¬ v57 := fun z => c554 z u46 u38 u43
-    have u48 : ¬ v76 := fun z => c567 z u45 u37 u16
-    have u49 : ¬ v5 := fun z => c436 z a7 u47 a4
-    have u50 : ¬ v51 := fun z => c538 z a2 u48 u39
-    exact c308 u49 u50 u2 a12
-  have c915 : v124 → (¬ v118) → (¬ v69) → (¬ v237) → (¬ v262) → (¬ v6) → (¬ v173) → (¬ v31) → (¬ v205) → v54 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : ¬ v104 := fun z => c552 a9 z a2 a6
-    have u5 : v221 := fromNegation (fun z => c726 u2 u1 a6 z)
-    have u6 : ¬ v250 := fun z => c268 u5 z u3
-    have u7 : ¬ v51 := fun z => c541 z a7 u4 a8
-    have u8 : v116 := fromNegation (fun z => c670 a0 z a3 u6)
-    have u9 : v5 := fromNegation (fun z => c308 z u7 u0 a4)
-    have u10 : v57 := fromNegation (fun z => c436 u9 a5 z a1)
-    exact c555 u10 u8 a2 a6
-  have c916 : v137 → (¬ v178) → (¬ v70) → v0 → v61 → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : ¬ v62 := fun z => c563 z a0 a2 a1
-    exact c913 a1 a2 u0 a4 a3
-  have c917 : v11 → v143 → v221 → v102 → v61 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v63 := fun z => c181 z a1 a2
-    have u1 : v7 := fromNegation (fun z => c418 a0 a3 z u0)
-    have u2 : v128 := fromNegation (fun z => c694 a1 a2 z a5)
-    exact c136 u1 a4 u2
-  have c918 : v52 → (¬ v69) → v88 → (¬ v87) → (¬ v24) → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : ¬ v141 := fun z => c156 a0 a2 z
-    have u3 : ¬ v29 := fun z => c469 z a2 a4 a1
-    have u4 : ¬ v135 := fun z => c692 z u0 u2 u1
-    have u5 : ¬ v200 := fun z => c833 z
-    exact c355 u3 a3 u4 u5
-  have c919 : (¬ v229) → (¬ v178) → v61 → v134 → (¬ v23) → v141 → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : v177 := fromNegation (fun z => c727 u2 u1 z a0)
-    have u4 : v213 := fromNegation (fun z => c741 u1 u0 z a0)
-    have u5 : ¬ v200 := fun z => c833 z
-    have u6 : ¬ v128 := fun z => c174 a2 z u3
-    have u7 : ¬ v63 := fun z => c180 z a5 u4
-    have u8 : ¬ v135 := fun z => c691 z u1 u6 a1
-    have u9 : ¬ v62 := fun z => c47 z u7 a3
-    exact c349 a4 u9 u8 u5
-  have c920 : (¬ v103) → (¬ v69) → v52 → (¬ v178) → v55 → v244 → (¬ v216) → (¬ v6) → v0 → (¬ v172) → v54 → (¬ v118) → (¬ v262) → (¬ v25) → (¬ v96) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : v167 := fromNegation (fun z => c83 u3 z u2)
-    have u7 : ¬ v200 := fun z => c247 u3 z a5
-    have u8 : ¬ v208 := fun z => c251 u6 z u4
-    have u9 : ¬ v90 := fun z => c547 a2 z a1 a9
-    have u10 : ¬ v93 := fun z => c54 u9 z a11
-    have u11 : v163 := fromNegation (fun z => c380 u10 z u1 a12)
-    have u12 : v134 := fromNegation (fun z => c714 u11 z u0 a6)
-    have u13 : ¬ v87 := fun z => c155 a2 z u12
-    have u14 : ¬ v31 := fun z => c914 z a1 a13 u13 a11 a3 a10 a7 a14 a5 a9 a8 a12 a6
-    have u15 : ¬ v43 := fun z => c25 u14 z a0
-    have u16 : ¬ v33 := fun z => c26 u14 z u15
-    have u17 : ¬ v49 := fun z => c29 u15 z u7
-    have u18 : v1 := fromNegation (fun z => c298 z u14 a0 u7)
-    have u19 : v246 := fromNegation (fun z => c360 u14 a0 u7 z)
-    have u20 : v198 := fromNegation (fun z => c908 a0 z u14 a12)
-    have u21 : ¬ v34 := fun z => c27 u16 z u17
-    have u22 : v166 := fromNegation (fun z => c81 u3 z u20)
-    have u23 : ¬ v237 := fun z => c242 u3 u20 z
-    have u24 : ¬ v239 := fun z => c244 u3 u20 z
-    have u25 : v124 := fromNegation (fun z => c361 u21 z u1 a12)
-    have u26 : v137 := fromNegation (fun z => c663 u25 u13 z u8)
-    have u27 : v102 := fromNegation (fun z => c667 u25 z u0 a6)
-    have u28 : v255 := fromNegation (fun z => c767 u19 u24 z a12)
-    have u29 : ¬ v205 := fun z => c249 u22 z u28
-    have u30 : v173 := fromNegation (fun z => c915 u25 a11 a1 u23 a12 a7 z u14 u29 a10)
-    have u31 : ¬ v223 := fun z => c257 u30 z u28
-    have u32 : ¬ v127 := fun z => c835 a5 z u30
-    have u33 : v61 := fromNegation (fun z => c910 a10 a9 u32 z)
-    have u34 : v70 := fromNegation (fun z => c916 u26 a3 z a8 u33)
-    have u35 : ¬ v23 := fun z => c113 a8 z u33
-    have u36 : ¬ v24 := fun z => c116 a8 z u34
-    have u37 : ¬ v88 := fun z => c918 a2 a1 z u13 u36
-    have u38 : v141 := fromNegation (fun z => c664 u25 u37 z a6)
-    have u39 : v143 := fromNegation (fun z => c665 u25 u37 z u31)
-    have u40 : v229 := fromNegation (fun z => c919 z a3 u33 u12 u35 u38)
-    have u41 : ¬ v250 := fun z => c273 u40 z u4
-    have u42 : v221 := fromNegation (fun z => c759 u5 a5 z u41)
-    have u43 : ¬ v11 := fun z => c917 z u39 u42 u27 u33 a3
-    have u44 : ¬ v111 := fun z => c169 a4 z u42
-    have u45 : ¬ v63 := fun z => c181 z u39 u42
-    have u46 : ¬ v5 := fun z => c438 z u43 a0 u7
-    have u47 : v128 := fromNegation (fun z => c694 u39 u42 z a3)
-    have u48 : ¬ v7 := fun z => c136 z u33 u47
-    have u49 : v51 := fromNegation (fun z => c308 u46 z u1 a12)
-    have u50 : ¬ v32 := fun z => c414 u18 z u48 u45
-    exact c542 u49 u50 u44 u31
-  have c921 : (¬ v262) → (¬ v152) → (¬ v250) → (¬ v31) → (¬ v103) → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v165 := fromNegation (fun z => c7 z)
-    have u2 : ¬ v200 := fun z => c833 z
-    have u3 : v198 := fromNegation (fun z => c908 a4 z a3 a0)
-    have u4 : ¬ v237 := fun z => c242 u1 u3 z
-    have u5 : ¬ v39 := fun z => c520 z a3 a4 u2
-    have u6 : ¬ v163 := fun z => c716 z a1 u4 a2
-    exact c366 u5 u6 u0 a0
-  have c922 : (¬ v262) → (¬ v6) → (¬ v69) → (¬ v178) → v0 → (¬ v216) → (¬ v172) → (¬ v25) → (¬ v103) → (¬ v96) → v54 → v244 → v55 → (¬ v118) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : v228 := fromNegation (fun z => c2 z)
-    have u3 : ¬ v259 := fun z => c3 z
-    have u4 : v199 := fromNegation (fun z => c4 z)
-    have u5 : ¬ v22 := fun z => c5 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : ¬ v200 := fun z => c247 u6 z a11
-    have u9 : ¬ v52 := fun z => c920 a8 a2 z a3 a12 a11 a5 a1 a4 a6 a10 a13 a0 a7 a9
-    have u10 : v62 := fromNegation (fun z => c34 u9 a10 z)
-    have u11 : ¬ v135 := fun z => c179 u10 z u4
-    have u12 : ¬ v173 := fun z => c909 a2 a8 u9 a4 z a3 a0 a10 a11 a5 a1
-    have u13 : ¬ v154 := fun z => c71 u11 z u8
-    have u14 : v90 := fromNegation (fun z => c336 u5 u9 z u13)
-    have u15 : v102 := fromNegation (fun z => c596 u14 z u0 u1)
-    have u16 : ¬ v152 := fun z => c600 u14 z a9 u12
-    have u17 : v221 := fromNegation (fun z => c726 u6 u4 u12 z)
-    have u18 : ¬ v250 := fun z => c268 u17 z u7
-    have u19 : v31 := fromNegation (fun z => c921 a0 u16 u18 z a8)
-    have u20 : v24 := fromNegation (fun z => c471 u19 u15 z a2)
-    have u21 : ¬ v70 := fun z => c116 a4 u20 z
-    have u22 : ¬ v75 := fun z => c565 z u4 u21 a3
-    have u23 : ¬ v39 := fun z => c519 z a7 u22 u8
-    have u24 : ¬ v50 := fun z => c534 z a7 u22 u8
-    have u25 : v163 := fromNegation (fun z => c366 u23 z u3 a0)
-    have u26 : v252 := fromNegation (fun z => c372 u24 z u3 a0)
-    have u27 : v237 := fromNegation (fun z => c716 u25 u16 z u18)
-    have u28 : ¬ v198 := fun z => c242 u6 z u27
-    have u29 : ¬ v238 := fun z => c270 u2 z u26
-    exact c351 a7 u22 u28 u29
-  have c923 : (¬ v262) → (¬ v178) → (¬ v69) → (¬ v172) → (¬ v25) → v0 → (¬ v216) → v54 → (¬ v103) → (¬ v96) → v244 → v55 → (¬ v118) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v200 := fun z => c247 u3 z a10
-    have u5 : v6 := fromNegation (fun z => c922 a0 z a2 a1 a5 a6 a3 a4 a8 a9 a7 a10 a11 a12)
-    have u6 : ¬ v102 := fun z => c134 u5 a7 z
-    have u7 : ¬ v124 := fun z => c667 z u6 u0 a6
-    have u8 : v34 := fromNegation (fun z => c361 z u7 u1 a0)
-    have u9 : v75 := fromNegation (fun z => c517 u8 a4 z u4)
-    have u10 : v70 := fromNegation (fun z => c565 u9 u2 z a1)
-    have u11 : ¬ v24 := fun z => c116 a5 z u10
-    have u12 : ¬ v33 := fun z => c482 z u11 a2 a3
-    have u13 : ¬ v43 := fun z => c490 z u11 a2 a3
-    have u14 : v49 := fromNegation (fun z => c27 u12 u8 z)
-    exact c29 u13 u14 u4
-  have c924 : (¬ v90) → v54 → (¬ v52) → False := fun a0 a1 a2 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v22 := fun z => c5 z
-    have u2 : v62 := fromNegation (fun z => c34 a2 a1 z)
-    have u3 : ¬ v135 := fun z => c179 u2 z u0
-    have u4 : v154 := fromNegation (fun z => c336 u1 a2 a0 z)
-    have u5 : ¬ v200 := fun z => c833 z
-    exact c71 u3 u4 u5
-  have c925 : (¬ v46) → (¬ v61) → (¬ v7) → (¬ v96) → (¬ v175) → v1 → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v126 := fun z => c221 z u2 u1
-    have u4 : ¬ v30 := fun z => c401 a5 z a2 a1
-    have u5 : ¬ v4 := fun z => c408 z a2 a1 u3
-    have u6 : ¬ v51 := fun z => c539 z u4 a3 a4
-    have u7 : ¬ v5 := fun z => c15 u5 z a0
-    exact c308 u7 u6 u0 a6
-  have c926 : (¬ v262) → (¬ v63) → (¬ v31) → (¬ v118) → (¬ v6) → (¬ v205) → v116 → (¬ v143) → v54 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v104 := fun z => c551 a8 z a1 a7
-    have u2 : ¬ v57 := fun z => c554 z a6 a1 a7
-    have u3 : ¬ v5 := fun z => c436 z a4 u2 a3
-    have u4 : ¬ v51 := fun z => c541 z a2 u1 a5
-    exact c308 u3 u4 u0 a0
-  have c927 : (¬ v46) → (¬ v61) → v63 → (¬ v96) → (¬ v175) → v1 → (¬ v262) → (¬ v172) → v54 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : v199 := fromNegation (fun z => c4 z)
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : v171 := fromNegation (fun z => c725 u2 u0 z u1)
-    have u4 : v127 := fromNegation (fun z => c910 a8 a7 z a1)
-    have u5 : v7 := fromNegation (fun z => c925 a0 a1 z a3 a4 a5 a6)
-    have u6 : v141 := fromNegation (fun z => c69 u4 z u3)
-    exact c137 u5 a2 u6
-  have c928 : (¬ v262) → (¬ v96) → (¬ v31) → (¬ v173) → (¬ v172) → v54 → (¬ v118) → (¬ v250) → (¬ v216) → v69 → (¬ v213) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : ¬ v43 := fun z => c25 a2 z a11
-    have u7 : ¬ v33 := fun z => c26 a2 z u6
-    have u8 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u9 : ¬ v200 := fun z => c833 z
-    have u10 : v198 := fromNegation (fun z => c908 a11 z a2 a0)
-    have u11 : v152 := fromNegation (fun z => c921 a0 z a7 a2 a11)
-    have u12 : ¬ v49 := fun z => c29 u6 z u9
-    have u13 : ¬ v46 := fun z => c30 u6 z u9
-    have u14 : v166 := fromNegation (fun z => c81 u4 z u10)
-    have u15 : ¬ v237 := fun z => c242 u4 u10 z
-    have u16 : ¬ v239 := fun z => c244 u4 u10 z
-    have u17 : v1 := fromNegation (fun z => c298 z a2 a11 u9)
-    have u18 : v246 := fromNegation (fun z => c360 a2 a11 u9 z)
-    have u19 : ¬ v90 := fun z => c600 z u11 a1 a3
-    have u20 : v134 := fromNegation (fun z => c690 u11 z u0 a10)
-    have u21 : v227 := fromNegation (fun z => c762 u5 u18 z a0)
-    have u22 : v255 := fromNegation (fun z => c767 u18 u16 z a0)
-    have u23 : v52 := fromNegation (fun z => c924 u19 a5 z)
-    have u24 : ¬ v34 := fun z => c27 u7 z u12
-    have u25 : ¬ v87 := fun z => c155 u23 z u20
-    have u26 : ¬ v175 := fun z => c191 a9 z u21
-    have u27 : ¬ v205 := fun z => c249 u14 z u22
-    have u28 : v124 := fromNegation (fun z => c361 u24 z u1 a0)
-    have u29 : v223 := fromNegation (fun z => c666 u28 a1 a3 z)
-    have u30 : v102 := fromNegation (fun z => c667 u28 z u0 a8)
-    have u31 : v116 := fromNegation (fun z => c670 u28 z u15 a7)
-    have u32 : ¬ v6 := fun z => c134 z a5 u30
-    have u33 : ¬ v143 := fun z => c234 z u29 u22
-    have u34 : v63 := fromNegation (fun z => c926 a0 z a2 a6 u32 u27 u31 u33 a5)
-    have u35 : v61 := fromNegation (fun z => c927 u13 z u34 a1 u26 u17 a0 a4 a5)
-    have u36 : ¬ v127 := fun z => c173 u35 z u8
-    have u37 : v86 := fromNegation (fun z => c609 u31 z u36 a3)
-    have u38 : ¬ v135 := fun z => c687 z u10 u36 a3
-    have u39 : ¬ v29 := fun z => c121 u17 z u37
-    exact c355 u39 u25 u38 u9
-  have c929 : v255 → (¬ v102) → (¬ v237) → (¬ v26) → (¬ v173) → (¬ v127) → (¬ v250) → (¬ v154) → (¬ v216) → (¬ v135) → (¬ v262) → (¬ v118) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : ¬ v90 := fun z => c596 z a1 u0 u1
-    have u4 : ¬ v124 := fun z => c667 z a1 u0 a8
-    have u5 : ¬ v200 := fun z => c833 z
-    have u6 : ¬ v93 := fun z => c54 u3 z a11
-    have u7 : v12 := fromNegation (fun z => c317 z u4 u2 a10)
-    have u8 : v34 := fromNegation (fun z => c361 z u4 u2 a10)
-    have u9 : v163 := fromNegation (fun z => c380 u6 z u2 a10)
-    have u10 : v36 := fromNegation (fun z => c518 u8 z a9 u5)
-    have u11 : v223 := fromNegation (fun z => c713 u9 a5 a4 z)
-    have u12 : v134 := fromNegation (fun z => c714 u9 z u0 a8)
-    have u13 : v152 := fromNegation (fun z => c716 u9 z a2 a6)
-    have u14 : ¬ v2 := fun z => c129 z u10 u12
-    have u15 : ¬ v81 := fun z => c198 z u11 a0
-    have u16 : v38 := fromNegation (fun z => c443 u7 u14 z a7)
-    exact c498 u16 u13 a3 u15
-  have c930 : (¬ v38) → (¬ v124) → (¬ v154) → v134 → (¬ v135) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v12 := fromNegation (fun z => c317 z a1 u0 a5)
-    have u2 : v34 := fromNegation (fun z => c361 z a1 u0 a5)
-    have u3 : v2 := fromNegation (fun z => c443 u1 z a0 a2)
-    have u4 : ¬ v200 := fun z => c833 z
-    have u5 : ¬ v36 := fun z => c129 u3 z a3
-    exact c518 u2 u5 a4 u4
-  have c931 : (¬ v205) → v255 → v52 → (¬ v250) → (¬ v178) → (¬ v87) → (¬ v127) → v163 → (¬ v135) → (¬ v154) → (¬ v262) → (¬ v26) → v31 → (¬ v175) → (¬ v173) → (¬ v237) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v223 := fromNegation (fun z => c713 a7 a6 a14 z)
-    have u2 : v134 := fromNegation (fun z => c714 a7 z u0 a16)
-    have u3 : v152 := fromNegation (fun z => c716 a7 z a15 a3)
-    have u4 : ¬ v81 := fun z => c198 z u1 a1
-    have u5 : ¬ v104 := fun z => c496 a12 z a11 u4
-    have u6 : ¬ v38 := fun z => c498 z u3 a11 u4
-    have u7 : v124 := fromNegation (fun z => c930 u6 z a9 u2 a8 a10)
-    have u8 : v86 := fromNegation (fun z => c660 u7 z a6 a13)
-    have u9 : v136 := fromNegation (fun z => c662 u7 a5 z a0)
-    have u10 : v203 := fromNegation (fun z => c669 u7 u5 z a3)
-    have u11 : v128 := fromNegation (fun z => c693 u9 u10 z a4)
-    exact c154 a2 u8 u11
-  have c932 : (¬ v173) → (¬ v237) → (¬ v26) → (¬ v96) → v166 → v52 → (¬ v249) → (¬ v118) → (¬ v262) → (¬ v127) → (¬ v250) → (¬ v178) → (¬ v135) → (¬ v87) → (¬ v154) → v31 → (¬ v216) → v252 → v69 → (¬ v239) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v219 := fromNegation (fun z => c9 z)
-    have u2 : ¬ v200 := fun z => c833 z
-    have u3 : v246 := fromNegation (fun z => c379 a13 a12 u2 z)
-    have u4 : v227 := fromNegation (fun z => c762 u1 u3 z a8)
-    have u5 : v255 := fromNegation (fun z => c767 u3 a19 z a8)
-    have u6 : v102 := fromNegation (fun z => c929 u5 z a1 a2 a0 a9 a10 a14 a16 a12 a8 a7)
-    have u7 : ¬ v1 := fun z => c126 z a15 u6
-    have u8 : ¬ v175 := fun z => c191 a18 z u4
-    have u9 : ¬ v205 := fun z => c249 a4 z u5
-    have u10 : ¬ v163 := fun z => c931 u9 u5 a5 a10 a11 a13 a9 z a12 a14 a8 a2 a15 u8 a0 a1 a16
-    have u11 : v15 := fromNegation (fun z => c322 z u10 u0 a8)
-    have u12 : v93 := fromNegation (fun z => c380 z u10 u0 a8)
-    have u13 : v33 := fromNegation (fun z => c446 u11 u7 z a7)
-    have u14 : v222 := fromNegation (fun z => c633 u12 a3 a0 z)
-    have u15 : v116 := fromNegation (fun z => c635 u12 z a1 a6)
-    have u16 : ¬ v81 := fun z => c197 z u14 a17
-    exact c497 u13 u15 a2 u16
-  have c933 : (¬ v163) → v31 → (¬ v237) → (¬ v26) → (¬ v118) → (¬ v173) → (¬ v96) → v252 → (¬ v249) → (¬ v262) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v15 := fromNegation (fun z => c322 z a0 u2 a9)
-    have u4 : v93 := fromNegation (fun z => c380 z a0 u2 a9)
-    have u5 : v222 := fromNegation (fun z => c633 u4 a6 a5 z)
-    have u6 : v116 := fromNegation (fun z => c635 u4 z a2 a8)
-    have u7 : v90 := fromNegation (fun z => c54 z u4 a4)
-    have u8 : ¬ v81 := fun z => c197 z u5 a7
-    have u9 : ¬ v33 := fun z => c497 z u6 a3 u8
-    have u10 : v102 := fromNegation (fun z => c596 u7 z u0 u1)
-    have u11 : ¬ v1 := fun z => c126 z a1 u10
-    exact c446 u3 u11 u9 a4
-  have c934 : (¬ v118) → v52 → v134 → (¬ v6) → (¬ v25) → (¬ v149) → (¬ v250) → (¬ v173) → (¬ v96) → (¬ v262) → (¬ v26) → v31 → v221 → (¬ v135) → v0 → v166 → (¬ v239) → (¬ v249) → (¬ v237) → (¬ v178) → v252 → (¬ v87) → (¬ v216) → v69 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v165 := fromNegation (fun z => c7 z)
-    have u4 : ¬ v126 := fun z => c221 z u3 u1
-    have u5 : v171 := fromNegation (fun z => c725 u3 u1 z u2)
-    have u6 : ¬ v200 := fun z => c833 z
-    have u7 : ¬ v154 := fun z => c71 a13 z u6
-    have u8 : v246 := fromNegation (fun z => c379 a21 a13 u6 z)
-    have u9 : v255 := fromNegation (fun z => c767 u8 a16 z a9)
-    have u10 : v127 := fromNegation (fun z => c932 a7 a18 a10 a8 a15 a1 a17 a0 a9 z a6 a19 a13 a21 u7 a11 a22 a20 a23 a16)
-    have u11 : v141 := fromNegation (fun z => c69 u10 z u5)
-    have u12 : ¬ v61 := fun z => c173 z u10 u5
-    have u13 : ¬ v205 := fun z => c249 a15 z u9
-    have u14 : v23 := fromNegation (fun z => c467 a11 z u12 u4)
-    have u15 : ¬ v64 := fun z => c114 a14 u14 z
-    have u16 : ¬ v62 := fun z => c140 u14 z a2
-    have u17 : ¬ v63 := fun z => c141 u14 z u11
-    have u18 : ¬ v81 := fun z => c569 z a12 u15 a5
-    have u19 : ¬ v60 := fun z => c580 z u16 a13 u6
-    have u20 : v124 := fromNegation (fun z => c373 u19 z u0 a9)
-    have u21 : ¬ v104 := fun z => c496 a11 z a10 u18
-    have u22 : v223 := fromNegation (fun z => c666 u20 a8 a7 z)
-    have u23 : v203 := fromNegation (fun z => c669 u20 u21 z a6)
-    have u24 : v116 := fromNegation (fun z => c670 u20 z a18 a6)
-    have u25 : ¬ v143 := fun z => c234 z u22 u9
-    have u26 : ¬ v57 := fun z => c554 z u24 u17 u25
-    have u27 : ¬ v76 := fun z => c567 z u23 u15 a5
-    have u28 : ¬ v5 := fun z => c436 z a3 u26 a0
-    have u29 : ¬ v51 := fun z => c538 z a4 u27 u13
-    exact c308 u28 u29 u0 a9
-  have c935 : (¬ v118) → (¬ v149) → v52 → v198 → (¬ v25) → (¬ v6) → (¬ v250) → (¬ v173) → (¬ v96) → (¬ v26) → v31 → v221 → v0 → (¬ v249) → (¬ v262) → (¬ v178) → (¬ v216) → v69 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v166 := fromNegation (fun z => c81 u4 z a3)
-    have u6 : ¬ v126 := fun z => c221 z u4 u2
-    have u7 : ¬ v237 := fun z => c242 u4 a3 z
-    have u8 : ¬ v238 := fun z => c243 u4 a3 z
-    have u9 : ¬ v239 := fun z => c244 u4 a3 z
-    have u10 : v252 := fromNegation (fun z => c400 u8 z u1 a14)
-    have u11 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v163 := fromNegation (fun z => c933 z a10 u7 a9 a0 a7 a8 u10 a13 a14)
-    have u14 : v134 := fromNegation (fun z => c714 u13 z u0 a16)
-    have u15 : ¬ v87 := fun z => c155 a2 z u14
-    have u16 : v135 := fromNegation (fun z => c934 a0 a2 u14 a5 a4 a1 a6 a7 a8 a14 a9 a10 a11 z a12 u5 u9 a13 u7 a15 u10 u15 a16 a17)
-    have u17 : v127 := fromNegation (fun z => c687 u16 a3 z a7)
-    have u18 : v141 := fromNegation (fun z => c692 u16 u2 z u3)
-    have u19 : ¬ v61 := fun z => c173 z u17 u11
-    have u20 : v23 := fromNegation (fun z => c467 a10 z u19 u6)
-    have u21 : ¬ v64 := fun z => c114 a12 u20 z
-    have u22 : ¬ v63 := fun z => c141 u20 z u18
-    have u23 : ¬ v75 := fun z => c564 z u2 u21 a1
-    have u24 : ¬ v81 := fun z => c569 z a11 u21 a1
-    have u25 : v246 := fromNegation (fun z => c353 a4 u23 u12 z)
-    have u26 : ¬ v104 := fun z => c496 a10 z a9 u24
-    have u27 : ¬ v34 := fun z => c517 z a4 u23 u12
-    have u28 : v255 := fromNegation (fun z => c767 u25 u9 z a14)
-    have u29 : ¬ v205 := fun z => c249 u5 z u28
-    have u30 : v124 := fromNegation (fun z => c361 u27 z u1 a14)
-    have u31 : v223 := fromNegation (fun z => c666 u30 a8 a7 z)
-    have u32 : v203 := fromNegation (fun z => c669 u30 u26 z a6)
-    have u33 : v116 := fromNegation (fun z => c670 u30 z u7 a6)
-    have u34 : ¬ v143 := fun z => c234 z u31 u28
-    have u35 : ¬ v57 := fun z => c554 z u33 u22 u34
-    have u36 : ¬ v76 := fun z => c567 z u32 u21 a1
-    have u37 : ¬ v5 := fun z => c436 z a5 u35 a0
-    have u38 : ¬ v51 := fun z => c538 z a4 u36 u29
-    exact c308 u37 u38 u1 a14
-  have c936 : (¬ v75) → (¬ v198) → (¬ v25) → (¬ v262) → False := fun a0 a1 a2 a3 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v238 := fromNegation (fun z => c351 a2 a0 a1 z)
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : ¬ v252 := fun z => c270 u0 u2 z
-    have u5 : v50 := fromNegation (fun z => c372 z u4 u1 a3)
-    exact c534 u5 a2 a0 u3
-  have c937 : (¬ v262) → (¬ v198) → v135 → (¬ v23) → v209 → v69 → (¬ v103) → (¬ v127) → (¬ v173) → (¬ v174) → v52 → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v62 := fun z => c179 z a2 u2
-    have u4 : v128 := fromNegation (fun z => c691 a2 u2 z a11)
-    have u5 : ¬ v86 := fun z => c154 a10 z u4
-    have u6 : v222 := fromNegation (fun z => c376 u5 a7 a8 z)
-    have u7 : ¬ v121 := fun z => c642 z u5 a7 a9
-    have u8 : v252 := fromNegation (fun z => c386 u7 z u1 a0)
-    have u9 : ¬ v238 := fun z => c270 u0 z u8
-    have u10 : v254 := fromNegation (fun z => c382 a6 a1 u9 z)
-    have u11 : v227 := fromNegation (fun z => c763 u6 u10 z a0)
-    have u12 : ¬ v175 := fun z => c191 a5 z u11
-    have u13 : ¬ v124 := fun z => c660 z u5 a7 u12
-    have u14 : ¬ v138 := fun z => c709 z a4 a7 u12
-    have u15 : v34 := fromNegation (fun z => c361 z u13 u1 a0)
-    exact c516 u15 a3 u3 u14
-  have c938 : (¬ v262) → (¬ v216) → (¬ v198) → (¬ v238) → v52 → (¬ v135) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v87 := fromNegation (fun z => c377 z a5 a2 a3)
-    have u3 : ¬ v93 := fun z => c634 z a6 a2 a3
-    have u4 : ¬ v134 := fun z => c155 a4 u2 z
-    have u5 : v163 := fromNegation (fun z => c380 u3 z u1 a0)
-    exact c714 u5 u4 u0 a1
-  have c939 : (¬ v262) → (¬ v6) → v52 → (¬ v216) → (¬ v103) → v209 → v69 → (¬ v173) → (¬ v174) → (¬ v178) → v31 → v0 → (¬ v149) → (¬ v25) → (¬ v215) → (¬ v118) → (¬ v250) → (¬ v96) → (¬ v26) → v221 → (¬ v249) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : ¬ v126 := fun z => c221 z u5 u3
-    have u7 : v171 := fromNegation (fun z => c725 u5 u3 z u4)
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : ¬ v198 := fun z => c935 a15 a12 a2 z a13 a1 a16 a7 a17 a18 a10 a19 a11 a20 a0 a9 a3 a6
-    have u10 : v75 := fromNegation (fun z => c936 z u9 a13 a0)
-    have u11 : v64 := fromNegation (fun z => c564 u10 u3 z a12)
-    have u12 : ¬ v23 := fun z => c114 a11 z u11
-    have u13 : v61 := fromNegation (fun z => c467 a10 u12 z u6)
-    have u14 : ¬ v127 := fun z => c173 u13 z u7
-    have u15 : ¬ v135 := fun z => c937 a0 u9 z u12 a5 a6 a4 u14 a7 a8 a2 a9
-    have u16 : v238 := fromNegation (fun z => c938 a0 a3 u9 z a2 u15 a4)
-    have u17 : ¬ v252 := fun z => c270 u1 u16 z
-    have u18 : v121 := fromNegation (fun z => c386 z u17 u2 a0)
-    have u19 : v158 := fromNegation (fun z => c391 z u17 u2 a0)
-    have u20 : v87 := fromNegation (fun z => c643 u18 z u15 u8)
-    have u21 : v134 := fromNegation (fun z => c707 u19 z u0 a14)
-    exact c155 a2 u20 u21
-  have c940 : (¬ v136) → (¬ v252) → (¬ v96) → (¬ v262) → v69 → (¬ v29) → (¬ v1) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v167 := fromNegation (fun z => c83 u4 z u2)
-    have u7 : ¬ v193 := fun z => c92 u0 z u3
-    have u8 : ¬ v208 := fun z => c251 u6 z u5
-    have u9 : v21 := fromNegation (fun z => c329 z a1 u1 a3)
-    have u10 : v158 := fromNegation (fun z => c391 z a1 u1 a3)
-    have u11 : v93 := fromNegation (fun z => c462 u9 a6 a5 z)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : ¬ v195 := fun z => c94 u7 z u8
-    have u14 : ¬ v91 := fun z => c623 z u10 a7 u12
-    have u15 : v160 := fromNegation (fun z => c297 a6 a5 u14 z)
-    have u16 : v163 := fromNegation (fun z => c722 u15 z u1 a3)
-    have u17 : v206 := fromNegation (fun z => c74 a0 u15 z)
-    have u18 : v175 := fromNegation (fun z => c646 u11 u16 a2 z)
-    have u19 : v227 := fromNegation (fun z => c750 u17 u13 z a3)
-    exact c191 a4 u18 u19
-  have c941 : (¬ v262) → v91 → (¬ v198) → v69 → (¬ v96) → (¬ v138) → (¬ v135) → (¬ v52) → (¬ v103) → (¬ v238) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v167 := fromNegation (fun z => c83 u6 z u3)
-    have u9 : ¬ v193 := fun z => c92 u0 z u5
-    have u10 : ¬ v208 := fun z => c251 u8 z u7
-    have u11 : ¬ v93 := fun z => c634 z a8 a2 a9
-    have u12 : ¬ v195 := fun z => c94 u9 z u10
-    have u13 : v164 := fromNegation (fun z => c338 u4 a7 u11 z)
-    have u14 : v163 := fromNegation (fun z => c380 u11 z u2 a0)
-    have u15 : v239 := fromNegation (fun z => c715 u14 a6 a2 z)
-    have u16 : v210 := fromNegation (fun z => c75 a5 u13 z)
-    have u17 : ¬ v255 := fun z => c271 u1 u15 z
-    have u18 : v159 := fromNegation (fun z => c724 u13 z u17 a0)
-    have u19 : v227 := fromNegation (fun z => c752 u16 u12 z a0)
-    have u20 : ¬ v175 := fun z => c191 a3 z u19
-    exact c645 a1 u18 a4 u20
-  have c942 : v31 → (¬ v26) → (¬ v52) → (¬ v118) → (¬ v173) → (¬ v96) → (¬ v249) → (¬ v262) → (¬ v250) → v69 → (¬ v103) → (¬ v174) → v54 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : v228 := fromNegation (fun z => c2 z)
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : ¬ v29 := fun z => c21 u4 z a2
-    have u7 : v62 := fromNegation (fun z => c34 a2 a12 z)
-    have u8 : ¬ v135 := fun z => c179 u7 z u3
-    have u9 : v87 := fromNegation (fun z => c331 u4 a2 z u8)
-    have u10 : ¬ v136 := fun z => c599 u9 z a5 a4
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v90 := fromNegation (fun z => c924 z a12 a2)
-    have u13 : ¬ v154 := fun z => c71 u8 z u11
-    have u14 : ¬ v138 := fun z => c72 u8 z u11
-    have u15 : v102 := fromNegation (fun z => c596 u12 z u0 u1)
-    have u16 : ¬ v152 := fun z => c600 u12 z a5 a4
-    have u17 : ¬ v1 := fun z => c126 z a0 u15
-    have u18 : v252 := fromNegation (fun z => c940 u10 z a5 a7 a9 u6 u17 a10)
-    have u19 : ¬ v238 := fun z => c270 u2 z u18
-    have u20 : ¬ v158 := fun z => c77 u13 z u19
-    have u21 : v91 := fromNegation (fun z => c337 u4 a2 z u20)
-    have u22 : v198 := fromNegation (fun z => c941 a7 u21 z a9 a5 u14 u8 a2 a10 u19)
-    have u23 : ¬ v237 := fun z => c242 u5 u22 z
-    have u24 : ¬ v163 := fun z => c716 z u16 u23 a8
-    exact c933 u24 a0 u23 a1 a3 a4 a5 u18 a6 a7
-  have c943 : (¬ v135) → v163 → (¬ v250) → (¬ v26) → (¬ v216) → (¬ v262) → v52 → (¬ v103) → (¬ v127) → (¬ v173) → v1 → (¬ v124) → v134 → (¬ v87) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
-    have u0 : v228 := fromNegation (fun z => c2 z)
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v165 := fromNegation (fun z => c7 z)
-    have u3 : ¬ v200 := fun z => c833 z
-    have u4 : ¬ v154 := fun z => c71 a0 z u3
-    have u5 : v29 := fromNegation (fun z => c355 z a13 a0 u3)
-    have u6 : ¬ v121 := fun z => c643 z a13 a0 u3
-    have u7 : v38 := fromNegation (fun z => c930 z a11 u4 a12 a0 a5)
-    have u8 : ¬ v86 := fun z => c121 a10 u5 z
-    have u9 : v222 := fromNegation (fun z => c376 u8 a8 a9 z)
-    have u10 : v252 := fromNegation (fun z => c386 u6 z u1 a5)
-    have u11 : ¬ v81 := fun z => c197 z u9 u10
-    have u12 : ¬ v238 := fun z => c270 u0 z u10
-    have u13 : v198 := fromNegation (fun z => c377 a13 a0 z u12)
-    have u14 : ¬ v152 := fun z => c498 u7 z a3 u11
-    have u15 : v237 := fromNegation (fun z => c716 a1 u14 z a2)
-    exact c242 u2 u13 u15
-  have c944 : (¬ v262) → False := fun a0 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v212 := fun z => c1 z
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v219 := fromNegation (fun z => c9 z)
-    have u9 : v167 := fromNegation (fun z => c83 u6 z u3)
-    have u10 : ¬ v196 := fun z => c91 u0 z u5
-    have u11 : ¬ v193 := fun z => c92 u0 z u5
-    have u12 : v256 := fromNegation (fun z => c112 z u7 u2)
-    have u13 : ¬ v95 := fun z => c208 z u6 u3
-    have u14 : ¬ v126 := fun z => c221 z u6 u3
-    have u15 : ¬ v207 := fun z => c250 u9 z u12
-    have u16 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u17 : ¬ v200 := fun z => c833 z
-    have u18 : ¬ v194 := fun z => c93 u11 z u15
-    have u19 : ¬ v197 := fun z => c95 u10 z u15
-    have u20 : v226 := fromNegation (fun z => c395 u18 z u2 a0)
-    have u21 : v235 := fromNegation (fun z => c396 u19 z u2 a0)
-    have u22 : v244 := fromNegation (fun z => c398 u17 z u2 a0)
-    have u23 : v233 := fromNegation (fun z => c758 u8 u22 u5 z)
-    have u24 : v236 := fromNegation (fun z => c106 u23 z u7)
-    have u25 : ¬ v80 := fun z => c196 z u8 u22
-    have u26 : ¬ v110 := fun z => c217 z u8 u22
-    have u27 : ¬ v142 := fun z => c232 z u8 u22
-    have u28 : ¬ v149 := fun z => c240 z u23 u7
-    have u29 : ¬ v215 := fun z => c252 u16 z u21
-    have u30 : ¬ v216 := fun z => c253 u16 z u24
-    have u31 : ¬ v172 := fun z => c255 z u8 u22
-    have u32 : ¬ v178 := fun z => c262 z u23 u7
-    have u33 : v0 := fromNegation (fun z => c865 a0 z u32 u31 u22 u20 u30 u29 u25 u26)
-    have u34 : ¬ v103 := fun z => c903 a0 z u31 u27 u33 u20 u22 u30 u32 u29 u28
-    have u35 : ¬ v118 := fun z => c58 u34 z u17
-    have u36 : ¬ v106 := fun z => c59 u34 z u17
-    have u37 : v54 := fromNegation (fun z => c343 u4 z u34 u17)
-    have u38 : v209 := fromNegation (fun z => c384 u36 z u2 a0)
-    have u39 : v74 := fromNegation (fun z => c912 z u37)
-    have u40 : v53 := fromNegation (fun z => c37 z u37 u13)
-    have u41 : v55 := fromNegation (fun z => c41 u37 z u39)
-    have u42 : ¬ v25 := fun z => c118 u33 z u39
-    have u43 : ¬ v96 := fun z => c160 u40 z u16
-    have u44 : v69 := fromNegation (fun z => c923 a0 u32 z u31 u42 u33 u30 u37 u34 u43 u22 u41 u35)
-    have u45 : v79 := fromNegation (fun z => c48 u44 z u16)
-    have u46 : ¬ v26 := fun z => c119 u33 z u45
-    have u47 : ¬ v213 := fun z => c188 u44 u16 z
-    have u48 : ¬ v174 := fun z => c190 u44 z u20
-    have u49 : v229 := fromNegation (fun z => c741 u3 u0 u47 z)
-    have u50 : ¬ v249 := fun z => c272 u49 z u12
-    have u51 : ¬ v250 := fun z => c273 u49 z u7
-    have u52 : v221 := fromNegation (fun z => c759 u8 u22 z u51)
-    have u53 : ¬ v173 := fun z => c189 u44 z u52
-    have u54 : v31 := fromNegation (fun z => c928 a0 u43 z u53 u31 u37 u35 u51 u30 u44 u47 u34)
-    have u55 : v52 := fromNegation (fun z => c942 u54 u46 z u35 u53 u43 u50 a0 u51 u44 u34 u48 u37)
-    have u56 : v6 := fromNegation (fun z => c939 a0 z u55 u30 u34 u38 u44 u53 u48 u32 u54 u33 u28 u42 u29 u35 u51 u43 u46 u52 u50)
-    have u57 : v1 := fromNegation (fun z => c10 z u56 u4)
-    have u58 : ¬ v102 := fun z => c126 u57 u54 z
-    have u59 : ¬ v90 := fun z => c596 z u58 u0 u1
-    have u60 : ¬ v124 := fun z => c667 z u58 u0 u30
-    have u61 : ¬ v93 := fun z => c54 u59 z u35
-    have u62 : v34 := fromNegation (fun z => c361 z u60 u2 a0)
-    have u63 : v163 := fromNegation (fun z => c380 u61 z u2 a0)
-    have u64 : v75 := fromNegation (fun z => c517 u62 u42 z u17)
-    have u65 : v64 := fromNegation (fun z => c564 u64 u3 z u28)
-    have u66 : v134 := fromNegation (fun z => c714 u63 z u0 u30)
-    have u67 : ¬ v23 := fun z => c114 u33 z u65
-    have u68 : ¬ v87 := fun z => c155 u55 z u66
-    have u69 : v61 := fromNegation (fun z => c467 u54 u67 z u14)
-    have u70 : ¬ v127 := fun z => c173 u69 z u16
-    have u71 : v135 := fromNegation (fun z => c943 z u63 u51 u46 u30 a0 u55 u34 u70 u53 u57 u60 u66 u68)
-    have u72 : ¬ v198 := fun z => c687 u71 z u70 u53
-    exact c937 a0 u72 u71 u67 u38 u44 u34 u70 u53 u48 u55 u32
-  have c945 : (¬ v173) → v198 → v52 → v221 → v229 → (¬ v88) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v257 := fromNegation (fun z => c111 z u5 u0)
-    have u8 : v256 := fromNegation (fun z => c112 z u5 u0)
-    have u9 : ¬ v95 := fun z => c208 z u4 u1
-    have u10 : ¬ v249 := fun z => c267 a3 z u7
-    have u11 : v171 := fromNegation (fun z => c725 u4 u1 z u3)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : ¬ v162 := fun z => c241 z u5 u13
-    have u15 : ¬ v233 := fun z => c275 z u5 u13
-    have u16 : ¬ v244 := fun z => c758 u6 z u3 u15
-    have u17 : ¬ v161 := fun z => c80 z u14 u8
-    have u18 : ¬ v232 := fun z => c105 z u15 u8
-    have u19 : v17 := fromNegation (fun z => c325 z u12 u16 u0)
-    have u20 : v43 := fromNegation (fun z => c369 z u12 u16 u0)
-    have u21 : v103 := fromNegation (fun z => c383 z u12 u16 u0)
-    have u22 : v135 := fromNegation (fun z => c388 z u12 u16 u0)
-    have u23 : v59 := fromNegation (fun z => c511 u20 u1 u2 z)
-    have u24 : v143 := fromNegation (fun z => c602 u21 a1 a5 z)
-    have u25 : v96 := fromNegation (fun z => c604 u21 a1 z a0)
-    have u26 : v127 := fromNegation (fun z => c687 u22 a1 z a0)
-    have u27 : ¬ v10 := fun z => c138 z u25 u11
-    have u28 : ¬ v53 := fun z => c160 z u25 u11
-    have u29 : ¬ v61 := fun z => c173 z u26 u11
-    have u30 : ¬ v63 := fun z => c181 z u24 a3
-    have u31 : ¬ v172 := fun z => c210 u25 z u6
-    have u32 : v0 := fromNegation (fun z => c282 z u2 u28 u9)
-    have u33 : v169 := fromNegation (fun z => c340 u2 u28 u9 z)
-    have u34 : v98 := fromNegation (fun z => c485 u20 u2 u28 z)
-    have u35 : v183 := fromNegation (fun z => c735 u33 z u16 u0)
-    have u36 : v92 := fromNegation (fun z => c624 u34 u35 z u17)
-    have u37 : v66 := fromNegation (fun z => c36 u23 z u36)
-    have u38 : ¬ v23 := fun z => c115 u32 z u37
-    have u39 : v129 := fromNegation (fun z => c487 u20 u38 u29 z)
-    have u40 : v142 := fromNegation (fun z => c488 u20 u38 u30 z)
-    have u41 : v149 := fromNegation (fun z => c695 u39 u35 z u18)
-    have u42 : v157 := fromNegation (fun z => c701 u40 u6 z u10)
-    have u43 : ¬ v89 := fun z => c158 a2 z u41
-    have u44 : ¬ v91 := fun z => c159 a2 z u42
-    have u45 : v29 := fromNegation (fun z => c500 u20 a1 z u44)
-    have u46 : v148 := fromNegation (fun z => c603 u21 a1 u43 z)
-    have u47 : ¬ v1 := fun z => c123 z u45 u36
-    have u48 : ¬ v64 := fun z => c184 z u46 a4
-    have u49 : ¬ v40 := fun z => c481 z u11 u38 u48
-    have u50 : ¬ v3 := fun z => c13 u47 z u27
-    exact c430 u19 u50 u49 u31
-  have c946 : (¬ v88) → v252 → (¬ v23) → v237 → v221 → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : ¬ v238 := fun z => c270 u1 z a1
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : v262 := fromNegation (fun z => c944 z)
-    have u10 : v217 := fromNegation (fun z => c102 z u6 u7)
-    have u11 : ¬ v142 := fun z => c231 z u10 a3
-    have u12 : ¬ v233 := fun z => c275 z u5 u9
-    have u13 : ¬ v209 := fun z => c746 z u0 u4 u12
-    have u14 : ¬ v244 := fun z => c758 u6 z u4 u12
-    have u15 : ¬ v222 := fun z => c760 z a1 u4 u12
-    have u16 : v43 := fromNegation (fun z => c369 z u8 u14 u2)
-    have u17 : v75 := fromNegation (fun z => c374 z u8 u14 u2)
-    have u18 : v103 := fromNegation (fun z => c383 z u8 u14 u2)
-    have u19 : v63 := fromNegation (fun z => c488 u16 a2 z u11)
-    have u20 : ¬ v25 := fun z => c146 z u17 u3
-    have u21 : ¬ v54 := fun z => c165 z u18 u3
-    have u22 : ¬ v143 := fun z => c181 u19 z a4
-    have u23 : v78 := fromNegation (fun z => c354 u20 z u13 u2)
-    have u24 : ¬ v106 := fun z => c636 z a0 u22 u15
-    exact c42 u21 u23 u24
-  have c947 : v52 → v96 → v221 → (¬ v198) → v237 → (¬ v88) → (¬ v147) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v95 := fun z => c208 z u5 u2
-    have u10 : ¬ v172 := fun z => c210 a1 z u7
-    have u11 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : ¬ v53 := fun z => c160 z a1 u11
-    have u15 : ¬ v162 := fun z => c241 z u6 u13
-    have u16 : ¬ v225 := fun z => c269 z u6 u13
-    have u17 : ¬ v233 := fun z => c275 z u6 u13
-    have u18 : v0 := fromNegation (fun z => c282 z u3 u14 u9)
-    have u19 : v169 := fromNegation (fun z => c340 u3 u14 u9 z)
-    have u20 : ¬ v209 := fun z => c746 z u0 u4 u17
-    have u21 : ¬ v244 := fun z => c758 u7 z u4 u17
-    have u22 : ¬ v161 := fun z => c80 z u15 u8
-    have u23 : ¬ v224 := fun z => c104 z u16 u8
-    have u24 : ¬ v232 := fun z => c105 z u17 u8
-    have u25 : v43 := fromNegation (fun z => c369 z u12 u21 u1)
-    have u26 : v75 := fromNegation (fun z => c374 z u12 u21 u1)
-    have u27 : v135 := fromNegation (fun z => c388 z u12 u21 u1)
-    have u28 : v98 := fromNegation (fun z => c485 u25 u3 u14 z)
-    have u29 : v59 := fromNegation (fun z => c511 u25 u2 u3 z)
-    have u30 : v183 := fromNegation (fun z => c735 u19 z u21 u1)
-    have u31 : ¬ v204 := fun z => c744 z u0 u4 u24
-    have u32 : ¬ v215 := fun z => c100 u4 z u23
-    have u33 : ¬ v4 := fun z => c131 z u25 u2
-    have u34 : ¬ v25 := fun z => c146 z u26 u2
-    have u35 : ¬ v62 := fun z => c179 z u27 u2
-    have u36 : v46 := fromNegation (fun z => c307 u33 z u20 u1)
-    have u37 : v78 := fromNegation (fun z => c354 u34 z u20 u1)
-    have u38 : v235 := fromNegation (fun z => c393 u0 u32 z u1)
-    have u39 : v136 := fromNegation (fun z => c584 u37 u35 z u31)
-    have u40 : v92 := fromNegation (fun z => c624 u28 u30 z u22)
-    have u41 : v44 := fromNegation (fun z => c31 z u36 u31)
-    have u42 : v66 := fromNegation (fun z => c36 u29 z u40)
-    have u43 : ¬ v23 := fun z => c115 u18 z u42
-    have u44 : v64 := fromNegation (fun z => c489 u25 u43 z a6)
-    have u45 : v99 := fromNegation (fun z => c504 u41 u3 u14 z)
-    have u46 : ¬ v252 := fun z => c946 a5 z u43 a4 a2
-    have u47 : ¬ v150 := fun z => c185 u44 z u38
-    have u48 : v238 := fromNegation (fun z => c397 a3 z u46 u1)
-    have u49 : v185 := fromNegation (fun z => c736 u19 z u46 u1)
-    have u50 : ¬ v217 := fun z => c757 z u48 u4 u24
-    have u51 : v89 := fromNegation (fun z => c626 u45 u49 z u47)
-    have u52 : v127 := fromNegation (fun z => c689 u39 z u10 u50)
-    have u53 : ¬ v149 := fun z => c158 a0 u51 z
-    have u54 : ¬ v61 := fun z => c173 z u52 u11
-    have u55 : v129 := fromNegation (fun z => c487 u25 u43 u54 z)
-    exact c695 u55 u30 u53 u24
-  have c948 : (¬ v88) → (¬ v173) → (¬ v24) → v52 → v229 → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v219 := fromNegation (fun z => c9 z)
-    have u9 : v256 := fromNegation (fun z => c112 z u7 u2)
-    have u10 : ¬ v241 := fun z => c245 u6 u3 z
-    have u11 : v221 := fromNegation (fun z => c726 u6 u3 a1 z)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : ¬ v198 := fun z => c945 a1 z a3 u11 a4 a0
-    have u15 : v237 := fromNegation (fun z => c96 u14 u3 z)
-    have u16 : v218 := fromNegation (fun z => c103 z u8 u10)
-    have u17 : ¬ v147 := fun z => c236 z u1 u15
-    have u18 : ¬ v176 := fun z => c258 z u1 u15
-    have u19 : ¬ v225 := fun z => c269 z u7 u13
-    have u20 : ¬ v233 := fun z => c275 z u7 u13
-    have u21 : ¬ v209 := fun z => c746 z u0 u5 u20
-    have u22 : ¬ v244 := fun z => c758 u8 z u5 u20
-    have u23 : ¬ v96 := fun z => c947 a3 z u11 u14 u15 a0 u17
-    have u24 : ¬ v224 := fun z => c104 z u19 u9
-    have u25 : ¬ v232 := fun z => c105 z u20 u9
-    have u26 : v43 := fromNegation (fun z => c369 z u12 u22 u2)
-    have u27 : v75 := fromNegation (fun z => c374 z u12 u22 u2)
-    have u28 : v103 := fromNegation (fun z => c383 z u12 u22 u2)
-    have u29 : v70 := fromNegation (fun z => c491 u26 a2 z u18)
-    have u30 : ¬ v204 := fun z => c744 z u0 u5 u25
-    have u31 : ¬ v215 := fun z => c100 u5 z u24
-    have u32 : ¬ v25 := fun z => c146 z u27 u3
-    have u33 : ¬ v54 := fun z => c165 z u28 u3
-    have u34 : v104 := fromNegation (fun z => c345 u4 u33 z u30)
-    have u35 : v78 := fromNegation (fun z => c354 u32 z u21 u2)
-    have u36 : v235 := fromNegation (fun z => c393 u0 u31 z u2)
-    have u37 : v106 := fromNegation (fun z => c42 u33 u35 z)
-    have u38 : ¬ v179 := fun z => c194 u29 z u36
-    have u39 : v222 := fromNegation (fun z => c637 u37 u23 a1 z)
-    have u40 : ¬ v252 := fun z => c760 u39 z u5 u20
-    have u41 : v238 := fromNegation (fun z => c397 u14 z u40 u2)
-    have u42 : ¬ v217 := fun z => c757 z u41 u5 u25
-    have u43 : v142 := fromNegation (fun z => c607 u34 a0 z u42)
-    have u44 : v172 := fromNegation (fun z => c608 u34 u23 z u42)
-    have u45 : v128 := fromNegation (fun z => c699 u43 u8 z u38)
-    have u46 : ¬ v86 := fun z => c154 a3 z u45
-    have u47 : ¬ v127 := fun z => c223 z u44 u16
-    exact c606 u34 u46 u47 a1
-  have c949 : (¬ v88) → v198 → (¬ v29) → v52 → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : ¬ v214 := fun z => c6 z
-    have u2 : v258 := fromNegation (fun z => c8 z)
-    have u3 : v219 := fromNegation (fun z => c9 z)
-    have u4 : v256 := fromNegation (fun z => c112 z u2 u0)
-    have u5 : ¬ v200 := fun z => c833 z
-    have u6 : v262 := fromNegation (fun z => c944 z)
-    have u7 : ¬ v233 := fun z => c275 z u2 u6
-    have u8 : ¬ v250 := fun z => c276 z u2 u6
-    have u9 : ¬ v244 := fun z => c758 u3 z u1 u7
-    have u10 : ¬ v249 := fun z => c110 z u8 u4
-    have u11 : v43 := fromNegation (fun z => c369 z u5 u9 u0)
-    have u12 : v142 := fromNegation (fun z => c492 u11 a2 a0 z)
-    have u13 : v91 := fromNegation (fun z => c500 u11 a1 a2 z)
-    have u14 : v157 := fromNegation (fun z => c701 u12 u3 z u10)
-    exact c159 a3 u13 u14
-  have c950 : v69 → (¬ v221) → (¬ v96) → (¬ v192) → v222 → v229 → v198 → v29 → v53 → v143 → v173 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v252 := fun z => c233 a9 a4 z
-    have u10 : ¬ v238 := fun z => c243 u5 a6 z
-    have u11 : ¬ v249 := fun z => c272 a5 z u8
-    have u12 : ¬ v250 := fun z => c273 a5 z u6
-    have u13 : v262 := fromNegation (fun z => c400 u10 u9 u1 z)
-    have u14 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u15 : ¬ v200 := fun z => c743 z a3 a1 u11
-    have u16 : ¬ v244 := fun z => c759 u7 z a1 u12
-    have u17 : ¬ v162 := fun z => c241 z u6 u13
-    have u18 : ¬ v188 := fun z => c265 z u6 u13
-    have u19 : ¬ v233 := fun z => c275 z u6 u13
-    have u20 : v16 := fromNegation (fun z => c323 z u0 u4 u19)
-    have u21 : v42 := fromNegation (fun z => c367 z u0 u4 u19)
-    have u22 : v43 := fromNegation (fun z => c369 z u15 u16 u1)
-    have u23 : v103 := fromNegation (fun z => c383 z u15 u16 u1)
-    have u24 : v59 := fromNegation (fun z => c511 u22 u2 u3 z)
-    have u25 : v109 := fromNegation (fun z => c614 u23 u2 z u4)
-    have u26 : ¬ v161 := fun z => c80 z u17 u8
-    have u27 : ¬ v187 := fun z => c89 z u18 u8
-    have u28 : ¬ v232 := fun z => c105 z u19 u8
-    have u29 : v131 := fromNegation (fun z => c702 a9 a4 z u27)
-    have u30 : v178 := fromNegation (fun z => c732 a10 a4 z u28)
-    have u31 : v184 := fromNegation (fun z => c86 u30 z a5)
-    have u32 : ¬ v86 := fun z => c151 a7 z u29
-    have u33 : ¬ v97 := fun z => c162 a8 z u30
-    have u34 : v130 := fromNegation (fun z => c601 u23 a6 u32 z)
-    have u35 : v177 := fromNegation (fun z => c605 u23 a6 u33 z)
-    have u36 : ¬ v61 := fun z => c176 z u34 u31
-    have u37 : ¬ v128 := fun z => c227 z u35 a5
-    have u38 : ¬ v55 := fun z => c546 z u25 u36 u37
-    have u39 : ¬ v127 := fun z => c70 z u37 u14
-    have u40 : v0 := fromNegation (fun z => c421 u20 z u3 u38)
-    have u41 : v23 := fromNegation (fun z => c476 u21 z u36 u39)
-    have u42 : v110 := fromNegation (fun z => c486 u22 u3 u38 z)
-    have u43 : v92 := fromNegation (fun z => c631 u42 u7 z u26)
-    have u44 : v66 := fromNegation (fun z => c36 u24 z u43)
-    exact c115 u40 u41 u44
-  have c951 : (¬ v61) → v198 → v229 → (¬ v127) → v0 → v53 → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : v262 := fromNegation (fun z => c944 z)
-    have u10 : ¬ v162 := fun z => c241 z u5 u9
-    have u11 : ¬ v233 := fun z => c275 z u5 u9
-    have u12 : v42 := fromNegation (fun z => c367 z u0 u4 u11)
-    have u13 : v23 := fromNegation (fun z => c476 u12 z a0 a3)
-    have u14 : ¬ v244 := fun z => c758 u6 z u4 u11
-    have u15 : ¬ v161 := fun z => c80 z u10 u7
-    have u16 : ¬ v232 := fun z => c105 z u11 u7
-    have u17 : ¬ v66 := fun z => c115 a4 u13 z
-    have u18 : v43 := fromNegation (fun z => c369 z u8 u14 u1)
-    have u19 : v75 := fromNegation (fun z => c374 z u8 u14 u1)
-    have u20 : v103 := fromNegation (fun z => c383 z u8 u14 u1)
-    have u21 : v59 := fromNegation (fun z => c511 u18 u2 u3 z)
-    have u22 : v172 := fromNegation (fun z => c550 u19 a0 a3 z)
-    have u23 : v109 := fromNegation (fun z => c614 u20 u2 z u4)
-    have u24 : v178 := fromNegation (fun z => c730 u22 u6 z u16)
-    have u25 : ¬ v92 := fun z => c36 u21 u17 z
-    have u26 : ¬ v97 := fun z => c162 a5 z u24
-    have u27 : v177 := fromNegation (fun z => c605 u20 a1 u26 z)
-    have u28 : ¬ v110 := fun z => c631 z u6 u25 u15
-    have u29 : ¬ v128 := fun z => c227 z u27 a2
-    have u30 : v55 := fromNegation (fun z => c486 u18 u3 z u28)
-    exact c546 u30 u23 a0 u29
-  have c952 : v29 → (¬ v24) → v229 → v61 → v178 → v198 → (¬ v88) → v53 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : v184 := fromNegation (fun z => c86 a4 z a2)
-    have u7 : v256 := fromNegation (fun z => c112 z u4 u1)
-    have u8 : ¬ v97 := fun z => c162 a7 z a4
-    have u9 : ¬ v130 := fun z => c176 a3 z u6
-    have u10 : ¬ v232 := fun z => c261 a4 z u7
-    have u11 : ¬ v233 := fun z => c262 a4 z u4
-    have u12 : ¬ v200 := fun z => c742 z u0 u3 u10
-    have u13 : ¬ v244 := fun z => c758 u5 z u3 u11
-    have u14 : v262 := fromNegation (fun z => c944 z)
-    have u15 : ¬ v188 := fun z => c265 z u4 u14
-    have u16 : v17 := fromNegation (fun z => c325 z u12 u13 u1)
-    have u17 : v103 := fromNegation (fun z => c383 z u12 u13 u1)
-    have u18 : v86 := fromNegation (fun z => c601 u17 a5 z u9)
-    have u19 : v177 := fromNegation (fun z => c605 u17 a5 u8 z)
-    have u20 : v109 := fromNegation (fun z => c614 u17 u2 z u3)
-    have u21 : ¬ v187 := fun z => c89 z u15 u7
-    have u22 : ¬ v1 := fun z => c121 z a0 u18
-    have u23 : ¬ v131 := fun z => c151 a0 u18 z
-    have u24 : ¬ v70 := fun z => c192 z u19 a2
-    have u25 : ¬ v32 := fun z => c478 z u20 a1 u24
-    have u26 : ¬ v142 := fun z => c700 z u5 u23 u21
-    have u27 : ¬ v110 := fun z => c53 a6 z u26
-    exact c428 u16 u22 u25 u27
-  have c953 : v52 → (¬ v178) → (¬ v127) → False := fun a0 a1 a2 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : v219 := fromNegation (fun z => c9 z)
-    have u5 : v256 := fromNegation (fun z => c112 z u3 u0)
-    have u6 : ¬ v200 := fun z => c833 z
-    have u7 : v262 := fromNegation (fun z => c944 z)
-    have u8 : ¬ v233 := fun z => c275 z u3 u7
-    have u9 : ¬ v244 := fun z => c758 u4 z u2 u8
-    have u10 : ¬ v232 := fun z => c105 z u8 u5
-    have u11 : v103 := fromNegation (fun z => c383 z u6 u9 u0)
-    have u12 : v135 := fromNegation (fun z => c388 z u6 u9 u0)
-    have u13 : v128 := fromNegation (fun z => c691 u12 u1 z a1)
-    have u14 : ¬ v172 := fun z => c730 z u4 a1 u10
-    have u15 : ¬ v86 := fun z => c154 a0 z u13
-    exact c597 u11 u15 a2 u14
-  have c954 : v29 → v53 → v229 → (¬ v127) → v198 → (¬ v24) → (¬ v88) → v52 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : ¬ v200 := fun z => c833 z
-    have u8 : v178 := fromNegation (fun z => c953 a7 z a3)
-    have u9 : ¬ v97 := fun z => c162 a1 z u8
-    have u10 : ¬ v233 := fun z => c262 u8 z u5
-    have u11 : v16 := fromNegation (fun z => c323 z u0 u4 u10)
-    have u12 : ¬ v244 := fun z => c758 u6 z u4 u10
-    have u13 : ¬ v61 := fun z => c952 a0 a5 a2 z u8 a4 a6 a1
-    have u14 : v103 := fromNegation (fun z => c383 z u7 u12 u1)
-    have u15 : v177 := fromNegation (fun z => c605 u14 a4 u9 z)
-    have u16 : v109 := fromNegation (fun z => c614 u14 u2 z u4)
-    have u17 : ¬ v0 := fun z => c951 u13 a4 a2 a3 z a1
-    have u18 : ¬ v128 := fun z => c227 z u15 a2
-    have u19 : v55 := fromNegation (fun z => c421 u11 u17 u3 z)
-    exact c546 u19 u16 u13 u18
-  have c955 : v52 → v252 → v198 → v127 → (¬ v0) → (¬ v96) → v229 → v10 → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u4 u0)
-    have u7 : v27 := fromNegation (fun z => c424 a7 a8 a4 z)
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : v262 := fromNegation (fun z => c944 z)
-    have u10 : ¬ v82 := fun z => c149 u7 z a6
-    have u11 : ¬ v233 := fun z => c275 z u4 u9
-    have u12 : ¬ v244 := fun z => c758 u5 z u3 u11
-    have u13 : ¬ v232 := fun z => c105 z u11 u6
-    have u14 : v17 := fromNegation (fun z => c325 z u8 u12 u0)
-    have u15 : v103 := fromNegation (fun z => c383 z u8 u12 u0)
-    have u16 : v57 := fromNegation (fun z => c426 u14 a4 u2 z)
-    have u17 : ¬ v54 := fun z => c165 z u15 u1
-    have u18 : v107 := fromNegation (fun z => c286 a4 u2 u17 z)
-    have u19 : v118 := fromNegation (fun z => c674 u18 z u12 u0)
-    have u20 : v230 := fromNegation (fun z => c574 u16 u19 u10 z)
-    have u21 : v83 := fromNegation (fun z => c575 u16 u19 z u13)
-    have u22 : ¬ v234 := fun z => c150 u7 u21 z
-    have u23 : ¬ v148 := fun z => c238 z u20 a1
-    have u24 : v89 := fromNegation (fun z => c603 u15 a2 z u23)
-    have u25 : ¬ v227 := fun z => c764 z u9 u3 u22
-    have u26 : ¬ v149 := fun z => c158 a0 u24 z
-    have u27 : v175 := fromNegation (fun z => c672 u18 a5 z u25)
-    exact c708 a3 u27 u26 u11
-  have c956 : v23 → v69 → (¬ v192) → (¬ v221) → v229 → v198 → (¬ v96) → v52 → v0 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : v219 := fromNegation (fun z => c9 z)
-    have u5 : v256 := fromNegation (fun z => c112 z u3 u0)
-    have u6 : ¬ v64 := fun z => c114 a8 a0 z
-    have u7 : ¬ v66 := fun z => c115 a8 a0 z
-    have u8 : ¬ v249 := fun z => c272 a4 z u5
-    have u9 : ¬ v250 := fun z => c273 a4 z u3
-    have u10 : ¬ v200 := fun z => c743 z a2 a3 u8
-    have u11 : ¬ v244 := fun z => c759 u4 z a3 u9
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : ¬ v89 := fun z => c35 a7 u6 z
-    have u14 : ¬ v162 := fun z => c241 z u3 u12
-    have u15 : v103 := fromNegation (fun z => c383 z u10 u11 u0)
-    have u16 : ¬ v175 := fun z => c594 a1 z u7 u14
-    have u17 : v148 := fromNegation (fun z => c603 u15 a5 u13 z)
-    have u18 : ¬ v54 := fun z => c165 z u15 u1
-    have u19 : ¬ v251 := fun z => c237 u17 a4 z
-    have u20 : ¬ v211 := fun z => c755 z a2 a3 u19
-    have u21 : ¬ v227 := fun z => c765 z u12 a3 u19
-    have u22 : v107 := fromNegation (fun z => c346 u2 u18 z u20)
-    exact c672 u22 a6 u16 u21
-  have c957 : v52 → v69 → (¬ v96) → v198 → (¬ v192) → (¬ v221) → v229 → (¬ v24) → v29 → (¬ v88) → v143 → v173 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v182 := fromNegation (fun z => c82 u5 z u2)
-    have u9 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u10 : ¬ v241 := fun z => c245 u5 u2 z
-    have u11 : ¬ v249 := fun z => c272 a6 z u9
-    have u12 : ¬ v250 := fun z => c273 a6 z u6
-    have u13 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u14 : ¬ v200 := fun z => c743 z a4 a5 u11
-    have u15 : ¬ v244 := fun z => c759 u7 z a5 u12
-    have u16 : v262 := fromNegation (fun z => c944 z)
-    have u17 : v218 := fromNegation (fun z => c103 z u7 u10)
-    have u18 : ¬ v233 := fun z => c275 z u6 u16
-    have u19 : v17 := fromNegation (fun z => c325 z u14 u15 u1)
-    have u20 : v42 := fromNegation (fun z => c367 z u0 u4 u18)
-    have u21 : v43 := fromNegation (fun z => c369 z u14 u15 u1)
-    have u22 : v103 := fromNegation (fun z => c383 z u14 u15 u1)
-    have u23 : v53 := fromNegation (fun z => c475 u20 u3 z a2)
-    have u24 : v109 := fromNegation (fun z => c614 u22 u2 z u4)
-    have u25 : ¬ v222 := fun z => c950 a1 a5 a2 a4 z a6 a3 a8 u23 a10 a11
-    have u26 : v127 := fromNegation (fun z => c954 a8 u23 a6 z a3 a7 a9 a0)
-    have u27 : v128 := fromNegation (fun z => c70 u26 z u13)
-    have u28 : ¬ v232 := fun z => c105 z u18 u9
-    have u29 : ¬ v98 := fun z => c163 u23 z u8
-    have u30 : ¬ v61 := fun z => c173 z u26 u13
-    have u31 : ¬ v172 := fun z => c223 u26 z u17
-    have u32 : ¬ v177 := fun z => c227 u27 z a6
-    have u33 : v183 := fromNegation (fun z => c381 u29 z u15 u1)
-    have u34 : v252 := fromNegation (fun z => c394 a4 u25 z u1)
-    have u35 : v10 := fromNegation (fun z => c432 u19 z a2 u31)
-    have u36 : v30 := fromNegation (fun z => c493 u21 z a2 u31)
-    have u37 : v97 := fromNegation (fun z => c605 u22 a3 z u32)
-    have u38 : v0 := fromNegation (fun z => c955 a0 u34 a3 u26 z a2 a6 u35 u37)
-    have u39 : ¬ v23 := fun z => c956 z a1 a4 a5 a6 a3 a2 a0 u38
-    have u40 : ¬ v110 := fun z => c56 a2 z u31
-    have u41 : ¬ v1 := fun z => c124 z u36 u37
-    have u42 : v32 := fromNegation (fun z => c428 u19 u41 z u40)
-    have u43 : v64 := fromNegation (fun z => c477 u42 u24 u39 z)
-    have u44 : v129 := fromNegation (fun z => c487 u21 u39 u30 z)
-    have u45 : v149 := fromNegation (fun z => c695 u44 u33 z u28)
-    have u46 : ¬ v89 := fun z => c158 a0 z u45
-    have u47 : ¬ v148 := fun z => c184 u43 z a6
-    exact c603 u22 a3 u46 u47
-  have c958 : v52 → v69 → (¬ v88) → False := fun a0 a1 a2 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v95 := fun z => c208 z u5 u2
-    have u10 : ¬ v241 := fun z => c245 u5 u2 z
-    have u11 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : v218 := fromNegation (fun z => c103 z u7 u10)
-    have u15 : ¬ v24 := fun z => c142 z a1 u11
-    have u16 : ¬ v213 := fun z => c188 a1 u11 z
-    have u17 : ¬ v162 := fun z => c241 z u6 u13
-    have u18 : ¬ v233 := fun z => c275 z u6 u13
-    have u19 : v229 := fromNegation (fun z => c741 u2 u0 u16 z)
-    have u20 : ¬ v244 := fun z => c758 u7 z u4 u18
-    have u21 : v173 := fromNegation (fun z => c948 a2 z u15 a0 u19)
-    have u22 : ¬ v161 := fun z => c80 z u17 u8
-    have u23 : ¬ v192 := fun z => c90 u0 z u16
-    have u24 : ¬ v232 := fun z => c105 z u18 u8
-    have u25 : ¬ v221 := fun z => c189 a1 u21 z
-    have u26 : v17 := fromNegation (fun z => c325 z u12 u20 u1)
-    have u27 : v43 := fromNegation (fun z => c369 z u12 u20 u1)
-    have u28 : v103 := fromNegation (fun z => c383 z u12 u20 u1)
-    have u29 : v135 := fromNegation (fun z => c388 z u12 u20 u1)
-    have u30 : v59 := fromNegation (fun z => c511 u27 u2 u3 z)
-    have u31 : ¬ v237 := fun z => c101 u14 u25 z
-    have u32 : v198 := fromNegation (fun z => c96 z u2 u31)
-    have u33 : v143 := fromNegation (fun z => c602 u28 u32 a2 z)
-    have u34 : v29 := fromNegation (fun z => c949 a2 u32 z a0)
-    have u35 : v96 := fromNegation (fun z => c957 a0 a1 z u32 u23 u25 u19 u15 u34 a2 u33 u21)
-    have u36 : v97 := fromNegation (fun z => c55 u35 z u11)
-    have u37 : ¬ v10 := fun z => c138 z u35 u11
-    have u38 : ¬ v53 := fun z => c160 z u35 u11
-    have u39 : ¬ v172 := fun z => c210 u35 z u7
-    have u40 : ¬ v177 := fun z => c214 u36 z u19
-    have u41 : v0 := fromNegation (fun z => c282 z u3 u38 u9)
-    have u42 : v169 := fromNegation (fun z => c340 u3 u38 u9 z)
-    have u43 : v98 := fromNegation (fun z => c485 u27 u3 u38 z)
-    have u44 : v128 := fromNegation (fun z => c688 u29 u32 z u40)
-    have u45 : v183 := fromNegation (fun z => c735 u42 z u20 u1)
-    have u46 : ¬ v86 := fun z => c154 a0 z u44
-    have u47 : v127 := fromNegation (fun z => c597 u28 u46 z u39)
-    have u48 : v92 := fromNegation (fun z => c624 u43 u45 z u22)
-    have u49 : v66 := fromNegation (fun z => c36 u30 z u48)
-    have u50 : ¬ v23 := fun z => c115 u41 z u49
-    have u51 : ¬ v1 := fun z => c123 z u34 u48
-    have u52 : ¬ v61 := fun z => c173 z u47 u11
-    have u53 : v129 := fromNegation (fun z => c487 u27 u50 u52 z)
-    have u54 : v149 := fromNegation (fun z => c695 u53 u45 z u24)
-    have u55 : ¬ v3 := fun z => c13 u51 z u37
-    have u56 : ¬ v89 := fun z => c158 a0 z u54
-    have u57 : v40 := fromNegation (fun z => c430 u26 u55 z u39)
-    have u58 : v64 := fromNegation (fun z => c481 u57 u11 u50 z)
-    have u59 : v148 := fromNegation (fun z => c603 u28 u32 u56 z)
-    exact c184 u58 u59 u19
-  have c959 : (¬ v61) → v198 → v52 → v229 → (¬ v53) → v29 → v24 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u0)
-    have u8 : ¬ v95 := fun z => c208 z u4 u1
-    have u9 : v0 := fromNegation (fun z => c282 z u2 a4 u8)
-    have u10 : v169 := fromNegation (fun z => c340 u2 a4 u8 z)
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : ¬ v54 := fun z => c37 a4 z u8
-    have u14 : ¬ v73 := fun z => c117 u9 a6 z
-    have u15 : ¬ v162 := fun z => c241 z u5 u12
-    have u16 : ¬ v188 := fun z => c265 z u5 u12
-    have u17 : ¬ v233 := fun z => c275 z u5 u12
-    have u18 : v103 := fromNegation (fun z => c343 u2 u13 z u11)
-    have u19 : v109 := fromNegation (fun z => c614 u18 u1 z u3)
-    have u20 : ¬ v244 := fun z => c758 u6 z u3 u17
-    have u21 : ¬ v161 := fun z => c80 z u15 u7
-    have u22 : ¬ v187 := fun z => c89 z u16 u7
-    have u23 : ¬ v232 := fun z => c105 z u17 u7
-    have u24 : v17 := fromNegation (fun z => c325 z u11 u20 u0)
-    have u25 : v43 := fromNegation (fun z => c369 z u11 u20 u0)
-    have u26 : v98 := fromNegation (fun z => c485 u25 u2 a4 z)
-    have u27 : v59 := fromNegation (fun z => c511 u25 u1 u2 z)
-    have u28 : v183 := fromNegation (fun z => c735 u10 z u20 u0)
-    have u29 : ¬ v100 := fun z => c39 u27 u14 z
-    have u30 : v92 := fromNegation (fun z => c624 u26 u28 z u21)
-    have u31 : ¬ v110 := fun z => c632 z u6 u29 u22
-    have u32 : v66 := fromNegation (fun z => c36 u27 z u30)
-    have u33 : ¬ v23 := fun z => c115 u9 z u32
-    have u34 : ¬ v1 := fun z => c123 z a5 u30
-    have u35 : v32 := fromNegation (fun z => c428 u24 u34 z u31)
-    have u36 : v64 := fromNegation (fun z => c477 u35 u19 u33 z)
-    have u37 : v129 := fromNegation (fun z => c487 u25 u33 a0 z)
-    have u38 : v149 := fromNegation (fun z => c695 u37 u28 z u23)
-    have u39 : ¬ v89 := fun z => c158 a2 z u38
-    have u40 : ¬ v148 := fun z => c184 u36 z a3
-    exact c603 u18 a1 u39 u40
-  have c960 : v127 → v198 → v52 → v173 → v29 → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v241 := fun z => c245 u4 u2 z
-    have u9 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u10 : ¬ v200 := fun z => c833 z
-    have u11 : ¬ v244 := fun z => c835 z a0 a3
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : v128 := fromNegation (fun z => c70 a0 z u9)
-    have u14 : v218 := fromNegation (fun z => c103 z u6 u8)
-    have u15 : ¬ v61 := fun z => c173 z a0 u9
-    have u16 : ¬ v213 := fun z => c222 a0 u9 z
-    have u17 : ¬ v172 := fun z => c223 a0 z u14
-    have u18 : ¬ v233 := fun z => c275 z u5 u12
-    have u19 : v17 := fromNegation (fun z => c325 z u10 u11 u1)
-    have u20 : v43 := fromNegation (fun z => c369 z u10 u11 u1)
-    have u21 : v103 := fromNegation (fun z => c383 z u10 u11 u1)
-    have u22 : v24 := fromNegation (fun z => c490 u20 z a5 u17)
-    have u23 : v229 := fromNegation (fun z => c741 u2 u0 u16 z)
-    have u24 : v53 := fromNegation (fun z => c959 u15 a1 a2 u23 z a4 u22)
-    have u25 : ¬ v192 := fun z => c90 u0 z u16
-    have u26 : ¬ v232 := fun z => c105 z u18 u7
-    have u27 : ¬ v96 := fun z => c160 u24 z u9
-    have u28 : ¬ v177 := fun z => c227 u13 z u23
-    have u29 : v10 := fromNegation (fun z => c432 u19 z u27 u17)
-    have u30 : v97 := fromNegation (fun z => c605 u21 a1 z u28)
-    have u31 : v70 := fromNegation (fun z => c38 u24 z u30)
-    have u32 : ¬ v0 := fun z => c116 z u22 u31
-    have u33 : ¬ v178 := fun z => c144 u22 u31 z
-    have u34 : ¬ v222 := fun z => c732 a3 z u33 u26
-    have u35 : ¬ v252 := fun z => c955 a2 z a1 a0 u32 u27 u23 u29 u30
-    exact c394 u25 u34 u35 u1
-  have c961 : (¬ v0) → v198 → (¬ v88) → v143 → v29 → v178 → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v95 := fun z => c208 z u5 u2
-    have u10 : ¬ v241 := fun z => c245 u5 u2 z
-    have u11 : ¬ v232 := fun z => c261 a5 z u8
-    have u12 : ¬ v233 := fun z => c262 a5 z u6
-    have u13 : v53 := fromNegation (fun z => c282 a0 u3 z u9)
-    have u14 : v16 := fromNegation (fun z => c323 z u0 u4 u12)
-    have u15 : v55 := fromNegation (fun z => c421 u14 a0 u3 z)
-    have u16 : v24 := fromNegation (fun z => c422 u14 a0 z a6)
-    have u17 : ¬ v200 := fun z => c742 z u0 u4 u11
-    have u18 : ¬ v244 := fun z => c758 u7 z u4 u12
-    have u19 : v262 := fromNegation (fun z => c944 z)
-    have u20 : v218 := fromNegation (fun z => c103 z u7 u10)
-    have u21 : ¬ v245 := fun z => c108 u18 z u1
-    have u22 : ¬ v97 := fun z => c162 u13 z a5
-    have u23 : ¬ v110 := fun z => c168 u15 z u20
-    have u24 : ¬ v188 := fun z => c265 z u6 u19
-    have u25 : ¬ v225 := fun z => c269 z u6 u19
-    have u26 : v17 := fromNegation (fun z => c325 z u17 u18 u1)
-    have u27 : v75 := fromNegation (fun z => c374 z u17 u18 u1)
-    have u28 : v103 := fromNegation (fun z => c383 z u17 u18 u1)
-    have u29 : v57 := fromNegation (fun z => c426 u26 a0 u3 z)
-    have u30 : v79 := fromNegation (fun z => c566 u27 u2 z u4)
-    have u31 : v177 := fromNegation (fun z => c605 u28 a1 u22 z)
-    have u32 : v109 := fromNegation (fun z => c614 u28 u2 z u4)
-    have u33 : v56 := fromNegation (fun z => c44 u15 z u30)
-    have u34 : ¬ v187 := fun z => c89 z u24 u8
-    have u35 : ¬ v224 := fun z => c104 z u25 u8
-    have u36 : ¬ v54 := fun z => c165 z u28 u2
-    have u37 : ¬ v213 := fun z => c167 u15 u32 z
-    have u38 : v107 := fromNegation (fun z => c286 a0 u3 u36 z)
-    have u39 : v108 := fromNegation (fun z => c287 a0 u3 u36 z)
-    have u40 : v118 := fromNegation (fun z => c674 u38 z u18 u1)
-    have u41 : v229 := fromNegation (fun z => c741 u2 u0 u37 z)
-    have u42 : v184 := fromNegation (fun z => c86 a5 z u41)
-    have u43 : ¬ v192 := fun z => c90 u0 z u37
-    have u44 : ¬ v215 := fun z => c100 u4 z u35
-    have u45 : ¬ v72 := fun z => c145 u16 z u42
-    have u46 : ¬ v128 := fun z => c227 z u31 u41
-    have u47 : v235 := fromNegation (fun z => c393 u0 u44 z u1)
-    have u48 : v61 := fromNegation (fun z => c546 u15 u32 z u46)
-    have u49 : v185 := fromNegation (fun z => c572 u29 u40 u45 z)
-    have u50 : ¬ v115 := fun z => c171 u33 z u47
-    have u51 : ¬ v130 := fun z => c176 u48 z u42
-    have u52 : v86 := fromNegation (fun z => c601 u28 a1 z u51)
-    have u53 : ¬ v101 := fun z => c57 u22 z u50
-    have u54 : ¬ v131 := fun z => c151 a4 u52 z
-    have u55 : v189 := fromNegation (fun z => c673 u38 u53 z u1)
-    have u56 : ¬ v142 := fun z => c700 z u7 u54 u34
-    have u57 : ¬ v222 := fun z => c702 a3 z u54 u34
-    have u58 : v186 := fromNegation (fun z => c88 u49 z u55)
-    have u59 : ¬ v255 := fun z => c264 u58 z u19
-    have u60 : v252 := fromNegation (fun z => c394 u43 u57 z u1)
-    have u61 : v9 := fromNegation (fun z => c431 u26 z a2 u56)
-    have u62 : ¬ v230 := fun z => c260 u31 z u60
-    have u63 : v253 := fromNegation (fun z => c392 u0 u37 u62 z)
-    have u64 : v82 := fromNegation (fun z => c574 u29 u40 z u62)
-    have u65 : ¬ v27 := fun z => c149 z u64 u41
-    have u66 : ¬ v261 := fun z => c263 u49 u63 z
-    have u67 : ¬ v89 := fun z => c423 u61 z a0 u65
-    have u68 : v148 := fromNegation (fun z => c603 u28 a1 u67 z)
-    have u69 : ¬ v231 := fun z => c712 u68 z u54 u24
-    have u70 : ¬ v220 := fun z => c761 z u37 u69 u59
-    have u71 : ¬ v248 := fun z => c109 u21 z u66
-    exact c679 u39 u23 u70 u71
-  have c962 : v143 → (¬ v88) → (¬ v23) → v177 → v29 → v198 → v61 → v0 → v229 → v178 → v53 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v184 := fromNegation (fun z => c86 a9 z a8)
-    have u8 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u9 : ¬ v130 := fun z => c176 a6 z u7
-    have u10 : ¬ v251 := fun z => c259 a3 a8 z
-    have u11 : ¬ v232 := fun z => c261 a9 z u8
-    have u12 : ¬ v233 := fun z => c262 a9 z u5
-    have u13 : ¬ v200 := fun z => c742 z u0 u4 u11
-    have u14 : ¬ v244 := fun z => c758 u6 z u4 u12
-    have u15 : v262 := fromNegation (fun z => c944 z)
-    have u16 : v24 := fromNegation (fun z => c952 a4 z a8 a6 a9 a5 a1 a10)
-    have u17 : ¬ v73 := fun z => c117 a7 u16 z
-    have u18 : ¬ v188 := fun z => c265 z u5 u15
-    have u19 : v43 := fromNegation (fun z => c369 z u13 u14 u1)
-    have u20 : v103 := fromNegation (fun z => c383 z u13 u14 u1)
-    have u21 : v59 := fromNegation (fun z => c511 u19 u2 u3 z)
-    have u22 : v86 := fromNegation (fun z => c601 u20 a5 z u9)
-    have u23 : v109 := fromNegation (fun z => c614 u20 u2 z u4)
-    have u24 : ¬ v100 := fun z => c39 u21 u17 z
-    have u25 : ¬ v187 := fun z => c89 z u18 u8
-    have u26 : ¬ v131 := fun z => c151 a4 u22 z
-    have u27 : ¬ v54 := fun z => c165 z u20 u2
-    have u28 : ¬ v110 := fun z => c632 z u6 u24 u25
-    have u29 : ¬ v142 := fun z => c700 z u6 u26 u25
-    have u30 : v55 := fromNegation (fun z => c486 u19 u3 z u28)
-    have u31 : v63 := fromNegation (fun z => c488 u19 a2 z u29)
-    have u32 : ¬ v146 := fun z => c591 u31 z u17 u18
-    have u33 : ¬ v213 := fun z => c167 u30 u23 z
-    have u34 : ¬ v221 := fun z => c181 u31 a0 z
-    have u35 : ¬ v227 := fun z => c765 z u15 u34 u10
-    have u36 : ¬ v192 := fun z => c90 u0 z u33
-    have u37 : ¬ v107 := fun z => c671 z a1 u32 u35
-    have u38 : ¬ v211 := fun z => c755 z u36 u34 u10
-    exact c346 u3 u27 u37 u38
-  have c963 : v29 → v198 → (¬ v96) → v61 → v143 → (¬ v88) → v0 → v177 → v178 → v53 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v23 := fun z => c113 a6 z a3
-    have u9 : ¬ v232 := fun z => c261 a8 z u7
-    have u10 : ¬ v233 := fun z => c262 a8 z u5
-    have u11 : ¬ v200 := fun z => c742 z u0 u4 u9
-    have u12 : ¬ v244 := fun z => c758 u6 z u4 u10
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : ¬ v229 := fun z => c962 a4 a5 u8 a7 a0 a1 a3 a6 z a8 a9
-    have u15 : ¬ v188 := fun z => c265 z u5 u13
-    have u16 : ¬ v250 := fun z => c276 z u5 u13
-    have u17 : v43 := fromNegation (fun z => c369 z u11 u12 u1)
-    have u18 : v103 := fromNegation (fun z => c383 z u11 u12 u1)
-    have u19 : v135 := fromNegation (fun z => c388 z u11 u12 u1)
-    have u20 : v109 := fromNegation (fun z => c614 u18 u2 z u4)
-    have u21 : v141 := fromNegation (fun z => c692 u19 u2 z u4)
-    have u22 : v213 := fromNegation (fun z => c741 u2 u0 z u14)
-    have u23 : ¬ v187 := fun z => c89 z u15 u7
-    have u24 : ¬ v249 := fun z => c110 z u16 u7
-    have u25 : ¬ v55 := fun z => c167 z u20 u22
-    have u26 : ¬ v63 := fun z => c180 z u21 u22
-    have u27 : v110 := fromNegation (fun z => c486 u17 u3 u25 z)
-    have u28 : v142 := fromNegation (fun z => c488 u17 u8 u26 z)
-    have u29 : v131 := fromNegation (fun z => c700 u28 u6 z u23)
-    have u30 : v172 := fromNegation (fun z => c56 a2 u27 z)
-    have u31 : ¬ v86 := fun z => c151 a0 z u29
-    have u32 : v130 := fromNegation (fun z => c601 u18 a1 u31 z)
-    have u33 : v184 := fromNegation (fun z => c731 u30 u6 z u24)
-    exact c176 a3 u32 u33
-  have c964 : v29 → (¬ v96) → v0 → (¬ v127) → v198 → v143 → (¬ v88) → v178 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v232 := fun z => c261 a7 z u7
-    have u9 : ¬ v233 := fun z => c262 a7 z u5
-    have u10 : v42 := fromNegation (fun z => c367 z u0 u4 u9)
-    have u11 : v53 := fromNegation (fun z => c475 u10 u3 z a1)
-    have u12 : ¬ v200 := fun z => c742 z u0 u4 u8
-    have u13 : ¬ v244 := fun z => c758 u6 z u4 u9
-    have u14 : v262 := fromNegation (fun z => c944 z)
-    have u15 : ¬ v97 := fun z => c162 u11 z a7
-    have u16 : ¬ v162 := fun z => c241 z u5 u14
-    have u17 : v43 := fromNegation (fun z => c369 z u12 u13 u1)
-    have u18 : v103 := fromNegation (fun z => c383 z u12 u13 u1)
-    have u19 : v59 := fromNegation (fun z => c511 u17 u2 u3 z)
-    have u20 : v177 := fromNegation (fun z => c605 u18 a4 u15 z)
-    have u21 : v109 := fromNegation (fun z => c614 u18 u2 z u4)
-    have u22 : ¬ v61 := fun z => c963 a0 a4 a1 z a5 a6 a2 u20 a7 u11
-    have u23 : ¬ v161 := fun z => c80 z u16 u7
-    have u24 : v23 := fromNegation (fun z => c476 u10 z u22 a3)
-    have u25 : ¬ v229 := fun z => c951 u22 a4 z a3 a2 u11
-    have u26 : ¬ v66 := fun z => c115 a2 u24 z
-    have u27 : v213 := fromNegation (fun z => c741 u2 u0 z u25)
-    have u28 : ¬ v92 := fun z => c36 u19 u26 z
-    have u29 : ¬ v55 := fun z => c167 z u21 u27
-    have u30 : v110 := fromNegation (fun z => c486 u17 u3 u29 z)
-    exact c631 u30 u6 u28 u23
-  have c965 : v52 → v198 → (¬ v88) → (¬ v69) → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v165 := fromNegation (fun z => c7 z)
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v171 := fromNegation (fun z => c725 u4 u2 z u3)
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : v262 := fromNegation (fun z => c944 z)
-    have u10 : v29 := fromNegation (fun z => c949 a2 a1 z a0)
-    have u11 : ¬ v233 := fun z => c275 z u5 u9
-    have u12 : ¬ v244 := fun z => c758 u6 z u3 u11
-    have u13 : v75 := fromNegation (fun z => c374 z u8 u12 u1)
-    have u14 : v103 := fromNegation (fun z => c383 z u8 u12 u1)
-    have u15 : v135 := fromNegation (fun z => c388 z u8 u12 u1)
-    have u16 : v173 := fromNegation (fun z => c559 u13 a1 a3 z)
-    have u17 : v143 := fromNegation (fun z => c602 u14 a1 a2 z)
-    have u18 : ¬ v127 := fun z => c960 z a1 a0 u16 u10 a3
-    have u19 : v178 := fromNegation (fun z => c953 a0 z u18)
-    have u20 : v0 := fromNegation (fun z => c961 z a1 a2 u17 u10 u19 a3)
-    have u21 : v96 := fromNegation (fun z => c964 u10 z u20 u18 a1 u17 a2 u19)
-    have u22 : v97 := fromNegation (fun z => c55 u21 z u7)
-    have u23 : ¬ v213 := fun z => c209 u21 u7 z
-    have u24 : ¬ v172 := fun z => c210 u21 z u6
-    have u25 : v86 := fromNegation (fun z => c597 u14 z u18 u24)
-    have u26 : v229 := fromNegation (fun z => c741 u2 u0 u23 z)
-    have u27 : ¬ v128 := fun z => c154 a0 u25 z
-    have u28 : ¬ v177 := fun z => c214 u22 z u26
-    exact c688 u15 a1 u27 u28
-  have c966 : (¬ v88) → (¬ v176) → v0 → (¬ v26) → v61 → (¬ v198) → v221 → v237 → v52 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v23 := fun z => c113 a2 z a4
-    have u10 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : ¬ v252 := fun z => c946 a0 z u9 a7 a6
-    have u14 : ¬ v127 := fun z => c173 a4 z u10
-    have u15 : ¬ v188 := fun z => c265 z u6 u12
-    have u16 : ¬ v225 := fun z => c269 z u6 u12
-    have u17 : ¬ v233 := fun z => c275 z u6 u12
-    have u18 : v238 := fromNegation (fun z => c397 a5 z u13 u1)
-    have u19 : ¬ v209 := fun z => c746 z u0 u4 u17
-    have u20 : ¬ v244 := fun z => c758 u7 z u4 u17
-    have u21 : v178 := fromNegation (fun z => c953 a8 z u14)
-    have u22 : ¬ v187 := fun z => c89 z u15 u8
-    have u23 : ¬ v224 := fun z => c104 z u16 u8
-    have u24 : ¬ v232 := fun z => c105 z u17 u8
-    have u25 : ¬ v128 := fun z => c175 a4 z u21
-    have u26 : v43 := fromNegation (fun z => c369 z u11 u20 u1)
-    have u27 : v103 := fromNegation (fun z => c383 z u11 u20 u1)
-    have u28 : ¬ v204 := fun z => c744 z u0 u4 u24
-    have u29 : ¬ v217 := fun z => c757 z u18 u4 u24
-    have u30 : ¬ v215 := fun z => c100 u4 z u23
-    have u31 : ¬ v4 := fun z => c131 z u26 u2
-    have u32 : ¬ v54 := fun z => c165 z u27 u2
-    have u33 : v46 := fromNegation (fun z => c307 u31 z u19 u1)
-    have u34 : v104 := fromNegation (fun z => c345 u3 u32 z u28)
-    have u35 : v235 := fromNegation (fun z => c393 u0 u30 z u1)
-    have u36 : v142 := fromNegation (fun z => c607 u34 a0 z u29)
-    have u37 : v179 := fromNegation (fun z => c699 u36 u7 u25 z)
-    have u38 : v44 := fromNegation (fun z => c31 z u33 u28)
-    have u39 : ¬ v70 := fun z => c194 z u37 u35
-    have u40 : v24 := fromNegation (fun z => c491 u26 z u39 a1)
-    have u41 : v80 := fromNegation (fun z => c505 u38 a3 z u29)
-    have u42 : v73 := fromNegation (fun z => c579 u41 u7 z u22)
-    exact c117 a2 u40 u42
-  have c967 : (¬ v61) → v237 → v0 → (¬ v26) → (¬ v127) → False := fun a0 a1 a2 a3 a4 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u4 u1)
-    have u7 : ¬ v200 := fun z => c833 z
-    have u8 : v262 := fromNegation (fun z => c944 z)
-    have u9 : ¬ v162 := fun z => c241 z u4 u8
-    have u10 : ¬ v233 := fun z => c275 z u4 u8
-    have u11 : v42 := fromNegation (fun z => c367 z u0 u3 u10)
-    have u12 : v23 := fromNegation (fun z => c476 u11 z a0 a4)
-    have u13 : ¬ v209 := fun z => c746 z u0 u3 u10
-    have u14 : ¬ v244 := fun z => c758 u5 z u3 u10
-    have u15 : ¬ v161 := fun z => c80 z u9 u6
-    have u16 : ¬ v232 := fun z => c105 z u10 u6
-    have u17 : ¬ v66 := fun z => c115 a2 u12 z
-    have u18 : v43 := fromNegation (fun z => c369 z u7 u14 u1)
-    have u19 : v75 := fromNegation (fun z => c374 z u7 u14 u1)
-    have u20 : v172 := fromNegation (fun z => c550 u19 a0 a4 z)
-    have u21 : ¬ v80 := fun z => c578 z u5 u17 u15
-    have u22 : ¬ v204 := fun z => c744 z u0 u3 u16
-    have u23 : ¬ v4 := fun z => c131 z u18 u2
-    have u24 : ¬ v217 := fun z => c254 u20 z a1
-    have u25 : v46 := fromNegation (fun z => c307 u23 z u13 u1)
-    have u26 : ¬ v44 := fun z => c505 z a3 u21 u24
-    exact c31 u26 u25 u22
-  have c968 : v127 → (¬ v198) → (¬ v96) → v221 → False := fun a0 a1 a2 a3 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v173 := fun z => c224 a0 z a3
-    have u10 : ¬ v241 := fun z => c245 u5 u2 z
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : v218 := fromNegation (fun z => c103 z u7 u10)
-    have u14 : ¬ v172 := fun z => c223 a0 z u13
-    have u15 : ¬ v233 := fun z => c275 z u6 u12
-    have u16 : ¬ v209 := fun z => c746 z u0 u4 u15
-    have u17 : ¬ v244 := fun z => c758 u7 z u4 u15
-    have u18 : ¬ v232 := fun z => c105 z u15 u8
-    have u19 : v75 := fromNegation (fun z => c374 z u11 u17 u1)
-    have u20 : v103 := fromNegation (fun z => c383 z u11 u17 u1)
-    have u21 : ¬ v204 := fun z => c744 z u0 u4 u18
-    have u22 : ¬ v25 := fun z => c146 z u19 u2
-    have u23 : ¬ v54 := fun z => c165 z u20 u2
-    have u24 : v104 := fromNegation (fun z => c345 u3 u23 z u21)
-    have u25 : v78 := fromNegation (fun z => c354 u22 z u16 u1)
-    have u26 : v217 := fromNegation (fun z => c608 u24 a2 u14 z)
-    have u27 : ¬ v238 := fun z => c757 u26 z u4 u18
-    have u28 : v106 := fromNegation (fun z => c42 u23 u25 z)
-    have u29 : v252 := fromNegation (fun z => c397 a1 u27 z u1)
-    have u30 : v222 := fromNegation (fun z => c637 u28 a2 u9 z)
-    exact c760 u30 u29 u4 u15
-  have c969 : (¬ v88) → (¬ v176) → v0 → (¬ v127) → v237 → (¬ v198) → v221 → v52 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v214 := fun z => c6 z
-    have u3 : v258 := fromNegation (fun z => c8 z)
-    have u4 : v219 := fromNegation (fun z => c9 z)
-    have u5 : ¬ v200 := fun z => c833 z
-    have u6 : v178 := fromNegation (fun z => c953 a7 z a3)
-    have u7 : ¬ v233 := fun z => c262 u6 z u3
-    have u8 : ¬ v244 := fun z => c758 u4 z u2 u7
-    have u9 : v75 := fromNegation (fun z => c374 z u5 u8 u0)
-    have u10 : v79 := fromNegation (fun z => c566 u9 u1 z u2)
-    have u11 : ¬ v26 := fun z => c119 a2 z u10
-    have u12 : ¬ v61 := fun z => c966 a0 a1 a2 u11 z a5 a6 a4 a7
-    exact c967 u12 a4 a2 u11 a3
-  have c970 : v52 → False := fun a0 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v219 := fromNegation (fun z => c9 z)
-    have u9 : v256 := fromNegation (fun z => c112 z u7 u2)
-    have u10 : ¬ v241 := fun z => c245 u6 u3 z
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : v218 := fromNegation (fun z => c103 z u8 u10)
-    have u14 : ¬ v188 := fun z => c265 z u7 u12
-    have u15 : ¬ v225 := fun z => c269 z u7 u12
-    have u16 : ¬ v233 := fun z => c275 z u7 u12
-    have u17 : v16 := fromNegation (fun z => c323 z u0 u5 u16)
-    have u18 : ¬ v244 := fun z => c758 u8 z u5 u16
-    have u19 : ¬ v187 := fun z => c89 z u14 u9
-    have u20 : ¬ v224 := fun z => c104 z u15 u9
-    have u21 : ¬ v232 := fun z => c105 z u16 u9
-    have u22 : v17 := fromNegation (fun z => c325 z u11 u18 u2)
-    have u23 : v103 := fromNegation (fun z => c383 z u11 u18 u2)
-    have u24 : v135 := fromNegation (fun z => c388 z u11 u18 u2)
-    have u25 : v141 := fromNegation (fun z => c692 u24 u3 z u5)
-    have u26 : ¬ v204 := fun z => c744 z u0 u5 u21
-    have u27 : ¬ v215 := fun z => c100 u5 z u20
-    have u28 : ¬ v88 := fun z => c156 a0 z u25
-    have u29 : ¬ v54 := fun z => c165 z u23 u3
-    have u30 : v104 := fromNegation (fun z => c345 u4 u29 z u26)
-    have u31 : v235 := fromNegation (fun z => c393 u0 u27 z u2)
-    have u32 : ¬ v69 := fun z => c958 a0 z u28
-    have u33 : ¬ v198 := fun z => c965 a0 z u28 u32
-    have u34 : v237 := fromNegation (fun z => c96 u33 u3 z)
-    have u35 : v221 := fromNegation (fun z => c101 u13 z u34)
-    have u36 : ¬ v147 := fun z => c236 z u1 u34
-    have u37 : ¬ v176 := fun z => c258 z u1 u34
-    have u38 : ¬ v96 := fun z => c947 a0 z u35 u33 u34 u28 u36
-    have u39 : ¬ v127 := fun z => c968 z u33 u38 u35
-    have u40 : ¬ v0 := fun z => c969 u28 u37 z u39 u34 u33 u35 a0
-    have u41 : ¬ v1 := fun z => c11 u40 z u4
-    have u42 : v107 := fromNegation (fun z => c286 u40 u4 u29 z)
-    have u43 : v55 := fromNegation (fun z => c421 u17 u40 u4 z)
-    have u44 : v24 := fromNegation (fun z => c422 u17 u40 z u32)
-    have u45 : v57 := fromNegation (fun z => c426 u22 u40 u4 z)
-    have u46 : v118 := fromNegation (fun z => c674 u42 z u18 u2)
-    have u47 : v178 := fromNegation (fun z => c953 a0 z u39)
-    have u48 : ¬ v70 := fun z => c144 u44 z u47
-    have u49 : ¬ v110 := fun z => c168 u43 z u13
-    have u50 : ¬ v116 := fun z => c172 u45 z u34
-    have u51 : v32 := fromNegation (fun z => c428 u22 u41 z u49)
-    have u52 : v29 := fromNegation (fun z => c24 z u51 u28)
-    have u53 : v238 := fromNegation (fun z => c64 u50 u46 z)
-    have u54 : v121 := fromNegation (fun z => c65 u50 u46 z)
-    have u55 : ¬ v252 := fun z => c270 u1 u53 z
-    have u56 : v18 := fromNegation (fun z => c326 z u26 u55 u2)
-    have u57 : v58 := fromNegation (fun z => c433 u56 u40 u4 z)
-    have u58 : v179 := fromNegation (fun z => c577 u57 u54 u48 z)
-    have u59 : ¬ v217 := fun z => c757 z u53 u5 u21
-    have u60 : ¬ v128 := fun z => c228 z u58 u31
-    have u61 : v86 := fromNegation (fun z => c598 u23 z u60 u37)
-    have u62 : v142 := fromNegation (fun z => c607 u30 u28 z u59)
-    have u63 : v131 := fromNegation (fun z => c700 u62 u8 z u19)
-    exact c151 u52 u61 u63
-  have c971 : v70 → (¬ v97) → v178 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v234 := fun z => c193 a0 a2 z
-    have u9 : ¬ v232 := fun z => c261 a2 z u7
-    have u10 : ¬ v233 := fun z => c262 a2 z u5
-    have u11 : ¬ v200 := fun z => c742 z u0 u4 u9
-    have u12 : ¬ v211 := fun z => c754 z u0 u4 u8
-    have u13 : ¬ v244 := fun z => c758 u6 z u4 u10
-    have u14 : v262 := fromNegation (fun z => c944 z)
-    have u15 : ¬ v52 := fun z => c970 z
-    have u16 : ¬ v29 := fun z => c21 u3 z u15
-    have u17 : ¬ v23 := fun z => c22 u3 z u16
-    have u18 : ¬ v225 := fun z => c269 z u5 u14
-    have u19 : v43 := fromNegation (fun z => c369 z u11 u13 u1)
-    have u20 : v135 := fromNegation (fun z => c388 z u11 u13 u1)
-    have u21 : v90 := fromNegation (fun z => c484 u19 u3 u15 z)
-    have u22 : ¬ v224 := fun z => c104 z u18 u7
-    have u23 : ¬ v62 := fun z => c179 z u20 u2
-    have u24 : v139 := fromNegation (fun z => c350 u17 u23 z u12)
-    have u25 : v154 := fromNegation (fun z => c717 u24 z u13 u1)
-    have u26 : ¬ v215 := fun z => c100 u4 z u22
-    have u27 : v235 := fromNegation (fun z => c393 u0 u26 z u1)
-    have u28 : v179 := fromNegation (fun z => c618 u21 u25 a1 z)
-    exact c194 a0 u28 u27
-  have c972 : (¬ v73) → (¬ v198) → v221 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v258 := fromNegation (fun z => c8 z)
-    have u6 : v219 := fromNegation (fun z => c9 z)
-    have u7 : v256 := fromNegation (fun z => c112 z u5 u1)
-    have u8 : ¬ v200 := fun z => c833 z
-    have u9 : v262 := fromNegation (fun z => c944 z)
-    have u10 : ¬ v52 := fun z => c970 z
-    have u11 : ¬ v29 := fun z => c21 u3 z u10
-    have u12 : ¬ v188 := fun z => c265 z u5 u9
-    have u13 : ¬ v233 := fun z => c275 z u5 u9
-    have u14 : ¬ v209 := fun z => c746 z u0 u4 u13
-    have u15 : ¬ v244 := fun z => c758 u6 z u4 u13
-    have u16 : ¬ v187 := fun z => c89 z u12 u7
-    have u17 : ¬ v232 := fun z => c105 z u13 u7
-    have u18 : v43 := fromNegation (fun z => c369 z u8 u15 u1)
-    have u19 : v75 := fromNegation (fun z => c374 z u8 u15 u1)
-    have u20 : v103 := fromNegation (fun z => c383 z u8 u15 u1)
-    have u21 : v135 := fromNegation (fun z => c388 z u8 u15 u1)
-    have u22 : v90 := fromNegation (fun z => c484 u18 u3 u10 z)
-    have u23 : v59 := fromNegation (fun z => c511 u18 u2 u3 z)
-    have u24 : v79 := fromNegation (fun z => c566 u19 u2 z u4)
-    have u25 : ¬ v80 := fun z => c579 z u6 a0 u16
-    have u26 : v109 := fromNegation (fun z => c614 u20 u2 z u4)
-    have u27 : ¬ v204 := fun z => c744 z u0 u4 u17
-    have u28 : ¬ v100 := fun z => c39 u23 a0 z
-    have u29 : ¬ v4 := fun z => c131 z u18 u2
-    have u30 : ¬ v87 := fun z => c202 z u21 u2
-    have u31 : v0 := fromNegation (fun z => c277 z u3 u10 u30)
-    have u32 : v46 := fromNegation (fun z => c307 u29 z u14 u1)
-    have u33 : ¬ v154 := fun z => c619 u22 z u28 u16
-    have u34 : ¬ v110 := fun z => c632 z u6 u28 u16
-    have u35 : ¬ v139 := fun z => c717 z u33 u15 u1
-    have u36 : v44 := fromNegation (fun z => c31 z u32 u27)
-    have u37 : ¬ v26 := fun z => c119 u31 z u24
-    have u38 : v1 := fromNegation (fun z => c296 z u11 u30 u35)
-    have u39 : v55 := fromNegation (fun z => c486 u18 u3 z u34)
-    have u40 : v217 := fromNegation (fun z => c505 u36 u37 u25 z)
-    have u41 : ¬ v238 := fun z => c757 u40 z u4 u17
-    have u42 : ¬ v32 := fun z => c127 u38 z u26
-    have u43 : ¬ v111 := fun z => c169 u39 z a2
-    have u44 : v252 := fromNegation (fun z => c397 a1 u41 z u1)
-    have u45 : v222 := fromNegation (fun z => c521 u32 u42 u43 z)
-    exact c760 u45 u44 u4 u13
-  have c973 : v237 → (¬ v53) → False := fun a0 a1 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v182 := fromNegation (fun z => c82 u5 z u2)
-    have u9 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u10 : ¬ v126 := fun z => c221 z u5 u2
-    have u11 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : ¬ v52 := fun z => c970 z
-    have u15 : ¬ v233 := fun z => c275 z u6 u13
-    have u16 : v86 := fromNegation (fun z => c330 u3 u14 z u10)
-    have u17 : v42 := fromNegation (fun z => c367 z u0 u4 u15)
-    have u18 : v96 := fromNegation (fun z => c475 u17 u3 a1 z)
-    have u19 : ¬ v244 := fun z => c758 u7 z u4 u15
-    have u20 : ¬ v232 := fun z => c105 z u15 u9
-    have u21 : ¬ v127 := fun z => c200 u16 z u11
-    have u22 : ¬ v129 := fun z => c201 u16 z u8
-    have u23 : ¬ v172 := fun z => c210 u18 z u7
-    have u24 : v43 := fromNegation (fun z => c369 z u12 u19 u1)
-    have u25 : v135 := fromNegation (fun z => c388 z u12 u19 u1)
-    have u26 : v98 := fromNegation (fun z => c485 u24 u3 a1 z)
-    have u27 : ¬ v87 := fun z => c202 z u25 u2
-    have u28 : ¬ v181 := fun z => c215 u26 z a0
-    have u29 : v136 := fromNegation (fun z => c332 u3 u14 u27 z)
-    have u30 : v138 := fromNegation (fun z => c333 u3 u14 u27 z)
-    have u31 : v217 := fromNegation (fun z => c689 u29 u21 u23 z)
-    have u32 : v238 := fromNegation (fun z => c704 u30 u22 u28 z)
-    exact c757 u31 u32 u4 u20
-  have c974 : v70 → v53 → v178 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v97 := fun z => c162 a1 z a2
-    exact c971 a0 u0 a2
-  have c975 : (¬ v198) → False := fun a0 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : v228 := fromNegation (fun z => c2 z)
-    have u2 : ¬ v259 := fun z => c3 z
-    have u3 : v199 := fromNegation (fun z => c4 z)
-    have u4 : ¬ v22 := fun z => c5 z
-    have u5 : ¬ v214 := fun z => c6 z
-    have u6 : v165 := fromNegation (fun z => c7 z)
-    have u7 : v258 := fromNegation (fun z => c8 z)
-    have u8 : v219 := fromNegation (fun z => c9 z)
-    have u9 : v182 := fromNegation (fun z => c82 u6 z u3)
-    have u10 : v237 := fromNegation (fun z => c96 a0 u3 z)
-    have u11 : v256 := fromNegation (fun z => c112 z u7 u2)
-    have u12 : ¬ v126 := fun z => c221 z u6 u3
-    have u13 : ¬ v241 := fun z => c245 u6 u3 z
-    have u14 : ¬ v176 := fun z => c258 z u1 u10
-    have u15 : v171 := fromNegation (fun z => c725 u6 u3 z u5)
-    have u16 : ¬ v200 := fun z => c833 z
-    have u17 : v262 := fromNegation (fun z => c944 z)
-    have u18 : ¬ v52 := fun z => c970 z
-    have u19 : v53 := fromNegation (fun z => c973 u10 z)
-    have u20 : ¬ v29 := fun z => c21 u4 z u18
-    have u21 : ¬ v23 := fun z => c22 u4 z u20
-    have u22 : v218 := fromNegation (fun z => c103 z u8 u13)
-    have u23 : ¬ v96 := fun z => c160 u19 z u15
-    have u24 : ¬ v233 := fun z => c275 z u7 u17
-    have u25 : v86 := fromNegation (fun z => c330 u4 u18 z u12)
-    have u26 : ¬ v209 := fun z => c746 z u0 u5 u24
-    have u27 : ¬ v244 := fun z => c758 u8 z u5 u24
-    have u28 : v221 := fromNegation (fun z => c101 u22 z u10)
-    have u29 : ¬ v232 := fun z => c105 z u24 u11
-    have u30 : ¬ v129 := fun z => c201 u25 z u9
-    have u31 : v43 := fromNegation (fun z => c369 z u16 u27 u2)
-    have u32 : v75 := fromNegation (fun z => c374 z u16 u27 u2)
-    have u33 : v103 := fromNegation (fun z => c383 z u16 u27 u2)
-    have u34 : v135 := fromNegation (fun z => c388 z u16 u27 u2)
-    have u35 : ¬ v204 := fun z => c744 z u0 u5 u29
-    have u36 : v73 := fromNegation (fun z => c972 z a0 u28)
-    have u37 : ¬ v25 := fun z => c146 z u32 u3
-    have u38 : ¬ v54 := fun z => c165 z u33 u3
-    have u39 : ¬ v87 := fun z => c202 z u34 u3
-    have u40 : v0 := fromNegation (fun z => c277 z u4 u18 u39)
-    have u41 : v104 := fromNegation (fun z => c345 u4 u38 z u35)
-    have u42 : v78 := fromNegation (fun z => c354 u37 z u26 u2)
-    have u43 : v106 := fromNegation (fun z => c42 u38 u42 z)
-    have u44 : ¬ v24 := fun z => c117 u40 z u36
-    have u45 : v70 := fromNegation (fun z => c491 u31 u44 z u14)
-    have u46 : ¬ v178 := fun z => c974 u45 u19 z
-    have u47 : v128 := fromNegation (fun z => c691 u34 u3 z u46)
-    have u48 : ¬ v172 := fun z => c730 z u8 u46 u29
-    have u49 : v69 := fromNegation (fun z => c898 z u47 u31 u30 u21 u48 u40)
-    have u50 : ¬ v173 := fun z => c189 u49 z u28
-    have u51 : v217 := fromNegation (fun z => c608 u41 u23 u48 z)
-    have u52 : v222 := fromNegation (fun z => c637 u43 u23 u50 z)
-    have u53 : ¬ v238 := fun z => c757 u51 z u5 u29
-    have u54 : ¬ v252 := fun z => c760 u52 z u5 u24
-    exact c397 a0 u53 u54 u2
-  have c976 : v154 → (¬ v113) → v252 → False := fun a0 a1 a2 => by
-    have u0 : ¬ v259 := fun z => c3 z
-    have u1 : v199 := fromNegation (fun z => c4 z)
-    have u2 : ¬ v22 := fun z => c5 z
-    have u3 : ¬ v214 := fun z => c6 z
-    have u4 : v258 := fromNegation (fun z => c8 z)
-    have u5 : v219 := fromNegation (fun z => c9 z)
-    have u6 : v256 := fromNegation (fun z => c112 z u4 u0)
-    have u7 : ¬ v200 := fun z => c833 z
-    have u8 : v262 := fromNegation (fun z => c944 z)
-    have u9 : ¬ v52 := fun z => c970 z
-    have u10 : v198 := fromNegation (fun z => c975 z)
-    have u11 : v135 := fromNegation (fun z => c71 z a0 u7)
-    have u12 : ¬ v87 := fun z => c202 z u11 u1
-    have u13 : ¬ v233 := fun z => c275 z u4 u8
-    have u14 : v0 := fromNegation (fun z => c277 z u2 u9 u12)
-    have u15 : ¬ v244 := fun z => c758 u5 z u3 u13
-    have u16 : ¬ v232 := fun z => c105 z u13 u6
-    have u17 : v43 := fromNegation (fun z => c369 z u7 u15 u0)
-    have u18 : v90 := fromNegation (fun z => c484 u17 u2 u9 z)
-    have u19 : v59 := fromNegation (fun z => c511 u17 u1 u2 z)
-    have u20 : v230 := fromNegation (fun z => c621 u18 a0 a1 z)
-    have u21 : v114 := fromNegation (fun z => c622 u18 a0 z u16)
-    have u22 : v83 := fromNegation (fun z => c45 u19 z u21)
-    have u23 : ¬ v27 := fun z => c120 u14 z u22
-    have u24 : ¬ v82 := fun z => c199 z u20 a2
-    exact c499 u17 u10 u23 u24
-  have c977 : (¬ v178) → False := fun a0 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v95 := fun z => c208 z u5 u2
-    have u10 : ¬ v126 := fun z => c221 z u5 u2
-    have u11 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u12 : ¬ v200 := fun z => c833 z
-    have u13 : v262 := fromNegation (fun z => c944 z)
-    have u14 : ¬ v52 := fun z => c970 z
-    have u15 : v198 := fromNegation (fun z => c975 z)
-    have u16 : ¬ v29 := fun z => c21 u3 z u14
-    have u17 : ¬ v23 := fun z => c22 u3 z u16
-    have u18 : ¬ v233 := fun z => c275 z u6 u13
-    have u19 : v86 := fromNegation (fun z => c330 u3 u14 z u10)
-    have u20 : v42 := fromNegation (fun z => c367 z u0 u4 u18)
-    have u21 : v88 := fromNegation (fun z => c474 u20 u3 u14 z)
-    have u22 : ¬ v244 := fun z => c758 u7 z u4 u18
-    have u23 : ¬ v232 := fun z => c105 z u18 u8
-    have u24 : ¬ v127 := fun z => c200 u19 z u11
-    have u25 : ¬ v142 := fun z => c205 u21 z u7
-    have u26 : v17 := fromNegation (fun z => c325 z u12 u22 u1)
-    have u27 : v43 := fromNegation (fun z => c369 z u12 u22 u1)
-    have u28 : v103 := fromNegation (fun z => c383 z u12 u22 u1)
-    have u29 : v135 := fromNegation (fun z => c388 z u12 u22 u1)
-    have u30 : v61 := fromNegation (fun z => c476 u20 u17 z u24)
-    have u31 : v97 := fromNegation (fun z => c613 u28 u2 z a0)
-    have u32 : v173 := fromNegation (fun z => c687 u29 u15 u24 z)
-    have u33 : v128 := fromNegation (fun z => c691 u29 u2 z a0)
-    have u34 : v141 := fromNegation (fun z => c692 u29 u2 z u4)
-    have u35 : ¬ v172 := fun z => c730 z u7 a0 u23
-    have u36 : ¬ v222 := fun z => c732 u32 z a0 u23
-    have u37 : ¬ v213 := fun z => c805 z u31 u20 u32
-    have u38 : ¬ v192 := fun z => c90 u0 z u37
-    have u39 : ¬ v177 := fun z => c174 u30 u33 z
-    have u40 : ¬ v62 := fun z => c179 z u29 u2
-    have u41 : ¬ v87 := fun z => c202 z u29 u2
-    have u42 : v252 := fromNegation (fun z => c394 u38 u36 z u1)
-    have u43 : v35 := fromNegation (fun z => c494 u27 z u24 u35)
-    have u44 : v229 := fromNegation (fun z => c727 u5 u2 u39 z)
-    have u45 : ¬ v2 := fun z => c128 z u43 u33
-    have u46 : v37 := fromNegation (fun z => c429 u26 u45 z u25)
-    have u47 : v56 := fromNegation (fun z => c479 u46 u34 u3 z)
-    have u48 : ¬ v113 := fun z => c170 u47 z u44
-    have u49 : ¬ v154 := fun z => c976 z u48 u42
-    have u50 : ¬ v139 := fun z => c717 z u49 u22 u1
-    have u51 : v1 := fromNegation (fun z => c296 z u16 u41 u50)
-    have u52 : v211 := fromNegation (fun z => c350 u17 u40 u50 z)
-    have u53 : v260 := fromNegation (fun z => c756 u52 u12 u22 z)
-    have u54 : ¬ v30 := fun z => c124 u51 z u31
-    have u55 : ¬ v230 := fun z => c274 z u42 u53
-    have u56 : v96 := fromNegation (fun z => c493 u27 u54 z u35)
-    have u57 : ¬ v53 := fun z => c160 z u56 u11
-    have u58 : v169 := fromNegation (fun z => c340 u3 u57 u9 z)
-    have u59 : v98 := fromNegation (fun z => c485 u27 u3 u57 z)
-    have u60 : ¬ v183 := fun z => c625 u59 z u48 u55
-    exact c735 u58 u60 u22 u1
-  have c978 : v100 → False := fun a0 => by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : ¬ v126 := fun z => c221 z u5 u2
-    have u9 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u10 : ¬ v200 := fun z => c833 z
-    have u11 : ¬ v52 := fun z => c970 z
-    have u12 : v198 := fromNegation (fun z => c975 z)
-    have u13 : v178 := fromNegation (fun z => c977 z)
-    have u14 : ¬ v29 := fun z => c21 u3 z u11
-    have u15 : ¬ v23 := fun z => c22 u3 z u14
-    have u16 : ¬ v233 := fun z => c262 u13 z u6
-    have u17 : v86 := fromNegation (fun z => c330 u3 u11 z u8)
-    have u18 : v42 := fromNegation (fun z => c367 z u0 u4 u16)
-    have u19 : v88 := fromNegation (fun z => c474 u18 u3 u11 z)
-    have u20 : ¬ v244 := fun z => c758 u7 z u4 u16
-    have u21 : ¬ v127 := fun z => c200 u17 z u9
-    have u22 : ¬ v142 := fun z => c205 u19 z u7
-    have u23 : v17 := fromNegation (fun z => c325 z u10 u20 u1)
-    have u24 : v43 := fromNegation (fun z => c369 z u10 u20 u1)
-    have u25 : v135 := fromNegation (fun z => c388 z u10 u20 u1)
-    have u26 : v61 := fromNegation (fun z => c476 u18 u15 z u21)
-    have u27 : v63 := fromNegation (fun z => c488 u24 u15 z u22)
-    have u28 : v59 := fromNegation (fun z => c511 u24 u2 u3 z)
-    have u29 : v141 := fromNegation (fun z => c692 u25 u2 z u4)
-    have u30 : v73 := fromNegation (fun z => c39 u28 z a0)
-    have u31 : ¬ v128 := fun z => c175 u26 z u13
-    have u32 : ¬ v213 := fun z => c180 u27 u29 z
-    have u33 : ¬ v87 := fun z => c202 z u25 u2
-    have u34 : v0 := fromNegation (fun z => c277 z u3 u11 u33)
-    have u35 : v177 := fromNegation (fun z => c688 u25 u12 u31 z)
-    have u36 : v229 := fromNegation (fun z => c741 u2 u0 u32 z)
-    have u37 : v184 := fromNegation (fun z => c86 u13 z u36)
-    have u38 : ¬ v24 := fun z => c117 u34 z u30
-    have u39 : ¬ v70 := fun z => c192 z u35 u36
-    have u40 : ¬ v97 := fun z => c214 z u35 u36
-    have u41 : ¬ v37 := fun z => c480 z u29 u38 u39
-    have u42 : ¬ v96 := fun z => c55 z u40 u9
-    have u43 : v2 := fromNegation (fun z => c429 u23 z u41 u22)
-    have u44 : v53 := fromNegation (fun z => c475 u18 u3 z u42)
-    have u45 : v1 := fromNegation (fun z => c12 z u43 u14)
-    have u46 : ¬ v30 := fun z => c125 u45 z a0
-    have u47 : ¬ v99 := fun z => c164 u44 z u37
-    exact c501 u24 u12 u46 u47
-  have c979 : False := by
-    have u0 : ¬ v191 := fun z => c0 z
-    have u1 : ¬ v259 := fun z => c3 z
-    have u2 : v199 := fromNegation (fun z => c4 z)
-    have u3 : ¬ v22 := fun z => c5 z
-    have u4 : ¬ v214 := fun z => c6 z
-    have u5 : v165 := fromNegation (fun z => c7 z)
-    have u6 : v258 := fromNegation (fun z => c8 z)
-    have u7 : v219 := fromNegation (fun z => c9 z)
-    have u8 : v256 := fromNegation (fun z => c112 z u6 u1)
-    have u9 : ¬ v126 := fun z => c221 z u5 u2
-    have u10 : v171 := fromNegation (fun z => c725 u5 u2 z u4)
-    have u11 : ¬ v200 := fun z => c833 z
-    have u12 : v262 := fromNegation (fun z => c944 z)
-    have u13 : ¬ v52 := fun z => c970 z
-    have u14 : v198 := fromNegation (fun z => c975 z)
-    have u15 : v178 := fromNegation (fun z => c977 z)
-    have u16 : ¬ v100 := fun z => c978 z
-    have u17 : ¬ v29 := fun z => c21 u3 z u13
-    have u18 : ¬ v23 := fun z => c22 u3 z u17
-    have u19 : ¬ v233 := fun z => c262 u15 z u6
-    have u20 : ¬ v188 := fun z => c265 z u6 u12
-    have u21 : v86 := fromNegation (fun z => c330 u3 u13 z u9)
-    have u22 : v42 := fromNegation (fun z => c367 z u0 u4 u19)
-    have u23 : v88 := fromNegation (fun z => c474 u22 u3 u13 z)
-    have u24 : ¬ v244 := fun z => c758 u7 z u4 u19
-    have u25 : ¬ v187 := fun z => c89 z u20 u8
-    have u26 : ¬ v127 := fun z => c200 u21 z u10
-    have u27 : ¬ v142 := fun z => c205 u23 z u7
-    have u28 : v43 := fromNegation (fun z => c369 z u11 u24 u1)
-    have u29 : v103 := fromNegation (fun z => c383 z u11 u24 u1)
-    have u30 : v135 := fromNegation (fun z => c388 z u11 u24 u1)
-    have u31 : v61 := fromNegation (fun z => c476 u22 u18 z u26)
-    have u32 : v90 := fromNegation (fun z => c484 u28 u3 u13 z)
-    have u33 : v63 := fromNegation (fun z => c488 u28 u18 z u27)
-    have u34 : v109 := fromNegation (fun z => c614 u29 u2 z u4)
-    have u35 : ¬ v154 := fun z => c619 u32 z u16 u25
-    have u36 : ¬ v110 := fun z => c632 z u7 u16 u25
-    have u37 : v141 := fromNegation (fun z => c692 u30 u2 z u4)
-    have u38 : ¬ v139 := fun z => c717 z u35 u24 u1
-    have u39 : ¬ v128 := fun z => c175 u31 z u15
-    have u40 : ¬ v62 := fun z => c179 z u30 u2
-    have u41 : ¬ v213 := fun z => c180 u33 u37 z
-    have u42 : ¬ v87 := fun z => c202 z u30 u2
-    have u43 : v1 := fromNegation (fun z => c296 z u17 u42 u38)
-    have u44 : v211 := fromNegation (fun z => c350 u18 u40 u38 z)
-    have u45 : v55 := fromNegation (fun z => c486 u28 u3 z u36)
-    have u46 : v177 := fromNegation (fun z => c688 u30 u14 u39 z)
-    have u47 : v229 := fromNegation (fun z => c741 u2 u0 u41 z)
-    have u48 : ¬ v192 := fun z => c90 u0 z u41
-    have u49 : ¬ v32 := fun z => c127 u43 z u34
-    have u50 : ¬ v251 := fun z => c259 u46 u47 z
-    have u51 : v111 := fromNegation (fun z => c502 u28 u14 u49 z)
-    have u52 : v221 := fromNegation (fun z => c755 u44 u48 z u50)
-    exact c169 u45 u51 u52
-  exact c979
+  let v257 := h 11 13 14 = true
+  let v258 := h 12 13 14 = true
+  let v259 := h 12 13 15 = true
+  let v260 := h 12 14 15 = true
+  let v261 := h 13 14 15 = true
+  have c0 : v143 → v222 → (¬ v131) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 10, 5, 11, lt0, lt1, lt2, lt3, lt4, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c1 : (¬ v46) → (¬ v209) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 12, 13, 14, 15, lt6, lt7, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c2 : (¬ v93) → (¬ v163) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 12, 13, 14, 15, lt11, lt12, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c3 : (¬ v21) → (¬ v252) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨0, 10, 12, 13, 14, 15, lt13, lt2, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c4 : v59 → (¬ v83) → v114 → False := packet0B (hp 2 3 8 11 lt14 lt15 lt16)
+  have c5 : v96 → (¬ v97) → v171 → False := packet2B (hp 3 5 7 8 lt17 lt18 lt19)
+  have c6 : v124 → (¬ v103) → (¬ v198) → (¬ v239) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 6, 9, 10, lt20, lt8, lt21, lt22, lt23, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c7 : v206 → (¬ v209) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 10, 12, 13, 14, lt25, lt26, lt7, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c8 : v219 → v246 → (¬ v227) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 9, 12, 13, 14, lt27, lt28, lt29, lt30, lt9, lt10, a, b, boolFalse c, boolFalse d⟩)))
+  have c9 : v93 → (¬ v96) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 4, 5, 7, 10, lt11, lt12, lt17, lt18, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c10 : v12 → (¬ v2) → (¬ v38) → (¬ v154) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 4, 9, lt31, lt20, lt32, lt33, lt34, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c11 : v94 → (¬ v103) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 4, 6, 9, 10, lt11, lt35, lt21, lt22, lt23, lt26, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c12 : v148 → v231 → (¬ v131) → (¬ v188) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 8, 10, 5, 11, lt36, lt37, lt24, lt3, lt4, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c13 : v173 → (¬ v177) → v213 → False := packet0B (hp 5 7 8 10 lt18 lt19 lt37)
+  have c14 : v121 → (¬ v87) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 10, 4, 6, 9, lt39, lt2, lt11, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c15 : (¬ v154) → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨4, 9, 12, 13, 14, 15, lt34, lt28, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c16 : v31 → v104 → (¬ v26) → (¬ v81) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 3, 6, 2, 7, lt41, lt21, lt25, lt42, lt43, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c17 : (¬ v22) → (¬ v52) → (¬ v90) → (¬ v154) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 9, 12, lt42, lt14, lt11, lt34, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c18 : v54 → v102 → (¬ v61) → (¬ v127) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 7, 3, 6, 4, 5, lt14, lt21, lt44, lt45, lt3, lt18, a, b, boolFalse c, boolFalse d⟩)))
+  have c19 : (¬ v4) → v5 → (¬ v46) → False := packet2A (hp 0 1 6 12 lt32 lt6 lt7)
+  have c20 : v40 → v171 → (¬ v23) → (¬ v64) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 5, 7, 2, 4, lt46, lt18, lt19, lt42, lt45, lt36, a, b, boolFalse c, boolFalse d⟩)))
+  have c21 : v33 → (¬ v24) → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 3, 2, 5, 7, lt41, lt47, lt42, lt48, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c22 : v9 → v88 → (¬ v0) → (¬ v26) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 3, 4, 1, 2, lt31, lt11, lt0, lt32, lt42, lt43, a, b, boolFalse c, boolFalse d⟩)))
+  have c23 : v52 → v88 → v141 → False := fun a b c => hn (.inl ⟨2, 3, 4, 7, 8, lt14, lt11, lt0, lt19, a, b, c⟩)
+  have c24 : v173 → v222 → (¬ v178) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 7, 10, 8, 11, lt18, lt1, lt2, lt49, lt16, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c25 : (¬ v196) → v197 → (¬ v207) → False := packet3A (hp 6 8 11 12 lt50 lt16 lt5)
+  have c26 : v54 → v104 → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 6, 4, 7, lt14, lt21, lt25, lt45, lt0, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c27 : v11 → (¬ v2) → (¬ v35) → (¬ v126) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 3, 1, 4, 5, lt31, lt21, lt32, lt33, lt3, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c28 : v99 → v185 → (¬ v89) → (¬ v150) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 5, 10, 4, 8, lt17, lt52, lt2, lt11, lt36, lt53, a, b, boolFalse c, boolFalse d⟩)))
+  have c29 : v87 → v135 → v199 → False := fun a b c => hn (.inl ⟨3, 4, 6, 9, 11, lt11, lt40, lt22, lt54, a, b, c⟩)
+  have c30 : v71 → v181 → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 5, 9, 4, 7, lt48, lt55, lt23, lt45, lt0, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c31 : v44 → (¬ v26) → (¬ v80) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 6, 2, 7, 9, lt6, lt25, lt42, lt43, lt27, lt23, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c32 : v55 → (¬ v56) → v79 → False := packet3B (hp 2 3 7 8 lt14 lt56 lt19)
+  have c33 : v171 → v216 → v236 → False := fun a b c => hn (.inl ⟨5, 7, 8, 13, 14, lt18, lt19, lt57, lt9, a, b, c⟩)
+  have c34 : v69 → v175 → (¬ v66) → (¬ v162) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 5, 7, 4, 11, lt48, lt18, lt30, lt45, lt58, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c35 : v38 → v152 → (¬ v26) → (¬ v81) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 4, 9, 2, 7, lt33, lt34, lt23, lt42, lt43, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c36 : v246 → (¬ v239) → (¬ v255) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨9, 15, 12, 10, 13, 14, lt28, lt29, lt23, lt24, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c37 : v9 → v89 → (¬ v0) → (¬ v27) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 8, 3, 4, 1, 2, lt31, lt11, lt36, lt32, lt42, lt59, a, b, boolFalse c, boolFalse d⟩)))
+  have c38 : (¬ v31) → (¬ v103) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 6, 9, 10, 15, lt41, lt21, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c39 : v9 → v86 → (¬ v0) → (¬ v24) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 5, 3, 4, 1, 2, lt31, lt11, lt3, lt32, lt42, lt48, a, b, boolFalse c, boolFalse d⟩)))
+  have c40 : v118 → (¬ v104) → (¬ v203) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 9, 6, 10, 11, lt47, lt28, lt21, lt25, lt60, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c41 : (¬ v43) → v49 → (¬ v200) → False := packet1A (hp 1 6 9 12 lt6 lt22 lt28)
+  have c42 : v21 → (¬ v4) → (¬ v43) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 1, 6, 9, lt13, lt2, lt32, lt6, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c43 : v106 → v209 → (¬ v97) → (¬ v180) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 5, 8, lt21, lt7, lt8, lt17, lt49, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c44 : v106 → v209 → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 5, 7, lt21, lt7, lt8, lt17, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c45 : v106 → v209 → (¬ v109) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 7, 8, lt21, lt7, lt8, lt56, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c46 : v218 → (¬ v221) → v237 → False := packet0B (hp 7 9 10 11 lt27 lt23 lt60)
+  have c47 : v106 → v209 → (¬ v88) → (¬ v146) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 4, 7, lt21, lt7, lt8, lt11, lt0, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c48 : v81 → v221 → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 7, 10, 4, 8, lt43, lt1, lt60, lt45, lt36, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c49 : v206 → (¬ v195) → (¬ v227) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 10, 7, 13, 14, lt25, lt26, lt44, lt30, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c50 : v161 → (¬ v162) → v256 → False := packet2B (hp 4 11 12 13 lt58 lt5 lt8)
+  have c51 : v34 → (¬ v23) → (¬ v62) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 3, 2, 4, 6, lt41, lt20, lt42, lt45, lt40, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c52 : v173 → v222 → v252 → False := fun a b c => hn (.inl ⟨5, 7, 10, 12, 13, lt18, lt1, lt2, lt8, a, b, c⟩)
+  have c53 : v57 → v116 → v237 → False := fun a b c => hn (.inl ⟨2, 3, 9, 10, 11, lt14, lt47, lt23, lt60, a, b, c⟩)
+  have c54 : (¬ v103) → (¬ v200) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨3, 6, 9, 12, 13, 14, lt21, lt22, lt28, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c55 : v0 → v23 → v64 → False := fun a b c => hn (.inl ⟨0, 1, 2, 4, 8, lt32, lt42, lt45, lt36, a, b, c⟩)
+  have c56 : v37 → v141 → (¬ v24) → (¬ v70) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 4, 7, 2, 5, lt33, lt0, lt19, lt42, lt48, lt49, a, b, boolFalse c, boolFalse d⟩)))
+  have c57 : v250 → v257 → v261 → False := fun a b c => hn (.inl ⟨10, 11, 13, 14, 15, lt60, lt38, lt9, lt10, a, b, c⟩)
+  have c58 : v202 → (¬ v195) → (¬ v227) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 9, 7, 13, 14, lt22, lt61, lt44, lt30, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c59 : v135 → v200 → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 6, 9, 7, 10, lt40, lt22, lt28, lt0, lt1, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c60 : (¬ v25) → (¬ v78) → (¬ v209) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 12, 13, 14, lt42, lt62, lt7, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c61 : v27 → v83 → v234 → False := fun a b c => hn (.inl ⟨1, 2, 8, 11, 15, lt42, lt59, lt16, lt63, a, b, c⟩)
+  have c62 : v166 → v205 → v255 → False := fun a b c => hn (.inl ⟨5, 6, 10, 13, 14, lt51, lt25, lt24, lt9, a, b, c⟩)
+  have c63 : v47 → (¬ v35) → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 4, 5, 7, lt64, lt23, lt33, lt3, lt18, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c64 : v1 → v31 → v102 → False := fun a b c => hn (.inl ⟨0, 1, 3, 6, 7, lt32, lt41, lt21, lt44, a, b, c⟩)
+  have c65 : (¬ v9) → (¬ v87) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 4, 6, 9, 12, lt31, lt11, lt40, lt22, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c66 : v95 → v165 → v199 → False := fun a b c => hn (.inl ⟨3, 5, 6, 9, 11, lt17, lt51, lt22, lt54, a, b, c⟩)
+  have c67 : v93 → v163 → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 12, 5, 7, lt11, lt12, lt8, lt17, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c68 : v43 → (¬ v23) → (¬ v63) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 4, 7, lt6, lt22, lt42, lt45, lt0, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c69 : v49 → (¬ v30) → (¬ v96) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 5, 7, lt64, lt28, lt41, lt17, lt18, lt65, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c70 : v70 → v179 → v235 → False := fun a b c => hn (.inl ⟨2, 5, 8, 12, 13, lt48, lt49, lt53, lt8, a, b, c⟩)
+  have c71 : v43 → v198 → (¬ v27) → (¬ v82) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 2, 8, lt6, lt22, lt23, lt42, lt59, lt37, a, b, boolFalse c, boolFalse d⟩)))
+  have c72 : v117 → (¬ v86) → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 11, 9, 4, 5, 8, lt47, lt54, lt11, lt3, lt49, lt16, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c73 : (¬ v29) → v32 → (¬ v88) → False := packet2A (hp 1 3 4 7 lt41 lt11 lt0)
+  have c74 : v27 → v82 → v229 → False := fun a b c => hn (.inl ⟨1, 2, 8, 10, 11, lt42, lt59, lt37, lt60, a, b, c⟩)
+  have c75 : (¬ v106) → (¬ v209) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨3, 6, 12, 13, 14, 15, lt21, lt7, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c76 : (¬ v25) → (¬ v75) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 9, 10, 15, lt42, lt62, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c77 : v168 → v209 → (¬ v181) → (¬ v239) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 13, 6, 12, 9, 10, lt51, lt7, lt8, lt55, lt23, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c78 : v60 → v124 → (¬ v81) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 12, 7, 10, lt14, lt20, lt8, lt43, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c79 : v170 → (¬ v181) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 15, 6, 9, 10, 12, lt51, lt66, lt55, lt23, lt2, lt29, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c80 : v204 → (¬ v191) → (¬ v214) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 12, 10, 7, 8, 11, lt25, lt2, lt44, lt19, lt16, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c81 : v204 → v252 → (¬ v191) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨6, 13, 10, 12, 7, 8, lt25, lt2, lt8, lt44, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c82 : v43 → (¬ v35) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 4, 5, 7, lt6, lt22, lt33, lt3, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c83 : v49 → (¬ v37) → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 4, 7, 10, lt64, lt28, lt33, lt0, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c84 : (¬ v191) → v196 → (¬ v214) → False := packet1A (hp 6 7 8 11 lt44 lt19 lt16)
+  have c85 : v49 → (¬ v42) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 6, 7, 8, lt64, lt28, lt6, lt44, lt19, lt53, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c86 : v129 → v181 → v237 → False := fun a b c => hn (.inl ⟨4, 5, 9, 10, 11, lt3, lt55, lt23, lt60, a, b, c⟩)
+  have c87 : v88 → v142 → v219 → False := fun a b c => hn (.inl ⟨3, 4, 7, 9, 12, lt11, lt0, lt27, lt28, a, b, c⟩)
+  have c88 : (¬ v54) → v78 → (¬ v106) → False := packet1A (hp 2 3 6 12 lt14 lt21 lt7)
+  have c89 : v52 → v89 → v149 → False := fun a b c => hn (.inl ⟨2, 3, 4, 8, 11, lt14, lt11, lt36, lt16, a, b, c⟩)
+  have c90 : (¬ v88) → v110 → (¬ v142) → False := packet1A (hp 3 4 7 9 lt11 lt0 lt27)
+  have c91 : v28 → v84 → (¬ v37) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 2, 9, 4, 7, lt42, lt67, lt23, lt33, lt0, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c92 : v61 → v128 → v177 → False := fun a b c => hn (.inl ⟨2, 4, 5, 8, 10, lt45, lt3, lt49, lt37, a, b, c⟩)
+  have c93 : (¬ v105) → v106 → (¬ v207) → False := packet2A (hp 3 6 11 12 lt21 lt68 lt5)
+  have c94 : v64 → v151 → v236 → False := fun a b c => hn (.inl ⟨2, 4, 8, 13, 14, lt45, lt36, lt57, lt9, a, b, c⟩)
+  have c95 : v53 → v99 → v184 → False := fun a b c => hn (.inl ⟨2, 3, 5, 10, 11, lt14, lt17, lt52, lt60, a, b, c⟩)
+  have c96 : v104 → v205 → (¬ v88) → (¬ v146) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 10, 4, 7, lt21, lt25, lt24, lt11, lt0, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c97 : v56 → v113 → v229 → False := fun a b c => hn (.inl ⟨2, 3, 8, 10, 11, lt14, lt15, lt37, lt60, a, b, c⟩)
+  have c98 : (¬ v36) → (¬ v135) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 6, 9, 12, 15, lt33, lt40, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c99 : v143 → (¬ v148) → v213 → False := packet0B (hp 4 7 8 10 lt0 lt19 lt37)
+  have c100 : v35 → v127 → v171 → False := fun a b c => hn (.inl ⟨1, 4, 5, 7, 8, lt33, lt3, lt18, lt19, a, b, c⟩)
+  have c101 : (¬ v2) → (¬ v36) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 4, 6, 9, 12, lt32, lt33, lt40, lt22, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c102 : v143 → v223 → v255 → False := fun a b c => hn (.inl ⟨4, 7, 10, 13, 14, lt0, lt1, lt24, lt9, a, b, c⟩)
+  have c103 : (¬ v153) → v154 → (¬ v241) → False := packet2A (hp 4 9 11 12 lt34 lt54 lt5)
+  have c104 : (¬ v136) → v160 → (¬ v206) → False := packet1A (hp 4 6 10 15 lt40 lt25 lt26)
+  have c105 : (¬ v90) → v103 → (¬ v135) → False := packet0A (hp 3 4 6 9 lt11 lt40 lt22)
+  have c106 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v138) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 12, lt42, lt14, lt11, lt40, lt7, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c107 : v51 → (¬ v31) → (¬ v104) → (¬ v205) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 6, 10, lt69, lt8, lt41, lt21, lt25, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c108 : (¬ v116) → v118 → (¬ v121) → False := packet3A (hp 3 9 10 12 lt47 lt23 lt2)
+  have c109 : (¬ v97) → v101 → (¬ v115) → False := packet3A (hp 3 5 8 12 lt17 lt49 lt53)
+  have c110 : v2 → v35 → (¬ v6) → (¬ v53) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 5, 1, 4, 2, 3, lt32, lt33, lt3, lt70, lt14, lt17, a, b, boolFalse c, boolFalse d⟩)))
+  have c111 : (¬ v154) → v158 → (¬ v238) → False := packet0A (hp 4 9 10 12 lt34 lt23 lt2)
+  have c112 : (¬ v118) → v121 → (¬ v238) → False := packet0A (hp 3 9 10 12 lt47 lt23 lt2)
+  have c113 : v43 → (¬ v29) → (¬ v88) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 3, 4, 7, lt6, lt22, lt41, lt11, lt0, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c114 : v104 → v204 → (¬ v96) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 10, 5, 7, lt21, lt25, lt2, lt17, lt18, lt65, a, b, boolFalse c, boolFalse d⟩)))
+  have c115 : v138 → (¬ v129) → (¬ v181) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 6, 5, 9, 10, lt40, lt7, lt3, lt55, lt23, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c116 : v53 → (¬ v70) → v97 → False := packet1B (hp 2 3 5 8 lt14 lt17 lt49)
+  have c117 : v135 → v199 → (¬ v141) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 6, 9, 7, 8, lt40, lt22, lt54, lt0, lt19, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c118 : v13 → v134 → (¬ v0) → (¬ v26) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 4, 6, 1, 2, lt71, lt40, lt44, lt32, lt42, lt43, a, b, boolFalse c, boolFalse d⟩)))
+  have c119 : v57 → v118 → (¬ v72) → (¬ v185) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 5, 10, lt14, lt47, lt28, lt48, lt52, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c120 : (¬ v1) → v4 → (¬ v31) → False := packet2A (hp 0 1 3 6 lt32 lt41 lt21)
+  have c121 : v15 → (¬ v1) → (¬ v33) → (¬ v118) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 4, 1, 3, 9, lt71, lt12, lt32, lt41, lt47, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c122 : v124 → (¬ v88) → (¬ v141) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 7, 8, lt20, lt8, lt11, lt0, lt19, lt57, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c123 : (¬ v104) → v123 → (¬ v206) → False := packet1A (hp 3 6 10 15 lt21 lt25 lt26)
+  have c124 : v144 → v225 → v257 → False := fun a b c => hn (.inl ⟨4, 7, 11, 13, 14, lt0, lt72, lt38, lt9, a, b, c⟩)
+  have c125 : v108 → (¬ v110) → (¬ v220) → (¬ v248) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 7, 9, 14, lt21, lt66, lt56, lt27, lt73, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c126 : v118 → (¬ v88) → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 9, 4, 7, 10, lt47, lt28, lt11, lt0, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c127 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v107) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 14, lt32, lt42, lt14, lt21, lt74, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c128 : (¬ v22) → (¬ v52) → (¬ v91) → (¬ v158) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 10, 12, lt42, lt14, lt11, lt75, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c129 : (¬ v50) → (¬ v252) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨1, 10, 12, 13, 14, 15, lt76, lt2, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c130 : v57 → v119 → (¬ v81) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 9, 7, 10, lt14, lt47, lt77, lt43, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c131 : v110 → v219 → (¬ v92) → (¬ v161) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 7, 9, 4, 11, lt56, lt27, lt28, lt11, lt58, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c132 : v48 → (¬ v22) → (¬ v56) → (¬ v114) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 9, 2, 3, 8, lt64, lt54, lt42, lt14, lt15, lt16, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c133 : v51 → (¬ v37) → (¬ v143) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 4, 7, 10, lt69, lt8, lt33, lt0, lt1, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c134 : v178 → (¬ v184) → v229 → False := packet0B (hp 5 8 10 11 lt49 lt37 lt60)
+  have c135 : v172 → v219 → (¬ v184) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 7, 9, 10, 11, lt18, lt27, lt28, lt52, lt60, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c136 : (¬ v4) → (¬ v43) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 9, 10, 12, lt32, lt6, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c137 : v120 → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 9, 12, 13, 14, lt47, lt61, lt20, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c138 : (¬ v191) → v192 → (¬ v213) → False := packet2A (hp 6 7 8 10 lt44 lt19 lt37)
+  have c139 : v117 → (¬ v102) → (¬ v191) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 11, 9, 6, 7, 8, lt47, lt54, lt21, lt44, lt19, lt16, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c140 : v142 → v219 → (¬ v128) → (¬ v179) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 9, 5, 8, lt0, lt27, lt28, lt3, lt49, lt53, a, b, boolFalse c, boolFalse d⟩)))
+  have c141 : v93 → v163 → (¬ v111) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 12, 7, 10, lt11, lt12, lt8, lt56, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c142 : v42 → (¬ v23) → (¬ v61) → (¬ v127) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 7, 6, 2, 4, 5, lt6, lt44, lt42, lt45, lt3, lt18, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c143 : v45 → (¬ v23) → (¬ v63) → (¬ v144) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 6, 2, 4, 7, lt6, lt68, lt42, lt45, lt0, lt72, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c144 : v58 → v121 → (¬ v70) → (¬ v179) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 10, 5, 8, lt14, lt39, lt2, lt48, lt49, lt53, a, b, boolFalse c, boolFalse d⟩)))
+  have c145 : v173 → v223 → v255 → False := fun a b c => hn (.inl ⟨5, 7, 10, 13, 14, lt18, lt1, lt24, lt9, a, b, c⟩)
+  have c146 : (¬ v138) → (¬ v209) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨4, 6, 12, 13, 14, 15, lt40, lt7, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c147 : v11 → v102 → (¬ v7) → (¬ v63) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 3, 6, 2, 4, lt31, lt21, lt44, lt70, lt45, lt0, a, b, boolFalse c, boolFalse d⟩)))
+  have c148 : (¬ v199) → False := fun a => a f5
+  have c149 : v26 → v79 → v213 → False := fun a b c => hn (.inl ⟨1, 2, 7, 8, 10, lt42, lt43, lt19, lt37, a, b, c⟩)
+  have c150 : v249 → (¬ v250) → v256 → False := packet2B (hp 10 11 12 13 lt60 lt5 lt8)
+  have c151 : v106 → (¬ v96) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 6, 5, 7, 10, lt21, lt7, lt17, lt18, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c152 : (¬ v191) → (¬ v213) → (¬ v230) → (¬ v253) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 8, 10, 12, 14, lt44, lt19, lt37, lt2, lt78, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c153 : v62 → v135 → v199 → False := fun a b c => hn (.inl ⟨2, 4, 6, 9, 11, lt45, lt40, lt22, lt54, a, b, c⟩)
+  have c154 : (¬ v0) → v1 → (¬ v22) → False := packet2A (hp 0 1 2 3 lt32 lt42 lt14)
+  have c155 : v154 → (¬ v136) → (¬ v203) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 9, 6, 10, 11, lt34, lt28, lt40, lt25, lt60, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c156 : v94 → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 4, 12, 13, 14, lt11, lt35, lt20, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c157 : v163 → (¬ v134) → (¬ v191) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 6, 7, 8, lt12, lt8, lt40, lt44, lt19, lt57, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c158 : v93 → (¬ v103) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 4, 6, 9, 10, lt11, lt12, lt21, lt22, lt23, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c159 : v49 → (¬ v22) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 3, 4, lt64, lt28, lt42, lt14, lt11, lt12, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c160 : v103 → (¬ v86) → (¬ v128) → (¬ v176) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 9, 6, 4, 5, 8, lt21, lt22, lt11, lt3, lt49, lt79, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c161 : v103 → v198 → (¬ v88) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 4, 7, lt21, lt22, lt23, lt11, lt0, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c162 : v13 → (¬ v0) → (¬ v22) → (¬ v54) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 4, 1, 2, 3, lt71, lt40, lt32, lt42, lt14, lt21, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c163 : (¬ v17) → (¬ v200) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 9, 12, 13, 14, lt80, lt22, lt28, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c164 : (¬ v20) → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨0, 9, 12, 13, 14, 15, lt81, lt28, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c165 : v49 → (¬ v26) → (¬ v81) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 7, 10, lt64, lt28, lt42, lt43, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c166 : (¬ v31) → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 6, 9, 12, 15, lt41, lt21, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c167 : v55 → v109 → v213 → False := fun a b c => hn (.inl ⟨2, 3, 7, 8, 10, lt14, lt56, lt19, lt37, a, b, c⟩)
+  have c168 : (¬ v30) → (¬ v96) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 5, 7, 10, 12, lt41, lt17, lt18, lt1, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c169 : v63 → v141 → v213 → False := fun a b c => hn (.inl ⟨2, 4, 7, 8, 10, lt45, lt0, lt19, lt37, a, b, c⟩)
+  have c170 : (¬ v1) → v3 → (¬ v10) → False := packet3A (hp 0 1 3 5 lt32 lt41 lt17)
+  have c171 : (¬ v36) → (¬ v135) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 6, 9, 10, 12, lt33, lt40, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c172 : (¬ v87) → (¬ v135) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 6, 9, 12, 15, lt11, lt40, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c173 : (¬ v218) → v219 → (¬ v241) → False := packet2A (hp 7 9 11 12 lt27 lt54 lt5)
+  have c174 : v211 → (¬ v192) → (¬ v221) → (¬ v251) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 14, 7, 10, 11, lt74, lt10, lt44, lt1, lt60, lt63, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c175 : v99 → v184 → (¬ v89) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 5, 10, 4, 8, lt17, lt52, lt60, lt11, lt36, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c176 : v177 → v230 → v252 → False := fun a b c => hn (.inl ⟨5, 8, 10, 12, 13, lt49, lt37, lt2, lt8, a, b, c⟩)
+  have c177 : v16 → (¬ v0) → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 7, 6, 1, 2, 5, lt80, lt44, lt32, lt42, lt48, lt18, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c178 : v64 → v150 → v235 → False := fun a b c => hn (.inl ⟨2, 4, 8, 12, 13, lt45, lt36, lt53, lt8, a, b, c⟩)
+  have c179 : v217 → v238 → (¬ v214) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 12, 9, 10, 8, 11, lt27, lt23, lt2, lt19, lt16, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c180 : v86 → v129 → v182 → False := fun a b c => hn (.inl ⟨3, 4, 5, 9, 11, lt11, lt3, lt55, lt54, a, b, c⟩)
+  have c181 : v21 → (¬ v11) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 3, 6, 9, lt13, lt2, lt31, lt21, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c182 : v63 → v146 → (¬ v73) → (¬ v188) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 4, 7, 5, 11, lt45, lt0, lt30, lt48, lt4, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c183 : v20 → (¬ v4) → (¬ v45) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 6, 11, lt81, lt28, lt32, lt6, lt68, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c184 : (¬ v33) → v34 → (¬ v49) → False := packet3A (hp 1 3 9 12 lt41 lt47 lt28)
+  have c185 : v172 → v219 → (¬ v178) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 7, 9, 8, 11, lt18, lt27, lt28, lt49, lt16, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c186 : v49 → (¬ v31) → (¬ v104) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 6, 10, lt64, lt28, lt41, lt21, lt25, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c187 : (¬ v13) → (¬ v135) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 9, 12, 15, lt71, lt40, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c188 : v54 → v104 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 6, 5, 7, lt14, lt21, lt25, lt48, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c189 : v50 → (¬ v25) → (¬ v75) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 10, 2, 6, 9, lt76, lt2, lt42, lt62, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c190 : v12 → (¬ v0) → (¬ v23) → (¬ v67) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 2, 4, lt31, lt20, lt32, lt42, lt45, lt12, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c191 : v23 → v62 → v134 → False := fun a b c => hn (.inl ⟨1, 2, 4, 6, 7, lt42, lt45, lt40, lt44, a, b, c⟩)
+  have c192 : v59 → (¬ v73) → v100 → False := packet0B (hp 2 3 5 11 lt14 lt17 lt4)
+  have c193 : (¬ v11) → v12 → (¬ v106) → False := packet2A (hp 0 3 6 12 lt31 lt21 lt7)
+  have c194 : v29 → v88 → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 3, 4, 2, 5, lt41, lt11, lt0, lt42, lt48, lt18, a, b, boolFalse c, boolFalse d⟩)))
+  have c195 : v1 → v29 → v86 → False := fun a b c => hn (.inl ⟨0, 1, 3, 4, 5, lt32, lt41, lt11, lt3, a, b, c⟩)
+  have c196 : v200 → (¬ v192) → (¬ v221) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 12, 9, 7, 10, 11, lt22, lt28, lt44, lt1, lt60, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c197 : v125 → (¬ v122) → (¬ v255) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 12, 10, 13, 14, lt20, lt29, lt39, lt24, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c198 : v52 → v87 → v134 → False := fun a b c => hn (.inl ⟨2, 3, 4, 6, 7, lt14, lt11, lt40, lt44, a, b, c⟩)
+  have c199 : v142 → v219 → (¬ v157) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 9, 10, 11, lt0, lt27, lt28, lt75, lt60, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c200 : v103 → v200 → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 9, 7, 10, lt21, lt22, lt28, lt56, lt1, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c201 : v5 → (¬ v7) → (¬ v65) → (¬ v154) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 4, 9, lt32, lt69, lt70, lt45, lt34, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c202 : v165 → v199 → (¬ v171) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 11, 6, 9, 7, 8, lt51, lt22, lt54, lt18, lt19, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c203 : v20 → (¬ v11) → (¬ v104) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 3, 6, 10, lt81, lt28, lt31, lt21, lt25, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c204 : v70 → v177 → v229 → False := fun a b c => hn (.inl ⟨2, 5, 8, 10, 11, lt48, lt49, lt37, lt60, a, b, c⟩)
+  have c205 : (¬ v22) → v23 → (¬ v29) → False := packet3A (hp 1 2 3 4 lt42 lt14 lt11)
+  have c206 : (¬ v152) → v154 → (¬ v238) → False := packet2A (hp 4 9 10 12 lt34 lt23 lt2)
+  have c207 : v76 → v203 → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 10, 4, 8, lt62, lt25, lt60, lt45, lt36, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c208 : v165 → v199 → v241 → False := fun a b c => hn (.inl ⟨5, 6, 9, 11, 12, lt51, lt22, lt54, lt5, a, b, c⟩)
+  have c209 : v98 → v181 → v237 → False := fun a b c => hn (.inl ⟨3, 5, 9, 10, 11, lt17, lt55, lt23, lt60, a, b, c⟩)
+  have c210 : v21 → (¬ v1) → (¬ v29) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 1, 3, 4, lt13, lt2, lt32, lt41, lt11, lt12, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c211 : (¬ v0) → (¬ v22) → (¬ v53) → (¬ v95) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 5, 6, lt32, lt42, lt14, lt17, lt51, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c212 : (¬ v15) → (¬ v163) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 12, 13, 14, 15, lt71, lt12, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c213 : v43 → (¬ v23) → (¬ v64) → (¬ v147) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 4, 8, lt6, lt22, lt42, lt45, lt36, lt79, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c214 : (¬ v23) → (¬ v61) → (¬ v126) → (¬ v168) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 4, 5, 6, 12, lt42, lt45, lt3, lt51, lt7, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c215 : (¬ v158) → (¬ v252) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨4, 10, 12, 13, 14, 15, lt75, lt2, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c216 : (¬ v219) → False := fun a => a f9
+  have c217 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v103) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 9, lt32, lt42, lt14, lt21, lt22, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c218 : (¬ v245) → v248 → (¬ v260) → False := packet1A (hp 9 12 14 15 lt28 lt78 lt10)
+  have c219 : (¬ v29) → (¬ v87) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 4, 6, 9, 12, lt41, lt11, lt40, lt22, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c220 : v57 → (¬ v61) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 9, 3, 4, 5, 7, lt14, lt47, lt45, lt3, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c221 : v25 → v75 → v199 → False := fun a b c => hn (.inl ⟨1, 2, 6, 9, 11, lt42, lt62, lt22, lt54, a, b, c⟩)
+  have c222 : v36 → v134 → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 4, 6, 2, 5, lt33, lt40, lt44, lt42, lt48, lt18, a, b, boolFalse c, boolFalse d⟩)))
+  have c223 : v7 → v63 → v141 → False := fun a b c => hn (.inl ⟨0, 2, 4, 7, 8, lt70, lt45, lt0, lt19, a, b, c⟩)
+  have c224 : v7 → v61 → v128 → False := fun a b c => hn (.inl ⟨0, 2, 4, 5, 8, lt70, lt45, lt3, lt49, a, b, c⟩)
+  have c225 : (¬ v2) → (¬ v36) → (¬ v135) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 4, 6, 9, 15, lt32, lt33, lt40, lt22, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c226 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v135) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 9, lt42, lt14, lt11, lt40, lt22, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c227 : v78 → v209 → (¬ v69) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 6, 12, 5, 7, lt62, lt7, lt8, lt48, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c228 : v125 → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 12, 6, 9, 12, lt20, lt29, lt21, lt22, lt28, lt29, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c229 : (¬ v165) → False := fun a => a f8.1
+  have c230 : v116 → (¬ v86) → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 9, 4, 5, 7, lt47, lt23, lt11, lt3, lt18, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c231 : v211 → (¬ v191) → (¬ v214) → (¬ v234) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 14, 7, 8, 11, lt74, lt10, lt44, lt19, lt16, lt63, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c232 : (¬ v25) → (¬ v75) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 9, 12, 15, lt42, lt62, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c233 : v5 → (¬ v6) → (¬ v57) → (¬ v118) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 3, 9, lt32, lt69, lt70, lt14, lt47, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c234 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 12, lt32, lt42, lt14, lt21, lt7, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c235 : (¬ v244) → v245 → (¬ v258) → False := packet2A (hp 9 12 13 14 lt28 lt8 lt9)
+  have c236 : (¬ v36) → (¬ v135) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 6, 9, 10, 15, lt33, lt40, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c237 : v37 → v141 → (¬ v22) → (¬ v56) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 4, 7, 2, 3, lt33, lt0, lt19, lt42, lt14, lt15, a, b, boolFalse c, boolFalse d⟩)))
+  have c238 : v165 → v200 → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 6, 9, 7, 10, lt51, lt22, lt28, lt18, lt1, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c239 : v75 → v199 → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 9, 4, 8, lt62, lt22, lt54, lt45, lt36, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c240 : v75 → v198 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 6, 9, 5, 7, lt62, lt22, lt23, lt48, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c241 : v51 → (¬ v25) → (¬ v75) → (¬ v201) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 2, 6, 9, lt69, lt8, lt42, lt62, lt22, lt77, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c242 : v20 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 2, 3, lt81, lt28, lt32, lt42, lt14, lt20, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c243 : v96 → v175 → v227 → False := fun a b c => hn (.inl ⟨3, 5, 7, 13, 14, lt17, lt18, lt30, lt9, a, b, c⟩)
+  have c244 : v219 → v244 → (¬ v221) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 13, 9, 12, 10, 11, lt27, lt28, lt8, lt1, lt60, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c245 : v54 → (¬ v74) → v102 → False := packet1B (hp 2 3 6 7 lt14 lt21 lt44)
+  have c246 : v99 → v185 → v252 → False := fun a b c => hn (.inl ⟨3, 5, 10, 12, 13, lt17, lt52, lt2, lt8, a, b, c⟩)
+  have c247 : v103 → v198 → (¬ v86) → (¬ v130) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 4, 5, lt21, lt22, lt23, lt11, lt3, lt52, a, b, boolFalse c, boolFalse d⟩)))
+  have c248 : (¬ v191) → v193 → (¬ v214) → False := packet2A (hp 6 7 8 11 lt44 lt19 lt16)
+  have c249 : v24 → v69 → v171 → False := fun a b c => hn (.inl ⟨1, 2, 5, 7, 8, lt42, lt48, lt18, lt19, a, b, c⟩)
+  have c250 : v18 → (¬ v0) → (¬ v22) → (¬ v58) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 10, 6, 1, 2, 3, lt80, lt25, lt32, lt42, lt14, lt39, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c251 : v124 → (¬ v96) → (¬ v173) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 5, 7, 10, lt20, lt8, lt17, lt18, lt1, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c252 : (¬ v18) → (¬ v204) → (¬ v252) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 10, 12, 13, 14, lt80, lt25, lt2, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c253 : v220 → (¬ v213) → (¬ v231) → (¬ v255) → False := fun a b c d => hn (.inr (.inr (.inr ⟨7, 14, 9, 8, 10, 13, lt27, lt73, lt19, lt37, lt24, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c254 : v165 → v202 → (¬ v190) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 15, 6, 9, 13, 14, lt51, lt22, lt61, lt82, lt9, lt10, a, b, boolFalse c, boolFalse d⟩)))
+  have c255 : v17 → (¬ v10) → (¬ v96) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 3, 5, 7, lt80, lt22, lt31, lt17, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c256 : v124 → (¬ v116) → (¬ v237) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 9, 10, 11, lt20, lt8, lt47, lt23, lt60, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c257 : v103 → v198 → (¬ v97) → (¬ v177) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 5, 8, lt21, lt22, lt23, lt17, lt49, lt37, a, b, boolFalse c, boolFalse d⟩)))
+  have c258 : (¬ v103) → v120 → (¬ v202) → False := packet1A (hp 3 6 9 15 lt21 lt22 lt61)
+  have c259 : v107 → (¬ v101) → (¬ v189) → (¬ v258) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 5, 12, 13, lt21, lt74, lt17, lt83, lt8, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c260 : (¬ v22) → (¬ v54) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 9, 12, lt42, lt14, lt21, lt22, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c261 : (¬ v117) → v118 → (¬ v241) → False := packet2A (hp 3 9 11 12 lt47 lt54 lt5)
+  have c262 : (¬ v192) → (¬ v222) → (¬ v252) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 10, 12, 13, 14, lt44, lt1, lt2, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c263 : v124 → (¬ v104) → (¬ v203) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 6, 10, 11, lt20, lt8, lt21, lt25, lt60, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c264 : v60 → v124 → (¬ v69) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 12, 5, 7, lt14, lt20, lt8, lt48, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c265 : v171 → v215 → v235 → False := fun a b c => hn (.inl ⟨5, 7, 8, 12, 13, lt18, lt19, lt53, lt8, a, b, c⟩)
+  have c266 : (¬ v17) → v19 → (¬ v200) → False := packet2A (hp 0 6 9 12 lt80 lt22 lt28)
+  have c267 : v36 → v134 → (¬ v22) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 4, 6, 2, 3, lt33, lt40, lt44, lt42, lt14, lt56, a, b, boolFalse c, boolFalse d⟩)))
+  have c268 : v17 → (¬ v3) → (¬ v40) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 5, 7, lt80, lt22, lt32, lt46, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c269 : (¬ v47) → v49 → (¬ v238) → False := packet2A (hp 1 9 10 12 lt64 lt23 lt2)
+  have c270 : v4 → (¬ v6) → (¬ v53) → (¬ v95) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 1, 2, 3, 5, lt32, lt6, lt70, lt14, lt17, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c271 : (¬ v5) → (¬ v51) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 12, 13, 14, 15, lt32, lt69, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c272 : v69 → v174 → v226 → False := fun a b c => hn (.inl ⟨2, 5, 7, 12, 13, lt48, lt18, lt65, lt8, a, b, c⟩)
+  have c273 : v86 → v127 → v171 → False := fun a b c => hn (.inl ⟨3, 4, 5, 7, 8, lt11, lt3, lt18, lt19, a, b, c⟩)
+  have c274 : v167 → v207 → v256 → False := fun a b c => hn (.inl ⟨5, 6, 11, 12, 13, lt51, lt68, lt5, lt8, a, b, c⟩)
+  have c275 : v224 → (¬ v225) → v256 → False := packet2B (hp 7 11 12 13 lt72 lt5 lt8)
+  have c276 : v127 → (¬ v141) → v171 → False := packet1B (hp 4 5 7 8 lt3 lt18 lt19)
+  have c277 : v57 → v118 → (¬ v82) → (¬ v230) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 8, 10, lt14, lt47, lt28, lt59, lt37, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c278 : (¬ v39) → (¬ v163) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 12, 13, 14, 15, lt33, lt12, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c279 : v11 → (¬ v0) → (¬ v24) → (¬ v68) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 3, 1, 2, 5, lt31, lt21, lt32, lt42, lt48, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c280 : (¬ v23) → (¬ v62) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 4, 6, 9, 12, lt42, lt45, lt40, lt22, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c281 : (¬ v204) → (¬ v252) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨6, 10, 12, 13, 14, 15, lt25, lt2, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c282 : v56 → v115 → v235 → False := fun a b c => hn (.inl ⟨2, 3, 8, 12, 13, lt14, lt15, lt53, lt8, a, b, c⟩)
+  have c283 : (¬ v44) → v46 → (¬ v204) → False := packet2A (hp 1 6 10 12 lt6 lt25 lt2)
+  have c284 : v2 → v36 → v134 → False := fun a b c => hn (.inl ⟨0, 1, 4, 6, 7, lt32, lt33, lt40, lt44, a, b, c⟩)
+  have c285 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v91) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 10, lt32, lt42, lt14, lt11, lt75, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c286 : v68 → v165 → v199 → False := fun a b c => hn (.inl ⟨2, 5, 6, 9, 11, lt48, lt51, lt22, lt54, a, b, c⟩)
+  have c287 : v106 → (¬ v88) → (¬ v143) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 6, 4, 7, 10, lt21, lt7, lt11, lt0, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c288 : v22 → False := f6
+  have c289 : v50 → (¬ v36) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 10, 4, 6, 9, lt76, lt2, lt33, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c290 : v43 → (¬ v24) → (¬ v70) → (¬ v176) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 5, 8, lt6, lt22, lt42, lt48, lt49, lt79, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c291 : v43 → v198 → (¬ v29) → (¬ v91) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 3, 4, lt6, lt22, lt23, lt41, lt11, lt75, a, b, boolFalse c, boolFalse d⟩)))
+  have c292 : v125 → (¬ v119) → (¬ v247) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 12, 9, 13, 14, lt20, lt29, lt47, lt77, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c293 : (¬ v103) → v118 → (¬ v200) → False := packet1A (hp 3 6 9 12 lt21 lt22 lt28)
+  have c294 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v136) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 10, lt42, lt14, lt11, lt40, lt25, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c295 : v219 → v244 → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 13, 9, 12, 8, 11, lt27, lt28, lt8, lt19, lt16, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c296 : (¬ v22) → (¬ v52) → (¬ v87) → (¬ v140) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 6, 15, lt42, lt14, lt11, lt40, lt66, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c297 : v127 → v173 → v221 → False := fun a b c => hn (.inl ⟨4, 5, 7, 10, 11, lt3, lt18, lt1, lt60, a, b, c⟩)
+  have c298 : v135 → v198 → (¬ v128) → (¬ v177) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 10, 6, 9, 5, 8, lt40, lt22, lt23, lt3, lt49, lt37, a, b, boolFalse c, boolFalse d⟩)))
+  have c299 : v142 → v217 → v237 → False := fun a b c => hn (.inl ⟨4, 7, 9, 10, 11, lt0, lt27, lt23, lt60, a, b, c⟩)
+  have c300 : v31 → (¬ v23) → (¬ v61) → (¬ v126) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 6, 3, 2, 4, 5, lt41, lt21, lt42, lt45, lt3, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c301 : (¬ v138) → v164 → (¬ v210) → False := packet1A (hp 4 6 12 15 lt40 lt7 lt29)
+  have c302 : v52 → v90 → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 9, 3, 4, 5, 7, lt14, lt11, lt34, lt48, lt18, lt27, a, b, boolFalse c, boolFalse d⟩)))
+  have c303 : v58 → v122 → (¬ v69) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 10, 5, 7, lt14, lt39, lt24, lt48, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c304 : (¬ v19) → (¬ v209) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 12, 13, 14, 15, lt80, lt7, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c305 : v103 → v198 → (¬ v89) → (¬ v148) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 4, 8, lt21, lt22, lt23, lt11, lt36, lt37, a, b, boolFalse c, boolFalse d⟩)))
+  have c306 : v233 → (¬ v236) → v257 → False := packet1B (hp 8 11 13 14 lt16 lt38 lt9)
+  have c307 : (¬ v6) → v8 → (¬ v54) → False := packet2A (hp 0 2 3 6 lt70 lt14 lt21)
+  have c308 : v138 → v209 → (¬ v127) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 6, 12, 5, 7, lt40, lt7, lt8, lt3, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c309 : v138 → v209 → (¬ v141) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 6, 12, 7, 8, lt40, lt7, lt8, lt0, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c310 : v39 → (¬ v31) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 4, 3, 6, 9, lt33, lt12, lt41, lt21, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c311 : v77 → (¬ v61) → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 11, 6, 4, 5, 8, lt62, lt68, lt45, lt3, lt49, lt16, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c312 : (¬ v4) → (¬ v43) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 9, 12, 15, lt32, lt6, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c313 : v51 → (¬ v30) → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 5, 7, lt69, lt8, lt41, lt17, lt18, lt30, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c314 : (¬ v38) → (¬ v152) → (¬ v237) → (¬ v249) → False := fun a b c d => hn (.inr (.inl ⟨1, 4, 9, 10, 11, 12, lt33, lt34, lt23, lt60, lt5, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c315 : v13 → (¬ v0) → (¬ v24) → (¬ v68) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 4, 1, 2, 5, lt71, lt40, lt32, lt42, lt48, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c316 : v81 → v222 → v252 → False := fun a b c => hn (.inl ⟨2, 7, 10, 12, 13, lt43, lt1, lt2, lt8, a, b, c⟩)
+  have c317 : v0 → v26 → v79 → False := fun a b c => hn (.inl ⟨0, 1, 2, 7, 8, lt32, lt42, lt43, lt19, a, b, c⟩)
+  have c318 : v165 → v199 → v243 → False := fun a b c => hn (.inl ⟨5, 6, 9, 11, 15, lt51, lt22, lt54, lt63, a, b, c⟩)
+  have c319 : v169 → (¬ v183) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 14, 6, 9, 12, 13, lt51, lt74, lt55, lt28, lt8, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c320 : (¬ v217) → v219 → (¬ v238) → False := packet2A (hp 7 9 10 12 lt27 lt23 lt2)
+  have c321 : v202 → (¬ v209) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 9, 12, 13, 14, lt22, lt61, lt7, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c322 : v15 → (¬ v6) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 4, 2, 3, 6, lt71, lt12, lt70, lt14, lt21, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c323 : v162 → v257 → v261 → False := fun a b c => hn (.inl ⟨4, 11, 13, 14, 15, lt58, lt38, lt9, lt10, a, b, c⟩)
+  have c324 : (¬ v13) → (¬ v135) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 9, 10, 15, lt71, lt40, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c325 : v127 → v175 → (¬ v149) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 5, 7, 8, 11, lt3, lt18, lt30, lt36, lt16, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c326 : v103 → v198 → (¬ v96) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 6, 9, 5, 7, lt21, lt22, lt23, lt17, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c327 : v104 → (¬ v96) → (¬ v172) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 6, 5, 7, 9, lt21, lt25, lt17, lt18, lt27, lt23, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c328 : v96 → v172 → v219 → False := fun a b c => hn (.inl ⟨3, 5, 7, 9, 12, lt17, lt18, lt27, lt28, a, b, c⟩)
+  have c329 : v42 → (¬ v22) → (¬ v53) → (¬ v96) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 7, 6, 2, 3, 5, lt6, lt44, lt42, lt14, lt17, lt18, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c330 : v11 → v102 → (¬ v0) → (¬ v26) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 3, 6, 1, 2, lt31, lt21, lt44, lt32, lt42, lt43, a, b, boolFalse c, boolFalse d⟩)))
+  have c331 : v65 → v152 → (¬ v55) → (¬ v111) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 4, 9, 3, 7, lt45, lt34, lt23, lt14, lt56, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c332 : v52 → v86 → v128 → False := fun a b c => hn (.inl ⟨2, 3, 4, 5, 8, lt14, lt11, lt3, lt49, a, b, c⟩)
+  have c333 : v44 → (¬ v22) → (¬ v53) → (¬ v99) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 6, 2, 3, 5, lt6, lt25, lt42, lt14, lt17, lt52, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c334 : (¬ v198) → v199 → (¬ v237) → False := packet2A (hp 6 9 10 11 lt22 lt23 lt60)
+  have c335 : v164 → (¬ v159) → (¬ v255) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 12, 10, 13, 14, lt12, lt29, lt75, lt24, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c336 : (¬ v22) → (¬ v54) → (¬ v104) → (¬ v204) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 10, 12, lt42, lt14, lt21, lt25, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c337 : v227 → v261 → (¬ v214) → (¬ v234) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 13, 14, 8, 11, lt30, lt9, lt10, lt19, lt16, lt63, a, b, boolFalse c, boolFalse d⟩)))
+  have c338 : v165 → (¬ v167) → v199 → False := packet2B (hp 5 6 9 11 lt51 lt22 lt54)
+  have c339 : v49 → (¬ v25) → (¬ v76) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 6, 10, lt64, lt28, lt42, lt62, lt25, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c340 : (¬ v191) → (¬ v215) → (¬ v235) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 8, 12, 13, 14, lt44, lt19, lt53, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c341 : v222 → v252 → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 13, 10, 12, 8, 11, lt1, lt2, lt8, lt19, lt16, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c342 : v55 → v109 → (¬ v61) → (¬ v128) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 8, 3, 7, 4, 5, lt14, lt56, lt19, lt45, lt3, lt49, a, b, boolFalse c, boolFalse d⟩)))
+  have c343 : v136 → v203 → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 6, 10, 5, 8, lt40, lt25, lt60, lt3, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c344 : (¬ v6) → (¬ v54) → (¬ v104) → (¬ v206) → False := fun a b c d => hn (.inr (.inl ⟨0, 2, 3, 6, 10, 15, lt70, lt14, lt21, lt25, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c345 : v17 → (¬ v2) → (¬ v37) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 4, 7, lt80, lt22, lt32, lt33, lt0, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c346 : v15 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 4, 1, 2, 3, lt71, lt12, lt32, lt42, lt14, lt20, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c347 : v13 → v134 → (¬ v6) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 4, 6, 2, 3, lt71, lt40, lt44, lt70, lt14, lt56, a, b, boolFalse c, boolFalse d⟩)))
+  have c348 : v63 → v143 → v221 → False := fun a b c => hn (.inl ⟨2, 4, 7, 10, 11, lt45, lt0, lt1, lt60, a, b, c⟩)
+  have c349 : (¬ v49) → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨1, 9, 12, 13, 14, 15, lt64, lt28, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c350 : (¬ v0) → (¬ v22) → (¬ v57) → (¬ v120) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 9, 15, lt32, lt42, lt14, lt47, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c351 : v61 → v130 → v184 → False := fun a b c => hn (.inl ⟨2, 4, 5, 10, 11, lt45, lt3, lt52, lt60, a, b, c⟩)
+  have c352 : (¬ v98) → (¬ v183) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨3, 5, 9, 12, 13, 14, lt17, lt55, lt28, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c353 : (¬ v36) → v38 → (¬ v43) → False := packet3A (hp 1 4 6 9 lt33 lt40 lt22)
+  have c354 : (¬ v135) → v138 → (¬ v200) → False := packet2A (hp 4 6 9 12 lt40 lt22 lt28)
+  have c355 : v222 → v254 → (¬ v227) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 10, 12, 13, 14, lt1, lt2, lt29, lt30, lt9, lt10, a, b, boolFalse c, boolFalse d⟩)))
+  have c356 : v199 → v242 → v257 → False := fun a b c => hn (.inl ⟨6, 9, 11, 13, 14, lt22, lt54, lt38, lt9, a, b, c⟩)
+  have c357 : v104 → (¬ v86) → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 6, 4, 5, 7, lt21, lt25, lt11, lt3, lt18, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c358 : v2 → v37 → v141 → False := fun a b c => hn (.inl ⟨0, 1, 4, 7, 8, lt32, lt33, lt0, lt19, a, b, c⟩)
+  have c359 : v119 → (¬ v87) → (¬ v137) → (¬ v208) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 9, 4, 6, 11, lt47, lt77, lt11, lt40, lt68, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c360 : (¬ v0) → (¬ v22) → (¬ v57) → (¬ v118) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 9, 12, lt32, lt42, lt14, lt47, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c361 : (¬ v4) → (¬ v43) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 9, 10, 15, lt32, lt6, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c362 : v209 → (¬ v191) → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 13, 12, 7, 8, 11, lt7, lt8, lt44, lt19, lt16, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c363 : v17 → (¬ v0) → (¬ v24) → (¬ v71) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 2, 5, lt80, lt22, lt32, lt42, lt48, lt55, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c364 : v212 → False := fun a => Bool.noConfusion (f1.symm.trans a)
+  have c365 : v165 → v199 → (¬ v173) → (¬ v221) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 11, 6, 9, 7, 10, lt51, lt22, lt54, lt18, lt1, lt60, a, b, boolFalse c, boolFalse d⟩)))
+  have c366 : v24 → v70 → v177 → False := fun a b c => hn (.inl ⟨1, 2, 5, 8, 10, lt42, lt48, lt49, lt37, a, b, c⟩)
+  have c367 : v24 → v72 → v184 → False := fun a b c => hn (.inl ⟨1, 2, 5, 10, 11, lt42, lt48, lt52, lt60, a, b, c⟩)
+  have c368 : (¬ v0) → (¬ v22) → (¬ v58) → (¬ v121) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 10, 12, lt32, lt42, lt14, lt39, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c369 : v165 → (¬ v166) → v198 → False := packet2B (hp 5 6 9 10 lt51 lt22 lt23)
+  have c370 : v163 → (¬ v152) → (¬ v237) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 9, 10, 11, lt12, lt8, lt34, lt23, lt60, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c371 : v139 → (¬ v154) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 14, 6, 9, 12, 13, lt40, lt74, lt34, lt28, lt8, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c372 : v63 → v145 → v226 → False := fun a b c => hn (.inl ⟨2, 4, 7, 12, 13, lt45, lt0, lt65, lt8, a, b, c⟩)
+  have c373 : (¬ v22) → (¬ v52) → (¬ v93) → (¬ v164) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 12, 15, lt42, lt14, lt11, lt12, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c374 : (¬ v118) → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨3, 9, 12, 13, 14, 15, lt47, lt28, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c375 : v143 → v222 → v252 → False := fun a b c => hn (.inl ⟨4, 7, 10, 12, 13, lt0, lt1, lt2, lt8, a, b, c⟩)
+  have c376 : v177 → (¬ v178) → v229 → False := packet2B (hp 5 8 10 11 lt49 lt37 lt60)
+  have c377 : v57 → v118 → (¬ v81) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 7, 10, lt14, lt47, lt28, lt43, lt1, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c378 : (¬ v43) → v46 → (¬ v200) → False := packet2A (hp 1 6 9 12 lt6 lt22 lt28)
+  have c379 : v202 → (¬ v205) → (¬ v255) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 9, 10, 13, 14, lt22, lt61, lt25, lt24, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c380 : v53 → v97 → v177 → False := fun a b c => hn (.inl ⟨2, 3, 5, 8, 10, lt14, lt17, lt49, lt37, a, b, c⟩)
+  have c381 : v48 → (¬ v23) → (¬ v64) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 9, 2, 4, 8, lt64, lt54, lt42, lt45, lt36, lt16, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c382 : v227 → v261 → (¬ v221) → (¬ v251) → False := fun a b c d => hn (.inr (.inr (.inl ⟨7, 15, 13, 14, 10, 11, lt30, lt9, lt10, lt1, lt60, lt63, a, b, boolFalse c, boolFalse d⟩)))
+  have c383 : (¬ v1) → v6 → (¬ v22) → False := packet0A (hp 0 1 2 3 lt32 lt42 lt14)
+  have c384 : v10 → v97 → (¬ v0) → (¬ v27) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 8, 3, 5, 1, 2, lt31, lt17, lt49, lt32, lt42, lt59, a, b, boolFalse c, boolFalse d⟩)))
+  have c385 : v168 → v209 → (¬ v173) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 13, 6, 12, 7, 10, lt51, lt7, lt8, lt18, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c386 : v5 → (¬ v6) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 3, 6, lt32, lt69, lt70, lt14, lt21, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c387 : v140 → (¬ v142) → (¬ v217) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 6, 7, 9, 10, lt40, lt66, lt0, lt27, lt23, lt26, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c388 : v103 → v199 → (¬ v97) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 6, 9, 5, 8, lt21, lt22, lt54, lt17, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c389 : v67 → v163 → (¬ v79) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 4, 12, 7, 8, lt45, lt12, lt8, lt43, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c390 : v46 → (¬ v32) → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 6, 3, 7, 10, lt6, lt7, lt41, lt56, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c391 : v23 → v63 → v141 → False := fun a b c => hn (.inl ⟨1, 2, 4, 7, 8, lt42, lt45, lt0, lt19, a, b, c⟩)
+  have c392 : v17 → (¬ v0) → (¬ v22) → (¬ v57) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 2, 3, lt80, lt22, lt32, lt42, lt14, lt47, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c393 : (¬ v0) → (¬ v23) → (¬ v65) → (¬ v154) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 4, 9, 12, lt32, lt42, lt45, lt34, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c394 : v54 → (¬ v55) → v74 → False := packet3B (hp 2 3 6 7 lt14 lt21 lt44)
+  have c395 : v160 → (¬ v163) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 10, 12, 13, 14, lt75, lt26, lt12, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c396 : v170 → (¬ v172) → (¬ v217) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 15, 6, 7, 9, 10, lt51, lt66, lt18, lt27, lt23, lt26, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c397 : (¬ v87) → (¬ v135) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 6, 9, 10, 15, lt11, lt40, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c398 : (¬ v6) → (¬ v52) → (¬ v90) → (¬ v156) → False := fun a b c d => hn (.inr (.inl ⟨0, 2, 3, 4, 9, 15, lt70, lt14, lt11, lt34, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c399 : v6 → v54 → v102 → False := fun a b c => hn (.inl ⟨0, 2, 3, 6, 7, lt70, lt14, lt21, lt44, a, b, c⟩)
+  have c400 : v36 → (¬ v22) → (¬ v53) → (¬ v95) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 6, 4, 2, 3, 5, lt33, lt40, lt42, lt14, lt17, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c401 : v43 → (¬ v30) → (¬ v96) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 3, 5, 7, lt6, lt22, lt41, lt17, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c402 : (¬ v6) → (¬ v57) → (¬ v119) → (¬ v247) → False := fun a b c d => hn (.inr (.inl ⟨0, 2, 3, 9, 13, 14, lt70, lt14, lt47, lt77, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c403 : v57 → v117 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 3, 9, 5, 8, lt14, lt47, lt54, lt48, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c404 : v32 → v109 → (¬ v24) → (¬ v70) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 3, 7, 2, 5, lt41, lt56, lt19, lt42, lt48, lt49, a, b, boolFalse c, boolFalse d⟩)))
+  have c405 : v143 → v221 → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 7, 10, 5, 8, lt0, lt1, lt60, lt3, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c406 : (¬ v117) → v119 → (¬ v242) → False := packet2A (hp 3 9 11 13 lt47 lt54 lt38)
+  have c407 : v93 → (¬ v116) → (¬ v237) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 4, 9, 10, 11, lt11, lt12, lt47, lt23, lt60, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c408 : v185 → (¬ v186) → v189 → False := packet3B (hp 5 10 12 13 lt52 lt2 lt8)
+  have c409 : (¬ v135) → (¬ v200) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨4, 6, 9, 12, 13, 14, lt40, lt22, lt28, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c410 : v107 → (¬ v88) → (¬ v146) → (¬ v227) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 4, 7, 13, lt21, lt74, lt11, lt0, lt30, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c411 : v123 → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 10, 12, 13, 14, lt39, lt26, lt20, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c412 : v90 → v154 → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 7, 10, lt11, lt34, lt28, lt56, lt1, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c413 : v104 → (¬ v88) → (¬ v142) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 10, 6, 4, 7, 9, lt21, lt25, lt11, lt0, lt27, lt23, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c414 : v167 → v208 → v257 → False := fun a b c => hn (.inl ⟨5, 6, 11, 13, 14, lt51, lt68, lt38, lt9, a, b, c⟩)
+  have c415 : v53 → v96 → v171 → False := fun a b c => hn (.inl ⟨2, 3, 5, 7, 8, lt14, lt17, lt18, lt19, a, b, c⟩)
+  have c416 : v108 → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 12, 13, 14, lt21, lt66, lt20, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c417 : v174 → (¬ v189) → v226 → False := packet1B (hp 5 7 12 13 lt18 lt65 lt8)
+  have c418 : v1 → v32 → v109 → False := fun a b c => hn (.inl ⟨0, 1, 3, 7, 8, lt32, lt41, lt56, lt19, a, b, c⟩)
+  have c419 : v69 → v171 → v213 → False := fun a b c => hn (.inl ⟨2, 5, 7, 8, 10, lt48, lt18, lt19, lt37, a, b, c⟩)
+  have c420 : v57 → v118 → (¬ v83) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 9, 8, 11, lt14, lt47, lt28, lt59, lt16, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c421 : (¬ v14) → v15 → (¬ v154) → False := packet2A (hp 0 4 9 12 lt71 lt34 lt28)
+  have c422 : v106 → v209 → (¬ v89) → (¬ v151) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 4, 8, lt21, lt7, lt8, lt11, lt36, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c423 : v30 → v96 → v171 → False := fun a b c => hn (.inl ⟨1, 3, 5, 7, 8, lt41, lt17, lt18, lt19, a, b, c⟩)
+  have c424 : v29 → v86 → v131 → False := fun a b c => hn (.inl ⟨1, 3, 4, 5, 11, lt41, lt11, lt3, lt4, a, b, c⟩)
+  have c425 : v69 → v175 → v227 → False := fun a b c => hn (.inl ⟨2, 5, 7, 13, 14, lt48, lt18, lt30, lt9, a, b, c⟩)
+  have c426 : v34 → (¬ v36) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 3, 4, 6, 9, lt41, lt20, lt33, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c427 : v210 → (¬ v205) → (¬ v255) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 12, 10, 13, 14, lt7, lt29, lt25, lt24, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c428 : v21 → (¬ v13) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 4, 6, 9, lt13, lt2, lt71, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c429 : v103 → (¬ v86) → (¬ v127) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 9, 6, 4, 5, 7, lt21, lt22, lt11, lt3, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c430 : v33 → v116 → (¬ v26) → (¬ v81) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 3, 9, 2, 7, lt41, lt47, lt23, lt42, lt43, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c431 : v2 → v36 → (¬ v6) → (¬ v54) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 6, 1, 4, 2, 3, lt32, lt33, lt40, lt70, lt14, lt21, a, b, boolFalse c, boolFalse d⟩)))
+  have c432 : v169 → (¬ v185) → (¬ v252) → (¬ v258) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 14, 6, 10, 12, 13, lt51, lt74, lt52, lt2, lt8, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c433 : v163 → (¬ v127) → (¬ v173) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 5, 7, 10, lt12, lt8, lt3, lt18, lt1, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c434 : v188 → v257 → v261 → False := fun a b c => hn (.inl ⟨5, 11, 13, 14, 15, lt4, lt38, lt9, lt10, a, b, c⟩)
+  have c435 : v20 → (¬ v3) → (¬ v41) → (¬ v185) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 5, 10, lt81, lt28, lt32, lt46, lt52, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c436 : v90 → (¬ v102) → (¬ v191) → (¬ v212) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 9, 4, 6, 7, 8, lt11, lt34, lt21, lt44, lt19, lt79, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c437 : (¬ v238) → (¬ v252) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨9, 10, 12, 13, 14, 15, lt23, lt2, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c438 : (¬ v135) → v156 → (¬ v202) → False := packet1A (hp 4 6 9 15 lt40 lt22 lt61)
+  have c439 : v88 → v143 → v221 → False := fun a b c => hn (.inl ⟨3, 4, 7, 10, 11, lt11, lt0, lt1, lt60, a, b, c⟩)
+  have c440 : v49 → (¬ v23) → (¬ v62) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 4, 6, lt64, lt28, lt42, lt45, lt40, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c441 : (¬ v25) → (¬ v75) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 6, 9, 10, 12, lt42, lt62, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c442 : v57 → (¬ v74) → (¬ v191) → (¬ v212) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 9, 3, 6, 7, 8, lt14, lt47, lt62, lt44, lt19, lt79, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c443 : (¬ v17) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 9, 10, 12, 15, lt80, lt22, lt23, lt2, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c444 : v165 → v198 → v239 → False := fun a b c => hn (.inl ⟨5, 6, 9, 10, 13, lt51, lt22, lt23, lt24, a, b, c⟩)
+  have c445 : v20 → (¬ v11) → (¬ v105) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 3, 6, 11, lt81, lt28, lt31, lt21, lt68, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c446 : v2 → v35 → v128 → False := fun a b c => hn (.inl ⟨0, 1, 4, 5, 8, lt32, lt33, lt3, lt49, a, b, c⟩)
+  have c447 : v106 → v209 → (¬ v112) → (¬ v225) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 7, 11, lt21, lt7, lt8, lt56, lt72, lt38, a, b, boolFalse c, boolFalse d⟩)))
+  have c448 : (¬ v31) → (¬ v103) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 6, 9, 10, 12, lt41, lt21, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c449 : v70 → v178 → v234 → False := fun a b c => hn (.inl ⟨2, 5, 8, 11, 15, lt48, lt49, lt16, lt63, a, b, c⟩)
+  have c450 : v101 → v189 → (¬ v88) → (¬ v146) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 5, 12, 4, 7, lt17, lt83, lt8, lt11, lt0, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c451 : v43 → (¬ v22) → (¬ v52) → (¬ v90) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 3, 4, lt6, lt22, lt42, lt14, lt11, lt34, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c452 : v60 → v124 → (¬ v79) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 3, 12, 7, 8, lt14, lt20, lt8, lt43, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c453 : v186 → v255 → v261 → False := fun a b c => hn (.inl ⟨5, 10, 13, 14, 15, lt52, lt24, lt9, lt10, a, b, c⟩)
+  have c454 : v90 → v153 → (¬ v97) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 4, 9, 5, 8, lt11, lt34, lt54, lt17, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c455 : v6 → v55 → v109 → False := fun a b c => hn (.inl ⟨0, 2, 3, 7, 8, lt70, lt14, lt56, lt19, a, b, c⟩)
+  have c456 : v91 → v158 → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 10, 6, 9, lt11, lt75, lt2, lt21, lt22, lt28, a, b, boolFalse c, boolFalse d⟩)))
+  have c457 : (¬ v42) → (¬ v191) → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 7, 8, 11, 13, lt6, lt44, lt19, lt16, lt38, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c458 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v87) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 6, lt32, lt42, lt14, lt11, lt40, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c459 : v53 → v98 → v182 → False := fun a b c => hn (.inl ⟨2, 3, 5, 9, 11, lt14, lt17, lt55, lt54, a, b, c⟩)
+  have c460 : v108 → (¬ v116) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 9, 10, 12, lt21, lt66, lt47, lt23, lt2, lt29, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c461 : v87 → v136 → (¬ v96) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 4, 6, 5, 7, lt11, lt40, lt25, lt17, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c462 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 12, lt32, lt42, lt14, lt11, lt12, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c463 : v172 → v219 → v244 → False := fun a b c => hn (.inl ⟨5, 7, 9, 12, 13, lt18, lt27, lt28, lt8, a, b, c⟩)
+  have c464 : (¬ v1) → (¬ v31) → (¬ v103) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 6, 9, 15, lt32, lt41, lt21, lt22, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c465 : v142 → v219 → (¬ v131) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 7, 9, 5, 11, lt0, lt27, lt28, lt3, lt4, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c466 : v14 → (¬ v0) → (¬ v26) → (¬ v80) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 4, 1, 2, 7, lt71, lt34, lt32, lt42, lt43, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c467 : v0 → v23 → v66 → False := fun a b c => hn (.inl ⟨0, 1, 2, 4, 11, lt32, lt42, lt45, lt58, a, b, c⟩)
+  have c468 : v214 → False := f7
+  have c469 : v47 → (¬ v22) → (¬ v53) → (¬ v99) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 2, 3, 5, lt64, lt23, lt42, lt14, lt17, lt52, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c470 : v55 → v111 → v221 → False := fun a b c => hn (.inl ⟨2, 3, 7, 10, 11, lt14, lt56, lt1, lt60, a, b, c⟩)
+  have c471 : v185 → v253 → v260 → False := fun a b c => hn (.inl ⟨5, 10, 12, 14, 15, lt52, lt2, lt78, lt10, a, b, c⟩)
+  have c472 : (¬ v11) → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 6, 9, 12, 15, lt31, lt21, lt22, lt28, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c473 : v31 → v102 → (¬ v23) → (¬ v63) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 3, 6, 2, 4, lt41, lt21, lt44, lt42, lt45, lt0, a, b, boolFalse c, boolFalse d⟩)))
+  have c474 : v4 → (¬ v7) → (¬ v61) → (¬ v126) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 1, 2, 4, 5, lt32, lt6, lt70, lt45, lt3, lt51, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c475 : v12 → (¬ v13) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 4, 6, 9, lt31, lt20, lt71, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c476 : (¬ v60) → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨2, 3, 12, 13, 14, 15, lt14, lt20, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c477 : v1 → v32 → (¬ v7) → (¬ v63) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 1, 3, 2, 4, lt32, lt41, lt56, lt70, lt45, lt0, a, b, boolFalse c, boolFalse d⟩)))
+  have c478 : v165 → v200 → (¬ v184) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inl ⟨5, 12, 6, 9, 10, 11, lt51, lt22, lt28, lt52, lt60, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c479 : v1 → v29 → v89 → False := fun a b c => hn (.inl ⟨0, 1, 3, 4, 8, lt32, lt41, lt11, lt36, a, b, c⟩)
+  have c480 : v54 → v105 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 3, 6, 5, 8, lt14, lt21, lt68, lt48, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c481 : v75 → v199 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 9, 5, 8, lt62, lt22, lt54, lt48, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c482 : v60 → (¬ v62) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 4, 6, 9, lt14, lt20, lt45, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c483 : (¬ v16) → (¬ v191) → (¬ v214) → (¬ v233) → False := fun a b c d => hn (.inr (.inl ⟨0, 6, 7, 8, 11, 13, lt80, lt44, lt19, lt16, lt38, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c484 : v75 → v199 → (¬ v79) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 9, 7, 8, lt62, lt22, lt54, lt43, lt19, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c485 : v136 → v204 → (¬ v127) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 6, 10, 5, 7, lt40, lt25, lt2, lt3, lt18, lt65, a, b, boolFalse c, boolFalse d⟩)))
+  have c486 : v39 → (¬ v25) → (¬ v75) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 4, 2, 6, 9, lt33, lt12, lt42, lt62, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c487 : (¬ v257) → False := fun a => a f8.2
+  have c488 : v191 → False := fun a => Bool.noConfusion (f0.symm.trans a)
+  have c489 : (¬ v75) → v85 → (¬ v200) → False := packet1A (hp 2 6 9 12 lt62 lt22 lt28)
+  have c490 : (¬ v53) → v54 → (¬ v95) → False := packet2A (hp 2 3 5 6 lt14 lt17 lt51)
+  have c491 : v5 → (¬ v11) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 3, 6, 9, lt32, lt69, lt31, lt21, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c492 : v164 → (¬ v155) → (¬ v247) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 12, 9, 13, 14, lt12, lt29, lt34, lt77, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c493 : v61 → v128 → v178 → False := fun a b c => hn (.inl ⟨2, 4, 5, 8, 11, lt45, lt3, lt49, lt16, a, b, c⟩)
+  have c494 : v187 → (¬ v188) → v256 → False := packet2B (hp 5 11 12 13 lt4 lt5 lt8)
+  have c495 : v93 → v163 → (¬ v109) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 12, 7, 8, lt11, lt12, lt8, lt56, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c496 : v26 → v81 → v221 → False := fun a b c => hn (.inl ⟨1, 2, 7, 10, 11, lt42, lt43, lt1, lt60, a, b, c⟩)
+  have c497 : v177 → v229 → v251 → False := fun a b c => hn (.inl ⟨5, 8, 10, 11, 15, lt49, lt37, lt60, lt63, a, b, c⟩)
+  have c498 : v232 → (¬ v233) → v256 → False := packet2B (hp 8 11 12 13 lt16 lt5 lt8)
+  have c499 : v17 → (¬ v1) → (¬ v32) → (¬ v110) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 1, 3, 7, lt80, lt22, lt32, lt41, lt56, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c500 : v124 → (¬ v87) → (¬ v137) → (¬ v208) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 6, 11, lt20, lt8, lt11, lt40, lt68, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c501 : v142 → v219 → v244 → False := fun a b c => hn (.inl ⟨4, 7, 9, 12, 13, lt0, lt27, lt28, lt8, a, b, c⟩)
+  have c502 : v221 → v250 → v257 → False := fun a b c => hn (.inl ⟨7, 10, 11, 13, 14, lt1, lt60, lt38, lt9, a, b, c⟩)
+  have c503 : v106 → v209 → (¬ v111) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 7, 10, lt21, lt7, lt8, lt56, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c504 : v129 → v183 → (¬ v149) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 12, 5, 9, 8, 11, lt3, lt55, lt28, lt36, lt16, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c505 : v103 → v199 → (¬ v89) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 6, 9, 4, 8, lt21, lt22, lt54, lt11, lt36, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c506 : v127 → v174 → v226 → False := fun a b c => hn (.inl ⟨4, 5, 7, 12, 13, lt3, lt18, lt65, lt8, a, b, c⟩)
+  have c507 : v69 → v173 → v221 → False := fun a b c => hn (.inl ⟨2, 5, 7, 10, 11, lt48, lt18, lt1, lt60, a, b, c⟩)
+  have c508 : v12 → (¬ v0) → (¬ v28) → (¬ v85) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 2, 9, lt31, lt20, lt32, lt42, lt67, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c509 : v114 → v232 → v256 → False := fun a b c => hn (.inl ⟨3, 8, 11, 12, 13, lt15, lt16, lt5, lt8, a, b, c⟩)
+  have c510 : (¬ v103) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨3, 6, 9, 10, 12, 15, lt21, lt22, lt23, lt2, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c511 : (¬ v22) → (¬ v53) → (¬ v95) → (¬ v170) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 6, 15, lt42, lt14, lt17, lt51, lt66, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c512 : v67 → v163 → (¬ v81) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 13, 4, 12, 7, 10, lt45, lt12, lt8, lt43, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c513 : v138 → v209 → (¬ v143) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 13, 6, 12, 7, 10, lt40, lt7, lt8, lt0, lt1, lt24, a, b, boolFalse c, boolFalse d⟩)))
+  have c514 : v16 → (¬ v0) → (¬ v22) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 7, 6, 1, 2, 3, lt80, lt44, lt32, lt42, lt14, lt56, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c515 : v1 → v30 → (¬ v7) → (¬ v61) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 5, 1, 3, 2, 4, lt32, lt41, lt17, lt70, lt45, lt3, a, b, boolFalse c, boolFalse d⟩)))
+  have c516 : v43 → v199 → (¬ v22) → (¬ v59) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 11, 6, 9, 2, 3, lt6, lt22, lt54, lt42, lt14, lt84, a, b, boolFalse c, boolFalse d⟩)))
+  have c517 : v124 → (¬ v88) → (¬ v143) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 7, 10, lt20, lt8, lt11, lt0, lt1, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c518 : (¬ v1) → (¬ v31) → (¬ v106) → (¬ v210) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 6, 12, 15, lt32, lt41, lt21, lt7, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c519 : v80 → v219 → (¬ v66) → (¬ v161) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 7, 9, 4, 11, lt43, lt27, lt28, lt45, lt58, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c520 : v43 → (¬ v22) → (¬ v55) → (¬ v110) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 3, 7, lt6, lt22, lt42, lt14, lt56, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c521 : v76 → v203 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 6, 10, 5, 8, lt62, lt25, lt60, lt48, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c522 : v62 → (¬ v63) → v134 → False := packet2B (hp 2 4 6 7 lt45 lt40 lt44)
+  have c523 : v60 → (¬ v75) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 6, 9, 10, lt14, lt20, lt62, lt22, lt23, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c524 : v53 → v97 → v178 → False := fun a b c => hn (.inl ⟨2, 3, 5, 8, 11, lt14, lt17, lt49, lt16, a, b, c⟩)
+  have c525 : v90 → v154 → (¬ v113) → (¬ v230) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 8, 10, lt11, lt34, lt28, lt15, lt37, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c526 : v107 → (¬ v118) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 9, 12, 13, lt21, lt74, lt47, lt28, lt8, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c527 : (¬ v197) → (¬ v235) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨6, 8, 12, 13, 14, 15, lt50, lt53, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c528 : (¬ v9) → (¬ v87) → (¬ v135) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 4, 6, 9, 15, lt31, lt11, lt40, lt22, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c529 : v1 → v30 → v97 → False := fun a b c => hn (.inl ⟨0, 1, 3, 5, 8, lt32, lt41, lt17, lt49, a, b, c⟩)
+  have c530 : (¬ v75) → (¬ v200) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨2, 6, 9, 12, 13, 14, lt62, lt22, lt28, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c531 : v140 → (¬ v152) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 6, 9, 10, 12, lt40, lt66, lt34, lt23, lt2, lt29, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c532 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v90) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 9, lt32, lt42, lt14, lt11, lt34, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c533 : v11 → (¬ v0) → (¬ v23) → (¬ v62) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 3, 1, 2, 4, lt31, lt21, lt32, lt42, lt45, lt40, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c534 : v211 → (¬ v200) → (¬ v244) → (¬ v259) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 14, 9, 12, 13, lt74, lt10, lt22, lt28, lt8, lt85, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c535 : v225 → v257 → v261 → False := fun a b c => hn (.inl ⟨7, 11, 13, 14, 15, lt72, lt38, lt9, lt10, a, b, c⟩)
+  have c536 : v63 → v146 → v227 → False := fun a b c => hn (.inl ⟨2, 4, 7, 13, 14, lt45, lt0, lt30, lt9, a, b, c⟩)
+  have c537 : (¬ v0) → (¬ v22) → (¬ v54) → (¬ v108) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 6, 15, lt32, lt42, lt14, lt21, lt66, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c538 : v41 → (¬ v23) → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 5, 2, 4, 7, lt46, lt52, lt42, lt45, lt0, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c539 : v49 → (¬ v22) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 2, 3, 6, lt64, lt28, lt42, lt14, lt21, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c540 : v43 → (¬ v24) → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 5, 7, lt6, lt22, lt42, lt48, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c541 : v147 → v228 → v237 → False := fun a b c => hn (.inl ⟨4, 8, 9, 10, 11, lt36, lt79, lt23, lt60, a, b, c⟩)
+  have c542 : v82 → v230 → v252 → False := fun a b c => hn (.inl ⟨2, 8, 10, 12, 13, lt59, lt37, lt2, lt8, a, b, c⟩)
+  have c543 : (¬ v193) → v194 → (¬ v207) → False := packet3A (hp 6 7 11 12 lt44 lt72 lt5)
+  have c544 : v80 → v219 → v244 → False := fun a b c => hn (.inl ⟨2, 7, 9, 12, 13, lt43, lt27, lt28, lt8, a, b, c⟩)
+  have c545 : v20 → (¬ v16) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 6, 7, 8, lt81, lt28, lt80, lt44, lt19, lt53, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c546 : (¬ v43) → (¬ v200) → (¬ v244) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 9, 12, 13, 14, lt6, lt22, lt28, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c547 : v0 → v24 → v73 → False := fun a b c => hn (.inl ⟨0, 1, 2, 5, 11, lt32, lt42, lt48, lt4, a, b, c⟩)
+  have c548 : v103 → v199 → (¬ v109) → (¬ v214) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 11, 6, 9, 7, 8, lt21, lt22, lt54, lt56, lt19, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c549 : v98 → v183 → (¬ v113) → (¬ v230) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 5, 9, 8, 10, lt17, lt55, lt28, lt15, lt37, lt2, a, b, boolFalse c, boolFalse d⟩)))
+  have c550 : v20 → (¬ v2) → (¬ v36) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 4, 6, lt81, lt28, lt32, lt33, lt40, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c551 : (¬ v29) → (¬ v87) → (¬ v135) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 4, 6, 9, 15, lt41, lt11, lt40, lt22, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c552 : v165 → (¬ v182) → v199 → False := packet1B (hp 5 6 9 11 lt51 lt22 lt54)
+  have c553 : v69 → (¬ v79) → v171 → False := packet1B (hp 2 5 7 8 lt48 lt18 lt19)
+  have c554 : v23 → v61 → v128 → False := fun a b c => hn (.inl ⟨1, 2, 4, 5, 8, lt42, lt45, lt3, lt49, a, b, c⟩)
+  have c555 : v108 → (¬ v110) → (¬ v217) → (¬ v240) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 6, 7, 9, 10, lt21, lt66, lt56, lt27, lt23, lt26, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c556 : v158 → (¬ v134) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 10, 6, 7, 8, lt75, lt2, lt40, lt44, lt19, lt53, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c557 : v90 → v154 → (¬ v100) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 5, 11, lt11, lt34, lt28, lt17, lt4, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c558 : v90 → v155 → (¬ v109) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 9, 7, 8, lt11, lt34, lt77, lt56, lt19, lt57, a, b, boolFalse c, boolFalse d⟩)))
+  have c559 : (¬ v11) → (¬ v103) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 6, 9, 10, 12, lt31, lt21, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c560 : v165 → v198 → v237 → False := fun a b c => hn (.inl ⟨5, 6, 9, 10, 11, lt51, lt22, lt23, lt60, a, b, c⟩)
+  have c561 : (¬ v198) → v200 → (¬ v204) → False := packet3A (hp 6 9 10 12 lt22 lt23 lt2)
+  have c562 : (¬ v22) → (¬ v53) → (¬ v95) → (¬ v169) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 6, 14, lt42, lt14, lt17, lt51, lt74, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c563 : v107 → (¬ v96) → (¬ v175) → (¬ v227) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 14, 6, 5, 7, 13, lt21, lt74, lt17, lt18, lt30, lt9, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c564 : (¬ v244) → v247 → (¬ v258) → False := packet1A (hp 9 12 13 14 lt28 lt8 lt9)
+  have c565 : v148 → v230 → v252 → False := fun a b c => hn (.inl ⟨4, 8, 10, 12, 13, lt36, lt37, lt2, lt8, a, b, c⟩)
+  have c566 : v111 → v223 → v255 → False := fun a b c => hn (.inl ⟨3, 7, 10, 13, 14, lt56, lt1, lt24, lt9, a, b, c⟩)
+  have c567 : v127 → v175 → v227 → False := fun a b c => hn (.inl ⟨4, 5, 7, 13, 14, lt3, lt18, lt30, lt9, a, b, c⟩)
+  have c568 : (¬ v87) → (¬ v135) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 6, 9, 10, 12, lt11, lt40, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c569 : (¬ v22) → (¬ v57) → (¬ v117) → (¬ v243) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 9, 11, 15, lt42, lt14, lt47, lt54, lt63, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c570 : (¬ v0) → (¬ v22) → (¬ v52) → (¬ v94) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 4, 15, lt32, lt42, lt14, lt11, lt35, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c571 : (¬ v198) → (¬ v238) → (¬ v252) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨6, 9, 10, 12, 13, 14, lt22, lt23, lt2, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c572 : v0 → v27 → v83 → False := fun a b c => hn (.inl ⟨0, 1, 2, 8, 11, lt32, lt42, lt59, lt16, a, b, c⟩)
+  have c573 : v111 → v222 → v252 → False := fun a b c => hn (.inl ⟨3, 7, 10, 12, 13, lt56, lt1, lt2, lt8, a, b, c⟩)
+  have c574 : (¬ v85) → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨2, 9, 12, 13, 14, 15, lt67, lt28, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c575 : v87 → v138 → v209 → False := fun a b c => hn (.inl ⟨3, 4, 6, 12, 13, lt11, lt40, lt7, lt8, a, b, c⟩)
+  have c576 : v5 → (¬ v13) → (¬ v135) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 4, 6, 9, lt32, lt69, lt71, lt40, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c577 : (¬ v135) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨4, 6, 9, 10, 12, 15, lt40, lt22, lt23, lt2, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c578 : v103 → v200 → (¬ v86) → (¬ v132) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 9, 4, 5, lt21, lt22, lt28, lt11, lt3, lt83, a, b, boolFalse c, boolFalse d⟩)))
+  have c579 : v0 → v25 → v74 → False := fun a b c => hn (.inl ⟨0, 1, 2, 6, 7, lt32, lt42, lt62, lt44, a, b, c⟩)
+  have c580 : (¬ v121) → (¬ v252) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨3, 10, 12, 13, 14, 15, lt39, lt2, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c581 : v49 → (¬ v29) → (¬ v87) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 4, 6, lt64, lt28, lt41, lt11, lt40, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c582 : v61 → v127 → v171 → False := fun a b c => hn (.inl ⟨2, 4, 5, 7, 8, lt45, lt3, lt18, lt19, a, b, c⟩)
+  have c583 : v19 → (¬ v6) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 6, 2, 3, 4, lt80, lt7, lt70, lt14, lt11, lt12, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c584 : v163 → (¬ v135) → (¬ v198) → (¬ v239) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 13, 12, 6, 9, 10, lt12, lt8, lt40, lt22, lt23, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c585 : (¬ v0) → (¬ v22) → (¬ v60) → (¬ v125) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 12, 15, lt32, lt42, lt14, lt20, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c586 : (¬ v116) → v118 → (¬ v238) → False := packet2A (hp 3 9 10 12 lt47 lt23 lt2)
+  have c587 : v4 → (¬ v6) → (¬ v52) → (¬ v87) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 6, 1, 2, 3, 4, lt32, lt6, lt70, lt14, lt11, lt40, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c588 : v38 → (¬ v24) → (¬ v69) → (¬ v172) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 4, 2, 5, 7, lt33, lt34, lt42, lt48, lt18, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c589 : v229 → v250 → v257 → False := fun a b c => hn (.inl ⟨8, 10, 11, 13, 14, lt37, lt60, lt38, lt9, a, b, c⟩)
+  have c590 : v43 → v198 → (¬ v32) → (¬ v111) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 3, 7, lt6, lt22, lt23, lt41, lt56, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c591 : v6 → v52 → v89 → False := fun a b c => hn (.inl ⟨0, 2, 3, 4, 8, lt70, lt14, lt11, lt36, a, b, c⟩)
+  have c592 : v94 → (¬ v103) → (¬ v200) → (¬ v246) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 15, 4, 6, 9, 12, lt11, lt35, lt21, lt22, lt28, lt29, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c593 : v85 → (¬ v74) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 9, 6, 7, 8, lt67, lt28, lt62, lt44, lt19, lt53, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c594 : v70 → v180 → v236 → False := fun a b c => hn (.inl ⟨2, 5, 8, 13, 14, lt48, lt49, lt57, lt9, a, b, c⟩)
+  have c595 : v43 → (¬ v22) → (¬ v53) → (¬ v98) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 3, 5, lt6, lt22, lt42, lt14, lt17, lt55, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c596 : v165 → v201 → v247 → False := fun a b c => hn (.inl ⟨5, 6, 9, 13, 14, lt51, lt22, lt77, lt9, a, b, c⟩)
+  have c597 : (¬ v22) → (¬ v53) → (¬ v96) → (¬ v172) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 7, 9, lt42, lt14, lt17, lt18, lt27, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c598 : v124 → (¬ v87) → (¬ v135) → (¬ v201) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 6, 9, lt20, lt8, lt11, lt40, lt22, lt77, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c599 : v20 → (¬ v9) → (¬ v87) → (¬ v138) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 3, 4, 6, lt81, lt28, lt31, lt11, lt40, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c600 : v148 → v229 → v251 → False := fun a b c => hn (.inl ⟨4, 8, 10, 11, 15, lt36, lt37, lt60, lt63, a, b, c⟩)
+  have c601 : v61 → v133 → v190 → False := fun a b c => hn (.inl ⟨2, 4, 5, 13, 14, lt45, lt3, lt82, lt9, a, b, c⟩)
+  have c602 : v240 → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨9, 15, 10, 12, 13, 14, lt23, lt26, lt28, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c603 : v176 → v228 → v237 → False := fun a b c => hn (.inl ⟨5, 8, 9, 10, 11, lt49, lt79, lt23, lt60, a, b, c⟩)
+  have c604 : v65 → v152 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 4, 9, 5, 7, lt45, lt34, lt23, lt48, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c605 : v110 → v219 → (¬ v100) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 7, 9, 5, 11, lt56, lt27, lt28, lt17, lt4, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c606 : (¬ v22) → (¬ v54) → (¬ v107) → (¬ v211) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 14, 15, lt42, lt14, lt21, lt74, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c607 : v64 → v148 → v229 → False := fun a b c => hn (.inl ⟨2, 4, 8, 10, 11, lt45, lt36, lt37, lt60, a, b, c⟩)
+  have c608 : (¬ v23) → (¬ v62) → (¬ v139) → (¬ v211) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 4, 6, 14, 15, lt42, lt45, lt40, lt74, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c609 : v5 → (¬ v6) → (¬ v52) → (¬ v93) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 1, 2, 3, 4, lt32, lt69, lt70, lt14, lt11, lt12, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c610 : v0 → v23 → v61 → False := fun a b c => hn (.inl ⟨0, 1, 2, 4, 5, lt32, lt42, lt45, lt3, a, b, c⟩)
+  have c611 : (¬ v22) → (¬ v52) → (¬ v88) → (¬ v142) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 7, 9, lt42, lt14, lt11, lt0, lt27, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c612 : v34 → (¬ v25) → (¬ v75) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 3, 2, 6, 9, lt41, lt20, lt42, lt62, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c613 : (¬ v1) → (¬ v29) → (¬ v87) → (¬ v139) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 4, 6, 14, lt32, lt41, lt11, lt40, lt74, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c614 : v172 → v217 → v237 → False := fun a b c => hn (.inl ⟨5, 7, 9, 10, 11, lt18, lt27, lt23, lt60, a, b, c⟩)
+  have c615 : v135 → v199 → (¬ v128) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 11, 6, 9, 5, 8, lt40, lt22, lt54, lt3, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c616 : v96 → v174 → v226 → False := fun a b c => hn (.inl ⟨3, 5, 7, 12, 13, lt17, lt18, lt65, lt8, a, b, c⟩)
+  have c617 : v51 → (¬ v25) → (¬ v76) → (¬ v205) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 2, 6, 10, lt69, lt8, lt42, lt62, lt25, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c618 : v62 → v137 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 4, 6, 5, 8, lt45, lt40, lt68, lt48, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c619 : v57 → v116 → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 9, 5, 7, lt14, lt47, lt23, lt48, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c620 : (¬ v1) → (¬ v31) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 6, 9, 12, lt32, lt41, lt21, lt22, lt28, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c621 : v106 → (¬ v98) → (¬ v181) → (¬ v238) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 6, 5, 9, 10, lt21, lt7, lt17, lt55, lt23, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c622 : v91 → v159 → (¬ v96) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 4, 10, 5, 7, lt11, lt75, lt24, lt17, lt18, lt30, a, b, boolFalse c, boolFalse d⟩)))
+  have c623 : v124 → (¬ v87) → (¬ v136) → (¬ v205) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 6, 10, lt20, lt8, lt11, lt40, lt25, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c624 : v165 → v198 → v238 → False := fun a b c => hn (.inl ⟨5, 6, 9, 10, 12, lt51, lt22, lt23, lt2, a, b, c⟩)
+  have c625 : v4 → v43 → v199 → False := fun a b c => hn (.inl ⟨0, 1, 6, 9, 11, lt32, lt6, lt22, lt54, a, b, c⟩)
+  have c626 : v19 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 6, 1, 2, 3, lt80, lt7, lt32, lt42, lt14, lt20, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c627 : v124 → (¬ v102) → (¬ v191) → (¬ v216) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 6, 7, 8, lt20, lt8, lt21, lt44, lt19, lt57, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c628 : v31 → v102 → (¬ v24) → (¬ v69) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 7, 3, 6, 2, 5, lt41, lt21, lt44, lt42, lt48, lt18, a, b, boolFalse c, boolFalse d⟩)))
+  have c629 : v10 → v96 → v171 → False := fun a b c => hn (.inl ⟨0, 3, 5, 7, 8, lt31, lt17, lt18, lt19, a, b, c⟩)
+  have c630 : (¬ v43) → (¬ v198) → (¬ v238) → (¬ v254) → False := fun a b c d => hn (.inr (.inl ⟨1, 6, 9, 10, 12, 15, lt6, lt22, lt23, lt2, lt29, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c631 : (¬ v22) → (¬ v52) → (¬ v86) → (¬ v126) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 4, 5, 6, lt42, lt14, lt11, lt3, lt51, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c632 : v233 → v257 → v261 → False := fun a b c => hn (.inl ⟨8, 11, 13, 14, 15, lt16, lt38, lt9, lt10, a, b, c⟩)
+  have c633 : (¬ v90) → v93 → (¬ v118) → False := packet3A (hp 3 4 9 12 lt11 lt34 lt28)
+  have c634 : v128 → v179 → v235 → False := fun a b c => hn (.inl ⟨4, 5, 8, 12, 13, lt3, lt49, lt53, lt8, a, b, c⟩)
+  have c635 : v17 → (¬ v9) → (¬ v88) → (¬ v142) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 9, 6, 3, 4, 7, lt80, lt22, lt31, lt11, lt0, lt27, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c636 : v20 → (¬ v1) → (¬ v31) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 1, 3, 6, lt81, lt28, lt32, lt41, lt21, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c637 : v56 → (¬ v79) → v109 → False := packet0B (hp 2 3 7 8 lt14 lt56 lt19)
+  have c638 : (¬ v31) → v33 → (¬ v43) → False := packet3A (hp 1 3 6 9 lt41 lt21 lt22)
+  have c639 : v7 → v62 → (¬ v10) → (¬ v95) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 6, 2, 4, 3, 5, lt70, lt45, lt40, lt31, lt17, lt51, a, b, boolFalse c, boolFalse d⟩)))
+  have c640 : (¬ v22) → (¬ v53) → (¬ v95) → (¬ v168) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 5, 6, 12, lt42, lt14, lt17, lt51, lt7, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c641 : v52 → v91 → v157 → False := fun a b c => hn (.inl ⟨2, 3, 4, 10, 11, lt14, lt11, lt75, lt60, a, b, c⟩)
+  have c642 : (¬ v193) → v195 → (¬ v208) → False := packet3A (hp 6 7 11 13 lt44 lt72 lt38)
+  have c643 : v90 → v152 → (¬ v96) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 10, 4, 9, 5, 7, lt11, lt34, lt23, lt17, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c644 : (¬ v1) → v2 → (¬ v29) → False := packet2A (hp 0 1 3 4 lt32 lt41 lt11)
+  have c645 : v118 → (¬ v87) → (¬ v136) → (¬ v204) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 9, 4, 6, 10, lt47, lt28, lt11, lt40, lt25, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c646 : v0 → v24 → v70 → False := fun a b c => hn (.inl ⟨0, 1, 2, 5, 8, lt32, lt42, lt48, lt49, a, b, c⟩)
+  have c647 : v43 → (¬ v23) → (¬ v61) → (¬ v129) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 9, 6, 2, 4, 5, lt6, lt22, lt42, lt45, lt3, lt55, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c648 : (¬ v0) → (¬ v22) → (¬ v58) → (¬ v123) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 2, 3, 10, 15, lt32, lt42, lt14, lt39, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c649 : (¬ v1) → (¬ v29) → (¬ v91) → (¬ v160) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 3, 4, 10, 15, lt32, lt41, lt11, lt75, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c650 : v1 → v29 → v92 → False := fun a b c => hn (.inl ⟨0, 1, 3, 4, 11, lt32, lt41, lt11, lt58, a, b, c⟩)
+  have c651 : (¬ v22) → v29 → (¬ v52) → False := packet1A (hp 1 2 3 4 lt42 lt14 lt11)
+  have c652 : v54 → v104 → (¬ v70) → (¬ v177) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 6, 5, 8, lt14, lt21, lt25, lt48, lt49, lt37, a, b, boolFalse c, boolFalse d⟩)))
+  have c653 : v60 → (¬ v69) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 5, 7, 10, lt14, lt20, lt48, lt18, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c654 : (¬ v228) → False := fun a => a f3
+  have c655 : (¬ v256) → v257 → (¬ v258) → False := packet1A (hp 11 12 13 14 lt5 lt8 lt9)
+  have c656 : (¬ v48) → v49 → (¬ v241) → False := packet2A (hp 1 9 11 12 lt64 lt54 lt5)
+  have c657 : v210 → (¬ v195) → (¬ v227) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 15, 12, 7, 13, 14, lt7, lt29, lt44, lt30, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c658 : v127 → v172 → v218 → False := fun a b c => hn (.inl ⟨4, 5, 7, 9, 11, lt3, lt18, lt27, lt54, a, b, c⟩)
+  have c659 : (¬ v13) → v14 → (¬ v135) → False := packet2A (hp 0 4 6 9 lt71 lt40 lt22)
+  have c660 : v97 → v177 → v229 → False := fun a b c => hn (.inl ⟨3, 5, 8, 10, 11, lt17, lt49, lt37, lt60, a, b, c⟩)
+  have c661 : v57 → v116 → (¬ v63) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 10, 3, 9, 4, 7, lt14, lt47, lt23, lt45, lt0, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c662 : v6 → v53 → v97 → False := fun a b c => hn (.inl ⟨0, 2, 3, 5, 8, lt70, lt14, lt17, lt49, a, b, c⟩)
+  have c663 : v49 → (¬ v32) → (¬ v111) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 3, 7, 10, lt64, lt28, lt41, lt56, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c664 : v128 → v180 → v236 → False := fun a b c => hn (.inl ⟨4, 5, 8, 13, 14, lt3, lt49, lt57, lt9, a, b, c⟩)
+  have c665 : v21 → (¬ v0) → (¬ v22) → (¬ v60) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 1, 2, 3, lt13, lt2, lt32, lt42, lt14, lt20, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c666 : v124 → (¬ v86) → (¬ v127) → (¬ v175) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 13, 12, 4, 5, 7, lt20, lt8, lt11, lt3, lt18, lt30, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c667 : v98 → v183 → (¬ v92) → (¬ v161) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 5, 9, 4, 11, lt17, lt55, lt28, lt11, lt58, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c668 : v90 → v154 → (¬ v114) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 8, 11, lt11, lt34, lt28, lt15, lt16, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c669 : v104 → v204 → (¬ v88) → (¬ v145) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 6, 10, 4, 7, lt21, lt25, lt2, lt11, lt0, lt65, a, b, boolFalse c, boolFalse d⟩)))
+  have c670 : v140 → (¬ v163) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 6, 12, 13, 14, lt40, lt66, lt12, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c671 : (¬ v13) → (¬ v135) → (¬ v198) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 4, 6, 9, 10, 12, lt71, lt40, lt22, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c672 : v51 → (¬ v47) → (¬ v237) → (¬ v250) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 9, 10, 11, lt69, lt8, lt64, lt23, lt60, lt38, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c673 : (¬ v34) → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨1, 3, 12, 13, 14, 15, lt41, lt20, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c674 : v96 → v173 → v221 → False := fun a b c => hn (.inl ⟨3, 5, 7, 10, 11, lt17, lt18, lt1, lt60, a, b, c⟩)
+  have c675 : v51 → (¬ v32) → (¬ v111) → (¬ v223) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 7, 10, lt69, lt8, lt41, lt56, lt1, lt24, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c676 : v1 → v30 → v100 → False := fun a b c => hn (.inl ⟨0, 1, 3, 5, 11, lt32, lt41, lt17, lt4, a, b, c⟩)
+  have c677 : (¬ v22) → (¬ v54) → (¬ v103) → (¬ v202) → False := fun a b c d => hn (.inr (.inl ⟨1, 2, 3, 6, 9, 15, lt42, lt14, lt21, lt22, lt61, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c678 : (¬ v86) → (¬ v127) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inl ⟨3, 4, 5, 7, 10, 12, lt11, lt3, lt18, lt1, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c679 : v90 → v154 → (¬ v96) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 5, 7, lt11, lt34, lt28, lt17, lt18, lt65, a, b, boolFalse c, boolFalse d⟩)))
+  have c680 : (¬ v103) → v106 → (¬ v200) → False := packet2A (hp 3 6 9 12 lt21 lt22 lt28)
+  have c681 : v59 → (¬ v66) → v92 → False := packet0B (hp 2 3 4 11 lt14 lt11 lt58)
+  have c682 : v258 → False := f4
+  have c683 : (¬ v96) → v110 → (¬ v172) → False := packet1A (hp 3 5 7 9 lt17 lt18 lt27)
+  have c684 : v47 → (¬ v22) → (¬ v55) → (¬ v111) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 2, 3, 7, lt64, lt23, lt42, lt14, lt56, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c685 : v106 → v209 → (¬ v86) → (¬ v133) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 13, 6, 12, 4, 5, lt21, lt7, lt8, lt11, lt3, lt82, a, b, boolFalse c, boolFalse d⟩)))
+  have c686 : v81 → v223 → v255 → False := fun a b c => hn (.inl ⟨2, 7, 10, 13, 14, lt43, lt1, lt24, lt9, a, b, c⟩)
+  have c687 : v156 → (¬ v163) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 15, 9, 12, 13, 14, lt34, lt61, lt12, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c688 : v126 → v165 → v199 → False := fun a b c => hn (.inl ⟨4, 5, 6, 9, 11, lt3, lt51, lt22, lt54, a, b, c⟩)
+  have c689 : v80 → v219 → (¬ v73) → (¬ v187) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 7, 9, 5, 11, lt43, lt27, lt28, lt48, lt4, lt5, a, b, boolFalse c, boolFalse d⟩)))
+  have c690 : v48 → (¬ v29) → (¬ v89) → (¬ v149) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 11, 9, 3, 4, 8, lt64, lt54, lt41, lt11, lt36, lt16, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c691 : v52 → (¬ v64) → v89 → False := packet1B (hp 2 3 4 8 lt14 lt11 lt36)
+  have c692 : v199 → (¬ v191) → (¬ v213) → (¬ v229) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 11, 9, 7, 8, 10, lt22, lt54, lt44, lt19, lt37, lt60, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c693 : v42 → (¬ v22) → (¬ v52) → (¬ v88) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 7, 6, 2, 3, 4, lt6, lt44, lt42, lt14, lt11, lt0, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c694 : (¬ v4) → (¬ v46) → (¬ v209) → (¬ v258) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 6, 12, 13, 14, lt32, lt6, lt7, lt8, lt9, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c695 : v32 → v109 → (¬ v23) → (¬ v64) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 8, 3, 7, 2, 4, lt41, lt56, lt19, lt42, lt45, lt36, a, b, boolFalse c, boolFalse d⟩)))
+  have c696 : v149 → v233 → v257 → False := fun a b c => hn (.inl ⟨4, 8, 11, 13, 14, lt36, lt16, lt38, lt9, a, b, c⟩)
+  have c697 : v128 → v177 → v229 → False := fun a b c => hn (.inl ⟨4, 5, 8, 10, 11, lt3, lt49, lt37, lt60, a, b, c⟩)
+  have c698 : v128 → (¬ v141) → v171 → False := packet0B (hp 4 5 7 8 lt3 lt18 lt19)
+  have c699 : v52 → v89 → v148 → False := fun a b c => hn (.inl ⟨2, 3, 4, 8, 10, lt14, lt11, lt36, lt37, a, b, c⟩)
+  have c700 : v228 → v238 → v252 → False := fun a b c => hn (.inl ⟨8, 9, 10, 12, 13, lt79, lt23, lt2, lt8, a, b, c⟩)
+  have c701 : v20 → (¬ v8) → (¬ v77) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 9, 2, 6, 11, lt81, lt28, lt70, lt62, lt68, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c702 : v230 → v252 → v259 → False := fun a b c => hn (.inl ⟨8, 10, 12, 13, 15, lt37, lt2, lt8, lt85, a, b, c⟩)
+  have c703 : v19 → (¬ v1) → (¬ v30) → (¬ v101) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 6, 1, 3, 5, lt80, lt7, lt32, lt41, lt17, lt83, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c704 : v51 → (¬ v31) → (¬ v103) → (¬ v201) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 13, 12, 3, 6, 9, lt69, lt8, lt41, lt21, lt22, lt77, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c705 : (¬ v203) → v205 → (¬ v208) → False := packet3A (hp 6 10 11 13 lt25 lt60 lt38)
+  have c706 : (¬ v12) → (¬ v124) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 12, 13, 14, 15, lt31, lt20, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c707 : v165 → v200 → v244 → False := fun a b c => hn (.inl ⟨5, 6, 9, 12, 13, lt51, lt22, lt28, lt8, a, b, c⟩)
+  have c708 : v58 → v121 → (¬ v69) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 12, 3, 10, 5, 7, lt14, lt39, lt2, lt48, lt18, lt65, a, b, boolFalse c, boolFalse d⟩)))
+  have c709 : (¬ v11) → (¬ v103) → (¬ v198) → (¬ v240) → False := fun a b c d => hn (.inr (.inl ⟨0, 3, 6, 9, 10, 15, lt31, lt21, lt22, lt23, lt26, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c710 : v178 → v233 → v257 → False := fun a b c => hn (.inl ⟨5, 8, 11, 13, 14, lt49, lt16, lt38, lt9, a, b, c⟩)
+  have c711 : v61 → v132 → v189 → False := fun a b c => hn (.inl ⟨2, 4, 5, 12, 13, lt45, lt3, lt83, lt8, a, b, c⟩)
+  have c712 : v136 → (¬ v127) → (¬ v172) → (¬ v217) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 10, 6, 5, 7, 9, lt40, lt25, lt3, lt18, lt27, lt23, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c713 : v47 → (¬ v29) → (¬ v88) → (¬ v143) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 3, 4, 7, lt64, lt23, lt41, lt11, lt0, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c714 : (¬ v135) → v154 → (¬ v200) → False := packet1A (hp 4 6 9 12 lt40 lt22 lt28)
+  have c715 : (¬ v214) → v215 → (¬ v224) → False := packet3A (hp 7 8 11 12 lt19 lt16 lt5)
+  have c716 : v47 → (¬ v24) → (¬ v69) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 10, 9, 2, 5, 7, lt64, lt23, lt42, lt48, lt18, lt1, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c717 : (¬ v2) → (¬ v38) → (¬ v152) → (¬ v238) → False := fun a b c d => hn (.inr (.inl ⟨0, 1, 4, 9, 10, 12, lt32, lt33, lt34, lt23, lt2, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c718 : v2 → v37 → (¬ v6) → (¬ v55) → False := fun a b c d => hn (.inr (.inr (.inl ⟨0, 7, 1, 4, 2, 3, lt32, lt33, lt0, lt70, lt14, lt56, a, b, boolFalse c, boolFalse d⟩)))
+  have c719 : v55 → v112 → (¬ v70) → (¬ v178) → False := fun a b c d => hn (.inr (.inr (.inl ⟨2, 11, 3, 7, 5, 8, lt14, lt56, lt72, lt48, lt49, lt16, a, b, boolFalse c, boolFalse d⟩)))
+  have c720 : v135 → v198 → (¬ v127) → (¬ v173) → False := fun a b c d => hn (.inr (.inr (.inl ⟨4, 10, 6, 9, 5, 7, lt40, lt22, lt23, lt3, lt18, lt1, a, b, boolFalse c, boolFalse d⟩)))
+  have c721 : v170 → (¬ v189) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inr (.inr ⟨5, 15, 6, 12, 13, 14, lt51, lt66, lt83, lt8, lt9, lt10, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c722 : v154 → (¬ v134) → (¬ v191) → (¬ v215) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 9, 6, 7, 8, lt34, lt28, lt40, lt44, lt19, lt53, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c723 : v24 → v70 → v178 → False := fun a b c => hn (.inl ⟨1, 2, 5, 8, 11, lt42, lt48, lt49, lt16, a, b, c⟩)
+  have c724 : (¬ v194) → (¬ v226) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨6, 7, 12, 13, 14, 15, lt44, lt65, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c725 : v152 → (¬ v134) → (¬ v191) → (¬ v213) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 10, 9, 6, 7, 8, lt34, lt23, lt40, lt44, lt19, lt37, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c726 : v96 → v171 → v213 → False := fun a b c => hn (.inl ⟨3, 5, 7, 8, 10, lt17, lt18, lt19, lt37, a, b, c⟩)
+  have c727 : v12 → (¬ v0) → (¬ v25) → (¬ v78) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 3, 1, 2, 6, lt31, lt20, lt32, lt42, lt62, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c728 : v138 → (¬ v127) → (¬ v173) → (¬ v222) → False := fun a b c d => hn (.inr (.inr (.inr ⟨4, 12, 6, 5, 7, 10, lt40, lt7, lt3, lt18, lt1, lt2, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c729 : v90 → v154 → (¬ v97) → (¬ v179) → False := fun a b c d => hn (.inr (.inr (.inl ⟨3, 12, 4, 9, 5, 8, lt11, lt34, lt28, lt17, lt49, lt53, a, b, boolFalse c, boolFalse d⟩)))
+  have c730 : v121 → (¬ v86) → (¬ v127) → (¬ v174) → False := fun a b c d => hn (.inr (.inr (.inr ⟨3, 12, 10, 4, 5, 7, lt39, lt2, lt11, lt3, lt18, lt65, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c731 : (¬ v200) → (¬ v244) → (¬ v258) → (¬ v261) → False := fun a b c d => hn (.inr (.inl ⟨6, 9, 12, 13, 14, 15, lt22, lt28, lt8, lt9, lt10, boolFalse a, boolFalse b, boolFalse c, boolFalse d⟩))
+  have c732 : v54 → v103 → v199 → False := fun a b c => hn (.inl ⟨2, 3, 6, 9, 11, lt14, lt21, lt22, lt54, a, b, c⟩)
+  have c733 : v228 → v239 → v255 → False := fun a b c => hn (.inl ⟨8, 9, 10, 13, 14, lt79, lt23, lt24, lt9, a, b, c⟩)
+  have c734 : v127 → v171 → v213 → False := fun a b c => hn (.inl ⟨4, 5, 7, 8, 10, lt3, lt18, lt19, lt37, a, b, c⟩)
+  have c735 : v60 → (¬ v84) → (¬ v237) → (¬ v249) → False := fun a b c d => hn (.inr (.inr (.inr ⟨2, 12, 3, 9, 10, 11, lt14, lt20, lt67, lt23, lt60, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c736 : v50 → (¬ v31) → (¬ v103) → (¬ v200) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 10, 3, 6, 9, lt76, lt2, lt41, lt21, lt22, lt28, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c737 : v55 → v110 → v218 → False := fun a b c => hn (.inl ⟨2, 3, 7, 9, 11, lt14, lt56, lt27, lt54, a, b, c⟩)
+  have c738 : v43 → v198 → (¬ v30) → (¬ v99) → False := fun a b c d => hn (.inr (.inr (.inl ⟨1, 10, 6, 9, 3, 5, lt6, lt22, lt23, lt41, lt17, lt52, a, b, boolFalse c, boolFalse d⟩)))
+  have c739 : v21 → (¬ v6) → (¬ v54) → (¬ v106) → False := fun a b c d => hn (.inr (.inr (.inr ⟨0, 12, 10, 2, 3, 6, lt13, lt2, lt70, lt14, lt21, lt7, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c740 : v200 → (¬ v191) → (¬ v214) → (¬ v232) → False := fun a b c d => hn (.inr (.inr (.inr ⟨6, 12, 9, 7, 8, 11, lt22, lt28, lt44, lt19, lt16, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have c741 : v49 → (¬ v36) → (¬ v137) → (¬ v207) → False := fun a b c d => hn (.inr (.inr (.inr ⟨1, 12, 9, 4, 6, 11, lt64, lt28, lt33, lt40, lt68, lt5, a, boolFalse b, boolFalse c, boolFalse d⟩)))
+  have g0 : v199 := up1x0 c148
+  have g1 : v219 := up1x0 c216
+  have g2 : v165 := up1x0 c229
+  have g3 : ¬ v68 := un3x0 c286 g2 g0
+  have g4 : ¬ v22 := un1x0 c288
+  have g5 : ¬ v243 := un3x2 c318 g2 g0
+  have g6 : v167 := up3x1 c338 g2 g0
+  have g7 : ¬ v212 := un1x0 c364
+  have g8 : ¬ v214 := un1x0 c468
+  have g9 : v257 := up1x0 c487
+  have g10 : ¬ v191 := un1x0 c488
+  have g11 : v182 := up3x1 c552 g2 g0
+  have g12 : v228 := up1x0 c654
+  have g13 : ¬ v258 := un1x0 c682
+  have g14 : ¬ v126 := un3x0 c688 g2 g0
+  have g15 : ¬ v95 := un3x0 c66 g2 g0
+  have g16 : ¬ v196 := un3x1 c84 g10 g8
+  have g17 : v171 := up4x2 c202 g2 g0 g8
+  have g18 : ¬ v241 := un3x2 c208 g2 g0
+  have g19 : ¬ v193 := un3x1 c248 g10 g8
+  have g20 : ¬ v242 := un3x1 c356 g0 g9
+  have g21 : ¬ v208 := un3x1 c414 g6 g9
+  have g22 : ¬ v195 := un3x1 c642 g19 g21
+  have g23 : v256 := up3x0 c655 g9 g13
+  have g24 : v218 := up3x0 c173 g1 g18
+  have g25 : ¬ v207 := un3x1 c274 g6 g23
+  have g26 : ¬ v194 := un3x1 c543 g19 g25
+  have g27 : ¬ v197 := un3x1 c25 g16 g25
+  have c742 : (¬ v261) → (¬ v198) → (¬ v200) → (¬ v0) → (¬ v52) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v93 := up4x3 c462 a3 g4 a4
+    have b1 : v238 := up4x3 c158 b0 a5 a1
+    have b2 : v91 := up4x3 c285 a3 g4 a4
+    have b3 : ¬ v158 := un4x1 c456 b2 a5 a2
+    have b4 : ¬ v252 := un3x2 c700 g12 b1
+    exact c215 b3 b4 g13 a0
+  have c743 : (¬ v135) → v52 → (¬ v200) → (¬ v252) → (¬ v215) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v158 := up4x0 c215 a3 g13 a5
+    have b1 : v134 := up4x1 c556 b0 g10 a4
+    have b2 : v121 := up4x0 c580 a3 g13 a5
+    have b3 : v87 := up4x1 c14 b2 a0 a2
+    exact c198 a1 b3 b1
+  have c744 : (¬ v135) → (¬ v261) → (¬ v200) → (¬ v216) → (¬ v103) → v52 → (¬ v198) → (¬ v215) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : v252 := fromNegation (fun z => c743 a0 a5 a2 z a7 a1)
+    have b1 : ¬ v238 := un3x1 c700 g12 b0
+    have b2 : ¬ v93 := un4x0 c158 a4 a6 b1
+    have b3 : v87 := up4x0 c568 a0 a6 b1
+    have b4 : v163 := up4x1 c2 b2 g13 a1
+    have b5 : v134 := up4x1 c157 b4 g10 a3
+    exact c198 a5 b3 b5
+  have c745 : (¬ v103) → v58 → (¬ v200) → v127 → (¬ v261) → (¬ v198) → (¬ v60) → (¬ v69) → (¬ v0) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v125 := up4x3 c585 a8 g4 a6
+    have b1 : v246 := up4x3 c228 b0 a0 a2
+    have b2 : v124 := up4x1 c476 a6 g13 a4
+    have b3 : v239 := up4x3 c6 b2 a0 a5
+    have b4 : v227 := up4x2 c8 g1 b1 a4
+    have b5 : ¬ v175 := un3x1 c567 a3 b4
+    have b6 : ¬ v255 := un3x2 c733 g12 b3
+    have b7 : v122 := up4x1 c197 b0 b6 a4
+    exact c303 a1 b7 a7 b5
+  have c746 : (¬ v103) → (¬ v261) → (¬ v200) → (¬ v0) → v209 → (¬ v198) → (¬ v238) → v221 → v57 → (¬ v172) → v128 → (¬ v62) → (¬ v118) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v121 := un3x1 c112 a12 a6
+    have b1 : v58 := up4x2 c368 a3 g4 b0
+    have b2 : v254 := up4x3 c510 a0 a5 a6
+    have b3 : v11 := up4x0 c559 a0 a5 a6
+    have b4 : v24 := up4x2 c279 b3 a3 g3
+    have b5 : v23 := up4x2 c533 b3 a3 a11
+    have b6 : ¬ v61 := un3x1 c554 b5 a10
+    have b7 : v127 := up4x2 c220 a8 b6 a9
+    have b8 : ¬ v69 := un3x1 c249 b4 g17
+    have b9 : ¬ v173 := un3x1 c297 b7 a7
+    have b10 : v60 := fromNegation (fun z => c745 a0 b1 a2 b7 a1 a5 z b8 a3)
+    have b11 : v75 := up4x1 c523 b10 a5 a6
+    have b12 : v222 := up4x3 c653 b10 b8 b9
+    have b13 : ¬ v25 := un3x0 c221 b11 g0
+    have b14 : v227 := up4x2 c355 b12 b2 a1
+    have b15 : ¬ v175 := un3x1 c567 b7 b14
+    have b16 : ¬ v78 := un4x0 c227 a4 b8 b15
+    have b17 : ¬ v124 := un4x1 c264 b10 b8 b15
+    have b18 : v12 := up4x0 c706 b17 g13 a1
+    exact c727 b18 a3 b13 b16
+  have c747 : v226 → (¬ v261) → (¬ v200) → (¬ v0) → (¬ v172) → v221 → (¬ v198) → (¬ v103) → (¬ v178) → (¬ v216) → (¬ v215) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : ¬ v118 := un3x1 c293 a7 a2
+    have b1 : v57 := up4x2 c360 a3 g4 b0
+    have b2 : ¬ v106 := un3x1 c680 a7 a2
+    have b3 : v52 := fromNegation (fun z => c742 a1 a6 a2 a3 z a7)
+    have b4 : v135 := fromNegation (fun z => c744 z a1 a2 a9 a7 b3 a6 a10)
+    have b5 : v209 := up4x1 c75 b2 g13 a1
+    have b6 : ¬ v62 := un3x0 c153 b4 g0
+    have b7 : v53 := up4x2 c211 a3 g4 g15
+    have b8 : ¬ v96 := un3x1 c415 b7 g17
+    have b9 : v128 := up4x2 c615 b4 g0 a8
+    have b10 : v238 := fromNegation (fun z => c746 a7 a1 a2 a3 b5 a6 z a5 b1 a4 b9 b6 b0)
+    have b11 : ¬ v252 := un3x2 c700 g12 b10
+    have b12 : v21 := up4x0 c3 b11 g13 a1
+    have b13 : v11 := up4x1 c181 b12 a7 a2
+    have b14 : v24 := up4x2 c279 b13 a3 g3
+    have b15 : v204 := up4x0 c281 b11 g13 a1
+    have b16 : v23 := up4x2 c533 b13 a3 b6
+    have b17 : ¬ v61 := un3x1 c554 b16 b9
+    have b18 : v121 := up4x0 c580 b11 g13 a1
+    have b19 : v60 := up4x3 c665 b12 a3 g4
+    have b20 : v127 := up4x2 c220 b1 b17 a4
+    have b21 : ¬ v69 := un3x1 c249 b14 g17
+    have b22 : ¬ v174 := un3x1 c506 b20 a0
+    have b23 : ¬ v58 := un4x0 c708 b18 b21 b22
+    have b24 : ¬ v104 := un4x0 c114 b15 b8 b22
+    have b25 : v123 := up4x3 c648 a3 g4 b23
+    have b26 : v206 := up3x2 c123 b24 b25
+    have b27 : v124 := up4x1 c411 b25 g13 a1
+    have b28 : v227 := up4x2 c49 b26 g22 a1
+    have b29 : v175 := up4x3 c264 b19 b27 b21
+    exact c567 b20 b29 b28
+  have c748 : v206 → (¬ v261) → v106 → v127 → (¬ v96) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v209 := up4x1 c7 a0 g13 a1
+    have b1 : v175 := up4x3 c44 a2 b0 a4
+    have b2 : ¬ v227 := un3x2 c567 a3 b1
+    exact c49 a0 g22 b2 a1
+  have c749 : (¬ v254) → v237 → (¬ v0) → (¬ v238) → v108 → (¬ v198) → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v17 := up4x0 c443 a5 a3 a0
+    have b1 : v116 := up4x1 c460 a4 a3 a0
+    have b2 : ¬ v57 := un3x0 c53 b1 a1
+    exact c392 b0 a2 g4 b2
+  have c750 : (¬ v261) → v237 → (¬ v200) → v135 → (¬ v0) → (¬ v96) → v106 → v108 → v124 → (¬ v198) → (¬ v98) → (¬ v6) → (¬ v54) → v226 → v221 → v103 → (¬ v172) → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
+    have b0 : v128 := up4x2 c615 a3 g0 a17
+    have b1 : ¬ v87 := un3x0 c29 a3 g0
+    have b2 : v141 := up4x2 c117 a3 g0 g8
+    have b3 : v52 := up4x2 c458 a4 g4 b1
+    have b4 : ¬ v86 := un3x1 c332 b3 b0
+    have b5 : v127 := up4x2 c429 a15 b4 a16
+    have b6 : ¬ v174 := un3x1 c506 b5 a13
+    have b7 : ¬ v61 := un3x0 c582 b5 g17
+    have b8 : ¬ v206 := fun z => c748 z a0 a6 b5 a5
+    have b9 : ¬ v173 := un3x1 c297 b5 a14
+    have b10 : v104 := up4x2 c344 a11 a12 b8
+    have b11 : ¬ v204 := un4x1 c114 b10 a5 b6
+    have b12 : v222 := up4x3 c151 a6 a5 b9
+    have b13 : v252 := up4x1 c281 b11 g13 a0
+    have b14 : ¬ v143 := un3x0 c375 b12 b13
+    have b15 : ¬ v238 := un3x1 c700 g12 b13
+    have b16 : v254 := fromNegation (fun z => c749 z a1 a4 b15 a7 a9)
+    have b17 : v227 := up4x2 c355 b12 b16 a0
+    have b18 : ¬ v175 := un3x1 c567 b5 b17
+    have b19 : v181 := up4x2 c621 a6 a10 b15
+    have b20 : ¬ v209 := un4x1 c44 a6 a5 b18
+    have b21 : ¬ v129 := un3x0 c86 b19 a1
+    have b22 : v19 := up4x0 c304 b20 g13 a0
+    have b23 : v60 := up4x3 c626 b22 a4 g4
+    have b24 : v46 := up4x0 c1 b20 g13 a0
+    have b25 : v69 := up4x2 c264 b23 a8 b18
+    have b26 : v17 := up3x0 c266 b22 a2
+    have b27 : v43 := up3x0 c378 b24 a2
+    have b28 : v23 := up4x1 c647 b27 b7 b21
+    have b29 : ¬ v24 := un3x0 c249 b25 g17
+    have b30 : v71 := up4x3 c363 b26 a4 b29
+    have b31 : ¬ v63 := un3x1 c391 b28 b2
+    exact c30 b30 b19 b31 b14
+  have c751 : (¬ v261) → (¬ v198) → (¬ v200) → (¬ v0) → (¬ v96) → (¬ v98) → (¬ v6) → v226 → (¬ v172) → (¬ v178) → (¬ v216) → (¬ v215) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v237 := up3x2 c334 a1 g0
+    have b1 : v221 := up3x1 c46 g24 b0
+    have b2 : v103 := fromNegation (fun z => c747 a7 a0 a2 a3 a8 b1 a1 z a9 a10 a11)
+    have b3 : ¬ v54 := un3x0 c732 b2 g0
+    have b4 : ¬ v13 := un4x0 c162 a3 g4 b3
+    have b5 : v106 := up4x3 c234 a3 g4 b3
+    have b6 : v108 := up4x3 c537 a3 g4 b3
+    have b7 : v124 := up4x1 c416 b6 g13 a0
+    have b8 : ¬ v135 := fun z => c750 a0 b0 a2 z a3 a4 b5 b6 b7 a1 a5 a6 b3 a7 b1 b2 a8 a9
+    have b9 : ¬ v21 := un4x0 c428 b4 b8 a2
+    have b10 : v238 := up4x3 c671 b4 b8 a1
+    have b11 : ¬ v252 := un3x2 c700 g12 b10
+    exact c3 b9 b11 g13 a0
+  have c752 : (¬ v135) → (¬ v1) → (¬ v200) → v173 → v221 → (¬ v216) → v106 → (¬ v261) → (¬ v69) → (¬ v172) → (¬ v239) → v103 → (¬ v13) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v90 := up3x0 c105 a11 a0
+    have b1 : v246 := up4x3 c187 a12 a0 a2
+    have b2 : ¬ v52 := un4x0 c302 b0 a8 a9
+    have b3 : ¬ v138 := un3x1 c354 a0 a2
+    have b4 : ¬ v29 := un3x1 c651 g4 b2
+    have b5 : ¬ v14 := un3x1 c659 a12 a0
+    have b6 : ¬ v154 := un3x1 c714 a0 a2
+    have b7 : v255 := up4x2 c36 b1 a10 a7
+    have b8 : ¬ v223 := un3x1 c145 a3 b7
+    have b9 : v209 := up4x1 c146 b3 g13 a7
+    have b10 : ¬ v15 := un3x1 c421 b5 b6
+    have b11 : v111 := up4x2 c503 a6 b9 b8
+    have b12 : ¬ v2 := un3x1 c644 a1 b4
+    have b13 : v36 := up4x1 c101 b12 a0 a2
+    have b14 : v163 := up4x1 c212 b10 g13 a7
+    have b15 : ¬ v55 := un3x0 c470 b11 a4
+    have b16 : v134 := up4x1 c157 b14 g10 a5
+    exact c267 b13 b16 g4 b15
+  have c753 : (¬ v216) → (¬ v261) → (¬ v200) → v103 → (¬ v1) → (¬ v0) → v198 → (¬ v172) → (¬ v239) → v244 → v53 → (¬ v96) → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v173 := up4x3 c326 a3 a6 a11
+    have b1 : v97 := up4x2 c388 a3 g0 a12
+    have b2 : ¬ v54 := un3x0 c732 a3 g0
+    have b3 : ¬ v13 := un4x0 c162 a5 g4 b2
+    have b4 : v106 := up4x3 c234 a5 g4 b2
+    have b5 : ¬ v177 := un3x2 c380 a10 b1
+    have b6 : ¬ v213 := un3x2 c13 b0 b5
+    have b7 : v229 := up4x3 c692 g0 g10 b6
+    have b8 : ¬ v250 := un3x1 c589 b7 g9
+    have b9 : v221 := up4x2 c244 g1 a9 b8
+    have b10 : ¬ v127 := un3x0 c297 b0 b9
+    have b11 : v86 := up4x1 c429 a3 b10 a7
+    have b12 : ¬ v69 := un3x0 c507 b0 b9
+    have b13 : v135 := fromNegation (fun z => c752 z a4 a2 b0 b9 a0 b4 a1 b12 a7 a8 a3 b3)
+    have b14 : ¬ v87 := un3x0 c29 b13 g0
+    have b15 : v128 := up4x2 c298 b13 a6 b5
+    have b16 : ¬ v52 := un3x0 c332 b11 b15
+    exact c458 a5 g4 b16 b14
+  have c754 : v244 → (¬ v88) → (¬ v0) → (¬ v216) → v128 → (¬ v239) → (¬ v261) → (¬ v200) → (¬ v103) → (¬ v106) → v31 → (¬ v127) → (¬ v62) → v57 → (¬ v172) → v198 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : v61 := up4x1 c220 a13 a11 a14
+    have b1 : ¬ v23 := un3x0 c554 b0 a4
+    have b2 : v173 := up4x3 c720 a16 a15 a11
+    have b3 : ¬ v177 := un3x2 c92 b0 a4
+    have b4 : ¬ v11 := un4x0 c533 a2 b1 a12
+    have b5 : ¬ v213 := un3x2 c13 b2 b3
+    have b6 : ¬ v12 := un3x1 c193 b4 a9
+    have b7 : v246 := up4x3 c472 b4 a8 a7
+    have b8 : v229 := up4x3 c692 g0 g10 b5
+    have b9 : v124 := up4x1 c706 b6 g13 a6
+    have b10 : v255 := up4x2 c36 b7 a5 a6
+    have b11 : ¬ v223 := un3x1 c145 b2 b10
+    have b12 : v143 := up4x2 c517 b9 a1 b11
+    have b13 : ¬ v250 := un3x1 c589 b8 g9
+    have b14 : v102 := up4x1 c627 b9 g10 a3
+    have b15 : v221 := up4x2 c244 g1 a0 b13
+    have b16 : ¬ v63 := un3x0 c348 b12 b15
+    exact c473 a10 b14 b1 b16
+  have c755 : (¬ v106) → (¬ v173) → (¬ v200) → (¬ v249) → (¬ v0) → (¬ v69) → (¬ v237) → (¬ v35) → v141 → (¬ v261) → (¬ v250) → v252 → v57 → v198 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : ¬ v75 := un4x0 c240 a13 a5 a1
+    have b1 : ¬ v85 := un3x1 c489 b0 a2
+    have b2 : ¬ v116 := un4x1 c619 a12 a5 a1
+    have b3 : ¬ v124 := un4x0 c256 b2 a6 a10
+    have b4 : v60 := up4x0 c476 b3 g13 a9
+    have b5 : v222 := up4x3 c653 b4 a5 a1
+    have b6 : v12 := up4x0 c706 b3 g13 a9
+    have b7 : v84 := up4x1 c735 b4 a6 a3
+    have b8 : v11 := up3x0 c193 b6 a0
+    have b9 : ¬ v143 := un3x0 c375 b5 a11
+    have b10 : v28 := up4x2 c508 b6 a4 b1
+    have b11 : v2 := up4x1 c27 b8 a7 g14
+    have b12 : v37 := up4x2 c91 b10 b7 b9
+    exact c358 b11 b12 a8
+  have c756 : (¬ v261) → (¬ v96) → (¬ v200) → v135 → (¬ v0) → v57 → (¬ v239) → (¬ v103) → (¬ v106) → (¬ v237) → v252 → v198 → v244 → v31 → (¬ v216) → (¬ v172) → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : ¬ v62 := un3x0 c153 a3 g0
+    have b1 : v128 := up4x2 c615 a3 g0 a16
+    have b2 : ¬ v87 := un3x0 c29 a3 g0
+    have b3 : v141 := up4x2 c117 a3 g0 g8
+    have b4 : v52 := up4x2 c458 a4 g4 b2
+    have b5 : ¬ v88 := un3x1 c23 b4 b3
+    have b6 : v127 := fromNegation (fun z => c754 a12 b5 a4 a14 b1 a6 a0 a2 a7 a8 a13 z b0 a5 a15 a11 a3)
+    have b7 : ¬ v35 := un3x0 c100 b6 g17
+    have b8 : ¬ v61 := un3x0 c582 b6 g17
+    have b9 : ¬ v213 := un3x2 c734 b6 g17
+    have b10 : v23 := up4x1 c300 a13 b8 g14
+    have b11 : ¬ v63 := un3x1 c391 b10 b3
+    have b12 : v229 := up4x3 c692 g0 g10 b9
+    have b13 : ¬ v250 := un3x1 c589 b12 g9
+    have b14 : ¬ v249 := un3x0 c150 b13 g23
+    have b15 : v221 := up4x2 c244 g1 a12 b13
+    have b16 : ¬ v173 := un3x1 c297 b6 b15
+    have b17 : v69 := fromNegation (fun z => c755 a8 b16 a2 b14 a4 z a9 b7 b3 a0 b13 a10 a5 a11)
+    have b18 : ¬ v24 := un3x0 c249 b17 g17
+    have b19 : ¬ v11 := un4x0 c279 a4 b18 g3
+    have b20 : v246 := up4x3 c472 b19 a7 a2
+    have b21 : v255 := up4x2 c36 b20 a6 a0
+    have b22 : ¬ v12 := un3x1 c193 b19 a8
+    have b23 : v124 := up4x1 c706 b22 g13 a0
+    have b24 : v223 := up4x3 c251 b23 a1 b16
+    have b25 : v116 := up4x1 c256 b23 a9 b13
+    have b26 : v143 := up4x3 c661 a5 b25 b11
+    exact c102 b26 b24 b21
+  have c757 : (¬ v173) → (¬ v239) → (¬ v200) → (¬ v250) → (¬ v0) → (¬ v96) → v127 → (¬ v261) → (¬ v237) → (¬ v135) → v57 → v31 → v252 → (¬ v106) → (¬ v249) → v198 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
+    have b0 : ¬ v103 := un4x0 c326 a15 a5 a0
+    have b1 : v141 := up3x1 c276 a6 g17
+    have b2 : ¬ v61 := un3x0 c582 a6 g17
+    have b3 : ¬ v35 := un3x0 c100 a6 g17
+    have b4 : v23 := up4x1 c300 a11 b2 g14
+    have b5 : ¬ v63 := un3x1 c391 b4 b1
+    have b6 : v69 := fromNegation (fun z => c755 a13 a0 a2 a14 a4 z a8 b3 b1 a7 a3 a12 a10 a15)
+    have b7 : ¬ v24 := un3x0 c249 b6 g17
+    have b8 : ¬ v11 := un4x0 c279 a4 b7 g3
+    have b9 : ¬ v13 := un4x0 c315 a4 b7 g3
+    have b10 : v246 := up4x3 c472 b8 b0 a2
+    have b11 : ¬ v12 := un4x0 c475 b9 a9 a2
+    have b12 : v124 := up4x1 c706 b11 g13 a7
+    have b13 : v255 := up4x2 c36 b10 a1 a7
+    have b14 : v223 := up4x3 c251 b12 a5 a0
+    have b15 : v116 := up4x1 c256 b12 a8 a3
+    have b16 : v143 := up4x3 c661 a10 b15 b5
+    exact c102 b16 b14 b13
+  have c758 : v69 → (¬ v173) → (¬ v200) → (¬ v0) → (¬ v216) → (¬ v96) → (¬ v135) → (¬ v127) → (¬ v261) → (¬ v237) → (¬ v250) → (¬ v154) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v198 := up3x0 c334 g0 a9
+    have b1 : ¬ v24 := un3x0 c249 a0 g17
+    have b2 : ¬ v11 := un4x0 c279 a3 b1 g3
+    have b3 : ¬ v13 := un4x0 c315 a3 b1 g3
+    have b4 : ¬ v103 := un4x0 c326 b0 a5 a1
+    have b5 : ¬ v213 := un3x2 c419 a0 g17
+    have b6 : v246 := up4x3 c472 b2 b4 a2
+    have b7 : ¬ v12 := un4x0 c475 b3 a6 a2
+    have b8 : ¬ v14 := un3x1 c659 b3 a6
+    have b9 : v124 := up4x1 c706 b7 g13 a8
+    have b10 : v227 := up4x2 c8 g1 b6 a8
+    have b11 : ¬ v15 := un3x1 c421 b8 a11
+    have b12 : ¬ v175 := un3x1 c425 a0 b10
+    have b13 : v86 := up4x1 c666 b9 a7 b12
+    have b14 : ¬ v9 := un4x0 c39 b13 a3 b1
+    have b15 : v87 := up4x1 c65 b14 a6 a2
+    have b16 : v163 := up4x1 c212 b11 g13 a8
+    have b17 : v152 := up4x1 c370 b16 a9 a10
+    have b18 : ¬ v90 := un4x0 c643 b17 a5 a1
+    have b19 : v134 := up4x1 c725 b17 g10 b5
+    have b20 : v52 := up4x1 c17 g4 b18 a11
+    exact c198 b20 b15 b19
+  have c759 : (¬ v154) → (¬ v173) → (¬ v0) → (¬ v135) → (¬ v200) → (¬ v237) → (¬ v216) → (¬ v261) → v57 → (¬ v96) → (¬ v239) → v31 → v252 → (¬ v106) → v198 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : v221 := up4x3 c365 g2 g0 a1
+    have b1 : ¬ v250 := un3x1 c502 b0 g9
+    have b2 : ¬ v249 := un3x0 c150 b1 g23
+    have b3 : ¬ v127 := fun z => c757 a1 a10 a4 b1 a2 a9 z a7 a5 a3 a8 a11 a12 a13 b2 a14
+    have b4 : ¬ v69 := fun z => c758 z a1 a4 a2 a6 a9 a3 b3 a7 a5 b1 a0
+    have b5 : ¬ v116 := un4x1 c619 a8 b4 a1
+    have b6 : ¬ v124 := un4x0 c256 b5 a5 b1
+    have b7 : ¬ v93 := un4x0 c407 b5 a5 b2
+    have b8 : v60 := up4x0 c476 b6 g13 a7
+    have b9 : v62 := up4x1 c482 b8 a3 a4
+    have b10 : v163 := up4x1 c2 b7 g13 a7
+    have b11 : v134 := up4x1 c157 b10 g10 a6
+    have b12 : ¬ v23 := un3x0 c191 b9 b11
+    have b13 : v152 := up4x1 c370 b10 a5 b1
+    have b14 : v65 := up4x2 c393 a2 b12 a0
+    exact c604 b14 b13 b4 a1
+  have c760 : (¬ v124) → (¬ v261) → (¬ v200) → v173 → (¬ v69) → (¬ v216) → (¬ v0) → (¬ v239) → (¬ v135) → (¬ v118) → v244 → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v12 := up4x0 c706 a0 g13 a1
+    have b1 : ¬ v94 := un4x0 c156 a0 g13 a1
+    have b2 : v13 := up4x1 c475 b0 a8 a2
+    have b3 : v60 := up4x0 c476 a0 g13 a1
+    have b4 : v62 := up4x1 c482 b3 a8 a2
+    have b5 : v52 := up4x2 c570 a6 g4 b1
+    have b6 : ¬ v90 := un4x1 c302 b5 a4 a11
+    have b7 : ¬ v93 := un3x1 c633 b6 a9
+    have b8 : v163 := up4x1 c2 b7 g13 a1
+    have b9 : v134 := up4x1 c157 b8 g10 a5
+    have b10 : ¬ v23 := un3x0 c191 b4 b9
+    have b11 : ¬ v87 := un3x1 c198 b5 b9
+    have b12 : v26 := up4x3 c118 b2 b9 a6
+    have b13 : v246 := up4x3 c172 b11 a8 a2
+    have b14 : v67 := up4x3 c190 b0 a6 b10
+    have b15 : v79 := up4x2 c389 b14 b8 a5
+    have b16 : v255 := up4x2 c36 b13 a7 a1
+    have b17 : ¬ v223 := un3x1 c145 a3 b16
+    have b18 : ¬ v213 := un3x2 c149 b12 b15
+    have b19 : v81 := up4x2 c512 b14 b8 b17
+    have b20 : v229 := up4x3 c692 g0 g10 b18
+    have b21 : ¬ v221 := un3x2 c496 b12 b19
+    have b22 : ¬ v250 := un3x1 c589 b20 g9
+    exact c244 g1 a10 b21 b22
+  have c761 : v137 → (¬ v261) → (¬ v200) → (¬ v247) → (¬ v0) → (¬ v135) → v57 → (¬ v178) → (¬ v70) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v117 := un4x1 c403 a6 a8 a7
+    have b1 : ¬ v62 := un4x0 c618 a0 a8 a7
+    have b2 : ¬ v119 := un3x1 c406 b0 g20
+    have b3 : ¬ v60 := un4x0 c482 b1 a5 a2
+    have b4 : v125 := up4x3 c585 a4 g4 b3
+    exact c292 b4 b2 a3 a1
+  have c762 : (¬ v223) → v221 → (¬ v0) → v9 → v23 → v57 → (¬ v247) → (¬ v261) → v124 → (¬ v178) → (¬ v135) → (¬ v200) → v61 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : ¬ v62 := un3x1 c191 a4 a13
+    have b1 : ¬ v60 := un4x0 c482 b0 a10 a11
+    have b2 : ¬ v128 := un3x2 c554 a4 a12
+    have b3 : v125 := up4x3 c585 a2 g4 b1
+    have b4 : v119 := up4x1 c292 b3 a6 a7
+    have b5 : ¬ v143 := un4x0 c405 a1 b2 a9
+    have b6 : v88 := up4x1 c517 a8 b5 a0
+    have b7 : v26 := up4x3 c22 a3 b6 a2
+    have b8 : v81 := up4x2 c130 a5 b4 a0
+    exact c496 b7 b8 a1
+  have c763 : (¬ v135) → (¬ v261) → (¬ v200) → (¬ v0) → v52 → v31 → v102 → (¬ v178) → v61 → v57 → v124 → v244 → v173 → v24 → (¬ v239) → (¬ v216) → (¬ v118) → (¬ v69) → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : ¬ v90 := un4x1 c302 a4 a17 a18
+    have b1 : ¬ v93 := un3x1 c633 b0 a16
+    have b2 : v163 := up4x1 c2 b1 g13 a1
+    have b3 : v134 := up4x1 c157 b2 g10 a15
+    have b4 : ¬ v87 := un3x1 c198 a4 b3
+    have b5 : v137 := up4x2 c500 a10 b4 g21
+    have b6 : v201 := up4x3 c598 a10 b4 a0
+    have b7 : v9 := up4x0 c65 b4 a0 a2
+    have b8 : v246 := up4x3 c172 b4 a0 a2
+    have b9 : ¬ v247 := un3x2 c596 g2 b6
+    have b10 : v70 := fromNegation (fun z => c761 b5 a1 a2 b9 a3 a0 a9 a7 z)
+    have b11 : v255 := up4x2 c36 b8 a14 a1
+    have b12 : ¬ v223 := un3x1 c145 a12 b11
+    have b13 : ¬ v177 := un3x2 c366 a13 b10
+    have b14 : ¬ v213 := un3x2 c13 a12 b13
+    have b15 : v229 := up4x3 c692 g0 g10 b14
+    have b16 : ¬ v250 := un3x1 c589 b15 g9
+    have b17 : v221 := up4x2 c244 g1 a11 b16
+    have b18 : ¬ v23 := fun z => c762 b12 b17 a3 b7 z a9 b9 a1 a10 a7 a0 a2 a8 b3
+    have b19 : v63 := up4x3 c473 a5 a6 b18
+    have b20 : ¬ v143 := un3x1 c348 b19 b17
+    have b21 : v88 := up4x1 c517 a10 b20 b12
+    have b22 : v26 := up4x3 c22 b7 b21 a3
+    have b23 : ¬ v81 := un3x1 c496 b22 b17
+    have b24 : ¬ v60 := un4x0 c78 a10 b23 b12
+    have b25 : ¬ v119 := un4x1 c130 a9 b23 b12
+    have b26 : ¬ v125 := un4x0 c292 b25 b9 a1
+    exact c585 a3 g4 b24 b26
+  have c764 : (¬ v223) → (¬ v80) → (¬ v0) → v221 → v124 → (¬ v154) → (¬ v261) → v93 → v55 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v111 := un3x1 c470 a8 a3
+    have b1 : ¬ v163 := un4x1 c141 a7 b0 a0
+    have b2 : v15 := up4x0 c212 b1 g13 a6
+    have b3 : v60 := up4x3 c346 b2 a2 g4
+    have b4 : v14 := up3x0 c421 b2 a5
+    have b5 : v26 := up4x2 c466 b4 a2 a1
+    have b6 : ¬ v81 := un3x1 c496 b5 a3
+    exact c78 b3 a4 b6 a0
+  have c765 : (¬ v80) → (¬ v154) → (¬ v0) → (¬ v216) → v31 → (¬ v261) → (¬ v69) → v244 → v173 → (¬ v239) → (¬ v200) → (¬ v103) → v61 → v55 → (¬ v178) → (¬ v135) → v57 → (¬ v118) → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : v124 := fromNegation (fun z => c760 z a5 a10 a8 a6 a3 a2 a9 a15 a17 a7 a18)
+    have b1 : v102 := up4x1 c627 b0 g10 a3
+    have b2 : v24 := up4x2 c628 a4 b1 a6
+    have b3 : ¬ v52 := fun z => c763 a15 a5 a10 a2 z a4 b1 a14 a12 a16 b0 a7 a8 b2 a9 a3 a17 a6 a18
+    have b4 : v93 := up4x3 c462 a2 g4 b3
+    have b5 : v94 := up4x3 c570 a2 g4 b3
+    have b6 : v246 := up4x3 c592 b5 a11 a10
+    have b7 : v255 := up4x2 c36 b6 a9 a5
+    have b8 : ¬ v223 := un3x1 c145 a8 b7
+    have b9 : ¬ v221 := fun z => c764 b8 a0 a2 z b0 a1 a5 b4 a13
+    have b10 : v250 := up4x3 c244 g1 a7 b9
+    have b11 : ¬ v229 := un3x0 c589 b10 g9
+    have b12 : v213 := up4x2 c692 g0 g10 b11
+    have b13 : ¬ v109 := un3x1 c167 a13 b12
+    have b14 : ¬ v163 := un4x1 c495 b4 b13 a3
+    have b15 : v15 := up4x0 c212 b14 g13 a5
+    have b16 : v60 := up4x3 c346 b15 a2 g4
+    have b17 : v14 := up3x0 c421 b15 a1
+    have b18 : v79 := up4x2 c452 b16 b0 a3
+    have b19 : v26 := up4x2 c466 b17 a2 a0
+    exact c149 b19 b18 b12
+  have c766 : v244 → v69 → v173 → False := fun a0 a1 a2 => by
+    have b0 : ¬ v221 := un3x2 c507 a1 a2
+    have b1 : v250 := up4x3 c244 g1 a0 b0
+    have b2 : ¬ v213 := un3x2 c419 a1 g17
+    have b3 : ¬ v229 := un3x0 c589 b1 g9
+    exact c692 g0 g10 b2 b3
+  have c767 : v244 → (¬ v0) → (¬ v172) → (¬ v80) → (¬ v216) → (¬ v261) → (¬ v200) → (¬ v178) → v226 → (¬ v215) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : ¬ v1 := un3x1 c154 a1 g4
+    have b1 : v53 := up4x2 c211 a1 g4 g15
+    have b2 : ¬ v6 := un3x1 c383 b0 g4
+    have b3 : ¬ v96 := un3x1 c415 b1 g17
+    have b4 : ¬ v98 := un3x1 c459 b1 g11
+    have b5 : v198 := fromNegation (fun z => c751 a5 z a6 a1 b3 b4 b2 a8 a2 a7 a4 a9)
+    have b6 : ¬ v239 := un3x2 c444 g2 b5
+    have b7 : ¬ v237 := un3x2 c560 g2 b5
+    have b8 : ¬ v238 := un3x2 c624 g2 b5
+    have b9 : ¬ v103 := fun z => c753 a4 a5 a6 z b0 a1 b5 a2 b6 a0 b1 b3 a7
+    have b10 : v54 := up4x2 c217 a1 g4 b9
+    have b11 : ¬ v118 := un3x1 c293 b9 a6
+    have b12 : v57 := up4x2 c360 a1 g4 b11
+    have b13 : v252 := up4x1 c437 b8 g13 a5
+    have b14 : v74 := up4x1 c442 b12 g10 g7
+    have b15 : v31 := up4x1 c620 b0 b9 a6
+    have b16 : ¬ v106 := un3x1 c680 b9 a6
+    have b17 : ¬ v135 := fun z => c756 a5 b3 a6 z a1 b12 b6 b9 b16 b7 b13 b5 a0 b15 a4 a2 a7
+    have b18 : v55 := up3x1 c394 b10 b14
+    have b19 : ¬ v154 := un3x1 c714 b17 a6
+    have b20 : v173 := fromNegation (fun z => c759 b19 z a1 b17 a6 b7 a4 a5 b12 b3 b6 b15 b13 b16 b5)
+    have b21 : ¬ v69 := un3x1 c766 a0 b20
+    have b22 : ¬ v61 := fun z => c765 a3 b19 a1 a4 b15 a5 b21 a0 b20 b6 a6 b9 z b18 a7 b17 b12 b11 a2
+    have b23 : v127 := up4x2 c220 b12 b22 a2
+    have b24 : ¬ v221 := un3x2 c297 b23 b20
+    have b25 : ¬ v213 := un3x2 c734 b23 g17
+    have b26 : v250 := up4x3 c244 g1 a0 b24
+    have b27 : ¬ v229 := un3x0 c589 b26 g9
+    exact c692 g0 g10 b25 b27
+  have c768 : v62 → (¬ v69) → v177 → (¬ v135) → (¬ v216) → v124 → (¬ v178) → v213 → v52 → (¬ v200) → (¬ v261) → (¬ v118) → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v90 := un4x1 c302 a8 a1 a12
+    have b1 : ¬ v93 := un3x1 c633 b0 a11
+    have b2 : v163 := up4x1 c2 b1 g13 a10
+    have b3 : v134 := up4x1 c157 b2 g10 a4
+    have b4 : ¬ v87 := un3x1 c198 a8 b3
+    have b5 : v29 := up4x0 c219 b4 a3 a9
+    have b6 : v137 := up4x2 c500 a5 b4 g21
+    have b7 : v63 := up3x1 c522 a0 b3
+    have b8 : v70 := up4x2 c618 a0 b6 a6
+    have b9 : ¬ v141 := un3x1 c169 b7 a7
+    have b10 : ¬ v24 := un3x0 c366 b8 a2
+    have b11 : v88 := up4x1 c122 a5 b9 a4
+    exact c194 b5 b11 b10 a1
+  have c769 : (¬ v155) → (¬ v261) → (¬ v200) → (¬ v103) → (¬ v6) → (¬ v31) → (¬ v52) → (¬ v216) → (¬ v109) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v39 := un4x0 c310 a5 a3 a2
+    have b1 : v163 := up4x1 c278 b0 g13 a1
+    have b2 : ¬ v93 := un4x0 c495 b1 a8 a7
+    have b3 : ¬ v5 := un4x0 c609 a4 a6 b2
+    have b4 : v51 := up4x1 c271 b3 g13 a1
+    have b5 : v164 := up4x3 c373 g4 a6 b2
+    have b6 : v247 := up4x2 c492 b5 a0 a1
+    have b7 : ¬ v201 := un3x1 c596 g2 b6
+    exact c704 b4 a5 a3 b7
+  have c770 : v213 → (¬ v216) → (¬ v200) → v177 → (¬ v178) → v0 → (¬ v69) → (¬ v261) → (¬ v154) → v124 → (¬ v103) → (¬ v135) → (¬ v118) → (¬ v172) → v54 → (¬ v127) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
+    have b0 : v102 := up4x1 c627 a9 g10 a1
+    have b1 : v61 := up4x2 c18 a14 b0 a15
+    have b2 : v74 := up3x1 c245 a14 b0
+    have b3 : v55 := up3x1 c394 a14 b2
+    have b4 : ¬ v6 := un3x0 c399 a14 b0
+    have b5 : ¬ v25 := un3x1 c579 a5 b2
+    have b6 : ¬ v23 := un3x1 c610 a5 b1
+    have b7 : ¬ v109 := un3x1 c167 b3 a0
+    have b8 : v62 := up4x1 c280 b6 a11 a2
+    have b9 : ¬ v52 := fun z => c768 b8 a6 a3 a11 a1 a9 a4 a0 z a2 a7 a12 a13
+    have b10 : v90 := up4x2 c17 g4 b9 a8
+    have b11 : ¬ v155 := un4x1 c558 b10 b7 a1
+    have b12 : v31 := fromNegation (fun z => c769 b11 a7 a2 a10 b4 z b9 a1 b7)
+    have b13 : v24 := up4x2 c628 b12 b0 a6
+    have b14 : ¬ v70 := un3x2 c646 a5 b13
+    have b15 : ¬ v75 := un4x0 c481 g0 b14 a4
+    have b16 : ¬ v39 := un4x0 c486 b5 b15 a2
+    have b17 : v163 := up4x1 c278 b16 g13 a7
+    have b18 : ¬ v93 := un4x0 c495 b17 b7 a1
+    have b19 : ¬ v5 := un4x0 c609 b4 b9 b18
+    have b20 : v51 := up4x1 c271 b19 g13 a7
+    have b21 : v164 := up4x3 c373 g4 b9 b18
+    have b22 : v247 := up4x2 c492 b21 b11 a7
+    have b23 : ¬ v201 := un3x1 c596 g2 b22
+    exact c241 b20 b5 b15 b23
+  have c771 : (¬ v74) → v54 → False := fun a0 a1 => by
+    have b0 : ¬ v102 := un3x2 c245 a1 a0
+    have b1 : ¬ v117 := un4x0 c139 b0 g10 g8
+    have b2 : ¬ v57 := un4x0 c442 a0 g10 g7
+    exact c569 g4 b2 b1 g5
+  have c772 : v213 → (¬ v154) → (¬ v200) → (¬ v172) → (¬ v178) → v0 → (¬ v261) → (¬ v216) → v173 → (¬ v135) → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : v177 := up3x1 c13 a8 a0
+    have b1 : ¬ v96 := un3x0 c726 g17 a0
+    have b2 : ¬ v127 := un3x0 c734 g17 a0
+    have b3 : v53 := up4x1 c597 g4 b1 a3
+    have b4 : ¬ v97 := un3x1 c380 b3 b0
+    have b5 : ¬ v103 := un4x0 c388 g0 b4 a4
+    have b6 : v54 := up4x1 c260 g4 b5 a2
+    have b7 : ¬ v118 := un3x1 c293 b5 a2
+    have b8 : ¬ v124 := fun z => c770 a0 a7 a2 b0 a4 a5 a10 a6 a1 z b5 a9 b7 a3 b6 b2
+    have b9 : v74 := up2x0 c771 b6
+    have b10 : ¬ v25 := un3x1 c579 a5 b9
+    have b11 : v34 := up4x0 c673 b8 g13 a6
+    have b12 : v75 := up4x2 c612 b11 b10 a2
+    have b13 : v70 := up4x2 c481 b12 g0 a4
+    have b14 : ¬ v24 := un3x1 c646 a5 b13
+    have b15 : ¬ v33 := un4x0 c21 b14 a10 a3
+    have b16 : v49 := up3x2 c184 b15 b11
+    have b17 : ¬ v43 := un4x0 c540 b14 a10 a3
+    exact c41 b17 b16 a2
+  have c773 : v34 → (¬ v24) → (¬ v200) → (¬ v69) → (¬ v172) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : ¬ v33 := un4x0 c21 a1 a3 a4
+    have b1 : v49 := up3x2 c184 b0 a0
+    have b2 : ¬ v43 := un4x0 c540 a1 a3 a4
+    exact c41 b2 b1 a2
+  have c774 : v34 → (¬ v69) → (¬ v200) → (¬ v178) → v0 → v53 → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v24 := fromNegation (fun z => c773 a0 z a2 a1 a6)
+    have b1 : ¬ v70 := un3x2 c646 a4 b0
+    have b2 : ¬ v97 := un3x2 c116 a5 b1
+    have b3 : ¬ v103 := un4x0 c388 g0 b2 a3
+    have b4 : ¬ v75 := un4x0 c481 g0 b1 a3
+    have b5 : v25 := up4x1 c612 a0 b4 a2
+    have b6 : v54 := up4x1 c260 g4 b3 a2
+    have b7 : ¬ v74 := un3x2 c579 a4 b5
+    exact c771 b7 b6
+  have c775 : v124 → (¬ v261) → (¬ v200) → v173 → (¬ v25) → v62 → (¬ v216) → (¬ v178) → (¬ v6) → (¬ v250) → (¬ v70) → (¬ v177) → v54 → (¬ v111) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : ¬ v75 := un4x0 c481 g0 a10 a7
+    have b1 : ¬ v39 := un4x0 c486 a4 b0 a2
+    have b2 : ¬ v137 := un4x1 c618 a5 a10 a7
+    have b3 : ¬ v104 := un4x1 c652 a12 a10 a11
+    have b4 : ¬ v50 := un4x0 c189 a4 b0 a2
+    have b5 : v246 := up4x3 c232 a4 b0 a2
+    have b6 : v203 := up4x2 c263 a0 b3 a9
+    have b7 : v163 := up4x1 c278 b1 g13 a1
+    have b8 : v87 := up4x1 c500 a0 b2 g21
+    have b9 : ¬ v76 := un4x0 c521 b6 a10 a7
+    have b10 : v252 := up4x1 c129 b4 g13 a1
+    have b11 : v134 := up4x1 c157 b7 g10 a6
+    have b12 : ¬ v52 := un3x0 c198 b8 b11
+    have b13 : ¬ v238 := un3x1 c700 g12 b10
+    have b14 : v198 := up4x2 c441 a4 b0 b13
+    have b15 : ¬ v239 := un3x2 c444 g2 b14
+    have b16 : v255 := up4x2 c36 b5 b15 a1
+    have b17 : ¬ v223 := un3x1 c145 a3 b16
+    have b18 : v166 := up3x1 c369 g2 b14
+    have b19 : ¬ v205 := un3x1 c62 b18 b16
+    have b20 : ¬ v93 := un4x0 c141 b7 a13 b17
+    have b21 : ¬ v5 := un4x0 c609 a8 b12 b20
+    have b22 : ¬ v51 := un4x0 c617 a4 b9 b19
+    exact c271 b21 b22 g13 a1
+  have c776 : (¬ v135) → (¬ v154) → (¬ v261) → v173 → (¬ v103) → (¬ v200) → (¬ v216) → (¬ v69) → v124 → v221 → v102 → v0 → (¬ v178) → (¬ v250) → (¬ v177) → (¬ v127) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
+    have b0 : v54 := up4x1 c260 g4 a4 a5
+    have b1 : ¬ v6 := un3x0 c399 b0 a10
+    have b2 : v74 := up2x0 c771 b0
+    have b3 : v61 := up4x2 c18 b0 a10 a15
+    have b4 : v55 := up3x1 c394 b0 b2
+    have b5 : ¬ v111 := un3x1 c470 b4 a9
+    have b6 : ¬ v25 := un3x1 c579 a11 b2
+    have b7 : ¬ v23 := un3x1 c610 a11 b3
+    have b8 : v62 := up4x1 c280 b7 a0 a5
+    have b9 : v70 := fromNegation (fun z => c775 a8 a2 a5 a3 b6 b8 a6 a12 b1 a13 z a14 b0 b5)
+    have b10 : ¬ v24 := un3x1 c646 a11 b9
+    have b11 : ¬ v31 := un4x0 c628 a10 b10 a7
+    have b12 : ¬ v50 := un4x0 c736 b11 a4 a5
+    have b13 : v252 := up4x1 c129 b12 g13 a2
+    have b14 : v246 := up4x3 c166 b11 a4 a5
+    have b15 : ¬ v39 := un4x0 c310 b11 a4 a5
+    have b16 : v1 := up4x0 c620 b11 a4 a5
+    have b17 : ¬ v238 := un3x1 c700 g12 b13
+    have b18 : v163 := up4x1 c278 b15 g13 a2
+    have b19 : v198 := up4x2 c448 b11 a4 b17
+    have b20 : v134 := up4x1 c157 b18 g10 a6
+    have b21 : ¬ v239 := un3x2 c444 g2 b19
+    have b22 : v63 := up3x1 c522 b8 b20
+    have b23 : v255 := up4x2 c36 b14 b21 a2
+    have b24 : ¬ v223 := un3x1 c145 a3 b23
+    have b25 : ¬ v143 := un3x1 c348 b22 a9
+    have b26 : v88 := up4x1 c517 a8 b25 b24
+    have b27 : ¬ v93 := un4x0 c141 b18 b5 b24
+    have b28 : ¬ v29 := un4x0 c194 b26 b10 a7
+    have b29 : v87 := up4x1 c219 b28 a0 a5
+    have b30 : ¬ v52 := un3x0 c198 b29 b20
+    have b31 : ¬ v5 := un4x0 c609 b1 b30 b27
+    have b32 : v90 := up4x2 c17 g4 b30 a1
+    have b33 : v51 := up4x1 c271 b31 g13 a2
+    have b34 : v32 := up4x1 c675 b33 b5 b24
+    have b35 : ¬ v109 := un3x2 c418 b16 b34
+    have b36 : ¬ v155 := un4x1 c558 b32 b35 a6
+    exact c769 b36 a2 a5 a4 b1 b11 b30 a6 b35
+  have c777 : v51 → (¬ v223) → (¬ v6) → v2 → v221 → (¬ v32) → (¬ v143) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v37 := up4x1 c133 a0 a6 a1
+    have b1 : v111 := up4x2 c675 a0 a5 a1
+    have b2 : v55 := up4x3 c718 a3 b0 a2
+    exact c470 b2 b1 a4
+  have c778 : v209 → (¬ v200) → v173 → v221 → v198 → (¬ v6) → (¬ v135) → (¬ v261) → (¬ v54) → (¬ v143) → v109 → (¬ v29) → (¬ v69) → (¬ v24) → (¬ v213) → (¬ v249) → (¬ v38) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : ¬ v239 := un3x2 c444 g2 a4
+    have b1 : ¬ v237 := un3x2 c560 g2 a4
+    have b2 : v152 := up4x1 c314 a16 b1 a15
+    have b3 : v134 := up4x1 c725 b2 g10 a14
+    have b4 : ¬ v36 := un4x0 c222 b3 a13 a12
+    have b5 : v246 := up4x3 c98 b4 a6 a1
+    have b6 : v2 := up4x0 c101 b4 a6 a1
+    have b7 : v1 := up3x0 c644 b6 a11
+    have b8 : v255 := up4x2 c36 b5 b0 a7
+    have b9 : ¬ v223 := un3x1 c145 a2 b8
+    have b10 : ¬ v32 := un3x1 c418 b7 a10
+    have b11 : ¬ v51 := fun z => c777 z b9 a5 b6 a3 b10 a9
+    have b12 : v5 := up4x0 c271 b11 g13 a7
+    have b13 : v106 := up4x3 c386 b12 a5 a8
+    have b14 : v111 := up4x2 c503 b13 a0 b9
+    have b15 : v13 := up4x1 c576 b12 a6 a1
+    have b16 : v55 := up4x3 c347 b15 b3 a5
+    exact c470 b16 b14 a3
+  have c779 : (¬ v135) → (¬ v36) → (¬ v200) → (¬ v198) → (¬ v261) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v238 := up4x3 c171 a1 a0 a3
+    have b1 : ¬ v50 := un4x0 c289 a1 a0 a2
+    have b2 : ¬ v252 := un3x2 c700 g12 b0
+    exact c129 b1 b2 g13 a4
+  have c780 : (¬ v135) → (¬ v261) → (¬ v215) → (¬ v200) → v173 → v209 → (¬ v172) → (¬ v142) → v0 → (¬ v178) → (¬ v154) → (¬ v216) → v244 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v69 := un3x1 c766 a12 a4
+    have b1 : ¬ v213 := fun z => c772 z a10 a3 a6 a9 a8 a1 a11 a4 a0 b0
+    have b2 : v229 := up4x3 c692 g0 g10 b1
+    have b3 : ¬ v177 := un3x0 c376 a9 b2
+    have b4 : ¬ v250 := un3x1 c589 b2 g9
+    have b5 : ¬ v249 := un3x0 c150 b4 g23
+    have b6 : v221 := up4x2 c244 g1 a12 b4
+    have b7 : ¬ v127 := un3x0 c297 a4 b6
+    have b8 : ¬ v96 := un3x0 c674 a4 b6
+    have b9 : v53 := up4x1 c597 g4 b8 a6
+    have b10 : ¬ v34 := fun z => c774 z b0 a3 a9 a8 b9 a6
+    have b11 : v124 := up4x1 c673 b10 g13 a1
+    have b12 : v102 := up4x1 c627 b11 g10 a11
+    have b13 : v103 := fromNegation (fun z => c776 a0 a10 a1 a4 z a3 a11 b0 b11 b6 b12 a8 a9 b4 b3 b7)
+    have b14 : v90 := up3x0 c105 b13 a0
+    have b15 : ¬ v52 := un4x0 c302 b14 b0 a6
+    have b16 : v97 := up4x2 c388 b13 g0 a9
+    have b17 : v109 := up4x2 c548 b13 g0 g8
+    have b18 : v88 := up4x2 c611 g4 b15 a7
+    have b19 : ¬ v29 := un3x1 c651 g4 b15
+    have b20 : ¬ v6 := un3x0 c662 b9 b16
+    have b21 : ¬ v54 := un3x0 c732 b13 g0
+    have b22 : v70 := up3x1 c116 b9 b16
+    have b23 : ¬ v143 := un3x1 c439 b18 b6
+    have b24 : ¬ v24 := un3x1 c646 a8 b22
+    have b25 : ¬ v38 := un4x0 c588 b24 b0 a6
+    have b26 : ¬ v198 := fun z => c778 a5 a3 a4 b6 z b20 a0 a1 b21 b23 b17 b19 b0 b24 b1 b5 b25
+    have b27 : v36 := fromNegation (fun z => c779 a0 z a3 b26 a1)
+    have b28 : ¬ v134 := un4x1 c222 b27 b24 b0
+    have b29 : ¬ v2 := un4x0 c431 b27 b20 b21
+    have b30 : ¬ v158 := un4x0 c556 b28 g10 a2
+    have b31 : ¬ v152 := un4x0 c725 b28 g10 b1
+    have b32 : v252 := up4x1 c215 b30 g13 a1
+    have b33 : ¬ v238 := un3x1 c700 g12 b32
+    exact c717 b29 b25 b31 b33
+  have c781 : (¬ v261) → (¬ v69) → (¬ v215) → (¬ v172) → (¬ v173) → v0 → v36 → v103 → (¬ v96) → v53 → (¬ v135) → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v90 := up3x0 c105 a7 a10
+    have b1 : v97 := up4x2 c388 a7 g0 a11
+    have b2 : ¬ v152 := un4x1 c643 b0 a8 a4
+    have b3 : ¬ v6 := un3x0 c662 a9 b1
+    have b4 : ¬ v54 := un3x0 c732 a7 g0
+    have b5 : v70 := up3x1 c116 a9 b1
+    have b6 : ¬ v2 := un4x0 c431 a6 b3 b4
+    have b7 : ¬ v24 := un3x1 c646 a5 b5
+    have b8 : ¬ v134 := un4x1 c222 a6 b7 a1
+    have b9 : ¬ v158 := un4x0 c556 b8 g10 a2
+    have b10 : ¬ v38 := un4x0 c588 b7 a1 a3
+    have b11 : v238 := up4x3 c717 b6 b10 b2
+    have b12 : v252 := up4x1 c215 b9 g13 a0
+    exact c700 g12 b11 b12
+  have c782 : (¬ v261) → (¬ v198) → (¬ v200) → (¬ v31) → (¬ v103) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v238 := up4x3 c448 a3 a4 a1
+    have b1 : ¬ v252 := un3x2 c700 g12 b0
+    have b2 : ¬ v50 := un4x0 c736 a3 a4 a2
+    exact c129 b2 b1 g13 a0
+  have c783 : (¬ v135) → (¬ v198) → (¬ v200) → (¬ v178) → v0 → (¬ v261) → (¬ v69) → (¬ v215) → (¬ v172) → (¬ v173) → v102 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : v36 := fromNegation (fun z => c779 a0 z a2 a1 a5)
+    have b1 : v53 := up4x2 c400 b0 g4 g15
+    have b2 : ¬ v96 := un3x1 c415 b1 g17
+    have b3 : ¬ v103 := fun z => c781 a5 a6 a7 a8 a9 a4 b0 z b2 b1 a0 a3
+    have b4 : v31 := fromNegation (fun z => c782 a5 a1 a2 z b3)
+    have b5 : v54 := up4x1 c260 g4 b3 a2
+    have b6 : v24 := up4x2 c628 b4 a10 a6
+    have b7 : ¬ v70 := un3x2 c646 a4 b6
+    have b8 : v74 := up2x0 c771 b5
+    have b9 : ¬ v75 := un4x0 c481 g0 b7 a3
+    have b10 : ¬ v25 := un3x1 c579 a4 b8
+    have b11 : ¬ v50 := un4x0 c189 b10 b9 a2
+    have b12 : v238 := up4x3 c441 b10 b9 a1
+    have b13 : ¬ v252 := un3x2 c700 g12 b12
+    exact c129 b11 b13 g13 a5
+  have c784 : (¬ v103) → (¬ v69) → (¬ v200) → v0 → (¬ v173) → (¬ v178) → (¬ v250) → (¬ v237) → (¬ v239) → (¬ v261) → (¬ v57) → (¬ v75) → v124 → v166 → v102 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v118 := un3x1 c293 a0 a2
+    have b1 : v54 := up4x1 c260 g4 a0 a2
+    have b2 : ¬ v6 := un3x0 c399 b1 a14
+    have b3 : v74 := up2x0 c771 b1
+    have b4 : ¬ v104 := un4x1 c188 b1 a1 a4
+    have b5 : ¬ v5 := un4x0 c233 b2 a10 b0
+    have b6 : v203 := up4x2 c263 a12 b4 a6
+    have b7 : v51 := up4x1 c271 b5 g13 a9
+    have b8 : ¬ v25 := un3x1 c579 a3 b3
+    have b9 : v47 := up4x1 c672 b7 a7 a6
+    have b10 : v24 := up4x1 c716 b9 a1 a4
+    have b11 : v246 := up4x3 c232 b8 a11 a2
+    have b12 : ¬ v70 := un3x2 c646 a3 b10
+    have b13 : v255 := up4x2 c36 b11 a8 a9
+    have b14 : ¬ v205 := un3x1 c62 a13 b13
+    have b15 : ¬ v76 := un4x0 c521 b6 b12 a5
+    exact c617 b7 b8 b15 b14
+  have c785 : (¬ v135) → (¬ v154) → (¬ v250) → (¬ v261) → (¬ v69) → (¬ v173) → (¬ v249) → v124 → (¬ v200) → v209 → (¬ v172) → v0 → (¬ v178) → (¬ v215) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : v102 := up4x1 c627 a7 g10 a14
+    have b1 : v198 := fromNegation (fun z => c783 a0 z a8 a12 a11 a3 a4 a13 a10 a5 b0)
+    have b2 : ¬ v75 := un4x0 c240 b1 a4 a5
+    have b3 : v166 := up3x1 c369 g2 b1
+    have b4 : ¬ v239 := un3x2 c444 g2 b1
+    have b5 : ¬ v237 := un3x2 c560 g2 b1
+    have b6 : v116 := up4x1 c256 a7 b5 a2
+    have b7 : ¬ v57 := un4x0 c619 b6 a4 a5
+    have b8 : v103 := fromNegation (fun z => c784 z a4 a8 a11 a5 a12 a2 b5 b4 a3 b7 b2 a7 b3 b0)
+    have b9 : v90 := up3x0 c105 b8 a0
+    have b10 : ¬ v52 := un4x0 c302 b9 a4 a10
+    have b11 : v96 := up4x2 c326 b8 b1 a5
+    have b12 : ¬ v53 := un3x0 c415 b11 g17
+    have b13 : v109 := up4x2 c548 b8 g0 g8
+    have b14 : ¬ v10 := un3x0 c629 b11 g17
+    have b15 : v86 := up4x2 c631 g4 b10 g14
+    have b16 : v168 := up4x3 c640 g4 b12 g15
+    have b17 : ¬ v29 := un3x1 c651 g4 b10
+    have b18 : ¬ v23 := un3x1 c205 g4 b17
+    have b19 : ¬ v127 := un3x1 c273 b15 g17
+    have b20 : v62 := up4x1 c280 b18 a0 a8
+    have b21 : v223 := up4x3 c385 b16 a9 a5
+    have b22 : ¬ v36 := un4x0 c400 g4 b12 g15
+    have b23 : ¬ v7 := un4x0 c639 b20 b14 g15
+    have b24 : v246 := up4x3 c98 b22 a0 a8
+    have b25 : v2 := up4x0 c101 b22 a0 a8
+    have b26 : v1 := up3x0 c644 b25 b17
+    have b27 : v255 := up4x2 c36 b24 b4 a3
+    have b28 : ¬ v32 := un3x1 c418 b26 b13
+    have b29 : ¬ v111 := un3x0 c566 b21 b27
+    have b30 : ¬ v43 := un4x0 c590 b1 b28 b29
+    have b31 : ¬ v38 := un3x1 c353 b22 b30
+    have b32 : v152 := up4x1 c314 b31 b5 a6
+    have b33 : ¬ v65 := un4x0 c604 b32 a4 a5
+    have b34 : ¬ v5 := un4x0 c201 b23 b33 a1
+    have b35 : v51 := up4x1 c271 b34 g13 a3
+    have b36 : v47 := up4x1 c672 b35 b5 a2
+    have b37 : v55 := up4x2 c684 b36 g4 b29
+    have b38 : v35 := up4x1 c63 b36 b19 a5
+    have b39 : v6 := up4x2 c110 b25 b38 b12
+    exact c455 b39 b37 b13
+  have c786 : (¬ v135) → (¬ v178) → (¬ v200) → v0 → (¬ v69) → (¬ v172) → (¬ v261) → (¬ v250) → (¬ v154) → (¬ v173) → (¬ v249) → v209 → (¬ v215) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : ¬ v124 := fun z => c785 a0 a8 a7 a6 a4 a9 a10 z a2 a11 a5 a3 a1 a12 a13
+    have b1 : v34 := up4x0 c673 b0 g13 a6
+    have b2 : ¬ v53 := fun z => c774 b1 a4 a2 a1 a3 z a5
+    have b3 : ¬ v36 := un4x0 c400 g4 b2 g15
+    exact c426 b1 b3 a0 a2
+  have c787 : (¬ v163) → v254 → (¬ v54) → (¬ v96) → v69 → (¬ v261) → v209 → (¬ v6) → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v93 := up4x0 c2 a0 g13 a5
+    have b1 : v222 := up4x3 c9 b0 a3 a8
+    have b2 : v15 := up4x0 c212 a0 g13 a5
+    have b3 : v106 := up4x3 c322 b2 a7 a2
+    have b4 : v227 := up4x2 c355 b1 a1 a5
+    have b5 : ¬ v175 := un3x1 c425 a4 b4
+    exact c44 b3 a6 a3 b5
+  have c788 : (¬ v175) → (¬ v52) → (¬ v255) → (¬ v261) → (¬ v96) → v163 → v91 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : ¬ v93 := un4x0 c67 a5 a4 a0
+    have b1 : v164 := up4x3 c373 g4 a1 b0
+    have b2 : ¬ v159 := un4x1 c622 a6 a4 a0
+    exact c335 b1 b2 a2 a3
+  have c789 : (¬ v135) → (¬ v54) → (¬ v173) → (¬ v96) → (¬ v261) → (¬ v198) → (¬ v138) → (¬ v238) → (¬ v216) → v209 → v69 → (¬ v6) → (¬ v154) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v158 := un3x1 c111 a12 a7
+    have b1 : v87 := up4x0 c568 a0 a5 a7
+    have b2 : v254 := up4x3 c577 a0 a5 a7
+    have b3 : v163 := fromNegation (fun z => c787 z b2 a1 a3 a10 a4 a9 a11 a2)
+    have b4 : v134 := up4x1 c157 b3 g10 a8
+    have b5 : ¬ v52 := un3x0 c198 b1 b4
+    have b6 : v239 := up4x3 c584 b3 a0 a5
+    have b7 : ¬ v255 := un3x2 c733 g12 b6
+    have b8 : v91 := up4x2 c128 g4 b5 b0
+    have b9 : v175 := fromNegation (fun z => c788 z b5 b7 a4 a3 b3 b8)
+    have b10 : ¬ v227 := un3x2 c425 a10 b9
+    have b11 : ¬ v210 := un4x0 c657 g22 b10 a4
+    have b12 : ¬ v164 := un3x1 c301 a6 b11
+    have b13 : ¬ v222 := un4x0 c355 b2 b10 a4
+    have b14 : v93 := up4x2 c373 g4 b5 b12
+    exact c9 b14 a3 a2 b13
+  have c790 : (¬ v154) → (¬ v173) → v53 → (¬ v261) → (¬ v135) → (¬ v54) → (¬ v138) → v69 → v209 → (¬ v216) → (¬ v174) → v103 → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v6 := un3x0 c662 a2 a12
+    have b1 : ¬ v96 := un3x1 c415 a2 g17
+    have b2 : ¬ v198 := un4x1 c326 a11 b1 a1
+    have b3 : v238 := fromNegation (fun z => c789 a4 a5 a1 b1 a3 b2 a6 z a9 a8 a7 b0 a0)
+    have b4 : ¬ v252 := un3x2 c700 g12 b3
+    have b5 : v21 := up4x0 c3 b4 g13 a3
+    have b6 : v204 := up4x0 c281 b4 g13 a3
+    have b7 : v106 := up4x3 c739 b5 b0 a5
+    have b8 : v175 := up4x3 c44 b7 a8 b1
+    have b9 : ¬ v104 := un4x0 c114 b6 b1 a10
+    have b10 : v206 := up4x3 c344 b0 a5 b9
+    have b11 : ¬ v227 := un3x2 c425 a7 b8
+    exact c49 b10 g22 b11 a3
+  have c791 : (¬ v261) → (¬ v35) → (¬ v200) → (¬ v173) → (¬ v237) → (¬ v127) → (¬ v4) → (¬ v172) → (¬ v250) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v47 := un4x0 c63 a1 a5 a3
+    have b1 : ¬ v43 := un4x0 c82 a1 a5 a7
+    have b2 : ¬ v46 := un3x1 c378 b1 a2
+    have b3 : ¬ v51 := un4x0 c672 b0 a4 a8
+    have b4 : ¬ v5 := un3x1 c19 a6 b2
+    exact c271 b4 b3 g13 a0
+  have c792 : v88 → v127 → False := fun a0 a1 => by
+    have b0 : ¬ v86 := un3x0 c273 a1 g17
+    have b1 : v141 := up3x1 c276 a1 g17
+    have b2 : v52 := up4x1 c631 g4 b0 g14
+    exact c23 b2 a0 b1
+  have c793 : (¬ v261) → (¬ v173) → (¬ v250) → (¬ v200) → (¬ v237) → (¬ v127) → (¬ v172) → (¬ v53) → (¬ v6) → v2 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : ¬ v35 := un4x1 c110 a9 a8 a7
+    have b1 : v4 := fromNegation (fun z => c791 a0 b0 a3 a1 a4 a5 z a6 a2)
+    exact c270 b1 a8 a7 g15
+  have c794 : (¬ v135) → (¬ v154) → (¬ v249) → (¬ v261) → v103 → (¬ v200) → (¬ v250) → (¬ v172) → (¬ v173) → v209 → v69 → (¬ v174) → (¬ v138) → (¬ v216) → (¬ v178) → (¬ v149) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
+    have b0 : v97 := up4x2 c388 a4 g0 a14
+    have b1 : v89 := up4x2 c505 a4 g0 a15
+    have b2 : v109 := up4x2 c548 a4 g0 g8
+    have b3 : ¬ v54 := un3x0 c732 a4 g0
+    have b4 : ¬ v53 := fun z => c790 a1 a8 z a3 a0 b3 a12 a10 a9 a13 a11 a4 b0
+    have b5 : ¬ v36 := un4x0 c400 g4 b4 g15
+    have b6 : v96 := up4x2 c597 g4 b4 a7
+    have b7 : ¬ v10 := un3x0 c629 b6 g17
+    have b8 : v168 := up4x3 c640 g4 b4 g15
+    have b9 : v198 := fromNegation (fun z => c779 a0 b5 a5 z a3)
+    have b10 : v246 := up4x3 c98 b5 a0 a5
+    have b11 : v2 := up4x0 c101 b5 a0 a5
+    have b12 : v223 := up4x3 c385 b8 a9 a8
+    have b13 : ¬ v239 := un3x2 c444 g2 b9
+    have b14 : ¬ v237 := un3x2 c560 g2 b9
+    have b15 : v255 := up4x2 c36 b10 b13 a3
+    have b16 : ¬ v143 := un3x0 c102 b12 b15
+    have b17 : v88 := up4x2 c161 a4 b9 b16
+    have b18 : ¬ v111 := un3x0 c566 b12 b15
+    have b19 : ¬ v127 := un2x1 c792 b17
+    have b20 : v6 := fromNegation (fun z => c793 a3 a8 a6 a5 b14 b19 a7 b4 z b11)
+    have b21 : v1 := up3x0 c383 b20 g4
+    have b22 : ¬ v32 := un3x1 c418 b21 b2
+    have b23 : ¬ v55 := un3x1 c455 b20 b2
+    have b24 : ¬ v29 := un3x1 c479 b21 b1
+    have b25 : ¬ v43 := un4x0 c590 b9 b22 b18
+    have b26 : ¬ v47 := un4x0 c684 g4 b23 b18
+    have b27 : ¬ v23 := un3x1 c205 g4 b24
+    have b28 : v62 := up4x1 c280 b27 a0 a5
+    have b29 : ¬ v38 := un3x1 c353 b5 b25
+    have b30 : ¬ v7 := un4x0 c639 b28 b7 g15
+    have b31 : ¬ v51 := un4x0 c672 b26 b14 a6
+    have b32 : v5 := up4x0 c271 b31 g13 a3
+    have b33 : v152 := up4x1 c314 b29 b14 a2
+    have b34 : ¬ v65 := un4x0 c331 b33 b23 b18
+    exact c201 b32 b30 b34 a1
+  have c795 : (¬ v102) → (¬ v135) → (¬ v173) → (¬ v261) → (¬ v26) → (¬ v200) → (¬ v239) → (¬ v154) → (¬ v250) → (¬ v237) → (¬ v216) → (¬ v106) → (¬ v118) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v124 := un4x0 c627 a0 g10 a10
+    have b1 : v12 := up4x0 c706 b0 g13 a3
+    have b2 : v11 := up3x0 c193 b1 a11
+    have b3 : ¬ v90 := un4x0 c436 a0 g10 g7
+    have b4 : ¬ v93 := un3x1 c633 b3 a12
+    have b5 : v34 := up4x0 c673 b0 g13 a3
+    have b6 : v163 := up4x1 c2 b4 g13 a3
+    have b7 : v52 := up4x1 c17 g4 b3 a7
+    have b8 : v134 := up4x1 c157 b6 g10 a10
+    have b9 : ¬ v87 := un3x1 c198 b7 b8
+    have b10 : v152 := up4x1 c370 b6 a9 a8
+    have b11 : v36 := up4x1 c426 b5 a1 a5
+    have b12 : v246 := up4x3 c172 b9 a1 a5
+    have b13 : ¬ v2 := un3x0 c284 b11 b8
+    have b14 : v38 := up4x2 c10 b1 b13 a7
+    have b15 : v35 := up4x2 c27 b2 b13 g14
+    have b16 : v81 := up4x3 c35 b14 b10 a4
+    have b17 : v255 := up4x2 c36 b12 a6 a3
+    have b18 : ¬ v127 := un3x1 c100 b15 g17
+    have b19 : v223 := up4x3 c433 b6 b18 a2
+    exact c686 b16 b19 b17
+  have c796 : (¬ v163) → (¬ v118) → (¬ v26) → (¬ v237) → v102 → (¬ v103) → (¬ v200) → (¬ v249) → v252 → (¬ v173) → (¬ v96) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v93 := up4x0 c2 a0 g13 a11
+    have b1 : v222 := up4x3 c9 b0 a10 a9
+    have b2 : v15 := up4x0 c212 a0 g13 a11
+    have b3 : v39 := up4x0 c278 a0 g13 a11
+    have b4 : v31 := up4x1 c310 b3 a5 a6
+    have b5 : ¬ v81 := un3x0 c316 b1 a8
+    have b6 : v116 := up4x1 c407 b0 a3 a7
+    have b7 : ¬ v33 := un4x0 c430 b6 a2 b5
+    have b8 : ¬ v1 := un3x0 c64 b4 a4
+    exact c121 b2 b8 b7 a1
+  have c797 : (¬ v135) → (¬ v154) → (¬ v124) → v134 → (¬ v38) → (¬ v200) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v12 := up4x0 c706 a2 g13 a6
+    have b1 : v2 := up4x1 c10 b0 a4 a1
+    have b2 : ¬ v36 := un3x1 c284 b1 a3
+    have b3 : ¬ v34 := un4x0 c426 b2 a0 a5
+    exact c673 b3 a2 g13 a6
+  have c798 : (¬ v175) → (¬ v103) → (¬ v250) → (¬ v200) → v29 → (¬ v178) → (¬ v26) → v52 → (¬ v127) → (¬ v87) → (¬ v205) → v134 → (¬ v154) → (¬ v135) → (¬ v261) → v152 → v255 → (¬ v173) → v163 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : v223 := up4x3 c433 a18 a8 a17
+    have b1 : ¬ v81 := un3x0 c686 b0 a16
+    have b2 : ¬ v38 := un4x0 c35 a15 a6 b1
+    have b3 : v124 := fromNegation (fun z => c797 a13 a12 z a11 b2 a3 a14)
+    have b4 : v136 := up4x2 c623 b3 a9 a10
+    have b5 : v86 := up4x1 c666 b3 a8 a0
+    have b6 : ¬ v1 := un3x0 c195 a4 b5
+    have b7 : ¬ v128 := un3x2 c332 a7 b5
+    have b8 : ¬ v203 := un4x1 c343 b4 b7 a5
+    have b9 : v31 := up4x1 c620 b6 a1 a3
+    have b10 : ¬ v104 := un4x1 c16 b9 a6 b1
+    exact c263 b3 b10 b8 a2
+  have c799 : v124 → (¬ v149) → (¬ v61) → (¬ v250) → v0 → v76 → v31 → (¬ v26) → (¬ v81) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v104 := un4x1 c16 a6 a7 a8
+    have b1 : v203 := up4x2 c263 a0 b0 a3
+    have b2 : v64 := up4x2 c207 a5 b1 a1
+    have b3 : v23 := up4x1 c300 a6 a2 g14
+    exact c55 a4 b3 b2
+  have c800 : v51 → v54 → (¬ v200) → (¬ v61) → v141 → (¬ v103) → v124 → (¬ v205) → (¬ v149) → v0 → (¬ v143) → (¬ v250) → (¬ v26) → (¬ v81) → (¬ v25) → (¬ v96) → (¬ v175) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : v30 := up4x1 c313 a0 a15 a16
+    have b1 : v76 := up4x2 c617 a0 a14 a7
+    have b2 : ¬ v31 := fun z => c799 a6 a8 a3 a11 a9 b1 z a12 a13
+    have b3 : v104 := up4x2 c107 a0 b2 a7
+    have b4 : v1 := up4x0 c620 b2 a5 a2
+    have b5 : v63 := up4x2 c26 a1 b3 a10
+    have b6 : ¬ v7 := un3x0 c223 b5 a4
+    exact c515 b4 b0 b6 a3
+  have c801 : (¬ v175) → (¬ v103) → (¬ v200) → (¬ v26) → (¬ v172) → (¬ v96) → v141 → (¬ v118) → v124 → (¬ v261) → v54 → (¬ v6) → (¬ v149) → v0 → (¬ v250) → (¬ v205) → (¬ v25) → (¬ v61) → v255 → (¬ v237) → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
+    have b0 : v223 := up4x3 c251 a8 a5 a20
+    have b1 : v116 := up4x1 c256 a8 a19 a14
+    have b2 : ¬ v81 := un3x0 c686 b0 a18
+    have b3 : ¬ v143 := un3x0 c102 b0 a18
+    have b4 : ¬ v51 := fun z => c800 z a10 a2 a17 a6 a1 a8 a15 a12 a13 b3 a14 a3 b2 a16 a5 a0
+    have b5 : v5 := up4x0 c271 b4 g13 a9
+    have b6 : v57 := up4x2 c233 b5 a11 a7
+    have b7 : v63 := up4x2 c661 b6 b1 b3
+    have b8 : ¬ v7 := un3x0 c223 b7 a6
+    have b9 : ¬ v23 := un3x0 c391 b7 a6
+    have b10 : ¬ v4 := un4x0 c474 b8 a17 g14
+    have b11 : v46 := up3x2 c19 b10 b5
+    have b12 : ¬ v31 := un4x0 c300 b9 a17 g14
+    have b13 : v43 := up3x0 c378 b11 a2
+    have b14 : v30 := up4x1 c401 b13 a5 a4
+    have b15 : ¬ v1 := un4x0 c515 b14 b8 a17
+    exact c620 b15 b12 a1 a2
+  have c802 : (¬ v106) → v198 → (¬ v200) → (¬ v135) → (¬ v261) → (¬ v172) → (¬ v96) → (¬ v103) → (¬ v118) → v54 → (¬ v149) → v0 → (¬ v250) → (¬ v26) → (¬ v25) → (¬ v173) → (¬ v178) → (¬ v154) → v69 → (¬ v216) → (¬ v249) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
+    have b0 : v221 := up4x3 c365 g2 g0 a15
+    have b1 : v166 := up3x1 c369 g2 a1
+    have b2 : ¬ v239 := un3x2 c444 g2 a1
+    have b3 : ¬ v237 := un3x2 c560 g2 a1
+    have b4 : ¬ v238 := un3x2 c624 g2 a1
+    have b5 : v102 := fromNegation (fun z => c795 z a3 a15 a4 a13 a2 b2 a17 a12 b3 a19 a0 a8)
+    have b6 : v209 := up4x1 c75 a0 g13 a4
+    have b7 : ¬ v158 := un3x1 c111 a17 b4
+    have b8 : v252 := up4x1 c215 b7 g13 a4
+    have b9 : ¬ v6 := un3x0 c399 a9 b5
+    have b10 : v163 := fromNegation (fun z => c796 z a8 a13 b3 b5 a7 a2 a20 b8 a15 a6 a4)
+    have b11 : v134 := up4x1 c157 b10 g10 a19
+    have b12 : v152 := up4x1 c370 b10 b3 a12
+    have b13 : ¬ v90 := un4x0 c643 b12 a6 a15
+    have b14 : v52 := up4x1 c17 g4 b13 a17
+    have b15 : ¬ v87 := un3x1 c198 b14 b11
+    have b16 : v29 := up4x0 c219 b15 a3 a2
+    have b17 : v246 := up4x3 c172 b15 a3 a2
+    have b18 : v227 := up4x2 c8 g1 b17 a4
+    have b19 : v255 := up4x2 c36 b17 b2 a4
+    have b20 : ¬ v205 := un3x1 c62 b1 b19
+    have b21 : ¬ v175 := un3x1 c425 a18 b18
+    have b22 : v127 := fromNegation (fun z => c798 b21 a7 a12 a2 b16 a16 a13 b14 z b15 b20 b11 a17 a3 a4 b12 b19 a15 b10)
+    have b23 : v141 := up3x1 c276 b22 g17
+    have b24 : ¬ v61 := un3x0 c582 b22 g17
+    have b25 : ¬ v124 := fun z => c801 b21 a7 a2 a13 a5 a6 b23 a8 z a4 a9 b9 a10 a11 a12 b20 a14 b24 b19 b3 a15
+    have b26 : v38 := fromNegation (fun z => c797 a3 a17 b25 b11 z a2 a4)
+    have b27 : v81 := up4x3 c35 b26 b12 a13
+    have b28 : v64 := up4x2 c48 b27 b0 a10
+    have b29 : ¬ v23 := un3x1 c55 a11 b28
+    have b30 : v168 := up4x3 c214 b29 b24 g14
+    have b31 : v223 := up4x3 c385 b30 b6 a15
+    exact c686 b27 b31 b19
+  have c803 : (¬ v163) → (¬ v261) → (¬ v200) → (¬ v103) → (¬ v29) → (¬ v1) → (¬ v198) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v93 := up4x0 c2 a0 g13 a1
+    have b1 : v238 := up4x3 c158 b0 a3 a6
+    have b2 : ¬ v160 := un4x0 c395 a0 g13 a1
+    have b3 : v91 := up4x2 c649 a5 a4 b2
+    have b4 : ¬ v252 := un3x2 c700 g12 b1
+    have b5 : v158 := up4x0 c215 b4 g13 a1
+    exact c456 b3 b5 a3 a2
+  have c804 : v163 → (¬ v261) → (¬ v200) → (¬ v29) → v69 → (¬ v252) → (¬ v96) → (¬ v1) → (¬ v103) → (¬ v136) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : v21 := up4x0 c3 a5 g13 a1
+    have b1 : v93 := up4x3 c210 b0 a7 a3
+    have b2 : v158 := up4x0 c215 a5 g13 a1
+    have b3 : ¬ v91 := un4x0 c456 b2 a8 a2
+    have b4 : v160 := up4x3 c649 a7 a3 b3
+    have b5 : v175 := up4x3 c67 b1 a0 a6
+    have b6 : v206 := up3x2 c104 a9 b4
+    have b7 : ¬ v227 := un3x2 c425 a4 b5
+    exact c49 b6 g22 b7 a1
+  have c805 : (¬ v135) → (¬ v261) → (¬ v200) → (¬ v216) → (¬ v215) → (¬ v172) → (¬ v149) → v0 → (¬ v178) → v226 → (¬ v142) → v244 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : ¬ v138 := un3x1 c354 a0 a2
+    have b1 : ¬ v154 := un3x1 c714 a0 a2
+    have b2 : v209 := up4x1 c146 b0 g13 a1
+    have b3 : ¬ v173 := fun z => c780 a0 a1 a4 a2 z b2 a5 a10 a7 a8 b1 a3 a11
+    have b4 : v221 := up4x3 c365 g2 g0 b3
+    have b5 : ¬ v250 := un3x1 c502 b4 g9
+    have b6 : ¬ v249 := un3x0 c150 b5 g23
+    have b7 : v69 := fromNegation (fun z => c786 a0 a8 a2 a7 z a5 a1 b5 b1 b3 b6 b2 a4 a3)
+    have b8 : ¬ v174 := un3x1 c272 b7 a9
+    have b9 : v79 := up3x1 c553 b7 g17
+    have b10 : ¬ v103 := fun z => c794 a0 b1 b6 a1 z a2 b5 a5 b3 b2 b7 b8 b0 a3 a8 a6
+    have b11 : v54 := up4x1 c260 g4 b10 a2
+    have b12 : ¬ v118 := un3x1 c293 b10 a2
+    have b13 : ¬ v26 := un3x1 c317 a7 b9
+    have b14 : v53 := up3x0 c490 b11 g15
+    have b15 : ¬ v106 := un3x1 c680 b10 a2
+    have b16 : v74 := up2x0 c771 b11
+    have b17 : ¬ v96 := un3x1 c415 b14 g17
+    have b18 : ¬ v25 := un3x1 c579 a7 b16
+    have b19 : ¬ v198 := fun z => c802 b15 z a2 a0 a1 a5 b17 b10 b12 b11 a6 a7 b5 b13 b18 b3 a8 b1 b7 a3 b6
+    have b20 : ¬ v52 := fun z => c744 a0 a1 a2 a3 b10 z b19 a4
+    have b21 : v31 := fromNegation (fun z => c782 a1 b19 a2 z b10)
+    have b22 : v90 := up4x2 c17 g4 b20 b1
+    have b23 : v87 := up4x2 c106 g4 b20 b0
+    have b24 : v102 := up4x1 c436 b22 g10 g7
+    have b25 : ¬ v136 := un4x1 c461 b23 b17 b3
+    have b26 : ¬ v29 := un3x1 c651 g4 b20
+    have b27 : ¬ v1 := un3x0 c64 b21 b24
+    have b28 : v163 := fromNegation (fun z => c803 z a1 a2 b10 b26 b27 b19)
+    have b29 : v252 := fromNegation (fun z => c804 b28 a1 a2 b26 b7 z b17 b27 b10 b25)
+    have b30 : v239 := up4x3 c584 b28 a0 b19
+    have b31 : ¬ v238 := un3x1 c700 g12 b29
+    have b32 : ¬ v255 := un3x2 c733 g12 b30
+    have b33 : ¬ v158 := un3x1 c111 b1 b31
+    have b34 : v91 := up4x2 c128 g4 b20 b33
+    have b35 : ¬ v93 := un4x0 c158 b10 b19 b31
+    have b36 : v164 := up4x3 c373 g4 b20 b35
+    have b37 : v175 := fromNegation (fun z => c788 z b20 b32 a1 b17 b28 b34)
+    have b38 : v210 := up3x2 c301 b0 b36
+    have b39 : ¬ v227 := un3x2 c425 b7 b37
+    exact c657 b38 g22 b39 a1
+  have c806 : (¬ v103) → v138 → (¬ v87) → v69 → (¬ v261) → (¬ v174) → v209 → (¬ v198) → v128 → (¬ v173) → (¬ v23) → (¬ v200) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v31 := fromNegation (fun z => c782 a4 a7 a11 z a0)
+    have b1 : v61 := up4x2 c300 b0 a10 g14
+    have b2 : ¬ v127 := un3x1 c582 b1 g17
+    have b3 : v222 := up4x3 c728 a1 b2 a9
+    have b4 : v175 := up4x3 c308 a1 a6 b2
+    have b5 : ¬ v227 := un3x2 c425 a3 b4
+    have b6 : ¬ v254 := un4x1 c355 b3 b5 a4
+    have b7 : v238 := up4x2 c510 a0 a7 b6
+    have b8 : ¬ v252 := un3x2 c700 g12 b7
+    have b9 : v204 := up4x0 c281 b8 g13 a4
+    have b10 : ¬ v136 := un4x0 c485 b9 b2 a5
+    have b11 : v121 := up4x0 c580 b8 g13 a4
+    have b12 : v86 := up4x1 c730 b11 b2 a5
+    have b13 : v52 := up4x1 c294 g4 a2 b10
+    exact c332 b13 b12 a8
+  have c807 : v34 → (¬ v43) → (¬ v200) → (¬ v31) → False := fun a0 a1 a2 a3 => by
+    have b0 : ¬ v49 := un3x1 c41 a1 a2
+    have b1 : v33 := up3x0 c184 a0 b0
+    exact c638 a3 b1 a1
+  have c808 : v34 → (¬ v103) → (¬ v200) → (¬ v96) → (¬ v142) → (¬ v172) → (¬ v174) → v135 → (¬ v173) → (¬ v87) → v141 → (¬ v261) → v69 → v209 → v128 → (¬ v62) → v0 → (¬ v149) → (¬ v25) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : v75 := up4x2 c612 a0 a18 a2
+    have b1 : v64 := up4x2 c239 b0 g0 a17
+    have b2 : ¬ v23 := un3x1 c55 a16 b1
+    have b3 : v138 := up4x3 c51 a0 b2 a15
+    have b4 : v198 := fromNegation (fun z => c806 a1 b3 a9 a12 a11 a6 a13 z a14 a8 b2 a2)
+    have b5 : v127 := up4x2 c720 a7 b4 a8
+    have b6 : ¬ v61 := un3x0 c582 b5 g17
+    have b7 : ¬ v31 := un4x0 c300 b2 b6 g14
+    have b8 : v1 := up4x0 c620 b7 a1 a2
+    have b9 : v43 := up4x1 c807 a0 a2 b7
+    have b10 : v63 := up4x2 c68 b9 b2 a4
+    have b11 : ¬ v7 := un3x0 c223 b10 a10
+    have b12 : v30 := up4x1 c401 b9 a3 a5
+    exact c515 b8 b12 b11 b6
+  have c809 : (¬ v103) → (¬ v96) → (¬ v200) → (¬ v26) → (¬ v173) → v141 → (¬ v118) → (¬ v172) → (¬ v261) → v54 → v124 → (¬ v149) → v0 → (¬ v250) → (¬ v6) → (¬ v25) → (¬ v31) → v69 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : v246 := up4x3 c166 a16 a0 a2
+    have b1 : v198 := fromNegation (fun z => c782 a8 z a2 a16 a0)
+    have b2 : v227 := up4x2 c8 g1 b0 a8
+    have b3 : v166 := up3x1 c369 g2 b1
+    have b4 : ¬ v175 := un3x1 c425 a17 b2
+    have b5 : ¬ v239 := un3x2 c444 g2 b1
+    have b6 : ¬ v237 := un3x2 c560 g2 b1
+    have b7 : v127 := up4x2 c720 a18 b1 a4
+    have b8 : v255 := up4x2 c36 b0 b5 a8
+    have b9 : ¬ v205 := un3x1 c62 b3 b8
+    have b10 : ¬ v61 := un3x0 c582 b7 g17
+    exact c801 b4 a0 a2 a3 a7 a1 a5 a6 a10 a8 a9 a14 a11 a12 a13 b9 a15 b10 b8 b6 a4
+  have c810 : (¬ v103) → (¬ v96) → (¬ v200) → (¬ v26) → v69 → v141 → (¬ v118) → (¬ v172) → (¬ v261) → v54 → v124 → (¬ v149) → v0 → (¬ v250) → (¬ v6) → (¬ v25) → (¬ v173) → v198 → v31 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
+    have b0 : v166 := up3x1 c369 g2 a17
+    have b1 : ¬ v239 := un3x2 c444 g2 a17
+    have b2 : ¬ v237 := un3x2 c560 g2 a17
+    have b3 : v127 := up4x2 c720 a19 a17 a16
+    have b4 : ¬ v61 := un3x0 c582 b3 g17
+    have b5 : v23 := up4x1 c300 a18 b4 g14
+    have b6 : ¬ v64 := un3x2 c55 a12 b5
+    have b7 : ¬ v75 := un4x0 c239 g0 b6 a11
+    have b8 : v246 := up4x3 c232 a15 b7 a2
+    have b9 : v227 := up4x2 c8 g1 b8 a8
+    have b10 : v255 := up4x2 c36 b8 b1 a8
+    have b11 : ¬ v205 := un3x1 c62 b0 b10
+    have b12 : ¬ v175 := un3x1 c425 a4 b9
+    exact c801 b12 a0 a2 a3 a7 a1 a5 a6 a10 a8 a9 a14 a11 a12 a13 b11 a15 b4 b10 b2 a16
+  have c811 : (¬ v75) → (¬ v25) → (¬ v200) → (¬ v198) → (¬ v261) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : ¬ v50 := un4x0 c189 a1 a0 a2
+    have b1 : v238 := up4x3 c441 a1 a0 a3
+    have b2 : ¬ v252 := un3x2 c700 g12 b1
+    exact c129 b0 b2 g13 a4
+  have c812 : (¬ v261) → v69 → (¬ v200) → (¬ v173) → (¬ v103) → (¬ v87) → v128 → v209 → v0 → (¬ v149) → (¬ v25) → (¬ v96) → v141 → (¬ v118) → (¬ v172) → v54 → (¬ v250) → v135 → (¬ v216) → (¬ v142) → (¬ v62) → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
+    have b0 : ¬ v174 := un3x1 c272 a1 a21
+    have b1 : ¬ v34 := fun z => c808 z a4 a2 a11 a19 a14 b0 a17 a3 a5 a12 a0 a1 a7 a6 a20 a8 a9 a10
+    have b2 : v79 := up3x1 c553 a1 g17
+    have b3 : v124 := up4x1 c673 b1 g13 a0
+    have b4 : ¬ v26 := un3x1 c317 a8 b2
+    have b5 : v102 := up4x1 c627 b3 g10 a18
+    have b6 : ¬ v6 := un3x0 c399 a15 b5
+    have b7 : v31 := fromNegation (fun z => c809 a4 a11 a2 b4 a3 a12 a13 a14 a0 a15 b3 a9 a8 a16 b6 a10 z a1 a17)
+    have b8 : ¬ v198 := fun z => c810 a4 a11 a2 b4 a1 a12 a13 a14 a0 a15 b3 a9 a8 a16 b6 a10 a3 z b7 a17
+    have b9 : v75 := fromNegation (fun z => c811 z a10 a2 b8 a0)
+    have b10 : v64 := up4x2 c239 b9 g0 a9
+    have b11 : ¬ v23 := un3x1 c55 a8 b10
+    have b12 : v61 := up4x2 c300 b7 b11 g14
+    have b13 : ¬ v127 := un3x1 c582 b12 g17
+    have b14 : ¬ v138 := fun z => c806 a4 z a5 a1 a0 b0 a7 b8 a6 a3 b11 a2
+    have b15 : v52 := up4x1 c106 g4 a5 b14
+    have b16 : ¬ v86 := un3x1 c332 b15 a6
+    have b17 : v175 := up4x3 c666 b3 b16 b13
+    have b18 : v222 := up4x3 c678 b16 b13 a3
+    have b19 : ¬ v121 := un4x0 c730 b16 b13 b0
+    have b20 : ¬ v227 := un3x2 c425 a1 b17
+    have b21 : v252 := up4x1 c580 b19 g13 a0
+    have b22 : ¬ v238 := un3x1 c700 g12 b21
+    have b23 : ¬ v254 := un4x1 c355 b18 b20 a0
+    exact c510 a4 b8 b22 b23
+  have c813 : (¬ v103) → (¬ v198) → (¬ v200) → v0 → (¬ v25) → (¬ v178) → (¬ v69) → (¬ v261) → v102 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v31 := fromNegation (fun z => c782 a7 a1 a2 z a0)
+    have b1 : v75 := fromNegation (fun z => c811 z a4 a2 a1 a7)
+    have b2 : v70 := up4x2 c481 b1 g0 a5
+    have b3 : v24 := up4x2 c628 b0 a8 a6
+    exact c646 a3 b3 b2
+  have c814 : (¬ v103) → (¬ v173) → (¬ v200) → (¬ v250) → (¬ v178) → (¬ v261) → v0 → (¬ v216) → (¬ v172) → v128 → (¬ v87) → (¬ v149) → v141 → v135 → (¬ v142) → (¬ v62) → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : ¬ v118 := un3x1 c293 a0 a2
+    have b1 : ¬ v106 := un3x1 c680 a0 a2
+    have b2 : v209 := up4x1 c75 b1 g13 a5
+    have b3 : v54 := up4x1 c260 g4 a0 a2
+    have b4 : v53 := up3x0 c490 b3 g15
+    have b5 : v74 := up2x0 c771 b3
+    have b6 : ¬ v96 := un3x1 c415 b4 g17
+    have b7 : ¬ v25 := un3x1 c579 a6 b5
+    have b8 : ¬ v69 := fun z => c812 a5 z a2 a1 a0 a10 a9 b2 a6 a11 b7 b6 a12 b0 a8 b3 a3 a13 a7 a14 a15 a16
+    have b9 : ¬ v34 := fun z => c774 z b8 a2 a4 a6 b4 a8
+    have b10 : v124 := up4x1 c673 b9 g13 a5
+    have b11 : v102 := up4x1 c627 b10 g10 a7
+    have b12 : v198 := fromNegation (fun z => c813 a0 z a2 a6 b7 a4 b8 a5 b11)
+    have b13 : ¬ v75 := un4x0 c240 b12 b8 a1
+    have b14 : v166 := up3x1 c369 g2 b12
+    have b15 : ¬ v239 := un3x2 c444 g2 b12
+    have b16 : ¬ v237 := un3x2 c560 g2 b12
+    have b17 : v57 := fromNegation (fun z => c784 a0 b8 a2 a6 a1 a4 a3 b16 b15 a5 z b13 b10 b14 b11)
+    have b18 : v116 := up4x1 c256 b10 b16 a3
+    exact c619 b17 b18 b8 a1
+  have c815 : (¬ v261) → v198 → (¬ v200) → (¬ v173) → (¬ v142) → v0 → v221 → v89 → v103 → v135 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : v96 := up4x2 c326 a8 a1 a3
+    have b1 : ¬ v239 := un3x2 c444 g2 a1
+    have b2 : v127 := up4x2 c720 a9 a1 a3
+    have b3 : ¬ v88 := un2x0 c792 b2
+    have b4 : v143 := up4x3 c161 a8 a1 b3
+    have b5 : ¬ v63 := un3x0 c348 b4 a6
+    have b6 : ¬ v53 := un3x0 c415 b0 g17
+    have b7 : v52 := up4x1 c611 g4 b3 a4
+    have b8 : v168 := up4x3 c640 g4 b6 g15
+    have b9 : v64 := up3x1 c691 b7 a7
+    have b10 : ¬ v23 := un3x1 c55 a5 b9
+    have b11 : ¬ v43 := un4x0 c68 b10 b5 a4
+    have b12 : ¬ v46 := un3x1 c378 b11 a2
+    have b13 : ¬ v6 := un3x0 c591 b7 a7
+    have b14 : v209 := up4x1 c1 b12 g13 a0
+    have b15 : ¬ v4 := un4x0 c270 b13 b6 g15
+    have b16 : v246 := up4x3 c312 b15 b11 a2
+    have b17 : v223 := up4x3 c385 b8 b14 a3
+    have b18 : v255 := up4x2 c36 b16 b1 a0
+    exact c102 b4 b17 b18
+  have c816 : (¬ v43) → (¬ v198) → (¬ v200) → (¬ v261) → (¬ v4) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : ¬ v21 := un4x0 c42 a4 a0 a2
+    have b1 : v238 := up4x3 c136 a4 a0 a1
+    have b2 : ¬ v252 := un3x2 c700 g12 b1
+    exact c3 b0 b2 g13 a3
+  have c817 : v254 → (¬ v31) → (¬ v227) → (¬ v88) → (¬ v1) → (¬ v143) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : ¬ v222 := un4x0 c355 a0 a2 a6
+    have b1 : ¬ v106 := un4x0 c287 a3 a5 b0
+    have b2 : v210 := up4x3 c518 a4 a1 b1
+    exact c657 b2 g22 a2 a6
+  have c818 : (¬ v261) → (¬ v181) → (¬ v88) → v252 → v168 → (¬ v30) → (¬ v31) → (¬ v1) → v189 → v63 → (¬ v143) → v170 → (¬ v54) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : ¬ v238 := un3x1 c700 g12 a3
+    have b1 : v254 := up4x3 c79 a11 a1 b0
+    have b2 : ¬ v204 := un4x0 c81 a3 g10 a13
+    have b3 : v104 := up4x2 c336 g4 a12 b2
+    have b4 : v227 := fromNegation (fun z => c817 b1 a6 z a2 a7 a10 a0)
+    have b5 : ¬ v146 := un3x1 c536 a9 b4
+    have b6 : ¬ v205 := un4x1 c96 b3 a2 b5
+    have b7 : ¬ v101 := un4x0 c450 a8 a2 b5
+    have b8 : ¬ v19 := un4x0 c703 a7 a5 b7
+    have b9 : v209 := up4x1 c304 b8 g13 a0
+    have b10 : ¬ v106 := un4x0 c47 b9 a2 b5
+    have b11 : v239 := up4x3 c77 a4 b9 a1
+    have b12 : v210 := up4x3 c518 a7 a6 b10
+    have b13 : ¬ v255 := un3x2 c733 g12 b11
+    exact c427 b12 b6 b13 a0
+  have c819 : (¬ v261) → (¬ v142) → (¬ v200) → (¬ v54) → v127 → (¬ v31) → v168 → (¬ v30) → (¬ v216) → v221 → v226 → v237 → v89 → v170 → (¬ v198) → v189 → v0 → (¬ v53) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
+    have b0 : ¬ v88 := un2x0 c792 a4
+    have b1 : ¬ v61 := un3x0 c582 a4 g17
+    have b2 : v52 := up4x1 c611 g4 b0 a1
+    have b3 : v64 := up3x1 c691 b2 a12
+    have b4 : ¬ v23 := un3x1 c55 a16 b3
+    have b5 : ¬ v6 := un3x0 c591 b2 a12
+    have b6 : ¬ v4 := un4x0 c270 b5 a17 g15
+    have b7 : v43 := fromNegation (fun z => c816 z a14 a2 a0 b6)
+    have b8 : v63 := up4x2 c68 b7 b4 a1
+    have b9 : v29 := up4x1 c113 b7 b0 a1
+    have b10 : ¬ v143 := un3x1 c348 b8 a9
+    have b11 : ¬ v145 := un3x1 c372 b8 a10
+    have b12 : ¬ v1 := un3x0 c479 b9 a12
+    have b13 : v129 := up4x3 c647 b7 b4 b1
+    have b14 : ¬ v181 := un3x1 c86 b13 a11
+    have b15 : ¬ v252 := fun z => c818 a0 b14 b0 z a6 a7 a5 b12 a15 b8 b10 a13 a3 a8
+    have b16 : v21 := up4x0 c3 b15 g13 a0
+    have b17 : v204 := up4x0 c281 b15 g13 a0
+    have b18 : ¬ v104 := un4x0 c669 b17 b0 b11
+    have b19 : v106 := up4x3 c739 b16 b5 a3
+    have b20 : v206 := up4x3 c344 b5 a3 b18
+    have b21 : v209 := up4x1 c7 b20 g13 a0
+    have b22 : v146 := up4x3 c47 b19 b21 b0
+    have b23 : v227 := up4x2 c49 b20 g22 a0
+    exact c536 b8 b22 b23
+  have c820 : (¬ v261) → v96 → (¬ v200) → (¬ v127) → (¬ v198) → (¬ v53) → v237 → (¬ v174) → (¬ v173) → (¬ v87) → v128 → v103 → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v86 := up4x1 c429 a11 a3 a12
+    have b1 : ¬ v129 := un3x1 c180 b0 g11
+    have b2 : ¬ v52 := un3x0 c332 b0 a10
+    have b3 : v138 := up4x3 c106 g4 b2 a9
+    have b4 : v136 := up4x3 c294 g4 b2 a9
+    have b5 : ¬ v204 := un4x1 c485 b4 a3 a7
+    have b6 : v222 := up4x3 c728 b3 a3 a8
+    have b7 : v252 := up4x1 c281 b5 g13 a0
+    have b8 : ¬ v238 := un3x1 c700 g12 b7
+    have b9 : v181 := up4x2 c115 b3 b1 b8
+    have b10 : ¬ v98 := un3x0 c209 b9 a6
+    have b11 : ¬ v43 := un4x0 c595 g4 a5 b10
+    have b12 : v254 := up4x3 c630 b11 a4 b8
+    have b13 : v227 := up4x2 c355 b6 b12 a0
+    have b14 : ¬ v46 := un3x1 c378 b11 a2
+    have b15 : v209 := up4x1 c1 b14 g13 a0
+    have b16 : ¬ v175 := un3x1 c243 a1 b13
+    exact c308 b3 b15 a3 b16
+  have c821 : (¬ v261) → v96 → (¬ v200) → v0 → v221 → (¬ v216) → v89 → v226 → (¬ v54) → (¬ v142) → (¬ v198) → v237 → (¬ v173) → (¬ v87) → v128 → v103 → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : ¬ v174 := un3x1 c616 a1 a7
+    have b1 : ¬ v53 := un3x0 c415 a1 g17
+    have b2 : ¬ v30 := un3x0 c423 a1 g17
+    have b3 : v170 := up4x3 c511 g4 b1 g15
+    have b4 : v168 := up4x3 c640 g4 b1 g15
+    have b5 : v189 := up4x1 c721 b3 g13 a0
+    have b6 : v127 := fromNegation (fun z => c820 a0 a1 a2 z a10 b1 a11 b0 a12 a13 a14 a15 a16)
+    have b7 : ¬ v86 := un3x0 c273 b6 g17
+    have b8 : ¬ v61 := un3x0 c582 b6 g17
+    have b9 : v52 := up4x1 c631 g4 b7 g14
+    have b10 : v64 := up3x1 c691 b9 a6
+    have b11 : v31 := fromNegation (fun z => c819 a0 a9 a2 a8 b6 z b4 b2 a5 a4 a7 a11 a6 b3 a10 b5 a3 b1)
+    have b12 : ¬ v23 := un3x1 c55 a3 b10
+    exact c300 b11 b12 b8 g14
+  have c822 : v31 → v0 → v89 → v127 → False := fun a0 a1 a2 a3 => by
+    have b0 : ¬ v86 := un3x0 c273 a3 g17
+    have b1 : ¬ v61 := un3x0 c582 a3 g17
+    have b2 : v52 := up4x1 c631 g4 b0 g14
+    have b3 : v64 := up3x1 c691 b2 a2
+    have b4 : ¬ v23 := un3x1 c55 a1 b3
+    exact c300 a0 b4 b1 g14
+  have c823 : v31 → (¬ v261) → (¬ v200) → v0 → v226 → (¬ v172) → (¬ v54) → (¬ v198) → (¬ v24) → (¬ v173) → (¬ v87) → (¬ v6) → v128 → v103 → v89 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v127 := un4x3 c822 a0 a3 a14
+    have b1 : v86 := up4x1 c429 a13 b0 a5
+    have b2 : ¬ v52 := un3x0 c332 b1 a12
+    have b3 : ¬ v4 := un4x0 c587 a11 b2 a10
+    have b4 : v43 := fromNegation (fun z => c816 z a7 a2 a1 b3)
+    have b5 : v138 := up4x3 c106 g4 b2 a10
+    have b6 : v136 := up4x3 c294 g4 b2 a10
+    have b7 : v69 := up4x2 c540 b4 a8 a5
+    have b8 : v79 := up3x1 c553 b7 g17
+    have b9 : v222 := up4x3 c728 b5 b0 a9
+    have b10 : ¬ v174 := un3x1 c272 b7 a4
+    have b11 : ¬ v26 := un3x1 c317 a3 b8
+    have b12 : ¬ v204 := un4x1 c485 b6 b0 b10
+    have b13 : v252 := up4x1 c281 b12 g13 a1
+    have b14 : ¬ v81 := un3x0 c316 b9 b13
+    have b15 : v104 := up4x2 c336 g4 a6 b12
+    exact c16 a0 b15 b11 b14
+  have c824 : (¬ v261) → (¬ v6) → (¬ v200) → (¬ v173) → (¬ v172) → v226 → (¬ v96) → (¬ v127) → (¬ v198) → (¬ v24) → (¬ v87) → v128 → v103 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v86 := up4x1 c429 a12 a7 a4
+    have b1 : ¬ v52 := un3x0 c332 b0 a11
+    have b2 : ¬ v4 := un4x0 c587 a1 b1 a10
+    have b3 : v43 := fromNegation (fun z => c816 z a8 a2 a0 b2)
+    have b4 : v138 := up4x3 c106 g4 b1 a10
+    have b5 : v136 := up4x3 c294 g4 b1 a10
+    have b6 : v140 := up4x3 c296 g4 b1 a10
+    have b7 : v90 := up4x3 c451 b3 g4 b1
+    have b8 : v69 := up4x2 c540 b3 a9 a4
+    have b9 : ¬ v152 := un4x1 c643 b7 a6 a3
+    have b10 : v163 := up4x1 c670 b6 g13 a0
+    have b11 : v222 := up4x3 c728 b4 a7 a3
+    have b12 : ¬ v174 := un3x1 c272 b8 a5
+    have b13 : ¬ v204 := un4x1 c485 b5 a7 b12
+    have b14 : v252 := up4x1 c281 b13 g13 a0
+    have b15 : ¬ v238 := un3x1 c700 g12 b14
+    have b16 : v254 := up4x3 c531 b6 b9 b15
+    have b17 : v227 := up4x2 c355 b11 b16 a0
+    have b18 : ¬ v175 := un3x1 c425 b8 b17
+    have b19 : ¬ v93 := un4x0 c67 b10 a6 b18
+    have b20 : ¬ v209 := un4x1 c308 b4 a7 b18
+    have b21 : ¬ v19 := un4x0 c583 a1 b1 b19
+    exact c304 b21 b20 g13 a0
+  have c825 : v237 → (¬ v61) → (¬ v98) → (¬ v238) → (¬ v23) → (¬ v209) → (¬ v200) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : v46 := up4x0 c1 a5 g13 a7
+    have b1 : v106 := up4x0 c75 a5 g13 a7
+    have b2 : v43 := up3x0 c378 b0 a6
+    have b3 : v181 := up4x2 c621 b1 a2 a3
+    have b4 : v129 := up4x3 c647 b2 a4 a1
+    exact c86 b4 b3 a0
+  have c826 : v209 → (¬ v31) → v237 → (¬ v261) → v104 → (¬ v88) → v43 → (¬ v98) → (¬ v238) → v168 → v89 → (¬ v23) → (¬ v142) → (¬ v61) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : v63 := up4x2 c68 a6 a11 a12
+    have b1 : v29 := up4x1 c113 a6 a5 a12
+    have b2 : ¬ v1 := un3x0 c479 b1 a10
+    have b3 : v129 := up4x3 c647 a6 a11 a13
+    have b4 : ¬ v181 := un3x1 c86 b3 a2
+    have b5 : ¬ v106 := un4x0 c621 a7 b4 a8
+    have b6 : v239 := up4x3 c77 a9 a0 b4
+    have b7 : v210 := up4x3 c518 b2 a1 b5
+    have b8 : v227 := up4x2 c657 b7 g22 a3
+    have b9 : ¬ v255 := un3x2 c733 g12 b6
+    have b10 : v205 := up4x1 c427 b7 b9 a3
+    have b11 : ¬ v146 := un3x1 c536 b0 b8
+    exact c96 a4 b10 a5 b11
+  have c827 : (¬ v261) → v252 → v127 → (¬ v96) → (¬ v54) → (¬ v6) → (¬ v173) → v97 → (¬ v31) → (¬ v198) → (¬ v200) → (¬ v88) → v168 → (¬ v98) → v237 → v89 → (¬ v23) → (¬ v142) → (¬ v61) → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
+    have b0 : ¬ v238 := un3x1 c700 g12 a1
+    have b1 : v209 := fromNegation (fun z => c825 a14 a18 a13 b0 a16 z a10 a0)
+    have b2 : ¬ v204 := un4x0 c81 a1 g10 a19
+    have b3 : v104 := up4x2 c336 g4 a4 b2
+    have b4 : ¬ v43 := fun z => c826 b1 a8 a14 a0 b3 a11 z a13 b0 a12 a15 a16 a17 a18
+    have b5 : v4 := up4x0 c136 b4 a9 b0
+    have b6 : v254 := up4x3 c630 b4 a9 b0
+    have b7 : v1 := up3x0 c120 b5 a8
+    have b8 : ¬ v30 := un3x1 c529 b7 a7
+    have b9 : v222 := up4x3 c168 b8 a3 a6
+    have b10 : v227 := up4x2 c355 b9 b6 a0
+    have b11 : ¬ v175 := un3x1 c567 a2 b10
+    have b12 : ¬ v106 := un4x0 c44 b1 a3 b11
+    have b13 : ¬ v51 := un4x0 c313 b8 a3 b11
+    have b14 : ¬ v5 := un4x0 c386 a5 a4 b12
+    exact c271 b14 b13 g13 a0
+  have c828 : (¬ v261) → (¬ v173) → (¬ v200) → (¬ v142) → (¬ v216) → v0 → v226 → (¬ v172) → (¬ v87) → v128 → v135 → (¬ v178) → (¬ v149) → v141 → (¬ v62) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : v221 := up4x3 c365 g2 g0 a1
+    have b1 : ¬ v250 := un3x1 c502 b0 g9
+    have b2 : v103 := fromNegation (fun z => c814 z a1 a2 b1 a11 a0 a5 a4 a7 a9 a8 a12 a13 a10 a3 a14 a6)
+    have b3 : v97 := up4x2 c388 b2 g0 a11
+    have b4 : v89 := up4x2 c505 b2 g0 a12
+    have b5 : ¬ v54 := un3x0 c732 b2 g0
+    have b6 : ¬ v198 := fun z => c815 a0 z a2 a1 a3 a5 b0 b4 b2 a10
+    have b7 : v237 := up3x2 c334 b6 g0
+    have b8 : ¬ v96 := fun z => c821 a0 z a2 a5 b0 a4 b4 a6 b5 a3 b6 b7 a1 a8 a9 b2 a7
+    have b9 : v53 := up4x1 c597 g4 b8 a7
+    have b10 : ¬ v6 := un3x0 c662 b9 b3
+    have b11 : v70 := up3x1 c116 b9 b3
+    have b12 : ¬ v98 := un3x1 c459 b9 g11
+    have b13 : ¬ v24 := un3x1 c646 a5 b11
+    have b14 : ¬ v31 := fun z => c823 z a0 a2 a5 a6 a7 b5 b6 b13 a1 a8 b10 a9 b2 b4
+    have b15 : v127 := fromNegation (fun z => c824 a0 b10 a2 a1 a7 a6 b8 z b6 b13 a8 a9 b2)
+    have b16 : ¬ v86 := un3x0 c273 b15 g17
+    have b17 : ¬ v174 := un3x1 c506 b15 a6
+    have b18 : ¬ v61 := un3x0 c582 b15 g17
+    have b19 : v52 := up4x1 c631 g4 b16 g14
+    have b20 : v64 := up3x1 c691 b19 b4
+    have b21 : ¬ v88 := un2x0 c792 b15
+    have b22 : ¬ v23 := un3x1 c55 a5 b20
+    have b23 : v168 := up4x3 c214 b22 b18 g14
+    have b24 : ¬ v252 := fun z => c827 a0 z b15 b8 b5 b10 a1 b3 b14 b6 a2 b21 b23 b12 b7 b4 b22 a3 b18 a4
+    have b25 : v21 := up4x0 c3 b24 g13 a0
+    have b26 : v204 := up4x0 c281 b24 g13 a0
+    have b27 : v106 := up4x3 c739 b25 b10 b5
+    have b28 : ¬ v206 := fun z => c748 z a0 b27 b15 b8
+    have b29 : ¬ v104 := un4x0 c114 b26 b8 b17
+    exact c344 b10 b5 b29 b28
+  have c829 : (¬ v261) → (¬ v198) → (¬ v200) → v103 → (¬ v69) → (¬ v172) → (¬ v87) → v0 → v128 → v53 → (¬ v127) → (¬ v178) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v97 := up4x2 c388 a3 g0 a11
+    have b1 : v86 := up4x1 c429 a3 a10 a5
+    have b2 : ¬ v6 := un3x0 c662 a9 b0
+    have b3 : v70 := up3x1 c116 a9 b0
+    have b4 : ¬ v52 := un3x0 c332 b1 a8
+    have b5 : ¬ v4 := un4x0 c587 b2 b4 a6
+    have b6 : ¬ v24 := un3x1 c646 a7 b3
+    have b7 : v43 := fromNegation (fun z => c816 z a1 a2 a0 b5)
+    exact c540 b7 b6 a4 a5
+  have c830 : (¬ v69) → v0 → (¬ v200) → (¬ v178) → (¬ v198) → (¬ v261) → (¬ v172) → (¬ v87) → v128 → (¬ v216) → v173 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : v237 := up3x2 c334 a4 g0
+    have b1 : v221 := up3x1 c46 g24 b0
+    have b2 : ¬ v127 := un3x0 c297 a10 b1
+    have b3 : ¬ v96 := un3x0 c674 a10 b1
+    have b4 : v53 := up4x1 c597 g4 b3 a6
+    have b5 : ¬ v34 := fun z => c774 z a0 a2 a3 a1 b4 a6
+    have b6 : ¬ v103 := fun z => c829 a5 a4 a2 z a0 a6 a7 a1 a8 b4 b2 a3
+    have b7 : v54 := up4x1 c260 g4 b6 a2
+    have b8 : v124 := up4x1 c673 b5 g13 a5
+    have b9 : v74 := up2x0 c771 b7
+    have b10 : ¬ v25 := un3x1 c579 a1 b9
+    have b11 : v102 := up4x1 c627 b8 g10 a9
+    exact c813 b6 a4 a2 a1 b10 a3 a0 a5 b11
+  have c831 : v244 → v127 → v173 → False := fun a0 a1 a2 => by
+    have b0 : ¬ v221 := un3x2 c297 a1 a2
+    have b1 : v250 := up4x3 c244 g1 a0 b0
+    have b2 : ¬ v229 := un3x0 c589 b1 g9
+    have b3 : v213 := up4x2 c692 g0 g10 b2
+    exact c734 a1 g17 b3
+  have c832 : v31 → v209 → (¬ v87) → v141 → v173 → (¬ v239) → v124 → (¬ v261) → (¬ v200) → (¬ v25) → (¬ v178) → v221 → v0 → v102 → (¬ v23) → (¬ v69) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
+    have b0 : v63 := up4x3 c473 a0 a13 a14
+    have b1 : v24 := up4x2 c628 a0 a13 a15
+    have b2 : ¬ v70 := un3x2 c646 a12 b1
+    have b3 : ¬ v143 := un3x1 c348 b0 a11
+    have b4 : ¬ v75 := un4x0 c481 g0 b2 a10
+    have b5 : v246 := up4x3 c232 a9 b4 a8
+    have b6 : v255 := up4x2 c36 b5 a5 a7
+    have b7 : ¬ v223 := un3x1 c145 a4 b6
+    have b8 : ¬ v138 := un4x0 c513 a1 b3 b7
+    have b9 : v88 := up4x1 c517 a6 b3 b7
+    have b10 : ¬ v52 := un3x0 c23 b9 a3
+    exact c106 g4 b10 a2 b8
+  have c833 : (¬ v261) → (¬ v63) → (¬ v200) → (¬ v103) → (¬ v111) → (¬ v223) → v102 → (¬ v7) → v1 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v11 := un4x0 c147 a6 a7 a1
+    have b1 : ¬ v32 := un4x1 c477 a8 a7 a1
+    have b2 : ¬ v5 := un4x0 c491 b0 a3 a2
+    have b3 : ¬ v51 := un4x0 c675 b1 a4 a5
+    exact c271 b2 b3 g13 a0
+  have c834 : (¬ v103) → v141 → (¬ v200) → (¬ v261) → (¬ v87) → v173 → (¬ v239) → (¬ v178) → v0 → (¬ v69) → v244 → v128 → (¬ v127) → (¬ v216) → (¬ v172) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v106 := un3x1 c680 a0 a2
+    have b1 : v209 := up4x1 c75 b0 g13 a3
+    have b2 : v54 := up4x1 c260 g4 a0 a2
+    have b3 : v53 := up3x0 c490 b2 g15
+    have b4 : v74 := up2x0 c771 b2
+    have b5 : ¬ v34 := fun z => c774 z a9 a2 a7 a8 b3 a14
+    have b6 : v55 := up3x1 c394 b2 b4
+    have b7 : ¬ v25 := un3x1 c579 a8 b4
+    have b8 : v124 := up4x1 c673 b5 g13 a3
+    have b9 : v102 := up4x1 c627 b8 g10 a13
+    have b10 : v61 := up4x2 c18 b2 b9 a12
+    have b11 : ¬ v177 := un3x2 c92 b10 a11
+    have b12 : ¬ v7 := un3x0 c224 b10 a11
+    have b13 : ¬ v23 := un3x0 c554 b10 a11
+    have b14 : ¬ v213 := un3x2 c13 a5 b11
+    have b15 : v229 := up4x3 c692 g0 g10 b14
+    have b16 : ¬ v250 := un3x1 c589 b15 g9
+    have b17 : v221 := up4x2 c244 g1 a10 b16
+    have b18 : ¬ v111 := un3x1 c470 b6 b17
+    have b19 : ¬ v31 := fun z => c832 z b1 a4 a1 a5 a6 b8 a3 a2 b7 a7 b17 a8 b9 b13 a9
+    have b20 : v246 := up4x3 c166 b19 a0 a2
+    have b21 : v1 := up4x0 c620 b19 a0 a2
+    have b22 : v255 := up4x2 c36 b20 a6 a3
+    have b23 : ¬ v223 := un3x1 c145 a5 b22
+    have b24 : v63 := fromNegation (fun z => c833 a3 z a2 a0 b18 b23 b9 b12 b21)
+    have b25 : ¬ v143 := un3x1 c348 b24 b17
+    have b26 : ¬ v138 := un4x0 c513 b1 b25 b23
+    have b27 : v88 := up4x1 c517 b8 b25 b23
+    have b28 : ¬ v52 := un3x0 c23 b27 a1
+    exact c106 g4 b28 a4 b26
+  have c835 : v244 → v138 → v53 → v88 → v173 → v209 → (¬ v239) → (¬ v261) → (¬ v200) → (¬ v69) → (¬ v172) → (¬ v87) → (¬ v52) → v0 → v97 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : v70 := up3x1 c116 a2 a14
+    have b1 : ¬ v177 := un3x2 c380 a2 a14
+    have b2 : ¬ v24 := un3x1 c646 a13 b0
+    have b3 : ¬ v6 := un3x0 c662 a2 a14
+    have b4 : ¬ v213 := un3x2 c13 a4 b1
+    have b5 : ¬ v43 := un4x0 c540 b2 a9 a10
+    have b6 : ¬ v4 := un4x0 c587 b3 a12 a11
+    have b7 : v229 := up4x3 c692 g0 g10 b4
+    have b8 : v246 := up4x3 c312 b6 b5 a8
+    have b9 : ¬ v250 := un3x1 c589 b7 g9
+    have b10 : v255 := up4x2 c36 b8 a6 a7
+    have b11 : ¬ v223 := un3x1 c145 a4 b10
+    have b12 : v221 := up4x2 c244 g1 a0 b9
+    have b13 : ¬ v143 := un3x1 c439 a3 b12
+    exact c513 a1 a5 b13 b11
+  have c836 : v244 → v96 → v173 → False := fun a0 a1 a2 => by
+    have b0 : ¬ v221 := un3x2 c674 a1 a2
+    have b1 : v250 := up4x3 c244 g1 a0 b0
+    have b2 : ¬ v229 := un3x0 c589 b1 g9
+    have b3 : v213 := up4x2 c692 g0 g10 b2
+    exact c726 a1 g17 b3
+  have c837 : (¬ v261) → (¬ v200) → v226 → (¬ v215) → False := fun a0 a1 a2 a3 => by
+    have b0 : v244 := up4x1 c731 a1 g13 a0
+    have b1 : v233 := up4x3 c295 g1 b0 g8
+    have b2 : v236 := up3x1 c306 b1 g9
+    have b3 : ¬ v172 := un3x0 c463 g1 b0
+    have b4 : ¬ v142 := un3x0 c501 g1 b0
+    have b5 : ¬ v80 := un3x0 c544 g1 b0
+    have b6 : ¬ v149 := un3x0 c696 b1 g9
+    have b7 : ¬ v178 := un3x0 c710 b1 g9
+    have b8 : ¬ v216 := un3x1 c33 g17 b2
+    have b9 : v0 := fromNegation (fun z => c767 b0 z b3 b5 b8 a0 a1 b7 a2 a3)
+    have b10 : v135 := fromNegation (fun z => c805 z a0 a1 b8 a3 b3 b6 b9 b7 a2 b4 b0)
+    have b11 : ¬ v87 := un3x0 c29 b10 g0
+    have b12 : v141 := up4x2 c117 b10 g0 g8
+    have b13 : ¬ v62 := un3x0 c153 b10 g0
+    have b14 : v128 := up4x2 c615 b10 g0 b7
+    have b15 : v173 := fromNegation (fun z => c828 a0 z a1 b4 b8 b9 a2 b3 b11 b14 b10 b7 b6 b12 b13)
+    have b16 : ¬ v127 := un3x1 c831 b0 b15
+    have b17 : ¬ v96 := un3x1 c836 b0 b15
+    have b18 : v53 := up4x1 c597 g4 b17 b3
+    have b19 : ¬ v69 := un3x1 c766 b0 b15
+    have b20 : v198 := fromNegation (fun z => c830 b19 b9 a1 b7 z a0 b3 b11 b14 b8 b15)
+    have b21 : ¬ v239 := un3x2 c444 g2 b20
+    have b22 : v103 := fromNegation (fun z => c834 z b12 a1 a0 b11 b15 b21 b7 b9 b19 b0 b14 b16 b8 b3)
+    have b23 : v97 := up4x2 c388 b22 g0 b7
+    have b24 : v86 := up4x1 c429 b22 b16 b3
+    have b25 : v70 := up3x1 c116 b18 b23
+    have b26 : ¬ v52 := un3x0 c332 b24 b14
+    have b27 : v88 := up4x2 c611 g4 b26 b4
+    have b28 : ¬ v24 := un3x1 c646 b9 b25
+    have b29 : v138 := up4x3 c106 g4 b26 b11
+    have b30 : ¬ v43 := un4x0 c540 b28 b19 b3
+    have b31 : ¬ v209 := fun z => c835 b0 b29 b18 b27 b15 z b21 a0 a1 b19 b3 b11 b26 b9 b23
+    have b32 : v46 := up4x0 c1 b31 g13 a0
+    exact c378 b30 b32 a1
+  have c838 : v200 → v173 → v135 → v88 → (¬ v222) → (¬ v178) → v61 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v143 := up4x2 c59 a2 a0 a4
+    have b1 : ¬ v221 := un3x2 c439 a3 b0
+    have b2 : v128 := up4x2 c615 a2 g0 a5
+    have b3 : ¬ v177 := un3x2 c92 a6 b2
+    have b4 : ¬ v213 := un3x2 c13 a1 b3
+    have b5 : ¬ v192 := un3x1 c138 g10 b4
+    have b6 : v249 := up4x3 c196 a0 b5 b1
+    have b7 : v229 := up4x3 c692 g0 g10 b4
+    have b8 : v250 := up3x1 c150 b6 g23
+    exact c589 b7 b8 g9
+  have c839 : (¬ v202) → v200 → (¬ v222) → v97 → v88 → v53 → (¬ v135) → v49 → (¬ v69) → v134 → v173 → v0 → v111 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v70 := up3x1 c116 a5 a3
+    have b1 : ¬ v177 := un3x2 c380 a5 a3
+    have b2 : ¬ v24 := un3x1 c646 a11 b0
+    have b3 : ¬ v6 := un3x0 c662 a5 a3
+    have b4 : ¬ v213 := un3x2 c13 a10 b1
+    have b5 : ¬ v192 := un3x1 c138 g10 b4
+    have b6 : ¬ v36 := un4x0 c222 a9 b2 a8
+    have b7 : v2 := up4x0 c225 b6 a6 a0
+    have b8 : v229 := up4x3 c692 g0 g10 b4
+    have b9 : ¬ v250 := un3x1 c589 b8 g9
+    have b10 : ¬ v249 := un3x0 c150 b9 g23
+    have b11 : v221 := up4x2 c196 a1 b5 b10
+    have b12 : ¬ v143 := un3x1 c439 a4 b11
+    have b13 : ¬ v55 := un3x0 c470 a12 b11
+    have b14 : ¬ v37 := un4x1 c718 b7 b3 b13
+    exact c83 a7 b14 b12 a2
+  have c840 : v200 → v96 → v173 → False := fun a0 a1 a2 => by
+    have b0 : ¬ v221 := un3x2 c674 a1 a2
+    have b1 : ¬ v213 := un3x2 c726 a1 g17
+    have b2 : ¬ v192 := un3x1 c138 g10 b1
+    have b3 : v249 := up4x3 c196 a0 b2 b0
+    have b4 : v229 := up4x3 c692 g0 g10 b1
+    have b5 : v250 := up3x1 c150 b3 g23
+    exact c589 b4 b5 g9
+  have c841 : (¬ v261) → (¬ v55) → (¬ v52) → (¬ v6) → (¬ v36) → v20 → v53 → v111 → (¬ v222) → v200 → v49 → (¬ v69) → v134 → v173 → v0 → v97 → v61 → (¬ v178) → v221 → v42 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 => by
+    have b0 : v88 := up4x3 c693 a19 g4 a2
+    have b1 : ¬ v135 := fun z => c838 a9 a13 z b0 a8 a17 a16
+    have b2 : v202 := fromNegation (fun z => c839 z a9 a8 a15 b0 a6 b1 a10 a11 a12 a13 a14 a7)
+    have b3 : v87 := up4x2 c226 g4 a2 b1
+    have b4 : v209 := up4x1 c321 b2 g13 a0
+    have b5 : ¬ v143 := un3x1 c439 b0 a18
+    have b6 : ¬ v138 := un3x1 c575 b3 b4
+    have b7 : v37 := up4x1 c83 a10 b5 a8
+    have b8 : v2 := up4x1 c550 a5 a4 b6
+    exact c718 b8 b7 a3 a1
+  have c842 : (¬ v261) → v53 → v173 → v49 → v0 → v200 → (¬ v216) → v134 → v97 → v103 → (¬ v69) → v198 → (¬ v24) → v221 → (¬ v178) → (¬ v36) → (¬ v6) → v20 → v42 → v184 → (¬ v127) → (¬ v149) → (¬ v26) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 => by
+    have b0 : ¬ v238 := un3x2 c624 g2 a11
+    have b1 : ¬ v244 := un3x2 c707 g2 a5
+    have b2 : v118 := up4x0 c374 b1 g13 a0
+    have b3 : v252 := up4x1 c437 b0 g13 a0
+    have b4 : ¬ v222 := un3x1 c52 a2 b3
+    have b5 : v81 := up4x2 c165 a3 a22 b4
+    have b6 : v111 := up4x2 c200 a9 a5 b4
+    have b7 : ¬ v55 := un3x0 c470 b6 a13
+    have b8 : v64 := up4x2 c48 b5 a13 a21
+    have b9 : ¬ v23 := un3x1 c55 a4 b8
+    have b10 : v61 := up4x2 c142 a18 b9 a20
+    have b11 : ¬ v130 := un3x1 c351 b10 a19
+    have b12 : v52 := fromNegation (fun z => c841 a0 b7 z a16 a15 a17 a1 b6 b4 a5 a3 a10 a7 a2 a4 a8 b10 a14 a13 a18)
+    have b13 : ¬ v87 := un3x1 c198 b12 a7
+    have b14 : v86 := up4x2 c247 a9 a11 b11
+    have b15 : ¬ v128 := un3x2 c332 b12 b14
+    have b16 : ¬ v143 := un4x0 c405 a13 b15 a14
+    have b17 : ¬ v135 := un4x0 c615 g0 b15 a14
+    have b18 : v88 := up4x1 c126 b2 b16 b4
+    have b19 : ¬ v29 := un4x0 c194 b18 a12 a10
+    have b20 : v202 := up4x3 c551 b19 b13 b17
+    have b21 : v138 := up4x3 c581 a3 b19 b13
+    have b22 : ¬ v141 := un3x2 c23 b12 b18
+    have b23 : ¬ v209 := un4x1 c309 b21 b22 a6
+    exact c321 b20 b23 g13 a0
+  have c843 : v226 → v200 → v103 → v121 → (¬ v127) → (¬ v86) → v61 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v132 := up4x3 c578 a2 a1 a5
+    have b1 : ¬ v189 := un3x2 c711 a6 b0
+    have b2 : v174 := up4x3 c730 a3 a5 a4
+    exact c417 b2 b1 a0
+  have c844 : v226 → v200 → v42 → v173 → v53 → (¬ v240) → (¬ v261) → (¬ v149) → (¬ v178) → (¬ v216) → (¬ v25) → v49 → v0 → v134 → v103 → v20 → v56 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : v97 := up4x2 c388 a14 g0 a8
+    have b1 : v109 := up4x2 c548 a14 g0 g8
+    have b2 : v79 := up3x1 c637 a16 b1
+    have b3 : ¬ v6 := un3x0 c662 a4 b0
+    have b4 : v70 := up3x1 c116 a4 b0
+    have b5 : ¬ v26 := un3x1 c317 a12 b2
+    have b6 : ¬ v177 := un3x2 c380 a4 b0
+    have b7 : ¬ v24 := un3x1 c646 a12 b4
+    have b8 : ¬ v213 := un3x2 c13 a3 b6
+    have b9 : ¬ v192 := un3x1 c138 g10 b8
+    have b10 : v229 := up4x3 c692 g0 g10 b8
+    have b11 : ¬ v250 := un3x1 c589 b10 g9
+    have b12 : ¬ v249 := un3x0 c150 b11 g23
+    have b13 : v221 := up4x2 c196 a1 b9 b12
+    have b14 : ¬ v127 := un3x0 c297 a3 b13
+    have b15 : v184 := up4x2 c478 g2 a1 b12
+    have b16 : ¬ v69 := un3x0 c507 a3 b13
+    have b17 : ¬ v36 := un4x0 c222 a13 b7 b16
+    have b18 : ¬ v198 := fun z => c842 a6 a4 a3 a11 a12 a1 a9 a13 b0 a14 b16 z b7 b13 a8 b17 b3 a15 a2 b15 b14 a7 b5
+    have b19 : v75 := up4x1 c76 a10 b18 a5
+    have b20 : v135 := up4x1 c236 b17 b18 a5
+    have b21 : v64 := up4x2 c239 b19 g0 a7
+    have b22 : v237 := up3x2 c334 b18 g0
+    have b23 : v204 := up3x2 c561 b18 a1
+    have b24 : v128 := up4x2 c615 b20 g0 a8
+    have b25 : ¬ v87 := un3x0 c29 b20 g0
+    have b26 : ¬ v23 := un3x1 c55 a12 b21
+    have b27 : ¬ v252 := un4x1 c81 b23 g10 a9
+    have b28 : v61 := up4x2 c142 a2 b26 b14
+    have b29 : v121 := up4x0 c580 b27 g13 a6
+    have b30 : v86 := fromNegation (fun z => c843 a0 a1 a14 b29 b14 z b28)
+    have b31 : ¬ v52 := un3x0 c332 b30 b24
+    have b32 : ¬ v4 := un4x0 c587 b3 b31 b25
+    have b33 : v88 := up4x3 c693 a2 g4 b31
+    have b34 : ¬ v142 := un3x1 c87 b33 g1
+    have b35 : v140 := up4x3 c296 g4 b31 b25
+    have b36 : v43 := up4x1 c361 b32 b18 a5
+    have b37 : v217 := up4x2 c387 b35 b34 a5
+    have b38 : v172 := up4x3 c540 b36 b7 b16
+    exact c614 b38 b37 b22
+  have c845 : v0 → (¬ v69) → v102 → (¬ v178) → (¬ v198) → (¬ v240) → (¬ v103) → (¬ v25) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : v31 := up4x0 c38 a6 a4 a5
+    have b1 : v75 := up4x1 c76 a7 a4 a5
+    have b2 : v70 := up4x2 c481 b1 g0 a3
+    have b3 : v24 := up4x2 c628 b0 a2 a1
+    exact c646 a0 b3 b2
+  have c846 : (¬ v261) → v221 → v173 → (¬ v70) → (¬ v52) → v76 → v134 → v93 → (¬ v6) → v49 → v153 → (¬ v178) → (¬ v135) → v62 → v53 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v97 := un3x2 c116 a14 a3
+    have b1 : ¬ v90 := un4x0 c454 a10 b0 a11
+    have b2 : ¬ v203 := un4x1 c521 a5 a3 a11
+    have b3 : ¬ v137 := un4x1 c618 a13 a3 a11
+    have b4 : v156 := up4x3 c398 a8 a4 b1
+    have b5 : v202 := up3x2 c438 a12 b4
+    have b6 : v163 := up4x1 c687 b4 g13 a0
+    have b7 : ¬ v205 := un3x1 c705 b2 g21
+    have b8 : v255 := up4x2 c379 b5 b7 a0
+    have b9 : v36 := up4x1 c741 a9 b3 g25
+    have b10 : ¬ v223 := un3x1 c145 a2 b8
+    have b11 : v55 := up4x3 c267 b9 a6 g4
+    have b12 : ¬ v111 := un3x1 c470 b11 a1
+    exact c141 a7 b6 b12 b10
+  have c847 : (¬ v138) → (¬ v216) → (¬ v222) → (¬ v261) → (¬ v6) → v49 → v221 → v154 → (¬ v52) → v37 → (¬ v29) → v20 → v93 → (¬ v69) → v134 → v0 → (¬ v135) → v173 → v153 → (¬ v178) → v76 → v62 → v53 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 => by
+    have b0 : v70 := fromNegation (fun z => c846 a3 a6 a17 z a8 a20 a14 a12 a4 a5 a18 a19 a16 a21 a22)
+    have b1 : ¬ v24 := un3x1 c646 a15 b0
+    have b2 : ¬ v36 := un4x0 c222 a14 b1 a13
+    have b3 : v2 := up4x1 c550 a11 b2 a0
+    have b4 : v1 := up3x0 c644 b3 a10
+    have b5 : v55 := up4x3 c718 b3 a9 a4
+    have b6 : ¬ v111 := un3x1 c470 b5 a6
+    have b7 : v32 := up4x1 c663 a5 b6 a2
+    have b8 : ¬ v90 := un4x0 c412 a7 b6 a2
+    have b9 : ¬ v109 := un3x2 c418 b4 b7
+    have b10 : ¬ v163 := un4x1 c495 a12 b9 a1
+    have b11 : ¬ v156 := un4x0 c687 b10 g13 a3
+    exact c398 a4 a8 b8 b11
+  have c848 : v236 → (¬ v261) → v37 → (¬ v178) → (¬ v222) → (¬ v216) → (¬ v52) → v102 → v134 → v49 → v209 → v154 → v221 → v53 → (¬ v29) → v20 → v93 → (¬ v69) → v0 → (¬ v135) → v173 → v153 → v76 → (¬ v23) → v87 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 => by
+    have b0 : ¬ v138 := un3x1 c575 a24 a10
+    have b1 : v62 := up4x2 c440 a9 a23 b0
+    have b2 : v6 := fromNegation (fun z => c847 b0 a5 a4 a1 z a9 a12 a11 a6 a2 a14 a15 a16 a17 a8 a18 a19 a20 a21 a3 a22 b1 a13)
+    have b3 : ¬ v54 := un3x1 c399 b2 a7
+    have b4 : v106 := up4x3 c539 a9 g4 b3
+    have b5 : ¬ v97 := un3x2 c662 b2 a13
+    have b6 : v180 := up4x3 c43 b4 a10 b5
+    have b7 : v109 := up4x2 c45 b4 a10 a5
+    have b8 : ¬ v55 := un3x1 c455 b2 b7
+    have b9 : ¬ v70 := un3x0 c594 b6 a0
+    have b10 : ¬ v137 := un4x1 c618 b1 b9 a3
+    have b11 : v36 := up4x1 c741 a9 b10 g25
+    exact c267 b11 a8 g4 b8
+  have c849 : (¬ v103) → (¬ v222) → v221 → v154 → v74 → v102 → (¬ v52) → (¬ v261) → v134 → (¬ v178) → v236 → (¬ v216) → v53 → v49 → v20 → (¬ v69) → v0 → v173 → v153 → v76 → v200 → v42 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
+    have b0 : ¬ v29 := un3x1 c651 g4 a6
+    have b1 : v88 := up4x3 c693 a21 g4 a6
+    have b2 : v93 := up4x3 c159 a13 g4 a6
+    have b3 : ¬ v23 := un3x1 c205 g4 b0
+    have b4 : ¬ v143 := un3x1 c439 b1 a2
+    have b5 : ¬ v135 := un4x0 c59 a20 b4 a1
+    have b6 : v37 := up4x1 c83 a13 b4 a1
+    have b7 : v87 := up4x2 c226 g4 a6 b5
+    have b8 : ¬ v209 := fun z => c848 a10 a7 b6 a9 a1 a11 a6 a5 a8 a13 z a3 a2 a12 b0 a14 b2 a15 a16 b5 a17 a18 a19 b3 b7
+    have b9 : ¬ v202 := un4x0 c321 b8 g13 a7
+    have b10 : ¬ v156 := un3x1 c438 b5 b9
+    have b11 : v54 := up4x1 c677 g4 a0 b9
+    have b12 : v55 := up3x1 c394 b11 a4
+    have b13 : ¬ v6 := un3x0 c399 b11 a5
+    have b14 : ¬ v111 := un3x1 c470 b12 a2
+    have b15 : v90 := up4x2 c398 b13 a6 b10
+    exact c412 b15 a3 b14 a1
+  have c850 : v49 → v0 → (¬ v178) → v221 → (¬ v87) → (¬ v222) → (¬ v69) → v102 → (¬ v103) → v74 → (¬ v127) → (¬ v209) → (¬ v135) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : v106 := up4x0 c75 a11 g13 a13
+    have b1 : ¬ v202 := un4x0 c321 a11 g13 a13
+    have b2 : v29 := up4x0 c551 a4 a12 b1
+    have b3 : v54 := up4x1 c677 g4 a8 b1
+    have b4 : v61 := up4x2 c18 b3 a7 a10
+    have b5 : v55 := up3x1 c394 b3 a9
+    have b6 : ¬ v111 := un3x1 c470 b5 a3
+    have b7 : ¬ v23 := un3x1 c610 a1 b4
+    have b8 : v32 := up4x1 c663 a0 b6 a5
+    have b9 : v105 := up3x0 c93 b0 g25
+    have b10 : v70 := up4x2 c480 b3 b9 a2
+    have b11 : ¬ v24 := un3x1 c646 a1 b10
+    have b12 : ¬ v88 := un4x1 c194 b2 b11 a6
+    have b13 : v143 := up4x2 c287 b0 b12 a5
+    have b14 : ¬ v63 := un3x0 c348 b13 a3
+    have b15 : v128 := up4x2 c405 b13 a3 a2
+    have b16 : ¬ v31 := un4x0 c473 a7 b7 b14
+    have b17 : ¬ v7 := un3x0 c224 b4 b15
+    have b18 : v1 := up4x0 c464 b16 a8 b1
+    exact c477 b18 b8 b17 b14
+  have c851 : (¬ v31) → v61 → (¬ v86) → (¬ v1) → (¬ v261) → v20 → v209 → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : v202 := up4x3 c464 a3 a0 a7
+    have b1 : v106 := up4x3 c636 a5 a3 a0
+    have b2 : v133 := up4x3 c685 b1 a6 a2
+    have b3 : v190 := up4x2 c254 g2 b0 a4
+    exact c601 a1 b2 b3
+  have c852 : v209 → (¬ v86) → v61 → v221 → (¬ v63) → v49 → v74 → (¬ v103) → (¬ v222) → (¬ v31) → v20 → (¬ v261) → v128 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v7 := un3x0 c224 a2 a12
+    have b1 : v1 := fromNegation (fun z => c851 a9 a2 a1 z a11 a10 a0 a7)
+    have b2 : ¬ v32 := un4x1 c477 b1 b0 a4
+    have b3 : v111 := up4x2 c663 a5 b2 a8
+    have b4 : ¬ v55 := un3x0 c470 b3 a3
+    have b5 : ¬ v54 := un3x0 c394 b4 a6
+    have b6 : v106 := up4x3 c539 a5 g4 b5
+    have b7 : v202 := up4x3 c677 g4 b5 a7
+    have b8 : v133 := up4x3 c685 b6 a0 a1
+    have b9 : v190 := up4x2 c254 g2 b7 a11
+    exact c601 a2 b8 b9
+  have c853 : v209 → (¬ v222) → v49 → v221 → v56 → v0 → (¬ v149) → (¬ v61) → (¬ v216) → v42 → (¬ v127) → v102 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : ¬ v54 := un4x0 c18 a11 a7 a10
+    have b1 : v23 := up4x1 c142 a9 a7 a10
+    have b2 : v106 := up4x3 c539 a2 g4 b0
+    have b3 : v109 := up4x2 c45 b2 a0 a8
+    have b4 : ¬ v64 := un3x2 c55 a5 b1
+    have b5 : v79 := up3x1 c637 a4 b3
+    have b6 : ¬ v81 := un4x0 c48 a3 b4 a6
+    have b7 : v26 := up4x1 c165 a2 b6 a1
+    exact c317 a5 b7 b5
+  have c854 : v88 → (¬ v69) → v0 → v52 → v117 → (¬ v178) → v209 → (¬ v87) → v49 → (¬ v247) → (¬ v23) → (¬ v216) → (¬ v6) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : ¬ v141 := un3x2 c23 a3 a0
+    have b1 : ¬ v138 := un4x0 c309 a6 b0 a11
+    have b2 : v62 := up4x2 c440 a8 a10 b1
+    have b3 : v29 := up4x1 c581 a8 a7 b1
+    have b4 : v24 := up4x2 c194 b3 a0 a1
+    have b5 : ¬ v70 := un3x2 c646 a2 b4
+    have b6 : ¬ v57 := un4x0 c403 a4 b5 a5
+    have b7 : ¬ v137 := un4x1 c618 b2 b5 a5
+    have b8 : ¬ v119 := un4x0 c359 a7 b7 g21
+    exact c402 a12 b6 b8 a9
+  have c855 : (¬ v103) → v74 → (¬ v222) → v49 → v0 → (¬ v6) → v20 → (¬ v261) → v102 → v221 → (¬ v178) → v118 → v52 → (¬ v87) → v117 → v209 → (¬ v69) → (¬ v247) → (¬ v216) → v56 → (¬ v149) → v42 → (¬ v127) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 => by
+    have b0 : v61 := fromNegation (fun z => c853 a15 a2 a3 a9 a19 a4 a20 z a18 a21 a22 a8)
+    have b1 : ¬ v23 := un3x1 c610 a4 b0
+    have b2 : ¬ v88 := fun z => c854 z a16 a4 a12 a14 a10 a15 a13 a3 a17 b1 a18 a5
+    have b3 : v143 := up4x2 c126 a11 b2 a2
+    have b4 : ¬ v63 := un3x0 c348 b3 a9
+    have b5 : v128 := up4x2 c405 b3 a9 a10
+    have b6 : ¬ v31 := un4x0 c473 a8 b1 b4
+    have b7 : v86 := fromNegation (fun z => c852 a15 z b0 a9 b4 a3 a1 a0 a2 b6 a6 a7 b5)
+    exact c332 a12 b7 b5
+  have c856 : (¬ v103) → v221 → v0 → (¬ v209) → v102 → (¬ v222) → v49 → (¬ v127) → v74 → v200 → (¬ v178) → (¬ v69) → (¬ v87) → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : v135 := fromNegation (fun z => c850 a6 a2 a10 a1 a12 a5 a11 a4 a0 a8 a7 a3 z a13)
+    have b1 : v143 := up4x2 c59 b0 a9 a5
+    have b2 : ¬ v202 := un4x0 c321 a3 g13 a13
+    have b3 : ¬ v63 := un3x0 c348 b1 a1
+    have b4 : v128 := up4x2 c405 b1 a1 a10
+    have b5 : v54 := up4x1 c677 g4 a0 b2
+    have b6 : v61 := up4x2 c18 b5 a4 a7
+    have b7 : ¬ v7 := un3x0 c224 b6 b4
+    have b8 : v55 := up3x1 c394 b5 a8
+    have b9 : ¬ v111 := un3x1 c470 b8 a1
+    have b10 : ¬ v23 := un3x0 c554 b6 b4
+    have b11 : v32 := up4x1 c663 a6 b9 a5
+    have b12 : ¬ v31 := un4x0 c473 a4 b10 b3
+    have b13 : ¬ v1 := un4x0 c477 b11 b7 b3
+    exact c464 b13 b12 a0 b2
+  have c857 : (¬ v149) → v49 → v0 → (¬ v222) → v221 → v102 → v48 → v74 → v236 → v20 → (¬ v261) → (¬ v178) → v118 → (¬ v103) → v117 → (¬ v69) → (¬ v247) → (¬ v216) → v56 → v42 → (¬ v127) → v200 → v134 → v154 → v53 → v173 → v153 → v76 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 => by
+    have b0 : v52 := fromNegation (fun z => c849 a13 a3 a4 a23 a7 a5 z a10 a22 a11 a8 a17 a24 a1 a9 a15 a2 a25 a26 a27 a21 a19)
+    have b1 : ¬ v87 := un3x1 c198 b0 a22
+    have b2 : v209 := fromNegation (fun z => c856 a13 a4 a2 z a5 a3 a1 a20 a7 a21 a11 a15 b1 a10)
+    have b3 : v61 := fromNegation (fun z => c853 b2 a3 a1 a4 a18 a2 a0 z a17 a19 a20 a5)
+    have b4 : v6 := fromNegation (fun z => c855 a13 a7 a3 a1 a2 z a9 a10 a5 a4 a11 a12 b0 b1 a14 b2 a15 a16 a17 a18 a0 a19 a20)
+    have b5 : v1 := up3x0 c383 b4 g4
+    have b6 : ¬ v54 := un3x1 c399 b4 a5
+    have b7 : v106 := up4x3 c539 a1 g4 b6
+    have b8 : ¬ v89 := un3x2 c591 b4 b0
+    have b9 : v202 := up4x3 c677 g4 b6 a13
+    have b10 : v29 := up4x1 c690 a6 b8 a0
+    have b11 : ¬ v86 := un3x2 c195 b5 b10
+    have b12 : v190 := up4x2 c254 g2 b9 a10
+    have b13 : ¬ v133 := un3x1 c601 b3 b12
+    exact c685 b7 b2 b11 b13
+  have c858 : v200 → (¬ v221) → (¬ v213) → False := fun a0 a1 a2 => by
+    have b0 : v229 := up4x3 c692 g0 g10 a2
+    have b1 : ¬ v192 := un3x1 c138 g10 a2
+    have b2 : v249 := up4x3 c196 a0 b1 a1
+    have b3 : ¬ v250 := un3x1 c589 b0 g9
+    exact c150 b2 b3 g23
+  have c859 : v213 → v49 → (¬ v87) → v0 → (¬ v247) → (¬ v178) → (¬ v6) → (¬ v216) → v117 → v209 → v61 → v102 → (¬ v69) → v20 → v48 → (¬ v149) → v52 → v118 → (¬ v222) → v236 → v177 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
+    have b0 : ¬ v128 := un3x1 c92 a10 a20
+    have b1 : ¬ v23 := un3x1 c610 a3 a10
+    have b2 : ¬ v88 := fun z => c854 z a12 a3 a16 a8 a5 a9 a2 a1 a4 b1 a7 a6
+    have b3 : v86 := up4x1 c72 a8 b0 a5
+    have b4 : v143 := up4x2 c126 a17 b2 a18
+    have b5 : v64 := up4x2 c381 a14 b1 a15
+    have b6 : ¬ v151 := un3x1 c94 b5 a19
+    have b7 : v148 := up3x1 c99 b4 a0
+    have b8 : ¬ v89 := un3x1 c699 a16 b7
+    have b9 : ¬ v106 := un4x0 c422 a9 b8 b6
+    have b10 : v29 := up4x1 c690 a14 b8 a15
+    have b11 : ¬ v1 := un3x0 c195 b10 b3
+    have b12 : v31 := up4x2 c636 a13 b11 b9
+    have b13 : v63 := up4x3 c473 b12 a11 b1
+    have b14 : v24 := up4x2 c628 b12 a11 a12
+    have b15 : ¬ v70 := un3x2 c646 a3 b14
+    have b16 : ¬ v141 := un3x1 c169 b13 a0
+    have b17 : ¬ v138 := un4x0 c309 a9 b16 a7
+    have b18 : ¬ v57 := un4x0 c403 a8 b15 a5
+    have b19 : v62 := up4x2 c440 a1 b1 b17
+    have b20 : ¬ v137 := un4x1 c618 b19 b15 a5
+    have b21 : ¬ v119 := un4x0 c359 a2 b20 g21
+    exact c402 a6 b18 b21 a4
+  have c860 : v213 → v236 → (¬ v87) → v20 → v0 → (¬ v6) → v49 → v209 → v102 → (¬ v178) → (¬ v247) → (¬ v216) → v117 → (¬ v127) → (¬ v97) → (¬ v69) → v48 → (¬ v149) → v52 → v118 → (¬ v222) → v177 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
+    have b0 : ¬ v61 := fun z => c859 a0 a6 a2 a4 a10 a9 a5 a11 a12 a7 z a8 a15 a3 a16 a17 a18 a19 a20 a1 a21
+    have b1 : ¬ v54 := un4x0 c18 a8 b0 a13
+    have b2 : ¬ v8 := un3x1 c307 a5 b1
+    have b3 : v106 := up4x3 c539 a6 g4 b1
+    have b4 : v180 := up4x3 c43 b3 a7 a14
+    have b5 : ¬ v128 := un3x0 c664 b4 a1
+    have b6 : v77 := up4x2 c701 a3 b2 g25
+    exact c311 b6 b0 b5 a9
+  have c861 : v213 → (¬ v178) → (¬ v97) → v236 → v0 → v117 → v48 → (¬ v149) → v49 → v102 → v20 → v52 → (¬ v247) → (¬ v216) → (¬ v127) → v209 → (¬ v69) → v118 → (¬ v222) → v177 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
+    have b0 : ¬ v87 := un3x1 c198 a11 a20
+    have b1 : v6 := fromNegation (fun z => c860 a0 a3 b0 a10 a4 z a8 a15 a9 a1 a12 a13 a5 a14 a2 a16 a6 a7 a11 a17 a18 a19)
+    have b2 : v1 := up3x0 c383 b1 g4
+    have b3 : ¬ v54 := un3x1 c399 b1 a9
+    have b4 : v106 := up4x3 c539 a8 g4 b3
+    have b5 : ¬ v89 := un3x2 c591 b1 a11
+    have b6 : v29 := up4x1 c690 a6 b5 a7
+    have b7 : v180 := up4x3 c43 b4 a15 a2
+    have b8 : ¬ v86 := un3x2 c195 b2 b6
+    have b9 : ¬ v128 := un3x0 c664 b7 a3
+    exact c72 a5 b8 b9 a1
+  have c862 : v213 → v49 → (¬ v97) → (¬ v178) → v134 → v236 → v209 → v106 → v62 → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : v180 := up4x3 c43 a7 a6 a2
+    have b1 : v109 := up4x2 c45 a7 a6 a9
+    have b2 : ¬ v55 := un3x0 c167 b1 a0
+    have b3 : ¬ v70 := un3x0 c594 b0 a5
+    have b4 : ¬ v137 := un4x1 c618 a8 b3 a3
+    have b5 : ¬ v36 := un4x0 c267 a4 g4 b2
+    have b6 : v207 := up4x3 c741 a1 b5 b4
+    exact g25 b6
+  have c863 : (¬ v261) → (¬ v216) → v0 → (¬ v222) → v209 → v102 → v74 → v49 → (¬ v178) → v134 → v236 → v213 → v173 → v200 → (¬ v97) → v42 → (¬ v127) → v117 → v48 → (¬ v149) → v20 → (¬ v247) → (¬ v90) → (¬ v69) → v118 → v177 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 => by
+    have b0 : ¬ v52 := fun z => c861 a11 a8 a14 a10 a2 a17 a18 a19 a7 a5 a20 z a21 a1 a16 a4 a23 a24 a3 a25 a9
+    have b1 : v93 := up4x3 c159 a7 g4 b0
+    have b2 : ¬ v29 := un3x1 c651 g4 b0
+    have b3 : v88 := up4x3 c693 a15 g4 b0
+    have b4 : ¬ v23 := un3x1 c205 g4 b2
+    have b5 : v61 := up4x2 c142 a15 b4 a16
+    have b6 : ¬ v135 := fun z => c838 a13 a12 z b3 a3 a8 b5
+    have b7 : v87 := up4x2 c226 g4 b0 b6
+    have b8 : ¬ v138 := un3x1 c575 b7 a4
+    have b9 : v62 := up4x2 c440 a7 b4 b8
+    have b10 : ¬ v106 := fun z => c862 a11 a7 a14 a8 a9 a10 a4 z b9 a1
+    have b11 : v54 := up4x2 c539 a7 g4 b10
+    have b12 : v55 := up3x1 c394 b11 a6
+    have b13 : ¬ v6 := un3x0 c399 b11 a5
+    have b14 : ¬ v109 := un3x1 c167 b12 a11
+    have b15 : v156 := up4x3 c398 b13 b0 a22
+    have b16 : ¬ v163 := un4x1 c495 b1 b14 a1
+    exact c687 b15 b16 g13 a0
+  have c864 : v0 → (¬ v69) → v117 → v173 → (¬ v178) → v102 → (¬ v103) → v134 → (¬ v261) → (¬ v216) → v74 → v49 → v236 → (¬ v127) → v200 → v42 → v48 → (¬ v149) → v20 → (¬ v247) → v118 → v153 → v53 → v56 → v154 → (¬ v25) → (¬ v240) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 => by
+    have b0 : v198 := fromNegation (fun z => c845 a0 a1 a5 a4 z a26 a6 a25)
+    have b1 : ¬ v238 := un3x2 c624 g2 b0
+    have b2 : v252 := up4x1 c437 b1 g13 a8
+    have b3 : ¬ v222 := un3x1 c52 a3 b2
+    have b4 : ¬ v204 := un4x0 c81 b2 g10 a9
+    have b5 : v76 := up4x2 c339 a11 a25 b4
+    have b6 : ¬ v221 := fun z => c857 a17 a11 a0 b3 z a5 a16 a10 a12 a18 a8 a4 a20 a6 a2 a1 a19 a9 a23 a15 a13 a14 a7 a24 a22 a3 a21 b5
+    have b7 : v213 := up3x2 c858 a14 b6
+    have b8 : v177 := up3x1 c13 a3 b7
+    have b9 : ¬ v97 := un3x1 c380 a22 b8
+    have b10 : ¬ v90 := un4x0 c454 a21 b9 a4
+    have b11 : ¬ v209 := fun z => c863 a8 a9 a0 b3 z a5 a10 a11 a4 a7 a12 b7 a3 a14 b9 a15 a13 a2 a16 a17 a18 a19 b10 a1 a20 b8
+    have b12 : v106 := up4x0 c75 b11 g13 a8
+    have b13 : v105 := up3x0 c93 b12 g25
+    have b14 : ¬ v202 := un4x0 c321 b11 g13 a8
+    have b15 : v54 := up4x1 c677 g4 a6 b14
+    have b16 : v61 := up4x2 c18 b15 a5 a13
+    have b17 : ¬ v128 := un3x1 c92 b16 b8
+    have b18 : ¬ v6 := un3x0 c399 b15 a5
+    have b19 : v70 := up4x2 c480 b15 b13 a4
+    have b20 : ¬ v135 := un4x0 c615 g0 b17 a4
+    have b21 : ¬ v24 := un3x1 c646 a0 b19
+    have b22 : v86 := up4x1 c72 a2 b17 a4
+    have b23 : ¬ v156 := un3x1 c438 b20 b14
+    have b24 : ¬ v31 := un4x0 c628 a5 b21 a1
+    have b25 : v52 := up4x1 c398 b18 b10 b23
+    have b26 : v1 := up4x0 c464 b24 a6 b14
+    have b27 : ¬ v29 := un3x1 c195 b26 b22
+    have b28 : ¬ v87 := un3x1 c198 b25 a7
+    exact c551 b27 b28 b20 b14
+  have c865 : v200 → v173 → v69 → False := fun a0 a1 a2 => by
+    have b0 : ¬ v221 := un3x2 c507 a2 a1
+    have b1 : v213 := up3x2 c858 a0 b0
+    exact c419 a2 g17 b1
+  have c866 : v200 → v173 → v127 → False := fun a0 a1 a2 => by
+    have b0 : ¬ v221 := un3x2 c297 a2 a1
+    have b1 : v213 := up3x2 c858 a0 b0
+    exact c734 a2 g17 b1
+  have c867 : (¬ v69) → v0 → v117 → v173 → v102 → (¬ v178) → v134 → (¬ v261) → (¬ v216) → v74 → v49 → v236 → (¬ v127) → v200 → v42 → v48 → (¬ v149) → v20 → (¬ v247) → v118 → v153 → v53 → v56 → v154 → (¬ v240) → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 => by
+    have b0 : ¬ v25 := un3x1 c579 a1 a9
+    have b1 : ¬ v103 := fun z => c844 a25 a13 a14 a3 a21 a24 a7 a16 a5 a8 b0 a10 a1 a6 z a17 a22
+    exact c864 a1 a0 a2 a3 a5 a4 b1 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 b0 a24
+  have c868 : v213 → (¬ v178) → v105 → (¬ v0) → v24 → v55 → v173 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v177 := up3x1 c13 a6 a0
+    have b1 : ¬ v109 := un3x1 c167 a5 a0
+    have b2 : ¬ v70 := un3x1 c366 a4 b0
+    have b3 : ¬ v54 := un4x0 c480 a2 b2 a1
+    have b4 : ¬ v103 := un4x0 c548 g0 b1 g8
+    exact c217 a3 g4 b3 b4
+  have c869 : v31 → v221 → v118 → (¬ v222) → v102 → v128 → v52 → v61 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : ¬ v23 := un3x0 c554 a7 a5
+    have b1 : v63 := up4x3 c473 a0 a4 b0
+    have b2 : v141 := up3x1 c698 a5 g17
+    have b3 : ¬ v88 := un3x1 c23 a6 b2
+    have b4 : v143 := up4x2 c126 a2 b3 a3
+    exact c348 b1 b4 a1
+  have c870 : v31 → (¬ v202) → v106 → (¬ v222) → (¬ v87) → v221 → (¬ v178) → v118 → v102 → (¬ v0) → v52 → v61 → v57 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v81 := up4x2 c377 a12 a7 a3
+    have b1 : ¬ v26 := un3x0 c496 b0 a5
+    have b2 : ¬ v128 := fun z => c869 a0 a5 a7 a3 a8 z a10 a11
+    have b3 : ¬ v143 := un4x0 c405 a5 b2 a6
+    have b4 : ¬ v135 := un4x0 c615 g0 b2 a6
+    have b5 : v88 := up4x1 c126 a7 b3 a3
+    have b6 : v9 := up4x0 c528 a4 b4 a1
+    exact c22 b6 b5 a9 b1
+  have c871 : (¬ v202) → (¬ v240) → (¬ v0) → v173 → (¬ v178) → (¬ v261) → v106 → (¬ v87) → (¬ v103) → v221 → v118 → v102 → v52 → (¬ v127) → (¬ v1) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v120 := un3x1 c258 a8 a0
+    have b1 : v57 := up4x2 c350 a2 g4 b0
+    have b2 : v31 := up4x1 c464 a14 a8 a0
+    have b3 : v54 := up4x1 c677 g4 a8 a0
+    have b4 : v61 := up4x2 c18 b3 a11 a13
+    have b5 : v222 := fromNegation (fun z => c870 b2 a0 a6 z a7 a9 a4 a10 a11 a2 a12 b4 b1)
+    have b6 : ¬ v252 := un3x2 c52 a3 b5
+    have b7 : v238 := up4x0 c437 b6 g13 a5
+    have b8 : ¬ v198 := un3x1 c624 g2 b7
+    have b9 : v11 := up4x0 c709 a8 b8 a1
+    have b10 : v135 := up4x1 c397 a7 b8 a1
+    have b11 : v128 := up4x2 c615 b10 g0 a4
+    have b12 : ¬ v62 := un3x0 c153 b10 g0
+    have b13 : v23 := up4x2 c533 b9 a2 b12
+    exact c554 b13 b4 b11
+  have c872 : (¬ v202) → (¬ v261) → (¬ v178) → v173 → (¬ v240) → (¬ v110) → v106 → (¬ v0) → v200 → (¬ v127) → (¬ v111) → v52 → v221 → v118 → v102 → (¬ v1) → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : ¬ v87 := un3x1 c198 a11 a16
+    have b1 : v103 := fromNegation (fun z => c871 a0 a4 a7 a3 a2 a1 a6 b0 z a12 a13 a14 a11 a9 a15)
+    have b2 : v222 := up4x3 c200 b1 a8 a10
+    have b3 : ¬ v54 := un3x0 c732 b1 g0
+    have b4 : ¬ v252 := un3x2 c52 a3 b2
+    have b5 : ¬ v13 := un4x0 c162 a7 g4 b3
+    have b6 : v238 := up4x0 c437 b4 g13 a1
+    have b7 : v108 := up4x3 c537 a7 g4 b3
+    have b8 : v217 := up4x2 c555 b7 a5 a4
+    have b9 : ¬ v198 := un3x1 c624 g2 b6
+    have b10 : v135 := up4x1 c324 b5 b9 a4
+    have b11 : v237 := up3x2 c334 b9 g0
+    have b12 : ¬ v172 := un3x0 c614 b8 b11
+    have b13 : v128 := up4x2 c615 b10 g0 a2
+    have b14 : ¬ v86 := un3x1 c332 a11 b13
+    exact c429 b1 b14 a9 b12
+  have c873 : (¬ v261) → (¬ v240) → (¬ v209) → v173 → (¬ v0) → v154 → (¬ v178) → (¬ v110) → v200 → (¬ v127) → v118 → v102 → (¬ v1) → v134 → v55 → v24 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 => by
+    have b0 : v106 := up4x0 c75 a2 g13 a0
+    have b1 : ¬ v202 := un4x0 c321 a2 g13 a0
+    have b2 : v105 := up3x0 c93 b0 g25
+    have b3 : ¬ v213 := fun z => c868 z a6 b2 a4 a15 a14 a3
+    have b4 : v221 := up3x1 c858 a8 b3
+    have b5 : ¬ v111 := un3x1 c470 a14 b4
+    have b6 : ¬ v52 := fun z => c872 b1 a0 a6 a3 a1 a7 b0 a4 a8 a9 b5 z b4 a10 a11 a12 a13
+    have b7 : v87 := up4x3 c458 a4 g4 b6
+    have b8 : v90 := up4x3 c532 a4 g4 b6
+    have b9 : v94 := up4x3 c570 a4 g4 b6
+    have b10 : ¬ v135 := un3x1 c29 b7 g0
+    have b11 : v222 := up4x3 c412 b8 a5 b5
+    have b12 : ¬ v252 := un3x2 c52 a3 b11
+    have b13 : v238 := up4x0 c437 b12 g13 a0
+    have b14 : ¬ v198 := un3x1 c624 g2 b13
+    have b15 : v103 := up4x1 c11 b9 b14 a1
+    have b16 : v13 := up4x0 c324 b10 b14 a1
+    have b17 : ¬ v54 := un3x0 c732 b15 g0
+    exact c162 b16 a4 g4 b17
+  have c874 : (¬ v261) → (¬ v240) → (¬ v52) → v173 → (¬ v111) → v154 → (¬ v0) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v87 := up4x3 c458 a6 g4 a2
+    have b1 : v90 := up4x3 c532 a6 g4 a2
+    have b2 : v94 := up4x3 c570 a6 g4 a2
+    have b3 : ¬ v135 := un3x1 c29 b0 g0
+    have b4 : v222 := up4x3 c412 b1 a5 a4
+    have b5 : ¬ v252 := un3x2 c52 a3 b4
+    have b6 : v238 := up4x0 c437 b5 g13 a0
+    have b7 : ¬ v198 := un3x1 c624 g2 b6
+    have b8 : v103 := up4x1 c11 b2 b7 a1
+    have b9 : v13 := up4x0 c324 b3 b7 a1
+    have b10 : ¬ v54 := un3x0 c732 b8 g0
+    exact c162 b9 a6 g4 b10
+  have c875 : (¬ v240) → (¬ v127) → (¬ v0) → (¬ v86) → (¬ v110) → v103 → v237 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v172 := up4x3 c429 a5 a3 a1
+    have b1 : ¬ v217 := un3x1 c614 b0 a6
+    have b2 : ¬ v54 := un3x0 c732 a5 g0
+    have b3 : v108 := up4x3 c537 a2 g4 b2
+    exact c555 b3 a4 b1 a0
+  have c876 : (¬ v240) → (¬ v198) → (¬ v0) → v52 → (¬ v110) → v102 → (¬ v127) → (¬ v178) → (¬ v87) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v237 := up3x2 c334 a1 g0
+    have b1 : v135 := up4x1 c397 a8 a1 a0
+    have b2 : v128 := up4x2 c615 b1 g0 a7
+    have b3 : ¬ v62 := un3x0 c153 b1 g0
+    have b4 : ¬ v86 := un3x1 c332 a3 b2
+    have b5 : ¬ v103 := fun z => c875 a0 a6 a2 b4 a4 z b0
+    have b6 : v54 := up4x2 c217 a2 g4 b5
+    have b7 : v11 := up4x0 c709 b5 a1 a0
+    have b8 : v61 := up4x2 c18 b6 a5 a6
+    have b9 : v23 := up4x2 c533 b7 a2 b3
+    exact c554 b9 b8 b2
+  have c877 : v209 → (¬ v222) → v61 → (¬ v261) → v20 → v128 → (¬ v103) → v52 → v118 → v221 → v102 → (¬ v1) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : ¬ v86 := un3x1 c332 a7 a5
+    have b1 : v31 := fromNegation (fun z => c851 z a2 b0 a11 a3 a4 a0 a6)
+    exact c869 b1 a9 a8 a1 a10 a5 a7 a2
+  have c878 : (¬ v261) → v173 → v221 → v60 → (¬ v0) → v118 → v20 → v209 → (¬ v216) → (¬ v178) → (¬ v1) → v102 → (¬ v127) → v200 → (¬ v240) → (¬ v110) → v134 → v154 → v55 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : ¬ v111 := un3x1 c470 a18 a2
+    have b1 : v52 := fromNegation (fun z => c874 a0 a14 z a1 b0 a17 a4)
+    have b2 : ¬ v87 := un3x1 c198 b1 a16
+    have b3 : v198 := fromNegation (fun z => c876 a14 z a4 b1 a15 a11 a12 a9 b2)
+    have b4 : ¬ v238 := un3x2 c624 g2 b3
+    have b5 : v252 := up4x1 c437 b4 g13 a0
+    have b6 : ¬ v222 := un3x1 c52 a1 b5
+    have b7 : ¬ v204 := un4x0 c81 b5 g10 a8
+    have b8 : ¬ v103 := un4x0 c200 a13 b0 b6
+    have b9 : v54 := up4x2 c217 a4 g4 b8
+    have b10 : v136 := up4x2 c645 a5 b2 b7
+    have b11 : v61 := up4x2 c18 b9 a11 a12
+    have b12 : ¬ v128 := fun z => c877 a7 b6 b11 a0 a6 z b8 b1 a5 a2 a11 a10
+    have b13 : ¬ v203 := un4x1 c343 b10 b12 a9
+    have b14 : ¬ v143 := un4x0 c405 a2 b12 a9
+    have b15 : ¬ v205 := un3x1 c705 b13 g21
+    have b16 : v88 := up4x1 c126 a5 b14 b6
+    have b17 : ¬ v141 := un3x2 c23 b1 b16
+    have b18 : ¬ v138 := un4x0 c309 a7 b17 a8
+    have b19 : v9 := up4x1 c599 a6 b2 b18
+    have b20 : v26 := up4x3 c22 b19 b16 a4
+    have b21 : ¬ v81 := un3x1 c496 b20 a2
+    have b22 : ¬ v57 := un4x0 c377 a5 b21 b6
+    have b23 : v120 := up4x3 c350 a4 g4 b22
+    have b24 : v124 := up4x1 c137 b23 g13 a0
+    have b25 : v202 := up3x2 c258 b8 b23
+    have b26 : v255 := up4x2 c379 b25 b15 a0
+    have b27 : v223 := up4x3 c78 a3 b24 b21
+    exact c145 a1 b27 b26
+  have c879 : (¬ v261) → (¬ v216) → v173 → v102 → v117 → (¬ v178) → v20 → v200 → v118 → (¬ v240) → v134 → v154 → v16 → v74 → v49 → v236 → v42 → v48 → (¬ v149) → (¬ v247) → v153 → v56 → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 => by
+    have b0 : ¬ v96 := un3x1 c840 a7 a2
+    have b1 : ¬ v69 := un3x2 c865 a7 a2
+    have b2 : ¬ v127 := un3x2 c866 a7 a2
+    have b3 : v53 := up4x2 c329 a16 g4 b0
+    have b4 : ¬ v0 := fun z => c867 b1 z a4 a2 a3 a5 a10 a0 a1 a13 a14 a15 b2 a7 a16 a17 a18 a6 a19 a8 a20 b3 a21 a11 a9 a22
+    have b5 : ¬ v1 := un3x1 c154 b4 g4
+    have b6 : v24 := up4x2 c177 a12 b4 b1
+    have b7 : v60 := up4x3 c242 a6 b4 g4
+    have b8 : v55 := up4x3 c514 a12 b4 g4
+    have b9 : ¬ v110 := un3x1 c737 b8 g24
+    have b10 : v209 := fromNegation (fun z => c873 a0 a9 z a2 b4 a11 a5 b9 a7 b2 a8 a3 b5 a10 b8 b6)
+    have b11 : ¬ v221 := fun z => c878 a0 a2 z b7 b4 a8 a6 b10 a1 a5 b5 a3 b2 a7 a9 b9 a10 a11 b8
+    have b12 : v213 := up3x2 c858 a7 b11
+    have b13 : ¬ v105 := fun z => c868 b12 a5 z b4 b6 b8 a2
+    have b14 : v177 := up3x1 c13 a2 b12
+    have b15 : ¬ v70 := un3x1 c366 b6 b14
+    have b16 : ¬ v57 := un4x0 c403 a4 b15 a5
+    have b17 : v11 := up4x1 c445 a6 b13 g25
+    have b18 : v26 := up4x3 c330 b17 a3 b4
+    have b19 : v120 := up4x3 c350 b4 g4 b16
+    have b20 : v124 := up4x1 c137 b19 g13 a0
+    have b21 : ¬ v79 := un3x1 c149 b18 b12
+    exact c452 b7 b20 b21 a1
+  have c880 : v54 → (¬ v0) → v20 → (¬ v127) → (¬ v87) → (¬ v173) → (¬ v261) → v118 → (¬ v249) → (¬ v178) → v52 → (¬ v216) → v102 → (¬ v240) → (¬ v110) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : v198 := fromNegation (fun z => c876 a13 z a1 a10 a14 a12 a3 a9 a4)
+    have b1 : ¬ v238 := un3x2 c624 g2 b0
+    have b2 : ¬ v135 := un4x0 c720 b0 a3 a5
+    have b3 : v252 := up4x1 c437 b1 g13 a6
+    have b4 : v116 := up3x0 c586 a7 b1
+    have b5 : ¬ v204 := un4x0 c81 b3 g10 a11
+    have b6 : v86 := up4x1 c230 b4 a3 a5
+    have b7 : ¬ v128 := un3x2 c332 a10 b6
+    have b8 : v136 := up4x2 c645 a7 a4 b5
+    have b9 : ¬ v203 := un4x1 c343 b8 b7 a9
+    have b10 : v104 := up4x1 c40 a7 b9 a8
+    have b11 : v69 := up4x2 c188 a0 b10 a5
+    have b12 : ¬ v24 := un3x0 c249 b11 g17
+    have b13 : ¬ v9 := un4x0 c39 b6 a1 b12
+    have b14 : v202 := up4x3 c528 b13 a4 b2
+    have b15 : v138 := up4x3 c599 a2 b13 a4
+    have b16 : v227 := up4x2 c58 b14 g22 a6
+    have b17 : v209 := up4x1 c321 b14 g13 a6
+    have b18 : ¬ v175 := un3x1 c425 b11 b16
+    exact c308 b15 b17 a3 b18
+  have c881 : (¬ v103) → (¬ v61) → (¬ v88) → (¬ v261) → v20 → v209 → v63 → (¬ v1) → v141 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v23 := un3x0 c391 a6 a8
+    have b1 : ¬ v31 := un4x0 c300 b0 a1 g14
+    have b2 : v202 := up4x3 c464 a7 b1 a0
+    have b3 : v106 := up4x3 c636 a4 a7 b1
+    have b4 : v146 := up4x3 c47 b3 a5 a2
+    have b5 : v227 := up4x2 c58 b2 g22 a3
+    exact c536 a6 b4 b5
+  have c882 : (¬ v11) → v54 → (¬ v63) → v20 → v222 → (¬ v216) → (¬ v261) → (¬ v240) → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v198 := up4x2 c709 a0 a8 a7
+    have b1 : ¬ v238 := un3x2 c624 g2 b0
+    have b2 : v252 := up4x1 c437 b1 g13 a6
+    have b3 : ¬ v204 := un4x0 c81 b2 g10 a5
+    have b4 : v104 := up4x2 c203 a3 a0 b3
+    have b5 : ¬ v143 := un3x0 c375 a4 b2
+    exact c26 a1 b4 a2 b5
+  have c883 : v120 → (¬ v261) → v127 → (¬ v69) → v60 → (¬ v103) → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v202 := up3x2 c258 a5 a0
+    have b1 : v124 := up4x1 c137 a0 g13 a1
+    have b2 : v175 := up4x3 c264 a4 b1 a3
+    have b3 : ¬ v227 := un3x2 c567 a2 b2
+    exact c58 b0 g22 b3 a1
+  have c884 : v60 → (¬ v103) → (¬ v0) → (¬ v261) → (¬ v174) → (¬ v69) → v118 → (¬ v173) → v127 → v54 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : ¬ v104 := un4x1 c188 a9 a5 a7
+    have b1 : ¬ v120 := fun z => c883 z a3 a8 a5 a0 a1
+    have b2 : v57 := up4x2 c350 a2 g4 b1
+    have b3 : ¬ v116 := un4x1 c619 b2 a5 a7
+    have b4 : v121 := up3x2 c108 b3 a6
+    have b5 : ¬ v58 := un4x0 c708 b4 a5 a4
+    have b6 : v123 := up4x3 c648 a2 g4 b5
+    have b7 : v206 := up3x2 c123 b0 b6
+    have b8 : v124 := up4x1 c411 b6 g13 a3
+    have b9 : v227 := up4x2 c49 b7 g22 a3
+    have b10 : v175 := up4x3 c264 a0 b8 a5
+    exact c567 a8 b10 b9
+  have c885 : (¬ v261) → (¬ v0) → (¬ v87) → v20 → v222 → (¬ v216) → (¬ v240) → (¬ v103) → v60 → v118 → (¬ v173) → v226 → (¬ v1) → (¬ v249) → (¬ v178) → v52 → v102 → (¬ v110) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
+    have b0 : v54 := up4x2 c217 a1 g4 a7
+    have b1 : v127 := fromNegation (fun z => c880 b0 a1 a3 z a2 a10 a0 a9 a13 a14 a15 a5 a16 a6 a17)
+    have b2 : v141 := up3x1 c276 b1 g17
+    have b3 : ¬ v174 := un3x1 c506 b1 a11
+    have b4 : ¬ v61 := un3x0 c582 b1 g17
+    have b5 : ¬ v88 := un2x0 c792 b1
+    have b6 : v69 := fromNegation (fun z => c884 a8 a7 a1 a0 b3 z a9 a10 b1 b0)
+    have b7 : ¬ v24 := un3x0 c249 b6 g17
+    have b8 : ¬ v11 := un4x0 c279 a1 b7 g3
+    have b9 : v63 := fromNegation (fun z => c882 b8 b0 z a3 a4 a5 a0 a6 a7)
+    have b10 : ¬ v23 := un3x0 c391 b9 b2
+    have b11 : ¬ v209 := fun z => c881 a7 b4 b5 a0 a3 z b9 a12 b2
+    have b12 : ¬ v31 := un4x0 c300 b10 b4 g14
+    have b13 : ¬ v202 := un4x0 c321 b11 g13 a0
+    exact c464 a12 b12 a7 b13
+  have c886 : v226 → (¬ v261) → (¬ v0) → (¬ v6) → (¬ v110) → v102 → (¬ v240) → v52 → (¬ v96) → (¬ v178) → v200 → v49 → (¬ v173) → v20 → v222 → (¬ v216) → v60 → v118 → (¬ v1) → (¬ v249) → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
+    have b0 : ¬ v87 := un3x1 c198 a7 a20
+    have b1 : v103 := fromNegation (fun z => c885 a1 a2 b0 a13 a14 a15 a6 z a16 a17 a12 a0 a18 a19 a9 a7 a5 a4)
+    have b2 : ¬ v198 := un4x1 c326 b1 a8 a12
+    have b3 : v204 := up3x2 c561 b2 a10
+    have b4 : ¬ v54 := un3x0 c732 b1 g0
+    have b5 : v127 := fromNegation (fun z => c876 a6 b2 a2 a7 a4 a5 z a9 b0)
+    have b6 : v106 := up4x3 c234 a2 g4 b4
+    have b7 : ¬ v174 := un3x1 c506 b5 a0
+    have b8 : ¬ v206 := fun z => c748 z a1 b6 b5 a8
+    have b9 : ¬ v104 := un4x0 c114 b3 a8 b7
+    exact c344 a3 b4 b9 b8
+  have c887 : (¬ v240) → v154 → (¬ v0) → (¬ v173) → v226 → (¬ v261) → v102 → (¬ v178) → v200 → v49 → v20 → v222 → (¬ v216) → v118 → (¬ v249) → v134 → v16 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : v55 := up4x3 c514 a16 a2 g4
+    have b1 : ¬ v1 := un3x1 c154 a2 g4
+    have b2 : v53 := up4x2 c211 a2 g4 g15
+    have b3 : v60 := up4x3 c242 a10 a2 g4
+    have b4 : ¬ v6 := un3x1 c383 b1 g4
+    have b5 : ¬ v96 := un3x1 c415 b2 g17
+    have b6 : ¬ v110 := un3x1 c737 b0 g24
+    have b7 : ¬ v52 := fun z => c886 a4 a5 a2 b4 b6 a6 a0 z b5 a7 a8 a9 a3 a10 a11 a12 b3 a13 b1 a14 a15
+    have b8 : v87 := up4x3 c458 a2 g4 b7
+    have b9 : v90 := up4x3 c532 a2 g4 b7
+    have b10 : v94 := up4x3 c570 a2 g4 b7
+    have b11 : ¬ v152 := un4x1 c643 b9 b5 a3
+    have b12 : ¬ v135 := un3x1 c29 b8 g0
+    have b13 : v238 := up3x2 c206 b11 a1
+    have b14 : ¬ v198 := un3x1 c624 g2 b13
+    have b15 : v103 := up4x1 c11 b10 b14 a0
+    have b16 : v13 := up4x0 c324 b12 b14 a0
+    have b17 : ¬ v54 := un3x0 c732 b15 g0
+    exact c162 b16 a2 g4 b17
+  have c888 : v36 → (¬ v69) → v97 → v0 → v134 → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v24 := up4x2 c222 a0 a4 a1
+    have b1 : ¬ v70 := un3x2 c646 a3 b0
+    have b2 : ¬ v53 := un3x0 c116 b1 a2
+    exact c400 a0 g4 b2 g15
+  have c889 : v49 → (¬ v36) → v103 → v222 → (¬ v127) → (¬ v173) → (¬ v261) → (¬ v202) → (¬ v240) → (¬ v135) → v109 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : v2 := up4x0 c225 a1 a9 a7
+    have b1 : v198 := up4x2 c236 a1 a9 a8
+    have b2 : v96 := up4x2 c326 a2 b1 a5
+    have b3 : ¬ v238 := un3x2 c624 g2 b1
+    have b4 : v47 := up3x0 c269 a0 b3
+    have b5 : ¬ v53 := un3x0 c415 b2 g17
+    have b6 : v252 := up4x1 c437 b3 g13 a6
+    have b7 : ¬ v111 := un3x0 c573 a3 b6
+    have b8 : v55 := up4x2 c684 b4 g4 b7
+    have b9 : v35 := up4x1 c63 b4 a4 a5
+    have b10 : v6 := up4x2 c110 b0 b9 b5
+    exact c455 b10 b8 a10
+  have c890 : v36 → v226 → v90 → v154 → v97 → v0 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v69 := fromNegation (fun z => c888 a0 z a4 a5 a6)
+    have b1 : ¬ v174 := un3x1 c272 b0 a1
+    have b2 : v53 := up4x2 c400 a0 g4 g15
+    have b3 : ¬ v96 := un3x1 c415 b2 g17
+    exact c679 a2 a3 b3 b1
+  have c891 : v87 → (¬ v173) → v103 → (¬ v127) → v222 → v20 → v49 → (¬ v261) → v109 → (¬ v240) → v154 → v226 → v97 → v0 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v135 := un3x1 c29 a0 g0
+    have b1 : v90 := up3x0 c105 a2 b0
+    have b2 : ¬ v36 := fun z => c890 z a11 b1 a10 a12 a13 a14
+    have b3 : v198 := up4x2 c236 b2 b0 a9
+    have b4 : v96 := up4x2 c326 a2 b3 a1
+    have b5 : ¬ v53 := un3x0 c415 b4 g17
+    have b6 : ¬ v238 := un3x2 c624 g2 b3
+    have b7 : v202 := fromNegation (fun z => c889 a6 b2 a2 a4 a3 a1 a7 z a9 b0 a8)
+    have b8 : v47 := up3x0 c269 a6 b6
+    have b9 : v209 := up4x1 c321 b7 g13 a7
+    have b10 : v252 := up4x1 c437 b6 g13 a7
+    have b11 : ¬ v111 := un3x0 c573 a4 b10
+    have b12 : ¬ v138 := un3x1 c575 a0 b9
+    have b13 : v55 := up4x2 c684 b8 g4 b11
+    have b14 : v35 := up4x1 c63 b8 a3 a1
+    have b15 : ¬ v6 := un3x0 c455 b13 a8
+    have b16 : v2 := up4x1 c550 a5 b2 b12
+    exact c110 b16 b14 b15 b5
+  have c892 : v226 → v200 → v103 → v42 → v0 → v97 → (¬ v178) → (¬ v25) → (¬ v240) → (¬ v173) → (¬ v52) → v222 → v20 → v49 → (¬ v261) → v109 → v154 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
+    have b0 : v88 := up4x3 c693 a3 g4 a10
+    have b1 : ¬ v127 := un2x1 c792 b0
+    have b2 : ¬ v87 := fun z => c891 z a9 a2 b1 a11 a12 a13 a14 a15 a8 a16 a0 a5 a4 a17
+    have b3 : ¬ v142 := un3x1 c87 b0 g1
+    have b4 : v135 := up4x3 c226 g4 a10 b2
+    have b5 : v136 := up4x3 c294 g4 a10 b2
+    have b6 : v140 := up4x3 c296 g4 a10 b2
+    have b7 : v217 := up4x2 c387 b6 b3 a8
+    have b8 : ¬ v198 := un4x1 c720 b4 b1 a9
+    have b9 : v75 := up4x1 c76 a7 b8 a8
+    have b10 : v237 := up3x2 c334 b8 g0
+    have b11 : v70 := up4x2 c481 b9 g0 a6
+    have b12 : v204 := up3x2 c561 b8 a1
+    have b13 : ¬ v172 := un3x0 c614 b7 b10
+    have b14 : ¬ v24 := un3x1 c646 a4 b11
+    have b15 : v174 := up4x3 c485 b5 b12 b1
+    have b16 : ¬ v96 := un3x0 c616 b15 a0
+    have b17 : ¬ v69 := un3x0 c272 b15 a0
+    have b18 : v53 := up4x2 c329 a3 g4 b16
+    have b19 : ¬ v43 := un4x0 c540 b14 b17 b13
+    have b20 : ¬ v6 := un3x0 c662 b18 a5
+    have b21 : v4 := up4x0 c361 b19 b8 a8
+    exact c587 b21 b20 a10 b2
+  have c893 : (¬ v261) → v198 → v103 → v20 → (¬ v127) → (¬ v173) → (¬ v216) → v222 → v49 → v52 → (¬ v240) → v109 → (¬ v6) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v96 := up4x2 c326 a2 a1 a5
+    have b1 : ¬ v238 := un3x2 c624 g2 a1
+    have b2 : ¬ v135 := un4x0 c720 a1 a4 a5
+    have b3 : v47 := up3x0 c269 a8 b1
+    have b4 : ¬ v53 := un3x0 c415 b0 g17
+    have b5 : v35 := up4x1 c63 b3 a4 a5
+    have b6 : ¬ v2 := un4x0 c110 b5 a12 b4
+    have b7 : ¬ v36 := un4x0 c400 g4 b4 g15
+    have b8 : v138 := up4x3 c550 a3 b6 b7
+    have b9 : v202 := fromNegation (fun z => c889 a8 b7 a2 a7 a4 a5 a0 z a10 b2 a11)
+    have b10 : v227 := up4x2 c58 b9 g22 a0
+    have b11 : ¬ v175 := un3x1 c243 b0 b10
+    have b12 : ¬ v209 := un4x1 c308 b8 a4 b11
+    exact c321 b9 b12 g13 a0
+  have c894 : v200 → (¬ v127) → v103 → v226 → v52 → (¬ v261) → (¬ v178) → (¬ v216) → (¬ v240) → (¬ v87) → v20 → (¬ v173) → v222 → v49 → v109 → (¬ v6) → v42 → (¬ v23) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 => by
+    have b0 : v61 := up4x2 c142 a16 a17 a1
+    have b1 : ¬ v198 := fun z => c893 a5 z a2 a10 a1 a11 a7 a12 a13 a4 a8 a14 a15
+    have b2 : v135 := up4x1 c397 a9 b1 a8
+    have b3 : v204 := up3x2 c561 b1 a0
+    have b4 : v128 := up4x2 c615 b2 g0 a6
+    have b5 : ¬ v252 := un4x1 c81 b3 g10 a7
+    have b6 : ¬ v86 := un3x1 c332 a4 b4
+    have b7 : v121 := up4x0 c580 b5 g13 a5
+    exact c843 a3 a0 a2 b7 a1 b6 b0
+  have c895 : v204 → (¬ v54) → (¬ v96) → (¬ v6) → (¬ v174) → v106 → v127 → (¬ v261) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : ¬ v104 := un4x0 c114 a0 a2 a4
+    have b1 : v206 := up4x3 c344 a3 a1 b0
+    exact c748 b1 a7 a5 a6 a2
+  have c896 : (¬ v261) → (¬ v198) → (¬ v54) → (¬ v88) → v106 → (¬ v6) → v226 → (¬ v23) → (¬ v240) → (¬ v172) → (¬ v174) → v127 → v200 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v237 := up3x2 c334 a1 g0
+    have b1 : v204 := up3x2 c561 a1 a12
+    have b2 : v96 := fromNegation (fun z => c895 b1 a2 z a5 a10 a4 a11 a0)
+    have b3 : ¬ v53 := un3x0 c415 b2 g17
+    have b4 : v170 := up4x3 c511 g4 b3 g15
+    have b5 : ¬ v4 := un4x0 c270 a5 b3 g15
+    have b6 : v43 := up4x1 c361 b5 a1 a8
+    have b7 : v217 := up4x2 c396 b4 a9 a8
+    have b8 : ¬ v142 := un3x0 c299 b7 b0
+    have b9 : v63 := up4x2 c68 b6 a7 b8
+    have b10 : ¬ v145 := un3x1 c372 b9 a6
+    have b11 : ¬ v104 := un4x0 c669 b1 a3 b10
+    have b12 : v206 := up4x3 c344 a5 a2 b11
+    have b13 : v209 := up4x1 c7 b12 g13 a0
+    have b14 : v146 := up4x3 c47 a4 b13 a3
+    have b15 : v227 := up4x2 c49 b12 g22 a0
+    exact c536 b9 b14 b15
+  have c897 : (¬ v261) → v222 → v103 → v226 → (¬ v240) → v200 → (¬ v178) → (¬ v216) → v20 → (¬ v173) → v49 → v42 → v0 → v134 → (¬ v25) → v154 → (¬ v149) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : v97 := up4x2 c388 a2 g0 a6
+    have b1 : v89 := up4x2 c505 a2 g0 a16
+    have b2 : v109 := up4x2 c548 a2 g0 g8
+    have b3 : ¬ v54 := un3x0 c732 a2 g0
+    have b4 : v52 := fromNegation (fun z => c892 a3 a5 a2 a11 a12 b0 a6 a14 a4 a9 z a1 a8 a10 a0 b2 a15 a13)
+    have b5 : ¬ v87 := un3x1 c198 b4 a13
+    have b6 : v106 := up4x3 c539 a10 g4 b3
+    have b7 : ¬ v6 := un3x0 c591 b4 b1
+    have b8 : v64 := up3x1 c691 b4 b1
+    have b9 : ¬ v23 := un3x1 c55 a12 b8
+    have b10 : v127 := fromNegation (fun z => c894 a5 z a2 a3 b4 a0 a6 a7 a4 b5 a8 a9 a1 a10 b2 b7 a11 b9)
+    have b11 : ¬ v174 := un3x1 c506 b10 a3
+    have b12 : ¬ v172 := un3x1 c658 b10 g24
+    have b13 : ¬ v88 := un2x0 c792 b10
+    have b14 : v198 := fromNegation (fun z => c896 a0 z b3 b13 b6 b7 a3 b9 a4 b12 b11 b10 a5)
+    have b15 : v143 := up4x3 c161 a2 b14 b13
+    have b16 : ¬ v252 := un3x2 c375 b15 a1
+    have b17 : v238 := up4x0 c437 b16 g13 a0
+    exact c624 g2 b14 b17
+  have c898 : v20 → (¬ v143) → v127 → v0 → v29 → v52 → v184 → (¬ v149) → v252 → v47 → (¬ v54) → (¬ v88) → (¬ v261) → (¬ v103) → v49 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : v106 := up4x3 c539 a14 g4 a10
+    have b1 : v202 := up4x3 c677 g4 a10 a13
+    have b2 : v209 := up4x1 c321 b1 g13 a12
+    have b3 : v146 := up4x3 c47 b0 b2 a11
+    have b4 : v227 := up4x2 c58 b1 g22 a12
+    have b5 : ¬ v63 := un3x0 c536 b3 b4
+    have b6 : ¬ v175 := un3x1 c567 a2 b4
+    have b7 : v96 := up4x2 c44 b0 b2 b6
+    have b8 : ¬ v53 := un3x0 c415 b7 g17
+    have b9 : v99 := up4x3 c469 a9 g4 b8
+    have b10 : ¬ v10 := un3x0 c629 b7 g17
+    have b11 : v89 := up4x2 c175 b9 a6 a7
+    have b12 : ¬ v185 := un3x1 c246 b9 a8
+    have b13 : ¬ v1 := un3x0 c479 a4 b11
+    have b14 : v64 := up3x1 c691 a5 b11
+    have b15 : ¬ v23 := un3x1 c55 a3 b14
+    have b16 : ¬ v3 := un3x1 c170 b13 b10
+    have b17 : v41 := up4x2 c435 a0 b16 b12
+    exact c538 b17 b15 b5 a1
+  have c899 : (¬ v143) → v23 → (¬ v249) → v141 → v118 → v76 → (¬ v149) → v54 → v0 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : ¬ v64 := un3x2 c55 a8 a1
+    have b1 : ¬ v203 := un4x1 c207 a5 b0 a6
+    have b2 : ¬ v63 := un3x1 c391 a1 a3
+    have b3 : ¬ v104 := un4x1 c26 a7 b2 a0
+    exact c40 a4 b3 b1 a2
+  have c900 : (¬ v103) → (¬ v61) → (¬ v88) → v20 → (¬ v261) → (¬ v238) → v141 → v49 → (¬ v249) → v118 → (¬ v149) → v0 → (¬ v174) → v52 → v184 → v127 → (¬ v25) → v222 → (¬ v216) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 => by
+    have b0 : v47 := up3x0 c269 a7 a5
+    have b1 : v252 := up4x1 c437 a5 g13 a4
+    have b2 : ¬ v204 := un4x0 c81 b1 g10 a18
+    have b3 : v76 := up4x2 c339 a7 a16 b2
+    have b4 : ¬ v143 := un3x0 c375 a17 b1
+    have b5 : v29 := up4x1 c713 b0 a2 b4
+    have b6 : v54 := fromNegation (fun z => c898 a3 b4 a15 a11 b5 a13 a14 a10 b1 b0 z a2 a4 a0 a7)
+    have b7 : ¬ v23 := fun z => c899 b4 z a8 a6 a9 b3 a10 b6 a11
+    have b8 : ¬ v31 := un4x0 c300 b7 a1 g14
+    have b9 : v53 := up3x0 c490 b6 g15
+    have b10 : v104 := up4x2 c186 a7 b8 b2
+    have b11 : ¬ v96 := un3x1 c415 b9 g17
+    have b12 : v63 := up4x2 c26 b6 b10 b4
+    have b13 : v30 := up4x1 c69 a7 b11 a12
+    have b14 : ¬ v7 := un3x0 c223 b12 a6
+    have b15 : ¬ v1 := un4x0 c515 b13 b14 a1
+    have b16 : ¬ v209 := fun z => c881 a0 a1 a2 a4 a3 z b12 b15 a6
+    have b17 : ¬ v202 := un4x0 c321 b16 g13 a4
+    exact c464 b15 b8 a0 b17
+  have c901 : (¬ v149) → (¬ v240) → v0 → v127 → (¬ v103) → (¬ v25) → v20 → (¬ v261) → v49 → (¬ v249) → v118 → v184 → v222 → (¬ v216) → v226 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v174 := un3x1 c506 a3 a14
+    have b1 : ¬ v88 := un2x0 c792 a3
+    have b2 : ¬ v86 := un3x0 c273 a3 g17
+    have b3 : v141 := up3x1 c276 a3 g17
+    have b4 : ¬ v61 := un3x0 c582 a3 g17
+    have b5 : v52 := up4x1 c631 g4 b2 g14
+    have b6 : v238 := fromNegation (fun z => c900 a4 b4 b1 a6 a7 z b3 a8 a9 a10 a0 a2 b0 b5 a11 a3 a5 a12 a13)
+    have b7 : ¬ v198 := un3x1 c624 g2 b6
+    have b8 : v31 := up4x0 c38 a4 b7 a1
+    have b9 : v75 := up4x1 c76 a5 b7 a1
+    have b10 : v64 := up4x2 c239 b9 g0 a0
+    have b11 : v23 := up4x1 c300 b8 b4 g14
+    exact c55 a2 b11 b10
+  have c902 : (¬ v261) → (¬ v198) → (¬ v127) → v52 → (¬ v178) → v226 → (¬ v216) → (¬ v240) → (¬ v87) → v0 → v102 → (¬ v103) → (¬ v25) → v200 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 => by
+    have b0 : v135 := up4x1 c397 a8 a1 a7
+    have b1 : v204 := up3x2 c561 a1 a13
+    have b2 : v128 := up4x2 c615 b0 g0 a4
+    have b3 : v69 := fromNegation (fun z => c845 a9 z a10 a4 a1 a7 a11 a12)
+    have b4 : ¬ v252 := un4x1 c81 b1 g10 a6
+    have b5 : ¬ v174 := un3x1 c272 b3 a5
+    have b6 : ¬ v86 := un3x1 c332 a3 b2
+    have b7 : v121 := up4x0 c580 b4 g13 a0
+    exact c730 b7 b6 a2 b5
+  have c903 : (¬ v202) → (¬ v103) → (¬ v31) → v86 → (¬ v135) → (¬ v87) → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v1 := up4x0 c464 a2 a1 a0
+    have b1 : v29 := up4x0 c551 a5 a4 a0
+    exact c195 b0 b1 a3
+  have c904 : (¬ v135) → (¬ v87) → v49 → v86 → v20 → (¬ v127) → (¬ v261) → (¬ v103) → v54 → (¬ v81) → v104 → v0 → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 => by
+    have b0 : v69 := up4x2 c188 a8 a10 a12
+    have b1 : v53 := up3x0 c490 a8 g15
+    have b2 : v79 := up3x1 c553 b0 g17
+    have b3 : ¬ v26 := un3x1 c317 a11 b2
+    have b4 : ¬ v96 := un3x1 c415 b1 g17
+    have b5 : ¬ v31 := un4x0 c16 a10 b3 a9
+    have b6 : v202 := fromNegation (fun z => c903 z a7 b5 a3 a0 a1)
+    have b7 : v227 := up4x2 c58 b6 g22 a6
+    have b8 : v209 := up4x1 c321 b6 g13 a6
+    have b9 : ¬ v175 := un3x1 c425 b0 b7
+    have b10 : ¬ v106 := un4x0 c44 b8 b4 b9
+    have b11 : ¬ v138 := un4x0 c308 b8 a5 b9
+    have b12 : v29 := up4x1 c581 a2 a1 b11
+    have b13 : v1 := up4x1 c636 a4 b5 b10
+    exact c195 b13 b12 a3
+  have c905 : v20 → v209 → v52 → (¬ v23) → v106 → (¬ v69) → v227 → v86 → v55 → (¬ v178) → v47 → (¬ v143) → v0 → (¬ v31) → v117 → (¬ v87) → v49 → (¬ v247) → (¬ v216) → (¬ v6) → (¬ v173) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 => by
+    have b0 : v24 := up4x1 c716 a10 a5 a20
+    have b1 : ¬ v88 := fun z => c854 z a5 a12 a2 a14 a9 a1 a15 a16 a17 a3 a18 a19
+    have b2 : v146 := up4x3 c47 a4 a1 b1
+    have b3 : ¬ v63 := un3x0 c536 b2 a6
+    have b4 : ¬ v70 := un3x2 c646 a12 b0
+    have b5 : v29 := up4x1 c713 a10 b1 a11
+    have b6 : ¬ v112 := un4x1 c719 a8 b4 a9
+    have b7 : ¬ v1 := un3x0 c195 b5 a7
+    have b8 : v225 := up4x3 c447 a4 a1 b6
+    have b9 : ¬ v4 := un3x1 c120 b7 a13
+    have b10 : ¬ v144 := un3x0 c124 b8 g9
+    have b11 : ¬ v45 := un4x0 c143 a3 b3 b10
+    exact c183 a0 b9 b11 g25
+  have c906 : v20 → (¬ v127) → (¬ v178) → v52 → v0 → v117 → v49 → (¬ v247) → (¬ v216) → (¬ v173) → v56 → (¬ v261) → (¬ v103) → v118 → (¬ v249) → v222 → v226 → (¬ v240) → v102 → (¬ v25) → v200 → v134 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 => by
+    have b0 : ¬ v87 := un3x1 c198 a3 a21
+    have b1 : v198 := fromNegation (fun z => c902 a11 z a1 a3 a2 a16 a8 a17 b0 a4 a18 a12 a19 a20)
+    have b2 : ¬ v238 := un3x2 c624 g2 b1
+    have b3 : ¬ v135 := un4x0 c720 b1 a1 a9
+    have b4 : v47 := up3x0 c269 a6 b2
+    have b5 : v252 := up4x1 c437 b2 g13 a11
+    have b6 : ¬ v111 := un3x0 c573 a15 b5
+    have b7 : v116 := up3x0 c586 a13 b2
+    have b8 : v55 := up4x2 c684 b4 g4 b6
+    have b9 : v35 := up4x1 c63 b4 a1 a9
+    have b10 : ¬ v204 := un4x0 c81 b5 g10 a8
+    have b11 : v86 := up4x1 c230 b7 a1 a9
+    have b12 : ¬ v81 := un3x0 c316 a15 b5
+    have b13 : ¬ v128 := un3x2 c332 a3 b11
+    have b14 : ¬ v143 := un3x0 c375 a15 b5
+    have b15 : v136 := up4x2 c645 a13 b0 b10
+    have b16 : ¬ v203 := un4x1 c343 b15 b13 a2
+    have b17 : v104 := up4x1 c40 a13 b16 a14
+    have b18 : ¬ v54 := fun z => c904 b3 b0 a6 b11 a0 a1 a11 a12 z b12 b17 a4 a9
+    have b19 : v106 := up4x3 c539 a6 g4 b18
+    have b20 : v202 := up4x3 c677 g4 b18 a12
+    have b21 : v227 := up4x2 c58 b20 g22 a11
+    have b22 : v209 := up4x1 c321 b20 g13 a11
+    have b23 : v109 := up4x2 c45 b19 b22 a8
+    have b24 : v61 := up4x2 c342 b8 b23 b13
+    have b25 : ¬ v6 := un3x0 c455 b8 b23
+    have b26 : ¬ v23 := un3x1 c610 a4 b24
+    have b27 : v79 := up3x1 c637 a10 b23
+    have b28 : ¬ v26 := un3x1 c317 a4 b27
+    have b29 : ¬ v31 := un4x0 c16 b17 b28 b12
+    have b30 : v69 := fromNegation (fun z => c905 a0 b22 a3 b26 b19 z b21 b11 b8 a2 b4 b14 a4 b29 a5 b0 a6 a7 a8 b25 a9)
+    have b31 : ¬ v175 := un3x1 c425 b30 b21
+    have b32 : v96 := up4x2 c44 b19 b22 b31
+    have b33 : ¬ v138 := un4x0 c308 b22 a1 b31
+    have b34 : ¬ v53 := un3x0 c415 b32 g17
+    have b35 : ¬ v2 := un4x0 c110 b9 b25 b34
+    have b36 : ¬ v36 := un4x0 c400 g4 b34 g15
+    exact c550 a0 b35 b36 b33
+  have c907 : v227 → (¬ v103) → (¬ v87) → v102 → (¬ v178) → (¬ v240) → (¬ v25) → v0 → (¬ v173) → (¬ v127) → v209 → (¬ v52) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 => by
+    have b0 : v138 := up4x3 c106 g4 a11 a2
+    have b1 : v135 := up4x3 c226 g4 a11 a2
+    have b2 : v175 := up4x3 c308 b0 a10 a9
+    have b3 : ¬ v69 := un3x0 c425 b2 a0
+    have b4 : ¬ v198 := un4x1 c720 b1 a9 a8
+    exact c845 a7 b3 a3 a4 b4 a5 a1 a6
+  have c908 : v209 → v106 → (¬ v198) → v227 → (¬ v240) → (¬ v135) → v0 → v102 → (¬ v178) → (¬ v103) → (¬ v25) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : v36 := up4x0 c236 a5 a2 a4
+    have b1 : v69 := fromNegation (fun z => c845 a6 z a7 a8 a2 a4 a9 a10)
+    have b2 : v53 := up4x2 c400 b0 g4 g15
+    have b3 : ¬ v96 := un3x1 c415 b2 g17
+    have b4 : ¬ v175 := un3x1 c425 b1 a3
+    exact c44 a1 a0 b3 b4
+  have c909 : (¬ v138) → v20 → (¬ v53) → v35 → (¬ v6) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : ¬ v2 := un4x0 c110 a3 a4 a2
+    have b1 : v36 := up4x2 c550 a1 b0 a0
+    exact c400 b1 g4 a2 g15
+  have c910 : v154 → v0 → (¬ v54) → (¬ v178) → (¬ v173) → (¬ v249) → v20 → v49 → (¬ v25) → (¬ v127) → v222 → (¬ v216) → (¬ v261) → (¬ v240) → v102 → (¬ v103) → (¬ v52) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 => by
+    have b0 : v106 := up4x3 c539 a7 g4 a2
+    have b1 : v202 := up4x3 c677 g4 a2 a15
+    have b2 : v209 := up4x1 c321 b1 g13 a12
+    have b3 : v109 := up4x2 c45 b0 b2 a11
+    have b4 : v227 := up4x2 c58 b1 g22 a12
+    have b5 : v87 := fromNegation (fun z => c907 b4 a15 z a14 a3 a13 a8 a1 a4 a9 b2 a16)
+    have b6 : ¬ v135 := un3x1 c29 b5 g0
+    have b7 : ¬ v138 := un3x1 c575 b5 b2
+    have b8 : v198 := fromNegation (fun z => c908 b2 b0 z b4 a13 b6 a1 a14 a3 a15 a8)
+    have b9 : ¬ v238 := un3x2 c624 g2 b8
+    have b10 : v47 := up3x0 c269 a7 b9
+    have b11 : v252 := up4x1 c437 b9 g13 a12
+    have b12 : ¬ v111 := un3x0 c573 a10 b11
+    have b13 : v55 := up4x2 c684 b10 g4 b12
+    have b14 : v35 := up4x1 c63 b10 a9 a4
+    have b15 : ¬ v204 := un4x0 c81 b11 g10 a11
+    have b16 : v76 := up4x2 c339 a7 a8 b15
+    have b17 : ¬ v6 := un3x0 c455 b13 b3
+    have b18 : v53 := fromNegation (fun z => c909 b7 a6 z b14 b17)
+    have b19 : ¬ v96 := un3x1 c415 b18 g17
+    have b20 : ¬ v136 := un4x1 c461 b5 b19 a4
+    have b21 : v175 := up4x3 c44 b0 b2 b19
+    have b22 : v203 := up4x2 c155 a0 b20 a5
+    have b23 : ¬ v69 := un3x0 c425 b21 b4
+    have b24 : v70 := up4x2 c521 b16 b22 a3
+    have b25 : ¬ v24 := un3x1 c646 a1 b24
+    exact c716 b10 b25 b23 a4
+  have c911 : v93 → v0 → v198 → (¬ v173) → (¬ v96) → (¬ v261) → (¬ v178) → v154 → (¬ v249) → (¬ v52) → (¬ v6) → v49 → (¬ v25) → (¬ v216) → (¬ v127) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 => by
+    have b0 : ¬ v238 := un3x2 c624 g2 a2
+    have b1 : ¬ v135 := un4x0 c720 a2 a14 a3
+    have b2 : v152 := up3x0 c206 a7 b0
+    have b3 : v87 := up4x2 c226 g4 a9 b1
+    have b4 : v47 := up3x0 c269 a11 b0
+    have b5 : v252 := up4x1 c437 b0 g13 a5
+    have b6 : ¬ v136 := un4x1 c461 b3 a4 a3
+    have b7 : ¬ v90 := un4x0 c643 b2 a4 a3
+    have b8 : ¬ v204 := un4x0 c81 b5 g10 a13
+    have b9 : v203 := up4x2 c155 a7 b6 a8
+    have b10 : v76 := up4x2 c339 a11 a12 b8
+    have b11 : v156 := up4x3 c398 a10 a9 b7
+    have b12 : v202 := up3x2 c438 b1 b11
+    have b13 : v70 := up4x2 c521 b10 b9 a6
+    have b14 : ¬ v24 := un3x1 c646 a1 b13
+    have b15 : v163 := up4x1 c687 b11 g13 a5
+    have b16 : v69 := up4x2 c716 b4 b14 a3
+    have b17 : v227 := up4x2 c58 b12 g22 a5
+    have b18 : v175 := up4x3 c67 a0 b15 a4
+    exact c425 b16 b18 b17
+  have c912 : (¬ v261) → False := fun a0 => by
+    have b0 : v226 := up4x1 c724 g26 g13 a0
+    have b1 : v235 := up4x1 c527 g27 g13 a0
+    have b2 : ¬ v215 := un3x1 c265 g17 b1
+    have b3 : v200 := up4x1 c837 a0 b0 b2
+    have b4 : ¬ v244 := un3x2 c707 g2 b3
+    have b5 : v232 := up4x3 c740 b3 g10 g8
+    have b6 : v154 := up4x0 c15 b4 g13 a0
+    have b7 : v153 := up3x0 c103 b6 g18
+    have b8 : v20 := up4x0 c164 b4 g13 a0
+    have b9 : v49 := up4x0 c349 b4 g13 a0
+    have b10 : v118 := up4x0 c374 b4 g13 a0
+    have b11 : v233 := up3x1 c498 b5 g23
+    have b12 : ¬ v114 := un3x0 c509 b5 g23
+    have b13 : v16 := up4x1 c545 b8 g10 b2
+    have b14 : ¬ v247 := un3x1 c564 b4 g13
+    have b15 : v85 := up4x0 c574 b4 g13 a0
+    have b16 : v74 := up4x1 c593 b15 g10 b2
+    have b17 : ¬ v240 := un4x0 c602 b4 g13 a0
+    have b18 : v48 := up3x0 c656 b9 g18
+    have b19 : ¬ v149 := un3x0 c696 b11 g9
+    have b20 : ¬ v178 := un3x0 c710 b11 g9
+    have b21 : v134 := up4x1 c722 b6 g10 b2
+    have b22 : v42 := up4x1 c85 b9 g10 b2
+    have b23 : v56 := up4x2 c132 b18 g4 b12
+    have b24 : v117 := up3x0 c261 b10 g18
+    have b25 : v236 := up3x1 c306 b11 g9
+    have b26 : ¬ v216 := un3x1 c33 g17 b25
+    have b27 : v102 := up4x1 c139 b24 g10 g8
+    have b28 : ¬ v173 := fun z => c879 a0 b26 z b27 b24 b20 b8 b3 b10 b17 b21 b6 b13 b16 b9 b25 b22 b18 b19 b14 b7 b23 b0
+    have b29 : v222 := up4x3 c238 g2 b3 b28
+    have b30 : v221 := up4x3 c365 g2 g0 b28
+    have b31 : ¬ v250 := un3x1 c502 b30 g9
+    have b32 : ¬ v249 := un3x0 c150 b31 g23
+    have b33 : v184 := up4x2 c478 g2 b3 b32
+    have b34 : v0 := fromNegation (fun z => c887 b17 b6 z b28 b0 a0 b27 b20 b3 b9 b8 b29 b26 b10 b32 b21 b13)
+    have b35 : ¬ v25 := un3x1 c579 b34 b16
+    have b36 : ¬ v103 := fun z => c897 a0 b29 z b0 b17 b3 b20 b26 b8 b28 b9 b22 b34 b21 b35 b6 b19
+    have b37 : ¬ v127 := fun z => c901 b19 b17 b34 z b36 b35 b8 a0 b9 b32 b10 b33 b29 b26 b0
+    have b38 : ¬ v52 := fun z => c906 b8 b37 b20 z b34 b24 b9 b14 b26 b28 b23 a0 b36 b10 b32 b29 b0 b17 b27 b35 b3 b21
+    have b39 : v54 := fromNegation (fun z => c910 b6 b34 z b20 b28 b32 b8 b9 b35 b37 b29 b26 a0 b17 b27 b36 b38)
+    have b40 : v93 := up4x3 c159 b9 g4 b38
+    have b41 : ¬ v6 := un3x0 c399 b39 b27
+    have b42 : v53 := up3x0 c490 b39 g15
+    have b43 : ¬ v96 := un3x1 c415 b42 g17
+    have b44 : ¬ v198 := fun z => c911 b40 b34 z b28 b43 a0 b20 b6 b32 b38 b41 b9 b35 b26 b37
+    have b45 : v204 := up3x2 c561 b44 b3
+    have b46 : v69 := fromNegation (fun z => c845 b34 z b27 b20 b44 b17 b36 b35)
+    have b47 : ¬ v174 := un3x1 c272 b46 b0
+    have b48 : ¬ v136 := un4x0 c485 b45 b37 b47
+    have b49 : ¬ v90 := un4x0 c679 b6 b43 b47
+    have b50 : v87 := up4x2 c294 g4 b38 b48
+    have b51 : v156 := up4x3 c398 b41 b38 b49
+    have b52 : v163 := up4x1 c687 b51 g13 a0
+    have b53 : ¬ v135 := un3x1 c29 b50 g0
+    have b54 : v175 := up4x3 c67 b40 b52 b43
+    have b55 : ¬ v227 := un3x2 c425 b46 b54
+    have b56 : v202 := up3x2 c438 b53 b51
+    exact c58 b56 g22 b55 a0
+  have g28 : v261 := up1x0 c912
+  have g29 : ¬ v250 := un3x0 c57 g9 g28
+  have g30 : ¬ v249 := un3x0 c150 g29 g23
+  have g31 : ¬ v162 := un3x0 c323 g9 g28
+  have g32 : ¬ v188 := un3x0 c434 g9 g28
+  have g33 : ¬ v187 := un3x0 c494 g32 g23
+  have g34 : ¬ v225 := un3x0 c535 g9 g28
+  have g35 : ¬ v233 := un3x0 c632 g9 g28
+  have g36 : ¬ v161 := un3x0 c50 g31 g23
+  have g37 : ¬ v224 := un3x0 c275 g34 g23
+  have g38 : ¬ v244 := un4x1 c295 g1 g8 g35
+  have g39 : ¬ v209 := un4x0 c362 g10 g8 g35
+  have g40 : v42 := up4x0 c457 g10 g8 g35
+  have g41 : v16 := up4x0 c483 g10 g8 g35
+  have g42 : ¬ v232 := un3x0 c498 g35 g23
+  have g43 : ¬ v247 := un3x1 c564 g38 g13
+  have g44 : ¬ v215 := un3x1 c715 g8 g37
+  have g45 : ¬ v200 := un4x0 c740 g10 g8 g42
+  have g46 : v103 := up4x0 c54 g45 g38 g13
+  have g47 : ¬ v204 := un4x0 c80 g10 g8 g42
+  have g48 : v17 := up4x0 c163 g45 g38 g13
+  have g49 : ¬ v245 := un3x1 c235 g38 g13
+  have g50 : v235 := up4x2 c340 g10 g44 g13
+  have g51 : v135 := up4x0 c409 g45 g38 g13
+  have g52 : v75 := up4x0 c530 g45 g38 g13
+  have g53 : v43 := up4x0 c546 g45 g38 g13
+  have g54 : v109 := up4x2 c548 g46 g0 g8
+  have g55 : ¬ v4 := un3x0 c625 g53 g0
+  have g56 : v46 := up4x1 c694 g55 g39 g13
+  have g57 : ¬ v54 := un3x0 c732 g46 g0
+  have g58 : ¬ v87 := un3x0 c29 g51 g0
+  have g59 : v141 := up4x2 c117 g51 g0 g8
+  have g60 : ¬ v62 := un3x0 c153 g51 g0
+  have g61 : ¬ v25 := un3x0 c221 g52 g0
+  have g62 : v44 := up3x0 c283 g56 g47
+  have g63 : v104 := up4x2 c336 g4 g57 g47
+  have g64 : v79 := up4x2 c484 g52 g0 g8
+  have g65 : v59 := up4x3 c516 g53 g0 g4
+  have g66 : v78 := up4x1 c60 g61 g39 g13
+  have g67 : v106 := up3x2 c88 g57 g66
+  have g68 : v105 := up3x0 c93 g67 g25
+  have c913 : v138 → v69 → (¬ v127) → (¬ v238) → (¬ v198) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v237 := up3x2 c334 a4 g0
+    have b1 : v252 := up4x2 c571 a4 a3 g13
+    have b2 : ¬ v222 := un4x0 c341 b1 g8 g35
+    have b3 : v173 := up4x2 c728 a0 a2 b2
+    have b4 : v221 := up3x1 c46 g24 b0
+    exact c507 a1 b3 b4
+  have c914 : v90 → v154 → v0 → v198 → (¬ v113) → v252 → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v230 := up4x3 c525 a0 a1 a4
+    have b1 : ¬ v82 := un3x0 c542 b0 a5
+    have b2 : v114 := up4x2 c668 a0 a1 g42
+    have b3 : v27 := up4x2 c71 g53 a3 b1
+    have b4 : ¬ v83 := un3x2 c572 a2 b3
+    exact c4 g65 b4 b2
+  have c915 : (¬ v29) → (¬ v178) → (¬ v23) → v0 → v90 → (¬ v192) → (¬ v127) → v138 → v229 → (¬ v142) → v136 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 => by
+    have b0 : ¬ v172 := un4x0 c185 g1 a1 g42
+    have b1 : v97 := up4x2 c388 g46 g0 a1
+    have b2 : v128 := up4x2 c615 g51 g0 a1
+    have b3 : v217 := up4x3 c712 a10 a6 b0
+    have b4 : v35 := up4x1 c82 g53 a6 b0
+    have b5 : ¬ v238 := un4x1 c179 b3 g8 g42
+    have b6 : ¬ v2 := un3x0 c446 b4 b2
+    have b7 : v70 := up4x2 c481 g52 g0 a1
+    have b8 : ¬ v24 := un3x1 c646 a3 b7
+    have b9 : v37 := up4x2 c345 g48 b6 a9
+    have b10 : v69 := up4x2 c540 g53 b8 b0
+    have b11 : v198 := fromNegation (fun z => c913 a7 b10 a6 b5 z)
+    have b12 : v56 := up4x3 c237 b9 g59 g4
+    have b13 : v173 := up4x3 c720 g51 b11 a6
+    have b14 : ¬ v222 := un4x1 c24 b13 a1 g42
+    have b15 : ¬ v113 := un3x1 c97 b12 a8
+    have b16 : v252 := up4x2 c262 a5 b14 g13
+    have b17 : ¬ v154 := fun z => c914 a4 z a3 b11 b15 b16
+    have b18 : ¬ v139 := un4x0 c371 b17 g38 g13
+    have b19 : v211 := up4x3 c608 a2 g60 b18
+    have b20 : v1 := up4x0 c613 a0 g58 b18
+    have b21 : ¬ v30 := un3x1 c529 b20 b1
+    have b22 : v259 := up4x3 c534 b19 g45 g38
+    have b23 : ¬ v230 := un3x0 c702 b16 b22
+    have b24 : v96 := up4x2 c401 g53 b21 b0
+    have b25 : ¬ v53 := un3x0 c415 b24 g17
+    have b26 : v169 := up4x3 c562 g4 b25 g15
+    have b27 : v98 := up4x3 c595 g53 g4 b25
+    have b28 : v183 := up4x1 c319 b26 g38 g13
+    exact c549 b27 b28 b15 b23
+  have c916 : (¬ v139) → (¬ v23) → v198 → (¬ v192) → (¬ v251) → v30 → (¬ v29) → False := fun a0 a1 a2 a3 a4 a5 a6 => by
+    have b0 : v211 := up4x3 c608 a1 g60 a0
+    have b1 : v1 := up4x0 c613 a6 g58 a0
+    have b2 : ¬ v100 := un3x2 c676 b1 a5
+    have b3 : v221 := up4x2 c174 b0 a3 a4
+    have b4 : ¬ v32 := un3x1 c418 b1 g54
+    have b5 : v111 := up4x3 c590 g53 a2 b4
+    have b6 : ¬ v110 := un4x0 c605 g1 b2 g33
+    have b7 : ¬ v55 := un3x0 c470 b5 b3
+    exact c520 g53 g4 b7 b6
+  have c917 : v90 → v0 → v198 → (¬ v142) → (¬ v29) → (¬ v192) → (¬ v23) → v184 → v229 → (¬ v128) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 => by
+    have b0 : v177 := up4x3 c298 g51 a2 a9
+    have b1 : ¬ v251 := un3x2 c497 b0 a8
+    have b2 : ¬ v97 := un3x0 c660 b0 a8
+    have b3 : ¬ v96 := un3x0 c5 b2 g17
+    have b4 : ¬ v70 := un3x0 c204 b0 a8
+    have b5 : v53 := up4x2 c329 g40 g4 b3
+    have b6 : ¬ v99 := un3x1 c95 b5 a7
+    have b7 : v30 := up4x2 c738 g53 a2 b6
+    have b8 : v139 := fromNegation (fun z => c916 z a6 a2 a5 b1 b7 a4)
+    have b9 : v154 := up4x1 c371 b8 g38 g13
+    have b10 : v100 := up4x2 c557 a0 b9 g33
+    have b11 : ¬ v1 := un3x0 c676 b7 b10
+    have b12 : v73 := up3x1 c192 g65 b10
+    have b13 : ¬ v24 := un3x1 c547 a1 b12
+    have b14 : ¬ v2 := un3x1 c644 b11 a4
+    have b15 : ¬ v37 := un4x0 c56 g59 b13 b4
+    exact c345 g48 b14 b15 a3
+  have c918 : v90 → v154 → v0 → (¬ v97) → (¬ v176) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v179 := up4x3 c729 a0 a1 a3
+    have b1 : v100 := up4x2 c557 a0 a1 g33
+    have b2 : ¬ v70 := un3x0 c70 b0 g50
+    have b3 : v24 := up4x1 c290 g53 b2 a4
+    have b4 : ¬ v73 := un3x2 c547 a2 b3
+    exact c192 g65 b4 b1
+  have c919 : (¬ v139) → (¬ v29) → (¬ v198) → (¬ v26) → v0 → (¬ v176) → v221 → v178 → (¬ v23) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v211 := up4x3 c608 a8 g60 a0
+    have b1 : v1 := up4x0 c613 a1 g58 a0
+    have b2 : v234 := up4x3 c231 b0 g10 g8
+    have b3 : ¬ v32 := un3x1 c418 b1 g54
+    have b4 : ¬ v70 := un3x0 c449 a7 b2
+    have b5 : v24 := up4x1 c290 g53 b4 a5
+    have b6 : ¬ v73 := un3x2 c547 a4 b5
+    have b7 : ¬ v80 := un4x0 c689 g1 b6 g33
+    have b8 : v217 := up4x3 c31 g62 a3 b7
+    have b9 : ¬ v238 := un4x1 c179 b8 g8 g42
+    have b10 : ¬ v100 := un3x2 c192 g65 b6
+    have b11 : v252 := up4x2 c571 a2 b9 g13
+    have b12 : ¬ v110 := un4x0 c605 g1 b10 g33
+    have b13 : ¬ v222 := un4x0 c341 b11 g8 g35
+    have b14 : v111 := up4x2 c390 g56 b3 b13
+    have b15 : ¬ v55 := un3x0 c470 b14 a6
+    exact c520 g53 g4 b15 b12
+  have c920 : (¬ v52) → (¬ v127) → v0 → (¬ v26) → False := fun a0 a1 a2 a3 => by
+    have b0 : ¬ v29 := un3x1 c651 g4 a0
+    have b1 : ¬ v23 := un3x1 c205 g4 b0
+    have b2 : v86 := up4x2 c631 g4 a0 g14
+    have b3 : ¬ v129 := un3x1 c180 b2 g11
+    have b4 : v88 := up4x3 c693 g40 g4 a0
+    have b5 : ¬ v142 := un3x1 c87 b4 g1
+    have b6 : v61 := up4x2 c142 g40 b1 a1
+    have b7 : v63 := up4x2 c68 g53 b1 b5
+    have b8 : v138 := up4x3 c106 g4 a0 g58
+    have b9 : ¬ v213 := un3x2 c169 b7 g59
+    have b10 : v136 := up4x3 c294 g4 a0 g58
+    have b11 : v90 := up4x3 c451 g53 g4 a0
+    have b12 : v229 := up4x3 c692 g0 g10 b9
+    have b13 : ¬ v192 := un3x1 c138 g10 b9
+    have b14 : v178 := fromNegation (fun z => c915 b0 z b1 a2 b11 b13 a1 b8 b12 b5 b10)
+    have b15 : v184 := up3x1 c134 b14 b12
+    have b16 : ¬ v128 := un3x1 c493 b6 b14
+    have b17 : ¬ v198 := fun z => c917 b11 a2 z b5 b0 b13 b1 b15 b12 b16
+    have b18 : v237 := up3x2 c334 b17 g0
+    have b19 : ¬ v176 := un3x0 c603 g12 b18
+    have b20 : v221 := up3x1 c46 g24 b18
+    have b21 : v139 := fromNegation (fun z => c919 z b0 b17 a3 a2 b19 b20 b14 b1)
+    have b22 : v154 := up4x1 c371 b21 g38 g13
+    have b23 : v97 := fromNegation (fun z => c918 b11 b22 a2 z b19)
+    have b24 : ¬ v53 := un3x0 c524 b23 b14
+    have b25 : v98 := up4x3 c595 g53 g4 b24
+    have b26 : ¬ v181 := un3x1 c209 b25 b18
+    have b27 : v96 := up4x3 c329 g40 g4 b24
+    have b28 : v238 := up4x3 c115 b8 b3 b26
+    have b29 : ¬ v217 := un4x0 c179 b28 g8 g42
+    have b30 : ¬ v172 := un3x1 c328 b27 g1
+    exact c712 b10 a1 b30 b29
+  have c921 : (¬ v23) → (¬ v198) → (¬ v88) → (¬ v142) → v221 → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v63 := up4x2 c68 g53 a0 a3
+    have b1 : ¬ v143 := un3x1 c348 b0 a4
+    have b2 : v217 := up4x3 c413 g63 a2 a3
+    have b3 : ¬ v238 := un4x1 c179 b2 g8 g42
+    have b4 : v222 := up4x3 c287 g67 a2 b1
+    have b5 : ¬ v252 := un4x1 c341 b4 g8 g35
+    exact c571 a1 b3 b5 g13
+  have c922 : (¬ v26) → v237 → (¬ v128) → (¬ v176) → v142 → v0 → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : ¬ v217 := un3x1 c299 a4 a1
+    have b1 : v179 := up4x3 c140 a4 g1 a2
+    have b2 : ¬ v70 := un3x0 c70 b1 g50
+    have b3 : v24 := up4x1 c290 g53 b2 a3
+    have b4 : ¬ v73 := un3x2 c547 a5 b3
+    have b5 : ¬ v80 := un4x0 c689 g1 b4 g33
+    exact c31 g62 a0 b5 b0
+  have c923 : v0 → (¬ v128) → (¬ v88) → v221 → (¬ v198) → (¬ v176) → (¬ v26) → v237 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : ¬ v142 := fun z => c922 a6 a7 a1 a5 z a0
+    have b1 : ¬ v110 := un3x1 c90 a2 b0
+    have b2 : v23 := fromNegation (fun z => c921 z a4 a2 b0 a3)
+    have b3 : ¬ v61 := un3x2 c610 a0 b2
+    have b4 : ¬ v55 := un4x0 c342 g54 b3 a1
+    exact c520 g53 g4 b4 b1
+  have c924 : v0 → (¬ v127) → (¬ v198) → (¬ v26) → v52 → (¬ v88) → False := fun a0 a1 a2 a3 a4 a5 => by
+    have b0 : v237 := up3x2 c334 a2 g0
+    have b1 : ¬ v176 := un3x0 c603 g12 b0
+    have b2 : v221 := up3x1 c46 g24 b0
+    have b3 : v128 := fromNegation (fun z => c923 a0 z a5 b2 a2 b1 a3 b0)
+    have b4 : ¬ v86 := un3x1 c332 a4 b3
+    have b5 : v172 := up4x3 c429 g46 b4 a1
+    have b6 : ¬ v217 := un3x1 c614 b5 b0
+    have b7 : v80 := up4x2 c31 g62 a3 b6
+    have b8 : v178 := up4x2 c185 b5 g1 g42
+    have b9 : ¬ v61 := un3x0 c493 b3 b8
+    have b10 : v66 := up4x2 c519 b7 g1 g36
+    have b11 : v23 := up4x1 c142 g40 b9 a1
+    exact c467 a0 b11 b10
+  have c925 : v0 → v23 → v198 → v52 → (¬ v127) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : ¬ v66 := un3x2 c467 a0 a1
+    have b1 : ¬ v61 := un3x2 c610 a0 a1
+    have b2 : ¬ v92 := un3x2 c681 g65 b0
+    have b3 : ¬ v110 := un4x0 c131 g1 b2 g36
+    have b4 : v55 := up4x2 c520 g53 g4 b3
+    have b5 : ¬ v213 := un3x2 c167 b4 g54
+    have b6 : v128 := up4x3 c342 b4 g54 b1
+    have b7 : v229 := up4x3 c692 g0 g10 b5
+    have b8 : ¬ v177 := un3x1 c697 b6 b7
+    have b9 : v97 := up4x2 c257 g46 a2 b8
+    have b10 : ¬ v86 := un3x1 c332 a3 b6
+    have b11 : v172 := up4x3 c429 g46 b10 a4
+    have b12 : v178 := up4x2 c185 b11 g1 g42
+    have b13 : ¬ v96 := un3x0 c328 b11 g1
+    have b14 : v53 := up4x2 c329 g40 g4 b13
+    exact c524 b14 b9 b12
+  have c926 : v61 → (¬ v127) → v198 → (¬ v86) → False := fun a0 a1 a2 a3 => by
+    have b0 : v130 := up4x3 c247 g46 a2 a3
+    have b1 : ¬ v184 := un3x2 c351 a0 b0
+    have b2 : v172 := up4x3 c429 g46 a3 a1
+    exact c135 b2 g1 b1 g30
+  have c927 : v142 → v86 → v198 → v52 → False := fun a0 a1 a2 a3 => by
+    have b0 : v157 := up4x2 c199 a0 g1 g30
+    have b1 : ¬ v91 := un3x1 c641 a3 b0
+    have b2 : v131 := up4x2 c465 a0 g1 g33
+    have b3 : v29 := up4x2 c291 g53 a2 b1
+    exact c424 b3 a1 b2
+  have c928 : v0 → (¬ v127) → (¬ v26) → False := fun a0 a1 a2 => by
+    have b0 : v52 := up4x0 c920 a1 a0 a2
+    have b1 : ¬ v88 := un3x1 c23 b0 g59
+    have b2 : v198 := fromNegation (fun z => c924 a0 a1 z a2 b0 b1)
+    have b3 : ¬ v23 := fun z => c925 a0 z b2 b0 a1
+    have b4 : v61 := up4x2 c142 g40 b3 a1
+    have b5 : v143 := up4x3 c161 g46 b2 b1
+    have b6 : v86 := up4x3 c926 b4 a1 b2
+    have b7 : ¬ v142 := un4x0 c927 b6 b2 b0
+    have b8 : v63 := up4x2 c68 g53 b3 b7
+    have b9 : ¬ v110 := un3x1 c90 b1 b7
+    have b10 : v29 := up4x1 c113 g53 b1 b7
+    have b11 : ¬ v213 := un3x2 c169 b8 g59
+    have b12 : ¬ v1 := un3x0 c195 b10 b6
+    have b13 : ¬ v128 := un3x2 c332 b0 b6
+    have b14 : ¬ v221 := un3x2 c348 b8 b5
+    have b15 : v32 := up4x2 c499 g48 b12 b9
+    have b16 : v229 := up4x3 c692 g0 g10 b11
+    have b17 : ¬ v192 := un3x1 c138 g10 b11
+    have b18 : v177 := up4x3 c298 g51 b2 b13
+    have b19 : ¬ v251 := un3x2 c497 b18 b16
+    have b20 : ¬ v211 := un4x0 c174 b17 b14 b19
+    have b21 : ¬ v70 := un3x0 c204 b18 b16
+    have b22 : ¬ v227 := un4x0 c382 g28 b14 b19
+    have b23 : v24 := up4x2 c404 b15 g54 b21
+    have b24 : ¬ v73 := un3x2 c547 a0 b23
+    have b25 : v107 := up4x2 c606 g4 g57 b20
+    have b26 : ¬ v146 := un4x1 c182 b8 b24 g32
+    exact c410 b25 b1 b26 b22
+  have c929 : (¬ v128) → (¬ v61) → v229 → v198 → (¬ v172) → False := fun a0 a1 a2 a3 a4 => by
+    have b0 : v177 := up4x3 c298 g51 a3 a0
+    have b1 : ¬ v55 := un4x0 c342 g54 a1 a0
+    have b2 : v110 := up4x3 c520 g53 g4 b1
+    have b3 : ¬ v97 := un3x0 c660 b0 a2
+    have b4 : v96 := up3x0 c683 b2 a4
+    exact c5 b4 b3 g17
+  have c930 : (¬ v29) → v198 → v52 → (¬ v88) → False := fun a0 a1 a2 a3 => by
+    have b0 : v142 := up4x3 c113 g53 a0 a3
+    have b1 : v157 := up4x2 c199 b0 g1 g30
+    have b2 : v91 := up4x3 c291 g53 a1 a0
+    exact c641 a2 b2 b1
+  have c931 : (¬ v53) → v198 → v229 → (¬ v172) → (¬ v23) → v52 → v29 → v129 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : v96 := up4x2 c597 g4 a0 a3
+    have b1 : v169 := up4x3 c562 g4 a0 g15
+    have b2 : ¬ v10 := un3x0 c629 b0 g17
+    have b3 : v183 := up4x1 c319 b1 g38 g13
+    have b4 : v149 := up4x2 c504 a7 b3 g42
+    have b5 : ¬ v89 := un3x1 c89 a5 b4
+    have b6 : v148 := up4x3 c305 g46 a1 b5
+    have b7 : v98 := up4x3 c595 g53 g4 a0
+    have b8 : ¬ v64 := un3x0 c607 b6 a2
+    have b9 : v92 := up4x2 c667 b7 b3 g36
+    have b10 : ¬ v40 := un4x0 c20 g17 a4 b8
+    have b11 : v3 := up4x1 c268 g48 b10 a3
+    have b12 : ¬ v1 := un3x0 c650 a6 b9
+    exact c170 b12 b11 b2
+  have c932 : (¬ v23) → v97 → v229 → v52 → v198 → (¬ v172) → v29 → (¬ v61) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 => by
+    have b0 : v129 := up4x3 c647 g53 a0 a7
+    have b1 : v53 := fromNegation (fun z => c931 z a4 a2 a5 a0 a3 a6 b0)
+    have b2 : ¬ v96 := un3x1 c415 b1 g17
+    have b3 : ¬ v98 := un3x1 c459 b1 g11
+    have b4 : ¬ v110 := un3x1 c683 b2 a5
+    have b5 : v183 := up4x1 c352 b3 g38 g13
+    have b6 : v30 := up4x1 c401 g53 b2 a5
+    have b7 : v149 := up4x2 c504 b0 b5 g42
+    have b8 : ¬ v1 := un3x0 c529 b6 a1
+    have b9 : ¬ v89 := un3x1 c89 a3 b7
+    have b10 : v148 := up4x3 c305 g46 a4 b9
+    have b11 : v32 := up4x2 c499 g48 b8 b4
+    have b12 : ¬ v64 := un3x0 c607 b10 a2
+    exact c695 b11 g54 a0 b12
+  have c933 : (¬ v66) → v0 → (¬ v96) → (¬ v172) → (¬ v192) → (¬ v251) → v127 → v97 → v198 → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v53 := up4x1 c597 g4 a2 a3
+    have b1 : v70 := up3x1 c116 b0 a7
+    have b2 : ¬ v24 := un3x1 c646 a1 b1
+    have b3 : v173 := up4x3 c326 g46 a8 a2
+    have b4 : ¬ v221 := un3x2 c297 a6 b3
+    have b5 : ¬ v227 := un4x0 c382 g28 b4 a5
+    have b6 : v69 := up4x2 c540 g53 b2 a3
+    have b7 : ¬ v175 := un4x1 c34 b6 a0 g31
+    have b8 : ¬ v211 := un4x0 c174 a4 b4 a5
+    have b9 : ¬ v107 := un4x0 c563 a2 b7 b5
+    exact c606 g4 g57 b9 b8
+  have c934 : v0 → (¬ v172) → (¬ v192) → v198 → v127 → v229 → v52 → (¬ v61) → (¬ v88) → False := fun a0 a1 a2 a3 a4 a5 a6 a7 a8 => by
+    have b0 : v128 := fromNegation (fun z => c929 z a7 a5 a3 a1)
+    have b1 : v29 := up4x0 c930 a3 a6 a8
+    have b2 : ¬ v177 := un3x1 c697 b0 a5
+    have b3 : v97 := up4x2 c257 g46 a3 b2
+    have b4 : v23 := fromNegation (fun z => c932 z b3 a5 a6 a3 a1 b1 a7)
+    have b5 : ¬ v64 := un3x2 c55 a0 b4
+    have b6 : ¬ v66 := un3x2 c467 a0 b4
+    have b7 : ¬ v92 := un3x2 c681 g65 b6
+    have b8 : ¬ v89 := un3x2 c691 a6 b5
+    have b9 : v148 := up4x3 c305 g46 a3 b8
+    have b10 : ¬ v251 := un3x2 c600 b9 a5
+    have b11 : v96 := fromNegation (fun z => c933 b6 a0 z a1 a2 b10 a4 b3 a3)
+    have b12 : ¬ v53 := un3x0 c415 b11 g17
+    have b13 : v169 := up4x3 c562 g4 b12 g15
+    have b14 : v98 := up4x3 c595 g53 g4 b12
+    have b15 : ¬ v183 := un4x1 c667 b14 b7 g36
+    exact c319 b13 b15 g38 g13
+  have c935 : (¬ v66) → (¬ v173) → (¬ v198) → (¬ v26) → False := fun a0 a1 a2 a3 => by
+    have b0 : ¬ v80 := un4x0 c519 g1 a0 g36
+    have b1 : ¬ v92 := un3x2 c681 g65 a0
+    have b2 : v217 := up4x3 c31 g62 a3 b0
+    have b3 : ¬ v238 := un4x1 c179 b2 g8 g42
+    have b4 : v252 := up4x2 c571 a2 b3 g13
+    have b5 : ¬ v222 := un4x0 c341 b4 g8 g35
+    have b6 : v96 := up4x1 c151 g67 a1 b5
+    have b7 : ¬ v53 := un3x0 c415 b6 g17
+    have b8 : v169 := up4x3 c562 g4 b7 g15
+    have b9 : v98 := up4x3 c595 g53 g4 b7
+    have b10 : ¬ v183 := un4x1 c667 b9 b1 g36
+    exact c319 b8 b10 g38 g13
+  have c936 : v0 → False := fun a0 => by
+    have b0 : ¬ v26 := un3x1 c317 a0 g64
+    have b1 : v127 := up3x1 c928 a0 b0
+    have b2 : ¬ v86 := un3x0 c273 b1 g17
+    have b3 : ¬ v61 := un3x0 c582 b1 g17
+    have b4 : v52 := up4x1 c631 g4 b2 g14
+    have b5 : ¬ v172 := un3x1 c658 b1 g24
+    have b6 : ¬ v213 := un3x2 c734 b1 g17
+    have b7 : ¬ v88 := un2x0 c792 b1
+    have b8 : ¬ v192 := un3x1 c138 g10 b6
+    have b9 : v229 := up4x3 c692 g0 g10 b6
+    have b10 : ¬ v198 := fun z => c934 a0 b5 b8 z b1 b9 b4 b3 b7
+    have b11 : v237 := up3x2 c334 b10 g0
+    have b12 : ¬ v147 := un3x0 c541 g12 b11
+    have b13 : v221 := up3x1 c46 g24 b11
+    have b14 : ¬ v173 := un3x1 c297 b1 b13
+    have b15 : v66 := up4x0 c935 b14 b10 b0
+    have b16 : ¬ v23 := un3x1 c467 a0 b15
+    have b17 : v129 := up4x3 c647 g53 b16 b3
+    have b18 : v142 := fromNegation (fun z => c921 b16 b10 b7 z b13)
+    have b19 : v64 := up4x2 c213 g53 b16 b12
+    have b20 : ¬ v217 := un3x1 c299 b18 b11
+    have b21 : v238 := up3x2 c320 b20 g1
+    have b22 : v96 := up4x1 c327 g63 b5 b20
+    have b23 : ¬ v53 := un3x0 c415 b22 g17
+    have b24 : v169 := up4x3 c562 g4 b23 g15
+    have b25 : ¬ v252 := un3x2 c700 g12 b21
+    have b26 : ¬ v150 := un3x1 c178 b19 g50
+    have b27 : v183 := up4x1 c319 b24 g38 g13
+    have b28 : v99 := up4x3 c333 g62 g4 b23
+    have b29 : v185 := up4x1 c432 b24 b25 g13
+    have b30 : v149 := up4x2 c504 b17 b27 g42
+    have b31 : v89 := up4x2 c28 b28 b29 b26
+    exact c89 b4 b31 b30
+  have g69 : ¬ v0 := un1x0 c936
+  have g70 : v107 := up4x3 c127 g69 g4 g57
+  have g71 : ¬ v1 := un3x1 c154 g69 g4
+  have g72 : ¬ v13 := un4x0 c162 g69 g4 g57
+  have g73 : v53 := up4x2 c211 g69 g4 g15
+  have g74 : ¬ v6 := un3x1 c383 g71 g4
+  have g75 : v57 := up4x3 c392 g48 g69 g4
+  have g76 : ¬ v96 := un3x1 c415 g73 g17
+  have g77 : v74 := up4x1 c442 g75 g10 g7
+  have g78 : v52 := up4x2 c458 g69 g4 g58
+  have g79 : ¬ v98 := un3x1 c459 g73 g11
+  have g80 : v55 := up4x3 c514 g41 g69 g4
+  have g81 : v118 := up4x1 c526 g70 g38 g13
+  have g82 : v108 := up4x3 c537 g69 g4 g57
+  have g83 : v136 := up4x2 c645 g81 g58 g47
+  have g84 : ¬ v110 := un3x1 c737 g80 g24
+  have g85 : ¬ v88 := un3x1 c23 g78 g59
+  have g86 : v56 := up3x1 c32 g80 g64
+  have g87 : ¬ v213 := un3x2 c167 g80 g54
+  have g88 : v117 := up3x0 c261 g81 g18
+  have g89 : ¬ v115 := un3x1 c282 g86 g50
+  have g90 : ¬ v8 := un3x1 c307 g74 g57
+  have g91 : v183 := up4x1 c352 g79 g38 g13
+  have g92 : v83 := up4x2 c420 g75 g81 g42
+  have g93 : v32 := up4x2 c499 g48 g71 g84
+  have g94 : v229 := up4x3 c692 g0 g10 g87
+  have g95 : v29 := up3x0 c73 g93 g85
+  have g96 : ¬ v113 := un3x1 c97 g86 g94
+  have g97 : ¬ v192 := un3x1 c138 g10 g87
+  have g98 : v102 := up4x1 c139 g88 g10 g8
+  have c937 : v237 → False := fun a0 => by
+    have b0 : ¬ v176 := un3x0 c603 g12 a0
+    have b1 : v221 := up3x1 c46 g24 a0
+    have b2 : ¬ v116 := un3x1 c53 g75 a0
+    have b3 : v238 := up3x2 c586 b2 g81
+    have b4 : ¬ v252 := un3x2 c700 g12 b3
+    have b5 : v121 := up3x2 c108 b2 g81
+    have b6 : ¬ v217 := un4x0 c179 b3 g8 g42
+    have b7 : v18 := up4x0 c252 g47 b4 g13
+    have b8 : v172 := up4x2 c327 g63 g76 b6
+    have b9 : v142 := up4x2 c413 g63 g85 b6
+    have b10 : v131 := up4x2 c465 b9 g1 g33
+    have b11 : ¬ v127 := un3x0 c658 b8 g24
+    have b12 : v178 := up4x2 c185 b8 g1 g42
+    have b13 : v58 := up4x3 c250 b7 g69 g4
+    have b14 : ¬ v86 := un3x1 c424 g95 b10
+    have b15 : v128 := up4x2 c160 g46 b14 b0
+    have b16 : v173 := up4x3 c357 g63 b14 b11
+    have b17 : ¬ v69 := un3x0 c507 b16 b1
+    have b18 : ¬ v179 := un3x1 c634 b15 g50
+    have b19 : v70 := up4x2 c144 b13 b5 b18
+    have b20 : v24 := up4x2 c177 g41 g69 b17
+    exact c723 b20 b19 b12
+  have g99 : ¬ v237 := un1x0 c937
+  have g100 : v198 := up3x0 c334 g0 g99
+  have g101 : v166 := up3x1 c369 g2 g100
+  have g102 : ¬ v239 := un3x2 c444 g2 g100
+  have g103 : ¬ v238 := un3x2 c624 g2 g100
+  have g104 : v143 := up4x3 c161 g46 g100 g85
+  have g105 : v217 := up3x0 c320 g1 g103
+  have g106 : v173 := up4x3 c326 g46 g100 g76
+  have g107 : v116 := up3x0 c586 g81 g103
+  have g108 : v181 := up4x2 c621 g67 g79 g103
+  have c938 : v172 → (¬ v127) → False := fun a0 a1 => by
+    have b0 : v184 := up4x2 c135 a0 g1 g30
+    have b1 : v178 := up4x2 c185 a0 g1 g42
+    have b2 : ¬ v97 := un3x1 c524 g73 b1
+    have b3 : v177 := up4x3 c257 g46 g100 b2
+    have b4 : ¬ v128 := un3x0 c697 b3 g94
+    have b5 : ¬ v70 := un3x0 c204 b3 g94
+    have b6 : v61 := up4x2 c342 g80 g54 b4
+    have b7 : v24 := up4x2 c404 g93 g54 b5
+    have b8 : v86 := up4x3 c926 b6 a1 g100
+    have b9 : ¬ v142 := un4x0 c927 b8 g100 g78
+    have b10 : ¬ v101 := un3x1 c109 b2 g89
+    have b11 : v189 := up4x2 c259 g70 b10 g13
+    have b12 : ¬ v72 := un3x1 c367 b7 b0
+    have b13 : ¬ v131 := un3x2 c424 g95 b8
+    have b14 : v9 := up4x1 c635 g48 g85 b9
+    have b15 : ¬ v222 := un4x1 c0 g104 b13 g33
+    have b16 : v185 := up4x3 c119 g75 g81 b12
+    have b17 : v252 := up4x2 c262 g97 b15 g13
+    have b18 : v186 := up3x1 c408 b16 b11
+    have b19 : ¬ v255 := un3x1 c453 b18 g28
+    have b20 : ¬ v230 := un3x1 c176 b3 b17
+    have b21 : v82 := up4x2 c277 g75 g81 b20
+    have b22 : ¬ v27 := un3x0 c74 b21 g94
+    have b23 : v253 := up4x3 c152 g10 g87 b20
+    have b24 : ¬ v260 := un3x2 c471 b16 b23
+    have b25 : ¬ v89 := un4x1 c37 b14 g69 b22
+    have b26 : ¬ v248 := un3x1 c218 g49 b24
+    have b27 : v148 := up4x3 c305 g46 g100 b25
+    have b28 : ¬ v231 := un4x1 c12 b27 b13 g32
+    have b29 : v220 := up4x2 c125 g82 g84 b26
+    exact c253 b29 g87 b28 b19
+  have c939 : v86 → False := fun a0 => by
+    have b0 : ¬ v127 := un3x1 c273 a0 g17
+    have b1 : ¬ v172 := un2x0 c938 b0
+    have b2 : ¬ v142 := un4x0 c927 a0 g100 g78
+    have b3 : ¬ v128 := un3x2 c332 g78 a0
+    have b4 : ¬ v131 := un3x2 c424 g95 a0
+    have b5 : v178 := up4x3 c615 g51 g0 b3
+    have b6 : v9 := up4x1 c635 g48 g85 b2
+    have b7 : ¬ v222 := un4x1 c0 g104 b4 g33
+    have b8 : v24 := up4x3 c39 b6 a0 g69
+    have b9 : v184 := up3x1 c134 b5 g94
+    have b10 : v252 := up4x2 c262 g97 b7 g13
+    have b11 : v177 := up4x3 c298 g51 g100 b3
+    have b12 : ¬ v72 := un3x1 c367 b8 b9
+    have b13 : ¬ v97 := un3x1 c380 g73 b11
+    have b14 : ¬ v101 := un3x1 c109 b13 g89
+    have b15 : v185 := up4x3 c119 g75 g81 b12
+    have b16 : ¬ v230 := un3x1 c176 b11 b10
+    have b17 : v189 := up4x2 c259 g70 b14 g13
+    have b18 : v82 := up4x2 c277 g75 g81 b16
+    have b19 : v186 := up3x1 c408 b15 b17
+    have b20 : ¬ v255 := un3x1 c453 b19 g28
+    have b21 : ¬ v27 := un3x0 c74 b18 g94
+    have b22 : v253 := up4x3 c152 g10 g87 b16
+    have b23 : ¬ v260 := un3x2 c471 b15 b22
+    have b24 : ¬ v89 := un4x1 c37 b6 g69 b21
+    have b25 : ¬ v248 := un3x1 c218 g49 b23
+    have b26 : v148 := up4x3 c305 g46 g100 b24
+    have b27 : ¬ v231 := un4x1 c12 b26 b4 g32
+    have b28 : v220 := up4x2 c125 g82 g84 b25
+    exact c253 b28 g87 b27 b20
+  have g109 : ¬ v86 := un1x0 c939
+  have g110 : v130 := up4x3 c247 g46 g100 g109
+  have c940 : (¬ v127) → False := fun a0 => by
+    have b0 : ¬ v172 := un2x0 c938 a0
+    have b1 : ¬ v103 := un4x0 c429 g109 a0 b0
+    exact b1 g46
+  have g111 : v127 := up1x0 c940
+  have g112 : ¬ v35 := un3x0 c100 g111 g17
+  have g113 : ¬ v221 := un3x2 c297 g111 g106
+  have g114 : ¬ v61 := un3x0 c582 g111 g17
+  have g115 : ¬ v172 := un3x1 c658 g111 g24
+  have g116 : v128 := fromNegation (fun z => c929 z g114 g94 g100 g115)
+  have g117 : v10 := up4x1 c255 g48 g76 g115
+  have g118 : v30 := up4x1 c401 g53 g76 g115
+  have g119 : ¬ v179 := un3x1 c634 g116 g50
+  have g120 : ¬ v177 := un3x1 c697 g116 g94
+  have g121 : v97 := up4x2 c257 g46 g100 g120
+  have g122 : v27 := up4x3 c384 g117 g121 g69
+  have g123 : ¬ v178 := un3x2 c524 g73 g121
+  have g124 : v23 := fromNegation (fun z => c932 z g121 g94 g78 g100 g115 g95 g114)
+  have g125 : ¬ v222 := un4x1 c24 g106 g123 g42
+  have g126 : ¬ v234 := un3x2 c61 g122 g92
+  have g127 : ¬ v82 := un3x1 c74 g122 g94
+  have g128 : v70 := up3x1 c116 g73 g121
+  have g129 : ¬ v211 := un4x0 c231 g10 g8 g126
+  have g130 : v252 := up4x2 c262 g97 g125 g13
+  have g131 : v230 := up4x3 c277 g75 g81 g127
+  have g132 : ¬ v227 := un4x0 c337 g28 g8 g126
+  have g133 : v81 := up4x2 c377 g75 g81 g125
+  have g134 : ¬ v63 := un3x1 c391 g124 g59
+  have g135 : v146 := up4x2 c410 g70 g85 g132
+  have g136 : v175 := up4x2 c563 g70 g76 g132
+  have g137 : ¬ v148 := un3x0 c565 g131 g130
+  have g138 : ¬ v259 := un3x2 c702 g131 g130
+  have g139 : v89 := up4x2 c305 g46 g100 g137
+  have g140 : v149 := up4x2 c325 g111 g136 g35
+  have g141 : v64 := up3x1 c691 g78 g139
+  exact c89 g78 g139 g140
 
 end OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1_H1_R1_H3_R1_H4_R1_H1_R1_H1
