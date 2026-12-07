@@ -1,9 +1,11 @@
-name: Verify finite-field rare-label transfer
+name: Verify finite-field and canonical rare-label transfer
 on:
   push:
     branches: [evidence/w50-integral-profile-20261206]
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FiniteRareTransfer.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CanonicalPrimeTransfer.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_canonical_prime_transfer.js'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_finite_rare_transfer.js'
       - '.github/workflows/w50-finite-rare-transfer.yml'
 permissions:
@@ -27,6 +29,15 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 90218287be5fe77a7d36b651d8f4738234cdbaf4
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            statements/erdos-132.lean
+          sparse-checkout-cone-mode: false
       - name: Verify exact sources and declarations
         shell: bash
         run: |
@@ -39,8 +50,14 @@ jobs:
           packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"
           git -C evidence rev-parse HEAD | tee results/worker-head.txt
           git -C formal rev-parse HEAD | tee results/formal-head.txt
-          sha256sum "$packet/incidence/FiniteRareTransfer.lean" "$packet/checks/replay_finite_rare_transfer.js" | tee results/source-sha256.txt
-          cp "$packet/incidence/UniformFiniteProfile.lean" "$packet/incidence/FiniteRareTransfer.lean" formal/
+          sha256sum "$packet/incidence/UniformFiniteProfile.lean" "$packet/incidence/FiniteRareTransfer.lean" "$packet/incidence/CanonicalPrimeTransfer.lean" "$packet/checks/replay_finite_rare_transfer.js" "$packet/checks/replay_canonical_prime_transfer.js" | tee results/source-sha256.txt
+          cp "$packet/incidence/UniformFiniteProfile.lean" "$packet/incidence/FiniteRareTransfer.lean" "$packet/incidence/CanonicalPrimeTransfer.lean" formal/
+          test "$(git -C canonical rev-parse HEAD)" = 90218287be5fe77a7d36b651d8f4738234cdbaf4
+          test "$(git -C canonical hash-object statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          mkdir -p formal/OMAStatements
+          sed '/^theorem main /,$d' canonical/statements/erdos-132.lean > formal/OMAStatements/S_erdos_132.lean
+          printf '\nend OMA.S_erdos_132\n' >> formal/OMAStatements/S_erdos_132.lean
+          node "$packet/checks/replay_canonical_prime_transfer.js" | tee results/canonical-replay.json
           node "$packet/checks/replay_finite_rare_transfer.js" | tee results/replay.json
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
@@ -53,8 +70,15 @@ jobs:
           python "$packet/checks/audit_lean_log.py" FiniteRareTransfer.lean ../results/lean.log
           test "$(grep -Ec "depends on axioms:|does not depend on any axioms" ../results/lean.log)" = 5
           printf '%s\n' 'import FiniteRareTransfer' '#check Erdos132.FiniteRareTransfer.planar_rare_profile' '#check Erdos132.FiniteRareTransfer.lower_bound_from_large_primes' '#print axioms Erdos132.FiniteRareTransfer.lower_bound_from_large_primes' > FiniteRareReimport.lean
-          lean -j1 UniformFiniteReimport.lean 2>&1 | tee ../results/reimport.log
+          lean -j1 FiniteRareReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" FiniteRareTransfer.lean ../results/reimport.log
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../results/canonical-definitions.log
+          lean -j1 -o CanonicalPrimeTransfer.olean CanonicalPrimeTransfer.lean 2>&1 | tee ../results/canonical-transfer.log
+          python "$packet/checks/audit_lean_log.py" CanonicalPrimeTransfer.lean ../results/canonical-transfer.log
+          test "$(grep -Ec "depends on axioms:|does not depend on any axioms" ../results/canonical-transfer.log)" = 3
+          printf '%s\n' 'import CanonicalPrimeTransfer' '#check Erdos132.CanonicalPrimeTransfer.indexed_le_canonical' '#check Erdos132.CanonicalPrimeTransfer.canonical_from_large_primes' '#check Erdos132.CanonicalPrimeTransfer.minRareCount_ge_of_bound' '#print axioms Erdos132.CanonicalPrimeTransfer.indexed_le_canonical' '#print axioms Erdos132.CanonicalPrimeTransfer.canonical_from_large_primes' '#print axioms Erdos132.CanonicalPrimeTransfer.minRareCount_ge_of_bound' > CanonicalReimport.lean
+          lean -j1 CanonicalReimport.lean 2>&1 | tee ../results/canonical-reimport.log
+          python "$packet/checks/audit_lean_log.py" CanonicalPrimeTransfer.lean ../results/canonical-reimport.log
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
