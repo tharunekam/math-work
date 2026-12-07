@@ -1,0 +1,46 @@
+name: W247 split C10 direction-design search
+on:
+  push:
+    branches: [research/math-fleet/w247]
+    paths:
+      - 'research/math-fleet/workers/w247/mo460505/ten-orbit-direction-search/fixed-one-split/search-family.mjs'
+      - 'research/math-fleet/workers/w247/mo460505/ten-orbit-direction-search/fixed-one-split/offset-search.mjs'
+      - '.github/workflows/w247-split-ten-design.yml'
+permissions:
+  contents: read
+jobs:
+  complete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w247/mo460505/ten-orbit-direction-search/fixed-one-split
+      - name: Exhaust the assigned six-layer coordinate matrices
+        env:
+          SHARD: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w247/mo460505/ten-orbit-direction-search/fixed-one-split
+          mkdir -p "$GITHUB_WORKSPACE/receipt"
+          lo=$((SHARD * 198))
+          hi=$((lo + 198))
+          if [ "$hi" -gt 1183 ]; then hi=1183; fi
+          node search-family.mjs "$lo" "$hi" | tee "$GITHUB_WORKSPACE/receipt/shard-$SHARD.jsonl"
+          node --version > "$GITHUB_WORKSPACE/receipt/node-version.txt"
+          sha256sum verify.mjs offset-search.mjs search-family.mjs BHR.json matrix-receipt.json > "$GITHUB_WORKSPACE/receipt/inputs.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w247-split-c10-${{ matrix.shard }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
