@@ -1,0 +1,83 @@
+name: W50 prime residue population
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: ['.github/workflows/w50-prime-residue-population.yml','research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ResiduePopulation.lean']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residue-population:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+      - name: Replay 2508432 weighted residue profiles
+        working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+        run: |
+          set -euo pipefail
+          node check-prime-fibers.mjs > /tmp/fiber-counts.json
+          diff -u prime-fiber-counts.json /tmp/fiber-counts.json
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Compile and audit the four declarations
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../receipts
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD | tee ../receipts/worker-head.txt
+          git rev-parse HEAD | tee ../receipts/project-head.txt
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lean --version | tee ../receipts/lean-version.txt
+          cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ResiduePopulation.lean" ResiduePopulation.lean
+          sha256sum ResiduePopulation.lean | tee ../receipts/source-sha256.txt
+          lake env lean -DwarningAsError=true -o ResiduePopulation.olean ResiduePopulation.lean 2>&1 | tee ../receipts/kernel.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path('../receipts/kernel.log').read_text()
+          source = Path('ResiduePopulation.lean').read_text()
+          assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b', source)
+          lines = [line for line in text.splitlines() if 'axioms' in line]
+          assert len(lines) == 4, lines
+          for line in lines:
+              if 'does not depend on any axioms' in line:
+                  continue
+              matches = re.fullmatch(r".*depends on axioms: \[([^\]]*)\]", line)
+              assert matches and set(matches[1].split(', ')) <= {'propext','Quot.sound','Classical.choice'}, line
+          PY
+          echo 'Lean exit 0' | tee ../receipts/exit.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-prime-residue-population
+          path: receipts
