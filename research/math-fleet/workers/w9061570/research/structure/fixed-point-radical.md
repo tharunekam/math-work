@@ -2,7 +2,7 @@
 
 Let $n\ge2$ be fixed by the original increasing-prime encoding. Write $k=\omega(n)$ for its number of distinct prime factors, $e_p$ for their exponents and $S=\sum(e_p-1)=\Omega(n)-k$. Put $E=n/\operatorname{rad}(n)$, and let $H=\prod_{e_p\ge2}p^{e_p}$ be the largest powerful divisor of $n$. Then
 $$
-20E<3\cdot600^k,\qquad H\le E^2.
+10^k<E<\frac{3}{20}\,600^k,\qquad H\le E^2.
 $$
 In particular the squarefree part consisting of the singleton primes has size $n^{1-o(1)}$ along every unbounded sequence of fixed points. If $t$ counts distinct repeated primes, then $t=O(k/\log k)$ as $k\to\infty$. The sharper logarithmic bounds are
 $$
@@ -16,7 +16,7 @@ Let $D(a)=10^{\mathrm{digits}(a)}$ and $W=\prod_{p\mid n}(D(e_p)/10)$. The leadi
 $$
 E<15\cdot100^{k-1}W.
 $$
-For every positive exponent, if $j=\mathrm{digits}(e)-1$ then $1+9j\le10^j\le e$. Consequently $W^9\le10^S$. The multiplicity theorem gives $S<7k$, and $10^7<6^9=10{,}077{,}696$, so $W<6^k$. The explicit inequality follows. Every repeated exponent satisfies $e\le2(e-1)$, giving $H\le E^2$.
+The opposite inequality is strict as well. The initial positive exponent makes the first block larger than $p_1 D(e_{p_1})$, and every later prime occupies a place of width greater than itself. Hence $E>10^kW\ge10^k$. In particular $\log E$ grows at least linearly in $k$. For every positive exponent, if $j=\mathrm{digits}(e)-1$ then $1+9j\le10^j\le e$. Consequently $W^9\le10^S$. The multiplicity theorem gives $S<7k$, and $10^7<6^9=10{,}077{,}696$, so $W<6^k$. The explicit inequality follows. Every repeated exponent satisfies $e\le2(e-1)$, giving $H\le E^2$.
 
 ## Sharper growth rate
 

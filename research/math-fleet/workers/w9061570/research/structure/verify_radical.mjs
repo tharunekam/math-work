@@ -32,6 +32,7 @@ function checkBudgets() {
     let factorial = 1n;
     for (let j = 2; j <= t+1; j++) factorial *= BigInt(j);
     if (factorial > E) throw Error("distinct repeated primes");
+    if (code <= 10n**BigInt(k)*radical*W) throw Error("leading width bound");
     if (N > code) continue;
     eligible++;
     if (t) repeated++;
