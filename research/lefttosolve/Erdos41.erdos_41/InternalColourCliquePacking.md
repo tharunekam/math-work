@@ -24,6 +24,19 @@ If three different pairs (a_i,u_i) gave the same sum, their u_i would be distinc
 
 These identities are valid for arbitrary vertex deletions and translated windows of W(t); no positive density hypothesis is used. They strengthen the naive maximum-degree bound by a collision defect bounded purely by the old anchor cardinality, and distinguish actual multiplicities from energy estimates.
 
+### Exact arithmetic defect profile and stabilization over the infinite tail
+
+Let s_A(z) be zero if z has no unordered two-multiset representation in A, one if that unique representation is repeated, and two if it has distinct terms. For every t outside D(A) union {0}, the full common-neighbor set has the exact defect profile
+    e_P(W(t)) = sum_(a<b in P) [s_A(a+b-t)+s_A(a+b+t)].       (4)
+For a finite A of cardinality n>=2, summing over ALL nonedge shifts gives
+    sum_(t outside D(A) union {0}) e_P(W(t)) = 2 choose(p,2)(n-2)^2.  (5)
+
+Indeed, every P-coloured rook edge in a primitive rectangle is uniquely horizontal or vertical. For fixed a<b in P, if the two-element positive support is {a,b}, its unique opposing pair multiset must sum to a+b-t, and gives one such edge per distinct negative support vertex. If the negative support is {a,b}, the same argument gives s_A(a+b+t). A represented pair is necessarily disjoint from {a,b}, since any common term makes t an ordinary difference or zero. This accounts for all edges without repetition. Conversely every opposite pair multiset disjoint from {a,b} gives a nonedge shift: if the difference of the two sums were a gap, comparison with that gap by B3 would force a common vertex (a disjoint positive and negative pair cannot be canceled by one additional term). A difference zero is ruled out by B2. For each fixed a,b the total support size over all two-multisets of the n-2 remaining vertices is (n-2)+2 choose(n-2,2)=(n-2)^2. Both orientations contribute, proving (5).
+
+In a nonnegative infinite B3 set, with fixed finite old P, let H>=0 and R=2 max(P)+H (when P is empty all defects are zero). For every fixed nonedge shift |t|<=H, both possible opposing sums in (4) are <=R, so every contributing record lies entirely in A intersect [0,R]. In particular the full collision defect is finite and exactly stabilizes once the prefix contains that interval; no anchor doubleton can newly appear from any later primitive rectangle. For a finite nonnegative row the sum of defects in this window is bounded by 2 choose(p,2)(|A intersect [0,R]|-2)^2 when p>=2. For the infinite row the same bound follows by stabilization; if p<2 all defects are zero. This locates all exceptional anchor collisions at a fixed physical scale even if arbitrarily many remote shells share the same marked nonedge shifts. It is an exact arithmetic identity, not an estimate deduced from a continuum tangent. It does not force the late primitive gaps into a common short physical interval.
+
+The expanded regression additionally checked (4) for 87,564 choices of P,t and (5) for the 50 full anchor rows P=A. All passed.
+
 ## 2. A colour-restricted exact star forest
 
 Partition a subset of A into pairwise disjoint blocks A_i. Put D_i=(A_i-A_i) minus {0}. Consider the graph on arbitrary integer test points T with edges exactly when their difference belongs to the union of D_i; colour the edge i. **Mixed-endpoint gaps of A are deliberately NOT edges of this graph.** Signed gap uniqueness makes the colour unique. This restriction is essential: the full signed gap graph can contain a complete bipartite graph between two pieces of the same translate of A.
