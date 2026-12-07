@@ -12,7 +12,7 @@ structure AffineFiber where
   n : ℕ
 
 /-- The base generates the powers used by this fiber. -/
-def AffineFiber.Valid (r : AffineFiber) (A m : ℕ) : Prop :=
+abbrev AffineFiber.Valid (r : AffineFiber) (A m : ℕ) : Prop :=
   1 < r.p ∧ r.p ≤ m ∧ r.p ∣ A ∧
   r.base ^ r.n ≡ 1 [MOD r.p] ∧ r.base ^ r.a ≡ 2 [MOD r.p] ∧
   r.base ^ r.b ≡ 3 [MOD r.p] ∧ r.p ∣ r.base ^ r.c * m + 1
