@@ -18,7 +18,7 @@ theorem card_sq_le_of_fiber_cap (B : Set ℕ) (T S : Finset ℕ) (K : ℕ)
     obtain ⟨hx,hy⟩ := mem_product.mp hp
     exact cover _ hx _ hy
   calc
-    T.card ^ 2 = (T.product T).card := by rw [card_product, pow_two]
+    T.card ^ 2 = (T.product T).card := by rw [pow_two]; exact (card_product T T).symm
     _ = ∑ n ∈ S, ((T.product T).filter (fun p => p.1+p.2=n)).card :=
       card_eq_sum_card_fiberwise (f := fun p : ℕ × ℕ => p.1+p.2) maps
     _ ≤ ∑ n ∈ S, K := by

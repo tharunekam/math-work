@@ -35,3 +35,14 @@ assert {70,71} <= set(second)
 print('First prefix: 232 elements, passes n=0..4098, forced count 24 exceeds 20 at 4099.')
 print('Second prefix: 238 elements, passes n=0..4607, upper bound passes n=0..9214.')
 print('At n=4680 the upper bound forbids adding either 4609 or 4610; at n=4610 that leaves at most 2 of the required 4 representations.')
+
+# The larger horizons use separate witnesses from seeded finite searches.
+for certificate in read('prefix-feasible.json')['witnesses']:
+    horizon = certificate['horizon']
+    members = certificate['elements']
+    assert members == sorted(set(members)) and 0 <= members[0] <= members[-1] <= horizon
+    values = counts(members, horizon)
+    for n, value in enumerate(values):
+        lo, hi = band(n)
+        assert lo <= value <= hi, (horizon, n, value, lo, hi)
+    print(f'{len(members)} elements satisfy every ordered-count constraint through {horizon}.')
