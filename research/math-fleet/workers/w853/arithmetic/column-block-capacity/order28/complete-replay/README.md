@@ -1,0 +1,11 @@
+# The order-28 minimum
+
+The candidate is the 28-by-28 matrix with diagonal zero and entry d at distance d. A competing matrix assigns the labels 1 through 27 bijectively to those distances. A prefix (d1,...,dk) fixes label i at distance di. The natural permanent equals 97401164921863317678271481016771306758004768669165420544.
+
+The finite proof partitions the possible labellings by prefixes. When a prefix has minimum squared displacement at least 144, it invokes the previously certified order-28 reflection-scaling bound. Its source table has Git blob b3fd7f688364d669a9d5debfaed5e06d72fbac58, and the independent calculation for orders 27–30 is recorded in 4a50daa31b97d04256c7d413d2303f5922a3e255. Each remaining ordinary leaf is recalculated by the W853 prefix verifier pinned in digests.json.
+
+For a hard leaf, the proof can use the exact Gibbs occupancy plane of a perturbed reference. The checker recomputes its permanent and every reflected first minor using signed integer transfers. The matching lower bound follows by rearrangement and directed logarithms as detailed in exact-reference.md. On the handful of individual full labellings left by those reductions, the checker reconstructs the rational six-block bound and compares its numerator and denominator directly. All such residual words and weights are included in their corresponding compressed packets.
+
+The earlier trees in prior/ carry their original separate replay entry points. The global checker replays them directly, verifies the Git hashes of each additional compressed packet, checks all leaf and cylinder claims, and tests cumulative strict, equal and open counts against the stored manifest. The independent prefix-trie check requires every available next label wherever a partition branches. The only possibility for equality is the natural distance order. The order-28 calculation is a finite instance of the conjecture.
+
+Run `node join.cjs PATH_TO_MATH_WORK_CHECKOUT` from a checkout containing the pinned normal sources. The program takes all packet and script paths from its own directory. An individual compressed packet can be replayed with `node verify.cjs PATH_TO_MATH_WORK_CHECKOUT data/PARCEL.json.gz`. No extra Node packages are required.
