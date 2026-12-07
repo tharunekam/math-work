@@ -1,0 +1,184 @@
+{
+  "problem": "erdos-132",
+  "target": "Erdos132.PinnedAffineRigidity.robust_affine, Erdos132.PinnedAffineRigidity.conformal_of_pinned and all sixteen terminal/star prerequisites",
+  "statement": "Every nonsimilarity T satisfies n ≤ 4(R+1)+5B(T) for B(T) the number of originally equal pinned radii split by T. If all centered distance equalities are preserved and n>4(R+1), the columns have equal norm and are orthogonal.",
+  "scope": "Arbitrary finite real planar sites.",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "canonical": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+    "path": "statements/erdos-132.lean",
+    "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "local_path": "OMAStatements/S_erdos_132.lean"
+  },
+  "modules": [
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "module": "CollinearRare",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "module": "PlanarGram",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "IncidenceBudget",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CircleIncidence",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "internal_prerequisites": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "module": "SeparatedCircles",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "internal_prerequisites": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "TwoRingGeometry",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "internal_prerequisites": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "module": "PinnedIncidences",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "internal_prerequisites": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "module": "AffineGramCore",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/AffineGramCore.lean",
+      "commit": "f9497f1922ec3d2f6d1b947975d7fbc51e9481d2",
+      "blob": "2c381d1525ac647d78918aa1b36590e5d61abd6b",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CircleComparisonDet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircleComparisonDet.lean",
+      "commit": "3ee0c467b8026b176e0fccdc53d94f545a457489",
+      "blob": "4c749f1fcd1733f17e9eb95f9a3631394645f903",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CommonRadiusDirections",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CommonRadiusDirections.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "c9ddfdf6257f959bc238465a994d0a8b8683cfaa",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "PlanarGram",
+        "AffineGramCore",
+        "CircleComparisonDet"
+      ]
+    },
+    {
+      "module": "TerminalAnnulus",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TerminalAnnulus.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "7ab1bcbd63ef25aeaeeb14f50b21acd462f3ac9a",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "TerminalCircleCover",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalCircleCover.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "7a38972593aad791f00ad1dc285be9d010d1587b",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalAnnulus",
+        "CircleIncidence"
+      ]
+    },
+    {
+      "module": "TerminalPacking",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalPacking.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "e4ec991b4992f763b91bd115f68852ddd3fc0f27",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalCircleCover"
+      ]
+    },
+    {
+      "module": "TerminalStarBudget",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalStarBudget.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "8bafde8506196a36e98253172ca0d4879ba4e920",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalPacking",
+        "CommonRadiusDirections",
+        "PinnedIncidences",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "TerminalDiameterStars",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalDiameterStars.lean",
+      "blob": "8029e7528a058a8c635963c347145666558928fe",
+      "commit": "18f95a2edb26bb8475ef7a553d9d0df48c740b95",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalStarBudget"
+      ]
+    },
+    {
+      "module": "TerminalStarIncidences",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalStarIncidences.lean",
+      "blob": "b016c9c9f9721e864df515aeeb7dee5793864c45",
+      "commit": "bd228f10b0a6d937b8da00ff3745fe9556870b1e",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalDiameterStars"
+      ]
+    },
+    {
+      "module": "PinnedAffineRigidity",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedAffineRigidity.lean",
+      "blob": "55d55f77dd74f1d260c39403ec6b7ff811f0ca64",
+      "commit": "be8dbd490c29b03943d69150a56c8425dba76b63",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalStarIncidences"
+      ]
+    }
+  ],
+  "status": "Sources complete; full exact native compilation pending."
+}
