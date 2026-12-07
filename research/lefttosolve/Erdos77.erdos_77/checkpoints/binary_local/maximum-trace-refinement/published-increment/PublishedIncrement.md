@@ -1,0 +1,15 @@
+# Published additive increment and distinguishing outsiders
+
+Miloš Tatarević proves R(k+1,l+1)≥R(k,l)+2k+2l for k,l≥5. The proof and its MIT-licensed Lean formalization are at https://arxiv.org/abs/2608.06531 and https://github.com/milostatarevic/ramsey-increment-theorem/tree/36c15eca0c601be7b7f33e30ee6890f395d2e1ea. Its own v4.32.1 workflow 31347036541, job 93330764531, recorded successful Lean compilation, independent nanoda replay and the declared-axiom checker for both final theorems. PublishedIncrementProvenance.json pins the original 44 source blobs and the checked source version. A separate replay on the target v4.33.1 pin is needed before describing this as a new same-version kernel result.
+
+The donor defines its Ramsey number by Nat.find over nonexistence of a finite avoiding colouring. RamseyPublishedIncrement.lean bridges this number to the canonical Formal Conjectures classicalRamsey by the actual forcing and avoiding witnesses on both sides. It extracts the canonical diagonal increment R(k+1,k+1)≥R(k,k)+4k.
+
+Suppose G is (k+1,l+1)-critical and S is an induced set of old critical order |S|=R(k,l)−1. Suppose the maximum red and blue clique orders in S are k−1 and l−1. Let z count outsiders having edges of both colours into S. The earlier independently proved general theorem Erdos77Modules.every_subset_deficits yields
+
+       R(k+1,l+1)+1 ≤ |S|+z+R(2,l+1)+R(2,k+1).
+
+From R(2,t)≤t and the published additive increment, z≥k+l. In particular every induced old critical copy in the diagonal case, when it occurs with both old colours attained, has at least 2k distinguishing outsiders. No induced copy is assumed to exist in every larger critical graph. The separate proof file is RamseyIncrementDistinguish.lean. The historical source for the general module inequality remains RamseyModuleDistinguish.lean.
+
+The sharp ceiling for a fully homogeneous extension of a saturated old diagonal block is only 2k outsiders. A red-attached outsider set must be entirely blue; otherwise a red pair adjoins an old red clique of size k−1. The blue-attached outsider set is entirely red. Both have size at most k. To realize all 2k, take a blue clique A and a red clique B of size k each, attach the core red to A and blue to B, and make the crossing red graph a perfect matching. An outside-only red clique is contained in B or has at most one member of each side. An outside-only blue clique with one vertex of B can use at most k−1 vertices of A, because of its matching edge. With the old block present, at most one matching-colour outside vertex can join a monochromatic clique meeting it. This proves attainment for k≥2. It explains the need for nonuniform attachments in the stronger unrestricted published construction. The quantitative distinguishing result and literal template construction have different scopes.
+
+The registered Erdős 77 value remains open. On the pinned Wikipedia catalogue the R(6,6) lower witness has already been credited to @Deldor14 and R(12,12) is not one of its stated targets. No catalogue claim or upstream completion tag is attached to this transfer.
