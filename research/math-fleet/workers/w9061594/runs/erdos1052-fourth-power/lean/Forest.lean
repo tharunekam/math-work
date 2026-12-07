@@ -1,5 +1,5 @@
 import Graham
-import Valuation
+import Core
 import Weights
 
 /-! The residual forest after removing the forced primes 41 and 7. The path argument
@@ -12,11 +12,6 @@ namespace E1052Fourth
 open Finset
 open scoped BigOperators
 
-private theorem three_dvd_odd_seed {a : ℕ} (ha : Odd a) : 3 ∣ 2^a + 1 := by
-  apply (ZMod.natCast_eq_zero_iff _ 3).mp
-  push_cast
-  rw [show (2 : ZMod 3) = -1 by decide, ha.neg_pow, one_pow, neg_add_cancel]
-
 /-- The rational abundance of the residual primes for the fourth-power core. -/
 theorem forest_abundance {a : ℕ} {T : Finset ℕ} (hodd : Odd a)
     (hT : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 7)
@@ -25,7 +20,6 @@ theorem forest_abundance {a : ℕ} {T : Finset ℕ} (hodd : Odd a)
   classical
   have hprime (p : ℕ) (hp : p ∈ T) : p.Prime := (hT p hp).1
   have hN : 2^a+1 ≠ 0 := by positivity
-  have h3T : 3 ∉ T := fun h => (hT 3 h).2.2.1 rfl
   have hclosed (p : ℕ) (hp : p ∈ T) (r : ℕ) (hr : r.Prime) (hr2 : r ≠ 2)
       (hr3 : r ≠ 3) (hd : r ∣ p+1) : r ∈ T := by
     by_contra hout
@@ -42,11 +36,7 @@ theorem forest_abundance {a : ℕ} {T : Finset ℕ} (hodd : Odd a)
     rw [if_neg hr3, if_pos hr] at h
     exact Finset.card_le_one.mp ((supplier_count hrP T).trans (by omega))
       p (mem_filter.mpr ⟨hp,hpdiv⟩) u (mem_filter.mpr ⟨hu,hudiv⟩)
-  have hcount : (T.filter (fun p => 3 ∣ p+1)).card ≤ 2 := by
-    have h := balance_valuation hN Nat.prime_three (by decide : 3 ≠ 2) hprime hbal
-    rw [if_pos rfl, if_neg h3T] at h
-    have hseed := Nat.prime_three.factorization_pos_of_dvd hN (three_dvd_odd_seed hodd)
-    exact (supplier_count Nat.prime_three T).trans (by omega)
+  have hcount := terminal_budget hodd hT hbal
   obtain ⟨g,hg⟩ := exists_child ({3} : Finset ℕ)
   let L := T.filter (fun p => g p ∉ T)
   have hchain : (∏ p ∈ T, (1 + 1/(p:ℚ))) ≤ ∏ p ∈ L, beta p := by
