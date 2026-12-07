@@ -1,16 +1,23 @@
 {
   "problem": "Erdos 77",
-  "scope": "Ramsey gluing, approximate rank fitting, exact cycle, linear-forest and clique-component distances",
+  "scope": "Ramsey gluing, rank fitting, exact distances for cycles and clique unions, optimum supports and stability",
   "repository": "tharunekam/math-work",
   "pr": 494,
-  "clean_head": "4f5ec0ef2eda5fe5454cb76422815d8af1c70136",
-  "worker_source": "e09d2b27a33c5e64ae5138fb0b69d9608c88d879",
+  "clean_head": "201fc0c8c5adbc67237963f79c20f7f32f3ece8e",
+  "worker_source": "717178da61b1985ba721063bfbd50b050443c07a",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean": "4.33.1",
   "workflow": ".github/workflows/w852-near-critical-ramsey.yml",
   "files": {
     "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueComponents.lean": "92d7c27ec7c9d19190faef4ee23c35c2435bebbc",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueDistance.lean": "c23403a146e275f4d17e23ce43a39f271b85d068",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueOptimum.lean": "036a71732206b5453eb6a039d76e54936c935c7d",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueProfile.lean": "59c98505b7ee2c19b0430effe7e87b585053c26c",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueRankZero.lean": "067c0ab6f413ddab372a878b9e7a096f437fbcbd",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueSchurLift.lean": "43f9e5bf53d3d0dc59697fbc857f23467ea36f5a",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueSchurMatrix.lean": "c6f01c73884d8e1f773a89d09991d5e77139a013",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueStability.lean": "ae243610df889afb13b17a395b6b20707991d0d2",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleForcing.lean": "abe6f98de08c37633003fe9552c9e370d4697f96",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleRigidity.lean": "1c01e0e02a73bace80cf9953518c32e9de5dd028",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleSubdivision.lean": "e9dbbe8e72a3f65fc462c0c771dd50520c9cb295",
@@ -25,8 +32,11 @@
     "research/math-fleet/workers/w852/research/near-critical-ramsey/SparseLaplacian.lean": "fb131c120b4ad5da7e30bd7cf944f126a1aef407",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/Support.lean": "10a78b356b751e3ea398f287eb83b948cfc42569",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components-checks.json": "65e8a78ba03e9cb3dbbc1b03d71e7e753f022a0a",
-    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components.md": "71dc7420dd98372f22f3296b473d063ca108d941",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components.md": "ab7a21543ed31be9209d1db6a752ffea817e0172",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components.mjs": "35dfbb8a50f5f688fe4ee45ab825780dc9b03acd",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-stability-checks.json": "36a667f0adf2d7cb2a71aa274eefe62caefb8324",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-stability.md": "68017478fd88ae923ed749100a931ced3e6a649b",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-stability.mjs": "3be60f42c1a40b14665cb92c016939b695dc5ac5",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/cycle-rigidity.mjs": "b1a28c776147b754287c12db9d9217d18cb8ce5f",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/cycle-verification.json": "b0b6dc433f5c852ade6103c9d9e3d74de4e5646f",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/cycles.md": "3d6ae275ab5241f43de26efacb102ad7c51e000e",
@@ -119,6 +129,24 @@
       "status": "queued",
       "conclusion": null,
       "workflow": ".github/workflows/w852-clique-components-kernel.yml"
+    },
+    {
+      "id": 47942048721,
+      "path": ".github/workflows/w852-clique-components-kernel.yml",
+      "wf": 444795524,
+      "head": "a7d44767991b14af8571bcba56b9e056c5d10ab7",
+      "branch": "research/math-fleet/w852",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "id": 47945161809,
+      "path": ".github/workflows/w852-clique-stability-kernel.yml",
+      "wf": 444819277,
+      "head": "7e3acfe14d4fbc925754f5321200fb8fad6fd017",
+      "branch": "research/math-fleet/w852",
+      "status": "queued",
+      "conclusion": null
     }
   ],
   "clique_component": {
@@ -195,6 +223,25 @@
     ],
     "independent_peer_source": "f3da5e963dbd0cb7b957ff06812e1a12f77351be",
     "old_profile_23_declarations": 47934918909,
-    "registered_root_solved": false
+    "registered_root_solved": false,
+    "graph_profile_gate": {
+      "run": 47942048721,
+      "job": 147057801991,
+      "declarations": 32
+    },
+    "zero_and_stability_gate": {
+      "run": 47945161809,
+      "job": 147068625428,
+      "modules": 8,
+      "declarations": 40,
+      "status": "queued",
+      "frozen_source": "717178da61b1985ba721063bfbd50b050443c07a"
+    },
+    "stability_trials": {
+      "matrices": 2348488,
+      "rank_budget_comparisons": 8380048,
+      "rounding_choices": 4906512,
+      "arithmetic_cases": 32084318
+    }
   }
 }
