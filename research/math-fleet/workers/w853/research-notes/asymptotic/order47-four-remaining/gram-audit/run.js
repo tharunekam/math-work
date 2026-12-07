@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict');const n=require('./gram/production/high/initial/spectral.json'),f=require('./gram/gram.json');assert.deepEqual(require('./gram/signed-gram').verify(n),f);assert.deepEqual(require('./check').verify(n,f),require('./receipt.json'));console.log(JSON.stringify(require('./receipt.json')));
