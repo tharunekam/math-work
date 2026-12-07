@@ -1,4 +1,4 @@
-function intersectionProjection(rows,F){
+function intersectionProjection(rows,F,detail=q=>q===330){
  const C=n=>n*(n-1)/2,alpha=(j,h)=>{for(let a=1;a<j;a++){const x=Math.floor(j/a),k=j%a;if((a-k)*C(x)+k*C(x+1)<=h)return a;}return j;};
  const out=[],hist={},small={};
  for(const row of rows){const [q,d,f,h,b,U,V,a,z]=row;if(V===275||(V===274&&q<334))continue;let found=false,examples=[];
@@ -8,9 +8,9 @@ function intersectionProjection(rows,F){
  for(let w=0;w<=(b?0:Math.min(f,s));w++)for(let p=0;p<=Math.min(f-w,j-s);p++)for(let r=0;r<=Math.min(f-w-p,t-s);r++){
  const y=f-w-p-r;if(y>14-j-t+s||b===2&&(r>j-(a-14)||p>t-(z-14)))continue;
  const shared=C(f)-C(w+p)-C(w+r)+C(w);if(shared>mu+mv)continue;
- found=true;if(q===330)examples.push([j,t,s,w,p,r,y,mu,mv,shared]);
+ found=true;if(detail(q))examples.push([j,t,s,w,p,r,y,mu,mv,shared]);
  }}}}
- if(found){out.push(row);hist[q]=(hist[q]||0)+1;if(q===330)small[row.join('/')]=examples;}}
+ if(found){out.push(row);hist[q]=(hist[q]||0)+1;if(detail(q))small[row.join('/')]=examples;}}
  return {hist,out,small};
 }
 function candidates(P,F,oldOnly=null){
@@ -40,3 +40,5 @@ function candidates(P,F,oldOnly=null){
 }
 
 const fs=require('node:fs'),path=require('node:path');const b=JSON.parse(fs.readFileSync(path.join(__dirname,'../two-outsider-profiles/bounds.json'),'utf8'));const r=intersectionProjection(candidates(b.P,b.F).rows,b.F);const x=Object.values(r.small);if(x.length!==1||x[0].length!==1||x[0][0].join(',')!=='8,8,8,0,0,0,6,8,8,15')throw Error('330 boundary');for(let w=0;w<=36;w++)if(w+6*(28-Math.ceil(w/6))+14+8>190)throw Error('330 incidence');console.log(JSON.stringify({profiles:r.hist,q330:r.small,oldFourteenUpper:190}));
+
+module.exports={intersectionProjection,candidates};
