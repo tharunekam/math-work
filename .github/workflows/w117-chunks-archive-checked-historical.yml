@@ -1,0 +1,65 @@
+name: Archive verified W117 historical ordinals
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths:
+      - 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/archive-request.json'
+permissions: {}
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      lanes: ${{ steps.read.outputs.lanes }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/archive-request.json
+      - id: read
+        shell: python
+        run: |
+          import json, os
+          data = json.load(open('research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/archive-request.json'))
+          lanes = data['lanes']
+          assert lanes and len(lanes) == len(set(lanes))
+          assert all(type(i) is int and 0 <= i <= 7 for i in lanes)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('lanes=' + json.dumps(lanes), file=output)
+  preserve:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      actions: read
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: ${{ fromJSON(needs.list.outputs.lanes) }}
+    concurrency:
+      group: w117-validated-archive-${{ matrix.lane }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/lane-${{ matrix.lane }}-source-replay.json
+      - name: Recover previously verified proof bytes and commit to W117 chunks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          export RECEIPT="research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/lane-${LANE}-source-replay.json"
+          artifact="$(python -c "import json,os; r=json.load(open(os.environ['RECEIPT'])); assert r['source_run']==47711249187 and r['actual_conclusion']=='success' and r['lane']==int(os.environ['LANE']); i=r['artifact']['id']; assert type(i) is int; print(i)")"
+          git fetch --depth=1 --no-tags origin d315637eb2f52bb6fd4e2294eabf22f13ffb8116
+          git show 'd315637eb2f52bb6fd4e2294eabf22f13ffb8116:research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/archive_verified.py' > "$RUNNER_TEMP/archive_verified.py"
+          gh api "repos/tharunekam/math-work/actions/artifacts/$artifact/zip" > "$RUNNER_TEMP/proof.zip"
+          python "$RUNNER_TEMP/archive_verified.py" "$RECEIPT" 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json' "$RUNNER_TEMP/proof.zip" "$RUNNER_TEMP/validated" --lane "$LANE" --publish "$GITHUB_WORKSPACE"
