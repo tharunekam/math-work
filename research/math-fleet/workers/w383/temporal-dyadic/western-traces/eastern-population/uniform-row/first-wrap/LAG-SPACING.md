@@ -1,0 +1,9 @@
+# Return-section truth tables at different lags
+
+Start the two-track evolution with the first track white and independent fair bits on the second track. At a site at least t steps from the left boundary, let ρₜ be the probability of black on the first track at time t. The local truth table has exactly t free inputs. The native SectionTruthTable.odd_population theorem implies ρₜ ≥ 2⁻ᵗ for every positive t.
+
+For every k≥1 and t≥0 we obtain ρₖ ≤ (k+1)ρₜ + ρₜ₊ₖ. To see this, choose a target i≥t+k. At time t the second-track bit at each j equals its own initial bit XOR a function of strictly western initial bits. Conditional on all bits west of any finite prefix, this triangular map on that prefix is a bijection. Thus the second-track field has the fair independent distribution at every time t. Reset the first track to white and leave this second-track field in place. At time t+k the reset target is black with probability ρₖ. If every first-track cell from i−k through i was already white at time t then both evolutions agree at this target. The probability of a black in that k+1-cell patch is at most (k+1)ρₜ. This gives the inequality without any independence assumption between tracks.
+
+Consequently, if ε < 2⁻ᴷ/(K+2), two lags with ρ≤ε cannot differ by any positive k≤K. Their upper natural density is at most 1/(K+1). As ε decreases to zero the upper density of lag tests with black fraction at most ε tends to zero. This concerns unrestricted spatial input to the true return section, and does not give the singleton center density.
+
+The attached exhaustive check evolves all 4,194,304 local input words to width 22 and verifies all 253 lag comparisons with integer arithmetic. The general lag inequality is a written mathematical deduction. The claims about mixed degree and truth-table parity have separate native receipts. Independently reviewed by the W388 worker.
