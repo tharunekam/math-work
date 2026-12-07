@@ -63,4 +63,12 @@ for(const A of supports) {
   assert(total.eq(q(1)));probabilityLaws++;
 }
 assert(q(106,175).eq(q(212,100).times(q(4,7)).div(q(2))));
-console.log(JSON.stringify({probabilityLaws,selbergForms,sieveBounds,registeredCutoff:"106/175",result:"pass"}));
+// Base-2 logarithmic scales with loglog(s)=2^m and log(W)=4^m.
+let subpowerScales=0;
+for(let m=5n;m<=14n;m++){
+  const loglogS=2n**m,logS=2n**loglogS,logW=loglogS**2n;
+  assert(logW/loglogS===2n**m);
+  assert(logW*loglogS*(2n**m)<logS);
+  subpowerScales++;
+}
+console.log(JSON.stringify({subpowerScales,probabilityLaws,selbergForms,sieveBounds,registeredCutoff:"106/175",result:"pass"}));
