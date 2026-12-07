@@ -1,0 +1,29 @@
+name: Verify every first-cut survivor for the 21+20 case
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-survivor-banks.yml'
+      - '.github/workflows/w382-survivor-component.yml'
+      - 'research/math-fleet/workers/w382/native/portable21/survivor-bank/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ranges:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: ['00000', '01024', '02048', '03072', '04096', '05120', '06144', '07168', '08192', '09216', '10240', '11264', '12288', '13312', '14336', '15360', '16384', '17408', '18432', '19456', '20480', '21504', '22528', '23552', '24576', '25600', '26624', '27648', '28672', '29696', '30720', '31744', '32768', '33792', terminal, eleven]
+    uses: ./.github/workflows/w382-survivor-component.yml
+    with:
+      stage: ${{ matrix.stage }}
+  zdd:
+    uses: ./.github/workflows/w382-survivor-component.yml
+    with:
+      stage: zdd
+  combine:
+    needs: ranges
+    uses: ./.github/workflows/w382-survivor-component.yml
+    with:
+      stage: join
