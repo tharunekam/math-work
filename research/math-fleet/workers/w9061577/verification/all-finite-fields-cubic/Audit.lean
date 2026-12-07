@@ -1,0 +1,2 @@
+import FiniteField
+#print axioms W9061577.LocalFieldValues.cubic_square_exists
