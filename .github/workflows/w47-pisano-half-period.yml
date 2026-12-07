@@ -1,0 +1,153 @@
+name: Check the half-period theorem and replay three Fibonacci proofs on pinned ARM Lean
+on:
+  push:
+    branches: [verification/w47-pisano-half-period-20261207]
+    paths: ['.github/workflows/w47-pisano-half-period.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 45bf0a78de82173233cbda50a9f8862614bd3440
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/independent-triple-projections/PisanoHalfPeriod.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the pinned toolchain
+        id: toolchain
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C ../evidence rev-parse HEAD)" = 45bf0a78de82173233cbda50a9f8862614bd3440
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/version.txt
+          git -C ../evidence rev-parse HEAD | tee ../results/evidence-commit.txt
+          lake exe cache get Mathlib > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the source and axiom dependencies
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/independent-triple-projections/PisanoHalfPeriod.lean"
+          cp "$src" PisanoHalfPeriod.lean
+          sha256sum PisanoHalfPeriod.lean | tee ../results/source.sha256
+          python3 - <<'PY'
+          import pathlib, re
+          source = pathlib.Path("PisanoHalfPeriod.lean").read_text()
+          assert not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide)\b", source)
+          PY
+          cat > AuditPisano.lean <<'LEAN'
+          import PisanoHalfPeriod
+          #print axioms A154258.PisanoHalfPeriod.catalan_pair
+          #print axioms A154258.PisanoHalfPeriod.square_shift_of_return
+          #print axioms A154258.PisanoHalfPeriod.half_period_square_shift
+          #print axioms A154258.PisanoHalfPeriod.natFib_half_period
+          LEAN
+          printf '%s\n' 'lake env lean -o PisanoHalfPeriod.olean PisanoHalfPeriod.lean' > ../results/commands.txt
+          cat >> ../results/commands.txt <<'COMMAND'
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditPisano.lean'
+          COMMAND
+          lake env lean -o PisanoHalfPeriod.olean PisanoHalfPeriod.lean 2>&1 | tee ../results/checker.log
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean AuditPisano.lean' 2>&1 | tee ../results/axioms.log
+          python3 - <<'PY'
+          import pathlib, re
+          text = pathlib.Path('../results/axioms.log').read_text()
+          lines = [line for line in text.splitlines() if 'depends on axioms' in line or 'does not depend on any axioms' in line]
+          assert len(lines) == 4, text
+          for deps in re.findall(r'\[([^\]]*)\]', text, flags=re.S):
+              found = {part.strip() for part in deps.split(',')} - {''}
+              assert found <= {'propext', 'Quot.sound', 'Classical.choice'}, found
+          PY
+          printf '0\n' > ../results/exit-status.txt
+      - name: Read immutable lucas evidence
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        id: read_extrema
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c06d7b5910175387083ae8f929f532ef3f89a884
+          path: lucas
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/consecutive-shifts/prefix-maximum/seven-primes/PrattCore.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/kernel/SquareCertificate.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/
+      - name: Run the original lucas proof checker
+        if: ${{ !cancelled() && steps.read_extrema.outcome == 'success' }}
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ../lucas rev-parse HEAD)" = c06d7b5910175387083ae8f929f532ef3f89a884
+          packet="$GITHUB_WORKSPACE/lucas/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates"
+          lake env python3 "$packet/check_mathlib_extrema.py" "$packet" "$GITHUB_WORKSPACE/results/extrema" 2>&1 | tee ../results/extrema-checker.log
+      - name: Read immutable finite-sieves evidence
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        id: read_sieves
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2d8eb07291ec71295cac5304cc3a20fa5ec1c6a3
+          path: finite-sieves
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/
+      - name: Run the original finite-sieves proof checker
+        if: ${{ !cancelled() && steps.read_sieves.outcome == 'success' }}
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ../finite-sieves rev-parse HEAD)" = 2d8eb07291ec71295cac5304cc3a20fa5ec1c6a3
+          packet="$GITHUB_WORKSPACE/finite-sieves/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates"
+          lake env python3 "$packet/check_local_square_sieves.py" "$packet" "$GITHUB_WORKSPACE/results/sieves" 2>&1 | tee ../results/sieves-checker.log
+      - name: Read immutable rough-menus evidence
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        id: read_menus
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 44ff3d3b2b9b0e240ace0043efe9c71aaf1c6a18
+          path: rough-menus
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/FixedMenuComposite.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/GrowingSquareMenu.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/FibonacciTwoAdic.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/
+      - name: Run the original rough-menus proof checker
+        if: ${{ !cancelled() && steps.read_menus.outcome == 'success' }}
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C ../rough-menus rev-parse HEAD)" = 44ff3d3b2b9b0e240ace0043efe9c71aaf1c6a18
+          packet="$GITHUB_WORKSPACE/rough-menus/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates"
+          lake env python3 "$packet/check_arbitrary_coprime_menus.py" "$packet" "$GITHUB_WORKSPACE/results/menus" 2>&1 | tee ../results/menus-checker.log
+      - name: Archive the kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pisano-and-fibonacci-arm-kernel
+          path: results
