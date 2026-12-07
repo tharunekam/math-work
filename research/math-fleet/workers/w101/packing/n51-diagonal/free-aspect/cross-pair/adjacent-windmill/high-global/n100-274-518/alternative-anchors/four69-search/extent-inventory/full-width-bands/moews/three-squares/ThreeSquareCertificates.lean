@@ -1,6 +1,6 @@
 import OMAReductions.R_mo_314229_R1
 
-/-! Integer coordinates for two three-square candidates with N = 100. -/
+/-! Integer coordinates for three three-square candidates with N = 100. -/
 namespace W101.ThreeSquareCertificates
 open OMA.S_mo_314229
 
@@ -254,6 +254,131 @@ theorem complete (rest : FitsIn residual 376 376) : OMA.R_mo_314229_R1.H2 := by
 
 end Choice2
 
+namespace AlternativeFirst
+
+private def keys : List ℕ := [6, 7, 11, 12, 13, 18, 23, 26, 30, 31, 39, 41, 45, 46, 50, 61, 62, 65, 66, 73, 75, 80, 81, 84, 86, 88, 89, 93, 96, 97, 98]
+def inventory : Finset ℕ := keys.toFinset
+
+private def row : ℕ → Entry
+  | 6 => ⟨261, 256, false⟩
+  | 7 => ⟨192, 256, true⟩
+  | 11 => ⟨61, 288, true⟩
+  | 12 => ⟨253, 96, false⟩
+  | 13 => ⟨98, 183, false⟩
+  | 18 => ⟨192, 90, false⟩
+  | 23 => ⟨187, 67, false⟩
+  | 26 => ⟨46, 261, true⟩
+  | 30 => ⟨199, 256, true⟩
+  | 31 => ⟨229, 256, false⟩
+  | 39 => ⟨72, 261, false⟩
+  | 41 => ⟨211, 67, false⟩
+  | 45 => ⟨0, 196, false⟩
+  | 46 => ⟨0, 241, true⟩
+  | 50 => ⟨61, 300, false⟩
+  | 61 => ⟨0, 288, true⟩
+  | 62 => ⟨199, 287, true⟩
+  | 65 => ⟨46, 196, false⟩
+  | 66 => ⟨187, 0, true⟩
+  | 73 => ⟨192, 108, false⟩
+  | 75 => ⟨192, 181, false⟩
+  | 80 => ⟨112, 183, true⟩
+  | 81 => ⟨268, 181, false⟩
+  | 84 => ⟨266, 96, true⟩
+  | 86 => ⟨112, 264, false⟩
+  | 88 => ⟨261, 262, false⟩
+  | 89 => ⟨98, 0, true⟩
+  | 93 => ⟨98, 90, false⟩
+  | 96 => ⟨253, 0, false⟩
+  | 97 => ⟨0, 0, false⟩
+  | 98 => ⟨0, 97, true⟩
+  | _ => ⟨0, 0, false⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 16000000 in
+theorem realized : FitsIn inventory 350 350 :=
+  fits_of_rows keys 350 350 row (by decide +kernel) (by decide +kernel)
+
+end AlternativeFirst
+
+namespace Square3
+
+private def keys : List ℕ := [1, 2, 3, 4, 5, 8, 9, 10, 14, 15, 17, 19, 20, 21, 24, 25, 33, 34, 40, 49, 51, 55, 58, 59, 60, 64, 67, 68, 69, 70, 72, 74, 76, 79, 83]
+def inventory : Finset ℕ := keys.toFinset
+
+private def row : ℕ → Entry
+  | 1 => ⟨80, 220, true⟩
+  | 2 => ⟨126, 68, false⟩
+  | 3 => ⟨211, 213, true⟩
+  | 4 => ⟨218, 6, false⟩
+  | 5 => ⟨218, 0, true⟩
+  | 8 => ⟨68, 76, false⟩
+  | 9 => ⟨209, 0, true⟩
+  | 10 => ⟨198, 0, false⟩
+  | 14 => ⟨136, 217, true⟩
+  | 15 => ⟨111, 68, true⟩
+  | 17 => ⟨111, 51, false⟩
+  | 19 => ⟨61, 222, false⟩
+  | 20 => ⟨81, 220, true⟩
+  | 21 => ⟨80, 198, true⟩
+  | 24 => ⟨198, 36, false⟩
+  | 25 => ⟨198, 10, true⟩
+  | 33 => ⟨77, 51, false⟩
+  | 34 => ⟨101, 198, false⟩
+  | 40 => ⟨61, 241, true⟩
+  | 49 => ⟨101, 232, true⟩
+  | 51 => ⟨77, 0, false⟩
+  | 55 => ⟨80, 143, false⟩
+  | 58 => ⟨68, 84, true⟩
+  | 59 => ⟨223, 0, true⟩
+  | 60 => ⟨0, 222, false⟩
+  | 64 => ⟨150, 217, true⟩
+  | 67 => ⟨0, 76, false⟩
+  | 68 => ⟨214, 213, true⟩
+  | 69 => ⟨129, 0, true⟩
+  | 70 => ⟨211, 143, false⟩
+  | 72 => ⟨126, 70, true⟩
+  | 74 => ⟨136, 143, false⟩
+  | 76 => ⟨0, 0, false⟩
+  | 79 => ⟨0, 143, false⟩
+  | 83 => ⟨198, 60, false⟩
+  | _ => ⟨0, 0, false⟩
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 16000000 in
+theorem realized : FitsIn inventory 282 282 :=
+  fits_of_rows keys 282 282 row (by decide +kernel) (by decide +kernel)
+
+end Square3
+
+namespace Choice3
+
+def residual : Finset ℕ := ([16, 22, 27, 28, 29, 32, 35, 36, 37, 38, 42, 43, 44, 47, 48, 52, 53, 54, 56, 57, 63, 71, 77, 78, 82, 85, 87, 90, 91, 92, 94, 95, 99, 100] : List ℕ).toFinset
+private def assignment (k : ℕ) : Fin 3 :=
+  if k ∈ AlternativeFirst.inventory then 0 else if k ∈ Square3.inventory then 1 else 2
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 16000000 in
+theorem complete (rest : FitsIn residual 376 376) : OMA.R_mo_314229_R1.H2 := by
+  apply assemble (N := 100) (g := 1) assignment halfSide
+  · intro i
+    fin_cases i <;> decide +kernel
+  · intro i
+    fin_cases i
+    · have e : (Finset.Icc 1 100).filter (fun k => assignment k = 0) = AlternativeFirst.inventory := by decide +kernel
+      rw [e]
+      exact AlternativeFirst.realized
+    · have e : (Finset.Icc 1 100).filter (fun k => assignment k = 1) = Square3.inventory := by decide +kernel
+      rw [e]
+      exact Square3.realized
+    · have e : (Finset.Icc 1 100).filter (fun k => assignment k = 2) = residual := by decide +kernel
+      rw [e]
+      exact rest
+
+end Choice3
+
+#print axioms AlternativeFirst.realized
+#print axioms Square3.realized
+#print axioms Choice3.complete
 #print axioms First.realized
 #print axioms Square1.realized
 #print axioms Square2.realized
