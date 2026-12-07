@@ -3,16 +3,22 @@ on:
   push:
     branches: [research/math-fleet/w50]
     paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenAxial*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TwelveAxialMetric.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/TwelveElevenFiveTypes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/TwelveWordCoverage.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade_twelve_words.py
       - .github/workflows/w50-twelve-triangular.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TwelveTriangular*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/twelve-triangular/**
 permissions:
   contents: read
+  actions: read
 jobs:
   geometry:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 120
+    timeout-minutes: 360
     steps:
       - name: Read certificate sources and checker
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -51,12 +57,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: b9bcc91ae5fd823fa51c556de2cdbf2349180bda
+          ref: 43e162b16aa38187f2c167828afc153a905b500b
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /statements/erdos-132.lean
       - name: Reproduce the finite census and check each original module
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
@@ -64,6 +72,9 @@ jobs:
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
           node "$packet/certificates/twelve-triangular/replay.mjs" > receipt/enumeration.json
           cmp receipt/enumeration.json "$packet/certificates/twelve-triangular/census.json"
+          node "$packet/certificates/twelve-triangular/eleven.mjs" > receipt/eleven-enumeration.json
+          cmp receipt/eleven-enumeration.json "$packet/certificates/twelve-triangular/eleven.json"
+          python3 "$packet/certificates/twelve-triangular/reflect_words.py" --check "$packet/certificates/twelve-triangular/reflect-words.json"
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C upstream rev-parse HEAD > receipt/upstream.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
@@ -88,6 +99,7 @@ jobs:
               shutil.copyfile(source,source.name)
           subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*[p.stem for p in modules]],check=True)
           PY
+          lake env python3 "$packet/checks/grade_twelve_words.py" "$packet" "$RUNNER_TEMP/w50-twelve-imports" | tee ../receipt/twelve-word-build.log
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

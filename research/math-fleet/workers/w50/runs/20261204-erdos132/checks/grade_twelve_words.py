@@ -1,0 +1,34 @@
+"""Restore the checked nine/ten theorem and grade the twelve-site reduction to 31 words."""
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+packet = Path(sys.argv[1]).resolve()
+dest = Path(sys.argv[2]).resolve()
+receipt = Path("../receipt").resolve()
+sys.path[:0] = [str(packet/"certificates"), str(packet/"checks")]
+from assemble_nine_ten import main as restore_nine_ten
+from order_proof_modules import order
+
+original_lean_path = [str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s]
+imports = restore_nine_ten(packet/"certificates/nine-ten-checked-release.json", dest, packet)
+local = Path.cwd().resolve()
+compiled = {f.stem for folder in [local, *imports] for f in folder.glob("*.olean")}
+targets = ["TwelveWordCoverage"]
+todo = order(packet, targets, compiled)
+if not todo or todo[-1].stem != targets[-1]:
+    raise ValueError("the twelve-point reduction must be checked from source")
+for f in todo:
+    shutil.copyfile(f, local/f.name)
+env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(local), *map(str, imports), *original_lean_path]))
+subprocess.run([sys.executable, str(packet/"checks/grade-eleven-fields.py"), *[f.stem for f in todo]],
+               env=env, check=True)
+for name in ["ElevenAxialWordForms", "ElevenAxialPhysical", "TwelveElevenFiveTypes", "TwelveWordCoverage"]:
+    row = json.loads((receipt/(name+".json")).read_text())
+    if not row["clean"] or row["exit_status"] or row["axiom_reports"] != 1:
+        raise ValueError("missing clean original declaration for "+name)
+    shutil.copyfile(local/(name+".lean"), receipt/(name+".lean"))
+print("The twelve-site conclusion was checked with the explicit 31-word coverage assumption.")
