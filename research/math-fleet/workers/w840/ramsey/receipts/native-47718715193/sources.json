@@ -1,0 +1,560 @@
+{
+  "revisions": {
+    "patch": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+    "evidence": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+    "pre": "afe518111ea702c7d57beedf2217add50a3b6f80",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+  },
+  "modules": {
+    "RamseyWeightedArithmetic": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedArithmetic.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "d19779f5797cc564c9950c448886cda6151384e3",
+      "sha256": "1f44c05ddc52e772c5b9162641e5ee03dd463ed0c1843459e3d060f1786543e5",
+      "audits": [
+        "Erdos77WeightedCells.choose_forty_three",
+        "Erdos77WeightedCells.polynomial_absorbed_26",
+        "Erdos77WeightedCells.binomial_block_191",
+        "Erdos77WeightedCells.weighted_exponential_certificate_26"
+      ],
+      "imports": []
+    },
+    "Support": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/Support.lean",
+      "revision": "afe518111ea702c7d57beedf2217add50a3b6f80",
+      "blob": "10a78b356b751e3ea398f287eb83b948cfc42569",
+      "sha256": "69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6",
+      "audits": [
+        "Erdos77Finite.clique_common_bound",
+        "Erdos77Finite.coupled_ramsey_clique_bound",
+        "Erdos77Finite.clique_census_le_choose",
+        "Erdos77Finite.coupled_ramsey_binomial_bound"
+      ],
+      "imports": []
+    },
+    "RamseyCellDensity": {
+      "path": "research/math-fleet/workers/w840/ramsey/dependencies/RamseyCellDensity.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "129127d666d6f7cae9060a770e7873cc5e4e1a78",
+      "sha256": "5277f9463607433e91dd1bad78e5193615ac77168c34b26dd573aebd066d162e",
+      "audits": [
+        "Erdos77CellRules.covering_density",
+        "Erdos77CellRules.clique_density",
+        "Erdos77CellRules.clique_with_many_columns"
+      ],
+      "imports": [
+        "Support"
+      ]
+    },
+    "RamseyWeightedIncidence": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedIncidence.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "aa9d8069023213a647ed0eb4497adb27a37bec54",
+      "sha256": "cd0d5372613edf5b4aa8c4824a67d52641c2d2513299e847d601a33973d9f42c",
+      "audits": [
+        "Erdos77WeightedCells.degree_times_choose_le",
+        "Erdos77WeightedCells.weighted_fiber_sum",
+        "Erdos77WeightedCells.retained_degree_mass",
+        "Erdos77WeightedCells.density_forces_binomial_sum",
+        "Erdos77WeightedCells.clique_with_weighted_columns"
+      ],
+      "imports": [
+        "RamseyCellDensity"
+      ]
+    },
+    "RamseyGridRules": {
+      "path": "research/math-fleet/workers/w840/ramsey/dependencies/RamseyGridRules.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "01e6c42bbe401a65b3f30d925696832bac2e1d54",
+      "sha256": "700033a671fa7cd47ee29dbab595fe04b202b268fb8521ac7e72237c8394b7d0",
+      "audits": [
+        "Erdos77Rules.classify",
+        "Erdos77Rules.product_mono",
+        "Erdos77Rules.rows_mono",
+        "Erdos77Rules.cols_mono",
+        "Erdos77Rules.all_rules"
+      ],
+      "imports": []
+    },
+    "RamseyCriticalRows": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCriticalRows.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "a58b3329effe832eaa8d248272ab4ce8b882f9a1",
+      "sha256": "8b925dfc5df45db8b9a9ed10ef607b4c7dd37138c9ddb17d87b8328e8d25367e",
+      "audits": [
+        "Erdos77ExtensionRows.joined_witness",
+        "Erdos77ExtensionRows.critical_pair",
+        "Erdos77ExtensionRows.critical_distance"
+      ],
+      "imports": []
+    },
+    "BinaryFibers": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/BinaryFibers.lean",
+      "revision": "afe518111ea702c7d57beedf2217add50a3b6f80",
+      "blob": "51f30b6c09089ee77a26f2d2a98218e0a2ba00eb",
+      "sha256": "5d1962e716271904617f1398f799f7f89e53ba537c04bfe36a82c7c9dd1f6e51",
+      "audits": [
+        "Erdos77Binary.dot_comm",
+        "Erdos77Binary.total_character",
+        "Erdos77Binary.single_fiber",
+        "Erdos77Binary.pair_fiber"
+      ],
+      "imports": []
+    },
+    "RamseyCubeWalk": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCubeWalk.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "b3adf37d3bc3b5809a929a7889fa650c89a8da59",
+      "sha256": "fd24ff08b3402233bf51946bdaa9ff7599fe0e524af72145d23214800a28784d",
+      "audits": [
+        "Erdos77CubeWalk.walk_antipode",
+        "Erdos77CubeWalk.walk_distance"
+      ],
+      "imports": [
+        "BinaryFibers"
+      ]
+    },
+    "RamseyTripleEnergy": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTripleEnergy.lean",
+      "revision": "afe518111ea702c7d57beedf2217add50a3b6f80",
+      "blob": "9af94adcaeaa0daeebb0d840c130191a8199de8c",
+      "sha256": "84dda571eac6e8f4acf62ecfdb32f4783a70f4b3ea27e7d355fad6f08de375dd",
+      "audits": [
+        "Erdos77TripleEnergy.correlation_energy",
+        "Erdos77TripleEnergy.triple_square_sum",
+        "Erdos77TripleEnergy.distinct_third"
+      ],
+      "imports": []
+    },
+    "RamseyCycleGap": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCycleGap.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "5811585c1511cd821776bba0be91f570acb02531",
+      "sha256": "58f84b57e67c6cd664609d0bb86d9e4437af7b01f802268a3f6a27746fb69c91",
+      "audits": [
+        "Erdos77CycleGap.cycle_occupancy"
+      ],
+      "imports": [
+        "RamseyTripleEnergy"
+      ]
+    },
+    "BinaryGraphCaps": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/BinaryGraphCaps.lean",
+      "revision": "afe518111ea702c7d57beedf2217add50a3b6f80",
+      "blob": "585a4df1bbbebbfe2ff8bf95f1f62d1092056167",
+      "sha256": "8c08607797dc146c2012c91fa6a8ec4daca9c39b20025359b7e0fa60fc010de9",
+      "audits": [
+        "Erdos77Binary.edge_symm",
+        "Erdos77Binary.edge_irrefl",
+        "Erdos77Binary.edge_partition",
+        "Erdos77Binary.vertices",
+        "Erdos77Binary.graph_degree",
+        "Erdos77Binary.graph_codegree"
+      ],
+      "imports": [
+        "BinaryFibers"
+      ]
+    },
+    "BinaryBent": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/BinaryBent.lean",
+      "revision": "afe518111ea702c7d57beedf2217add50a3b6f80",
+      "blob": "7cae8c02ec043d397e8be8824be02262f2dd638c",
+      "sha256": "78d7ad94a619a8d335249dcdd5e7e29cf15f8013aba03e43418af7aac35cfe5e",
+      "audits": [
+        "Erdos77BinarySwitch.dim_eq",
+        "Erdos77BinarySwitch.quadratic_walsh",
+        "Erdos77BinarySwitch.walsh_two_values",
+        "Erdos77BinarySwitch.color_comm",
+        "Erdos77BinarySwitch.edge_partition"
+      ],
+      "imports": [
+        "BinaryGraphCaps"
+      ]
+    },
+    "BinaryTripleException": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/BinaryTripleException.lean",
+      "revision": "afe518111ea702c7d57beedf2217add50a3b6f80",
+      "blob": "c43ef409431baca63e2669b2d9d1580707417600",
+      "sha256": "bceb15100cd16364bb45d620bfabca5966c9ccb49fe63b14882e0a4de22719cf",
+      "audits": [
+        "Erdos77Binary.dot_xor",
+        "Erdos77Binary.independent_triple_fiber",
+        "Erdos77Binary.overloaded_triple_forces_sum"
+      ],
+      "imports": [
+        "BinaryGraphCaps"
+      ]
+    },
+    "RamseySwitchRigidity": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySwitchRigidity.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "df2fa546ea5e4517c92b50e36ccb20826e4514f2",
+      "sha256": "2bcd03bfa4b4c73d59737e4ee7508c94abcb211d299df34085ddd2ec79a97a28",
+      "audits": [
+        "Erdos77SwitchRigidity.walsh_energy",
+        "Erdos77SwitchRigidity.sparse_switch"
+      ],
+      "imports": [
+        "BinaryBent",
+        "BinaryTripleException"
+      ]
+    },
+    "RamseySwitchGraph": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySwitchGraph.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "81ee4ed29e907621b77369de0483e27f3360391e",
+      "sha256": "23af8aca8f84f8d35a36b2ce47e1b544943b2281bb12d9505ed1a5cef529600a",
+      "audits": [
+        "Erdos77SwitchRigidity.edge_symm",
+        "Erdos77SwitchRigidity.partition",
+        "Erdos77SwitchRigidity.degree_decomposition",
+        "Erdos77SwitchRigidity.actual_switch_sparse"
+      ],
+      "imports": [
+        "RamseySwitchRigidity"
+      ]
+    },
+    "RamseySwitchKernel": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySwitchKernel.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "60b58b12502dbe8e49be67fbbfe45eaa9acb0c87",
+      "sha256": "52a897c7755a0864da0946042704bbae0dcf54480445953bbb16fc4505299653",
+      "audits": [
+        "Erdos77SwitchRigidity.total_translate",
+        "Erdos77SwitchRigidity.kernel_bound",
+        "Erdos77SwitchRigidity.mem_marked",
+        "Erdos77SwitchRigidity.marked_length"
+      ],
+      "imports": [
+        "RamseySwitchGraph"
+      ]
+    },
+    "RamseyCubeFamily": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCubeFamily.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "5ea3c86670701f095203fe76455a1cb0fb6e8f8a",
+      "sha256": "15a8dac35e53da9bff79278120782938b84b1dc04585bb1eed0003d1ae2c7bd2",
+      "audits": [
+        "Erdos77CubeWalk.family_bound"
+      ],
+      "imports": [
+        "RamseyCubeWalk",
+        "RamseyCycleGap",
+        "RamseySwitchKernel"
+      ]
+    },
+    "RamseyCriticalDensity": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCriticalDensity.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "9351009df8faa65f1ea9ce3f35937698596e813f",
+      "sha256": "2efef188b2a018047fe3ce884b96c5d27463d39033368c8a22d5ee3c6064329e",
+      "audits": [
+        "Erdos77ExtensionRows.entries_ofRow",
+        "Erdos77ExtensionRows.ofRow_entries",
+        "Erdos77ExtensionRows.word_distance",
+        "Erdos77ExtensionRows.critical_density"
+      ],
+      "imports": [
+        "RamseyCriticalRows",
+        "RamseyCubeFamily"
+      ]
+    },
+    "RamseyCriticalNative": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCriticalNative.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "653c5a7c5819842baaae70df11d6f3a1c33f9aac",
+      "sha256": "baef1324e999986a93c44f5b60e610d9f5d35b1e86d4c84c8c3177a25f7bcdd0",
+      "audits": [
+        "Erdos77ExtensionRows.native_compl",
+        "Erdos77ExtensionRows.threshold_of_classicalRamsey",
+        "Erdos77ExtensionRows.actual_ramsey_density"
+      ],
+      "imports": [
+        "RamseyCriticalDensity",
+        "Support"
+      ]
+    },
+    "RamseySpliceTools": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySpliceTools.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "5118c8531b3035e7a8b559ee1e2de5ffc4240712",
+      "sha256": "2ba470e3249d2ef20197cb92af0bea9de64ad68180c7c6dc6a96b3aa0cf97500",
+      "audits": [
+        "Erdos77Pivot.cap_iff",
+        "Erdos77Pivot.split_size",
+        "Erdos77Pivot.add_pivot"
+      ],
+      "imports": [
+        "RamseyCriticalRows"
+      ]
+    },
+    "RamseyPivotSplice": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyPivotSplice.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "642a65cfc0a153efe7a347ba8d801853ca355c64",
+      "sha256": "ed1cce33b34cf2d52dd3fbe22300d26551b9cdbcf5d398aac85bb1420301ae0f",
+      "audits": [
+        "Erdos77Pivot.clique_parts",
+        "Erdos77Pivot.splice_red_cap",
+        "Erdos77Pivot.splice_blue_cap"
+      ],
+      "imports": [
+        "RamseySpliceTools"
+      ]
+    },
+    "RamseyPivotThreshold": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/pivot-drafts/RamseyPivotThreshold.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "f4440acb7a5da9b33e8ee9a2eb89230cdfb36e36",
+      "sha256": "783668811715fed1a975f00922cf7d317e723dc4d1d6000aa0ae93835ee386c9",
+      "audits": [
+        "Erdos77Pivot.splice_avoids",
+        "Erdos77Pivot.threshold_superadditive",
+        "Erdos77Pivot.positive_dilation"
+      ],
+      "imports": [
+        "RamseyPivotSplice"
+      ]
+    },
+    "RamseyNativeThreshold": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyNativeThreshold.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "c88ba286279bf48da2589a6380bd4f82c55caaa9",
+      "sha256": "626197f25ffbd16f10e08775bd5aec9294cde11cf13bb84df712196dff8a643c",
+      "audits": [
+        "Erdos77Pivot.classicalRamsey_exactThreshold",
+        "Erdos77Pivot.classicalRamsey_superadditive",
+        "Erdos77Pivot.classicalRamsey_positive_dilation"
+      ],
+      "imports": [
+        "RamseyCriticalNative",
+        "RamseyPivotThreshold"
+      ]
+    },
+    "RamseyGridPacking": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridPacking.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "88f90992f23fc0db394abacbb6e70aea0f91eb44",
+      "sha256": "e4bf342cbc122332059df474460e56125db989c39d1bcfe2f077093ce0d24701",
+      "audits": [
+        "Erdos77Grid.second_coordinate_lower",
+        "Erdos77Grid.diagonal_order_reserve",
+        "Erdos77Grid.pack_cliques",
+        "Erdos77Grid.critical_packing",
+        "Erdos77Grid.critical_half_packing",
+        "Erdos77Grid.critical_top_clique"
+      ],
+      "imports": [
+        "RamseyNativeThreshold"
+      ]
+    },
+    "ErdosGridRulesNative": {
+      "path": "research/math-fleet/workers/w840/ramsey/dependencies/ErdosGridRulesNative.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "cd3dd24cfb6bc48185e2be9215f101c5c303d3bf",
+      "sha256": "f7a32a7748127abd9b1f6e8c0b45fe77cc8965b33362cab5a43bfdd1b8d5aa3b",
+      "audits": [
+        "Erdos77Rules.pack_as_embedding",
+        "Erdos77Rules.points_mem",
+        "Erdos77Rules.critical_rules_hit",
+        "Erdos77Rules.gridGraph",
+        "Erdos77Rules.critical_grid_rule_clique"
+      ],
+      "imports": [
+        "RamseyGridRules",
+        "RamseyGridPacking"
+      ]
+    },
+    "RamseyCellGraph": {
+      "path": "research/math-fleet/workers/w840/ramsey/dependencies/RamseyCellGraph.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "1ee0b3ae777a436aa5a48a404005f4d7a75034c7",
+      "sha256": "330ea86af45f3d7e99508a182b358464f5ec8ba0d9249b125f4eed32353a2bac",
+      "audits": [
+        "Erdos77CellRules.points_color",
+        "Erdos77CellRules.diagonal_rectangle_on_atom",
+        "Erdos77CellRules.diagonal_rectangle",
+        "Erdos77CellRules.disjoint_from_fibers"
+      ],
+      "imports": [
+        "RamseyCellDensity",
+        "ErdosGridRulesNative"
+      ]
+    },
+    "RamseyCellBooks": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellBooks.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "6f9061f941c9926044e394a04be8126da5ee7a4d",
+      "sha256": "b19dd2d78a3a6eb5ec37444dc9ce5b5f5170637511a2331ae4d726fab8a28d54",
+      "audits": [
+        "Erdos77CellRules.row_book_on_atom",
+        "Erdos77CellRules.column_book_on_atom",
+        "Erdos77CellRules.row_book",
+        "Erdos77CellRules.column_book"
+      ],
+      "imports": [
+        "RamseyCellGraph"
+      ]
+    },
+    "RamseyCellGrid": {
+      "path": "research/math-fleet/workers/w840/ramsey/dependencies/RamseyCellGrid.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "7e4a158fbf4e09e84d2924ea0baaf4d61a95594f",
+      "sha256": "76bc22e08b859c3f55045fd00c26587a421b093558d051b0580f758affd7aeb7",
+      "audits": [
+        "Erdos77CellRules.many_heavy",
+        "Erdos77CellRules.arbitrary_cell_grid"
+      ],
+      "imports": [
+        "RamseyCellBooks"
+      ]
+    },
+    "RamseyWeightedGrid": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedGrid.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "cda2e583f5df81aa564052bb1c807f255c0078ed",
+      "sha256": "a553aeaa524352b62fa7423bbcb49d7a1eba88f8cca591626babb93bfd52b4cb",
+      "audits": [
+        "Erdos77WeightedCells.diagonal_rectangle_weighted",
+        "Erdos77WeightedCells.arbitrary_cell_grid_weighted",
+        "Erdos77WeightedCells.arbitrary_cell_atom_weighted",
+        "Erdos77WeightedCells.weighted_rectangle_in_label",
+        "Erdos77WeightedCells.weighted_grid_in_label"
+      ],
+      "imports": [
+        "RamseyWeightedIncidence",
+        "RamseyCellGrid"
+      ]
+    },
+    "RamseyCellSufficient": {
+      "path": "research/math-fleet/workers/w840/ramsey/dependencies/RamseyCellSufficient.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "dbdf168fd0b5d2f01247b71c7c8aaff1657d18df",
+      "sha256": "68d8acb19c2a0b4edf6f6fab1fa07e3648f9d25f3953c8f351de8096b098318f",
+      "audits": [
+        "Erdos77CellRules.choose_fiber_ratio",
+        "Erdos77CellRules.fiber_parameters",
+        "Erdos77CellRules.order_forces_cell_grid"
+      ],
+      "imports": [
+        "RamseyCellGrid"
+      ]
+    },
+    "RamseyWeightedOrder": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedOrder.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "06801239b3f26d40bc44444f17e6178de6399d63",
+      "sha256": "31749fcbe99a25f2a5cc228a505c1a967d5065860eca8304e83c0099572f426d",
+      "audits": [
+        "Erdos77WeightedCells.order_forces_weighted_grid",
+        "Erdos77WeightedCells.weighted_size_supplies",
+        "Erdos77WeightedCells.order_forces_weighted_atom",
+        "Erdos77WeightedCells.order_forces_grid_in_label"
+      ],
+      "imports": [
+        "RamseyWeightedGrid",
+        "RamseyCellSufficient"
+      ]
+    },
+    "RamseyGridBinomial": {
+      "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridBinomial.lean",
+      "revision": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
+      "blob": "6f8035b74f9803d61b1f0def095bef00b0bc01d8",
+      "sha256": "cc8915788922deb5884f44466084fd3fd9d3b90b6eae7172b05f3f8eb7e8aa4f",
+      "audits": [
+        "Erdos77Rules.binomial_clique",
+        "Erdos77Rules.classicalRamsey_choose",
+        "Erdos77Rules.classicalRamsey_choose_sub"
+      ],
+      "imports": [
+        "Support"
+      ]
+    },
+    "RamseyWeightedFortyOne": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedFortyOne.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "075491cdfdbdbdd6194fc94e6904ad94feb2c674",
+      "sha256": "11c573765d7004047efcdc099fd0a105c63a9d88724e392d99828e2cd03560fc",
+      "audits": [
+        "Erdos77WeightedCells.rectangular_forty_one",
+        "Erdos77WeightedCells.doubling_of_one_heavy_label",
+        "Erdos77WeightedCells.doubled_clique_in_label"
+      ],
+      "imports": [
+        "RamseyWeightedOrder",
+        "RamseyGridBinomial",
+        "RamseyWeightedArithmetic"
+      ]
+    },
+    "RamseyWeightedExponent": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedExponent.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "a49e20cbda1da1e6b00de4f5aa74b569911ffc5e",
+      "sha256": "7e5119102b079270eb680100fc142a65734727b1351913044d47701d017c3d67",
+      "audits": [
+        "Erdos77WeightedCells.weighted_exponential_certificate",
+        "Erdos77WeightedCells.single_atom_doubling",
+        "Erdos77WeightedCells.every_successful_label_is_sparse"
+      ],
+      "imports": [
+        "RamseyWeightedFortyOne"
+      ]
+    },
+    "RamseyWeightedNoise": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedNoise.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "9972012da2166ae51f93794f245dbc010f012fc8",
+      "sha256": "09f1380147602e8ba89642983eff9f7c3919984994e7e95683d67f34b740a84c",
+      "audits": [
+        "Erdos77WeightedCells.heavy_atom_forces_local_rule",
+        "Erdos77WeightedCells.heavy_atom_forces_local_rule_from_26",
+        "Erdos77WeightedCells.local_rule_requires_sparse_atom",
+        "Erdos77WeightedCells.exponentially_many_used_labels"
+      ],
+      "imports": [
+        "RamseyWeightedExponent"
+      ]
+    },
+    "RamseyWeightedDefects": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedDefects.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "ea711d828bc08117adbef6fd07dc187dd5b3a31d",
+      "sha256": "b8be6dc4910a98bea977f509cb38b200c82d95a885a58764c92b1a147773c915",
+      "audits": [
+        "Erdos77WeightedCells.dense_columns_force_local_rule",
+        "Erdos77WeightedCells.small_vertex_cover_impossible",
+        "Erdos77WeightedCells.disagreement_coloring_needs_many_colors",
+        "Erdos77WeightedCells.disagreement_chromatic_number"
+      ],
+      "imports": [
+        "RamseyWeightedNoise"
+      ]
+    },
+    "RamseyDefectTuran": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyDefectTuran.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "4c9904e3821fc659ed7a492bd67c43321454d870",
+      "sha256": "d008d9805a2998b4c831673b27062dc6092a5e6046ab3c520b24f8b6ffa7bd57",
+      "audits": [
+        "Erdos77WeightedCells.twice_choose_two_plus",
+        "Erdos77WeightedCells.complement_edge_partition",
+        "Erdos77WeightedCells.independence_edge_bound"
+      ],
+      "imports": []
+    },
+    "RamseyWeightedEdgeCost": {
+      "path": "research/math-fleet/workers/w840/ramsey/RamseyWeightedEdgeCost.lean",
+      "revision": "e7cc9e8bf4456f91f541c40939fd74040ff938d3",
+      "blob": "d611437901d638a11f62a9702d1a6f9268e2da64",
+      "sha256": "4fd14113a1b22c440433d775464d3fa5e8f251c7ec789882628dc79e3beff822",
+      "audits": [
+        "Erdos77WeightedCells.card_eq_sum_column_sizes",
+        "Erdos77WeightedCells.disagreement_edges_lower_bound"
+      ],
+      "imports": [
+        "RamseyDefectTuran",
+        "RamseyWeightedNoise"
+      ]
+    }
+  }
+}
