@@ -14,7 +14,7 @@ theorem prefix_choice (classes : List (List Nat × List Nat)) (fresh : Nat)
     (valid : ∀ pair ∈ classes, pair.2.length ≤ pair.1.length) :
     Choice (classes.map Prod.fst) (chosenCount classes + fresh) (selectedPrefixes classes) fresh := by
   induction classes with
-  | nil => exact .finish fresh
+  | nil => simpa only [List.map_nil,chosenCount,selectedPrefixes,Nat.zero_add] using Choice.finish fresh
   | cons pair tail ih =>
     simpa only [List.map_cons,chosenCount,selectedPrefixes,Nat.add_assoc] using
       Choice.add pair.1 pair.2.length (valid pair List.mem_cons_self)

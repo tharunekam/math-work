@@ -31,6 +31,17 @@ version=subprocess.check_output([lean,'--version'],text=True).strip()
 for name in ['TwinPrefix','MarkedPrefix','MarkedClasses','CanonicalBundle','SelectedChildren','RowClasses']:
     source=out/(name+'.lean');obj=out/(name+'.olean')
     expected=re.findall(r'^#print axioms (.+)$',source.read_text(),re.M)
+    prior=out/(name+'.original.json')
+    if prior.is_file():
+        old=json.loads(prior.read_bytes())
+        oldbytes=obj.read_bytes() if obj.is_file() else b''
+        sameimports=all(k in imports and imports[k]['source']==v['source'] and imports[k]['object']==v['object'] for k,v in old.get('imports',{}).items())
+        if old.get('passed') and digest(source.read_bytes())==old['source'] and intact(oldbytes) and digest(oldbytes)==old['object'] and sameimports:
+            imports[name]=dict(source=old['source'],object=old['object'],receipt=str(prior))
+            print(json.dumps(dict(reused=name,source=old['source'],object=old['object'])),flush=True)
+            continue
+        saved=out/(name+'.previous-'+old['source'][:12]+'.json')
+        if not saved.exists():saved.write_bytes(prior.read_bytes())
     obj.unlink(missing_ok=True)
     command=[str(lean),'-j1','-M750','-DwarningAsError=true','-o',obj.name,source.name]
     started=time.monotonic()
