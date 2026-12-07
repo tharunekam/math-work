@@ -35,5 +35,5 @@ const main=read('../candidate.lean'),expected=JSON.parse(read('./source-map.json
 if(sha(main)!==expected.exact_theorem_sha256)throw Error('unexpected single-file theorem');
 const source=generate(main);
 if(source!==read('./GraphCertificate.lean')||sha(source)!==expected.semantic_sha256||Buffer.byteLength(source)!==expected.semantic_bytes)throw Error('graph certificate source mismatch');
-if(/\\b(?:sorry|admit|axiom)\\b/.test(source)||source.includes('theorem OMA.solution'))throw Error('not an audited research-only implication');
+if(/\b(?:sorry|admit|axiom)\b/.test(source)||source.includes('theorem OMA.solution'))throw Error('not an audited research-only implication');
 console.log(JSON.stringify(expected));
