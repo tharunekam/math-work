@@ -29,8 +29,8 @@ theorem exponentialWidth {b W M : Nat} (hb : 2 ≤ b) (hw : 0 < W)
     change s ≤ k at enough
     rw [Nat.add_mul,Nat.one_mul,Nat.mul_comm k s]
     omega
-  exact digitWidthPower (by omega) hw p good start n len A lo basis complete cap big
-    (k+1) (s+1) (g-r) k (by omega) total saved
+  exact digitWidthPower (b := b) (W := W) (M := M) (by omega : 0 < b) hw p good start n len A lo basis complete cap big
+    (k+1) (s+1) (g-r) k (Nat.zero_lt_succ k) total saved
 
 #print axioms exponentialWidth
 end Erdos28.DigitProgram

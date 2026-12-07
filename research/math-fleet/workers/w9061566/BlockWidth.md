@@ -37,3 +37,5 @@ For an odd prime p put D={2px+(x² mod p): 0≤x<p}. Equality of two pair sums d
 ## References
 
 The exact catalog signature is in [Formal Conjectures at the upstream pin](https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/28.lean). The regular-language predecessor is Theorem 74 in [Sparse Automatic Sets](https://dspacemainprd01.lib.uwaterloo.ca/server/api/core/bitstreams/a97580ef-1d3d-4237-afab-fc39bc8256e0/content).
+
+Conditioning a space-bounded path on its boundary states is a classical decomposition. Section 3 of Kamp, Rao, Vadhan and Zuckerman, [Deterministic Extractors for Small-Space Sources](https://homes.cs.washington.edu/~anuprao/pubs/small-space.pdf), uses it for distributions. Here the path supports give a cover and the equal-sum multiplicities bound the size of each Cartesian product.
