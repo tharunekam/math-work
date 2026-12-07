@@ -1,0 +1,140 @@
+{
+  "verifiedNumerics": [
+    {
+      "width": 4096,
+      "e": 22,
+      "base": "1238926361552897",
+      "words": 4099,
+      "fixedPoint": "1"
+    },
+    {
+      "width": 4096,
+      "e": 26,
+      "base": "93461639715357977769163558199606896584051237541638188580280321",
+      "words": 4099,
+      "fixedPoint": "1"
+    },
+    {
+      "width": 4096,
+      "e": 23,
+      "base": "10321",
+      "words": 4099,
+      "fixedPoint": "1"
+    }
+  ],
+  "toyControls": [
+    {
+      "b": "9",
+      "w": 8,
+      "e": 3,
+      "tests": 120
+    },
+    {
+      "b": "9",
+      "w": 10,
+      "e": 4,
+      "tests": 120
+    },
+    {
+      "b": "9",
+      "w": 12,
+      "e": 6,
+      "tests": 120
+    },
+    {
+      "b": "17",
+      "w": 8,
+      "e": 2,
+      "tests": 120
+    },
+    {
+      "b": "17",
+      "w": 10,
+      "e": 3,
+      "tests": 120
+    },
+    {
+      "b": "17",
+      "w": 12,
+      "e": 4,
+      "tests": 120
+    },
+    {
+      "b": "25",
+      "w": 12,
+      "e": 7,
+      "tests": 120
+    },
+    {
+      "b": "33",
+      "w": 8,
+      "e": 2,
+      "tests": 120
+    },
+    {
+      "b": "33",
+      "w": 10,
+      "e": 2,
+      "tests": 120
+    },
+    {
+      "b": "33",
+      "w": 12,
+      "e": 3,
+      "tests": 120
+    },
+    {
+      "b": "41",
+      "w": 8,
+      "e": 2,
+      "tests": 120
+    },
+    {
+      "b": "41",
+      "w": 10,
+      "e": 4,
+      "tests": 120
+    },
+    {
+      "b": "41",
+      "w": 12,
+      "e": 5,
+      "tests": 120
+    },
+    {
+      "b": "49",
+      "w": 8,
+      "e": 3,
+      "tests": 120
+    },
+    {
+      "b": "49",
+      "w": 10,
+      "e": 3,
+      "tests": 120
+    },
+    {
+      "b": "49",
+      "w": 12,
+      "e": 5,
+      "tests": 120
+    }
+  ],
+  "theorem": "E1052ValuationWords.modulus_exponent_bound",
+  "standardLibraryOnly": true,
+  "formalCandidates": [
+    "ValuationWords.lean",
+    "ValuationSuccessor.lean"
+  ],
+  "leanKernelStatus": "PENDING",
+  "genericScope": "For all v,d,m,j, if d<2^4000, d<2^j and 2^m divides (b^(2^v)+3)/4+d, then m<j+e, with e=22,26,23 respectively.",
+  "exactAncestors": [
+    "9cd7b8e13690457229bc76fa8ad5b7bb9ecc500c",
+    "d75d8ec3b48bd8700021ac52c48c7d6fad319939"
+  ],
+  "commands": [
+    "lean -j1 -o ValuationWords.olean ValuationWords.lean",
+    "LEAN_PATH=. lean -j1 ValuationSuccessor.lean",
+    "node verify-valuation-words.cjs"
+  ]
+}
