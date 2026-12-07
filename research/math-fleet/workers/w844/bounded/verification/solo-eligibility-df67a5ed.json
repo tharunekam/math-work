@@ -1,0 +1,35 @@
+{
+  "canonical": "df67a5ede02453833c47bb740cfa87bceea0b407",
+  "script_blobs": {
+    "tools/batch_check.sh": "7e305f3dd83486d72eb8052eb88374ada2a3b584",
+    "tools/batch_lib.sh": "6cd2851e87fed70256c34d3c87d81e4dba11c6c6"
+  },
+  "original": {
+    "run": 47711603354,
+    "job": 146278335305,
+    "receipt_blob": "2a7c4719c6c4e8caf424ca4c28c5301eae1badb2",
+    "start": "2026-12-07 03:53:26 UTC",
+    "reported_verdict": "rejected",
+    "reported_reason": "does not compile",
+    "cgroup_evidence": [
+      "Dec 07 03:54:24 runnervm986ps kernel: Memory cgroup out of memory: Killed process 6774 (lean) total-vm:88598856kB, anon-rss:5951600kB, file-rss:6627456kB, shmem-rss:0kB, UID:1001 pgtables:205180kB oom_score_adj:500"
+    ],
+    "machine": "               total        used        free      shared  buff/cache   available\nMem:           15987         625       13495          46        1866       15013\nSwap:           3071           0        3071\n",
+    "source": {
+      "path": "proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean",
+      "git_blob": "706e9cb9caff1935aae468e0b47f10d5cfe545c3",
+      "sha256": "26b81283a1ee6dd11effe3e76e625077fbabd0a701ff5106ada87f715010ab74",
+      "bytes": 218636,
+      "source_repository": "tharunekam/math-work",
+      "source_commit": "6ac37030da997a09c7b92f6dbc60477f6ba59f3d",
+      "source_path": "research/math-fleet/workers/w844/alternative/middle-slices/fixed-planes/proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean",
+      "candidate_parent": "43379ee0d695389b4ad7173cecf7f59ef6e0ec91",
+      "candidate_commit": "c030384a935dbaeff9337d97d8e016748c4e3f2d"
+    }
+  },
+  "retry": {
+    "scope": "One original source in its own clean commit and sandbox; the previous 6G OOM is retained. The new current canonical alone_mem function selects the memory cap from the repository's shared 6G configuration. No CHECK_MEM_ALONE override is set.",
+    "expected_default": "13G",
+    "publication": "Existing W844 owner. No public filing from this workflow."
+  }
+}

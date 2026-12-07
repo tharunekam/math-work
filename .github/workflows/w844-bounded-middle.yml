@@ -1,4 +1,4 @@
-name: Check the corrected W844 fixed-plane windows and four consecutive smaller proofs
+name: Retry the exact A247824 first-window proof alone under the current canonical memory policy
 on:
   push:
     branches: [research/math-fleet/w844]
@@ -7,57 +7,26 @@ on:
       - research/math-fleet/workers/w844/bounded/check.py
 jobs:
   check:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - piece: "0"
-            fixed: "0"
-            mode: exact-middle-4-H1-R1-piece0
-            target: reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.lean
-          - piece: "1"
-            fixed: "0"
-            mode: exact-middle-4-H1-R1-piece1
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H1.lean
-          - piece: "2"
-            fixed: "0"
-            mode: exact-middle-4-H1-R1-piece2
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H2.lean
-          - piece: "3"
-            fixed: "0"
-            mode: exact-middle-4-H1-R1-piece3
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H3.lean
-          - piece: "4"
-            fixed: "0"
-            mode: exact-middle-4-H1-R1-piece4
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.R1.H4.lean
-          - piece: ""
-            fixed: "1"
-            mode: exact-middle-4-H1
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean
-          - piece: ""
-            fixed: "1"
-            mode: exact-middle-4-H2
-            target: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H2.lean
     permissions:
       contents: write
       actions: write
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w844'
     concurrency:
-      group: math-fleet-w844-joined-or-fixed-${{ matrix.mode }}
+      group: math-fleet-w844-joined-or-fixed-exact-middle-4-H1-R1-canonical-solo
       cancel-in-progress: false
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     env:
-      MODE: ${{ matrix.mode }}
-      W844_FIXED_PLANES: ${{ matrix.fixed }}
-      W844_FIRST_WINDOW_PIECE: ${{ matrix.piece }}
+      MODE: exact-middle-4-H1-R1-canonical-solo
+      W844_FIXED_PLANES: "1"
+      W844_SOLO_RETRY: "1"
+      W844_PRIOR_RESOURCE_BLOB: 2a7c4719c6c4e8caf424ca4c28c5301eae1badb2
       ENDPOINT: "4"
       W844_PREWARM_INTERVAL: '1'
-      BASE: 0cfacbd48fc0d90d3236ffe53f4e83323110389d
+      BASE: df67a5ede02453833c47bb740cfa87bceea0b407
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      PROOF: ${{ matrix.target }}
+      PROOF: proofs/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.H4.R1.H3.R1.H1.lean
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
@@ -95,6 +64,20 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
+      - name: Authenticate the original 6G kill and the unchanged 218636-byte proof
+        shell: bash
+        run: python3 work/research/math-fleet/workers/w844/bounded/authenticate_solo.py
+      - name: Retire the exact duplicate shared matrix if it remains queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Run 47711603354 already completed every item of this original matrix.
+          # The sole helper difference in its duplicate is disabled in every matrix item.
+          previous=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47724906262" || true)
+          if jq -e '.status=="queued" and .path==".github/workflows/w844-bounded-middle.yml" and .head_branch=="research/math-fleet/w844" and .head_sha=="5f16e5b3404addab2684d0e03b0175d3d09a8d5c"' <<<"$previous" >/dev/null 2>&1; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/47724906262/cancel" || true
+          fi
       - name: Construct exact single-file commits and return the worktree to the target parent
         run: python3 work/research/math-fleet/workers/w844/bounded/check.py stage "$GITHUB_WORKSPACE"
       - name: Reuse the canonical bubblewrap setup

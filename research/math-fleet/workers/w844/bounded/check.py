@@ -223,8 +223,21 @@ def check(workspace):
     work = batch / "target"
     if git(canonical, "rev-parse", "HEAD") != prepared["candidate_parent"]:
         raise ValueError("checker worktree is not the exact candidate parent")
-    env = dict(os.environ, WS=str(canonical), BC=str(batch),
-               OMA_FC=str(workspace / "formal"), CHECK_MEM="6G")
+    env = dict(os.environ, WS=str(canonical), BC=str(batch), OMA_FC=str(workspace / "formal"))
+    shared_memory = env.setdefault("CHECK_MEM", "6G")
+    solo = env.get("W844_SOLO_RETRY") == "1"
+    if solo:
+        env["CHECK_MEM"] = subprocess.check_output(
+            ["bash", "-c", "source tools/batch_lib.sh && alone_mem"],
+            cwd=canonical, env=env, text=True,
+        ).strip()
+        write_json(results / "solo-memory.json", {
+            "shared": shared_memory, "alone": env["CHECK_MEM"],
+            "configured_alone": env.get("CHECK_MEM_ALONE"),
+            "upstream_policy_blob": git(canonical, "hash-object", "tools/batch_lib.sh"),
+            "prior_resource_receipt": env["W844_PRIOR_RESOURCE_BLOB"],
+            "worker_capacity_mib": (results / "memory-before.txt").read_text(),
+        })
     command = [
         "bash", "tools/batch_check.sh", "commit", str(work),
         prepared["context_label"], prepared["candidate_commit"],
@@ -232,7 +245,8 @@ def check(workspace):
     write_json(results / "command.json", {
         "cwd": str(canonical), "argv": command,
         "env": {name: env[name] for name in ("WS", "BC", "OMA_FC", "ELAN_HOME", "CHECK_MEM")},
-        "scope": "Unchanged canonical commit-mode sandbox with its ordinary per-file check limits.",
+        "scope": ("Original canonical solo retry of a documented shared-cap kill." if solo else
+                  "Unchanged canonical commit-mode sandbox with its ordinary per-file check limits."),
     })
     started = datetime.now(timezone.utc).isoformat()
     with (results / "batch.stdout.txt").open("w") as out, \
