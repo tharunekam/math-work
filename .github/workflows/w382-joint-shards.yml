@@ -1,0 +1,85 @@
+name: Verify every 21 versus 20 pair with disjoint left-census shards
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-joint-shards.yml'
+      - 'research/math-fleet/workers/w382/census/opposed20/shards/*.hpp'
+      - 'research/math-fleet/workers/w382/census/opposed20/shards/*.cpp'
+      - 'research/math-fleet/workers/w382/census/opposed20/shards/*.py'
+permissions:
+  contents: read
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/population21
+            research/math-fleet/workers/w382/census/opposed20/shards
+      - name: Verify the first 65536 borders and every physical border
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w382/census
+          python3 "$base/opposed20/shards/run.py" "$base/population21" pilot 0 65536 --part ${{ matrix.part }}
+          python3 "$base/opposed20/shards/run.py" "$base/population21" full 0 4194304 --part ${{ matrix.part }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: joint-part-${{ matrix.part }}
+          path: |
+            pilot/*.json
+            full/*.json
+          if-no-files-found: error
+  join:
+    needs: shard
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: joint-part-*
+          path: parts
+      - name: Require complete nonoverlapping coverage and consistent physical witnesses
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          for dirname,end,expected in [('pilot',65536,806821094),('full',4194304,13147146896)]:
+              records=[]
+              for part in range(8):
+                  directory=Path(f'parts/joint-part-{part}')/dirname
+                  files=list(directory.glob(f'part-{part}-0-{end}.json'))
+                  assert len(files)==1
+                  r=json.loads(files[0].read_bytes())
+                  assert r['exit_status']==0 and r['part']==part and r['bounds'][:2]==[0,end] and r['free_pairs']==0
+                  assert sum(r['witness_counts_by_step'])==r['physical_joint_pairs']
+                  records.append(r)
+              cursor=0
+              for r in records:
+                  assert r['bounds'][2]==cursor and r['bounds'][3]>cursor
+                  cursor=r['bounds'][3]
+                  assert r['sources']==records[0]['sources']
+                  assert r['population_sha256']==records[0]['population_sha256']
+              assert cursor==8281508
+              forward=sum(r['forward_pairs'] for r in records)
+              count=sum(r['physical_joint_pairs'] for r in records)
+              checksum=sum(r['fingerprint_mod_2pow64'] for r in records)%2**64
+              assert forward==expected
+              if dirname=='pilot': assert (count,checksum)==(167486,10183344280679234142)
+              Path(dirname+'-total.json').write_text(json.dumps({'first':0,'end':end,'left_rows':cursor,
+                  'parts':8,'forward_pairs':forward,'actual_joint_pairs':count,'free_pairs':0,
+                  'witness_sum_mod_2pow64':checksum,'input_sha256':records[0]['population_sha256']},indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: joint-shards-complete
+          path: '*-total.json'
+          if-no-files-found: error
+
