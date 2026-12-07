@@ -76,7 +76,7 @@ private theorem range_nodup (s n : Nat) : (List.range' s n).Nodup := by
     omega
 
 theorem origin_bound (i : Nat) : origin i<2*p :=
-  (winner_spec (2*p) c value (window i) (by decide) (by decide)).1
+  (winner_spec _ _ _ _ (by decide) (by decide)).1
 
 theorem rank_count (i : Nat) (hi : i<23) :
     (ranks i).Nodup ∧ (ranks i).length=quota (76+i) := by
