@@ -5,7 +5,7 @@ Let $P$ be the fixed primes congruent to 2 or 3 modulo 5. Let $Y_P(x)$ denote th
 $$\liminf_{x\to\infty}\frac{Y_P(x)}x\ \ge\
 \frac{2253774849480}{4779670193041}=0.4715335490\ldots>\frac{47}{100}.$$
 
-This paper deduction uses the published finite-complexity prime-pattern theorem and Pippenger–Spencer edge coloring. The accompanying finite replayer verifies the local admissibility, cofactor lists, interval loads and rational bound. The intended Lean module addresses these finite parameters and the budget of free rows. The unrestricted catalog growth problem remains open. The argument extends the affine construction of Richards and the prime-row reassignments archived in [math-work #390](https://github.com/tharunekam/math-work/pull/390). No historical priority assertion is made.
+This paper deduction uses the published finite-complexity prime-pattern theorem and Pippenger–Spencer edge coloring. The accompanying finite replayer verifies the local admissibility, cofactor lists, interval loads and rational bound. The accompanying pinned Lean 4.33.1 CoreBudget module certifies the total gain and its strict numerical margin. The exact rational replayer verifies the complete finite table. The larger all-parameters Lean module has a separate verification gate. The unrestricted catalog growth problem remains open. The argument extends the affine construction of Richards and the prime-row reassignments archived in [math-work #390](https://github.com/tharunekam/math-work/pull/390). No historical priority assertion is made.
 
 ## Signed windows and their costs
 
