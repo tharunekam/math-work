@@ -12,6 +12,14 @@ Keep the original choices for all their primes through u and assign arbitrary cl
 
 Assign distinct primes from (u,z] to those residual sites and choose each row's class to hit its assigned site. Old rows above u were erased before this step, so original primes in the replacement band can be reused. The result is a signed cover by the segment of primes through z. This construction does not require an extra CRT modulus or require the original large primes to be distinct from the reserve.
 
+## Earlier W388 results
+
+W388 already proved the stronger abstract clipped-diameter packing criterion on the registered Lean 4.33.1 pin. PackedCompression.lean, source blob 466b9fe542aabeea8426d599446f1c2854845163, passed run 47660931847. Its Packing.md already obtained the full fixed-power transfer below, and Comparison.md already recorded the single-loglog gain in the near-linear case with b=0. The present donor-pin source specializes the abstract capacity with the explicit 17J/log J analytic upper bound, states the direct H<h(k) implication, and supplies an exact single-row extremal-order example. The displayed asymptotics reconcile rather than supersede the earlier W388 argument.
+
+- Registered-pin finite theorem: https://github.com/tharunekam/math-work/blob/5a9de8122daf2f2c16510032af2c256850051b08/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/packing/PackedCompression.lean
+- Accepted registered-pin checking: https://github.com/tharunekam/math-work/actions/runs/47660931847
+- Earlier fixed-power and logarithmic deductions: https://github.com/tharunekam/math-work/blob/5a9de8122daf2f2c16510032af2c256850051b08/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/packing/Packing.md and https://github.com/tharunekam/math-work/blob/5a9de8122daf2f2c16510032af2c256850051b08/research/math-fleet/workers/w388/verification/wheel-gap-census/prime-compression/Comparison.md
+
 ## Consequences of the finite criterion
 
 If H≥k^(1+ε), take u=ceil(C_ε√(kH)), z=2u. Uniformly on this range,
