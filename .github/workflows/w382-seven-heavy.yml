@@ -1,4 +1,4 @@
-name: Check all 257 seven-site midpoint geometric capacities for 21-point opposite halves
+name: Check 257 midpoint obstructions and their reduction to 78 shared catalogues
 on:
   push:
     branches: [research/math-fleet/w382]
@@ -7,6 +7,8 @@ on:
       - 'research/math-fleet/workers/w382/census/midpoint-seven/heavy-left/lean/*.lean'
       - 'research/math-fleet/workers/w382/census/midpoint-seven/heavy-left/part-*.json'
       - 'research/math-fleet/workers/w382/census/midpoint-seven/heavy-left/replay.mjs'
+      - 'research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/lean/*.lean'
+      - 'research/math-fleet/workers/w382/census/midpoint-seven/support-catalogues/projection.json'
 concurrency:
   group: w382-seven-heavy
   cancel-in-progress: true
@@ -55,7 +57,7 @@ jobs:
           area=current/research/math-fleet/workers/w382/census/midpoint-seven/heavy-left
           for receipt in "$area"/part-*.json; do node "$area/replay.mjs" "$receipt"; done
       - name: Check the 133 packing bounds and conditional assembly theorem
-        run: python3 current/research/math-fleet/workers/w382/census/opposed20/capacity/check.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" SevenHeavyBounds
+        run: python3 current/research/math-fleet/workers/w382/census/opposed20/capacity/check.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" SevenJoint
       - name: Preserve original kernel outputs and objects
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

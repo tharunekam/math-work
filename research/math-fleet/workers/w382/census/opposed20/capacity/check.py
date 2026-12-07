@@ -49,7 +49,7 @@ if requested == "MidpointBounds":
         module = "MidpointCore"+core
         exports[module] = ["capacity"+str(w) for w in item["left_words"]] + ["excluded"]
         namespaces[module] = "MidpointEight.C"+core
-elif requested == "SevenHeavyBounds":
+elif requested in {"SevenHeavyBounds", "SevenJoint"}:
     heavy = worker / "census/midpoint-seven/heavy-left"
     stage_folders.extend([heavy / "lean", worker/"census/midpoint-eight",
                           worker/"census/sharp-fibres", worker/"census/balanced21/border-kernel"])
@@ -69,6 +69,19 @@ elif requested == "SevenHeavyBounds":
                 exports[name] = ["capacity"+str(w) for w in words]+["excluded"]
                 namespaces[name] = "SevenHeavy.C"+str(core)
     assert len(seen) == 224 and pairs == 257 and len(exports) == 64
+    if requested == "SevenJoint":
+        support = worker / "census/midpoint-seven/support-catalogues"
+        stage_folders.append(support / "lean")
+        project = json.loads((support / "projection.json").read_bytes())
+        assert len(project["children"]) == 224 and project["sources"] == 78
+        for idx in range(14):
+            name = "SevenProjection"+f"{idx:02d}"
+            exports[name] = ["covers"+str(r["core"]) for r in project["children"][idx*16:idx*16+16]]
+            namespaces[name] = "SevenProjection"
+        for module, names in [("SevenProjection",["restrict"]),("SevenClass",["classify"]),
+                              ("SevenJoint",["exclude_of_sources"])]:
+            exports[module] = names
+            namespaces[module] = "SevenProjection"
 elif requested == "SharpWitnesses":
     exports = {"SharpWitnesses": ["examples"]}
     namespaces = {"SharpWitnesses": "SharpWitnesses"}
