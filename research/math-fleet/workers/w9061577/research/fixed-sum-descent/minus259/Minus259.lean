@@ -12,12 +12,11 @@ theorem mod_seven : ∀ j z r : ZMod 7, j = 0 →
 
 theorem mod_seven_int (j z r : ℤ) (hj : 7 ∣ j) :
     z^3-z+6*j*r^2 ≠ 210768-2*j^3+2*j := by
-  obtain ⟨k,rfl⟩ := hj
   intro h
-  have h' := congrArg (Int.castRingHom (ZMod 7)) h
-  have hk : (((7:ℤ)*k:ℤ) : ZMod 7) = 0 := by push_cast; norm_num
-  apply mod_seven (((7:ℤ)*k:ℤ) : ZMod 7) (z : ZMod 7) (r : ZMod 7) hk
-  simpa only [map_add, map_sub, map_mul, map_pow, map_ofNat] using h'
+  have zero : (j : ZMod 7) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd j 7).mpr hj
+  apply mod_seven (j : ZMod 7) (z : ZMod 7) (r : ZMod 7) zero
+  norm_cast
+  exact congrArg (fun n : ℤ => (n : ZMod 7)) h
 
 def q {R : Type*} [CommRing R] (a b c d e s t : R) : R :=
   a*t^4+b*s*t^3+c*s^2*t^2+d*s^3*t+e*s^4
