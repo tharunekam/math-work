@@ -1,0 +1,55 @@
+name: Check the real diameter consequence of 35 signed heptad certificates
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/hexagon-kernel/HexagonBareGeometry.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/hexagon-kernel/grade_geometry.py'
+      - '.github/workflows/w50-nine-small-real-diameter.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-nine-small-real-diameter
+  cancel-in-progress: true
+jobs:
+  euclidean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/hexagon-kernel/*
+            cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the stock pinned checker and its compiled dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=driver/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get Mathlib
+      - name: Compile the exact seven blocks and physical diameter theorem
+        shell: bash
+        working-directory: formal
+        run: lake env python3 "../driver/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/hexagon-kernel/grade_geometry.py" "$GITHUB_WORKSPACE/real-diameter-receipts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: real-diameter-heptad-kernel
+          path: real-diameter-receipts/
+          retention-days: 45
