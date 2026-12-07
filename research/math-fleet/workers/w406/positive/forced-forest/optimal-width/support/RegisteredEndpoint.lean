@@ -124,6 +124,17 @@ theorem equal_ratio_iff {s t : Position} {ps qs : List ℕ}
   · rintro ⟨_, rfl⟩
     rfl
 
+theorem Run.support_factors {s : Position} {ps : List ℕ} (h : Run s ps) :
+    ∀ r ∈ s.support, r.Prime ∧ 3 < r := h.good.factors
+
+theorem Run.threes_le_two {s : Position} {ps : List ℕ} (h : Run s ps) : s.threes ≤ 2 := by
+  induction h with
+  | root => decide
+  | step prefix prime above fuel available sub factor ih =>
+    exact (Nat.sub_le _ _).trans ih
+
+#print axioms Run.support_factors
+#print axioms Run.threes_le_two
 #print axioms Run.evaluates
 #print axioms Run.registered
 #print axioms equal_ratio_iff
