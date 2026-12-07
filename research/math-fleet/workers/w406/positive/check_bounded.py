@@ -53,6 +53,8 @@ TWO_POSITIVE_SOURCES = {
 
 
 def selected_sources(workspace, mode):
+    if mode == "ranked-lifted":
+        return [(workspace / "work", "compact-release/isolated-ranked", "proofs/" + ROOT_ID + ".lean")]
     if mode == "ranked-cuts":
         return [(workspace / "work", "compact-release/deferred-checkpoints", "proofs/" + ROOT_ID + ".lean")]
     if mode == "outer61-paged":
@@ -113,7 +115,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "tail103-split", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "prime61", "prime383", "tail103", "tail103-split", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -133,7 +135,7 @@ def stage(workspace):
         raise ValueError("wrong canonical prerequisite inventory")
     write_json(results / "ancestor-blobs.json", ancestors)
     boundary_plan = workspace / "work" / SOURCE_ROOT / "integration/final-assembly-input.json"
-    if mode in {"compact", "compact-cuts", "ranked-cuts"} and boundary_plan.is_file():
+    if mode in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted"} and boundary_plan.is_file():
         data = boundary_plan.read_bytes()
         verified = json.loads(data)
         write_json(results / "registered-boundary-context.json", {
@@ -151,7 +153,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "tail103-split", "outer61-deferred", "outer61-rows", "outer61-paged"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "tail103", "tail103-split", "outer61-deferred", "outer61-rows", "outer61-paged"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -187,6 +189,9 @@ def stage(workspace):
             raise ValueError("The registered prerequisite differs from the finite product certificate: " + name)
         if len(data) > 524288:
             raise ValueError("oversized candidate")
+        if mode == "ranked-lifted":
+            if (blob, digest, len(data)) != ("93e200dac86414822491dea5f1bcd6d437b43422", "5f3dc0034212049690fc77bd1260ac30e35c9ddeb4c794a9bb46e3964567e05f", 501908):
+                raise ValueError("The isolated finite43 source differs from its 2231 lifted certificates")
         if mode == "ranked-cuts":
             if (blob, len(data)) != ("cff60c00c3e4c6f94f6e4c1741d335b64cdfb88a", 514243):
                 raise ValueError("the complete finite43 source does not match its 2060 checked numerical groups")
