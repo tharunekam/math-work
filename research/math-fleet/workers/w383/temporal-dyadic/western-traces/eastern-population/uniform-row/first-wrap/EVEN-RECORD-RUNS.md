@@ -1,0 +1,30 @@
+# Consecutive even records suffice for sparse first-wrap agreements
+
+Let e_r be the first right-front site of the actual singleton Rule 30 orbit which changes between phases 0 and 2^r. Write J={e_r/2 : e_r is even}. If J contains intervals of arbitrarily large integer length, the set of positive circumferences for which the line and ring have equal first-wrap center bits has upper natural density zero. This criterion applies even when e_r/r has unbounded lower limit. It concerns the exceptional correction; the signed average on the ring diagonal remains unresolved.
+
+## The input bits on record sites are independent
+
+Use the sampled profile Φ(α)=(A,B) at dyadic phase α, with B_i(α) the bit at front coordinate 2i and time α+i. For e_r=2i, this bit is determined modulo 2^(r+1) and complements on adding 2^r. Thus it is a fair bit conditional on every choice of the lower r phase digits. Reading distinct even records in increasing r proves that all the corresponding B_i are jointly independent and fair under Haar measure. The same statement holds for odd records on A; infinitely many of those already imply that the all-white A event E has measure zero.
+
+## An explicit forbidden word at every lag
+
+Start the backward diagonal dynamics at an all-white A and any B. In west-to-east order its update at site j>0 is
+`A'(j)=A(j) xor (A(j−1) or B(j−1))` and
+`B'(j)=B(j) xor (A'(j) or B(j−1))`.
+The anchored site 0 is constant. For d≥1, A at spatial site u+d after d ticks only needs the initial B bits at u,…,u+d−1. Indeed the propagation speed is one; the output A never needs the initial B at its own site, since its own earlier value only receives forcing from the west. With initial B=1,0,…,0 on that d-site interval, the output is black. To verify this, first extend those bits by white to the east and west. At k=1 the eastern tip A(u+1) is black and there are no black bits farther east. Inductively the next eastern site starts white, receives a black A or B from the previous tip and becomes black. West boundary conventions do not affect that tip computation, including when u=0.
+
+Both assertions can equivalently be checked by comparing two initial rows: if their B bits agree on [u,u+d−1], induct on time through the backward cone, keeping both track values on [u+t,u+d−1] and only A at the last site u+d. In particular the word consisting of one black followed by d−1 whites cannot occur in any B whose initial blank section returns blank after d ticks.
+
+## The quantitative and uniform consequences
+
+Let E={α:A(α) is entirely white}. If α and α−d lie in E, the B row at α avoids the forbidden word just described. On q disjoint d-site intervals wholly contained in J, avoidance has probability (1−2^(−d))^q. Therefore
+`μ(E ∩ (E+d)) ≤ (1−2^(−d))^q.`
+There is no conditional independence assumption on E; the intersection is contained in this event on the unconditioned dyadic phase space.
+
+If J has arbitrarily long intervals, q can be arbitrarily large at every fixed d; all the intersection measures vanish. Translation by 2^r converges to the identity in measure on the dyadic integers, by approximation by finite unions of residue classes. Consequently μ(E)=0. The previously established finite-prefix comparison then gives the stated zero upper density for the actual singleton correction set.
+
+Conversely suppose that upper density is positive. Then μ(E)>0. There are finitely many odd records, and some fixed d=2^r≥2 has μ(E ∩ (E+d))>0. The quantitative bound permits only finitely many disjoint d-site intervals of even records, so sufficiently far to the east, no d consecutive sites are all in J. In the sorted list of even records every block of d−1 successive increments of e_r/2 then contains an increment at least two. Thus for all sufficiently large s and every m≥0,
+`e_(s+m)−e_s ≥ 2m + 2 floor(m/(d−1)).`
+This is a uniform statement over starting ranks. The earlier global criterion with liminf e_r/r≤2 follows. A long localized stretch of two-step growth still suffices if the initial or intervening jumps are very large.
+
+The proof uses the existing record flip, prefix periodicity, phase translation and local two-track laws. This document records a mathematical deduction. The complete infinite criterion has no new Lean certificate here. The criterion does not determine which alternative holds for the singleton records.
