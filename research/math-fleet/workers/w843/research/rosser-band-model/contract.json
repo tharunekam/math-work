@@ -1,7 +1,7 @@
 {
-  "formal_status": "RESEARCH_KERNEL_PENDING",
-  "target": "Fleet687.Rosser.ChargedBand.model_bounds",
-  "statement": "The actual distinct squarefree retained moduli each have at most 1229 band charges; the new mixed-density estimate retains 1/32 of the certified high-density product.",
+  "formal_status": "Complete candidate source. Native ground table identity and native end-to-end Mathematical verification pending.",
+  "target": "Erdos687.erdos_687.parts.iii",
+  "statement": "Using the fixed 25-bit Horner root identity at level 1229, prove ∃ C : ℕ, ∀x≥2, (Erdos687.Y x)^2 ≤ C*x^5. Actual high and low prime carrier, modulus, support, pointwise and density estimates are discharged. The root identity uses its own 165-module ordinary-kernel ground wave.",
   "numerical_reproduction": "node replay-model.mjs",
   "canonical": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -1228,6 +1228,122 @@
       "expected_reports": 2,
       "sha256": "8b9c2b57668d156873150256360cfc79bc450225b76ab0a20fba3ee8e469e044",
       "git_blob": "59befebfd7b61423f6dd61615e5dca88caef454a"
+    },
+    "PrimeFamily": {
+      "source": "research/rosser-band-model/PrimeFamily.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.highFamily_value",
+        "Fleet687.Rosser.HornerBound.highFamily_modulus",
+        "Fleet687.Rosser.HornerBound.highFamily_card",
+        "Fleet687.Rosser.HornerBound.mixed_family_value"
+      ],
+      "expected_reports": 4,
+      "sha256": "97af5ac4b778248db1c18467016c63abcb377f08f931caef528b80324f91dd75",
+      "git_blob": "1fe566c3279254d0373cd4ebd5bf01148bd66e97"
+    },
+    "RosserSupport": {
+      "source": "research/rosser-band-model/RosserSupport.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.support_pointwise",
+        "Fleet687.Rosser.HornerBound.support_density",
+        "Fleet687.Rosser.HornerBound.support_moduli"
+      ],
+      "expected_reports": 3,
+      "sha256": "130e580ea1bfcc4812fc203a49da0b2978ec478e00b23f6b4e862f94f8a11989",
+      "git_blob": "1cc0cf4c144909360c422a0981cbe5c590c991e8"
+    },
+    "RosserCanonical": {
+      "source": "research/rosser-band-model/RosserCanonical.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.Y_lt_of_low_state",
+        "Fleet687.Rosser.HornerBound.Y_square_of_low_state"
+      ],
+      "expected_reports": 2,
+      "sha256": "763a9a0c3278b823a24b76d8662fd90e8cc1fd224ebd90a69736012725b4340a",
+      "git_blob": "e07178259d57dc25b01bcd660ba52694a8d1f97d"
+    },
+    "ActualPartition": {
+      "source": "research/rosser-band-model/ActualPartition.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.low_high_disjoint",
+        "Fleet687.Rosser.HornerBound.low_high_cover",
+        "Fleet687.Rosser.HornerBound.actual_density_factorization",
+        "Fleet687.Rosser.HornerBound.actual_density_32",
+        "Fleet687.Rosser.HornerBound.actual_grid"
+      ],
+      "expected_reports": 5,
+      "sha256": "2b18020cf66be03aa33fe5d0a31b38bd1d9c512c6d58e6be8700336c7f41c450",
+      "git_blob": "fb1703d65c0eb51d6047f2cb1ebe61d68e478411"
+    },
+    "LowGeometric": {
+      "source": "research/rosser-band-model/LowGeometric.lean",
+      "exports": [
+        "Fleet687.Rosser.lowLoss_geometric",
+        "Fleet687.Rosser.low_shell_total"
+      ],
+      "expected_reports": 2,
+      "sha256": "dac3bdacaf72d64999c6628d04116eaa2c95641bbaa0ab49773dd2830b176ae2",
+      "git_blob": "5204848d33998e34c244864b6ac0fa6ae921603a"
+    },
+    "LowPartition": {
+      "source": "research/rosser-band-model/LowPartition.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.edge_antitone",
+        "Fleet687.Rosser.HornerBound.physical_blocks_disjoint",
+        "Fleet687.Rosser.HornerBound.physical_low_carrier",
+        "Fleet687.Rosser.HornerBound.physical_low_sandwich"
+      ],
+      "expected_reports": 4,
+      "sha256": "044eea4e1b06c87f2be5d0cdcf25c9a1fb23f2e78961ebed24dd0cf7657714a2",
+      "git_blob": "a168eb44b1b5b2c84e6184884f8db9526c0bf580"
+    },
+    "LowActualMass": {
+      "source": "research/rosser-band-model/LowActualMass.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.low_shell_mass"
+      ],
+      "expected_reports": 1,
+      "sha256": "d1e99a1ed03e98621f2fdf3aad18ae3c20e1f6fc3334d7093d9507ad0dcc94d7",
+      "git_blob": "f647212ebd7bfedc87f3ac3a18459af10b298455"
+    },
+    "LowActualBudget": {
+      "source": "research/rosser-band-model/LowActualBudget.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.physical_low_budget"
+      ],
+      "expected_reports": 1,
+      "sha256": "4942bd31ae9d2917d0accb4097f1cf829db405e5c4b0e06366f86295b4d5943c",
+      "git_blob": "de5d52e9179283dc1a389b8f8357a97d12450182"
+    },
+    "LowPhysicalModulus": {
+      "source": "research/rosser-band-model/LowPhysicalModulus.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.physical_low_moduli",
+        "Fleet687.Rosser.HornerBound.lowCap_level"
+      ],
+      "expected_reports": 2,
+      "sha256": "65704dfe361b584869a02e841b32c9c15c2a65b73664e4fdf2e75a9042f938e7",
+      "git_blob": "f29c015d0eedd271cbb1670ed51b3fb049f94f14"
+    },
+    "FiveHalves": {
+      "source": "research/rosser-band-model/FiveHalves.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.large_five_halves",
+        "Fleet687.Rosser.HornerBound.uniform_five_halves"
+      ],
+      "expected_reports": 2,
+      "sha256": "f0a2d518d5b4905d84e8fee9856fb572a6cb3129478e012f33a8cbf2ca084ee9",
+      "git_blob": "12474b4cc4d39e22e1b726916217e127082fed2c"
+    },
+    "RealFiveHalves": {
+      "source": "research/rosser-band-model/RealFiveHalves.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.real_five_halves",
+        "Fleet687.Rosser.HornerBound.epsilon_at_least_three_halves"
+      ],
+      "expected_reports": 2,
+      "sha256": "82bc957166bc32d56c058a0631b0181279d4ae3709455b1951234f682082dc7c",
+      "git_blob": "2dfe2e9187ab229c38138df33683c52ca9b6c06d"
     }
   },
   "secondary_target": "Fleet687.Rosser.Horner.small_original_models",
@@ -1262,9 +1378,20 @@
     "ActualPrimeBands",
     "PrimeBandCover",
     "PrimeModuli",
-    "PrimeDensity"
+    "PrimeDensity",
+    "PrimeFamily",
+    "RosserSupport",
+    "RosserCanonical",
+    "ActualPartition",
+    "LowGeometric",
+    "LowPartition",
+    "LowActualMass",
+    "LowActualBudget",
+    "LowPhysicalModulus",
+    "FiveHalves",
+    "RealFiveHalves"
   ],
-  "expected_new_axiom_reports": 55,
+  "expected_new_axiom_reports": 83,
   "scientific_invariants": {
     "floor": "2^-96",
     "frontiers": [
@@ -1274,7 +1401,7 @@
     "proposed_global_exponent": "5/2",
     "global_kernel_acceptance": false
   },
-  "target_module": "PrimeBandCover",
+  "target_module": "FiveHalves",
   "secondary_module": "HornerCertificate",
   "roots": [
     "ExplicitWindow",
@@ -1285,7 +1412,9 @@
     "ActualPrimeBands",
     "PrimeBandCover",
     "PrimeModuli",
-    "PrimeDensity"
+    "PrimeDensity",
+    "FiveHalves",
+    "RealFiveHalves"
   ],
   "prior_fractional_source": "18d9d5045c586eb805fcbed11baa3a1a1dc3013b",
   "prior_fractional_run": 47836989988,
