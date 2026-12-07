@@ -15,6 +15,7 @@ open scoped Real Interval ContDiff Topology BigOperators
 variable {A F : Type*} [NormedAddCommGroup A] [NormedSpace ℂ A] [ProperSpace A]
   [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F]
 
+omit [CompleteSpace F] in
 theorem differentiableAt_circle {U : Set A} (ho : IsOpen U) {f : A → F}
     (hf : DifferentiableOn ℂ f U) (hD : ContinuousOn (fderiv ℂ f) U)
     (x v : A) {R : ℝ} (hR : 0 < R)

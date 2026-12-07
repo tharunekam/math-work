@@ -1,0 +1,93 @@
+{
+  "run": 47729970502,
+  "job": 146336854495,
+  "native": {
+    "event_commit": "752972f0d34ec16e1b6381ded4d76945520d41b1",
+    "worker_commit": "4851f0a2593437160ad7d9bba1dc9c29be35fd3f",
+    "upstream_base": "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+    "proof_path": "proofs/wp-hodge-conjecture.R2.H2.lean",
+    "proof_git_blob": "83b5a55852488ff35d67505d19bbcca5b403edee",
+    "proof_bytes": 454308,
+    "proof_sha256": "ee3a8e9d64d345e6e6ec865c5102db22df308a0f7edde8dd0c1149b766195b75",
+    "checked_commit": "f776ea0c97254ed9944b5e847ad6054a41e3d8b6",
+    "checked_tree": "73108d0a83928f1f06fde37fa96ad7ef196c5734",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "package_revisions": [
+      "mathlib\t0df444a360eaa60ab8c11dca51a86af692955474",
+      "plausible\tb7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+      "LeanSearchClient\t5f4d51b81cbd3f6b32b156bfad9056621a040404",
+      "importGraph\t16f02aa7642864af59f1ff0e384a015994db9118",
+      "proofwidgets\t4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+      "aesop\t3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+      "Qq\t92c15be17b7caf78c2ad767ec40f89052d908d81",
+      "batteries\t4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+      "Cli\t6130a47896ce867c6a4a55373441e59e565bad0f"
+    ],
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "lean_archive_sha256": "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d",
+    "platform": [
+      "Windows",
+      "AMD64",
+      "10.0.20348"
+    ],
+    "checker_blob": "6098833f653126b3398d5827a352e3c171291b22",
+    "checker_sha256": "cb82443b9a20dfebfecd6531b60c9875d8f7c4771c48aca58f7329604c2f1cad",
+    "adapter_source": "4c950a69d779dafc0d7a34347406f1b5d30a9223",
+    "adapter_tests": {
+      "adapter_bytes": 1655,
+      "adapter_sha256": "dd850da7c8f3f5da7355c4ee3038c4a99a6b48d6779f71c4b3725f832f9a6dcd",
+      "passed": [
+        "isolated_utf8",
+        "unicode_lf",
+        "binary_untouched",
+        "binary_stdin",
+        "text_stdin_lf_policy",
+        "command_argv",
+        "exit_status",
+        "script_mode"
+      ],
+      "platform": "win32",
+      "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+    },
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/wp-hodge-conjecture.R2.H2.lean",
+      "D:/a/math-work/math-work/results/verdict.json"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "check times: lint=2.50 prepare=0.51 stage=1.12 build=14.66 lean=37.75 audit=0.19 total=56.73\n",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1a6e2ad0dc5cff28ff744e269e96d6a90890a07619e59e61d1a19d2b80f3bf6c",
+    "verdict_sha256": "2adf43abde9a3f9dbe4f02d328fffc318fe9cc090acb1a263487a115b60b6045",
+    "verdict": {
+      "file": "proofs/wp-hodge-conjecture.R2.H2.lean",
+      "type": "step",
+      "problem": "wp-hodge-conjecture.R2.H2",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_wp_hodge_conjecture_R2",
+      "errors": [],
+      "target": "OMA.R_wp_hodge_conjecture_R2.H2",
+      "prerequisite": "reductions/wp-hodge-conjecture.R2.lean",
+      "needsReduction": "wp-hodge-conjecture.R2",
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "log": " included section variable(s) unused in theorem `W863HolomorphicDerivative.differentiableAt_circle`:\n  [CompleteSpace F]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [CompleteSpace F] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_1972.lean:6780:62: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (?l ≫ (-∑ i, ?w i • ?m i)) ≫ ?r\nin the target expression\n  ((singularSet E).ιChainComplex t ≫ (-∑ i, (-1) ^ ↑i • (sigmaConst.obj coefficients).map (h.h i))) ≫\n      (degreeIso (j + 1) E).hom =\n    -∑ i, (-1) ^ ↑i • registeredι ((simplexEquiv (j + 1) E) ((ConcreteCategory.hom (h.h i)) t))\n\nE : Type\ninst✝ : TopologicalSpace E\nf g : singularSet E ⟶ singularSet E\nH : SSet.Homotopy f g\nj : ℕ\na : ℚ\nt : SingularSimplex j E\nh : SimplicialObject.Homotopy f g := H.toSimplicialObjectHomotopy\nsigned : (H.chainComplexMap coefficients).hom j (j + 1) = -∑ i, (-1) ^ ↑i • (sigmaConst.obj coefficients).map (h.h i)\n⊢ ((singularSet E).ιChainComplex t ≫ (-∑ i, (-1) ^ ↑i • (sigmaConst.obj coefficients).map (h.h i))) ≫\n      (degreeIso (j + 1) E).hom =\n    -∑ i, (-1) ^ ↑i • registeredι ((simplexEquiv (j + 1) E) ((ConcreteCategory.hom (h.h i)) t))\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    -∑ i, (-1) ^ ↑i • (sigmaConst.obj coefficients).map (h.h i)\n  has type\n    @Quiver.Hom (ModuleCat ℚ) (ModuleCat.moduleCategory ℚ).toQuiver\n      ((sigmaConst.obj coefficients).obj (singularSet E _⦋j⦌))\n      ((sigmaConst.obj coefficients).obj (singularSet E _⦋j + 1⦌))\n  but is expected to have type\n    @Quiver.Hom (ModuleCat ℚ) (ModuleCat.moduleCategory ℚ).toQuiver ((rationalComplex E).X j)\n      (((singularSet E).chainComplex coefficients).X (j + 1))\n  in the application\n    (singularSet E).ιChainComplex t ≫ (-∑ i, (-1) ^ ↑i • (sigmaConst.obj coefficients).map (h.h i))\nOMASubmission_1972.lean:7238:53: error: unsolved goals\nE : Type\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace ℝ E\nA : Transform E\nR : E → E\nhR : Continuous R\nq p : ℕ\ns : Simplex p E\nv : Fin (q + 1) → Fin (p + 1)\ntime : Fin (p + 1) → Fin 2\ny : BarySimplex q\n⊢ R\n      (blend (↑(stdSimplex.map (time ∘ v) y) 1) ((ContinuousMap.comp s (vertexMap v)) y)\n        ((ContinuousMap.comp (A.obj s) (vertexMap v)) y)) =\n    R (blend (↑(stdSimplex.map (time ∘ v) y) 1) (s (stdSimplex.map v y)) ((A.obj s) (stdSimplex.map v y)))\nOMASubmission_1972.lean:7258:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (simplexEquiv ?m.164 ?m.162) ((ConcreteCategory.hom ((singularSet ?m.162).map (Quiver.Hom.op ?θ))) ?s)\nin the target expression\n  (evaluate A R hR ((simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ)) st.1)) fun k =>\n      (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) ((SimplexCategory.Hom.toOrderHom θ.unop) k)) =\n    (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ))\n        ((simplexEquiv U.1.len E).symm\n          (evaluate A R hR ((simplexEquiv U.1.len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n\nE : Type\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace ℝ E\nA : Transform E\nR : E → E\nhR : Continuous R\nU V : SimplexCategoryᵒᵖ\nθ : U ⟶ V\nst : (singularSet E ⊗ Δ[1]).obj U\n⊢ (evaluate A R hR ((simplexEquiv V.1.len E) ((ConcreteCategory.hom ((singularSet E).map θ)) st.1)) fun k =>\n      (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) ((SimplexCategory.Hom.toOrderHom θ.unop) k)) =\n    (simplexEquiv V.1.len E)\n      ((ConcreteCategory.hom ((singularSet E).map θ))\n        ((simplexEquiv U.1.len E).symm\n          (evaluate A R hR ((simplexEquiv U.1.len E) st.1) fun k =>\n            (SimplexCategory.Hom.toOrderHom (SSet.stdSimplex.objEquiv st.2)) k)))\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    SSet.stdSimplex\n  has type\n    CosimplicialObject SSet\n  but is expected to have type\n    SimplexCategory ⥤ SSet\n  in the application\n    SSet.stdSimplex.obj\nOMASubmission_1972.lean:7326:57: error: unsolved goals\nE : Type\ninst✝¹ : NormedAddCommGroup E\ninst✝ : NormedSpace ℝ E\nA : Transform E\nR : C(E, E)\np : ℕ\ns : Simplex p E\nx : SingularSimplex p E := (simplexEquiv p E).symm s\nst : (fun X => X) ((singularSet E ⊗ Δ[1]) _⦋p⦌) := (ConcreteCategory.hom (SSet.ι₁.app (op ⦋p⦌))) x\nfst : st.1 = x\ntimeEq : (fun k => st.2 k) = fun x => 1\nt : BarySimplex p\n⊢ R (blend (if True then 1 else 0) (s t) ((A.obj s) t)) = R ((A.obj s) t)\nOMASubmission_1972.lean:7340:13: warning: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [blend_one, ContinuousMap.comp_apply]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_1972.lean:7340:25: warning: This simp argument is unused:\n  blend_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [if_pos rfl, ContinuousMap.comp_apply]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMA_AUDIT_e5c628098326707cb8ade7900539bac4\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    },
+    "run": "47729970502",
+    "attempt": "1"
+  },
+  "artifact": {
+    "id": 16073122038,
+    "bytes": 23495,
+    "sha256": "e96646ed8073052df3307e503fbe458bc18acd9e7216d70d2f9c2cd7131bd184"
+  },
+  "full_diagnostic_jsonl_sha256": "ddc906173b86ab23721db488d051091d614fcbd1487a29581d0ecad8c5394097",
+  "full_diagnostic_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Authenticated native job-log receipt; candidate elaborated and rejected. Visible bounded verdict contains four errors and warnings. Full artifact diagnostic archive not independently replayed. No accepted declaration counted."
+}

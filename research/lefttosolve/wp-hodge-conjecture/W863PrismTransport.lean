@@ -72,6 +72,7 @@ private theorem signed_apply {A B : ModuleCat.{0} ℚ} {I : Type} [Fintype I]
   simp only [ModuleCat.hom_neg, LinearMap.neg_apply, ModuleCat.hom_sum, LinearMap.sum_apply,
     ModuleCat.hom_zsmul, LinearMap.smul_apply]
 
+set_option backward.isDefEq.respectTransparency false in
 theorem prism_single (H : SSet.Homotopy f g) {j : ℕ} (s : Simplex j E) (a : ℚ) :
     prism H j (Finsupp.single s a) =
       -∑ i : Fin (j+1), (-1 : ℤ)^i.val • Finsupp.single (piece H i s) a := by
@@ -84,7 +85,14 @@ theorem prism_single (H : SSet.Homotopy f g) {j : ℕ} (s : Simplex j E) (a : �
       -∑ i : Fin (j+1), (-1 : ℤ)^i.val • registeredι (simplexEquiv (j+1) E (h.h i t)) := by
     change _ ≫ (((degreeIso j E).inv ≫ (H.chainComplexMap coefficients).hom j (j+1)) ≫
       (degreeIso (j+1) E).hom) = _
-    rw [← Category.assoc, ← Category.assoc, incl_inv, signed, signed_comp]
+    rw [← Category.assoc, ← Category.assoc, incl_inv, signed]
+    have dist := signed_comp (A := coefficients)
+      (B := (sigmaConst.obj coefficients).obj (SingularSimplex j E))
+      (C := (sigmaConst.obj coefficients).obj (SingularSimplex (j+1) E))
+      ((singularSet E).ιChainComplex (R := coefficients) t)
+      (fun i : Fin (j+1) => (sigmaConst.obj coefficients).map (h.h i))
+      (degreeIso (j+1) E).hom (fun i => (-1 : ℤ)^i.val)
+    rw [dist]
     simp_rw [incl_index, ι_degreeIso]
   change (registeredι (simplexEquiv j E t) ≫ (transported H).hom j (j+1)).hom a = _
   rw [eqn, signed_apply]

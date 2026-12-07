@@ -52,8 +52,10 @@ theorem evaluate_map (A : Transform E) (R : E → E) (hR : Continuous R) {q p : 
   change evaluate A R hR (s.comp (vertexMap v)) (time ∘ v) y =
     evaluate A R hR s time (_root_.stdSimplex.map v y)
   rw [evaluate_apply, evaluate_apply, ← A.map_obj, _root_.stdSimplex.map_comp_apply]
+  rfl
 
 /-- The time coordinate of the cylinder comes from the second simplicial factor. -/
+set_option backward.isDefEq.respectTransparency false in
 noncomputable def cylinder (A : Transform E) (R : E → E) (hR : Continuous R) :
     singularSet E ⊗ Δ[1] ⟶ singularSet E where
   app q := ↾fun st => (simplexEquiv q.unop.len E).symm
@@ -66,7 +68,13 @@ noncomputable def cylinder (A : Transform E) (R : E → E) (hR : Continuous R) :
       (simplexEquiv _ E ((singularSet E).map θ st.1)) (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom (θ.unop.toOrderHom k)))) =
       simplexEquiv _ E ((singularSet E).map θ ((simplexEquiv _ E).symm
         (evaluate A R hR (simplexEquiv _ E st.1) (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom k))))
-    rw [Equiv.apply_symm_apply, simplexEquiv_map, simplexEquiv_map, Equiv.apply_symm_apply]
+    rw [Equiv.apply_symm_apply]
+    have leftMap := simplexEquiv_map (E := E) θ.unop st.1
+    have rightMap := simplexEquiv_map (E := E) θ.unop
+      ((simplexEquiv U.unop.len E).symm
+        (evaluate A R hR (simplexEquiv U.unop.len E st.1)
+          (fun k => (SSet.stdSimplex.objEquiv st.2).toOrderHom k)))
+    rw [leftMap, rightMap, Equiv.apply_symm_apply]
     exact evaluate_map A R hR (simplexEquiv U.unop.len E st.1)
       θ.unop.toOrderHom (SSet.stdSimplex.objEquiv st.2).toOrderHom
 
@@ -148,6 +156,7 @@ theorem one_simplex (A : Transform E) (R : C(E,E)) {p : ℕ} (s : Simplex p E) :
   apply ContinuousMap.ext
   intro t
   rw [evaluate_apply, constant_mass]
-  simp only [if_pos rfl, blend_one, ContinuousMap.comp_apply]
+  change R (blend 1 (s t) (A.obj s t)) = R (A.obj s t)
+  exact congrArg R (blend_one (s t) (A.obj s t))
 
 end W863NaturalCylinder

@@ -775,6 +775,40 @@
           "original_diagnostics_mapped": 105
         },
         "live_observations": null
+      },
+      "windows_native_rejection": {
+        "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/47729970502/native-windows-rejection.json",
+        "run": 47729970502,
+        "worker": "4851f0a2593437160ad7d9bba1dc9c29be35fd3f",
+        "proof_blob": "83b5a55852488ff35d67505d19bbcca5b403edee",
+        "exit_code": 1,
+        "verdict": "rejected",
+        "visible_errors": 4,
+        "axioms_reported": [
+          "propext",
+          "sorryAx",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "artifact": 16073122038,
+        "repairs": [
+          {
+            "module": "W863PrismTransport.lean",
+            "original_blob": "b962a4d7f005dc8d8120e64a7c06ff0ba59a3d89",
+            "proposed_blob": "26484b3163dd52ea4fc826334760ce1ad4ac2deb"
+          },
+          {
+            "module": "W863NaturalCylinder.lean",
+            "original_blob": "e7ebdbcc6c8a1c9d1bf6c8e04b76d9efab52ee11",
+            "proposed_blob": "ae1aa7cf8643cd61d9ac09dc9b792a9ab3b5891b"
+          },
+          {
+            "module": "W863HolomorphicDerivative.lean",
+            "original_blob": "404c77742009d9a38b65e960994fa360792b7fd9",
+            "proposed_blob": "27af3fc0e70058f92d77c3304700ed2d3b7f140b"
+          }
+        ],
+        "repair_status": "Source-level candidate repairs; native reproduction obtained on original complete source. New source not compiled locally; existing event-bound Linux stock workflow assembles and rechecks changed inputs. Full rejection archive not independently replayed. No acceptance or theorem count claimed."
       }
     },
     "ordinary_support_source_inventory": {
@@ -804,7 +838,7 @@
         "exit_code": 0,
         "evidence": "research/lefttosolve/wp-hodge-conjecture/receipts/native-stock-83b5a558/upstream-4cc9f8ec.json"
       },
-      "native": "On the previous stock attempt the prerequisite timed out. On the restored toolchain the stock checker returned a prerequisite fault (exit 2 in 69.22 s). Neither attempt elaborated the candidate. Hosted Linux and Windows verification are pending.",
+      "native": "Native Windows stock checker reached full candidate elaboration and rejected blob 83b5a558; proposed source-level repairs are pending full stock replay. Previous candidate identity retained as historical, not the proposed repaired assembly.",
       "previous_source": {
         "worker": "b0a65f439574fdd94fa2252cdf259a147e0bc874",
         "assembly": "f4ccffc169ad0bc83ac38c7a871afb4eb29ed272",
@@ -831,7 +865,13 @@
           "windows": 47723610979
         },
         "reason": "The earlier source held both workflow groups with no assigned runner and no completed steps. These worker-scoped workflows cancel stale runs when a new verifier input arrives.",
-        "full_native_verdict": null,
+        "full_native_verdict": {
+          "run": 47729970502,
+          "source": "4851f0a2593437160ad7d9bba1dc9c29be35fd3f",
+          "blob": "83b5a55852488ff35d67505d19bbcca5b403edee",
+          "verdict": "rejected",
+          "receipt": "research/lefttosolve/wp-hodge-conjecture/receipts/47729970502/native-windows-rejection.json"
+        },
         "linux_run": 47729970318,
         "windows_run": 47729970502,
         "trigger_commit": "752972f0d34ec16e1b6381ded4d76945520d41b1",
@@ -855,7 +895,30 @@
         "candidate_elaborated": false,
         "status_diagnostic": "research/lefttosolve/wp-hodge-conjecture/receipts/native-stock-83b5a558/prerequisite-shell-control.json"
       },
-      "canonical_controls": "research/lefttosolve/wp-hodge-conjecture/receipts/native-stock-83b5a558/canonical-controls-30300bd2.json"
+      "canonical_controls": "research/lefttosolve/wp-hodge-conjecture/receipts/native-stock-83b5a558/canonical-controls-30300bd2.json",
+      "proposed_repair": {
+        "base": "58469d3bdcd5f5a85514f220a87768c9039cdd7b",
+        "modules": [
+          {
+            "module": "W863PrismTransport.lean",
+            "original_blob": "b962a4d7f005dc8d8120e64a7c06ff0ba59a3d89",
+            "proposed_blob": "26484b3163dd52ea4fc826334760ce1ad4ac2deb"
+          },
+          {
+            "module": "W863NaturalCylinder.lean",
+            "original_blob": "e7ebdbcc6c8a1c9d1bf6c8e04b76d9efab52ee11",
+            "proposed_blob": "ae1aa7cf8643cd61d9ac09dc9b792a9ab3b5891b"
+          },
+          {
+            "module": "W863HolomorphicDerivative.lean",
+            "original_blob": "404c77742009d9a38b65e960994fa360792b7fd9",
+            "proposed_blob": "27af3fc0e70058f92d77c3304700ed2d3b7f140b"
+          }
+        ],
+        "assembly_blob": null,
+        "kernel_verdict": null,
+        "linux_workflow": ".github/workflows/w863-ordinary-stock.yml"
+      }
     },
     "projective_scheme_comparison": {
       "donor": "c7d5c94b44882a3b58e598a0bd22741e3b11eb8c",
