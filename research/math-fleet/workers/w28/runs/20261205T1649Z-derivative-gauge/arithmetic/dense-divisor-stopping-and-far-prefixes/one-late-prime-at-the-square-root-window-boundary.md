@@ -1,0 +1,29 @@
+# An actual late prime saturating the far-window integer term
+
+For each fixed \(0<\tau\le1/2\) there is a compact family of infinite Euler-product values \(x\in(0,1)\) of Hausdorff dimension at least \((1-\tau)/2\), with actual fine hits at arbitrarily large horizons arising from a single prime \(q\asymp H^\tau\) after a smooth prefix \(m\). Write \(h=1/H,\ L=\log H,\ \ell=\log L,\ U=\exp\sqrt L,\ T=H^{\ell^{-1/4}},\ k=\lfloor2\ell/5\rfloor\) as in the exact complementary law. Uniformly along the exhibited horizons,
+\[
+ H\Pr_1(R\in(x+h,x+2h),\,R_{\le U}=R_m,\,
+                   q\ {\rm marked},\ {\rm no\ other\ marks\ in}\ (U,H])
+                       \asymp 1/L.
+\]
+Here the event \(R_{\le U}=R_m\) specifies the exact prefix. The corresponding restricted \(\Pi_H\) contribution times \(H\) is
+\[
+             \exp\{\ell^2/5-(2/5)\ell\log\ell+O_\tau(\ell)\}.          \tag{1}
+\]
+For these actual prefixes the ordinary conditional late kernel is of order \(1/(q\sqrt L)\). This matches the integer term in the insertion upper, up to constants depending on \(x,\tau\); an extension of the smooth \(hQ/\log Q\) estimate from above the square-root cutoff to this range fails by a factor \(\gg_\tau HL/q^2\). These are subsequence obstructions. They do not imply that the points are supporting-line minima, and they do not preclude a cofinal upper.
+
+## Construction and weights
+
+Modify the synchronized blocks of 08db1239db2b6a46142fcab8dd6998c751536223. Put \(a=\tau/(1-\tau)\), start with sufficiently large \(P_1\), and at each stage choose \(n_j=\lceil\log P_j+4\rceil\) primes in the common interval \([P_j,P_j(1+1/n_j^2)]\). Use \(n_j\) disjoint equal bins; \(f_j=\lfloor(n_j-8)/2\rfloor\) are free with one independently uniformly chosen prime each, the remainder each use a fixed prime. Each bin has \(\gg P_j/n_j^4\) primes by the classical quantitative PNT. Set \(B_0=1,\ M_j=B_{j-1}P_j^{n_j}\). Fix a common prime \(q_j\in[M_j^a,2M_j^a]\), which exists by Bertrand's postulate; take \(P_1\) large enough that \(q_j\) follows the block. Define \(B_j=M_j q_j,\ P_{j+1}=B_j\log B_j\). Include \(q_j\) in every infinite product; let \(m_j\) be the product up through the current free/fixed block, including all earlier common primes but excluding \(q_j\). Then \(m_j\asymp M_j\) uniformly, by convergence of \(\prod(1+1/n_i^2)^{n_i}\). The infinite Euler products \(x\) lie in a fixed compact subinterval of \((0,1)\) and are in the topological support of the ordinary law.
+
+After \(m_j q_j\) the next block has reciprocal sum \(\asymp1/B_j\), and subsequent additions are smaller order (including \(q_{j+1}^{-1}\)). Hence \(R_{m_jq_j}-x\asymp1/B_j\). Set \(H=3/[2(R_{m_jq_j}-x)]\asymp B_j\). Then \(R_{m_jq_j}=x+3h/2,\ q_j\asymp H^\tau\), \(R_{m_j}-x\asymp1/q_j\), and \(Q=R_{m_j}/(R_{m_j}-x-h)\sim q_j\), since \(R_{m_j}-R_{m_jq_j}=R_{m_j}/q_j\) and \(h q_j=o(1)\). Every prime of \(m_j\) is at most \(U\), whereas \(q_j>T\). Its early rank is \(\omega_{(L^{1/50},U]}(m_j)\sim\sqrt{(1-\tau)L}\) because the current block dominates the preceding factor count and \(\log H\sim(\log P_j)^2/(1-\tau)\).
+
+On prescribing the prefix \(m_j\) and exactly the one mark \(q_j\) in \((U,H]\), the remaining reciprocal sum beyond \(H\) is \(<h/4\) with probability \(1-O(1/L)\), so the fine hit occurs with probability \(1-o(1)\). These prescriptions have ordinary mass \(V(H)/[\varphi(m_j)(q_j-1)]\asymp1/(m_j q_j L)\), proving the ordinary assertion. The only possible forced primes are in the early label; its exact multiplier is \(\binom{\omega_{(L^{1/50},U]}(m_j)}k/M_k((L^{1/50},T])\), with the denominator the distinct reciprocal-product sum. The same falling-factorial calculation as in 08db1239db2b6a46142fcab8dd6998c751536223 proves (1). Conditional on the given smooth prefix, the ordinary one-late-prime cylinder costs \(\asymp1/(q_j\sqrt L)\). For \(Q\asymp q_j\le C\sqrt H\), the insertion upper is \(O_\tau((1/q_j)/\sqrt L)\), since \(V(Q)/V(U)\asymp_\tau1/\sqrt L\). This proves matching order.
+
+## Power separation on the constructed family
+
+Here are the changes to the previous Frostman proof. Two paths first differing in block \(j\) have their \(R_{m_jq_j}\)'s separated by \(\gg P_j^{-2f_j}\), since \(q_j\) is common; denominators of the differing free products are \(\ll P_j^{f_j}\). The continuation displacement after that common prime is \(O(1/B_j)=o(P_j^{-2f_j})\). Distinct level-\(j\) descendant sets are thus separated by \(\gg1/B_j\). A ball of length \(s\in[1/B_j,1/B_{j-1}]\) meets \(O(1)\) parents. One parent's mass is at most \(P_j^{-(1-\tau)/2+o(1)}\) by the immediately preceding free choices, since \(\log P_j\sim n_{j-1}\log(P_{j-1})/(1-\tau)\). Within any parent, condition on all but \(r\le f_j\) free coordinates of block \(j\), including all future choices. Pairwise spacing is \(\gg P_j^{-2r}\); hence conditional ball mass is \(\ll(1+sP_j^{2r})P_j^{-r(1-o(1))}\), uniformly in \(r\).
+
+For \(t=\log(1/s)/\log P_j\) one has \(1-o(1)\le t\le (n_j+O(1))/(1-\tau)\). When \(t\le2f_j+1\) choose \(r\) nearest \(t/2\). Combined with the parent bound, the negative exponent of the mass is at least \(t/2-\tau/2-o(t)\ge (1-\tau)t/2-o(t)\). When \(t>2f_j+1\) choose \(r=f_j\); then \(r\ge(1-\tau)t/2-O(1)\), and \(t\asymp n_j\). Hence the product measure is Frostman of every order below \((1-\tau)/2\). For every \(d>2/(1-\tau)\), summing \(\rho\{|x-R_v|<v^{-d}\}\) over squarefree \(v\) and applying Borel--Cantelli gives \(|x-R_v|\ge c(x,d)v^{-d}\) for every \(v\), almost surely, simultaneously for all such \(d\). Thus the sub-unit prime interval obstruction occurs at actual power-separated Euler points.
+
+The finite companion replay is check-stopped-prefix-and-far-window.cjs. Its exact integer outputs are pinned in stopped-prefix-and-far-window-receipt.json.

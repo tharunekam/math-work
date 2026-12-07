@@ -1,0 +1,41 @@
+# A power-separated Cantor obstruction for the interior smooth-prefix sum
+
+Use \(h=1/H,\ L=\log H,\ \ell=\log L,\ Y=L^{1/50},\ U=\exp\sqrt L,\ T=H^{\ell^{-1/4}}\), and \(k=\lfloor2\ell/5\rfloor\). The forced Euler law \(\Pi_H\) chooses a reciprocal-product-weighted size-\(k\) subset of \((Y,T]\), then unions with an ordinary independent mask (prime probabilities \(1/p\)). The fine window is \(I_H=(x+h,x+2h)\); the narrower interval \(J_H=(x+5h/4,x+7h/4)\) is used for the smooth prefixes. Write \(R_m=\varphi(m)/m\) and \(V(q)=\prod_{p\le q}(1-1/p)\).
+
+For every fixed \(0\le\sigma<1/5\) there is a compact family \(\mathcal X\subset(0,1)\) of infinite Euler products, of Hausdorff dimension at least \(1/2\), with the following properties. For every \(x\in\mathcal X\) there are \(H_j\to\infty\) and single squarefree prefixes \(m_j\) such that \(H_j/m_j\asymp\exp(-\sigma\ell^2),\ P^+(m_j)\le U(H_j),\ R_{m_j}\in J_{H_j}\). At those horizons the contribution of this one prefix to the ordinary fine probability is \(\asymp(h/L)\exp(-\sigma\ell^2)\), yet its contribution to the forced probability, multiplied by \(H_j\), is
+\[
+ \exp\{(1/5-\sigma)\ell^2-(2/5)\ell\log\ell+O(\ell)\}.                          \tag{1}
+\]
+A probability measure on \(\mathcal X\) satisfies \(\rho(I)\ll_s |I|^s\) for every \(s<1/2\). Almost every \(x\) for this measure obeys, for every \(d>2\), the uniform power separation
+\[
+             |R_v-x|\ge c(x,d)v^{-d}\quad\text{for all squarefree }v.    \tag{2}
+\]
+These are actual values of convergent subproducts in the topological support of the ordinary Euler distribution. The claims concern subsequences of horizons; they do not assert finite upper density, a supporting-line minimum, or a derivative at the constructed points.
+
+## Synchronized blocks and fine displacements
+
+Choose \(P_1\) sufficiently large, let \(n_j=\lceil\log P_j+4\rceil\), \(M_0=1\), \(M_j=M_{j-1}P_j^{n_j}\), and \(P_{j+1}=M_j\log M_j\exp[-\sigma(\log\log M_j)^2]\). At stage \(j\) partition \([P_j,P_j(1+1/n_j^2)]\) into \(n_j\) disjoint equal half-open bins. In \(f_j=\lfloor(n_j-8)/2\rfloor\) designated bins choose one prime independently and uniformly; in each of the remaining bins use one fixed prime. With \(P=P_j,\ n=n_j\), each bin has \(\gg P/n^4\) primes, by the classical quantitative prime number theorem applied to intervals of length \(P/n^3\), uniformly for sufficiently large \(P_1\). Blocks are disjoint. The integer \(m_j\) is the product of all primes selected through block \(j\), and \(x=\lim_j R_{m_j}\). Uniformly in the choices,
+\[
+ M_j\le m_j\le M_j\prod_{i\le j}(1+1/n_i^2)^{n_i}\ll M_j.
+\]
+The product bounding the ratio converges since the \(n_i\) grow at least quadratically from one stage to the next for large \(P_1\). The reciprocal sum in all blocks is small for \(P_1\) large, so all ratios are bounded below by \(1/2\). They are bounded strictly below 1 by the first block. Tail sums go to zero uniformly, giving compactness. Each \(x\) is in the topological support: every finite prefix can be prescribed with positive ordinary probability and the residual reciprocal sum can be made arbitrarily small with positive probability by first excluding a sufficiently long finite interval of primes.
+
+The next block contributes \(\asymp n_{j+1}/P_{j+1}\asymp \exp[\sigma(\log\log M_j)^2]/M_j\) to the reciprocal sum, and the later blocks are of smaller order. The ratio decrement has that same order, by the upper reciprocal-sum bound and \(1-\prod(1-u_i)\ge 1-\exp(-\sum u_i)\). Choose \(H_j=3/[2(R_{m_j}-x)]\). This gives \(R_{m_j}=x+3h/2\), \(H_j/m_j\asymp\exp(-\sigma\ell^2)\), because \(\ell-\log\log M_j=O((\log\log M_j)^2/\log M_j)\). Since \(\log M_j\ge(\log P_j)^2+4\log P_j\) and \((\log\log M_j)^2=o(\log P_j)\), every prime of \(m_j\) is \(\le\exp\sqrt{\log H_j}\). All current block primes exceed \(Y\). Their number is \(n_j\sim\sqrt{\log H_j}\), and the total number of previously chosen primes is \(o(n_j)\). Thus \(\omega_{(Y,U]}(m_j)\sim\sqrt L\).
+
+A single ordinary prefix has mass \(V(U)/\varphi(m_j)\asymp 1/(m_j\sqrt L)\). Its late tail hits the specified fine interval with probability \(\asymp 1/\sqrt L\) by (1) of 0497d74fd0558ae086ce8a8373ad70834a759cb7: no prime up to \(Q=R_{m_j}/(R_{m_j}-x-h)\asymp H_j\) is possible, and given their absence the loss beyond \(Q\) is typically small enough. Also \(Q>T\), so every forced label must be early. Compared to the ordinary fine probability, the exact multiplier at this single prefix is \(\binom{\omega_{(Y,U]}(m_j)}k/M_k((Y,T])\). Here \(M_k((Y,T])=(1+o(1))(\ell+O(\log\ell))^k/k!\) by the collision bound for distinct weighted prime draws. The logarithm of the multiplier is \(\ell^2/5-(2/5)\ell\log\ell+O(\ell)\). Including \(H_j/(m_j L)\asymp\exp(-\sigma\ell^2)/L\) proves (1). The exhibit itself contributes vanishing ordinary density at these horizons.
+
+## All intermediate scales in the dimension estimate
+
+Denote by \(\rho\) the product measure on the indicated choices, pushed to \(x\). Any two branches first differing at stage \(j\) have their stage-\(j\) prefix ratios separated by \(\gg P_j^{-2 f_j}\). To see this, cancel the common old and fixed factors, whose total ratio is bounded below. Each free product has denominator \(\le[P_j(1+1/n_j^2)]^{f_j}\ll P_j^{f_j}\). Distinct free selections yield distinct ratios: after cancelling any common primes, the largest remaining prime divides only one side of the cleared equality. All continuation displacements are \(O(\exp[\sigma(\log\log M_j)^2]/M_j)=o(P_j^{-2 f_j})\), because \(n_j-2f_j\ge8\) and \((\log\log M_j)^2=o(\log P_j)\). It follows that distinct level-\(j\) sets of descendants have mutual distance \(\gg1/M_j\), including pairs that first differed earlier. Therefore an interval of length \(s\in[1/M_j,1/M_{j-1}]\) can meet \(O(1)\) level-\(j-1\) sets.
+
+A particular level-\(j-1\) set has mass at most \(P_j^{-1/2+o(1)}\). Indeed the choices in just the most recent completed stage have mass at most \([C n_{j-1}^4/P_{j-1}]^{f_{j-1}}\), and \(\log P_j=(1+o(1))n_{j-1}\log P_{j-1}\). Within such a parent, take any \(0\le r\le f_j\) free bins. Condition on every choice except those \(r\), including later choices; synchronization of the scales keeps all these bins independent. The fixed complement has Euler ratio bounded below by \(1/2\), and the same rational separation gives spacing \(\gg P_j^{-2r}\) between the outcomes. Hence for an interval of length \(s\),
+\[
+   \Pr(x\in I\mid{\rm parent})\ll (1+sP_j^{2r})
+                       P_j^{-r(1-\varepsilon_j)},\qquad
+                \varepsilon_j=O(\log n_j/\log P_j)=o(1).                \tag{3}
+\]
+Put \(t=\log(1/s)/\log P_j\); thus \(1-o(1)\le t\le n_j+1+o(1)\). If \(t\le 2 f_j+1\), take the closest available integer \(r\) to \(t/2\). The right side of (3) has exponent of \(P_j\) at most \(-t/2+1/2+O(\varepsilon_j(t+1))\). Multiplication by the parent mass removes \(1/2\). For \(t>2f_j+1\), choose \(r=f_j\). Then \(t\asymp n_j\) and \(f_j=t/2+O(1)\); the constant loss is \(o(t)\). Summing over the bounded number of parents yields \(\rho(I)\ll s^{1/2-o(1)}\) uniformly as \(s\downarrow0\), as asserted.
+
+For fixed \(d>2\) choose \(1/d<s<1/2\). Then \(\sum_v\rho\{x:|x-R_v|<v^{-d}\}\ll_s\sum_v v^{-ds}<\infty\). Borel--Cantelli, followed by exclusion of the countable exact rational values using atomlessness, proves (2). Intersect countably many \(d\downarrow2\). The same proof with \(O(q)\) arbitrary numerators per denominator \(q\) gives finite ordinary irrationality exponent \(\le4\) almost surely. This also shows that the obstruction can occur at non-Liouville Euler points.
+
+The companion check-interior-prefix-gauge-and-cantor.cjs enumerates a finite mesh cover and all 7,448 rational-spacing checks for subsets of six free coordinates. For the undamped construction it finds explicit primes in all 349 second-stage bins, each with a verified Proth certificate. It checks the exact rational gap and the fine-window smoothness threshold at the preceding prefix. In that replay only, the scale multiplier log M is rounded upward to an integer; this permits exact endpoints for the prime bins and changes the ratio by less than 1 percent.
