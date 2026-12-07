@@ -87,7 +87,7 @@ def main():
         "blob": git_blob(source),
         "source_commit": receipt["worker_commit"],
         "source_branch": "research/math-fleet/w9061571",
-        "source_path": worker + "/certificate/" + binding["path"],
+        "source_path": worker + "/" + pin.get("publication_source", "certificate/" + binding["path"]),
         "checked_against": binding["base"],
         "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
         "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
