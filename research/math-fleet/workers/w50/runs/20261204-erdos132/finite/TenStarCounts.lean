@@ -57,17 +57,17 @@ theorem insert_count (A : Finset Plane) {v : Plane} (fresh : v∉A) (d : ℝ) :
 theorem insert_row (A : Finset Plane) {v : Plane} (fresh : v∉A) (x : Plane) (d : ℝ) :
     row (insert v A) x d=row A x d+(if dist x v=d then 1 else 0) := by
   classical
-  by_cases eq : dist x v=d <;> simp [row,filter_insert,eq,fresh,mem_filter]
+  by_cases eq : dist x v=d <;> simp [row,filter_insert,eq,fresh,mem_filter,Nat.add_comm]
 
 theorem erase_count (A : Finset Plane) {v : Plane} (hv : v∈A) {d : ℝ} (positive : 0<d) :
     pairMultiplicity (A.erase v) d=pairMultiplicity A d-row A v d := by
   classical
-  have step := insert_count (A.erase v) (v:=v) (notMem_erase v A) d
+  have step := insert_count (A.erase v) (v:=v) (by simp) d
   rw [insert_erase hv] at step
   have same : row (A.erase v) v d=row A v d := by
     unfold row
     rw [filter_erase,erase_eq_of_notMem]
-    simp [positive.ne']
+    simp [ne_of_lt positive]
   omega
 
 end
