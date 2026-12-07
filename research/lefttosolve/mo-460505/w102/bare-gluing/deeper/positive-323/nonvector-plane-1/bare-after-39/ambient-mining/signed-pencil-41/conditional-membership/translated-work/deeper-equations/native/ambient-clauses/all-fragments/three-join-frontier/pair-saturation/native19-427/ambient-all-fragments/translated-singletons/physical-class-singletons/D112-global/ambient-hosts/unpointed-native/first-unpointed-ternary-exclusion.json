@@ -1,0 +1,138 @@
+{
+  "sample": 323,
+  "condition": "D112=1637 with every 37-branch native obligation, without any weight-12 or pivot assumption",
+  "claim": "The three displayed marked host placements cannot all occur in a full native assignment.",
+  "simultaneous_marked_choices": [
+    {
+      "host": 15763,
+      "quad": 808,
+      "group": [
+        15
+      ],
+      "projective_axes_in_bit_order": [
+        434,
+        249,
+        382,
+        142,
+        261,
+        388,
+        154,
+        255,
+        148,
+        403,
+        15,
+        455,
+        449
+      ],
+      "marked_short_axes": [
+        142,
+        388,
+        148,
+        403
+      ]
+    },
+    {
+      "host": 51691,
+      "quad": 106,
+      "group": [
+        17
+      ],
+      "projective_axes_in_bit_order": [
+        1028,
+        300,
+        737,
+        1247,
+        747,
+        1252,
+        308,
+        1266,
+        742,
+        322,
+        1047,
+        1042,
+        17
+      ],
+      "marked_short_axes": [
+        300,
+        1247,
+        1252,
+        308
+      ]
+    },
+    {
+      "host": 1854,
+      "quad": 1049,
+      "group": [
+        46
+      ],
+      "projective_axes_in_bit_order": [
+        109,
+        1380,
+        1246,
+        1355,
+        90,
+        155,
+        46,
+        1227,
+        1336,
+        1445,
+        1317,
+        1292,
+        1426
+      ],
+      "marked_short_axes": [
+        109,
+        1355,
+        90,
+        1317
+      ]
+    }
+  ],
+  "catalogue_sha256": "fb73a8560ce5b1c4831a50f2bb7119382bf6066cdee0ab20487f08fe51ab34d7",
+  "physical_anchors": [
+    1,
+    755,
+    778,
+    909,
+    967
+  ],
+  "forward": {
+    "source": "resume-native-cover.cpp",
+    "arguments": [
+      "full-unpointed.txt",
+      "0",
+      "2000000",
+      "0",
+      "0",
+      "0",
+      "1"
+    ],
+    "log": [
+      "split 12 1 0 105163 2566",
+      "split 6 97 0 15763 808",
+      "split 8 107 0 51691 106",
+      "split 14 86 1 1854 1049",
+      "next_group_index 7 options 45",
+      "status closed nodes 206775 dead 110877 max_groups 14"
+    ]
+  },
+  "independent": {
+    "source": "check-unpointed-native.cpp",
+    "arguments": [
+      "full-unpointed.txt",
+      "0",
+      "4500000",
+      "15763",
+      "808",
+      "51691",
+      "106",
+      "1854",
+      "1049"
+    ],
+    "log": [
+      "compulsory_groups 2 physical_bases 1 status closed nodes 209835 dead 112442 max_groups 14"
+    ]
+  },
+  "definition_of_group_cover": "Every sole mark belonging to several required groups satisfies all of them at once. The one necessary common host of the singleton groups 35 and 112 is selected automatically by the forward checker. It is absent from the three conditional assumptions.",
+  "result": "excluded after complete finite search in both independently implemented algorithms"
+}
