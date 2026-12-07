@@ -14,7 +14,7 @@ theorem eraseTarget_bit (targets vertex other : Nat) :
     cases bit : targets.testBit vertex <;>
       simp [eraseTarget,bit,Nat.testBit_xor]
   · cases bit : targets.testBit vertex <;>
-      simp [eraseTarget,bit,Nat.testBit_xor,Nat.testBit_two_pow,same,Ne.symm same]
+      simp [eraseTarget,bit,Nat.testBit_xor,same,Ne.symm same]
 
 theorem eraseTarget_keeps (targets vertex other : Nat)
     (kept : (eraseTarget targets vertex).testBit other = true) : targets.testBit other = true := by
