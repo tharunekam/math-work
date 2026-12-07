@@ -44,7 +44,7 @@ theorem clique_from_large_neighborhoods {V : Type u} (G : SimpleGraph V)
 size has all its relative neighborhoods strictly below that size. -/
 theorem sparse_large_set {V : Type u} (G : SimpleGraph V) (c : Cardinal.{u}) (size : c ≤ #V)
     (no_clique : ¬ ∃ f : ℕ → V, Function.Injective f ∧ ∀ i j, i < j → G.Adj (f i) (f j)) :
-    ∃ A : Set V, c ≤ #A ∧ ∀ x ∈ A, #(A ∩ G.neighborSet x) < c := by
+    ∃ A : Set V, c ≤ #A ∧ ∀ x ∈ A, #(A ∩ G.neighborSet x : Set V) < c := by
   classical
   by_contra none
   apply no_clique
@@ -73,8 +73,8 @@ theorem regular_independent_or_clique {V : Type u} (G : SimpleGraph V)
   let I := c.ord.ToType
   have chooseNext (i : I) (prev : ∀ j : I, j < i → A) :
       ∃ y : A, ∀ j hj, y.val ∉ blocked (prev j hj) := by
-    let U : Set V := ⋃ j : {j : I // j < i}, blocked (prev j.val j.property)
-    have short : #({j : I // j < i}) < c := by
+    let U : Set V := ⋃ j : Set.Iio i, blocked (prev j.val j.property)
+    have short : #(Set.Iio i : Set I) < c := by
       have h := Cardinal.mk_Iio_lt i (by change (#c.ord.ToType).ord = typeLT c.ord.ToType; simp)
       simpa only [I, Cardinal.mk_toType, Cardinal.card_ord] using h
     have bound : #U < c :=

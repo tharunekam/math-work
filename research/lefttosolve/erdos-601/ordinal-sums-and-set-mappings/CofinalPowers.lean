@@ -31,7 +31,7 @@ theorem cofinal_exponents (δ : Ordinal.{0}) (limit : IsSuccLimit δ)
     | zero => exact limit.succ_lt (e 0).toOrd.property
     | succ n ih => exact max_lt ih (limit.succ_lt (e (n+1)).toOrd.property)
   refine ⟨f, monotone_nat_of_le_succ (fun n => le_max_left _ _),
-    fun n => ⟨(zero_le (g n)).trans_lt ((lt_succ _).trans_le (seen n)), below n⟩, ?_⟩
+    fun n => ⟨(show 0 ≤ g n from zero_le).trans_lt ((lt_succ _).trans_le (seen n)), below n⟩, ?_⟩
   intro γ hγ
   obtain ⟨n, hn⟩ := onto (Ordinal.ToType.mk ⟨γ,hγ⟩)
   have eq : g n = γ := by
@@ -50,7 +50,7 @@ theorem omega_powers_cofinal {δ : Ordinal.{0}} (hd : δ ≠ 0) (f : ℕ → Ord
   obtain ⟨m, hm⟩ := exceeds γ hγ
   obtain ⟨n, hn, far⟩ := many.exists_notMem_finset (Finset.range m)
   have mn : m ≤ n := Nat.le_of_not_gt (fun h => far (Finset.mem_range.mpr h))
-  exact (bounds n hn).not_gt (hk.trans (Ordinal.omega0_opow_mul_nat_lt (hm.trans_le (increases mn)) k))
+  exact (bounds n hn).not_gt (hk.trans (Ordinal.opow_mul_lt_opow (Ordinal.natCast_lt_omega0 k) (hm.trans_le (increases mn))))
 
 end OrdinalRay.OrdinalModel
 
