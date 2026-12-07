@@ -1,0 +1,167 @@
+name: W843 join the full integer table to unconditional Jacobsthal bounds
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-unconditional-horner.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cells:
+    runs-on: windows-2025
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        index: [0,1,2,3]
+    steps:
+      - name: Preserve exact source line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/quadratic
+            research/math-fleet/workers/w843/research/tenth-power
+            research/math-fleet/workers/w843/research/ninth-power
+            research/math-fleet/workers/w843/research/terminal-blocks
+            research/math-fleet/workers/w843/research/sixth-power
+            research/math-fleet/workers/w843/research/fifth-power
+            research/math-fleet/workers/w843/research/fourth-power
+            research/math-fleet/workers/w843/research/eleven-thirds
+            research/math-fleet/workers/w843/research/twenty-nine-eighths
+            research/math-fleet/workers/w843/research/rosser-five-halves
+            research/math-fleet/workers/w843/research/rosser-band-model
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Restore authenticated stock Windows Lean
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/research/rosser-band-model/native-ground-asset.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Regenerate all 165 pinned ordinary-kernel files
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/research/rosser-band-model/generate-horner.py generated
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Ordinary kernel on one fourth of the 81 transition equalities
+        shell: pwsh
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w843/research/rosser-band-model/check-horner.py shard ${{ matrix.index }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: part-${{ matrix.index }}
+          path: |
+            results/
+            verified-native-asset.json
+            generated/manifest.json
+          if-no-files-found: warn
+          retention-days: 30
+  complete:
+    needs: cells
+    runs-on: windows-2025
+    timeout-minutes: 350
+    env:
+      W843_BRUN_FAMILY: rosser-band-model
+      W843_COMBINE_NUMERICAL: "1"
+    steps:
+      - name: Preserve exact source line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/quadratic
+            research/math-fleet/workers/w843/research/tenth-power
+            research/math-fleet/workers/w843/research/ninth-power
+            research/math-fleet/workers/w843/research/terminal-blocks
+            research/math-fleet/workers/w843/research/sixth-power
+            research/math-fleet/workers/w843/research/fifth-power
+            research/math-fleet/workers/w843/research/fourth-power
+            research/math-fleet/workers/w843/research/eleven-thirds
+            research/math-fleet/workers/w843/research/twenty-nine-eighths
+            research/math-fleet/workers/w843/research/rosser-five-halves
+            research/math-fleet/workers/w843/research/rosser-band-model
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Restore authenticated stock Windows Lean
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/research/rosser-band-model/native-ground-asset.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Regenerate all 165 pinned ordinary-kernel files
+        shell: pwsh
+        run: |
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/research/rosser-band-model/generate-horner.py generated
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: part-*
+          path: downloads
+      - name: Read exact original ground objects and verify the complete root
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory shards | Out-Null
+          0..3 | ForEach-Object {
+            $index = $_
+            $tag = "part-$index"
+            $from = Join-Path "downloads/$tag" "results"
+            $sourceHash = (Get-FileHash "downloads/$tag/generated/manifest.json" -Algorithm SHA256).Hash
+            if ($sourceHash -ne (Get-FileHash "generated/manifest.json" -Algorithm SHA256).Hash) { throw "incompatible source generation" }
+            Move-Item $from "shards/$tag"
+          }
+          python -X utf8 -I evidence/research/math-fleet/workers/w843/research/rosser-band-model/check-horner.py join
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-horner-roots
+          path: |
+            results/records.json
+            results/result.json
+            results/logs/
+            results/objects/HornerFull.olean*
+            generated/manifest.json
+            verified-native-asset.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Audit mathematical dependencies and join the closed theorem in the original kernel
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w843/research/eleven-thirds/windows.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-unconditional-jacobsthal
+          path: |
+            results/*.json
+            results/*.log
+            results/rosser-band-model/commands.json
+            results/rosser-band-model/complete.json
+            results/rosser-band-model/sources/
+            results/rosser-band-model/logs/
+            results/unconditional/
+          if-no-files-found: warn
+          retention-days: 30

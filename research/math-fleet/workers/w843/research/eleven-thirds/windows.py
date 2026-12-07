@@ -81,8 +81,15 @@ def main():
         spec = importlib.util.spec_from_file_location("w843_exact_native_asset", loader)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        module.TEMP.mkdir(parents=True)
-        lean = module.toolchain()
+        if os.environ.get("W843_COMBINE_NUMERICAL") == "1":
+            native = json.loads((ROOT / "verified-native-asset.json").read_bytes())
+            lean = Path(native["lean"])
+            if (native["worker"] != os.environ["GITHUB_SHA"] or native["asset"] != module.ASSET
+                    or sha256(lean.read_bytes()).hexdigest() != native["sha256"]):
+                raise ValueError("previously verified release changed during the same job")
+        else:
+            module.TEMP.mkdir(parents=True)
+            lean = module.toolchain()
         lake = lean.parent / "lake.exe"
         env = {**os.environ, "PATH": str(lean.parent) + os.pathsep + os.environ["PATH"]}
         runtime["asset"] = module.ASSET
@@ -106,6 +113,9 @@ def main():
         runtime["canonical_olean_sha256"] = sha256(canonical_object.read_bytes()).hexdigest()
         driver = WORKER / "research/eleven-thirds/check.py"
         checked_command([lake, "env", sys.executable, "-X", "utf8", "-I", driver, WORKER, RESULT], env, "fractional-brun-check")
+        if os.environ.get("W843_COMBINE_NUMERICAL") == "1":
+            final = WORKER / "research/rosser-band-model/join_unconditional.py"
+            checked_command([lake, "env", sys.executable, "-X", "utf8", "-I", final], env, "unconditional-kernel")
         runtime["complete"] = True
         runtime["exit"] = 0
     except Exception as error:
