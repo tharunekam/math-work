@@ -31,7 +31,7 @@ theorem one (a c u v y : Nat) (square : u^2+y=v^2) :
     rw [vv,uu]
   have upper : pos≤n+neg := by rw [raw]; omega
   have scaled := Nat.mul_le_mul_left (c*u) upper
-  rw [Nat.mul_add] at scaled
+  rw [Nat.mul_add (c*u) n neg] at scaled
   have id :
       a*b^5*endpointPos u v+a*endpointNeg (a*u)+c*u*neg =
       a*b^5*endpointNeg u+a*endpointPos (a*u) (b*v)+c*u*pos := by
