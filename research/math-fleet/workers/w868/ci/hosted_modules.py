@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage and kernel-check a hash-pinned, core-only Lean module manifest."""
+"""Stage and kernel-check hash-pinned Lean modules with their declared imports."""
 
 from __future__ import annotations
 
@@ -25,6 +25,9 @@ except ImportError:
 
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+MATHLIB_URL = "https://github.com/leanprover-community/mathlib4"
+MATHLIB_COMMIT = "0df444a360eaa60ab8c11dca51a86af692955474"
+MATHLIB_LOCK_SHA256 = "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 OUTPUT_LOCK = threading.Lock()
 MAX_STDOUT_CHARS = 16000
@@ -276,14 +279,30 @@ def load_sources(manifest: dict, manifest_path: Path, evidence: Path) -> list[di
         sources.append({
             **row, **metadata, "resolved_source_path": source_path, "data": data
         })
+    allowed_roots = {"Init", "Std", "Lean"}
+    if "mathlib" in manifest:
+        mathlib = manifest["mathlib"]
+        if (
+            mathlib["repository_url"] != MATHLIB_URL
+            or mathlib["revision"] != MATHLIB_COMMIT
+            or mathlib["lake_manifest_sha256"] != MATHLIB_LOCK_SHA256
+        ):
+            raise ValueError("Mathlib identity differs from the pinned upstream environment")
+        actual_roots = {
+            name for source in sources for name in source["imports"]
+            if name == "Mathlib" or name.startswith("Mathlib.")
+        }
+        if set(mathlib["cache_roots"]) != actual_roots or not actual_roots:
+            raise ValueError("Mathlib cache roots differ from the selected source imports")
+        allowed_roots.add("Mathlib")
     modules = {source["module"] for source in sources}
     for source in sources:
         dependencies = []
         for imported in source["imports"]:
             if imported in modules:
                 dependencies.append(imported)
-            elif imported.split(".")[0] not in {"Init", "Std", "Lean"}:
-                raise ValueError(f"Unstaged or non-core import in {source['module']}: {imported}")
+            elif imported.split(".")[0] not in allowed_roots:
+                raise ValueError(f"Unstaged or undeclared import in {source['module']}: {imported}")
         source["dependencies"] = list(dict.fromkeys(dependencies))
     ordered = []
     completed = set()
@@ -339,6 +358,10 @@ def check_module(source: dict, workdir: Path, receipts: Path, environment: dict,
         "cwd": str(workdir),
         "stdout_path": None,
     }
+    if run_info["mathlib_used"]:
+        result["mathlib_revision"] = MATHLIB_COMMIT
+        result["mathlib_lock_sha256"] = MATHLIB_LOCK_SHA256
+        result["mathlib_preflight_sha256"] = run_info["mathlib_preflight_sha256"]
     write_json(receipt_path, result)
     if blocked:
         return result
@@ -386,6 +409,84 @@ def check_module(source: dict, workdir: Path, receipts: Path, environment: dict,
     return result
 
 
+def prepare_mathlib(config: dict, workdir: Path, receipts: Path, environment: dict) -> dict:
+    records = []
+    receipt_path = receipts / "mathlib-preflight.json"
+    result = {
+        "repository_url": MATHLIB_URL, "revision": MATHLIB_COMMIT,
+        "lake_manifest_sha256": MATHLIB_LOCK_SHA256,
+        "status": "RUNNING", "commands": records, "packages": {},
+    }
+
+    def required_command(label: str, command: list[str]) -> str:
+        path = receipts / ("mathlib-" + label + ".stdout")
+        execution = run_command(command, workdir, environment, path)
+        records.append(execution)
+        write_json(receipt_path, result)
+        if execution["exit_code"] != 0:
+            raise RuntimeError(f"Mathlib preflight failed at {label}; see {path}")
+        return path.read_text(encoding="utf-8", errors="replace").strip()
+
+    write_json(receipt_path, result)
+    try:
+        required_command("init", ["git", "init", "--quiet", "."])
+        required_command("origin", ["git", "remote", "add", "origin", MATHLIB_URL])
+        required_command("fetch", ["git", "fetch", "--depth=1", "origin", MATHLIB_COMMIT])
+        required_command("checkout", ["git", "checkout", "--quiet", "--detach", "FETCH_HEAD"])
+        actual_head = required_command("head", ["git", "rev-parse", "HEAD"])
+        if actual_head != MATHLIB_COMMIT:
+            raise ValueError("Mathlib checkout commit does not match the manifest")
+        files = {
+            "lean-toolchain": config["lean_toolchain_sha256"],
+            "lakefile.lean": config["lakefile_sha256"],
+            "lake-manifest.json": config["lake_manifest_sha256"],
+        }
+        for filename, expected in files.items():
+            if sha256((workdir / filename).read_bytes()) != expected:
+                raise ValueError(f"Pinned Mathlib file hash mismatch: {filename}")
+        lock_path = workdir / "lake-manifest.json"
+        lock = json.loads(lock_path.read_bytes())
+        expected_packages = [
+            {"name": entry["name"], "url": entry["url"], "revision": entry["rev"]}
+            for entry in lock["packages"]
+        ]
+        if expected_packages != config["packages"]:
+            raise ValueError("Mathlib package provenance differs from its official lock")
+        required_command("cache", ["lake", "exe", "cache", "get", *config["cache_roots"]])
+        for entry in expected_packages:
+            name = entry["name"]
+            directory = workdir / lock["packagesDir"] / name
+            actual = required_command(
+                "package-" + name, ["git", "-C", str(directory), "rev-parse", "HEAD"]
+            )
+            if actual != entry["revision"]:
+                raise ValueError(f"{name} checkout differs from the official Mathlib lock")
+            result["packages"][name] = actual
+        for filename, expected in files.items():
+            if sha256((workdir / filename).read_bytes()) != expected:
+                raise ValueError(f"Mathlib configuration changed during preparation: {filename}")
+        root_objects = {}
+        for module in config["cache_roots"]:
+            path = workdir / ".lake/build/lib/lean" / Path(*module.split(".")).with_suffix(".olean")
+            if not path.is_file():
+                raise FileNotFoundError(f"Missing pinned Mathlib object for {module}")
+            root_objects[module] = {"sha256": sha256(path.read_bytes()), "bytes": path.stat().st_size}
+        result["cache_roots"] = config["cache_roots"]
+        result["root_objects"] = root_objects
+        result["status"] = "PASSED"
+    except Exception as error:
+        result["status"] = "FAILED"
+        result["error"] = str(error)
+        write_json(receipt_path, result)
+        raise
+    write_json(receipt_path, result)
+    emit_record("W868_MATHLIB_PREFLIGHT", {
+        "receipt_sha256": sha256(receipt_path.read_bytes()),
+        "receipt_json": receipt_path.read_text(encoding="utf-8"),
+    })
+    return result
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
@@ -403,22 +504,32 @@ def main() -> int:
         raise ValueError("Use a fresh receipt directory to preserve earlier attempts")
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
+    (receipts / "input-manifest.json").write_bytes(manifest_bytes)
     sources = load_sources(manifest, manifest_path, evidence)
     workdir.mkdir(parents=True, exist_ok=True)
     if any(workdir.iterdir()):
         raise ValueError("Use a fresh project directory to exclude stale compiled objects")
     object_root = workdir / ".lake/build/lib/lean"
-    object_root.mkdir(parents=True)
-    (workdir / "lean-toolchain").write_text(TOOLCHAIN + "\n", encoding="utf-8")
-    (workdir / "lakefile.lean").write_text(
-        "import Lake\nopen Lake DSL\n\n"
-        "package w868_core_checks where\n"
-        "  leanOptions := #[\n"
-        "    \u27e8\x60autoImplicit, false\u27e9,\n"
-        "    \u27e8\x60warningAsError, true\u27e9]\n\n"
-        "lean_lib W868Draft\n",
-        encoding="utf-8",
-    )
+    environment = os.environ.copy()
+    environment.pop("LEAN_SRC_PATH", None)
+    environment["LEAN_PATH"] = str(object_root)
+    environment["ELAN_TOOLCHAIN"] = TOOLCHAIN
+    mathlib_config = manifest.get("mathlib")
+    mathlib_preflight = None
+    if mathlib_config is not None:
+        mathlib_preflight = prepare_mathlib(mathlib_config, workdir, receipts, environment)
+    else:
+        (workdir / "lean-toolchain").write_text(TOOLCHAIN + "\n", encoding="utf-8")
+        (workdir / "lakefile.lean").write_text(
+            "import Lake\nopen Lake DSL\n\n"
+            "package w868_core_checks where\n"
+            "  leanOptions := #[\n"
+            "    \u27e8\x60autoImplicit, false\u27e9,\n"
+            "    \u27e8\x60warningAsError, true\u27e9]\n\n"
+            "lean_lib W868Draft\n",
+            encoding="utf-8",
+        )
+    object_root.mkdir(parents=True, exist_ok=True)
     for source in sources:
         relative = Path(*source["module"].split(".")).with_suffix(".lean")
         staged = workdir / relative
@@ -426,11 +537,6 @@ def main() -> int:
         staged.write_bytes(source["data"])
         source["staged_path"] = staged
         source["staged_relative_path"] = str(relative)
-    (receipts / "input-manifest.json").write_bytes(manifest_bytes)
-    environment = os.environ.copy()
-    environment.pop("LEAN_SRC_PATH", None)
-    environment["LEAN_PATH"] = str(object_root)
-    environment["ELAN_TOOLCHAIN"] = TOOLCHAIN
     git_result = run_command(
         ["git", "rev-parse", "HEAD"], evidence, environment, receipts / "git-head.stdout"
     )
@@ -458,7 +564,10 @@ def main() -> int:
             "system": platform.system(), "release": platform.release(),
             "machine": platform.machine(), "python": platform.python_version(),
         },
-        "mathlib_used": False,
+        "mathlib_used": mathlib_config is not None,
+        "mathlib_preflight_sha256": (
+            sha256((receipts / "mathlib-preflight.json").read_bytes()) if mathlib_preflight else None
+        ),
         "parallel_jobs": args.jobs,
         "environment_overrides": {"LEAN_PATH": str(object_root), "ELAN_TOOLCHAIN": TOOLCHAIN},
         "preflight_commands": [git_result, version_result, hash_result],

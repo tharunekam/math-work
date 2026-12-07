@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "description": "Ordinary graph-module closure for the finite 29-edge reduction and checked upper witness.",
+  "verification_status": "PREPARED_PENDING_PINNED_MATHLIB_REPLAY",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib": {
+    "repository_url": "https://github.com/leanprover-community/mathlib4",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+    "lake_manifest_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+    "packages": [
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "cache_roots": [
+      "Mathlib.Combinatorics.Pigeonhole",
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Triangle.Basic",
+      "Mathlib.Data.Fin.Embedding",
+      "Mathlib.Data.Fin.VecNotation",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.Data.List.FinRange",
+      "Mathlib.SetTheory.Cardinal.Finite",
+      "Mathlib.Tactic.ByContra",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.FinCases"
+    ]
+  },
+  "target_modules": [
+    "W868Draft.ExactTwentyNine",
+    "W868Draft.NineMaskGraph"
+  ],
+  "provenance": {
+    "evidence_commit": "1086c633bf272c113b08822188daf128cba3b357",
+    "source_index_repository_path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/normal-entrypoint-source-index.json",
+    "source_index_sha256": "27352db08e2cffba83dbf0b2d1d14cded9a15901365408155864cd199ecb141e",
+    "original_archive_sha256": "4481bfffc296ef8da1d3e499d4c2666bd5d5e98283cf9e6747f622af9ea80fc1",
+    "source_bytes_match_archive_index": true
+  },
+  "theorem_scope": {
+    "unconditional_upper": "W868.SmallestNonfold.graph_upper_twenty_nine",
+    "conditional_minima": "W868.SmallestNonfold.minima_of_positive_nine",
+    "remaining_minima_premise": "W868.NineCover.PositiveNine",
+    "catalogue_numeric_bridge": "W868.NineMasks.positive_nine_of_catalogue"
+  },
+  "modules": [
+    {
+      "module": "W868Draft.CoverSearchSound",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CoverSearchSound.lean",
+      "sha256": "cab48146e3230197d3a19301f00a30f5c9d621aa7c8a9a22f2810fdfa6b252b2",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CoverSearch.pivot",
+        "W868.CoverSearch.terminal"
+      ]
+    },
+    {
+      "module": "W868Draft.SevenFamilyCert",
+      "repository_path": "research/math-fleet/workers/w868/experiments/SevenFamilyCert.lean",
+      "sha256": "07a6f47180acee6ebfc7f55bc68549ed65900748e7feb84a65adf7f44a31b585",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SevenFamily.checked_family"
+      ]
+    },
+    {
+      "module": "W868Draft.CriticalDegreeBounds",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CriticalDegreeBounds.lean",
+      "sha256": "f8dd1f0d828209b3e1a27cd8ba0f80af0d54a09b6913fc0a51b4a8c72d5efb60",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CriticalBlocks.degree_bounds"
+      ]
+    },
+    {
+      "module": "W868Draft.CriticalRemainder",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CriticalRemainder.lean",
+      "sha256": "805a95ec544bbe9216b6478c347aa7f8f090b9c11f5a154465d5dfd86051edbe",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CriticalRemainder.exists_critical_remainder_succ",
+        "W868.CriticalRemainder.exists_critical_remainder"
+      ]
+    },
+    {
+      "module": "W868Draft.EndpointQuotient",
+      "repository_path": "research/math-fleet/workers/w868/experiments/EndpointQuotient.lean",
+      "sha256": "2f4633299e121bfa3f1cfadf8d94a4770b59d4c7d72913cbbab31894711f5b26",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "Erdos595Research.EndpointQuotient.finiteRealizabilityIff",
+        "Erdos595Research.EndpointQuotient.vertexBound",
+        "W868.four_colours_fold"
+      ]
+    },
+    {
+      "module": "W868Draft.FoldRefutation",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FoldRefutation.lean",
+      "sha256": "973ed36321288dfa8d983c9bb2d8dcad6f8d0c4ea47544dfa41851e0c268f2b1",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.FoldCertificate.sound"
+      ]
+    },
+    {
+      "module": "W868Draft.FourCycleAtFourteen",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FourCycleAtFourteen.lean",
+      "sha256": "941ac5ed448a24ac2ba8f3d4aabdf1cbc98c3c7087daf13cfb82ec3476f12536",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CriticalBlocks.four_cycle_at_fourteen"
+      ]
+    },
+    {
+      "module": "W868Draft.IndependentDeletion",
+      "repository_path": "research/math-fleet/workers/w868/experiments/IndependentDeletion.lean",
+      "sha256": "c209097ad65c97386c5074b8a2f566d5efdf18afdcd4a497d33c03cc0f8d9aa7",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.IndependentDeletion.edge_budget",
+        "W868.IndependentDeletion.colorable_succ",
+        "W868.IndependentDeletion.colorable_four_of_five"
+      ]
+    },
+    {
+      "module": "W868Draft.SquareListExtension",
+      "repository_path": "research/math-fleet/workers/w868/experiments/SquareListExtension.lean",
+      "sha256": "72a90127df0f0a2a68a3161fdadf4329f80d04033d5f3486e02225e1a2c8c041",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SquareListExtension.colour_square",
+        "W868.SquareListExtension.colour_diamond"
+      ]
+    },
+    {
+      "module": "W868Draft.CountedCoverSearch",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CountedCoverSearch.lean",
+      "sha256": "ff7a746603bff68c9160a0a2a28e6f51297f6806cedd88ec95784f6bba7305d6",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CoverSearch.safe_of_counts",
+        "W868.CoverSearch.counted_pivot"
+      ]
+    },
+    {
+      "module": "W868Draft.SevenCatalogueStep",
+      "repository_path": "research/math-fleet/workers/w868/experiments/SevenCatalogueStep.lean",
+      "sha256": "fcd10ee1e717e14bc609bb0cf3a69fd65c24fa401779ee6fe6673dd8aff292e6",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SevenFamily.advance",
+        "W868.SevenFamily.checked_step"
+      ]
+    },
+    {
+      "module": "W868Draft.FourteenColourExtension",
+      "repository_path": "research/math-fleet/workers/w868/experiments/FourteenColourExtension.lean",
+      "sha256": "f6faa8438872120dda3fb8f17329db1b385e13ef09aee1677e73701c2f49a3a1",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CriticalBlocks.four_colour_at_fourteen",
+        "W868.CriticalBlocks.colour_of_low_degree_four_cycle"
+      ]
+    },
+    {
+      "module": "W868Draft.NonfoldData",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NonfoldData.lean",
+      "sha256": "7fb846cc1f4040f9564c7b1f5460941f1683f9cd1aa4667189cbcd34aae55182",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SmallestNonfold.Data.adjacency_symm",
+        "W868.SmallestNonfold.Data.adjacency_diag",
+        "W868.SmallestNonfold.Data.noFour",
+        "W868.SmallestNonfold.Data.listedEdges",
+        "W868.SmallestNonfold.Data.triangleIncidences",
+        "W868.SmallestNonfold.Data.noThreeColoring"
+      ]
+    },
+    {
+      "module": "W868Draft.NonfoldingLowerReduction",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NonfoldingLowerReduction.lean",
+      "sha256": "b8a5f89b3ace4bfc00b7b7a10181084773b83c4b5da6ff4d15a701f941ef0ce5",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SmallestNonfold.fold_of_small_graph_colourability"
+      ]
+    },
+    {
+      "module": "W868Draft.ThirteenIndependentFour",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ThirteenIndependentFour.lean",
+      "sha256": "8db1a4d50bd9d6bd98905b7c5d91d06c9b37a9d6177d2a2769c2b4cb37da5e2b",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.ThirteenIndependent.independent_four"
+      ]
+    },
+    {
+      "module": "W868Draft.NineCatalogue",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCatalogue.lean",
+      "sha256": "9fd83c4cdf7762fdba9aa366fc318a5a18c51ea2ea4d34f0259f5f390bad433e",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.NineCatalogue.filter_coverage",
+        "W868.NineCatalogue.advance_free",
+        "W868.NineCatalogue.advance_terminal",
+        "W868.NineCatalogue.checked_permutation"
+      ]
+    },
+    {
+      "module": "W868Draft.WeightedCoverCore",
+      "repository_path": "research/math-fleet/workers/w868/experiments/WeightedCoverCore.lean",
+      "sha256": "ba256c2ee7780a651199e6db81ba574d3ceb10876b6cb4265cd2692d5680ee1a",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.PositiveCover.weighted_list"
+      ]
+    },
+    {
+      "module": "W868Draft.CriticalSupportBound",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CriticalSupportBound.lean",
+      "sha256": "c9a492455b4dab6865531d68272d99d1578db76b0f455894fc82be396f96b81d",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.CriticalBlocks.exists_critical_support_le_thirteen"
+      ]
+    },
+    {
+      "module": "W868Draft.NonfoldWitness",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NonfoldWitness.lean",
+      "sha256": "fad2c5ee798f5d1d85230f321dd4754ef5033870cf70f9443723c62d8c6ed06a",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SmallestNonfold.realized",
+        "W868.SmallestNonfold.does_not_fold"
+      ]
+    },
+    {
+      "module": "W868Draft.CountedCoverLeaves",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CountedCoverLeaves.lean",
+      "sha256": "731afdc39b8ce0e433ad58c549cbbb7dae3b3281f374f0b7168dac777ce48e86",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.PositiveCover.member_budget",
+        "W868.PositiveCover.constant_leaf",
+        "W868.PositiveCover.weighted_leaf"
+      ]
+    },
+    {
+      "module": "W868Draft.NineCoverReduction",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCoverReduction.lean",
+      "sha256": "37c56c456f0ddcf4fa2c20fd571a6ccd6317138657e0ce6a8dfb3c24c41d7dd6",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.NineCover.cover_through_twelve",
+        "W868.NineCover.four_colour_of_cover_nine"
+      ]
+    },
+    {
+      "module": "W868Draft.NineMaskSemantics",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskSemantics.lean",
+      "sha256": "71568c56a2d0ffd61275068e47cacc0193f3000f205558d5d9f8b326d5ba786e",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.NineMasks.blocks_iff",
+        "W868.NineMasks.blocking_cost",
+        "W868.NineMasks.legal_fast",
+        "W868.NineMasks.finish"
+      ]
+    },
+    {
+      "module": "W868Draft.NineCoreAttachments",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineCoreAttachments.lean",
+      "sha256": "2d6722c019bbbea269c8fde5e8a282d2f5f1555338aebbb4ba0a60ce904cb660",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.NineCover.colour_of_positive_nine",
+        "W868.NineCover.four_colour_of_positive_nine"
+      ]
+    },
+    {
+      "module": "W868Draft.ExactTwentyNine",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ExactTwentyNine.lean",
+      "sha256": "19068be21411fe500d022810f4a7b8ed8d6cb3b979f84a2ef8663fc62b8a380d",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.SmallestNonfold.graph_upper_twenty_nine",
+        "W868.SmallestNonfold.minima_of_positive_nine"
+      ]
+    },
+    {
+      "module": "W868Draft.NineMaskGraph",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskGraph.lean",
+      "sha256": "bd37c6c0be4890a456588cb117fe711a3c49fa043b160fd5e353e9580b90b969",
+      "source_commit": "1086c633bf272c113b08822188daf128cba3b357",
+      "expected_declarations": [
+        "W868.NineMasks.edge_count_le",
+        "W868.NineMasks.neighborhood_mask",
+        "W868.NineMasks.graph_of_result",
+        "W868.NineMasks.positive_nine_of_catalogue"
+      ]
+    }
+  ]
+}
