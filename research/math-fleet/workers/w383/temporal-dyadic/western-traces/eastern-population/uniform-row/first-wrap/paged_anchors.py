@@ -6,6 +6,8 @@ parser=argparse.ArgumentParser()
 parser.add_argument('width',type=int); parser.add_argument('gate_depth',type=int)
 parser.add_argument('blocks',type=int);parser.add_argument('output',type=Path)
 parser.add_argument('--page',type=int,default=16)
+parser.add_argument('--chunk',type=int,default=4096)
+parser.add_argument('--chunk-after',type=int,default=0)
 a=parser.parse_args()
 w,k,B=a.width,a.gate_depth,a.blocks
 D=4096; P=D*B; Q=2*P; ns=f'WrapAnchor{P}';root=a.output
@@ -19,7 +21,7 @@ assert rows[-1]==1
 def write(name,lines):
     (root/(name+'.lean')).write_text('\n'.join(lines)+'\n')
     return name
-data=write(ns+'Data',['prelude','import CyclicAnchors','',f'namespace {ns}','open Rule30CyclicAnchors','',
+data=write(ns+'Data',['prelude','import ScalarSteps','',f'namespace {ns}','open Rule30CyclicAnchors','',
     'private def data : Array Nat := #[',',\n'.join('  '+', '.join(hex(s) for s in rows[i:i+8]) for i in range(0,len(rows),8)),']','',
     'def stored (b : Nat) : Nat := data[b]?.getD 0','',
     'def Entry (b : Nat) : Prop :=',
@@ -39,11 +41,28 @@ modules=[data];pages=[]
 for lo in range(0,B,a.page):
     hi=min(B,lo+a.page); page=f'page_{lo}_{hi}';pages.append(page)
     lines=['prelude',f'import {data}','',f'namespace {ns}','open Rule30CyclicAnchors','']
+    if lo>=a.chunk_after and a.chunk<D:
+        lines += [f'private theorem seqWalk {{n m a b c : Nat}} (one : walk {w} n a=b) (two : walk {w} m b=c) :',f'    walk {w} (n+m) a=c := by rw [walk_add,one,two]','']
     leaves=[]
     for i in range(lo,hi):
         v=hex(rows[i]); after=hex(rows[i+1]);leaves.append(f'row{i}')
-        lines+=['set_option maxRecDepth 100000 in','set_option maxHeartbeats 3000000 in',
-                f'private theorem step{i} : walk {w} {D} {v} = {after} := by decide +kernel','']
+        chunk = a.chunk if i>=a.chunk_after else D
+        assert D%chunk==0
+        if chunk==D:
+            lines+=['set_option maxRecDepth 100000 in','set_option maxHeartbeats 3000000 in',
+                    f'private theorem step{i} : walk {w} {D} {v} = {after} := by decide +kernel','']
+        else:
+            ts=rows[i];subproofs=[]
+            for j in range(D//chunk):
+                vs=ts
+                for _ in range(chunk): ts=tick(ts)
+                nm=f'part{i}_{j}';subproofs.append(nm)
+                lines += ['set_option maxRecDepth 10000 in',f'private theorem {nm} : walk {w} {chunk} {hex(vs)} = {hex(ts)} := by decide +kernel']
+            def link(parts):
+                if len(parts)==1: return parts[0]
+                split=len(parts)//2
+                return '(seqWalk '+link(parts[:split])+' '+link(parts[split:])+')'
+            lines += [f'private theorem step{i} : walk {w} {D} {v} = {after} :=', '  '+link(subproofs),'']
         if i:
             lines+=[f'private theorem fail{i} : rejected {w} {k} 0 {v} = true ∧',
                     f'    rejected {w} {k} 4 {v} = true := by decide +kernel','']
@@ -51,7 +70,7 @@ for lo in range(0,B,a.page):
         lines+=[f'private theorem row{i} : Rows {i} {i+1} := single {i} ⟨step{i}, {leaf}⟩','']
     lines += [f'theorem {page} : Rows {lo} {hi} :=', '  '+tree(leaves),'',f'end {ns}',f'#print axioms {ns}.{page}']
     modules.append(write(ns+f'Page{lo}',lines))
-lines=['prelude']+['import '+name for name in modules[1:]]+['',f'namespace {ns}','open Rule30PairSeparation (RuleLaw)','open Rule30CyclicAnchors','',
+lines=['prelude','import CyclicAnchors']+['import '+name for name in modules[1:]]+['',f'namespace {ns}','open Rule30PairSeparation (RuleLaw)','open Rule30CyclicAnchors','',
     f'private theorem all_rows : Rows 0 {B} :=', '  '+tree(pages),'',
     f'theorem anchors : Anchored {w} {D} {B} stored :=','  ⟨by decide +kernel, by decide +kernel, fun b => (all_rows b.val (Nat.zero_le _) b.isLt).1⟩','',
     '/-- A sufficient finite exclusion at every positive circumference of the actual singleton orbit. -/',

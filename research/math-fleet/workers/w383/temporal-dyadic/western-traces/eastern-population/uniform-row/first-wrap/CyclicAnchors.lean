@@ -1,18 +1,12 @@
 prelude
 import Wrap4096
 import PackedOrbit
+import ScalarSteps
 
 namespace Rule30CyclicAnchors
 open Rule30FirstWrap (front front_tick)
 open Rule30Packed (read)
 open Rule30PairSeparation (RuleLaw)
-
-/-- A complete finite right-front word. Bit zero is the rightmost spatial site. -/
-def tick (width s:Nat) : Nat := (s ^^^ ((s <<< 1) ||| (s <<< 2))) % 2^width
-
-def walk (width:Nat) : Nat → Nat → Nat
-  | 0,s=>s
-  | t+1,s=>walk width t (tick width s)
 
 private theorem read_cut (s width:Nat) (j:Int) (bound:j<(width:Int)) :
     read (s%2^width) j=read s j := by
@@ -32,12 +26,6 @@ theorem tick_bit (s width:Nat) (j:Int) (bound:j<(width:Int)) :
     read (tick width s) j=(read s j ^^ (read s (j-1) || read s (j-2))) := by
   unfold tick
   rw [read_cut _ _ _ bound,read_xor,read_or,Rule30Packed.read_shift,Rule30Packed.read_shift];rfl
-
-theorem walk_add (width a b s:Nat) :
-    walk width (a+b) s=walk width b (walk width a s) := by
-  induction a generalizing s with
-  | zero=>simp [walk]
-  | succ a ih=>rw [Nat.succ_add,walk,ih];rfl
 
 theorem actual (x:Nat→Int→Bool) (ux:RuleLaw x) (seed:∀z:Int,x 0 z=decide (z=0))
     (width t:Nat) (j:Int) (bound:j<(width:Int)) :
@@ -72,10 +60,6 @@ theorem sample_at_anchor (x:Nat→Int→Bool) (ux:RuleLaw x) (seed:∀z:Int,x 0 
   rw [actual x ux seed width _ _ (by omega),walk_add _ (q*(B*D)+b*D),walk_add,
     whole width D B stored h,boundary width D B stored h b block]
   simp [Rule30Packed.read]
-
-/-- A witnessed black odd-ray sample rules out the candidate half-size. -/
-def rejected (width k delay state:Nat) : Bool :=
-  (List.range k).any (fun i=>(walk width (delay+i) state).testBit (2*i+1))
 
 theorem rejection (x:Nat→Int→Bool) (ux:RuleLaw x) (seed:∀z:Int,x 0 z=decide (z=0))
     (width D B k:Nat) (stored:Nat→Nat) (h:Anchored width D B stored)
