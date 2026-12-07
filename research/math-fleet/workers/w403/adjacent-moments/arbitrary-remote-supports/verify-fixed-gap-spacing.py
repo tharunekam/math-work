@@ -51,7 +51,7 @@ def odd_den_bound(d, sigma):
         L=lcm(L,odd(a.denominator))
     return L
 
-def verify(p=192, gap_max=256, multiple=10):
+def verify(p=192, gap_max=256, multiple=10, difference_max=None):
     sanity=0
     for d in range(1,13):
         for p0 in range(1,9):
@@ -77,7 +77,8 @@ def verify(p=192, gap_max=256, multiple=10):
             D,small=prefixes(a+1,p,target)
             assert (small-target)%(1<<(p+1))==0
             U=reciprocal_word(D,p)-reciprocal_word(E,p)
-            for d in range(sigma+3,multiple*sigma+1,2):
+            dmax = multiple*sigma if difference_max is None else difference_max+a-b
+            for d in range(sigma+3,dmax+1,2):
                 results['orientedDifferences']+=1
                 if h0%gcd(d,sigma):
                     kind='noCoherentPhase'
@@ -95,8 +96,10 @@ def verify(p=192, gap_max=256, multiple=10):
                         kind='prefixExcludes' if dist>L else 'unresolved'
                 results[kind]+=1
                 tr.append(f'{g},{a},{d},{kind}\n')
-    return {'gapInterval':[20,gap_max], 'maximumDOverSigma':multiple,'maskBits':p,
+    return {'gapInterval':[20,gap_max], **({'maximumDOverSigma':multiple} if difference_max is None else {'maximumStationaryCountDifference':difference_max}),'maskBits':p,
             'directSubsetLiftChecks':sanity, **results, 'rowSHA256':sha256(''.join(tr).encode()).hexdigest()}
 
 if __name__=='__main__':
-    print(json.dumps(verify(),indent=2))
+    import sys
+    result = verify(1024,1022,difference_max=1024) if '--uniform' in sys.argv[1:] else verify()
+    print(json.dumps(result,indent=2))

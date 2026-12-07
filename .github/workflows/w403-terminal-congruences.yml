@@ -1,0 +1,64 @@
+name: W403 terminal congruence kernel check
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths:
+      - 'research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/OrdinaryTerminalCongruences.lean'
+      - '.github/workflows/w403-terminal-congruences.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/OrdinaryTerminalCongruences.lean
+          sparse-checkout-cone-mode: false
+      - name: Verify source and pinned official Lean compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force results | Out-Null
+          $source = 'research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/OrdinaryTerminalCongruences.lean'
+          $sourceHash = (Get-FileHash $source -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($sourceHash -ne '0c52460d945b264c2fee856e94d71295a4d1e8c8e158ce69ad8f1d2aa89d97cb') { throw 'source checksum differs' }
+          $sourceHash | Set-Content results/source-sha256.txt
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler checksum differs' }
+          $digest | Set-Content results/compiler-sha256.txt
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0 -or -not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version differs' }
+          $version | Set-Content results/lean-version.txt
+          $compiler | Out-File -FilePath results/compiler-path.txt -Encoding utf8
+      - name: Kernel-check the order congruences and record theorem axioms
+        shell: pwsh
+        run: |
+          $compiler = (Get-Content results/compiler-path.txt -Raw).Trim()
+          & $compiler 'research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/OrdinaryTerminalCongruences.lean' 2>&1 | Tee-Object -FilePath results/kernel.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $log = Get-Content results/kernel.log -Raw
+          foreach ($name in @('gap_two_constant_mod','smaller_ordinary_gap_two','order64_smaller_ordinary','smaller_ordinary_large_gap','even_exponent_gap_two','even_exponent_large_gap')) {
+            if (-not $log.Contains("RemoteMoment.$name")) { throw "missing axiom audit for $name" }
+          }
+          if ($log -match 'sorryAx') { throw 'incomplete proof reported by the compiler' }
+      - name: Save exact native verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w403-terminal-congruences-kernel
+          path: |
+            results/source-sha256.txt
+            results/compiler-sha256.txt
+            results/lean-version.txt
+            results/kernel.log
+          if-no-files-found: warn

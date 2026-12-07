@@ -1,6 +1,6 @@
 'use strict';
 
-function replay(bits=192, maxGap=256, multiple=10) {
+function replay(bits=192, maxGap=256, multiple=10, differenceMax=null) {
   function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
   function odd(n){return n/(n&-n);}
   function v(n){return (n&-n).toString(2).length-1;}
@@ -33,7 +33,8 @@ function replay(bits=192, maxGap=256, multiple=10) {
       const b=2-a,sigma=g+a-b-1,h0=V+a-1;
       const target=mask(b+1,bits,0n,new Set(E))[1];
       const [D]=mask(a+1,bits,target), U=reverse(D)-reverse(E);
-      for(let d=sigma+3;d<=multiple*sigma;d+=2){
+      const dmax=differenceMax===null?multiple*sigma:differenceMax+a-b;
+      for(let d=sigma+3;d<=dmax;d+=2){
         counts.orientedDifferences++;
         let kind;
         if(BigInt(h0)%gcd(BigInt(d),BigInt(sigma)))kind='noCoherentPhase';
@@ -59,6 +60,6 @@ function replay(bits=192, maxGap=256, multiple=10) {
 }
 if(typeof module!=='undefined')module.exports={replay};
 if(typeof require!=='undefined'&&require.main===module){
-  const {counts,rows}=replay();
+  const {counts,rows}=process.argv.includes('--uniform')?replay(1024,1022,10,1024):replay();
   console.log(JSON.stringify({...counts,rowSHA256:require('node:crypto').createHash('sha256').update(rows).digest('hex')},null,2));
 }
