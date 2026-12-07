@@ -1,0 +1,71 @@
+{
+  "source_commit": "dd687a95ceff980424ba0fee7df9d75dc992765b",
+  "upstream_lean_release": "v4.33.1",
+  "modules": {
+    "ShortPlanePencils": "a4e719dcf6770ca6dd0cd2c377cda8b164e8c751",
+    "ShortPlaneIncidence": "2fffea8e5993b91d346eb3d37b7bc7cbc9ce0081",
+    "ShortMultiplicityCode": "62dc348478ce0a33de2eab7c8a6cf502887202cf",
+    "ShortBasisBound": "e0c70bad72af79cf494bafd9e914f3d0dea906dd",
+    "TernaryHostGram": "7031ad3b7eef22c97d138905a2f71d08aa355445",
+    "ShortBlockPacking": "a737e0581c44fd694cc60d1f64569a8732d9bfe2"
+  },
+  "audit_modules": [
+    {
+      "imports": [
+        "ShortPlaneIncidence",
+        "ShortPlanePencils"
+      ],
+      "declarations": [
+        "ShortPlanePencils.pair_weight_bound",
+        "ShortPlanePencils.three_weight_bound",
+        "ShortPlanePencils.exceptional_at_most",
+        "ShortPlanePencils.common_difference",
+        "ShortPlanePencils.positive_fibres_at_thirty_three",
+        "ShortPlanePencils.nine_planes_second_moment",
+        "ShortPlanePencils.nine_planes_capacity",
+        "ShortPlanePencils.threefold_fibre_bound",
+        "ShortPlaneIncidence.fibre_capacity",
+        "ShortPlaneIncidence.weight_at_six",
+        "ShortPlaneIncidence.weight_above_six",
+        "ShortPlaneIncidence.six_graph_marginal",
+        "ShortPlaneIncidence.three_graph_marginal",
+        "ShortPlaneIncidence.heavy_plane_equality",
+        "ShortPlaneIncidence.twelve_plane_contradiction",
+        "ShortPlaneIncidence.rank_five_endpoint",
+        "ShortPlaneIncidence.rank_five_positive_support"
+      ]
+    },
+    {
+      "imports": [
+        "ShortBlockPacking",
+        "ShortMultiplicityCode",
+        "ShortBasisBound",
+        "TernaryHostGram"
+      ],
+      "declarations": [
+        "ShortMultiplicityCode.hyperplane_hosts_at_most_seventeen",
+        "ShortMultiplicityCode.word_weight_at_least_thirty_three",
+        "ShortBasisBound.outside_weight",
+        "ShortBasisBound.basis_weight",
+        "ShortBasisBound.eighteen_equality",
+        "TernaryHostGram.disjoint_host_identity",
+        "TernaryHostGram.three_dvd_disjoint_hosts",
+        "TernaryHostGram.complementary_gram",
+        "TernaryHostGram.complementary_radical",
+        "ShortBlockPacking.seven_weight_bound",
+        "ShortBlockPacking.support_at_least_twenty_nine",
+        "ShortBlockPacking.restricted_blocks_at_twenty_nine",
+        "ShortBlockPacking.weights_at_twenty_nine",
+        "ShortBlockPacking.number_of_fours_at_twenty_nine",
+        "ShortBlockPacking.no_twenty_one_fours",
+        "ShortBlockPacking.forbidden_middle_pairs",
+        "ShortBlockPacking.disjoint_host_pairs"
+      ]
+    }
+  ],
+  "command": "set -euo pipefail; export LEAN_PATH=\"$PWD\"; lean --version; for m in ShortPlanePencils ShortPlaneIncidence ShortPlaneIncidenceAudit ShortMultiplicityCode ShortBasisBound TernaryHostGram ShortBlockPacking ShortBlockPackingAudit; do sha256sum \"$m.lean\"; lean -o \"$m.olean\" \"$m.lean\"; done",
+  "audit_source": "Generate each <module>Audit.lean with the indicated import lines followed by #print axioms for each named declaration, one per line.",
+  "exit_status": 0,
+  "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\nChecking ShortPlanePencils\n5db0c0bad049da81bf3e5f1fff6b019882effd22beaa24e311aabda512391527  ShortPlanePencils.lean\n'ShortPlanePencils.pair_weight_bound' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.three_weight_bound' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.exceptional_at_most' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.common_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlanePencils.positive_fibres_at_thirty_three' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.nine_planes_second_moment' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.nine_planes_capacity' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.threefold_fibre_bound' depends on axioms: [propext, Quot.sound]\nChecking ShortPlaneIncidence\n5d12ee98bc9f359210a877c6be1f2cdeab2caff9b9a6727e295af780271e8300  ShortPlaneIncidence.lean\n'ShortPlaneIncidence.fibre_capacity' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.weight_at_six' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.weight_above_six' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.six_graph_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.three_graph_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.heavy_plane_equality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.twelve_plane_contradiction' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.rank_five_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.rank_five_positive_support' depends on axioms: [propext, Quot.sound]\nChecking ShortPlaneIncidenceAudit\na9f377077e0f488620330380df23613d903a802156c4f490bb00fae6584fd09e  ShortPlaneIncidenceAudit.lean\n'ShortPlanePencils.pair_weight_bound' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.three_weight_bound' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.exceptional_at_most' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.common_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlanePencils.positive_fibres_at_thirty_three' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.nine_planes_second_moment' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.nine_planes_capacity' depends on axioms: [propext, Quot.sound]\n'ShortPlanePencils.threefold_fibre_bound' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.fibre_capacity' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.weight_at_six' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.weight_above_six' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.six_graph_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.three_graph_marginal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.heavy_plane_equality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.twelve_plane_contradiction' depends on axioms: [propext, Quot.sound]\n'ShortPlaneIncidence.rank_five_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortPlaneIncidence.rank_five_positive_support' depends on axioms: [propext, Quot.sound]\nChecking ShortMultiplicityCode\n453a80e63bb64a45d7fc636dbcd5efece94404e42201269ac12a3345c97fb761  ShortMultiplicityCode.lean\n'ShortMultiplicityCode.hyperplane_hosts_at_most_seventeen' depends on axioms: [propext, Quot.sound]\n'ShortMultiplicityCode.word_weight_at_least_thirty_three' depends on axioms: [propext, Quot.sound]\nChecking ShortBasisBound\n4e5532eb38ae58d36b4039d8aac29b43b77ae722722f634a07533083893c5af2  ShortBasisBound.lean\n'ShortBasisBound.outside_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortBasisBound.basis_weight' depends on axioms: [propext, Quot.sound]\n'ShortBasisBound.eighteen_equality' depends on axioms: [propext, Classical.choice, Quot.sound]\nChecking TernaryHostGram\n752c67dac75f659d93d3da2c71b3085bddec1a877b00db68ecfb2e0c3b26004b  TernaryHostGram.lean\n'TernaryHostGram.disjoint_host_identity' depends on axioms: [propext, Quot.sound]\n'TernaryHostGram.three_dvd_disjoint_hosts' depends on axioms: [propext, Quot.sound]\n'TernaryHostGram.complementary_gram' does not depend on any axioms\n'TernaryHostGram.complementary_radical' does not depend on any axioms\nChecking ShortBlockPacking\nd15ec57291dc626dff01a2f51283076c089c4f2378e88f7f5d78078360cea0d6  ShortBlockPacking.lean\n'ShortBlockPacking.seven_weight_bound' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.support_at_least_twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortBlockPacking.restricted_blocks_at_twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortBlockPacking.weights_at_twenty_nine' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.number_of_fours_at_twenty_nine' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.no_twenty_one_fours' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.forbidden_middle_pairs' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.disjoint_host_pairs' depends on axioms: [propext, Quot.sound]\nChecking ShortBlockPackingAudit\n798f0b1e861f2162fc33632771892d52f9ed0b8d9723cdf68e8d4dbc36d2b173  ShortBlockPackingAudit.lean\n'ShortMultiplicityCode.hyperplane_hosts_at_most_seventeen' depends on axioms: [propext, Quot.sound]\n'ShortMultiplicityCode.word_weight_at_least_thirty_three' depends on axioms: [propext, Quot.sound]\n'ShortBasisBound.outside_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortBasisBound.basis_weight' depends on axioms: [propext, Quot.sound]\n'ShortBasisBound.eighteen_equality' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TernaryHostGram.disjoint_host_identity' depends on axioms: [propext, Quot.sound]\n'TernaryHostGram.three_dvd_disjoint_hosts' depends on axioms: [propext, Quot.sound]\n'TernaryHostGram.complementary_gram' does not depend on any axioms\n'TernaryHostGram.complementary_radical' does not depend on any axioms\n'ShortBlockPacking.seven_weight_bound' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.support_at_least_twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortBlockPacking.restricted_blocks_at_twenty_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ShortBlockPacking.weights_at_twenty_nine' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.number_of_fours_at_twenty_nine' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.no_twenty_one_fours' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.forbidden_middle_pairs' depends on axioms: [propext, Quot.sound]\n'ShortBlockPacking.disjoint_host_pairs' depends on axioms: [propext, Quot.sound]\nexit_status=0\n",
+  "scope": "Six research modules and two fresh importing audits. 34 public declarations. The registered MO problem remains open."
+}
