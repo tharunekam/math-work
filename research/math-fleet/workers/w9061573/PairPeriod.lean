@@ -71,3 +71,56 @@ theorem pair_count_full_periods {m n : ℕ} (a b : ℕ) (hm : m ≠ 0) (hn : n �
 #print axioms pair_count_full_periods
 
 end Erdos25PairPeriod
+
+namespace Erdos25PairPeriod
+open Finset
+
+/-- Exact cross-term counts on a common ambient period, including incompatible
+residues and noncoprime moduli. -/
+theorem pair_count_on_period {m n L : ℕ} (a b : ℕ)
+    (hm : m ≠ 0) (hn : n ≠ 0) (dm : m ∣ L) (dn : n ∣ L) :
+    (∑ x ∈ range L, if x ≡ a [MOD m] ∧ x ≡ b [MOD n] then 1 else 0) =
+       if a ≡ b [MOD m.gcd n] then L / m.lcm n else 0 := by
+  obtain ⟨t, ht⟩ := Nat.lcm_dvd dm dn
+  rw [ht, pair_count_full_periods a b hm hn]
+  have hp : 0 < m.lcm n := Nat.pos_of_ne_zero (Nat.lcm_ne_zero hm hn)
+  by_cases agree : a ≡ b [MOD m.gcd n] <;> simp [agree, hp]
+
+/-- Sum of squared hit multiplicities is the full ordered-pair CRT formula.
+Overlapping, equal and incompatible residues are all included. -/
+theorem hit_second_moment {ι : Type*} (I : Finset ι) (q a : ι → ℕ) (L : ℕ)
+    (pos : ∀ i ∈ I, q i ≠ 0) (period : ∀ i ∈ I, q i ∣ L) :
+    (∑ x ∈ range L, (∑ i ∈ I, if x ≡ a i [MOD q i] then (1:ℕ) else 0)^2) =
+      ∑ i ∈ I, ∑ j ∈ I, if a i ≡ a j [MOD (q i).gcd (q j)]
+        then L / (q i).lcm (q j) else 0 := by
+  classical
+  let term := fun x i => if x ≡ a i [MOD q i] then (1:ℕ) else 0
+  let joint := fun x i j => if x ≡ a i [MOD q i] ∧ x ≡ a j [MOD q j] then (1:ℕ) else 0
+  change (∑ x ∈ range L, (∑ i ∈ I, term x i)^2) = _
+  calc
+    _ = ∑ x ∈ range L, ∑ i ∈ I, ∑ j ∈ I, joint x i j := by
+      apply sum_congr rfl
+      intro x _
+      rw [pow_two, sum_mul]
+      apply sum_congr rfl
+      intro i _
+      rw [mul_sum]
+      apply sum_congr rfl
+      intro j _
+      by_cases hi : x ≡ a i [MOD q i] <;> by_cases hj : x ≡ a j [MOD q j] <;>
+        simp [term, joint, hi, hj]
+    _ = ∑ i ∈ I, ∑ j ∈ I, ∑ x ∈ range L, joint x i j := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro i _
+      rw [sum_comm]
+    _ = _ := by
+      apply sum_congr rfl
+      intro i hi
+      apply sum_congr rfl
+      intro j hj
+      exact pair_count_on_period (a i) (a j) (pos i hi) (pos j hj) (period i hi) (period j hj)
+
+#print axioms pair_count_on_period
+#print axioms hit_second_moment
+end Erdos25PairPeriod
