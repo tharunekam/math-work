@@ -1,4 +1,4 @@
-import W57RelativeMaximal
+import W57TriangleFreeLexicographic
 import SkeletonChain.ContactMinimal
 
 open Set Metric EuclideanGeometry
@@ -10,7 +10,7 @@ namespace W57.ActiveConnectivity
 representative with the same cardinality and diameter, maximal against all further
 feasible triangle-free replacements preserving its unit vectors. The labels identify
 every original unit edge with an edge of the new placement of identical displacement. -/
-theorem exists_relative_triangle_free_optimizer {A : Finset ℝ²} {n : ℕ}
+theorem exists_relative_lex_optimizer {A : Finset ℝ²} {n : ℕ}
     (hc : A.card = n) (hA : Erdos99.HasMinDist1 A)
     (hmin : IsMinOn (fun C : Finset ℝ² => diam (C : Set ℝ²))
       {C : Finset ℝ² | C.card = n ∧ Erdos99.HasMinDist1 C} A)
@@ -22,7 +22,7 @@ theorem exists_relative_triangle_free_optimizer {A : Finset ℝ²} {n : ℕ}
         {C : Finset ℝ² | C.card = n ∧ Erdos99.HasMinDist1 C} B ∧
       diam (B : Set ℝ²) = diam (A : Set ℝ²) ∧
       (∀ p ∈ B, ∀ q ∈ B, ∀ r ∈ B, ¬ Erdos99.FormsEquilateralTriangle p q r) ∧
-      TriangleFreeMaximal Q (diam (B : Set ℝ²)) ∧
+      TriangleFreeLexMaximal Q (diam (B : Set ℝ²)) ∧
       KeepsUnitVectors (fun i : A => Complex.orthonormalBasisOneI.repr.symm i.val) Q := by
   classical
   let e := Complex.orthonormalBasisOneI.repr
@@ -38,7 +38,8 @@ theorem exists_relative_triangle_free_optimizer {A : Finset ℝ²} {n : ℕ}
     intro i j k hij hjk hik
     exact htri i i.property j j.property k k.property
       ⟨(hd i j).symm.trans hij, (hd j k).symm.trans hjk, (hd i k).symm.trans hik⟩
-  obtain ⟨Q, hQ, hv⟩ := exists_triangleFreeMaximal hp ht
+  obtain ⟨Q, hLex, hv⟩ := exists_triangleFreeLexMaximal hp ht
+  have hQ := hLex.1
   let F (i : A) := e (Q i)
   have hdist (i j : A) : dist (F i) (F j) = dist (Q i) (Q j) := e.dist_map _ _
   have hinj : Function.Injective F := by
@@ -68,7 +69,7 @@ theorem exists_relative_triangle_free_optimizer {A : Finset ℝ²} {n : ℕ}
   have hm : IsMinOn (fun C : Finset ℝ² => diam (C : Set ℝ²))
       {C : Finset ℝ² | C.card = A.card ∧ Erdos99.HasMinDist1 C} A := by rwa [hc]
   obtain ⟨hB, he⟩ := E99.ContactMinimal.minimizer_of_sep_of_diam_le hA hm hcard hsep hle
-  refine ⟨B, Q, rfl, hcard.trans hc, hB, fun C hC => he.le.trans (hmin hC), he, ?_, (by simpa only [he] using hQ), hv⟩
+  refine ⟨B, Q, rfl, hcard.trans hc, hB, fun C hC => he.le.trans (hmin hC), he, ?_, (by simpa only [he] using hLex), hv⟩
   intro p hp q hq r hr h
   obtain ⟨i, rfl⟩ := hindex hp
   obtain ⟨j, rfl⟩ := hindex hq
@@ -76,6 +77,26 @@ theorem exists_relative_triangle_free_optimizer {A : Finset ℝ²} {n : ℕ}
   exact hQ.2.1 i j k ((hdist i j).symm.trans h.1) ((hdist j k).symm.trans h.2.1)
     ((hdist i k).symm.trans h.2.2)
 
+/-- Retain the unit-maximal consequence without the secondary diameter statistic. -/
+theorem exists_relative_triangle_free_optimizer {A : Finset ℝ²} {n : ℕ}
+    (hc : A.card = n) (hA : Erdos99.HasMinDist1 A)
+    (hmin : IsMinOn (fun C : Finset ℝ² => diam (C : Set ℝ²))
+      {C : Finset ℝ² | C.card = n ∧ Erdos99.HasMinDist1 C} A)
+    (htri : ∀ p ∈ A, ∀ q ∈ A, ∀ r ∈ A, ¬ Erdos99.FormsEquilateralTriangle p q r) :
+    ∃ (B : Finset ℝ²) (Q : A → ℂ),
+      B = Finset.univ.image (fun i => Complex.orthonormalBasisOneI.repr (Q i)) ∧
+      B.card = n ∧ Erdos99.HasMinDist1 B ∧
+      IsMinOn (fun C : Finset ℝ² => diam (C : Set ℝ²))
+        {C : Finset ℝ² | C.card = n ∧ Erdos99.HasMinDist1 C} B ∧
+      diam (B : Set ℝ²) = diam (A : Set ℝ²) ∧
+      (∀ p ∈ B, ∀ q ∈ B, ∀ r ∈ B, ¬ Erdos99.FormsEquilateralTriangle p q r) ∧
+      TriangleFreeMaximal Q (diam (B : Set ℝ²)) ∧
+      KeepsUnitVectors (fun i : A => Complex.orthonormalBasisOneI.repr.symm i.val) Q := by
+  obtain ⟨B,Q,himage,hcard,hsep,hminB,hdiam,htB,hlex,hv⟩ :=
+    exists_relative_lex_optimizer hc hA hmin htri
+  exact ⟨B,Q,himage,hcard,hsep,hminB,hdiam,htB,hlex.1,hv⟩
+
+#print axioms exists_relative_lex_optimizer
 #print axioms exists_relative_triangle_free_optimizer
 
 end W57.ActiveConnectivity
