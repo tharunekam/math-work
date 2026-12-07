@@ -4,200 +4,39 @@
   "raw_erdos132_blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
   "modules": [
     {
+      "module": "PhysicalSeedParameters",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalSeedParameters.lean",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "blob": "d33ef3b55bd409526e46bdfff565b7a653e15608",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "PhysicalMinorCertificate",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMinorCertificate.lean",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "blob": "68d51805e6d6a911e15b3e1760f4f99a7d63c8cc",
+      "internal_prerequisites": [
+        "PhysicalSeedParameters"
+      ]
+    },
+    {
+      "module": "PhysicalCensusSchema",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalCensusSchema.lean",
+      "blob": "55088d76581bb978e10af813192733b57ee5f6fe",
+      "internal_prerequisites": [
+        "PhysicalMinorCertificate"
+      ]
+    },
+    {
       "module": "PlanarGram",
       "checkout": "fleet",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
       "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
       "internal_prerequisites": []
-    },
-    {
-      "module": "CollinearRare",
-      "checkout": "fleet",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
-      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "ReflectionCanonicalRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionCanonicalRare.lean",
-      "blob": "87082ee47db3c43187977093c4f7bb6ada70be2e",
-      "internal_prerequisites": [
-        "CollinearRare"
-      ]
-    },
-    {
-      "module": "ReflectionStarRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionStarRare.lean",
-      "blob": "0397b9dad4e03e3907352c256306d7c05cd4e911",
-      "internal_prerequisites": [
-        "PlanarGram",
-        "ReflectionCanonicalRare"
-      ]
-    },
-    {
-      "module": "ReflectionFourRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionFourRare.lean",
-      "blob": "c059b0d2b5956906e5b828b8f6c77e9f924726d5",
-      "internal_prerequisites": [
-        "ReflectionStarRare"
-      ]
-    },
-    {
-      "module": "EssentialClassUniqueness",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EssentialClassUniqueness.lean",
-      "blob": "0a2fd87085ad155d25382dd53a1702dc65611c56",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "FrequencyBudget",
-      "checkout": "fleet",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
-      "blob": "f058e82d8c5601ea009ea224acd46926295739e0",
-      "internal_prerequisites": [
-        "CollinearRare"
-      ]
-    },
-    {
-      "module": "ReflectionEndpointRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionEndpointRare.lean",
-      "blob": "57ace2e0f233043b47a8c8fdc0167003e1cb5db3",
-      "internal_prerequisites": [
-        "ReflectionCanonicalRare"
-      ]
-    },
-    {
-      "module": "ReflectionAxisRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionAxisRare.lean",
-      "blob": "fed33cf02325ff1219d4d6bde5298cffa926b378",
-      "internal_prerequisites": [
-        "ReflectionCanonicalRare",
-        "FrequencyBudget"
-      ]
-    },
-    {
-      "module": "ReflectionShapeRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionShapeRare.lean",
-      "blob": "d425514606ea8641cfe3c47872c77088dae37f20",
-      "internal_prerequisites": [
-        "ReflectionAxisRare",
-        "ReflectionFourRare"
-      ]
-    },
-    {
-      "module": "RareIsometry",
-      "checkout": "fleet",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RareIsometry.lean",
-      "blob": "f0182fe7d8fc24b3acf25182fafc695a23533727",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "ReflectionApollonius",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionApollonius.lean",
-      "blob": "0c97a9518aed9d7f791f5e53fccbf7c4305380da",
-      "internal_prerequisites": [
-        "PlanarGram"
-      ]
-    },
-    {
-      "module": "ReflectionPartitionRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionPartitionRare.lean",
-      "blob": "26b7e0b055fb0d2659b88a470524980e9bcb3a27",
-      "internal_prerequisites": [
-        "ReflectionApollonius",
-        "ReflectionShapeRare"
-      ]
-    },
-    {
-      "module": "ReflectionAnchoredRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionAnchoredRare.lean",
-      "blob": "b5b8bd750b5ec7dc63a40d57e6449a4a5e2b6350",
-      "internal_prerequisites": [
-        "ReflectionPartitionRare"
-      ]
-    },
-    {
-      "module": "FrozenStarRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenStarRare.lean",
-      "blob": "39cb2d7d8af06c62f2c22033e506073915b5dac0",
-      "internal_prerequisites": [
-        "ReflectionCanonicalRare",
-        "PlanarGram"
-      ]
-    },
-    {
-      "module": "ReflectionAnchorFrame",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionAnchorFrame.lean",
-      "blob": "3201a31dedc4cbd6d24de429eff66d10e94662c2",
-      "internal_prerequisites": [
-        "ReflectionAnchoredRare",
-        "RareIsometry"
-      ]
-    },
-    {
-      "module": "ReflectionClassifiedRare",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionClassifiedRare.lean",
-      "blob": "2386fc7e81a02fa23313a08afd49c8ebb60decea",
-      "internal_prerequisites": [
-        "ReflectionAnchorFrame",
-        "FrozenStarRare"
-      ]
-    },
-    {
-      "module": "TenLocalMarkedSupport",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenLocalMarkedSupport.lean",
-      "blob": "73e3886b667992d18d08c992080c584d6f727a55",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "ReflectionTenCanonical",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionTenCanonical.lean",
-      "blob": "12dfb15c2a32c6c6d353ebd762a2e42264352dc9",
-      "internal_prerequisites": [
-        "ReflectionClassifiedRare",
-        "TenLocalMarkedSupport"
-      ]
-    },
-    {
-      "module": "FrozenAnchorLaws",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenAnchorLaws.lean",
-      "blob": "01a3adb1736ede1b179a48259e4dcbc4b7e1aaba",
-      "internal_prerequisites": [
-        "ReflectionAnchorFrame"
-      ]
-    },
-    {
-      "module": "FrozenTripleAlgebra",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenTripleAlgebra.lean",
-      "blob": "b152d8b08a97f6484a44e2d7eb95f75dd341e349",
-      "internal_prerequisites": [
-        "ReflectionAnchorFrame"
-      ]
-    },
-    {
-      "module": "FrozenTripleFrame",
-      "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenTripleFrame.lean",
-      "blob": "442e4efc083f808ca53810e6835f1c7077c843ab",
-      "internal_prerequisites": [
-        "FrozenTripleAlgebra"
-      ]
     },
     {
       "module": "RealResidueGram",
@@ -208,22 +47,6 @@
       "internal_prerequisites": [
         "PlanarGram"
       ]
-    },
-    {
-      "module": "OneResidueGram",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/OneResidueGram.lean",
-      "checkout": "evidence",
-      "commit": "8bad8385e734d064a15a70457c60223462617558",
-      "blob": "b6ee13cd525b9abb6420d8a1c85ee1f2d04e73c9",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "PhysicalMinorCertificate",
-      "checkout": "evidence",
-      "commit": "5f7d48e723d269268cf748b94e8070c32d92177a",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMinorCertificate.lean",
-      "blob": "40d7f5f93a914ca1b618d1c60b5ca36d479c2cea",
-      "internal_prerequisites": []
     },
     {
       "module": "PhysicalMinorSound",
@@ -247,14 +70,12 @@
       ]
     },
     {
-      "module": "FrozenTripleLaws",
+      "module": "OneResidueGram",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/OneResidueGram.lean",
       "checkout": "evidence",
-      "commit": "a1d672e080ce83b2eff24e679a61eb35c5ee05e6",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenTripleLaws.lean",
-      "blob": "38a1834773821e95cf14a7a905cc9415d12e5f08",
-      "internal_prerequisites": [
-        "FrozenTripleFrame"
-      ]
+      "commit": "8bad8385e734d064a15a70457c60223462617558",
+      "blob": "b6ee13cd525b9abb6420d8a1c85ee1f2d04e73c9",
+      "internal_prerequisites": []
     },
     {
       "module": "FourPhysicalMarks",
@@ -268,286 +89,175 @@
       ]
     },
     {
-      "module": "PhysicalGraphBits",
+      "module": "ReflectionApollonius",
       "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "9319d7781dc0174900646b1f0d274bddd314d9fc",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphBits.lean",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionApollonius.lean",
+      "blob": "0c97a9518aed9d7f791f5e53fccbf7c4305380da",
       "internal_prerequisites": [
-        "PhysicalMinorCertificate"
+        "PlanarGram"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "ReflectionCanonicalRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionCanonicalRare.lean",
+      "blob": "87082ee47db3c43187977093c4f7bb6ada70be2e",
+      "internal_prerequisites": [
+        "CollinearRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "FrequencyBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0",
+      "internal_prerequisites": [
+        "CollinearRare"
       ]
     },
     {
-      "module": "PhysicalGraphSeeds",
+      "module": "ReflectionAxisRare",
       "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "2d8841c01e37960410c9918fc6272197a6292071",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphSeeds.lean",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionAxisRare.lean",
+      "blob": "fed33cf02325ff1219d4d6bde5298cffa926b378",
       "internal_prerequisites": [
-        "PhysicalGraphBits"
-      ]
+        "ReflectionCanonicalRare",
+        "FrequencyBudget"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
     },
     {
-      "module": "PhysicalGraphOccurrence",
+      "module": "ReflectionStarRare",
       "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "507808ef3eca2b490d21a4904adf223ef60b2ec6",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphOccurrence.lean",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionStarRare.lean",
+      "blob": "0397b9dad4e03e3907352c256306d7c05cd4e911",
       "internal_prerequisites": [
-        "PhysicalGraphBits"
-      ]
+        "PlanarGram",
+        "ReflectionCanonicalRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
     },
     {
-      "module": "MarkedSeedTemplates",
+      "module": "ReflectionFourRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionFourRare.lean",
+      "blob": "c059b0d2b5956906e5b828b8f6c77e9f924726d5",
+      "internal_prerequisites": [
+        "ReflectionStarRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "ReflectionShapeRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionShapeRare.lean",
+      "blob": "d425514606ea8641cfe3c47872c77088dae37f20",
+      "internal_prerequisites": [
+        "ReflectionAxisRare",
+        "ReflectionFourRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "ReflectionPartitionRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionPartitionRare.lean",
+      "blob": "26b7e0b055fb0d2659b88a470524980e9bcb3a27",
+      "internal_prerequisites": [
+        "ReflectionApollonius",
+        "ReflectionShapeRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "ReflectionAnchoredRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionAnchoredRare.lean",
+      "blob": "b5b8bd750b5ec7dc63a40d57e6449a4a5e2b6350",
+      "internal_prerequisites": [
+        "ReflectionPartitionRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "RareIsometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RareIsometry.lean",
+      "blob": "f0182fe7d8fc24b3acf25182fafc695a23533727",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "ReflectionAnchorFrame",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionAnchorFrame.lean",
+      "blob": "3201a31dedc4cbd6d24de429eff66d10e94662c2",
+      "internal_prerequisites": [
+        "ReflectionAnchoredRare",
+        "RareIsometry"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "FrozenAnchorLaws",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenAnchorLaws.lean",
+      "blob": "01a3adb1736ede1b179a48259e4dcbc4b7e1aaba",
+      "internal_prerequisites": [
+        "ReflectionAnchorFrame"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "FrozenTripleAlgebra",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenTripleAlgebra.lean",
+      "blob": "b152d8b08a97f6484a44e2d7eb95f75dd341e349",
+      "internal_prerequisites": [
+        "ReflectionAnchorFrame"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "FrozenTripleFrame",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenTripleFrame.lean",
+      "blob": "442e4efc083f808ca53810e6835f1c7077c843ab",
+      "internal_prerequisites": [
+        "FrozenTripleAlgebra"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "FrozenTripleLaws",
       "checkout": "evidence",
       "commit": "a1d672e080ce83b2eff24e679a61eb35c5ee05e6",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MarkedSeedTemplates.lean",
-      "blob": "758957d3d8e9104f6f785bfec74254111fe679c8",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenTripleLaws.lean",
+      "blob": "38a1834773821e95cf14a7a905cc9415d12e5f08",
       "internal_prerequisites": [
-        "TenLocalMarkedSupport"
+        "FrozenTripleFrame"
       ]
     },
     {
       "module": "PhysicalCensusLaws",
       "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "da9500b8f7f49a011f410781dc37c24c0d5e9d98",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCensusLaws.lean",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "blob": "6ce36fa415049220258ce8e6b7f6aac2b78429fd",
       "internal_prerequisites": [
+        "PhysicalCensusSchema",
         "DyadicPhysicalMinors",
         "FourPhysicalMarks",
         "FrozenAnchorLaws",
         "FrozenTripleLaws"
-      ]
-    },
-    {
-      "module": "SixTerminalColours",
-      "checkout": "sixgraph",
-      "commit": "4443db98f3dab8ca4468b0ef5d58ab97003fc0b4",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean",
-      "blob": "77de329baead029ee5e914102709a17ebc39b68d",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "QuadraticPaletteAlgebra",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteAlgebra.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "5298a2d3d14a6d97968e3cdf8166e858c0732ae9",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "PaletteFiniteCore",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteFiniteCore.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "598bb9023c8afc3cebbfc644df37aa115f9d74fb",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "LineProjectionSquare",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LineProjectionSquare.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "98b730b48a81d9b3b133dde4bd5faa7cfba07934",
-      "internal_prerequisites": [
-        "QuadraticPaletteAlgebra"
-      ]
-    },
-    {
-      "module": "HeronFrameAlgebra",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameAlgebra.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "e0a22be1f4c5337bbefb0958bb7a8d139b12d1d3",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "SixTerminalBoolean",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SixTerminalBoolean.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "b6d106f515296cb73024370978f7a3f820d89486",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "HeronFrameTransport",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameTransport.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "e9710196722ad0168f47e1b06ee4fd67c00a2420",
-      "internal_prerequisites": [
-        "HeronFrameAlgebra"
-      ]
-    },
-    {
-      "module": "RealHeronChart",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RealHeronChart.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "77c9e39c031c612ec70fc1efb3dd236c70b70968",
-      "internal_prerequisites": [
-        "HeronFrameTransport"
-      ]
-    },
-    {
-      "module": "EuclideanHeronFrame",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EuclideanHeronFrame.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "b9f540d163433f12227a29a7927a52f5ed804077",
-      "internal_prerequisites": [
-        "HeronFrameTransport",
-        "PlanarGram"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteField",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteField.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "1a29ab81e3a79f176a41ae0e88d13d167dc53ddb",
-      "internal_prerequisites": [
-        "QuadraticPaletteAlgebra"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteFrames",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteFrames.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "6aa1628687e30dad04c17e72bcb43cbf950864ea",
-      "internal_prerequisites": [
-        "QuadraticPaletteField"
-      ]
-    },
-    {
-      "module": "QuadraticPalettePlane",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPalettePlane.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "ae3da5fe300e0b159f8326f282917d4d12a33810",
-      "internal_prerequisites": [
-        "QuadraticPaletteFrames",
-        "PlanarGram"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteSites",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteSites.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "ef2c504069a3444e6323ee52542c593309f11f02",
-      "internal_prerequisites": [
-        "QuadraticPalettePlane"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteGraph",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteGraph.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "ef7de90138f2e4da8370b4b3c4020b5e86134712",
-      "internal_prerequisites": [
-        "SixTerminalColours"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteLines",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteLines.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "7c9b12d1ec049b1fc6f6b18ca8f35f948df26e99",
-      "internal_prerequisites": [
-        "QuadraticPaletteSites"
-      ]
-    },
-    {
-      "module": "SixQuadraticPalette",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixQuadraticPalette.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "942619131b61f0bad307aa1977b605e4bae9e298",
-      "internal_prerequisites": [
-        "QuadraticPaletteSites",
-        "SixTerminalColours"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteConclusion",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteConclusion.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "8957a41a8ece24db62f8e39bc1038a8860bd0ff8",
-      "internal_prerequisites": [
-        "QuadraticPaletteLines",
-        "QuadraticPaletteGraph",
-        "SixQuadraticPalette"
-      ]
-    },
-    {
-      "module": "NonflatPaletteFrame",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/NonflatPaletteFrame.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "8cc1e343eead482c8c2d9db7520195d92c1fbfeb",
-      "internal_prerequisites": [
-        "LineProjectionSquare",
-        "QuadraticPaletteConclusion"
-      ]
-    },
-    {
-      "module": "QuadraticPaletteFinset",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteFinset.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "c6c5c6541489368b214b512be9941e967b46255f",
-      "internal_prerequisites": [
-        "QuadraticPaletteConclusion"
-      ]
-    },
-    {
-      "module": "ConjugatePalettePlane",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ConjugatePalettePlane.lean",
-      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
-      "checkout": "evidence",
-      "blob": "6dd525af0012a30016b56d42768cb6df76263a7d",
-      "internal_prerequisites": [
-        "NonflatPaletteFrame",
-        "RealHeronChart",
-        "EuclideanHeronFrame"
-      ]
-    },
-    {
-      "module": "QuadraticRealConjugation",
-      "checkout": "evidence",
-      "commit": "9da319f22ce9155e5831ba6f0707011e658c2c8e",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticRealConjugation.lean",
-      "blob": "4e9dbdee06b30023499477abb9b6194ed88139fb",
-      "internal_prerequisites": [
-        "QuadraticPaletteField"
-      ]
-    },
-    {
-      "module": "PhysicalPaletteRealization",
-      "checkout": "evidence",
-      "commit": "fb709a0b44371a1c3c4a89789c6609b2c3c79db6",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalPaletteRealization.lean",
-      "blob": "627755f7b6ccd72e2bbfeb1fc0a50ad60d9b2707",
-      "internal_prerequisites": [
-        "QuadraticRealConjugation",
-        "ConjugatePalettePlane",
-        "QuadraticPaletteConclusion"
-      ]
-    },
-    {
-      "module": "FiniteForeignPalette",
-      "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "759498a8f1b0bfa026292d5784208bd1a4a78d2e",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FiniteForeignPalette.lean",
-      "internal_prerequisites": [
-        "PhysicalPaletteRealization"
       ]
     },
     {
@@ -558,60 +268,26 @@
       "internal_prerequisites": [
         "PhysicalMinorCertificate"
       ],
-      "lane": -1
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
     },
     {
-      "module": "PhysicalMinorWitness",
+      "module": "PhysicalCatalogueCore",
       "checkout": "evidence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMinorWitness.lean",
-      "blob": "e2206d4ed9aaff46ab22d62324eac7eb056058c8",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalCatalogueCore.lean",
+      "blob": "11060e3806b09c1e609e6427478eb81ae6bb56f2",
       "internal_prerequisites": [
         "PhysicalMinorCatalogue"
-      ],
-      "lane": -1
-    },
-    {
-      "module": "PhysicalSeedOccurrence",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalSeedOccurrence.lean",
-      "blob": "dea12339e90df05e79535985cd5a4328d367baee",
-      "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
-      "internal_prerequisites": [
-        "PhysicalGraphSeeds",
-        "PhysicalGraphOccurrence",
-        "MarkedSeedTemplates"
       ]
     },
     {
-      "module": "PhysicalCensusSelections",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCensusSelections.lean",
-      "blob": "7c5525d4ebf10e6c8f322d7a5b436e6861b669c6",
+      "module": "PhysicalPathRows",
       "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalPathRows.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "d25e04678355ff736836a53343927aeecba090e7",
       "internal_prerequisites": [
-        "PhysicalGraphOccurrence",
-        "PhysicalCensusLaws"
-      ]
-    },
-    {
-      "module": "PhysicalCensusReadout",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCensusReadout.lean",
-      "blob": "b8e7636bea8943f801a0510d70ede476aa63e6f8",
-      "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
-      "internal_prerequisites": [
-        "PhysicalCensusSelections"
-      ]
-    },
-    {
-      "module": "PhysicalCertificateDecode",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCertificateDecode.lean",
-      "blob": "a96d2e052441c0ff49271cb90ce4d6a9d304240a",
-      "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
-      "internal_prerequisites": [
-        "PhysicalCensusReadout",
-        "PhysicalMinorCatalogue"
+        "PhysicalCatalogueCore"
       ]
     },
     {
@@ -622,17 +298,6 @@
       "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
       "internal_prerequisites": [
         "PhysicalDirect_seedPath_0"
-      ]
-    },
-    {
-      "module": "PhysicalAll_seedMatching",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/physical-residue/PhysicalAll_seedMatching.lean",
-      "blob": "0944f34840b49a9e0ab191698bc1e3d2d2a304c7",
-      "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
-      "internal_prerequisites": [
-        "PhysicalDirect_seedMatching_0",
-        "PhysicalDirect_seedMatching_1"
       ]
     },
     {
@@ -708,14 +373,14 @@
       ]
     },
     {
-      "module": "PhysicalCatalogueInduction",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/physical-residue/PhysicalCatalogueInduction.lean",
-      "blob": "4519a388db1ee2a88f0752630865d556b94c18b4",
+      "module": "PhysicalPathChecks",
       "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/physical-residue/PhysicalPathChecks.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "ce37eec39f3874bc4e8c7e9fcb7d994213794da1",
       "internal_prerequisites": [
+        "PhysicalPathRows",
         "PhysicalAll_seedPath",
-        "PhysicalAll_seedMatching",
         "PhysicalAll_n5",
         "PhysicalAll_n6",
         "PhysicalAll_n7",
@@ -724,15 +389,376 @@
       ]
     },
     {
-      "module": "DyadicTenClassification",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DyadicTenClassification.lean",
-      "blob": "acd83e8b152fd16dc2c491fe43bbce2db5674a85",
+      "module": "MarkedSeedCore",
       "checkout": "evidence",
-      "commit": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MarkedSeedCore.lean",
+      "blob": "3dbf373cdde98e731f8904f4ed8e5517d4f2cc36",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "PhysicalMatchingMinor",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMatchingMinor.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "dcdf4f0b14374aaf3bbde9fd5b20d52914ac28cf",
       "internal_prerequisites": [
-        "PhysicalCatalogueInduction",
+        "PhysicalCensusSchema",
+        "MarkedSeedCore"
+      ]
+    },
+    {
+      "module": "PhysicalGraphBits",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphBits.lean",
+      "blob": "9319d7781dc0174900646b1f0d274bddd314d9fc",
+      "internal_prerequisites": [
+        "PhysicalMinorCertificate"
+      ]
+    },
+    {
+      "module": "PhysicalGraphOccurrence",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphOccurrence.lean",
+      "blob": "8d37fa7ce29996ad2d99570356bdaed2ddca5141",
+      "internal_prerequisites": [
+        "PhysicalGraphBits"
+      ]
+    },
+    {
+      "module": "PhysicalCensusSelections",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCensusSelections.lean",
+      "blob": "2f7567f2db0ee2442ff7e65313fe08d25d859652",
+      "internal_prerequisites": [
+        "PhysicalGraphOccurrence",
+        "PhysicalCensusSchema"
+      ]
+    },
+    {
+      "module": "PhysicalCensusReadout",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCensusReadout.lean",
+      "blob": "ab8f9b1383045c474474bba4adf9bec60fe4016f",
+      "internal_prerequisites": [
+        "PhysicalCensusSelections"
+      ]
+    },
+    {
+      "module": "PhysicalCertificateDecode",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalCertificateDecode.lean",
+      "blob": "b3c529684a6ac94e778497afcf70b46490a5c2f4",
+      "internal_prerequisites": [
+        "PhysicalCensusReadout",
+        "PhysicalMinorCatalogue"
+      ]
+    },
+    {
+      "module": "PhysicalGraphSeeds",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphSeeds.lean",
+      "blob": "18de202a35d30c06b380ca56141de87b816a5ff6",
+      "internal_prerequisites": [
+        "PhysicalGraphBits"
+      ]
+    },
+    {
+      "module": "PhysicalSeedOccurrence",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalSeedOccurrence.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "496ac6c59bcfa86a2a11efcf87992e069f2778dc",
+      "internal_prerequisites": [
+        "PhysicalGraphSeeds",
+        "PhysicalGraphOccurrence",
+        "MarkedSeedCore"
+      ]
+    },
+    {
+      "module": "PhysicalTenGraphCore",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalTenGraphCore.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "acbd4fecab29ed085a8b54d50e45e24257467429",
+      "internal_prerequisites": [
+        "PhysicalPathRows",
+        "PhysicalMatchingMinor",
         "PhysicalCertificateDecode",
         "PhysicalSeedOccurrence"
+      ]
+    },
+    {
+      "module": "PhysicalTenGraph",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalTenGraph.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "2e88c0baaa3d9e0cf2a598f68ae13d91deef5de8",
+      "internal_prerequisites": [
+        "PhysicalPathChecks",
+        "PhysicalTenGraphCore"
+      ]
+    },
+    {
+      "module": "DyadicTenClassification",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DyadicTenClassification.lean",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "blob": "766e94c661cf6efdcfc27a40596ed155573afc51",
+      "internal_prerequisites": [
+        "PhysicalCensusLaws",
+        "PhysicalTenGraph"
+      ]
+    },
+    {
+      "module": "FrozenStarRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FrozenStarRare.lean",
+      "blob": "39cb2d7d8af06c62f2c22033e506073915b5dac0",
+      "internal_prerequisites": [
+        "ReflectionCanonicalRare",
+        "PlanarGram"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "ReflectionClassifiedRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionClassifiedRare.lean",
+      "blob": "2386fc7e81a02fa23313a08afd49c8ebb60decea",
+      "internal_prerequisites": [
+        "ReflectionAnchorFrame",
+        "FrozenStarRare"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "TenLocalMarkedSupport",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenLocalMarkedSupport.lean",
+      "blob": "73e3886b667992d18d08c992080c584d6f727a55",
+      "internal_prerequisites": [],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "ReflectionTenCanonical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionTenCanonical.lean",
+      "blob": "12dfb15c2a32c6c6d353ebd762a2e42264352dc9",
+      "internal_prerequisites": [
+        "ReflectionClassifiedRare",
+        "TenLocalMarkedSupport"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
+    },
+    {
+      "module": "QuadraticPaletteAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteAlgebra.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "5298a2d3d14a6d97968e3cdf8166e858c0732ae9",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "QuadraticPaletteField",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteField.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "1a29ab81e3a79f176a41ae0e88d13d167dc53ddb",
+      "internal_prerequisites": [
+        "QuadraticPaletteAlgebra"
+      ]
+    },
+    {
+      "module": "QuadraticRealConjugation",
+      "checkout": "evidence",
+      "commit": "9da319f22ce9155e5831ba6f0707011e658c2c8e",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticRealConjugation.lean",
+      "blob": "4e9dbdee06b30023499477abb9b6194ed88139fb",
+      "internal_prerequisites": [
+        "QuadraticPaletteField"
+      ]
+    },
+    {
+      "module": "LineProjectionSquare",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/LineProjectionSquare.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "98b730b48a81d9b3b133dde4bd5faa7cfba07934",
+      "internal_prerequisites": [
+        "QuadraticPaletteAlgebra"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteFrames",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteFrames.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "6aa1628687e30dad04c17e72bcb43cbf950864ea",
+      "internal_prerequisites": [
+        "QuadraticPaletteField"
+      ]
+    },
+    {
+      "module": "QuadraticPalettePlane",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPalettePlane.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "ae3da5fe300e0b159f8326f282917d4d12a33810",
+      "internal_prerequisites": [
+        "QuadraticPaletteFrames",
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteSites",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteSites.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "ef2c504069a3444e6323ee52542c593309f11f02",
+      "internal_prerequisites": [
+        "QuadraticPalettePlane"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteLines",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteLines.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "7c9b12d1ec049b1fc6f6b18ca8f35f948df26e99",
+      "internal_prerequisites": [
+        "QuadraticPaletteSites"
+      ]
+    },
+    {
+      "module": "SixTerminalColours",
+      "checkout": "sixgraph",
+      "commit": "4443db98f3dab8ca4468b0ef5d58ab97003fc0b4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean",
+      "blob": "77de329baead029ee5e914102709a17ebc39b68d",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "QuadraticPaletteGraph",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/QuadraticPaletteGraph.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "ef7de90138f2e4da8370b4b3c4020b5e86134712",
+      "internal_prerequisites": [
+        "SixTerminalColours"
+      ]
+    },
+    {
+      "module": "SixQuadraticPalette",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixQuadraticPalette.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "942619131b61f0bad307aa1977b605e4bae9e298",
+      "internal_prerequisites": [
+        "QuadraticPaletteSites",
+        "SixTerminalColours"
+      ]
+    },
+    {
+      "module": "QuadraticPaletteConclusion",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/QuadraticPaletteConclusion.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "8957a41a8ece24db62f8e39bc1038a8860bd0ff8",
+      "internal_prerequisites": [
+        "QuadraticPaletteLines",
+        "QuadraticPaletteGraph",
+        "SixQuadraticPalette"
+      ]
+    },
+    {
+      "module": "NonflatPaletteFrame",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/NonflatPaletteFrame.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "8cc1e343eead482c8c2d9db7520195d92c1fbfeb",
+      "internal_prerequisites": [
+        "LineProjectionSquare",
+        "QuadraticPaletteConclusion"
+      ]
+    },
+    {
+      "module": "HeronFrameAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameAlgebra.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "e0a22be1f4c5337bbefb0958bb7a8d139b12d1d3",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "HeronFrameTransport",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HeronFrameTransport.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "e9710196722ad0168f47e1b06ee4fd67c00a2420",
+      "internal_prerequisites": [
+        "HeronFrameAlgebra"
+      ]
+    },
+    {
+      "module": "RealHeronChart",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RealHeronChart.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "77c9e39c031c612ec70fc1efb3dd236c70b70968",
+      "internal_prerequisites": [
+        "HeronFrameTransport"
+      ]
+    },
+    {
+      "module": "EuclideanHeronFrame",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EuclideanHeronFrame.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "b9f540d163433f12227a29a7927a52f5ed804077",
+      "internal_prerequisites": [
+        "HeronFrameTransport",
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "ConjugatePalettePlane",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ConjugatePalettePlane.lean",
+      "commit": "79b19079f2aa9e1eac5b5d38c9a156faf8e1ce75",
+      "checkout": "evidence",
+      "blob": "6dd525af0012a30016b56d42768cb6df76263a7d",
+      "internal_prerequisites": [
+        "NonflatPaletteFrame",
+        "RealHeronChart",
+        "EuclideanHeronFrame"
+      ]
+    },
+    {
+      "module": "PhysicalPaletteRealization",
+      "checkout": "evidence",
+      "commit": "fb709a0b44371a1c3c4a89789c6609b2c3c79db6",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalPaletteRealization.lean",
+      "blob": "627755f7b6ccd72e2bbfeb1fc0a50ad60d9b2707",
+      "internal_prerequisites": [
+        "QuadraticRealConjugation",
+        "ConjugatePalettePlane",
+        "QuadraticPaletteConclusion"
+      ]
+    },
+    {
+      "module": "FiniteForeignPalette",
+      "checkout": "evidence",
+      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
+      "blob": "759498a8f1b0bfa026292d5784208bd1a4a78d2e",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FiniteForeignPalette.lean",
+      "internal_prerequisites": [
+        "PhysicalPaletteRealization"
       ]
     },
     {
@@ -745,16 +771,6 @@
         "DyadicTenClassification",
         "ReflectionTenCanonical",
         "FiniteForeignPalette"
-      ]
-    },
-    {
-      "module": "PhysicalKernelTags",
-      "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "9a3583c8d27d525ba33bdb9f5210037de4be4517",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalKernelTags.lean",
-      "internal_prerequisites": [
-        "PhysicalMinorWitness"
       ]
     },
     {
@@ -812,43 +828,23 @@
       ]
     },
     {
-      "module": "PositiveForeignPowers",
+      "module": "PhysicalMinorWitness",
       "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "a2a9f80db079c2730a310711ace91697834f9337",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PositiveForeignPowers.lean",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMinorWitness.lean",
+      "blob": "e2206d4ed9aaff46ab22d62324eac7eb056058c8",
       "internal_prerequisites": [
-        "FiniteForeignPalette"
-      ]
+        "PhysicalMinorCatalogue"
+      ],
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5"
     },
     {
-      "module": "FivePositiveRatio",
+      "module": "PhysicalKernelTags",
       "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "3fe4b4fdc63e92959043b28152bc7c78d06b8087",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FivePositiveRatio.lean",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalKernelTags.lean",
+      "blob": "9a3583c8d27d525ba33bdb9f5210037de4be4517",
       "internal_prerequisites": [
-        "PlanarGram"
-      ]
-    },
-    {
-      "module": "TotallyPositiveRealization",
-      "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "2fdad94b3b08a4ab06e65dd5661bf9a194c870f8",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TotallyPositiveRealization.lean",
-      "internal_prerequisites": [
-        "PlanarGram"
-      ]
-    },
-    {
-      "module": "TotallyPositiveSample",
-      "checkout": "evidence",
-      "commit": "cdb86ad4bdbfad42a23dd6216cb0dc478f10719b",
-      "blob": "24373b1f132bf20e0d67eaa25e90892899f369f9",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TotallyPositiveSample.lean",
-      "internal_prerequisites": [
-        "TotallyPositiveRealization"
+        "PhysicalMinorWitness"
       ]
     }
   ],
@@ -857,16 +853,6 @@
       "module": "PhysicalDirect_seedPath_0",
       "source_blob": "7303c06a78ff650c94e1d36ff2cf19a25adadd26",
       "lane": 0
-    },
-    {
-      "module": "PhysicalDirect_seedMatching_0",
-      "source_blob": "3693ecf6991f3e6a27a4bd734237f541bfbad5c2",
-      "lane": 1
-    },
-    {
-      "module": "PhysicalDirect_seedMatching_1",
-      "source_blob": "7eebbb3a862d82938987dfb1bc43bcda8d0775f2",
-      "lane": 2
     },
     {
       "module": "PhysicalDirect_n5_0",
@@ -1004,5 +990,5 @@
       "lane": 5
     }
   ],
-  "target": "The actual canonical finite dyadic foreign-square multiplier bound after an exhaustive ten-site geometric classification"
+  "target": "Canonical ten-subset rarity from a signed matching minor, 48,704 path and extension checks, all geometric terminals, and the foreign dyadic or common-residue palette hypotheses."
 }

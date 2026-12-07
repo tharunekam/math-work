@@ -1,5 +1,5 @@
 {
-  "target": "Stock core verification of the ten-site graph theorem conditional on three explicit finite certificate obligations, including all six decoding cases, actual prefix relabellings, both structural seed families, terminal leaves and one fully checked 128-witness path block.",
+  "target": "Stock core verification of the ten-site graph theorem from two finite input predicates, the signed matching minor, all six decoding cases, prefix relabellings, all 52 terminal geometric triples and one fully checked 128-witness path block.",
   "modules": [
     {
       "module": "PhysicalSeedParameters",
@@ -7,14 +7,6 @@
       "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalSeedParameters.lean",
       "blob": "d33ef3b55bd409526e46bdfff565b7a653e15608",
-      "internal_prerequisites": []
-    },
-    {
-      "module": "MarkedSeedCore",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MarkedSeedCore.lean",
-      "blob": "3dbf373cdde98e731f8904f4ed8e5517d4f2cc36",
       "internal_prerequisites": []
     },
     {
@@ -28,16 +20,6 @@
       ]
     },
     {
-      "module": "PhysicalGraphBits",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphBits.lean",
-      "blob": "9319d7781dc0174900646b1f0d274bddd314d9fc",
-      "internal_prerequisites": [
-        "PhysicalMinorCertificate"
-      ]
-    },
-    {
       "module": "PhysicalMinorCatalogue",
       "checkout": "evidence",
       "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
@@ -45,46 +27,6 @@
       "blob": "c1330ce555f766a178db690a747b264ed445aeca",
       "internal_prerequisites": [
         "PhysicalMinorCertificate"
-      ]
-    },
-    {
-      "module": "PhysicalCensusSchema",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalCensusSchema.lean",
-      "blob": "55088d76581bb978e10af813192733b57ee5f6fe",
-      "internal_prerequisites": [
-        "PhysicalMinorCertificate"
-      ]
-    },
-    {
-      "module": "PhysicalGraphSeeds",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphSeeds.lean",
-      "blob": "18de202a35d30c06b380ca56141de87b816a5ff6",
-      "internal_prerequisites": [
-        "PhysicalGraphBits"
-      ]
-    },
-    {
-      "module": "PhysicalMinorWitness",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMinorWitness.lean",
-      "blob": "e2206d4ed9aaff46ab22d62324eac7eb056058c8",
-      "internal_prerequisites": [
-        "PhysicalMinorCatalogue"
-      ]
-    },
-    {
-      "module": "PhysicalGraphOccurrence",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphOccurrence.lean",
-      "blob": "8d37fa7ce29996ad2d99570356bdaed2ddca5141",
-      "internal_prerequisites": [
-        "PhysicalGraphBits"
       ]
     },
     {
@@ -98,6 +40,65 @@
       ]
     },
     {
+      "module": "PhysicalPathRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalPathRows.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "d25e04678355ff736836a53343927aeecba090e7",
+      "internal_prerequisites": [
+        "PhysicalCatalogueCore"
+      ]
+    },
+    {
+      "module": "PhysicalCensusSchema",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalCensusSchema.lean",
+      "blob": "55088d76581bb978e10af813192733b57ee5f6fe",
+      "internal_prerequisites": [
+        "PhysicalMinorCertificate"
+      ]
+    },
+    {
+      "module": "MarkedSeedCore",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MarkedSeedCore.lean",
+      "blob": "3dbf373cdde98e731f8904f4ed8e5517d4f2cc36",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "PhysicalMatchingMinor",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMatchingMinor.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "dcdf4f0b14374aaf3bbde9fd5b20d52914ac28cf",
+      "internal_prerequisites": [
+        "PhysicalCensusSchema",
+        "MarkedSeedCore"
+      ]
+    },
+    {
+      "module": "PhysicalGraphBits",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphBits.lean",
+      "blob": "9319d7781dc0174900646b1f0d274bddd314d9fc",
+      "internal_prerequisites": [
+        "PhysicalMinorCertificate"
+      ]
+    },
+    {
+      "module": "PhysicalGraphOccurrence",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphOccurrence.lean",
+      "blob": "8d37fa7ce29996ad2d99570356bdaed2ddca5141",
+      "internal_prerequisites": [
+        "PhysicalGraphBits"
+      ]
+    },
+    {
       "module": "PhysicalCensusSelections",
       "checkout": "evidence",
       "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
@@ -106,38 +107,6 @@
       "internal_prerequisites": [
         "PhysicalGraphOccurrence",
         "PhysicalCensusSchema"
-      ]
-    },
-    {
-      "module": "PhysicalKernelTags",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalKernelTags.lean",
-      "blob": "9a3583c8d27d525ba33bdb9f5210037de4be4517",
-      "internal_prerequisites": [
-        "PhysicalMinorWitness"
-      ]
-    },
-    {
-      "module": "PhysicalDirect_seedPath_0",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/physical-residue/PhysicalDirect_seedPath_0.lean",
-      "blob": "7303c06a78ff650c94e1d36ff2cf19a25adadd26",
-      "internal_prerequisites": [
-        "PhysicalMinorWitness"
-      ]
-    },
-    {
-      "module": "PhysicalSeedOccurrence",
-      "checkout": "evidence",
-      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalSeedOccurrence.lean",
-      "blob": "61de611b24fdb9345eda8a88c694282f56f00737",
-      "internal_prerequisites": [
-        "PhysicalGraphSeeds",
-        "PhysicalGraphOccurrence",
-        "MarkedSeedCore"
       ]
     },
     {
@@ -162,15 +131,68 @@
       ]
     },
     {
-      "module": "PhysicalTenGraphCore",
+      "module": "PhysicalGraphSeeds",
       "checkout": "evidence",
       "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
-      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalTenGraphCore.lean",
-      "blob": "fa27c46dd5bd14844fd21337fa39bc0dd2d0f39c",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalGraphSeeds.lean",
+      "blob": "18de202a35d30c06b380ca56141de87b816a5ff6",
       "internal_prerequisites": [
-        "PhysicalCatalogueCore",
+        "PhysicalGraphBits"
+      ]
+    },
+    {
+      "module": "PhysicalSeedOccurrence",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalSeedOccurrence.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "496ac6c59bcfa86a2a11efcf87992e069f2778dc",
+      "internal_prerequisites": [
+        "PhysicalGraphSeeds",
+        "PhysicalGraphOccurrence",
+        "MarkedSeedCore"
+      ]
+    },
+    {
+      "module": "PhysicalTenGraphCore",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalTenGraphCore.lean",
+      "commit": "de46488a884274c2a916950ed09a53e7e8072cf5",
+      "blob": "acbd4fecab29ed085a8b54d50e45e24257467429",
+      "internal_prerequisites": [
+        "PhysicalPathRows",
+        "PhysicalMatchingMinor",
         "PhysicalCertificateDecode",
         "PhysicalSeedOccurrence"
+      ]
+    },
+    {
+      "module": "PhysicalMinorWitness",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalMinorWitness.lean",
+      "blob": "e2206d4ed9aaff46ab22d62324eac7eb056058c8",
+      "internal_prerequisites": [
+        "PhysicalMinorCatalogue"
+      ]
+    },
+    {
+      "module": "PhysicalKernelTags",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalKernelTags.lean",
+      "blob": "9a3583c8d27d525ba33bdb9f5210037de4be4517",
+      "internal_prerequisites": [
+        "PhysicalMinorWitness"
+      ]
+    },
+    {
+      "module": "PhysicalDirect_seedPath_0",
+      "checkout": "evidence",
+      "commit": "055dd2333c3960513583152bc56b71ceb4d99e00",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/physical-residue/PhysicalDirect_seedPath_0.lean",
+      "blob": "7303c06a78ff650c94e1d36ff2cf19a25adadd26",
+      "internal_prerequisites": [
+        "PhysicalMinorWitness"
       ]
     }
   ]
