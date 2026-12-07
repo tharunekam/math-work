@@ -8,7 +8,7 @@ parser.add_argument('--output-dir',type=Path,default=d/'word-candidate')
 args=parser.parse_args()
 first=args.operand_source
 original=first.read_text()
-modules=['PackedWordLanes','WordCountBlock','WideWordCount','ByteWordCount','WordMaskQuotient','WordMaskFast','WordRankWindow','WordCountComplete']
+modules=['PackedWordLanes','WordCountBlock','WideWordCount','ByteWordCount','WordMaskQuotient','WordMaskFast','WordRankWindow','WordCountComplete','WordCountChunked']
 def clean(text):
     text=re.sub(r'^module\n','',text)
     text=re.sub(r'^(public )?import .+\n','',text,flags=re.M)
@@ -36,15 +36,15 @@ bridge='''private theorem word_rank_eq (mask n : ℕ) :
     cases mask.testBit n <;> rfl
 
 private noncomputable def planePop (z n : ℕ) : ℕ :=
-  if n < 65535 then W844.PackedWordLanes.packedChunk z n else H1P2E.ecnt z n
+  if n ≤ 524286 then W844.PackedWordLanes.packedCount z n else H1P2E.ecnt z n
 
 private theorem planePop_eq {z n : ℕ} (hz : z < 2^n) :
     planePop z n = H1P2E.ecnt z n := by
   unfold planePop
   split
   · rename_i h
-    rw [W844.PackedWordLanes.packedChunk_eq _ _ h, word_rank_eq,
-      H1P2E.ecnt_spec (N := n) hz (by omega) le_rfl]
+    rw [W844.PackedWordLanes.packedCount_eq, word_rank_eq,
+      H1P2E.ecnt_spec (N := n) hz h le_rfl]
   · rfl
 
 '''
@@ -55,6 +55,13 @@ assert candidate.split('namespace W844Interval4_1',1)[1]==original.split('namesp
 raw=candidate.encode()
 out=args.output_dir/'proofs'/first.name
 out.parent.mkdir(parents=True,exist_ok=True);out.write_bytes(raw)
-info={'candidate':out.relative_to(args.output_dir).as_posix(),'bytes':len(raw),'source_sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest(),'canonical_target':'proofs/'+first.name,'numeric_tail_equal_to_operand_source':True,'original_numeric_checkpoints':30,'source_modules':[{ 'module':n, 'source_sha256':hashlib.sha256((d/(n+'.lean')).read_bytes()).hexdigest()} for n in ['PrefixPlaneSums']+modules],'kernel_status':'Native Lean accepted all nine general modules with standard axioms','status':'The exact registered file awaits the original canonical checker'}
+native_ok = True
+for name in ['PrefixPlaneSums'] + modules:
+    report = json.loads((d / (name + '.receipt.json')).read_text())
+    digest = hashlib.sha256((d / (name + '.lean')).read_bytes()).hexdigest()
+    native_ok = native_ok and report['exit'] == 0 and report['source_sha256'] == digest
+kernel_status = ('Native Lean accepted all ten general modules with standard axioms'
+                 if native_ok else 'Awaiting the exact current general-module receipts')
+info={'candidate':out.relative_to(args.output_dir).as_posix(),'bytes':len(raw),'source_sha256':hashlib.sha256(raw).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\x00'+raw).hexdigest(),'canonical_target':'proofs/'+first.name,'numeric_tail_equal_to_operand_source':True,'original_numeric_checkpoints':30,'source_modules':[{ 'module':n, 'source_sha256':hashlib.sha256((d/(n+'.lean')).read_bytes()).hexdigest()} for n in ['PrefixPlaneSums']+modules],'kernel_status':kernel_status,'status':'The exact registered file awaits the original canonical checker'}
 (args.output_dir/'manifest.json').write_text(json.dumps(info,indent=2)+'\n')
 print(json.dumps(info),flush=True)

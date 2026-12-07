@@ -1,0 +1,23 @@
+{
+  "start": "2026-12-07T03:35:58.510279+00:00",
+  "end": "2026-12-07T03:36:33.488828+00:00",
+  "command": [
+    "/workspace/scratch/6a9c5f33a3f9/native-lean/toolchains/lean-4.33.1-linux/bin/lean",
+    "-j",
+    "1",
+    "-M",
+    "750",
+    "-o",
+    "WordCountChunked.olean",
+    "WordCountChunked.lean"
+  ],
+  "seconds": 34.979,
+  "exit": 1,
+  "maximum_rss_kib": 425272,
+  "user_cpu_seconds": 0.949,
+  "system_cpu_seconds": 0.443,
+  "source_sha256": "59b8f7a1780e1e4de6e681e5b563f01ed38b817720331d82e073d15c260695da",
+  "stdout": "WordCountChunked.lean:42:44: error(lean.unknownIdentifier): Unknown identifier `countBlocks`\n\nNote: A private declaration `countBlocks` (from the current module) exists but would need to be public to access here.\nWordCountChunked.lean:45:2: error: Type mismatch\n  countBlocks_eq ?m.2 ?m.3 ?m.4 ?m.5\nhas type\n  countBlocks ?m.2 ?m.3 ?m.4 = rank ?m.3 ?m.4\nbut is expected to have type\n  packedCount mask width = rank mask width\nWordCountChunked.lean:45:27: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 0\n  a \u2265 0\n  a - 65520*b \u2265 65521\nwhere\n a := \u2191?m.4\n b := \u2191?m.2\n'W844.PackedWordLanes.packedCount_eq' depends on axioms: [propext, sorryAx]\n",
+  "stderr": "",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

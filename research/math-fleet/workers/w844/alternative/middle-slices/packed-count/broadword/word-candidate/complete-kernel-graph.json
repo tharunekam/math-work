@@ -1,6 +1,6 @@
 {
   "status": "NATIVE_KERNEL_ACCEPTED",
-  "conclusion": "For every natural mask and every width less than 65535, W844.PackedWordLanes.packedChunk mask width equals the number of its set bits below width.",
+  "conclusion": "For every natural mask and width, W844.PackedWordLanes.packedCount equals the number of its set bits below that width. Each internal word-count window has at most 65520 bits. Seven literal numerical tests include widths 65520, 65535, 65536 and 524286.",
   "native_version": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
   "finite_basis": "The 256 byte values are checked with decide +kernel. Word decomposition proves all 65536 words, then induction proves the full arbitrary finite window.",
   "registered_candidate_status": "The direct first-window source is assembled with the original 30 numerical rows and awaits its own original checker.",
@@ -356,6 +356,124 @@
           "file": "WordCountComplete.ir.sig",
           "bytes": 176,
           "sha256": "e78da132735f85243cfa1f362f49e0dea1c2b7fcdec34c0bf02fc898637e24f0"
+        }
+      ]
+    },
+    {
+      "module": "WordCountChunked",
+      "source_bytes": 1908,
+      "source_sha256": "23f1a93c50f31ac367a9674cb15991ea9e220396ad82773801a3ebae5890059e",
+      "source_git_blob": "9b61ca578fa91b501e77e20cfe2422c53c4408f7",
+      "receipt_sha256": "a31513da48413a2aeb6cba3aaedf5d4a1d9e36677947e18b12f8185cf71d6935",
+      "exit": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "objects": [
+        {
+          "file": "WordCountChunked.olean",
+          "bytes": 42744,
+          "sha256": "f28b0602e9ea04d0dcee657d0339b0a088de73366beec0a282a875cd8d1efa31"
+        },
+        {
+          "file": "WordCountChunked.olean.private",
+          "bytes": 107296,
+          "sha256": "fbb6029dcfcf937d8f3f6bb5d03897c021c45adbc6b595777dcd322eafa67b58"
+        },
+        {
+          "file": "WordCountChunked.olean.server",
+          "bytes": 2184,
+          "sha256": "233b48d89976abdf7b7c834f5386b5d8d7a31f52f86db201a61ea8bb48761718"
+        },
+        {
+          "file": "WordCountChunked.ir",
+          "bytes": 8816,
+          "sha256": "039820389f16396044ec9d36237bf330560a0b6929476fef8758a2103038f19f"
+        },
+        {
+          "file": "WordCountChunked.ir.sig",
+          "bytes": 176,
+          "sha256": "ddd4b87dab83d6114641c66f121edd59070fb1c98b1fe5853d58ff3367e33c3a"
+        }
+      ]
+    },
+    {
+      "module": "WordPopFinset",
+      "source_bytes": 938,
+      "source_sha256": "20d1132e3c60e4cb6450044e4c712b0fa1a7d2ee7d2c741131e83c37bd5259c9",
+      "source_git_blob": "3486487c84cdd3a612dbe2f7ea7162b17073abe6",
+      "receipt_sha256": "de8863b5204476406443e4a61205909e3f1174ef0188bed639c5c35e596a5df1",
+      "exit": 0,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "objects": [
+        {
+          "file": "WordPopFinset.olean",
+          "bytes": 8848,
+          "sha256": "71d1fddd6f3425f37fa7dcdc19a102a3b843397699327ba5a40645ee69ac8319"
+        },
+        {
+          "file": "WordPopFinset.olean.private",
+          "bytes": 18424,
+          "sha256": "deef81ca80a48b97eb0d7186159140bfab107e793af0121b0642d8f613f90442"
+        },
+        {
+          "file": "WordPopFinset.olean.server",
+          "bytes": 824,
+          "sha256": "e186675c34b4b2211e5fb6cb9586d0d3e0a628518d23ec4a95eb54e15a2a02c6"
+        },
+        {
+          "file": "WordPopFinset.ir",
+          "bytes": 1992,
+          "sha256": "71fa4033da9f9209d45700db271310c9d14e75852898bd79ed9721db1b27d57a"
+        },
+        {
+          "file": "WordPopFinset.ir.sig",
+          "bytes": 176,
+          "sha256": "3a17ed2e82702212b7afd7eef42cd7f8d02c31c61de681cbff2200d57c31cc27"
+        }
+      ]
+    },
+    {
+      "module": "WordCountBoundary",
+      "source_bytes": 1010,
+      "source_sha256": "7ce28795979ebdac38e6d63c62fd53fb3f7df05c5a3c7c27198ccf194ae47891",
+      "source_git_blob": "ae11622710ebf0e99a7d19d04ef45c2013391f4c",
+      "receipt_sha256": "821412c5a1e085864be951d0f73d34e1b77ffefb9fb7c9dacc11e4fb89e5e104",
+      "exit": 0,
+      "axioms": [
+        "propext"
+      ],
+      "objects": [
+        {
+          "file": "WordCountBoundary.olean",
+          "bytes": 9408,
+          "sha256": "307a9c62565ce99344d35e01af87859b19856e2f41849a86e7324b895c9618c4"
+        },
+        {
+          "file": "WordCountBoundary.olean.private",
+          "bytes": 4352,
+          "sha256": "d713246e12bf95d928c22c18be958c45852e32aa72d90f1c5bdaef5404ff75c5"
+        },
+        {
+          "file": "WordCountBoundary.olean.server",
+          "bytes": 832,
+          "sha256": "ffafc81622dce37e5f5a961ed4d1ebca0531e0d553c98d495c260e8e38bdde46"
+        },
+        {
+          "file": "WordCountBoundary.ir",
+          "bytes": 1304,
+          "sha256": "8556bc02dcc17bd76561d1973dfaee0b532af02143d51905fea13aebc314413b"
+        },
+        {
+          "file": "WordCountBoundary.ir.sig",
+          "bytes": 176,
+          "sha256": "aff02b608f49fb662928c4646a97b6c4d2579ffdd2b5ad526aee23ac4e524b98"
         }
       ]
     }

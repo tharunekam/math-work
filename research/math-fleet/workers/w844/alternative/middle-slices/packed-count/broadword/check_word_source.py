@@ -16,7 +16,7 @@ if (bounded.ENDPOINT, bounded.PART) != (4, 1):
 
 manifest = json.loads((folder / "word-candidate" / "manifest.json").read_text())
 source = (folder / "word-candidate" / manifest["candidate"]).read_bytes()
-expected_blob = "7c674490548c8f1572fce9927ae0ef8ac7e04a8b"
+expected_blob = "cf7c4baf7eba968e0583dca06204b9c5a8bf2902"
 blob = hashlib.sha1(b"blob " + str(len(source)).encode() + b"\0" + source).hexdigest()
 if (manifest["canonical_target"] != os.environ["PROOF"]
         or blob != expected_blob or blob != manifest["git_blob"]
