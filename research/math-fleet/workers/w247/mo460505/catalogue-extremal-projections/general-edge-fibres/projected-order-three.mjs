@@ -60,6 +60,8 @@ function completeH6(orb,pent,cap=2e7){
  go(0,0,0n);return{nodes,complete:nodes<=cap,solutions,byK,parts,short:S.length,full:H.length};
 }
 
+export {sectionParity,frameAlgebra,superGroups,centralPartitions,supportOrbits,completeH6};
+if(import.meta.url===new URL(process.argv[1],'file:').href){
 const V=[0,1,2,3,4,5],perm=a=>a.length?a.flatMap(x=>perm(a.filter(v=>v!==x)).map(p=>[x,...p])):[[]],S=perm(V),E=V.flatMap((x,j)=>V.slice(j+1).map(y=>''+x+y));
 const group=frameAlgebra(S),supergroups=superGroups(S,group),small=[];let nodesS=0,nodesC=0;
 for(const h of supergroups){const p=centralPartitions(S,h.H);if(h.H.length===3){assert.equal(p.count,15876);assert.equal(p.rows.length,132);continue;}if(!p.rows.length)continue;assert.equal(h.H.length,6);const O=supportOrbits(E,h.H,S);for(const q of p.rows){const z=completeH6(O,q);assert(z.complete);assert.equal(z.solutions.length,0);if(p.rows.length===12)nodesS+=z.nodes;else nodesC+=z.nodes;}small.push(p.rows.length);}
@@ -67,7 +69,5 @@ assert.deepEqual([supergroups.length,small.sort((a,b)=>a-b),nodesS,nodesC],[23,[
 const model=skeleton(published().blocks);const order=p=>{let q=V.slice(),n=0;do{q=q.map(i=>p[i]);n++;}while(q.some((v,i)=>v!==i));return n;};const g=model.perms.find(h=>order(h.v)===6).v,H=[V];while(H.length<6)H.push(H.at(-1).map(v=>g[v]));
 const lookup=new Map(S.map((p,i)=>[p.join(''),i]));const O=supportOrbits(E,H.map(h=>lookup.get(h.join(''))),S),q=model.rows.filter(r=>r.f>=0).map(r=>({f:r.f-60,e:r.edges}));const control=completeH6(O,q),tag=rows=>rows.map(r=>r.slice().sort((a,b)=>a-b).join(',')).sort().join(';');
 assert(control.complete);assert.equal(control.solutions.length,52);assert(control.solutions.some(R=>tag(R)===tag(model.rows.filter(r=>r.f<0).map(r=>r.edges))));
-console.log(JSON.stringify({supergroups:23,cyclicCompatible:132,eligibleLargerGroups:small,symmetricSearchNodes:nodesS,cyclicSearchNodes:nodesC,controlSkeletons:control.solutions.length}));export {sectionParity,frameAlgebra,superGroups,centralPartitions,supportOrbits,completeH6};
-if(import.meta.url===new URL(process.argv[1],'file:').href){
-
+console.log(JSON.stringify({supergroups:23,cyclicCompatible:132,eligibleLargerGroups:small,symmetricSearchNodes:nodesS,cyclicSearchNodes:nodesC,controlSkeletons:control.solutions.length}));
 }
