@@ -16,7 +16,10 @@ for name in sys.argv[1:]:
     with (d/(name+'.stdout')).open('w') as stdout,(d/(name+'.stderr')).open('w') as stderr:
         proc=subprocess.Popen(args,env=original,cwd=d,stdout=stdout,stderr=stderr)
         _,code,usage=os.wait4(proc.pid,0)
-    result={'start':begin,'end':now(),'command':args,'seconds':round(time.monotonic()-start,3),'exit':os.waitstatus_to_exitcode(code),'maximum_rss_kib':usage.ru_maxrss,'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'stdout':(d/(name+'.stdout')).read_text(),'stderr':(d/(name+'.stderr')).read_text(),'lean':subprocess.check_output([lean,'--version'],text=True).strip()}
-    (d/(name+'.receipt.json')).write_text(json.dumps(result,indent=2)+'\n')
+    result={'start':begin,'end':now(),'command':args,'seconds':round(time.monotonic()-start,3),'exit':os.waitstatus_to_exitcode(code),'maximum_rss_kib':usage.ru_maxrss,'user_cpu_seconds':round(usage.ru_utime,3),'system_cpu_seconds':round(usage.ru_stime,3),'source_sha256':hashlib.sha256(src.read_bytes()).hexdigest(),'stdout':(d/(name+'.stdout')).read_text(),'stderr':(d/(name+'.stderr')).read_text(),'lean':subprocess.check_output([lean,'--version'],text=True).strip()}
+    receipt_path = d/(name+'.receipt.json')
+    pending = receipt_path.with_suffix('.pending')
+    pending.write_text(json.dumps(result,indent=2)+'\n')
+    pending.replace(receipt_path)
     print(name,result['exit'],result['seconds'],result['stdout'][-1300:],result['stderr'][-200:],flush=True)
     if result['exit']!=0:sys.exit(1)
