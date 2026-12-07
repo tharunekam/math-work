@@ -55,6 +55,18 @@ export function interiorWeights(sites, primes, budget = 85) {
         if(witness)return witness;
       }
     }
+    if (iteration >= 8 && iteration % 3 === 2) {
+      const coverage = new Float64Array(n);
+      for (let g = 0; g < groups.length; g++) {
+        const rows = groups[g];
+        const probabilities = rows.map(row => 1 / (x[n + g] - rowDot(row, x)));
+        const norm = probabilities.reduce((a, b) => a + b, 0);
+        for (let j = 0; j < rows.length; j++) {
+          for (const i of rows[j]) coverage[i] += probabilities[j] / norm;
+        }
+      }
+      if (coverage.every(v => v > 1 + 1e-8)) return null;
+    }
     hess.fill(0);grad.fill(0);
     for(let i=0;i<n;i++){grad[i]=-1/x[i];hess[i*m+i]=1/(x[i]*x[i]);}
     for(let g=0;g<groups.length;g++){
