@@ -1,0 +1,12 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path");
+const {quotientForPair,verifyCurveChain}=require("./verify-226-prime.js");
+const {pairProjection}=require("./verify-two-residuals.js");
+const read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n),"utf8"));
+const r=read("318-digit-receipt.json"),c=read("318-digit-certificate.json"),z=read("318-digit-incidence.json");
+if(verifyCurveChain(c.links,c.leaf).root!==z.prime||r.quotient_factors.length!==3)throw Error("Incorrect root");
+if(r.quotient_factors.reduce((n,v)=>n*BigInt(v),1n)!==quotientForPair(29,31,3))throw Error("Incorrect primitive product");
+const earlier=new Set([...read("pair-incidences.json"),...read("period-factor-incidences.json")].map(p=>p.prime));
+if(r.quotient_factors.some(v=>v!==z.prime&&!earlier.has(v)))throw Error("Uncertified factor");
+for(const direct of [false,true])if(JSON.stringify(pairProjection(z.support,z.mode,z.prime,direct))!==JSON.stringify([z.prime,z.mode,z.full,z.partial]))throw Error("Incidence mismatch");
+console.log(JSON.stringify({links:c.links.length,prime_digits:z.prime.length,exact_period:5394,certified_cap:3}));
