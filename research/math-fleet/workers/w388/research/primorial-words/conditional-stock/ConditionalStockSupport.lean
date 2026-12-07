@@ -24,7 +24,8 @@ private theorem enough_rows (rows : List Nat) (n : Nat) (enough : n≤rows.lengt
   induction rows generalizing n with
   | nil =>
     have eq : n=0 := by simp only [List.length_nil] at enough; omega
-    simp only [eq,emptyHistories,sumOverRows,if_pos rfl,Nat.zero_lt_one]
+    subst n
+    decide
   | cons d ds ih =>
     have hd := (valid d (List.mem_cons_self ..)).1
     have cap (x : Nat) (hx : x∈ds) := valid x (List.mem_cons_of_mem d hx)
@@ -42,7 +43,7 @@ private theorem enough_rows (rows : List Nat) (n : Nat) (enough : n≤rows.lengt
       change 0 < (d-(n+1))*emptyHistories (n+1) ds+(n+1)*emptyHistories (n+1-1) ds
       have e : n+1-1=n := by omega
       rw [e]
-      omega
+      exact Nat.lt_of_lt_of_le hit (Nat.le_add_left _ _)
 
 /-- With positive row alphabets in which all n initial sites are distinct, there exists a
     completion deleting them all exactly when there are at least n rows. -/

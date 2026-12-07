@@ -71,7 +71,7 @@ theorem factorial_count (rows : List Nat) (n r : Nat) (valid : ∀ d ∈ rows, n
       (d-n)*(falling n r*productAfter r ds) + n*(falling (n-1) r*productAfter r ds)
           = ((d-n)*falling n r+n*falling (n-1) r)*productAfter r ds := by
             rw [Nat.add_mul,Nat.mul_assoc,Nat.mul_assoc]
-      _ = ((d-r)*falling n r)*productAfter r ds := congrArg _ (one_row n d r hd)
+      _ = ((d-r)*falling n r)*productAfter r ds := congrArg (fun a : Nat => a * productAfter r ds) (one_row n d r hd)
       _ = falling n r*((d-r)*productAfter r ds) := by
         rw [Nat.mul_comm (d-r) (falling n r),Nat.mul_assoc]
 

@@ -28,7 +28,7 @@ private theorem bounded_surjective (n : Nat) (f : Nat → Nat)
   | zero => omega
   | succ n ih =>
     let c := f n
-    have hc : c ≤ n := into n (by omega)
+    have hc : c ≤ n := Nat.le_of_lt_succ (into n (Nat.lt_succ_self n))
     cases Classical.em (z=c) with
     | inl equal => exact ⟨n,by omega,equal.symm⟩
     | inr diff =>
@@ -38,7 +38,7 @@ private theorem bounded_surjective (n : Nat) (f : Nat → Nat)
         omega
       let g := fun i => compress c (f i)
       have into' (x : Nat) (hx : x < n) : g x < n :=
-        compress_bound (into x (by omega)) hc (om x hx)
+        compress_bound (Nat.le_of_lt_succ (into x (by omega))) hc (om x hx)
       have inj' (x y : Nat) (hx : x<n) (hy : y<n) (eq : g x=g y) : x=y :=
         inj _ _ (by omega) (by omega) (compress_cancel (om x hx) (om y hy) eq)
       obtain ⟨x,hx,eq⟩ := ih g into' inj' (compress c z)
