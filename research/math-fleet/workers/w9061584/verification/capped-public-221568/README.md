@@ -1,0 +1,1 @@
+The mathematically accepted public proof exceeded 13 GiB in an independent cgroup v2 replay with no swap. The capped run produced no verdict. Its peak exactly matched memory.max. The original unrestricted checker receipt is preserved in publication/. The smaller verifier must pass a complete capped replay before the submitted head is updated.
