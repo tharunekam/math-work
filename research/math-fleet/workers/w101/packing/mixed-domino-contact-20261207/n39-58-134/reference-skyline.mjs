@@ -1,4 +1,4 @@
-export function relaxGeometry(base,missing,free,side,limit){
+export function relaxGeometry(base,missing,free,side,limit,checkPartial){
  const labels=base.map(t=>t[0]).concat(missing);
  const n=labels.length,all=(1<<n)-1, fixed=new Set(base.filter(t=>!free.includes(t[0])).map(t=>t[0]));
  const XP=Array(n).fill(0),YP=Array(n).fill(0),XS=Array(n).fill(0),YS=Array(n).fill(0);
@@ -33,6 +33,7 @@ export function relaxGeometry(base,missing,free,side,limit){
   if(!(reach&bits[stop-X]))return false;
   const xl=new Int16Array(n),yl=new Int16Array(n),xh=new Int16Array(n),yh=new Int16Array(n);
   if(!axisBounds(orderX,x,XP,XS,W,rem,xl,xh)||!axisBounds(orderY,y,YP,YS,H,rem,yl,yh))return false;
+  if(checkPartial && !checkPartial({labels,rem,side,xl,xh,yl,yh,skyline,verticalPredecessors:YP,X,Y,stop}))return false;
   for(const z of order){
    const bit=1<<z,k=labels[z];if(!(rem&bit)||(YP[z]&rem)||X<xl[z]||Y<yl[z]||X>xh[z]||Y>yh[z])continue;
    for(let w=k;w<=k+1;w++){const h=2*k+1-w;if(X+w>stop||Y+h>side)continue;
