@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/AbsoluteStar.lean'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/AbsoluteStarCosines.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/AbsoluteStarPhysical.lean'
       - '.github/workflows/w50-absolute-star-intervals.yml'
   workflow_dispatch:
 permissions:
@@ -58,14 +59,15 @@ jobs:
           set -euo pipefail
           lean --version | tee version.txt
           export LEAN_PATH="$PWD:$LEAN_PATH"
-          sha256sum AbsoluteStar.lean AbsoluteStarCosines.lean > source-sha256.txt
-          for name in AbsoluteStar AbsoluteStarCosines; do
+          sha256sum AbsoluteStar.lean AbsoluteStarCosines.lean AbsoluteStarPhysical.lean > source-sha256.txt
+          for name in AbsoluteStar AbsoluteStarCosines AbsoluteStarPhysical; do
             lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; exit 1; }
             cat "$name.log"
             if grep -E 'sorryAx|warning:|error:' "$name.log"; then exit 1; fi
           done
           grep -F 'Erdos132.AbsoluteStar.every_star_has_a_larger_conjugate_interval' AbsoluteStar.log
           grep -F 'Erdos132.AbsoluteStar.physical_cosine_intervals' AbsoluteStarCosines.log
+          grep -F 'Erdos132.AbsoluteStar.genuine_714_conjugate_violations' AbsoluteStarPhysical.log
           sha256sum AbsoluteStar*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
