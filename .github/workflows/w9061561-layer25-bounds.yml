@@ -1,0 +1,112 @@
+name: W9061561 exact 25-digit extrema and low-output certificate
+on:
+  push:
+    branches: [research/math-fleet/w9061561]
+    paths:
+      - research/math-fleet/workers/w9061561/runs/layer25-bounds/**
+      - .github/workflows/w9061561-layer25-bounds.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      PACKET: research/math-fleet/workers/w9061561/runs/layer25-bounds
+      ORIGINAL: research/math-fleet/workers/w125/growth/layer-minimum/LayerMinimum24.lean
+      BOOTSTRAP: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Check out the exact current source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061561/runs/layer25-bounds
+      - name: Check out the previously verified W125 dependency
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 10c6121f255eb1c9949a64e682ded03cddce6b77
+          path: original
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w125/growth/layer-minimum
+      - name: Fetch the pinned compiler bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+      - name: Replay the finite certificate and compare every interval
+        run: |
+          set -euo pipefail
+          mkdir -p results kernel
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C original rev-parse HEAD)" = 10c6121f255eb1c9949a64e682ded03cddce6b77
+          node --version > results/node-version.txt
+          node "evidence/$PACKET/layer25-bounds.js" > results/computational-receipt.json
+          cmp "evidence/$PACKET/computational-receipt.json" results/computational-receipt.json
+      - name: Install the exact Lean 4.33.1 kernel
+        run: |
+          set -euo pipefail
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  runtime/$BOOTSTRAP" | sha256sum --check
+          sh "runtime/$BOOTSTRAP" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          echo leanprover/lean4:v4.33.1 > kernel/lean-toolchain
+          (cd kernel && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+      - name: Compile both original Lean modules and audit the exact declarations
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_PATH="$PWD/kernel"
+          cp "original/$ORIGINAL" kernel/LayerMinimum24.lean
+          cp "evidence/$PACKET/LayerExtrema25.lean" kernel/LayerExtrema25.lean
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os, re, subprocess
+          output = Path("results")
+          permitted = {"propext", "Classical.choice", "Quot.sound"}
+          receipt = {"research_commit": os.environ["GITHUB_SHA"],
+                     "original_source_commit": "10c6121f255eb1c9949a64e682ded03cddce6b77",
+                     "lean": (output / "lean-version.txt").read_text().strip(),
+                     "commands": [], "axioms": {}, "status": "checking"}
+          def save():
+              (output / "kernel-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          save()
+          for name in ["LayerMinimum24", "LayerExtrema25"]:
+              source = (Path("kernel") / (name + ".lean")).read_bytes()
+              assert not re.search(rb"\b(sorry|admit|axiom|unsafe|native_decide)\b", source)
+              command = ["lean", "-DwarningAsError=true", "-o", name + ".olean", name + ".lean"]
+              result = subprocess.run(command, cwd="kernel", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              log = result.stdout.decode()
+              print("+", " ".join(command), flush=True)
+              print(log, end="", flush=True)
+              (output / (name + ".log")).write_bytes(result.stdout)
+              receipt["commands"].append({"command": command, "sha256": hashlib.sha256(source).hexdigest(),
+                                          "exit": result.returncode, "stdout": log})
+              save()
+              if result.returncode or re.search(r"\b(?:error|warning):", log):
+                  raise SystemExit(1)
+          for name in ["minimum", "maximum", "attained"]:
+              theorem = "A087597.LayerExtrema25." + name
+              pattern = "'" + re.escape(theorem) + r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
+              match = re.search(pattern, log)
+              assert match, theorem
+              used = {a.strip() for a in (match.group(1) or "").split(",") if a.strip()}
+              assert used <= permitted, (theorem, used)
+              receipt["axioms"][theorem] = sorted(used)
+          receipt["status"] = "passed"
+          save()
+          PY
+      - name: Preserve output and kernel transcript
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061561-layer25-bounds-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
