@@ -1,3 +1,4 @@
+import SmallCardinalUnions
 import CardinalReservoirs
 import RowInteraction
 
@@ -5,14 +6,6 @@ namespace OrdinalRay
 
 open Cardinal Ordinal Set SimpleGraph
 open scoped Cardinal
-
-/-- A union of at most κ sets of size at most κ has size at most κ. -/
-theorem mk_iUnion_le_infinite_cardinal {I X : Type} {κ : Cardinal.{0}} (infinite : ℵ₀ ≤ κ) (bound : #I ≤ κ) (S : I → Set X)
-    (pieces : ∀ i, #(S i) ≤ κ) : #(⋃ i, S i) ≤ κ := by
-  have upper : (⨆ i, #(S i)) ≤ κ := ciSup_le' pieces
-  exact (Cardinal.mk_iUnion_le S).trans (calc
-    #I * (⨆ i, #(S i)) ≤ κ * κ := by gcongr
-    _ = κ := Cardinal.mul_eq_self infinite)
 
 /-- A graph with neighborhoods of size at most κ has connected
 components of size at most κ, irrespective of the total vertex set. -/
@@ -102,7 +95,6 @@ theorem simultaneous_all_cardinal_rows {I V : Type} {κ : Cardinal.{0}} (infinit
 
 end OrdinalRay
 
-#print axioms OrdinalRay.mk_iUnion_le_infinite_cardinal
 #print axioms OrdinalRay.component_mk_le_infinite_cardinal
 #print axioms OrdinalRay.interaction_degree_le_infinite_cardinal
 #print axioms OrdinalRay.simultaneous_all_cardinal_rows

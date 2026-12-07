@@ -1,4 +1,6 @@
 import SmallClosedSets
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Order.Zorn
 
 namespace OrdinalRay
 

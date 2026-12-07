@@ -1,4 +1,5 @@
 import CountableRowStars
+import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 namespace OrdinalRay
 

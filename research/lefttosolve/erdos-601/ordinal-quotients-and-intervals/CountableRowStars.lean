@@ -1,5 +1,6 @@
 import Ray
-import Mathlib
+import Mathlib.Data.Prod.Lex
+import Mathlib.SetTheory.Cardinal.Pigeonhole
 
 namespace OrdinalRay
 

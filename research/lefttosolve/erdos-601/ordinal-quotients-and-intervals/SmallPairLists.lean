@@ -1,4 +1,5 @@
-import CardinalGraphRows
+import SmallCardinalUnions
+import Mathlib.SetTheory.Cardinal.Cofinality.Ordinal
 
 namespace OrdinalRay
 

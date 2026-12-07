@@ -1,6 +1,6 @@
 import SmallPairLists
-import SeparatedRaylessReservoirs
-import RowInteraction
+import RaylessEdgeLists
+import RowInteractionGraph
 
 namespace OrdinalRay
 

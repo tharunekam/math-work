@@ -1,4 +1,4 @@
-import CardinalGraphRows
+import SmallCardinalUnions
 
 namespace OrdinalRay
 
