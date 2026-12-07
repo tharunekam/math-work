@@ -1,0 +1,55 @@
+WilsonFreeEnergy.lean:33:58: error: Tactic `rfl` failed: equality lhs
+  Real.exp (s x) * ((Real.exp (s x))⁻¹ * Z⁻¹)
+is not definitionally equal to rhs
+  Real.exp (s x) * (Z⁻¹ * (Real.exp (s x))⁻¹)
+
+X : Type u_1
+inst✝¹ : MeasurableSpace X
+μ : Measure X
+inst✝ : IsProbabilityMeasure μ
+s : X → ℝ
+hs : Measurable s
+Z : ℝ
+hZ : 0 < Z
+hm : Measurable fun x => ENNReal.ofReal (Real.exp (-s x) / Z)
+x : X
+⊢ Real.exp (s x) * ((Real.exp (s x))⁻¹ * Z⁻¹) = Real.exp (s x) * (Z⁻¹ * (Real.exp (s x))⁻¹)
+WilsonFreeEnergy.lean:35:35: error(lean.unknownIdentifier): Unknown identifier `measureReal_univ`
+WilsonFreeEnergy.lean:24:96: error: unsolved goals
+X : Type u_1
+inst✝¹ : MeasurableSpace X
+μ : Measure X
+inst✝ : IsProbabilityMeasure μ
+s : X → ℝ
+hs : Measurable s
+Z : ℝ
+hZ : 0 < Z
+hm : Measurable fun x => ENNReal.ofReal (Real.exp (-s x) / Z)
+cancel : ∀ (x : X), (ENNReal.ofReal (Real.exp (-s x) / Z)).toReal • Real.exp (s x) = Z⁻¹
+⊢ μ.real univ • Z⁻¹ = Z⁻¹
+WilsonFreeEnergy.lean:35:52: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [cancel, integral_const, measureReal_univ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonFreeEnergy.lean:64:4: error: Type mismatch: After simplification, term
+  exponential_tilt prior s (Continuous.measurable hs) hz
+ has type
+  (∫ (x : Configuration g l),
+      Real.exp
+        (β *
+          wilsonEnergy
+            x) ∂(Measure.pi fun x => haar).withDensity fun x => ENNReal.ofReal (Real.exp (-(β * wilsonEnergy x)) / Z)) =
+    Z⁻¹
+but is expected to have type
+  (∫ (U : Configuration g l),
+      Real.exp
+        (β *
+          wilsonEnergy
+            U) ∂(Measure.pi fun x => haar).withDensity fun U =>
+        ENNReal.ofReal
+          (Real.exp (-(β * wilsonEnergy U)) /
+            ∫ (V : Configuration g l), Real.exp (-(β * wilsonEnergy V)) ∂Measure.pi fun x => haar)) =
+    Z⁻¹
