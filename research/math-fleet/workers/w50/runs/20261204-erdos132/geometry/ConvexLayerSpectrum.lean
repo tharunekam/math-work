@@ -1,0 +1,100 @@
+import AltmanPublished
+import OMAReductions.R_erdos_132_R2
+
+namespace Erdos132.ConvexLayerSpectrum
+
+open scoped Classical
+open OMA.S_erdos_132 (rareDistances)
+
+private abbrev Plane := EuclideanSpace ℝ (Fin 2)
+private noncomputable def lengths (A : Finset Plane) := A.offDiag.image (fun p => dist p.1 p.2)
+private noncomputable def peel (A : Finset Plane) :=
+  A.filter (fun p => p ∈ convexHull ℝ (↑(A.erase p) : Set Plane))
+
+private theorem lengths_mono {C A : Finset Plane} (sub : C ⊆ A) :
+    lengths C ⊆ lengths A := by
+  rintro d hd
+  obtain ⟨⟨x,y⟩,hxy,rfl⟩ := Finset.mem_image.mp hd
+  obtain ⟨hx,hy,hne⟩ := Finset.mem_offDiag.mp hxy
+  exact Finset.mem_image.mpr ⟨(x,y),Finset.mem_offDiag.mpr ⟨sub hx,sub hy,hne⟩,rfl⟩
+
+/-- Each layer is strictly convex, so Altman's bound applies with the spectrum of A. -/
+private theorem one_layer {S A : Finset Plane} (sub : S ⊆ A) :
+    (S \ peel S).card ≤ 2*(lengths A).card+1 := by
+  classical
+  let C := S \ peel S
+  have extreme (p : Plane) (hp : p ∈ C) :
+      p ∉ convexHull ℝ (↑(C.erase p) : Set Plane) := by
+    intro h
+    have hm := Finset.mem_sdiff.mp hp
+    apply hm.2
+    refine Finset.mem_filter.mpr ⟨hm.1, ?_⟩
+    apply convexHull_mono ?_ h
+    intro y hy
+    obtain ⟨hne,hyC⟩ := Finset.mem_erase.mp hy
+    exact Finset.mem_erase.mpr ⟨hne,(Finset.mem_sdiff.mp hyC).1⟩
+  have alt : C.card / 2 ≤ (lengths C).card := OMA.solution C extreme
+  have incl : C ⊆ A := fun _ hx => sub (Finset.mem_sdiff.mp hx).1
+  have hcard := Finset.card_le_card (lengths_mono incl)
+  change C.card ≤ 2*(lengths A).card+1
+  omega
+
+theorem layer_budget (A : Finset Plane) (k : ℕ) :
+    (A \ peel^[k] A).card ≤ k*(2*(lengths A).card+1) := by
+  classical
+  let b := 2*(lengths A).card+1
+  have it (j : ℕ) : peel^[j] A ⊆ A := OMA.R_erdos_132_R2.peel_iter_subset A j
+  have steps (j : ℕ) : A.card ≤ (peel^[j] A).card + j*b := by
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      let S := peel^[j] A
+      have h := one_layer (it j)
+      have ps : peel S ⊆ S := Finset.filter_subset _ _
+      have he := Finset.card_sdiff_of_subset ps
+      have hp := Finset.card_le_card ps
+      change (S \ peel S).card ≤ b at h
+      change A.card ≤ S.card + j*b at ih
+      rw [Function.iterate_succ_apply',Nat.succ_mul]
+      change A.card ≤ (peel S).card + (j*b+b)
+      omega
+  rw [Finset.card_sdiff_of_subset (it k)]
+  change A.card - (peel^[k] A).card ≤ k*b
+  have h := steps k
+  omega
+
+/-- A quantitative lower bound using only previously published geometric inputs. -/
+theorem rare_of_layer_capacity (A : Finset Plane) {k : ℕ} (hk : 1 ≤ k)
+    (hd : k ≤ (lengths A).card)
+    (capacity : (4*k-3)*(k*(2*(lengths A).card+1)) ≤ A.card) :
+    k ≤ (rareDistances A).card :=
+  OMA.R_erdos_132_R2.rare_ge_of_small_peel A hk hd
+    ((Nat.mul_le_mul_left _ (layer_budget A k)).trans capacity)
+
+/-- A bound on the size of any real planar configuration in terms of its total
+number of realized distances and the number of rare distances. -/
+theorem size_le (A : Finset Plane) :
+    let s := (A.offDiag.image (fun p => dist p.1 p.2)).card
+    let R := (rareDistances A).card
+    A.card ≤ 2 + (4*R+1)*((R+1)*(2*s+1)) := by
+  classical
+  let s := (lengths A).card
+  let R := (rareDistances A).card
+  change A.card ≤ 2 + (4*R+1)*((R+1)*(2*s+1))
+  by_cases hA : 2 ≤ A.card
+  · by_cases hs : R+1 ≤ s
+    · by_contra! h
+      have eq : 4*(R+1)-3 = 4*R+1 := by omega
+      have cp : (4*(R+1)-3)*((R+1)*(2*s+1)) ≤ A.card := by rw [eq]; omega
+      have bad : R+1 ≤ R := rare_of_layer_capacity A (by omega) hs cp
+      omega
+    · have c : A.card-2 ≤ 2*s^2 := OMA.R_erdos_132_R2.card_sub_two_le_two_mul_sq A hA
+      have hmul := Nat.mul_le_mul (show s ≤ R+1 by omega) (show 2*s ≤ 2*s+1 by omega)
+      have c' : 2*s^2 ≤ (R+1)*(2*s+1) := by nlinarith only [hmul]
+      have hfac : 1 ≤ 4*R+1 := by omega
+      have hfin := Nat.mul_le_mul_right ((R+1)*(2*s+1)) hfac
+      rw [Nat.one_mul] at hfin
+      omega
+  · omega
+
+end Erdos132.ConvexLayerSpectrum
