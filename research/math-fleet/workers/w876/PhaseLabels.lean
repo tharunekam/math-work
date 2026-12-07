@@ -29,7 +29,7 @@ private theorem one_wrap {n m : Nat} (h : n < 2*m) :
   · rw [if_neg hn, Nat.mod_eq_sub_mod (by omega : m ≤ n),
       Nat.mod_eq_of_lt (by omega : n - m < m)]
 
-theorem one_of_three_lifts {v b k l : Nat} (hv : 0 < v) (hb : b < 3*v)
+theorem one_of_three_lifts {v b k l : Nat} (_hv : 0 < v) (hb : b < 3*v)
     (hk : k < 3) (hl : l < 3)
     (h₁ : (b+k*v) % (3*v) < v) (h₂ : (b+l*v) % (3*v) < v) : k = l := by
   have alternatives (i : Nat) (hi : i < 3) : i = 0 ∨ i = 1 ∨ i = 2 := by omega
