@@ -29,8 +29,8 @@ theorem one_progression (Q : ℕ) [NeZero Q] :
     rw [pow_add,Nat.mul_comm k L,pow_mul,pow_orderOf_eq_one,one_pow,one_mul]
   have f := congrArg Prod.fst (state Q (k*L+2))
   have f2 := congrArg Prod.fst (state Q 2)
-  change ((g^(k*L+2)) (0,1)).1 = _ at f
-  change ((g^2) (0,1)).1 = _ at f2
+  change ((g^(k*L+2)) (0,1)).1 = (Nat.fib (k*L+2) : ZMod Q) at f
+  change ((g^2) (0,1)).1 = (Nat.fib 2 : ZMod Q) at f2
   have castEq : ((Nat.fib (k*L+2) : ℕ) : ZMod Q) = (1 : ZMod Q) := by
     rw [← f,powers,f2,Nat.fib_two,Nat.cast_one]
   exact (ZMod.natCast_eq_natCast_iff _ 1 Q).mp (by simpa using castEq)
@@ -42,15 +42,18 @@ private theorem residual_mod (m i q : ℕ) (small : Nat.fib i ≤ m*m+1)
   apply Nat.ModEq.add_right_cancel one
   rw [residual,Nat.sub_add_cancel small]
 
-/-- For any sieve bound and menu size, all sufficiently large prime roots have that many
-distinct admissible, odd, sieve-surviving residuals between consecutive squares. -/
+def RoughWitness (B m i : ℕ) : Prop :=
+  (m - 1)^2 < residual m i ∧ residual m i < m^2 ∧
+  residual m i + Nat.fib i + (Nat.fib 2)^2 = m^2 + 2 ∧
+  ∀ q : ℕ, q.Prime → q ≤ max B 2 → ¬ q ∣ residual m i
+
+/-- Every sufficiently large prime root has K different rough residuals between consecutive squares. -/
 theorem many_rough (B K : ℕ) :
-    ∃ L C : ℕ, 0<L ∧ ∀ m : ℕ, m.Prime → C≤m →
-      (∀ k<K, let i := (k+1)*L+2
-        (m-1)^2 < residual m i ∧ residual m i < m^2 ∧
-        residual m i + Nat.fib i + (Nat.fib 2)^2 = m^2+2 ∧
-        (∀ q : ℕ, q.Prime → q ≤ max B 2 → ¬ q ∣ residual m i)) ∧
-      (∀ a b : ℕ, a<b → b<K → residual m ((b+1)*L+2) < residual m ((a+1)*L+2)) := by
+    ∃ (L C : ℕ), 0 < L ∧
+      ∀ (m : ℕ), m.Prime → C ≤ m →
+      (∀ (k : ℕ), k < K → RoughWitness B m ((k + 1) * L + 2)) ∧
+      (∀ (a b : ℕ), a < b → b < K →
+        residual m ((b + 1) * L + 2) < residual m ((a + 1) * L + 2)) := by
   let bound := max B 2
   let Q := bound.factorial
   haveI : NeZero Q := ⟨Nat.factorial_ne_zero _⟩
@@ -65,7 +68,6 @@ theorem many_rough (B K : ℕ) :
   have sq : m ≤ m*m+1 := by nlinarith
   constructor
   · intro k hk
-    dsimp only
     let i := (k+1)*L+2
     have hi : 2<i := by
       have positive := Nat.mul_pos (Nat.succ_pos k) hL
