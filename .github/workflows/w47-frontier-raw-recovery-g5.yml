@@ -1,0 +1,59 @@
+name: W47 generation-five frontier raw recovery
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-frontier-raw-recovery-g5.yml']
+permissions:
+  contents: write
+jobs:
+  first-two:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+      - run: python3 -m pip install numpy==2.3.5
+      - name: Generate and independently verify earlier tables
+        run: |
+          set -euo pipefail
+          base='research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer'
+          out="$RUNNER_TEMP/w47-first"
+          bash "$base/next-level-hybrid/stage_archive_next.sh" "$out"
+          cp "$base/next-level-hybrid/frontier-21-22-raw-replay.py" "$out/"
+          cp "$base/next-level-hybrid/recover-g5-first.py" "$out/"
+          cp "$base/next-level-hybrid/recover-g5-first.txt" "$out/recovery-manifest.txt"
+          cd "$out"
+          python3 recover-g5-first.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-frontier-first-two
+          path: |
+            ${{ runner.temp }}/w47-first/archive-21-22-census.json
+            ${{ runner.temp }}/w47-first/hybrid-21-22-0-12.json
+            ${{ runner.temp }}/w47-first/recovery-manifest.txt
+      - run: bash research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/next-level-hybrid/publish-g5-frontier-raw.sh "$RUNNER_TEMP/w47-first"
+  last-two:
+    needs: first-two
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w47
+          fetch-depth: 1
+      - run: python3 -m pip install numpy==2.3.5
+      - run: |
+          set -euo pipefail
+          base='research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer'
+          out="$RUNNER_TEMP/w47-last"
+          bash "$base/extended-21-22/stage.sh" "$out"
+          cp "$base/next-level-hybrid/recover-g5-last.txt" "$out/recovery-manifest.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-frontier-last-two
+          path: |
+            ${{ runner.temp }}/w47-last/next-22-23-inherited.json
+            ${{ runner.temp }}/w47-last/next-22-23-hybrid-0-13.json
+            ${{ runner.temp }}/w47-last/recovery-manifest.txt
+      - run: bash research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/next-level-hybrid/publish-g5-frontier-raw.sh "$RUNNER_TEMP/w47-last"
