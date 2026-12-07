@@ -24,9 +24,9 @@ def sha(data):
 
 
 members = {name: (work / name).read_bytes() for name in ["cases.json", "numeric.json"]}
-for path in sorted((root / "build").glob("NumericPhysicalPart*.lean")):
-    members["lean/" + path.name] = path.read_bytes()
-members["lean/NumericPhysicalData.lean"] = (root / "build/NumericPhysicalData.lean").read_bytes()
+for pattern in ["NumericPhysicalPart*.lean", "NumericPhysicalData*.lean"]:
+    for path in sorted((root / "build").glob(pattern)):
+        members["lean/" + path.name] = path.read_bytes()
 buffer = io.BytesIO()
 with tarfile.open(fileobj=buffer, mode="w") as archive:
     for name, data in sorted(members.items()):

@@ -1,0 +1,183 @@
+import DenseRightPage0000
+import DenseRightPage0032
+import DenseRightPage0064
+import DenseRightPage0096
+import DenseRightPage0128
+import DenseRightPage0160
+import DenseRightPage0192
+import DenseRightPage0224
+import DenseRightPage0256
+import DenseRightPage0288
+import DenseRightPage0320
+import DenseRightPage0352
+import DenseRightPage0384
+import DenseRightPage0416
+import DenseRightPage0448
+import DenseRightPage0480
+import DenseRightPage0512
+import DenseRightPage0544
+import DenseRightPage0576
+import DenseRightPage0608
+import DenseRightPage0640
+import DenseRightPage0672
+import DenseRightPage0704
+import DenseRightPage0736
+import DenseRightPage0768
+import DenseRightPage0800
+import DenseRightPage0832
+import DenseRightPage0864
+import DenseRightPage0896
+import DenseRightPage0928
+import DenseRightPage0960
+import DenseRightPage0992
+import DenseRightPage1024
+import DenseRightPage1056
+import DenseRightPage1088
+import DenseRightPage1120
+import DenseRightPage1152
+import DenseRightPage1184
+import DenseRightPage1216
+import DenseRightPage1248
+import DenseRightPage1280
+import DenseRightPage1312
+import DenseRightPage1344
+import DenseRightPage1376
+import DenseRightPage1408
+import DenseRightPage1440
+import DenseRightPage1472
+import DenseRightPage1504
+import DenseRightPage1536
+import DenseRightPage1568
+import DenseRightPage1600
+import DenseRightPage1632
+import DenseRightPage1664
+import DenseRightPage1696
+import DenseRightPage1728
+import DenseRightPage1760
+import DenseRightPage1792
+import DenseRightPage1824
+import DenseRightPage1856
+import DenseRightPage1888
+import DenseRightPage1920
+import DenseRightPage1952
+import DenseRightPage1984
+import DenseRightPage2016
+import DenseRightPage2048
+import DenseRightPage2080
+import DenseRightPage2112
+import DenseRightPage2144
+import DenseRightPage2176
+import DenseRightPage2208
+import DenseRightPage2240
+import DenseRightPage2272
+import DenseRightPage2304
+import DenseRightPage2336
+import DenseRightPage2368
+import DenseRightPage2400
+import DenseRightPage2432
+import DenseRightPage2464
+import DenseRightPage2496
+import DenseRightPage2528
+import DenseRightPage2560
+import DenseRightPage2592
+import DenseRightPage2624
+import DenseRightPage2656
+import DenseRightPage2688
+import DenseRightPage2720
+import DenseRightPage2752
+import DenseRightPage2784
+import DenseRightPage2816
+import DenseRightPage2848
+import DenseRightPage2880
+
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0000Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0032Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0064Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0096Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0128Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0160Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0192Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0224Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0256Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0288Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0320Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0352Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0384Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0416Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0448Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0480Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0512Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0544Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0576Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0608Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0640Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0672Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0704Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0736Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0768Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0800Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0832Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0864Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0896Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0928Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0960Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page0992Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1024Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1056Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1088Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1120Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1152Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1184Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1216Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1248Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1280Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1312Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1344Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1376Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1408Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1440Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1472Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1504Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1536Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1568Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1600Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1632Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1664Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1696Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1728Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1760Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1792Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1824Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1856Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1888Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1920Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1952Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page1984Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2016Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2048Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2080Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2112Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2144Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2176Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2208Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2240Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2272Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2304Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2336Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2368Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2400Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2432Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2464Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2496Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2528Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2560Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2592Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2624Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2656Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2688Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2720Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2752Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2784Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2816Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2848Exact
+#print axioms Erdos142Interval90.DenseRightSpectrum.Checked.page2880Exact

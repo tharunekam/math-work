@@ -26,13 +26,24 @@ args.output.mkdir(exist_ok=True, parents=True)
 namespace = "Erdos142Interval90.PhysicalDecision.Numeric.Full"
 text = ["import NumericPhysicalDecision", "", "namespace " + namespace,
         "set_option maxRecDepth 65536", "",
-        "def partitions : Array (List Nat) := #[",
+        "noncomputable def partitions : Array (List Nat) := #[",
         ",\n".join("  " + str(widths) for widths in data["partitions"]) + "]", "",
-        "def leafBits : Nat := " + str(data["leaf_bits"]), ""]
+        "def leafBits : Nat := " + str(data["leaf_bits"]), "",
+        "#print axioms partitions", "#print axioms leafBits", "end " + namespace, ""]
+(args.output / "NumericPhysicalPartitions.lean").write_text("\n".join(text))
 parts = [words[index:index + 48] for index in range(0, len(words), 48)]
+data_files = []
 for index, members in enumerate(parts):
-    text.extend([f"def part{index:02} : List Entry := [",
-                 ",\n".join(f"  ⟨{word}, 17, {lookup[word][1]}⟩" for word in members) + "]", ""])
+    name = f"NumericPhysicalData{index:02}"
+    text = ["import NumericPhysicalPartitions", "", "namespace " + namespace,
+            "set_option maxRecDepth 65536", "",
+            f"noncomputable def part{index:02} : List Entry := [",
+            ",\n".join(f"  ⟨{word}, 17, {lookup[word][1]}⟩" for word in members) + "]", "",
+            f"#print axioms part{index:02}", "end " + namespace, ""]
+    source = "\n".join(text)
+    (args.output / (name + ".lean")).write_text(source)
+    data_files.append({"module": name, "cases": len(members), "bytes": len(source.encode()),
+                       "sha256": hashlib.sha256(source.encode()).hexdigest()})
 
 
 def append_tree(names):
@@ -42,14 +53,16 @@ def append_tree(names):
     return "(" + append_tree(names[:middle]) + " ++ " + append_tree(names[middle:]) + ")"
 
 
-text.extend(["def rows : List Entry := " + append_tree([f"part{index:02}" for index in range(len(parts))]),
-             "", "#print axioms partitions", "#print axioms rows", "end " + namespace, ""])
+text = ["import NumericPhysicalData" + f"{index:02}" for index in range(len(parts))]
+text.extend(["", "namespace " + namespace, "",
+             "noncomputable def rows : List Entry := " + append_tree([f"part{index:02}" for index in range(len(parts))]),
+             "", "#print axioms rows", "end " + namespace, ""])
 source = "\n".join(text)
 (args.output / "NumericPhysicalData.lean").write_text(source)
 modules = []
 for index, members in enumerate(parts):
     module = f"NumericPhysicalPart{index:02}"
-    source = f"""import NumericPhysicalData
+    source = f"""import NumericPhysicalData{index:02}
 
 namespace {namespace}
 set_option maxHeartbeats 0
@@ -72,10 +85,12 @@ end {namespace}
                     "encoded_digits": sum(len(lookup[word][1]) - 2 for word in members)})
 
 report = {"catalogue_cases": len(words), "parts": modules,
+          "data_parts": data_files,
+          "partitions_sha256": hashlib.sha256((args.output / "NumericPhysicalPartitions.lean").read_bytes()).hexdigest(),
           "data_sha256": hashlib.sha256((args.output / "NumericPhysicalData.lean").read_bytes()).hexdigest(),
           "data_bytes": (args.output / "NumericPhysicalData.lean").stat().st_size,
           "catalogue_order": "Identical to the original accepted Archive45Coverage catalogue.",
           "source_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 (root / "generated.json").write_text(json.dumps(report, indent=2) + "\n")
-print(json.dumps({key: value for key, value in report.items() if key != "parts"} |
+print(json.dumps({key: value for key, value in report.items() if key not in {"parts", "data_parts"}} |
                  {"parts": len(modules), "largest_part_digits": max(row["encoded_digits"] for row in modules)}), flush=True)

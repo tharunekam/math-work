@@ -2332,13 +2332,13 @@
       "numeric_encoding": {
         "status": "GENERIC_KERNEL_ACCEPTED_CONCRETE_CASES_PENDING",
         "source": "native/compact23-packed",
-        "archive_sha256": "6b4d843d18f0b8cfbe0a8bdb83ecb996c140cec2c4831684bfb87865ae8272b4",
+        "archive_sha256": "d50c00d632b1368e341062069e1a9d06039f5e419d16bc05082504b87ea37e3c",
         "original_cases": 2894,
         "catalogue_cases": 2892,
         "case_chunks": 61,
         "partitions": 1321,
         "leaf_bits": 11,
-        "generated_data_sha256": "ed339fbf8751e84ef1b6ef34a890999ea764489ef47d4fc273a53a74ae8e2503",
+        "generated_data_sha256": "b42fecab17fd747521a6ff36b9fbfe9f41ebffc67f5756ecdbfd1021b02e6ea3",
         "encoding_roundtrip": "All 2,894 decoded trees and sentinel tails match their original native certificate exactly.",
         "generic_accepted": [
           "NumericPhysicalDecision.entry_sound",
@@ -2347,8 +2347,38 @@
           "NumericPhysicalCatalogue.through_catalogue"
         ],
         "receipts": "checker/compact23-packed/strict",
-        "concrete_kernel_case_replay": "pending"
+        "concrete_kernel_case_replay": "pending",
+        "partitions_sha256": "47da168917bc3cfff587ae21fcd632e4ddf9b04cb7397ed82816576f0d8d60b5",
+        "revised_data": "61 noncomputable data chunks, shared partitions, balanced aggregate",
+        "first_data_attempt": {
+          "accepted": false,
+          "exit_status": -9,
+          "source_sha256": "ed339fbf8751e84ef1b6ef34a890999ea764489ef47d4fc273a53a74ae8e2503",
+          "receipt": "checker/compact23-packed/strict/first-rejected-data-attempt/NumericPhysicalData.json"
+        },
+        "reduced_dependencies": {
+          "status": "AWAITING_KERNEL",
+          "modules": 34,
+          "source_bytes": 103850,
+          "maximum_width": 23,
+          "source": "census/compact23-packed/reduced-dependencies"
+        }
       }
+    },
+    "full_spectrum_result": {
+      "run": 47705347320,
+      "job": 146258519239,
+      "conclusion": "failure",
+      "reason": "DenseRightAll reported out of memory after all91 case pages compiled.",
+      "artifact": 16027821177,
+      "archive_sha256": "2ce978b0f624d0bd474d4359754017e21d58be1de88dbafe471c4d59852deaa6",
+      "source_commit": "afaa22550b97ac63032f2a10f5b96afc83771980",
+      "compiled_case_pages": 91,
+      "compiled_modules": 93,
+      "covered_fixed_halves": 2894,
+      "original_archive": "checker/dense-spectrum/original-parts/manifest.json",
+      "recovery": "census/dense-spectrum-recovery",
+      "aggregate_kernel_status": "PENDING"
     }
   },
   "dense33_window_case": {
@@ -2451,16 +2481,16 @@
     "global_join_verified": false
   },
   "protected_current": {
-    "control_commit": "59946682a7a71ab95d75ed41f0eda6e60d66f36b",
-    "control_blob": "b5b59b5ba3c7d93fc7dde7c98a9ce76e509a2282",
+    "control_commit": "6a996accb4a9776bb4d6686e8efc7e6447bf574f",
+    "control_blob": "f334b200ec7e4f81425e1a58292c5978fc47b32c",
     "legacy_commit": "f5130c09560b3e3aeb19cf795ab8b3ac2ff7d2a1",
     "generation": 2,
-    "expires_at": "2026-12-07T05:02:17Z",
+    "expires_at": "2026-12-07T06:02:53Z",
     "checkpoint": {
-      "commit": "bb67a8f272f08205c05add11a5e9866af8ba1605",
+      "commit": "cde3292025e1469a187b713ca7e1426382a639ca",
       "path": "research/math-fleet/workers/w382/STATE.json"
     },
-    "receipt": "checker/guarded-heartbeat-0331.json"
+    "receipt": "checker/guarded-heartbeat-0430.json"
   },
   "boolean_verified_bounds": {
     "lower": 40,
@@ -2780,6 +2810,34 @@
           "free_pairs": 0,
           "fingerprint": "16065709656310809608",
           "receipt": "census/opposed20/shards/checker/part-2-0-4194304.json"
+        },
+        {
+          "part": 3,
+          "bounds": [
+            0,
+            4194304,
+            3145728,
+            4194304
+          ],
+          "forward_pairs": 1809175514,
+          "joint_pairs": 249398,
+          "free_pairs": 0,
+          "fingerprint": "1870865121446123872",
+          "receipt": "census/opposed20/shards/checker/part-3-0-4194304.json"
+        },
+        {
+          "part": 4,
+          "bounds": [
+            0,
+            4194304,
+            4194304,
+            5242880
+          ],
+          "forward_pairs": 1716367609,
+          "joint_pairs": 244084,
+          "free_pairs": 0,
+          "fingerprint": "7422235107298697716",
+          "receipt": "census/opposed20/shards/checker/part-4-0-4194304.json"
         }
       ]
     }
