@@ -69,7 +69,9 @@ theorem all_L1_pair_functionals (g : GaugeGroup) (hg : g.IsSimple) (s : ℝ) (hs
   let C := meshSubsequence (family g s haar hp hh) φ sm
   refine ⟨φ,sm,ψ,sψ,reg,?_⟩
   intro d
-  let v := fun a : Fin 2 => standardizedTrace g s haar (d a).val.1 (d a).val.2
+  let v : Fin 2 → C.Token := fun a => by
+    change LocalObservable g
+    exact standardizedTrace g s haar (d a).val.1 (d a).val.2
   have hb (N p : ℕ) (x) : ‖C.finiteMoment N p v x‖ ≤ 1 :=
     pair_moment_bound g hg s hs.le haar (φ N) ⟨p,d,0⟩ x
   obtain ⟨L,norm,seq⟩ := limiting_functional C v ψ hb (fun t => (lim d t).2)
