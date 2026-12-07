@@ -29,3 +29,5 @@ Run `node progression.js` to regenerate the arithmetic and physical tests. Indep
 Run `python3 check.py` using Lean 4.33.1 to rebuild the imports from source and audit the four declarations. The dedicated native replay is tracked in [workflow 47912038987](https://github.com/tharunekam/math-work/actions/runs/47912038987).
 
 Combining the checked singleton frontier estimate with the earlier returned-prefix criterion gives a run of log₂ N − O(log* log N) consecutive disagreements in every sufficiently long length-N window. An offset span D also gives a common-class exponent D+2ʳ+O(log*(D+2ʳ)). [Exact integer bounds and source references](RECORD-WINDOWS.md)
+
+Three equally spaced first-wrap tests also determine a finite temporal graph. When its recurrent components are simple cycles, every length-N interval contains at most polynomially many true triples in log N. This criterion is independently sufficient for zero correction density if it holds at arbitrarily high dyadic valuations. The exhaustive intrinsic graph census covers lags 1 through 22. [Three white columns and the quantitative count](TRIPLE-CORRIDORS.md)
