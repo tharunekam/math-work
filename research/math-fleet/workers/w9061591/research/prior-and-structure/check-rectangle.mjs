@@ -125,4 +125,82 @@ function translatedContours() {
   return {groupOrder:elements.length,fields,translatedRectangles,wrappedCounterexamples:failures};
 }
 
-console.log(JSON.stringify(process.argv.includes("--single-link") ? translatedContours() : verify(), null, 2));
+function siteReflection() {
+  let seed = 173809, fields = 0, reflectedSites = 0, comparedPlaquettes = 0;
+  let sensitive = 0, gluedPairs = 0, boundaryPlaquettes = 0;
+  const randomLink = () => {
+    seed = (Math.imul(seed,1664525) + 1013904223) >>> 0;
+    return (seed >>> 12) % elements.length;
+  };
+  for (const width of [1,2,3,4,6]) {
+    const vol = width ** 4, pow = [1,width,width**2,width**3];
+    const coord = (x,k) => Math.floor(x/pow[k]) % width;
+    const step = (x,k) => x + (coord(x,k)+1===width ? 1-width : 1)*pow[k];
+    const directions = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+    const plaq = (field,x,i,j) => contour(field[4*x+i],field[4*step(x,i)+j],
+      field[4*step(x,j)+i],field[4*x+j]);
+    for (let rep=0; rep<12; ++rep) {
+      const U = Array.from({length:4*vol},randomLink);
+      const V = Array.from({length:4*vol},randomLink);
+      for (let t=0; t<4; ++t) {
+        const reflected = x => x + (((width-coord(x,t))%width)-coord(x,t))*pow[t];
+        const corner = x => reflected(step(x,t));
+        const transform = field => field.map((_,k) => {
+          const x = Math.floor(k/4), i=k%4;
+          return i===t ? inverse[field[4*corner(x)+t]] : field[4*reflected(x)+i];
+        });
+        const RU = transform(U);
+        if (transform(RU).some((a,k)=>a!==U[k])) throw Error("Link reflection failed involution");
+        const even = width%2===0;
+        const side = (x,temporal) => {
+          const h = coord(x,t), mid=width/2;
+          if (!temporal && (h===0 || h===mid)) return 0;
+          return h<mid ? 1 : -1;
+        };
+        const bondSide = k => side(Math.floor(k/4),k%4===t);
+        const W = V.map((a,k) => bondSide(k)===0 ? U[k] : a);
+        const RW = transform(W);
+        const glued = U.map((a,k) => bondSide(k)<0 ? RW[k] : a);
+        let energy=0, reflectedEnergy=0, gluedTwice=0, half1=0, half2=0;
+        for(let x=0;x<vol;++x) {
+          ++reflectedSites;
+          for(const [i,j] of directions) {
+            const temporal=(i===t || j===t), y=temporal?corner(x):reflected(x);
+            const P=plaq(U,y,i,j), Q=plaq(RU,x,i,j);
+            let expected=P;
+            if(temporal) {
+              expected=conj(inverse[U[4*y+t]],inverse[P]);
+              if(expected!==inverse[P]) ++sensitive;
+            }
+            if(Q!==expected) throw Error("Oriented plaquette identity");
+            ++comparedPlaquettes;
+            energy+=actionTwice[plaq(U,x,i,j)]; reflectedEnergy+=actionTwice[Q];
+            if(even) {
+              const here=side(x,temporal);
+              const sides=[4*x+i,4*step(x,i)+j,4*step(x,j)+i,4*x+j].map(bondSide);
+              if(sides.some(v=>v!==0 && v!==here)) throw Error("Plaquette crossed the fixed slice");
+              if(side(y,temporal)!==-here) throw Error("Reflection half mismatch");
+              if(!here) ++boundaryPlaquettes;
+              const m=here<0?0:here+1;
+              half1+=m*actionTwice[plaq(U,x,i,j)]; half2+=m*actionTwice[plaq(W,x,i,j)];
+              gluedTwice+=2*actionTwice[plaq(glued,x,i,j)];
+            }
+          }
+        }
+        if(energy!==reflectedEnergy) throw Error("Wilson energy changed under reflection");
+        if(even) {
+          if(gluedTwice!==half1+half2) throw Error("Conditional Wilson half-energy factorization");
+          ++gluedPairs;
+        }
+      }
+      ++fields;
+    }
+  }
+  if(!sensitive || !gluedPairs || !boundaryPlaquettes) throw Error("Missing nontrivial coverage");
+  return {groupOrder:elements.length,fields,reflectedSites,comparedPlaquettes,
+    conjugationSensitive:sensitive,gluedPairs,boundaryPlaquettes};
+}
+
+const result = process.argv.includes("--site-reflection") ? siteReflection() :
+  process.argv.includes("--single-link") ? translatedContours() : verify();
+console.log(JSON.stringify(result,null,2));
