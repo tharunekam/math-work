@@ -20,7 +20,7 @@ def excerpt(source, ranges):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("suite", choices=("geometry", "strips"))
+    parser.add_argument("suite", choices=("geometry", "strips", "equivalence"))
     parser.add_argument("--upstream", type=Path, help="open-math-agents checkout at def3976f")
     parser.add_argument("--formal-conjectures", type=Path, help="formal-conjectures checkout at 9097e2f9")
     parser.add_argument("--output", type=Path, required=True)
@@ -29,7 +29,7 @@ def main():
     output = ["import Mathlib"]
     commands = []
     if args.formal_conjectures is None:
-        parser.error("both suites require --formal-conjectures")
+        parser.error("all suites require --formal-conjectures")
     fc = read(args.formal_conjectures / "FormalConjecturesForMathlib/Geometry/2d.lean")
     if args.suite == "geometry":
         if args.upstream is None:
@@ -41,7 +41,12 @@ def main():
                        excerpt(h1, [[16,1398],[1527,1566]]), "end", "end " + NAMESPACE])
         names = GEOMETRY
     else:
-        output.append(excerpt(fc, [[31,31],[33,33],[50,50],[256,258],[260,260]]))
+        ranges = [[31,31],[33,33],[50,50],[256,258],[260,260]]
+        if args.suite == "equivalence":
+            if args.upstream is None:
+                parser.error("equivalence requires --upstream")
+            ranges = [[31,31],[33,33],[50,50],[52,52],[54,54],[56,56],[65,66],[256,258],[260,260]]
+        output.append(excerpt(fc, ranges))
         names = STRIPS
     for name in names:
         if name == "ProjectiveVertexFaces":
@@ -52,6 +57,13 @@ def main():
         prefix = NAMESPACE + "." + name if args.suite == "geometry" else "FourPointLines.StripCuts"
         for theorem in re.findall(r"^(?:theorem|lemma) (\w+)", body, flags=re.MULTILINE):
             commands.append("#print axioms " + prefix + "." + theorem)
+    if args.suite == "equivalence":
+        r22 = read(args.upstream / "reductions/Erdos101.erdos_101.R22.lean")
+        target = "OMA.R_Erdos101_erdos_101_R22"
+        body = read(source_dir / "StripSparsity.lean")
+        output.extend(["", "namespace " + target, "open EuclideanGeometry", excerpt(r22, [[44,51]]),
+                       "end " + target, re.sub(r"^import [^\n]*\n", "", body, flags=re.MULTILINE)])
+        commands = ["#print axioms FourPointLines.StripCuts.separated_iff_registered"]
     args.output.write_text("\n".join(output + commands) + "\n", encoding="utf-8")
 
 
