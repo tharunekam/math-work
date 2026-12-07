@@ -22,8 +22,10 @@ def main():
    local=json.loads((w/f'unit-mod-six-{n}.json').read_text());assert local['total']==ns
    if n==4:assert local['survivors']==[]
    else:assert local['survivors']==cert['verified_frontier'] and local['excluded']==cert['eliminated_locally']
-  proc=subprocess.run(['node',str(P/'six-field.mjs'),'unit-mod-six-5.json'],cwd=w,text=True,stdout=subprocess.PIPE,check=True)
-  actual=[json.loads(line) for line in proc.stdout.splitlines()]
+  actual=[]
+  for i in range(64):
+   proc=subprocess.run(['node','--max-old-space-size=120',str(P/'six-field.mjs'),'unit-mod-six-5.json',str(i),str(i+1)],cwd=w,text=True,stdout=subprocess.PIPE,check=True)
+   actual.extend(json.loads(line) for line in proc.stdout.splitlines())
   assert actual==cert['field_checks'] and len(actual)==64
   for (a,b,hs,ds,g),r in zip(cert['verified_frontier'],actual):assert r['solutions']==[str(g*a)]
  print('All 112364 six-subsets closed; 64 complete norm-orbit certificates reproduced.')
