@@ -105,6 +105,23 @@ jobs:
           cp published/lean-toolchain results/external-original-lean-toolchain
           cp published/lake-manifest.json results/external-original-lake-manifest.json
           sha256sum stage/*.lean > results/source.sha256
+          export PACKET="evidence/$RESEARCH/consecutive-ramsey-traces"
+          printf '%s  %s\n' c190b0e91d83c9505e2a1f326ce57802a6281c6f0a0817571649a14f00744c2f "$PACKET/native-checks.zip" | sha256sum --check
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          packet = pathlib.Path(os.environ["PACKET"])
+          report = json.loads((packet / "native-receipt.json").read_text())
+          files = {path.stem: path for path in pathlib.Path("stage").glob("*.lean")}
+          assert report["accepted"] and report["count_modules"] == 7 and report["count_named_axioms"] == 23
+          assert files.keys() == report["modules"].keys()
+          with zipfile.ZipFile(packet / "native-checks.zip") as zipped:
+              assert json.loads(zipped.read("manifest.json")) == report
+              for name, item in report["modules"].items():
+                  assert files[name].read_bytes() == zipped.read(f"source/{name}.lean")
+                  for key, path in [("source_sha256", f"source/{name}.lean"), ("log_sha256", f"logs/{name}.log"), ("olean_sha256", f"objects/{name}.olean")]:
+                      assert hashlib.sha256(zipped.read(path)).hexdigest() == item[key]
+                  assert item["exit"] == 0
+          PY
           cp formal/lake-manifest.json results/
       - name: Compile the maximum-clique trace bound at the pinned Ramsey numbers
         run: |
