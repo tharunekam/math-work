@@ -120,7 +120,7 @@ theorem clipped_le (x : Nat → Int → Bool) (t H : Nat) :
   have mn : n≤2*t:=Nat.min_le_right _ _
   rw [show 1+n+(2*t-n)=2*t+1 by omega] at tail
   rw [clipped_span]
-  change spanN f (a+1) n≤spanN f a (2*t+1)
+  change spanN f (a+1) n ≤ spanN f a (2*t+1)
   omega
 
 theorem slab_in_cone (x : Nat → Int → Bool) (H N : Nat) :
