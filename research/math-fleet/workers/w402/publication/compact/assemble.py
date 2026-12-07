@@ -44,7 +44,7 @@ def main():
     canonical = "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1"
     output = "import " + canonical + "\n"
     output += "".join("import " + name + "\n" for name in sorted(imports))
-    output += "\n/- A power-of-two cycle in every graph on three through twenty-one vertices with at most two degree-two exceptions. -/\n"
+    output += "\n/-! A power-of-two cycle in every graph on three through twenty-one vertices with at most two degree-two exceptions. -/\n"
     output += "\n\n".join(body(modules[entry["name"]]).replace("/-!", "/-")
                               for entry in manifest["modules"])
     output += "\n\ntheorem OMA.solution : " + manifest["declaration"] + " := W402.ConcreteMemo.bounded_two_defects\n"

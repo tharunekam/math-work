@@ -1,6 +1,6 @@
 # Exact bounded graph composition
 
-The candidate is 520751 UTF-8 bytes, with SHA-256 d936b334a1011f2ba002cd09d925268d604db4ec7ebe4bd98d23bae02192708c. It supplies the exact registered declaration OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1.H1. The existing canonical prerequisite is recorded in manifest.json.
+The candidate is 520752 UTF-8 bytes, with SHA-256 a785c3885e7ca1c1243bb11a969a1c494f46643f67310acde849bd8b99bac711. It supplies the exact registered declaration OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1.H1. The existing canonical prerequisite is recorded in manifest.json.
 
 The proof combines the original accepted degree reductions, the independently accepted quota-preserving spanning-subgraph theorem, and the new compact graph-certificate decoder. The graph certificate retains all 9,944 completed graph entries and all 10,674 original references. Its 169,648-node V8 replay matches every original byte and the complete explicit traversal.
 

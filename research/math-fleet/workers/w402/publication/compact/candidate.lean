@@ -15,7 +15,7 @@ import Mathlib.Tactic
 import Mathlib.Tactic.ByContra
 import Mathlib.Tactic.Push
 
-/- A power-of-two cycle in every graph on three through twenty-one vertices with at most two degree-two exceptions. -/
+/-! A power-of-two cycle in every graph on three through twenty-one vertices with at most two degree-two exceptions. -/
 /- A graph-growth program uses only natural-number labels, positive edge bits and a finite neighbor budget. -/
 
 namespace W402.GrowthProgram
