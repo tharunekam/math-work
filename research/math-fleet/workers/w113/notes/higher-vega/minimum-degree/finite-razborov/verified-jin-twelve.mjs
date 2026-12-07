@@ -1,0 +1,22 @@
+import { readFileSync } from 'node:fs';
+const J=JSON.parse(readFileSync(new URL('./verified-jin.json',import.meta.url),'utf8')).data;
+function jinPoly(J){const ids=[...Array(11).keys()],wt=J.wt,C=J.ten_times_inverse,adm=[];for(let m=0;m<2048;m++){if(!J.edges.every(([i,j])=>!((m>>i&1)&&(m>>j&1))))continue;let d=10-ids.reduce((s,i)=>s+(m>>i&1)*wt[i],0);if(d)adm.push([m,d])}
+const V=[{kind:'origin',den:1,z:wt.map(()=>0)}];for(let j of ids)V.push({kind:'mark',j,den:10*wt[j],z:ids.map(i=>29*C[i][j]-wt[i]*wt[j])});for(let [m,d] of adm)V.push({kind:'row',m,d,den:10*d,z:ids.map(i=>-29*ids.reduce((s,j)=>s+((m>>j)&1)*C[i][j],0)-wt[i]*d)});
+const policies=J.two_unit_endpoint_enumeration[29].attainers.map(([m,p,r])=>({m,p,fam:r,r,base:ids.map(i=>i===p?r/2:((m>>i)&1)*wt[i])}));
+return {V,policies};}
+function exact12(J,V){const I=Array.from({length:11},(_,i)=>i),B=BigInt,need=(p,s)=>{if(!p)throw Error(s)},gcd=(a,b)=>b?gcd(b,a%b):a,pol=J.two_unit_endpoint_enumeration[29].attainers.filter(q=>q[2]===3);
+ const states=V.map((v,a)=>{let den=70*v.den,cap=I.map(i=>den*J.wt[i]+4*v.z[i]);cap.push(v.kind==='row'?116*v.den/v.d:0);need(cap.every(q=>Number.isInteger(q)&&q>=0)&&cap.reduce((s,q)=>s+q,0)===29*den,'full capacity');const masks=[...J.R,(v.kind==='row'?v.m:0)],X=pol.map(([m,p,r])=>{let base=I.map(i=>i===p?r:(m>>i&1)*2*J.wt[i]);let cost=masks.map(t=>I.reduce((s,j)=>s+((t&J.R[j])===0?base[j]:0),0));let ord=Array.from({length:12},(_,i)=>i).sort((i,j)=>cost[i]-cost[j]+0||Number(!(m>>i&1))-Number(!(m>>j&1))||Number(i!==p)-Number(j!==p)||i-j);let rem=29*den/2,occ=cap.map(()=>0);for(let i of ord){occ[i]=Math.min(cap[i],rem);rem-=occ[i]}need(rem===0&&occ.every((z,i)=>Number.isInteger(z)&&z>=0&&z<=cap[i]),'feasibility');return occ});return {den,cap,masks,X};});
+ let maxA=0n,maxB=1n,w=[],pairCount=0;
+ for(let a=0;a<states.length;a++)for(let b=0;b<=a;b++){let s=states[a],t=states[b],sum=0;for(let u=0;u<5;u++)for(let i=0;i<12;i++)if(s.X[u][i])for(let j=0;j<12;j++)if((s.masks[i]&t.masks[j])===0)sum+=s.X[u][i]*t.X[u][j];need(Number.isSafeInteger(sum),'exact integral sum');let num=B(sum),den=10n*841n*B(s.den)*B(t.den);need(6125n*num<=118n*den,'cut cap');pairCount++;if(num*maxB>maxA*den){maxA=num;maxB=den;w=[a,b]}}
+ const d=gcd(maxA,maxB);need(maxA/d===118n&&maxB/d===6125n,'attainment by packet');
+ return {order:'singleton origin, 11 surplus generators, bad independent rows sorted by bit mask',
+  degree_threshold:'12/35',certified_unordered_half_cap:'118/6125',sparse_margin:'9/12250',generators:V.length,feasible_halves:states.length*5,physical_coordinate_bounds:states.length*5*12,unordered_pairs:pairCount,full_integer_mixed_tests:pairCount,maximum_states:w,maximum_labels:w.map(i=>V[i]),selector_baselines:pol,
+  states:states.map(({den,cap,masks,X},i)=>({i,label:V[i],denominator:den,class_masks:masks,capacities:cap,occupancy_numerators:X}))};}
+const expected = JSON.parse(readFileSync(new URL('./verified-jin-twelve.json',import.meta.url),'utf8'));
+const actual = exact12(J,jinPoly(J).V);
+if (JSON.stringify(actual) !== JSON.stringify(expected)) throw Error('Registered 104-state packet mismatch');
+function parseLean(J,actual,src){const req=(x,s)=>{if(!x)throw Error(s)},vector=v=>v.split(',').map(x=>Number(x.trim())),rows=[...src.matchAll(/private def packet(\d+) : Packet := ⟨(\d+), (\d+), #\[([^\]]*)\], #\[\n([\s\S]*?)\]⟩/g)];
+req(rows.length===104,'number of literal Lean generators');const inverse=[...src.split('def inv (')[0].matchAll(/#\[([-\d, ]+)\]/g)].map(z=>vector(z[1]));req(JSON.stringify(inverse)===JSON.stringify(J.ten_times_inverse),'inverse matrix');
+for(const [i,row] of rows.entries()){const s=actual.states[i],key=i===0?0:s.label.kind==='mark'?1+s.label.j:12+s.label.m;req(Number(row[1])===i&&Number(row[2])===key&&Number(row[3])===s.denominator,'Lean data identity');req(JSON.stringify(vector(row[4]))===JSON.stringify(s.capacities),'Lean capacities');const vs=[...row[5].matchAll(/#\[([^\]]+)\]/g)].map(z=>vector(z[1]));req(vs.length===5,'rows');s.occupancy_numerators.forEach((occ,k)=>req(JSON.stringify(vs[k])===JSON.stringify([...occ,...J.R.map(r=>occ.reduce((t,x,j)=>t+((s.class_masks[j]&r)===0?x:0),0))]),'Lean half or cached literal relation value'));}return true;}
+parseLean(J,actual,readFileSync(new URL('./GrotzschTwelveCertificate.lean',import.meta.url),'utf8'));
+console.log(JSON.stringify(Object.fromEntries(Object.entries(actual).filter(([k])=>k!=='states')),null,2));
