@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {verifyRoot} from './replay-uncompressed.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const H=s=>createHash('sha256').update(s).digest('hex');
+const record=JSON.parse(read('./high-star/independent.json'));
+const tape=record.chunks.map(chunk=>{const data=read(chunk.source).trimEnd();if(data.length!==chunk.length||H(data)!==chunk.sha256)throw Error('segment mismatch');return data;}).join('');
+if(H(tape)!==record.tape_sha256)throw Error('whole tape mismatch');
+const replay=verifyRoot(record.stem,Uint8Array.from(tape,c=>parseInt(c,36)),21,false);
+for(const [k,v]of Object.entries(replay.decisions))if(v!==record.decisions[k])throw Error(k+' diagnostic mismatch');
+if(replay.position!==record.position||replay.maximum!==record.maximum||JSON.stringify(replay.orders)!==JSON.stringify(record.orders))throw Error('root closure differs');
+console.log(JSON.stringify(replay));
