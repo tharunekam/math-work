@@ -95,7 +95,46 @@ theorem original (A : Set Nat) (B : NtupleCondition A 3) (T M : Nat) (width : 0<
   have upstream := SchurOccupancyLayers.all_levels A' (translate A 3 (T-1) B) T M K sep
   simpa only [equal] using upstream
 
+
+private noncomputable def prefix (A : Set Nat) (N : Nat) : Finset Nat := by
+  classical
+  exact (Finset.Icc 1 N).filter (fun x => x∈A)
+
+/-- The sum of the physical cell occupancies is the genuine positive
+counting function in the original problem, including its upper endpoint. -/
+theorem prefix_count (A : Set Nat) (T n : Nat) :
+    (∑ j ∈ Finset.range n,(physical A T (j+1)).card)=(A∩Set.Icc 1 (n*T)).ncard := by
+  classical
+  have total : ∀ k : Nat,(∑ j ∈ Finset.range k,(physical A T (j+1)).card)=(prefix A (k*T)).card := by
+    intro k
+    induction k with
+    | zero => simp [prefix]
+    | succ k ih =>
+      have next : prefix A ((k+1)*T) = prefix A (k*T) ∪ physical A T (k+1) := by
+        ext x
+        by_cases mem : x∈A
+        · simp only [prefix,physical,Finset.mem_filter,Finset.mem_Icc,Finset.mem_union,
+            mem,and_true,Nat.add_sub_cancel,Nat.add_mul,Nat.one_mul]
+          omega
+        · simp [prefix,physical,mem]
+      have dis : Disjoint (prefix A (k*T)) (physical A T (k+1)) := by
+        apply Finset.disjoint_left.mpr
+        intro x lo hi
+        have before := (Finset.mem_Icc.mp (Finset.mem_filter.mp lo).1).2
+        have after := (Finset.mem_Icc.mp (Finset.mem_filter.mp hi).1).1
+        rw [Nat.add_sub_cancel] at after
+        omega
+      rw [Finset.sum_range_succ,ih,next,Finset.card_union_of_disjoint dis]
+  have same : (↑(prefix A (n*T)) : Set Nat)=A∩Set.Icc 1 (n*T) := by
+    ext x
+    change x∈(Finset.Icc 1 (n*T)).filter (fun x => x∈A) ↔ x∈A ∧ 1≤x ∧ x≤n*T
+    rw [Finset.mem_filter,Finset.mem_Icc]
+    exact ⟨fun h => ⟨h.2,h.1⟩,fun h => ⟨h.2,h.1⟩⟩
+  rw [←same,Set.ncard_coe_finset]
+  exact total n
+
 end Erdos41.PositivePrefixSchurCells
 #print axioms Erdos41.PositivePrefixSchurCells.translate
 #print axioms Erdos41.PositivePrefixSchurCells.cell_card
 #print axioms Erdos41.PositivePrefixSchurCells.original
+#print axioms Erdos41.PositivePrefixSchurCells.prefix_count
