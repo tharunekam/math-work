@@ -1,0 +1,153 @@
+2026-12-07T16:25:34.8744209Z OMAStatements.S_wpc_yang_mills_existence_and_mass_gap 0 11.781
+2026-12-07T16:25:38.7711660Z WilsonTraceShortDistance 1 3.896
+2026-12-07T16:25:38.7712601Z $ lean -j1 -o WilsonTraceShortDistance.olean WilsonTraceShortDistance.lean
+2026-12-07T16:25:38.7714049Z WilsonTraceShortDistance.lean:30:14: error: Invalid `←` modifier: `traceScale` is a declaration name to be unfolded
+2026-12-07T16:25:38.7714661Z 
+2026-12-07T16:25:38.7714915Z Hint: The simplifier cannot "refold" definitions by name. Use `rw` for this instead,
+2026-12-07T16:25:38.7715706Z                       or use the `←` simp modifier with an equational lemma for `traceScale`.
+2026-12-07T16:25:38.7716369Z WilsonTraceShortDistance.lean:30:2: error: Type mismatch: After simplification, term
+2026-12-07T16:25:38.7716828Z   cv
+2026-12-07T16:25:38.7717040Z  has type
+2026-12-07T16:25:38.7717862Z   Tendsto (fun x => |x ^ 8 * Real.log x⁻¹ ^ 2| * ‖T.traceTwo x‖) (𝓝[>] 0)
+2026-12-07T16:25:38.7718467Z     (𝓝 (3 * ↑(Module.finrank ℝ ↥g.lieAlgebra) / Real.pi ^ 4))
+2026-12-07T16:25:38.7718921Z but is expected to have type
+2026-12-07T16:25:38.7719623Z   Tendsto (fun r => traceScale r * ‖T.traceTwo r‖) (𝓝[>] 0) (𝓝 (3 * ↑(Module.finrank ℝ ↥g.lieAlgebra) / Real.pi ^ 4))
+2026-12-07T16:25:38.7720159Z 
+2026-12-07T16:25:42.6982647Z WilsonKernelRiesz 1 3.926
+2026-12-07T16:25:42.6983196Z $ lean -j1 -o WilsonKernelRiesz.olean WilsonKernelRiesz.lean
+2026-12-07T16:25:42.6984114Z WilsonKernelRiesz.lean:20:4: error: Type mismatch: After simplification, term
+2026-12-07T16:25:42.6984578Z   bound (e.symm x)
+2026-12-07T16:25:42.6984820Z  has type
+2026-12-07T16:25:42.6985580Z   @LE.le ℝ Real.instLE ‖L (e.symm x)‖ (B * ‖↑x‖)
+2026-12-07T16:25:42.6986100Z but is expected to have type
+2026-12-07T16:25:42.6986574Z   @LE.le ℝ Real.instLE ‖L (e.symm x)‖ (B * ‖x‖)
+2026-12-07T16:25:42.6986990Z WilsonKernelRiesz.lean:43:4: error: No goals to be solved
+2026-12-07T16:25:42.6987766Z 
+2026-12-07T16:25:47.6644911Z WilsonHaar 0 4.965
+2026-12-07T16:25:53.8298000Z WilsonGaugeCovariance 0 6.164
+2026-12-07T16:25:58.3399247Z WilsonFamilyConstruction 0 4.509
+2026-12-07T16:26:03.7645286Z WilsonQuadratureGrid 0 5.424
+2026-12-07T16:26:07.4432281Z AuditWilsonQuadratureGrid 0 3.678
+2026-12-07T16:26:13.8509192Z WilsonNormalization 0 6.406
+2026-12-07T16:26:18.8043289Z WilsonFreeEnergy 0 4.953
+2026-12-07T16:26:24.5324728Z WilsonPartitionLower 0 5.727
+2026-12-07T16:26:29.5618340Z WilsonBareConcentration 0 5.029
+2026-12-07T16:26:34.4021061Z WilsonSiteTranslations 0 4.839
+2026-12-07T16:26:38.4328570Z WilsonRigidity 0 4.03
+2026-12-07T16:26:45.3111001Z WilsonBareHolonomy 0 6.878
+2026-12-07T16:26:49.3235490Z WilsonRunningFlatness 0 4.012
+2026-12-07T16:26:55.6934880Z WilsonPlaquetteObservable 0 6.369
+2026-12-07T16:27:01.8373158Z WilsonBareActionMoments 0 6.143
+2026-12-07T16:27:07.6456851Z WilsonBareTraceMoments 1 5.808
+2026-12-07T16:27:07.6457788Z $ lean -j1 -o WilsonBareTraceMoments.olean WilsonBareTraceMoments.lean
+2026-12-07T16:27:07.6458316Z WilsonBareTraceMoments.lean:41:8: error: Type mismatch
+2026-12-07T16:27:07.6458674Z   add_le_add_left
+2026-12-07T16:27:07.6459511Z     (LE.le.trans (mul_le_mul_of_nonneg_right (bounded 0) (norm_nonneg (∏ i, z i.succ - 1)))
+2026-12-07T16:27:07.6461194Z       (LE.le.trans (Eq.le (one_mul ‖∏ i, z i.succ - 1‖)) (ih (fun i => z i.succ) fun i => bounded i.succ)))
+2026-12-07T16:27:07.6462465Z     ?m.225
+2026-12-07T16:27:07.6462745Z has type
+2026-12-07T16:27:07.6463221Z   ‖z 0‖ * ‖∏ i, z i.succ - 1‖ + ?m.225 ≤ ∑ i, ‖z i.succ - 1‖ + ?m.225
+2026-12-07T16:27:07.6463976Z but is expected to have type
+2026-12-07T16:27:07.6464496Z   ‖z 0 - 1‖ + ‖z 0‖ * ‖R - 1‖ ≤ ‖z 0 - 1‖ + ∑ i, ‖z i.succ - 1‖
+2026-12-07T16:27:07.6465199Z WilsonBareTraceMoments.lean:64:28: warning: `continuous_finset_prod` has been deprecated: Use `continuous_finsetProd` instead
+2026-12-07T16:27:07.6466256Z WilsonBareTraceMoments.lean:81:59: warning: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+2026-12-07T16:27:07.6467348Z WilsonBareTraceMoments.lean:82:30: warning: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+2026-12-07T16:27:07.6467887Z 
+2026-12-07T16:27:12.2525079Z WilsonQuadratureExact 1 4.606
+2026-12-07T16:27:12.2527029Z $ lean -j1 -o WilsonQuadratureExact.olean WilsonQuadratureExact.lean
+2026-12-07T16:27:12.2528232Z WilsonQuadratureExact.lean:52:2: warning: Try this: 
+2026-12-07T16:27:12.2528920Z   letI̵
+2026-12-07T16:27:12.2529388Z 
+2026-12-07T16:27:12.2529609Z The goal is a proposition, so `let` is preferred over `letI`.
+2026-12-07T16:27:12.2530088Z The difference between `let` and `letI` is that `letI` inlines the value.
+2026-12-07T16:27:12.2530628Z But this is not relevant for proofs because of proof irrelevance.
+2026-12-07T16:27:12.2530894Z 
+2026-12-07T16:27:12.2531139Z Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+2026-12-07T16:27:12.2531851Z WilsonQuadratureExact.lean:79:67: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+2026-12-07T16:27:12.2532419Z   ?a / ?b
+2026-12-07T16:27:12.2532650Z in the target expression
+2026-12-07T16:27:12.2533146Z   (↑↑(C.denominator N) ^ (4 * n))⁻¹ *
+2026-12-07T16:27:12.2534177Z       ∑' (y : ↑(ballBox (C.period p) n ∩ scaledGrid (Flat n) ↑(C.denominator N))), F ↑y =
+2026-12-07T16:27:12.2534647Z     ((fun n_1 =>
+2026-12-07T16:27:12.2535307Z           (∑' (x : ↑(ballBox (C.period p) n ∩ (↑n_1)⁻¹ • ↑(Submodule.span ℤ (range ⇑(Pi.basisFun ℝ (Flat n)))))),
+2026-12-07T16:27:12.2535876Z               F ↑x) /
+2026-12-07T16:27:12.2536266Z             ↑n_1 ^ (4 * n)) ∘
+2026-12-07T16:27:12.2536665Z         fun N => ↑(C.denominator N))
+2026-12-07T16:27:12.2536993Z       N
+2026-12-07T16:27:12.2537157Z 
+2026-12-07T16:27:12.2537254Z g : GaugeGroup
+2026-12-07T16:27:12.2537507Z C : WilsonFamily g
+2026-12-07T16:27:12.2537808Z p n : ℕ
+2026-12-07T16:27:12.2538622Z F : (Flat n → ℝ) → ℝ
+2026-12-07T16:27:12.2538915Z hc : Continuous F
+2026-12-07T16:27:12.2539425Z support : ∀ (y : Flat n → ℝ), F y ≠ 0 → InteriorGrid (C.period p) y
+2026-12-07T16:27:12.2539784Z bd :
+2026-12-07T16:27:12.2539979Z   Tendsto
+2026-12-07T16:27:12.2540276Z     (fun n_1 =>
+2026-12-07T16:27:12.2541202Z       (∑' (x : ↑(ballBox (C.period p) n ∩ (↑n_1)⁻¹ • ↑(Submodule.span ℤ (range ⇑(Pi.basisFun ℝ (Flat n)))))), F ↑x) /
+2026-12-07T16:27:12.2541930Z         ↑n_1 ^ Fintype.card (Flat n))
+2026-12-07T16:27:12.2542408Z     atTop (𝓝 (∫ (x : Flat n → ℝ), F x))
+2026-12-07T16:27:12.2542720Z cardEq : Fintype.card (Flat n) = 4 * n
+2026-12-07T16:27:12.2543125Z N : ℕ
+2026-12-07T16:27:12.2543751Z ⊢ (↑↑(C.denominator N) ^ (4 * n))⁻¹ *
+2026-12-07T16:27:12.2544399Z       ∑' (y : ↑(ballBox (C.period p) n ∩ scaledGrid (Flat n) ↑(C.denominator N))), F ↑y =
+2026-12-07T16:27:12.2544832Z     ((fun n_1 =>
+2026-12-07T16:27:12.2545466Z           (∑' (x : ↑(ballBox (C.period p) n ∩ (↑n_1)⁻¹ • ↑(Submodule.span ℤ (range ⇑(Pi.basisFun ℝ (Flat n)))))),
+2026-12-07T16:27:12.2546094Z               F ↑x) /
+2026-12-07T16:27:12.2546503Z             ↑n_1 ^ (4 * n)) ∘
+2026-12-07T16:27:12.2546980Z         fun N => ↑(C.denominator N))
+2026-12-07T16:27:12.2547271Z       N
+2026-12-07T16:27:12.2547377Z 
+2026-12-07T16:27:16.6106385Z WilsonBareActionSmear 1 4.357
+2026-12-07T16:27:16.6107716Z $ lean -j1 -o WilsonBareActionSmear.olean WilsonBareActionSmear.lean
+2026-12-07T16:27:16.6108286Z WilsonBareActionSmear.lean:14:95: error: unsolved goals
+2026-12-07T16:27:16.6108808Z g : GaugeGroup
+2026-12-07T16:27:16.6109151Z C : WilsonFamily g
+2026-12-07T16:27:16.6109653Z N p n : ℕ
+2026-12-07T16:27:16.6110002Z L : ℝ := ↑↑(C.period p)
+2026-12-07T16:27:16.6110425Z D : ℝ := ↑↑(C.denominator N)
+2026-12-07T16:27:16.6110709Z hD : 0 < D
+2026-12-07T16:27:16.6111213Z ⊢ ↑(Fintype.card (Fin n → Fin 4 → ZMod (↑(C.period p) * ↑(C.denominator N)))) =
+2026-12-07T16:27:16.6111793Z     ((↑↑(C.period p) * ↑↑(C.denominator N)) ^ 4) ^ n
+2026-12-07T16:27:16.6112240Z WilsonBareActionSmear.lean:15:25: warning: This simp argument is unused:
+2026-12-07T16:27:16.6112813Z   Fintype.card_fun
+2026-12-07T16:27:16.6112947Z 
+2026-12-07T16:27:16.6113086Z Hint: Omit it from the simp argument list.
+2026-12-07T16:27:16.6114061Z   [apply] simp only [Site, Axis, Fintype.card_fin, ZMod.card, PNat.mul_coe, Nat.cast_pow, Nat.cast_mul, L, D, pow_mul]
+2026-12-07T16:27:16.6114528Z 
+2026-12-07T16:27:16.6114789Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T16:27:16.6115323Z WilsonBareActionSmear.lean:15:42: warning: This simp argument is unused:
+2026-12-07T16:27:16.6115837Z   Fintype.card_fin
+2026-12-07T16:27:16.6115995Z 
+2026-12-07T16:27:16.6116111Z Hint: Omit it from the simp argument list.
+2026-12-07T16:27:16.6116709Z   [apply] simp only [Site, Axis, Fintype.card_fun, ZMod.card, PNat.mul_coe, Nat.cast_pow, Nat.cast_mul, L, D, pow_mul]
+2026-12-07T16:27:16.6117127Z 
+2026-12-07T16:27:16.6117374Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T16:27:16.6117918Z WilsonBareActionSmear.lean:15:59: warning: This simp argument is unused:
+2026-12-07T16:27:16.6118424Z   ZMod.card
+2026-12-07T16:27:16.6118559Z 
+2026-12-07T16:27:16.6118673Z Hint: Omit it from the simp argument list.
+2026-12-07T16:27:16.6119262Z   [apply] simp only [Site, Axis, Fintype.card_fun, Fintype.card_fin, PNat.mul_coe, Nat.cast_pow, Nat.cast_mul, L, D,
+2026-12-07T16:27:16.6119810Z     pow_mul]
+2026-12-07T16:27:16.6119950Z 
+2026-12-07T16:27:16.6120202Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T16:27:16.6120819Z WilsonBareActionSmear.lean:16:6: warning: This simp argument is unused:
+2026-12-07T16:27:16.6121226Z   Nat.cast_pow
+2026-12-07T16:27:16.6121349Z 
+2026-12-07T16:27:16.6121502Z Hint: Omit it from the simp argument list.
+2026-12-07T16:27:16.6122041Z   [apply] simp only [Site, Axis, Fintype.card_fun, Fintype.card_fin, ZMod.card, PNat.mul_coe, Nat.cast_mul, L, D,
+2026-12-07T16:27:16.6122552Z     pow_mul]
+2026-12-07T16:27:16.6123037Z 
+2026-12-07T16:27:16.6123280Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T16:27:16.6124069Z WilsonBareActionSmear.lean:16:19: warning: This simp argument is unused:
+2026-12-07T16:27:16.6124549Z   Nat.cast_mul
+2026-12-07T16:27:16.6124691Z 
+2026-12-07T16:27:16.6124844Z Hint: Omit it from the simp argument list.
+2026-12-07T16:27:16.6125380Z   [apply] simp only [Site, Axis, Fintype.card_fun, Fintype.card_fin, ZMod.card, PNat.mul_coe, Nat.cast_pow, L, D,
+2026-12-07T16:27:16.6125974Z     pow_mul]
+2026-12-07T16:27:16.6126120Z 
+2026-12-07T16:27:16.6126334Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-07T16:27:16.6126979Z WilsonBareActionSmear.lean:52:72: error(lean.unknownIdentifier): Unknown identifier `map_hasCompactSupport`
+2026-12-07T16:27:16.6127465Z 
+2026-12-07T16:27:20.5684178Z WilsonSuitableTests 0 3.957
+2026-12-07T16:27:20.5782163Z ##[error]Process completed with exit code 1.
