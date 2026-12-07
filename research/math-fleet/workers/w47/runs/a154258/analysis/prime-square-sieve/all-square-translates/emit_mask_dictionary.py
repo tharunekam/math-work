@@ -51,26 +51,29 @@ s+=f'''theorem origin_lookup (i j : Nat) (hi : 1<i) (hj : 1<j)
   apply OriginGrid.origin 4000000 {r} {c} {n} offset originIndex (by decide +kernel) (by decide +kernel) _ i j hi hj par low
   intro term j
   have lim := term.isLt
-  let i := term.val
-  change OriginGrid.check 4000000 {c} {n} offset originIndex i j.val = true
-  have top : i<{r} := lim
 '''
-# Use an explicit natural index to keep Omega branches independent of the original binder.
-s=s.replace('  let i := term.val\n  change','  generalize eqi : term.val = i at *\n  change')
-s+='\n'.join(tree(0,r,'  ',lambda i:f'exact origin_{i} j'))+'\n#print axioms origin_lookup\n'
+grid_tree=tree(0,r,'  ',lambda i:f'exact origin_{i} j')
+s+='\n'.join(line.replace(' : i =',' : term.val =').replace(' : i<',' : term.val<').replace('subst i','rw [eq]') for line in grid_tree)+'\n#print axioms origin_lookup\n'
 save(name,s);order+=originrows+[name]
 widths=sorted({bisect.bisect_right(offsets,2*m) for m,_ in rows})
 name='SunAllMenuCutoffs';s=header(['SunAllMenuData'])
 for width in widths:
     hi=offsets[width]-1 if width<n else 4000000
-    s+=f'\ntheorem cutoff_{width} : ∀ k : Fin {n}, offset k.val≤{hi} → k.val<{width} := by decide +kernel\n'
+    s+=f'\ntheorem cutoff_{width} (k : Fin {n}) (low : offset k.val≤{hi}) : k.val<{width} := by\n'
+    if width==n:
+        s+='  exact k.isLt\n'
+    else:
+        s+='  have top:=k.isLt\n'
+        for j in range(width,n):
+            s+=f'  by_cases eq{j} : k.val={j}\n  · rw [eq{j}] at low\n    have exact_offset : offset {j}={offsets[j]} := by decide +kernel\n    omega\n'
+        s+='  omega\n'
 save(name,s);order.append(name)
 hits=0;masks={};batch=[];work=0;groups=[];dictmeta=[]
 def flush():
     global batch,work
     if not batch:return
     name=f'SunAllMenuMask{len(groups):04d}'
-    s=header(['SunAllMenuFibonacci']);groups.append(name)
+    s=header(['SunAllMenuFibonacci'])+'set_option exponentiation.threshold 2048\n';groups.append(name)
     for d,choices,bits in batch:
         s+=f'\nprivate def hits{d} : List Hit := ['+', '.join('⟨'+','.join(map(str,x))+'⟩' for x in choices)+']\n'
         s+=f'''theorem d{d} : Covers offset (Reaches {d}) 0x{bits:x} := by
