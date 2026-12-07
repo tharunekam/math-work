@@ -20,7 +20,7 @@ theorem mixed_column (k : ℕ) (v i : V) (red : G.CliqueFree (k+1))
   rcases Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card G k k _ enough with
     ⟨C,sub,hit⟩ | ⟨C,sub,hit⟩
   · exact red _ (hit.insert (fun x hx =>
-      SimpleGraph.mem_neighborFinset.mp (Finset.mem_filter.mp (sub hx)).1))
+      by simpa only [SimpleGraph.mem_neighborFinset] using (Finset.mem_filter.mp (sub hx)).1))
   · exact blue _ (hit.insert (fun x hx => ((Finset.mem_filter.mp (sub hx)).2).symm))
 
 /-- At a maximum red-degree vertex, double count blue edges out of its
@@ -41,7 +41,9 @@ theorem max_degree_mixed_product (k : ℕ) (v : V) (maximal : ∀ x, G.degree x�
       · intro edge
         refine ⟨?_,edge⟩
         rintro rfl
-        exact edge.2 (SimpleGraph.mem_neighborFinset.mp hx).symm
+        apply edge.2
+        apply SimpleGraph.Adj.symm
+        simpa only [SimpleGraph.mem_neighborFinset] using hx
     rw [eq,SimpleGraph.card_neighborFinset_eq_degree,SimpleGraph.degree_compl,SimpleGraph.degree_compl]
     have bound := maximal x
     omega
@@ -61,7 +63,7 @@ theorem order_of_two_degree_caps (k q : ℕ) (hk : 2≤k) (one : 1≤q) (v0 : V)
     (bCap : ∀ v, Gᶜ.degree v≤q*(diagonalRamsey k-1)) :
     (q-1)*(Fintype.card V-1) ≤ q*q*(diagonalRamsey k-1) := by
   classical
-  obtain ⟨v,_,maximal⟩ := Finset.exists_max_image Finset.univ G.degree ⟨v0,Finset.mem_univ _⟩
+  obtain ⟨v,_,maximal⟩ := Finset.exists_max_image Finset.univ (fun x : V => G.degree x) ⟨v0,Finset.mem_univ _⟩
   have prod := max_degree_mixed_product G k v (fun x => maximal x (Finset.mem_univ _)) red blue
   have rg := G.degree_lt_card_verts v
   have add : G.degree v+Gᶜ.degree v=Fintype.card V-1 := by
