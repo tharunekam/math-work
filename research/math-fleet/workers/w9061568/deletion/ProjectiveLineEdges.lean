@@ -168,7 +168,10 @@ theorem mem_primitiveEdges_iff {A : Finset Line} {m l : Line} (hm : m ∈ A)
         exact Finset.notMem_empty r hr
       refine Finset.mem_image.mpr ⟨∅, Finset.mem_erase.mpr ⟨hne', emp⟩, ?_⟩
       obtain ⟨r, hr⟩ := hne
-      have hT : r ∈ lowerCut T u := htop.symm ▸ hr
+      have hT : r ∈ lowerCut T u := by
+        change r ∈ I
+        rw [htop]
+        exact hr
       have hru := (Finset.mem_filter.mp hT).2
       have hnr : ¬ r < witness T ∅ := by
         intro H
