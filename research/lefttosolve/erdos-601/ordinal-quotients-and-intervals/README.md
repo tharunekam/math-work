@@ -129,3 +129,7 @@ Levels let the two constructions coexist on the same vertices. An infinite row h
 ## Infinite independent families of finite rows
 
 For rows of positive finite sizes, every rayless graph has infinitely many pairwise noninteracting whole rows precisely when some fixed width occurs infinitely often. Infinite Ramsey's theorem gives a countable homogeneous subfamily inside any infinite class of one finite width. The clique case violates the finite-port bound. For the converse, the level construction realizes the complete crossing graph whenever each width occurs only finitely often. The result holds for an arbitrary index set and localizes to any specified infinite class of equal positive finite width. See `FiniteRowIndependentFamilies.lean`.
+
+## Full-cardinality independent families of finite rows
+
+Every uncountable prescribed set of finite rows in a rayless graph has a subfamily of the same cardinality whose rows are pairwise noninteracting. This holds for singular cardinals of countable cofinality as well. The proof orients crossings with finite outgoing lists. Above ℵ₁ it uses Hajnal’s free-set theorem. At ℵ₁ it applies a countable proper coloring and regularity. For arbitrary positive finite widths, all rayless graphs admit a full-cardinality independent row family exactly when there is at most one row or some fixed size occurs infinitely often. See `FullFiniteRowIndependence.lean`.
