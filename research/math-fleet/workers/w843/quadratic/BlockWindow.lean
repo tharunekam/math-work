@@ -24,7 +24,8 @@ theorem scale_setup (x m : ℕ) (k : ℕ → ℕ) (hx : 2 ≤ x) (covers : x ≤
       have lower := (mem_scaleBlock.mp fresh).2.1
       have base : 2 ≤ blockScale (m-1-j) := by
         change 2^1 ≤ (2 : ℕ)^(2^(m-1-j))
-        exact Nat.pow_le_pow_right (by decide) (by positivity)
+        have power_positive : 0 < (2 : ℕ)^(m-1-j) := by positivity
+        exact Nat.pow_le_pow_right (by decide) (by omega)
       omega
     · obtain ⟨i, hi, hp⟩ := mem_biUnion.mp prev
       have lt := mem_range.mp hi
@@ -67,7 +68,11 @@ theorem order_moduli (x m a : ℕ)
       _ = (blockScale m)^(4*a+6) := by unfold blockScale; rw [← pow_mul, Nat.mul_comm]
   intro T member
   have bound := accumulated_modulus 2 (reversedScaleBlock x m) (fun j => a+j) (endpoint m) m (by decide)
-    (fun j _ => by dsimp [endpoint]; positivity) size separate T member
+    (fun j _ => by
+      have positive : 0 < endpoint m j := by
+        dsimp [endpoint]
+        positivity
+      omega) size separate T member
   exact bound.trans (Nat.mul_le_mul_left 2 limits)
 
 end Fleet687.Bonferroni

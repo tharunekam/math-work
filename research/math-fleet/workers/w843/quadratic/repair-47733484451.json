@@ -1,0 +1,42 @@
+{
+  "original_run": 47733484451,
+  "original_job": 146348001332,
+  "original_worker": "7947e1282118eabaace4d3057884e9968a9e4372",
+  "original_archive_sha256": "9899d44b349025043f85927abcb7aa39fa957f023b8fdb9969049201f32fadbb",
+  "original_accepted_modules": 21,
+  "original_standard_axiom_reports": 76,
+  "original_failed_modules": [
+    "BlockCanonical",
+    "BlockWindow"
+  ],
+  "original_blocked_modules": [
+    "BlockPolynomial",
+    "BlockImproved",
+    "BlockCapped",
+    "BlockThirty"
+  ],
+  "changes": [
+    {
+      "file": "BlockCanonical.lean",
+      "original_blob": "c5499a1a220e905e359bd92ffcb989c4153ad5ae",
+      "blob": "c1fbf36e6bbe16fe62ba0bc4f3f1278c370f5c3d",
+      "sha256": "a654c2c47aef23ba28280bcf055aaa0ade206b6ec05b092fe7a3960139e4c5fd",
+      "bytes": 5632,
+      "diagnostic": "Line 28 leaves the defining equality for subsetWeight.",
+      "repair": "Unfold subsetWeight after prod_const, matching the identical accepted product identity in EulerBounds.signed_subset_sum."
+    },
+    {
+      "file": "BlockWindow.lean",
+      "original_blob": "b550b5db97fd5fdaf237cf402774083b24db84c2",
+      "blob": "ee8e6bab0e9713dbe1c65a4b796e9d140328f2d3",
+      "sha256": "81637eb4ed5fac3e5236d3b3c6a3019e7587622141d815bef94271f73ba612a0",
+      "bytes": 3737,
+      "diagnostic": "Lines 27 and 70 invoke positivity on natural lower bounds by 1.",
+      "repair": "Prove strict positivity of the natural powers and derive the required non-strict bound by omega."
+    }
+  ],
+  "remaining_sorry": 0,
+  "custom_axioms": 0,
+  "repaired_source_kernel": "pending fresh complete replay",
+  "original_root_problem": "IN_PROGRESS"
+}

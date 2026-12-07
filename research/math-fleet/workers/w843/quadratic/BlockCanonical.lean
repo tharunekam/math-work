@@ -25,7 +25,7 @@ theorem block_model_sum (F : Finset (Finset ℕ)) :
   calc
     _ = ∏ p ∈ T, (-1 : ℝ) * (p : ℝ)⁻¹ := by simp
     _ = (∏ _p ∈ T, (-1 : ℝ)) * ∏ p ∈ T, (p : ℝ)⁻¹ := Finset.prod_mul_distrib
-    _ = _ := by rw [Finset.prod_const]
+    _ = _ := by simp only [Finset.prod_const, subsetWeight]
 
 theorem hit_indicator_product {x : ℕ} (a : ℕ → ℕ) (n : ℕ) :
     (∏ p ∈ primesLE x, (1 - (if p ∈ hitSet x a n then 1 else 0 : ℝ))) =
@@ -115,4 +115,3 @@ end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.Y_lt_of_block_fraction
 #print axioms Fleet687.Bonferroni.Y_lt_of_accumulated
-
