@@ -1,0 +1,45 @@
+name: W113 verify the exact obstruction spectrum of the extremal D3 quotient
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/higher-vega/minimum-degree/endpoint/extremal-d3-native-request.json
+permissions:
+  contents: read
+concurrency:
+  group: w113-extremal-d3-obstruction-spectrum
+  cancel-in-progress: false
+jobs:
+  spectrum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/higher-vega/minimum-degree/endpoint/
+      - uses: ./.github/actions/w113-modular-lean
+      - name: Replay the full row-space certificate and check the natural-number spectrum
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p native-result
+          cp research/math-fleet/workers/w113/notes/higher-vega/minimum-degree/endpoint/ExtremalD3Spectrum.lean native-result/
+          cp research/math-fleet/workers/w113/notes/higher-vega/minimum-degree/endpoint/extremal-d3-native-request.json native-result/
+          python3 -S research/math-fleet/workers/w113/notes/higher-vega/minimum-degree/endpoint/verify_d3_obstruction_spectrum.py | tee native-result/row-space.json
+          cd native-result
+          python3 -c 'import hashlib,json,pathlib; p=pathlib.Path("ExtremalD3Spectrum.lean"); assert hashlib.sha256(p.read_bytes()).hexdigest()==json.loads(pathlib.Path("extremal-d3-native-request.json").read_text())["source_sha256"]'
+          lean --version | tee toolchain.txt
+          lean -j1 -DautoImplicit=false -o ExtremalD3Spectrum.olean ExtremalD3Spectrum.lean 2>&1 | tee compiler.log
+          test -s ExtremalD3Spectrum.olean
+          sha256sum ExtremalD3Spectrum.lean ExtremalD3Spectrum.olean compiler.log > SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-extremal-d3-obstruction-spectrum-${{ github.sha }}
+          path: native-result/
+          retention-days: 30
+          if-no-files-found: warn
