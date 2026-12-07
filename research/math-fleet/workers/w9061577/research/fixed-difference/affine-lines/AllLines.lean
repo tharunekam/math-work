@@ -44,7 +44,7 @@ private theorem two_indices (n A B u v : ℤ) (k : ℕ) : soluble n A B u v (ZMo
     refine ⟨8*q,?_⟩
     subst z
     simp only [indexed,Int.cast_id,mul_zero,add_zero]
-    dsimp [m]; push_cast
+    dsimp [m]
     linear_combination hq + f_pyr A + f_pyr B
   exact ⟨0,((2*w:ℤ):ZMod m),by simpa [indexed] using (ZMod.intCast_zmod_eq_zero_iff_dvd _ m).mpr hi⟩
 

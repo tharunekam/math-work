@@ -35,6 +35,7 @@ private theorem no_root_five : ¬∃ t : ℤ, (5:ℤ) ∣ t^3-t-24*8782 := by
   rintro ⟨t,ht⟩
   have bad : ∀ z : ZMod 5, z^3-z-24*8782 ≠ 0 := by decide
   apply bad (t:ZMod 5)
+  rw [show (24 : ZMod 5)*8782=210768 by decide]
   simpa using (ZMod.intCast_zmod_eq_zero_iff_dvd _ 5).mpr ht
 
 /-- For the actual target the second gcd is allowed to vanish. In that case
