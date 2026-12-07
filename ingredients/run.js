@@ -1,1 +1,1 @@
-const a=require('node:assert/strict'),s=require('./sector/run').original();a.deepEqual(s.ingredients(64,require('./spec.json')),require('./parts.json'));console.log('original prepared ingredients');
+const a=require('node:assert/strict'),s=require('./sector/run').original();a.deepEqual(s.ingredients(66,require('./spec.json')),require('./parts.json'));console.log('original prepared ingredients');
