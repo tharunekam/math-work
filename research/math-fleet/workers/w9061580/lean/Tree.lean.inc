@@ -37,7 +37,7 @@ theorem treeBuild_valid {v : Nat → Bool} (n : Nat) (cs : List Clause) (hc : Cl
     cases cs with
     | nil => exact ⟨holds_taut v, hc⟩
     | cons c cs =>
-      exact ⟨hc c (by simp), fun x hx => hc x (by simp [hx])⟩
+      exact ⟨hc c (List.Mem.head _), fun x hx => hc x (List.Mem.tail _ hx)⟩
   | succ n ih =>
     have hl := ih cs hc
     have hr := ih (treeBuild n cs).2 hl.2
@@ -113,9 +113,11 @@ theorem unsat_of_tree {v : Nat → Bool} (dict : Array Nat) (blocks : List (List
   intro hd
   have hcs : ClausesHold v db.toList := by
     intro c hc
-    exact hd c (by simpa using hc)
+    exact hd c (Array.mem_def.mpr hc)
   have hinit := (treeBuild_valid 15 db.toList hcs).1
   have hdone := treeBlocks_valid dict blocks ((treeBuild 15 db.toList).1, db.size) hinit
-  exact no_empty (h ▸ treeRead_holds _ hdone id)
+  have hold : (treeResult dict blocks db id).Holds v := treeRead_holds _ hdone id
+  rw [h] at hold
+  exact no_empty hold
 
 end Fleet107
