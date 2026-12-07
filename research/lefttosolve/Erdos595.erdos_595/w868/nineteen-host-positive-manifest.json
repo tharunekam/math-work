@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_PENDING_KERNEL",
+  "scope": "All subfamilies of the distinguished 11-vertex, 29-edge host's 22 named actual faces. No global minimum over all possible hosts is asserted.",
+  "check": {
+    "candidate_count": 715,
+    "exception_sizes": {
+      "2": 43,
+      "3": 96,
+      "4": 576
+    },
+    "deletion_sets": 7315,
+    "checked_retained_face_instances": 131670,
+    "tool": "Independent JavaScript validation of all concrete positive witnesses, with a portable Python verifier supplied. An independent hosted Lean proof receipt is pending."
+  },
+  "replay": {
+    "path": "research/math-fleet/workers/w868/experiments/NineteenHostMinimumReplay.lean",
+    "expected_axiom_reports": 14,
+    "declaration": "W868.NineteenCover.least_host_faces",
+    "dependencies": [
+      "FoldRefutation.lean",
+      "NonfoldData.lean",
+      "NineteenFaceWitness.lean",
+      "NineteenCoverData.lean",
+      "NineteenCover.lean",
+      "NineteenHostMinimum.lean"
+    ]
+  },
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineteenCoverData.lean",
+      "sha256": "40f890190211d03a71734646b2f1c8952525d7a3a85bd3232e805119e63e1d2c"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineteenCover.lean",
+      "sha256": "126d65da2701a3d6ac0bbb44037b4c309838f78f15cd17cdfb8e04c3b3dd37f8"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineteenHostMinimum.lean",
+      "sha256": "66f32e3f6fdf58ac6bd58e6fb07096aeffdc4c8b1917ce279d4790c578023225"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/NineteenHostMinimumReplay.lean",
+      "sha256": "3d358959c1650c153bc6b6697d4322d0e96f124137fa716eaea8f2235c668241"
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/verify_nineteen_cover.py",
+      "sha256": "fc844f858ea11aae1b4b90f59da8d2829d46ada083f6b9bab3c2c258eb003c12"
+    }
+  ],
+  "frozen_face_source": {
+    "path": "research/math-fleet/workers/w868/experiments/NonfoldData.lean",
+    "ref": "87fefe3473e2a52f5368716b7822a5c7f067ad4c",
+    "sha256": "7fb846cc1f4040f9564c7b1f5460941f1683f9cd1aa4667189cbcd34aae55182"
+  },
+  "external_command": "python3 verify_nineteen_cover.py NonfoldData.lean NineteenCoverData.lean"
+}
