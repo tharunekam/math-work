@@ -43,12 +43,15 @@ function verifyCurveChain(links,leaf){
  }
  return {root:String(certified),leaf:String(leaf),elliptic_links:links.length,affine_additions:adds,affine_doublings:doubles};
 }
-const fs=require("node:fs"),path=require("node:path");
-const cert=JSON.parse(fs.readFileSync(path.join(__dirname,"226-digit-certificate.json"),"utf8"));
-const result=verifyCurveChain(cert.links,cert.leaf);
-if(result.root!==String(quotientForPair(19,31,3)))throw Error("Certified prime differs from the primitive Lucas quotient");
-const p=BigInt(result.root),divisors=[2,3,19,31],period=3534;
-let a=0n,b=1n;const seen=new Map();
-for(let i=0;i<=period;i++){if(i===period||divisors.some(q=>i===period/q))seen.set(i,a===0n&&b===1n);[a,b]=[b,(a+b)%p]}
-if(!seen.get(period)||divisors.some(q=>seen.get(period/q)))throw Error("Fibonacci period failed");
-console.log(JSON.stringify({...result,exact_fibonacci_period:period,certified_mode3_cap:1}));
+module.exports={quotientForPair,verifyCurveChain};
+if(require.main===module){
+  const fs=require("node:fs"),path=require("node:path");
+  const cert=JSON.parse(fs.readFileSync(path.join(__dirname,"226-digit-certificate.json"),"utf8"));
+  const result=verifyCurveChain(cert.links,cert.leaf);
+  if(result.root!==String(quotientForPair(19,31,3)))throw Error("Certified prime differs from the primitive Lucas quotient");
+  const p=BigInt(result.root),divisors=[2,3,19,31],period=3534;
+  let a=0n,b=1n;const seen=new Map();
+  for(let i=0;i<=period;i++){if(i===period||divisors.some(q=>i===period/q))seen.set(i,a===0n&&b===1n);[a,b]=[b,(a+b)%p]}
+  if(!seen.get(period)||divisors.some(q=>seen.get(period/q)))throw Error("Fibonacci period failed");
+  console.log(JSON.stringify({...result,exact_fibonacci_period:period,certified_mode3_cap:1}));
+}
