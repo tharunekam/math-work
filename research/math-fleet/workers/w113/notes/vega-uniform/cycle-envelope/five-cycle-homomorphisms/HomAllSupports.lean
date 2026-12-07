@@ -273,14 +273,14 @@ def route (s : Nat) : Sum Record Witness :=
   if k<56 then .inl (supports[k]?.getD (0,0))
   else .inr (obstructions[k-56]?.getD (0,0,0))
 
-def included (s t : Nat) : Bool := every 13 (fun i => either (no (bit s i)) (bit t i))
+noncomputable def included (s t : Nat) : Bool := every 13 (fun i => either (no (bit s i)) (bit t i))
 
-def okay (s : Nat) : Bool :=
+noncomputable def okay (s : Nat) : Bool :=
   match route s with
   | .inl r => both (decide (r∈supports)) (included s r.1)
   | .inr r => both (decide (r∈obstructions)) (included r.1 s)
 
-private def block (k : Nat) : Bool := every 32 (fun j => okay (32*k+j))
+private noncomputable def block (k : Nat) : Bool := every 32 (fun j => okay (32*k+j))
 private theorem block0 : block 0=true := rfl
 private theorem block1 : block 1=true := rfl
 private theorem block2 : block 2=true := rfl
