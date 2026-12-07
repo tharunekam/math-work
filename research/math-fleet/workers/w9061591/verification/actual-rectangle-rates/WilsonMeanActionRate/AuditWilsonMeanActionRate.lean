@@ -1,0 +1,2 @@
+import WilsonMeanActionRate
+#print axioms W9061591.WilsonQuantization.mean_action_rate
