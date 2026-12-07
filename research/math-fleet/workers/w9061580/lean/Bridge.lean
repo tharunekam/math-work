@@ -80,6 +80,14 @@ private theorem chain_clauses (x y z : Bool)
 theorem target_of_unsat (refute : ∀ (h : Coloring) (u : Flags), Constraints h u → False) :
     OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H1 := by
   classical
+  change ∀ h : Coloring,
+    (∀ a b c d : Point, a < b → b < c → c < d →
+      (h a b c = h a b d ∧ h a b d = h a c d) ∨
+      (h a b c = h a b d ∧ h a c d = h b c d) ∨
+      (h a b d = h a c d ∧ h a c d = h b c d)) →
+    (¬ ∃ a p, Chain h true 5 a p) →
+    (∀ a p q, Chain h true 4 a p → Chain h false 4 a q → p.2 ≠ q.2) →
+    ∃ a p, Chain h false 5 a p
   intro h hk noPos separate
   apply Classical.byContradiction
   intro noNeg
@@ -113,12 +121,12 @@ private theorem packet_complement (x y z : Bool) :
 
 private theorem flag_complement (x y u : Bool) :
     ((x = false ∨ y = false ∨ u = true) ∧ (x = true ∨ y = true ∨ u = false)) →
-    ((!x = false ∨ !y = false ∨ !u = true) ∧ (!x = true ∨ !y = true ∨ !u = false)) := by
+    (((!x) = false ∨ (!y) = false ∨ (!u) = true) ∧ ((!x) = true ∨ (!y) = true ∨ (!u) = false)) := by
   cases x <;> cases y <;> cases u <;> decide
 
 private theorem quint_complement (x y z : Bool) :
     ((x = true ∨ y = true ∨ z = true) ∧ (x = false ∨ y = false ∨ z = false)) →
-    ((!x = true ∨ !y = true ∨ !z = true) ∧ (!x = false ∨ !y = false ∨ !z = false)) := by
+    (((!x) = true ∨ (!y) = true ∨ (!z) = true) ∧ ((!x) = false ∨ (!y) = false ∨ (!z) = false)) := by
   cases x <;> cases y <;> cases z <;> decide
 
 theorem Constraints.complement {h : Coloring} {u : Flags} (H : Constraints h u) :
