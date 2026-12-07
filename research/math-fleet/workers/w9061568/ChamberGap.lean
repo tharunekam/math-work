@@ -32,11 +32,11 @@ theorem coefficient_gap
   omega
 
 /-- Arithmetic in the explicit chamber-area estimate. The input q is the
-doubled number of pairs, n(n-1). The ratio 1499999/21000000 equals
-1/14 - 1/21000000. -/
+doubled number of pairs, n(n-1). The ratio 129986/1820000 equals
+1/14 - 1/130000. -/
 theorem explicit_coefficient {q t₄ : Nat}
-    (h : (14*624403 + 6)*t₄ + 6*624403 ≤ 624403*q) :
-    21000000*t₄ ≤ 1499999*q := by omega
+    (h : (14*3950 + 6)*t₄ + 6*3950 ≤ 3950*q) :
+    1820000*t₄ ≤ 129986*q := by omega
 
 #print axioms triangles_without_double
 #print axioms coefficient_gap

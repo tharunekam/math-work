@@ -35,3 +35,28 @@ $$
  \le 624403 (D+3t_3),
 $$
 using $B\le43D+24t_3$ and $14521\cdot43=624403$. Finally $F\ge3t_4$ and $\binom n2=7t_4+3+D+3t_3$ give the stated inequality. Indeed $1/14-1/(14+6/624403)=6/(196\cdot624403+84)>1/21000000$.
+
+## A smaller obstruction
+
+The same proof gives, for every $n\ge400$,
+$$
+ \left(7+\frac{3}{79921}\right)t_4\le\binom n2-3,
+ \qquad t_4\le\left(\frac1{14}-\frac1{2620000}\right)n^2 .
+$$
+
+In Green–Tao Lemma 4.4 take $m=5$, vertical indices $-2\le i\le2$, horizontal indices $-5\le j\le-1$, and diagonal indices $1\le k\le5$. The hypotheses $2\le i_+\le m-2$ and $2-m\le i_-\le-1$ hold for $i_+=2$, $i_-=-2$. Each cubic contains fifteen distinct dual points. Three linear components cover at most twelve. A line plus an irreducible conic would require one point of the line component in each of the following five disjoint collinear triples:
+$$
+ (i) =(-2,-1,0,1,2),\qquad
+ (-j)=(1,3,5,2,4),\qquad
+ (k)=(3,4,5,1,2).
+$$
+Indeed $i+j+k=0$ in each position, and all indices within each family are distinct. The two sign choices on the vertical indexing give geometrically irreducible cubics sharing all five vertical and five horizontal dual points. These ten common points force equality by Bézout. The four distinct lines at $(0,-3)$ again contradict irreducibility of the common cubic.
+
+To verify the radius, shift the vertical coordinate to $y'=y+3$. The five vertical and horizontal lines now have coordinate levels in $[-2,2]$. At every prescribed grid intersection the other diagonal has shifted intercept in $[-4,4]$. Include both directions $x+y'=s$ and $y'-x=t$ for all integer $s,t$ in that interval. Every nonparallel pair meets in $[-6,6]^2$, by the same coordinate formulas as before. The same-direction transversal witnesses use $x=0$ or $y'=0$ and are in this box as well. A full layer of stars fits in $[-7,7]^2$. This lies strictly inside the radius-12 disk about any point of the model base triangle in $[0,1]^2$, since $8\sqrt2<12$. Even the longest model diagonal inside $[-7,7]^2$ has at most 28 consecutive half-step edges, less than the at least 133 vertices on each arrangement line when $n\ge400$. Thus the same incidence and nonwrapping proof gives inradius at most 12.
+
+Using $\pi<22/7$ in the area estimate yields
+$$
+ F\le 43\left(4(12+144\pi)+1/3\right)(D+3t_3)
+ \le 79921(D+3t_3).
+$$
+Therefore $\binom n2\ge(7+3/79921)t_4+3$. The coefficient saving is at least $6/(196\cdot79921+84)=6/15664600>1/2620000$.
