@@ -8,6 +8,7 @@ variable {K : Type*} [Field K] [Fintype K] [DecidableEq K]
 
 private def oddCubic (a b x : K) := a*x^3+b*x
 
+omit [Fintype K] [DecidableEq K] in
 private theorem three_distinct (a b x y z : K) (ha : a≠0) (hxy : x≠y)
     (hxz : x≠z) (hyz : y≠z) (hy : oddCubic a b x=oddCubic a b y)
     (hz : oddCubic a b x=oddCubic a b z) : x+y+z=0 := by
@@ -103,7 +104,7 @@ theorem cubic_plus_cubic (c a b : K) (ha : a≠0) (h2 : (2:K)≠0) (h3 : (3:K)�
     simpa using odd_value_count (fun x : K => x) rfl (fun x => rfl) h2
   obtain ⟨q,hq⟩ := ho
   have hu : U.card=T.card := by
-    have HH : U=T.image (fun x => c-x) := by simp only [U,T,Finset.image_image]
+    have HH : U=T.image (fun x => c-x) := by simp only [U,T,Finset.image_image,Function.comp_def]
     rw [HH]
     exact card_image_of_injective _ (fun x y h => by linear_combination -h)
   by_contra h
