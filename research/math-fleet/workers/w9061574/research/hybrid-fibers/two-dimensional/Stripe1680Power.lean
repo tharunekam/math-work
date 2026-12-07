@@ -9,40 +9,35 @@ set_option maxHeartbeats 0
 
 abbrev root : ℕ := 24917649822832914327411937993745639687061724233556949296956930112353343454858119974381340489895509847910437709020083021676034202048143023716812196992117686014651886173283833313898518104653766016118030050510660110329104753497688049189485378767080494486818331917867049807297916561513076196561240547805443514130953410265986907223622331824949725219198937286460835189232175598144181407592677365788701763127698548331334394594297180934197837203903014492252646502430788111202880665041170856497342009604907983298263381820033369748225495085744983869263228366798184652358406765353521303099370852151316702446783109021720966010219204382920900338996788365566594454839277534213214246855636819647739514618711292392462488816232862444631354512851680633040450803399552253842254118562670813930596107185269423317759032757283729628922047693685547312352991384010061530427152934294485545231575320159414641260808171282249143319242240949887983436163908084557556950771581587048294424425664558319479344911315806322002130320494237481587507114950883749585253001150534375773431552306074430366212793830475555348472182292156461797194675128197764143432482044164710238571945213442164207207181200752889770269308007129556366418008888811332418242224309657867304088739949018310374987672341786908529637096091691323938685933793227473623738785707327886720381249949572771719185255686674117088057925070539079096420061842467528855884496120818220803908982803381904708053238562327042814115800313377201411268835511037021757409448926184482671839041976096562811145093072146057944077698705596308585864552039672726533094764624993696970669072780054784821712217829231846545590737086536989560400355737296837066566102347198825626509257230412885655683549177267930812438492545571508699569332487774383426890535141710835815569356528440307176921830198910976971374181388500231271260356514866758490964826660497112588121022465432625414798741952567160069153556393948862924433874953893262610107659967188421550570939782445471464324261901965381392487304194824714001893429407904396352472115823500202895826695739816247536605032536548155428304440223721291811262785570120804764470512819210878418156505061375287898228008636579872125484962582263951352607134647173958939333850322796399810335209371395137985460905117424492712671897990883763439174099247867066062316804151977550848950647785973721279704251444775245196832018860057759011649516081039075940934735735719774405769688590823662066154585045502765340680281799215771810759595675607330750673618246823213228240182807802813938165610934760174284306032482629810677069
 
-private theorem root_remainder : root^29 % A = m := by
-  have h := powRem_correct 5 root 29 A (by decide)
-  change powRem 5 root 29 A % A = root^29 % A at h
-  exact h.symm.trans (by decide : powRem 5 root 29 A % A = m)
+private theorem root_remainder : root^29 % Stripe1680.A = Stripe1680.m := by
+  have h := powRem_correct 5 root 29 Stripe1680.A (by decide)
+  change powRem 5 root 29 Stripe1680.A % Stripe1680.A = root^29 % Stripe1680.A at h
+  exact h.symm.trans (by decide : powRem 5 root 29 Stripe1680.A % Stripe1680.A = Stripe1680.m)
 
 /-- Every base in the explicit residue class has its 29th power in the verified multiplier progression. -/
-theorem power_progression (t : ℕ) : ∃ s : ℕ, (root+A*t)^29 = m+A*s := by
-  have hbase : root+A*t ≡ root [MOD A] := by
-    change (root+A*t)%A = root%A
+theorem power_progression (t : ℕ) : ∃ s : ℕ, (root+Stripe1680.A*t)^29 = Stripe1680.m+Stripe1680.A*s := by
+  have hbase : root+Stripe1680.A*t ≡ root [MOD Stripe1680.A] := by
+    change (root+Stripe1680.A*t)%Stripe1680.A = root%Stripe1680.A
     rw [Nat.add_mod, Nat.mul_mod, Nat.mod_self, Nat.zero_mul, Nat.zero_mod,
       Nat.add_zero, Nat.mod_mod]
   have h := hbase.pow 29
-  change (root+A*t)^29 % A = root^29 % A at h
-  have decomp := Nat.mod_add_div ((root+A*t)^29) A
+  change (root+Stripe1680.A*t)^29 % Stripe1680.A = root^29 % Stripe1680.A at h
+  have decomp := Nat.mod_add_div ((root+Stripe1680.A*t)^29) Stripe1680.A
   rw [h, root_remainder] at decomp
-  exact ⟨(root+A*t)^29 / A, decomp.symm⟩
+  exact ⟨(root+Stripe1680.A*t)^29 / Stripe1680.A, decomp.symm⟩
 
 private theorem power_has_factor (y : ℕ) (hy : 1 < y) : ¬ Nat.Prime (y^29+1) := by
-  obtain ⟨w, rfl⟩ : ∃ w : ℕ, y = w+2 := ⟨y-2, by omega⟩
-  let H : ℕ := 1 + (w+2)^2 + (w+2)^4 + (w+2)^6 + (w+2)^8 + (w+2)^10 + (w+2)^12 + (w+2)^14 + (w+2)^16 + (w+2)^18 + (w+2)^20 + (w+2)^22 + (w+2)^24 + (w+2)^26
-  let U : ℕ := 1+(w+1)*(w+2)*H
-  have hfac : (w+2)^29+1 = (w+3)*U := by dsimp [U,H]; ring
-  have hpos : 0 < (w+1)*(w+2)*H := by dsimp [H]; positivity
-  have hU : 1 < U := by dsimp [U]; omega
-  have hlt := Nat.mul_lt_mul_of_pos_left hU (show 0 < w+3 by omega)
-  simp only [Nat.mul_one] at hlt
-  rw [hfac]
-  intro hprime
-  rcases (Nat.dvd_prime hprime).mp (dvd_mul_right (w+3) U) with he | he <;> omega
+  have hd : y + 1 ∣ y^29 + 1 := by
+    simpa only [one_pow] using (show Odd (29 : ℕ) by decide).nat_add_dvd_pow_add_pow y 1
+  have hlt : y^1 < y^29 := Nat.pow_lt_pow_right hy (by decide : 1 < 29)
+  rw [pow_one] at hlt
+  intro h
+  rcases (Nat.dvd_prime h).mp hd with h' | h' <;> omega
 
 theorem stripe_and_grid (t : ℕ) :
-    (root+A*t)^29 % 6 = 1 ∧
-    (∀ k u : ℕ, ¬ Nat.Prime (2^k * 3^(1680*u) * (root+A*t)^29 + 1)) ∧
-    (∀ u v : ℕ, ¬ Nat.Prime (2^(29*u) * 3^(29*v) * (root+A*t)^29 + 1)) := by
+    (root+Stripe1680.A*t)^29 % 6 = 1 ∧
+    (∀ k u : ℕ, ¬ Nat.Prime (2^k * 3^(1680*u) * (root+Stripe1680.A*t)^29 + 1)) ∧
+    (∀ u v : ℕ, ¬ Nat.Prime (2^(29*u) * 3^(29*v) * (root+Stripe1680.A*t)^29 + 1)) := by
   obtain ⟨s,hs⟩ := power_progression t
   refine ⟨?_, ?_, ?_⟩
   · rw [hs]
@@ -51,15 +46,15 @@ theorem stripe_and_grid (t : ℕ) :
     rw [hs]
     exact nonprime s k u
   · intro u v
-    let y : ℕ := 2^u*3^v*(root+A*t)
-    have hbase : 1 < root+A*t := by
+    let y : ℕ := 2^u*3^v*(root+Stripe1680.A*t)
+    have hbase : 1 < root+Stripe1680.A*t := by
       have hx : 1 < root := by decide
       omega
     have hcoef : 0 < 2^u*3^v := by positivity
-    have hlow : root+A*t ≤ y := by
+    have hlow : root+Stripe1680.A*t ≤ y := by
       simpa only [y, Nat.one_mul] using
-        Nat.mul_le_mul_right (root+A*t) (show 1 ≤ 2^u*3^v by omega)
-    have heq : 2^(29*u)*3^(29*v)*(root+A*t)^29+1 = y^29+1 := by
+        Nat.mul_le_mul_right (root+Stripe1680.A*t) (show 1 ≤ 2^u*3^v by omega)
+    have heq : 2^(29*u)*3^(29*v)*(root+Stripe1680.A*t)^29+1 = y^29+1 := by
       simp only [y, mul_pow, ← pow_mul, Nat.mul_comm 29 u, Nat.mul_comm 29 v]
     rw [heq]
     exact power_has_factor y (by omega)

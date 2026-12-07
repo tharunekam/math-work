@@ -1,0 +1,3 @@
+import Stripe1680Power
+#print axioms Erdos203Work.Stripe1680Power.power_progression
+#print axioms Erdos203Work.Stripe1680Power.stripe_and_grid
