@@ -34,6 +34,46 @@ is injective since $5((a+1)^2-a^2)>10^j$. The quotient is a positive prefix with
 
 There is also a self-contained density proof requiring no automaton certificate. Each disjoint triple in a physical word avoids all eight words $9d9$, $1\le d\le8$. The number of physical words of length $m=3q+r$, $0\le r<3$, is at most $992^q10^r$. Applying the same injective prefix count gives the weaker exponent $\log_{10}(992)/3=0.9988372240\ldots$, which still proves density one.
 
+## Constant term and joint coefficient count
+
+Let $\alpha=\log_{10}(8.952455)$. For a fixed degree $e\ge1$ and $H\ge2$, let $\mathcal E_e(H)$ consist of all integer polynomials
+$
+S(X)=a_0+a_1X+\cdots+a_eX^e,\qquad |a_i|\le H,\quad a_e>0,
+$
+such that $T(S(10^k))$ admits some nonnegative integer preimage under $D$ for arbitrarily large $k$. Then
+$
+|\mathcal E_e(H)|=O_e\!\left(H^{(e+1)\alpha}\right).
+$
+This also bounds the number of polynomials with infinitely many triangular preimages, by fixed-output finiteness. The exponent saves a power independently for each coefficient. For example for cubics it is $4\alpha=3.8077685867\ldots$ in the box of four coefficients.
+
+The constant term has a separate direct test. Write $c=S(0)$. Since $10^k\mid S(10^k)-c$, the integer
+$
+T(S(10^k))-T(c)=(S(10^k)-c)(S(10^k)+c+1)/2
+$
+is a multiple of $10^{k-1}$. For $k\ge2$ with $10^{k-1}>T(c)$, the ordinary digits of $T(c)$ are a suffix of the target. The cases $c=0,-1$ give $T(c)=0$ and impose no obstruction by this test. Negative constants are included because $T(c)=T(-c-1)$. A physical spelling of a positive integer gives an actual input: reflect every input digit by $x\mapsto9-x$ if the path starts at zero. Thus W109's bound on triangular output indices gives only $O(H^\alpha)$ admissible choices of $c$ with $|c|\le H$. Combining the independent leading- and constant-coefficient tests alone gives the bound $O_e(H^{e-1+2\alpha})$. The full bound uses the interior decimal positions as follows.
+
+**Integral blocks.** Put $K=k-1$, $Y=10^K$ and $Q(Y)=T(S(10Y))=\sum_{i=0}^{2e}q_iY^i$. All $q_i$ are integers: $a_0(a_0+1)$ is even and every positive-degree coefficient carries a factor $10^i$ before division by two. The leading coefficient is $q_{2e}=10^{2e}a_e^2/2\ge50$. Take $Y>1+\max_i|q_i|$. Starting with $\beta_{-1}=0$, the stable width-$K$ block at place $i<2e$ is the least nonnegative residue
+$
+w_i=(q_i-\beta_{i-1})\bmod Y,\qquad \beta_i=\mathbf1_{q_i-\beta_{i-1}<0}.
+$
+Indeed $q_i-\beta_{i-1}=w_i-\beta_iY$, and summing these identities gives the ordinary base-$Y$ expansion with top coefficient $q_{2e}-\beta_{2e-1}>0$. All interior blocks appear with their full $K$ decimal positions, including zeros.
+
+**Choosing one coefficient.** Fix the higher coefficients $a_e,\ldots,a_{j+1}$ and consider $a_j=x$ for $j=e-1,\ldots,0$. For $i=e+j$ one has
+$
+q_i=A x+C,\qquad A=10^i a_e\ge1,
+$
+where $C$ depends only on the fixed higher coefficients. The only terms of the convolution involving $a_j$ have the other index equal to $e$. The linear part when $j=0$ uses the already fixed $a_e$. No coefficient below $j$ enters $q_i$.
+
+Take the integer $b$ with $10^b\le A<10^{b+1}$ and take the least $t$ satisfying $10^t>20H+1$. For either candidate incoming borrow $\beta\in\{0,1\}$, the integers
+$
+z_x=\left\lfloor(Ax+C-\beta)/10^b\right\rfloor,\qquad -H\le x\le H,
+$
+are strictly increasing with $x$. Their total span is less than $20H+1$, so their residues modulo $10^t$ are distinct. For every $K\ge b+t$ the $t$ decimal digits in positions $b,\ldots,b+t-1$ of the width-$K$ block $w_i$ spell $z_x\bmod 10^t$, padded on the left with zeros. This identity includes negative $Ax+C-\beta$, because subtracting a multiple of $10^K$ changes the quotient by a multiple of $10^{K-b}$. If the target has any $D$-preimage, this whole $t$-digit subword must be physical. There are only $O(\lambda^t)=O(H^\alpha)$ such words. Taking the union over the two borrows preserves this bound for the number of possible $x$, uniformly in the fixed higher coefficients and in $C$.
+
+For a polynomial in $\mathcal E_e(H)$ the exponent $k$ can be chosen large enough for both stability and the specified window at each stage. The leading coefficient has $O(H^\alpha)$ possibilities by the preceding leading-word count. Successively fixing the remaining $e$ coefficients now proves the joint bound.
+
+**Finite regression.** The [reproducible JavaScript check](./coefficient-filter-regression.mjs) verifies leading prefixes, constant suffixes, affine slopes, borrow propagation and the exact position of interior subwords against directly evaluated integer targets. It covers 715 polynomials of degrees one through three, including $c=0,-1$ and other negative constants, at $k=1,\ldots,15$. The 10,725 targets gave 4,189 stable unborrowed and 4,002 stable borrowed leading prefixes, 9,100 tested suffixes, and 11,495 tested interior windows. Among those windows 4,866 had negative signed block arguments and 3,811 had an incoming borrow. Both the estimates and the fixed-output conclusion above hold without these finite cutoffs.
+
 ## Finiteness at a fixed output
 
 Fix any integer $L\ge0$. If $L>0$, write its decimal word with $\ell$ digits. Every positive $N$ with $D(N)=L$ has $h\ge1$ copies of a first digit $d\in\{1,\ldots,9\}$ followed by a suffix with $\ell$ digits. There are finitely many choices of that fixed-width suffix and its numerical value $b$. These are all possibilities because the leading zero differences arise precisely from the maximal first run. For $L=0$ set $\ell=b=0$ to obtain the repdigits. In either case
