@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "5dc3860c38201abfab8ed91a941a085b94f43d6cb634a3589686ca614270f749",
+  "gitBlob": "f0de68f21bf71c7a92eb7f7f7f8228342fe4a232",
+  "oleanSHA256": "11bf12d8e7397fe7ed6bc4e5171547df5964a4a43619414b31b5b3ba2ab3e4a1",
+  "objectBytes": 21392,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "TwoShellPairTransfer.olean",
+      "TwoShellPairTransfer.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.TwoShellPairTransfer.cell_sites_nodup' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.73
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "TwoShellPairTransferAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.TwoShellPairTransfer.labels_of_touch : \u2200 {S E Q : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique S \u2192\n    (\u2200 (x : Nat), E x \u2192 S x) \u2192\n      (\u2200 (x : Nat), Q x \u2192 S x) \u2192\n        (\u2200 (x : Nat), E x \u2192 Q x \u2192 False) \u2192\n          \u2200 {a b c d u v w z : Nat},\n            E a \u2192\n              E b \u2192\n                E c \u2192\n                  E d \u2192\n                    Q u \u2192\n                      Q v \u2192\n                        Q w \u2192\n                          Q z \u2192\n                            \u2191(u + v) - \u2191(a + b) = \u2191(w + z) - \u2191(c + d) \u2192\n                              Erdos41.TwoShellPairTransfer.Touch a b c d \u2228 Erdos41.TwoShellPairTransfer.Touch u v w z \u2192\n                                a + b = c + d \u2227 u + v = w + z\n@Erdos41.TwoShellPairTransfer.cell_sites_nodup : \u2200 {S E Q : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique S \u2192\n    (\u2200 (x : Nat), E x \u2192 S x) \u2192\n      (\u2200 (x : Nat), Q x \u2192 S x) \u2192\n        (\u2200 (x : Nat), E x \u2192 Q x \u2192 False) \u2192\n          \u2200 {I : Type} (cell : List I),\n            cell.Nodup \u2192\n              \u2200 (a b c d : I \u2192 Nat),\n                (\u2200 (i : I), i \u2208 cell \u2192 E (a i)) \u2192\n                  (\u2200 (i : I), i \u2208 cell \u2192 E (b i)) \u2192\n                    (\u2200 (i : I), i \u2208 cell \u2192 Q (c i)) \u2192\n                      (\u2200 (i : I), i \u2208 cell \u2192 Q (d i)) \u2192\n                        (\u2200 (i : I), i \u2208 cell \u2192 a i \u2260 b i) \u2192\n                          (\u2200 (i : I), i \u2208 cell \u2192 c i \u2260 d i) \u2192\n                            (\u2200 (i : I), i \u2208 cell \u2192 \u2200 (j : I), j \u2208 cell \u2192 a i + b i = a j + b j \u2192 i = j) \u2192\n                              \u2200 (shift : Int),\n                                (\u2200 (i : I), i \u2208 cell \u2192 \u2191(c i + d i) - \u2191(a i + b i) = shift) \u2192\n                                  (List.flatMap (fun i => [a i, b i, c i, d i]) cell).Nodup\n'Erdos41.TwoShellPairTransfer.labels_of_touch' depends on axioms: [propext, Quot.sound]\n'Erdos41.TwoShellPairTransfer.cell_sites_nodup' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.19
+  }
+}
