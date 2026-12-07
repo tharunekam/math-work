@@ -1,0 +1,27 @@
+name: W102 unpointed native group 15
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/three-join-frontier/pair-saturation/native19-427/ambient-all-fragments/translated-singletons/physical-class-singletons/D112-global/ambient-hosts/unpointed-native/hosted-a/requests/*.json'
+permissions:
+  contents: write
+jobs:
+  explore:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, 'mo-460505 W102 run unpointed group15 ')
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-unpointed-group15-${{ matrix.lane }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+      - name: Exhaust and checkpoint native signed markings
+        run: python3 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/three-join-frontier/pair-saturation/native19-427/ambient-all-fragments/translated-singletons/physical-class-singletons/D112-global/ambient-hosts/unpointed-native/hosted-a/run.py' ${{ matrix.lane }}
