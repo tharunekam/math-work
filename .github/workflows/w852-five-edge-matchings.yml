@@ -1,0 +1,72 @@
+name: Verify the five-edge matching obstruction
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-five-edge-matchings.yml]
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - name: Check out the exact proof and independent enumerator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c95c260f252fa5b40c09c33b527ac1cc29e9db1b
+          sparse-checkout: research/math-fleet/workers/w852/research/five-edge-matchings
+          persist-credentials: false
+      - name: Bind the inputs and check arbitrary three-color obstructions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          git rev-parse HEAD | tee receipts/commit.txt
+          test "$(cat receipts/commit.txt)" = 'c95c260f252fa5b40c09c33b527ac1cc29e9db1b'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/five-edge-matchings/README.md')" = 'd78290e8119c0f2b978c7f21ad45dbf5be1d7746'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/five-edge-matchings/verify.mjs')" = 'b95d853c80b81638b497744ec65daff54c21bb7f'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/five-edge-matchings/FiveEdge.lean')" = '056ea4b38b834487430562e2795f3c3625eae066'
+          node research/math-fleet/workers/w852/research/five-edge-matchings/verify.mjs | tee receipts/enumeration.json
+      - name: Install the digest-verified Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            arm64) archive=lean-4.33.1-darwin_aarch64.tar.zst; digest=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;
+            x86_64) archive=lean-4.33.1-darwin.tar.zst; digest=93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf ;;
+            *) exit 2 ;;
+          esac
+          curl --fail --retry 3 -L -o "$RUNNER_TEMP/$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$archive"
+          echo "$digest  $RUNNER_TEMP/$archive" | shasum -a 256 -c -
+          zstd -dc "$RUNNER_TEMP/$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/$archive"
+          echo "$RUNNER_TEMP/${archive%.tar.zst}/bin" >> "$GITHUB_PATH"
+      - name: Check the finite classification, distinct starting cells and transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee receipts/lean-version.txt
+          grep -F '819816b2e0a3' receipts/lean-version.txt
+          cp research/math-fleet/workers/w852/research/five-edge-matchings/FiveEdge.lean .
+          echo 'lean -j1 -DElab.async=false -DwarningAsError=true -o FiveEdge.olean FiveEdge.lean' | tee receipts/command.txt
+          lean -j1 -DElab.async=false -DwarningAsError=true -o FiveEdge.olean FiveEdge.lean 2>&1 | tee receipts/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path("receipts/kernel.log").read_text()
+          for name in ("normalized_obstruction", "one_of_three", "transport"):
+              prefix = "'FourMatching." + name + "'"
+              match = re.search(re.escape(prefix) + r" (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])", log)
+              assert match, (name, log)
+              used = {word.strip() for word in (match.group(1) or "").split(",") if word.strip()}
+              assert used <= {"propext", "Classical.choice", "Quot.sound"}, (name, used)
+          PY
+          echo 0 > receipts/exit.txt
+      - name: Save exact source hash, version, command and checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: five-edge-matching-obstruction
+          path: receipts/
+          if-no-files-found: error
