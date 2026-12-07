@@ -1,0 +1,2 @@
+import WilsonQuadratureGrid
+#print axioms W9061591.WilsonQuadrature.torus_sum_le

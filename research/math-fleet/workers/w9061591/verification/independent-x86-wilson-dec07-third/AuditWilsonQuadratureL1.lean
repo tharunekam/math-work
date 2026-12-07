@@ -1,0 +1,3 @@
+import WilsonQuadratureL1
+#print axioms W9061591.WilsonQuadrature.mesh_limit_L1_bound
+#print axioms W9061591.WilsonQuadrature.iterated_L1_bound

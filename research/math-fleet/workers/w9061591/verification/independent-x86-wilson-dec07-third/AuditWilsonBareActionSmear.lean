@@ -1,0 +1,2 @@
+import WilsonBareActionSmear
+#print axioms W9061591.WilsonUV.bare_action_smear_vanishes

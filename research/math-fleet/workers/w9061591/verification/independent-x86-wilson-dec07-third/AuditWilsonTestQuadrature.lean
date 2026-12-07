@@ -1,0 +1,2 @@
+import WilsonTestQuadrature
+#print axioms W9061591.WilsonQuadrature.suitable_quadrature

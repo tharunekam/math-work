@@ -1,0 +1,2 @@
+import WilsonKernelGaussian
+#print axioms W9061591.WilsonKernel.represent_by_density

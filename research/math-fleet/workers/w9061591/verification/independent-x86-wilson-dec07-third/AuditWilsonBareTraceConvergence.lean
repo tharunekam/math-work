@@ -1,0 +1,3 @@
+import WilsonBareTraceConvergence
+#print axioms W9061591.WilsonUV.bareTraceConverges
+#print axioms W9061591.WilsonUV.exists_bare_convergent

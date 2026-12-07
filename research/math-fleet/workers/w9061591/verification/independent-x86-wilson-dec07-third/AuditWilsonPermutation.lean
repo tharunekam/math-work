@@ -1,0 +1,2 @@
+import WilsonPermutation
+#print axioms W9061591.WilsonPermutation.any_limit_pairing_permute
