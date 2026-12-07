@@ -1,0 +1,2838 @@
+{
+  "title": "Independent checkerboard and modulo-three verification for uncovered skyline components",
+  "source": "component-color-bounds.mjs",
+  "source_inventory": "k-by-(k+1) oblongs in an integer square",
+  "theorem": [
+    "A full-height column separates connected components of the free region. Each maximal nonfull run of columns is connected through the top row. A remaining rectangle belongs entirely to one component.",
+    "One side of every oblong is even, so each whole remaining tile has equal checkerboard populations. Every free component must therefore have checkerboard difference zero.",
+    "For either diagonal coloring modulo 3, a tile whose short side is 0 or 2 modulo 3 has equal populations in the three residue classes, since one of its sides is divisible by 3.",
+    "If k is 1 modulo 3, remove complete periods from each coordinate length. The residue pattern is a 1-by-2 or 2-by-1 oblong. Its three populations have two equal maxima and one population smaller by one. Changing the placement or either diagonal permutes the residue classes.",
+    "For a fixed residue color j, each exceptional tile contributes at most 1 to 3*c[j]-area. Every other tile contributes zero. Thus the number of exceptional tiles in a component is at least 3*max(c)-area in each diagonal coloring.",
+    "The same exceptional tiles occupy each component under either coloring. Taking the larger diagonal bound in each component and summing these bounds cannot exceed the number of remaining labels k that are 1 modulo 3."
+  ],
+  "implementation": "The module counts complete periods and at most two remaining cells per column in each coloring. Every component records both color vectors and the two-color difference. Side, skyline and remaining inventory use the same positive integer cell conventions as skyline.mjs.",
+  "independent_control_sources": {
+    "original_search_commit": "7967d268987ee3af0385f976c9f8cddd2d814247",
+    "original_search_blob": "c216311f44be9d09df4a816ba7b8476aea3fba66",
+    "reference_commit": "e8957b7753d5acf55eceda5e26aac69f0071ba64",
+    "reference_blob": "56e9a7cfe9cea936dd648d9a2e8ced1c4af52b22",
+    "physical_control_commit": "740889484a7f0752ed2f6f0f1ee896c29b0e0a2d",
+    "physical_control_blob": "7471db07144f00104e207a955dbd44d08389658a"
+  },
+  "independent_cell_checks": {
+    "method": "For every prefix of every known positive placement, directly enumerate each free cell in each component. Compare both three-residue counts and the checkerboard difference with the column formula, and require both pruning conditions to allow the known completion.",
+    "controls": [
+      {
+        "index": 0,
+        "symmetry": false,
+        "prefixes": 24,
+        "diagonal_cell_visits": 175788
+      },
+      {
+        "index": 0,
+        "symmetry": true,
+        "prefixes": 24,
+        "diagonal_cell_visits": 233620
+      },
+      {
+        "index": 1,
+        "symmetry": false,
+        "prefixes": 24,
+        "diagonal_cell_visits": 193488
+      },
+      {
+        "index": 1,
+        "symmetry": true,
+        "prefixes": 24,
+        "diagonal_cell_visits": 210876
+      },
+      {
+        "index": 2,
+        "symmetry": false,
+        "prefixes": 22,
+        "diagonal_cell_visits": 182540
+      },
+      {
+        "index": 2,
+        "symmetry": true,
+        "prefixes": 22,
+        "diagonal_cell_visits": 206028
+      },
+      {
+        "index": 3,
+        "symmetry": false,
+        "prefixes": 23,
+        "diagonal_cell_visits": 193728
+      },
+      {
+        "index": 3,
+        "symmetry": true,
+        "prefixes": 23,
+        "diagonal_cell_visits": 207128
+      },
+      {
+        "index": 4,
+        "symmetry": false,
+        "prefixes": 23,
+        "diagonal_cell_visits": 181552
+      },
+      {
+        "index": 4,
+        "symmetry": true,
+        "prefixes": 23,
+        "diagonal_cell_visits": 192752
+      },
+      {
+        "index": 5,
+        "symmetry": false,
+        "prefixes": 22,
+        "diagonal_cell_visits": 197012
+      },
+      {
+        "index": 5,
+        "symmetry": true,
+        "prefixes": 22,
+        "diagonal_cell_visits": 186700
+      },
+      {
+        "index": 6,
+        "symmetry": false,
+        "prefixes": 24,
+        "diagonal_cell_visits": 225532
+      },
+      {
+        "index": 6,
+        "symmetry": true,
+        "prefixes": 24,
+        "diagonal_cell_visits": 182872
+      },
+      {
+        "index": 7,
+        "symmetry": false,
+        "prefixes": 22,
+        "diagonal_cell_visits": 184856
+      },
+      {
+        "index": 7,
+        "symmetry": true,
+        "prefixes": 22,
+        "diagonal_cell_visits": 199276
+      },
+      {
+        "index": 8,
+        "symmetry": false,
+        "prefixes": 22,
+        "diagonal_cell_visits": 187180
+      },
+      {
+        "index": 8,
+        "symmetry": true,
+        "prefixes": 22,
+        "diagonal_cell_visits": 194952
+      },
+      {
+        "index": 9,
+        "symmetry": false,
+        "prefixes": 22,
+        "diagonal_cell_visits": 187224
+      },
+      {
+        "index": 9,
+        "symmetry": true,
+        "prefixes": 22,
+        "diagonal_cell_visits": 194496
+      },
+      {
+        "index": 10,
+        "symmetry": false,
+        "prefixes": 22,
+        "diagonal_cell_visits": 169664
+      },
+      {
+        "index": 10,
+        "symmetry": true,
+        "prefixes": 22,
+        "diagonal_cell_visits": 188832
+      }
+    ],
+    "prefixes": 500,
+    "diagonal_cell_visits": 4276096
+  },
+  "search_integration": {
+    "method": "Place the two necessary tests before V4's existing admissible predicates. Run the independent cell-grid reference on all 37 small inventories, compare plain and symmetry-reduced results, replay each packing and continue four separately serialized V4 frontiers per inventory.",
+    "original_plain_nodes": 2931,
+    "original_symmetric_nodes": 861,
+    "gate_plain_nodes": 2851,
+    "gate_symmetric_nodes": 836,
+    "original_cell_nodes": 18551,
+    "reference_cases": 37,
+    "known_positive_cases": 2,
+    "reused_frontiers": 148,
+    "checkpoint_budget": 123,
+    "serialized_pause_exact": true,
+    "plain_mod3_early_rejections": 242,
+    "plain_checkerboard_early_rejections": 0,
+    "rows": [
+      {
+        "labels": [
+          2,
+          5
+        ],
+        "side": 6,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 5
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 3,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 2,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 2,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 1,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 3
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 3
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 3
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 3
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "side": 8,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 59
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 11,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 8,
+            "boundaryChoice": 6,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 6,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 5,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 11
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 11
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 11
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 11
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          4,
+          6
+        ],
+        "side": 8,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 21
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 5,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 4,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 4,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 3,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 5
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "side": 10,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 275
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 57,
+          "metrics": {
+            "subsetLength": 15,
+            "capacity": 1,
+            "jointCapacity": 0,
+            "domain": 25,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 8
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 31,
+          "metrics": {
+            "subsetLength": 1,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 21,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 5
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 57
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 57
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 60
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 60
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          2,
+          7
+        ],
+        "side": 8,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 18
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 3,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 2,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 2,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 1,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 3
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 3
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 3
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 3
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "side": 10,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 75
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 12,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 9,
+            "boundaryChoice": 6,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 6,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 5,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 12
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 12
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 12
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 12
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          6,
+          7
+        ],
+        "side": 10,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 23
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 5,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 4,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 4,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 3,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 5
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "side": 10,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 95
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 29,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 14,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 5
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 13,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 9,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 2
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 29
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          5,
+          6,
+          8
+        ],
+        "side": 12,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 13
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 7,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 6,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 6,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 5,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 7
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          8
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 751
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 208,
+          "metrics": {
+            "subsetLength": 96,
+            "capacity": 10,
+            "jointCapacity": 0,
+            "domain": 45,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 24
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 45,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 36,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 4
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 208
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 208
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 212
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 212
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          4,
+          6,
+          7,
+          8
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 207
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 29,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 15,
+            "boundaryChoice": 10,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 4
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 8,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 7,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 29
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          3,
+          6,
+          9
+        ],
+        "side": 12,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 17
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 5,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 4,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 4,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 3,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 5
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          9
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 928
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 78,
+          "metrics": {
+            "subsetLength": 13,
+            "capacity": 4,
+            "jointCapacity": 0,
+            "domain": 39,
+            "boundaryChoice": 34,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 5
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 10,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 9,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 78
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 78
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 78
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 78
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 1314
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 211,
+          "metrics": {
+            "subsetLength": 63,
+            "capacity": 11,
+            "jointCapacity": 0,
+            "domain": 69,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 38
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 65,
+          "metrics": {
+            "subsetLength": 1,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 45,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 11
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 211
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 211
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 211
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 222
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          4,
+          5,
+          7,
+          9
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 51
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 29,
+          "metrics": {
+            "subsetLength": 4,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 13,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 7
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 8,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 7,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 29
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          2,
+          6,
+          7,
+          9
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 265
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 7,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 6,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 6,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 5,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 7
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ],
+        "side": 16,
+        "reference": {
+          "status": "packing",
+          "nodes": 196
+        },
+        "plain": {
+          "status": "packing",
+          "nodes": 22,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 2,
+            "jointCapacity": 3,
+            "domain": 0,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 3
+          }
+        },
+        "symmetry": {
+          "status": "packing",
+          "nodes": 22,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 2,
+            "jointCapacity": 3,
+            "domain": 0,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 3
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "packing",
+            "nodes": 22
+          },
+          {
+            "oldBudget": 2,
+            "status": "packing",
+            "nodes": 22
+          },
+          {
+            "oldBudget": 17,
+            "status": "packing",
+            "nodes": 22
+          },
+          {
+            "oldBudget": 123,
+            "status": "packing",
+            "nodes": 22
+          }
+        ],
+        "packing": [
+          [
+            9,
+            0,
+            0,
+            9,
+            10
+          ],
+          [
+            7,
+            9,
+            0,
+            7,
+            8
+          ],
+          [
+            2,
+            9,
+            8,
+            3,
+            2
+          ],
+          [
+            4,
+            12,
+            8,
+            4,
+            5
+          ],
+          [
+            6,
+            0,
+            10,
+            7,
+            6
+          ],
+          [
+            5,
+            7,
+            10,
+            5,
+            6
+          ],
+          [
+            3,
+            12,
+            13,
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "labels": [
+          1,
+          3,
+          4,
+          8,
+          9
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 291
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 32,
+          "metrics": {
+            "subsetLength": 7,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 19,
+            "boundaryChoice": 10,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 1
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 8,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 7,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 32
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 32
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 32
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 32
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 789
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 65,
+          "metrics": {
+            "subsetLength": 16,
+            "capacity": 6,
+            "jointCapacity": 0,
+            "domain": 27,
+            "boundaryChoice": 26,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 3
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 10,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 9,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 65
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 65
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 65
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 68
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          3,
+          4,
+          7,
+          8,
+          9
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 966
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 225,
+          "metrics": {
+            "subsetLength": 63,
+            "capacity": 3,
+            "jointCapacity": 0,
+            "domain": 80,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 46
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 77,
+          "metrics": {
+            "subsetLength": 1,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 54,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 12
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 225
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 225
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 229
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 229
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          2,
+          5,
+          7,
+          8,
+          9
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 1083
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 144,
+          "metrics": {
+            "subsetLength": 45,
+            "capacity": 4,
+            "jointCapacity": 0,
+            "domain": 50,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 26
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 66,
+          "metrics": {
+            "subsetLength": 4,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 43,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 11
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 144
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 144
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 144
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 168
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "side": 18,
+        "reference": {
+          "status": "packing",
+          "nodes": 425
+        },
+        "plain": {
+          "status": "packing",
+          "nodes": 31,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 7,
+            "jointCapacity": 6,
+            "domain": 1,
+            "boundaryChoice": 6,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "packing",
+          "nodes": 31,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 7,
+            "jointCapacity": 6,
+            "domain": 1,
+            "boundaryChoice": 6,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "packing",
+            "nodes": 31
+          },
+          {
+            "oldBudget": 2,
+            "status": "packing",
+            "nodes": 31
+          },
+          {
+            "oldBudget": 17,
+            "status": "packing",
+            "nodes": 31
+          },
+          {
+            "oldBudget": 123,
+            "status": "packing",
+            "nodes": 31
+          }
+        ],
+        "packing": [
+          [
+            9,
+            0,
+            0,
+            9,
+            10
+          ],
+          [
+            8,
+            9,
+            0,
+            9,
+            8
+          ],
+          [
+            3,
+            9,
+            8,
+            4,
+            3
+          ],
+          [
+            5,
+            13,
+            8,
+            5,
+            6
+          ],
+          [
+            7,
+            0,
+            10,
+            7,
+            8
+          ],
+          [
+            1,
+            7,
+            10,
+            2,
+            1
+          ],
+          [
+            6,
+            7,
+            11,
+            6,
+            7
+          ],
+          [
+            4,
+            13,
+            14,
+            5,
+            4
+          ]
+        ]
+      },
+      {
+        "labels": [
+          1,
+          3,
+          4,
+          10
+        ],
+        "side": 12,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 87
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 7,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 6,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 6,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 5,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 7
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 7
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          5,
+          6,
+          10
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 243
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 20,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 17,
+            "boundaryChoice": 6,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 8,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 7,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 20
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 20
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 20
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 20
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          5,
+          7,
+          10
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 15
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 5,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 4,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 4,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 3,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 5
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 773
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 221,
+          "metrics": {
+            "subsetLength": 88,
+            "capacity": 6,
+            "jointCapacity": 0,
+            "domain": 73,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 20
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 45,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 38,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 2
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 221
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 221
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 221
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 221
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          8,
+          10
+        ],
+        "side": 14,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 103
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 5,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 4,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 4,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 3,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 5
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          3,
+          4,
+          6,
+          8,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 181
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 58,
+          "metrics": {
+            "subsetLength": 15,
+            "capacity": 1,
+            "jointCapacity": 0,
+            "domain": 24,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 10
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 17,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 15,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 58
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 58
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 58
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 58
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          5,
+          6,
+          8,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 245
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 29,
+          "metrics": {
+            "subsetLength": 5,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 18,
+            "boundaryChoice": 10,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 1
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 8,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 7,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 29
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          3,
+          7,
+          8,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 241
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 43,
+          "metrics": {
+            "subsetLength": 8,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 24,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 6
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 31,
+          "metrics": {
+            "subsetLength": 1,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 24,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 2
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 43
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 43
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 43
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 43
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          5,
+          6,
+          7,
+          8,
+          10
+        ],
+        "side": 18,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 3278
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 320,
+          "metrics": {
+            "subsetLength": 132,
+            "capacity": 78,
+            "jointCapacity": 4,
+            "domain": 47,
+            "boundaryChoice": 78,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 2
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 76,
+          "metrics": {
+            "subsetLength": 14,
+            "capacity": 11,
+            "jointCapacity": 3,
+            "domain": 37,
+            "boundaryChoice": 10,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 1
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 320
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 320
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 320
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 329
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          4,
+          5,
+          9,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 211
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 32,
+          "metrics": {
+            "subsetLength": 7,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 15,
+            "boundaryChoice": 10,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 5
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 8,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 7,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 32
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 32
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 32
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 32
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          3,
+          6,
+          9,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 291
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 29,
+          "metrics": {
+            "subsetLength": 6,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 16,
+            "boundaryChoice": 10,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 2
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 13,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 11,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 29
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 29
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          7,
+          9,
+          10
+        ],
+        "side": 16,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 9
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 5,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 4,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 4,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 3,
+            "boundaryChoice": 2,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 5
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 5
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10
+        ],
+        "side": 18,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 3521
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 727,
+          "metrics": {
+            "subsetLength": 375,
+            "capacity": 60,
+            "jointCapacity": 0,
+            "domain": 143,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 26
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 144,
+          "metrics": {
+            "subsetLength": 2,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 122,
+            "boundaryChoice": 0,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0,
+            "mod3": 3
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 727
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 727
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 727
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 727
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          2,
+          4,
+          6,
+          7,
+          9,
+          10
+        ],
+        "side": 18,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 639
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 67,
+          "metrics": {
+            "subsetLength": 19,
+            "capacity": 7,
+            "jointCapacity": 0,
+            "domain": 27,
+            "boundaryChoice": 28,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 17,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 15,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 67
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 67
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 67
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 67
+          }
+        ],
+        "packing": null
+      },
+      {
+        "labels": [
+          1,
+          4,
+          5,
+          8,
+          9,
+          10
+        ],
+        "side": 18,
+        "reference": {
+          "status": "exhausted",
+          "nodes": 847
+        },
+        "plain": {
+          "status": "exhausted",
+          "nodes": 65,
+          "metrics": {
+            "subsetLength": 18,
+            "capacity": 3,
+            "jointCapacity": 0,
+            "domain": 30,
+            "boundaryChoice": 28,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "symmetry": {
+          "status": "exhausted",
+          "nodes": 17,
+          "metrics": {
+            "subsetLength": 0,
+            "capacity": 0,
+            "jointCapacity": 0,
+            "domain": 15,
+            "boundaryChoice": 4,
+            "boundaryPrefix": 0,
+            "emptyChoices": 0
+          }
+        },
+        "serialized_pause_exact": true,
+        "continuations": [
+          {
+            "oldBudget": 1,
+            "status": "exhausted",
+            "nodes": 65
+          },
+          {
+            "oldBudget": 2,
+            "status": "exhausted",
+            "nodes": 65
+          },
+          {
+            "oldBudget": 17,
+            "status": "exhausted",
+            "nodes": 65
+          },
+          {
+            "oldBudget": 123,
+            "status": "exhausted",
+            "nodes": 65
+          }
+        ],
+        "packing": null
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "two-disjoint-positive-oblongs",
+      "side": 6,
+      "skyline": [
+        4,
+        6,
+        6,
+        6,
+        3,
+        3
+      ],
+      "labels": [
+        1,
+        2
+      ],
+      "result": {
+        "checkerboardBalanced": true,
+        "modThreePossible": true,
+        "exceptionalTiles": 1,
+        "requiredExceptionalTiles": 1,
+        "components": [
+          {
+            "firstColumn": 0,
+            "endColumn": 1,
+            "area": 2,
+            "checkerboardDifference": 0,
+            "rising": [
+              0,
+              1,
+              1
+            ],
+            "falling": [
+              0,
+              1,
+              1
+            ],
+            "minimumExceptionalTiles": 1
+          },
+          {
+            "firstColumn": 4,
+            "endColumn": 6,
+            "area": 6,
+            "checkerboardDifference": 0,
+            "rising": [
+              2,
+              2,
+              2
+            ],
+            "falling": [
+              2,
+              2,
+              2
+            ],
+            "minimumExceptionalTiles": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "two-area-compatible-components-with-opposite-checkerboard-imbalance",
+      "side": 8,
+      "skyline": [
+        7,
+        4,
+        7,
+        8,
+        8,
+        5,
+        2,
+        5
+      ],
+      "labels": [
+        2,
+        3
+      ],
+      "result": {
+        "checkerboardBalanced": false,
+        "modThreePossible": true,
+        "exceptionalTiles": 0,
+        "requiredExceptionalTiles": 0,
+        "components": [
+          {
+            "firstColumn": 0,
+            "endColumn": 3,
+            "area": 6,
+            "checkerboardDifference": -2,
+            "rising": [
+              2,
+              2,
+              2
+            ],
+            "falling": [
+              2,
+              2,
+              2
+            ],
+            "minimumExceptionalTiles": 0
+          },
+          {
+            "firstColumn": 5,
+            "endColumn": 8,
+            "area": 12,
+            "checkerboardDifference": 2,
+            "rising": [
+              4,
+              4,
+              4
+            ],
+            "falling": [
+              4,
+              4,
+              4
+            ],
+            "minimumExceptionalTiles": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "connected-even-balanced-mod-three-obstruction",
+      "side": 4,
+      "skyline": [
+        4,
+        4,
+        2,
+        0
+      ],
+      "labels": [
+        2
+      ],
+      "result": {
+        "checkerboardBalanced": true,
+        "modThreePossible": false,
+        "exceptionalTiles": 0,
+        "requiredExceptionalTiles": 3,
+        "components": [
+          {
+            "firstColumn": 2,
+            "endColumn": 4,
+            "area": 6,
+            "checkerboardDifference": 0,
+            "rising": [
+              2,
+              2,
+              2
+            ],
+            "falling": [
+              3,
+              1,
+              2
+            ],
+            "minimumExceptionalTiles": 3
+          }
+        ]
+      }
+    }
+  ],
+  "scope": "These color conditions exclude a skyline prefix when they fail. A passing prefix still requires an actual packing or a complete search. The twelve 198-square searches retain their own running frontier records."
+}
