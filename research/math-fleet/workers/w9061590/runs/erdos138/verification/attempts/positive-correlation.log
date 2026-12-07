@@ -1,0 +1,58 @@
+To https://github.com/tharunekam/math-work.git
+   bde77d0..0441a89  0441a89612aec566a3affa9b309f534d0085812d -> research/math-fleet/w9061590
+PUSHED 0441a89612aec566a3affa9b309f534d0085812d research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/research/CountFromCorrelations.lean', 'research/math-fleet/workers/w9061590/runs/erdos138/verification/postclaim-1228.json', 'research/math-fleet/workers/w9061590/runs/erdos138/verification/stock-inputs.json']
+
+CountFromCorrelations 0 
+To https://github.com/tharunekam/math-work.git
+   0441a89..75c18e1  75c18e1599a1bc8b394df044233e09aa0b88b69d -> research/math-fleet/w9061590
+PUSHED 75c18e1599a1bc8b394df044233e09aa0b88b69d research/math-fleet/w9061590 ['research/math-fleet/workers/w9061590/runs/erdos138/verification/CountFromCorrelations-8405f6a5f95a.json']
+
+75c18e1599a1bc8b394df044233e09aa0b88b69d
+UniformCounting 1 UniformCounting.lean:26:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+UniformCounting.lean:27:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+UniformCounting.lean:33:28: error: not a positivity goal
+UniformCounting.lean:40:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x, ∑ h, ∏ ω, ?F (x + ∑ i, if ω i = true then h i else 0)
+in the target expression
+  (↑N ^ (s + 1))⁻¹ * ∑ x, ∑ h, ∏ ω, u (x + ∑ i, if ω i = true then h i else 0) < tolerance k ^ 2 ^ s
+
+k M P : ℕ
+hk : 3 ≤ k
+hp : Nat.Prime (P + 1)
+lo : 2 * M < P + 1
+hi : P + 1 ≤ 4 * M
+big : 1024 * k * 2 ^ k ≤ P + 1
+χ : ℕ → Fin 2
+δ : ℝ
+hδ : 0 ≤ δ
+hδ' : δ ≤ 1
+raw :
+  let s := uniformityOrder k;
+  let F := localField P M χ δ;
+  ∑ x, ∑ h, ∏ J, F (x + ∑ j ∈ J, h j) < ↑(P + 1) ^ (s + 1) * tolerance k ^ 2 ^ s
+N : ℕ := P + 1
+this✝ : NeZero N := { out := id fun a => local_counting._proof_1_1 a }
+this : Fact (Nat.Prime N) := { out := hp }
+u : ZMod N → ℝ := localField P M χ δ
+s : ℕ := uniformityOrder k
+A : ℕ := M / 4
+B : ℕ := A / k
+hn : 0 < ↑N
+hpow : 1 ≤ 2 ^ k
+hkN : k ≤ N
+⊢ (↑N ^ (s + 1))⁻¹ * ∑ x, ∑ h, ∏ ω, u (x + ∑ i, if ω i = true then h i else 0) < tolerance k ^ 2 ^ s
+
