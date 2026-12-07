@@ -1,0 +1,73 @@
+name: W51 R2 sparse western block
+on:
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/matrix-manifest.json'
+      - '.github/workflows/w51-r2-sparse-matrix.yml'
+permissions:
+  contents: read
+jobs:
+  basis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reproduce moving front counts and both sharp finite configurations
+        working-directory: 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock'
+        run: |
+          node one-extra.mjs one-extra.json
+          node one-extra-bitmaps.mjs one-extra-bitmaps.json
+          node sharp-witnesses.mjs sharp-witnesses.json
+          node cylinder.mjs cylinder.json
+      - name: Check the common mathematical dependencies and wave semantics
+        run: python 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/verify-matrix.py' basis
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-one-basis-${{ github.run_id }}
+          path: '${{ runner.temp }}/w51-one-outputs/basis'
+          if-no-files-found: warn
+          retention-days: 30
+  cases:
+    needs: basis
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [small, medium, sharp11, sharp12]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 320
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w51-one-basis-${{ github.run_id }}
+          path: '${{ runner.temp }}/w51-one-inputs/basis'
+      - name: Verify cyclic bitmaps and canonical first-hit coverage
+        run: python 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/verify-matrix.py' '${{ matrix.group }}'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-one-${{ matrix.group }}-${{ github.run_id }}
+          path: '${{ runner.temp }}/w51-one-outputs/${{ matrix.group }}'
+          if-no-files-found: warn
+          retention-days: 30
+  join:
+    needs: [basis, cases]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w51-one-*-${{ github.run_id }}
+          path: '${{ runner.temp }}/w51-one-inputs'
+      - name: Verify the uniform sparse-block result and both optimality statements
+        run: python 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/verify-matrix.py' join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-one-join-${{ github.run_id }}
+          path: '${{ runner.temp }}/w51-one-outputs/join'
+          if-no-files-found: warn
+          retention-days: 30

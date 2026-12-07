@@ -1,0 +1,334 @@
+{
+  "purpose": "Hee-San R2.H2 for arbitrary western rows matching q spikes followed by at most one particle in 44 cells; both width 44 and deadline 7q+43 are sharp",
+  "stock": "Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_commit_for_prior_ten": "eedbeba0b47323dfe2dec48eefaabb8dab143fca",
+  "prior_manifest_blob": "ac7ad82edf6cecb279d71ad91e6ac7dcd8c78f1d",
+  "phases": {
+    "basis": [
+      "W51Rule30Line",
+      "W51CanonicalComb",
+      "W51CombFront",
+      "W51CombCertificate",
+      "W51CombTable",
+      "W51CombPart0",
+      "W51CombPart1",
+      "W51CombPart2",
+      "W51CombPart3",
+      "W51CombExact",
+      "W51CombCylinder",
+      "W51CombMatrixTiles",
+      "W51CombMatrixPhysical",
+      "W51CombMatrixSparse",
+      "W51CombMatrixBuilder"
+    ],
+    "small": [
+      "W51CombMatrixCase00",
+      "W51CombMatrixCase01",
+      "W51CombMatrixCase02",
+      "W51CombMatrixCase03",
+      "W51CombMatrixCase04",
+      "W51CombMatrixCase05",
+      "W51CombMatrixCase06",
+      "W51CombMatrixCase07",
+      "W51CombMatrixCase08",
+      "W51CombMatrixCase09"
+    ],
+    "medium": [
+      "W51CombMatrixCase10",
+      "W51CombMatrixCase13",
+      "W51CombMatrixCase14",
+      "W51CombMatrixCase15",
+      "W51CombMatrixCase16",
+      "W51CombMatrixCase17"
+    ],
+    "sharp11": [
+      "W51CombMatrixCase11"
+    ],
+    "sharp12": [
+      "W51CombMatrixCase12"
+    ],
+    "join": [
+      "W51CombMatrixExact"
+    ]
+  },
+  "prerequisites": {
+    "basis": [],
+    "small": [
+      "basis"
+    ],
+    "medium": [
+      "basis"
+    ],
+    "sharp11": [
+      "basis"
+    ],
+    "sharp12": [
+      "basis"
+    ],
+    "join": [
+      "basis",
+      "small",
+      "medium",
+      "sharp11",
+      "sharp12"
+    ]
+  },
+  "modules": [
+    {
+      "name": "W51CombCylinder",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombCylinder.lean",
+      "bytes": 5620,
+      "sha256": "122f1d0782aad530ad757dadabdf8ea9b4042f325060185992cc3cf3c5ef0d87",
+      "exports": [
+        "W51.CanonicalComb.endpoint_iff",
+        "W51.CanonicalComb.first_black_toggle",
+        "W51.CanonicalComb.cylinder",
+        "W51.CanonicalComb.least_uniform_white_width"
+      ],
+      "timeout_seconds": 1200
+    },
+    {
+      "name": "W51CombMatrixTiles",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixTiles.lean",
+      "bytes": 6662,
+      "sha256": "96772ae29765302281c8b3b98ee915eaf8ccad5d1587136bd9a96d891a9fb332",
+      "exports": [
+        "W51.CombMatrix.tiled_bit",
+        "W51.CombMatrix.wave_bit",
+        "W51.CombMatrix.view_front",
+        "W51.CombMatrix.view_zero"
+      ],
+      "timeout_seconds": 1200
+    },
+    {
+      "name": "W51CombMatrixPhysical",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixPhysical.lean",
+      "bytes": 8506,
+      "sha256": "866b68e588ec4525f921e9e5ff2be1fdd5d4959a890af163bb03cc6ba7ecbae8",
+      "exports": [
+        "W51.CombMatrix.geometric_join",
+        "W51.CombMatrix.sweep_cells",
+        "W51.CombMatrix.sweep_avoidance"
+      ],
+      "timeout_seconds": 1200
+    },
+    {
+      "name": "W51CombMatrixSparse",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixSparse.lean",
+      "bytes": 5753,
+      "sha256": "ec2cd889f2e6093419242121f5a7b861f02b873307a25efe15520dd1032b8206",
+      "exports": [
+        "W51.CombMatrix.one_block_iff",
+        "W51.CombMatrix.local_upper",
+        "W51.CombMatrix.exact_lower",
+        "W51.CombMatrix.impossibility_shorter_width"
+      ],
+      "timeout_seconds": 1200
+    },
+    {
+      "name": "W51CombMatrixBuilder",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixBuilder.lean",
+      "bytes": 1355,
+      "sha256": "0463c66e8ac6585e0a222caf8e58544607ad65fce110b5a79a0a38b163f6f787",
+      "exports": [],
+      "timeout_seconds": 1200
+    },
+    {
+      "name": "W51CombMatrixCase00",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase00.lean",
+      "bytes": 212,
+      "sha256": "5907c25fe0ef3ae0951af3371d44042ef6ff9bddea5f9b5736505be8efe13797",
+      "exports": [
+        "W51.CombMatrix.case0"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase01",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase01.lean",
+      "bytes": 212,
+      "sha256": "304aee622f2299efd72b5f07b0dabaeba040991453c8b31773166ad7446ec6c8",
+      "exports": [
+        "W51.CombMatrix.case1"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase02",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase02.lean",
+      "bytes": 212,
+      "sha256": "9ad79fa8872be9762d92a94124c9654073d00080862849d23424c02f815243d8",
+      "exports": [
+        "W51.CombMatrix.case2"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase03",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase03.lean",
+      "bytes": 212,
+      "sha256": "fed8a4a68e6a6ded4d53ded0dc64b4714f62a451a13af6af8cefb173d2f12d10",
+      "exports": [
+        "W51.CombMatrix.case3"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase04",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase04.lean",
+      "bytes": 212,
+      "sha256": "31cb80e881c559fa7dfbf9eb3b7a1f933b490c80e01d9913ca94686e54a79a3c",
+      "exports": [
+        "W51.CombMatrix.case4"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase05",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase05.lean",
+      "bytes": 212,
+      "sha256": "cc79b22dfee0dfa491f0f60bade8c245bcb698c0e999ee43a21b14587ff9f1b8",
+      "exports": [
+        "W51.CombMatrix.case5"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase06",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase06.lean",
+      "bytes": 212,
+      "sha256": "9ff2680301df059b0cc45b0d762b13db3a5dce94d6dbe402b65bf73d7bb6fef8",
+      "exports": [
+        "W51.CombMatrix.case6"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase07",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase07.lean",
+      "bytes": 212,
+      "sha256": "1e6ebf8f0f992e166f10f3722b405adc7c79f4b433118e4bc2ff59379e4e3498",
+      "exports": [
+        "W51.CombMatrix.case7"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase08",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase08.lean",
+      "bytes": 212,
+      "sha256": "db34f88e7f30621e6fb37936407ace78b2c90c4824ca8d31b3a827091c77dae9",
+      "exports": [
+        "W51.CombMatrix.case8"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase09",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase09.lean",
+      "bytes": 212,
+      "sha256": "53dd602865b7727ab4a399f451402d3dbc979aaa35cee6e2de68b25ee9904043",
+      "exports": [
+        "W51.CombMatrix.case9"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase10",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase10.lean",
+      "bytes": 216,
+      "sha256": "c8e963fb9e669c7aabd498e7409492aae6048e5a6402e03ac3db09424edd68b0",
+      "exports": [
+        "W51.CombMatrix.case10"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase11",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase11.lean",
+      "bytes": 347,
+      "sha256": "96b834543d066ffbd95186774a520f195f1e9712d683e12510313673cba0a60e",
+      "exports": [
+        "W51.CombMatrix.case11",
+        "W51.CombMatrix.sharp11"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase12",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase12.lean",
+      "bytes": 347,
+      "sha256": "ac3170795f7828927cd6a330fb0d63485df9a2b6fb58711a72defb471ffa2f32",
+      "exports": [
+        "W51.CombMatrix.case12",
+        "W51.CombMatrix.sharp12"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase13",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase13.lean",
+      "bytes": 216,
+      "sha256": "d0e5d801e00530fd6fedd3d77bdf45387a8b65a58c37146ada2bc2dcaf44be3f",
+      "exports": [
+        "W51.CombMatrix.case13"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase14",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase14.lean",
+      "bytes": 216,
+      "sha256": "377f687b3a9339bfb65a46dad30390bbca44d3a80cad925db0df7896ab5e5ca1",
+      "exports": [
+        "W51.CombMatrix.case14"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase15",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase15.lean",
+      "bytes": 216,
+      "sha256": "5e740517736f78627aa392e70e116875e82c0271faea57dfb3e64093342dc062",
+      "exports": [
+        "W51.CombMatrix.case15"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase16",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase16.lean",
+      "bytes": 216,
+      "sha256": "b1a8bf0a51ba07816eb1d324a2071e7d0895004a5da88785d79b14413f5faad1",
+      "exports": [
+        "W51.CombMatrix.case16"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixCase17",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixCase17.lean",
+      "bytes": 216,
+      "sha256": "7d5a8e89cc93ebf2cc61b632e267ac0735f061e23d61f0ecbd97b26163dcf6d3",
+      "exports": [
+        "W51.CombMatrix.case17"
+      ],
+      "timeout_seconds": 5400
+    },
+    {
+      "name": "W51CombMatrixExact",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/W51CombMatrixExact.lean",
+      "bytes": 4534,
+      "sha256": "5a5278b2da8d1d22617b29735ec19a74219ac31ea35ff177002218140f69a5b7",
+      "exports": [
+        "W51.CombMatrix.bounded_witness",
+        "W51.CombMatrix.actual_sharp11",
+        "W51.CombMatrix.actual_sharp12",
+        "W51.CombMatrix.minimal_deadline",
+        "W51.CombMatrix.minimal_sparse_width",
+        "W51.CombMatrix.canonical_sparse"
+      ],
+      "timeout_seconds": 1200
+    }
+  ]
+}
