@@ -3,7 +3,7 @@
   "upstream_base": "14aa6c8578db4df935597e2ab40ffd789c559cdc",
   "prerequisite_blob": "f4cf37f724d078b215294ab1ff27356ea9f2f6ab",
   "source": "unitary-profile.mjs",
-  "source_sha256": "fb4764f2eec26c7e01336fcb0b45ddff9b83d69cb4c3f702b43f804833290522",
+  "source_sha256": "89bd997089403e18d19e2b74b03ed40b321d6a43736f02eea380581c8b3e21b9",
   "reproduce": "node unitary-profile.mjs",
   "execution": "The published arithmetic functions were replayed one excess at a time in hosted JavaScript V8. The standalone Node entry point calls the same runOne for each requested excess. An unexplained candidate, insufficient fallback sieve or failed arithmetic assertion raises an exception.",
   "status": "COMPLETE_ARITHMETIC_REPLAY",
@@ -148,5 +148,7 @@
       "residueCuts": 0,
       "fallback": 0
     }
-  ]
+  ],
+  "previous_sha256": "fb4764f2eec26c7e01336fcb0b45ddff9b83d69cb4c3f702b43f804833290522",
+  "replay_comparison": "All thirteen complete result records matched the earlier bisection-only version exactly after adding the direct exponent-one divisibility test. The earlier version is pinned at 3bad114f9500d8bd8dafffdb61d37e4c3b36dc37."
 }

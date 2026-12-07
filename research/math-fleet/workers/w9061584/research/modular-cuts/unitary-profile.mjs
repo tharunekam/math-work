@@ -234,7 +234,13 @@ function finalPrime(fixed,type,i,A,X,S,E) {
   // It is nondecreasing on the positive interval, so a sign search suffices.
   const gap=p=>2n*X*p**BigInt(a)+E-S*((p**BigInt(a+1)-1n)/(p-1n));
   const top=hi;
-  while(lo<hi) {
+  if(a===1) {
+    const numerator=S-E, denominator=2n*X-S;
+    if(numerator%denominator!==0n) return null;
+    const root=numerator/denominator;
+    if(root<lo||root>=top) return null;
+    lo=root;
+  } else while(lo<hi) {
     const mid=(lo+hi)/2n;
     if(gap(mid)<0n)lo=mid+1n;else hi=mid;
   }

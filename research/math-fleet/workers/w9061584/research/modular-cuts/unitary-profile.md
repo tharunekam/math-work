@@ -32,6 +32,6 @@ $$
 2X-S-S\sum_{j=1}^{a-1}p^{-j}-(S-E)p^{-a}.
 $$
 
-It is strictly increasing for positive p. There is at most one integer root. The program searches signs by bisection on the size-bounded interval and checks the possible boundary value by exact arithmetic, ordering, the residue class, and trial division. A mathematical bisection certificate needs only strict signs on adjacent integers, or one exact root plus its incompatibility. `Terminal.lean` formulates the integral cross-product inequality, sign propagation, uniqueness, adjacent-sign exclusion, and the bridge to σ(Xp^a).
+It is strictly increasing for positive p. There is at most one integer root. At exponent one the equation is $(2X-S)p=S-E$, so the program checks exact divisibility and the indicated integer quotient. At higher exponents it searches signs by bisection on the size-bounded interval. It checks the possible root by exact arithmetic, ordering, the residue class, and trial division. A mathematical bisection certificate needs only strict signs on adjacent integers, or one exact root plus its incompatibility. `Terminal.lean` formulates the integral cross-product inequality, sign propagation, uniqueness, adjacent-sign exclusion, and the bridge to σ(Xp^a).
 
 A zero-candidate run covers the complement of the small-divisor subset-sum branches. It proves the stipulated candidates are pseudoperfect by exclusion of all remaining support and exponent possibilities.
