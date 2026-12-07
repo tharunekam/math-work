@@ -1,0 +1,225 @@
+{
+  "url": "https://www.lefttosolve.com/api/problems/Erdos687.erdos_687.parts.iii",
+  "observed": "2026-12-07T01:19:08.332673+00:00",
+  "original_sha256": "8fe4424699143db7799fc5a575d1c3a0278825156e34e26f9c4964eb94e702af",
+  "root": "theorem erdos_687.parts.iii :\n    ∀ ε > (0 : ℝ), (fun x : ℕ ↦ (Y x : ℝ)) =O[atTop] (fun x : ℕ ↦ (x : ℝ) ^ (1 + ε))",
+  "steps": [
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H1",
+      "statement": "∀ᶠ n : ℕ in atTop, ∃ h : ℕ, h ^ 8 ≤ n ^ 5 ∧\n    (n : ℝ) ^ 9 < (psi (n + h : ℕ) - psi n) ^ 16",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R1.H2",
+      "statement": "∀ᶠ n : ℕ in atTop, ∀ h : ℕ, h ^ 8 ≤ n ^ 5 →\n    (psi (n + h : ℕ) - theta (n + h : ℕ)) ^ 16 ≤ (n : ℝ) ^ 9",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R2.H1",
+      "statement": "∀ M : ℕ, 1≤M → ∃ W : ℕ, 0<W ∧ ∃ X : ℕ, ∀ x≥X, ∀ s : ℕ,\n    (∀ p∈primesLE x, M*p≤x → p∣s) → ∃ q∈primesLE (W*x), x<q ∧ (s+q).Coprime (primorial x)",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R2.H2",
+      "statement": "∃ M : ℕ, 1≤M ∧ ∀ W : ℕ, 0<W → ∀ ε > (0:ℝ), ∀ᶠ x : ℕ in atTop,\n    let L := ⌈(x:ℝ)^(1+ε)⌉₊\n    ∀ b : ℕ, L^3<b^2 → 2*b+L<primorial x →\n      (∀ c : ℕ, c+W*x≤L → ∃ p∈primesLE x, M*p≤x ∧ ¬p∣b+c) →\n      ∃ m∈Icc 1 L, (b+m).Coprime (primorial x)\n\nprivate theorem class_capacity {S : Finset ℕ} {L H M : ℕ}\n    (bounds : ∀ n∈S, L≤n ∧ n≤H) (same : ∀ n∈S, ∀ m∈S, n ≡ m [MOD M]) :\n    S.card ≤ (H-L)/M+1 := by\n  let f := fun n : ℕ => (n-L)/M\n  have mp : Set.MapsTo f S (range ((H-L)/M+1)) := by\n    intro n hn\n    apply mem_range.mpr\n    exact Nat.lt_succ_of_le (Nat.div_le_div_right (Nat.sub_le_sub_right (bounds n hn).2 L))\n  have inj : (S : Set ℕ).InjOn f := by\n    intro n hn m hm eql\n    have nL := (bounds n hn).1\n    have mL := (bounds m hm).1\n    have co : n-L ≡ m-L [MOD M] := Nat.ModEq.add_left_cancel' L\n      (by simpa only [Nat.add_sub_of_le nL,Nat.add_sub_of_le mL,Nat.add_sub_cancel_left,\n        Nat.add_sub_of_le] using same n hn m hm)\n    change (n-L)%M=(m-L)%M at co\n    change (n-L)/M=(m-L)/M at eql\n    have h : n-L=m-L := by rw [←Nat.mod_add_div (n-L) M,co,eql,Nat.mod_add_div]\n    omega\n  simpa only [card_range] using card_le_card_of_injOn f mp inj",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H2.R1.H1",
+      "statement": "∀ ε : ℝ, 0 < ε → ∃ k : ℕ, 0 < k ∧ ∀ x B : ℕ,\n    (x : ℝ) ^ (1 + ε) ≤ (B : ℝ) → x ^ (k + 1) ≤ B ^ k",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H2.R1.H2",
+      "statement": "∀ k : ℕ, 0 < k → ∃ J : ℕ, ∀ j ≥ J, ∀ x : ℕ,\n    x ^ (k + 1) ≤ (2 ^ (12 * j)) ^ k → ∀ a : ℕ → ℕ,\n    (∀ m ∈ Finset.Icc 1 (2 ^ (12 * j)), ∃ p ≤ x, p.Prime ∧ m ≡ a p [MOD p]) →\n    let K : ℕ := 2 ^ (6 * j)\n    let z : ℕ := 2 ^ (4 * j)\n    ∃ b : ℕ, b + K ≤ 2 ^ (12 * j) ∧\n      ((Finset.Icc 1 K).filter fun m ↦\n        ¬ ∃ p ≤ z, p.Prime ∧ (b + m) ≡ a p [MOD p]).card ≤\n      ((Finset.Ioc z (2 * z)).filter Nat.Prime).card",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1.R1.H1",
+      "statement": "∀ J : ℕ, J ≤ 100 → ∃ j ≥ J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1.R1.H2",
+      "statement": "∀ J : ℕ, 100 < J → ∃ j ≥ J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H1",
+      "statement": "∀ J : ℕ, ∃ j ≥ J, Erdos687.Y (2 * 2 ^ (4 * j)) < 2 ^ (6 * j)",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1.R1.H2",
+      "statement": "∀ {w K : ℕ}, Green46.IsCoveredByResidues w K → K ≤ Erdos687.Y w",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1",
+      "statement": "∃ C : ℕ, ∀ᶠ n : ℕ in atTop,\n    ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 8 ≤ C ^ 8 * n ^ 5",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R1.H2",
+      "statement": "∀ C : ℕ, ∀ᶠ n : ℕ in atTop, ∀ d : ℕ, d ^ 8 ≤ C ^ 8 * n ^ 5 → d ^ 3 ≤ n ^ 2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R1.H1",
+      "statement": "∀ᶠ n : ℕ in atTop, ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 40 ≤ n ^ 21",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2.R1.H2",
+      "statement": "∀ ε > (0 : ℝ), ∀ᶠ x : ℕ in atTop,\n    let y := ⌈(x : ℝ) ^ (1 + ε)⌉₊\n    let P := primorial x\n    ∀ b : ℕ, y ^ 19 < b ^ 10 → 2 * b + y < P →\n      ∃ lam : ℕ → ℝ, lam 1 = 1 ∧\n        (∀ n ∈ P.divisors, 1 < n → ∑ d ∈ n.divisors, lam d ≤ 0) ∧\n        0 < (y : ℝ) * (∑ d ∈ P.divisors, lam d / (d : ℝ)) +\n          ∑ d ∈ P.divisors, lam d *\n            ((((Finset.Icc 1 y).filter (fun m => d ∣ b + m)).card : ℝ) - (y : ℝ) / (d : ℝ))",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R2.H1",
+      "statement": "∃ b c : ℝ, ∀ n : ℕ, 1 ≤ n →\n  |(fun n : ℕ => ∑ k ∈ Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : ℝ) * ((n : ℝ) - k)) n - (n : ℝ)^2/2 - (fun n : ℕ => Complex.re (∑' z : {s : ℂ // (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) s = 0},\n  (analyticOrderNatAt (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) (z : ℂ) : ℂ) * ((n : ℂ) *\n    ((1 - 1 / (n : ℂ)) / (2 - (z : ℂ)) -\n     ((n : ℂ) ^ (z : ℂ) / ((z : ℂ) * ((z : ℂ) + 1)) -\n      1 / (z : ℂ) + (n : ℂ) ^ (-1 : ℂ) / (1 + (z : ℂ))))))) n - (b*n + c)| ≤ 2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R2.H2",
+      "statement": "∀ᶠ n : ℕ in atTop,\n  -((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n : ℝ)^2/2 ≤ (fun (f : ℕ → ℝ) (a h : ℕ) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : ℕ => Complex.re (∑' z : {s : ℂ // (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) s = 0},\n  (analyticOrderNatAt (fun s : ℂ => s * (s - 1) * completedRiemannZeta₀ s + 1) (z : ℂ) : ℂ) * ((n : ℂ) *\n    ((1 - 1 / (n : ℂ)) / (2 - (z : ℂ)) -\n     ((n : ℂ) ^ (z : ℂ) / ((z : ℂ) * ((z : ℂ) + 1)) -\n      1 / (z : ℂ) + (n : ℂ) ^ (-1 : ℂ) / (1 + (z : ℂ))))))) (n+1) ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n)",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1.R2.H3",
+      "statement": "∀ᶠ n : ℕ in atTop,\n  ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n : ℝ)^2/4 < (fun (f : ℕ → ℝ) (a h : ℕ) =>\n  f (a + 2*h) - 2 * f (a+h) + f a) (fun n : ℕ => ∑ k ∈ Finset.range n,\n  (ArithmeticFunction.vonMangoldt k : ℝ) * ((n : ℝ) - k)) (n+1) ((fun n : ℕ => ⌊(n : ℝ) ^ (33/50 : ℝ)⌋₊ / 2) n) →\n  ∃ p : ℕ, p.Prime ∧ n < p ∧ (p-n)^3 ≤ n^2",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H1",
+      "statement": "∀ᶠ n : ℕ in atTop, ∃ p : ℕ, p.Prime ∧ n < p ∧ (p - n) ^ 3 ≤ n ^ 2\n\n/-- Core: with `L = ⌈x^(1+ε)⌉`, every block `[b+1, b+L]` with `L^3 < b^2` lying in the\nfirst half of the period of `primorial x` contains an integer coprime to `primorial x`. -/",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R3.H2",
+      "statement": "∀ ε > (0 : ℝ), ∀ᶠ x : ℕ in atTop,\n    ∀ b : ℕ, ⌈(x : ℝ) ^ (1 + ε)⌉₊ ^ 3 < b ^ 2 → 2 * b + ⌈(x : ℝ) ^ (1 + ε)⌉₊ < primorial x →\n      ∃ m ∈ Finset.Icc 1 ⌈(x : ℝ) ^ (1 + ε)⌉₊, (b + m).Coprime (primorial x)",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H1",
+      "statement": "∀ J : ℕ, ∃ j ≥ J,\n    ¬ Green46.IsCoveredByResidues (2 * 2 ^ (4 * j)) (2 ^ (6 * j))\n\n/-- A localization principle at geometric lengths H = 2^(12j). Inside a\nlong full cover there is a block of length K = 2^(6j) on which the original\nclasses up to z = 2^(4j) leave at most as many positions as there are\nprimes in (z,2z]. -/",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R2.H2",
+      "statement": "∀ ε > (0 : ℝ), ∃ J : ℕ, ∀ j ≥ J, ∀ x : ℕ,\n    (x : ℝ) ^ (1 + ε) ≤ (2 : ℝ) ^ (12 * j) → ∀ a : ℕ → ℕ,\n    (∀ m ∈ Finset.Icc 1 (2 ^ (12 * j)), ∃ p ≤ x, p.Prime ∧ m ≡ a p [MOD p]) →\n    let K : ℕ := 2 ^ (6 * j)\n    let z : ℕ := 2 ^ (4 * j)\n    ∃ b : ℕ, b + K ≤ 2 ^ (12 * j) ∧\n      ((Finset.Icc 1 K).filter fun m ↦\n        ¬ ∃ p ≤ z, p.Prime ∧ (b + m) ≡ a p [MOD p]).card ≤\n      ((Finset.Ioc z (2 * z)).filter Nat.Prime).card\n\n/-- Retain the low-prime classes on a block and assign each remaining\nposition to a different prime in the reserve interval. -/",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1",
+      "statement": "∃ c₁ : ℝ, 0 < c₁ ∧ ∀ θ : ℝ, 0 < θ → θ < 1 → ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      (∃ M₀ ∈ Finset.range Q,\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M₀ + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ)) < -(θ * (L : ℝ))) →\n      (Q : ℝ) ^ (c₁ * θ * ε) ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((3 * θ / 4) * (L : ℝ))).card : ℝ)\n\n/-- Two-level CRT sublevel-set density amplification (`Q ^ η → Q / √L`):\nthere exists `θ ∈ (0, 1)` such that for every `ε ∈ (0, 1)` and `η > 0`, eventually in `x`, if at\nleast `Q ^ η` shifts `M < Q` satisfy `S_min(M) < -(3 * θ / 4) * L`, then at least `Q / √L` shifts\n`M < Q` satisfy `S_min(M) < -(θ / 2) * L`. -/",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2",
+      "statement": "∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ η : ℝ, 0 < η →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      (Q : ℝ) ^ η ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((3 * θ / 4) * (L : ℝ))).card : ℝ) →\n      (Q : ℝ) / Real.sqrt (L : ℝ) ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((θ / 2) * (L : ℝ))).card : ℝ)\n\n/-- Explicit CRT subcube construction: for any subset `T ⊆ P` of primes, shifting `M₀` by multiples\nof `∏_{p ∈ P \\ T} p` modulo `Q = ∏_{p ∈ P} p` yields `∏_{p ∈ T} p` distinct residues in `range Q`,\nall congruent to `M₀` modulo every prime in `P \\ T`. -/",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H1",
+      "statement": "∃ C : ℝ, 0 < C ∧ ∀ x : ℕ, 2 ≤ x → ∀ L : ℕ, 1 ≤ L →\n    let D := L / (Nat.log 2 L + 1)\n    let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n    (∑ M ∈ Finset.range Q,\n      (∑ d ∈ Q.divisors.filter (fun d => D < d),\n        ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n          ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n            Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n              (‖∑ u ∈ Finset.range L,\n                Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                (L : ℝ))) ^ 2) ≤\n      C * (Q : ℝ) * (L : ℝ) * Real.log (x : ℝ)\n\n/-- CRT bad-set multiplicity (non-isolation of deep minor-arc troughs):\nthere exists `θ ∈ (0, 1)` such that for every `ε ∈ (0, 1)` and all sufficiently large `x`\n(`L = ⌈x ^ (1 + ε)⌉₊ / 2`, `D = L / (Nat.log 2 L + 1)`, `Q = ∏_{p ≤ x} p`), if some residue class\n`M₀ < Q` drops below `-θ * L`, then at least `Q / √L` residue classes `M < Q` lie below\n`-(θ / 2) * L`. -/",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2",
+      "statement": "∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      (∃ M₀ ∈ Finset.range Q,\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M₀ + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ)) < -(θ * (L : ℝ))) →\n      (Q : ℝ) / Real.sqrt (L : ℝ) ≤\n        (((Finset.range Q).filter fun M =>\n          ∑ d ∈ Q.divisors.filter (fun d => D < d),\n            ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n              ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n                Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                  (‖∑ u ∈ Finset.range L,\n                    Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                    (L : ℝ)) < -((θ / 2) * (L : ℝ))).card : ℝ)",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H1",
+      "statement": "∃ c₀ : ℝ, 0 < c₀ ∧ ∀ x : ℕ, 2 ≤ x →\n    c₀ / Real.log (x : ℝ) ≤\n      ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)\n\n/-- One-sided Ramanujan–Fejér minor-arc lower bound above the major-arc cutoff\n`D = L / (Nat.log 2 L + 1)` (`L = ⌈x ^ (1 + ε)⌉₊ / 2`, `Q = ∏_{p ≤ x} p`):\nthere exists `θ < 1` such that for every `ε ∈ (0, 1)`, all sufficiently large `x`, and every\nshift `M : ℕ`, the minor-arc Ramanujan–Fejér sum over divisors `d ∣ Q` with `d > D` is at\nleast `-θ * L`. -/",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2",
+      "statement": "∃ θ : ℝ, θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop, ∀ M : ℕ,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let Q := ∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, p;\n      -(θ * (L : ℝ)) ≤\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ))",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H1",
+      "statement": "∀ δ : ℝ, 0 < δ → ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s →\n    ∀ᶠ z : ℕ in Filter.atTop, ∀ y : ℕ, z ^ s ≤ y → ∀ a : ℕ → ℕ,\n      (((Finset.Icc 1 y).filter fun m =>\n        ∀ p ≤ z, p.Prime → ¬ (m ≡ a p [MOD p])).card : ℝ) ≤\n      (1 + δ / (s : ℝ) ^ 3) * (y : ℝ) *\n        (∏ p ∈ (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹))\n\n/-- Short-interval lower bound for `x`-rough numbers (integers with least prime factor `> x`):\nthere exists `c > 0` such that for every `ε ∈ (0, 1)`, all sufficiently large `x`, and every\nshift `M : ℕ`, letting `y = ⌈x ^ (1 + ε)⌉₊`, the interval `[M + 1, M + y]` contains at least\n`c * y / log x` integers not divisible by any prime `p ≤ x`. -/",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2",
+      "statement": "∃ c : ℝ, 0 < c ∧ ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop, ∀ M : ℕ,\n      let y := ⌈(x : ℝ) ^ (1 + ε)⌉₊\n      c * (y : ℝ) / Real.log (x : ℝ) ≤\n      (((Finset.Icc (M + 1) (M + y)).filter fun n =>\n        ∀ p ≤ x, p.Prime → ¬ (p ∣ n)).card : ℝ)",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H1",
+      "statement": "∀ δ : ℝ, 0 < δ → ∀ s₀ : ℕ, ∃ s : ℕ, s₀ ≤ s ∧ 2 ≤ s ∧\n    ∀ᶠ z : ℕ in Filter.atTop, ∀ y : ℕ, z ^ s ≤ y → ∀ a : ℕ → ℕ,\n      (1 - δ / (s : ℝ) ^ 3) * (y : ℝ) *\n        (∏ p ∈ (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)) ≤\n      (((Finset.Icc 1 y).filter fun m =>\n        ∀ p ≤ z, p.Prime → ¬ (m ≡ a p [MOD p])).card : ℝ)\n\n/-- Quantitative Buchstab large-prime tail bound:\nthere exist `c > 0` and `s₀ ≥ 2` such that for every `s ≥ s₀`, every `ε > 0`, all sufficiently\nlarge `x`, and every residue assignment `a : ℕ → ℕ`, letting `z = ⌊x ^ (1 / s)⌋₊` and\n`y = ⌈x ^ (1 + ε)⌉₊`, the number of integers in `[1, y]` whose least bad prime lies in `(z, x]`\nis at most `y * (∏_{p ≤ z} (1 - 1 / p) - c * ∏_{p ≤ x} (1 - 1 / p))`. -/",
+      "solved": true,
+      "refuted": false,
+      "blocked": false
+    },
+    {
+      "id": "Erdos687.erdos_687.parts.iii.R1.H2",
+      "statement": "∃ c : ℝ, 0 < c ∧ ∃ s₀ : ℕ, 2 ≤ s₀ ∧ ∀ s : ℕ, s₀ ≤ s → ∀ ε : ℝ, 0 < ε →\n    ∀ᶠ x : ℕ in Filter.atTop, ∀ a : ℕ → ℕ,\n      let z := ⌊(x : ℝ) ^ ((1 : ℝ) / (s : ℝ))⌋₊\n      let y := ⌈(x : ℝ) ^ (1 + ε)⌉₊\n      (∑ q ∈ (Finset.Ioc z x).filter Nat.Prime,\n        (((Finset.Icc 1 y).filter fun m =>\n          m ≡ a q [MOD q] ∧ ∀ p < q, p.Prime → ¬ (m ≡ a p [MOD p])).card : ℝ)) ≤\n      (y : ℝ) *\n        ((∏ p ∈ (Finset.range (z + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)) -\n          c * (∏ p ∈ (Finset.range (x + 1)).filter Nat.Prime, (1 - (p : ℝ)⁻¹)))\n\n/-- Exact shifted-sieve Buchstab identity: partitioning `z`-survivors in `[1, y]` by whether they\nsurvive all primes `≤ x` or according to their least bad prime `q ∈ (z, x]`. -/",
+      "solved": false,
+      "refuted": false,
+      "blocked": false
+    }
+  ]
+}
