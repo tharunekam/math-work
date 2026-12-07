@@ -1,0 +1,3 @@
+import CyclicMarkedPacking
+#print axioms CyclicMarkedPacking.six_generate
+#print axioms CyclicMarkedPacking.hyperplane_capacity
