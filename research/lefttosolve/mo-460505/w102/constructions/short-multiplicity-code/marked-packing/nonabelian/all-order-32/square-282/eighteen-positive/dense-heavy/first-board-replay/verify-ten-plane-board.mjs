@@ -43,7 +43,7 @@ function originMasks(){
  }
  descend(0,[0,0,0,0,0],[]);return patterns;
 }
-function assemble(mask){
+function assemble(mask, enumeratePivots=true){
  const forced=[];
  for(const [i,h] of maximum.entries()){
    for(const h2 of maximum.slice(i+1))forced.push([h,h2]);
@@ -52,7 +52,7 @@ function assemble(mask){
  }
  const blocked=new Set(fixedOrd);for(const [x,y] of forced)sec(x,y).forEach(v=>blocked.add(v));
  const pool=pg.filter(v=>!capIn.has(v)&&!blocked.has(v)&&maximum.every(h=>sec(v,h).every(x=>!blocked.has(x))));
- const pivots=pg.filter(v=>!capIn.has(v)&&!blocked.has(v)&&marks.every(h=>sec(v,h).every(x=>!blocked.has(x))));
+ const pivots=enumeratePivots ? pg.filter(v=>!capIn.has(v)&&!blocked.has(v)&&marks.every(h=>sec(v,h).every(x=>!blocked.has(x)))) : [];
  return {mask,forced,blocked,pool,pivots};
 }
 function atPivot(g,z){
@@ -225,14 +225,18 @@ function solve(g,v,c,subset=31,explicitEdges=null){
  return {solution,nodes:steps[0],trials:steps[1],accepted:steps[2],dead};
 }
 
-const receipt=JSON.parse(readFileSync(new URL('./board-replay-cases.json',import.meta.url)));
-const patterns=originMasks().map(assemble).filter(coherent);
+const select=process.argv[2]||'all';
+const pivotFree=select==='unpointed'||select==='unpointed-cores';
+const receipt=pivotFree
+  ? JSON.parse(readFileSync(new URL('./pivot-free-board.json',import.meta.url)))
+  : JSON.parse(readFileSync(new URL('./board-replay-cases.json',import.meta.url)));
+const patterns=originMasks().map(mask=>assemble(mask,!pivotFree)).filter(coherent);
 if(patterns.length!==40 || fixedOrd.size!==90 || marks.length!==22)throw Error('initial geometry');
 for(const [i,g] of patterns.entries()){
  if(g.mask.join(',')!==receipt.omissions[i].join(','))throw Error('omission mismatch');
  g.forcedHash=new Set(g.forced.map(([a,b])=>a*2187+b));
 }
-const select=process.argv[2]||'all';
+
 
 if(select==='light-subsets') {
  const truth=JSON.parse(readFileSync(new URL('./first-pointed-subsets.json',import.meta.url)));
@@ -244,7 +248,7 @@ if(select==='light-subsets') {
      throw Error('light subset '+proof.bits);
  }
 } else if(select==='unpointed'||select==='unpointed-cores'){
- const newRows=JSON.parse(readFileSync(new URL('./pivot-free-board.json',import.meta.url)));
+ const newRows=receipt;
  for(const [i,subset,solNodes,solTrials,poolSize,caseCount] of (select==='unpointed'?newRows.uniform_cases:newRows.reduced_cases)){
   const g=patterns[i];g.proveLightCrossings=true;
   const v={z:0,radial:new Set(),pool:g.pool},c=candidates(g,v);
