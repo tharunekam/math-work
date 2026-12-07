@@ -47,10 +47,10 @@ theorem same_support_columns {ι : Type*} (a b : ι → ℤ) (i : ι)
 theorem two_by_two_bound (x y z w : ℤ)
     (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1) (hw : |w| ≤ 1) :
     |x*y-z*w| ≤ 2 := by
-  have h1 := abs_le.mp hx
-  have h2 := abs_le.mp hy
-  have h3 := abs_le.mp hz
-  have h4 := abs_le.mp hw
+  rcases abs_le.mp hx with ⟨hlx, hux⟩
+  rcases abs_le.mp hy with ⟨hly, huy⟩
+  rcases abs_le.mp hz with ⟨hlz, huz⟩
+  rcases abs_le.mp hw with ⟨hlw, huw⟩
   interval_cases x <;> interval_cases y <;> interval_cases z <;>
     interval_cases w <;> norm_num
 
@@ -78,7 +78,18 @@ theorem failed_cut_deep (w d1 d2 : ℕ)
 
 theorem two_prime_cut_threshold (r b c B C : ℕ)
     (hb : B ≤ b+4) (hc : C ≤ c+4)
-    (hB : 4 ≤ B) (hC : 4 ≤ C) (hr : r+8 ≤ B+C) :
+    (hr : r+8 ≤ B+C) :
     r ≤ b+c := by omega
+
+theorem binary_pattern_capacity {ι : Type*} [Fintype ι]
+    (f : ι → Bool × Bool) (hi : Function.Injective f)
+    (hn : ∀ i, f i ≠ (false,false)) : Fintype.card ι ≤ 3 := by
+  let g : ι → {p : Bool × Bool // p ≠ (false,false)} := fun i => ⟨f i, hn i⟩
+  have hg : Function.Injective g := by
+    intro i j h
+    exact hi (congrArg Subtype.val h)
+  have hc := Fintype.card_le_of_injective g hg
+  have ht : Fintype.card {p : Bool × Bool // p ≠ (false,false)} = 3 := by decide
+  omega
 
 end MO364725.Resume.TransferRankNineteen
