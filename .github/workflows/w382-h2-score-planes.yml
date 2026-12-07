@@ -1,0 +1,54 @@
+name: Check the two dense-22 all-mask score certificates with stock Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-h2-score-planes.yml'
+permissions:
+  contents: read
+env:
+  CANDIDATE: c66cf2d6e581fe174f4174e565f908bd59e23c6e
+  WORK: research/math-fleet/workers/w382/finset-package/portable-h2
+  ROWS: research/math-fleet/workers/w382/native/h2-standalone/geometry/ScoreRows.lean
+  ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean
+jobs:
+  certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/finset-package/portable-h2/
+            /research/math-fleet/workers/w382/native/h2-standalone/geometry/ScoreRows.lean
+      - name: Install the immutable ordinary Lean binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Rebuild algebra and literal-only modules, then replay all 12582912 mask decisions
+        run: |
+          set -euo pipefail
+          mkdir diagnostics
+          node "worker/$WORK/diagnostic/score-calibrate.mjs" "worker/$WORK/alternatives/score-planes/$ID" build
+          node "worker/$WORK/diagnostic/check-score-planes.mjs" "worker/$ROWS" | tee diagnostics/native.json
+      - name: Independently check the algebra and both complete threshold tables
+        run: python3 -I "worker/$WORK/diagnostic/kernel.py" bitplanes
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h2-score-bitplanes-${{ github.run_id }}
+          path: |
+            build/H2*.lean
+            build/H2*.olean*
+            diagnostics/
+          retention-days: 30
