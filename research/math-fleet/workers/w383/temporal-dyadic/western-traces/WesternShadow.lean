@@ -19,7 +19,8 @@ private theorem recorded {x : Orbit} {a N : Nat} {z : Int} {b : Bool}
     (h : ∀ t, t≤N → x (a+t) z=b) (t : Nat) (ht : t≤N) :
     viewed x a z t 1=b := by
   change x (a+t) (z+1-1)=b
-  rwa [show z+1-1=z by omega]
+  rw [show z+1-1=z by omega]
+  exact h t ht
 
 private theorem near_odd (x : Orbit) (a j : Nat) (z : Int) :
     viewed x a z 0 (2*j+2)=x a (z-((2*j+1:Nat):Int)) := by
