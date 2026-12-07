@@ -1,0 +1,34 @@
+name: W102 native1426 residual projections
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-860821/native-1426/hosted-survey/request.json'
+permissions:
+  contents: read
+jobs:
+  project:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5]
+    concurrency:
+      group: native1426-survey-v1-lane-${{ matrix.lane }}
+      cancel-in-progress: false
+    steps:
+      - name: Read the scoped worker and pinned parent request
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-860821/native-1426/hosted-survey
+      - name: Check and archive disjoint signed alternatives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/root-860821/native-1426/hosted-survey/worker.py' "${{ matrix.lane }}"
