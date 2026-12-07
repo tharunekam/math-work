@@ -1,0 +1,19 @@
+WilsonOneLinkTranslation.lean:44:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫⁻ (a : X), (f ∘ T) a ∂μ.withDensity w
+in the target expression
+  ∫⁻ (x : X), f (T x) ∂μ.withDensity w ≤ K * ∫⁻ (x : X), f x ∂μ.withDensity w ∧
+    ∫⁻ (x : X), f x ∂μ.withDensity w ≤ K * ∫⁻ (x : X), f (T x) ∂μ.withDensity w
+
+X : Type u_1
+inst✝ : MeasurableSpace X
+μ : Measure X
+w f : X → ℝ≥0∞
+T : X → X
+hm : MeasurePreserving T μ μ
+hw : Measurable w
+hf : Measurable f
+K : ℝ≥0∞
+first : ∀ (x : X), w x ≤ K * w (T x)
+second : ∀ (x : X), w (T x) ≤ K * w x
+⊢ ∫⁻ (x : X), f (T x) ∂μ.withDensity w ≤ K * ∫⁻ (x : X), f x ∂μ.withDensity w ∧
+    ∫⁻ (x : X), f x ∂μ.withDensity w ≤ K * ∫⁻ (x : X), f (T x) ∂μ.withDensity w
