@@ -1,63 +1,56 @@
 {
   "mode": "helpers",
-  "upstream": "05a92b83a1929b628131389f00aaa21752fba572",
+  "upstream": "667a4f18af6283272b3206d59666b0ae48fd38df",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
     "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite",
-    "Mathlib",
-    "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+    "Mathlib"
   ],
   "expected_environment": {
-    "upstream": "05a92b83a1929b628131389f00aaa21752fba572",
+    "upstream": "667a4f18af6283272b3206d59666b0ae48fd38df",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Ramsey lower bound on empty seven-vertex samples of physical K4-free triples; strict quantitative published-certificate implication conditional on its column inputs; exterior link and coupled singleton inequalities.",
+  "purpose": "General weighted finite complete tripartite homomorphism lower bound, two-box numeric certificate implication, and physical three-root exclusions.",
   "helpers": [
     {
-      "module": "FleetHelpers.RamseyReservoir",
-      "git_blob": "3bf1c65b733c8ba707a8be2bd1448653eee329c2",
+      "module": "FleetHelpers.BoxProductMean",
+      "git_blob": "379b3d4a8bb691b932474ec1f6c789a1ed5d4aef",
       "exports": [
-        "FleetHelpers.RamseyReservoir.common_profile",
-        "FleetHelpers.RamseyReservoir.step"
+        "FleetHelpers.BoxProductMean.constant",
+        "FleetHelpers.BoxProductMean.nonneg",
+        "FleetHelpers.BoxProductMean.affine",
+        "FleetHelpers.BoxProductMean.scale_right",
+        "FleetHelpers.BoxProductMean.support_pow",
+        "FleetHelpers.BoxProductMean.jensen",
+        "FleetHelpers.BoxProductMean.finite_comm",
+        "FleetHelpers.BoxProductMean.prod_comm"
       ]
     },
     {
-      "module": "FleetHelpers.TripleRamseyBuild",
-      "git_blob": "693375615ebf85b22130f7f6f015a5dfd6e87615",
+      "module": "FleetHelpers.BoxProductForcing",
+      "git_blob": "3500b3fcb8e20781d270bf87705cb6778662c203",
       "exports": [
-        "FleetHelpers.RamseyReservoir.build",
-        "FleetHelpers.RamseyReservoir.graph_choose",
-        "FleetHelpers.RamseyReservoir.mono_triples",
-        "FleetHelpers.RamseyReservoir.reservoir_power"
+        "FleetHelpers.BoxProductForcing.product_pos",
+        "FleetHelpers.BoxProductForcing.expand",
+        "FleetHelpers.BoxProductForcing.law_comm",
+        "FleetHelpers.BoxProductForcing.line_mean",
+        "FleetHelpers.BoxProductForcing.sheet_mean",
+        "FleetHelpers.BoxProductForcing.forced",
+        "FleetHelpers.BoxProductForcing.finite_forced"
       ]
     },
     {
-      "module": "FleetHelpers.SubsetSampling",
-      "git_blob": "56459ddda61a7a1c5aaeb0f9803d055b0d625f14",
+      "module": "FleetHelpers.BoxCertificateMargin",
+      "git_blob": "4866c3948a0b1314c13302646aff344db8f1024f",
       "exports": [
-        "FleetHelpers.SubsetSampling.incidence"
-      ]
-    },
-    {
-      "module": "FleetHelpers.EmptySevenMargin",
-      "git_blob": "4874b1c49a5055825ec319dde72058079af1b4e8",
-      "exports": [
-        "FleetHelpers.EmptySevenMargin.hit",
-        "FleetHelpers.EmptySevenMargin.multiplicity",
-        "FleetHelpers.EmptySevenMargin.fraction",
-        "FleetHelpers.EmptySevenMargin.retained_column"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PublishedSevenMargin",
-      "git_blob": "e3c6ba8cb56b16c7bb0d9702cd39f04fbc82b06a",
-      "exports": [
-        "FleetHelpers.PublishedSevenMargin.released_empty_margin",
-        "FleetHelpers.PublishedSevenMargin.quantitative",
-        "FleetHelpers.PublishedSevenMargin.strictly_below"
+        "FleetHelpers.BoxCertificateMargin.limiting_moment",
+        "FleetHelpers.BoxCertificateMargin.aggregate",
+        "FleetHelpers.BoxCertificateMargin.sign_at_cutoff",
+        "FleetHelpers.BoxCertificateMargin.numeric_bound",
+        "FleetHelpers.BoxCertificateMargin.quantitative"
       ]
     },
     {
@@ -71,24 +64,13 @@
       ]
     },
     {
-      "module": "FleetHelpers.ExteriorTriangleBudget",
-      "git_blob": "912dec60096ba23a3bce10bb1489c8e70c027449",
+      "module": "FleetHelpers.ThreeRootHubs",
+      "git_blob": "9be8385b0879c6ddd521129e3b5c8ccec4ddb91b",
       "exports": [
-        "RestoredLinkBudgets.exteriorPair",
-        "RestoredLinkBudgets.exteriorSum",
-        "RestoredLinkBudgets.heavyIndependent",
-        "RestoredLinkBudgets.splitCodegree",
-        "RestoredLinkBudgets.codegreeSum"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CoupledSingletons",
-      "git_blob": "9c77feeb3d16e36b8856fc9e9295fbdb50917dfc",
-      "exports": [
-        "FleetHelpers.CoupledSingletons.face_alternative",
-        "FleetHelpers.CoupledSingletons.interval_upper",
-        "FleetHelpers.CoupledSingletons.signature_spend",
-        "FleetHelpers.CoupledSingletons.total_spend"
+        "RestoredLinkBudgets.ThreeRootHubs.pairMissing",
+        "RestoredLinkBudgets.ThreeRootHubs.missingCover",
+        "RestoredLinkBudgets.ThreeRootHubs.rainbow",
+        "RestoredLinkBudgets.ThreeRootHubs.noFourHubs"
       ]
     }
   ]
