@@ -1,0 +1,42 @@
+name: Complete six-point five-palette geometric foundation
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths: [.github/workflows/w50-five-palette-six-foundation.yml]
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: windows-2025
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          path: public
+          persist-credentials: false
+          sparse-checkout: seven-distances/certificates
+      - name: Check every rooted presentation and every signed integer certificate
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path results
+          curl.exe -fsSL --retry 3 https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level6.jsonl.gz -o level6.jsonl.gz
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 level6.jsonl.gz).Hash.ToLower() -ne '64a1448ddc027ed1464551385f9f41b9531724b55dfa5941dcc56625daca9fab') { throw 'release digest' }
+          node evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/five-palette-six-foundation.mjs public/seven-distances/certificates level6.jsonl.gz results
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          node evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/sparse-nine-from-six.mjs public/seven-distances/certificates results/sparse-nine-from-six.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-all-six-five-identities.py level6.jsonl.gz public/seven-distances/certificates/check.py results/integers.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-842031-six-site-charts-and-116298-identities
+          path: results/
