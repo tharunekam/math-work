@@ -57,7 +57,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     sys.stderr.reconfigure(encoding="utf-8")
     RESULT.mkdir(exist_ok=True)
-    family = "fifth-power-composition"
+    family = os.environ.get("W843_BRUN_FAMILY", "fractional-brun")
     runtime = {
         "family": family,
         "source_commit": os.environ["GITHUB_SHA"], "formal_commit": FORMAL_COMMIT,

@@ -19,16 +19,9 @@ private theorem variable_carrier (x c m j : ℕ) :
       bandSeen x (bandEnd c m) (10+m) j ∪ bandSet x c m j
     rw [ih]
 
-theorem Y_fractional_of_large (x : ℕ) (large : 2^(2^40)<x) :
+theorem Y_fractional_of_large (x : ℕ) (hx : 2≤x) (grid : 2^40≤x.log2+1) :
     (Erdos687.Y x)^32 ≤ (8192*fractionalWheel)^32*x^117 := by
-  have hx : 2≤x := (Nat.pow_le_pow_right (by decide : 0<(2:ℕ))
-    (by decide : 1≤(2:ℕ)^40)).trans large.le
-  let T := x.log2+1
-  have grid : 2^40≤T := by
-    by_contra! low
-    have upper := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) (by dsimp only [T] at low; omega : x.log2+1≤2^40)
-    exact (not_lt_of_ge large.le) (Nat.lt_of_lt_of_le (Nat.lt_log2_self (n:=x)) upper)
-  obtain ⟨m,c,depth,base,small,lo,hi⟩ := fine_offset_grid T grid
+  obtain ⟨m,c,depth,base,small,lo,hi⟩ := fine_offset_grid (x.log2+1) grid
   let edge := bandEnd c m
   let n := 10+m
   let Q := bandSet x c m
@@ -75,8 +68,9 @@ theorem Y_fractional_of_large (x : ℕ) (large : 2^(2^40)<x) :
     exact lim.trans_eq (by dsimp only [D]; ring)
   have modulus := fractional_modulus_degree x (edge 0) fractionalWheel D (by omega) scale.2
     (variable_modulus x c m small)
-  have density := full_density_thirtysecond x ((Nat.pow_le_pow_right (by decide : 0<(2:ℕ))
-    (by decide : 4096≤(2:ℕ)^40)).trans large.le)
+  have height : 4096≤x.log2 := by omega
+  have density := full_density_thirtysecond x ((Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) height).trans
+    (Nat.log2_self_le (by omega)))
   have moments := band_moments x c m base depth
   by_contra! bad
   have strict : (512*((16:ℝ)*fractionalWheel))^32*(x:ℝ)^117 < (Erdos687.Y x:ℝ)^32 := by
@@ -96,10 +90,11 @@ def fractionalConstant : ℕ := (8192*fractionalWheel)^32 + (2^70)^32*(2^(2^40))
 
 theorem Y_power_117_over_32 (x : ℕ) (hx : 2≤x) :
     (Erdos687.Y x)^32 ≤ fractionalConstant*x^117 := by
-  by_cases large : 2^(2^40)<x
-  · apply (Y_fractional_of_large x large).trans
+  by_cases large : 2^40≤x.log2+1
+  · apply (Y_fractional_of_large x hx large).trans
     exact Nat.mul_le_mul_right _ (Nat.le_add_right ..)
-  · have small : x≤2^(2^40) := by omega
+  · have small : x≤2^(2^40) := (Nat.le_of_lt (Nat.lt_log2_self (n:=x))).trans
+      (Nat.pow_le_pow_right (by decide) (by omega))
     calc
       _ ≤ (2^70*x^69)^32 := Nat.pow_le_pow_left (Y_polynomial x hx) 32
       _ = ((2^70)^32*x^2091)*x^117 := by
@@ -112,7 +107,9 @@ theorem Y_power_eleven_thirds (x : ℕ) (hx : 2≤x) :
     (Erdos687.Y x)^3 ≤ fractionalConstant*x^11 := by
   have core := Y_power_117_over_32 x hx
   have cube := Nat.pow_le_pow_left core 3
-  have cx : 0<fractionalConstant := by unfold fractionalConstant fractionalWheel; positivity
+  have smallPositive : 0<(2^70:ℕ)^32*(2^(2^40))^2091 := Nat.mul_pos
+    (Nat.pow_pos (Nat.pow_pos (by decide : 0<(2:ℕ)))) (Nat.pow_pos (Nat.pow_pos (by decide : 0<(2:ℕ))))
+  have cx : 0<fractionalConstant := smallPositive.trans_le (Nat.le_add_left ..)
   have c := Nat.pow_le_pow_right cx (by decide : 3≤32)
   have h := Nat.pow_le_pow_right (by omega : 0<x) (by decide : 117*3≤11*32)
   by_contra! bad

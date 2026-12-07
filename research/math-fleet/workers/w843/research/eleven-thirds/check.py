@@ -10,8 +10,10 @@ import sys
 import time
 
 worker, result = map(Path, sys.argv[1:])
-root = worker / "research/eleven-thirds"
-out = result / "fractional-brun"
+family = os.environ.get("W843_BRUN_FAMILY", "fractional-brun")
+source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths"}
+root = worker / "research" / source_directories[family]
+out = result / family
 src, objects, logs = (out/name for name in ("sources", "objects", "logs"))
 for directory in (src, objects, logs):
     directory.mkdir(parents=True, exist_ok=True)
@@ -65,8 +67,8 @@ def visit(name):
     for dep in re.findall(r"(?m)^\s*(?:public\s+)?import\s+([\w.]+)\s*$", raw.decode("utf-8")):
         if dep in all_rows:
             visit(dep)
-visit("FractionalComposition")
-visit("RowPopulation")
+for root_module in pin.get("roots", ["FractionalComposition", "RowPopulation"]):
+    visit(root_module)
 rows = {name:row for name,row in all_rows.items() if name in needed}
 names = list(rows)
 save("closure.json", {"required":names,"source_sha256":{n:r["sha256"] for n,r in rows.items()}})
@@ -90,8 +92,10 @@ for index, (name, row) in enumerate(rows.items()):
     (src / (name+".lean")).write_bytes(data)
     checked[name] = (data, declared, deps)
 
-assert pin["target"] in rows["FractionalComposition"]["exports"]
-assert pin["secondary_target"] in rows["FractionalComposition"]["exports"]
+target_module = pin.get("target_module", "FractionalComposition")
+secondary_module = pin.get("secondary_module", "FractionalComposition")
+assert pin["target"] in rows[target_module]["exports"]
+assert pin["secondary_target"] in rows[secondary_module]["exports"]
 def retrieve_archive(run, family, source, fixed=None):
     """Check the original hosted ZIP and its recorded canonical environment."""
     from io import BytesIO
@@ -171,7 +175,9 @@ def get_original(name,data,deps,declared,receipts,original):
 
 
 originals=[]
-for run,family,source,meta in [
+fractional_predecessor = ([(pin["prior_fractional_run"], "fractional-brun",
+                           pin["prior_fractional_source"], None)] if "prior_fractional_run" in pin else [])
+for run,source_family,source,meta in fractional_predecessor + [
     (47820894695,"fifth-power","f9e6af8de51189ac1e5babb7e01b7aa2cf823fc2",None),
     (47814181886,"sixth-power",pin["sixth_source"],None),
     (47811112007,"terminal-blocks",pin["seventh_source"],None),
@@ -180,7 +186,7 @@ for run,family,source,meta in [
     (47752557703,"original", "9402398def1ed461c802567c60e782af4b6dffc4",
       (16038823167,2399180,"5cbe70ca09c8fe3bdc7b57deadece7c761e28324e79cacc7ae01c44f178d0aa2"))]:
     try:
-        original=retrieve_archive(run,family,source,meta)
+        original=retrieve_archive(run,source_family,source,meta)
         if original is not None: originals.append(original)
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as error:
         print("W843_ORIGINAL_UNAVAILABLE",run,repr(error),flush=True)
@@ -229,8 +235,8 @@ report = {"complete":complete, "source_commit":os.environ.get("GITHUB_SHA"), "ke
           "accepted_modules":sum(r["status"]=="accepted" for r in receipts.values()),
           "accepted_exports":sum(len(r.get("axioms",{})) for r in receipts.values()),
           "verified_reused_objects":sum("original_hosted_run" in r for r in receipts.values()),
-          "target":pin["target"],"target_accepted":receipts["FractionalComposition"]["status"]=="accepted",
-          "secondary_target":pin["secondary_target"],"secondary_accepted":receipts["FractionalComposition"]["status"]=="accepted",
+          "target":pin["target"],"target_accepted":receipts[target_module]["status"]=="accepted",
+          "secondary_target":pin["secondary_target"],"secondary_accepted":receipts[secondary_module]["status"]=="accepted",
           "exit":0 if complete else 1}
 save("complete.json",report)
 print("W843_FRACTIONAL_COMPLETE",json.dumps(report,sort_keys=True),flush=True)
