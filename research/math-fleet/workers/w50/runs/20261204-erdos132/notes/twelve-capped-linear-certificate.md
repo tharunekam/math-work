@@ -1,0 +1,11 @@
+# Weighted incidence certificates for capped eleven-site spectra
+
+Order the five global pair frequencies as H. For each one of the thirty possible H, form the legal degree rows q by subtracting each coordinate permutation of the three permitted ten-site profiles, discarding negative rows. For the 27 profiles with an entry in certificates/twelve-capped/linear-separators.json, take the displayed integer vector α and compute its scalar product with each legal row. The smallest product is G. Restricting to rows of maximum degree at most five gives the minimum L. Eleven rows, of which at most three are large, have scalar-product sum at least 8L+3G. The required sum is 2α·H. The recorded strict inequality excludes each case independently.
+
+For H=(10,10,11,12,12), a deletion cannot have maximum thirteen. Every deletion is therefore type B=(5,10,10,10,10) or type C=(9,9,9,9,9). Let b be the number of B cards, and let k_j count the B cards with 5 at hue j. Double counting gives 9H_j=99+b−5k_j. This would make all H_j congruent modulo five.
+
+For H=(5,12,12,13,13), every deletion has a first-hue count of 3 in type A=(3,8,9,12,13), or 5 in type B. Type C is impossible. The first hue has total vertex degree ten, with degree two on A and zero on B, so exactly five cards are A and six are B. Remove the six B cards from the deletion matrix. Each 12-column in the five A rows has sum 108−60=48. Its entries are 8, 9 and 12. Solving a+b+c=5 and 8a+9b+12c=48 gives (a,b,c)=(0,4,1) or (3,0,2). The two columns must use one of each because only five occurrences of 8 and five of 9 are available. The remaining 13-columns therefore contain exactly two 8s, one 9, two 12s and five 13s. Each such column has sum 117−60=57 and hence deficit 8 from five copies of 13. It can contain at most one 8. A column containing one 8 must take its remaining deficit three from three occurrences of 12, yet only two are available. This excludes the profile.
+
+For H=(11,11,11,11,11), each B card yields degree six at its unique low hue. The preceding modulo-five equation shows b=5k_j for each j. The bound of three on the number of large vertex rows gives b=0. Consequently all eleven rows have degree two at every hue.
+
+The Euclidean four-circle bound and the exact physical input appear in notes/twelve-deletion-histograms.md.
