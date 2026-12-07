@@ -29,7 +29,7 @@ theorem seven_coface_endpoint_rows (a b c : ℕ)
     8 ≤ (if a = 0 then 0 else if a = 1 then 2 else 3) +
         (if b = 0 then 0 else if b = 1 then 2 else 3) +
         (if c = 0 then 0 else if c = 1 then 2 else 3) := by
-  interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all <;> omega
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all
 
 theorem six_coface_saturation (a b c : ℕ)
     (_a : a ≤ 3) (_b : b ≤ 3) (_c : c ≤ 3)
@@ -40,7 +40,7 @@ theorem six_coface_saturation (a b c : ℕ)
     (a = 0 ∧ b = 3 ∧ c = 3) ∨
     (a = 3 ∧ b = 0 ∧ c = 3) ∨
     (a = 3 ∧ b = 3 ∧ c = 0) := by
-  interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all <;> omega
+  interval_cases a <;> interval_cases b <;> interval_cases c <;> simp_all
 
 theorem two_label_overlap {α : Type*} [DecidableEq α]
     (S T E : Finset α) (hs : S ⊆ E) (ht : T ⊆ E)
