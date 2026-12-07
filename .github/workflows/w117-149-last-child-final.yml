@@ -1,0 +1,45 @@
+name: Continue ten missing signed W02 alternatives from the final prior source lanes
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-149-last-child-final.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  continue-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: 0, archive: 16031664110}
+          - {lane: 5, archive: 16031832519}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 58dc985c17d750f1eb19bc57eda0ae16de84f1e2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/continue-six/
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/resume.c
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/audit.cpp
+      - name: Validate all earlier proof bytes and generate only each missing signed child
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARCHIVE: ${{ matrix.archive }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '58dc985c17d750f1eb19bc57eda0ae16de84f1e2'
+          gh api "repos/tharunekam/math-work/actions/artifacts/$ARCHIVE/zip" > "$RUNNER_TEMP/previous.zip"
+          python3 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/continue-six/continue_existing.py' "$PWD/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/" "$PWD/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/canonical-roster.json" "$PWD/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/local-original-211/hosted-149/continue-six/one-alternative-final.json" "$RUNNER_TEMP/previous.zip" "$RUNNER_TEMP/evidence/checked" "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-149-last-child-${{ matrix.lane }}
+          path: ${{ runner.temp }}/evidence/checked
+          if-no-files-found: warn
