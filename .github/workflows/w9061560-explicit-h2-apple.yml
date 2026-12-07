@@ -1,0 +1,141 @@
+name: Check one explicit Green proof on native Apple Silicon
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/diagnostics/single-packet-proof/apple-stock/manifest.json'
+permissions:
+  contents: read
+  actions: read
+env:
+  WORKER: research/math-fleet/workers/w9061560
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+jobs:
+  original-diagnostics:
+    name: Read the four original Linux checker archives
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - name: Read the source and original archive manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061560/diagnostics/single-packet-proof/apple-stock/
+      - name: Print the original verified diagnostic bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          config="$WORKER/diagnostics/single-packet-proof/apple-stock"
+          python3 "$config/previous.py" "$config/manifest.json" original-diagnostics
+      - name: Archive the original rejection evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-original-rejections-arm64-${{ github.sha }}
+          path: original-diagnostics/
+          if-no-files-found: warn
+          retention-days: 30
+  stock:
+    name: Run the original checker on the 291-packet Green H2 proof
+    runs-on: macos-15
+    timeout-minutes: 125
+    steps:
+      - name: Read the exact submitted worker bytes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/diagnostics/single-packet-proof/apple-stock/
+            /research/math-fleet/workers/w9061560/diagnostics/single-packet-proof/H2.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Read the clean one-parent submission fork and original checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: d98147a01bec96460c90256c7c6606a130b6e163
+          path: canonical
+          persist-credentials: false
+          fetch-depth: 2
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Green14.W_3_15*.lean
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify original inputs and run upstream lint
+        run: |
+          set -euo pipefail
+          root="evidence/$WORKER"
+          config="$root/diagnostics/single-packet-proof/apple-stock"
+          python3 - "$config" <<'SOURCES'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path(sys.argv[1])
+          pins = json.loads((root / "manifest.json").read_bytes())
+          for name, expected in pins["programs_sha256"].items():
+              if hashlib.sha256((root / name).read_bytes()).hexdigest() != expected:
+                  raise SystemExit("A checked program changed: " + name)
+          SOURCES
+          python3 "$config/run.py" prepare "$config/manifest.json" "$root" canonical formal result
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install native pinned Lean and the genuine Mathlib cache
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          set -euo pipefail
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          test -x "$gnu/timeout"
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          python3 - "$installer" <<'CHECK'
+          import hashlib, pathlib, sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == expected
+          CHECK
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$gnu:$PATH"
+          echo "$gnu" >> "$GITHUB_PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          lean --version
+          test "$(lean --githash)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          if ! (cd formal && lake exe cache get) >result/cache.log 2>&1; then
+            (cd formal && lake exe cache get) >>result/cache.log 2>&1 || { tail -100 result/cache.log; exit 1; }
+          fi
+      - name: Run unmodified stock checker and audit its actual verdict
+        run: |
+          set -euo pipefail
+          root="evidence/$WORKER"
+          config="$root/diagnostics/single-packet-proof/apple-stock"
+          python3 "$config/run.py" stock "$config/manifest.json" "$root" canonical formal result
+      - name: Preserve the original checker record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-green-h2-explicit-apple-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result/input.json
+            result/lint.stdout
+            result/lint.stderr
+            result/checker.stdout
+            result/checker.stderr
+            result/resources.json
+            result/verdict.json
+            result/verified.json
+          if-no-files-found: warn
+          retention-days: 30
