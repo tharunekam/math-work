@@ -1,0 +1,4 @@
+import WilsonFamilyRate
+#print axioms W9061591.WilsonQuantization.running_average_rate
+#print axioms W9061591.WilsonQuantization.plaquette_tail_rate
+#print axioms W9061591.WilsonQuantization.joint_plaquette_tail
