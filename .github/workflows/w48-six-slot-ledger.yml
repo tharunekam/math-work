@@ -1,0 +1,115 @@
+name: W48 six-slot contraction and rank-window kernels
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-six-slot-ledger-core.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w48-six-slot-ledger-core
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: d9f305d9ecdadc5c23fde3d0c3e09b19164f98a4
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/lefttosolve/Erdos41.erdos_41
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee "$RUNNER_TEMP/w48-six-slot-ledger-version"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$RUNNER_TEMP/w48-six-slot-ledger-version"
+      - name: Restore pinned Mathlib objects
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake exe cache get Mathlib/Algebra/Order/BigOperators/Group/Finset.lean Mathlib/Data/Fintype/Prod.lean Mathlib/Data/Finset/Card.lean Mathlib/Algebra/BigOperators/Fin.lean Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean Mathlib/Algebra/BigOperators/Ring/Finset.lean Mathlib/Data/Fintype/BigOperators.lean Mathlib/Data/Fin/VecNotation.lean Mathlib/Tactic/FinCases.lean
+          lake env printenv LEAN_PATH > "$RUNNER_TEMP/w48-six-slot-mathlib-path"
+      - name: Verify immutable source, compile and audit every listed declaration
+        shell: python
+        run: |
+          import hashlib, json, os, re, shutil, subprocess, time
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "work"
+          folder = root / "research/lefttosolve/Erdos41.erdos_41"
+          fixed = "d9f305d9ecdadc5c23fde3d0c3e09b19164f98a4"
+          assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == fixed
+          temp = Path(os.environ["RUNNER_TEMP"])
+          stage = temp / "w48-six-slot-ledger-stage"
+          stage.mkdir()
+          compiler = str(Path.home() / ".elan/bin/lean")
+          raw_path = (temp/"w48-six-slot-mathlib-path").read_text().strip()
+          math_root = Path(os.environ["GITHUB_WORKSPACE"]) / "mathlib"
+          fixed_path = os.pathsep.join(str((math_root / p).resolve()) for p in raw_path.split(os.pathsep) if p)
+          env = dict(os.environ, LEAN_PATH=str(stage)+os.pathsep+fixed_path)
+          files = [
+              ("SixSlotLedger.lean", "cab90fe4b67224d6edfaaa14f213613c9b5e9dc5"),
+              ("SixSlotContraction.lean", "b5db087777cf4926e5ffbd810d86fbf12c24ad51"),
+              ("ListTripleBridge.lean", "67203b0cac0d25040b8fadd6714bfbd9127b6810"),
+              ("RankWindowFourGap.lean", "e2436bf391dfa4e6c5aa8aa060cae4c2d0ea8d26"),
+          ]
+          receipt = {"sourceCommit":fixed,"workflowCommit":os.environ["GITHUB_SHA"],
+                     "lean":(temp/"w48-six-slot-ledger-version").read_text().strip(),"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","modules":[]}
+          dest = temp / "w48-exact-six-slot-ledger-kernel.json"
+          allow = {"propext", "Classical.choice", "Quot.sound"}
+          required = {"SixSlotLedger.lean":["Erdos41.SixSlotLedger.pair_count","Erdos41.SixSlotLedger.subtract","Erdos41.SixSlotLedger.fifteen"],"SixSlotContraction.lean":["Erdos41.SixSlotContraction.first_two","Erdos41.SixSlotContraction.contracted","Erdos41.SixSlotContraction.six_distinct"],"ListTripleBridge.lean":["Erdos41.ListTripleBridge.rectangle","Erdos41.ListTripleBridge.quotient_iff","Erdos41.ListTripleBridge.permutation_quotient_iff","Erdos41.ListTripleBridge.list_iff_multiset_quotient"],"RankWindowFourGap.lean":["Erdos41.RankWindowFourGap.shared_iff_equal","Erdos41.RankWindowMomentConic.equations"]}
+          for rel, blob in files:
+              original = folder / rel
+              assert subprocess.check_output(["git","hash-object",str(original)], cwd=root, text=True).strip() == blob
+              inp = stage / original.name
+              shutil.copy2(original, inp)
+              obj = inp.with_suffix(".olean")
+              cmd = [compiler,"-j1","-DwarningAsError=true","-o",obj.name,inp.name]
+              start = time.monotonic()
+              proc = subprocess.run(cmd,cwd=stage,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              print(proc.stdout,flush=True)
+              row = {"source":rel,"gitBlob":blob,"sourceSHA256":hashlib.sha256(inp.read_bytes()).hexdigest(),
+                     "command":cmd,"exit":proc.returncode,"seconds":round(time.monotonic()-start,3),"stdout":proc.stdout}
+              good = proc.returncode == 0 and obj.is_file() and obj.stat().st_size > 0
+              if obj.is_file():
+                  row["objectBytes"] = obj.stat().st_size
+                  row["objectSHA256"] = hashlib.sha256(obj.read_bytes()).hexdigest()
+              if required[rel]:
+                  audits = {}
+                  for full in required[rel]:
+                      match = re.search(re.escape("'"+full+"'")+r"\s+depends on axioms:\s*\[([^\]]*)\]",proc.stdout)
+                      empty = "'"+full+"' does not depend on any axioms" in proc.stdout
+                      actual = sorted(t.strip() for t in match[1].split(",") if t.strip()) if match else []
+                      audits[full] = {"printed":bool(match or empty),"axioms":actual}
+                      good = good and bool(match or empty) and set(actual) <= allow
+                  row["audits"] = audits
+              row["passed"] = good
+              receipt["modules"].append(row)
+              dest.write_text(json.dumps(receipt,indent=2)+"\n")
+          if not all(row["passed"] for row in receipt["modules"]):
+              raise SystemExit(1)
+      - name: Preserve exact source checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w48-exact-six-slot-ledger-d9f305d9
+          path: ${{ runner.temp }}/w48-exact-six-slot-ledger-kernel.json
+          if-no-files-found: error
+          retention-days: 7
