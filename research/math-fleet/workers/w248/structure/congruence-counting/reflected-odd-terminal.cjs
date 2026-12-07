@@ -1,8 +1,8 @@
 'use strict';
 const {sparseShapes}=require('./verify-terminal-through-32.cjs');
-function reflected(K,cap=2*K-1,opts={}){
- if(K%2!==1||K<1)throw Error('odd number of sites required');
- const k=(K+1)/2,g=sparseShapes(k),matrix=[],ids=new Map(),heights=[],inverses=[],rights=[];
+function centered(K,cap,opts,even){
+ if(K<1||(K%2===0)!==even)throw Error('wrong parity for center');
+ const k=Math.floor(K/2)+1,g=sparseShapes(k),matrix=[],ids=new Map(),heights=[],inverses=[],rights=[];
  function put(a,b,c,d){if(a<0||!a&&(b<0||!b&&(c<0||!c&&d<0))){a=-a;b=-b;c=-c;d=-d;}
    const h=Math.max(...[a,b,c,d].map(Math.abs)),key=[a,b,c,d].join(',');if(h>=33554432)throw Error('integer precision');
    if(!ids.has(key)){ids.set(key,matrix.length);matrix.push([a,b,c,d]);heights.push(h);}return ids.get(key);}
@@ -44,6 +44,49 @@ function reflected(K,cap=2*K-1,opts={}){
    if(us.length&&ts.length)stats.withBoth++;
    return [Number(!!us.length),Number(!!ts.length),Number(!!(us.length&&ts.length))];
  }
+ if(even){
+ const classes={fixed:{raw:0,connected:0,exposed:0},swapped:{raw:0,connected:0,exposed:0}};
+ function test(A,expected,kind){
+   A=[...new Set(A)];const N=[...new Set(A.flatMap(nbh))],size=N.length,cnt=classes[kind];cnt.raw++;
+   if(A.length!==K||size!==expected)throw Error('geometry '+[K,kind,A.length,size,expected]);
+   const select=new Set(A),reached=new Set([A[0]]),queue=[A[0]];
+   for(let i=0;i<queue.length;i++)for(let w of near){let v=mul(queue[i],w);if(select.has(v)&&!reached.has(v)){queue.push(v);reached.add(v);}}
+   if(reached.size!==K)return;cnt.connected++;
+   const row=rows[size]??=(new Array(5).fill(0));row[0]++;
+   const A2=new Set(A.flatMap(x=>near.map(y=>mul(x,y))));
+   if(!A.every(x=>far.some(y=>!A2.has(mul(x,y)))))return;row[1]++;cnt.exposed++;
+   if(opts.shapes){shapes.push({size,A:A.map(i=>matrix[i])});return;}
+   if(size>=2*K)return;
+   const [u,t,b]=screen(A,N,2*K-1-size);row[2]+=u;row[3]+=t;row[4]+=b;
+ }
+ for(const a of [0,1])for(let x=0;x<2;x++)for(let y=0;y<2;y++){
+   const state=12*a+2*x+y,h=a?2:x+y,m=K/2+a;
+   for(let c=1;2*c-h<=cap;c++)for(const half of branch(state,m,c,1,true))
+     test([...half,...half.map(ref)],2*c-h,'fixed');
+ }
+ const flip=i=>mul(S,ref(i)),p0=mul(S,T),p1=mul(S,V);
+ function params(a,i,limit){
+  let vals=[];
+  for(let C of [0,1])for(let D of [0,1]){
+    if(i===0&&(C||D))continue;
+    const state=8*C+4*D+2*a+D;
+    for(let cost=0;2*cost<=limit;cost++)if(g.count(state,i,cost))vals.push({C,D,cost,state});
+  }return vals;
+ }
+ for(let a of [0,1])for(let i=0;i<=K/2-a;i++){
+  const j=K/2-a-i;
+  for(const x of params(a,i,cap))for(const y of params(a,j,cap)){
+    if(!a&&i&&j&&!(x.C&&y.C))continue;
+    const h=a||x.C||y.C?2:0,cost=h+2*(x.cost+y.cost);if(cost>cap)continue;
+    for(const A of branch(x.state,i,x.cost,-1))for(const B of branch(y.state,j,y.cost,1)){
+      const X=[...A.map(t=>mul(p0,t)),...B.map(t=>mul(p1,t))];
+      test([...(a?[I,S]:[]),...X,...X.map(flip)],cost,'swapped');
+    }
+  }
+ }
+ return {K,cap,classes,rows,stats,...(opts.shapes?{shapes}:{})};
+
+ }
  for(const state of [8,9,10,11])for(let c=1;2*c-2<=cap;c++){
    for(const h of branch(state,k,c,1,true)){
      const A=[...new Set([...h,...h.map(ref)])],N=[...new Set(A.flatMap(nbh))],size=N.length;
@@ -58,5 +101,7 @@ function reflected(K,cap=2*K-1,opts={}){
  }
  return {K,cap,rows,stats,...(opts.shapes?{shapes}:{})};
 }
-if(require.main===module)console.log(JSON.stringify(reflected(Number(process.argv[2]))));
-module.exports={reflected};
+function reflected(K,cap=2*K-1,opts={}){return centered(K,cap,opts,false);}
+function evenReflected(K,cap=2*K-1,opts={}){return centered(K,cap,opts,true);}
+if(require.main===module)console.log(JSON.stringify((Number(process.argv[2])%2?reflected:evenReflected)(Number(process.argv[2]))));
+module.exports={reflected,evenReflected};

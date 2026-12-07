@@ -1,7 +1,7 @@
 'use strict';
 const {enumerateCandidates}=require('./verify-terminal-through-32.cjs');
 const {fixedProfile}=require('./compact-terminal-profile.cjs');
-function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high){
+function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1]){
  const budget=2*(q+r)-1-na-nb;
  if(budget!==0&&budget!==1)throw Error('unsupported deficit');
  const stats={arrangements:0,disjoint:0,withRot:0,withBoth:0,compatible:0,maxTrace:0,maxProductTrace:0,gcd:0,examples:[]};
@@ -24,7 +24,7 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high){
  }
  for(const A0 of Ashapes){
    const A=A0.map(x=>put(...x)),NA=N(A),anchors=A.slice(0,budget+1).map(inv);
-   for(const B0 of Bshapes)for(const delta of [1,-1]){
+   for(const B0 of Bshapes)for(const delta of orientations){
      const B=B0.map(([a,b,c,d])=>put(a,delta*b,delta*c,d)),NB=N(B),rel=new Set();
      for(const a of A)for(const w of words){const aw=mul(a,w);for(const b of B)rel.add(mul(aw,inv(b)));}
      if(NA.length!==na||NB.length!==nb)throw Error('shape size');
