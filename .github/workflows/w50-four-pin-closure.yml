@@ -1,0 +1,95 @@
+name: W50 four-pin closure, real geometry and exact residue census
+on:
+  push:
+    branches: ['research/w50-rational-gram-anchors-20261205']
+    paths:
+      - '.github/workflows/w50-four-pin-closure.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/FourPinResidues.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/FourPinCircleGeometry.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: installer
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check all 28 determinants and the general real boundary implication
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=installer/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git -C evidence rev-parse HEAD
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/FourPin*.lean .
+          sha256sum FourPin*.lean
+          lean -o FourPinResidues.olean FourPinResidues.lean 2>&1 | tee FourPinResidues.log
+          lake exe cache get Mathlib/Tactic/Ring.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/NormNum.lean Mathlib/Data/Real/Basic.lean
+          lake env lean -o FourPinCircleGeometry.olean FourPinCircleGeometry.lean 2>&1 | tee FourPinCircleGeometry.log
+          if grep -E 'warning:|error:|sorryAx' FourPin*.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-pin-closure-stock-lean
+          path: formal/FourPin*.log
+  residues:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/
+      - name: Verify and install the pinned native Lean release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          Write-Host "Verified release SHA256 $actual"
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$native\lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Kernel-check the exact 28-way obstruction
+        shell: pwsh
+        run: |
+          $src = 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/mixed-rotations/four-pin-closure/FourPinResidues.lean'
+          git -C evidence rev-parse HEAD
+          Get-FileHash -Algorithm SHA256 $src
+          lean --version
+          lean $src 2>&1 | Tee-Object -FilePath residues-native.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (Select-String -Path residues-native.log -Pattern 'warning:|error:|sorryAx') { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: four-pin-residues-windows
+          path: residues-native.log
