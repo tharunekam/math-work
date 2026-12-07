@@ -20,7 +20,7 @@ jobs:
       group: w48-rank17-seven-tenths-shard-${{ matrix.shard }}
       cancel-in-progress: false
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 310
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -29,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Verify the rank-17 seed pool and continue its assigned range
-        run: python research/lefttosolve/Erdos41.erdos_41/rank17_global_seven_tenths.py --shard ${{ matrix.shard }} --minutes 105
+        run: python research/lefttosolve/Erdos41.erdos_41/rank17_global_seven_tenths.py --shard ${{ matrix.shard }} --minutes 290
   tally:
     concurrency:
       group: w48-rank17-seven-tenths-tally
