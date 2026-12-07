@@ -8,13 +8,14 @@
   "canonical_base_for_this_run": "a70c833f611dce032da1f20f5d94ffe4f0662726",
   "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean": "4.33.1",
-  "verified_source_commit": "3d2e63fb14f6b8290042f1486863c8c4706e90c7",
-  "proof_scope": "Finite nondeterministic digit-program inequality, cofinite-basis counting, ordered representation count equivalence, large-radix bounded-width obstruction, radix grouping, padding, and a power-law block-width inequality.",
+  "verified_source_commit": "d86e684b034b04fad547022a3b249363dbf8c778",
+  "proof_scope": "Twenty original worker Lean modules passed native Lean 4.33.1. For every fixed radix and possibly length-dependent nondeterministic digit programs, a hypothetical capped asymptotic basis needs exponential width at every sufficiently large input length. For every fixed maximum width the actual ordered count is arbitrarily high after every cutoff.",
   "native_receipt": "research/math-fleet/workers/w9061566/verification/program-receipt.json",
   "mathematical_results": [
     "The representation profile of any capped basis has residual Abel variance at least its Abel mean after conditioning on n modulo any q=o(T).",
     "Under any finite cap M, the targets with at least six ordered representations have positive lower density. The explicit bound depends on M.",
-    "Any counterexample has exponentially growing digit-program width and grammar size in each sufficiently large digit length, with the stated program and grammar models."
+    "Any counterexample has exponentially growing digit-program width and grammar size in each sufficiently large digit length, with the stated program and grammar models.",
+    "The exact maximum 1/16 obstruction for the fourfold level and the numerical 5/8,0,3/8 scalar example appear in Li and Zhang (2026). The periodic conditional-variance and summand Fourier calculations are documented in Fluctuations.md."
   ],
   "next_obligation": "Prove that no arbitrary asymptotic additive basis of the nonnegative integers admits a finite global ordered representation cap. The canonical root imposes no assumption on membership complexity.",
   "submission_status": "RESEARCH_ONLY",
@@ -23,12 +24,66 @@
     "The fixed automatic-language result is Theorem 74 of Sparse Automatic Sets.",
     "Ginsburg–Spanier boundedness yields the single fixed-grammar consequence.",
     "Ruzsa's A Just Basis (1990) already gives the three-parabola construction and the moving-interval obstruction.",
-    "Sándor's constant-profile norm comparison and Stöhr's classical counting-function bound are prior work."
+    "Sándor's constant-profile norm comparison and Stöhr's classical counting-function bound are prior work.",
+    "Li and Zhang (Acta Arithmetica 225, 2026) give the cap-seven scalar fourfold obstruction and extremal numerical profile."
   ],
-  "verified_all_length_formula": "With s=floor(log2 M), b^(n/(s+2)) ≤ 2^(s+1)*M*W^(2(s+1)) for all n with 2N0≤b^n and s≤n/(s+2). The n/(s+2) exponent is integer division.",
-  "pending_native_verification": [
-    "DigitLanguage.lean"
-  ],
-  "unrestricted_research_commit": "326688eadda6d81c063a99065ad369f6e0c23ab1",
-  "verified_source_note": "ExponentialWidth.lean uses the explicit typed positivity argument introduced by the same commit as this state. Native compiler accepted the theorem. The citation in verified_source_commit identifies the preceding source tree."
+  "unrestricted_research_commit": "5161e00d931bfe9a7a1e5b41f60bdae1521d8357",
+  "verification": {
+    "module_count": 20,
+    "first_twelve": "research/math-fleet/workers/w9061566/verification/program-receipt.json",
+    "six_more": "research/math-fleet/workers/w9061566/verification/growth-receipt.json",
+    "last_two": [
+      {
+        "source": "Coarsen.lean",
+        "git_blob": "e02ae27f8ab798f6c1d8de11d392125808549332",
+        "command": [
+          "/dev/shm/e4e6-lean-4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "Coarsen.replay.olean",
+          "Coarsen.lean"
+        ],
+        "cwd": "/tmp/w566-kernel-bxL1",
+        "environment": {
+          "LEAN_PATH": "."
+        },
+        "sha256": "f8d8a053349623a922f93dcf7bb4d30d255e1f7fdc066f7990a9123a339bd2a5",
+        "stdout": "'Erdos28.DigitProgram.coarsen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "exit_status": 0,
+        "version": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)"
+      },
+      {
+        "source": "DigitLanguage.lean",
+        "git_blob": "21380e40caa4536498e540b12332c6b933b5e603",
+        "command": [
+          "/dev/shm/e4e6-lean-4.33.1/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "DigitLanguage.olean",
+          "DigitLanguage.lean"
+        ],
+        "environment": {
+          "LEAN_PATH": "."
+        },
+        "cwd": "/tmp/w566-kernel-bxL1",
+        "sha256": "4112da32039cf2a2711201d560b5a36f858480eaa6eba08f07f745069512cdb5",
+        "exit_status": 0,
+        "stdout": "'Erdos28.DigitProgram.digitLanguage' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": "",
+        "version": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+      }
+    ],
+    "source_scan": "The 20 immutable Lean files were read back from the verified source commit, with no sorry, admit or custom axiom declarations.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exponential_width_formula": "Let s=floor(log2 M). If n/(s+2)≥s and b^n≥2N0, then b^(n/(s+2))≤2^(s+1)M W^(2(s+1)), with integer division in the exponent."
 }
