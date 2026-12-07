@@ -10,7 +10,7 @@ variable {F V : Type*} [Field F] [AddCommGroup V] [Module F V]
 theorem pairing_of_isotropic_difference [NeZero (2 : F)]
     (B : LinearMap.BilinForm F V) (hs : B.IsSymm) (x y : V)
     (hn : B y y = B x x) (hi : B (x-y) (x-y) = 0) : B x y = B x x := by
-  simp only [B.sub_left, B.sub_right, hs.eq y x, hn] at hi
+  simp only [LinearMap.BilinForm.sub_left, LinearMap.BilinForm.sub_right, hs.eq y x, hn] at hi
   have hmul : (2 : F) * (B x y - B x x) = 0 := by linear_combination -hi
   exact sub_eq_zero.mp ((mul_eq_zero.mp hmul).resolve_left (NeZero.ne (2 : F)))
 
@@ -42,7 +42,7 @@ theorem half_distance_two_values (δ : ℕ) (α e : F) (h : (δ : F) = e-α)
 /-- An identical trace in the same part forces the edge bit to equal the common diagonal. -/
 theorem entry_eq_diag_of_repeated_trace {ι : Type*} [DecidableEq ι] (X : Finset ι)
     (α e : F) (h : ((X \ X).card : F) = e-α) : e=α := by
-  have hz : (0 : F) = e-α := by simpa only [Finset.sdiff_self, Finset.card_empty, Nat.cast_zero] using h
+  have hz : (0 : F) = e-α := by simpa using h
   exact sub_eq_zero.mp hz.symm
 
 end RamseyPrimeWindow
