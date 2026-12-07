@@ -60,7 +60,7 @@ theorem many_rough (B K : ℕ) :
   obtain ⟨L,hL,one⟩ := one_progression Q
   refine ⟨L, bound + Nat.fib (K*L+2) + 3,hL,?_⟩
   intro m hm size
-  have root : 2≤m := hm.two_le
+  have hroot : 2 ≤ m := hm.two_le
   have smaller (k : ℕ) (hk : k<K) : Nat.fib ((k+1)*L+2) ≤ m := by
     have lim := Nat.mul_le_mul_right L (Nat.succ_le_of_lt hk)
     have le := Nat.fib_mono (Nat.add_le_add_right lim 2)

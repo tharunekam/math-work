@@ -46,7 +46,7 @@ theorem pair_of_periods {m Q t i : ℕ} (hm : m.Prime)
     apply Nat.modEq_zero_iff_dvd.mp
     apply Nat.ModEq.add_right_cancel' 1
     simpa only [dD, zero_add, one_pow] using yMod.pow 2
-  have root := hm.two_le
+  have hroot := hm.two_le
   have bound : x ≤ m*m+1 := by nlinarith
   have sr : r+x=m*m+1 := Nat.sub_add_cancel bound
   have dLe : D≤r := by nlinarith
