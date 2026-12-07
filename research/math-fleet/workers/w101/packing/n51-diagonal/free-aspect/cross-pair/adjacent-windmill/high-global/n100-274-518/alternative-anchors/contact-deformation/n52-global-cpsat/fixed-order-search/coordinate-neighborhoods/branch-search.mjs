@@ -10,7 +10,7 @@ export function searchProjectedLayouts(solve,labels,side,hints,radius,options={}
   const frontier=options.frontier??[{domains:options.domains??null,depth:0}];
   while(frontier.length && stats.nodes<cap) {
     const {domains,depth}=frontier.pop();
-    const settled=solve(labels,side,hints,radius,{initialDomains:domains});
+    const settled=solve(labels,side,hints,radius,{initialDomains:domains,endpointPaths:options.endpointPaths??false});
     stats.nodes++;stats.maxDepth=Math.max(stats.maxDepth,depth);
     if(settled.status==="excluded"){stats.excluded++;continue}
     const d=settled.domains,active=d.map(group=>group.map(pair=>pair.map(values)));

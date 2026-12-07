@@ -65,7 +65,36 @@ export function verifyProjectionTrace(row) {
     }
     return false;
   }
-  let previousLine="",cached=null,removed=0;
+function lineGraph(axis, line) {
+    const edges = Array.from({length:side+1},()=>[]);
+    for(let i=0;i<n;i++)for(let r=0;r<2;r++)if(active(i,r)){
+      const possible = [...domains[axis][i][r]].some(v=>v<=line && line<v+length(i,r,axis));
+      if (!possible) continue;
+      for (const start of domains[1-axis][i][r]) {
+        edges[start].push({end:start+length(i,r,1-axis),i,r});
+      }
+    }
+    function searchFromStart(omitted) {
+      const reachable=new Uint8Array(side+1);
+      reachable[0]=1;
+      for (let a=0;a<side;a++)if(reachable[a])for(const edge of edges[a]){
+        if(edge.i!==omitted)reachable[edge.end]=1;
+      }
+      return reachable;
+    }
+    const fromStart=searchFromStart(-1),toEnd=new Uint8Array(side+1);
+    toEnd[side]=1;
+    for (let a=side-1;a>=0;a--) if(edges[a].some(e=>toEnd[e.end]))toEnd[a]=1;
+    const supported=labels.map(()=>[new Set(),new Set()]);
+    for(let a=0;a<side;a++)if(fromStart[a])for(const e of edges[a])if(toEnd[e.end])supported[e.i][e.r].add(a);
+    const mandatory=new Map();
+    function requires(i) {
+      if(!mandatory.has(i))mandatory.set(i,!searchFromStart(i)[side]);
+      return mandatory.get(i);
+    }
+    return {feasible:!!fromStart[side],supported,requires};
+}
+  let previousLine="",cached=null,removed=0,graphKey="",graphCache=null;
   for(const event of certificate.events) {
     const {axis,i,r,rule}=event;
     const deletedBits=BigInt("0x"+event.removed);
@@ -80,10 +109,23 @@ export function verifyProjectionTrace(row) {
     const key=kind==="strip"?[axis,param].join("/"):"";
     if(key && key!==previousLine)cached=supportTable(axis,param);
     previousLine=key;
+    const pathEvent=["mandatoryPathTile","noPathEdge","pathStart"].includes(kind);
+    const stripAxis=kind==="pathStart"?param:axis;
+    const stripLine=kind==="pathStart"?rule[2]:param;
+    const nextGraphKey=pathEvent?[stripAxis,stripLine].join("/"):"";
+    if(nextGraphKey && nextGraphKey!==graphKey)graphCache=lineGraph(stripAxis,stripLine);
+    graphKey=nextGraphKey;
     for(const v of deleted) {
       if(kind==="strip") {
         const contribution=v<=param && param<v+length(i,r,axis)?length(i,r,1-axis):0;
         if(cached.supports[i].has(contribution))throw Error("Deleted a supported strip contribution");
+      } else if(kind==="mandatoryPathTile") {
+        if(!graphCache.requires(i) || (v<=stripLine && stripLine<v+length(i,r,axis)))throw Error("Unsound required path tile");
+      } else if(kind==="noPathEdge") {
+        if(graphCache.supported[i][r].size || !(v<=stripLine && stripLine<v+length(i,r,axis)))throw Error("Unsound missing path edge");
+      } else if(kind==="pathStart") {
+        if(graphCache.supported[i][r].has(v) ||
+            [...domains[stripAxis][i][r]].some(p=>!(p<=stripLine && stripLine<p+length(i,r,stripAxis))))throw Error("Unsound transverse start");
       } else if(kind==="nonoverlap") {
         if(pairSupport(axis,i,r,v,param))throw Error("Deleted a supported rectangle origin");
       } else if(kind==="orientation") {
@@ -102,6 +144,8 @@ export function verifyProjectionTrace(row) {
     if(active(fail.i,0)||active(fail.i,1))throw Error("Tile survives");
   } else if(fail.type==="strip") {
     if(supportTable(fail.axis,fail.pos).totalReachable)throw Error("Final line can reach the target");
+  } else if(fail.type==="linePath") {
+    if(lineGraph(fail.axis,fail.pos).feasible)throw Error("A full endpoint path survives");
   } else throw Error("Unrecognized exclusion");
   return {inventory:row.inventory,radius,events:certificate.events.length,removed,reason:fail.type};
 }

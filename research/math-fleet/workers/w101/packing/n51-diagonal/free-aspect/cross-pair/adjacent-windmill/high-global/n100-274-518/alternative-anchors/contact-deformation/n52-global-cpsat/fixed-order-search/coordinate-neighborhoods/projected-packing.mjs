@@ -6,6 +6,11 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
   const crosses=Array.from({length:side+1},(_,len)=>Array.from({length:side},(_,pos)=>range(pos-len+1,pos)));
   const domains=[0,1].map(axis=>labels.map((k,i)=>[0,1].map(r=>range(hints[i][axis+1]-radius,
     Math.min(hints[i][axis+1]+radius,side-size(i,r,axis))))));
+  if (options.initialDomains) {
+    for (let a=0;a<2;a++) for (let i=0;i<n;i++) for (let r=0;r<2;r++) {
+      domains[a][i][r] &= BigInt("0x" + options.initialDomains[a][i][r]);
+    }
+  }
   const events=[],record=!!options.record;
   function update(axis,i,r,bits,rule){
     const before=domains[axis][i][r];const after=before&bits;
@@ -48,6 +53,49 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
     }
     return changed;
   }
+function pathConsistency(axis, line) {
+  const transverse = 1-axis;
+  const incoming = Array.from({length:side+1},()=>[]);
+  const canCover = labels.map((_,i)=>[0,1].map(r=>
+    Boolean(domains[axis][i][r] & crosses[size(i,r,axis)][line]) && Boolean(domains[transverse][i][r])));
+  for (let i=0;i<n;i++) for (let r=0;r<2;r++) {
+    if (!canCover[i][r]) continue;
+    const span = size(i,r,transverse), origins = domains[transverse][i][r].toString(2);
+    for (let p=0;p<origins.length;p++) if (origins[origins.length-1-p]==="1") {
+      incoming[p+span].push([p,i,r]);
+    }
+  }
+  const reachable=new Uint8Array(side+1),avoidable=new Uint32Array(side+1);
+  reachable[0]=1;
+  avoidable[0]=n===32?0xffffffff:(2**n-1)>>>0;
+  for (let end=1;end<=side;end++) {
+    for (const [start,i] of incoming[end]) if (reachable[start]) {
+      reachable[end]=1;
+      avoidable[end]|=avoidable[start]&~(1<<i);
+    }
+  }
+  if (!reachable[side]) return {error:{type:"linePath",axis,pos:line}};
+  const reverse=new Uint8Array(side+1);
+  reverse[side]=1;
+  const supports=Array.from({length:n},()=>[0n,0n]);
+  for (let end=side;end>0;end--) if(reverse[end]) {
+    for (const [start,i,r] of incoming[end]) if(reachable[start]) {
+      reverse[start]=1;
+      supports[i][r]|=1n<<BigInt(start);
+    }
+  }
+  let changed=false;
+  for (let i=0;i<n;i++) for(let r=0;r<2;r++) {
+    const mask=crosses[size(i,r,axis)][line];
+    const required=(avoidable[side]&(1<<i))===0;
+    if (required && update(axis,i,r,mask,["mandatoryPathTile",line])) changed=true;
+    if (!supports[i][r] && update(axis,i,r,~mask,["noPathEdge",line])) changed=true;
+    if (domains[axis][i][r] && !(domains[axis][i][r]&~mask)) {
+      if(update(transverse,i,r,supports[i][r],["pathStart",axis,line]))changed=true;
+    }
+  }
+  return {changed};
+}
   function shifted(bits,allowed,k,reverse){
     let out=allowed&1?bits:0n;
     if(allowed&2)out |= reverse? bits>>BigInt(k):bits<<BigInt(k);
@@ -63,6 +111,11 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
     const b=sync();if(b.error){failure=b.error;break}changed ||= !!b.changed;
     for(let axis=0;axis<2&&!failure;axis++){
       for(let pos=0;pos<side;pos++){
+        if (options.endpointPaths) {
+          const paths = pathConsistency(axis, pos);
+          if (paths.error) { failure = paths.error; break; }
+          if (paths.changed) changed = true;
+        }
         stats.stripTests++;
         const allowed=new Uint8Array(n),pref=[1n];
         for(let i=0;i<n;i++){
