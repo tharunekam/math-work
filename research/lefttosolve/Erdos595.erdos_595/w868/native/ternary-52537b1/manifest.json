@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "description": "Complete ternary Cayley reduction with its ordinary TernaryRoot prerequisite and unmodified formal conjectures import.",
+  "target_modules": [
+    "W868Draft.TernaryCayley"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canonical_base": "08db28fcd5c34e119dc4505b2efe16e15fa0b543",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_files": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "FormalConjectures/ErdosProblems/595.lean": "13814bad4208c5dc2b05da99f36a5ec59c088198bf0e280657d05f61407f7f8a",
+    "FormalConjecturesUtil.lean": "3a73749a2b247a1ad08820de102f0d32353bf6e519eb954de53e08553cdbc663"
+  },
+  "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "W868Draft.TernaryRoot",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TernaryRoot.lean",
+      "sha256": "5ac782dc409433df076073f09ba540e7265eb047d2acf4d0e61dcb37751ea672",
+      "expected_declarations": [
+        "W868.TernaryRoot.root_unique",
+        "W868.TernaryRoot.root_difference",
+        "W868.TernaryRoot.reverse_difference",
+        "W868.TernaryRoot.binary_parallelogram",
+        "W868.TernaryRoot.binary_triangle_free"
+      ],
+      "source_commit": "52537b1e1a22a26eae9e3009f908195f24e5cd5e"
+    },
+    {
+      "module": "W868Draft.TernaryCayley",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TernaryCayley.lean",
+      "sha256": "3644d0d3419df85cb444ae448ed46a00a3bf5075a5654bccae3c4b859c0ff535",
+      "expected_declarations": [
+        "W868.TernaryRoot.point_adj",
+        "W868.TernaryRoot.four_free",
+        "W868.TernaryRoot.unique_neighbour",
+        "W868.TernaryRoot.split_free",
+        "W868.TernaryRoot.cover_iff",
+        "W868.TernaryRoot.translate_adj",
+        "W868.TernaryRoot.root_equivalence",
+        "W868.TernaryRoot.affine_triangle",
+        "W868.TernaryRoot.exact_two"
+      ],
+      "source_commit": "52537b1e1a22a26eae9e3009f908195f24e5cd5e"
+    }
+  ],
+  "canonical_catalog_git_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "frozen_evidence_commit": "52537b1e1a22a26eae9e3009f908195f24e5cd5e",
+  "verifier_sources": {
+    "canonical_modules.py": "4841f6fa2b9b159e478ca7565cf439eeb0afe784e96dee02b688179ebbf9a4db",
+    "hosted_modules.py": "7c3bf2c33fbcc9605a4796c8ed8bb4f33f2bd92ee132a2a1df81d3f0509e0df7"
+  },
+  "verification_status": "PREPARED_FOR_LOCAL_REPLAY",
+  "local_replay": {
+    "command": "python3 replay.py /absolute/path/to/job",
+    "job_directories": [
+      "evidence",
+      "formal",
+      "canonical"
+    ],
+    "prerequisites": "Check out evidence, formal and canonical at their manifest revisions. Make the official pinned Lean and Lake available on PATH. The formal checkout may share its locked dependency cache. Use a fresh receipts directory and a formal build tree without research objects."
+  }
+}
