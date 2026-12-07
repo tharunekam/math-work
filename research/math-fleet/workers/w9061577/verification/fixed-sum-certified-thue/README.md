@@ -9,3 +9,7 @@ The generators are supplied as explicit norm representatives to PARI's thue, whi
 At j = 19 variable exchange gives the reciprocal quartic in replay.gp and preserves existence among integral pairs. The target 12996 has two candidate ideals and both signed representatives are verified. The other target 361 requires its own certificate.
 
 References: https://pari.math.u-bordeaux.fr/dochtml/html/Polynomials_and_power_series.html#thue, https://pari.math.u-bordeaux.fr/archives/pari-dev-1411/msg00006.html and https://doi.org/10.1090/S0025-5718-99-01124-2 .
+
+## Completion of the signed fixed sum j = 19
+
+For target 361 the normalized signed norm is −337320927. Both enumerated ideals are nonprincipal. The replay initializes an exact compact S-unit system in the identical number field, reconstructs the generators of the stated ideal powers and verifies each ideal identity. The residue certificates exclude principality for each ideal. The complete norm representative list is empty. For target 12996 the signed norm is −12143553372, and PARI's finite-index reduction with both certified representatives also gives an empty list. Run `gp -q -s 150000000 --default parisizemax=2200000000 <replay-19a.gp` for the additional certificate. These results exhaust the two remaining quartics at j = 19.
