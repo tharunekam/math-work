@@ -77,7 +77,8 @@ def run(proofs,base):
     previous=mask.copy();distinct=set();joins=total=0
     for filename in proofs:
         item=read(filename)
-        for p in item['witnesses']:
+        witnesses=item['witnesses'] if 'witnesses' in item else item['one_sided']['witnesses']+item['two_sided']['witnesses']
+        for p in witnesses:
             h=p['family'];d,s=divmod(h,N);assert family(d,s)==h and s not in (d,NEG[d])
             signs=signed_old.copy()
             for a in arms(d,s):
