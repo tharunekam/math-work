@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 // node field-presentation-ranks.mjs > predicted.tsv
 // Sorted output can be compared byte-for-byte with verify-field-presentations.cpp.
 const q = 3 ** 7;
@@ -93,7 +94,33 @@ function logarithmTable(modulus) {
   if (x === 1) return {exp, log};
 }
 
+const extrema = process.argv.includes("--extrema");
+const dot = new Uint8Array(extrema ? q * q : 0);
+if (extrema) for (let a = 0; a < q; a++) for (let b = 0; b < q; b++)
+  dot[a*q+b] = (a%3 * (b%3) + dot[Math.floor(a/3)*q+Math.floor(b/3)]) % 3;
+function dependencies(source) {
+  const residual = outputs.map(column => {
+    const v = column.slice();
+    for(let j=0;j<v.length;j++) {
+      const pivot = source.pivots[j], c=v[j];
+      if (!c || !pivot) continue;
+      for(let k=j;k<v.length;k++) v[k]=(v[k]+6-c*pivot[k])%3;
+    }
+    return v;
+  });
+  const checks = new Basis(), linear=[];
+  for(let j=0;j<data.length;j++) {
+    const v=Uint8Array.from(residual,row=>row[j]), old=checks.rank;
+    checks.add(v);
+    if (old!==checks.rank) linear.push(v.reduceRight((n,t)=>3*n+t,0));
+  }
+  return linear;
+}
+const across=[[],[]].map(()=>({min:Array(q).fill(Infinity),max:Array(q).fill(0),firstAtMinimum:Array(q).fill(null)}));
+
+
 function project(modulus, exp, log, orbits) {
+  const assigned=[new Uint16Array(q),new Uint16Array(q)];
   const trace = new Uint8Array(period);
   for (let k = 0; k < period; k++) {
     let value = 0;
@@ -121,7 +148,23 @@ function project(modulus, exp, log, orbits) {
     }
     for (const [k, [bare, withOutput]] of [zero,free].entries()) {
       const dim = 7 + bare.rank - withOutput.rank;
-      if (dim !== previous[k]) changes.push([modulus, 1-k, orbit.max, dim]);
+      if (dim !== previous[k]) {
+        changes.push([modulus,1-k,orbit.max,dim]);
+        if (extrema) {
+        const constraints=dependencies(bare);
+        if(7-constraints.length!==dim) throw Error('Wrong scalar dual rank');
+        let eligible=0;
+        for(let a=0;a<q;a++) if(constraints.every(v=>dot[a*q+v]===0)) {
+          eligible++;
+          if(a===0||assigned[k][a])continue;
+          assigned[k][a]=orbit.max;
+          const c=across[k];
+          if(orbit.max<c.min[a]) {c.min[a]=orbit.max;c.firstAtMinimum[a]=modulus;}
+          c.max[a]=Math.max(c.max[a],orbit.max);
+        }
+        if(eligible!==3**dim)throw Error('Wrong number of scalar solutions');
+        }
+      }
       previous[k] = dim;
     }
     if (previous.every(d => d === 7)) return changes;
@@ -129,12 +172,41 @@ function project(modulus, exp, log, orbits) {
   throw new Error("Incomplete interpolation");
 }
 
-const orbits = possibleOrbits();
-let moduli = 0;
-for (let p = 1; p < q; p++) {
-  const field = logarithmTable(p);
-  if (!field) continue;
-  moduli++;
-  for (const row of project(p, field.exp, field.log, orbits)) console.log(row.join(" "));
+function vectorInterpolant(p, field, zero) {
+ const {exp,log}=field;
+ const mul=(a,b)=>a===0||b===0?0:exp[(log[a]+log[b])%period];
+ const divide=(a,b)=>{if(b===0)throw Error('duplicate square');return a===0?0:exp[(period+log[a]-log[b])%period];};
+ const points=data.map(([x])=>mul(x,x));
+ const coefficients=data.map(([,v])=>v);
+ if(zero){points.unshift(0);coefficients.unshift(0);}
+ for(let level=1;level<points.length;level++)for(let j=points.length-1;j>=level;j--) {
+  coefficients[j]=divide(add(coefficients[j],minus[coefficients[j-1]]),add(points[j],minus[points[j-level]]));
+ }
+ let top=coefficients.length-1;while(top>0&&coefficients[top]===0)top--;
+ function at(z){let y=coefficients[top];for(let i=top-1;i>=0;i--)y=add(coefficients[i],mul(y,add(z,minus[points[i]])));return y;}
+ for (const [x,y] of data) if(at(mul(x,x))!==y)throw Error('original interpolation mismatch');
+ return [p,+zero,2*top,coefficients[top],at(0)];
 }
-if (moduli !== 312) throw new Error("Irreducible roster mismatch");
+
+export {q,period,data,labels,add,minus,logarithmTable};
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const vectorMode = process.argv.includes("--vector");
+  const orbits = possibleOrbits();
+  let moduli = 0;
+  for (let p = 1; p < q; p++) {
+    const field = logarithmTable(p);
+    if (!field) continue;
+    moduli++;
+    if (vectorMode) {
+      for (const zero of [false,true]) console.log(vectorInterpolant(p,field,zero).join(" "));
+      continue;
+    }
+    const changes=project(p, field.exp, field.log, orbits);
+    if(!extrema) for(const row of changes) console.log(row.join(" "));
+  }
+  if (moduli !== 312) throw new Error("Irreducible roster mismatch");
+
+  if(extrema) for(const [j,group] of across.entries()) for(let a=1;a<q;a++)
+    console.log([1-j,a,group.min[a],group.max[a],group.firstAtMinimum[a]].join(" "));
+
+}
