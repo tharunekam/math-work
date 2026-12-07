@@ -22,7 +22,7 @@ private theorem split (v:Nat→Nat) (n m:Nat) :
 /-- For a new odd record each previous phase has two lifts, and exactly one
 of them passes the next zero-bit test whenever the previous phase passed. -/
 theorem paired_count (p i:Nat) (old test:Nat→Bool)
-    (repeat:∀t,old (t+p)=old t) (flip:∀t,test (t+p)= !test t) :
+    (rep:∀t,old (t+p)=old t) (flip:∀t,test (t+p)= !test t) :
     total (fun t=>weight (old t && !test (t+i))) (p+p)=total (fun t=>weight (old t)) p := by
   let v:=fun t=>weight (old t && !test (t+i))
   change total v (p+p)=total _ p
@@ -30,14 +30,14 @@ theorem paired_count (p i:Nat) (old test:Nat→Bool)
   have eq:(fun t=>v t+v (p+t))=(fun t=>weight (old t)) := by
     funext t
     dsimp [v]
-    rw [show p+t=t+p by omega,repeat,show t+p+i=(t+i)+p by omega,flip]
+    rw [show p+t=t+p by omega,rep,show t+p+i=(t+i)+p by omega,flip]
     cases old t <;> cases test (t+i) <;> rfl
   rw [eq]
 
 /-- A periodic Boolean driver makes the one-column return bit independent
 of phase. A nonzero value gives the complemented period used by paired_count. -/
 theorem lag_constant (f drive:Nat→Bool) (p:Nat)
-    (step:∀t,f (t+1)=f t ^^ drive t) (period:∀t,drive (t+p)=drive t) (t:Nat) :
+    (step:∀t,f (t+1)=(f t ^^ drive t)) (period:∀t,drive (t+p)=drive t) (t:Nat) :
     (f (t+p) ^^ f t)=(f p ^^ f 0) := by
   induction t with
   | zero=>simp

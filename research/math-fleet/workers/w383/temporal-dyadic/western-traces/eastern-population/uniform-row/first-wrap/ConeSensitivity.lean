@@ -10,11 +10,11 @@ private theorem cone (x y:Nat→Int→Bool) (ux:RuleLaw x) (uy:RuleLaw y)
   simpa only [Nat.zero_add] using light_cone x y ux uy 0 (z-(k:Int)) (z+(k:Int)) same k z (by omega) (by omega)
 
 private theorem left_xor (a b c d:Bool) (diff:a≠b) :
-    a ^^ (c || d) ≠ b ^^ (c || d) := by
-  cases a <;> cases b <;> cases c <;> cases d <;> decide +revert
+    (a ^^ (c || d)) ≠ (b ^^ (c || d)) := by
+  cases a <;> cases b <;> cases c <;> cases d <;> simp_all
 
 private theorem right_xor (a b c d:Bool) :
-    (a ^^ (b || c) ≠ a ^^ (b || d)) ↔ b=false ∧ c≠d := by
+    ((a ^^ (b || c)) ≠ (a ^^ (b || d))) ↔ b=false ∧ c≠d := by
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
 /-- Flipping only the far western endpoint of a backward cone always flips
@@ -40,9 +40,10 @@ theorem east_endpoint (x y:Nat→Int→Bool) (ux:RuleLaw x) (uy:RuleLaw y)
     (same:∀v:Int,z-(k:Int)≤v→v<z+(k:Int)→x 0 v=y 0 v) :
     (x k z≠y k z) ↔ ∀i:Nat,i<k→x i (z+(k:Int)-1-(i:Int))=false := by
   induction k generalizing z with
-  | zero=>constructor
-           · intro _ _ bad;omega
-           · intro _;simpa using edge
+  | zero=>
+    constructor
+    · intro _ _ bad;omega
+    · intro _;simpa using edge
   | succ k ih=>
     have right:=ih (z+1) (by simpa only [show z+1+(k:Int)=z+((k+1:Nat):Int) by omega] using edge)
       (fun v lo hi=>same v (by omega) (by omega))
