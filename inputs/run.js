@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),sc=require('./sector/run').original();a.deepEqual(sc.ingredients(44,require('./spec.json')),require('./parts.json'));console.log('original reflected and Taylor terms');
