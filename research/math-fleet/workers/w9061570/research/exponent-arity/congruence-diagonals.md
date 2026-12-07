@@ -1,6 +1,6 @@
 # A three-unit gap between arity and terminal exponent
 
-Let n>1 be a fixed point of the original A067599 encoding, let k count its distinct prime factors, and write q for the largest prime and e for its exponent. For every k≥6, e≤k−3. Arity four already has e=1. The remaining arity-five boundary case is recorded independently when complete.
+Let n>1 be a fixed point of the original A067599 encoding, let k count its distinct prime factors, and write q for the largest prime and e for its exponent. For every k≥5, e≤k−3. Arity four already has e=1. The [five-prime cubic calculation](cubic-five-digit.md) proves the boundary case with four independent interval reconstructions.
 
 The [all-arity terminal bound](../structure/terminal-span.md) gives e≤k−2 for k≥3. The [ordered-gain bound](ordered-terminal-bounds.md) excludes e=k−2 for k≥20, and [direct integer enumeration](intermediate-diagonal.md) excludes it for 16≤k≤19. The adjacent two finite reconstructions cover 6≤k≤15, comparing actual decimal concatenations with the actual prime-power products.
 
