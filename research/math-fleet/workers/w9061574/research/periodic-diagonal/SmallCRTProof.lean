@@ -49,8 +49,9 @@ theorem realized_count :
   have h (m : ℕ) :
       (List.range 253).countP (fun t => (m != 0) || extraHit t) =
         if m = 0 then 33 else 253 := by
-    by_cases hm : m = 0 <;> simp [hm, lift_multiplicity]
-  simp_rw [h]
-  exact product_lift_exact
+    by_cases hm : m = 0 <;> simpa [hm] using (lift_multiplicity (m != 0))
+  refine Eq.trans ?_ product_lift_exact
+  exact Finset.sum_congr rfl (fun x _ =>
+    Finset.sum_congr rfl (fun y _ => Finset.sum_congr rfl (fun z _ => h _)))
 
 end Erdos203Work.PeriodicDiagonal.SmallCRT
