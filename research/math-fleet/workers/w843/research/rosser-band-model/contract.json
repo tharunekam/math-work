@@ -1,7 +1,7 @@
 {
   "formal_status": "RESEARCH_KERNEL_PENDING",
   "target": "Fleet687.Rosser.ChargedBand.model_bounds",
-  "statement": "Both integer-certified normalized error bounds apply to the exact, duplicate-free list of all primes in (2^(3*b), min(x,2^(512*b))], for every b≥2500.",
+  "statement": "The actual distinct squarefree retained moduli each have at most 1229 band charges; the new mixed-density estimate retains 1/32 of the certified high-density product.",
   "numerical_reproduction": "node replay-model.mjs",
   "canonical": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -1204,8 +1204,30 @@
         "Fleet687.Rosser.HornerBound.highPrimes_nodup"
       ],
       "expected_reports": 2,
-      "sha256": "662287050037cfe8791553365e731c93dfcfe271120f05cb4f64887cfdaac066",
-      "git_blob": "e356d8fb1a7d27abf1a30bae794ca8f8324e9d9a"
+      "sha256": "cb249509dc909ca6908a202d982f6a8dee321ff6de4ac54a1a08366e1da6d45f",
+      "git_blob": "45f0794f62751a63982dd820c575298433fd8c69"
+    },
+    "PrimeModuli": {
+      "source": "research/rosser-band-model/PrimeModuli.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.descending_charges",
+        "Fleet687.Rosser.HornerBound.physical_charge",
+        "Fleet687.Rosser.HornerBound.retained_modulus",
+        "Fleet687.Rosser.HornerBound.retained_products_nodup"
+      ],
+      "expected_reports": 4,
+      "sha256": "0aa682623ce3c3b46d7c82c7f0c08a35f43cc28cbddf3d7fb5b6a7f1f72f64a4",
+      "git_blob": "31d0e74c1b937828e5dc51ec14fa8c00467aa6cc"
+    },
+    "PrimeDensity": {
+      "source": "research/rosser-band-model/PrimeDensity.lean",
+      "exports": [
+        "Fleet687.Rosser.HornerBound.actual_truncation_bounds",
+        "Fleet687.Rosser.HornerBound.actual_mixed_density"
+      ],
+      "expected_reports": 2,
+      "sha256": "8b9c2b57668d156873150256360cfc79bc450225b76ab0a20fba3ee8e469e044",
+      "git_blob": "59befebfd7b61423f6dd61615e5dca88caef454a"
     }
   },
   "secondary_target": "Fleet687.Rosser.Horner.small_original_models",
@@ -1238,9 +1260,11 @@
     "HornerTable",
     "HornerEnvelope",
     "ActualPrimeBands",
-    "PrimeBandCover"
+    "PrimeBandCover",
+    "PrimeModuli",
+    "PrimeDensity"
   ],
-  "expected_new_axiom_reports": 49,
+  "expected_new_axiom_reports": 55,
   "scientific_invariants": {
     "floor": "2^-96",
     "frontiers": [
@@ -1259,7 +1283,9 @@
     "HornerBound",
     "HornerEnvelope",
     "ActualPrimeBands",
-    "PrimeBandCover"
+    "PrimeBandCover",
+    "PrimeModuli",
+    "PrimeDensity"
   ],
   "prior_fractional_source": "18d9d5045c586eb805fcbed11baa3a1a1dc3013b",
   "prior_fractional_run": 47836989988,
@@ -1267,5 +1293,6 @@
   "original_forward_integer_wave": 47857374371,
   "original_band_model_wave": 47867352036,
   "original_ground_horner_wave": 47870651368,
-  "original_horner_envelope_wave": 47872936545
+  "original_horner_envelope_wave": 47872936545,
+  "original_prime_bands_wave": 47874318378
 }

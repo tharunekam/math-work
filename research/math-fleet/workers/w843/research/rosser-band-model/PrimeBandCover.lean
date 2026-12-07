@@ -13,11 +13,11 @@ private theorem fold_rows (b x : ℕ) (js : List ℕ) (acc : List (ChargedBand �
   | cons j js ih =>
     simp [ih,List.append_assoc,numericBand]
 
-private theorem high_rows (b x : ℕ) :
+theorem high_rows (b x : ℕ) :
     highPrimes b x = indices.reverse.flatMap (primeList b x) := by
   simpa [highPrimes,highBands] using fold_rows b x indices []
 
-private theorem index_interval (j : ℕ) : j∈indices ↔ 3≤j ∧ j<512 := by
+theorem index_interval (j : ℕ) : j∈indices ↔ 3≤j ∧ j<512 := by
   change j∈(List.range 509).map _ ↔ _
   rw [List.mem_map]
   constructor
