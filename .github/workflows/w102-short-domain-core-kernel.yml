@@ -66,8 +66,10 @@ jobs:
           def pinned_source(spec, default_path):
               source_path=spec.get("source_path",default_path)
               if "source_path" in spec:
-                  directory=os.environ["LANE"]+"/bare-gluing/deeper/positive-323/"
-                  assert source_path.startswith(directory)
+                  root=os.environ["LANE"]
+                  prefixes=(root+"/bare-gluing/deeper/positive-323/",root+"/constructions/short-multiplicity-code/")
+                  directory=next((prefix for prefix in prefixes if source_path.startswith(prefix)),None)
+                  assert directory is not None
                   parts=source_path[len(directory):].split("/")
                   assert parts[-1]==spec["module"]+".lean"
                   assert all(re.fullmatch(r"[A-Za-z0-9_-]+",part) for part in parts[:-1])
