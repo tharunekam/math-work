@@ -59,11 +59,13 @@ theorem growing_patch_flatness (g : GaugeGroup) (haar : Measure g.image)
     Tendsto (fun n => (wilsonLaw g (l n) (β n) haar).real
       {U | ∃ i, plaquette U (x n i) (d n i).val.1 (d n i).val.2 ∉ O}) atTop (𝓝 0) := by
   obtain ⟨κ,positive,cap⟩ := patch_escape_bound g haar openO oneO outside
-  apply squeeze_zero (fun _ => measureReal_nonneg)
-  · intro n
+  have bound (n : ℕ) : (wilsonLaw g (l n) (β n) haar).real
+      {U | ∃ i, plaquette U (x n i) (d n i).val.1 (d n i).val.2 ∉ O} ≤
+      (6 * ((m n : ℝ) * averageAction (l n) (β n) haar)) / κ := by
     apply (le_div_iff₀ positive).mpr
     rw [mul_comm _ κ]
     exact cap (β n) (l n) (m n) (x n) (d n)
-  · simpa only [mul_zero,zero_div] using (budget.const_mul 6).div_const κ
+  exact squeeze_zero (fun _ => measureReal_nonneg) bound
+    (by simpa only [mul_zero,zero_div] using (budget.const_mul 6).div_const κ)
 
 end W9061591.WilsonFreeEnergy
