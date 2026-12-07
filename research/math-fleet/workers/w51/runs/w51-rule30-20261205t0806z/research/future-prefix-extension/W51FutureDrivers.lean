@@ -272,7 +272,7 @@ theorem exact_pairs {k m p : Nat} (pos : 0<p) (u : Row (k*p)) :
   rw [Nat.card_congr e,Nat.card_eq_fintype_card]
   simp only [Fintype.card_fun,Fintype.card_option,Fintype.card_bool,Fintype.card_fin]
 
-private theorem increment (x n : Nat) :
+theorem power_increment (x n : Nat) :
     (x+1)^(n+1)≤x^(n+1)+(n+1)*(x+1)^n := by
   induction n with
   | zero => simp
@@ -290,7 +290,7 @@ private theorem increment (x n : Nat) :
 private theorem strict_power (x p : Nat) (pos : 0<p) (room : 2*p≤x) :
     (x+1)^p<2*x^p := by
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : p≠0)
-  have upper := increment x k
+  have upper := power_increment x k
   have factor : 2*(k+1)<x+1 := by omega
   have strict : 2*((k+1)*(x+1)^k)<(x+1)^(k+1) := by
     calc
@@ -340,6 +340,7 @@ theorem arbitrary_prefix {n m p : Nat} (pos : 0<p) (room : 2*p≤2^m) (prefix : 
     obtain ⟨i,on,win⟩ := ready w periodic nonempty
     exact ⟨k*p+i.val,by omega,by have bound := i.isLt; omega,on,win⟩
 
+#print axioms power_increment
 #print axioms bad_extensions
 #print axioms exact_pairs
 #print axioms extend_aligned
