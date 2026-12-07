@@ -1,0 +1,25 @@
+# Mixed terminal spheres through modulus 7001
+
+For the original signed word metric on SL₂(Z/nZ), write T for the final sphere size and P for its predecessor. At every level 4≤n≤7001, P≥T whenever the last sphere is mixed and T≤524. The even-level theorem gives P≥3T/2 for every even modulus and every terminal size. The initial exact physical spectra settle 4≤n≤1340. The new calculation concerns the 2,831 odd levels from 1341 to 7001.
+
+A split negative shear at absolute exponent k has signed diameter D in {k+1,k+2}. The established Euclidean word certificates and the signed ball-volume bound leave 57,525 possible pairs (n,k). For each possible D we bound the last two spheres using the actual signed shear circle. Let h(e) be the length of the shortest mixed spelling of the centered unoriented translation of exponent e. A spelling is mixed here when it uses a rotation and can provide both central signs. Its two signed heights are min(e,h(e)) and min(e+2,h(e)). A complete search through radius L either gives h(e) exactly or proves h(e)≥L+1. If even the lower height of a circle point exceeds D the proposed diameter is impossible. For the other candidates count definite terminal positions, definite penultimate positions and definite positions in their union. Each noncentral negative terminal shear also supplies its four distinct rotation predecessors, which lie off the shear circle. When k itself is the proposed split, impose its two signed heights directly. All calculations use the multiplicities of the actual residues e and −e.
+
+Suppose these three lower bounds are A, B and U. A mixed failure with T≤M requires A≤M, B<M and U<2M. Therefore the comparison holds through max(A−1,B,floor(U/2)) for that candidate. Take the minimum over its possible diameters and then over the remaining exponents. A known mixed word of length h≤e also excludes every k≥ceil((e+h)/2), by appending translations. The verifier checks 385 additional Euclidean words by direct multiplication modulo their own n. The established complete classification through principal length 58 excludes a failure at its short levels or gives the stronger bound through 1034 on the remaining length-56 cases, with the full spectrum known at 1713.
+
+## Exact circle calculation
+
+A mixed spelling through cutoff 2K has a midpoint representation X Y⁻¹ from the integral projective K-ball, with the two bottom rows agreeing modulo n up to central sign and differing integrally after orientation. Equal integral rows give only the integral shear. Enumerate each integral word in the canonical ball grammar and normalize the bottom row to positive orientation. Holding such a row fixed, the possible top rows are an affine integral family. If u and v are the integer offsets at two congruent rows, their translation exponent, up to one common sign, is the relative signed determinant of the base top rows plus u−v modulo n. This follows by expanding the determinant and using det(X)=det(Y)=1. The half-word coordinates, integral offsets and actual heights are all retained.
+
+The native implementation traverses the ball twice. The first traversal records the row and extreme offsets. The second records every occupied offset and its exact original height. Each nonzero congruence difference is a multiple of a primitive direction, and a positive cross product chooses exactly one simultaneous orientation. For each matching pair of rows compute the minimum sum of endpoint heights in every centered residue. This gives the full mixed circle through the specified cutoff.
+
+| Cutoff | Original odd moduli tested | Integral projective half-ball | Distinct bottom rows |
+|---:|---:|---:|---:|
+| 54 | 2,831 | 2,692,532 | 635,622 |
+| 56 | 2,016 | 4,356,612 | 1,028,458 |
+| 58 | 1,606 | 7,049,150 | 1,664,080 |
+| 60 | 484 | 11,405,768 | 2,692,538 |
+| 62 | 16 in the first search and 85 in the refinement | 18,454,924 | 4,356,618 |
+
+The two independent integral implementations give exactly the same 107,132 candidate decisions through cutoffs 54, 56 and 58, including every proposed diameter and population count. At the final coverage bound, 916 moduli are disposed of directly by the principal classification, 1,497 further moduli have no remaining split, and 418 moduli retain 571 numerical candidates. The smallest certified comparison limit is 524 at n=4871, k=59, D=60. Here the genuine lower bounds are A=10, B=524 and U=534. The next lowest limits are 604 at n=3761 and 626 at n=4933. Each limit applies under the corresponding proposed split and diameter.
+
+Run `node verify-bounded-mixed-7001.cjs` to recompute the theorem from the original exponent inventory and the signed circles. Each packed circle is checked for its modulus, size, cutoff and uncompressed SHA-256. Compile `selected-mixed-circle-fibers.cpp` with a C++17 compiler and provide the absolute executable path as the first argument to regenerate and compare every circle. The alternate integral enumerator is assessed by `node verify-mixed-circle-implementations.cjs`. Supplying 54, 56 or 58 additionally recomputes the named original integral search.
