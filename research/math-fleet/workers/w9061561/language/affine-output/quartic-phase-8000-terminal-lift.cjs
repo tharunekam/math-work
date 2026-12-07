@@ -66,7 +66,33 @@ function maskLookup(q) {
   };
 }
 
-function lift(row) {
+// Read unsigned digits in the reverse direction. Enumerate all physical digit walks
+// from each prospective upper endpoint, recording every signed residue and low digit.
+function reverseMaskLookup(q) {
+  const cache = new Map();
+  return function matchingDigits(signed, unsigned) {
+    const e = mod(signed,q), b = mod(unsigned,q);
+    if (!cache.has(b)) {
+      const masks = new Map();
+      function walk(digit, place, sum) {
+        if (place === 0) {
+          const key = mod(sum,q);
+          masks.set(key,(masks.get(key) || 0) | (1<<digit));
+          return;
+        }
+        const jump = Math.floor(b/place)%10;
+        const nextPlace = Math.floor(place/10);
+        if (digit >= jump) walk(digit-jump,nextPlace,sum+place*jump);
+        if (jump > 0 && digit+jump <= 9) walk(digit+jump,nextPlace,sum-place*jump);
+      }
+      for (let upper=0; upper<10; ++upper) walk(upper,q/10,0);
+      cache.set(b,masks);
+    }
+    return cache.get(b).get(e) || 0;
+  };
+}
+
+function lift(row, crossCheck) {
   const {s, r, digit} = row, rho = r/5, y = (2*s+1)/5;
   assert(Number.isInteger(rho) && Number.isInteger(y), "terminal divisibility failed");
   const profiles = new Map([-1, 1].map(sign => [sign, boundaryProfiles(r, digit, sign)]));
@@ -74,12 +100,22 @@ function lift(row) {
   let states = [[0,0,0,0,0,-1], [0,0,0,0,0,1]];
   const counts = [];
   for (let width = 1; width <= 6 && states.length; ++width) {
-    const q = 10**width, mask = maskLookup(q), kept = [];
+    const q = 10**width, direct = maskLookup(q), kept = [];
+    const inverse = crossCheck ? reverseMaskLookup(q) : null;
+    function mask(e,b) {
+      const result = direct(e,b);
+      if (inverse) assert(result===inverse(e,b),"opposite signed-word walks disagree");
+      return result;
+    }
     for (const [p0,v0,d0,c0,a0,sign] of states) {
       for (let P=p0; P<q; P+=previous) {
         const first = unsignedSuffix(q, -25*rho*P, digit);
         for (let A=a0; A<q; A+=previous) {
-          if ((A-P)%2 || mod(25*y*A,q)!==first) continue;
+          if ((A-P)%2) continue;
+          const validFirst = mod(25*y*A,q)===first;
+          if (inverse) assert(validFirst===Boolean(inverse(-25*rho*P,25*y*A)&(1<<digit)),
+            "opposite group-one walks disagree");
+          if (!validFirst) continue;
           for (let V=v0; V<q; V+=previous) {
             if ((V-A)%2===0 || V%5===0) continue;
             for (let D=d0; D<q; D+=previous) {
@@ -113,7 +149,7 @@ function lift(row) {
   return {s,r,digit,counts};
 }
 
-function complete(prior) {
+function complete(prior, crossCheck) {
   assert(prior.independentTerminalListsMatch, "two-direction terminal agreement is required");
   assert(prior.phase400.length === prior.phase400CandidateCount &&
          prior.phase8.length === prior.phase8CandidateCount, "candidate count mismatch");
@@ -122,10 +158,10 @@ function complete(prior) {
       "earlier phase has an invalid terminal or a surviving residue");
   }
   const rows = prior.phase8.filter(row => (2*row.s+1)%5 === 0);
-  const phase8000 = rows.map(lift);
+  const phase8000 = rows.map(row => lift(row, crossCheck));
   return {limit:prior.limit, phase400CandidateCount:prior.phase400.length,
-    phase8CandidateCount:prior.phase8.length, phase8000CandidateCount:phase8000.length, phase8000};
+    phase8CandidateCount:prior.phase8.length, phase8000CandidateCount:phase8000.length, ...(crossCheck ? {oppositeDigitWalksChecked:true} : {}), phase8000};
 }
 
 const input = process.argv[2] || "quartic-terminal-range-1000000.json";
-console.log(JSON.stringify(complete(JSON.parse(fs.readFileSync(input,"utf8"))),null,2));
+console.log(JSON.stringify(complete(JSON.parse(fs.readFileSync(input,"utf8")),process.argv.includes("--cross-check")),null,2));
