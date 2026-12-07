@@ -94,36 +94,57 @@ theorem robust_identity_blocks {V : Type} (R : V → V → Bool) (k t q : Nat)
   obtain ⟨b,ne⟩ := edits a ha
   exact ⟨b,by simpa only [cross,decide_eq_true_eq] using ne⟩
 
-/-- A subset on which the matrix agrees with all off-diagonal host entries
-has size below the explicit universality threshold when the rank cap is <t. -/
+
+/-- A hereditary test of the off-diagonal entries cannot pass on an entire
+large subset if the test forbids the t-by-t identity pattern. -/
+theorem forbidden_test_set_small {V A : Type} (R : V → V → Bool) (M : V → V → A)
+    (passes : A → Bool → Prop) (k C d t : Nat) (tp : 0<t) (cp : 0<C)
+    (slack : k+1≤C) (width : 2*t≤C) (gap : k*k<2^d)
+    (forbidden : ¬∃ u w : Fin t → V, ∀ i j, passes (M (u i) (w j)) (decide (i=j)))
+    (S : List V) (uniq : S.Nodup) (cap : ∀ c L, Mono R c S L → L.length≤k)
+    (agree : ∀ x ∈ S, ∀ y ∈ S, x≠y → passes (M x y) (R x y)) :
+    S.length < ((2*t)*C^(2*t))^d := by
+  by_cases large : ((2*t)*C^(2*t))^d ≤ S.length
+  · let H := fun (i j : Fin (2*t)) => decide (j.val=t+i.val)
+    obtain ⟨e,inj,inside,edges⟩ := induced R H k C d (by omega) cp slack width S uniq cap large gap
+    apply False.elim
+    apply forbidden
+    refine ⟨fun i => e (leftHalf i),fun j => e (rightHalf j),?_⟩
+    intro a b
+    have lt : (leftHalf a).val < (rightHalf b).val := by
+      have := a.isLt
+      change a.val < t+b.val
+      omega
+    have ne : e (leftHalf a) ≠ e (rightHalf b) := inj _ _ (fun h => (Nat.ne_of_lt lt) (congrArg Fin.val h))
+    have q := agree _ (inside _) _ (inside _) ne
+    rw [edges _ _ lt] at q
+    change passes _ (decide (t+b.val=t+a.val)) at q
+    by_cases eq : a=b
+    · simpa [eq] using q
+    · have no : t+b.val ≠ t+a.val := fun h => eq (Fin.ext (by omega))
+      simpa [no,eq] using q
+  · omega
+
+/-- Exact agreement with a low-rank matrix is an instance of the universal
+entry test. -/
 theorem agreement_set_small {V A : Type} (R : V → V → Bool) (M : V → V → A)
     (zero one : A) (k C d t r : Nat) (tp : 0<t) (cp : 0<C) (slack : k+1≤C)
     (width : 2*t≤C) (gap : k*k<2^d) (low : r<t) (bounded : IdentityCap M zero one r)
     (S : List V) (uniq : S.Nodup) (cap : ∀ c L, Mono R c S L → L.length≤k)
     (agree : ∀ x ∈ S, ∀ y ∈ S, x≠y → M x y = if R x y then one else zero) :
     S.length < ((2*t)*C^(2*t))^d := by
-  by_cases large : ((2*t)*C^(2*t))^d ≤ S.length
-  · let H := fun (i j : Fin (2*t)) => decide (j.val=t+i.val)
-    obtain ⟨e,inj,inside,edges⟩ := induced R H k C d (by omega) cp slack width S uniq cap large gap
-    have cross (a b : Fin t) : M (e (leftHalf a)) (e (rightHalf b)) =
-        if a=b then one else zero := by
-      have lt : (leftHalf a).val < (rightHalf b).val := by
-        have := a.isLt
-        change a.val < t+b.val
-        omega
-      have ne : e (leftHalf a) ≠ e (rightHalf b) := inj _ _ (fun h => (Nat.ne_of_lt lt) (congrArg Fin.val h))
-      rw [agree _ (inside _) _ (inside _) ne, edges _ _ lt]
-      change (if decide (t+b.val=t+a.val) then one else zero) = _
-      by_cases yes : a=b
-      · simp [yes]
-      · have no : t+b.val ≠ t+a.val := fun h => yes (Fin.ext (by omega))
-        simp [no,yes]
-    have impossible := bounded t (fun a => e (leftHalf a)) (fun b => e (rightHalf b)) cross
-    omega
-  · omega
+  apply forbidden_test_set_small R M (fun z b => z=if b then one else zero)
+    k C d t tp cp slack width gap _ S uniq cap agree
+  intro existsTest
+  obtain ⟨u,w,test⟩ := existsTest
+  have bound := bounded t u w (by
+    intro i j
+    simpa only [decide_eq_true_eq] using test i j)
+  omega
 
 end Erdos77Universality
 
 #print axioms Erdos77Universality.identity_edited_rows
 #print axioms Erdos77Universality.robust_identity_blocks
 #print axioms Erdos77Universality.agreement_set_small
+#print axioms Erdos77Universality.forbidden_test_set_small
