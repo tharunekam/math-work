@@ -55,7 +55,7 @@ for j in range(0,len(cases),24):
     parts.append(f"private theorem checked{i} : {name}.all rowOK = true := by decide +kernel\n")
 parts.append("private def blocks := ["+",".join(names)+"]\n")
 parts.append("theorem all_original_scales : blocks.all (fun xs => xs.all rowOK) = true := by\n"
-             "  simp only [blocks,List.all_cons,List.all_nil,Bool.and_true,Bool.true_and,"
+             "  simp only [blocks,List.all_cons,List.all_nil,Bool.and_true,"
              + ",".join(f"checked{i}" for i in range(len(names)))+"]\n")
 parts.append("#print axioms all_original_scales\nend MathFleet.W406.SupportCodecs\n")
-(here/"OriginalScales.lean").write_text("\n".join(parts))
+(here/"OriginalScalesClean.lean").write_text("\n".join(parts))
