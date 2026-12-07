@@ -7,7 +7,7 @@ For an increasing finite Sidon ruler whose first mark has index zero, let `d(H)`
 | H | Marks | Previous worker upper bound | New upper bound | Binding index k | Distinct unordered sums, including doubles |
 |---|---:|---:|---:|---:|---:|
 | 11 | 2,049 | 352937/294912 | 16663/14336 | 6 | 2,100,225 |
-| 12 | 4,097 | 45055/28672 | 2042241/1310720 | 9 | 8,394,753 |
+| 12 | 4,097 | 45055/28672 | 8984095/5767168 | 10 | 8,394,753 |
 
 The files in [finite](finite) include both integer lists, their reconstruction parameters, two independent enumeration methods, and collision certificates. These commands independently check the stated bounds and every unordered sum from this directory.
 
@@ -22,6 +22,17 @@ node verify-sums.cjs finite/h12.txt 2042241 1310720 12
 The first horizon-eleven example on this branch achieved 149/128. Its successor replaces 1,638 original coordinates while retaining 407 of the 2,000 marks in the repair described below. It contains 202 and has ninth mark 190. Its single binding scale is k=6, where mark 64 is 33,326. The last mark is 58,484,583. Reconstruct it with `python finite/h11-x202-replay.py finite/h11-x202-parameters.json`. The complete coordinate list, the all-pairs check, and the modular check agree.
 
 [Rebuilt ruler](finite/h11-x202-marks.txt) · [Reconstruction parameters](finite/h11-x202-parameters.json) · [Independent checks](finite/h11-x202-receipt.json)
+
+## Rebuilding the horizon-twelve ruler
+
+Starting from `finite/h12.txt` (SHA-256 `eb5dfa584fd0b5a08a2dec155c47d06d26efe3becfbd514c5b748d6eb7984952`), insert 2,432,691 and 2,907,958. Remove the following 14 old marks.
+
+```text
+728682 4595953 13314721 21028013 25815566 32997371 37351183
+55601257 60927799 65780848 88068601 130797088 139214967 191306960
+```
+
+Extend this seed with the original affine Ruzsa residues (p=4139, g=2, multiplier 8394359, rotation 7125318). Visit every nonnegative lift through 339,828,902 in increasing order, retaining a candidate exactly when all unordered sums remain distinct. Allow repeated residue classes. Sort the final set and retain the first 4,097 marks. This reproduces the complete new ruler byte for byte, including the final line break, with SHA-256 `d2bce941704bcbd63d5159c5e9abcf49ec0563ec42b8c88fbe5ecb26099a21e9`. The last mark is 327,448,291. A direct check of all 8,394,753 unordered sums and an independent modular difference check give the maximum 8984095/5767168 at k=10.
 
 ## Which gap changes can improve the 149/128 ruler?
 
@@ -51,6 +62,6 @@ Undo the affine transformation modulo p(p−1). On the Ruzsa core, an index j ha
 
 ## Which prefixes extend indefinitely?
 
-For every fixed integer cap coefficient D and initial length m, `RankPrefixStabilization.projected_sets_stabilize` proves the existence of one finite horizon beyond which every admissible m-prefix extends to an infinite Sidon ruler under the same dyadic caps. Different completions may change every later coordinate. The proof extends W69's compactness argument and gives no numerical bound on the stabilization horizon. Proving that for each D a finite horizon admits no ruler remains the missing step.
+For every fixed integer cap coefficient D and initial length m, `RankPrefixStabilization.projected_sets_stabilize` proves the existence of one finite horizon beyond which every admissible m-prefix extends to an infinite Sidon ruler under the same dyadic caps. Different completions may change every later coordinate. The proof extends W69's compactness argument and gives no numerical bound on the stabilization horizon. For any fixed D and prefix length m admitting an infinite ruler, minimizing the sum of the first m coordinates yields an infinite witness with an additional property. Beyond some finite horizon, any ordered, cap-preserving competitor that lowers one of those m coordinates and raises none of them must exhibit two distinct unordered index pairs with equal sums. The later coordinates can change arbitrarily. Lean 4.36 checked this criterion with the three permitted axioms. Proving that for each D a finite horizon admits no ruler remains the missing step.
 
 [Lean sources for the two-cut proof](finite/H11TwoCutValues.lean) · [Exact cardinality](finite/H11TwoCutCount.lean) · [Prefix extension](RankPrefixStabilization.lean) · [Compatibility audit](verification/two-cut-web-lean.json) · [Initial research notes and prior work](Research.md)
