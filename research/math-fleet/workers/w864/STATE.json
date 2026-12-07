@@ -10,8 +10,8 @@
   "official_checked": false,
   "merged": false,
   "updated_at": "2026-12-07T02:34:33.189018+00:00",
-  "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
-  "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
+  "statement": "\u2203 k : \u2115, 0 < k \u2227 \u00ac (k ^ 4 + 1).Prime \u2227 3 ^ (k ^ 4) \u2261 1 [MOD k ^ 4 + 1]",
+  "scope": "Resolve the full existence assertion (or its exact negation) for a composite k\u2074+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Apply the prime-order restrictions beyond 700 and continue the unrestricted witness search.",
   "operations_claim": "b8ad78878a96be40e681d2738aa1d0a3c55b0f50",
   "operations_generation": 1,
@@ -221,12 +221,12 @@
     "component_exponent": 625,
     "factor_product_exact": true,
     "eligible_factor": "391632555001",
-    "certificate_status": "All factors of (3^625−1)/2 independently certified. Complete exact replay.",
+    "certificate_status": "All factors of (3^625\u22121)/2 independently certified. Complete exact replay.",
     "files": [
       "arithmetic/odd-multiplier-625.json",
       "arithmetic/primecert.gp"
     ],
-    "candidate_conclusion": "No odd k=5ℓ^a satisfies the congruence for any prime ℓ and positive a.",
+    "candidate_conclusion": "No odd k=5\u2113^a satisfies the congruence for any prime \u2113 and positive a.",
     "conditional_proof": "research/odd-multiplier-sieve.md",
     "independent_verifier": "arithmetic/verify-ecpp.js",
     "hosted_job": 47659819242,
@@ -242,7 +242,7 @@
     }
   },
   "frequency": {
-    "upper_bound": "O(X/(log log X)^(1/4)) among all k≤X, including prime moduli",
+    "upper_bound": "O(X/(log log X)^(1/4)) among all k\u2264X, including prime moduli",
     "proof": "research/frequency-in-k.md",
     "root_verdict": null,
     "fixed_even_prime_multiplier": {
@@ -254,8 +254,8 @@
     "logarithmic_sieve": {
       "proof": "research/logarithmic-sieve/largest-small-divisor.md",
       "replay": "research/logarithmic-sieve/replay.json",
-      "bound": "S(X) ≪ X/log X, including prime moduli",
-      "generalization": "For exponent e, logarithmic saving to the power τ(oddpart(e)); a prime factor in [X^λ,X^η] gives a power saving.",
+      "bound": "S(X) \u226a X/log X, including prime moduli",
+      "generalization": "For exponent e, logarithmic saving to the power \u03c4(oddpart(e)); a prime factor in [X^\u03bb,X^\u03b7] gives a power saving.",
       "checked_inputs": 65000,
       "original_root_verdict": null
     }
@@ -281,7 +281,7 @@
       2,
       4
     ],
-    "scope": "All primes ℓ, without any bound on ℓ.",
+    "scope": "All primes \u2113, without any bound on \u2113.",
     "four_fold_certificate_classes": 48828124,
     "four_fold_independent_replay": true,
     "proofs": [
@@ -337,7 +337,7 @@
   "cubic_power_reciprocity": {
     "proof": "research/cubic-powers/proof.md",
     "parameters": "All r divisible by three, all positive s prime to 3, either parity.",
-    "required": "s ≡ ±1 (mod 9)",
+    "required": "s \u2261 \u00b11 (mod 9)",
     "original_witness": null
   },
   "dyadic_exponent_obstructions": {
@@ -384,7 +384,7 @@
     "proof": "research/perfect-power-orders/powers-of-two.md",
     "general": "research/perfect-power-orders/non-wieferich-exponents.md",
     "replay": "research/perfect-power-orders/replay.json",
-    "bounded_exponents": "1 ≤ r < 2^31",
+    "bounded_exponents": "1 \u2264 r < 2^31",
     "unbounded_valuations": [
       0,
       1,
@@ -420,12 +420,12 @@
     "original_verdict": null,
     "external_inputs": [
       "Published base-three Wieferich enumeration",
-      "Published Pépin residues F5 through F30"
+      "Published P\u00e9pin residues F5 through F30"
     ],
     "reduced_test": {
       "proof": "research/perfect-power-orders/third-exponent.md",
-      "test": "For even M≥2 the reduced test 3^(2^floor(M/3)) ≡ 1 mod 2^M+1 is equivalent to composite base-three pseudoprimality.",
-      "prior_work": "Paolo Starni, arXiv:2604.25973v2, for the Pépin criterion."
+      "test": "For even M\u22652 the reduced test 3^(2^floor(M/3)) \u2261 1 mod 2^M+1 is equivalent to composite base-three pseudoprimality.",
+      "prior_work": "Paolo Starni, arXiv:2604.25973v2, for the P\u00e9pin criterion."
     },
     "cube_bound_lean": {
       "request": {
@@ -467,7 +467,7 @@
       "proof": "research/perfect-power-orders/cube-boundary-rigidity.md",
       "receipt": "research/perfect-power-orders/cube-boundary-rigidity.json",
       "sharp_threshold": "L >= (b+1)^2",
-      "prime_component": "v_l(d−1) <= floor(8a/7) for noncubes k=v*l^a with l>(v^4+1)^2; also k=2^a with 3 not dividing a",
+      "prime_component": "v_l(d\u22121) <= floor(8a/7) for noncubes k=v*l^a with l>(v^4+1)^2; also k=2^a with 3 not dividing a",
       "original_witness": null
     },
     "vieta_prime_power_rigidity": {
@@ -538,14 +538,15 @@
     "root_verdict": null
   },
   "unrestricted_factor_count_bounded_orders": {
-    "local_order_bound": 235,
-    "eligible_primes": 49,
-    "all_subsets_checked": "562949953421312",
+    "local_order_bound": 250,
+    "eligible_primes": 51,
+    "all_subsets_checked": "2251799813685248",
     "passing_nonempty_products": 1,
     "fourth_power_witnesses": 0,
-    "receipt": "arithmetic/odd-order-sieve/bounded-local-orders/orders-235.json",
-    "independent_partition": "arithmetic/odd-order-sieve/bounded-local-orders/replay-235.json",
-    "original_root_verdict": null
+    "receipt": "arithmetic/odd-order-sieve/bounded-local-orders/replay-250.json",
+    "independent_partition": "running at maximum remaining depth38",
+    "original_root_verdict": null,
+    "source_binding": "arithmetic/odd-order-sieve/bounded-local-orders/replay-250-receipt.json"
   },
   "two_large_local_orders": {
     "paper": "arithmetic/odd-order-sieve/bounded-local-orders/two-large-orders.md",
@@ -699,5 +700,10 @@
     "scope": "Reduction of the variable-order term to the fixed exponent. Original base-three congruence checked separately for every odd prime multiplier through 100000000.",
     "evidence": "arithmetic/dyadic-prime-multiplier/thirty-two/w864-s5-large-height.md",
     "root_verdict": null
+  },
+  "public_desk": {
+    "status": "service_capacity_limit",
+    "evidence": "coordination/20261207-public-desk/service-response.json",
+    "atomic_github_lease": "active"
   }
 }
