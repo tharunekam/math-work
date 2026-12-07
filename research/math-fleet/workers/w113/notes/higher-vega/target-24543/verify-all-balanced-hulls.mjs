@@ -16,7 +16,7 @@ for(let start=0;start<seed.orbits.length;start+=40){
   const result=balancedCutVertices(B.nb,parts.maximal,rows);
   const policy=weightedPentagonMenu(result.vertices,B.nb,I);
   assert.ok(policy.ok);
-  assert.deepEqual({index,I,U,...result,...policy},records[off]);
+  assert.deepEqual(JSON.parse(JSON.stringify({index,I,U,...result,...policy})),records[off]);
   for(const v of result.vertices){vset.add(v.join(','));largestMass=Math.max(largestMass,v.reduce((s,x)=>s+x,0));}
   assert.equal(result.vertices.length,policy.sharp_points);
   occurrences+=policy.sharp_points;maximum=Math.max(maximum,policy.sharp_points);checked+=policy.checked_pairs;
