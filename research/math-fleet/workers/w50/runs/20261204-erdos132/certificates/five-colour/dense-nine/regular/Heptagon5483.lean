@@ -1,4 +1,5 @@
 import HeptagonCycle
+import HeptagonEuclidean
 
 namespace Erdos132.HeptagonAxis
 open Finset

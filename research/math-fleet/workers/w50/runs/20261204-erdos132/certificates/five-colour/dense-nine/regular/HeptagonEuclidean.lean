@@ -14,17 +14,6 @@ private theorem normSq_one_of_seventh {z : ℂ} (period : z^7=1) : Complex.normS
   have pos : 0<u^6+u^5+u^4+u^3+u^2+u+1 := by positivity
   exact sub_eq_zero.mp ((mul_eq_zero.mp f).resolve_right pos.ne')
 
-theorem spoke_norm (p a : ℂ) (unit : Complex.normSq a=1) :
-    spoke p (conj p) a = (Complex.normSq (p-a) : ℂ) := by
-  have product : a*conj a=1 := by simpa [unit] using Complex.mul_conj a
-  have nz : a≠0 := by intro zero; simp [zero] at product
-  have inv : conj a=a⁻¹ := by
-    apply mul_left_cancel₀ nz
-    exact product.trans (mul_inv_cancel₀ nz).symm
-  rw [← Complex.mul_conj,map_sub,inv]
-  unfold spoke
-  field_simp [nz] <;> ring
-
 /-- A Euclidean regular heptagon and a point together determine at least six
 distinct squared distances unless the point is the centre or a vertex. -/
 theorem physical_one_point {z p : ℂ} (period : z^7=1)

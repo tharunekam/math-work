@@ -1,4 +1,7 @@
-import HeptagonEuclidean
+import UnitCircleSpokes
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
 
 namespace Erdos132.HexagonCircle
 open Finset ComplexConjugate Erdos132.HeptagonAxis

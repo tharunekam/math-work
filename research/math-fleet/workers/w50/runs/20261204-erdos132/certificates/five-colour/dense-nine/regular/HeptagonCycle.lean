@@ -1,4 +1,6 @@
-import HeptagonEuclidean
+import UnitCircleSpokes
+import Mathlib.Tactic.FinCases
+import Mathlib.Data.Finset.Card
 import Mathlib.Algebra.BigOperators.Fin
 
 namespace Erdos132.HeptagonAxis

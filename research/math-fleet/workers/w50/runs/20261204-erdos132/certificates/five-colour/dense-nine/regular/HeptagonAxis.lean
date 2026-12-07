@@ -1,4 +1,5 @@
 import HeptagonAxisArithmetic
+import UnitCircleSpokes
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -27,23 +28,10 @@ variable {K : Type*} [Field K] [CharZero K]
 
 def eval (t : K) (u : Coeff) : K := u.a + u.b*t + u.c*t^2
 
-/-- Algebraic squared spoke value when the old vertices are unit phases.
-    Physically x and y are the two conjugate coordinates of the new point. -/
-def spoke (x y a : K) : K := 1+x*y-x/a-y*a
-
-theorem equal_spokes_axis {x y a b : K} (ha : a≠0) (hb : b≠0) (different : a≠b)
-    (same : spoke x y a=spoke x y b) : x=y*a*b := by
-  have h : (a-b)*(x-y*a*b)=0 := by
-    unfold spoke at same
-    field_simp [ha,hb] at same
-    linear_combination same
-  exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr different))
-
 theorem on_axis (s r a : K) (hr : r≠0) (ha : a≠0) :
     spoke (s*r) (s/r) a=1+s^2-s*(a/r+r/a) := by
   unfold spoke
-  field_simp [hr,ha]
-  ring
+  field_simp [hr,ha] <;> ring
 
 theorem eval_sub (t : K) (u v : Coeff) : eval t (sub u v)=eval t u-eval t v := by
   simp only [eval,sub,Int.cast_sub]
