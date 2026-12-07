@@ -53,6 +53,8 @@ TWO_POSITIVE_SOURCES = {
 
 
 def selected_sources(workspace, mode):
+    if mode == "ranked-divisors":
+        return [(workspace / "work", "compact-release/isolated-ranked/complete-divisors", "proofs/" + ROOT_ID + ".lean")]
     if mode == "ranked-lifted":
         return [(workspace / "work", "compact-release/isolated-ranked", "proofs/" + ROOT_ID + ".lean")]
     if mode == "ranked-cuts":
@@ -123,7 +125,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -143,7 +145,7 @@ def stage(workspace):
         raise ValueError("wrong canonical prerequisite inventory")
     write_json(results / "ancestor-blobs.json", ancestors)
     boundary_plan = workspace / "work" / SOURCE_ROOT / "integration/final-assembly-input.json"
-    if mode in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted"} and boundary_plan.is_file():
+    if mode in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors"} and boundary_plan.is_file():
         data = boundary_plan.read_bytes()
         verified = json.loads(data)
         write_json(results / "registered-boundary-context.json", {
@@ -156,12 +158,19 @@ def stage(workspace):
     for name in ("batch_check.sh", "check.sh", "lint.py", "proof_checkout.py"):
         path = "tools/" + name
         scripts[path] = git(canonical, "rev-parse", "HEAD:" + path)
+    if mode == "ranked-divisors":
+        witness_path = workspace / "work" / SOURCE_ROOT / "compact-release/isolated-ranked/complete-divisors/stock-base.json"
+        witness = json.loads(witness_path.read_text(encoding="utf-8"))
+        if witness["canonical"] != os.environ["BASE"] or witness["catalog"] != git(canonical, "rev-parse", "HEAD:data/catalog.json"):
+            raise ValueError("Canonical base or catalog differs from the finite43 input")
+        if scripts != witness["checker_blobs"] or ancestors != sorted(witness["ancestor_blobs"], key=lambda ancestor: ancestor["path"]):
+            raise ValueError("A canonical checker or finite43 ancestor differs from the verified input")
     write_json(results / "checker-blobs.json", scripts)
     (canonical / "statements").mkdir(exist_ok=True)
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -197,6 +206,12 @@ def stage(workspace):
             raise ValueError("The registered prerequisite differs from the finite product certificate: " + name)
         if len(data) > 524288:
             raise ValueError("oversized candidate")
+        if mode == "ranked-divisors":
+            if (blob, digest, len(data)) != (
+                "3f2bf1dbeb90b767301da2a0567458dea05698b2",
+                "3e1d2fbcdb2e4716396be2d477fe6c396968b6696b91e56c5b6e49a76a9d16b0", 514137,
+            ):
+                raise ValueError("The complete finite43 proper-divisor proof differs from the replayed source")
         if mode == "ranked-lifted":
             if (blob, digest, len(data)) != ("93e200dac86414822491dea5f1bcd6d437b43422", "5f3dc0034212049690fc77bd1260ac30e35c9ddeb4c794a9bb46e3964567e05f", 501908):
                 raise ValueError("The isolated finite43 source differs from its 2231 lifted certificates")

@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w406-positive.yml
       - research/math-fleet/workers/w406/positive/check_bounded.py
+      - research/math-fleet/workers/w406/positive/compact-release/isolated-ranked/complete-divisors/stock-base.json
       - research/math-fleet/workers/w406/positive/integration/final_native.py
       - research/math-fleet/workers/w406/positive/integration/final-assembly-input.json
       - research/math-fleet/workers/w406/positive/integration/make_zero_transport.py
@@ -1131,15 +1132,15 @@ jobs:
     permissions:
       contents: write
       actions: write
-    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[ranked-cuts]') || contains(github.event.head_commit.message, '[ranked-lifted]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[ranked-cuts]') || contains(github.event.head_commit.message, '[ranked-lifted]') || contains(github.event.head_commit.message, '[ranked-divisors]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
       group: math-fleet-w406-bounded-ranked-cuts-deferred
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      MODE: ${{ contains(github.event.head_commit.message, '[ranked-lifted]') && 'ranked-lifted' || 'ranked-cuts' }}
-      BASE: 9a596a11d9bbb31bd91be66b152a0844d4db9159
+      MODE: ${{ contains(github.event.head_commit.message, '[ranked-divisors]') && 'ranked-divisors' || contains(github.event.head_commit.message, '[ranked-lifted]') && 'ranked-lifted' || 'ranked-cuts' }}
+      BASE: ${{ contains(github.event.head_commit.message, '[ranked-divisors]') && 'f214650ff54ec3381ae5051c35b1ad2fdf6460cc' || '9a596a11d9bbb31bd91be66b152a0844d4db9159' }}
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
