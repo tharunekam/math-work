@@ -235,12 +235,12 @@ private theorem spread {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Poin
   · exact ⟨h.symm.trans left, k.trans right⟩
   · exact ⟨h.trans (k.trans right), k.trans right⟩
 
-private theorem card3 {a b c : Point} (ab : a < b) (bc : b < c) :
+theorem card3 {a b c : Point} (ab : a < b) (bc : b < c) :
     ({a, b, c} : Finset Point).card = 3 := by
   simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne]
 
 set_option maxHeartbeats 1200000 in
-private theorem on3 {g : Coloring} {t : Bool} {a b c : Point}
+theorem on3 {g : Coloring} {t : Bool} {a b c : Point}
     (ab : a < b) (bc : b < c)
     (sabc : g a b c = t) : On g t ({a, b, c} : Finset Point) := by
   have naa : ¬ a < a := lt_irrefl _
@@ -254,12 +254,12 @@ private theorem on3 {g : Coloring} {t : Bool} {a b c : Point}
   rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
     rcases hz with rfl | rfl | rfl <;> first | assumption | contradiction
 
-private theorem card4 {a b c d : Point} (ab : a < b) (bc : b < c) (cd : c < d) :
+theorem card4 {a b c d : Point} (ab : a < b) (bc : b < c) (cd : c < d) :
     ({a, b, c, d} : Finset Point).card = 4 := by
   simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne]
 
 set_option maxHeartbeats 1200000 in
-private theorem on4 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
+theorem on4 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
     (ab : a < b) (bc : b < c) (cd : c < d)
     (sabc : g a b c = t)
     (sbcd : g b c d = t) : On g t ({a, b, c, d} : Finset Point) := by
@@ -279,12 +279,12 @@ private theorem on4 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d : Point}
   rcases hx with rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl <;>
     rcases hz with rfl | rfl | rfl | rfl <;> first | assumption | contradiction
 
-private theorem card5 {a b c d e : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) :
+theorem card5 {a b c d e : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) :
     ({a, b, c, d, e} : Finset Point).card = 5 := by
   simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne, (((ab.trans bc).trans cd).trans de).ne, ((bc.trans cd).trans de).ne, (cd.trans de).ne, de.ne]
 
 set_option maxHeartbeats 1200000 in
-private theorem on5 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e : Point}
+theorem on5 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e : Point}
     (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e)
     (sabc : g a b c = t)
     (sbcd : g b c d = t)
@@ -313,12 +313,12 @@ private theorem on5 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e : Point
   rcases hx with rfl | rfl | rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl | rfl | rfl <;>
     rcases hz with rfl | rfl | rfl | rfl | rfl <;> first | assumption | contradiction
 
-private theorem card6 {a b c d e f : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f) :
+theorem card6 {a b c d e f : Point} (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f) :
     ({a, b, c, d, e, f} : Finset Point).card = 6 := by
   simp [Finset.card_insert_of_notMem, ab.ne, (ab.trans bc).ne, bc.ne, ((ab.trans bc).trans cd).ne, (bc.trans cd).ne, cd.ne, (((ab.trans bc).trans cd).trans de).ne, ((bc.trans cd).trans de).ne, (cd.trans de).ne, de.ne, ((((ab.trans bc).trans cd).trans de).trans ef).ne, (((bc.trans cd).trans de).trans ef).ne, ((cd.trans de).trans ef).ne, (de.trans ef).ne, ef.ne]
 
 set_option maxHeartbeats 1200000 in
-private theorem on6 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e f : Point}
+theorem on6 {g : Coloring} (hp : Packet g) {t : Bool} {a b c d e f : Point}
     (ab : a < b) (bc : b < c) (cd : c < d) (de : d < e) (ef : e < f)
     (sabc : g a b c = t)
     (sbcd : g b c d = t)
@@ -585,7 +585,7 @@ def JoinedInSpan (g : Coloring) (n m upper : Nat) : Prop :=
     (∀ x ∈ A ∪ B, lo ≤ x ∧ x ≤ hi) ∧
     W840Bridge.Chain g A false ∧ W840Bridge.Chain g B true ∧ A.card = n ∧ B.card = m
 
-open private card3 card4 card5 card6 on3 on4 on5 on6 in W840Bridge.outcomeToJoined
+open W840Bridge
 
 theorem typed_span_bound (g : Coloring) (hp : Packet g) (u : List W40Rules.Unit) (hu : UnitsHold g u)
     (db : Nat → List Nat) (literal : Nat → W40Atoms.Atom × Bool) (rules : Nat → Rule) (n : Nat)
