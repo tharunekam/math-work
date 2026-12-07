@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "f1c22b680b9e20a2c5c8d532b1eee6c0863450da80014f087399c485bbc67af1",
+  "gitBlob": "254ec8b091bcf0ad06e0bb9ecf50cc8a9eb349ea",
+  "oleanSHA256": "613a72841ad176e7a1368abe5a48b93abe83f623f9f6f0ad7513ecd25a8ea38f",
+  "objectBytes": 13888,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "JointGapReadout.olean",
+      "JointGapReadout.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 11.53
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "JointGapReadoutAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.JointGapReadout.three_minus_one : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 {a b c d u v : Nat}, P a \u2192 P b \u2192 P c \u2192 P d \u2192 P u \u2192 P v \u2192 d \u2260 a \u2192 d \u2260 b \u2192 d \u2260 c \u2192 a + b + c \u2260 d + u + v\n@Erdos41.JointGapReadout.mixed_both : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 {a b c d u v : Nat},\n      P a \u2192\n        P b \u2192\n          P c \u2192\n            P d \u2192 P u \u2192 P v \u2192 d \u2260 a \u2192 d \u2260 b \u2192 d < c \u2192 c \u2260 a \u2192 c \u2260 b \u2192 a + b + (c - d) \u2260 u + v \u2227 a + b \u2260 u + v + (c - d)\n@Erdos41.JointGapReadout.no_native_sum : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 {l h l' h' u v : Nat},\n      P l \u2192 P h \u2192 P l' \u2192 P h' \u2192 P u \u2192 P v \u2192 l < h \u2192 l' < h' \u2192 u < v \u2192 h \u2260 l' \u2192 h' \u2260 l \u2192 h - l + (h' - l') \u2260 v - u\n'Erdos41.JointGapReadout.three_minus_one' depends on axioms: [propext, Quot.sound]\n'Erdos41.JointGapReadout.mixed_both' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.JointGapReadout.no_native_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.92
+  }
+}
