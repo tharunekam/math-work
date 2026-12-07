@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
-function halfCatalogue(length, minimum=21) {
+export function halfCatalogue(length, minimum=21, emit=null) {
   if(!Number.isInteger(length)||length<40||length>44)throw Error("use two halves of at most 22 sites");
   const cut=Math.ceil(length/2),size=2**cut,capacity=new Uint8Array(size);
   for(let w=1;w<size;w++){
@@ -40,7 +40,8 @@ function halfCatalogue(length, minimum=21) {
       for (let d = 1n; 3n*d < BigInt(length); d++) {
         if (bits & (bits >> d) & (bits >> (2n*d)) & (bits >> (3n*d))) throw Error("enumerator emitted a progression");
       }
-      words.push([word, sizeL + sizeR]);
+      if (emit) emit(word, sizeL + sizeR);
+      else words.push([word, sizeL + sizeR]);
       return;
     }
     const lowBit = openL & -openL;

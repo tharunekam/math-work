@@ -1,0 +1,66 @@
+name: Check the six 84-site extremals and their 42 maximal placements on 90 sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/wide/width84/sharp.json'
+      - 'research/math-fleet/workers/w382/wide/width84/opposite.mjs'
+      - 'research/math-fleet/workers/w382/wide/width84/Attainment84.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/Maximal84.lean'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sharp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/wide/width84
+      - name: Recompute the full population domain in parity order and enumerate every physical completion
+        run: |
+          node research/math-fleet/workers/w382/wide/width84/parity-domain.mjs
+          node research/math-fleet/workers/w382/wide/width84/exact-split.mjs
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/wide
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/span
+            research/lefttosolve/oeis-a271648/checker
+      - &compiler
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Verify the extremal witness and its maximal translations against the original Lean semantics
+        run: |
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+          python3 current/research/math-fleet/workers/w382/wide/width84/check-witness.py build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: width84-witness-and-maximality-${{ github.sha }}
+          path: |
+            build/Attainment84.*
+            build/Maximal84.*
+            build/AuditAttainment84.*
+            build/AuditMaximal84.*
+            build/attainment84.json
+          if-no-files-found: warn
