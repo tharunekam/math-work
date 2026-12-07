@@ -47,6 +47,7 @@ private def conicParam : Option K → K×K
   | none => (1,-1)
   | some t => (1-(2+t)/(1+t+t^2),-t*((2+t)/(1+t+t^2)))
 
+omit [Fintype K] in
 private theorem conic_parametric (h3 : (3:K)≠0) (x y : K)
     (h : x^2+x*y+y^2=1) : ∃ t : Option K, conicParam t=(x,y) := by
   by_cases hx : x=1

@@ -9,6 +9,8 @@ abbrev A := ZMod 13
 abbrev B := ZMod 11
 abbrev C := ZMod 89
 
+local instance : Fact (Nat.Prime 89) := ⟨by decide⟩
+
 def f13 (s t : A) : A := 10*s^4+2*s^3*t+10*s^2*t^2+12*s*t^3+9*t^4
 def χ13 (x y : A) : A := (x*y)^6
 
