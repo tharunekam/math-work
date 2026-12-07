@@ -1,0 +1,84 @@
+name: Native ARM audit of prime-polygon, pentagonal and marked-site geometry
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/arm-replay/producers.json'
+      - '.github/workflows/w50-cyclotomic-geometry-arm.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-cyclotomic-geometry-arm
+  cancel-in-progress: false
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {folder: prime-regular-observers, group: prime, ref: fa7fc7af4651b0a210f07766fef230751a8e08c2}
+          - {folder: pentagonal-minimal-norm-leaf, group: five, ref: 802b42ec281c84a9d2490acc51d80ecd23ac48d3}
+          - {folder: spoke-missing-assembly, group: mark, ref: 7816f8aa1fc49a33d0f8d5da496d11221ad02691}
+          - {folder: spoke-missing-assembly, group: eleven, ref: 7816f8aa1fc49a33d0f8d5da496d11221ad02691}
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 220
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PKT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/
+      PYTHONUNBUFFERED: 1
+    steps:
+      - name: Read the immutable grader and provenance
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/prime-regular-observers
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/pentagonal-minimal-norm-leaf
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/spoke-missing-assembly
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Compile and audit the exact immutable source graph
+        env:
+          SOURCE_COMMIT: ${{ matrix.ref }}
+          GROUP: ${{ matrix.group }}
+          COMPONENT: ${{ matrix.folder }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p checked
+          echo "$GITHUB_SHA $SOURCE_COMMIT $RUNNER_ARCH" > checked/launch.txt
+          GITHUB_SHA="$SOURCE_COMMIT" python3 "evidence/${PKT}${COMPONENT}/grade-native.py" "$GITHUB_WORKSPACE/checked" "$GROUP"
+      - name: Archive every attempted source and kernel verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cyclotomic-geometry-arm-${{ matrix.group }}
+          path: checked
+          if-no-files-found: warn
+          retention-days: 90

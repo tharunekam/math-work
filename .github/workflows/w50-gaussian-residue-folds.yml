@@ -1,0 +1,46 @@
+name: Grade the Gaussian residue pseudoforest certificates
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/gaussian-residue-graphs/**'
+      - '.github/workflows/w50-gaussian-residue-folds.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grade:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 60
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PKT: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/gaussian-residue-graphs
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/gaussian-residue-graphs
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the official kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          tool=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $tool" | sha256sum -c
+          bash "$tool" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Regenerate the complete residue and integer tables
+        run: |
+          node "$PKT/build-grid.mjs" "$RUNNER_TEMP/gaussian"
+          cp "$PKT/GaussianGrid.lean" "$RUNNER_TEMP/gaussian/"
+      - name: Check every closure and every edge orientation
+        run: python3 "$PKT/grade.py" "$RUNNER_TEMP/gaussian"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gaussian-grid-exact-stock
+          path: ${{ runner.temp }}/gaussian
+          if-no-files-found: warn
+          retention-days: 90
