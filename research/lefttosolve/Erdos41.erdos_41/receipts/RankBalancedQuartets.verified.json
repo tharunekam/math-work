@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "fe7ee0708680f2f8604ea4870959af7d8379cde5bc9b232269b909ca2779b5aa",
+  "gitBlob": "dc32d5ab6e7361d0d05ee3ed9d076ca739544e00",
+  "oleanSHA256": "a5014eea01a710aa8c278b41f6cdf263a050a5fffcc63722f155c9727f2c34f1",
+  "objectBytes": 48240,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "RankBalancedQuartets.olean",
+      "RankBalancedQuartets.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 5.77
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "RankBalancedQuartetsAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "Erdos41.RankBalancedQuartets.variation : \u2200 (f : Nat \u2192 Nat),\n  (\u2200 (a b : Nat), a \u2264 b \u2192 f a \u2264 f b) \u2192\n    \u2200 (i k w : Nat), Erdos41.RankBalancedQuartets.spans f i k w \u2264 k * (f (i + w + k) - f i)\n@Erdos41.RankBalancedQuartets.separated_record : \u2200 {P : Nat \u2192 Prop},\n  Erdos41.ListTripleBridge.Unique P \u2192\n    \u2200 (f : Nat \u2192 Nat),\n      (\u2200 (a b : Nat), a < b \u2192 f a < f b) \u2192\n        (\u2200 (i : Nat), P (f i)) \u2192\n          \u2200 {i j k : Nat},\n            0 < k \u2192\n              i + k < j \u2192\n                i + (j + k) = i + k + j \u2227\n                  f (i + k) + f j \u2260 f i + f (j + k) \u2227\n                    \u2200 (x y : Nat),\n                      P x \u2192\n                        P y \u2192\n                          x < y \u2192 f (i + k) + f j + x \u2260 f i + f (j + k) + y \u2227 f i + f (j + k) + x \u2260 f (i + k) + f j + y\n'Erdos41.RankBalancedQuartets.width_exchange' depends on axioms: [propext]\n'Erdos41.RankBalancedQuartets.variation' depends on axioms: [propext, Quot.sound]\n'Erdos41.RankBalancedQuartets.outside' depends on axioms: [propext, Quot.sound]\n'Erdos41.RankBalancedQuartets.separated_record' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.19
+  }
+}
