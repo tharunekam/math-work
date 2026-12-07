@@ -34,7 +34,8 @@ theorem factorial_block_moments (x m : ℕ) :
     have floor := (mem_scaleBlock.mp hp).2.1
     have start : 2 ≤ blockScale (m-1-j) := by
       change 2^1 ≤ (2 : ℕ)^(2^(m-1-j))
-      exact Nat.pow_le_pow_right (by decide) (by positivity)
+      have power_positive : 0 < (2 : ℕ)^(m-1-j) := by positivity
+      exact Nat.pow_le_pow_right (by decide) (by omega)
     have lo : (3 : ℝ) ≤ p := by exact_mod_cast (show 3 ≤ p by omega)
     simpa only [v,one_div] using one_div_le_one_div_of_le (by norm_num : (0 : ℝ) < 3) lo
   have base (j : ℕ) : 1/27 ≤ u j := by

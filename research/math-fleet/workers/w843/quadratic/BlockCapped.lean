@@ -51,7 +51,8 @@ theorem capped_order_moduli (x m a : ℕ) (hx : 2 ≤ x) (hm : 0 < m)
     dsimp only [cap]
     split
     · omega
-    · positivity
+    · have positive : 0 < (2 : ℕ)^(2^(m-j)) := by positivity
+      omega
   intro T hT
   exact (accumulated_modulus 2 (reversedScaleBlock x m) (fun j => a+j) cap m (by decide)
     base size separate T hT).trans (Nat.mul_le_mul_left 2 total)
