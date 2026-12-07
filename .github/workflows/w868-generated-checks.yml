@@ -1,0 +1,95 @@
+name: W868 generated proof campaigns
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-generated-checks.yml
+  workflow_dispatch:
+concurrency:
+  group: w868-generated-proof-campaigns
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: ${{ matrix.campaign }}
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        campaign: [catalogue-seven, numeric-pair, numeric-constructors]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/seven_catalogue.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and verify every graph through order seven
+        if: matrix.campaign == 'catalogue-seven'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/catalogue_lake.py \
+            --evidence evidence --out-dir campaign \
+            --last-order 7 --batch-size 32 --jobs 4
+      - name: Generate and verify indexed numerical certificates
+        if: matrix.campaign == 'numeric-pair'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_campaign.py \
+            --evidence evidence --out-dir campaign \
+            --start 64 --count 2 --batch-size 2 --jobs 4
+      - name: Verify signed, constant, and pivot constructors through their catalogue indices
+        if: matrix.campaign == 'numeric-constructors'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_campaign.py \
+            --evidence evidence --out-dir campaign/signed \
+            --start 349 --count 1 --batch-size 1 --jobs 4
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_campaign.py \
+            --evidence evidence --out-dir campaign/constant \
+            --start 1241 --count 1 --batch-size 1 --jobs 4
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_campaign.py \
+            --evidence evidence --out-dir campaign/pivot \
+            --start 8056 --count 1 --batch-size 1 --jobs 4
+      - name: Preserve generated proofs, objects, and complete receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-${{ matrix.campaign }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: campaign/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
