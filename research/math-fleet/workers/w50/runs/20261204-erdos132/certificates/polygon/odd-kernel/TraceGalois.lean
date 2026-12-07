@@ -35,7 +35,7 @@ theorem trace_doubles {m : ℕ} [NeZero m] {K : Type*} [Field K] [NumberField K]
     exact zero_ne_one root
   simp only [tr,map_add,map_inv₀,powAction x root]
   field_simp [nz]
-  <;> ring
+  ring
 
 /-- Three distinct traces form enough evaluation points to recover an
 affine map equivariant for the odd-order doubling law. -/

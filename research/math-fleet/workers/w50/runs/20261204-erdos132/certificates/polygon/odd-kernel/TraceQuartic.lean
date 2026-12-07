@@ -81,7 +81,7 @@ theorem quartic_sites_general {m : ℕ} [NeZero m] {K : Type*} [Field K] [Number
       eval x P=x^2*((c+u*x+v/x)^2-2-(σ c+σ u*x^2+σ v/x^2)) := by
         simp only [P,eval_add,eval_monomial]
         field_simp [nx]
-        <;> ring
+        ring
       _=0 := by rw [relation,sub_self,mul_zero]
   by_contra! large
   exact nonzero (eq_zero_of_natDegree_lt_card_of_eval_eq_zero' P S vanishes (by omega))

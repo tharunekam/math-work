@@ -5,7 +5,7 @@ namespace Erdos132.TraceInterpolation
 open TraceDoubling
 open scoped Classical
 
-variable {F : Type*} [Field F] [CharZero F]
+variable {F : Type*} [Field F]
 
 /-- Two affine matches with field-valued abscissae and ordinates
 recover the originally arbitrary ambient coefficients. -/
@@ -21,6 +21,8 @@ theorem affine_coefficients (K : Subfield F) {a b x y : F} (kx : x∈K) (ky : y�
   refine ⟨ak,?_⟩
   rw [back]
   exact K.sub_mem fx (K.mul_mem ak kx)
+
+variable [CharZero F]
 
 /-- Interpolating x times each known spoke gives a quadratic with
 three distinct known abscissae and ordinates. -/
@@ -53,7 +55,8 @@ theorem spoke_coefficients (K : Subfield F) {a b c x y z : F}
       b*u^2+a*u+c∈K := by
     have eq : b*u^2+a*u+c=u*spoke a b c u := by
       dsimp [spoke]
-      field_simp [un] <;> ring
+      field_simp [un]
+      ring
     rw [eq]
     exact K.mul_mem ku h
   obtain ⟨kb,ka,kc⟩ := quadratic_coefficients K kx ky kz xy xz yz (row kx xn fx)
