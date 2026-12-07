@@ -1,0 +1,24 @@
+import CasesThrough1000000
+#print axioms A257926Finite.Legendre.CaseProgress.completed_1
+#print axioms A257926Finite.Legendre.CaseProgress.completed_2
+#print axioms A257926Finite.Legendre.CaseProgress.completed_3
+#print axioms A257926Finite.Legendre.CaseProgress.completed_4
+#print axioms A257926Finite.Legendre.CaseProgress.completed_5
+#print axioms A257926Finite.Legendre.CaseProgress.completed_6
+#print axioms A257926Finite.Legendre.CaseProgress.completed_7
+#print axioms A257926Finite.Legendre.CaseProgress.completed_8
+#print axioms A257926Finite.Legendre.CaseProgress.completed_9
+#print axioms A257926Finite.Legendre.CaseProgress.completed_10
+#print axioms A257926Finite.Legendre.CaseProgress.completed_11
+#print axioms A257926Finite.Legendre.CaseProgress.completed_12
+#print axioms A257926Finite.Legendre.CaseProgress.completed_13
+#print axioms A257926Finite.Legendre.CaseProgress.completed_14
+#print axioms A257926Finite.Legendre.CaseProgress.completed_15
+#print axioms A257926Finite.Legendre.CaseProgress.completed_16
+#print axioms A257926Finite.Legendre.CaseProgress.completed_20
+#print axioms A257926Finite.Legendre.CaseProgress.completed_24
+#print axioms A257926Finite.Legendre.CaseProgress.completed_25
+#print axioms A257926Finite.Legendre.CaseProgress.completed_26
+#print axioms A257926Finite.Legendre.CaseProgress.completed_28
+#print axioms A257926Finite.Legendre.CaseProgress.completed_30
+#print axioms A257926Finite.Legendre.CaseProgress.completed_50
