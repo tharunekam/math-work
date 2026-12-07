@@ -67,10 +67,10 @@ jobs:
           sha256sum OMAStatements/S_erdos_132.lean ThirdGrade*.lean PlanarGram.lean
           lake exe cache get
           export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
-          for m in OMAStatements/S_erdos_132 PlanarGram ThirdGradeKernel ThirdGradeSoundness ThirdGradeGeometry ThirdGradeMatches ThirdGradeEdgeCount ThirdGradePhysical ThirdGradeEndpoints ThirdGradePartition; do
+          for m in OMAStatements/S_erdos_132 PlanarGram ThirdGradeKernel ThirdGradeSoundness ThirdGradeGeometry ThirdGradeMatches ThirdGradeEdgeCount ThirdGradePhysical ThirdGradeEndpoints ThirdGradePartition ThirdGradeCosets; do
             lean -o "$m.olean" "$m.lean" 2>&1 | tee "$(basename "$m").log"
           done
-          if grep -E 'warning:|error:|sorryAx' ThirdGrade{Kernel,Soundness,Geometry,Matches,EdgeCount,Physical,Endpoints,Partition}.log; then exit 1; fi
+          if grep -E 'warning:|error:|sorryAx' ThirdGrade{Kernel,Soundness,Geometry,Matches,EdgeCount,Physical,Endpoints,Partition,Cosets}.log; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
