@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "1f9273e6d4231953df0aa0d20da26f9db6e8ba7d6c5a525889baac8e2b472dbc",
+  "gitBlob": "6e4e4eed22916e89fee0757bcee669cf11599b70",
+  "oleanSHA256": "072e08505722046b8833f2b82012ad573929ff6c70c6bb758fb8f5aebd782845",
+  "objectBytes": 16440,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "CriticalPairCellEnergy.olean",
+      "CriticalPairCellEnergy.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.CriticalPairCellEnergy.annular_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.57
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "CriticalPairCellAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.CriticalPairCellEnergy.annular_energy : \u2200 {I : Type} (cells : List I) (mass degree triples : I \u2192 Int),\n  (\u2200 (i : I), i \u2208 cells \u2192 0 \u2264 mass i) \u2192\n    (\u2200 (i : I), i \u2208 cells \u2192 8 * degree i \u2264 mass i) \u2192\n      (\u2200 (i : I), i \u2208 cells \u2192 mass i * (mass i - 2 * degree i) * (mass i - 4 * degree i) \u2264 6 * triples i) \u2192\n        Erdos41.IntegerHistogram.total mass cells ^ 3 \u2264\n          Erdos41.IntegerHistogram.total (fun x => 1) cells ^ 2 * (24 * Erdos41.IntegerHistogram.total triples cells)\n'Erdos41.CriticalPairCellEnergy.annular_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.17
+  }
+}
