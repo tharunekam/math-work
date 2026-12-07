@@ -232,8 +232,7 @@ theorem odd_block [IsDomain R] [CharP F 2]
       digit rho pi b v1-digit rho pi b v2=d := by
   rw [odd_iff rho pi unit h b d (u1-u2) (v1-v2) pn pz cn ram complete ne dn]
   unfold OddWitness
-  rw [←prefix_iff pi (h+b+1) u1 u2,leading_digit_iff rho pi pn b v1 v2 d]
-  tauto
+  rw [←prefix_iff pi (h+b+1) u1 u2,leading_digit_iff rho pi pn b v1 v2 d] <;> tauto
 
 end Erdos132.RamifiedGradeBlocks
 
