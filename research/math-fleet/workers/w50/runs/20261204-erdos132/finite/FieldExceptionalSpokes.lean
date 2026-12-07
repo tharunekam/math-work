@@ -28,7 +28,7 @@ theorem singleton_spokes {A : Finset Plane} {n : Nat} {x : Nat → Plane} {R : N
   let m : Fin (n+1) := ⟨j,hj⟩
   have dm : dist p (x m.val)=R 4 := eq.symm ▸ (mem_filter.mp picked).2
   have measure (i : Fin (n+1)) : ∃ k≤4,dist p (x i.val)=R k :=
-    c.measured p inside _ (c.inSet (insideB i)) (fun eq => outside (eq ▸ insideB i))
+    c.measured p inside _ (c.inSet (insideB i)) (fun eq => outside (eq.symm ▸ insideB i))
   let f := fun i : Fin (n+1) => Classical.choose (measure i)
   have data (i : Fin (n+1)) : f i≤4 ∧ dist p (x i.val)=R (f i) := Classical.choose_spec (measure i)
   have centre : f m=4 := by
