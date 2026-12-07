@@ -12,9 +12,11 @@ The same 124-band prefix extends to an infinite Sidon set. Membership agrees wit
 
 A separate infinite example gives a lower bound at every cutoff. Its first $k$ marks all lie in $[1,k^3]$, giving at least $\lfloor X^{1/3}\rfloor$ marks through every positive integer $X$. Erdős 39 asks for one sequence reaching every exponent below $1/2$. That claim remains open. [Greedy construction](infinite-greedy.md) · [Kernel receipt](infinite-greedy-kernel.json)
 
-The earlier Mathlib-dependent assembly through scale 113 has a separate workflow. The full scale-123 result uses standalone core Lean proofs.
+The complete standalone Lean registry covers 72 modules and 196 selected declarations. The final joint import checked every declaration from verified public source closures. All checks used the stock Lean 4.33.1 kernel and its standard axioms. The earlier Mathlib-dependent assembly through scale 113 has a separate workflow. [Complete checker output and source hashes](full-core-kernel.json) · [Earlier 65-module clean build](clean-core-65-kernel.json)
 
 ## All-scale criteria and necessary bounds
+
+Lean proves that if an interval of $t^4$ integers contains at least $t^2-t$ marks for $t\ge2$, every interval of diameter $t^5$ contains at most $11t^2$ marks. If this happens for arbitrarily large $t$, the Sidon set fails every eventual lower bound at exponent $4/9$. A joint two-interval inequality quantifies how distances used by one list of marks limit the density of a disjoint list elsewhere. [Infinite obstruction](DensePrefixScales.lean) · [Public verification](dense-prefix-kernel.json) · [Two-interval inequality](SharedWindowBudget.lean)
 
 A near-maximal finite Sidon prefix can constrain later counts regardless of where new marks are placed. If an infinite set contains $\sqrt M-O(M^{1/4})$ marks in intervals of $M$ consecutive integers for unbounded $M$, its lower counting exponent is at most $2/5$. The paper proof counts which short differences the old marks have already used. [Dense-prefix obstruction](dense-prefix-obstruction.md)
 
@@ -64,7 +66,7 @@ Restricting residues to thirds gives compatible blocks through scale 116. A pari
 
 ## Cyclic construction through scale 119
 
-A cyclic Sidon ruler and an independent-set estimate extend the existence certificate to 120 scales. The blocks contain 198,303,818,030,881 marks in total. A bounded label code combines them into one finite Sidon set of that size. This proof chooses suitable cyclic intervals by averaging. The companion Python replay verifies all 48 window inequalities and primality. Its smallest margin is 410,456 marks at scale 72. The Lean finite-assembly statements in this branch cover scales through 113. [Construction and certificate](cyclic-horizon.md)
+A cyclic Sidon ruler and an independent-set estimate extend the existence certificate to 120 scales. The blocks contain 198,303,818,030,881 marks in total. A bounded label code combines them into one finite Sidon set of that size. This proof chooses suitable cyclic intervals by averaging. The companion Python replay verifies all 48 window inequalities and primality. Its smallest margin is 410,456 marks at scale 72. At this stage the earlier Mathlib assembly covered scales through 113. The subsequent standalone proof reaches scale 123. [Construction and certificate](cyclic-horizon.md)
 
 ## Lean 4.33.1 core proofs
 
