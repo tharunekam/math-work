@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 import {readFileSync} from "node:fs";
 import {solveAnchoredProfile} from "./replay-one-pair-at-51.mjs";
 
@@ -49,18 +50,37 @@ function checkPaired67(lib, pools, sides, budgets){
   return {stats,rows,placements:status.map(m=>[...m.entries()].filter(([k,v])=>v.kind==="positive"))};
 }
 
-const input = JSON.parse(readFileSync(new URL("./side-111-first-pass.json",import.meta.url),"utf8"));
-const decode = hex => {const mask=BigInt("0x"+hex);return Array.from({length:33},(_,i)=>i+1).filter(k=>((mask>>BigInt(k-1))&1n)!==0n)};
-const inventories=[new Map(),new Map()], rows=[];
-for (const hex of input.remainingExceptionalMasks) {
-  const assignments=[];
-  peerAssignments67(76,90,decode(hex),(a,b)=>{
-    const pair=[a,b].map((ks,axis)=>{const key=ks.join(",");if(!inventories[axis].has(key))inventories[axis].set(key,inventories[axis].size);return inventories[axis].get(key)});
-    assignments.push(pair);
+export {peerAssignments67, checkPaired67};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const input = JSON.parse(readFileSync(new URL(process.argv[2] ?? "./side-111-first-pass.json", import.meta.url), "utf8"));
+  const [left, right] = input.sides;
+  function decode(hex) {
+    const mask = BigInt("0x" + hex);
+    return Array.from({length:33}, (_,i) => i+1).filter(k => ((mask >> BigInt(k-1)) & 1n) !== 0n);
+  }
+  const indexes = [new Map(),new Map()];
+  const inventorySets = [[],[]];
+  function inventoryId(ks, axis) {
+    const key = ks.join(",");
+    if (!indexes[axis].has(key)) {
+      indexes[axis].set(key, inventorySets[axis].length);
+      inventorySets[axis].push(ks);
+    }
+    return indexes[axis].get(key);
+  }
+  const rows = input.remainingExceptionalMasks.map(hex => {
+    const assignments = [];
+    peerAssignments67(left, right, decode(hex), (a,b) => assignments.push([inventoryId(a,0),inventoryId(b,1)]));
+    return assignments;
   });
-  rows.push(assignments);
+  const [a,b] = inventorySets;
+  const pairCount = rows.reduce((sum,row) => sum+row.length,0);
+  if (a.length !== input["distinctCandidateSide"+left] || b.length !== input["distinctCandidateSide"+right] ||
+      pairCount !== input.balancedOrdinaryAssignmentPairs) throw Error("Assignment inventory mismatch");
+  const budgets = input.ordinarySearchBudgets ?? [[0,300],[1,300],[0,2400],[1,2400],[0,24000],[1,24000]];
+  const result = checkPaired67({solveAnchoredProfile},{a,b,rows},[left,right],budgets);
+  const remaining = result.rows.flatMap((partners,i) =>
+    partners.length ? [{hex:input.remainingExceptionalMasks[i],partners:partners.map(([u,v]) => [a[u],b[v]])}] : []);
+  console.log(JSON.stringify({stats:result.stats,remaining,placements:result.placements},null,2));
 }
-const [a,b]=inventories.map(map=>[...map.keys()].map(row=>row.split(",").map(Number)));
-if(a.length!==input.distinctCandidateSide76 || b.length!==input.distinctCandidateSide90 || rows.reduce((s,r)=>s+r.length,0)!==input.balancedOrdinaryAssignmentPairs) throw Error("Assignment inventory mismatch");
-const result=checkPaired67({solveAnchoredProfile},{a,b,rows},[76,90],[[0,300],[1,300],[0,2400],[1,2400],[0,24000],[1,24000]]);
-console.log(JSON.stringify({stats:result.stats,remaining:result.rows.flatMap((partners,i)=>partners.length?[{hex:input.remainingExceptionalMasks[i],partners:partners.map(([u,v])=>[a[u],b[v]])}]:[]),placements:result.placements},null,2));
