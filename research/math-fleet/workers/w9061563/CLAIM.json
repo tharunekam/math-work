@@ -28,7 +28,7 @@
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "official_run": "https://github.com/tharunekam/math-work/actions/runs/47723185768",
     "official_request_head": "858f151adb35ac7409663133d9415216dd9edd96",
-    "checkpoint": "The complete proof passed an independent Lean 4.36.0 Mathlib kernel replay of the verbatim H1 declaration. Official source lint on these exact candidate bytes passed with errors=[]. The project-pinned 4.33.1 official check is queued.",
+    "checkpoint": "The full submitted theorem passed a Lean 4.36.0 kernel replay. The pinned Lean 4.33.1 official checker passed source lint, then returned a prerequisite-build fault before it elaborated the candidate. The raw attempt is archived; the 16 GB recovery uses the same source and unmodified checker. Independent hosted verification remains queued.",
     "independent_replay": {
       "version": "Lean 4.36.0 with stable Mathlib, live.lean-lang.org",
       "scope": "Complete theorem OMA.solution, actual proof body, exact upstream H1 definition copied verbatim, independent import of Mathlib",
@@ -40,7 +40,27 @@
       "output": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
       "official_verdict": "pending"
     },
-    "corrected_source_review": "Index quotient instance and residue coercions made explicit; both induction steps no longer depend on a generated case name; weighted descent unfolds moduli; Kneser type synonym bound transported through a typed intermediate. Raw Git bytes independently checked against git-blob hash and SHA-256."
+    "corrected_source_review": "Index quotient instance and residue coercions made explicit; both induction steps no longer depend on a generated case name; weighted descent unfolds moduli; Kneser type synonym bound transported through a typed intermediate. Raw Git bytes independently checked against git-blob hash and SHA-256.",
+    "native_cold_run": {
+      "commit": "96ea85ebba98890677c364b6af3af516ef9dd4be",
+      "base": "a70c833f611dce032da1f20f5d94ffe4f0662726",
+      "lean": "4.33.1",
+      "exit_status": 2,
+      "verdict": "fault",
+      "phase": "building the imported reduction",
+      "receipt": "https://github.com/tharunekam/math-work/tree/96ea85ebba98890677c364b6af3af516ef9dd4be/research/math-fleet/workers/w9061563/runs/isolated-native/first-a70c833f611dce032da1f20f5d94ffe4f0662726"
+    },
+    "sharp_companion": {
+      "source_commit": "8c2ad04b0ca860c2d53d85163be6d5efae1da6ba",
+      "lean": "4.36.0",
+      "errors": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "certificate": "https://github.com/tharunekam/math-work/blob/8c2ad04b0ca860c2d53d85163be6d5efae1da6ba/research/math-fleet/workers/w9061563/verification/lean436/SharpArithmeticReplay.json"
+    }
   },
   "argument": "Use Kneser's theorem for the stabilizer quotient at the least upper-half member. Small quotient indices can each occur at most once. Small stabilizer order gives an additive error, and when both are large the suffix is sparse. Attribute the interval method to Yi Yu and the Kneser formalization to Mantas Bakšys and Yaël Dillies.",
   "ownership_audit": "The exact target appeared only in this worker's claim and draft across 278 worker or prefixed refs in the post-claim audit.",
