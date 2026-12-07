@@ -1,0 +1,178 @@
+[
+  {
+    "name": "OMAStatements.S_erdos_132",
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "fd56bd4e7fe6894aac9b412cd5ccce3ece352e42",
+    "path": "statements/erdos-132.lean",
+    "original_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+    "sha256": "5e1d418f1ae8bb7d965320dbabcf386d72b0a67a93e68ead22095fcb5109dc70",
+    "stage": "prerequisite",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": []
+  },
+  {
+    "name": "CollinearRare",
+    "commit": "3d511299864e5cdb9d16ac6c45dfd546b9129b57",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+    "imports": [
+      "OMAStatements.S_erdos_132"
+    ],
+    "audit": [
+      "line_coordinate",
+      "ordered_edges_le_twice_pred",
+      "multiplicity_le_pred",
+      "rare_eq_realized",
+      "pred_card_le_rare"
+    ],
+    "sha256": "94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPageCore",
+    "imports": [
+      "Init.Data.List.Lemmas",
+      "Init.Data.Array.Lemmas"
+    ],
+    "audit": [
+      "checked_sublist",
+      "local_bound"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ResidualPageCore.lean",
+    "sha256": "35de3dd35a8f57090a43ec8474378895bc03f528ee2115558af5a53ccf7f2223",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualPageBindings",
+    "imports": [
+      "ResidualPageCore"
+    ],
+    "audit": [
+      "forward"
+    ],
+    "commit": "82d0962fd8e3aef308cd338f41feb102ecd9b436",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ResidualPageBindings.lean",
+    "sha256": "60b0845fe1694281852d8742bd7b97d5c6fec23773dd7a8a1727ed8cd3074e43",
+    "stage": "new"
+  },
+  {
+    "name": "ResidualSpecialization",
+    "commit": "1e67a33e0ffe438bbc4315bc0e53c5b9ddecbcfa",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/lean/ResidualSpecialization.lean",
+    "imports": [
+      "Mathlib"
+    ],
+    "audit": [
+      "rational_irreducible",
+      "reduce_zero",
+      "distinguish_ratios"
+    ],
+    "sha256": "6a23dc9b397d2c5ed04baeddb14ff0c5f0c39f7ac266d024ada57aee63b56a86",
+    "stage": "new"
+  },
+  {
+    "name": "SimultaneousObserverReduction",
+    "commit": "1afa4edea80f4628cacaad9d015d241608d1beb0",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/SimultaneousObserverReduction.lean",
+    "sha256": "7b2d643f7fcb59d3c29efbf49ab4eb875ab4fee5f59eebb000eaf06aaa42f77f",
+    "imports": [
+      "Mathlib.RingTheory.Ideal.GoingUp",
+      "Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic",
+      "Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure",
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.Tactic.Ring"
+    ],
+    "audit": [
+      "quotient_specialization",
+      "extend_surjection",
+      "zmod_surjective",
+      "simultaneous_observers",
+      "listed_root"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "PhysicalCoefficientOrder",
+    "commit": "1afa4edea80f4628cacaad9d015d241608d1beb0",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/PhysicalCoefficientOrder.lean",
+    "sha256": "fcfcfd927f76ad99005d114116a99feb323516f7eebb4d771682b05082fa0671",
+    "imports": [
+      "ResidualSpecialization",
+      "SimultaneousObserverReduction",
+      "Mathlib.RingTheory.Localization.AtPrime.Basic"
+    ],
+    "audit": [
+      "factor_range",
+      "localized_factor",
+      "good_fractions",
+      "split_order"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "ActualObserverSpecialization",
+    "commit": "1afa4edea80f4628cacaad9d015d241608d1beb0",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ActualObserverSpecialization.lean",
+    "sha256": "bc1c1742400058a1a1fd8e39fb15a92df451fbdeeb2a4b1ebb6e352390e556e7",
+    "imports": [
+      "PhysicalCoefficientOrder"
+    ],
+    "audit": [
+      "actual_observers"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "PackedQuadratic",
+    "commit": "1afa4edea80f4628cacaad9d015d241608d1beb0",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/PackedQuadratic.lean",
+    "sha256": "bbb5bafdd4c9fce9a6b67be765f9d7b4dc9e155d7d73319b04aaecea32c39c33",
+    "imports": [
+      "ResidualPageBindings",
+      "ActualObserverSpecialization",
+      "Mathlib.Tactic.LinearCombination"
+    ],
+    "audit": [
+      "parts_injective",
+      "basis_injective",
+      "value_minus",
+      "value_product",
+      "value_injective",
+      "raw_squared"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "ResidualSplitPrimes",
+    "commit": "1afa4edea80f4628cacaad9d015d241608d1beb0",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ResidualSplitPrimes.lean",
+    "sha256": "ac2a6c3b7205f43cb9395a57902b83da5940fd7ede221a99e896f7f04009c400",
+    "imports": [
+      "Mathlib.FieldTheory.Finite.Basic",
+      "Mathlib.Tactic.NormNum"
+    ],
+    "audit": [
+      "nonsquare40039",
+      "nonsquare40009",
+      "nonsquare40111",
+      "nonsquare40013"
+    ],
+    "stage": "new"
+  },
+  {
+    "name": "ResidualRareRefinement",
+    "commit": "1afa4edea80f4628cacaad9d015d241608d1beb0",
+    "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ten-residual-spectra/outsiders/quadratic-lean/ResidualRareRefinement.lean",
+    "sha256": "881ab5b34f396697acd2ca6aadc952bf6add5c9a8a526ad4d85ddb6e98e815ba",
+    "imports": [
+      "CollinearRare"
+    ],
+    "audit": [
+      "pair_le",
+      "lower_bound"
+    ],
+    "stage": "new"
+  }
+]
