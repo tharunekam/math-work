@@ -1,0 +1,66 @@
+name: Verify the bit-row distance-four leaf against the registered Erdos 64 statement
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-masked-seed-stock.yml'
+      - 'research/math-fleet/workers/w402/checker/masked-seed-stock/**'
+permissions:
+  contents: read
+env:
+  CANONICAL: 95c96a9a3710feb4fe097c569683dbd63032855b
+  W402_CHECKER_BLOB: e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e
+  W402_SOURCE: 6e6f3aab67eedb868d3f6537f996073dc59e7dfb
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  WORKER: evidence/research/math-fleet/workers/w402
+  LANE: leaf
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/checker/masked-seed-stock
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ env.W402_SOURCE }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Reassemble the exact leaf, replay the fixed finite certificate and lint the clean tree
+        run: python3 -I harness/research/math-fleet/workers/w402/checker/masked-seed-stock/prepare.py
+      - name: Check the new sparse helpers and run the unchanged upstream checker on the full leaf
+        run: bash harness/research/math-fleet/workers/w402/checker/masked-seed-stock/stock.sh
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-masked-distance-four-${{ github.run_id }}
+          path: |
+            packet/
+            result/
+          retention-days: 30

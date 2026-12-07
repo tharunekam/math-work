@@ -1,0 +1,122 @@
+{
+  "EndpointMasks": {
+    "path": "physical-replay/EndpointMasks.lean",
+    "sha256": "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34",
+    "exports": [
+      "W402.EndpointMasks.member_unionMasks",
+      "W402.EndpointMasks.endpoints_iff"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "TargetPruning": {
+    "path": "unseeded-pair/memo/TargetPruning.lean",
+    "sha256": "bd061564979f9c76e5fbfce54ad9b45d5983a21497299c682529f95e79f0e98e",
+    "imports": [
+      "EndpointMasks"
+    ],
+    "exports": [
+      "W402.EndpointMasks.eraseTarget_bit",
+      "W402.EndpointMasks.prune_keeps",
+      "W402.EndpointMasks.prune_removed",
+      "W402.EndpointMasks.pruneCycles_keeps",
+      "W402.EndpointMasks.pruneCycles_removed"
+    ]
+  },
+  "EndpointProgram": {
+    "sha256": "7ad115b5657dca71de72146e454075ac72baf50b17da6f56efd2382959eee577",
+    "exports": [
+      "W402.GrowthProgram.check_sound"
+    ],
+    "imports": [
+      "Init"
+    ],
+    "path": "physical-replay/EndpointProgram.lean"
+  },
+  "EndpointPlacement": {
+    "sha256": "87f352b7a0b9743d19a3fa3f7bd94f44a0a56839b69dd8482b84e78ff20697a8",
+    "exports": [
+      "W402.GrowthProgram.adjacent_add",
+      "W402.GrowthProgram.Placement.named",
+      "W402.GrowthProgram.Placement.fresh"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ],
+    "path": "physical-replay/EndpointPlacement.lean"
+  },
+  "MarkedCopy": {
+    "path": "physical-replay/MarkedCopy.lean",
+    "sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofCopy",
+      "W402.GrowthProgram.impossible_of_copy"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "OrientedCopy": {
+    "path": "unseeded-pair/memo/interchange/OrientedCopy.lean",
+    "sha256": "8d982e316535b7e60922c453842fa1fdb452a1d2dcd471481c1d885b76bb3b28",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofShape",
+      "W402.GrowthProgram.Placement.eitherCopy"
+    ],
+    "imports": [
+      "MarkedCopy"
+    ]
+  },
+  "RowClasses": {
+    "path": "unseeded-pair/RowClasses.lean",
+    "sha256": "a4c10587952cc33e0f5a6805a983f4db5777cb57d3dd12c6aaecc4379e64829f",
+    "exports": [
+      "W402.RowClasses.cluster_perm",
+      "W402.RowClasses.cluster_keys",
+      "W402.RowClasses.rowKey_bit",
+      "W402.RowClasses.groups_nodup",
+      "W402.RowClasses.groups_rows"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ]
+  },
+  "SparsePositive": {
+    "path": "unseeded-pair/memo/interchange/sparse/SparsePositive.lean",
+    "sha256": "1e0bda044a0f2874a65ecfe24991ea706fdc91c47c17b60ae9b593f7292f6fcc",
+    "exports": [
+      "W402.GrowthProgram.allSetBits_sound",
+      "W402.GrowthProgram.sparseEdges_sound"
+    ],
+    "imports": [
+      "OrientedCopy",
+      "RowClasses",
+      "TargetPruning"
+    ]
+  },
+  "MaskPaths": {
+    "path": "unseeded-pair/memo/masked/MaskPaths.lean",
+    "sha256": "19eca5288082413c4790d26da6d4b840e9cac3edce76a6696d9efc822bd4d620",
+    "exports": [
+      "W402.EndpointMasks.withoutBits_bit",
+      "W402.EndpointMasks.scanRow_removed",
+      "W402.EndpointMasks.pruneRows_removed",
+      "W402.EndpointMasks.pruneRowCycles_removed"
+    ],
+    "imports": [
+      "TargetPruning"
+    ]
+  },
+  "SparseShape": {
+    "path": "unseeded-pair/memo/adaptive/positive/SparseShape.lean",
+    "sha256": "d153fd46d579ebe84428f7b19a54780c168c2047e1e2946b41168d843f7a555b",
+    "exports": [
+      "W402.GrowthProgram.imageBits_sound",
+      "W402.GrowthProgram.sparseEither_sound"
+    ],
+    "imports": [
+      "SparsePositive"
+    ]
+  }
+}
