@@ -1,0 +1,78 @@
+name: Two ranked frequent lengths in a diameter lens
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - '.github/workflows/w50-pencils-two-ranked-lengths.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/pinned-pencils/research/*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-two-rank-pencils.py'
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/pinned-pencils
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3d511299864e5cdb9d16ac6c45dfd546b9129b57
+          path: roots
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/pencils/
+            research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-rank/
+            research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3569afcd39078aef29c4203a16cdda369af4012c
+          path: rank-provider
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-rank/PencilRankBudget.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilPinnedObstruction.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: eaa7d9e2bb27066f8f2a5a5493a2b67039912812
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+            reductions
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load stock Lean 4.33.1
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib for the unchanged upstream root and reduction
+        working-directory: formal
+        run: |
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Verify the two-rank obstruction and the sharp high-radius deletion bounds
+        working-directory: formal
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-two-rank-pencils.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-two-rank-and-high-spokes
+          path: two-rank-result/
