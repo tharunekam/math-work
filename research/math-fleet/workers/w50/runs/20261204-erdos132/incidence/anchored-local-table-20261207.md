@@ -1,0 +1,7 @@
+# Anchored local-to-global finite-profile recognition
+
+A fixed normalized anchor pair (0,0),(1,0) determines the horizontal marks x_i from two squared lengths. The remaining symmetric residual is an outer square y_i y_j. The new gluing result does not assume symmetry: if every restriction to three indices admits such a factor, choose a nonzero diagonal pivot, obtain its square root from the local singleton, and reconstruct every coordinate by dividing the pivot column by this root. If all diagonal entries vanish, every entry vanishes. This proves a five-site anchored local criterion, over any field of characteristic other than two, and uniqueness up to global reflection. It is a certificate criterion, not a rare-distance lower bound.
+
+Pair tests alone do not suffice: three unit heights with every pair prescribed opposite signs are individually consistent but globally inconsistent. The integer witness table in the replay makes this obstruction explicit with distinct positive real off-diagonal distances. Only restrictions containing both fixed anchors are claimed here.
+
+The Lean source and reproducible arithmetic replay are staged; the pinned stock-kernel workflow must pass before recording kernel acceptance. The anchored composition depends on the earlier PrimeDistanceTable module, whose verification was still queued on inspection. No root or delivery ownership changes, no upstream submission.
