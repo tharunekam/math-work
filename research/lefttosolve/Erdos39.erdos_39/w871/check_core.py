@@ -87,6 +87,8 @@ TARGETS = {
     "PeakDipRate": ("Erdos39.PeakDipRate", ["peaks_and_dips"]),
     "UnspentAdjacentGaps": ("Erdos39.UnspentAdjacentGaps", ["mem_missing", "missing_nodup", "small_budget", "extension_bound", "all_in_interval"]),
     "GapWeightBudget": ("Erdos39.GapWeightBudget", ["budget"]),
+    "DenseWindowMoments": ("Erdos39.DenseWindowMoments", ["finite_cauchy", "first_moment", "second_moment", "window_pair_bound", "window_pair_bound_interval", "cancel_window_width"]),
+    "DensePrefixPowers": ("Erdos39.DensePrefixPowers", ["bound"]),
     "InfiniteGreedy": ("Erdos39.InfiniteGreedy",
                        ["mark_bounds", "mark_increasing", "range_sidon", "infinite_sidon_cubic", "cubic_cutoff"]),
     "SparseAnchorRatio": ("Erdos39.SparseAnchor",

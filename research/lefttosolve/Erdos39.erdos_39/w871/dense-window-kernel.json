@@ -1,0 +1,40 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T01:37:52.700656+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "DenseWindowMoments.lean": "ca55a309ed3b6f31a2d08527db492a1f2153ee994ce0bdbffc04d5d72fafeec7",
+    "DenseWindowMomentsAudit.lean": "86b3841560a4d29323de94312159a316abc10536f32a570ccf18cefb12fdcc76"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "DenseWindowMoments.olean",
+        "DenseWindowMoments.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "cac6accc7aa1fcb82f6da39a5ef43e82e6f96b3511a5f5b52fe58e107a8461f9"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "DenseWindowMomentsAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.DenseWindowMoments.finite_cauchy' depends on axioms: [propext, Quot.sound]\n'Erdos39.DenseWindowMoments.first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.DenseWindowMoments.second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.DenseWindowMoments.window_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.DenseWindowMoments.window_pair_bound_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.DenseWindowMoments.cancel_window_width' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

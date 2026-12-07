@@ -1,0 +1,44 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T01:38:18.563550+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": ".:.."
+  },
+  "files": {
+    "DensePrefixPowers.lean": "31d0025daf0d5aec4466a908426bc01b89b99ed5cac01b722319bf4aaacfe3f0",
+    "DensePrefixPowersAudit.lean": "3bc2a55e84864f26d64884277c35ab58622873c247f24b6eba5746538199408f"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        "DensePrefixPowers.olean",
+        "DensePrefixPowers.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "96e05b524e7acd4dc9b8e418bebfbceaa8a1cbc6e35c201c53427a8ded27486b"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "DensePrefixPowersAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.DensePrefixPowers.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
