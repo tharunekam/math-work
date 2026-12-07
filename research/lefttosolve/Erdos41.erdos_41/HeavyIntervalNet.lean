@@ -94,13 +94,13 @@ theorem separated_mass (atoms : Finset Int) (w : Int → ℝ) (positive : ∀ x�
 theorem finite (atoms : Finset Int) (w : Int → ℝ) (positive : ∀ x∈atoms,0≤w x)
     (η : ℝ) (nonneg : 0≤η) (R : Finset Interval) (valid : ∀ I∈R,I.1≤I.2)
     (heavy : ∀ I∈R,η≤mass atoms w I) :
-    ∃ T : Finset Int,(T.card:ℝ)*η≤∑ x ∈ atoms,w x ∧ ∀ I∈R,∃ t∈T,Inside I t := by
+    ∃ T : Finset Int,(T.card:ℝ)*η≤(∑ x ∈ atoms,w x) ∧ ∀ I∈R,∃ t∈T,Inside I t := by
   obtain ⟨W,sub,sep,hit⟩ := greedy R valid
   let T := W.image Prod.snd
   have card : (T.card:ℝ)≤W.card := by
-    exact_mod_cast (show T.card≤W.card from Finset.card_image_le)
+    exact Nat.cast_le.mpr (show T.card≤W.card from Finset.card_image_le)
   have lower : (W.card:ℝ)*η≤∑ I ∈ W,mass atoms w I := calc
-    _ = ∑ _I ∈ W,η := by simp
+    _ = ∑ _I ∈ W,η := by simp [nsmul_eq_mul]
     _ ≤ _ := Finset.sum_le_sum (fun I hi => heavy I (sub hi))
   refine ⟨T,((mul_le_mul_of_nonneg_right card nonneg).trans lower).trans
     (separated_mass atoms w positive W sep),?_⟩
