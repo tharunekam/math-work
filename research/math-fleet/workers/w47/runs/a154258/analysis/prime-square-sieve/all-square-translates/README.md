@@ -21,3 +21,9 @@ Every one of the 8,007,072 input integers has an eligible odd prime summand stri
 There is always a prime summand p≥m²−6,488,580. This constant is best possible in the surveyed range. For m=1,860,757 and h=188,497=F₂₄+F₁₄², the largest possible prime is m²−6,488,580. Its witness uses F₈+F₁₈². The complete numerical receipt is neighboring-verification.json.
 
 Lean 4.33.1 has now checked both universal upper bounds with warnings fatal. Each theorem allows arbitrary Fibonacci indices. The two proofs rule out every larger eligible odd prime using proper factors. Their module-by-module source hashes, compiler command lines, output, and zero exit statuses appear in universal-prime-upper-native.json.
+
+## Prime-free neighborhoods of prime squares
+
+For every integer radius B and threshold L there is a prime m>L such that the closed interval [m²−B,m²+B] contains no prime. Choose a prime a>B+2. Set Q equal to the product of a²−d and a²+d for all 1≤d≤B. Every factor is coprime to a. Dirichlet's theorem provides arbitrarily large primes m congruent to a modulo Q. Each m²±d then has the proper divisor a²±d, and m divides the center. This rules out any absolute window, including 6,488,580, as a universal witness bound.
+
+It follows that for any Fibonacci index limits S,T, any block length H, and any threshold L, one can choose a single prime m>L such that every prime representation of each m²+h for 0≤h≤H has s>S or t>T. Apply the prime-free interval with radius F_S+F_T²+H. The argument also covers representations without the original parity restriction. PrimeSquareGap.lean and PrimeSquareIndexEscape.lean have been checked in Lean 4.33.1 with only the stock axioms reported in their native receipts. They take the standard Dirichlet theorem as an explicit premise. PrimeSquareDirichlet.lean connects this premise to Mathlib's Nat.forall_exists_prime_gt_and_modEq. The unbounded representation problem remains open.
