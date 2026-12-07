@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w248/structure/congruence-counting/SingularSections.lean'
       - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-singular-sections.cjs'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/verify-all-affine-moduli.cjs'
       - '.github/workflows/w248-singular-sections.yml'
 permissions:
   contents: read
@@ -27,6 +28,8 @@ jobs:
           src=research/math-fleet/workers/w248/structure/congruence-counting
           node "$src/verify-singular-sections.cjs" > receipt/census.json
           python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2]))' receipt/census.json "$src/singular-section-census.json"
+          node "$src/verify-all-affine-moduli.cjs" > receipt/composite.json
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2]))' receipt/composite.json "$src/all-affine-moduli-census.json"
           cp "$src/SingularSections.lean" receipt/
       - name: Check the fourth-order marked exterior injection with stock Lean
         shell: bash
