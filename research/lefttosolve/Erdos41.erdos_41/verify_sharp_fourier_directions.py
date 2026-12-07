@@ -21,7 +21,9 @@ def admissible(h,row):
                 continue
             primitive=Counter(m*a-n*b for a,b in product(row,repeat=2) if a!=b)
             all_values=Counter(m*a-n*b for a,b in product(row,repeat=2))
-            assert max(primitive.values())<=1 and max(all_values.values())<=2
+            sums = {m*a+n*b for a,b in product(row,repeat=2)}
+            assert max(primitive.values()) == max(all_values.values()) == 1
+            assert len(sums) == len(row)**2
             out.append([m,n,max(primitive.values()),max(all_values.values())])
     return out
 
