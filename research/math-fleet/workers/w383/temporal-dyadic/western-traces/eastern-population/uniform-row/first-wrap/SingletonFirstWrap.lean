@@ -12,7 +12,7 @@ def evolution (f:Int→Bool) : Nat→Int→Bool
   | t+1=>fun z=>evolution f t (z-1) ^^ (evolution f t z || evolution f t (z+1))
 
 private theorem alternates {a b c:Bool} (different:b≠c) : (a=c ↔ a≠b) := by
-  cases a <;> cases b <;> cases c <;> decide +revert
+  cases a <;> cases b <;> cases c <;> simp_all
 
 /-- The first time the nonzero copies of the singleton can reach the origin.
 All cells on the deciding ray belong to the genuine unwrapped orbit. -/
@@ -25,7 +25,7 @@ theorem compare_cone (x y:Nat→Int→Bool) (ux:RuleLaw x) (uy:RuleLaw y) (n:Nat
   have left:=west_endpoint u y lu uy n 0 (by
     change decide (0-(n:Int)=0 ∨ 0-(n:Int)=(n:Int))≠y 0 (0-(n:Int))
     rw [wrap _ (by omega) (by omega)]
-    simp [show 0-(n:Int)≠0 by omega,show 0-(n:Int)≠(n:Int) by omega])
+    simp <;> omega)
     (by
       intro v lo hi
       change decide (v=0 ∨ v=(n:Int))=y 0 v
@@ -33,7 +33,7 @@ theorem compare_cone (x y:Nat→Int→Bool) (ux:RuleLaw x) (uy:RuleLaw y) (n:Nat
       simp [show v≠ -(n:Int) by omega])
   have right:=east_endpoint x u ux lu n 0 (by
     change x 0 (0+(n:Int))≠decide (0+(n:Int)=0 ∨ 0+(n:Int)=(n:Int))
-    rw [single];simp [show (n:Int)≠0 by omega])
+    rw [single];simp <;> omega)
     (by
       intro v lo hi
       change x 0 v=decide (v=0 ∨ v=(n:Int))
