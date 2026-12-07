@@ -97,12 +97,19 @@ def main():
                 run(sys.executable,GEOMETRY/"verify-glued-planes.py",work,"complete",t)
                 assert digest((work/f"projected-plane-{t}.bin").read_bytes())==expected[t]["full_mask_sha256"]
                 assert digest((work/f"projected-new-{t}.bin").read_bytes())==expected[t]["delta_sha256"]
+                run(sys.executable,GEOMETRY/"audit-plane-delta.py",work,t)
                 physical=True
             output=work/f"selection-{t}.json";args=[sys.executable,HERE/"find-compatible-36.py",work,bank,t,output,cfg["nodes_per_segment"]]
             if prior is not None:
                 previous=work/"previous.json";previous.write_text(json.dumps(prior));args.append(previous)
             run(*args)
             q=json.loads(output.read_text());q["segment"]=segment;q["request_source"]=cfg["source_commit"]
+            projections=(work/f"geometry-new-signed-{t}.json").read_bytes();projection=json.loads(projections)
+            assert projection["sha256_delta"]==expected[t]["delta_sha256"]
+            q["new_physical_exteriors"]=projection["new_exteriors"]
+            q["independent_full_projection_sha256"]=digest(projections)
+            witness={(a,v):line for axes,v,line in projection["effective_families"] for a in axes}
+            q["added_geometric_row_witnesses"]=[[a,v,witness[a,v]] for a,v in sorted({(a,v) for _,_,a,v in q["removed_by_gluing"]}) if (a,v) in witness]
             body=(json.dumps(q,separators=(",",":"))+"\n").encode()
             check_saved(body,t,segment,expected[t])
             put(relative,body,f"mo-460505: D41={t} native-host compatibility {q['status']} after {q['nodes_total']} candidate choices")
