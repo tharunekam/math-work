@@ -165,4 +165,62 @@ theorem arbitrary_finite_plus_periodic (cs : List ℕ) (hc : ∀ c ∈ cs, 0 < c
     fun k l h => ((quarter_plane_protected k l h).transfer hB hmle hm).nonprime (by positivity),
     fun t => ((lower_diagonal_protected t).transfer hB hmle hm).nonprime (by positivity)⟩
 
+
+def enlargedModulus : ℕ := 2446025221773956749641352067531010
+
+def middleResidue : ℕ := 1051009078428736115045390774100643
+
+def enlargedSeed : ℕ := 661711193053009455178086077101207
+
+private def middleDivisor (i : Fin 36) : ℕ :=
+  if i.val % 3 = 0 then 43
+  else if i.val % 6 = 1 then 31
+  else if i.val % 12 = 4 then 13
+  else if i.val % 12 = 10 then 97
+  else if i.val % 9 = 2 then 19
+  else if i.val % 9 = 5 then 2467
+  else if i.val % 18 = 8 then 46441
+  else if i.val = 17 then 73
+  else 541
+
+private theorem middle_rows : ∀ i : Fin 36,
+    1 < middleDivisor i ∧ middleDivisor i ≤ middleResidue ∧
+    middleDivisor i ∣ enlargedModulus ∧ 6 ^ 36 ≡ 1 [MOD middleDivisor i] ∧
+    middleDivisor i ∣ 6 ^ i.val * middleResidue + 1 := by decide
+
+theorem middle_diagonal_protected (t : ℕ) : Protected enlargedModulus middleResidue (6 ^ t) := by
+  let i : Fin 36 := ⟨t % 36, Nat.mod_lt _ (by decide)⟩
+  obtain ⟨h1, h2, hp, hper, hrow⟩ := middle_rows i
+  have he := ((power_mod_period hper t).mul_right middleResidue).add_right 1
+  exact ⟨middleDivisor i, h1, h2, hp, (Nat.ModEq.dvd_iff he (dvd_refl _)).2 hrow⟩
+
+/-- A quarter of the exponent plane, all three adjacent diagonals, and any
+prescribed finite positive coefficients share a single seventh-power multiplier. -/
+theorem finite_plus_three_diagonals (cs : List ℕ) (hc : ∀ c ∈ cs, 0 < c) :
+    ∃ y : ℕ, 2 ≤ y ∧ (y ^ 7).Coprime 6 ∧
+      (∀ c ∈ cs, ¬ (c * y ^ 7 + 1).Prime) ∧
+      (∀ k l : ℕ, l % 4 = (k + 1) % 4 → ¬ (2 ^ k * 3 ^ l * y ^ 7 + 1).Prime) ∧
+      (∀ t : ℕ, ¬ (6 ^ t * 2 * y ^ 7 + 1).Prime) ∧
+      (∀ t : ℕ, ¬ (6 ^ t * y ^ 7 + 1).Prime) := by
+  obtain ⟨y, B, hle, hy, hAB, _, hprotected⟩ :=
+    finite_extension 7 (by decide) cs enlargedModulus enlargedSeed (by decide) (by decide) hc
+  have hlarge : y ^ 7 ≡ middleResidue [MOD enlargedModulus] :=
+    (hy.pow 7).trans (by decide : enlargedSeed ^ 7 ≡ middleResidue [MOD enlargedModulus])
+  have hle' : middleResidue ≤ y ^ 7 :=
+    (show middleResidue ≤ enlargedSeed ^ 7 by decide).trans (Nat.pow_le_pow_left hle 7)
+  have hdiv : modulus ∣ enlargedModulus := by decide
+  have hsmall : y ^ 7 ≡ m [MOD modulus] :=
+    (Nat.ModEq.of_dvd hdiv hlarge).trans (by decide : middleResidue ≡ m [MOD modulus])
+  have hle'' : m ≤ y ^ 7 := (show m ≤ middleResidue by decide).trans hle'
+  have hres : y ^ 7 % 6 = 1 :=
+    (Nat.ModEq.of_dvd (by decide : 6 ∣ modulus) hsmall).trans (by decide : m ≡ 1 [MOD 6])
+  have hcop : (y ^ 7).Coprime 6 := by
+    rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_comm, Nat.gcd_rec, hres]
+    decide
+  exact ⟨y, (show 2 ≤ enlargedSeed by decide).trans hle, hcop,
+    fun c h => (hprotected c h).nonprime (hc c h),
+    fun k l h => ((quarter_plane_protected k l h).transfer (dvd_trans hdiv hAB) hle'' hsmall).nonprime (by positivity),
+    fun t => ((lower_diagonal_protected t).transfer (dvd_trans hdiv hAB) hle'' hsmall).nonprime (by positivity),
+    fun t => ((middle_diagonal_protected t).transfer hAB hle' hlarge).nonprime (by positivity)⟩
+
 end Erdos203Work
