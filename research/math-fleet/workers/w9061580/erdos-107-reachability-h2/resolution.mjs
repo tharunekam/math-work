@@ -44,4 +44,4 @@ function caseProof(j,withReplay=true){
 }
 function statistics(r){return {j:r.j,w:r.w,mask:r.mask,size:r.rows.length,parents:r.rows.reduce((s,z)=>s+z[0].length,0),extra:r.rows.reduce((s,z)=>s+z[1].length,0),max:Math.max(...r.rows.map(z=>z[0].length))}}
 
-export {caseProof,replayResolution,statistics};
+export {caseProof,resolveProof,replayResolution,statistics};
