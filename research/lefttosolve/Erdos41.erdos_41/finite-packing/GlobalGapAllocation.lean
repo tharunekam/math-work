@@ -1,6 +1,6 @@
 module
 prelude
-public import EndpointSignedLabels
+public import PairWindowBudget
 public import Init.ByCases
 
 @[expose] public section
@@ -36,6 +36,18 @@ private theorem recover (r s : Ticket) (same : canonical r = canonical s) (side 
   obtain ⟨d,e,f⟩ := s
   by_cases ab : a≤b <;> by_cases de : d≤e <;>
     simp [canonical, first, ab, de] at same side <;> simp_all
+
+private theorem avoids (P : Nat → Prop) (uniq : ListTripleBridge.Unique P) (r : Ticket)
+    (v : proper P r) (a : Nat) (ha : P a) : value r ≠ (a:Int) := by
+  obtain ⟨hx,hy,hz,zx,zy⟩ := v
+  intro e
+  unfold value at e
+  have perm := uniq [r.minus,r.anchor,r.plus] [r.minus,r.minus,a]
+    (ListTripleBridge.support_three hz hx hy) (ListTripleBridge.support_three hz hz ha)
+    rfl rfl (by simp only [List.sum_cons,List.sum_nil,Nat.add_zero]; omega)
+  have hm := perm.cons_inv.mem_iff.mpr (show r.minus∈[r.minus,a] from .head _)
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at hm
+  exact hm.elim zx zy
 
 /-- Ordered signed records on either orientation fit beside all original sites. -/
 private theorem one_side (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
@@ -76,8 +88,7 @@ private theorem one_side (P : Nat → Prop) (uniq : ListTripleBridge.Unique P)
     obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hy
     have va := site a ha
     have vr := adm r hr
-    apply EndpointSignedLabels.avoids_site P uniq _ (canonical_valid P r vr.1) a va.1
-    rw [canonical_value]
+    apply avoids P uniq r vr.1 a va.1
     have ks := va.2
     have kr := vr.2.2
     change ((a:Int)-u).toNat=(value r-u).toNat at eq
