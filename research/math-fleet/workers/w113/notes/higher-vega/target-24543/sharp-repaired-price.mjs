@@ -35,7 +35,7 @@ function rationalGreedyPortfolio(V,S,pol,y,raw) {
  return null;
 }
 
-export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null}={}) {
+export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null,onDual=null}={}) {
  const V=poly.vertices,N=V.length,n=poly.sites.length,idx=poly.sites.map((_,i)=>i),B=blocks(poly,adj),S=V.map(v=>v.reduce((s,x)=>s+x)),table=new Map();
  function mass(m){if(!table.has(m))table.set(m,Int32Array.from(V,v=>v.reduce((s,x,j)=>s+x*(m>>j&1),0)));return table.get(m);}
  const pol=[],signatures=new Set();
@@ -62,7 +62,10 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedP
  for(let it=0;it<110;it++){const mat=rows.map(r=>cols.map(k=>price(r)[k])),z=LP(mat,rows.map(()=>1),cols.map(()=>1));if(z.s!==0)return {top:[]};
  const y=z.x.map((t,i)=>[cols[i],t/z.val]).filter(t=>t[1]>1e-9);
  if(1/z.val>1+1e-8){const ranking=pol.map((_,k)=>[k,rows.reduce((s,r,j)=>s+z.dual[j]*price(r)[k]/z.val,0)]).sort((a,b)=>a[1]-b[1]);
- const choices=ranking.filter(([k,c])=>!colSet.has(k)&&c<1/z.val-1e-8).slice(0,7);if(!choices.length)return {top:ranking.slice(0,32).map(t=>pol[t[0]])};for(const [k] of choices)ac(k);continue;}
+ const choices=ranking.filter(([k,c])=>!colSet.has(k)&&c<1/z.val-1e-8).slice(0,7);if(!choices.length){
+   if(onDual)onDual(rows.flatMap((row,j)=>z.dual[j]>1e-8?[{i:Math.floor(row/N),j:row%N,weight:z.dual[j]/z.val}]:[]));
+   return {top:ranking.slice(0,32).map(t=>pol[t[0]])};
+ }for(const [k] of choices)ac(k);continue;}
  const bad=[];function test(i,j){let u=0;for(const [k,w] of y)u+=w*raw(i,j,k);const v=25*u/(4*S[i]*S[j]);if(v>1+1e-8&&(bad.length<7||v>bad.at(-1)[0])){bad.push([v,i,j]);bad.sort((a,b)=>b[0]-a[0]);if(bad.length>7)bad.pop();}}
  if(N>115){for(let i=0;i<N;i++)test(i,i);for(let q=0;q<2000;q++)test(random()*N|0,random()*N|0);}
  if(!bad.length)for(let i=0;i<N;i++)for(let j=0;j<=i;j++)test(i,j);

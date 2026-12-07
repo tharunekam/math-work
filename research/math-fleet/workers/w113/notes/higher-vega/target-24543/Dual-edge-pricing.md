@@ -1,0 +1,11 @@
+# Exact price certificates after a midpoint subdivision
+
+The physical graph on mask 24543 has thirteen vertices. A chart is the normalized convex hull of its listed nonnegative integer rays. Each positive chart carries a lottery over feasible half-mass choices. The original verifier checks every polarized pair of corners with integer arithmetic.
+
+At a failed restricted pricing problem, `quickPriceCone` can report an active positive dual weight for a cross term between two distinct rays. We use that weight only to select an edge. For primitive rays a,b with coordinate sums A,B, form the primitive integer representative of Ba+Ab. Its normalized point is the midpoint of a/A and b/B. Replace a by the midpoint in the first child and b by the midpoint in the second. The two normalized closed child hulls cover the original: in any convex representation, pair as much of the two original coefficients as possible. The paired mass goes to the midpoint; at least one of the two original coefficients vanishes. This works even when the charts are not simplices. The original verifier reconstructs the midpoint and checks both children independently.
+
+`priceByEdgeSubdivision(adj, {sites,vertices}, {extended:true, sharpPolicies, seedPolicies, maxDepth})` in `price-edge-subdivision.mjs` returns a complete portfolio or bisection tree, or null. It works with the same physical inputs as `quickPriceCone`. Neither the active rows nor the floating-point LP status enters the proof.
+
+In original root 101, owner 2567, the true pull path `[8,43]` has 199 rays. Splitting the normalized edge with corner indices 3 and 1 produces two complete 199-corner charts with 11 and 6 lottery terms. Each child checks 19,900 unordered pairs with repetition. The source of this whole-chart tree is `confirmed-dual-bisect-199.json`. The native Node discovery reproduced it byte for byte. The unchanged original checker accepted the enclosing partial root with 50 positive charts, 1,470,162 exact pair controls, and 83 outstanding charts. The replayable root is `checkpoints/root-101.json` and its exact counts are in `checkpoints/receipt-101.json`.
+
+The same rule also closed all five previously open charts (100,100,103,103,139 rays) from the longer geometric subdivision of this 199-corner hull. The two-chart certificate is sufficient for the whole hull.
