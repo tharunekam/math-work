@@ -1,0 +1,18 @@
+function incidenceCensus(n,lastCoefficient){
+ const N=3**n,A=Array(n).fill(1);A[n-1]=lastCoefficient;
+ const V=Array.from({length:N},(_,x)=>Array.from({length:n},(_,j)=>Math.floor(x/(3**j))%3));
+ const code=(v,sg)=>v.reduceRight((a,k)=>a*3+((3+sg*k)%3),0),rep=v=>Math.min(code(v,1),code(v,-1)),dot=(a,b)=>a.reduce((p,x,i)=>p+x*b[i]*A[i],0)%3;
+ const iso=[];for(let x=1;x<N;x++)if(x===rep(V[x])&&dot(V[x],V[x])===0)iso.push(x);
+ let lines=new Map;for(let i=0;i<iso.length;i++)for(let j=i+1;j<iso.length;j++){let p=iso[i],q=iso[j];if(dot(V[p],V[q])!==0)continue;
+ let line=[p,q,...[1,-1].map(k=>rep(V[p].map((v,d)=>(v+3+k*V[q][d])%3)))].sort((x,y)=>x-y);if(line[0]===p&&line[1]===q)lines.set(line.join(','),line);}
+ const ptLines=new Map(iso.map(p=>[p,0])),L2=new Map;for(let L of lines.values()){for(let p of L)ptLines.set(p,ptLines.get(p)+1);
+ let other=0;for(let t of iso)if(!L.includes(t)&&dot(V[t],V[L[0]])===0&&dot(V[t],V[L[1]])===0)other++;if(other%9!==0)throw Error('projective plane complement');L2.set(L.join(','),other/9);}
+ const planes=[...L2.values()].reduce((a,b)=>a+b,0)/13,ptPlanes=new Map(iso.map(p=>[p,0]));for(let [k,L] of lines)for(let p of L)ptPlanes.set(p,ptPlanes.get(p)+L2.get(k)/4);
+ function spectrum(a){return Object.fromEntries([...new Set(a)].sort((x,y)=>x-y).map(n=>[n,a.filter(x=>x===n).length]));}
+ return {rank:n,last_coefficient:lastCoefficient,projective_singular_points:iso.length,singular_lines:lines.size,singular_planes:planes,lines_per_point:spectrum([...ptLines.values()]),planes_per_line:spectrum([...L2.values()]),planes_per_point:spectrum([...ptPlanes.values()])};
+}
+const actual=[];
+for(let n=1;n<=7;n++)for(let t of (n%2?[1]:[1,2]))actual.push(incidenceCensus(n,t));
+const expected=[{"rank":1,"last_coefficient":1,"projective_singular_points":0,"singular_lines":0,"singular_planes":0,"lines_per_point":{},"planes_per_line":{},"planes_per_point":{}},{"rank":2,"last_coefficient":1,"projective_singular_points":0,"singular_lines":0,"singular_planes":0,"lines_per_point":{},"planes_per_line":{},"planes_per_point":{}},{"rank":2,"last_coefficient":2,"projective_singular_points":2,"singular_lines":0,"singular_planes":0,"lines_per_point":{"0":2},"planes_per_line":{},"planes_per_point":{"0":2}},{"rank":3,"last_coefficient":1,"projective_singular_points":4,"singular_lines":0,"singular_planes":0,"lines_per_point":{"0":4},"planes_per_line":{},"planes_per_point":{"0":4}},{"rank":4,"last_coefficient":1,"projective_singular_points":16,"singular_lines":8,"singular_planes":0,"lines_per_point":{"2":16},"planes_per_line":{"0":8},"planes_per_point":{"0":16}},{"rank":4,"last_coefficient":2,"projective_singular_points":10,"singular_lines":0,"singular_planes":0,"lines_per_point":{"0":10},"planes_per_line":{},"planes_per_point":{"0":10}},{"rank":5,"last_coefficient":1,"projective_singular_points":40,"singular_lines":40,"singular_planes":0,"lines_per_point":{"4":40},"planes_per_line":{"0":40},"planes_per_point":{"0":40}},{"rank":6,"last_coefficient":1,"projective_singular_points":112,"singular_lines":280,"singular_planes":0,"lines_per_point":{"10":112},"planes_per_line":{"0":280},"planes_per_point":{"0":112}},{"rank":6,"last_coefficient":2,"projective_singular_points":130,"singular_lines":520,"singular_planes":80,"lines_per_point":{"16":130},"planes_per_line":{"2":520},"planes_per_point":{"8":130}},{"rank":7,"last_coefficient":1,"projective_singular_points":364,"singular_lines":3640,"singular_planes":1120,"lines_per_point":{"40":364},"planes_per_line":{"4":3640},"planes_per_point":{"40":364}}];
+if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('polar incidence mismatch');
+console.log(JSON.stringify(actual));
