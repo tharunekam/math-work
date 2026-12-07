@@ -1,5 +1,5 @@
 import MathFleet.W406.TraceRatio
-import MathFleet.W114.OneStep
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 /-! TheBarLab's registered finite-43 edge has an exact rational multiplier.
 This identifies terminal vertices over an arbitrary registered trace from
@@ -24,10 +24,10 @@ theorem registered_step {c D k j p : ℕ} {X U : Finset ℕ} {ps : List ℕ}
   have factored : 2^k * a = p+1 := by
     simpa only [a, Nat.mul_assoc] using factor
   have pos : 0 < a := by
-    by_contra! zero
-    have vanished : a = 0 := by omega
-    rw [vanished, Nat.mul_zero] at factored
-    omega
+    by_cases vanished : a = 0
+    · rw [vanished, Nat.mul_zero] at factored
+      omega
+    · omega
   have powers : 3^(c-j+1) * 3^j = (3:ℕ)^(c+1) := by
     rw [← pow_add]
     congr 1
@@ -39,8 +39,8 @@ theorem registered_step {c D k j p : ℕ} {X U : Finset ℕ} {ps : List ℕ}
   · dsimp only [twiceK, a]
     rw [Finset.prod_insert fresh]
     calc
-      _ = 2*p*(3^(c-j+1)*3^j)*((∏ f ∈ X \ U,f)*(∏ f ∈ U,f)) := by ring
-      _ = _ := by rw [powers, products]; ring
+      _ = 2*p*(3^(c-j+1)*3^j)*((∏ f ∈ X \ U,f)*(∏ f ∈ U,f)) := by ac_rfl
+      _ = _ := by rw [powers, products]; ac_rfl
 
 /-- The certificate's original numbers reduce to the coprime ratio
 `8388608 / 8889777`. A terminal trace crosses its reciprocal. -/
