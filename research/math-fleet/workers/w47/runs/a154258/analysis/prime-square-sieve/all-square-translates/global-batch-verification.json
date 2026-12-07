@@ -1,0 +1,98 @@
+{
+  "scope": "Integer verification for every entry in every prime menu, independent of the 37 Lucas traces",
+  "mathematics": "For each listed p, 2,097,153<p<(2,097,153)^2 and p divides P. The identity F*inverse=1 mod P with F=(2,097,153)! excludes every nontrivial divisor of p up to its square root.",
+  "primary": {
+    "command": [
+      "/home/agent/sun-prime-work/global-batch/all-menu-trial",
+      "/home/agent/sun-prime-work/coordinate-menus.txt",
+      "/home/agent/sun-prime-work/global-batch/replay"
+    ],
+    "source_sha256": "3cf6712dfeb7b995fa01886f14961ff59d078b8cba28ead09d3c1878d24d12c1",
+    "exit": 0,
+    "stdout": "roots 18587 factors 1010891 minimum 495292847597 maximum 3999972000029 factorial_top 2097153 product_bits 42092037 factorial_bits 41014675 inverse_bits 42092033 checked_residue 1\n",
+    "stderr": "built 1010891 prime candidates, 42092037 product bits\nbuilt interval product: 41014675 bits\n",
+    "seconds": 85.478,
+    "maxrss": 106152
+  },
+  "independent": {
+    "command": [
+      "/home/agent/sun-prime-work/global-batch/independent",
+      "/home/agent/sun-prime-work/coordinate-menus.txt",
+      "/home/agent/sun-prime-work/global-batch"
+    ],
+    "exit": 0,
+    "stdout": "roots 18587 candidates 1010891 min 495292847597 max 3999972000029 factorial_prime_powers 155611 quotient_bits 41014670 exact_difference 1\n",
+    "stderr": "",
+    "seconds": 15.236,
+    "maxrss": 103752
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "source_hashes": {
+    "all_menu_trial.cpp": "3cf6712dfeb7b995fa01886f14961ff59d078b8cba28ead09d3c1878d24d12c1",
+    "check_all_menu_trial.cpp": "5b8f4c43edac298bd6ededc599dc1a41caca0629645339cbf0bbe82377bcbac2"
+  },
+  "inputs_and_outputs": {
+    "factorial.mpz": {
+      "bytes": 5126839,
+      "sha256": "08e998718e5e19567da7038d97e28d312e354783c711a5826ce1957e69b87b8f"
+    },
+    "menu-product.mpz": {
+      "bytes": 5261509,
+      "sha256": "1bfbb71cb2b3b263571874b3a938d857a8a8ab81cf3f7f28207a73bb2c734b39"
+    },
+    "factorial-inverse.mpz": {
+      "bytes": 5261509,
+      "sha256": "0e91278aa8db97bd515dfda4406c788e0e69517b13b605ec2dab6ac159ccb61a"
+    }
+  },
+  "menus_sha256": "62f41573992e28e937c6f07127bcd2317f6b735deea88cf8164561038e1e63e6",
+  "kernel_status": "The generic block-product exclusion theorem and batch primality theorem passed Lean; the complete 42-million-bit equality and factorial source link are separate checks in progress.",
+  "kernel_lemma": {
+    "source_sha256": "b0d6713b950ec6913a21153d32f24d4633feb6e79cf07ef4f563122ff3ec3776",
+    "log": "'SunA154258.BatchTrial.factor' depends on axioms: [propext, Quot.sound]\n'SunA154258.BatchTrial.excludes' depends on axioms: [propext, Quot.sound]\n'SunA154258.BatchTrial.prime_of_product' depends on axioms: [propext, Quot.sound]\n",
+    "command": [
+      "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "BatchTrial.olean",
+      "BatchTrial.lean"
+    ],
+    "lean": "4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "cwd": "/home/agent/sun-prime-work",
+    "exit": 0,
+    "peak_kib": 169932,
+    "seconds": 1.157,
+    "verifiedAt": "2026-12-07T16:41:53.750194+00:00"
+  },
+  "inverse_parts": [
+    {
+      "name": "inverse.part-00",
+      "git_blob": "863a16d0c894bd88f58c1a7e1abbce6ed4e0f401"
+    },
+    {
+      "name": "inverse.part-01",
+      "git_blob": "73e6cdda8886724dda538649b01d2e0a318474ef"
+    },
+    {
+      "name": "inverse.part-02",
+      "git_blob": "9f4c915c7ea03fdbadb548185c691bc5a51a0b2b"
+    },
+    {
+      "name": "inverse.part-03",
+      "git_blob": "dd7a3cb85b114f0f9a3a8c42e7417f8ce0a385b3"
+    },
+    {
+      "name": "inverse.part-04",
+      "git_blob": "cee29793eec161d9e61382957d8da8cfa049bc6a"
+    },
+    {
+      "name": "inverse.part-05",
+      "git_blob": "384c61ffd7c56472a885887a53a40265a597427d"
+    },
+    {
+      "name": "inverse.part-06",
+      "git_blob": "05057900a26e52c810e65959c87a69810964780f"
+    }
+  ]
+}
