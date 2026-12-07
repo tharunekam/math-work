@@ -1,9 +1,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const stored = require('./three-section.json');
-const {analyze} = require('./section-graph.js');
-const scalar = require('./section-scalar.js');
+const stored = require('../../three-return-census/three-section.json');
+const {analyze} = require('../../three-return-census/section-graph.js');
+const scalar = require('../../three-return-census/section-scalar.js');
 
 for (const [lag, reachable, continuing, width] of stored.rows) {
   const result = analyze(lag, 2);
