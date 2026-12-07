@@ -70,6 +70,9 @@ theorem variance_comparison {g : GaugeGroup} {l : ℕ+} (large : 1 < l.val)
   calc
     _ ≤ ∫ u, F u ∂haar := mean_minimizes hf.aestronglyMeasurable c
     _ ≤ Real.exp (12*|β|) * (∫ U, F (p U) ∂μ) := bound
-    _ = _ := by rw [variance_eq_integral (hf.comp hp).measurable.aemeasurable]
+    _ = _ := by
+      apply congrArg (fun a : ℝ => Real.exp (12*|β|) * a)
+      change (∫ U, F (p U) ∂μ) = variance (f ∘ p) μ
+      exact (variance_eq_integral (hf.comp hp).measurable.aemeasurable).symm
 
 end W9061591.WilsonLocalEnergy

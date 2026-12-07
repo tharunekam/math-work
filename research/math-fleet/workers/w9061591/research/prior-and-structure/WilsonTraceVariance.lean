@@ -33,7 +33,7 @@ theorem traceReal_uniform_variance (g : GaugeGroup) (simple : g.IsSimple) (β : 
   refine ⟨variance (@traceReal g) haar/K, div_pos (traceReal_variance_pos g simple haar) hK, ?_⟩
   intro l large x i j distinct
   apply (div_le_iff₀ hK).mpr
-  simpa only [mul_comm K] using
-    variance_comparison large β haar x i j distinct traceReal (traceReal_continuous g)
+  exact (variance_comparison large β haar x i j distinct traceReal
+    (traceReal_continuous g)).trans_eq (mul_comm _ _)
 
 end W9061591.WilsonLocalEnergy
