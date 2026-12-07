@@ -1,0 +1,101 @@
+{
+  "scope": "Quadratic coefficient descent for one conjugation-stable level, with an explicit failure of conjugation stability for the graph of multiplication by the square root of two.",
+  "source_path": "research/lefttosolve/wp-hodge-conjecture/integrations/lefschetz/W863QuadraticDescent.lean",
+  "source_blob": "f8dde86b80a41232e4da299682f4b66d28a5039f",
+  "source_sha256": "b7d5e5be65e152c9034f79519795e851c658055e7a80010fcddbb06c369822c2",
+  "source_bytes": 4433,
+  "dependency": {
+    "name": "W863QuadraticLift",
+    "git_blob": "9a40f958a3b9336c85a77d5006825b7b76d60cc8",
+    "compiled_sha256": "22b6c23548d4965b11887666eb46da568f93cc63e9edb4c7cb4d36019468be8b"
+  },
+  "base_worker_commit": "9313c9bbdac07ee954941b7008b28477e8c29d1d",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "successful_compile": {
+    "argv": [
+      "/workspace/scratch/b9360704fd2d/native-recovery/stock-toolchain-hot/bin/lean",
+      "-j1",
+      "-DautoImplicit=false",
+      "-o",
+      "W863QuadraticDescent.olean",
+      "W863QuadraticDescent.lean"
+    ],
+    "start_utc": "2026-12-07T01:09:21.670044+00:00",
+    "cwd": "/workspace/scratch/b9360704fd2d/native-recovery/quadratic-descent",
+    "available_memory_kib": 1778848,
+    "exit": 0,
+    "elapsed_seconds": 14.134724762001497,
+    "stdout": "",
+    "stderr": ""
+  },
+  "compiled_sha256": "e83d3ea037e8055447785949a785d3a462f2c20b2d9b043f52913399775b6511",
+  "audit": {
+    "argv": [
+      "/workspace/scratch/b9360704fd2d/native-recovery/stock-toolchain-hot/bin/lean",
+      "-j1",
+      "-DautoImplicit=false",
+      "--json",
+      "AuditNarrow.lean"
+    ],
+    "cwd": "/workspace/scratch/b9360704fd2d/native-recovery/quadratic-descent",
+    "source": "prelude\nimport W863QuadraticDescent\n#print axioms W863QuadraticDescent.conjugate\n#print axioms W863QuadraticDescent.embed\n#print axioms W863QuadraticDescent.scale\n#print axioms W863QuadraticDescent.StableLevel\n#print axioms W863QuadraticDescent.normalized_trace\n#print axioms W863QuadraticDescent.first_coefficient\n#print axioms W863QuadraticDescent.second_coefficient\n#print axioms W863QuadraticDescent.coefficients_iff\n#print axioms W863QuadraticDescent.extend\n#print axioms W863QuadraticDescent.rational_lift_of_extended_lift\n#print axioms W863QuadraticDescent.graph_not_conjugation_stable\n",
+    "source_sha256": "7a3af93f3d9445dc81c5162c1549909b6849f6f7eab4d8e29e577c6bf37fa4e6",
+    "stdout": "{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.conjugate' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":3},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":3},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.embed' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":4},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.scale' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":5},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":5},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.StableLevel' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.normalized_trace' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":7},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":7},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.first_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":8},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":8},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.second_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":9},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":9},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.coefficients_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":10},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":10},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.extend' does not depend on any axioms\",\"endPos\":{\"column\":6,\"line\":11},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":11},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.rational_lift_of_extended_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":12},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":12},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'W863QuadraticDescent.graph_not_conjugation_stable' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":13},\"fileName\":\"AuditNarrow.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":13},\"severity\":\"information\"}\n",
+    "stderr": "",
+    "exit": 0,
+    "axioms": {
+      "W863QuadraticDescent.conjugate": [],
+      "W863QuadraticDescent.embed": [
+        "propext",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.scale": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.StableLevel": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.normalized_trace": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.first_coefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.second_coefficient": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.coefficients_iff": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.extend": [],
+      "W863QuadraticDescent.rational_lift_of_extended_lift": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W863QuadraticDescent.graph_not_conjugation_stable": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "verified_public_declarations": 11,
+  "verified_public_theorems": 6,
+  "timestamp_utc": "2026-12-07T01:15:01.293473+00:00",
+  "mathematical_result": "For a conjugation-stable level in quadratic coordinates t²=2, a vector lies in the level exactly when both rational coefficient vectors do. Normalized trace supplies a rational filtered lift for every rational target with a filtered quadratic lift. The graph of multiplication by t fails conjugation stability at (1,t).",
+  "remaining": "This proves descent over the displayed quadratic algebra. Identification of the geometric Hodge filtration and a rational lifting criterion for the registered singular support remain open."
+}
