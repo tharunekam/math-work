@@ -1,6 +1,6 @@
 # Fixed-leading quartic reconstruction by signed decimal suffixes
 
-No normalized quartic plateau with $s_3=32$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le47$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
+No normalized quartic plateau with $s_3=32,48,52$ occurs in the A087597 cubic-output reduction, regardless of the other coefficients. Together with the [leading coefficients through 31](./quartic-leading-through-31.md), this excludes every original positive cubic leading coefficient $a_3=1000^t b$ with $1\le b\le67$ and $t\ge0$. The claims concern a fixed polynomial in the output index. The original A087597 infinitude question remains open.
 
 ## Upper and middle groups
 
@@ -37,5 +37,7 @@ Keep positive odd multiples of five satisfying $6r_0<19(2s_0+1)$. Decode the ful
 | $s_3$ | Possible $r_2$ at $r_4=8$ | Middle rows | Nonempty linear progressions | Arithmetic candidates before sign | Signed candidates after the modular tests | Exact fourth groups and positive roots | Exact terminals |
 |---:|---|---:|---:|---:|---:|---:|---:|
 | 32 | −2,540, −2,460 | 148,629 | 74,379 | 215,206,500 | 31,974 | 43 | 0 |
+| 48 | −5,740, −4,740, 4,260 | 381,613 | 148,488 | 1,052,042,964 | 44,930 | 81 | 0 |
+| 52 | −6,260, 3,260 | 246,169 | 114,779 | 767,228,890 | 1,254,140 | 4,320 | 0 |
 
-The full initial upper-group sweep of normalized $32\le s_3\le47$ leaves precisely the two upper rows at 32. The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 47` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
+The full initial upper-group sweep of normalized $32\le s_3\le67$ leaves precisely these seven upper rows at 32, 48 and 52. The [replay](./quartic-leading-suffix-sieve.mjs) and its [exact output](./quartic-leading-sieve-results.json) record the independent full calculation. Use the [top-group enumerator](./quartic-leading-8-12.mjs) with arguments `--top-through 67` to reproduce the range boundary. This is an integer computation with proved finite bounds and does not claim a Lean kernel receipt.
