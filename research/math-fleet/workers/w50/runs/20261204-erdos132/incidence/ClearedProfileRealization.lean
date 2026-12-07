@@ -18,10 +18,17 @@ theorem value_continuous {R X : Type*} [CommRing R] [TopologicalSpace X]
     (p : R[X]) : Continuous (value ρ p) := by
   induction p using Polynomial.induction_on' with
   | add p q hp hq =>
-    simpa only [value, Polynomial.eval₂_add] using hp.add hq
+    have he : value ρ (p + q) = fun x => value ρ p x + value ρ q x := by
+      funext x
+      simp only [value, Polynomial.eval₂_add]
+    rw [he]
+    exact hp.add hq
   | monomial n r =>
-    simpa only [value, Polynomial.eval₂_monomial] using
-      ((hρ r).comp continuous_fst).mul (continuous_snd.pow n)
+    have he : value ρ (monomial n r) = fun x : X × ℝ => ρ x.1 r * x.2 ^ n := by
+      funext x
+      simp only [value, Polynomial.eval₂_monomial]
+    rw [he]
+    exact ((hρ r).comp continuous_fst).mul (continuous_snd.pow n)
 
 /-- Evaluation after a rational coefficient map agrees with evaluation in
 the real parameter family; works even for a noninjective map. -/
@@ -145,7 +152,10 @@ theorem realize_cleared {R X T V : Type*} [CommRing R] [PseudoMetricSpace X]
       (value ρ (CoefficientProfile.dsq N (i,j)) (a,b) =
       value ρ (CoefficientProfile.dsq N (k,l)) (a,b) ↔ _)
     rw [scale,scale]
-    exact ⟨mul_lt_mul_left₀ hc,⟨mul_left_cancel₀ (ne_of_gt hc),fun h => congrArg (c*·) h⟩⟩
+    refine ⟨⟨?_, fun h => mul_lt_mul_of_pos_left h hc⟩,
+      ⟨mul_left_cancel₀ (ne_of_gt hc), fun h => congrArg (c*·) h⟩⟩
+    intro h
+    exact lt_of_not_ge (fun h' => (not_lt_of_ge (mul_le_mul_of_nonneg_left h' hc.le)) h)
   have hzero : ∀ i j, AlgebraicProfileReconstruction.sq Q i j = 0 ↔
       AlgebraicProfileReconstruction.sq P i j = 0 := by
     intro i j
@@ -168,10 +178,20 @@ theorem realCoeff_continuous {σ : Type*} (r : MvPolynomial σ ℚ) :
   induction r using MvPolynomial.induction_on with
   | C a => simpa [realCoeff, MvPolynomial.eval₂Hom_C] using
       (continuous_const : Continuous (fun _ : σ → ℝ => (a : ℝ)))
-  | add p q hp hq => simpa only [map_add] using hp.add hq
+  | add p q hp hq =>
+    have he : (fun x : σ → ℝ => realCoeff x (p + q)) =
+        fun x => realCoeff x p + realCoeff x q := by
+      funext x
+      exact map_add (realCoeff x) p q
+    rw [he]
+    exact hp.add hq
   | mul_X p i hp =>
-    simpa only [map_mul,realCoeff,MvPolynomial.eval₂Hom_X'] using
-      hp.mul (continuous_apply i)
+    have he : (fun x : σ → ℝ => realCoeff x (p * MvPolynomial.X i)) =
+        fun x => realCoeff x p * x i := by
+      funext x
+      simp only [map_mul, realCoeff, MvPolynomial.eval₂Hom_X']
+    rw [he]
+    exact hp.mul (continuous_apply i)
 
 theorem realCoeff_rational {σ : Type*} (q : σ → ℚ) (r : MvPolynomial σ ℚ) :
     realCoeff (fun i => (q i : ℝ)) r =
@@ -179,6 +199,7 @@ theorem realCoeff_rational {σ : Type*} (q : σ → ℚ) (r : MvPolynomial σ �
   change MvPolynomial.eval₂Hom (algebraMap ℚ ℝ) (fun i => (q i : ℝ)) r =
       algebraMap ℚ ℝ (MvPolynomial.eval₂Hom (RingHom.id ℚ) q r)
   simp only [MvPolynomial.map_eval₂Hom, RingHom.comp_id]
+  congr 1
 
 
 /-- The actual parameter specialization endpoint for finitely many
