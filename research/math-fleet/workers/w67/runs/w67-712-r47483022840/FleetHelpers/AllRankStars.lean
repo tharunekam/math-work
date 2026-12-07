@@ -77,6 +77,7 @@ theorem collision {d m : ℕ} (s : ℕ) (hd : d≤m) :
   by_cases hs : s+1≤d
   · have bound := FleetHelpers.Erdos712.falling_factorial_collision_bound d (s+1) hs
     have aux : d*(d^(s+1)) ≤ d*(d.descFactorial (s+1)+(s+1).choose 2*d^s) := by
+      simp only [pow_succ] at bound ⊢
       nlinarith only [bound]
     exact (Nat.le_of_mul_le_mul_left aux (by omega : 0<d)).trans
       (Nat.add_le_add_left (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left hd s)) _)
