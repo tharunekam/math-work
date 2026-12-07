@@ -1,0 +1,29 @@
+{
+  "run_at": "2026-12-07T07:52:00Z",
+  "phase": "stock catalog and submission rules",
+  "upstream": "4dd9bd90f6bb6914157a7a586204b73b69c4f9e9",
+  "source_commit": "fa29e29366ceb2ddd14c82ff4acbdb17ebb2b486",
+  "sha256": "e60ca95ab50b5d348f24f31fc21135d1ecce8361e382feba789c03d39f5ad893",
+  "command": "python3 -I tools/lint.py reductions/oeis-a154258.R1.H2.R1.H2.R1.lean data/catalog.json",
+  "exit_code": 0,
+  "result": {
+    "file": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a154258.R1.H2.R1.H2.R1",
+    "hypotheses": [
+      "∀ n : ℕ, 450 < n → ∃ m r s t : ℕ,\n    m^2 ≤ n ∧ n < (m+1)^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n    ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d",
+      "∀ n m i j : ℕ, 450 < n → m.Prime → n < (m+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → m^2 + Nat.fib i + Nat.fib j^2 = n →\n    ∃ r s t : ℕ, r ≠ m^2 ∧ 3 ≤ r ∧ Odd r ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ r + Nat.fib s + Nat.fib t^2 = n ∧\n      ∀ d : ℕ, 1 < d → d < r → d ∣ r → m ≤ d"
+    ],
+    "module": "OMAReductions.R_oeis_a154258_R1_H2_R1_H2_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1.main",
+    "imports": "OMAReductions.R_oeis_a154258_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a154258_R1_H2_R1.H2",
+    "prerequisite": "reductions/oeis-a154258.R1.H2.R1.lean",
+    "needsReduction": "oeis-a154258.R1.H2.R1"
+  },
+  "qualification": "The Lean kernel check is separate and remains pending."
+}

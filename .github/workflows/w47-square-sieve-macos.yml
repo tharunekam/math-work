@@ -1,4 +1,4 @@
-name: W47 macOS official A154258 prime-square reduction check
+name: W47 Intel macOS official A154258 prime-square reduction check
 on:
   push:
     branches: [research/math-fleet/w47]
@@ -10,10 +10,10 @@ permissions:
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 185
     env:
-      CANONICAL: 96e8084fb63743d4fb2f18bce90ecd2bf82b4a29
+      CANONICAL: 4dd9bd90f6bb6914157a7a586204b73b69c4f9e9
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       ELAN_HOME: ${{ github.workspace }}/runtime/elan
@@ -61,6 +61,7 @@ jobs:
           mkdir -p ../results
           test "$(git rev-parse HEAD)" = "$CANONICAL"
           test ! -e "$TARGET"
+          test "$(uname -m)" = x86_64
           cp "../evidence/$CANDIDATE" "$TARGET"
           git add "$TARGET"
           test "$(git diff --cached --name-only)" = "$TARGET"
@@ -121,7 +122,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w47-square-sieve-macos-${{ github.sha }}-${{ github.run_attempt }}
+          name: w47-square-sieve-intel-macos-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 30
           if-no-files-found: error
