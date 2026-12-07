@@ -1,0 +1,7 @@
+# Reproducing the secondary-prime search
+
+From this directory run `node stripe_720_deep19_search.mjs 31 17 /tmp/deep-19-31.json` to search the 17-coordinate fibres over primary case 31. Arguments select the 19-primary case index, secondary prime, and output JSON. Other active splits use 23 for primary case 20 and 29 for primary case 29.
+
+The search loads the recorded 1,431-prime baseline and all committed `deep-19-*.b64` phase packets. It reconstructs every existing character and reserves every prime with an existing phase. It then searches further fixed-period primes up to 5,000,000 in the general pool and up to 90,000,000 on the selected primary progressions. The products of residues used by the search are below the exact-integer bound of JavaScript across this range. New candidates must satisfy both global order tests at the original scalar period.
+
+For each secondary point, the search projects the already fixed constraints onto candidate finite moduli. Its greedy set-cover search assigns at most one phase to each new prime. A successful leaf records its projection modulus; an incomplete run reports exactly which tested secondary points still lack certificates. The output JSON is replaced atomically after each processed point and includes all extra prime phases assigned in the run. A complete candidate can then be re-encoded for independent checking by `stripe_720_deep19.py`. Companion `stripe_720_deep19_crt.py --full` reconstructs the numerical multiplier from the checked packets.
