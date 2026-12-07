@@ -1,0 +1,116 @@
+{
+  "format": "complete-prime383-gcd-replay-v1",
+  "observed_utc": "2026-12-07T06:51:44.879Z",
+  "current_checked_candidate": {
+    "run": 47754266520,
+    "source_sha256": "fd1955cb4df42212a9710ac68a97f2c9fc514b898bbe40e36728419dacb2d684",
+    "status": "queued at06:34 UTC"
+  },
+  "private_contingency": {
+    "file": "Prime383Gcd.lean",
+    "bytes": 519553,
+    "sha256": "7d2dfd86a6ca310c5ba045cfe860bc8236143ab891406a0191f1722af9e60980",
+    "registered_target": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H1.lean",
+    "stock_dispatched": false,
+    "formal_acceptance": false
+  },
+  "inputs": [
+    {
+      "key": "cloud-profile-high_horizon.cjs",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/high_horizon.cjs",
+      "commit": "1d360c4767a9625347b7c6fe2bb89788db0c374a",
+      "sha256": "ba4276118f529000e399ced3e9ac255a0a39ce75efa765319524ad05e400e3c9"
+    },
+    {
+      "key": "cloud-profile-high47.cjs",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/high47.cjs",
+      "commit": "1d360c4767a9625347b7c6fe2bb89788db0c374a",
+      "sha256": "42b80695b7cea71a9ee3cf522b8afc39c8e0b63b8c7be9bf9a4f6c08844541de"
+    },
+    {
+      "key": "cloud-profile-47-degree-replay.cjs",
+      "path": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/47-degree-replay.cjs",
+      "commit": "1d360c4767a9625347b7c6fe2bb89788db0c374a",
+      "sha256": "1dc06a71a686b4da3dedd57f8e8f75af1f24000f2cef66377b02678a4f9e1df2"
+    },
+    {
+      "key": "cloud-profile-verify_847.cjs",
+      "path": "research/math-fleet/workers/w406/zero/direct/verify_847.cjs",
+      "commit": "1d360c4767a9625347b7c6fe2bb89788db0c374a",
+      "sha256": "3317351319b5f91b925e2b8584ba959d6bc7c81d0a794984ce875261ba11f6d9"
+    },
+    {
+      "key": "cloud383-source",
+      "path": "research/math-fleet/workers/w406/positive/prime61/prime127-children/cached383/Prime383Cached.lean",
+      "commit": "1d360c4767a9625347b7c6fe2bb89788db0c374a",
+      "sha256": "fd1955cb4df42212a9710ac68a97f2c9fc514b898bbe40e36728419dacb2d684"
+    },
+    {
+      "key": "lookup-replay",
+      "path": "research/math-fleet/workers/w406/positive/prime61/prime127-children/cached383/lookup-replay.json",
+      "commit": "1d360c4767a9625347b7c6fe2bb89788db0c374a",
+      "sha256": "5e302b7e86189a5a1acc74110c97587457bf9734e0cd133bfc5e4c82739d7b55"
+    },
+    {
+      "key": "cloud383-gcd-source",
+      "path": "research/math-fleet/workers/w406/positive/prime61/prime127-children/gcd383/Prime383Gcd.lean",
+      "sha256": "7d2dfd86a6ca310c5ba045cfe860bc8236143ab891406a0191f1722af9e60980"
+    }
+  ],
+  "proper_divisor_table": {
+    "commit": "7d4518921429313c6023ce8ae2e007b907380fad",
+    "sha256": "69c5bb9ea5a50018ed8a35312af906f616eb20b48bbb8d26d9bb3349a89e06ca",
+    "rows": 4860
+  },
+  "changes": "Fold explicit proper divisors into the original 251 gcd buckets, then use the original sound residual classifier and its existing proof directly.",
+  "replay": {
+    "states": {
+      "states": 152084,
+      "priced": 114793,
+      "terminal": 37291,
+      "edges": 152083,
+      "congruences": 1947943,
+      "price_inequalities": 7795979,
+      "subsets_visited": 6796139
+    },
+    "all_classifier_calls_compared": 8218589,
+    "mismatches": 0,
+    "final_cursor": [
+      727308,
+      46178,
+      278210,
+      278210
+    ],
+    "active_milliseconds": 37174,
+    "prior_frequency": {
+      "calls": 8218589,
+      "small": 6460571,
+      "gcd": 1568707,
+      "bloom_negative": 134865,
+      "slow": 54446,
+      "hint_hits": 1084695,
+      "hint_slow_hits": 13767
+    },
+    "candidate_frequency": {
+      "calls": 8218589,
+      "small": 6460571,
+      "gcd": 1592455,
+      "bloom_negative": 134865,
+      "slow": 30698,
+      "hint_hits": 1084695,
+      "hint_slow_hits": 15492
+    },
+    "fermat_path_occurrences": {
+      "baselineFermat": 43600,
+      "currentCachedFermat": 35384,
+      "bypassedByExistingHint": 8216,
+      "gcdCandidateFermat": 17278,
+      "savedFermat": 18106
+    },
+    "cost_interpretation": "Counts describe the numerical replay. Native Lean allocations, timings and acceptance require a stock run."
+  },
+  "preservation": {
+    "exact_packet_decoder_and_decisions_untouched": true,
+    "all_finite_gcd_divisors_verified": true
+  }
+}
