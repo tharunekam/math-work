@@ -17,7 +17,7 @@ def main():
     release = json.loads((folder / "release.json").read_bytes())
     original = worker / "diagnostics" / "direct-whole" / release["upstream_path"]
     candidate = folder / release["upstream_path"]
-    terminal = worker / "native-kernel" / "compact-terminal-profiles" / "GreenTerminalProfiles.lean"
+    terminal = worker / "native-kernel" / "FullChecker.lean"
     digest = lambda b: hashlib.sha256(b).hexdigest()
     for name, sha in release["programs"].items():
         require(digest((folder/name).read_bytes()) == sha, "Source changed " + name)
