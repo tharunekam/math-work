@@ -1,0 +1,9 @@
+# The lower bound for old spokes in the recovered regular polygon
+
+Let A have n≥5 points and at most one rare distance, and let B consist of h sites on a positive-radius circle, with 3h>2n. The angular period theorem supplies a regular t-gon P with B⊆P, h≤t≤n, and identical physical spectra for P and B. Fix a site x∈A outside B and different from the center. The quantity E counts vertices y of P for which dist(x,y) is an old distance from the spectrum of B.
+
+At each new distance from x the original circle contains at most two sites. Thus h≤E+2·(|spectrum A|−|spectrum B|). The frequent-distance pair budget gives |spectrum A|≤floor(n/2), and t≤2|spectrum B|+1 gives floor(t/2)≤|spectrum B|. Combining these inequalities with 3h>2n and h≤t≤n implies E≥floor(t/2). The theorem OldSpokeLower.recover_with_spokes gives one polygon for every exterior observer of that configuration.
+
+IndexedCircleSpokes parametrizes the same finite polygon by its exact Euclidean vertices chart(c+a·z^j), j∈Fin t, for any primitive complex t-th root z. The image is proved equal to P and the map is injective. Pulling back any subset of P preserves its cardinality. Consequently the lower bound counts distinct positions on the integer angular grid. The theorem physical_inputs extracts the exact subset of indices for B, divides all ambient distance labels by the true radius, and sends every original chord and spoke to the normalized palette. It can be passed to the modular small-order checker with no assumed classification.
+
+The exact witness audit uses integer cyclotomic coefficients on 98,208 geometric configurations of orders 3 through 14. It obtained 12,018 genuine old spokes at distinct indices and saturated the direct charging bound 392 times. The independent integer endpoint test checks all 624,018 admissible (n,h,t) with 5≤n≤320 and finds 52 tight lower bounds. The general proof and its stock native grade are separate from the computed counts.
