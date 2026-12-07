@@ -64,7 +64,8 @@ def unitcheck(unit):
         if len(w)>=2 and w[-2]=='import' and (build/(w[-1]+'.lean')).is_file():
             deps[w[-1]]=sha(build/(w[-1]+'.olean'))
     attempts=[]
-    for attempt in range(12):
+    attempt=0
+    while True:
         with tempfile.TemporaryDirectory(dir=build,prefix="kernel-") as t:
             tmp=Path(t);ofile=tmp/(unit+".olean")
             cmd=[str(lean),"-j1","--root=.","-DautoImplicit=false","-o",str(ofile),src.name]
@@ -83,9 +84,12 @@ def unitcheck(unit):
                 print(unit,elapsed,r.stdout.strip()[:230],flush=True)
                 return
             (receipts/(unit+".last-failure.json")).write_text(json.dumps(rec,indent=2)+"\n")
-            if r.returncode!=-9:raise RuntimeError(unit+" "+r.stdout[:1600])
-        time.sleep(min(35,2+3*attempt))
-    raise RuntimeError(unit+" repeatedly killed")
+            if r.returncode!=-9:
+                if r.returncode==0 and not valid:
+                    raise RuntimeError(unit+" exited without a valid object in "+str(tmp)+"; available bytes="+str(shutil.disk_usage(build).free))
+                raise RuntimeError(unit+" "+r.stdout[:1600])
+        attempt+=1
+        time.sleep(min(60,2+4*attempt))
 
 def available():
     with open('/proc/meminfo') as f:

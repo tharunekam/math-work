@@ -36,14 +36,15 @@ def verify(unit):
         if (record["exit"]==0 and record["sourceSHA256"]==sha(source) and record["oleanSHA256"]==sha(obj)
                 and obj.read_bytes()[:5]==b"olean" and deps==json.loads(imports.read_text())):
             return
-    for i in range(10):
+    killed=0
+    while True:
         result=subprocess.run([sys.executable,verifier,build,unit,lean],env=env)
         if result.returncode==0:
             imports.write_text(json.dumps(deps,sort_keys=True)+"\n")
             return
         if result.returncode not in (247,-9):raise RuntimeError(unit)
-        time.sleep(min(20,2+i))
-    raise RuntimeError(unit+" killed repeatedly")
+        killed+=1
+        time.sleep(min(60,2+4*killed))
 
 
 for unit in groups[0]:verify(unit)
