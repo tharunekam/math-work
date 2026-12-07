@@ -99,8 +99,8 @@ theorem stage_prime_size {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     _ = 2 ^ (2*k+10) := by rw [← pow_add, ← pow_add]; congr 1; omega
     _ ≤ _ := Nat.pow_le_pow_right (by omega) (by omega)
 
-theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
-    max (2^500) (1024*k*2^k) ≤ lengthAt (stageLevel k i) := by
+private theorem stage_floor_at (j : ℕ) {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k)
+    (hj : j ≤ 512) : max (2^j) (1024*k*2^k) ≤ lengthAt (stageLevel k i) := by
   refine max_le ?_ (stage_prime_size hk hi)
   have hbase : 2 ^ 2 ≤ 2 ^ (k+7) :=
     Nat.pow_le_pow_right (by omega) (by omega)
@@ -108,8 +108,12 @@ theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
     Nat.pow_le_pow_right (by omega) (by omega)
   have hr := stageLevel_reserve hk hi
   have h : stageLevel k i < 2 ^ stageLevel k i := Nat.lt_two_pow_self
-  have exponentBound : 500 ≤ 2 ^ stageLevel k i := by omega
+  have exponentBound : j ≤ 2 ^ stageLevel k i := by omega
   exact Nat.pow_le_pow_right (by decide : 0 < 2) exponentBound
+
+theorem stage_large_floor {k i : ℕ} (hk : 3 ≤ k) (hi : i ≤ lastStage k) :
+    max (2^500) (1024*k*2^k) ≤ lengthAt (stageLevel k i) :=
+  stage_floor_at 500 hk hi (by decide : 500 ≤ 512)
 
 /-- Losing the factor θ in θ·N^θ costs at most one extra binary level. -/
 theorem stage_rpow_floor {k i M : ℕ} (hk : 3 ≤ k) (hi : i < lastStage k)
