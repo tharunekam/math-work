@@ -1,0 +1,7 @@
+import TransitCardinal
+#print axioms TransitCardinal.short_host_capacity
+#print axioms TransitCardinal.fixed_short_conflict
+#print axioms TransitCardinal.fixed_short_exists_by_orbits
+#print axioms TransitCardinal.support_intersects
+#print axioms TransitCardinal.support_spans
+#print axioms TransitCardinal.fixed_hyperplane_exists_by_orbits
