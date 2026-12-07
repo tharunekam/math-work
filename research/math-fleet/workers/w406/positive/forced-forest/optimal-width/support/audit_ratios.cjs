@@ -54,7 +54,7 @@ function auditRatios(reader, outer, required) {
   while(mixed.length){
     const [s,prior]=mixed.pop(), w=reader.step(s,prior);
     const [n,d]=ratioByState.get(s);
-    if((n>=d)!==w.terminal)throw Error("Original decoder disagrees on terminality");
+    if((n>=d)!==(w.terminal===true))throw Error("Original decoder disagrees on terminality");
     full47++;if(w.terminal)terminal47++;
     w.children.forEach(t=>edge(s,t));
     for(let j=w.children.length-1;j>=0;j--)mixed.push([w.children[j],w.z]);
