@@ -47,13 +47,19 @@ def blob(raw):
 def main():
     assert os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == "refs/heads/research/math-fleet/w402"
     cfg = json.loads(Path(__file__).with_name("checkpoint-plan.json").read_text())
-    loc = {"commit": cfg["commit"], "path": WORKER + "unseeded-pair/terminal-summary.json"}
+    loc = {"commit": cfg["commit"], "path": WORKER + "unseeded-pair/memo/core-accepted/BundleInvariant.json"}
     orig = api("contents/" + loc["path"] + "?ref=" + loc["commit"])
     archived = json.loads(base64.b64decode(orig["content"]))
     assert blob(base64.b64decode(orig["content"])) == orig["sha"] == cfg["checkpoint_blob"]
-    assert archived["states"] == 1003887 and archived["total"] == 429
-    assert archived["ordered_marks"] == 22 and archived["unordered_marks"] == 13
-    assert archived["by_order"] == {"19": 22, "20": 99, "21": 308}
+    assert archived["passed"] is True and archived["exit"] == 0
+    assert archived["source"] == "d844530af4a8cf50219079027309f822e582632726912b702e996e4b4e583edf"
+    assert archived["object"] == "e302a32bfe3a96178d933ee23f5663b33143131f35d684041422f31602b0d2a0"
+    assert archived["object_bytes"] == 268544
+    assert set(archived["reports"]) == {
+        "W402.GrowthProgram.addEdge_symmetric", "W402.GrowthProgram.addFresh_size",
+        "W402.GrowthProgram.bundles_members", "W402.GrowthProgram.bundles_preserve"}
+    for axioms in archived["reports"].values():
+        assert set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}
     planner = ROOT / "tools/agent_claims.py"
     assert blob(planner.read_bytes()) == "542477b7681c3b2c082689038e4fd6d59bc5a66b"
     key = "lefttosolve:" + TASK
@@ -96,7 +102,7 @@ def main():
         oldtree = api("git/commits/" + state)["tree"]["sha"]
         item = dict(path=MODERN[1], mode="100644", type="blob", content=result["content"])
         tree = api("git/trees", {"base_tree": oldtree, "tree": [item]})["sha"]
-        new = api("git/commits", {"message": "W402 checkpoint the three repaired short-distance reductions and the other 38 verified source hashes",
+        new = api("git/commits", {"message": "W402 retain protected ownership with the accepted compact graph invariant",
                                   "tree": tree, "parents": [state]})["sha"]
         if head(LEGACY[0]) != legacy:
             continue
