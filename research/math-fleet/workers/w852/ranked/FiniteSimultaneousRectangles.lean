@@ -39,7 +39,7 @@ theorem restrict_two_columns {I : Type v} {X : Type u}
     · by_cases hj : k = j
       · cases hj
         exact bj.symm ▸ bFull
-      · simpa only [E, if_neg hi, if_neg hj] using full k
+      · simpa [E, hi, hj] using full k
   · intro k x
     by_cases hi : k = i
     · cases hi
@@ -47,7 +47,7 @@ theorem restrict_two_columns {I : Type v} {X : Type u}
     · by_cases hj : k = j
       · cases hj
         simpa only [bj] using bSub x
-      · simp only [E, if_neg hi, if_neg hj, imp_self]
+      · simp [E, hi, hj]
   · simpa only [ai, bj] using apart
 
 /-- A finite list of rectangle conditions can be imposed simultaneously on

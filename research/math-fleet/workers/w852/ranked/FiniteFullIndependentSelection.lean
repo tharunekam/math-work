@@ -1,5 +1,5 @@
 import RaylessBlockRectangles
-import FiniteSimultaneousRectangles
+import FiniteGraphSelection
 import IndependentOrderCopyOnEmbedding
 import InitialOrdinal
 
@@ -15,7 +15,7 @@ map a full empty rectangle in the pullback back into the original vertex set. -/
 theorem full_rectangle_in_disjoint_sets {V : Type} (G : SimpleGraph V) (nr : ¬ HasRay G)
     (A B : Set V) (separate : Disjoint A B) (a : ℵ₀ ≤ #A) (b : ℵ₀ ≤ #B) :
     ∃ S T : Set V, #A ≤ #S ∧ #B ≤ #T ∧ S ⊆ A ∧ T ⊆ B ∧
-      SeparatedColumns G.Adj S T := by
+      SeparatedColumns G.Adj (fun x => x ∈ S) (fun x => x ∈ T) := by
   classical
   let put : A ⊕ B → V := Sum.elim Subtype.val Subtype.val
   have inj : Function.Injective put := by
@@ -74,36 +74,9 @@ may have different sizes, including singular cardinals of countable cofinality. 
 theorem full_independent_selection_in_finite_family {I V : Type} [Fintype I]
     (G : SimpleGraph V) (nr : ¬ HasRay G) (D : I → Set V)
     (dis : ∀ i j, i ≠ j → Disjoint (D i) (D j)) (inf : ∀ i, ℵ₀ ≤ #(D i)) :
-    ∃ P : Set V, G.IsIndepSet P ∧ ∀ i, #(D i) ≤ #(P ∩ D i : Set V) := by
-  classical
-  let large (i : I) (S : V → Prop) := (S : Set V) ⊆ D i ∧ #(D i) ≤ #((S : Set V))
-  let ps : Finset (I × I) := Finset.univ.filter (fun p => p.1 ≠ p.2)
-  have mem (i j : I) : (i,j) ∈ ps.toList ↔ i ≠ j := by simp [ps]
-  have pair : ∀ i j, i ≠ j → ∀ A B, large i A → large j B →
-      ∃ A' B', large i A' ∧ large j B' ∧
-        (∀ x, A' x → A x) ∧ (∀ y, B' y → B y) ∧ SeparatedColumns G.Adj A' B' := by
-    intro i j ne A B ha hb
-    have d : Disjoint (A : Set V) (B : Set V) := (dis i j ne).mono ha.1 hb.1
-    obtain ⟨S,T,s,t,sa,tb,apart⟩ := full_rectangle_in_disjoint_sets G nr A B d
-      ((inf i).trans ha.2) ((inf j).trans hb.2)
-    exact ⟨S,T,⟨sa.trans ha.1,ha.2.trans s⟩,⟨tb.trans hb.1,hb.2.trans t⟩,
-      fun _ h => sa h, fun _ h => tb h,apart⟩
-  obtain ⟨E, big, _, cross⟩ := finite_simultaneous_rectangles large G.Adj pair ps.toList
-    (fun p h => (mem p.1 p.2).mp h) D (fun _ => ⟨Set.Subset.rfl, le_rfl⟩)
-  have inside (i : I) := full_independent_subset G nr (E i) ((inf i).trans (big i).2)
-  choose S size sub indep using inside
-  refine ⟨⋃ i, S i, (isIndepSet_iff G).2 ?_, ?_⟩
-  · intro x hx y hy ne
-    obtain ⟨i,xi⟩ := Set.mem_iUnion.mp hx
-    obtain ⟨j,yj⟩ := Set.mem_iUnion.mp hy
-    by_cases ij : i = j
-    · subst j
-      exact (isIndepSet_iff G).mp (indep i) xi yj ne
-    · exact cross (i,j) ((mem i j).mpr ij) x (sub i xi) y (sub j yj)
-  · intro i
-    apply ((big i).2.trans (size i)).trans
-    apply Cardinal.mk_le_mk_of_subset
-    exact fun x hx => ⟨Set.mem_iUnion.mpr ⟨i,hx⟩, (big i).1 (sub i hx)⟩
+    ∃ P : Set V, G.IsIndepSet P ∧ ∀ i, #(D i) ≤ #(P ∩ D i : Set V) :=
+  full_independent_selection_from_rectangles G D dis inf
+    (full_rectangle_in_disjoint_sets G nr) (full_independent_subset G nr)
 
 end OrdinalRay
 
