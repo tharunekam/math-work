@@ -1,0 +1,67 @@
+name: W102 uniform signed rank kernel
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive/kernel-requests/uniform-signed-rank-v1.json']
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 30bf77a72b073ab4b710ade4265f55aa4b88c69b
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive
+      - name: Check the pinned source and seven proof declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          test "$(git rev-parse HEAD)" = 30bf77a72b073ab4b710ade4265f55aa4b88c69b
+          file=research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive/UniformSignedRank.lean
+          echo "source_commit=$(git rev-parse HEAD) trigger=$GITHUB_SHA" | tee receipts/source.txt
+          git rev-parse "HEAD:$file" | tee -a receipts/source.txt
+          cp "$file" receipts/UniformSignedRank.lean
+          sha256sum "$file" | tee -a receipts/source.txt
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan zstd
+          fi
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee receipts/toolchain.txt
+          test "$(elan run leanprover/lean4:v4.33.1 lean --githash)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          cd receipts
+          printf '%s\n' 'elan run leanprover/lean4:v4.33.1 lean -j2 -o UniformSignedRank.olean UniformSignedRank.lean' > commands.txt
+          if elan run leanprover/lean4:v4.33.1 lean -j2 -o UniformSignedRank.olean UniformSignedRank.lean > checker.log 2>&1; then rc=0; else rc=$?; fi
+          cat checker.log
+          echo "$rc" | tee exit-status.txt
+          test "$rc" = 0
+          python3 - <<'PY'
+          import pathlib,re
+          text=pathlib.Path('UniformSignedRank.lean').read_text()
+          log=pathlib.Path('checker.log').read_text()
+          assert not re.search(r'\b(?:sorry|admit)\b|^\s*axiom\s+',text,re.M)
+          expected=set(re.findall(r'^#print axioms (\S+)$',text,re.M))
+          checked=re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",log)
+          assert {n for n,a in checked}==expected and len(expected)==len(checked)==7
+          for n,a in checked:
+              assert set(filter(None,map(str.strip,a.split(','))))<={'propext','Quot.sound','Classical.choice'}
+          print('All seven Lean declarations pass the kernel and axiom audit.')
+          PY
+      - name: Independently verify the exact section cuts and fourteen new pivot obstructions
+        working-directory: research/lefttosolve/mo-460505/w102/constructions/short-multiplicity-code/marked-packing/nonabelian/all-order-32/square-282/eighteen-positive
+        run: |
+          set -euo pipefail
+          node verify-subset-cuts.mjs
+          node verify-dense-budget.mjs
+          node verify-eight-strengthened.mjs | tee "$GITHUB_WORKSPACE/receipts/exact-pivot-replay.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uniform-signed-rank-checker
+          path: receipts/
+          retention-days: 90
