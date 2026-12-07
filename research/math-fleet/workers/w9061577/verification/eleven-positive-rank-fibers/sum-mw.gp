@@ -1,0 +1,1 @@
+w77SumMW(n,j)={my(A=24*n-2*j^3+2*j,E=ellinit([-36*j^2,216*j^3*A]),R=ellrank(E),c=elllocalred(E,2)[4],f=factor(30*c),B=f[matsize(f)[1],1]+1,G=ellsaturation(E,R[4],B));print(["sum-mw",n,j,R[1],R[2],c,B,vector(#G,i,vector(2,k,[Str(numerator(G[i][k])),Str(denominator(G[i][k]))]))])};
