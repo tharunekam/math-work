@@ -21,8 +21,8 @@ theorem pair_of_periods {m Q t i : ℕ} (hm : m.Prime)
     (size : Nat.fib i + Nat.fib t ^ 2 ≤ m)
     (yMod : Nat.fib t ≡ 1 [MOD Q])
     (xMod : Nat.fib i ≡ 1 [MOD (Nat.fib t ^ 2 - 1)]) :
-    let r := residual m i
-    let s := secondResidual m i t
+    let r := residual m i;
+    let s := secondResidual m i t;
     (m-1)^2 < s ∧ s<r ∧ r<m^2 ∧
     r+Nat.fib i+(Nat.fib 2)^2=m^2+2 ∧
     s+Nat.fib i+(Nat.fib t)^2=m^2+2 ∧
@@ -74,16 +74,17 @@ theorem pair_of_periods {m Q t i : ℕ} (hm : m.Prime)
     intro qs
     exact safe q hq qd (ss ▸ Nat.dvd_add qs qd)
 
-/-- Every sufficiently large prime root has arbitrarily many choices of ordinary
-Fibonacci index furnishing the two coprime B-rough residuals; t is uniform in m. -/
+def CoprimePairWitness (B m i t : ℕ) : Prop :=
+  let r := residual m i;
+  let s := secondResidual m i t;
+  (m-1)^2 < s ∧ s < r ∧ r < m^2 ∧ r + Nat.fib i + (Nat.fib 2)^2 = m^2 + 2 ∧
+  s + Nat.fib i + (Nat.fib t)^2 = m^2 + 2 ∧ r.Coprime s ∧
+  ∀ (q : ℕ), q.Prime → q ≤ max B 2 → ¬ q ∣ r ∧ ¬ q ∣ s
+
+/-- An arbitrary finite sieve leaves coprime admissible pairs on every sufficiently large prime root. -/
 theorem many_coprime_pairs (B K : ℕ) :
-    ∃ t L C : ℕ, 2<t ∧ 0<L ∧ ∀ m : ℕ, m.Prime → C≤m → ∀ k<K,
-      let i := (k+1)*L+2
-      let r := residual m i
-      let s := secondResidual m i t
-      (m-1)^2 < s ∧ s<r ∧ r<m^2 ∧ r+Nat.fib i+(Nat.fib 2)^2=m^2+2 ∧
-      s+Nat.fib i+(Nat.fib t)^2=m^2+2 ∧ r.Coprime s ∧
-      ∀ q : ℕ, q.Prime → q≤max B 2 → ¬q∣r ∧ ¬q∣s := by
+    ∃ (t L C : ℕ), 2 < t ∧ 0 < L ∧ ∀ (m : ℕ), m.Prime → C ≤ m →
+      ∀ (k : ℕ), k < K → CoprimePairWitness B m ((k+1)*L+2) t := by
   let H := max B 2
   let Q := H.factorial
   haveI : NeZero Q := ⟨Nat.factorial_ne_zero _⟩
@@ -97,7 +98,6 @@ theorem many_coprime_pairs (B K : ℕ) :
   obtain ⟨L,hL,xMod⟩ := one_progression D
   refine ⟨t,L,Nat.fib (K*L+2)+Nat.fib t^2,ti,hL,?_⟩
   intro m hm hmSize k hk
-  dsimp only
   let i := (k+1)*L+2
   have pos := Nat.mul_pos (Nat.succ_pos k) hL
   have ti' : 2<i := by dsimp [i]; omega
