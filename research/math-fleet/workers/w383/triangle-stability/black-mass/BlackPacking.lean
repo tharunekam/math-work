@@ -1,5 +1,6 @@
 prelude
 import BlackWitness
+import Init.Data.Int.Pow
 
 namespace Rule30BlackPacking
 open Rule30BlackWitness (Orbit Law)
