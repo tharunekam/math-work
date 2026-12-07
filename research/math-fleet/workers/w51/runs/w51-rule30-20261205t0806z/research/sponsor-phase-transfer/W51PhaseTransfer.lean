@@ -51,6 +51,31 @@ theorem rotate_twice (q aux w delay age short : Nat) (phase : delay%28=0)
     strip q w age=strip aux w short := by
   rw [phase_transfer q aux w delay age phase matches,eqn,strip_period,strip_period]
 
+/-- Verify consecutive checkpoints against the sponsor's original forward
+transition. All jumps begin at its ordinary 28-tick feed phase. -/
+theorem checked_chain (w stride count start q : Nat) (read : Nat → Nat)
+    (phase : start%28=0) (jump : stride%28=0) (initial : strip q w start=read 0)
+    (links : ∀ i : Fin count, drive w stride 0 (read i.val)=read (i.val+1)) :
+    strip q w (start+count*stride)=read count := by
+  have valid (i : Nat) (hi : i≤count) : strip q w (start+i*stride)=read i := by
+    induction i with
+    | zero => simpa only [Nat.zero_mul,Nat.add_zero] using initial
+    | succ i ih =>
+      have low : i<count := by omega
+      have r : (i*stride)%28=0 := by rw [Nat.mul_mod,jump]; simp
+      have ph : (start+i*stride)%28=0 := by omega
+      have same := drive_shift w (read i) 0 stride (start+i*stride) ph
+      rw [Nat.add_zero] at same
+      calc
+        strip q w (start+(i+1)*stride)=strip q w ((start+i*stride)+stride) := by
+          rw [Nat.succ_mul,Nat.add_assoc]
+        _ = drive w stride (start+i*stride) (strip q w (start+i*stride)) :=
+          (drive_strip w q (start+i*stride) stride).symm
+        _ = read (i+1) := by rw [ih (by omega),same]; exact links ⟨i,low⟩
+  exact valid count (Nat.le_refl _)
+
+#print axioms checked_chain
+
 #print axioms strip_period
 #print axioms phase_transfer
 #print axioms rotate_twice

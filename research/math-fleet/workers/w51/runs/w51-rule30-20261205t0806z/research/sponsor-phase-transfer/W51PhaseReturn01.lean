@@ -1,0 +1,28 @@
+module
+
+public import W51PhaseTransfer
+
+@[expose] public section
+namespace W51.PhaseTransfer
+open Ruliology.CellularAutomata.Rule30SevenSpacedSpike.SevenSpacedCutoffs (strip)
+open Ruliology.CellularAutomata.Rule30SevenSpacedSpike.SevenSpikeGReplay (drive)
+
+set_option maxRecDepth 150000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 16000
+
+private def read01 (i : Nat) : Nat :=
+  (0x151e18b858a89e170e8c097fc15ccf0b8031f4b1e7fb2785c05ea59c1464b3c2e0ee5f9354b989e170e686e5daaa4cf0b823d2025dc2f2785c15d2740af26b3c2e197ae39cc9089e170ebf4b480f6ccf0b80a7311c34d32785c31a7f8db7e8b3c2e09b3ed291c789e17041c87869d74cf0b851236458f172785c0d9e2f80de2b3c2e171af15cb4a89e170b36de640b5ccf0b8487c9fcf4fb2785c238e3959ce4b3c2e0153dbecb7989e1707fe5e4aa4a4cf0b8707c20ded2f2785c374adc5ada6b3c2e1af8ff2965089e170fb257bbc56ccf0b87965ff69fd32785c32af2302e68b3c2e03bf12b590789e1700f3f6217374cf0b870099ec0a172785c067ac3f0962b3c2e1cd650ea88a89e17006034af295ccf0b83c7b3ed6bfb2785c25af8fdaa64b3c2e0927cae45b989e17015676fd02a4cf0b86c3b9d4a82f2785c23d3632cd26b3c2e1cab14a1b9089e170fcb7ae2e76ccf0b83fa7baf40d32785c0e54347a9e8b3c2e0d4c0ac5ac789e17000d011bc574cf0b83afe3ee63172785c37e418ddfe2b3c2e10031b4ee4a89e170c0957fd735ccf0b82576ac180fb2785c018ef2b2ee4b3c2e0ec50b0727989e170f3141eafca4cf0b87376b53192f2785c1f34ec2cba6b3c2e03f23dc0d5089e1704d899d3fd6ccf0b83e0410983d32785c12ee4154868b3c2e056a7e0cc0789e17054dd8308b74cf0b823b34f27e172785c0fb6b505362b3c2e0f684734d8a89e170495716f015ccf0b85b91df5c7fb2785c05808c48464b3c2e033d782dcb989e170f037d7eeaa4cf0b8732d4a8bc2f2785c2e910503f26b3c2e0537003349089e170294c3c7cf6ccf0b8584570f14d32785c3cae23aa7e8b3c2e0c1013b29c789e17053deac0dd74cf0b817e7362ef172785c06542d45de2b3c2e10743bfb34a89e170fcb0417cb5ccf0b8233ee73d4fb2785c04a554c8ce4b3c2e0a12bcaa37989e170ee74fc464a4cf0b82467266cd2f2785c12b3e335da6b3c2e07b89ffbe5089e170e3dfa6f856ccf0b83079b51bfd32785c22cf1b57e68b3c2e1c4e6dc610789e170a73438fb374cf0b8000bf32aa172785c3386e14f962b3c2e19937f9108a89e170 >>> (65*i)) % 2^65
+
+private theorem step01 : ∀ i : Fin 96,
+    drive 63 1792 0 (read01 i.val) = read01 (i.val+1) := by decide +kernel
+
+theorem return01 (aux : Nat) (h : strip aux 63 172032=29487310934670696816) :
+    strip aux 63 344064=24346894466212815216 := by
+  have start : strip aux 63 172032=read01 0 := h.trans (by decide +kernel)
+  have endState := checked_chain 63 1792 96 172032 aux read01
+    (by decide) (by decide) start step01
+  exact endState.trans (by decide +kernel)
+
+#print axioms return01
+end W51.PhaseTransfer
