@@ -34,12 +34,16 @@ function candidates(ledger,lo,hi,use) {
   }
   return oneAllowed;
 }
-function solve(seed,cutoff,target) {
+function solve(seed,cutoff,target,excludedRow) {
   const positiveInteger=x=>Number.isSafeInteger(x)&&x>0;
   if(!positiveInteger(target)||!seed.length||target<=seed.length||
       cutoff.length!==2||!cutoff.every(positiveInteger)||
       seed.some((x,i)=>!Number.isSafeInteger(x)||x<0||(i>0&&x<=seed[i-1]))) {
     throw Error('invalid target, rational cutoff, or increasing prefix');
+  }
+  if(excludedRow!==undefined&&(!Array.isArray(excludedRow)||excludedRow.length!==target||
+      excludedRow.some((x,i)=>!Number.isSafeInteger(x)||x<0||(i>0&&x<=excludedRow[i-1])))) {
+    throw Error('excluded row must be an increasing row of the target length');
   }
   const rankPower=target**3;
   const maxProduct=cutoff[0]*rankPower;
@@ -66,7 +70,8 @@ function solve(seed,cutoff,target) {
       if(rank===target) {
         let p=0,q=1;
         row.forEach((a,i)=>{if(a*q>p*(i+1)**3){p=a;q=(i+1)**3;}});
-        if(p*price[1]<price[0]*q){price=[p,q];best=row.slice();}
+        const excluded=excludedRow!==undefined&&row.every((x,i)=>x===excludedRow[i]);
+        if(!excluded&&p*price[1]<price[0]*q){price=[p,q];best=row.slice();}
       } else visit(addValue(ledger,x,origin));
       row.pop();
     });
@@ -77,10 +82,11 @@ function solve(seed,cutoff,target) {
 
 
 if(typeof module!=='undefined' && require.main===module){
-  const [target,p,q,prefix]=process.argv.slice(2);
+  const [target,p,q,prefix,excluded]=process.argv.slice(2);
   if(!prefix)throw Error('expected target p q comma-separated-prefix');
   const row=prefix.split(',').map(Number);
-  console.log(JSON.stringify(solve(row,[Number(p),Number(q)],Number(target))));
+  const excludedRow=excluded===undefined?undefined:excluded.split(',').map(Number);
+  console.log(JSON.stringify(solve(row,[Number(p),Number(q)],Number(target),excludedRow)));
 }
 
 if (typeof module !== 'undefined') {
