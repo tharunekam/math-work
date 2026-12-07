@@ -17,7 +17,7 @@ whose vertices have odd G-degree, is one of:
 
 * K2 (the private-pair case);
 * P4, whose two interior G-degrees equal D and whose two endpoint
-  G-degrees equal D-2; its original induced graph is a P4 on the three
+  G-degrees equal D+2; its original induced graph is a P4 on the three
   edges 01,03,23 in leave-path order;
 * C4, whose four G-degrees are equal; its original induced graph is
   one of the two alternating perfect matchings of the leave cycle.
@@ -44,9 +44,9 @@ give a common neighbor to the other (leave) edge. Therefore at each
 unmatched consecutive edge i,i+1 the commutator gives
 g_i=g_{i+1}. At distance two it gives
 
-    a_{i+1}+b_{i-1}-a_i-b_i = g_i-g_{i+2}.              (1)
+    a_{i+1}+b_{i-1}-a_i-b_i = g_{i+2}-g_i.              (1)
 
-For cycles (1) implies g_i<=g_{i+2} on even indices and the
+For cycles (1) implies g_i>=g_{i+2} on even indices and the
 reverse on odd indices. Each parity class is a finite cyclic
 sequence, so its degrees are constant. An unmatched consecutive
 edge joins the parity classes; hence all degrees equal D.
@@ -61,9 +61,9 @@ since the degrees are equal. Thus A_{0,5}=1. Edges
 the distance-two entries vanish, so the induced matching is exact.
 
 For a path of order m>=4, the boundary instance i=0 of (1) says
--1-b_0=g_0-g_2. Both degrees are odd, so b_0=1 and g_0=g_2-2.
-Reflection gives g_{m-1}=g_{m-3}-2. If m>=6, the unmatched
-edges give g_1=g_2 and g_3=g_4; (1) gives g_1>=g_3 and g_2<=g_4.
+-1-b_0=g_2-g_0. Both degrees are odd, so b_0=1 and g_0=g_2+2.
+Reflection gives g_{m-1}=g_{m-3}+2. If m>=6, the unmatched
+edges give g_1=g_2 and g_3=g_4; (1) gives g_1<=g_3 and g_2>=g_4.
 Hence g_1=g_3. At i=1, (1) becomes 1+b_0=b_1, impossible.
 Thus m=4, where the induced graph is precisely the claimed P4
 and g_1=g_2. The order-two case has already been classified by G16.
@@ -141,7 +141,7 @@ components, so this is a structural obstruction, not a proof of
 the arbitrary-c infinitude statement or a prize filing.
 
 Positive controls: the 5-vertex graph with edges 01,02,04,12,23
-has a P4 leave component with degrees 1,3,3,1. A 10-vertex
+has a P4 leave component with degrees 3,1,1,3. A 10-vertex
 C4-free graph with edges 01,23,04,24,15,35,06,17,28,39,
 46,48,57,59,69,87 has two C4 leave components of degree 3
 and a K2 of even original degree 4. These show the local cycle
