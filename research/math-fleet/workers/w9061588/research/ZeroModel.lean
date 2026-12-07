@@ -67,11 +67,9 @@ private def zeroHierarchy {g : GaugeGroup} (C : WilsonFamily g)
   toLabel _ := 0
   project _ := ⟨0, 0⟩
   Character := PUnit
-  characterSets := borel PUnit
-  characterBorel := ⟨rfl⟩
-  phaseMeasure := by
-    letI : MeasurableSpace PUnit := borel PUnit
-    exact 0
+  characterSets := PUnit.instMeasurableSpace
+  characterBorel := ⟨borel_eq_top_of_discrete.symm⟩
+  phaseMeasure := 0
   selected := PUnit.unit
   correlation _ _ _ := 0
   continuation _ _ _ := 0
