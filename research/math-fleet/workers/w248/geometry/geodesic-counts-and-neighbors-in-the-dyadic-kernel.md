@@ -1,0 +1,43 @@
+# Geodesic multiplicities and genuine four-mark neighbors above the principal dyadic kernel
+
+Let S,T be the original matrices, and write G(n) for the finite group with all four signed generators. At multipliers q=2,4,8, every element of the kernel G(1024q) -> G(1024) is I+1024 [[x,b],[c,-x]], for x,b,c modulo q. Here are the exact counts for nonidentity finite elements in this kernel. A strict maximum has all four original right-mark neighbors one rank lower.
+
+| n | Nonidentity points | Strict maxima | Signed shortest word strings, summed over the nonidentity points |
+| ---: | ---: | ---: | ---: |
+| 2048 | 7 | 7 | 4,733,719,552 |
+| 4096 | 63 | 59 | 15,951,758,336 |
+| 8192 | 511 | 365 | 46,950,446,080 |
+
+At 8192 the 365 strict maxima by distance are 44 at 50, 26 at 52, 82 at 54, 124 at 56, 35 at 58, 35 at 60, 16 at 62 and 3 at 64. Central negatives give another 365 distinct original maxima. For the four exceptions at 4096, indices 4 and 12 are the pair T^1024,T^-1024, each at 56 with 663,552 shortest signed words. Indices 7 and 13 are at 50, each with 525,312 shortest signed words, and only the two translation neighbors closer.
+
+The absolute nonidentity integral principal systoles are 54, 58, 64 at 2048, 4096, 8192 respectively. Among integral determinant-one matrices congruent to the identity, there are 542, 248, 296 distinct signed integral matrices attaining the respective minima. The based signed shortest-word counts are 41,250,816, 16,154,624, 211,812,352. Multiplicities count distinct literal word strings, without dividing by cyclic shifts. The finite identity itself has distance zero.
+
+## Counting integral geodesics
+
+For an integral projective matrix with four nonzero entries, move it to the positive determinant-one monoid using optional S on the left and right and a total sign. Keep the orientation bits. The positive monoid has the unique Euclidean run decomposition with R=T and L=S T^-1 S in PSL. The two endpoint states of a prefix P record x=|P| and y=|PS| and their multiplicities a,b. Give a weight mu to each rotation. The middle core begins either at (I,S), with lengths (0,1) and weights (1,mu), or at (S,I), with lengths (1,0) and weights (mu,1).
+
+Appending a maximal R-run R^k sends the two lengths to x+k,x+k+1. The new multiplicities are a and mu*a, with one extra mu*b in the second state exactly if k=1 and y<x. For an L-run the symmetric rule gives y+k+1,y+k and multiplicities mu*b,b, with one extra mu*a in the first state exactly if k=1 and x<y. These rules count actual projective spellings because each final letter selects a distinct predecessor. For R^k, only one translation shortens the state P R^k. The state P R^k S has the rotation predecessor P R^k, while the opposite translation reaches P R^k L S at one larger distance. The remaining translation reaches P R^(k-1) L by T S T=L. The positive length formula makes this a predecessor precisely at k=1 and y<x. Then P ends in an L-run (including the initial left-orientation exception); extending it by one has only its usual rotation completion from the translated PS, with weight mu*b. This gives the extra term. Conjugating and reflecting exchanges the two run types and states. The final orientation bit selects the endpoint for the original matrix.
+
+With mu=1 the result counts projective geodesics. With mu=2 it counts their signed lifts to either sign. Every nonpure geodesic has at least one rotation, and changing the sign of its first rotation exchanges its two possible total signs. Divide the mu=2 count by two to obtain the multiplicity for the specified signed integral matrix. The independent letter-by-letter integer BFS checked all 16,484 nonzero-entry signed matrices through radius 15.
+
+## Passing to exact finite matrices
+
+The exhaustive integral trace/divisor calculation is the one in 92cf5ab4f3ad1587d8af2caa44478a7fc91e763f. If W=I+1024 X and W has determinant one, write tr X=1024e. For X11=x,X12=b,X21=c, the equation is bc=e+1024ex-x^2. Integral norm and trace bounds cut out a finite divisor enumeration, with inverse and reflection restoring all signed representatives. The added calculation counts the four independently when distinct, and tests both geodesic counts by the two independent integral length implementations. Nontrivial parabolic words at this modulus exceed the cutoff. All q<=8 minima through 60 were collected in the first pass. The remaining 22 indices at q=8 are invariant under both recorded symmetries, and each has e=x^2+bc=0 modulo 4. The supplementary bounded pass through 64 on that congruence class therefore includes all missing minima and all representatives attaining them.
+
+A finite shortest word lifts to a signed integral matrix at the same shortest distance. Summing only over integral matrices attaining that minimum counts all and only its shortest words, with each string assigned to a unique integral product. Testing |WT|, |WT^-1| and |WS| one smaller and taking their union over those integral matrices gives exactly the corresponding finite predecessor marks. The two signed rotations give the same distance in these classes: every integral representative at issue has nonzero lower-left entry divisible by 1024; a word with just one rotation has lower-left entry of absolute value one. A different rotation can toggle its central sign while keeping the terminal mark. A changing sign of a geodesic also gives the same finite data on the negative kernel coset. A potential pure translation in these cosets with nonzero exponent modulo the base costs at least 1024 and cannot intervene here. For 64 -> 32, a separate complete ordinary signed BFS on all 196,608 group elements agreed in distance, multiplicity and each predecessor mark at every nonidentity kernel matrix.
+
+## Connected base support at 8192
+
+Take the eight distinct base matrices I, -I, T, T^-1, -T, -T^-1, S, S^-1 at 1024. Their complete inverse image at 8192 contains 4,096 physical signed matrices. Its rank generating polynomial has coefficients 1,4,1,2 in degrees 0 through 3, zero in 4 through 48, and the following coefficients in degrees 49 through 64, in order:
+
+    436, 188, 284, 52, 724, 288, 972, 292, 254, 70, 246, 90, 128, 36, 22, 6.
+
+Indeed at any nonidentity kernel point g the two central signs have its recorded even distance; each actual neighbor lies exactly one closer or farther by parity. Add both signs for either translation and once each for S and S^-1. Base projection and right cancellation make these fibers disjoint. For the identity class itself add the eight familiar low points separately. The stored physical tables give the four residue coordinates and the exact signed distances of every point, including all 4,096 at 8192, with duplicate and determinant checks. The connected base set has many strictly nonunimodal lifted ranks, while full spheres also contain the other base fibers.
+
+Run `node geometry/count-dyadic-kernel-geodesics.mjs` to repeat the independent integral and G(64) checks and the physical tables. Add `--rerun` to repeat the exhaustive signed geodesic search at 2048, 4096 and 8192. All heights, strings and maxima here refer to the four-generator Cayley graph from the registered problem. Universal unimodality remains open.
+
+## Exact second moment at the first finite fold
+
+For any finite quotient of a marked group, let the first nonidentity integral kernel element have even word length 2r. Write N(g) for the number of shortest original word strings for g. Reduction preserves every distance through r: any shorter lift of a point in that ball would give a nonidentity kernel word of length less than 2r. Every finite shortest spelling of a radius-r point therefore corresponds to a unique integral endpoint at radius r and is an integral shortest spelling there.
+
+Square N on each finite radius-r endpoint and sum. Its excess over the integral second moment counts ordered pairs of shortest word strings of length r ending at different integral endpoints W,V with the same finite reduction. Concatenating the first string and the inverse of the second yields a length-2r spelling of W V^-1, a nonidentity kernel matrix. Every such spelling is shortest by the kernel systole, and splitting it exactly in half is an inverse bijection. Consequently the excess is precisely the shortest signed integral principal-relator count. At 2048, 4096 and 8192, the exact original signed second-moment increments are 41,250,816 (radius 27), 16,154,624 (radius 29), and 211,812,352 (radius 32). Half gives the corresponding unordered weighted collision count. This identity applies to multiply occupied fibers without assuming that first collisions come in pairs.
