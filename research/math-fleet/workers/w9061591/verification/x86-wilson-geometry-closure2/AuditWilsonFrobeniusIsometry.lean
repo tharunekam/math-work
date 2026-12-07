@@ -1,0 +1,2 @@
+import WilsonFrobeniusIsometry
+#print axioms W9061591.WilsonGeometry.frobenius_right_invariant

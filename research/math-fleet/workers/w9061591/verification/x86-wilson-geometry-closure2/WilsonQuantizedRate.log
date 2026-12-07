@@ -1,0 +1,28 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+WilsonQuantizedRate.lean:70:70: error: unsolved goals
+g : GaugeGroup
+haar : Measure ↥g.image
+inst✝ : IsProbabilityMeasure haar
+M : ℕ
+hm : 0 < M
+l : ℕ+
+β : ℝ
+hβ : 0 ≤ β
+b : ℝ := 1 / ↑(Fintype.card (Code g M))
+ε : ℝ := 4 * ↑(g.n + 1) / ↑M
+hb : 0 < b
+⊢ ↑g.n * Real.log (1 + ↑M * 4 + ↑M ^ 2 * 4) * 2 + ↑g.n ^ 2 * Real.log (1 + ↑M * 4 + ↑M ^ 2 * 4) +
+      Real.log (1 + ↑M * 4 + ↑M ^ 2 * 4) =
+    ↑g.n * Real.log (1 + ↑M * 2) * 4 + ↑g.n ^ 2 * Real.log (1 + ↑M * 2) * 2 + Real.log (1 + ↑M * 2) * 2
+WilsonQuantizedRate.lean:71:12: warning: This simp argument is unused:
+  code_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b, Real.log_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

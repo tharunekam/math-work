@@ -1,0 +1,17 @@
+WilsonPairFunctionals.lean:25:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.37 ?m.34 = Finset.sum ?m.37 ?m.35
+with the goal
+  ∑ i, ↑(C.mesh N) ^ (4 * n) * ((c • t) (WithLp.toLp 2 fun i_1 => C.place N p (i i_1)) * C.finiteMoment N p v i) =
+    ↑(C.mesh N) ^ (4 * n) * (c * ∑ x, t (WithLp.toLp 2 fun i => C.place N p (x i)) * C.finiteMoment N p v x)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.37, ?m.34 x = ?m.35 x) → Finset.sum ?m.37 ?m.34 = Finset.sum ?m.37 ?m.35
+
+g : GaugeGroup
+C : WilsonFamily g
+n N p : ℕ
+v : Fin n → C.Token
+c : ℂ
+t : WilsonFamily.SeparatedTest n
+⊢ ∑ i, ↑(C.mesh N) ^ (4 * n) * ((c • t) (WithLp.toLp 2 fun i_1 => C.place N p (i i_1)) * C.finiteMoment N p v i) =
+    ↑(C.mesh N) ^ (4 * n) * (c * ∑ x, t (WithLp.toLp 2 fun i => C.place N p (x i)) * C.finiteMoment N p v x)
