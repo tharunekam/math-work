@@ -86,3 +86,9 @@ If an infinite capped Sidon ruler exists at a fixed coefficient, a single infini
 For each of the 290 missing naturals below 298, the complete [repair profile](finite/h11-exact-repairs.csv) gives the minimum number of old marks to delete before insertion. The unique minimum is 50 at 202. The unique maximum is 88 at 185. Protecting every old mark below the inserted mark makes 53 of the 290 insertions impossible and increases the minimum in 12 other cases. The [matching algorithm](finite/h11-exact-repairs.py) and the [independent hitting-set checker](finite/h11-repair-profile-check.py) agree in every case. These are properties of the specific 2,049-mark ruler.
 
 The [hosted verification](https://github.com/tharunekam/math-work/actions/runs/47729321354) checks 70 named declarations, using independent kernel processes for the large finite arithmetic tables. The four pinned runs are recorded in the [diagnostics index](verification/diagnostics.json). Their results are pending.
+
+## Lower density of positive differences
+
+If the counting function of a Sidon set is at least `c * sqrt(x/log x)` for every sufficiently large integer x, the lower asymptotic density of its positive differences is at least `c^2/(16 log 4)`. Thus the infinite conjecture holds for Sidon sets whose positive differences have lower asymptotic density zero. The explicit inequality for a finite Sidon set and its block counts was checked by Lean 4.36.0. The argument passing to the lower limit is given in the [mathematical note](DifferenceDensity.md). The positive-density case remains open.
+
+[Finite Sidon difference budget](FourfoldSidonBudget.lean) · [Block pair injection](SidonBlockCounting.lean) · [Energy estimate](DifferenceDensityBudget.lean)
