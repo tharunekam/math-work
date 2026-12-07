@@ -1,0 +1,3 @@
+Order-47 current original-energy coverage. Run `node run.js` for the scope reconciliation and `node run.js --full` to regenerate the individual natural comparisons, signed-sector spectra, finite graphs and physical ledger calculations. All positive even energies at least 126 are covered. coverage.json lists the outstanding finite energy values. The reduced subsets are comparisons for the original 47-site permanent, with every ordering of its 46 positive bands allowed.
+
+The energy-26 graph contains 708 leaves. The normal entry checks every shard against the energy-dependent threshold and includes energy 26 in the finite coverage table.
