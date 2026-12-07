@@ -1,4 +1,5 @@
 import NinthArithmetic
+import SquareWheel
 
 /-! The comparison product over both invertible classes modulo six. -/
 
@@ -85,7 +86,102 @@ theorem sixth_pairs_le_odd_weights (k : ℕ) :
         rw [two,three,four,six]
         ring
 
+private theorem sixth_density_step (n : ℕ) :
+    fullPrimeDensity (n+1) = fullPrimeDensity n *
+      (if (n+1).Prime then 1-((n+1 : ℕ) : ℝ)⁻¹ else 1) := by
+  by_cases prime : (n+1).Prime
+  · have add_prime : primesLE (n+1) = insert (n+1) (primesLE n) := by
+      ext p
+      constructor
+      · intro member
+        rcases mem_primesLE.mp member with ⟨small, good⟩
+        by_cases last : p=n+1
+        · exact mem_insert.mpr (Or.inl last)
+        · exact mem_insert.mpr (Or.inr (mem_primesLE.mpr ⟨by omega, good⟩))
+      · intro member
+        rcases mem_insert.mp member with last | old
+        · subst p
+          exact mem_primesLE.mpr ⟨by omega, prime⟩
+        · rcases mem_primesLE.mp old with ⟨small, good⟩
+          exact mem_primesLE.mpr ⟨by omega, good⟩
+    have fresh : n+1 ∉ primesLE n := by
+      intro member
+      have bound := (mem_primesLE.mp member).1
+      omega
+    simp only [fullPrimeDensity, add_prime, prod_insert fresh, if_pos prime]
+    exact mul_comm ..
+  · have same : primesLE (n+1) = primesLE n := by
+      ext p
+      constructor
+      · intro member
+        rcases mem_primesLE.mp member with ⟨small, good⟩
+        have different : p ≠ n+1 := by
+          intro eqn
+          exact prime (eqn ▸ good)
+        exact mem_primesLE.mpr ⟨by omega, good⟩
+      · intro member
+        rcases mem_primesLE.mp member with ⟨small, good⟩
+        exact mem_primesLE.mpr ⟨by omega, good⟩
+    simp only [fullPrimeDensity, same, if_neg prime, mul_one]
+
+private theorem sixth_density_decreases (n : ℕ) :
+    fullPrimeDensity (n+1) ≤ fullPrimeDensity n := by
+  rw [sixth_density_step]
+  split
+  · have nonneg := (reciprocal_unit_interval (n+1)).1
+    exact (mul_le_mul_of_nonneg_left (by linarith : 1-((n+1 : ℕ) : ℝ)⁻¹ ≤ 1)
+      (full_density_nonneg n)).trans_eq (mul_one _)
+  · simp
+
+private theorem sixth_density_anti : Antitone fullPrimeDensity := by
+  exact antitone_nat_of_succ_le sixth_density_decreases
+
+private theorem density_eq_odd_product (x : ℕ) (hx : 3 ≤ x) :
+    fullPrimeDensity x = (1/3)*∏ n ∈ range (x+1), oddWheelWeight n := by
+  induction x, hx using Nat.le_induction with
+  | base =>
+    have small : primesLE 3 = ({2,3} : Finset ℕ) := by decide
+    norm_num [fullPrimeDensity, small, prod_range_succ, oddWheelWeight]
+  | succ n hn ih =>
+    rw [sixth_density_step, ih]
+    conv_rhs => rw [prod_range_succ]
+    simp only [oddWheelWeight, show 3 < n+1 by omega, true_and]
+    ring
+
+/-- Comparing all prime factors with the two invertible classes modulo six
+gives a cubic lower bound on the exact canonical wheel density. -/
+theorem full_density_cube (x : ℕ) (hx : 2 ≤ x) : 1 ≤ 108*(x:ℝ)*(fullPrimeDensity x)^3 := by
+  let k := (x+4)/6
+  have lower : x ≤ 6*k+1 := by dsimp [k]; omega
+  have upper : 6*k+1 ≤ 4*x := by dsimp [k]; omega
+  have endpoint : 3 ≤ 6*k+1 := by dsimp [k]; omega
+  let Q := fullPrimeDensity
+  let model := ∏ j ∈ range k, sixthPair j
+  have nonnegative : 0 ≤ model := prod_nonneg fun j _ => by unfold sixthPair; positivity
+  have lowerOdd := sixth_pairs_le_odd_weights k
+  have compare : model ≤ 3*Q (6*k+1) := by
+    change model ≤ 3*fullPrimeDensity (6*k+1)
+    rw [density_eq_odd_product _ endpoint]
+    calc model ≤ ∏ n ∈ range (6*k+2), oddWheelWeight n := lowerOdd
+         _ = _ := by ring
+  have upperQ := sixth_density_anti lower
+  have all : model ≤ 3*Q x := compare.trans
+    (mul_le_mul_of_nonneg_left upperQ (by norm_num))
+  have cube := (sixth_pairs_cube k).trans (pow_le_pow_left₀ nonnegative all 3)
+  have den : (0:ℝ) < 6*k+1 := by positivity
+  have initial := (div_le_iff₀ den).mp cube
+  have bound : 6*(k:ℝ)+1 ≤ 4*x := by exact_mod_cast upper
+  have good : 0 ≤ (3*Q x)^3 := by
+    have nonneg : 0 ≤ Q x := full_density_nonneg x
+    positivity
+  calc
+    (1:ℝ) ≤ (3*Q x)^3*(6*k+1) := initial
+    _ ≤ (3*Q x)^3*(4*x) := mul_le_mul_of_nonneg_left bound good
+    _ = 108*(x:ℝ)*(fullPrimeDensity x)^3 := by dsimp [Q]; ring
+
 end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.sixth_pairs_cube
 #print axioms Fleet687.Bonferroni.sixth_pairs_le_odd_weights
+
+#print axioms Fleet687.Bonferroni.full_density_cube

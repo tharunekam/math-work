@@ -23,4 +23,4 @@ $$
 
 The strict sieve inequality gives $Y(x)<H$. On $2\le x\le2^{512}$ the fifteenth-power bound gives $2^{15}x^{15}\le2^{3087}x^9$. On $2^{512}<x\le2^{2048}$ the tenth-power bound gives $2^{14}x^{10}\le2^{2062}x^9$. Thus $2^{3087}x^9$ bounds all three regimes.
 
-The accompanying integer audit checks the displayed constants and the finite exponent calculation for block counts 5 through 1536. The ordinary Lean sources implement local steps. A kernel verdict on the complete ninth-power statement remains pending.
+The accompanying integer audit checks the displayed constants and the finite exponent calculation for block counts 5 through 1536. They accompany a complete Lean candidate for the canonical ninth-power statement. Its kernel verdict remains pending.

@@ -1,5 +1,6 @@
 import NinthBudget
 import BlockTenth
+import SixthWheel
 
 /-! Explicit ninth-power upper bound for the canonical Jacobsthal covering function. -/
 
@@ -83,7 +84,13 @@ theorem Y_ninth_of_cubic_density (x : ℕ) (hx : 2 ≤ x)
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left small 6))
       _ = 2^3087*x^9 := congrArg (fun a : ℕ => a*x^9) (by decide : 2^15*(2^512)^6=2^3087)
 
+/-- The canonical Jacobsthal covering length obeys an explicit ninth-power bound. -/
+theorem Y_polynomial_9 (x : ℕ) (hx : 2 ≤ x) : Erdos687.Y x ≤ 2^3087*x^9 :=
+  Y_ninth_of_cubic_density x hx (full_density_cube x hx)
+
 end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.Y_ninth_of_density
 #print axioms Fleet687.Bonferroni.Y_ninth_of_cubic_density
+
+#print axioms Fleet687.Bonferroni.Y_polynomial_9
