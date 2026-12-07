@@ -8,7 +8,7 @@ permissions:
   contents: read
 concurrency:
   group: w863-ordinary-stock-windows
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   check:
     runs-on: windows-2022
@@ -18,7 +18,7 @@ jobs:
         shell: bash
     env:
       WORKER: 4851f0a2593437160ad7d9bba1dc9c29be35fd3f
-      BASE: a2111c8b20e3352d7064ca65112dc4eafe67d88c
+      BASE: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
       EXPECTED_BLOB: 83b5a55852488ff35d67505d19bbcca5b403edee
       EXPECTED_SHA256: ee3a8e9d64d345e6e6ec865c5102db22df308a0f7edde8dd0c1149b766195b75
       EXPECTED_BYTES: '454308'
