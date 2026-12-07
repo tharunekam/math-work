@@ -101,11 +101,12 @@ theorem wins_online {r : Entry I → Entry I → ℕ} (win : WinsLinks r) :
   intro G free
   let c (x y : I) := paint (toOnline r) (point G free x) (point G free y)
   have cyclic (x y : I) : c x y = c y x := by
+    change (if x < y then _ else if y < x then _ else _) = (if y < x then _ else if x < y then _ else _)
     rcases lt_trichotomy x y with h|h|h
-    · simp only [c,paint,point,ite_eq_left h,ite_eq_right h.not_gt]
+    · simp [h,h.not_gt]
     · subst y
       rfl
-    · simp only [c,paint,point,ite_eq_left h,ite_eq_right h.not_gt]
+    · simp [h,h.not_gt]
   have eqc (x y : I) (xy : G.Adj x y) :
       c x y = r (entry G free x) (entry G free y) := by
     have ordered (a b : I) (h : a < b) :
