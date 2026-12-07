@@ -1,9 +1,10 @@
-name: W9061561 decimal block residue theorem
+name: W9061561 decimal block and terminal square theorems
 on:
   push:
     branches: [research/math-fleet/w9061561]
     paths:
       - research/math-fleet/workers/w9061561/language/PowerTenBlockResidues.lean
+      - research/math-fleet/workers/w9061561/language/affine-output/TerminalSquare.lean
       - .github/workflows/w9061561-block-residues.yml
 
 permissions:
@@ -75,30 +76,52 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
 
 
-      - name: Compile the all-length theorem and audit its axioms
+      - name: Compile both arithmetic theorems and audit their axioms
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
-          src="evidence/$PACKET/language/PowerTenBlockResidues.lean"
-          sha256sum "$src" > results/source-sha256.txt
-          cp "$src" formal/PowerTenBlockResidues.lean
-          echo '#print axioms A087597.PowerTenBlockResidues.necessary_residues' >> formal/PowerTenBlockResidues.lean
-          echo 'lake env lean -DwarningAsError=true PowerTenBlockResidues.lean' | tee results/command.txt
-          (cd formal && lake env lean -DwarningAsError=true PowerTenBlockResidues.lean) 2>&1 | tee results/lean-output.txt
           python3 - <<'PY'
           from pathlib import Path
+          import hashlib
+          import os
           import re
-          lines = Path("results/lean-output.txt").read_text()
-          name = "A087597.PowerTenBlockResidues.necessary_residues"
+          import subprocess
+
+          packet = Path("evidence") / os.environ["PACKET"] / "language"
           allowed = {"propext", "Classical.choice", "Quot.sound"}
-          match = re.search(re.escape("'" + name + "' depends on axioms: [") + r"([^\]]*)\]", lines)
-          if match:
-              actual = set(map(str.strip, match[1].split(",")))
-              if not actual <= allowed:
-                  raise ValueError(f"Unexpected axioms: {actual - allowed}")
-          elif "'" + name + "' does not depend on any axioms" not in lines:
-              raise ValueError("Missing axiom audit")
-          Path("results/exit-status.txt").write_text("0\n")
+          targets = [
+              ("PowerTenBlockResidues.lean", "A087597.PowerTenBlockResidues.necessary_residues"),
+              ("affine-output/TerminalSquare.lean", "A087597.TerminalSquare.no_simultaneous_squares"),
+          ]
+          failures = []
+          for relative_file, theorem in targets:
+              source = packet / relative_file
+              proof = source.read_bytes()
+              target = Path("formal") / source.name
+              audit = b"" if b"#print axioms " in proof else f"\n#print axioms {theorem}\n".encode()
+              target.write_bytes(proof + audit)
+              output = Path("results") / source.stem
+              output.mkdir()
+              (output / "source-sha256.txt").write_text(hashlib.sha256(proof).hexdigest() + "\n")
+              command = ["lake", "env", "lean", "-DwarningAsError=true", source.name]
+              (output / "command.txt").write_text(" ".join(command) + "\n")
+              check = subprocess.run(command, cwd="formal", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              (output / "lean-output.txt").write_bytes(check.stdout)
+              print(check.stdout.decode(errors="replace"), flush=True)
+              (output / "exit-status.txt").write_text(f"{check.returncode}\n")
+              if check.returncode:
+                  failures.append(f"{theorem}: Lean exited {check.returncode}")
+                  continue
+              stdout = check.stdout.decode()
+              match = re.search(re.escape(f"'{theorem}' depends on axioms: [") + r"([^\]]*)\]", stdout)
+              if match:
+                  actual = {axiom.strip() for axiom in match[1].split(",")}
+                  if not actual <= allowed:
+                      failures.append(f"{theorem}: unexpected axioms {actual - allowed}")
+              elif f"'{theorem}' does not depend on any axioms" not in stdout:
+                  failures.append(f"{theorem}: missing axiom audit")
+          if failures:
+              raise SystemExit("\n".join(failures))
           PY
 
       - name: Archive exact command, compiler version, proof digest and output
