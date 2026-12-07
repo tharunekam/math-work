@@ -68,10 +68,11 @@ theorem trim_dense_coordinate {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype 
   have sumA : (∑ y, ((frequencyFiber e A y).card:ℝ))=(A.card:ℝ) := by
     exact_mod_cast sum_fiber_sizes e A
   have total := Finset.sum_le_sum (s:=univ) (fun y _ => bar y)
-  rw [sumA,sum_add_distrib,← sum_mul] at total
   have one : (∑ y : Y, if y∈good then (1:ℝ) else 0)=(good.card:ℝ) := by
     simp [Finset.sum_boole]
-  rw [one] at total
+  have marked : (∑ y : Y, (if y∈good then (1:ℝ) else 0)*q)=(good.card:ℝ)*q := by
+    rw [← sum_mul,one]
+  rw [sumA,sum_add_distrib,marked] at total
   simp only [sum_const,card_univ,nsmul_eq_mul] at total
   rw [card] at mass
   have goodMass : α/2*(m*q) ≤ (good.card:ℝ)*q := by
@@ -97,7 +98,7 @@ theorem trim_dense_coordinate {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fintype 
     exact_mod_cast h
   have selected := Finset.sum_le_sum (s:=univ) (fun y _ => sizes y)
   rw [← sum_mul,one,sumB] at selected
-  refine ⟨B,inside,?_,fun y => bw y ▸ laws y⟩
+  refine ⟨B,inside,?_,fun y => by rw [bw]; exact laws y⟩
   rw [card]
   calc
     _ = β*(α/2*(m*q)) := by ring
