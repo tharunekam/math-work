@@ -1,0 +1,1 @@
+The stock checker accepted the previous proof in verification/stock-accepted. This run of the edited release source ended by signal 15 after 1,387.93 seconds in Lean. There were no emitted Lean diagnostics. A separate stock run uses the same release commit with LEAN_NUM_THREADS=1 and MALLOC_ARENA_MAX=2. The cause of the termination is undetermined.
