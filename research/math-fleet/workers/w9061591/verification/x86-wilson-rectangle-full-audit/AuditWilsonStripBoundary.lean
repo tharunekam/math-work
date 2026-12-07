@@ -1,0 +1,2 @@
+import WilsonStripBoundary
+#print axioms W9061591.WilsonOrdered.strip_boundary_action

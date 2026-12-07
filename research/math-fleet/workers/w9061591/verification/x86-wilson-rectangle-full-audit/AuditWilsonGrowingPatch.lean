@@ -1,0 +1,3 @@
+import WilsonGrowingPatch
+#print axioms W9061591.WilsonFreeEnergy.patch_escape_bound
+#print axioms W9061591.WilsonFreeEnergy.growing_patch_flatness

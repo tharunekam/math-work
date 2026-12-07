@@ -1,0 +1,4 @@
+import WilsonComplexCharacter
+#print axioms W9061591.WilsonCharacter.normalized_continuous
+#print axioms W9061591.WilsonCharacter.normalized_bound
+#print axioms W9061591.WilsonCharacter.normalized_control

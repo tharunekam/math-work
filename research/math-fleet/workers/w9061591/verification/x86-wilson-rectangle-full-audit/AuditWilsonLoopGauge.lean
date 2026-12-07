@@ -1,0 +1,2 @@
+import WilsonLoopGauge
+#print axioms W9061591.WilsonOrdered.rectangle_action_invariant
