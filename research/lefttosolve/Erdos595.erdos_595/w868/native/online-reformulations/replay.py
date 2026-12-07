@@ -21,10 +21,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("job", type=Path, help="directory with clean evidence, canonical, formal checkouts")
     p.add_argument("--fetch-mathlib-cache", action="store_true", help="explicitly allow the canonical checker to download its public dependency cache")
+    p.add_argument("--manifest", type=Path, help="use this pinned module manifest instead of the default packet")
     args = p.parse_args()
     job = args.job.resolve()
     packet = Path(__file__).resolve().parent
-    manifest_bytes = (packet / "manifest.json").read_bytes()
+    manifest_path = args.manifest if args.manifest is not None else packet / "manifest.json"
+    manifest_bytes = manifest_path.read_bytes()
     m = json.loads(manifest_bytes)
     def git_at(path, key):
         return subprocess.check_output(["git", "-C", str(path), "rev-parse", key], text=True).strip()

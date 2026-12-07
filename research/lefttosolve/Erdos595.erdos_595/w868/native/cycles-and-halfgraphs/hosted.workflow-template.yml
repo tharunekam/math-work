@@ -1,0 +1,107 @@
+name: W868 triangle cycles, infinite half-graphs and geometric obstructions
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-cycles-and-halfgraphs-native.yml
+      - research/lefttosolve/Erdos595.erdos_595/w868/native/cycles-and-halfgraphs/manifest.json
+  workflow_dispatch:
+concurrency:
+  group: w868-canonical-cycles-and-halfgraphs
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    steps:
+      - name: Check out this immutable verification packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/cycles-and-halfgraphs/
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/online-reformulations/replay.py
+      - name: Check out exact theorem sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: job/evidence
+          ref: 2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/TracePrecolouring.lean
+            /research/math-fleet/workers/w868/experiments/OnlineHistories.lean
+            /research/math-fleet/workers/w868/experiments/HyperforestEscape.lean
+            /research/math-fleet/workers/w868/experiments/TriangleParity.lean
+            /research/math-fleet/workers/w868/experiments/TriangleCycleCompactness.lean
+            /research/math-fleet/workers/w868/experiments/TriangleCycleCriterion.lean
+            /research/math-fleet/workers/w868/experiments/HalfGraphLimits.lean
+            /research/math-fleet/workers/w868/experiments/HalfGraphInduced.lean
+            /research/math-fleet/workers/w868/experiments/CorsonShift.lean
+            /research/math-fleet/workers/w868/experiments/LocalHomeConflicts.lean
+            /research/math-fleet/workers/w868/experiments/HilbertCover.lean
+            /research/math-fleet/workers/w868/experiments/TriangleSplitting.lean
+            /research/math-fleet/workers/w868/experiments/ContinuumLinkPacking.lean
+            /research/math-fleet/workers/w868/ci/canonical_modules.py
+            /research/math-fleet/workers/w868/ci/hosted_modules.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out the accepted upstream mathematics
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 5b4bee70a075a4f1dba88a9b869aadbfa67777b7
+          path: job/canonical
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+      - name: Check out the original formal conjecture and its Lake lock
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: job/formal
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the verified elan bootstrapper
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=job/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PY'
+          import hashlib, pathlib, sys
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          PY
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify the cycle, half-graph and geometric results against the exact original definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u control/research/lefttosolve/Erdos595.erdos_595/w868/native/online-reformulations/replay.py "$PWD/job" --manifest control/research/lefttosolve/Erdos595.erdos_595/w868/native/cycles-and-halfgraphs/manifest.json --fetch-mathlib-cache
+      - name: Preserve exact reproducible proofs, checker logs and object digests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-cycles-and-halfgraphs-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            job/receipts/
+            job/formal/W868Draft/
+            job/formal/.lake/build/lib/lean/W868Draft/
+            control/research/lefttosolve/Erdos595.erdos_595/w868/native/cycles-and-halfgraphs/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

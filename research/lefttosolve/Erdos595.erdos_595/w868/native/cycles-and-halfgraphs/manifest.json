@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "description": "Exact cycle equivalence, induced countable half-graph extraction, coordinate shift decomposition, the Hilbert obstruction and retained-link packing. These supporting results leave existence in Erdős 595 open.",
+  "target_modules": [
+    "W868Draft.TriangleCycleCriterion",
+    "W868Draft.HalfGraphInduced",
+    "W868Draft.CorsonShift",
+    "W868Draft.HilbertCover",
+    "W868Draft.ContinuumLinkPacking"
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canonical_base": "5b4bee70a075a4f1dba88a9b869aadbfa67777b7",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_files": {
+    "lake-manifest.json": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lakefile.toml": "738c804c3de5a7e7146e87ae08e0274dd117d52f477e08cd3dd9f3260cdc579c",
+    "FormalConjectures/ErdosProblems/595.lean": "13814bad4208c5dc2b05da99f36a5ec59c088198bf0e280657d05f61407f7f8a",
+    "FormalConjecturesUtil.lean": "3a73749a2b247a1ad08820de102f0d32353bf6e519eb954de53e08553cdbc663"
+  },
+  "mathlib_lock_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "W868Draft.TracePrecolouring",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TracePrecolouring.lean",
+      "sha256": "eed7e7993cc27ae8afc8ee7c028fd99310b154ed3150fe3322718d17918ab591",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.TracePrecolouring.covered_of_layers",
+        "W868.TracePrecolouring.extend",
+        "W868.TracePrecolouring.universal_iff"
+      ]
+    },
+    {
+      "module": "W868Draft.OnlineHistories",
+      "repository_path": "research/math-fleet/workers/w868/experiments/OnlineHistories.lean",
+      "sha256": "0854319aadea8b82e8abcdf2959d6e0799a4acc58459b9679c3e7dac72ca0a36",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.OnlineHistories.prefix_prefix",
+        "W868.OnlineHistories.point_adj",
+        "W868.OnlineHistories.host_free",
+        "W868.OnlineHistories.covered_iff_winning_rule",
+        "W868.OnlineHistories.original_iff_some_order_has_no_rule"
+      ]
+    },
+    {
+      "module": "W868Draft.HyperforestEscape",
+      "repository_path": "research/math-fleet/workers/w868/experiments/HyperforestEscape.lean",
+      "sha256": "73822d737574ec0edf92530e30becfe731e06d824f38c110248c3c57197d3582",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.HyperforestEscape.exits_exist",
+        "W868.HyperforestEscape.bicolour_of_transversal",
+        "W868.HyperforestEscape.bicolour_of_strict_hall"
+      ]
+    },
+    {
+      "module": "W868Draft.TriangleParity",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TriangleParity.lean",
+      "sha256": "436adc80e5b3d7978bdc95802ad8bad172ac82937c3a97fc27967dcd76c301a1",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.TriangleParity.hit_injective",
+        "W868.TriangleParity.weighted_zero",
+        "W868.TriangleParity.strict_hall"
+      ]
+    },
+    {
+      "module": "W868Draft.TriangleCycleCompactness",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TriangleCycleCompactness.lean",
+      "sha256": "8c2523d8826147c1b1dadf51bc9e57a4c3e3d958632a71770eadc747d272569c",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.TriangleCycle.compact_two",
+        "W868.TriangleCycle.recolour_iff",
+        "W868.TriangleCycle.countable_iff_closed"
+      ]
+    },
+    {
+      "module": "W868Draft.TriangleCycleCriterion",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TriangleCycleCriterion.lean",
+      "sha256": "62805e42286f9d486e5036f8518dae132c0c6cec480bccb26bb6ab5de6dff304",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.TriangleCycleGraph.edges_nonempty",
+        "W868.TriangleCycleGraph.even_at_vertex",
+        "W868.TriangleCycleGraph.separate_edge",
+        "W868.TriangleCycleGraph.uncovered_iff",
+        "W868.TriangleCycleGraph.finite_split",
+        "W868.TriangleCycleGraph.official_uncovered_iff_closed",
+        "W868.TriangleCycleGraph.original_iff_closed_cycles"
+      ]
+    },
+    {
+      "module": "W868Draft.HalfGraphLimits",
+      "repository_path": "research/math-fleet/workers/w868/experiments/HalfGraphLimits.lean",
+      "sha256": "edb92195dd9122e9e5a16c27eb82eb73153247f66fdac5e1270a2657a08f6663",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.HalfGraphLimits.ladder_of_opposed",
+        "W868.HalfGraphLimits.opposed_of_ladder",
+        "W868.HalfGraphLimits.ladder_iff_opposed"
+      ]
+    },
+    {
+      "module": "W868Draft.HalfGraphInduced",
+      "repository_path": "research/math-fleet/workers/w868/experiments/HalfGraphInduced.lean",
+      "sha256": "ba2190b35e2e0a360083cce62b25a93ae0e9f2dc0231546ae234416d05949260",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.HalfGraphInduced.thin_pairs",
+        "W868.HalfGraphInduced.thin_independent",
+        "W868.HalfGraphInduced.induced_of_ladder"
+      ]
+    },
+    {
+      "module": "W868Draft.CorsonShift",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CorsonShift.lean",
+      "sha256": "a8145e6b5d1415187a63393afd64aa42c082a4b1d07a56ce038c38f7c3f87fa4",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.CorsonShift.countable_shift_cover"
+      ]
+    },
+    {
+      "module": "W868Draft.LocalHomeConflicts",
+      "repository_path": "research/math-fleet/workers/w868/experiments/LocalHomeConflicts.lean",
+      "sha256": "b3a6170d19f00bba2ec2a3fcc4e6c0d58b5e7320f2f15ccd4a59a54484c887c7",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.LocalHomeConflicts.code_symm",
+        "W868.LocalHomeConflicts.ordered_safe",
+        "W868.LocalHomeConflicts.countable_cover",
+        "W868.LocalHomeConflicts.cover_from_homes"
+      ]
+    },
+    {
+      "module": "W868Draft.HilbertCover",
+      "repository_path": "research/math-fleet/workers/w868/experiments/HilbertCover.lean",
+      "sha256": "d55040f17b5b95b0fa4b18103104c6e2a6daf1e3f0acb88d85d5ad5ee4c3639b",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.HilbertCover.of_signed_coordinates",
+        "W868.HilbertCover.of_negative_inner"
+      ]
+    },
+    {
+      "module": "W868Draft.TriangleSplitting",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TriangleSplitting.lean",
+      "sha256": "4901131b71d25b7c8f23bddcbb051a95df6065dd27c570cba7c3e50eabd4fac3",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.TriangleSplitting.covered_iff_binary_links",
+        "W868.TriangleSplitting.noncover_iff_one_ultrafilter"
+      ]
+    },
+    {
+      "module": "W868Draft.ContinuumLinkPacking",
+      "repository_path": "research/math-fleet/workers/w868/experiments/ContinuumLinkPacking.lean",
+      "sha256": "fe3fd584a8e96de5ea21663953c387973814b7a43e8cff2b9394a88a9067dd19",
+      "source_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+      "expected_declarations": [
+        "W868.ContinuumLinkPacking.packed_at_maximum",
+        "W868.ContinuumLinkPacking.noncover_iff_packed"
+      ]
+    }
+  ],
+  "canonical_catalog_git_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+  "frozen_evidence_commit": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+  "verifier_sources": {
+    "canonical_modules.py": "4841f6fa2b9b159e478ca7565cf439eeb0afe784e96dee02b688179ebbf9a4db",
+    "hosted_modules.py": "7c3bf2c33fbcc9605a4796c8ed8bb4f33f2bd92ee132a2a1df81d3f0509e0df7"
+  },
+  "verification_status": "PREPARED_FOR_PINNED_REPLAY; supplemental receipts are separate",
+  "local_replay": {
+    "command": "python3 -u ../online-reformulations/replay.py /absolute/path/to/job --manifest manifest.json",
+    "job_directories": [
+      "evidence",
+      "formal",
+      "canonical"
+    ],
+    "prerequisites": "Use preloaded local Git checkouts at the immutable pins, each Lake dependency at its locked commit, official Lean 4.33.1 on PATH and its Mathlib artifacts. No existing research objects or receipts. Default replay skips remote cache fetch and uses only the preloaded sources; the canonical preflight still builds and hashes the real FormalConjectures.ErdosProblems.«595». Optional --fetch-mathlib-cache is an explicit online opt-in."
+  },
+  "source_totals": {
+    "modules": 13,
+    "expected_axiom_reports": 41
+  },
+  "scope": {
+    "root_problem_solved": false,
+    "pinned_replay_status": "pending",
+    "supplemental_checker": "separate from this manifest"
+  }
+}
