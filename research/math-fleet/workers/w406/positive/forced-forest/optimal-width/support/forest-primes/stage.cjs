@@ -22,9 +22,14 @@ function plan(corpus, modules, indexedSource, expected, limit) {
     entries.push(row);output.set(file,source);
     return row;
   };
+  const original = new Map([
+    ["MathFleet.W406.LucasArithmetic.Core","c8ee6d16a0fd0f4b7233de6a2c323c2b1f1cf6d3ca237f0b082d499e2f6c0376"],
+    ["MathFleet.W406.LucasArithmetic.PrimalityAPI","64ad4ba1ee8f1fcd2d4b9cd941ae0fc4dd313f6a2ab9f02090a3a5492e7e1d5b"]
+  ]);
+  if(modules.length!==2 || sha(indexedSource)!=="033528e8cf98357a941fc50fb89fac4053c6a33d2471b49511bea89fc76760f9")throw Error("Unknown primality interface");
   for(const m of modules) {
     const row=add(m.spec.module,m.content,m.spec.imports,m.spec.theorem);
-    if(row.sha256!==m.spec.sha256)throw Error("Original Lucas module differs: "+row.module);
+    if(row.sha256!==m.spec.sha256 || row.sha256!==original.get(row.module))throw Error("Original Lucas module differs: "+row.module);
   }
   add(prefix+"IndexedPrimeTable",indexedSource,["MathFleet.W406.LucasArithmetic.PrimalityAPI"],ns+".prime_at");
   for(const [shortName,source] of table) {
