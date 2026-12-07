@@ -133,8 +133,12 @@ function runCase(A,B,D,a,b,window){
  const P=prepare(A[a],B[b],D),solver=frameSearch(P),geometry=enumerateFrames(P,B,D,solver.accept,window);
  return{root:[a,b],D:2*P.t-30-variance(P.A),geometry,search:solver.out}
 }
+
+if(require.main===module){
 const [A,B]=inputs(),D=catalogData(A,B),args=process.argv.slice(2).map(Number),a=args[0]??44,b=args[1]??4430;
 const result=runCase(A,B,D,a,b,args.length>=4?[args[2],args[3]]:null);
 if(result.search.solutions!==0)throw Error('a physical witness requires inspection');
 if(a===44&&b===4430&&args.length<4){const assert=require('assert/strict');assert.equal(result.geometry.framed,2902152);assert.equal(result.search.postUnion,165356);assert.equal(result.search.nodes,287204);assert.equal(result.search.physicalLeaves,3980)}
 console.log(JSON.stringify(result));
+}
+module.exports = {count,vertices,subgraph,maps,table,inputs,catalogData,prepare,variance,checkRows,runCase};
