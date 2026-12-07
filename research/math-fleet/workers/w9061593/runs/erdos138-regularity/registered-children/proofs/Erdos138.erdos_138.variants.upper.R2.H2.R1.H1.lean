@@ -97,7 +97,7 @@ theorem uniform_window_of_steps
 
 end E138Regularity
 
-/-! Numerical budget for the local uniformity step of Erdős 138.
+/- Numerical budget for the local uniformity step of Erdős 138.
 The interval density increment parameter is from Chapman and Prendiville,
 *On the Ramsey number of the Brauer configuration*, equation (3.4).
 The dyadic length accounting follows the earlier reduction by @tkaiman,
@@ -279,7 +279,7 @@ theorem tower_schedule {k : ℕ} (hk : 3 ≤ k) :
 
 end OMA.E138Regularity
 
-/-!
+/-
 The order-two inverse inequality is due to @Williamnowak; the quantitative Roth density
 increment to @kaceymon. The decomposition into parallelograms adapts the canonical
 reduction by @M2gabyte (PR #35860). The Boolean-to-subset conversion also occurs in
@@ -1084,4 +1084,7 @@ theorem OMA.solution : OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H1 := by
     E138Regularity.OrderTwo.registered_three χ
   refine ⟨a,d,M,P,hd,fit,prime,lo,hi,size,δ,hδ,hδ',?_⟩
   have dim : max 2 (if Odd (3 : ℕ) then 3-2 else 3-1) = 2 := by decide
-  simpa only [dim] using hc
+  dsimp only
+  rw [dim]
+  norm_num at hc ⊢
+  exact hc
