@@ -23,7 +23,12 @@ private theorem natural_progression (a : Fin 10) (ds : List (Fin 10)) (h : Progr
   have hs : j ≤ P * j := by
     have hp : 0 ≤ P - 1 := by omega
     nlinarith only [mul_nonneg hp hj]
-  have hlarge : B ≤ y := by dsimp [y]; dsimp [j] at hs; omega
+  have hjlower : B - x ≤ j := by
+    dsimp only [j]
+    omega
+  have hlarge : B ≤ y := by
+    change B ≤ x + P * j
+    omega
   have hy : 0 ≤ y := by dsimp [B] at hlarge; omega
   obtain ⟨e, he⟩ := hx j
   change f y = A + P * e at he
