@@ -1,0 +1,119 @@
+name: Verify the complete repaired Erickson boundary proof with the stock checker
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-w253-boundary-stock.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w852-w253-final-stock
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Run the stock checker on the complete repaired W253 proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          fetch-depth: 2
+          ref: 9e30c0acbdb8bc3bc7c5b3ae603f99a1350f1414
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w253
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 90218287be5fe77a7d36b651d8f4738234cdbaf4
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the three canonical source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          paths=(statements/opg-exact-colorings-of-graphs.lean reductions/opg-exact-colorings-of-graphs.R2.lean reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)
+          for path in "${paths[@]}"; do
+            test "$(git -C canonical hash-object "$path")" = "$(git -C canonical rev-parse "HEAD:$path")"
+            (cd canonical && sha256sum "$path") >> results/ancestors.sha256
+          done
+          test "$(git -C canonical hash-object reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)" = 32cb1c706f3a56bff32507b37aed4762defc0199
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = 9e30c0acbdb8bc3bc7c5b3ae603f99a1350f1414
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the official proof checker when the certificate is present
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/check.exit"' EXIT
+          worker=research/math-fleet/workers/w253/opg-exact-colorings
+          proof=proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean
+          python "evidence/$worker/assemble.py" --tight evidence/research/math-fleet/workers/w253 "$RUNNER_TEMP/reproduced.lean"
+          cmp "evidence/$worker/tight/$proof" "$RUNNER_TEMP/reproduced.lean"
+          mkdir -p canonical/proofs
+          cp "evidence/$worker/tight/$proof" "canonical/$proof"
+          test "$(git -C evidence rev-parse "HEAD:$worker/tight/$proof")" = "$(git -C canonical hash-object "$proof")"
+          (cd canonical && sha256sum "$proof") | tee results/proof.sha256
+          test "$(git -C canonical hash-object "$proof")" = 1c1b948b060abb6e4e6396b7cb0161a2d95e5b78
+          test "$(sha256sum "canonical/$proof" | cut -d' ' -f1)" = e7e7f511fc73e546722436d7e3df43b85fd67511006ccb732090777fecb4862c
+          test "$(git -C canonical rev-parse HEAD:statements/opg-exact-colorings-of-graphs.lean)" = 9eaebb11215b51e094fb28ad5d06538766b06780
+          test "$(git -C canonical rev-parse HEAD:reductions/opg-exact-colorings-of-graphs.R2.lean)" = 1bf66b78285f78b885bfdd463d060cb6af5470ea
+          test "$(git -C canonical rev-parse HEAD:reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)" = 32cb1c706f3a56bff32507b37aed4762defc0199
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 6098833f653126b3398d5827a352e3c171291b22
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          cd canonical
+          status=0
+          OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || status=$?
+          cat "$GITHUB_WORKSPACE/results/check.log"
+          cat "$GITHUB_WORKSPACE/results/verdict.json"
+          if [[ "$status" != 0 ]]; then
+            cd "$GITHUB_WORKSPACE/formal"
+            timeout 1500 lake env lean --json -DautoImplicit=false "$GITHUB_WORKSPACE/canonical/$proof" > "$GITHUB_WORKSPACE/results/full-diagnostics.jsonl" 2> "$GITHUB_WORKSPACE/results/full-diagnostics.stderr" || true
+            python -c 'import json,sys; items=(json.loads(row) for row in open(sys.argv[1]) if row.startswith("{")); [print("Lean line",m.get("pos"),m.get("severity"),m.get("data","")[:2400]) for m in items if m.get("severity")=="error"]' "$GITHUB_WORKSPACE/results/full-diagnostics.jsonl"
+          fi
+          test "$status" = 0
+          jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/results/verdict.json"
+      - name: Preserve source hashes, diagnostics and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w253-erickson-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
