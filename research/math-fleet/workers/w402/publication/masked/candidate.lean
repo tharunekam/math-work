@@ -1,5 +1,4 @@
 import OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1
-import Init
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Combinatorics.SimpleGraph.Copy
 import Mathlib.Combinatorics.SimpleGraph.CycleGraph
@@ -3993,9 +3992,6 @@ namespace W402.ConcreteMemo
 open W402.GrowthProgram W402.MemoProof
 open SimpleGraph
 
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
 def initialBoard : Board := ⟨2, 0⟩
 
 noncomputable def fullProgram : Program Board (Nat → Nat) :=
@@ -4006,6 +4002,8 @@ theorem initial_stable : Stable initialBoard := by
   intro first second _ _ edge
   simp [initialBoard, adjacent] at edge
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem full_checked :
     fullProgram.check 19 initialBoard 115300 126772663926696547 = true := by
   decide +kernel

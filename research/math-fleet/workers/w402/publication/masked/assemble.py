@@ -32,7 +32,8 @@ def main():
             if dependency not in known:
                 if dependency != "Init" and not dependency.startswith("Mathlib"):
                     raise ValueError("Unexpected external import: " + dependency)
-                imports.add(dependency)
+                if dependency != "Init":
+                    imports.add(dependency)
     original = manifest["original_reduction_bodies"]
     reduction = modules["MinimalDegreeReduction"]
     for name, entry in original.items():

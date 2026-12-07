@@ -6,9 +6,6 @@ import NegativeCheck
 namespace W402.Seeded.Diagram2139
 open W402.GrowthProgram W402.ConcreteMemo W402.MemoProof
 
-set_option maxRecDepth 100000
-set_option maxHeartbeats 0
-
 def root : Board := ⟨13, 0x1000010000004000080000400000a000902000a040100a0002500040900014000024⟩
 
 def edges : List (Nat × Nat) := [(2, 0), (3, 2), (4, 1), (4, 3), (5, 0), (6, 1), (7, 3), (7, 5), (8, 6), (9, 5), (10, 2), (11, 6), (12, 4)]
@@ -25,6 +22,8 @@ def base : Program Board (Nat → Nat) :=
   {W402.OrientedMemo.orientedProgram (fun _ => false) includeLong pivotWord noReference with
     embeds := fun _ _ _ => false}
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
 theorem checked : (base.closeWhen W402.Seeded.Negative2467.contains).check
     10 root 803 2381 = true := by
   decide +kernel
