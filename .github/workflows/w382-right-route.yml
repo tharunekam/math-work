@@ -1,0 +1,43 @@
+name: Prove complete 20-point physical right-footprint coverage
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-right-route.yml'
+      - '.github/workflows/w382-right-route-component.yml'
+      - 'research/math-fleet/workers/w382/native/portable21/right-route-stock/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  far:
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [far00, far01, far02, far03, far04, far05, far06, far07, far08, far09, far10, far11]
+    uses: ./.github/workflows/w382-right-route-component.yml
+    with:
+      stage: ${{ matrix.stage }}
+  width:
+    uses: ./.github/workflows/w382-right-route-component.yml
+    with:
+      stage: width
+  farjoin:
+    needs: far
+    uses: ./.github/workflows/w382-right-route-component.yml
+    with:
+      stage: farjoin
+  near:
+    needs: farjoin
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [near6, near7, near8, near9]
+    uses: ./.github/workflows/w382-right-route-component.yml
+    with:
+      stage: ${{ matrix.stage }}
+  join:
+    needs: [near, width]
+    uses: ./.github/workflows/w382-right-route-component.yml
+    with:
+      stage: join
