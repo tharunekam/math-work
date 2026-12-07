@@ -14,7 +14,7 @@ TASK = "Erdos687.erdos_687.parts.iii"
 RUN = "w843-erdos687-jacobsthal"
 MODERN = "research/agent-operations/CONTROL.json"
 LEGACY = "research/math-fleet/CONTROL.json"
-CHECKPOINT = "research/math-fleet/workers/w843/late-primes/wheel-transfer.json"
+CHECKPOINT = "research/math-fleet/workers/w843/verification/analytic-complete-47722743205/verified.json"
 
 
 def api(path, data=None, method="GET"):
@@ -43,13 +43,20 @@ def head(branch):
 
 def renew():
     source = os.environ["GITHUB_SHA"]
-    certificate, _ = read(source, "research/math-fleet/workers/w843/finite-next/certificate67.json")
-    if hashlib.sha256(certificate).hexdigest() != "c906fdd24be02907ed73a9e62b2c8cad53b9b3243506d7dc4eb837dc65b0fd74":
-        raise ValueError("incorrect finite certificate")
-    checked, _ = read(source, CHECKPOINT)
+    checked, checked_blob = read(source, CHECKPOINT)
+    if checked_blob != "17876e2463d293a5363a1e1236cba99d9f42d83c":
+        raise ValueError("the original accepted analytic checkpoint differs")
     facts = json.loads(checked)
-    if facts["local_regression"]["tests"] != 63975 or facts["merged_maxima"]["67"]["removed"] != {"1": 144}:
-        raise ValueError("incorrect checked milestone")
+    if (facts["status"] != "KERNEL_ACCEPTED_50_MODULES"
+            or facts["run"] != 47722743205
+            or facts["original"]["sha256"] != "a1a456cb8974e69f50c0c625b79a16d1e29b72b9d2bfe7a6d19afdf5a76b53ee"
+            or len(facts["modules"]) != 50
+            or any(m["exit"] != 0 for m in facts["modules"])
+            or not {"Fleet687.ClassicalGap.registered_gap",
+                    "Fleet687.ClassicalGap.registered_mass"} <= facts["axiom_audits"].keys()
+            or any(set(v) - {"propext", "Classical.choice", "Quot.sound"}
+                   for v in facts["axiom_audits"].values())):
+        raise ValueError("incorrect accepted analytic milestone")
     now = dt.datetime.now(dt.UTC)
     h, old, main = head("agent-operations"), head("math-fleet-control"), head("main")
     before, blob = read(h, MODERN)
