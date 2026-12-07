@@ -1,4 +1,6 @@
-import Init
+prelude
+import Init.Omega
+import Init.Data.List.Lemmas
 
 /-!
 The four constructors are the inference rules used by the negative-state DAG.
