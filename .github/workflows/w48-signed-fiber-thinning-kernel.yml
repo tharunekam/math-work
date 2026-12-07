@@ -1,0 +1,46 @@
+name: W48 signed fiber and positive prefix thinning kernel
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-signed-fiber-thinning-kernel.yml
+      - research/lefttosolve/Erdos41.erdos_41/SignedRecordPivot.lean
+      - research/lefttosolve/Erdos41.erdos_41/ForwardObligationThinning.lean
+      - research/lefttosolve/Erdos41.erdos_41/NonconstantSumThinning.lean
+      - research/lefttosolve/Erdos41.erdos_41/RectangularHall.lean
+      - research/lefttosolve/Erdos41.erdos_41/SixSiteRectangles.lean
+permissions:
+  contents: write
+concurrency:
+  group: w48-signed-fiber-thinning-kernel
+  cancel-in-progress: false
+env:
+  GIT_AUTHOR_NAME: math-fleet w48
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: math-fleet w48
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install and verify the pinned Lean release
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify each local import and publish its immutable source receipt
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          python - <<'PY'
+          from check_quartic_closure import main
+          main(('SignedRecordPivot', 'NonconstantSumThinning', 'SixSiteRectangles'),
+               'signed-fiber-prefix-thinning-hosted', 'nonconstant sum thinning and the six-site rectangle counterexample')
+          PY
