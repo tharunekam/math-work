@@ -1,4 +1,5 @@
 #include <gmpxx.h>
+#include "../frobenian-support/prime-support.hpp"
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -98,9 +99,10 @@ void ratio(unsigned long u,unsigned long v,const Z& target,const Z& bound,
 
 int main(int argc,char** argv) {
   static_assert(sizeof(unsigned long)==8,"64-bit GMP limb interface required");
-  const bool sieve=argc>1&&std::string(argv[argc-1])=="--sieve";
+  const bool full=argc>1&&std::string(argv[argc-1])=="--full-sieve";
+  const bool sieve=full||(argc>1&&std::string(argv[argc-1])=="--sieve");
   if(sieve)--argc;
-  if(argc!=5&&argc!=6){std::cerr<<"usage: ratio-cf N FIRST_V LAST_V MAX_DENOMINATOR [FIXED_U] [--sieve]\n";return 2;}
+  if(argc!=5&&argc!=6){std::cerr<<"usage: ratio-cf N FIRST_V LAST_V MAX_DENOMINATOR [FIXED_U] [--sieve|--full-sieve]\n";return 2;}
   const Z n(argv[1]),target=24*n,bound(argv[4]);
   const auto first=std::stoul(argv[2]),last=std::stoul(argv[3]);
   const auto fixed=argc==6 ? std::stoul(argv[5]) : 0UL;
@@ -112,10 +114,11 @@ int main(int argc,char** argv) {
   }
   std::sort(divisors.begin(),divisors.end());
   const unsigned long modLimit=std::min(2*last,8192UL);
-  const unsigned long tableLimit=2*last<=10000000UL?2*last:modLimit;
-  std::vector<unsigned char> allowed(sieve?tableLimit+1:1,1);
+  const unsigned long tableLimit=full ? last+(fixed?std::min(fixed,last):last) : (2*last<=10000000UL?2*last:modLimit);
+  if(full&&tableLimit>10000000UL){std::cerr<<"full sieve maximum sum is 10,000,000\n";return 2;}
+  std::vector<unsigned char> allowed=full?support::table(tableLimit,target):std::vector<unsigned char>(sieve?tableLimit+1:1,1);
   std::vector<unsigned long> obstructions;
-  if(sieve)for(unsigned long m=2;m<=modLimit;m++) {
+  if(sieve&&!full)for(unsigned long m=2;m<=modLimit;m++) {
     if(!allowed[m])continue;
     const auto goal=mpz_fdiv_ui(target.get_mpz_t(),m);
     bool soluble=false;
