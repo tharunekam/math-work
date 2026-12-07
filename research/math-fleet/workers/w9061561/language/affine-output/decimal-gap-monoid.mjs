@@ -101,7 +101,12 @@ const witnesses = [["8","2","8"], ["8","7242","9"], ["8","566262","9"]].map(
     first18: Array.from({length:18}, (_, k) => accepts(prefix + repeated.repeat(k) + suffix))
   })
 );
-function denominatorProfile(m) {
+function gcd(a,b) {
+  while (b) [a,b] = [b,a%b];
+  return a;
+}
+
+function denominatorProfile(m, coprimeTo = 1) {
   if (!Number.isSafeInteger(10*m) || m < 1 || m % 2 === 0 || m % 5 === 0) {
     throw Error("expected a positive denominator prime to ten, with 10m exactly representable");
   }
@@ -116,6 +121,7 @@ function denominatorProfile(m) {
   let maxIndex = 0, multiplier = 1;
   const histogram = {};
   for (let numerator = 0; numerator <= m; numerator++) {
+    if (gcd(numerator, coprimeTo) !== 1) continue;
     let remainder = numerator, relation = identity;
     for (let i = 0; i < order; i++) {
       // The endpoint 1 represents the all-nine stream.
@@ -127,18 +133,21 @@ function denominatorProfile(m) {
     const key = [index, period].join(",");
     histogram[key] = (histogram[key] ?? 0) + 1;
     maxIndex = Math.max(maxIndex, index);
-    let a = multiplier, b = period;
-    while (b) [a,b] = [b,a%b];
-    multiplier = multiplier / a * period;
+    multiplier = multiplier / gcd(multiplier,period) * period;
   }
-  return {m, order, maxIndex, multiplier, histogram};
+  return {m, coprimeTo, order, maxIndex, multiplier, histogram};
 }
 
 const args = process.argv.slice(2);
 if (args[0] === "--denominator" && args.length >= 2) {
-  console.log(JSON.stringify(args.slice(1).map(n => denominatorProfile(Number(n))), null, 2));
+  const option = args.indexOf("--coprime-to");
+  const bound = option < 0 ? args.length : option;
+  const condition = option < 0 ? 1 : Number(args[option+1]);
+  if (bound < 2 || !Number.isSafeInteger(condition) || condition < 1 ||
+      (option >= 0 && option+2 !== args.length)) throw Error("invalid numerator coprimality filter");
+  console.log(JSON.stringify(args.slice(1,bound).map(n => denominatorProfile(Number(n),condition)), null, 2));
 } else if (args.length === 0) {
   console.log(JSON.stringify({...countsByPower(), witnesses}, null, 2));
 } else {
-  throw Error("usage: node decimal-gap-monoid.mjs [--denominator m ...]");
+  throw Error("usage: node decimal-gap-monoid.mjs [--denominator m ... [--coprime-to d]]");
 }
