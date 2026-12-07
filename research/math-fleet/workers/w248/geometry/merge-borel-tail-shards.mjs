@@ -17,7 +17,7 @@ export function combine(directory,manifestFiles){
  assert.equal(theoretical,total*2);assert.equal(total,covered*n*phi/2);assert.equal(profile.reduce((a,b)=>a+b,0)+count,total);
  // Sixteen bytes per missing matrix, plus the binary I/O buffer. A high-part
  // subtable narrows searches to a small tail segment and costs about n² words.
- const keys=new Float64Array(count),depth=new Uint32Array(count),queue=new Uint32Array(count);
+ const keys=new Float64Array(count);
  if(count>0xffffffff)throw Error("tail exceeds the supported index range");
  const buf=Buffer.alloc(1<<20);let used=0;
  for(const {file,r}of shards){const f=file.replace(/\.json$/,".bin");assert.equal(fs.statSync(f).size,r.missing*8);const fd=fs.openSync(f,"r");
@@ -26,7 +26,11 @@ export function combine(directory,manifestFiles){
    for(let i=0;i<read;i+=8)keys[used++]=buf.readUInt32LE(i)+4294967296*buf.readUInt32LE(i+4);at+=read;
   }fs.closeSync(fd);
  }
- assert.equal(used,count);keys.sort();const block=n*n,offset=new Uint32Array(block+1);let s=0;
+ assert.equal(used,count);return finishTail(n,M,keys,profile,pure,rotated,total,charts,pairs);
+}
+export function finishTail(n,M,keys,profile,pure,rotated,total,charts,pairs){
+ const count=keys.length,depth=new Uint32Array(count),queue=new Uint32Array(count);
+ keys.sort();const block=n*n,offset=new Uint32Array(block+1);let s=0;
  for(let i=0;i<count;i++){if(i&&keys[i]===keys[i-1])throw Error("duplicate tail member");const k=Math.floor(keys[i]/block);while(s<=k)offset[s++]=i;}
  while(s<offset.length)offset[s++]=count;
  function locate(v){const k=Math.floor(v/block);let lo=offset[k],hi=offset[k+1];while(lo<hi){const mid=lo+Math.floor((hi-lo)/2);if(keys[mid]<v)lo=mid+1;else hi=mid;}return lo<count&&keys[lo]===v?lo:-1;}

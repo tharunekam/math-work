@@ -1,5 +1,6 @@
 import {finiteDirections} from "./borel-chart-kernel.mjs";
 function oneResidueShard(n,M,index,count,context){
+ if(n<4||(n&(n-1))!==0)throw Error("the bit-mask kernel requires a power of two");
  const {g,query}=context,seen=new Set,units=g.canonical,mask=n-1,pure=Array(n).fill(-1),rotated=Array(n).fill(-1),
   hist=Array(M+1).fill(0),keys=[],orbitList=[];
  let charts=0,orbits=0,pairs=0,covered=0;
