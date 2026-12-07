@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "scope": "Independent source and mathematical review",
+  "reviewer": "/root/exact_checker",
+  "reviewed_at_utc": "2026-12-07T09:00:00Z",
+  "problem_id": "WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2",
+  "source": {
+    "commit": "e4fcd7aceec2424dffe4696bf904b0d565d44eec",
+    "target": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+    "git_blob": "2c4f2ec220d67afa7de89be587428b78463e846d",
+    "sha256": "bf4f2d6c81391329c1cb2fd3072d8b23e40039e9942ae9a7ebd1375fb29c7c3e",
+    "bytes": 19386
+  },
+  "prerequisite": {
+    "repository": "lefttosolve2/open-math-agents",
+    "base": "eaa7d9e2bb27066f8f2a5a5493a2b67039912812",
+    "file": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.lean",
+    "git_blob": "435790825047c77a99d4b1b522365f95e9d72a14",
+    "sha256": "602b76a943ca0d1f18b54ae8060a81d845e5315e071753dfcabe9316b6f19b25"
+  },
+  "review": [
+    "The declaration proves the canonical H2, including the arbitrary rational variable change. Coprimality occurs in the registered hypothesis and is unnecessary for the stronger auxiliary construction.",
+    "In the two parity cases, the chosen affine point satisfies the original curve equation and its x-coordinate has larger multiplicative 2-adic valuation than n. Under doubling that value increases strictly. Consequently this particular point has infinitely many different multiples, so its additive order is infinite.",
+    "Taking the inverse image under the additive equivalence gives an infinite-order point on the changed model. Applying the equivalence transports any putative vanishing positive multiple back to the original point.",
+    "Compared the valuation and doubling block against canonical blob cb7c4478f80ecfb776b14f2b0da1906d66dc5323 and coordinate-change lemmas against 69da7aac64a2d54bdd52ce7c18a5ce9531b95890. The candidate imports the parent and Mathlib, with no proof placeholders, custom axioms, unsafe declarations or native_decide."
+  ],
+  "stock_verdict": "pending"
+}
