@@ -50,7 +50,9 @@ private def es{m} : List Entry := {es}
 
 private theorem root_{m} (no_divisor : exclusion) : property {m} := by
   have weight : product {m} es{m}=MenuProducts.weight{m} := by decide +kernel
-  have divides : product {m} es{m}∣MenuProducts.allProducts := weight ▸ MenuProducts.weight_{m}_divides
+  have divides : product {m} es{m}∣MenuProducts.allProducts := by
+    rw [weight]
+    exact MenuProducts.weight_{m}_divides
   have reach : facts offset es{m} := {pf}
   have cover := coverage offset MenuProducts.allProducts 2097154 {m} es{m}
     no_divisor divides (by decide +kernel) reach

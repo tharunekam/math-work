@@ -31,8 +31,7 @@ for e in range(leaf_exp,last_exp+1):
 name='SunGlobalFactorialRelation'
 s=header([module(last_exp,0),'SunGlobalFactorial'])
 s+=f'''theorem factorial_value : interval 2 {last_exp} = SunA154258.GlobalMenuTrial.numberFactorial := by
-  rw [{proof(last_exp,0)}]
-  decide +kernel
+  exact {proof(last_exp,0)}.trans (by decide +kernel)
 
 #print axioms factorial_value
 '''

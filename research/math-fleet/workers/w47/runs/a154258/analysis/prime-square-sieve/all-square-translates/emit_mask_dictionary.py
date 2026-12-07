@@ -88,7 +88,8 @@ widths=sorted({bisect.bisect_right(offsets,2*m) for m,_ in rows})
 name='SunAllMenuCutoffs';s=header(['SunAllMenuData'])
 for width in widths:
     hi=offsets[width]-1 if width<n else 4000000
-    s+=f'\ntheorem cutoff_{width} (k : Fin {n}) (low : offset k.val≤{hi}) : k.val<{width} := by\n'
+    low_name='low' if width<n else '_low'
+    s+=f'\ntheorem cutoff_{width} (k : Fin {n}) ({low_name} : offset k.val≤{hi}) : k.val<{width} := by\n'
     if width==n:
         s+='  exact k.isLt\n'
     else:
