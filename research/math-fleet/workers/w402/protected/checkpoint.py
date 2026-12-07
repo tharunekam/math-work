@@ -47,12 +47,13 @@ def blob(raw):
 def main():
     assert os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == "refs/heads/research/math-fleet/w402"
     cfg = json.loads(Path(__file__).with_name("checkpoint-plan.json").read_text())
-    loc = {"commit": cfg["commit"], "path": WORKER + "checker/typed-degree-all-regions.json"}
+    loc = {"commit": cfg["commit"], "path": WORKER + "unseeded-pair/terminal-summary.json"}
     orig = api("contents/" + loc["path"] + "?ref=" + loc["commit"])
     archived = json.loads(base64.b64decode(orig["content"]))
     assert blob(base64.b64decode(orig["content"])) == orig["sha"] == cfg["checkpoint_blob"]
-    assert archived["registered_files"] == 41 and archived["byte_identical"] == 38
-    assert archived["independent_priority_stock"] == 47717573964 and archived["signed_files_untouched"] == 6
+    assert archived["states"] == 1003887 and archived["total"] == 429
+    assert archived["ordered_marks"] == 22 and archived["unordered_marks"] == 13
+    assert archived["by_order"] == {"19": 22, "20": 99, "21": 308}
     planner = ROOT / "tools/agent_claims.py"
     assert blob(planner.read_bytes()) == "542477b7681c3b2c082689038e4fd6d59bc5a66b"
     key = "lefttosolve:" + TASK
