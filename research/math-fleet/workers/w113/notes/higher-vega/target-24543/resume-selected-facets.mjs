@@ -23,6 +23,16 @@ const code=seed.orbits[tree.index];
 assert.deepEqual([tree.I,tree.U],[code>>13,code%8192]);
 verifySeedForest(seed,A);
 const {sharpPolicies}=rootSharpPolicies(A,P,tree.I,tree.U);
+const bankFile=process.env.W113_PRICE_BANK;
+let seedPolicies=null;
+if(bankFile){
+ const bank=read(bankFile),ordered=[...(bank.owners[String(tree.I)]||[]),...bank.all.slice(0,400)];
+ seedPolicies=[...new Map(ordered.map(row=>[row.slice(0,3).join(','),row.slice(0,3)])).values()];
+ assert.ok(seedPolicies.length);
+}
+const maxCorners=Number(process.env.W113_PRICE_MAX_CORNERS||Infinity);
+assert.ok(maxCorners>0);
+
 const extra=B.owner(tree.I).concat(B.choices(tree.I,1,10).map(([v,r])=>v&tree.U?r:r.map(x=>-x)),B.fail(tree.I,tree.U));
 const {vertices:V}=clipPoly(P,B.base,extra,5000);
 assert.ok(V);
@@ -56,7 +66,8 @@ function save(){
 let dirty=0;
 for(let at=0;at<queue.length;at++){
  const {rec,face,anchors,path,remaining,parent,key}=queue[at],idx=anchors.concat(face);
- const result=quickPriceCone(A,{sites:P.sites,vertices:idx.map(k=>V[k])},{extended:true,sharpPolicies});
+ if(idx.length>maxCorners)continue;
+ const result=quickPriceCone(A,{sites:P.sites,vertices:idx.map(k=>V[k])},{extended:true,sharpPolicies,seedPolicies});
  if(result){
    if(parent===holder){delete tree.pending;delete tree.n;Object.assign(tree,result);}else parent[key]=result;
    dirty++;if(dirty>=chunk){save();dirty=0;}continue;

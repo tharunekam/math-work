@@ -35,7 +35,7 @@ function rationalGreedyPortfolio(V,S,pol,y,raw) {
  return null;
 }
 
-export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null}={}) {
+export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null}={}) {
  const V=poly.vertices,N=V.length,n=poly.sites.length,idx=poly.sites.map((_,i)=>i),B=blocks(poly,adj),S=V.map(v=>v.reduce((s,x)=>s+x)),table=new Map();
  function mass(m){if(!table.has(m))table.set(m,Int32Array.from(V,v=>v.reduce((s,x,j)=>s+x*(m>>j&1),0)));return table.get(m);}
  const pol=[],signatures=new Set();
@@ -48,8 +48,10 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null}={}) 
  for(let j=0;j<n;j++){let d=0;for(let k=0;k<n;k++)d+=Y[z+k]*(B.nb[j]>>k&1);D[z+j]=d;if(d!==D[z+j])throw Error('endpoint integer overflow');h1=Math.imul(h1^Y[z+j],16777619);h2=Math.imul(h2+Y[z+j],709607);}
  }
  const key=h1+','+h2;if(signatures.has(key))return;signatures.add(key);pol.push({I,J,style,Y,D});}
- const pairs=[];for(const I of B.inds)for(const J of B.inds)if(!(I&J)&&S.every((s,h)=>2*(mass(I)[h]+mass(J)[h])>=s))pairs.push([I,J]);
- for(const [I,J] of pairs)insert(I,J,0);
+ if(seedPolicies){
+   for(const [I,J,style] of seedPolicies)insert(I,J,style);
+ }else{const pairs=[];for(const I of B.inds)for(const J of B.inds)if(!(I&J)&&S.every((s,h)=>2*(mass(I)[h]+mass(J)[h])>=s))pairs.push([I,J]);
+ for(const [I,J] of pairs)insert(I,J,0);}
  function tryMaster(){
  const m=pol.length,cache=new Map(),rows=[],cols=[],rowSet=new Set(),colSet=new Set();function ar(i,j){if(i<j)[i,j]=[j,i];const r=i*N+j;if(!rowSet.has(r)){rowSet.add(r);rows.push(r);}}
  const ac=k=>{if(!colSet.has(k)){colSet.add(k);cols.push(k);}};
@@ -72,9 +74,9 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null}={}) 
  const coded=y.map(([k,w])=>[V.map((v,i)=>{let mask=0,partial=n;for(let j=0;j<n;j++){const d=pol[k].Y[i*n+j];if(d&&d===2*v[j])mask|=1<<j;else if(d)partial=j;}return 13*mask+partial;}),w]);const rec=rationalPhysical(poly,adj,coded);if(rec.terms)return {proof:rec};return {top:y.map(x=>pol[x[0]])};
  }return {top:[]};}
  let res=tryMaster();if(res.proof||!extended)return res.proof||null;
- for(const t of res.top||[])for(let s=1;s<=9;s++)insert(t.I,t.J,s);
- for(const I of B.max)for(const J of B.inds)if(!(I&J)&&idx.every(k=>(I>>k&1)||(J>>k&1)||(J&B.nb[k]))){for(const s of [0,1,4,6,7,8,9])insert(I,J,s);}
- res=tryMaster();
+ if(!seedPolicies)for(const t of res.top||[])for(let s=1;s<=9;s++)insert(t.I,t.J,s);
+ if(!seedPolicies)for(const I of B.max)for(const J of B.inds)if(!(I&J)&&idx.every(k=>(I>>k&1)||(J>>k&1)||(J&B.nb[k]))){for(const s of [0,1,4,6,7,8,9])insert(I,J,s);}
+ if(!seedPolicies)res=tryMaster();
  if(res.proof || !sharpPolicies)return res.proof||null;
  const tight=[];
  for(let i=0;i<N;i++){
