@@ -1,0 +1,71 @@
+name: W117 five remaining original H178 choices
+on:
+  push:
+    branches: ["research/math-fleet/w117-chunks"]
+    paths:
+      - 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2068/case178/remaining-five/cases.json'
+      - 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2068/case178/remaining-five/run.cjs'
+      - 'research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2068/case178/chosen-138/FiveOriginal178.lean'
+      - '.github/workflows/w117-five-original-options.yml'
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        red: [168, 228, 144, 132, 192]
+    steps:
+      - name: Fetch this exact source
+        env:
+          INPUT: "research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2068/case178/remaining-five"
+        run: |
+          for file in cases.json run.cjs; do
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/$INPUT/$file" -o "$file"
+          done
+      - name: Continue signed source preorders
+        run: node run.cjs ${{ matrix.red }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-option-${{ matrix.red }}
+          path: checked-${{ matrix.red }}
+          retention-days: 90
+  implication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch exact Lean source and pinned ordinary kernel
+        run: |
+          mkdir checked
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-2068/case178/chosen-138/FiveOriginal178.lean" -o checked/FiveOriginal178.lean
+          echo 'cf0a7035e993bc8cf00968e9b123f4c9e6261ab3be0a2e09e887366c1432f00c  checked/FiveOriginal178.lean' | sha256sum -c -
+          gh release download v4.33.1 --repo leanprover/lean4 --pattern lean-4.33.1-linux.tar.zst
+          tar --use-compress-program=unzstd -xf lean-4.33.1-linux.tar.zst
+          ./lean-4.33.1-linux/bin/lean --version | tee checked/toolchain.txt
+          grep -F 819816b2e0 checked/toolchain.txt
+      - name: Kernel-check the exact signed five-option implication
+        run: |
+          cd checked
+          echo '../lean-4.33.1-linux/bin/lean -o FiveOriginal178.olean FiveOriginal178.lean' > command.txt
+          ../lean-4.33.1-linux/bin/lean -o FiveOriginal178.olean FiveOriginal178.lean > stdout.txt 2> stderr.txt
+          cat stdout.txt
+          cat stderr.txt
+          test ! -s stderr.txt
+          for n in four_requires_remaining global_red150 global_red222; do
+            grep -F "'W117FourRedFive.$n' does not depend on any axioms" stdout.txt
+          done
+          test -s FiveOriginal178.olean
+          echo 0 > exit-status.txt
+          echo "$GITHUB_SHA" > commit.txt
+          sha256sum FiveOriginal178.lean FiveOriginal178.olean command.txt stdout.txt stderr.txt > sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ordinary-five-option-implication
+          path: checked
+          retention-days: 90
