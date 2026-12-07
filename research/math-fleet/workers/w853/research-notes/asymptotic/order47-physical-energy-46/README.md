@@ -1,0 +1,1 @@
+Order 47, energy 46. The 16 disjoint interiors in scores.json run from zero to the full possible variance endpoint. Run node run.js --full-inputs to reconstruct every original physical and spectral price. The recorded scores are in ten-millionths; the natural upper bound is 1193443547836 trillionths.
