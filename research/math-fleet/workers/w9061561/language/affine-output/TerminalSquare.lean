@@ -41,8 +41,7 @@ private theorem terminal_prime (r d w : ℕ) (hd : d < 10) (hne : r%10 ≠ d) :
 
 private theorem val_mul {m n : ℕ} (p : ℕ) (hm : m ≠ 0) (hn : n ≠ 0) :
     (m*n).factorization p = m.factorization p + n.factorization p := by
-  rw [Nat.factorization_mul hm hn]
-  rfl
+  simp only [Nat.factorization_mul hm hn, Finsupp.add_apply]
 
 private theorem val_sq (n p : ℕ) : (n^2).factorization p = 2*n.factorization p := by
   simp [Nat.factorization_pow, Finsupp.smul_apply, nsmul_eq_mul]
@@ -68,7 +67,7 @@ private theorem cross_impossible {p m z a b : ℕ} (hp : p=2 ∨ p=5)
 
 /-- The input ends in `k+1` copies of `d`. The preceding digit differs from `d`.
 The differences preceding that boundary may have any value `w`. -/
-theorem no_simultaneous_squares (r d k w : ℕ) (hd : d < 10) (hne : r%10 ≠ d) :
+theorem no_square_for_terminal_run (r d k w : ℕ) (hd : d < 10) (hne : r%10 ≠ d) :
     ¬ ∃ a b : ℕ,
       8 * (9 * appendCopies r d (k+1) + d) = a^2 ∧
       2 * ((10*w + gap (r%10) d) * 10^k) = b^2 := by
@@ -82,6 +81,55 @@ theorem no_simultaneous_squares (r d k w : ℕ) (hd : d < 10) (hne : r%10 ≠ d)
   apply cross_impossible hp hm hz ha_pos.ne' hb_pos.ne'
   rw [← hA, ← hB]
   ring
+
+/-- Read the adjacent differences of the lowest `edges+1` digits, keeping zero padding. -/
+def differences : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | edges+1, n => 10 * differences edges (n/10) + gap ((n/10)%10) (n%10)
+
+private theorem last_digit (r d k : ℕ) (hd : d < 10) :
+    appendCopies r d (k+1) % 10 = d := by
+  simp only [appendCopies]
+  omega
+
+private theorem extract_terminal_run (edges n : ℕ) (hn : differences edges n ≠ 0) :
+    ∃ r d k w : ℕ, d < 10 ∧ r%10 ≠ d ∧ n = appendCopies r d (k+1) ∧
+      differences edges n = (10*w + gap (r%10) d) * 10^k := by
+  induction edges generalizing n with
+  | zero => exact (hn rfl).elim
+  | succ edges ih =>
+    have hlast : n%10 < 10 := Nat.mod_lt _ (by decide)
+    have hsplit : n = 10*(n/10)+n%10 := by omega
+    by_cases heq : (n/10)%10 = n%10
+    · have hg : gap ((n/10)%10) (n%10) = 0 := by simp [heq, gap]
+      have hprev : differences edges (n/10) ≠ 0 := by
+        intro h
+        exact hn (by simp [differences, h, hg])
+      obtain ⟨r, d, k, w, hd, hne, hword, hdiff⟩ := ih (n/10) hprev
+      have hlast' : n%10 = d :=
+        heq.symm.trans ((congrArg (fun x : ℕ => x%10) hword).trans (last_digit r d k hd))
+      refine ⟨r, d, k+1, w, hd, hne, ?_, ?_⟩
+      · calc
+          n = 10*(n/10)+n%10 := hsplit
+          _ = 10*appendCopies r d (k+1)+d := by rw [hword, hlast']
+          _ = appendCopies r d ((k+1)+1) := rfl
+      · simp only [differences, hg, Nat.add_zero, hdiff, pow_succ]
+        ring
+    · refine ⟨n/10, n%10, 0, differences edges (n/10), hlast, heq, ?_, ?_⟩
+      · exact hsplit
+      · simp [differences]
+
+/-- No nonconstant decimal difference word can have both indicated square values.
+Taking `edges` to be one less than the ordinary word length reads its full transform. -/
+theorem no_simultaneous_squares (edges n : ℕ) (hn : differences edges n ≠ 0) :
+    ¬ ∃ a b : ℕ, 8*(9*n+n%10) = a^2 ∧ 2*differences edges n = b^2 := by
+  obtain ⟨r, d, k, w, hd, hne, hword, hdiff⟩ := extract_terminal_run edges n hn
+  rintro ⟨a, b, hA, hB⟩
+  apply no_square_for_terminal_run r d k w hd hne
+  refine ⟨a, b, ?_, ?_⟩
+  · rw [hword, last_digit r d k hd] at hA
+    exact hA
+  · simpa only [hdiff] using hB
 
 #print axioms no_simultaneous_squares
 
