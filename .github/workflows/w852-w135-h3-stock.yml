@@ -1,0 +1,149 @@
+name: Check the independent W135 H3 proof against its landed reduction
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-w135-h3-stock.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w852-w135-h3-stock
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e8feff3b209ce7830f59a6de5c834e650c3ef75d
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.H3.lean
+            /verification/oma-publication/receipts/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.H3.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 7d43489ba0c22b00a478573975edac5a7252ce56
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.H3.lean
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Materialize the one-file submission and verify every registered reduction ancestor
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs canonical/reductions
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import json,subprocess,hashlib
+          meta=json.loads(r'''{"base":"7d43489ba0c22b00a478573975edac5a7252ce56","tree":"e195cee69022efa22d5dbbb10ae9759da2aed7ee","archive":"e8feff3b209ce7830f59a6de5c834e650c3ef75d","formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","files":[{"p":"proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.H3.lean","src":"verification/oma-publication/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.H3.lean","blob":"38aacb30ec1f110646e70f8fbaed374cd22fc088","sha":"a1c79b5b6bc6021edf15cc72c8642d32a2d8c5266af2a775b527973a454ed740","original":"verification/oma-publication/receipts/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.H3.json","original_sha":"9a79bff23f8cb900da722371ef21eea8df556299f2010b5aa5037410809c7be7","old_run":"https://github.com/tharunekam/math-work/actions/runs/47521180125"}],"landed":[{"p":"reductions/Erdos107.erdos_107.R1.lean","blob":"450ebf77119b3a46635cdb3ba0c66bdd64a19157"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.lean","blob":"b629ceeeb32fd83794cc09c9fc7c662c962f6c58"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean","blob":"16c2bcc3ecd538d426874ee92389e00bd2869336"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean","blob":"252ada231cda13a40f9313f309a64c73cf30280e"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean","blob":"73aa12fefa3a9f933e135ddfc58cb5572068122e"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean","blob":"aa6bad457969a779c0334a749eb4b8f7394064a9"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.lean","blob":"ac812e125060b0d435adc58a647b3932644657a2"},{"p":"reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H1.R1.lean","blob":"462173c7e57929874a08a004c81434d6b06bc828"}],"fork_head":"2efa24c35a677c9f41179759d1065b6440a0c8f1"}''')
+          def git(repo,*args):return subprocess.check_output(['git','-C',repo,*args]).decode().strip()
+          assert git('canonical','rev-parse','HEAD')==meta['base'] and git('evidence','rev-parse','HEAD')==meta['archive']
+          assert git('formal','rev-parse','HEAD')==meta['formal']
+          assert json.loads(Path('canonical/data/catalog.json').read_bytes())['meta']['upstreamCommit']==meta['formal']
+          assert Path('formal/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1'
+          for prior in meta['landed']:assert git('canonical','rev-parse','HEAD:'+prior['p'])==prior['blob']
+          files=[]
+          for row in meta['files']:
+              raw=(Path('evidence')/row['src']).read_bytes()
+              original=(Path('evidence')/row['original']).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==row['sha']
+              assert hashlib.sha256(original).hexdigest()==row['original_sha']
+              assert json.loads(original)['verdict']=='accepted'
+              dest=Path('canonical')/row['p']
+              assert not dest.exists()
+              dest.write_bytes(raw)
+              assert git('canonical','hash-object',row['p'])==row['blob']
+              git('canonical','add','--sparse','--',row['p'])
+              files.append(row['p'])
+          assert git('canonical','write-tree')==meta['tree']
+          assert set(git('canonical','diff','--cached','--name-status','--no-renames','HEAD').splitlines())=={'A\t'+p for p in files}
+          Path('results/manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
+          Path('results/paths.txt').write_text('\n'.join(files)+'\n')
+          PY
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >"results/$key.lint.json"
+          done < results/paths.txt
+          (cd canonical && sha256sum tools/check.sh tools/lint.py data/catalog.json) >results/stock-checker.sha256
+          git -C canonical diff --cached --name-status HEAD >results/exact-diff.txt
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Run the unchanged checker separately for each submitted file
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          fsroot="$RUNNER_TEMP/w135-rootfs"
+          mkdir -p "$fsroot"/{usr,etc,tmp,repo,out}
+          for link in bin sbin lib lib64; do ln -s "usr/$link" "$fsroot/$link"; done
+          tar -C "$fsroot" -cf - . | docker import - w135-stock:local >/dev/null
+          rc_all=0
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            out="$PWD/results/$key"
+            mkdir -p "$out"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"$out/command.txt"
+            rc=0
+            timeout -k 20 5400 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w135-stock:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              >"$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" >"$out/exit.txt"
+            if test -s "$out/verdict.json"; then
+              jq -r '.log // "" | split("\n")[] | select(test("[.]lean:[0-9]+:[0-9]+: warning:"))' "$out/verdict.json" >"$out/style-warnings.txt"
+            fi
+            if [ "$rc" != 0 ] || ! jq -e --arg f "$file" '.file == $f and .verdict == "accepted" and ((.errors // []) | length == 0)' "$out/verdict.json" >/dev/null; then
+              rc_all=1
+              tail -30 "$out/checker.log"
+            fi
+          done < results/paths.txt
+          test "$rc_all" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w852-w135-h3-stock-${{ github.sha }}
+          path: results/
+          retention-days: 30
