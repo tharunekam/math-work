@@ -1,0 +1,13 @@
+# An absent phase pair fixes both opposite weights and the remaining core
+
+Let the nine classes $A_i,B_i,X_i$ arise from a tight six-slot witness in a maximal triangle-free graph with positive physical weights of total mass one and minimum degree at least one third. Write $t_i=|A_i|=|B_i|$, $h=1/3-\sum t_i$, $x_i=|X_i|=t_i+h$. Let $m_i$ be the minimum weighted vertex cover in the actual diagonal $A_i$–$B_i$. These statements hold for positive, zero or negative $h$.
+
+An $X_j$ vertex has allowed neighbor mass $1/3+x_j$, so it misses at most $x_j$. Its vertical nonneighbors cover its outer matching diagonal, hence at most $x_j-m_j$ may be missing inside the other two $X$ phases.
+
+* If $X_j$–$X_k$ has an edge, the two endpoints cannot have a common neighbor in $X_i$. Their missed masses in $X_i$ must cover $X_i$. Thus
+  $$m_j+m_k\le x_j+x_k-x_i=1/3-2t_i.$$
+* If this pair has no edge, every vertex of $X_j$ misses all of $X_k$ and conversely. This gives $x_k\le x_j-m_j$ and $x_j\le x_k-m_k$, forcing $m_j=m_k=0$ and $t_j=t_k$. Each vertex of these two phases has allowed mass only $x_i+2t_j=1/3$ once their missing opposite pair is removed. They therefore see all $X_i$ and their complete respective vertical classes.
+
+In particular, if at least two matching diagonals are active then all three $X$ pairs have edges and every $t_i<1/6$. Any $t_i>1/6$ forces the absent opposite pair, two equal passive class masses, the complete bipartite core $X_i$–$(X_j\cup X_k)$, and a diagonal-free re-centering by the alternate six landmarks in [the joint cover theorem](Diagonal-cover-recentering.md). This conclusion does not require testing the total cover size.
+
+The boundary $t_i=1/6$ also has an explicit description. An empty opposite pair has the preceding form. Suppose instead that it contains an edge $uv$ with $u\in X_j,v\in X_k$. Since $x_i=x_j+x_k$, equality holds in every missing-mass estimate on this edge. Each endpoint is complete to its own two verticals and to the entire opposite small phase. The same conclusion applies to every incident vertex. One edge therefore forces the whole $X_j$–$X_k$ pair to be complete. For every $u\in X_j,v\in X_k$ their $X_i$ neighborhoods are disjoint and partition $X_i$. Fixing either endpoint shows the partition is independent of the choice. In some order its part sizes are $x_k,x_j$: each vertex of $X_j$ misses exactly $x_j$ in $X_i$, and each vertex of $X_k$ misses exactly $x_k$. The induced graph of these three phases is a blow-up of a four-vertex path, with the two end parts both contained in $X_i$. Both smaller phases have complete vertical adjacency, and their matching diagonals are empty.
