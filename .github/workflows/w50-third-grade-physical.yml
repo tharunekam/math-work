@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w50-third-grade-physical.yml'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ThirdGrade*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/ThreeSpokeAlgebra.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -60,17 +61,24 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version
           cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ThirdGrade*.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/ThreeSpokeAlgebra.lean .
           cp ../geometric/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ThirdGradeKernel.lean .
           cp ../geometric/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean .
           mkdir -p OMAStatements
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
-          sha256sum OMAStatements/S_erdos_132.lean ThirdGrade*.lean PlanarGram.lean
+          sha256sum OMAStatements/S_erdos_132.lean ThirdGrade*.lean PlanarGram.lean ThreeSpokeAlgebra.lean
           lake exe cache get
           export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
-          for m in OMAStatements/S_erdos_132 PlanarGram ThirdGradeKernel ThirdGradeSoundness ThirdGradeGeometry ThirdGradeMatches ThirdGradeEdgeCount ThirdGradePhysical ThirdGradeEndpoints ThirdGradePartition ThirdGradeCosets; do
-            lean -o "$m.olean" "$m.lean" 2>&1 | tee "$(basename "$m").log"
+          failed=0
+          for m in OMAStatements/S_erdos_132 PlanarGram ThreeSpokeAlgebra ThirdGradeKernel ThirdGradeSoundness ThirdGradeGeometry ThirdGradeMatches ThirdGradeEdgeCount ThirdGradePhysical ThirdGradeEndpoints ThirdGradePartition ThirdGradeCosets; do
+            if lean -o "$m.olean" "$m.lean" 2>&1 | tee "$(basename "$m").log"; then
+              echo "$m exit=0"
+            else
+              echo "$m exit=1"; failed=1
+            fi
           done
-          if grep -E 'warning:|error:|sorryAx' ThirdGrade{Kernel,Soundness,Geometry,Matches,EdgeCount,Physical,Endpoints,Partition,Cosets}.log; then exit 1; fi
+          if grep -E 'warning:|error:|sorryAx' ThirdGrade{Kernel,Soundness,Geometry,Matches,EdgeCount,Physical,Endpoints,Partition,Cosets}.log ThreeSpokeAlgebra.log; then failed=1; fi
+          exit "$failed"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
