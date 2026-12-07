@@ -1,0 +1,3 @@
+import WilsonQuantizedRate
+#print axioms W9061591.WilsonQuantization.quantized_partition
+#print axioms W9061591.WilsonQuantization.quantized_mean
