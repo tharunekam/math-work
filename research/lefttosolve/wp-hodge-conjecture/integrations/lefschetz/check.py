@@ -70,6 +70,10 @@ sources = {
 visiting = set()
 
 
+def module_imports(source):
+    return re.findall(r"^(?:public[ \t]+)?import[ \t]+([A-Za-z0-9_.]+)[ \t]*$", source, re.M)
+
+
 def register(name):
     if name in sources:
         return
@@ -79,8 +83,9 @@ def register(name):
         raise ValueError(f"Unknown worker module {name}")
     visiting.add(name)
     path = (integration if name in extra else research) / f"{name}.lean"
-    for dep in re.findall(r"^import (W863[A-Za-z0-9_]+)\s*$", path.read_text(), re.M):
-        register(dep)
+    for dep in module_imports(path.read_text()):
+        if dep.startswith("W863"):
+            register(dep)
     source_oid = blob_at(worker, receipt["worker"], path.relative_to(worker))
     names = extra[name] if name in extra else ordinary[name]
     if not names or len(names) != len(set(names)):
@@ -106,7 +111,7 @@ for name, (source, decls, expected) in sources.items():
     raw = source.read_bytes()
     if object_id(raw) != expected:
         raise ValueError(f"Wrong source for {name}")
-    imports = re.findall(r"^import ([A-Za-z0-9_.]+)\s*$", raw.decode(), re.M)
+    imports = module_imports(raw.decode())
     local = [dep for dep in imports if dep in sources]
     if any(dep not in known for dep in local):
         raise ValueError(f"Input order must place every worker dependency before {name}")
