@@ -33,6 +33,17 @@ Three pointwise inequalities suffice to test all forty profiles. For each row, f
 
 Here the excess is a₀R₀+a₁R₁+a₂R₂+bM₁+cM₂−d·133920. Its positivity contradicts the upper bound on M₃. For direct verification, the three pointwise slack rows, in increasing n order, are respectively (0,0,9,18,0,0,9,0,18,54,81), (0,27,63,54,0,0,0,0,99,243,432), and (0,9,9,0,0,0,0,18,45,81,144). The second row removes (243,0,486) and (162,162,405), and the third removes (0,0,729). Exactly **(R₀,R₁,R₂)=(0,243,486)** remains. The diagonal recurrence produces this pattern only at rank one, where the polynomial is 1+L² for a nonconstant affine linear form L.
 
+
+## A shorter hand check of the residue profiles
+
+The polynomial K(n)=(n−8)(n−13)(n−14) is at least 8 times the zero-residue indicator on 8 through 18. Its sum is 1296−162ℓ. This gives R₀≤162. Equality forces ℓ=0 and support only at sizes 8,12,13,14, with x₁₂=162. The first two moments then force x₈=351, x₁₃=0 and x₁₄=216. The resulting (162,0,567) has a zero residue frequency. A quadratic of rank at least three attains every residue: upon fixing the other three coordinates, the three-variable nondegenerate diagonal part has frequency multiset {6,9,12}. The ranks below three do not give (162,0,567) either. Thus R₀<162.
+
+On the eleven allowed sizes the following pointwise bounds hold for the residue-two indicator:
+
+    −(n−15)(n−13)(n−9)/35 ≤ [n≡2] ≤ (n−13)(n²−20n+94)/10.
+
+Summing the left and right sides gives 1701/5+162ℓ/35 and 2997/5−81ℓ/5, respectively. Thus 341≤R₂≤599. Every rank of at least three gives R₀≥27·6=162 by the same three-variable slice argument. Rank two gives permutations of 81·(1,4,4) or 81·(5,2,2). Rank zero is constant. Among ranks zero, one and two, and the separately balanced radical case, the only pattern with R₀<162 and 341≤R₂≤599 is (0,243,486). This gives an independent human-scale proof of the profile reduction. [Exact rational Python replay](check-elementary-chart-inequalities.py)
+
 ## The minority layer
 
 The charts of residue one constitute the affine hyperplane L=0. Write T for the sum of n on this layer. In chart coordinates each original mark defines an affine hyperplane. Two such hyperplanes have different normal directions because projection modulo z identifies no two mark directions. At most one mark hyperplane is parallel to L=0. Every transverse mark hyperplane contributes 81 incidences. A parallel one contributes either 0 or 243. Thus T belongs to {2511,2592,2754}.
