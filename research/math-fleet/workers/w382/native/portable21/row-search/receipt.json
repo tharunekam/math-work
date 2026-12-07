@@ -1,0 +1,358 @@
+{
+  "scope": "Finite computation for all subsets of [0,23). The independent reference maximizes population over physically progression-free submasks by subset DP. The comparator uses exact width-20 covers and seven levels of one longest physical progression per state.",
+  "oracle": {
+    "first_d": 7,
+    "last_d": 1,
+    "tie": "largest physical start",
+    "fuel": 7,
+    "partition": [
+      "[k,23-k] for k=3..20",
+      [
+        1,
+        20,
+        2
+      ],
+      [
+        2,
+        20,
+        1
+      ],
+      [
+        2,
+        19,
+        2
+      ]
+    ],
+    "width23_policy_bytes": 0
+  },
+  "reference_mask_count": 8388608,
+  "reference_capacities_matched": 8388608,
+  "base_minus_exact": {
+    "0": 7771408,
+    "1": 615021,
+    "2": 2179
+  },
+  "exact_minus_width20_lower": {
+    "0": 3776085,
+    "1": 3848257,
+    "2": 751870,
+    "3": 12396
+  },
+  "depth_residuals": [
+    98793,
+    21968,
+    5074,
+    1057,
+    158,
+    11,
+    0
+  ],
+  "ground_cases": [
+    {
+      "mask": 0,
+      "capacity": 0,
+      "initial": 0,
+      "lower": 0
+    },
+    {
+      "mask": 1,
+      "capacity": 1,
+      "initial": 1,
+      "lower": 1
+    },
+    {
+      "mask": 211827,
+      "capacity": 9,
+      "initial": 9,
+      "lower": 9
+    },
+    {
+      "mask": 1065805,
+      "capacity": 6,
+      "initial": 7,
+      "lower": 6
+    },
+    {
+      "mask": 1051647,
+      "capacity": 9,
+      "initial": 9,
+      "lower": 8
+    },
+    {
+      "mask": 2031615,
+      "capacity": 12,
+      "initial": 13,
+      "lower": 12
+    },
+    {
+      "mask": 4194303,
+      "capacity": 13,
+      "initial": 14,
+      "lower": 12
+    },
+    {
+      "mask": 6256637,
+      "capacity": 12,
+      "initial": 13,
+      "lower": 12
+    },
+    {
+      "mask": 8386559,
+      "capacity": 14,
+      "initial": 15,
+      "lower": 12
+    },
+    {
+      "mask": 8388607,
+      "capacity": 14,
+      "initial": 15,
+      "lower": 12
+    }
+  ],
+  "traversal": {
+    "from": 0,
+    "to": 8388608,
+    "queries": 9007986,
+    "negatives": 8388607,
+    "strictlyImproved": 617200,
+    "calls": 27137218,
+    "rows": 8834593,
+    "baseAccepts": 9914018,
+    "lowerRejects": 3776084,
+    "truncated": 1540,
+    "fullFree": 4610983,
+    "maxPositive": 36,
+    "maxNegative": 72,
+    "hard": [
+      [
+        1065805,
+        6,
+        1
+      ],
+      [
+        1099629,
+        8,
+        3
+      ],
+      [
+        1152873,
+        8,
+        4
+      ],
+      [
+        1177453,
+        10,
+        5
+      ],
+      [
+        1236287,
+        10,
+        7
+      ],
+      [
+        1498495,
+        11,
+        10
+      ],
+      [
+        1834415,
+        11,
+        12
+      ],
+      [
+        1834991,
+        12,
+        13
+      ],
+      [
+        2031103,
+        12,
+        14
+      ],
+      [
+        2031615,
+        12,
+        21
+      ],
+      [
+        2064383,
+        12,
+        23
+      ],
+      [
+        2097119,
+        12,
+        25
+      ],
+      [
+        4194303,
+        13,
+        34
+      ],
+      [
+        6256637,
+        12,
+        36
+      ]
+    ],
+    "negHard": [
+      [
+        1048607,
+        4,
+        1
+      ],
+      [
+        1048831,
+        6,
+        2
+      ],
+      [
+        1051647,
+        8,
+        3
+      ],
+      [
+        1056767,
+        9,
+        4
+      ],
+      [
+        1081341,
+        9,
+        5
+      ],
+      [
+        1114111,
+        10,
+        6
+      ],
+      [
+        1212349,
+        10,
+        7
+      ],
+      [
+        1236415,
+        10,
+        11
+      ],
+      [
+        1564095,
+        11,
+        12
+      ],
+      [
+        1769431,
+        11,
+        13
+      ],
+      [
+        1964011,
+        11,
+        15
+      ],
+      [
+        2095103,
+        12,
+        23
+      ],
+      [
+        4030463,
+        12,
+        33
+      ],
+      [
+        4063231,
+        12,
+        34
+      ],
+      [
+        4194271,
+        12,
+        35
+      ],
+      [
+        6160351,
+        12,
+        40
+      ],
+      [
+        6289279,
+        12,
+        47
+      ],
+      [
+        8386559,
+        13,
+        72
+      ]
+    ],
+    "ms": 24151
+  },
+  "comparison": {
+    "short": {
+      "rounds": [
+        425192,
+        224154,
+        85243,
+        23480,
+        4525,
+        568,
+        35,
+        0
+      ],
+      "extra_row_tests_at_exact": 2347467,
+      "max_extra_at_exact": 468,
+      "nontrivial_count": 617200
+    },
+    "long": {
+      "rounds": [
+        98793,
+        21968,
+        5074,
+        1057,
+        158,
+        11,
+        0
+      ],
+      "extra_row_tests_at_exact": 792076,
+      "max_extra_at_exact": 36,
+      "nontrivial_count": 617200
+    },
+    "scored": {
+      "rounds": [
+        95564,
+        19567,
+        3615,
+        506,
+        47,
+        2,
+        0
+      ],
+      "extra_row_tests_at_exact": 782227,
+      "max_extra_at_exact": 41,
+      "nontrivial_count": 617200
+    },
+    "geometric": {
+      "rounds": [
+        45343,
+        10318,
+        2221,
+        425,
+        70,
+        9,
+        1,
+        0
+      ],
+      "extra_row_tests_at_exact": 694206,
+      "max_extra_at_exact": 35,
+      "nontrivial_count": 617200
+    }
+  },
+  "ordinary_lean_status": "Pending original stock kernel receipt; the universal Lean source establishes upper-bound soundness independently of native exactness.",
+  "independent_program_replay": {
+    "report_sha256": "a93b9f20b25669709d50057556381ae841e46c52ce516770efcfa12ee01f51c7",
+    "replayed_mask_count": 8388608,
+    "parity": "The standalone module reproduced the complete threshold-call counters byte for byte."
+  }
+}
