@@ -56,7 +56,7 @@ theorem many_rough (B K : ℕ) :
         residual m ((b + 1) * L + 2) < residual m ((a + 1) * L + 2)) := by
   let bound := max B 2
   let Q := bound.factorial
-  haveI : NeZero Q := ⟨Nat.factorial_ne_zero _⟩
+  have : NeZero Q := ⟨Nat.factorial_ne_zero _⟩
   obtain ⟨L,hL,one⟩ := one_progression Q
   refine ⟨L, bound + Nat.fib (K * L + 2) + 3,hL,?_⟩
   intro m hm size
@@ -72,8 +72,7 @@ theorem many_rough (B K : ℕ) :
     let i := (k + 1) * L + 2
     have hi : 2 < i := by
       have positive := Nat.mul_pos (Nat.succ_pos k) hL
-      dsimp [i]
-      omega
+      exact Nat.add_lt_add_right positive 2
     have above : 1 < Nat.fib i := by
       simpa using (Nat.fib_lt_fib (m := 2) (by decide)).2 hi
     have xle : Nat.fib i ≤ m := smaller k hk
