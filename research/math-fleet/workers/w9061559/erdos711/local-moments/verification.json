@@ -1,0 +1,27 @@
+{
+  "toolchain": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "commands_from_erdos711_directory": [
+    "mkdir -p build",
+    "lean -j1 -M450 -o build/PeriodTail.olean PeriodTail.lean",
+    "LEAN_PATH=\"$PWD/build\" lean -j1 -M450 local-moments/LocalMoments.lean",
+    "python3 local-moments/test_local_density.py"
+  ],
+  "sha256": {
+    "PeriodTail.lean": "5c3b0bb777e8c4afc19a694345e3d5e7e76f39b8b7721bcd28772e1318a1aeb3",
+    "local-moments/LocalMoments.lean": "f1aba95d7014de4e19e4b3058844535b4e7293f125b179afc5437113e474865d",
+    "local-moments/test_local_density.py": "2115f6506b8c3ec4c777f8e75ef2ac7b7eff2e729e81cd857d36eed03269ae31"
+  },
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "axioms": [
+    "'Erdos711Period.period_tail' depends on axioms: [propext]",
+    "'Erdos711Period.interval_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Erdos711Period.tupleLcms_length' depends on axioms: [propext, Quot.sound]"
+  ],
+  "independent_replay": "passed: exact translated moments and uniform floor bound, n=1..9, k=1..4, 20 slabs per pair",
+  "scope": "Local divisor moments and tuple counts. The Hall, harmonic-sum, and asymptotic arguments are written out in local-density.md."
+}

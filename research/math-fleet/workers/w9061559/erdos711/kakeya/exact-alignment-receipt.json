@@ -1,0 +1,28 @@
+{
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "sources": {
+    "ExactSlotAverage.lean": {
+      "sha256": "88c00bbf04425dc7ffaccf96236b48919372c8263f5d812df5ba49cc8401c0a4",
+      "exit": 0,
+      "axiom_audit": [
+        "'Kakeya711.ExactSlot.exactSlotCapacity' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    "FullPrimeAlignment.lean": {
+      "sha256": "6f5e8f867c66e607809f3d0ebd134b9b1ce1268a1f17caa626cd57d58bf7fd6c",
+      "exit": 0,
+      "axiom_audit": [
+        "'Kakeya711.fullPrimeAlignment' depends on axioms: [propext, Quot.sound]"
+      ]
+    }
+  },
+  "dependency": "TranslationAverage.lean, as pinned in core-and-averaging-receipt.json",
+  "reproduction_from_kakeya_directory": [
+    "mkdir -p build",
+    "lean -j1 -M450 -o build/TranslationAverage.olean TranslationAverage.lean",
+    "LEAN_PATH=\"$PWD/build\" lean -j1 -M450 ExactSlotAverage.lean",
+    "lean -j1 -M450 FullPrimeAlignment.lean"
+  ],
+  "scope": "Exact slot-capacity count and arithmetic alignment of a progression. Prime asymptotics and the full matching transfer are in PrimeTransfer.md."
+}
