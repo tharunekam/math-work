@@ -44,3 +44,15 @@ $$
 If $N=T(i)$ this is $Y^2=A10^h+B$ with $Y=3(2i+1)$. In each class $h=3m+r$, $0\le r<3$, put $C=A10^r$. The integers $u=C10^m$ and $v=CY$ satisfy $v^2=u^3+BC^2$. The constant $BC^2$ is fixed and nonzero. For each fixed nonzero integer constant this Mordell equation has finitely many integral solutions. This gives finitely many $m$ and $i$ for each suffix, and $N=0$ adds at most one further input. The classical integral-point result is stated in [Bennett and Ghadermarzi, Section 1](https://personal.math.ubc.ca/~bennett/BeGh-LMSJCM-2015.pdf).
 
 For a fixed polynomial only finitely many $k$ precede the explicit leading-prefix threshold. Applying the fixed-output result to each completes the finiteness statement.
+
+## Leading coefficients with actual unrestricted preimages
+
+The exceptional set for the unrestricted-input assertion is infinite, even when the polynomial is a monomial. Let $E$ be a nonempty finite set of even nonnegative exponents with all unordered pair sums distinct, including the diagonal sums. Put $a=\sum_{j\in E}10^j$. In $5a^2$ the diagonal terms give a digit five at distinct even positions. Each off-diagonal coefficient ten carries once to the odd position one higher than its original pair sum. The new odd positions are distinct, so all digits of $5a^2$ belong to $\{0,1,5\}$. Similarly $5a$ has only zeros and fives.
+
+For each $d\ge1$ and all sufficiently large $k$, the two blocks of
+$$
+T(a10^{dk})=(5a^2)10^{2dk-1}+(5a)10^{dk-1}
+$$
+are disjoint. Every digit of this triangular number is at most five. Starting from input digit five, realize the prescribed differences in ordinary reading order. At each present digit $x$ one of $x$ and $9-x$ is at least five, so a next digit at any requested distance up to five is available. This gives a positive integer with exactly the required difference word. Whether the preimage is triangular is a further condition.
+
+For an explicit quantitative supply, double the exponents in the Erdős–Turán Sidon construction used in W109's output-index note. For an odd prime $p$ set $b_i=2pi+(i^2\bmod p)$, $0\le i<p$. If $b_i+b_j=b_s+b_t$, division by $2p$ first gives $i+j=s+t$, since the remainder sums are less than $2p$. Reduction modulo $p$ then gives $i^2+j^2\equiv s^2+t^2$, hence $ij\equiv st$. The two unordered pairs agree in $\mathbb F_p$ by their equal sums and products, and therefore agree as indices. All $2b_i$ are even and less than $4p^2$. Their $2^p-1$ nonempty subsets yield distinct leading coefficients $a<10^{4p^2}$, each admitting the unrestricted preimages above at every degree.
