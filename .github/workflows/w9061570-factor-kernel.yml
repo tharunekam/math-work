@@ -53,13 +53,14 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor DecimalTail PowerObstruction SquareTail TrailingSingletonCount ConcatenationBound SquareWidthObstruction SmallPrimeGain FactorListBound FactorChoiceChecker CubeSupportCertificate SquareSupportRows SquareSupportB000; do
+          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor DecimalTail PowerObstruction SquareTail TrailingSingletonCount ConcatenationBound SquareWidthObstruction SmallPrimeGain FactorListBound FactorChoiceChecker CubeSupportCertificate SquareSupportRows SquareSupportB000 PerfectPowerBudget; do
             cp "$dir/$mod.lean" "$mod.lean"
             git hash-object "$mod.lean" > "../result/$mod.source-git"
             case "$mod" in
               FactorWitness) decls='factorList_from_certificate exists_of_factor_certificate' ;;
               ThreeSeventh) decls='three_seventh_encoding fixed_point_of_three_seventh_prime' ;;
               ConcatenationBound) decls='fold_code_lt_width_product factor_block_lt_width repeated_exponent_width exponent_le_twice_power factor_exponent_replacement' ;;
+              PerfectPowerBudget) decls='square_budget_without_five square_budget_with_five square_large_prime_cutoff ten_add_le_two_pow ten_add_le_ten_two_pow cubefull_even_small_tail cubefull_even_large_tail cubefull_odd_large_tail cubefull_odd_seven_tail cubefull_odd_eleven_tail cubefull_odd_five_tail' ;;
               SquareSupportRows) decls='square_tail_rows_valid' ;;
               SquareSupportB000) decls='square_branch_000' ;;
               FactorChoiceChecker) decls='factor_choice_gain_bound checked_factor_choices_exclude check_factor_choices_cons' ;;
