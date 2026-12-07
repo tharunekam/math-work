@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07",
+  "generation": 17,
+  "run_id": "w39-recovery-20261207t2109z",
+  "scope": "Finite exhaustive lower bound, not a universal proof or Lean theorem.",
+  "lower": 50014109638657,
+  "upper": 50014126415872,
+  "count": 16777216,
+  "previous_upper": 50014109638656,
+  "minimum_distinct_prime_summands": 6,
+  "zero_below_six": 0,
+  "shard_size": 2097152,
+  "shards_per_algorithm": 8,
+  "distinct_shifts": 1706,
+  "primary_fallbacks": 9917,
+  "independent_fallbacks": 5143,
+  "exact_trial_occurrences": 90360,
+  "distinct_trial_residuals": 58202,
+  "commands": [
+    "python primary.py > primary.log",
+    "g++ -O3 -std=c++20 -Wall -Wextra -pthread independent.cpp -o independent",
+    "./independent > independent.log"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "compiler": "g++ 14.2.0"
+  },
+  "wall_seconds": {
+    "primary": 4.24,
+    "independent_including_cross_audit": 15.62
+  },
+  "prior_art": "Adapted generation 16 exact two-implementation computation to next disjoint interval. Exact sieving on two different windows, separate base prime inventories, independently generated shifts, descending bit planes versus array counters; exact trial division for every fallback prime in both computations.",
+  "sha256": {
+    "primary.py": "c7cb1b68cfcb7236b41406154cdbdd9b03394b196de0dcf7aecec0817c38f521",
+    "independent.cpp": "ee4ae7ac12c3a2d1bbc028aa1ac75123a2e69598e36fa87feca8a4a2497d6ce2",
+    "primary.log": "d84fb378c9bbf822b11da0d2ff6f9ae2d47137389dcf5a31f62f105e662585e7",
+    "independent.log": "541f8ff288486d25e986bbeaab2faa87070e4d809a8c2f05c4caf4a04a2994c9",
+    "primary.time": "5d547b58dd829b3f5516c10703de47f649a73dfddb1987c90e5475a5bef636f4",
+    "independent.time": "7342795dccfee2aa8ebb3c11a9011ae5bd7729d543ea49e1632d5e2d8d06be2c",
+    "primary-fallback.tsv": "d7a8a55225af3d7abacf8223e07164cb3d13997187eca1b4d4d3d73ac3aed38d",
+    "independent-fallback.tsv": "3f2cd8b5eed64ce3eb2c907bffa43452e8ef2fc1bc7f5f55ab899caa848f303c"
+  },
+  "root_proved": false,
+  "durable_checkpoint": {
+    "base": "6fc9bbc155a2e44b872cd0e2e8e401b350ac6de2",
+    "intended_branch": "research/math-fleet/w39",
+    "intended_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/contiguous-six-20261207-g17",
+    "claim_commit": "60bd0e92d765f86a732e9258933596dc580e117a",
+    "lease_expires_at": "2026-12-07T22:39:00Z",
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "planner_artifact": 16101399571,
+    "planner_artifact_sha256": "4463f5ef3db2caf7b21b873fcb1e931f288c8af4830f85cd764dd14921d9d991",
+    "expected_head": "210388081eb5daeb3314e7b01395c402a4888b05",
+    "expected_blob": "dbdb4544537867778b14205ec3ebbeb75cb980df",
+    "legacy_head": "e75707bbfd2e3181564366b1d6b23a42e8cdd36a",
+    "legacy_blob": "dc5aaa2767f7e41ea322520ac005380ab502a030",
+    "proposal_blob": "e9585b7ba295eb8344a6bf7bf707760abb0e445a",
+    "checkpoint_status": "NOT_PUSHED: authenticated API 403 rate limit at 21:12:40 UTC; release also unverified. Re-read heads and ownership before any new attempt. Do not redo this interval if packet can be recovered and verified."
+  }
+}
