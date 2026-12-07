@@ -23,7 +23,7 @@ export const skylineFactory = () => {
     }
     return { side, labels: ordered, hints, symmetry, nodes: 0,
       metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, domain: 0,
-        boundaryChoice: 0, boundaryPrefix: 0, emptyChoices: 0 },
+        boundaryChoice: 0, boundaryPrefix: 0, boundarySection: 0, emptyChoices: 0 },
       frames: [{ skyline: Array(side).fill(0),
         remaining: ordered.length === 32 ? 0xffffffff : 2 ** ordered.length - 1,
         entered: false, placed: null }],
@@ -36,11 +36,19 @@ export const skylineFactory = () => {
     state.metrics.domain ??= 0;
     state.metrics.boundaryChoice ??= 0;
     state.metrics.boundaryPrefix ??= 0;
+    state.metrics.boundarySection ??= 0;
     const side = state.side;
     const allLabels = state.labels;
     const margins = boundaryMargins(allLabels);
     const hints = new Map(state.hints.map(tile => [tile[0], tile]));
     const reachableCache = new Map();
+    const eligibleAtDistance = Array.from({ length: Math.floor(side / 2) + 1 }, (_, distance) => {
+      let eligible = 0;
+      for (let index = 0; index < allLabels.length; index++) {
+        if (margins.get(allLabels[index]) <= distance) eligible |= 2 ** index;
+      }
+      return eligible >>> 0;
+    });
     const cutoff = (1n << BigInt(side + 1)) - 1n;
     const stop = state.nodes + budget;
 
@@ -96,22 +104,37 @@ export const skylineFactory = () => {
       return false;
     }
 
+    function reachableLengths(mask) {
+      const cached = reachableCache.get(mask);
+      if (cached !== undefined) return cached;
+      let reachable = 1n;
+      for (const index of members(mask)) {
+        const label = BigInt(allLabels[index]);
+        reachable = (reachable | (reachable << label) | (reachable << (label + 1n))) & cutoff;
+      }
+      if (reachableCache.size > 8192) reachableCache.clear();
+      reachableCache.set(mask, reachable);
+      return reachable;
+    }
+
     function admissible(skyline, mask, indices) {
       if (!hasLargestPlacement(skyline, indices)) return "domain";
-      let reachable = reachableCache.get(mask);
-      if (reachable === undefined) {
-        reachable = 1n;
-        for (const index of indices) {
-          const label = BigInt(allLabels[index]);
-          reachable = (reachable | (reachable << label) | (reachable << (label + 1n))) & cutoff;
+      const reachable = reachableLengths(mask);
+      const possible = (bits, length) => ((bits >> BigInt(length)) & 1n) !== 0n;
+      const eligibleLengths = distance => reachableLengths((mask & eligibleAtDistance[distance]) >>> 0);
+      const closestColumn = new Map();
+      for (let column = 0; column < side; column++) {
+        const height = skyline[column];
+        const distance = Math.min(column, side - 1 - column);
+        if (!closestColumn.has(height) || distance < closestColumn.get(height)) {
+          closestColumn.set(height, distance);
         }
-        if (reachableCache.size > 8192) reachableCache.clear();
-        reachableCache.set(mask, reachable);
       }
-      const possible = length => ((reachable >> BigInt(length)) & 1n) !== 0n;
-      const levels = [...new Set([...skyline, side])].sort((a, b) => a - b);
-      for (const level of levels) {
-        if (!possible(side - level)) return "subsetLength";
+      const levels = [...new Set([...closestColumn.keys(), side])].sort((a, b) => a - b);
+      for (const [height, distance] of closestColumn) {
+        const length = side - height;
+        if (!possible(reachable, length)) return "subsetLength";
+        if (!possible(eligibleLengths(distance), length)) return "boundarySection";
       }
       const horizontal = new Uint32Array(side + 1);
       const vertical = new Uint32Array(side + 1);
@@ -119,13 +142,16 @@ export const skylineFactory = () => {
       for (const height of skyline) vertical[side - height] += side - height;
       for (let levelIndex = 0; levelIndex + 1 < levels.length; levelIndex++) {
         const bottom = levels[levelIndex];
-        const thickness = levels[levelIndex + 1] - bottom;
+        const top = levels[levelIndex + 1];
+        const thickness = top - bottom;
+        const bandReachable = eligibleLengths(Math.min(bottom, side - top));
         let run = 0;
         for (let column = 0; column <= side; column++) {
           if (column < side && skyline[column] <= bottom) {
             run++;
           } else if (run) {
-            if (!possible(run)) return "subsetLength";
+            if (!possible(reachable, run)) return "subsetLength";
+            if (!possible(bandReachable, run)) return "boundarySection";
             horizontal[run] += run * thickness;
             for (let runColumn = column - run; runColumn < column; runColumn++) {
               const clearance = Math.min(run, side - skyline[runColumn]);

@@ -18,6 +18,10 @@ To prove the bottom margin, suppose a bottom cell belongs to a small tile. Follo
 
 The margin check applies to fresh placements, previously cached choices, and the largest-remaining-tile placement domain. When resuming an earlier frontier, the implementation discards descendants starting at the first already placed tile that violates a margin. It retains the preceding frame and its already advanced cursor. Cached choices advance their cursor before an invalid choice is skipped. These operations preserve every unexplored completion compatible with the proven margins.
 
+The subset-sum check also uses the original boundary margins on each cross-section. For a column x, a rectangle meeting it must have margin at most min(x, S−1−x). Each rectangle on that line contributes its full height once to the free segment. Columns of equal skyline height require the same segment length. The column nearest an outer edge admits the fewest labels, so its subset condition implies the analogous condition for every farther column in that group.
+
+In a horizontal band [b,t), the free runs are constant. Its nearest-edge row has distance min(b,S−t). Every rectangle filling a free run on that row has margin at most this distance and contributes its entire width. Each required horizontal length therefore belongs to a subset sum using those eligible labels. The implementation caches achievable sums by the resulting remaining-label mask.
+
 The largest label has distinct side lengths. A transpose fixes its orientation, and reflections place its center in the lower-left quarter. These square symmetries preserve existence. The controls recover each of the eleven known complete squares with this symmetry reduction enabled and disabled.
 
 Every accepted candidate is replayed cell by cell. The current frontiers are ongoing finite searches. A saved running frontier carries no impossibility conclusion. The twenty-two complete-square controls and three impossible-square controls all passed.
