@@ -56,7 +56,8 @@ theorem phi_cut {x d : ℕ} (hx : 0 < x) (hd : d ≤ x)
     have hdm := (good_prime hprime).mp (mem_rough.mp hm).2.2
     omega
   have h1 : 1 ∉ x.primesLE := by
-    simp [Nat.mem_primesLE]
+    intro hm
+    exact Nat.not_prime_one (Nat.mem_primesLE.mp hm).2
   have hc := congrArg Finset.card eqs
   rw [Finset.card_union_of_disjoint disj, Finset.card_insert_of_notMem h1,
     Nat.primesLE_card_eq_primeCounting, Nat.primesLE_card_eq_primeCounting] at hc
