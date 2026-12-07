@@ -640,9 +640,11 @@ private lemma card_mul_add_card_lt (hC : C.Nonempty) (hs : s' ⊆ s) (ht : t' �
 
 variable (s t)
 
+private theorem measureInduction {P : ℕ → Prop} (n : ℕ)
+    (step : ∀ i, (∀ j < i, P j) → P i) : P n := Nat.strong_induction_on n step
+
 /-- **Kneser's multiplication theorem**: A lower bound on the size of `s * t` in terms of its
 stabilizer. -/
-
 theorem mul_kneser :
     #(s * (s * t).mulStab) + #(t * (s * t).mulStab)
       ≤ #(s * t) + #(s * t).mulStab := by
@@ -650,7 +652,7 @@ theorem mul_kneser :
   -- in Lean.
   set n : ℕ := #(s * t) + #s with hn
   clear_value n
-  induction n using Nat.strong_induction_on generalizing α with | h n ih =>
+  induction n using measureInduction generalizing α with | step n ih =>
   subst hn
   -- The cases `s = ∅` and `t = ∅` are easily taken care of.
   obtain rfl | hs := s.eq_empty_or_nonempty
@@ -912,7 +914,9 @@ theorem aperiodicTwoSetGrowth {Q : Type*} [AddCommGroup Q] [DecidableEq Q]
     · rintro rfl
       exact one_smul _ _
   have hKn := Finset.mul_kneser S T
-  simpa only [hOne, mul_one, Finset.card_one] using hKn
+  have k : S.card + T.card ≤ (S * T).card + 1 := by
+    simpa only [hOne, mul_one, Finset.card_one] using hKn
+  exact k
 
 end OMA
 
@@ -1039,6 +1043,7 @@ theorem naturalIndex {a : ℕ} [NeZero a] (H : AddSubgroup (ZMod a)) (T : Finset
       (∀ x ∈ T, ¬q ∣ x) ∧ r*(T.image (fun x => x%q)).card ≤ q+r-2 := by
   classical
   let Q := ZMod a ⧸ H
+  letI : DecidableEq Q := Classical.decEq Q
   let π : ZMod a →+ Q := QuotientAddGroup.mk' H
   let g := π 1
   let q := addOrderOf g
@@ -1074,7 +1079,8 @@ theorem naturalIndex {a : ℕ} [NeZero a] (H : AddSubgroup (ZMod a)) (T : Finset
     have maps : Set.MapsTo (fun k : ℕ => k • g) (R : Set ℕ) (P : Set Q) := by
       intro k hk
       obtain ⟨x, hx, rfl⟩ := mem_image.mp hk
-      rw [show x%q • g = x • g by exact mod_addOrderOf_nsmul g x, mult]
+      change (x % q) • g ∈ P
+      rw [show (x%q) • g = x • g by exact mod_addOrderOf_nsmul g x, mult]
       exact inP hx
     have bound (k : ℕ) (hk : k ∈ R) : k < q := by
       obtain ⟨x, _, rfl⟩ := mem_image.mp hk
@@ -1256,25 +1262,25 @@ theorem descend {r m K : ℕ} (step : SuffixStep r m K) (S : Finset ℕ)
     (adm : Admissible r S) :
     (r+1)*S.card ≤ r*m + (S.filter (r*m < ·)).card + K + (r+1)*(moduli r S).card := by
   classical
-  induction S using Finset.strongInductionOn with
-  | H S ih =>
-    by_cases hn : S.Nonempty
-    · rcases step S interval adm hn with good | ⟨a, ha, q, hq, hd, hex⟩
-      · omega
-      · have sub := Finset.erase_subset a S
-        have recur := ih (S.erase a) (Finset.erase_ssubset ha)
-          (fun x hx => interval x (sub hx)) (adm_subset adm sub)
-        have drop := moduli_drop ha hq hd hex
-        have paid := Nat.mul_le_mul_left (r+1) (Nat.succ_le_of_lt drop)
-        have top_bound : ((S.erase a).filter (r*m < ·)).card ≤ (S.filter (r*m < ·)).card :=
-          Finset.card_le_card (fun x hx => mem_filter.mpr
-            ⟨sub (mem_filter.mp hx).1, (mem_filter.mp hx).2⟩)
-        have sc : S.card = (S.erase a).card + 1 := (Finset.card_erase_add_one ha).symm
-        rw [sc, Nat.mul_add, Nat.mul_one]
-        rw [Nat.mul_succ] at paid
-        omega
-    · have h : S = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
-      simp [h]
+  induction S using Finset.strongInductionOn
+  rename_i S ih
+  by_cases hn : S.Nonempty
+  · rcases step S interval adm hn with good | ⟨a, ha, q, hq, hd, hex⟩
+    · omega
+    · have sub := Finset.erase_subset a S
+      have recur := ih (S.erase a) (Finset.erase_ssubset ha)
+        (fun x hx => interval x (sub hx)) (adm_subset adm sub)
+      have drop := moduli_drop ha hq hd hex
+      have paid := Nat.mul_le_mul_left (r+1) (Nat.succ_le_of_lt drop)
+      have top_bound : ((S.erase a).filter (r*m < ·)).card ≤ (S.filter (r*m < ·)).card :=
+        Finset.card_le_card (fun x hx => mem_filter.mpr
+          ⟨sub (mem_filter.mp hx).1, (mem_filter.mp hx).2⟩)
+      have sc : S.card = (S.erase a).card + 1 := (Finset.card_erase_add_one ha).symm
+      rw [sc, Nat.mul_add, Nat.mul_one]
+      rw [Nat.mul_succ] at paid
+      omega
+  · have h : S = ∅ := Finset.not_nonempty_iff_eq_empty.mp hn
+    simp [h]
 
 theorem upper_of_step {r : ℕ} (K : ℕ)
     (steps : ∀ m, SuffixStep r m K) :
@@ -1286,7 +1292,8 @@ theorem upper_of_step {r : ℕ} (K : ℕ)
   intro m A sub adm
   let S := A.filter (fun x => (r+1)*m < 2*x)
   have small : (moduli r S).card ≤ 100*r := by
-    simpa using Finset.card_le_card (Finset.filter_subset _ (range (100*r)))
+    unfold moduli
+    simpa only [Finset.card_range] using Finset.card_le_card (Finset.filter_subset _ (range (100*r)))
   have bound := descend (steps m) S
     (fun x hx => ⟨(mem_filter.mp hx).2, (mem_Icc.mp (sub (mem_filter.mp hx).1)).2⟩)
     (adm_subset adm (Finset.filter_subset _ _))
