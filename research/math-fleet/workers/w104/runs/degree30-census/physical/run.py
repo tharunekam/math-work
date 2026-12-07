@@ -2,7 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 from pathlib import Path
-import json,os,subprocess,sys,zipfile
+import json,os,re,subprocess,sys,zipfile
 
 workspace=Path(os.environ["GITHUB_WORKSPACE"])
 packet=Path(__file__).resolve().parent
@@ -65,7 +65,10 @@ def check(name):
     log=child.stdout+child.stderr;(out/(name+".log")).write_text(log)
     good=child.returncode==0 and obj.is_file() and not any(t in log for t in ["error:","warning:","sorryAx"])
     if name==f"Physical30Shard{shard}":
-        good=good and f"'MathFleet.W104.Degree30.shard{shard}_sound' depends on axioms: [propext, Classical.choice, Quot.sound]" in log
+        expected=f"MathFleet.W104.Degree30.shard{shard}_sound"
+        matches=re.findall(r"(?m)^'"+re.escape(expected)+r"' depends on axioms:\s*\[([^\]]*)\]",log)
+        reported=[a.strip() for a in matches[0].split(",")] if len(matches)==1 else []
+        good=good and len(reported)==3 and set(reported)=={"propext","Classical.choice","Quot.sound"}
     r=dict(accepted=good,exit_code=child.returncode,source_sha256=digest(path.read_bytes()))
     if good: r["olean_sha256"]=digest(obj.read_bytes())
     reports[name]=r
