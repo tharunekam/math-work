@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 function c22Matrices(){const types=[];function gen(i,v,s,p,lo){if(i===6){if(s===12&&p===10)types.push(v.slice());return;}for(let k=lo;k<=5;k++)if(s+k<=12&&p+k*(k-1)/2<=10){v.push(k);gen(i+1,v,s+k,p+k*(k-1)/2,k);v.pop();}}gen(0,[],0,0,0);const L=new Map,raw=0,perm=(r)=>r.length?r.flatMap((x,i)=>i&&r[i-1]===x?[]:perm(r.filter((_,j)=>j!==i)).map(v=>[x,...v])):[[]],g=perm([0,1,2]);for(const a of types)for(const t of types)for(const b of perm(t)){const c=a.map((x,i)=>6-x-b[i]);if(!types.some(v=>v.join(',')===c.slice().sort((x,y)=>x-y).join(',')))continue;if(a.reduce((s,x,i)=>s+x*b[i],0)!==20)continue;const rows=a.map((x,i)=>[x,b[i],c[i]]),k=g.map(f=>rows.map(v=>f.map(j=>v[j]).join('')).sort().join('/')).sort()[0];if(!L.has(k))L.set(k,k.split('/').map(v=>[...v].map(Number)));}return{types,matrices:[...L.values()]};}
 
@@ -66,6 +67,9 @@ function c22Run(j,lo=0,hi=Infinity){
  if(all.length!==143||pairs.size!==2145)throw Error('wrong counts');q.blocks=block;q.full=all;}
  return{j,lo,hi:Math.min(hi,N),...q};
 }
+export {c22Matrices,layer22Cells,c22Shapes,c22CanonicalA};
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const j=Number(process.argv[2]??0), lo=Number(process.argv[3]??0), hi=Number(process.argv[4]??999);
 assert(Number.isInteger(j)&&j>=0&&j<5&&Number.isInteger(lo)&&lo>=0&&Number.isInteger(hi)&&lo<hi);
 console.log(JSON.stringify(c22Run(j,lo,hi)));
+}
