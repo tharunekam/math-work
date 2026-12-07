@@ -31,3 +31,7 @@ For a fixed c>0 take F(n)=c log n. For every fixed relative tolerance ε>0, the 
 There is a quantitative subsequence effect. For b=(j+1)^2 one has d_b=b/2+sqrt(b)/2, since b ends exactly at the midpoint of digit block j. At N=m·2^b the same lower bound on the number of actual failures is at least (1/2) sqrt(N/m) 2^(sqrt(b)/2). This constrains this specific digit construction.
 
 An exhaustive JavaScript replay of the exact thickening identity used every subset of [0,w−1], w=1,…,8, each m=1,…,6, and each 0≤n<2mw. Direct ordered convolution agreed in all 150,612 fibers over 3,060 choices of (w, subset, m). These results are ordinary mathematics and finite checks. The finite exceptions at each scale include unbounded normalized spikes as the scale increases. The original all-integers limit is still open.
+
+## Classical precedent
+
+Erdős and Nathanson's Theorem 2 gives a basis of order two with exactly one unordered representation outside O_ε(N^(1/2+ε)) exceptions. Their mixed-radix proof supplies the underlying idea of uniquely representing all numbers across digit classes and bounding sums within one class. The coded shifts, their Sidon intersections and the thinning above allow the target count to grow with n. No mathematical priority claim is made. [P. Erdős and M. B. Nathanson, *Minimal asymptotic bases for the natural numbers*, Journal of Number Theory 12 (1980), 154–159, Theorem 2](https://www.theoryofnumbers.com/melnathanson/pdfs/nath1980-42.pdf).
