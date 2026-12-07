@@ -26,4 +26,4 @@ witnesses with pairwise disjoint future-site portions. They may use the same ear
 
 Thus a canonical row at a fixed cubic cap either has normalized limsup equal to C, or every sufficiently late hole which is not yet blocked by its earlier prefix has linearly many tail-disjoint obstruction witnesses. The second conclusion is vacuous for rows whose holes are all already blocked by their earlier prefixes. No existence of an unrestricted infinite cubic B₃ counterexample is assumed except when applying this conditional dichotomy.
 
-The pure Lean source checks the finite-deletion rank-slack implication and its one-deletion specialization. The real cubic arithmetic and witness-packing deduction above are written here explicitly and await a separate full kernel connection.
+The pure Lean source supplies proofs for the finite-deletion rank-slack implication and its one-deletion specialization. Its pinned replay is pending. The real cubic arithmetic and witness-packing deduction above are written here explicitly and await a separate full kernel connection.
