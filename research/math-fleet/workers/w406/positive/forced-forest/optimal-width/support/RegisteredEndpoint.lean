@@ -127,6 +127,9 @@ theorem equal_ratio_iff {s t : Position} {ps qs : List ℕ}
 theorem Run.support_factors {s : Position} {ps : List ℕ} (h : Run s ps) :
     ∀ r ∈ s.support, r.Prime ∧ 3 < r := h.good.factors
 
+theorem Run.support_bound {s : Position} {ps : List ℕ} (h : Run s ps) :
+    ∀ r ∈ s.support, r ≤ s.floor := h.good.bounded
+
 theorem Run.threes_le_two {s : Position} {ps : List ℕ} (h : Run s ps) : s.threes ≤ 2 := by
   induction h with
   | root => decide
@@ -134,6 +137,7 @@ theorem Run.threes_le_two {s : Position} {ps : List ℕ} (h : Run s ps) : s.thre
     exact (Nat.sub_le _ _).trans ih
 
 #print axioms Run.support_factors
+#print axioms Run.support_bound
 #print axioms Run.threes_le_two
 #print axioms Run.evaluates
 #print axioms Run.registered
