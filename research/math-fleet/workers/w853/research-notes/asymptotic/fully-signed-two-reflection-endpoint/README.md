@@ -1,0 +1,1 @@
+Run node run.js with Node.js and standard modules. The signed degree method and its exact small polynomial comparisons are new in this packet; finite/ and angular/ carry the original scale, spectral and elementary-symmetric prerequisites. The raw conclusion is for the single 1,2 swap at order 49. Every receipt is computed from integer arithmetic and outward rounding.
