@@ -20,11 +20,14 @@ theorem one_coordinate :
 def oldBlock {s : ℕ} (I : Fin s → Fin 10) : Finset (Fin s → ℕ) :=
   Fintype.piFinset (fun j => oldFiber (I j))
 
-/-- In each positive tensor power, the same ten concrete Paley witnesses
-admit a capped subset of outsider words with exponential rate at least 9/2. -/
-theorem exists_capped_outsider_words (s : ℕ) (positive : 0 < s) :
+/-- Transfer a finite block-packing bound to the actual Paley outsider
+words and the ten indexed old-edge witnesses. -/
+theorem exists_capped_of_numeric (s m : ℕ)
+    (select : ∀ (V : Finset (Fin s → ℕ)) (blocks : Finset (Finset (Fin s → ℕ))),
+      V.card = 9^s → blocks.card ≤ 10^s → (∀ B ∈ blocks, B ⊆ V ∧ B.card ≤ 2^s) →
+      ∃ S ⊆ V, m ≤ S.card ∧ ∀ B ∈ blocks, (S ∩ B).card ≤ s) :
     ∃ S ⊆ Fintype.piFinset (fun _ : Fin s => outside.toFinset),
-      9^s/(16*2^s) ≤ S.card ∧ ∀ I : Fin s → Fin 10, (S ∩ oldBlock I).card ≤ s := by
+      m ≤ S.card ∧ ∀ I : Fin s → Fin 10, (S ∩ oldBlock I).card ≤ s := by
   classical
   let V := Fintype.piFinset (fun _ : Fin s => pricedPoints)
   let restricted (I : Fin s → Fin 10) :=
@@ -48,7 +51,7 @@ theorem exists_capped_outsider_words (s : ℕ) (positive : 0 < s) :
         _ = ∏ j : Fin s, (pricedPoints ∩ oldFiber (I j)).card := Fintype.card_piFinset _
         _ ≤ ∏ _j : Fin s, (2 : ℕ) := prod_le_prod' (fun j _ => one_coordinate.2.2 (I j))
         _ = _ := by simp
-  obtain ⟨S, sub, size, cap⟩ := nine_two_capacity_lower s positive V blocks vertices num small
+  obtain ⟨S, sub, size, cap⟩ := select V blocks vertices num small
   refine ⟨S, ?_, size, ?_⟩
   · intro x hx
     exact Fintype.mem_piFinset.mpr (fun j => one_coordinate.2.1 (Fintype.mem_piFinset.mp (sub hx) j))
@@ -59,7 +62,14 @@ theorem exists_capped_outsider_words (s : ℕ) (positive : 0 < s) :
     exact mem_inter.mpr ⟨xs, Fintype.mem_piFinset.mpr (fun j =>
       mem_inter.mpr ⟨Fintype.mem_piFinset.mp (sub xs) j, Fintype.mem_piFinset.mp xb j⟩)⟩
 
+/-- In each positive tensor power, the same ten concrete Paley witnesses
+admit a capped subset of outsider words with exponential rate at least 9/2. -/
+theorem exists_capped_outsider_words (s : ℕ) (positive : 0 < s) :
+    ∃ S ⊆ Fintype.piFinset (fun _ : Fin s => outside.toFinset),
+      9^s/(16*2^s) ≤ S.card ∧ ∀ I : Fin s → Fin 10, (S ∩ oldBlock I).card ≤ s := exists_capped_of_numeric s _ (nine_two_capacity_lower s positive)
+
 end Erdos77PaleyCapacity
 
+#print axioms Erdos77PaleyCapacity.exists_capped_of_numeric
 #print axioms Erdos77PaleyCapacity.one_coordinate
 #print axioms Erdos77PaleyCapacity.exists_capped_outsider_words
