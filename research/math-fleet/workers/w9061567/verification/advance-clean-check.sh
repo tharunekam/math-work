@@ -50,7 +50,7 @@ archive_accepted() {
     sleep "$delay"
     git pull --rebase origin "$branch"
     if git push origin "HEAD:refs/heads/$branch"; then
-      git rev-parse HEAD | tee "$out/$stage-archive-commit.txt"
+      git log -1 --format=%H -- "$dest/manifest.json" | tee "$out/$stage-archive-commit.txt"
       return 0
     fi
   done
@@ -64,14 +64,21 @@ while ! test -f "$out/finished-at.txt"; do
   sleep 3
 done
 archive_accepted "$out" initial 2e33ceb807891c1839488d793929c3b7e8d9f5a2 c966d876ba6a6f7fa7f27f9c7b223596cfc5694d
-base=$(git ls-remote "https://github.com/$up.git" refs/heads/main | cut -f1)
-[[ "$base" =~ ^[0-9a-f]{40}$ ]]
-tree=$(gh api "repos/$up/git/commits/$base" --jq .tree.sha)
-[[ "$tree" =~ ^[0-9a-f]{40}$ ]]
-newtree=$(jq -n --arg b "$tree" --arg p "$target" --arg blob "$blob" '{base_tree:$b,tree:[{path:$p,mode:"100644",type:"blob",sha:$blob}]}' | gh api -X POST "repos/$fork/git/trees" --input - --jq .sha)
-[[ "$newtree" =~ ^[0-9a-f]{40}$ ]]
-candidate=$(jq -n --arg t "$newtree" --arg b "$base" '{tree:$t,parents:[$b],message:"Prove the eight-sign finite H3 case of Erdos 107"}' | gh api -X POST "repos/$fork/git/commits" --input - --jq .sha)
-[[ "$candidate" =~ ^[0-9a-f]{40}$ ]]
+if [[ $# == 3 ]]; then
+  base=$2
+  candidate=$3
+  [[ "$base" =~ ^[0-9a-f]{40}$ && "$candidate" =~ ^[0-9a-f]{40}$ ]]
+else
+  test "$#" = 1
+  base=$(git ls-remote "https://github.com/$up.git" refs/heads/main | cut -f1)
+  [[ "$base" =~ ^[0-9a-f]{40}$ ]]
+  tree=$(gh api "repos/$up/git/commits/$base" --jq .tree.sha)
+  [[ "$tree" =~ ^[0-9a-f]{40}$ ]]
+  newtree=$(jq -n --arg b "$tree" --arg p "$target" --arg blob "$blob" '{base_tree:$b,tree:[{path:$p,mode:"100644",type:"blob",sha:$blob}]}' | gh api -X POST "repos/$fork/git/trees" --input - --jq .sha)
+  [[ "$newtree" =~ ^[0-9a-f]{40}$ ]]
+  candidate=$(jq -n --arg t "$newtree" --arg b "$base" '{tree:$t,parents:[$b],message:"Prove the eight-sign finite H3 case of Erdos 107"}' | gh api -X POST "repos/$fork/git/commits" --input - --jq .sha)
+  [[ "$candidate" =~ ^[0-9a-f]{40}$ ]]
+fi
 printf '%s %s\n' "$base" "$candidate" | tee "$out/fresh-candidate-pins.txt"
 bash "$w/verification/recheck-clean-commit.sh" "$base" "$candidate" "$warm"
 dir=$(cat "$out/current-accepted-clean.txt")
