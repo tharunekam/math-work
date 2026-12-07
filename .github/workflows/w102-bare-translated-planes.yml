@@ -1,0 +1,42 @@
+name: W102 bare translated plane pairs
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/three-join-frontier/pair-saturation/native19-427/ambient-all-fragments/translated-singletons/hosted/requests/*.json'
+permissions:
+  contents: read
+jobs:
+  coordinate-proofs:
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, 'mo-460505: screen original bare translated planes ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        lane: [0, 1, 2, 3]
+    concurrency:
+      group: w102-unconditioned-translated-planes-65-192-${{ matrix.lane }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102
+      - name: Compare expanding translated planes and replay their original-point certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AREA: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/three-join-frontier/pair-saturation/native19-427/ambient-all-fragments/translated-singletons/hosted
+          LANE: ${{ matrix.lane }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t requests < <(git diff-tree --no-commit-id --name-only -r HEAD -- "$AREA/requests/*.json")
+          test "${#requests[@]}" -eq 1
+          python3 "$AREA/advance.py" "${requests[0]}" "$LANE" "$RUNNER_TEMP/bare-translated-range-$LANE"
