@@ -1,0 +1,186 @@
+{
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "dependency_base": "36bc9f309a9d6ba3fc4d30f33e6a2d86d2de7b82",
+  "goal": "Compare the exact singleton center to the marked one-black n-ring at time n. Compute its signed prefix and finite-stage cancellations. The asymptotic H2 remains open.",
+  "new_modules": [
+    "ConeSensitivity",
+    "SingletonFirstWrap",
+    "FiniteRingCriterion",
+    "RightFrontCriterion",
+    "RingSignedPrefix",
+    "PhaseHalving",
+    "AdjacentDelay",
+    "EvenRecord",
+    "SignedStages"
+  ],
+  "modules": [
+    {
+      "name": "PackedOrbit",
+      "path": "western-temporal-activity/PackedOrbit.lean",
+      "source_sha256": "68d508b71292069ce6108c80ecea054f34f9670c9d102c02fae536c91a4502d4",
+      "stdout": "'Rule30Packed.read_shift' depends on axioms: [propext, Quot.sound]\n'Rule30Packed.read_next' depends on axioms: [propext, Quot.sound]\n'Rule30Packed.read_singleton' depends on axioms: [propext, Quot.sound]\n'Rule30Packed.orbit_correct' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "PairSeparation",
+      "path": "vacuum-gaps/PairSeparation.lean",
+      "source_sha256": "0d6a35b46cd929b6a4f7bd7c3a4da8c812d6eb9cae60e7a7513588ec9b43ea55",
+      "stdout": "'Rule30PairSeparation.separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "SeedPairSeparation",
+      "path": "vacuum-gaps/SeedPairSeparation.lean",
+      "source_sha256": "926aff9dcadf36ec1efccd42c99ddb9b5064d8bb21f65978233afaddd24e8483",
+      "stdout": "'Rule30PairSeparation.boundary_bit' depends on axioms: [propext, Quot.sound]\n'Rule30PairSeparation.pairAt_back' depends on axioms: [propext, Quot.sound]\n'Rule30PairSeparation.packed_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30PairSeparation.single_seed_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "PeriodicPatch",
+      "path": "vacuum-gaps/PeriodicPatch.lean",
+      "source_sha256": "cd31f954f7398d20272f3a8b60f1996a36a02c6eea0452beab1896533123e5f0",
+      "stdout": "'Rule30PairSeparation.agree_period' depends on axioms: [propext, Quot.sound]\n'Rule30PairSeparation.light_cone' depends on axioms: [propext, Quot.sound]\n'Rule30PairSeparation.no_periodic_patch' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "ConeSensitivity",
+      "path": "first-wrap/ConeSensitivity.lean",
+      "source_sha256": "6832ff41dee2399fa4ba2351bc6ecb9049a0ec997199bb276a310ff7d983c65c",
+      "stdout": "'Rule30FirstWrap.west_endpoint' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.east_endpoint' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "RingOverlap",
+      "path": "finite-ring-passage/RingOverlap.lean",
+      "source_sha256": "8dfee84381edb92e3ccdbfca1cf073e76291e932fa438d39129b0268ed652e57",
+      "stdout": "'Rule30RingOverlap.linear_form' depends on axioms: [propext, Quot.sound]\n'Rule30RingOverlap.unique_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30RingOverlap.has_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RingCompletions",
+      "path": "finite-ring-passage/RingCompletions.lean",
+      "source_sha256": "739bfda1715a08f90dca0a32833f4c8b6ead43be0fd8b3541e14e3fc66c59bf5",
+      "stdout": "'Rule30RingCount.free_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30RingCount.count_distance' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "WhiteProfile",
+      "path": "vacuum-gaps/WhiteProfile.lean",
+      "source_sha256": "10ac16f2173fd59411d0c7c4456c7416991d3954e70b5214a6ab630f23aa0a4d",
+      "stdout": "'Rule30WhiteProfile.pattern_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteProfile.front_step' depends on axioms: [propext, Quot.sound]\n'Rule30WhiteProfile.right_front' depends on axioms: [propext, Quot.sound]\n'Rule30WhiteProfile.forced_initial' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "FiniteWhiteFiber",
+      "path": "uniform-row-recurrence/FiniteWhiteFiber.lean",
+      "source_sha256": "3bb07d6931e25dc0b918995f2e05e31fee8c1631ffedd51478b41d800afb8f2b",
+      "stdout": "'Rule30WhiteFiber.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteFiber.white_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteFiber.first_black_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RingPhysical",
+      "path": "finite-ring-passage/RingPhysical.lean",
+      "source_sha256": "b0625253092d8ed9d146f75d240a754079fa3ddaf4b94a5d2b842b639a4b3199",
+      "stdout": "'Rule30RingCount.encoding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30RingCount.periodic' depends on axioms: [propext, Quot.sound]\n'Rule30RingCount.actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RingCountSum",
+      "path": "finite-ring-passage/RingCountSum.lean",
+      "source_sha256": "c3497c49bf1b885da27672e631f2c64cea1daabba6c7c40e5fdfd4f6b26a5bdb",
+      "stdout": "'Rule30RingCount.white_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "RingPartition",
+      "path": "finite-ring-passage/RingPartition.lean",
+      "source_sha256": "d7fb32ef23d1de61c041d154780d3ea9dbd9f1f03cfc3045b581b0c709ce7fdd",
+      "stdout": "'Rule30RingCount.count_snoc' depends on axioms: [propext, Quot.sound]\n'Rule30RingCount.last_true_sum' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "RingLabels",
+      "path": "finite-ring-passage/RingLabels.lean",
+      "source_sha256": "22be15fc19aa77dac979e5b6fca03671f8623db96bdca105d78b8ba8270e46e7",
+      "stdout": "'Rule30RingCount.decode_encode' depends on axioms: [propext]\n'Rule30RingCount.exhaustive' depends on axioms: [propext, Quot.sound]\n'Rule30RingCount.unique_code' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RingAggregate",
+      "path": "finite-ring-passage/RingAggregate.lean",
+      "source_sha256": "5f44db768a96f331604728e128886ee945af3c6091b558f7caf433624cb14d76",
+      "stdout": "'Rule30RingCount.count_by_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "RingSpectrum",
+      "path": "finite-ring-passage/RingSpectrum.lean",
+      "source_sha256": "cd34e6c1afe61ccec8ca59a3727754a73f5f56ef6cf068a1777e330984f26a40",
+      "stdout": "'Rule30RingCount.white_encode' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30RingCount.trajectory_white_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "FirstArrival",
+      "path": "uniform-row-recurrence/FirstArrival.lean",
+      "source_sha256": "8c9d5542e58efd72d1e5e221319ccfc75e98b684994b220cb3cf06d83465cbda",
+      "stdout": "'Rule30FirstArrival.empty_cone' depends on axioms: [propext, Quot.sound]\n'Rule30FirstArrival.left_corner' depends on axioms: [propext, Quot.sound]\n'Rule30FirstArrival.right_corner' depends on axioms: [propext, Quot.sound]\n'Rule30FirstArrival.gap_trichotomy' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "SingletonFirstWrap",
+      "path": "first-wrap/SingletonFirstWrap.lean",
+      "source_sha256": "10e56090f82703cf9e2fa1666e4bb1951f6c638d809dee6b1192abe4089f6222",
+      "stdout": "'Rule30FirstWrap.compare_cone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.ring_edges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.before_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.first_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.odd_first_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "FiniteRingCriterion",
+      "path": "first-wrap/FiniteRingCriterion.lean",
+      "source_sha256": "f97994811ed45136bdc822c13aca9b02b996cc456678daee96421231cf1fc132",
+      "stdout": "'Rule30FirstWrap.ring_shift' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.finite_ring_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.compare_circumferences' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "RightFrontCriterion",
+      "path": "first-wrap/RightFrontCriterion.lean",
+      "source_sha256": "441c8fae8ba51fba9c72117e87390e629562b39835d4aed1e8721f571978ac59",
+      "stdout": "'Rule30FirstWrap.front_tick' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.even_character' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.outer' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.first_two' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.third' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.not_multiple_eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 6
+    },
+    {
+      "name": "RingSignedPrefix",
+      "path": "first-wrap/RingSignedPrefix.lean",
+      "source_sha256": "9804d324a21c17cd8016f535a21f39ae51b1412b0fdb069f06b6783039832c81",
+      "stdout": "'Rule30FirstWrap.clearRay_iff' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.corrected_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.corrected_sign' depends on axioms: [propext]\n'Rule30FirstWrap.signed_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "PhaseHalving",
+      "path": "first-wrap/PhaseHalving.lean",
+      "source_sha256": "6fc7297f831b584b631638bc90933bde1182ad3f993861f4628aa6ebf7f23302",
+      "stdout": "'Rule30WrapPhase.paired_count' depends on axioms: [propext, Quot.sound]\n'Rule30WrapPhase.lag_constant' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "AdjacentDelay",
+      "path": "first-wrap/AdjacentDelay.lean",
+      "source_sha256": "d078cb96d58457cfc2337c207c12dd1adecd700d5ff98c7b84e8788b0f1cc8f9",
+      "stdout": "'Rule30FirstWrap.west_tick' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.delayed_iff' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.first_wrap_iff_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.seventh_white' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.circumference_eight' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "EvenRecord",
+      "path": "first-wrap/EvenRecord.lean",
+      "source_sha256": "636df07c85ecf81bbaf78bf534721d1da10f8c4513969d04e46b897973ad78ba",
+      "stdout": "'Rule30WrapPhase.after_even_tick' depends on axioms: [propext, Quot.sound]\n'Rule30WrapPhase.after_even_prefix' depends on axioms: [propext, Quot.sound]\n'Rule30WrapPhase.next_odd_anti' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "SignedStages",
+      "path": "first-wrap/SignedStages.lean",
+      "source_sha256": "85d15693260f98b31818cf1ec1d03e7389d9c6fc17485b156770d64752d62617",
+      "stdout": "'Rule30FirstWrap.beside_white' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.stageGate_iff' depends on axioms: [propext, Quot.sound]\n'Rule30FirstWrap.diagonal_stage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrap.opposite_stage' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 4
+    }
+  ]
+}
