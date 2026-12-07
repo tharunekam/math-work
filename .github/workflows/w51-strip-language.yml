@@ -15,9 +15,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
-          sparse-checkout: |
-            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language
-            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-mixed-seven
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,7 +36,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
       - name: Check the weighted language count and physical exclusion
-        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-mixed-seven/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language sponsor receipt
+        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language sponsor receipt
       - name: Archive original receipts, source, object files and output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

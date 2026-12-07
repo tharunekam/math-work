@@ -4,6 +4,8 @@ import Std
 strips, its two successor states, and an integer weight for counting words.
 State 120 is the rejecting state. The physical interpretation is proved in
 the companion module. -/
+set_option maxRecDepth 100000
+
 namespace W51.StripAutomaton
 
 abbrev State := Fin 121
