@@ -18,7 +18,7 @@ The first arrivals in an initial white gap can lie at distance h from an endpoin
 
 ## Verification
 
-Run `python3 check.py` with the pinned Lean 4.33.1 binary on PATH. The checker includes all 61 project modules, compares their exact SHA-256 source digests, compiles in an empty object directory with warnings treated as errors, and verifies every axiom report. The full dependency closure contains 141 axiom audits.
+Run `python3 check.py` with the pinned Lean 4.33.1 binary on PATH. The checker includes all 65 project modules, compares their exact SHA-256 source digests, compiles in an empty object directory with warnings treated as errors, and verifies every axiom report. The full dependency closure contains 145 axiom audits.
 
 ## Finite waiting times at a fixed cell
 
@@ -34,6 +34,6 @@ For the same horizon threshold, **LocalEight.lean** gives sF ≤ 60M + 8s across
 
 For every finite nonempty starting row, if s≥90 and h≥4·2^s[2s(2^s+1)+4], let F count final black sites that were white throughout the preceding h rows, and let B be the full final black population. NineteenRows.lean proves sF≤19B, independently of the shape and size of the starting row. SingletonNineteen.lean applies this to every row of the actual singleton evolution. For an arbitrary observation interval in any orbit, LocalNineteen.lean gives sF≤19B+6s for its corresponding local counts.
 
-The separation of early arrivals follows from their first disagreement with Condrey’s western white-trace template. Each of them reserves distinct black sites to its east. A far arrival is paid by the unreserved leading-front census for the same initially white gap. The two budgets partition the final population. DoubleBoundary.lean supplies examples in arbitrarily wide windows with exactly two black arrivals and no other terminal black sites. VisibleGap.lean measures the safe suffix of a far census. PaidVisibleGap.lean shows that all fresh arrivals in a clipped part of that gap can be paid when its safe suffix is visible. The full sharp additive bound of 2s for arbitrary windows is a separate written argument.
+The separation of early arrivals follows from their first disagreement with Condrey’s western white-trace template. Each of them reserves distinct black sites to its east. A far arrival is paid by the unreserved leading-front census for the same initially white gap. The two budgets partition the final population. DoubleBoundary.lean supplies examples in arbitrarily wide windows with exactly two black arrivals and no other terminal black sites. VisibleGap.lean measures the safe suffix of a far census. PaidVisibleGap.lean shows that all fresh arrivals in a clipped part of that gap can be paid when its safe suffix is visible. SharpTwoLocal.lean proves the sharp additive bound sF ≤ 19B + 2s on every interval of every orbit. It cuts the observations at the earlier of the last initially black site and the final short strip. Early charges remain inside the interval, while the spare-site budget reaches the appropriate old black endpoint. The discarded suffix admits at most two arrivals.
 
 These statements concern spatial counts of recently visited sites in a single row. The temporal density of the singleton origin remains open.
