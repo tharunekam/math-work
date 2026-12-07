@@ -10,6 +10,10 @@ Let $A$ be a set of $t\ge2$ distinct integers, and suppose that every integer ha
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Diameter ≥ | 24 | 27 | 31 | 34 | 38 | 42 | 46 | 51 | 56 | 60 | 66 | 71 | 76 | 82 |
 
+| $t$ | 44 | 48 | 53 | 54 |
+|---|---:|---:|---:|---:|
+| Diameter ≥ | 194 | 232 | 285 | 296 |
+
 For ordered elements $a_0<\cdots<a_{k-1}$, the same table gives a lower bound for $a_j-a_i$ with $t=j-i+1$. Every subset inherits the representation cap. No coverage assumption or external table is used here.
 
 ## Energy and integer occupancy
@@ -51,4 +55,4 @@ This follows by adding and subtracting $q_h d_h$ and using the two mass bounds. 
 
 Smaller rows sometimes follow from elementary counting alone. For an unordered pair of distinct members, sum $s$ has at most three choices under the cap and at most $\lceil\min(s,2D-s)/2\rceil$ in the containing interval. If the sum of these capacities over $1\le s<2D$ is less than $P$, that already excludes diameter at most $D$. The simplest rows use the order bound $D\ge t-1$.
 
-The arguments and arithmetic certificates are in [span-certificates.json](span-certificates.json), [check_spans.py](check_spans.py), and [validation-spans.json](validation-spans.json). Run the Python file to reproduce all 28 rows in exact integer arithmetic.
+The arguments and arithmetic certificates are in [span-certificates.json](span-certificates.json), [check_spans.py](check_spans.py), and [validation-spans.json](validation-spans.json). Run the Python file to reproduce all 32 rows in exact integer arithmetic.

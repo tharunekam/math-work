@@ -47,5 +47,5 @@ def check(row):
 
 if __name__ == "__main__":
     rows = json.loads((ROOT / "span-certificates.json").read_text())
-    assert [r["points"] for r in rows] == list(range(2, 30))
+    assert [r["points"] for r in rows] == list(range(2, 30)) + [44, 48, 53, 54]
     print(json.dumps([check(row) for row in rows], indent=2))
