@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-07",
+  "generation": 18,
+  "run_id": "w39-recovery-20261207t2345z",
+  "scope": "Finite exhaustive lower bound only; not a universal proof or Lean theorem.",
+  "lower": 50014126415873,
+  "upper": 50014159970304,
+  "count": 33554432,
+  "previous_upper": 50014126415872,
+  "minimum_distinct_prime_summands": 7,
+  "zero_below_seven": 0,
+  "shard_size": 2097152,
+  "shards_per_algorithm": 16,
+  "distinct_shifts": 1706,
+  "primary_fallbacks": 32716,
+  "independent_fallbacks": 17327,
+  "deterministic_bounded_mr_occurrences": 350301,
+  "distinct_audited_residuals": 218872,
+  "primality_audit": {
+    "bases": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13,
+      17
+    ],
+    "exclusive_upper_bound": 341550071728321,
+    "citation": "G. Jaeschke, On Strong Pseudoprimes to Several Bases, Mathematics of Computation 61 (1993), 915–926, p. 916; https://cr.yp.to/bib/1993/jaeschke.pdf#page=3",
+    "exact_sieves": "Separate exact segmented Eratosthenes sieves with independent base prime inventories; all fallback residuals cross-audited using bounded deterministic Miller–Rabin."
+  },
+  "commands": [
+    "/usr/bin/time -p -o primary.time python primary.py >primary.log",
+    "g++ -std=c++20 -O3 -Wall -Wextra -pthread independent.cpp -o independent",
+    "/usr/bin/time -p -o independent.time ./independent >independent.log"
+  ],
+  "exit_status": [
+    0,
+    0,
+    0
+  ],
+  "wall_seconds": {
+    "primary": 12.97,
+    "independent_including_cross_audit": 1.27
+  },
+  "environment": {
+    "python": "3.13.5",
+    "numpy": "2.3.5",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0"
+  },
+  "failed_approach": "Initial independent full trial-division pass was interrupted after the fallback TSV had been generated. Replaced final audit with exact bounded seven-prime-base test, not a probabilistic test. Both algorithms completed; do not claim trial division for this interval.",
+  "prior_art": "Adapted generation 17 recovered source e4ff48c276cdf0082eeddd3ff7e83c9273eee320. New interval starts immediately after the recovered generation 17 upper bound.",
+  "sha256": {
+    "primary.py": "0cb87c485096e7edb76e174a7219c590d61889641ac348457091d99a00b5337f",
+    "independent.cpp": "42a1d9e6a967a2f669ffad5c49d00ec681beae275b73396b93743f2467713e6c",
+    "primary.log": "d2f0768ee99912564c60bfb35a9dec5c05d99a60a3d5a64d4b48556c6d3ea744",
+    "independent.log": "18967cc007afcf53f3d67f939a387e12fc0aca3ffa2946667f62a29de12ded84",
+    "primary.time": "f9ef65b154dd95ec1a9da8d7b2e3fdacd5c6de75ddd86bd5bf4f4823ad39460b",
+    "independent.time": "a5d11b2ccd9b1ff9b699ac773dbfb9621204c5eeea403c3aedf220d12607c6fc",
+    "primary-fallback.tsv": "b61e24d9ae582e52ad83860022c07b5ac4ab8e7866e8a49c9850c89d3721b038",
+    "independent-fallback.tsv": "0b2fc22e544084e62b984904c5dbcc68159d7698573dc8e22f383c21ab464643"
+  },
+  "root_proved": false,
+  "fallback_streams": "Preserved in separate recovery ZIP, reproducible from committed source; digests recorded here."
+}
