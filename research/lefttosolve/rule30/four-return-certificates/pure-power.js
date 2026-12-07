@@ -1,5 +1,7 @@
 "use strict";
 
+const clocked = require("./clocked-four-return.js");
+
 // Site zero is the low bit. Temporal masks include ticks 0 through 3*lag.
 function xorPrefix(bits, limit, mask, stride) {
   for (let offset = stride; offset <= limit; offset *= 2) {
@@ -70,7 +72,15 @@ function interleavedTrace(lag) {
 
 function run(rank) {
   const lag = 2 ** rank;
-  const {counts, witness} = splitTrace(lag);
+  let counts, witness;
+  if (rank < 16) {
+    ({counts, witness} = splitTrace(lag));
+  } else {
+    const result = clocked.search(rank);
+    clocked.spatialVerify(result);
+    counts = result.exactWordCountsByWidth;
+    witness = result.widestSurvivingWordHex;
+  }
   const independent = interleavedTrace(lag);
   if (JSON.stringify(independent) !== JSON.stringify(counts)) {
     throw new Error("Temporal layouts disagreed for lag " + lag);
@@ -88,9 +98,9 @@ function run(rank) {
 if (typeof module !== "undefined") {
   module.exports = {run};
   if (require.main === module) {
-    const lastRank = process.argv[2] === undefined ? 15 : Number(process.argv[2]);
-    if (!Number.isSafeInteger(lastRank) || lastRank < 0 || lastRank > 15) {
-      throw new Error("Supply an integer maximum dyadic rank from 0 to 15.");
+    const lastRank = process.argv[2] === undefined ? 16 : Number(process.argv[2]);
+    if (!Number.isSafeInteger(lastRank) || lastRank < 0 || lastRank > 16) {
+      throw new Error("Supply an integer maximum dyadic rank from 0 to 16.");
     }
     for (let rank = 0; rank <= lastRank; rank++) {
       console.log(JSON.stringify(run(rank)));
