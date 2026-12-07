@@ -4,7 +4,7 @@ set -euo pipefail
 worker=$(git rev-parse --show-toplevel)
 w=research/math-fleet/workers/w9061567
 stock="$worker/verification-result"
-root=${1:?Pass the stock check's build directory}
+root=${1:?Pass the stock build directory}
 formal="$root/formal"
 export PATH="$root/lean-4.33.1-linux/bin:$PATH"
 test "$(git -C "$formal" rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
