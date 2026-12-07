@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07 21:38:48 UTC",
+  "updated_at": "2026-12-07 21:40:21 UTC",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -2996,8 +2996,8 @@
     "cofactorPathGradient": {
       "directory": "research-notes/uniform-mixed-coefficients/cofactor-path-gradient/",
       "orders": "all n >= 3",
-      "unrestrictedSufficient": "(max weight / min weight)^3 <= (n-1)/(n-2)",
-      "boundedDisplacementSufficient": "q^(3(2b+1)) <= (n-1)/(n-2)",
+      "unrestrictedSufficient": "max weight / min weight <= (n-1)/(n-2)",
+      "boundedDisplacementSufficient": "q^(2b+1) <= (n-1)/(n-2)",
       "strict": "strict bound and differing weighted matrix",
       "finiteCheck": [
         {
@@ -3005,28 +3005,28 @@
           "profiles": 16,
           "edges": 16,
           "endSums": 16,
-          "strictlyControlled": 9
+          "strictlyControlled": 11
         },
         {
           "n": 4,
           "profiles": 16,
           "edges": 48,
           "endSums": 32,
-          "strictlyControlled": 10
+          "strictlyControlled": 16
         },
         {
           "n": 5,
           "profiles": 16,
           "edges": 96,
           "endSums": 48,
-          "strictlyControlled": 12
+          "strictlyControlled": 17
         },
         {
           "n": 6,
           "profiles": 16,
           "edges": 160,
           "endSums": 64,
-          "strictlyControlled": 16
+          "strictlyControlled": 17
         },
         {
           "n": 7,
@@ -3043,7 +3043,41 @@
           "strictlyControlled": 24
         }
       ],
-      "rootProved": false
+      "rootProved": false,
+      "sharpInOrderThree": true,
+      "proof": "single-edge minor bijection",
+      "bijectionCheck": [
+        {
+          "n": 3,
+          "pairs": 2,
+          "reversedEdgeCases": 2
+        },
+        {
+          "n": 4,
+          "pairs": 18,
+          "reversedEdgeCases": 6
+        },
+        {
+          "n": 5,
+          "pairs": 132,
+          "reversedEdgeCases": 36
+        },
+        {
+          "n": 6,
+          "pairs": 1060,
+          "reversedEdgeCases": 220
+        },
+        {
+          "n": 7,
+          "pairs": 9270,
+          "reversedEdgeCases": 1590
+        },
+        {
+          "n": 8,
+          "pairs": 88998,
+          "reversedEdgeCases": 12978
+        }
+      ]
     }
   },
   "order49_energy_40_62_64": {

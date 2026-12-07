@@ -32,14 +32,14 @@ function verify(weights) {
       if(i+1===L)continue;
       const y=cofactor[i+1][i+d+1], z=cofactor[i][i+d+1];
       const smaller=x<y?x:y;
-      if(z*den**3n>smaller*num**3n)throw Error('local cofactor comparison');
+      if(z*den>smaller*num)throw Error('local cofactor comparison');
       adjacentMinima+=smaller;
       longer+=z;
       edges++;
     }
     if(BigInt(L)*adjacentMinima>BigInt(L-1)*shorter)throw Error('path minimum sum');
-    if(BigInt(L)*longer*den**3n>BigInt(L-1)*shorter*num**3n)throw Error('band gradient');
-    if(BigInt(L-1)*num**3n<BigInt(L)*den**3n) {
+    if(BigInt(L)*longer*den>BigInt(L-1)*shorter*num)throw Error('band gradient');
+    if(BigInt(L-1)*num<BigInt(L)*den) {
       if(longer>=shorter)throw Error('strict gradient');
       strictlyControlled++;
     }
