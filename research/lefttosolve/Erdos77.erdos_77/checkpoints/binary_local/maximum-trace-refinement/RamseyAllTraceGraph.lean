@@ -1,4 +1,4 @@
-import RamseyTraceRatio
+import RamseyTraceGeneric
 import RamseyOverlapRatio
 import RamseyAllTraceCore
 

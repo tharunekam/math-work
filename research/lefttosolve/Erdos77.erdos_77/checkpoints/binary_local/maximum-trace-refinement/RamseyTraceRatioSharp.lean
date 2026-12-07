@@ -1,4 +1,4 @@
-import RamseyTraceRatio
+import RamseyTraceGeneric
 import RamseyTraceOptimized
 
 namespace Erdos77Traces
