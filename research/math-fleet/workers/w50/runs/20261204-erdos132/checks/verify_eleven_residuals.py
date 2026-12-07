@@ -140,18 +140,21 @@ def main():
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*targets],cwd=local,env=env,check=True)
     from order_proof_modules import DIRECTORIES, order
     compiled = {path.stem for folder in [fields,compact,*imports,local] for path in folder.glob("*.olean")}
-    paths = order(packet, ["ElevenTwoRare"], compiled, (*DIRECTORIES,"certificates/eleven-core/exceptional-lean"))
+    paths = order(packet, ["ElevenSharpMinimum"], compiled, (*DIRECTORIES,"certificates/eleven-core/exceptional-lean"))
     for source in paths:
         shutil.copyfile(source, local/source.name)
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*[p.stem for p in paths]],
                    cwd=local,env=env,check=True)
-    for name in [*targets,"ElevenSixResiduals","ElevenTwoRare"]:
+    for name in [*targets,"ElevenSixResiduals","ElevenTwoRare","ElevenSharpMinimum"]:
         shutil.copyfile(local/(name+".lean"), receipt/(name+".lean"))
         shutil.copyfile(local/(name+".olean"), receipt/(name+".olean"))
     final = json.loads((receipt/"ElevenTwoRare.json").read_text())
     if not final["clean"] or final["exit_status"] or final["axiom_reports"] != 1:
         raise ValueError("missing complete axiom report for the eleven-point theorem")
-    print("Verified Erdos132.ElevenPoints.two_rare for arbitrary eleven-point planar sets.", flush=True)
+    sharp = json.loads((receipt/"ElevenSharpMinimum.json").read_text())
+    if not sharp["clean"] or sharp["exit_status"] or sharp["axiom_reports"] != 1:
+        raise ValueError("missing precise minimum grade")
+    print("Verified the universal eleven-site lower bound and the official equality minRareCount 11 = 2.", flush=True)
 
 if __name__ == "__main__":
     main()
