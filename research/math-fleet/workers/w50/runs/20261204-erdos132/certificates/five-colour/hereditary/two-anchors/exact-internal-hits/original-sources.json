@@ -1,0 +1,141 @@
+{
+  "commit": "1cfefda9a8408e39561919d68cc548e13f9d7382",
+  "modules": [
+    {
+      "module": "CircleSpokeTable",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cocircular-two-thirds/CircleSpokeTable.lean",
+      "sha256": "c45c8139a8923bb5a8c7ae994a60b5ffb483f353c8d8f6b1877bcb39d5f9d2d9",
+      "imports": []
+    },
+    {
+      "module": "CircleSpokeResidues",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/residue-row/CircleSpokeResidues.lean",
+      "sha256": "4eec30d57cb764de63cdd76498164d28a099cc5fa19ebcf062ce150a5da8976a",
+      "imports": [
+        "CircleSpokeTable"
+      ]
+    },
+    {
+      "module": "CircleSpokeFieldHits",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/residue-row/CircleSpokeFieldHits.lean",
+      "sha256": "ee57461bbe3f5d93bf16f4972f88ffa3cb80f84560a6afcfaf9ce62cb2918796",
+      "imports": [
+        "CircleSpokeResidues"
+      ]
+    },
+    {
+      "module": "CyclotomicSplitModel",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicSplitModel.lean",
+      "sha256": "27eafbc39ab24cf05d719f3b2be5c5cc89236bda378e0d4acb814117198d2f36",
+      "imports": []
+    },
+    {
+      "module": "SplitCircle",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/SplitCircle.lean",
+      "sha256": "d24727d7bfbb50537d373bdd2ae27cce6cb8e15d0a18e214e7f31191a96bf76e",
+      "imports": []
+    },
+    {
+      "module": "SplitCircleCenter",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/SplitCircleCenter.lean",
+      "sha256": "a3ae6c075d654c9f9f2947e0d6b645c6818caa64043fed1232597f94a8d3b007",
+      "imports": [
+        "SplitCircle"
+      ]
+    },
+    {
+      "module": "CyclotomicChordReflection",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicChordReflection.lean",
+      "sha256": "d4a2495f5b6dacd596d5d6e6970f3575ca39118201a74cdb6d73c936a3b8b5d2",
+      "imports": [
+        "CyclotomicSplitModel",
+        "SplitCircleCenter"
+      ]
+    },
+    {
+      "module": "SplitSpecialization",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/SplitSpecialization.lean",
+      "sha256": "e325ceb7def3ae9c4fb80329fb01e707fd5e39a90bde0daec99b49a3a95e12b3",
+      "imports": [
+        "SplitCircle"
+      ]
+    },
+    {
+      "module": "CyclotomicTrilateration",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicTrilateration.lean",
+      "sha256": "c26da8d382a5da8991a5a36251171db2a007fb100b4ea53f5036bea68cf233e4",
+      "imports": [
+        "CyclotomicSplitModel",
+        "SplitSpecialization",
+        "SplitCircleCenter"
+      ]
+    },
+    {
+      "module": "CyclotomicExceptionalResidues",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicExceptionalResidues.lean",
+      "sha256": "d61ad957266681e0c09bf7d03ea562641c6166840d8abfccb4387befc0b9c7d6",
+      "imports": [
+        "CyclotomicChordReflection",
+        "CyclotomicTrilateration"
+      ]
+    },
+    {
+      "module": "CyclotomicSplitCertificate",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicSplitCertificate.lean",
+      "sha256": "0697c15d450b52b0f0a50ccfa8fc7e71ca575e87aa3951def74b86f1feb0fb63",
+      "imports": [
+        "CyclotomicExceptionalResidues"
+      ]
+    },
+    {
+      "module": "CyclotomicPhysicalSpokes",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/cyclotomic/CyclotomicPhysicalSpokes.lean",
+      "sha256": "5953f0f35b3972c406803baef991bb0d46e409df1007108609fd19f1c3ee6121",
+      "imports": [
+        "CyclotomicSplitCertificate"
+      ]
+    },
+    {
+      "module": "CyclotomicSpokeBudget",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/bridge/CyclotomicSpokeBudget.lean",
+      "sha256": "40f3ad04be2b41ba58a08fedd8c413e864216e4763d3dd2ce4e8f7257bc97377",
+      "imports": [
+        "CyclotomicPhysicalSpokes"
+      ]
+    },
+    {
+      "module": "CircleSpokePhysicalRows",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/bridge/CircleSpokePhysicalRows.lean",
+      "sha256": "724b7ee1c92c482d3eb6da5feed388b89e59c96366e107e15fb29ece180ec105",
+      "imports": [
+        "CircleSpokeFieldHits",
+        "CyclotomicSpokeBudget"
+      ]
+    },
+    {
+      "module": "CircleSpokeShift",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/bridge/CircleSpokeShift.lean",
+      "sha256": "d9ea6ef7a270dc880e6419617ee0d66c31e0e6b1e69e73c6c871f6eda77253f4",
+      "imports": [
+        "CircleSpokePhysicalRows"
+      ]
+    },
+    {
+      "module": "CircleSpokeOrders",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/bridge/CircleSpokeOrders.lean",
+      "sha256": "3b6b05b1796d81eee9dd25fa205b87005f099a778563c015bdf1cb6ce16081b2",
+      "imports": [
+        "CircleSpokeTable"
+      ]
+    },
+    {
+      "module": "CircleSpokeGrid",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/dense-circle/bridge/CircleSpokeGrid.lean",
+      "sha256": "e7bb08df0101a8fba06f9460431e1119f5a373e4b0ffa62c8cede02063234356",
+      "imports": [
+        "CircleSpokeShift",
+        "CircleSpokeOrders"
+      ]
+    }
+  ]
+}

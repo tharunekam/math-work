@@ -1,0 +1,9 @@
+# Exact internal-chord hit caps for the one-polygon observer
+
+For a primitive complex mth root z and nonzero p with |p| unequal to one, consider the vertex indices whose distance to p is a positive chord length of μ_m. The upper bounds in rows.json coincide at all fourteen listed orders with the previous signed characteristic-zero trilateration maxima in two-fresh-spoke-lengths and three-fresh-spoke-lengths. The numeric verifier here independently rechecks exactly 41390 normalized allowed split-field observers, including observers with exactly one zero coordinate.
+
+The normalization rotates a first old hit to the vertex 1 and fixes its positive squared chord d. Its modular coordinates obey (x−1)(y−1)=d. The row scans every x except 1, with y=1+d/(x−1), preserving exactly the original CircleSpokeTable exceptional cases. Its field is prime; each generator has exact order m. Every full hit histogram is recorded. The largest single row, m=22, scans 23937 points.
+
+The physical transfer in PolygonInternalHitCap.lean uses three distinct observed sites if there are more than two old hits, with any repeated chord labels allowed. The preexisting cyclotomic physical_outsider theorem preserves every chord equality, eliminates exceptional reductions, and then measured_le_field_hits and arbitrary_pin transfer the numeric maximum back to ordinary Euclidean distance. The dependency closure records seventeen original immutable Lean source files from the preceding dense-circle project. Its original certificates were designed for a separate strict majority problem. This transfer imposes no density assumption.
+
+The arithmetic row declarations in the accompanying generated source use stock kernel reductions. The table generator and general characteristic-zero transfer are stored independently; a signed native verdict is required before calling the pair kernel-accepted.
