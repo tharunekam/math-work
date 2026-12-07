@@ -1,0 +1,9 @@
+import TangentComponentBounds
+#print axioms TangentComponentBounds.solid_point_only
+#print axioms TangentComponentBounds.triangle_disjoint
+#print axioms TangentComponentBounds.four_clique_disjoint
+#print axioms TangentComponentBounds.five_clique_disjoint
+#print axioms TangentComponentBounds.degree_deficit_with_complete
+#print axioms TangentComponentBounds.no_four_graph_deficit
+#print axioms TangentComponentBounds.no_triangle_graph_deficit
+#print axioms TangentComponentBounds.square_bound_512

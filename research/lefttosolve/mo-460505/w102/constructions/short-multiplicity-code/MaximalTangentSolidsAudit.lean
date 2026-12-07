@@ -1,0 +1,7 @@
+import MaximalTangentSolids
+#print axioms MaximalTangentSolids.clique_disjoint_lower
+#print axioms MaximalTangentSolids.component_capacity
+#print axioms MaximalTangentSolids.narrow_residue
+#print axioms MaximalTangentSolids.square_bound_542
+#print axioms MaximalTangentSolids.square_bound_540
+#print axioms MaximalTangentSolids.residual_configurations

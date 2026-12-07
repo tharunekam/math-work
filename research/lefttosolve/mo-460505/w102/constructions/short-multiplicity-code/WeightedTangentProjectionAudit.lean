@@ -1,0 +1,8 @@
+import WeightedTangentProjection
+#print axioms WeightedTangentProjection.point_only_lower
+#print axioms WeightedTangentProjection.single_tangent
+#print axioms WeightedTangentProjection.triple_tangent
+#print axioms WeightedTangentProjection.triple_private
+#print axioms WeightedTangentProjection.private_interpolation
+#print axioms WeightedTangentProjection.edge_aggregate
+#print axioms WeightedTangentProjection.square_bound
