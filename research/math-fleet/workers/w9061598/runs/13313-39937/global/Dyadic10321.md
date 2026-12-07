@@ -1,0 +1,9 @@
+# Dyadic exponent restrictions for 10321
+
+In the rank-six exception of RankSixException.md the extra marked prime x=10321 has exponent divisible by 512. The additional dyadic indices 12, 14, 15, 16 and 18 are also impossible. Indices 9, 10 and 11 remain undecided by this computation.
+
+For each listed index t, the table exhibits a prime p dividing x^(2^t)+1. If the exact two-adic valuation of the exponent of x were t, the quotient of that exponent by 2^t would be odd. Then x^(2^t)+1 would divide x^e+1, and every displayed odd p would divide n by the unitary product. The registered cutoff directly excludes 13, 17, 257, 577 and 769. Any forced prime congruent to 2 modulo 3 lying outside the fixed repeated support is impossible because the sole factor 3 in n has already been supplied by 5+1.
+
+At t=1 the intermediate prime is 53261521, which is 1 modulo 3 and outside the full repeated support. It would be simple, forcing the excluded 457 from its successor. At t=4, 799489 is simple by the same comparison; its successor contributes a second factor of 5 alongside 19+1. At t=6 the corresponding prime is 18433 and its successor is divisible by 13. At t=16 the primes 2752513 and 1376257 would both be simple. The latter successor contains 13. At t=15 the prime 80084993 exceeds the bound for r but is excluded from that role directly by 2^3328 mod 80084993 = 7529003. The code tests membership against all five explicitly named repeated primes and applies the exact r argument for each case.
+
+Run `node dyadic10321.js` to reproduce dyadic-10321.json. The JS check uses exact modular exponentiation and division through the integer square root of each putative prime. The companion Lean source is ready for a stock-kernel run. Its source has been prepared during the executor outage; there is no kernel receipt for that file yet. Its closed computations and symbolic exponent bootstrap are separate from the eventual complete registered binding.
