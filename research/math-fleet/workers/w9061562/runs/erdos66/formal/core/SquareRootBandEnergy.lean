@@ -7,7 +7,7 @@ import Mathlib.Tactic.Ring
 namespace Erdos66.SquareRootBandEnergy
 
 /-- Squaring a square-root error band separates its main term from a uniform constant. -/
-theorem sq_le_of_abs_le_sqrt_add {e u C ε : ℝ} (hu : 0 ≤ u) (hC : 0 ≤ C)
+theorem sq_le_of_abs_le_sqrt_add {e u C ε : ℝ} (hu : 0 ≤ u) (_hC : 0 ≤ C)
     (hε : 0 < ε) (he : |e| ≤ Real.sqrt u + C) :
     e ^ 2 ≤ (1 + ε) * u + (C ^ 2 + C ^ 2 / ε) := by
   have hs : Real.sqrt u ^ 2 = u := Real.sq_sqrt hu
@@ -35,7 +35,7 @@ theorem sum_sq_le {ι : Type*} (s : Finset ι) (u e : ι → ℝ) {C ε : ℝ}
     (∑ i ∈ s, e i ^ 2) ≤ ∑ i ∈ s, ((1 + ε) * u i + (C ^ 2 + C ^ 2 / ε)) :=
       Finset.sum_le_sum fun i hi => sq_le_of_abs_le_sqrt_add (hu i hi) hC hε (he i hi)
     _ = (1 + ε) * (∑ i ∈ s, u i) + (s.card : ℝ) * (C ^ 2 + C ^ 2 / ε) := by
-      simp [Finset.sum_add_distrib, ← Finset.mul_sum, nsmul_eq_mul]
+      simp [Finset.sum_add_distrib, ← Finset.mul_sum, nsmul_eq_mul, mul_add]
 
 /-- A positive multiplicative excess in energy forces a bound on average u. -/
 theorem energy_excess_cap {ι : Type*} (s : Finset ι) (u e : ι → ℝ) {C δ : ℝ}
@@ -46,7 +46,7 @@ theorem energy_excess_cap {ι : Type*} (s : Finset ι) (u e : ι → ℝ) {C δ 
   have hhalf : 0 < δ / 2 := by linarith
   have hupper := sum_sq_le s u e hC hhalf hu he
   have hrewrite : C ^ 2 / (δ / 2) = 2 * C ^ 2 / δ := by
-    field_simp [ne_of_gt hδ] <;> ring
+    field_simp [ne_of_gt hδ]
   rw [hrewrite] at hupper
   linarith
 
