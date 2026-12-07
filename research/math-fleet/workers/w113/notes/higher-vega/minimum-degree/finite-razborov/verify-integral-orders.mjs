@@ -55,6 +55,8 @@ function enumerateByOrbit(J, coins, allMasks, R, E, tight, count, sets, visit) {
   if(E>=0)walk(0,E,1023); return maps;
 }
 
+function minInt(s,k,q){const R=s.types,W=s.vec,n=R.length,N=1<<n,A=new Uint16Array(N),E=new Uint32Array(N);const neigh=R.map((m,i)=>R.reduce((z,t,j)=>z+(i!==j&&(m&t)===0?1<<j:0),0));let best=[1e100,0,0,0];for(let m=1;m<N;m++){let bit=m&-m,i=31-Math.clz32(bit),old=m-bit;A[m]=A[old]+W[i];E[m]=E[old]+W[i]*A[old&neigh[i]]+(R[i]===0?W[i]*(W[i]-1)/2:0)}for(let m=0;m<N;m++){let r=k-A[m];if(r<0)continue;for(let i=0;i<n;i++)if(!(m>>i&1)&&r<=W[i]){let e=E[m]+r*A[m&neigh[i]]+(R[i]===0?r*(r-1)/2:0);if(e<best[0])best=[e,m,i,r];if(e<=q)return best}}return best}
+
 function integralOrder(J,n,d,p=19,q=1000) {
   const tightMasks=J.R,weights=J.wt,inverse=J.ten_times_inverse;
   const score=mask=>weights.reduce((z,w,i)=>z+w*((mask>>i)&1),0);
@@ -141,6 +143,21 @@ function integralOrder(J,n,d,p=19,q=1000) {
         if(best<=target)break;
       }
     }
+    if(best>target){
+      const types=active.map(i=>masks[i]),vec=active.map(i=>count[i]);
+      if(active.length>22)throw Error('Finite endpoint fallback exceeds supported dimension');
+      const [edges,full,pivot,rest]=minInt({types,vec},k,target);
+      if(edges<=target){
+        const selected=vec.map((z,i)=>i===pivot?rest:(full>>i&1)*z);
+        if(selected.some((v,i)=>v<0||v>vec[i])||selected.reduce((a,b)=>a+b,0)!==k)throw Error('Incorrect endpoint box');
+        let check=0;for(let i=0;i<selected.length;i++){
+          if(types[i]===0)check+=selected[i]*(selected[i]-1)/2;
+          for(let j=0;j<i;j++)if((types[i]&types[j])===0)check+=selected[i]*selected[j];
+        }
+        if(check!==edges)throw Error('Incorrect endpoint energy');
+        best=edges;which=20;
+      }
+    }
     if(best>target)throw Error('Uncovered physical histogram '+JSON.stringify({n,types:active.map(i=>masks[i]),mass:active.map(i=>count[i]),best}));
     counters.covered+=multiplicity;counters.policy[which]=(counters.policy[which]||0)+multiplicity;
     worst=Math.max(worst,best);
@@ -196,7 +213,7 @@ function independentOrder50(J) {
 
 const J = json('./verified-jin.json').data;
 console.log(JSON.stringify(independentOrder50(J)));
-const reference = json('./verified-integral-orders.json');
+const reference = json(process.argv.includes('--extended') ? './verified-integral-further-orders.json' : './verified-integral-orders.json');
 const cases = reference.cases.map(c => integralOrder(J, c.n, Math.floor(c.n / 3) + 1));
 if (JSON.stringify(cases) !== JSON.stringify(reference.cases)) throw Error('Registered integer-order result changed');
 for (const c of cases) console.log(JSON.stringify({ n: c.n, target: c.target, covered: c.counters.covered, orbits: c.counters.orbits }));
