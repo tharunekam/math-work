@@ -1,0 +1,30 @@
+name: W102 coupled maximal-pivot pilot
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/coupled-pivots/three-anchor-pilot.json']
+permissions:
+  contents: read
+concurrency:
+  group: w102-coupled-maximal-native-587f28e
+  cancel-in-progress: false
+jobs:
+  pilot:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, 'mo-460505 W102 [coupled native pivot]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Run three pinned physical pencil tests and checkpoint each result
+        env:
+          RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git fetch --quiet --no-tags origin 15b276008b1efb7e91df940bb84391b494b9dba3
+          git show '15b276008b1efb7e91df940bb84391b494b9dba3:research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/three-join-frontier/pair-saturation/native19-427/ambient-all-fragments/translated-singletons/physical-class-singletons/D112-global/ambient-hosts/coupled-maximal-native/run.py' > "$RUNNER_TEMP/w102-coupled-pivot.py"
+          python "$RUNNER_TEMP/w102-coupled-pivot.py" 'research/lefttosolve/mo-460505/w102/kernel-requests/coupled-pivots/three-anchor-pilot.json'
