@@ -131,9 +131,9 @@ theorem spanning_cycle {m : Nat} (hm : 1≤m) {A : Finset Plane} {D : ℝ} (size
     exact Quot.sound (reachable hm size upper dense x u)
   have tail (x : ↥A) : x∈p.tail.support := by
     by_cases xu : x=u
-    · exact xu ▸ p.tail.end_mem_support
+    · simpa [xu] using p.tail.end_mem_support
     · have h := all x
-      rw [←p.cons_support_tail cycle.not_nil] at h
+      rw [←SimpleGraph.Walk.cons_support_tail cycle.not_nil] at h
       exact (List.mem_cons.mp h).resolve_left xu
   exact ⟨u,p,⟨cycle,cycle.isPath_tail.isHamiltonian_of_mem tail⟩⟩
 
