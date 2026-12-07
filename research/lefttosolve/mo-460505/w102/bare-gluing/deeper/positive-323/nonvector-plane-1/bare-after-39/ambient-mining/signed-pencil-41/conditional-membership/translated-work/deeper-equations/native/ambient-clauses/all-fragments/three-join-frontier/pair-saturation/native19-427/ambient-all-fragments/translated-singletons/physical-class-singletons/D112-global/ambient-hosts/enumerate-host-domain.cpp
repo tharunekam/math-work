@@ -62,6 +62,8 @@ void localPatterns(){
     }
     if(lines.size()!=13 || blocks.size()!=52 || patterns.size()!=468)throw runtime_error("local counts");
 }
+#include "host-domains-arc.hpp"
+
 void screen(const array<int,3>& gen,ofstream& out){
     total++;
     int xyz[27];
@@ -99,12 +101,16 @@ void screen(const array<int,3>& gen,ofstream& out){
     }
     int viableShorts=0;
     uint64_t usedBlocks=0;
-    for(const auto& p:patterns){
+    Types types;
+    for(int k=0;k<468;k++){
+        const auto& p=patterns[k];
         if((p.shortMask&~shorts) || !ok[p.blocks[0]] || !ok[p.blocks[1]] || !ok[p.blocks[2]])continue;
+        if(jointScreen)types.set(k);
         viableShorts|=p.shortMask;
         for(int j:p.blocks)usedBlocks|=uint64_t(1)<<j;
     }
     if(!usedBlocks)return;
+    if(jointScreen){retainCandidate(dirs,ok,types);return;}
     compatible++;
     if(knownLong)fixedLongPlanes++;
     shortExcluded[knownLong]++;
@@ -124,7 +130,7 @@ void screen(const array<int,3>& gen,ofstream& out){
     }
 }
 int main(int argc,char**argv){
-    if(argc!=5 && argc!=6)throw runtime_error("usage: enumerate-host-domain mask.bin signed-axes.txt allowed.u16 carriers.u16 [proved-unique-host.txt]");
+    if(argc<5 || argc>7)throw runtime_error("usage: enumerate-host-domain mask.bin signed-axes.txt allowed.u16 carriers.u16 [proved-unique-host.txt [--joint-hosts]]");
     ifstream source(argv[1],ios::binary); mask=vector<uint8_t>((istreambuf_iterator<char>(source)),{});
     if(mask.size()!=(N*N+7)/8)throw runtime_error("wrong signed mask");
     for(int a=0;a<N;a++)for(int b=0;b<N;b++)sumv[a][b]=(a+b)%3+3*sumv[a/3][b/3];
@@ -134,7 +140,9 @@ int main(int argc,char**argv){
     ifstream roots(argv[2]);int a,s;
     while(roots>>a>>s){if(a!=rep[a]||fixedSum[a]!=-1||s<0||s>=N)throw runtime_error("wrong signed root");fixedSum[a]=s;}
     if(!roots.eof()||n!=1093)throw runtime_error("invalid signed root table");
-    if(argc==6){
+    if(argc==7 && string(argv[6])!="--joint-hosts")throw runtime_error("expected --joint-hosts");
+    jointScreen=(argc==7);
+    if(argc>=6){
         useForced=true;forcedPlane.fill(-1);
         ifstream cert(argv[5]);int d,kind,size=0,shorts=0;
         while(cert>>d>>kind){
@@ -155,6 +163,7 @@ int main(int argc,char**argv){
             screen(gen,out);
         }
     }
+    if(jointScreen)propagateObligations(out);
     if(total!=925771 || !out)throw runtime_error("incorrect Grassmann enumeration or output");
     ofstream counts(argv[4],ios::binary);
     if(!counts)throw runtime_error("cannot write carrier counts");
@@ -164,5 +173,9 @@ int main(int argc,char**argv){
     for(int i=0;i<14;i++)cout<<(i?",":"")<<shortExcluded[i];
     cout<<"],\"basic_by_prescribed_long_count\":[";
     for(int i=0;i<14;i++)cout<<(i?",":"")<<capBefore[i];
+    cout<<"],\"joint_rounds\":[";
+    for(size_t i=0;i<arcRounds.size();i++){
+        auto r=arcRounds[i];cout<<(i?",":"")<<"["<<r[0]<<","<<r[1]<<","<<r[2]<<"]";
+    }
     cout<<"]}\n";
 }
