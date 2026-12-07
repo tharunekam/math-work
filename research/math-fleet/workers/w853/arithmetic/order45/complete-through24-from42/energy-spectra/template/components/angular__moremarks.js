@@ -1,0 +1,2 @@
+"use strict";
+function bind(core){const e=core.eng;return {...core,eng:{...e,assemble(n,A,d){const k=e.assemble(n,A,d),id='signed-finite-angular.js',old='marks=[W,3n*W/2n,2n*W,3n*W]',fresh='marks=[W,5n*W/4n,3n*W/2n,7n*W/4n,2n*W,5n*W/2n,3n*W,4n*W,6n*W,8n*W,12n*W,16n*W,24n*W,32n*W,64n*W]';const patch=b=>{if(b[id].split(old).length!==2)throw Error('existing positive mark bank');return {...b,[id]:b[id].replace(old,fresh)};};return {...k,std:patch(k.std),advanced:patch(k.advanced)};}}};}module.exports={bind};
