@@ -4,6 +4,8 @@
 
 ## Kernel-checked constructions
 
+* For any prescribed vertical exponent L, any lower bound B, and any finite list of extra positive coefficients, one root y>B protects every k at every ℓ congruent to L modulo the explicit period. The same seventh-power multiplier covers five complete diagonals, the strip ℓ≡k+1 (mod 4), and the seventh-power grid. The root depends on L. See the [arbitrary-row theorem](research/vertical-lifts/ArbitraryVertical.lean) and [native audit](verification/pinned-arbitrary-vertical/stdout.txt).
+
 * The [combined proof](research/joint-band/PencilLattice.lean) additionally protects two full-rank cosets on the same progression as all eight diagonals. The first has index 82,140 and includes (1,7). The second contains every pair (1+617760u, 8+617760v). The 18 chosen primes cover all 289 lifts modulo 17. [Native axiom audit](verification/pinned-pencil/stdout.txt).
 
 * One seventh-power construction covers every pair with −3≤k−ℓ≤4 and all seventh-grid pairs, together with any specified finite list of positive coefficients. The new period has 17,907,120 positions and 242 modular rows. See [JointBand.lean](research/joint-band/JointBand.lean) and the [axiom audit](verification/pinned-joint-band/stdout.txt).
