@@ -1,0 +1,3 @@
+# Independent native occupancy replay, S=3729–3760
+
+Exact original source at 9774c87a05b1dda36b491f89a84f861afc1aa2d3, SHA-256 pinned in receipt. The bounded wrapper exports the original routines in memory without modifying the archived source. Both recurrences agree for 32 cases, all original tail assertions pass, and the maximum rounded-up bound is one millionth. Node v22.16.0; exit 0; 10.625935218999999 seconds. This is computational replay support, not a new theorem or native Lean acceptance. Original construction and source authorship remain unchanged. Disjoint support branch; no worker or registry edits.
