@@ -8,9 +8,9 @@ public import Init.Classical
 namespace Erdos41.CanonicalFutureWitness
 open PrefixTransplant
 
-private theorem indexed (a : Nat → Nat) (omit ys : List Nat)
-    (sup : ∀ z∈ys,∃ i,i∉omit ∧ a i=z) :
-    ∃ js : List Nat, js.map a=ys ∧ ∀ j∈js,j∉omit := by
+private theorem indexed (a : Nat → Nat) (removed ys : List Nat)
+    (sup : ∀ z∈ys,∃ i,i∉removed ∧ a i=z) :
+    ∃ js : List Nat, js.map a=ys ∧ ∀ j∈js,j∉removed := by
   induction ys with
   | nil => exact ⟨[],rfl,by simp⟩
   | cons z ys ih =>
@@ -29,21 +29,21 @@ def Witness (a : Nat → Nat) (i x : Nat) (e : List Nat) : Prop :=
     k*x+(u.map a).sum=(v.map a).sum ∧
     e=(u++v).filter (fun j => decide (i≤j))
 
-theorem after_deletion (a : Nat → Nat) (i x : Nat) (omit : List Nat)
+theorem after_deletion (a : Nat → Nat) (i x : Nat) (removed : List Nat)
     (uniq : B3 (fun z => ∃j,a j=z))
-    (failure : ¬B3 (fun z => z=x ∨ ∃j,j∉omit ∧ a j=z))
+    (failure : ¬B3 (fun z => z=x ∨ ∃j,j∉removed ∧ a j=z))
     (earlierOnly : CollisionFreeInsertion.Separated (fun z => ∃j,j<i ∧ a j=z) x) :
     ∃ e : List Nat, Witness a i x e ∧ e≠[] ∧ e.length≤5 ∧
-      (∀j∈e,i≤j) ∧ (∀j∈e,j∉omit) := by
-  let P := fun z => ∃ j,j∉omit ∧ a j=z
+      (∀j∈e,i≤j) ∧ (∀j∈e,j∉removed) := by
+  let P := fun z => ∃ j,j∉removed ∧ a j=z
   have small : B3 P := by
     intro u v su sv lu lv eq
     have sub (z : Nat) (hz : P z) : ∃j,a j=z := by
       obtain ⟨j,_,h⟩ := hz
       exact ⟨j,h⟩
     exact uniq u v (fun z hz => sub z (su z hz)) (fun z hz => sub z (sv z hz)) lu lv eq
-  let j0 := CanonicalDeletionPersistence.skip 0 omit 0
-  have kept : P (a j0) := ⟨j0,CanonicalDeletionPersistence.avoid 0 omit 0,rfl⟩
+  let j0 := CanonicalDeletionPersistence.skip 0 removed 0
+  have kept : P (a j0) := ⟨j0,CanonicalDeletionPersistence.avoid 0 removed 0,rfl⟩
   have conflict : ∃ (k : Nat) (l r : List Nat), 0<k ∧ k+l.length=3 ∧ r.length=3 ∧
       Supported P l ∧ Supported P r ∧ k*x+l.sum=r.sum := by
     apply Classical.byContradiction
@@ -53,8 +53,8 @@ theorem after_deletion (a : Nat → Nat) (i x : Nat) (omit : List Nat)
     intro k u v hk hu hv su sv eq
     exact none ⟨k,u,v,hk,hu,hv,su,sv,eq⟩
   obtain ⟨k,l,r,hk,hl,hr,sl,sr,eq⟩ := conflict
-  obtain ⟨u,um,uk⟩ := indexed a omit l sl
-  obtain ⟨v,vm,vk⟩ := indexed a omit r sr
+  obtain ⟨u,um,uk⟩ := indexed a removed l sl
+  obtain ⟨v,vm,vk⟩ := indexed a removed r sr
   have ul : u.length=l.length := by simpa only [List.length_map] using congrArg List.length um
   have vl : v.length=r.length := by simpa only [List.length_map] using congrArg List.length vm
   let e := (u++v).filter (fun j => decide (i≤j))
