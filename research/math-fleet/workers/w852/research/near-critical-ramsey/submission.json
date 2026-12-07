@@ -1,29 +1,45 @@
 {
   "problem": "Erdos 77",
-  "scope": "gluing, fitting-rank and approximate-error research",
+  "scope": "Ramsey gluing, approximate rank fitting, exact cycle, linear-forest and clique-component distances",
   "repository": "tharunekam/math-work",
   "pr": 494,
-  "clean_head": "2386d47eb67efdd4a55f36c69c8b0803e74998cb",
-  "worker_source": "95c6b698134d693463d915ac26e8bef3925d569a",
+  "clean_head": "4f5ec0ef2eda5fe5454cb76422815d8af1c70136",
+  "worker_source": "e09d2b27a33c5e64ae5138fb0b69d9608c88d879",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean": "4.33.1",
   "workflow": ".github/workflows/w852-near-critical-ramsey.yml",
   "files": {
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CliqueComponents.lean": "92d7c27ec7c9d19190faef4ee23c35c2435bebbc",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleForcing.lean": "abe6f98de08c37633003fe9552c9e370d4697f96",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleRigidity.lean": "1c01e0e02a73bace80cf9953518c32e9de5dd028",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleSubdivision.lean": "e9dbbe8e72a3f65fc462c0c771dd50520c9cb295",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/DisjointErrors.lean": "fad37e310226645144e61177786383f40be45e62",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/FittingDeficit.lean": "94c3ea793cf3c6ecd4923dcd04a5f45cf5de6427",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/LinearForestRigidity.lean": "8bc5cbf7b75a32fd9fde5af0f7bcc695d84f73df",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/README.md": "ac8563650e26ac47cdb98bb676e534663775cf57",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/RamseyGluing.lean": "fe2818438523f0f7c3a9a3b54e774f8047e1b3c1",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/RamseyHollowRank.lean": "320a3172c54f1ff9d8e9bda1171e9599962be19d",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/RankOneEditing.lean": "9188e5fd5c20877d7549c2c2476412335db68870",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/RankPadding.lean": "73145a7cb49c98b1e033cf0c0677e5cd17e9e654",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/SparseLaplacian.lean": "fb131c120b4ad5da7e30bd7cf944f126a1aef407",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/Support.lean": "10a78b356b751e3ea398f287eb83b948cfc42569",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components-checks.json": "65e8a78ba03e9cb3dbbc1b03d71e7e753f022a0a",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components.md": "71dc7420dd98372f22f3296b473d063ca108d941",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/clique-components.mjs": "35dfbb8a50f5f688fe4ee45ab825780dc9b03acd",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/cycle-rigidity.mjs": "b1a28c776147b754287c12db9d9217d18cb8ce5f",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/cycle-verification.json": "b0b6dc433f5c852ade6103c9d9e3d74de4e5646f",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/cycles.md": "3d6ae275ab5241f43de26efacb102ad7c51e000e",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/cycles.mjs": "748adbf4b44ccf168901dd24604ba23cd9e82b0a",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/errors.mjs": "d79037cb7fafb4f806acfc71d414acbc395a8df7",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/five-cycle.md": "180b8b69a9a5503221b02130830c25d2c21b3470",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/matching.mjs": "fa4db9fc0b280c35edb313d7ec680876a47db5f3",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/rank-one-editing.md": "ad678d354779d34dca78b5f2c06ddf25c5827307",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/rank-one-editing.mjs": "5d7198c019e140abd8ba271f27b34ecbf957deaa",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/rank-one-verification.json": "f7d9622038b54f2a3aed05c097647de144c4ed2b",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/verify.mjs": "0be92e81f83cd65cfaf44250e951dc2664cac15f"
   },
-  "native_status": "queued",
+  "native_status": "separate source-identified research workflow results",
   "previous_gluing_only_runner": 47909511216,
   "finite_check": {
     "gluedGraphs": 476740,
@@ -72,25 +88,113 @@
     {
       "id": 47917960765,
       "trigger": "c5df27b56be4d2baba06de2d31d09a0b63ceb243",
-      "modules": [
-        "Support",
-        "RamseyHollowRank",
-        "RamseyGluing",
-        "FittingDeficit",
-        "DisjointErrors"
-      ],
-      "declarations": 9,
-      "state": "queued"
+      "status": "queued",
+      "conclusion": null,
+      "workflow": ".github/workflows/w852-near-critical-ramsey.yml"
     },
     {
       "id": 47923600717,
-      "job": 146992933599,
       "trigger": "53fe1ab50da1736eb45e6142c5707265ce71f3bb",
-      "modules": [
-        "CycleRigidity"
-      ],
-      "declarations": 6,
-      "state": "queued"
+      "status": "queued",
+      "conclusion": null,
+      "workflow": ".github/workflows/w852-cycle-rigidity.yml"
+    },
+    {
+      "id": 47930623528,
+      "trigger": "120e73c75a90cb3149c56abb1ee5f7bb38efb79d",
+      "status": "queued",
+      "conclusion": null,
+      "workflow": ".github/workflows/w852-cycle-forcing.yml"
+    },
+    {
+      "id": 47934918909,
+      "trigger": "91ddd890723936386c3faf400d4d6a6af1f86cd8",
+      "status": "queued",
+      "conclusion": null,
+      "workflow": ".github/workflows/w852-cycle-profile-kernel.yml"
+    },
+    {
+      "id": 47940142402,
+      "trigger": "0b957263e166d7733fda82acb09cf4eb7953c47a",
+      "status": "queued",
+      "conclusion": null,
+      "workflow": ".github/workflows/w852-clique-components-kernel.yml"
     }
-  ]
+  ],
+  "clique_component": {
+    "run": 47940142402,
+    "job": 147051195280,
+    "declarations": 9,
+    "finite_trials": [
+      {
+        "field": 2,
+        "orders": [
+          {
+            "n": 0,
+            "matrices": 1,
+            "masks": 1
+          },
+          {
+            "n": 1,
+            "matrices": 2,
+            "masks": 1
+          },
+          {
+            "n": 2,
+            "matrices": 16,
+            "masks": 3
+          },
+          {
+            "n": 3,
+            "matrices": 512,
+            "masks": 27
+          },
+          {
+            "n": 4,
+            "matrices": 65536,
+            "masks": 729
+          },
+          {
+            "n": 5,
+            "matrices": 33554432,
+            "masks": 59049
+          }
+        ],
+        "graphs": 19,
+        "budgets": 103,
+        "optimumSupports": 125
+      },
+      {
+        "field": 4,
+        "orders": [
+          {
+            "n": 0,
+            "matrices": 1,
+            "masks": 1
+          },
+          {
+            "n": 1,
+            "matrices": 4,
+            "masks": 1
+          },
+          {
+            "n": 2,
+            "matrices": 256,
+            "masks": 3
+          },
+          {
+            "n": 3,
+            "matrices": 262144,
+            "masks": 27
+          }
+        ],
+        "graphs": 3,
+        "budgets": 11,
+        "optimumSupports": 11
+      }
+    ],
+    "independent_peer_source": "f3da5e963dbd0cb7b957ff06812e1a12f77351be",
+    "old_profile_23_declarations": 47934918909,
+    "registered_root_solved": false
+  }
 }
