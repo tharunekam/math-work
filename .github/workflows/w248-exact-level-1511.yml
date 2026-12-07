@@ -1,0 +1,49 @@
+name: W248 original signed spectrum at level 1511
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-exact-level-1511.yml'
+permissions:
+  contents: read
+jobs:
+  complete-spectrum:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/enumeration
+            research/math-fleet/workers/w248/structure/congruence-counting/signed-circle-1511.json
+          sparse-checkout-cone-mode: false
+      - name: Compute every original signed and projective radius
+        env:
+          OMP_NUM_THREADS: 2
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/enumeration/row-fiber
+          g++ -O3 -march=native -std=c++17 -fopenmp "$src/row_fibers_stream.cpp" -o "$RUNNER_TEMP/row-fibers"
+          mkdir -p receipt
+          rc=0
+          "$RUNNER_TEMP/row-fibers" --stream 1511 > receipt/level-1511.jsonl || rc=$?
+          if [[ "$rc" != 0 && "$rc" != 2 ]]; then exit "$rc"; fi
+          python3 "$src/verify_row_fibers.py" receipt/level-1511.jsonl
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          v = json.loads(Path('receipt/level-1511.jsonl').read_text())
+          c = json.loads(Path('research/math-fleet/workers/w248/structure/congruence-counting/signed-circle-1511.json').read_text())
+          for k, positive, negative in c['rows']:
+              assert positive == v['translation_distances'][k]
+              assert negative == v['rotated_translation_distances'][k] + 1
+          print(json.dumps({'n': v['n'], 'signed': v['signed'], 'order': v['order'], 'diameter': len(v['signed'])-1, 'violation': v['violation']}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-exact-1511-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
