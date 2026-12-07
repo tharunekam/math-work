@@ -50,10 +50,12 @@ private theorem integral_comparison {X : Type*} [MeasurableSpace X] (μ : Measur
   change (∫⁻ x, w (T x) * f (T x) ∂μ) = ∫⁻ x, w x * f x ∂μ at transport
   change (∫⁻ x, w x * f (T x) ∂μ) ≤ K * (∫⁻ x, w x * f x ∂μ) ∧
     (∫⁻ x, w x * f x ∂μ) ≤ K * (∫⁻ x, w x * f (T x) ∂μ)
+  have m1 : Measurable (fun x => w (T x) * f (T x)) := (hw.comp hm.measurable).mul (hf.comp hm.measurable)
+  have m2 : Measurable (fun x => w x * f (T x)) := hw.mul (hf.comp hm.measurable)
   constructor
-  · rw [← transport, ← lintegral_const_mul K ((hw.comp hm.measurable).mul (hf.comp hm.measurable))]
+  · rw [← transport, ← lintegral_const_mul K m1]
     exact lintegral_mono fun x => (mul_le_mul_right' (first x) _).trans_eq (mul_assoc _ _ _)
-  · rw [← transport, ← lintegral_const_mul K (hw.mul (hf.comp hm.measurable))]
+  · rw [← transport, ← lintegral_const_mul K m2]
     exact lintegral_mono fun x => (mul_le_mul_right' (second x) _).trans_eq (mul_assoc _ _ _)
 
 theorem law_translate_comparison {g : GaugeGroup} {l : ℕ+} (β : ℝ) (haar : Measure g.image)

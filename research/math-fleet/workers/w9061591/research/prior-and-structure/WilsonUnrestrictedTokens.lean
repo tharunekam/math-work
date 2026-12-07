@@ -62,7 +62,7 @@ theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
   rw [Finset.sum_eq_single o]
   · rw [hm,pts0,ht,one_mul,if_pos (by rfl)]
     have nz : ((scale N).val : ℂ) ≠ 0 := by exact_mod_cast (scale N).property.ne'
-    change ((↑((((scale N).val : ℝ))⁻¹) : ℂ) ^ (4*1) *
+    change (((((scale N).val : ℝ)⁻¹ : ℝ) : ℂ) ^ (4*1) *
       ((N : ℂ)*((scale N).val : ℂ)^4) = N
     push_cast
     field_simp

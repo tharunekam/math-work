@@ -28,26 +28,33 @@ theorem action_continuous (g : GaugeGroup) : Continuous (@action g) :=
   continuous_const.sub ((Complex.continuous_re.comp
     ((continuous_subtype_val.comp continuous_subtype_val).matrix_trace)).div_const _)
 
-set_option maxHeartbeats 1500000 in
-theorem identity_neighborhood (g : GaugeGroup) {ε : ℝ} (pos : 0 < ε) :
-    ∃ B : Set g.image, IsOpen B ∧ 1 ∈ B ∧
-      ∀ (a b c d : g.image), a ∈ B → b ∈ B → c ∈ B → d ∈ B →
-        action (a*(b*(c⁻¹*d⁻¹))) < ε := by
-  let F := fun z : (g.image × g.image) × (g.image × g.image) =>
-    action (z.1.1 * (z.1.2 * (z.2.1⁻¹ * z.2.2⁻¹)))
-  have hf : Continuous F := (action_continuous g).comp
+private theorem four_neighborhood {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    (f : G → ℝ) (hf : Continuous f) (hone : f 1 = 0) {ε : ℝ} (pos : 0 < ε) :
+    ∃ B : Set G, IsOpen B ∧ 1 ∈ B ∧
+      ∀ (a b c d : G), a ∈ B → b ∈ B → c ∈ B → d ∈ B → f (a*(b*(c⁻¹*d⁻¹))) < ε := by
+  let F := fun z : (G × G) × (G × G) => f (z.1.1 * (z.1.2 * (z.2.1⁻¹ * z.2.2⁻¹)))
+  have hF : Continuous F := hf.comp
     ((continuous_fst.comp continuous_fst).mul ((continuous_snd.comp continuous_fst).mul
       ((continuous_fst.comp continuous_snd).inv.mul (continuous_snd.comp continuous_snd).inv)))
-  have hs : F ⁻¹' Iio ε ∈ 𝓝 (((1,1),(1,1)) : (g.image × g.image) × (g.image × g.image)) := by
-    apply (isOpen_Iio.preimage hf).mem_nhds
-    simpa [F,action_one] using pos
+  have hs : F ⁻¹' Iio ε ∈ 𝓝 (((1,1),(1,1)) : (G × G) × (G × G)) := by
+    apply (isOpen_Iio.preimage hF).mem_nhds
+    change f (1*(1*(1⁻¹*1⁻¹))) < ε
+    simpa only [inv_one,mul_one,hone] using pos
   obtain ⟨P,Q,oP,hP,oQ,hQ,hinc⟩ := mem_nhds_prod_iff'.mp hs
   obtain ⟨A,B,oA,hA,oB,hB,hAB⟩ := mem_nhds_prod_iff'.mp (oP.mem_nhds hP)
   obtain ⟨C,D,oC,hC,oD,hD,hCD⟩ := mem_nhds_prod_iff'.mp (oQ.mem_nhds hQ)
   refine ⟨(A ∩ B) ∩ (C ∩ D), (oA.inter oB).inter (oC.inter oD),
     ⟨⟨hA,hB⟩,hC,hD⟩, ?_⟩
   intro a b c d ha hb hc hd
-  exact hinc ⟨hAB ⟨ha.1.1,hb.1.2⟩,hCD ⟨hc.2.1,hd.2.2⟩⟩
+  have hp : (a,b) ∈ P := hAB (show (a,b) ∈ A ×ˢ B from ⟨ha.1.1,hb.1.2⟩)
+  have hq : (c,d) ∈ Q := hCD (show (c,d) ∈ C ×ˢ D from ⟨hc.2.1,hd.2.2⟩)
+  exact hinc (show ((a,b),(c,d)) ∈ P ×ˢ Q from ⟨hp,hq⟩)
+
+theorem identity_neighborhood (g : GaugeGroup) {ε : ℝ} (pos : 0 < ε) :
+    ∃ B : Set g.image, IsOpen B ∧ 1 ∈ B ∧
+      ∀ (a b c d : g.image), a ∈ B → b ∈ B → c ∈ B → d ∈ B →
+        action (a*(b*(c⁻¹*d⁻¹))) < ε :=
+  four_neighborhood action (action_continuous g) (action_one g) pos
 
 theorem partition_lower_bound (g : GaugeGroup) (haar : Measure g.image)
     [IsProbabilityMeasure haar] [Measure.IsOpenPosMeasure haar] {ε : ℝ} (pos : 0 < ε) :
