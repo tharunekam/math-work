@@ -36,3 +36,17 @@ Nine consecutive black values at a site force its next two eastern neighbors to 
 Western reconstruction determines the cell at distance d from d+1 center bits and d bits of the first eastern trace. During a white center run the first black on the east advances to the immediate neighbor and stays there while the center remains white. Two-site black counts obey B_z ≤ B_(z−2)+R_z+2 and B_(z−2) ≤ B_z+3R_z+2, where R_z counts center rises in the corresponding updates. For every even western distance, the new theorems also bound the two directions of disagreement in terms of center falls and rises in an explicitly extended interval. These finite statements apply to every Rule 30 orbit. The registered singleton center density remains open.
 
 The full replay now verifies 31 modules and 68 axiom audits, including the 16 new audits for counting, settling, reconstruction and the singleton witness. Run `python3 check.py --full` with Lean 4.33.1 on PATH.
+
+## Isolated black pulses and the checkerboard perturbation
+
+Three Lean modules verify the nine-cell state map, a 31-tick reset to a five-cell checker prefix, and the complete two-hit response at eastern distance two. The finite state machine allows either external bit on every tick. This gives an exact statement for every Rule 30 orbit satisfying the stated local conditions. The four `#print axioms` checks and the exact source digests are in `late-receipt.json`.
+
+A separate mathematical argument studies the autonomous orbit formed by changing one cell of the stationary checkerboard. An eight-state fringe calculation yields indefinite doubling of record periods and at least $(N/2)\log_2 N-O(N)$ accumulated cell differences by time $N$. The sources under `checker-pulse/` give the derivation, primary literature and executable finite checks. The checkerboard background differs from the prize's isolated black cell on an all-white background. The registered center-frequency theorem remains open.
+
+```sh
+python3 check.py --full
+node checker-pulse/check-isolated-pulse.mjs
+node checker-pulse/check-isolated-pulse-templates.mjs
+node checker-pulse/check-pulse-fringe.mjs
+node checker-pulse/check-pulse-records.mjs
+```
