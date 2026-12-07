@@ -47,7 +47,7 @@ private theorem midpoint_phase (z : K) (period : z^7=1) (a b : Fin 7) :
   have e : (k*2)%7=(a.val+b.val)%7 := by simpa [k,Nat.mul_comm] using axis_congruence a b
   exact (periodic z period _).trans ((congrArg (fun n : Nat => z^n) e).trans (periodic z period _).symm)
 
-private theorem trace_values (z : K) (nonzero : z≠0) (t : K)
+theorem trace_values (z : K) (nonzero : z≠0) (t : K)
     (defn : t=z+z⁻¹) (ht : t^3+t^2-2*t-1=0) (i : Fin 4) :
     eval t (angles i)=z^i.val+(z^i.val)⁻¹ := by
   have a : z^2+(z^2)⁻¹=t^2-2 := by rw [defn]; field_simp [nonzero]; ring
