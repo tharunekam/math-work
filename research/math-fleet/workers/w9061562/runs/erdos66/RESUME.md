@@ -2,17 +2,21 @@
 
 The registered problem asks whether one set A of nonnegative integers has ordered counts r_A(n)∼c log n at every sufficiently large integer, for some c>0. The research below supplies partial results. The upstream path is proofs/Erdos66.erdos_66.lean. A full root proof and official checker receipt are still outstanding.
 
-## Strongest integer result
+## Ordinary-integer constructions
 
-Read almost-quadratic-windows.md. For every c>0 a single set has uniformly logarithmic counts at every integer in successive intervals [U_j,V_j], where V_j∼U_j²/(4(log U_j)^5) and the next interval starts at (2+o(1))V_j. The same set has bounded additive error on every fixed shorter power interval up to U_j^(2−δ). The dense interval inserted at each stage forces a spike in the subsequent excluded sums. The original all-integers problem remains open. dense-seed-power-windows.md gives the finite-stage counting argument and the constraints of this approach.
+For every c>0 the following results use different infinite subsets of the nonnegative integers. The remaining error in each construction occurs at explicitly identified integers.
 
-## Finite cyclic and product constructions
+| Construction | What holds | Remaining obstruction |
+| --- | --- | --- |
+| [Consecutive intervals](critical-window-scale.md) | Uniformly r_A(n)/log n→c on successive [U,V] with V∼U²/(4 log U H(U)), where H can grow arbitrarily slowly subject to the conditions in the proof. The next U is (2+o(1))V. Every fixed shorter power interval through U^(2−δ) has bounded additive error. | The seed alone supplies W representations at 2Y+W+1. The converse in the note gives the limiting scale of the method when sparse self-pairs are negligible. |
+| [Prescribed counts](prescribed-counts.md) | r_A(n)≥c log n−O(1) for every n≥2 and r_A(n)=c log n+O(1) outside N^(1/2+o(1)) exceptions through N. More general nondecreasing target functions with bounded dyadic increments are allowed. | Infinitely many upward spikes survive. Any globally logarithmically bounded set intersects this witness in at most N^(1/4+o(1)) summands through N. |
+| [Global upper bound](global-upper-bound.md) | The normalized count has limsup c. It tends to c uniformly on the subpower windows in [controlled-spacing.md](controlled-spacing.md) and its subsequential limits can fill [0,c]. | Along intervening low-count intervals the normalized count tends to zero. See [the cluster-value proof](capped-cluster-values.md). |
 
-Read controlled-spacing.md and subpower-integer-windows.md. Given c>0 and any fixed h(x)≥1 with h(x)=o(log x), one set S attains the ratio c uniformly for every integer in each of the intervals [X_j,X_j exp(h(X_j))], where X_j tends to infinity. The starts satisfy log X_{j+1}/log X_j→2. The intervals are selected during construction. Uniformity in the unprotected gaps remains open. The proof uses mixed radix to split each count between two consecutive quotient targets, both with a common asymptotic. The ordinary proof has been checked independently. No Lean theorem in this branch claims its analytic conclusion.
+The [earlier interval proof](almost-quadratic-windows.md) also has an explicit log-power endpoint and a bounded remainder in the harmonic measure of the gaps. The [coded-shift construction](coded-shifts.md) and [exceptional-set estimate](exceptional-exponent.md) give the underlying digit arguments. The prescribed-counts note credits the classical Erdős–Nathanson digit-basis construction.
 
-For the finite ingredient read tagged-parabolas.md, cyclic-and-integer-windows.md, all-cyclic-moduli.md, and finite-construction-precedents.md. For every F(m)→∞ with F(m)≤m, every sufficiently large cyclic group admits a set with ordered count (1+o(1))F(m) uniformly over its elements. The sets may differ between moduli. The baseline construction adapts the parabola method of Cilleruelo, Ruzsa and Vinuesa. The sign argument uses the classical Weil bound.
+## Finite cyclic groups
 
-Another single-set construction is in coded-shifts.md and exceptional-exponent.md. It gives bounded additive error around 2 log₂ n outside a set of exponent 1/2 and the matching all-integer lower bound, but has an infinite normalized limsup. fluctuation-frequency.md proves that repairing only this sparse exceptional set cannot produce a root solution with the same leading constant.
+For every F(m)→∞ with F(m)≤m, each sufficiently large cyclic group admits a set whose ordered count is (1+o(1))F(m) uniformly over all residues. The witness can vary with m. The [all-moduli proof](all-cyclic-moduli.md) builds on [tagged parabolas](tagged-parabolas.md) and the [cyclic transfer](cyclic-and-integer-windows.md). The finite construction adapts the parabola method of Cilleruelo, Ruzsa and Vinuesa and uses the classical Weil bound. See [sources](finite-construction-precedents.md).
 
 ## Remaining mathematical step
 
@@ -31,6 +35,8 @@ python verify_cyclic_windows.py
 python verify_all_moduli.py
 python verify_dense_seed.py
 node verify_row_cuts.js
+node verify_shifted_seed.js
+node verification/verify_draft_identities.js
 ```
 
-Use verification.json and the individual formal/core/receipts files for the scope of the kernel checks. The main asymptotic results are presented as ordinary mathematical proofs. There is no upstream filing for this root.
+[The promotion audit](verification/promoted-source-audit.json) compares all 14 helper source blobs at the audited checkpoint against their local copies. The [individual receipts](formal/core/receipts) give the exact scope of the Lean checks. The main asymptotic results are presented as ordinary mathematical proofs. There is no upstream filing for this root.
