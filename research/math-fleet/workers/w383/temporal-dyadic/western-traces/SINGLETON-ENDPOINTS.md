@@ -1,0 +1,7 @@
+# Sharp constants witnessed by the actual singleton seed
+
+Across all intervals contained in the first 1,048,576 updates, the maximum of the western flip count minus its respective center multiple is 4 at distance three and 8 at distance six. The actual intervals starting at times 666 and 54,703 have lengths 6 and 8, respectively. Their western counts are 4 and 8 with zero center flips. Thus the arbitrary-orbit endpoint constants are both needed even when the input is fixed to the distinguished singleton. These computations do not establish optimality of the asymptotic multipliers on that orbit.
+
+For counts of adjacent black pairs, the same-prefix maximum at distance three is 3, attained on [68,75). At distance six the maximum is 5, attained on [30198,30210). The universal endpoint constant 6 has a finite-support witness elsewhere. Attainment of 6 by the singleton beyond this census remains open.
+
+`check-singleton-million.mjs` evolves exact packed integers. For each statistic it subtracts the least preceding cumulative score from the current score, which evaluates the true maximum over every interval ending at that tick. Left and right endpoint conventions coincide with the Lean flip and pair counters in the companion files. The authoritative packed-state binding is `Rule30Packed.orbit_correct`. The calculation for this table is an exact finite replay, independent of the pending native kernel reduction of the individual witnesses.
