@@ -29,7 +29,7 @@ theorem short_residue (c p Q : ℕ) (hp : 0 < p) (hQ : 0 < Q) :
   have hd : (d : ℝ) = (p : ℝ) * ((r : ℝ)*α - (t : ℝ)) := by
     dsimp [d, α]
     push_cast
-    field_simp <;> ring
+    field_simp
   have approx : |(r : ℝ)*α - (t : ℝ)| * ((Q : ℝ)+1) ≤ 1 :=
     (le_div_iff₀ qpos).mp happrox
   have bd : |(d : ℝ)| * ((Q : ℝ)+1) ≤ (p : ℝ) := by
@@ -62,7 +62,7 @@ theorem three_lifts {p x d j Q : ℤ} (hp : 0 < p) (hx : 0 ≤ x ∧ x < p)
 /-- The times when an integer arithmetic trajectory lies in a fixed interval
 form a contiguous subinterval of its index block. Both signs of d are allowed. -/
 theorem interval_positions (m : ℕ) (x d lo hi : ℤ) :
-    let A := (range m).filter (fun j => lo ≤ x + (j:ℤ)*d ∧ x + (j:ℤ)*d ≤ hi)
+    let A : Finset ℕ := (range m).filter (fun j : ℕ => lo ≤ x + (j:ℤ)*d ∧ x + (j:ℤ)*d ≤ hi)
     A = ∅ ∨ ∃ b e : ℕ, b ≤ e ∧ e < m ∧ A = Icc b e := by
   classical
   intro A
