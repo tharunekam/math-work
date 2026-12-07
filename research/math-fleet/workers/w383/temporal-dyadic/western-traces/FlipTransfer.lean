@@ -1,5 +1,4 @@
-prelude
-import Init.Omega
+import Init
 
 namespace Rule30SharpFlipTransfer
 
