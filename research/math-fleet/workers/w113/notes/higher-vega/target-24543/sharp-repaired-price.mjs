@@ -35,7 +35,7 @@ function rationalGreedyPortfolio(V,S,pol,y,raw) {
  return null;
 }
 
-export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null,onDual=null,activeColumnOracle=null,weightedSharpPolicies=null}={}) {
+export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedPolicies=null,onDual=null,activeColumnOracle=null,weightedSharpPolicies=null,portfolioMaster=null}={}) {
  const V=poly.vertices,N=V.length,n=poly.sites.length,idx=poly.sites.map((_,i)=>i),B=blocks(poly,adj),S=V.map(v=>v.reduce((s,x)=>s+x)),table=new Map();
  function mass(m){if(!table.has(m))table.set(m,Int32Array.from(V,v=>v.reduce((s,x,j)=>s+x*(m>>j&1),0)));return table.get(m);}
  const pol=[],signatures=new Set();
@@ -53,6 +53,7 @@ export function quickPriceCone(adj,poly,{extended=false,sharpPolicies=null,seedP
  }else{const pairs=[];for(const I of B.inds)for(const J of B.inds)if(!(I&J)&&S.every((s,h)=>2*(mass(I)[h]+mass(J)[h])>=s))pairs.push([I,J]);
  for(const [I,J] of pairs)insert(I,J,0);}
  function tryMaster(){
+ if(portfolioMaster)return portfolioMaster({V,S,n,pol,physicalTerm,LP,activeColumnOracle,nb:B.nb,sharpPolicies,weightedSharpPolicies});
  const m=pol.length,cache=new Map(),rows=[],cols=[],rowSet=new Set(),colSet=new Set();function ar(i,j){if(i<j)[i,j]=[j,i];const r=i*N+j;if(!rowSet.has(r)){rowSet.add(r);rows.push(r);}}
  const ac=k=>{if(!colSet.has(k)){colSet.add(k);cols.push(k);}};
  const raw=(i,j,k)=>{const {Y,D}=pol[k],u=i*n,v=j*n;let z=0;for(let t=0;t<n;t++)z+=Y[u+t]*D[v+t];return z;};

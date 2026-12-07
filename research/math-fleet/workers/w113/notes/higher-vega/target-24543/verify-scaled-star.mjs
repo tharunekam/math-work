@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {blocks,physicalAdj,verifySeedForest} from '../capacity-price-cones/generate-price-forest.mjs';
+import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
+import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs';
+import {originalPullChart} from './original-pull-chart.mjs';
+const read=name=>JSON.parse(readFileSync(name));
+const [source,certificate,updated,receipt]=process.argv.slice(2);
+const root=read(source),q=read(certificate),seed=read(new URL('price-forest.json',import.meta.url));
+assert.equal(q.index,root.index);const A=physicalAdj(),P=weightPoly(A,24543);verifySeedForest(seed,A);
+const chart=originalPullChart(seed,P,A,root,q.path);
+assert.equal(q.proof.method,'diagonal-dominance');assert.ok(q.proof.negative_pairs>0);
+assert.equal(q.proof.n,chart.vertices.length);
+const old=chart.node;
+if(old.pending){for(const k of Object.keys(old))delete old[k];Object.assign(old,q.proof);}
+else assert.deepEqual(old,q.proof);
+const result=verifyHardPricePacket({mask:24543,allowPending:true,cores:[root]},P,seed,A,{[seed.orbits[root.index]]:chart.rootVertices});
+assert.ok(result.diagonalLeaves>=1&&result.negativePairs>=q.proof.negative_pairs);
+if(updated)writeFileSync(updated,JSON.stringify(root)+'\n');
+if(receipt)writeFileSync(receipt,JSON.stringify(result)+'\n');
+console.log(JSON.stringify({index:q.index,path:q.path,node:process.version,chartCorners:q.proof.n,negativePairControls:q.proof.negative_pairs,chartTerms:q.proof.terms.length,total:result}));
