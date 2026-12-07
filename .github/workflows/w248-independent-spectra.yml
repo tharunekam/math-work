@@ -1,0 +1,55 @@
+name: W248 independent original whole signed spectra
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-independent-spectra.yml'
+      - 'research/math-fleet/workers/w248/geometry/independent-borel-spectrum.cpp'
+      - 'research/math-fleet/workers/w248/geometry/check-independent-native.mjs'
+permissions:
+  contents: read
+jobs:
+  independent:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 1026, cutoff: 42}
+          - {n: 1029, cutoff: 42}
+          - {n: 1105, cutoff: 44}
+          - {n: 1151, cutoff: 43}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248
+      - name: Compile and independently test full signed spectrum kernel
+        run: |
+          cd research/math-fleet/workers/w248/geometry
+          g++ -std=c++17 -O3 -o spectrum independent-borel-spectrum.cpp
+          node check-independent-native.mjs
+      - name: Reconstruct every original signed rank with no coefficient or diameter input
+        env:
+          LEVEL: ${{ matrix.n }}
+          CUTOFF: ${{ matrix.cutoff }}
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/receipt"
+          cd research/math-fleet/workers/w248/geometry
+          ./spectrum "$LEVEL" "$CUTOFF" > "$GITHUB_WORKSPACE/receipt/independent-$LEVEL.json"
+      - name: Check completed spectrum against independent archived ordinary signed BFS
+        env:
+          LEVEL: ${{ matrix.n }}
+        run: |
+          cd research/math-fleet/workers/w248/geometry
+          node crosscheck-independent-borel-output.mjs "$GITHUB_WORKSPACE/receipt/independent-$LEVEL.json"
+          cd "$GITHUB_WORKSPACE/receipt"
+          sha256sum *.json > pieces.sha256
+          git -C "$GITHUB_WORKSPACE" rev-parse HEAD > head.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-whole-spectrum-${{ matrix.n }}-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
