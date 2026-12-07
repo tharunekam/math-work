@@ -13,3 +13,19 @@ with sum 424. If every cyclic gap between successive occupied residues were cove
 Some smaller cycle lengths genuinely fail. For instance at \(m=94\) take the 41-row \((0,41)\), the 53-row \((41,0)\) and the 59-row \((0)\). Three rows have only two representatives available. Thus extending the unrestricted integer theorem to all moduli requires attention to wraparound.
 
 Conversely, successful verification at any single modulus implies the unrestricted integer assertion by projection. A hypothetical integer counterexample projects to a cyclic configuration with at most the same number of sites and the same row labels. This direction does not require the large-modulus bound.
+
+## A smaller uniform cutoff
+
+In fact every \(m\ge298\) suffices. This uses the positions occupied by a single row, in addition to the total length of the possible covering edges.
+
+Suppose \(m>220\) and \(k\) rows have a deficient union of \(s\le k-1\) sites. As above \(k\le13\) and \(s\le12\). Each participating prime is at least 11 since each smaller row has more than 12 terms. Any two different rows meet in at most one residue. Otherwise the signed differences between two shared residues along the two progressions are nonzero multiples of their respective primes, each of absolute value at most 110. They agree modulo \(m>220\), so they agree as integers. The product of the two primes exceeds 110.
+
+Fix a selected prime \(p\) and let \(h=\lfloor111/p\rfloor\). Its occupied points lie along an arc of length \(L=(h-1)p\) (for \(h=1\), take a single point). The exterior from the end of this arc around to its start has length \(m-L\). Its interior contains at most \(s-h\) occupied sites, so it is subdivided into at most \(s-h+1\) gaps. If every gap is crossed, these exterior gaps must all be covered by edges from other rows. Charging each to one such edge gives
+\[
+m\le L + B_{k-h}(D\setminus\{p\}),
+\]
+where \(B_t\) denotes the sum of the largest \(t\) edge lengths, counted with their row multiplicities. This works for every selected \(p\).
+
+Two further counts remove impossible row sets. For any \(\ell\) rows the union has size at least their total number of terms minus \(\binom{\ell}{2}\), since their pairwise intersections have size at most one. It suffices to test the \(\ell\) longest rows. Also the sum over the selected rows of \(\binom{h_p}{2}\) cannot exceed \(\binom{k-1}{2}\), since an unordered pair of distinct sites belongs to at most one row.
+
+The companion script enumerates all \(2^{17}-1\) nonempty subsets of the displayed prime list, uses only these necessary counts, then minimizes the cut bound over the selected rows. For \(k=4,5,6,7,8,9,10\) the respective maxima over the surviving families are \(143,184,217,246,279,290,297\). Every other cardinality is excluded by the counts. Thus a hypothetical cyclic counterexample for \(m\ge298\) has an uncovered gap and lifts to the integers. The integer computation then excludes it. The reported maxima are bounds on a counterexample modulus, not asserted examples.
