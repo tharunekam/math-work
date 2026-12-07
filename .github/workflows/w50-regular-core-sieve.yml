@@ -1,0 +1,87 @@
+name: W50 exact regular-core modular sieve
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: ['research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-core-stock/**', '.github/workflows/w50-regular-core-sieve.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-core-stock
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the required formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          lean --version
+          lake exe cache get
+          lake env python3 -c 'import os;from pathlib import Path;print("LEAN_PATH="+os.pathsep.join(str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].split(os.pathsep) if s))' >> "$GITHUB_ENV"
+          df -h "$GITHUB_WORKSPACE"
+      - name: Compile the finite checker and all 42 reflection-axis certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/regular-core-stock"
+          mkdir -p stock/receipts
+          cp "$root/"*.lean stock/
+          cd stock
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD > receipts/commit
+          git -C "$GITHUB_WORKSPACE/formal/.lake/packages/mathlib" rev-parse HEAD > receipts/mathlib
+          test "$(cat receipts/mathlib)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lean --version | tee receipts/lean-version
+          rg -q '819816b2e0a3' receipts/lean-version
+          sha256sum *.lean > receipts/source-hashes
+          status=0
+          for module in RegularCoreSieve RegularCore13 RegularCore14 RegularCore15; do
+            echo "lean -j1 -o $module.olean $module.lean" | tee "receipts/$module.log"
+            set +e
+            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "receipts/$module.log"
+            result=${PIPESTATUS[0]}
+            set -e
+            echo "exit=$result" | tee -a "receipts/$module.log"
+            if [ "$result" != 0 ]; then status=1; fi
+          done
+          test "$status" = 0
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          allowed={'propext','Quot.sound','Classical.choice'}
+          for n in (13,14,15):
+              s=Path(f'receipts/RegularCore{n}.log').read_text()
+              for j in (0,n-1):
+                  m=re.search(rf"'Erdos132.RegularCoreSieve.axis_{n}_{j}' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",s)
+                  if not m or {a.strip() for a in (m[1] or '').split(',') if a.strip()}-allowed:
+                      raise ValueError(f'axiom audit failed for {n}/{j}')
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-regular-core-stock-${{ github.run_attempt }}
+          path: stock/
+          retention-days: 30
