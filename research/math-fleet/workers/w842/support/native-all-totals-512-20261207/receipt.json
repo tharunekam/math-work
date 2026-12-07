@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "scope": "Independent native execution of original W842 all-totals-512 verifier and independent exact regeneration of the endpoint CSV; not a new mathematical coverage or Lean acceptance claim.",
+  "source_commit": "4d1a1ee83c883c1b1cb744defd6b44e6fa4eb3b2",
+  "source_root": "research/math-fleet/workers/w842/paired/large-target-sieve/affine-strip/",
+  "source_files": [
+    {
+      "path": "all-totals-512.mjs",
+      "git_blob": "40ee0bad2f778ea9acf5f1ec2feac353c0cfa6c7",
+      "sha256": "85cab005bef02a7dd612525136f564ba2ec731b5ed16d925c422b25d49a559d8",
+      "local_git_blob_matches": true
+    },
+    {
+      "path": "ratio-envelope.mjs",
+      "git_blob": "4fb0187c4dc253cc4b62d180645c6b0d96f73382",
+      "sha256": "f7883ba095590907a5ae0d4ba24229498f116b4f75bb75233291247191088464",
+      "local_git_blob_matches": true
+    },
+    {
+      "path": "all-totals-512.csv",
+      "git_blob": "1201639bc79f1a5881254c249e95f0e438ba4227",
+      "sha256": "26c220fe6796f7dbcc1bc4d5e7aa643b22789d1bd702333218b09e6a6de0bdb8",
+      "local_git_blob_matches": true
+    },
+    {
+      "path": "verified-all-totals-512.json",
+      "git_blob": "1c0ec0422502eb5aac1aac313497844665d031ff",
+      "sha256": "ffc1bd52bbffa9e06ebb22c8f92af1c58c09a4afcea460e2e0e9fca05d76c0b6",
+      "local_git_blob_matches": true
+    }
+  ],
+  "csv_regeneration": {
+    "path": "regenerate_csv.py",
+    "sha256": "30c87b10ab5edf4501c99b4e7712a5adb2f818b38fd0a1ac34335c6a6b59c29f",
+    "method": "Independently regenerate endpoints with previous-prime trial division and z=end-floor(q/5)-3, then compare Git blob and SHA-256 before executing unchanged native source.",
+    "rows": 1233,
+    "original_sha256": "26c220fe6796f7dbcc1bc4d5e7aa643b22789d1bd702333218b09e6a6de0bdb8",
+    "regenerated_sha256": "26c220fe6796f7dbcc1bc4d5e7aa643b22789d1bd702333218b09e6a6de0bdb8"
+  },
+  "command": "timeout 240 node all-totals-512.mjs",
+  "node": "v22.16.0",
+  "started_utc": "2026-12-07T18:44:14Z",
+  "ended_utc": "2026-12-07T18:44:32Z",
+  "elapsed_seconds": 17.87,
+  "user_seconds": 17.96,
+  "system_seconds": 0.29,
+  "maxrss_kb": 115796,
+  "exit": 0,
+  "stdout_git_blob": "1c0ec0422502eb5aac1aac313497844665d031ff",
+  "stdout_sha256": "ffc1bd52bbffa9e06ebb22c8f92af1c58c09a4afcea460e2e0e9fca05d76c0b6",
+  "expected_sha256": "ffc1bd52bbffa9e06ebb22c8f92af1c58c09a4afcea460e2e0e9fca05d76c0b6",
+  "stdout_matches_expected_byte_for_byte": true,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tested_gaps": 93597527,
+  "product_bands": 6624,
+  "crt_bands": 8172,
+  "intervals": 1233,
+  "lower": 7998339,
+  "upper": 11999742,
+  "transport": "GitHub connector retrieval and local byte reconstruction; all four input Git blob identities compared before execution. Original verifier and dependency unchanged.",
+  "attribution": "Original construction and verification authorship stays with the pinned worker source and original credited contributors."
+}
