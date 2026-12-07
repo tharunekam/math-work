@@ -1,0 +1,1 @@
+The integer recurrence and numerical certificate are archived in `weighted-transfer4096`. The authoritative Lean module is `../../FleetHelpers/SignedThirteen4096.lean` (Git blob `a442d1d8648494c8522e50d4438f435c22dd599d`), with the base case correction. It was checked on comparison compiler 4.36.0. The pinned upstream replay is pending.

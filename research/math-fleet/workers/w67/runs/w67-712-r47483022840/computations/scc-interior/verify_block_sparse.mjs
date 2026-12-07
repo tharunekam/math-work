@@ -1,0 +1,6 @@
+function checkSparse(){let seed=712731;const rand=n=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)>>>3)%n;let graphs=0,rows=0,reductions=0,removed=0,maxUnion=0;for(let q=0;q<3000;q++){let m=2+rand(17),n=4+rand(90),s=1+rand(10),t=1+rand(m*s),k=Math.ceil(t/s),a=Array.from({length:n},()=>s+rand(12)),b=Array.from({length:m},()=>1+rand(10)),bits=Array.from({length:m},()=>Array.from({length:n},()=>rand(4)<2));let S=new Set();for(const e of bits){let got=0;for(let i=0;i<n&&got<k;i++)if(e[i]){S.add(i);got++;}}if(S.size>m*k)throw Error("cardinality");let d0=0,d1=0;for(let j=0;j<m;j++){let v0=0,v1=0;for(let i=0;i<n;i++)if(bits[j][i]){v0+=a[i];if(S.has(i))v1+=a[i];}if(Math.min(t,v0)!==Math.min(t,v1))throw Error("capped B mass");d0+=b[j]*Math.max(0,t-v0)**2;d1+=b[j]*Math.max(0,t-v1)**2;rows++;}
+ for(let i=0;i<n;i++){let u=0;for(let j=0;j<m;j++)if(!bits[j][i])u+=b[j];const cost=a[i]*Math.max(0,t-u)**2;d0+=cost;if(S.has(i))d1+=cost;}
+ if(d1>d0)throw Error("deficit monotonicity");graphs++;if(S.size<n){reductions++;removed+=n-S.size;}maxUnion=Math.max(maxUnion,S.size);}
+ return {graphs,rows,strict_support_reductions:reductions,total_removed:removed,maximum_retained:maxUnion,seed:712731};}
+
+console.log(JSON.stringify(checkSparse(), null, 2));
