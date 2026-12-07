@@ -31,16 +31,16 @@ function pairCase(opt,exchange,shapes,allShapes){
  return {q,h,n,m,b,exchange,large:A.length,small:B.length,far,near,holes};
 }
 
-function pairShard(inventory,start,end){
+function pairShard(inventory,start,end,requireExclusion=true){
  const opts=inventory.spec.combos.filter(z=>z.parts.length===2);
  if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>opts.length)throw Error('invalid interval');
  const rows=[];
  for(let i=start;i<end;i++){const z=opts[i],equal=z.parts[0]===z.parts[1]&&z.sizes[0]===z.sizes[1];
    for(const swapped of equal?[false,true]:[false]){const r=pairCase(z,swapped,shapes,allShapes);
-     if(r.far.unresolved||r.near.withBoth)throw Error('surviving pair '+JSON.stringify(r));
+     if(requireExclusion&&(r.far.unresolved||r.near.withBoth))throw Error('surviving pair '+JSON.stringify(r));
      rows.push({index:i,...r});}}
  return {K:inventory.spec.K,start,end,rows};
 }
 if(require.main===module){const [K,start,end]=process.argv.slice(2).map(Number);
- console.log(JSON.stringify(pairShard(require('./reflected-inventory-'+K+'.json'),start,end)));}
+ console.log(JSON.stringify(pairShard(require(K===36?'./reflected-disconnected-inventory-36.json':'./reflected-inventory-'+K+'.json'),start,end)));}
 module.exports={pairShard};

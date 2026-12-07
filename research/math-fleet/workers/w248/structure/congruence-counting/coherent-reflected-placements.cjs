@@ -60,7 +60,9 @@ function nearScreen(Ashapes,Bshapes,q,r,na,nb,low,high,orientations=[1,-1],respe
        if(!rot.length)continue;stats.withRot++;
        for(const h of candidates){const k=tr(h);if(h===I||k!==2&&k+2<1025)continue;
          const outside=coverage(h);if(outside)trans.push([h,outside]);}
-       if(!trans.length)continue;stats.withBoth++;
+       if(!trans.length)continue;
+       const joint=require('./simultaneous-integral-marks.cjs').simultaneousMarks(A.map(i=>mat[i]),X.map(i=>mat[i]),Y.map(i=>mat[i]),budget);
+       stats.looseBoth=(stats.looseBoth||0)+1;if(!joint.survivors.length)continue;stats.withBoth++;
        for(const [u,e]of rot)for(const [v,f]of trans){
          const trace=tr(mul(u,v));stats.maxProductTrace=Math.max(stats.maxProductTrace,trace);
          if(trace!==1&&trace+1<1025)continue;
