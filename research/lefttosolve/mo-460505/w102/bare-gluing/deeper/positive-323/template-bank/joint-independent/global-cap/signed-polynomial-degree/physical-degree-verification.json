@@ -1,0 +1,93 @@
+{
+  "source_commit": "00e1eed66cc3f14107d180674986ce3a481bbbd7",
+  "data_source": "b64214ec2bc8459016e98b38bdd3a4be5cb333ce",
+  "local_signed_enumeration": {
+    "commit": "ab8f88eaf1cd5aaa1750096eb008e6db0b2f80e6",
+    "git_blob": "565c259d74d0d299cfd02554791a2b7601abf473",
+    "path": "research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/enumerate-vector-host-signs.mjs"
+  },
+  "source_sha256": {
+    "certify-bare-sextic.py": "6afb7fa384a705cc97335110c41a8272818f0384426c3619d7945168fbb1342a",
+    "bare-sextic-certificates.json": "d995fa2f3e3ca4489cd0384b7dc917c177e02a3e25a0f5eaa6823ff14ff304e5",
+    "verify-bare-sextic.mjs": "4741994241245ef7934285bb7d5cb52dc0a69591cafe5f170b10aa6adbbcde04",
+    "affine-dependence-certificate.json": "060e20e70b748da425bacb53041de2aedecca1a38f3cd589d7d88d3d21686f3e",
+    "verify-affine-dependences.mjs": "90a97cf625a016a3006f5657d023e06e6f7fd2178d64737dc43281163185610f",
+    "verify-hole-quartic.mjs": "9358332963377700a1d1427131268d0428de01ec33d180f4b6a1793af7bd475a",
+    "BARE-SEXTIC-INTERPOLATION.md": "67c13a1d93081f4265d5bbb5c8b45bf026918dcf8f5a050ca572f8ee1f03e2af",
+    "HOLE-QUARTIC-NORMAL-FORM.md": "6d54a97dfc1672c44506e2ece0de98ccb242b605976f3f4ce29c52354fbf7865"
+  },
+  "commands": [
+    {
+      "command": "python3 certify-bare-sextic.py > /tmp/w102-bare-sextic.json; cmp /tmp/w102-bare-sextic.json bare-sextic-certificates.json",
+      "sha256": "d995fa2f3e3ca4489cd0384b7dc917c177e02a3e25a0f5eaa6823ff14ff304e5",
+      "independently_compared_complete_json": true
+    },
+    {
+      "command": "node verify-bare-sextic.mjs",
+      "exit_status": 0,
+      "stdout": {
+        "bare_zero_extension_moments": 196,
+        "bare_zero_extension_degree": 12,
+        "dual_identities": 203,
+        "interpolant_terms": 107,
+        "physical_signed_points": 219,
+        "scalar_projections": 2186,
+        "minimum_interpolation_degree": 6
+      }
+    },
+    {
+      "command": "node verify-affine-dependences.mjs",
+      "exit_status": 0,
+      "stdout": {
+        "affine_dependencies": 2,
+        "column_contrasts": 7,
+        "distinct_fibres": 25,
+        "original_signed_directions": 75,
+        "nonzero_linear_functionals_separated": 2186
+      }
+    },
+    {
+      "command": "node verify-hole-quartic.mjs ../../../../nonvector-plane-1/bare-after-39/enumerate-vector-host-signs.mjs",
+      "exit_status": 0,
+      "stdout": {
+        "signed_models": 3744,
+        "coordinate_checks": 101088,
+        "signed_quadratic_moment_checks": 67392,
+        "local_polynomial": "sum_i t_i*x_(i-1)^2*(1-x_(i+1)^2)",
+        "global_top_tensor": "sum_t t tensor t tensor t"
+      }
+    }
+  ],
+  "immutable_source_readback_and_execution": {
+    "exact_degree": {
+      "bare_zero_extension_moments": 196,
+      "bare_zero_extension_degree": 12,
+      "dual_identities": 203,
+      "interpolant_terms": 107,
+      "physical_signed_points": 219,
+      "scalar_projections": 2186,
+      "minimum_interpolation_degree": 6
+    },
+    "affine": {
+      "affine_dependencies": 2,
+      "column_contrasts": 7,
+      "distinct_fibres": 25,
+      "original_signed_directions": 75,
+      "nonzero_linear_functionals_separated": 2186
+    },
+    "local": {
+      "signed_models": 3744,
+      "coordinate_checks": 101088,
+      "signed_quadratic_moment_checks": 67392,
+      "local_polynomial": "sum_i t_i*x_(i-1)^2*(1-x_(i+1)^2)",
+      "global_top_tensor": "sum_t t tensor t tensor t"
+    }
+  },
+  "lean": {
+    "source_commit": "00e1eed66cc3f14107d180674986ce3a481bbbd7",
+    "request_commit": "bb302546a89c5a8910462768b80098ea8bd29423",
+    "run": 47722981436,
+    "status": "queued at submission; this numerical receipt makes no claim of a completed Lean run"
+  },
+  "scope": "Physical degree/cycle certificates for specimen 323 and its classified local signed host tables."
+}
