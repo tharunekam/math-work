@@ -29,9 +29,16 @@ def classify(record):
             assert max(anchors)+width-1<192
             if not all(any(a+j in points for a in anchors) for j in range(width)): continue
             anchors=tuple(sorted(anchors))
-            q=next(p for p in (3,5) if len({a%p for a in anchors})==p)
-            starts=sorted(a+q for a in anchors if a+q>=5 and all(is_odd_prime(a+q-b) for b in anchors))
-            tuples[anchors]={"anchors":list(anchors),"q":q,"starts":starts}
+            q=next((p for p in (3,5,7) if len({a%p for a in anchors})==p),None)
+            if q is not None:
+                starts=sorted(a+q for a in anchors if a+q>=5 and all(is_odd_prime(a+q-b) for b in anchors))
+                tuples[anchors]={"anchors":list(anchors),"q":q,"starts":starts}
+            else:
+                # All three resulting constellations have a first realization below 12,100.
+                finder=(n for n in range(max(5,max(anchors)+3),12100)
+                        if all(is_odd_prime(n-a) for a in anchors))
+                first=next(finder)
+                tuples[anchors]={"anchors":list(anchors),"q":None,"first_realization":first}
     result=[tuples[a] for a in sorted(tuples)]
     return {"width":width,"anchor_parity":parity,"maximal_covers":len(finite["covers"]),
             "enumeration_calls":finite["calls"],"possible_anchor_tuples":result}
