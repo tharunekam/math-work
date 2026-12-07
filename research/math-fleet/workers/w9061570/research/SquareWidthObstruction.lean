@@ -89,4 +89,77 @@ theorem cube_full_maximum_prime_bound {q D : Nat}
       simpa only [← Nat.mul_assoc] using hu
     omega
 
+private theorem linear_le_shifted_binary (n : Nat) : n+34 ≤ 34*2^n := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.pow_succ]
+    omega
+
+/-- The universal positive-gain budget bounds every exponent of a powerful
+fixed point by 33, independently of its largest prime. -/
+theorem powerful_exponent_at_most_thirty_three {p a : Nat} (hp : 2 ≤ p)
+    (hbound : p^a*402245102011858274169 < 100*10^27*p*a) : a ≤ 33 := by
+  by_cases ha : a ≤ 33
+  · exact ha
+  · have ha34 : 34 ≤ a := by omega
+    have hlinear : a ≤ 34*2^(a-34) := by
+      have h := linear_le_shifted_binary (a-34)
+      simpa only [show a-34+34=a by omega] using h
+    have hbase : 100*10^27*34 ≤ 402245102011858274169*2^33 := by decide
+    have hfirst := Nat.mul_le_mul_left (100*10^27) hlinear
+    have hsecond := Nat.mul_le_mul_right (2^(a-34)) hbase
+    have ht : 100*10^27*a ≤ 402245102011858274169*2^(a-1) := by
+      calc
+        100*10^27*a ≤ (100*10^27*34)*2^(a-34) := by
+          simpa only [Nat.mul_assoc] using hfirst
+        _ ≤ (402245102011858274169*2^33)*2^(a-34) := hsecond
+        _ = 402245102011858274169*2^(a-1) := by
+          rw [Nat.mul_assoc, ← Nat.pow_add, show 33+(a-34)=a-1 by omega]
+    have hpower := Nat.mul_le_mul_left 402245102011858274169 (Nat.pow_le_pow_left hp (a-1))
+    have hthird := Nat.mul_le_mul_right p (Nat.le_trans ht hpower)
+    have hfactor : p^(a-1)*p=p^a := by
+      rw [← Nat.pow_succ, show (a-1).succ=a by omega]
+    have hthird' : 100*10^27*a*p ≤ 402245102011858274169*(p^(a-1)*p) := by
+      simpa only [Nat.mul_assoc] using hthird
+    rw [hfactor] at hthird'
+    have hreverse : 100*10^27*p*a ≤ p^a*402245102011858274169 := by
+      simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using hthird'
+    omega
+
+/-- After the width bound and leading even block are applied, the sharpened
+gain budget forces every repeated exponent to be at most 24. -/
+theorem even_powerful_exponent_at_most_twenty_four {p a : Nat} (hp : 2 ≤ p)
+    (hbound : p^(a-2)*402245102011858274169 < 3*10^27) : a ≤ 24 := by
+  by_cases ha : a ≤ 24
+  · exact ha
+  · have ha25 : 25 ≤ a := by omega
+    have ht : 1 ≤ p^(a-25) := Nat.one_le_pow _ _ (by omega)
+    have h₁ : 2^23 ≤ p^23 := Nat.pow_le_pow_left hp 23
+    have h₂ : p^23 ≤ p^(a-2) := by
+      have h := Nat.mul_le_mul_left (p^23) ht
+      simpa only [Nat.mul_one, ← Nat.pow_add, show 23+(a-25)=a-2 by omega] using h
+    have hconstant : 3*10^27 ≤ 2^23*402245102011858274169 := by decide
+    have hscaled := Nat.mul_le_mul_right 402245102011858274169 (Nat.le_trans h₁ h₂)
+    have := Nat.le_trans hconstant hscaled
+    omega
+
+/-- An odd powerful fixed point also omits the positive contribution of prime
+two, leaving the smaller universal exponent bound 14. -/
+theorem odd_powerful_exponent_at_most_fourteen {p a : Nat} (hp : 3 ≤ p)
+    (hbound : 5*p^(a-2)*402245102011858274169 < 2*10^27) : a ≤ 14 := by
+  by_cases ha : a ≤ 14
+  · exact ha
+  · have ha15 : 15 ≤ a := by omega
+    have ht : 1 ≤ p^(a-15) := Nat.one_le_pow _ _ (by omega)
+    have h₁ : 3^13 ≤ p^13 := Nat.pow_le_pow_left hp 13
+    have h₂ : p^13 ≤ p^(a-2) := by
+      have h := Nat.mul_le_mul_left (p^13) ht
+      simpa only [Nat.mul_one, ← Nat.pow_add, show 13+(a-15)=a-2 by omega] using h
+    have hconstant : 2*10^27 ≤ 5*3^13*402245102011858274169 := by decide
+    have hscaled := Nat.mul_le_mul_right 402245102011858274169
+      (Nat.mul_le_mul_left 5 (Nat.le_trans h₁ h₂))
+    have := Nat.le_trans hconstant hscaled
+    omega
+
 end OeisA67599Research
