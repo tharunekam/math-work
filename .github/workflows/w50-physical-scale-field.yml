@@ -1,0 +1,87 @@
+name: Check squared-distance field invariance and its sharp five-site exceptions
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-physical-scale-field.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/physical-scale-field-manifest.json
+permissions:
+  contents: read
+concurrency:
+  group: w50-physical-scale-field
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: 1
+      W50_SOURCE_MANIFEST: checks/physical-scale-field-manifest.json
+    steps:
+      - name: Read the exact metric and algebraic sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the original planar Gram identities
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd2114a9527b27e4a950710d2a00e04ae5a3691a
+          path: fleet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+          persist-credentials: false
+      - name: Read the original six-site Ramsey and middle-point obstruction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4443db98f3dab8ca4468b0ef5d58ab97003fc0b4
+          path: sixgraph
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$RUNNER_TEMP/lean-version.txt"
+      - name: Restore the exact source import closures
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Algebra.Order.Archimedean.Basic Mathlib.Tactic.FinCases Mathlib.Algebra.QuadraticAlgebra.Basic Mathlib.Algebra.Field.Subfield.Basic Mathlib.Algebra.Ring.GrindInstances Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Data.Fintype.EquivFin Mathlib.Data.Real.Basic Mathlib.Data.Real.Sqrt Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Positivity Mathlib.Tactic.Ring
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Kernel-check the quadratic palette field and geometric modules
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_positive_powers_macos.py
+      - name: Preserve exact source hashes and raw kernel output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-scale-fields-lean-4.33.1
+          path: results/
+          if-no-files-found: ignore
+          retention-days: 7
