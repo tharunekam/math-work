@@ -7,12 +7,12 @@
     "errors": 0,
     "warnings": 2,
     "new_source_warnings": 0,
-    "infos": 3,
+    "infos": 5,
     "process_exit_code": null,
     "note": "The web editor exposes diagnostics, not a process exit code. This is a comparison receipt; the project pin is Lean 4.33.1."
   },
-  "observed_utc": "2026-12-07 08:03:35 UTC",
-  "resume_role": "A projective supporting line's two affine tails have the same pair of neighboring chamber representatives with opposite signs.",
+  "observed_utc": "2026-12-07 08:05:59 UTC",
+  "resume_role": "Two regular parameters on an actual supporting line have exactly the same unordered pair of projective chamber neighbors if and only if they enclose no intersection or all intersections.",
   "upstream": {
     "repo": "lefttosolve2/open-math-agents",
     "ref": "def3976f019e278b2142b7f9f83e6916f1589aff",
@@ -62,13 +62,13 @@
     },
     {
       "path": "deletion/ProjectiveSeam.lean",
-      "ref": "f55f1cc2bec7d1e1a69878fa3a6c24d7a216566a",
-      "sha256": "fd25d0abc0ad97eed55f8c26bb9b486137344930fb64c5d6a14ea2d6084d8d03",
+      "ref": "9498a07831ef94e5b588bd577663309681dcef12",
+      "sha256": "8ee7000793500afc842e439806e62a2a99bc7dc4520f76865a8bfbd129b945b8",
       "remove_prefix": "import ProjectiveVertexFaces\n"
     }
   ],
-  "checker_input_utf8_bytes": 85941,
-  "checker_input_sha256": "c27546313b5dda0831bf65c7b29526cdcbfba320058d7f9f1415d7eabdae7a9e",
+  "checker_input_utf8_bytes": 90460,
+  "checker_input_sha256": "2032f4c80b6d81b7c4cbbed9d6cd331bc14d0f1a38089b7cafa9d246c47c5f38",
   "warnings": [
     {
       "line": 40,
@@ -88,7 +88,9 @@
   "axiom_queries": [
     "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.exists_tail_bounds",
     "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.opposite_tail_patterns",
-    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_tail_chambers"
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_tail_chambers",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_eq_cases",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.edgePair_eq_iff"
   ],
   "axiom_reports": {
     "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.exists_tail_bounds": [
@@ -102,6 +104,16 @@
       "Quot.sound"
     ],
     "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_tail_chambers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_eq_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.edgePair_eq_iff": [
       "propext",
       "Classical.choice",
       "Quot.sound"
