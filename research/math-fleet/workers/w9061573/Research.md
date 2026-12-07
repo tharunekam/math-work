@@ -17,6 +17,17 @@ The positive arguments control the contribution of new hits *outside previous ex
 
 The remaining step is to control cumulative first-hit mass for unrestricted highly composite moduli and arbitrary residues, or to construct a single infinite family whose upper and lower logarithmic averages differ. Finite numerical discrepancies do not provide such an infinite family.
 
+## Translations and first-hit periods
+
+Fix a residue family. Let \(\beta\) be the Haar measure of its full union and \(\Lambda\) the limsup of the maximum deleted harmonic fraction over common profinite translates.
+
+* **Extrema on prescribed digits.** Specify one lift for each allowed residue modulo every prime. If the number of excluded digits is subpolynomial in the prime, every nonempty relative open subset of the resulting product approaches both global harmonic extrema. Polynomial exclusion with exponent below one still preserves a positive fraction of any strict upper excess. The ordinary counting theorem allows exponents tending to one under the condition in its statement. [Wide sections](WideSections.md) gives the quantitative statements. [Restricted translations](RestrictedTranslations.md) gives a direct proof under a smaller digit bound. [Sparse pinned coordinates](SparsePinnedCoordinates.md) treats infinitely many fixed prime-adic values.
+* **Averages on a prescribed product.** For independent uniform allowed digits, the ordinary and harmonic fractions converge in mean to \(\beta\) when the fraction of forbidden digits is \(o(\log\log p/\log p)\). Both lower densities equal \(\beta\) almost surely. The proof allows arbitrary distributions above each first digit and includes a maximal estimate. [Product recovery](SectionRecovery.md)
+* **A strict excess would have many oscillating translations.** If \(\Lambda>\beta\), a compact set of phases attaining both extrema carries a probability that assigns at most \(\exp(-m/\log m)\) to each residue class modulo \(\operatorname{lcm}(1,\ldots,m)\) for all large \(m\). [Extremal translations](ExceptionalTranslationCapacity.md) A separate [prime-block estimate](PrimeBlockSimulation.md) quantifies the modulus size needed to reproduce a synchronized digit event with its small Haar footprint under the original activation rule.
+* **Short periods in first-hit sets.** For each fixed \(a<\sqrt3/2\) with \(a\ge0\), the original moduli \(q\) admitting a full cylinder of period at most \(q\exp(a\sqrt{\log q\,\log\log q})\) anywhere in their first-hit set have summable reciprocals. Their entire activated union has ordinary density. The proof uses the disjoint-progression estimate of de la Bretèche, Ford and Vandehey. [Packing proof and dyadic refinement](DisjointCertificates.md) · [Cutoff-dependent certificates](AdaptiveCertificates.md)
+
+The unrestricted question still requires an argument for arbitrary residues at every center. Mean convergence on a prescribed product and the conditional existence of exceptional translates address different quantifiers.
+
 ## Reproducible formal results
 
 | Source | Statement checked |
@@ -29,6 +40,10 @@ The remaining step is to control cumulative first-hit mass for unrestricted high
 | [Hazard.lean](Hazard.lean), [SoftGuard.lean](SoftGuard.lean) | Finite first-hit accounting, stopping charges, independent marking and preservation of a uniform discrepancy by weighted averaging |
 | [Fiber.lean](Fiber.lean) | Exact delayed activation on an integer fiber and divisibility of the quotient period |
 | [Conditional.lean](Conditional.lean) | A specific two-child failure after conditioning on the measured old-survivor harmonic mass, using exact rational arithmetic |
+| [TranslationCost.lean](TranslationCost.lean) | Translation discrepancy witnesses, unique delayed-ray indexing and the scaled reciprocal budget |
+| [Erdos25FirstHitRays.lean](Erdos25FirstHitRays.lean) | First-hit cell activation, early representatives, ray indices, divisibility and disjointness of certificate periods |
+
+The [second published-source replay](December7KernelReplay.json) verifies the two new sources at commit `8c6e7c6dfac8f1fe52c4c6fd3213946df96c6665` against the same pinned project. It contains the exact commands, file hashes, stdout, exit codes, and the axiom inventory for fourteen named theorems.
 
 Each source is standalone. From the target Formal Conjectures checkout run `lake env lean /absolute/path/to/Source.lean`. The native toolchain is Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. All 11 source blobs at commit `773c3cffa2315520e51ec4c049d2272f411e9905` were fetched anew from the worker branch and compiled independently. All 11 exited zero. The [published-source replay](PublishedLeanReplay.json) records each Git blob, SHA-256, exact command, Lean output, and exit status. The [common-period tests](collision-exhaustive.txt), [mixed-parent progression tests](natural-cofactor-checks.txt), and [exact conditional checks](conditional-survivors-checks.txt) use finite arithmetic and have a narrower scope than the analytic results.
 
