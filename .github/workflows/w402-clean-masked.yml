@@ -1,0 +1,125 @@
+name: Check both corrected complete Erdos 64 graph proofs on their exact clean trees
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-clean-masked.yml'
+      - 'research/math-fleet/workers/w402/checker/clean-masked/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: leaf
+            os: windows-2025
+          - lane: root
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 145
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      WORKER: evidence/research/math-fleet/workers/w402
+      LANE: ${{ matrix.lane }}
+    steps:
+      - name: Preserve exact Lean source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/checker/clean-masked/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 1887fa2ac2477c6d432bedeb9e594a2d2a91ef88
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w402/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          ref: fd3bc18f93b352967092b69305cc0645f8c28f1f
+          repository: lefttosolve2/open-math-agents
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original-planner
+          ref: a6efd0f8dfd45c97090c316596eae9c0ac1c6193
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+      - name: Preserve the earlier original linter verdict and archive
+        if: matrix.lane == 'leaf'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w402/checker/clean-masked/historical.py
+      - name: Recheck the immutable protected checkpoint with the original planner
+        if: matrix.lane == 'leaf'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py harness/research/math-fleet/workers/w402/checker/clean-masked/heartbeat.json original-planner/tools/agent_claims.py heartbeat-receipt
+      - name: Reconstruct the four exact prerequisites and registered leaf and verify every locked dependency
+        id: prepare
+        run: python -X utf8 -I harness/research/math-fleet/workers/w402/checker/clean-masked/prepare.py
+      - name: Check the packed ordinary degree lemma independently on its pinned compiler
+        if: matrix.lane == 'leaf'
+        continue-on-error: true
+        run: python -X utf8 -I harness/research/math-fleet/workers/w402/checker/clean-masked/sidecar.py (Join-Path $env:W402_LEAN_BIN 'lean.exe')
+      - name: Install the POSIX Python and GNU timeout used by the original checker
+        run: |
+          $msys = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys)) { throw 'MSYS2 Bash is unavailable' }
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run each unmodified upstream checker and archive its exact verdict
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w402/checker/clean-masked/stock.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-clean-${{ matrix.lane }}-${{ github.run_id }}
+          path: |
+            result/
+            heartbeat-receipt/
+            historical/
+          if-no-files-found: error
+          retention-days: 30
