@@ -35,7 +35,7 @@ theorem sharded_eq (marked : Marked)
       funext a s i ds
       cases hm : marked m a s i ds with
       | false => simpa [hm] using ih a s i ds
-      | true => simp [hm, ← ih a s i ds, hknown m a s i ds hm]
+      | true => simp [← ih a s i ds, hknown m a s i ds hm]
     intro a s i ds
     change layer m a s i ds _ = layer m a s i ds (verify m)
     rw [hf]

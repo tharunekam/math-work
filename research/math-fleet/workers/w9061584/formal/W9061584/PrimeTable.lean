@@ -1,4 +1,4 @@
-import W9061584.Evaluator
+import W9061584.SmallSound
 
 namespace W9061584.Search
 
@@ -90,30 +90,8 @@ theorem smallFactor_finds {r m p : ℕ} (hp : p.Prime) (hpR : p ∣ r)
     (least : ∀ q : ℕ, q.Prime → q ∣ r → p≤q) (hpow : p^(max 3 m) ≤ r)
     (fuel i : ℕ) (before : ∀ k, k<i → primeAt k ≠ p) {q : ℕ}
     (hfind : smallFactor r m fuel i = some q) : q=p := by
-  induction fuel generalizing i with
-  | zero => simp [smallFactor] at hfind
-  | succ f ih =>
-    by_cases invalid : primeAt i<2
-    · simp [smallFactor, invalid] at hfind
-    obtain ⟨hprime, hle⟩ := primeAt_barrier hp before (by omega)
-    have room : ¬ r < (primeAt i)^(max 3 m) :=
-      not_lt_of_ge ((Nat.pow_le_pow_left hle _).trans hpow)
-    by_cases hit : r % primeAt i=0
-    · have eqp : primeAt i=p :=
-        le_antisymm hle (least _ hprime (Nat.dvd_of_mod_eq_zero hit))
-      have he : primeAt i=q := by simpa [smallFactor,invalid,room,hit] using hfind
-      exact he.symm.trans eqp
-    · have next : smallFactor r m f (i+1) = some q := by
-        simpa [smallFactor,invalid,room,hit] using hfind
-      refine ih (i+1) ?_ next
-      intro k hk
-      by_cases he : k=i
-      · subst k
-        intro eqp
-        apply hit
-        rw [eqp]
-        exact Nat.mod_eq_zero_of_dvd hpR
-      · exact before k (by omega)
+  exact smallFactor_correct (fun j hprev hlo => primeAt_barrier hp hprev hlo)
+    hpR (fun u hu hup hd => (not_lt_of_ge (least u hu hd)) hup) hpow fuel i before q hfind
 
 theorem primeScan_exhaustion (cont : ℕ → ℕ → ℕ → Bool) (a s left fuel i : ℕ)
     (hfloor : ∀ j, i≤j → j+left+1≤primes.size → viable a s j (left+1)=true) :
