@@ -37,12 +37,12 @@ theorem equality_iff {p q x y : ℂ} (xu : ‖x‖=1) (yu : ‖y‖=1) :
       rw [square p x xu,square q y yu]
       linear_combination zero
     have realEq := Complex.ofReal_injective eq
-    nlinarith only [realEq,dist_nonneg p x,dist_nonneg q y]
+    nlinarith only [realEq,(dist_nonneg : 0 ≤ dist p x),(dist_nonneg : 0 ≤ dist q y)]
 
 /-- Any finite universal bound on inhomogeneous diamond zeros transfers
 to actual ordered spoke coincidences, with all five coefficient nonzero
 conditions proved from the physical observer hypotheses. -/
-theorem ordered_bound (S : Finset (ℂ×ℂ)) (p q : ℂ) (pn : p≠0) (qn : q≠0)
+theorem ordered_bound (S : Finset (Prod ℂ ℂ)) (p q : ℂ) (pn : p≠0) (qn : q≠0)
     (unequal : ‖p‖≠‖q‖) (units : ∀e∈S,‖e.1‖=1 ∧ ‖e.2‖=1) (N : ℕ)
     (zeros : ∀A B C E H : ℂ,A≠0 → B≠0 → C≠0 → E≠0 → H≠0 →
       (S.filter (fun e => diamond A B C E H e.1 e.2=0)).card≤N) :
@@ -66,26 +66,7 @@ theorem ordered_bound (S : Finset (ℂ×ℂ)) (p q : ℂ) (pn : p≠0) (qn : q�
   obtain ⟨inside,hit⟩ := mem_filter.mp he
   exact mem_filter.mpr ⟨inside,(equality_iff (units e inside).1 (units e inside).2).mp hit⟩
 
-/-- Equality with an old chord rewrites to a nonconstant Laurent trace
-on the actual regular-polygon site. -/
-theorem old_trace {p x y : ℂ} (xu : ‖x‖=1) (yu : ‖y‖=1) (same : dist p x=dist 1 y) :
-    y+y⁻¹=(1-p*conj p)+conj p*x+p/x := by
-  have e := (equality_iff xu yu).mp same
-  simp only [diamond,map_one,mul_one,one_mul,one_div] at e
-  linear_combination e
-
-theorem shifted {p : ℂ} (nonunit : ‖p‖≠1) : 1-p*conj p≠0 := by
-  intro zero
-  have realPart := sub_eq_zero.mp zero
-  rw [Complex.mul_conj] at realPart
-  have rn : (1 : ℝ)=Complex.normSq p := Complex.ofReal_injective realPart
-  rw [Complex.normSq_eq_norm_sq] at rn
-  apply nonunit
-  nlinarith only [rn,norm_nonneg p]
-
 end Erdos132.DiamondPhysical
 #print axioms Erdos132.DiamondPhysical.square
 #print axioms Erdos132.DiamondPhysical.equality_iff
 #print axioms Erdos132.DiamondPhysical.ordered_bound
-#print axioms Erdos132.DiamondPhysical.old_trace
-#print axioms Erdos132.DiamondPhysical.shifted
