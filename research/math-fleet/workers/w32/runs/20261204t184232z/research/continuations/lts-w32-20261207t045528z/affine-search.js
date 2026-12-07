@@ -36,7 +36,7 @@ function runAffineSearch() {
   for(const W of [3,4,5]){
     const {D,Q,H,idx}=build(W),grid=Array.from({length:W*W},(_,i)=>[i%W,Math.floor(i/W)]);
     const cases=new Map();let masks=0;
-    function insert(A,B){masks++;let I=diff(A,B,idx),k=key(I);if(!cases.has(k))cases.set(k,{I,A,B,count:0});cases.get(k).count++}
+    function insert(A,B){masks++;let I=diff(A,B,idx),k=A.length+":"+key(I);if(!cases.has(k))cases.set(k,{I,A,B,count:0});cases.get(k).count++}
     if(W===3){for(let hole=0;hole<9;hole++){let p=grid.filter((_,i)=>i!==hole);combos(7,3,J=>{let S=new Set([0,...J.map(j=>j+1)]);insert(p.filter((_,i)=>S.has(i)),p.filter((_,i)=>!S.has(i)))})}}
     if(W===4){combos(15,7,J=>{let S=new Set([0,...J.map(j=>j+1)]);insert(grid.filter((_,i)=>S.has(i)),grid.filter((_,i)=>!S.has(i)))})}
     if(W===5){for(let n of [8,10,12])for(let s=0;s<48;s++){let p=grid.slice();for(let i=p.length-1;i>0;i--){let j=rng(i+1);[p[i],p[j]]=[p[j],p[i]]}insert(p.slice(0,n),p.slice(n,2*n))}
