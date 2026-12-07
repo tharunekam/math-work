@@ -1,0 +1,158 @@
+{
+  "run": 47891982601,
+  "job": 146884396128,
+  "buildCommit": "5656610a3d5fc4aa3015d45424f6e8229290357a",
+  "artifactZipSha256": "4fe7cbdc83f6273cc2a57ec359faf3873ed768cdf6892cc3257d52ca37fc8f57",
+  "command": "lean -o <module>.olean <module>.lean",
+  "outputs": [
+    {
+      "name": "TraceDoubling",
+      "source": {
+        "name": "TraceDoubling",
+        "checkout": "provider",
+        "commit": "b16dbb5fb706f6fe62ec8edfc4ccf2890bc31d78",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceDoubling.lean",
+        "sha256": "10bb2c42e8ee42f9545ddf5899d0c19b7a7ed478879598832a3933aff38ba00b",
+        "imports": [
+          "Mathlib"
+        ],
+        "audit": [
+          "affine_identity",
+          "at_most_two",
+          "equation_nonzero",
+          "equation_root",
+          "at_most_four",
+          "sharp_pair"
+        ],
+        "stage": "shared"
+      },
+      "exit": 0,
+      "warnings": [],
+      "accepted": [
+        "Erdos132.TraceDoubling.affine_identity",
+        "Erdos132.TraceDoubling.at_most_two",
+        "Erdos132.TraceDoubling.equation_nonzero",
+        "Erdos132.TraceDoubling.equation_root",
+        "Erdos132.TraceDoubling.at_most_four",
+        "Erdos132.TraceDoubling.sharp_pair"
+      ]
+    },
+    {
+      "name": "TraceInterpolation",
+      "source": {
+        "name": "TraceInterpolation",
+        "checkout": "provider",
+        "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/TraceInterpolation.lean",
+        "sha256": "a23d8c706dc63ba3c26561411ad6a1324f6a391bcdaaf7139fc973b55b08187c",
+        "imports": [
+          "TraceDoubling"
+        ],
+        "audit": [
+          "affine_coefficients",
+          "quadratic_coefficients",
+          "spoke_coefficients"
+        ],
+        "stage": "shared"
+      },
+      "exit": 0,
+      "warnings": [
+        "TraceInterpolation.lean:12:0: warning: automatically included section variable(s) unused in theorem `Erdos132.TraceInterpolation.affine_coefficients`:",
+        "TraceInterpolation.lean:56:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "accepted": [
+        "Erdos132.TraceInterpolation.affine_coefficients",
+        "Erdos132.TraceInterpolation.quadratic_coefficients",
+        "Erdos132.TraceInterpolation.spoke_coefficients"
+      ]
+    },
+    {
+      "name": "AmbientTrace",
+      "source": {
+        "name": "AmbientTrace",
+        "checkout": "provider",
+        "commit": "b186934f200477f19f7632308ce04b20b589e1a6",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/odd-trace-doubling/AmbientTrace.lean",
+        "sha256": "541470b94c659379410f4a1a0284e2bebbd30b713b9554d399340e6208f14265",
+        "imports": [
+          "TraceInterpolation"
+        ],
+        "audit": [
+          "affine_three",
+          "arbitrary_spokes",
+          "banks_overlap"
+        ],
+        "stage": "shared"
+      },
+      "exit": 1,
+      "warnings": [],
+      "accepted": [
+        "Erdos132.AmbientTrace.affine_three",
+        "Erdos132.AmbientTrace.banks_overlap"
+      ]
+    },
+    {
+      "name": "TraceGalois",
+      "source": {
+        "name": "TraceGalois",
+        "repository": "tharunekam/math-work",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/TraceGalois.lean",
+        "commit": "cda73ed523f51b741107d8bd3926d7bfbabdcd1a",
+        "sha256": "5f813a407d5f5f5de6a63deb468e8d4ca4b7c88ce16fed214cc2a4e641a2520e",
+        "stage": "shared",
+        "imports": [
+          "Mathlib.NumberTheory.NumberField.Cyclotomic.Galois",
+          "Mathlib.Tactic"
+        ],
+        "audit": [
+          "exists_power",
+          "trace_doubles",
+          "three_values",
+          "slope_descends"
+        ]
+      },
+      "exit": 0,
+      "warnings": [
+        "TraceGalois.lean:38:2: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "accepted": [
+        "Erdos132.TraceGalois.exists_power",
+        "Erdos132.TraceGalois.trace_doubles",
+        "Erdos132.TraceGalois.three_values",
+        "Erdos132.TraceGalois.slope_descends"
+      ]
+    },
+    {
+      "name": "TraceQuartic",
+      "source": {
+        "name": "TraceQuartic",
+        "repository": "tharunekam/math-work",
+        "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/TraceQuartic.lean",
+        "commit": "b16dbb5fb706f6fe62ec8edfc4ccf2890bc31d78",
+        "sha256": "bb2146145e94f78ae0c62b17fc7b0a96e2fb8aaa19c968ee3edff495c6b35254",
+        "stage": "shared",
+        "imports": [
+          "TraceGalois",
+          "Mathlib"
+        ],
+        "audit": [
+          "three_coefficients",
+          "quartic_sites",
+          "quartic_sites_general"
+        ]
+      },
+      "exit": 0,
+      "warnings": [
+        "TraceQuartic.lean:84:8: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "accepted": [
+        "Erdos132.TraceGalois.three_coefficients",
+        "Erdos132.TraceGalois.quartic_sites",
+        "Erdos132.TraceGalois.quartic_sites_general"
+      ]
+    }
+  ],
+  "moduleReceipt": "146884396128-trace-kernels.log",
+  "fullJobConclusion": "failure",
+  "upstreamDiagnostic": "AmbientTrace:59 fixed by giving congrArg a projection with domain K. CyclotomicPowerWitness selector parser separately assigned to its author."
+}
