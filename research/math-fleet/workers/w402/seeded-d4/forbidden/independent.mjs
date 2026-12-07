@@ -57,3 +57,5 @@ if(measured.nodes!==expected.nodes||measured.depth!==expected.maxDepth||
    measured.pivotBits!==expected.pivotBit||measured.tape_sha256!==expected.tape_sha256)
   throw Error("the independent exhaustive search differs from the registered certificate");
 console.log(JSON.stringify(measured,null,2));
+
+export const verifiedBoards = result.rows;
