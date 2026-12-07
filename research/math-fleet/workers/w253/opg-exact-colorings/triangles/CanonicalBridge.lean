@@ -19,7 +19,10 @@ theorem avoid_by_triangles {p L e d c m : ℕ} (hp : 0 < p) (odd : L%2=1) (hd : 
     have ha := Nat.le_mul_of_pos_right p (show 0 < 3*L+e by omega)
     have hb := Nat.le_mul_of_pos_left (3*L+e) hp
     omega
-  · simp only [Shade,Fintype.card_option,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,side_card]
+  · have layers : L + (L + L) + e = 3 * L + e := by omega
+    have count : p * (L + (L + L) + e) = p * (3 * L + e) :=
+      congrArg (fun n : ℕ => p * n) layers
+    simp only [Shade,Fintype.card_option,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin,side_card]
     omega
   · change pal hd univ=univ ∧ ∀ U : Finset (Vertex p L e), none∈U → (pal hd U).card≠m
     obtain ⟨all,avoid⟩ := triangle_pattern odd hd few_left few_right reject
