@@ -6,7 +6,7 @@
   "status": "IN_PROGRESS",
   "root_proved": false,
   "upstream": "08673a086d873c7356819d670227d6bc3c7516d8",
-  "registry_claim": "00f4a04063045287728ca6891ecd55c50973fa3b",
+  "registry_claim": "5744ea145b5cc055eb33ab89a9055503077fc7bf",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
     "commit": "31b57d561b04977bab5917ad9398cedf8ad277a4",
@@ -214,26 +214,28 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 2,
-    "source_checkpoint": "91a5885f75be3ebc8501e2c9ca0df3afcfdcbb59",
-    "current_work": "Resume the same claim and preserve ownership on every other worker. Full n/14 and original connected completion were verified mathematically and in 4.36. Follow the pinned queue, prove or disprove the additional arithmetic/geometry obstruction, and checkpoint tangible work. All verified original-source and diagnostic receipts are in erdos99/receipts. The root asks for exact distance one.",
-    "updated_at": "2026-12-07T01:38:00Z",
+    "source_checkpoint": "5781d2aff291bde9b198d3275a12e534a06ca3ef",
+    "current_work": "All prior proof bodies have now been verified for the n/14 geometric packing result, the canonical conditional exact-triangle theorem, and the disjoint denominator-defect matching. The same generation owns the root, which remains open. Check the four distinct queued native runs and Alspach signed queue. Mathematically the remaining obligation is to rule out or construct a triangle-free optimal configuration carrying the arithmetic defect matching.",
+    "updated_at": "2026-12-07T01:46:00Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
       "Examine 47729014711 (n/19), 47724129547 (connected reduction), and 47713670564 (tighter Alspach). Save native zero-exit output only when accepted.",
-      "Use the staged 37-module n/14 specification and w57_native_replay.py in the prepared pinned native environment: python3 -u evidence/research/math-fleet/workers/w57/erdos99/outer/check-near-face-optimizer.py. Preserve the existing n/19 run and archive exact logs.",
+      "Monitor 47730768823, the separate 37-module native n/14 check, and collect its exact command, SHA, stdout and exit status on completion.",
       "Study whether global optimality rules out the positive-density disjoint nonunit edges with arithmetically fine squared distances. The n/14 bound by itself only guarantees approximate triangles."
     ],
-    "handoff_scheduled_at": "2026-12-07T01:40:00Z",
+    "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
       "quantitative_n19": 47729014711,
       "connected_reduction": 47724129547,
       "alspach_tighter": 47713670564,
-      "alspach_baseline_accepted": 47706020546
+      "alspach_baseline_accepted": 47706020546,
+      "n14_face_packing": 47730768823
     },
     "upstream_queue": "Signed receipt 51849 has priority for the same Alspach path; recheck live status and all 16 dependency blobs immediately before a clean batch submission.",
     "foreground_results": "Complete original-source 4.36 proofs of >n/14 disjoint near-unit triples, arbitrary-original connected completion, and clearing all external diameters. Read exact declaration hypotheses in the published files.",
-    "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d"
+    "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d",
+    "registry_expiry": "2026-12-07T03:15:30.155054Z"
   },
   "generation": 2,
   "pr_reconciliation_181010": {
@@ -477,19 +479,22 @@
       "development": "Lean 4.36.0, 5,917 lines with all original prior proof bodies, 77 warnings, 0 errors. Only propext, Classical.choice, Quot.sound.",
       "receipt": "erdos99/receipts/full-face-fourteen-4.36.json",
       "outline": "erdos99/NEAR-FACE-PACKING.md",
-      "pinned_status": "Superseding n/14 development has no native verdict yet. The n/19 predecessor is queued in 47729014711.",
+      "pinned_status": "Queued. Dedicated 37-module run opened on the actual Lean 4.33.1 native toolchain.",
       "pinned_spec": {
         "manifest": "erdos99/outer/W57NearFaceDependencies.json",
         "entry": "erdos99/outer/check-near-face-optimizer.py",
-        "status": "Exact closure and source bytes checked; 37 modules. Native compilation not yet completed."
-      }
+        "status": "Submitted for native verification; the development result already passed."
+      },
+      "pinned_native_run": "https://github.com/tharunekam/math-work/actions/runs/47730768823",
+      "pinned_worker_commit": "5781d2aff291bde9b198d3275a12e534a06ca3ef"
     },
     "conditional_exact": {
       "source": "erdos99/outer/W57QuantizedOptimizer.lean",
       "condition": "For a positive integer q with D>8(q+sqrt(q\u00b2+q)), after discarding at most floor(n/19) exceptional sites, near-pair squared distances are integers divided by q. The allowable set of exceptions can be empty.",
       "conclusion": "The original optimizer contains an exact unit equilateral triangle. General existence of such a q and small exceptional set remains unresolved.",
-      "scope": "Quantization and packing proved. Canonical wrapper received a Finset equality transport correction after full integration found one error; recheck corrected output before assigning it a canonical kernel verdict.",
-      "notes": "erdos99/NEAR-TRIANGLE-GRAM.md"
+      "scope": "Complete canonical 5,444-line Lean 4.36.0 replay after the finite-set equality repair. 73 warnings, zero errors, only propext, Classical.choice, Quot.sound.",
+      "notes": "erdos99/NEAR-TRIANGLE-GRAM.md",
+      "receipt": "erdos99/receipts/full-quantized-optimizer-4.36.json"
     },
     "longer_term_note": {
       "local_lattice_reconstruction": "erdos99/NEAR-PERFECT-PACKING-PROPOSAL.md",
@@ -499,6 +504,13 @@
       "module": "erdos99/outer/W57OriginalDiameterCore.lean",
       "receipt": "erdos99/receipts/clear-diameter-core-4.36.json",
       "proof": "Lean 4.36.0, 51 warnings, no errors, standard axioms. Arbitrarily small componentwise translations preserve old unit vectors, fix a given diameter-spanning unit component, and internalize all diameter edges in that component."
+    },
+    "arithmetic_matching": {
+      "source": "erdos99/outer/W57DenominatorMatching.lean",
+      "declaration": "W57.NearUnitQuantization.nonunit_matching_of_optimizer",
+      "receipt": "erdos99/receipts/full-denominator-matching-4.36.json",
+      "result": "Every triangle-free canonical optimizer with n\u226523801 has >n/19 disjoint strictly nonunit sides in (1,1+8/D]. The same edges simultaneously exclude exact denominator levels q for all positive q < D\u00b2/(16D+64).",
+      "full_replay": "Lean 4.36.0, all 5353 lines; standard three axioms, 73 warnings, zero errors."
     }
   }
 }
