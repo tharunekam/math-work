@@ -1,0 +1,56 @@
+{
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "upstream": "c65b9385b8be7e1ca05afadda6b70613c6066057",
+  "raw_erdos132_blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+  "modules": [
+    {
+      "module": "PlanarGram",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "ReflectionCanonicalRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionCanonicalRare.lean",
+      "blob": "87082ee47db3c43187977093c4f7bb6ada70be2e",
+      "internal_prerequisites": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "ReflectionStarRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionStarRare.lean",
+      "blob": "0397b9dad4e03e3907352c256306d7c05cd4e911",
+      "internal_prerequisites": [
+        "PlanarGram",
+        "ReflectionCanonicalRare"
+      ]
+    },
+    {
+      "module": "ReflectionFourRare",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ReflectionFourRare.lean",
+      "blob": "c059b0d2b5956906e5b828b8f6c77e9f924726d5",
+      "internal_prerequisites": [
+        "ReflectionStarRare"
+      ]
+    },
+    {
+      "module": "EssentialClassUniqueness",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/EssentialClassUniqueness.lean",
+      "blob": "0a2fd87085ad155d25382dd53a1702dc65611c56",
+      "internal_prerequisites": []
+    }
+  ]
+}
