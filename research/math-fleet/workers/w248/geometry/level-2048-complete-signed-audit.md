@@ -1,0 +1,15 @@
+# Complete physical spectrum and upper layers of the original level 2048
+
+The four original signed marks give 6,442,450,944 vertices and 55 nonempty layers. All 42 successive comparisons up to radius 42 are strict increases; all 12 thereafter are strict decreases. The unique peak has 1,076,130,684 vertices. The two adjacent coefficients are 939,010,348 and 1,020,949,302. The last seven counts, starting at radius 48, are 703492, 58398, 16702, 5848, 1652, 214, 18. The signed median radius is 42. The two bipartition classes each have 3,221,225,472 elements, and P′(−1)=1,328,102.
+
+The computation used 3,072 primitive projective first-column directions, or 1,538 reflection orbits, split into 32 separately replayable shards. The lists of permitted halfword pairs in those charts total 27,357,998,638 pairs. The cutoff is 47. Extracting the exact chart complements produces 393,160 distinct projective matrices beyond the cutoff. Their physical boundary has 351,746 members, all at 48. Sparse BFS inside this complement supplies the exact remaining heights. For signed reconstruction account once for every positive T^k at its projective height and the negative at 1+|S T^k|. Both complete 2,048-entry arrays accompany the full projective and signed spectra. Every signed rank and both cumulative covering bounds were independently checked against the archived complete level-1024 spectrum. A direct unpartitioned enumeration of 7,049,150 integral projective words through radius 29 agrees with the signed and projective prefix, also checked by a separate actual signed BFS through radius 19.
+
+The entire signed terminal set consists of the following.
+- The ten pure lifts ±T^k for k=66,512,1024,1536,1982.
+- The two lower unipotent lifts ±[[1,0],[1024,1]].
+- The two lifts ±[[1025,1024],[1024,1025]].
+- The four matrices with b=c=1024 and ordered diagonals (511,1535),(1535,511),(513,1537),(1537,513).
+
+Thus six of the signed terminal vertices are the nilpotents of the last kernel and their negatives. The other nonscalar last-kernel orbit has height 50 (six signed points), and the nonidentity scalar class has height 52 (two signed points). All 14 nontrivial kernel points and their negatives, counted as fourteen in total, are strict four-mark maxima. For the two triples this follows by cyclically shifting the already recorded shortest words for class 1 (length 54) and class 3 (length 50). Every resulting target has a last translation and a last rotation; diag(1,−1) interchanges both signs and changing another rotation distinguishes the two target lifts. The central involution 1025I and its negative satisfy the central-extremum theorem.
+
+The retained four-coordinate sets at radii 51,52,53,54 have sizes 5848,1652,214,18. With original RIGHT neighbors only, all points at each of the last three ranks match distinct predecessors. The sizes of the eligible predecessor unions are 3776,568,54 respectively. These are actual finite-level comparisons. The unrestricted all-modulus conjecture stays open.
