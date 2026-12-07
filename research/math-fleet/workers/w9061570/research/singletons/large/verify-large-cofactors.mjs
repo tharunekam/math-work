@@ -176,6 +176,8 @@ for(const row of data.rows){
   if(prod!==BigInt(row.F)||text!==String(row.C)||last!==row.largest_prefix_prime)throw Error("prefix identity failed");
   if(row.proper_factor){const p=BigInt(row.proper_factor);if(p<=1n||p>=q||q%p)throw Error("false proper divisor");}
 }
+const withoutFactors=data.rows.filter(x=>!x.proper_factor).map(key);
+if(JSON.stringify(withoutFactors)!==JSON.stringify(data.full_fermat.map(key))||data.unresolved_lengths.length||data.proved_slab_through!==max)throw Error("missing compositeness coverage");
 for(const entry of data.full_fermat){
   const raw=readFileSync(new URL("./"+entry.path,import.meta.url),"utf8");
   if(createHash("sha1").update("blob "+Buffer.byteLength(raw)+"\0").update(raw).digest("hex")!==entry.sha)throw Error("Fermat certificate source hash mismatch");
@@ -187,4 +189,4 @@ for(const entry of data.full_fermat){
     if(result.residue!==v.residue||result.fermat_pass!==false)throw Error("full modular remainder changed");
   }
 }
-console.log(JSON.stringify({eligible:a.slab,integral:b.length,proved_composite:data.rows.filter(x=>x.proper_factor).length,remaining:data.unresolved_lengths}));
+console.log(JSON.stringify({eligible:a.slab,integral:b.length,proved_composite:data.rows.filter(x=>x.proper_factor).length+data.full_fermat.length,remaining:data.unresolved_lengths}));
