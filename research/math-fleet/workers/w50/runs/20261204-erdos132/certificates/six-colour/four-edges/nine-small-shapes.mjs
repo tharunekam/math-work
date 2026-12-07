@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 function canonicalCore(mat, objects) {
   let best=null, frames=[];
@@ -220,7 +221,10 @@ const hi=read('inputs.json','471d083cd33246d9aa7471861ae4e940f405c6f8',true);
 const models=unpackModels(read('two-anchors/nine-and-ten-models.json','309b186be8fb24ac7ba66cc6f0e8db08192e23bf301377fb23dc53f79500ae61'),read('two-anchors/reconstruction/sorted-deck-10-through-13.json','12fce913b52779c5ce843586ebb4b8e3d138ce76efd13f6a37f35b9c83fe666c'));
 for(const n of [6,7,8])models[n]=hi.models[n].map(([id,w])=>{const mat=Array.from({length:n},()=>Array(n).fill(-1));let j0=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)mat[i][j]=mat[j][i]=w[j0++];return {id,mat};});
 const shapes=[{"name":"four-cycle","t":4,"edges":[[0,1],[1,2],[2,3],[0,3]]},{"name":"triangle-and-tail","t":4,"edges":[[0,1],[1,2],[0,2],[2,3]]},{"name":"triangle-plus-edge","t":5,"edges":[[0,1],[1,2],[0,2],[3,4]]},{"name":"four-star","t":5,"edges":[[0,1],[0,2],[0,3],[0,4]]},{"name":"five-path","t":5,"edges":[[0,1],[1,2],[2,3],[3,4]]},{"name":"four-tree-fork","t":5,"edges":[[0,1],[0,2],[0,3],[3,4]]},{"name":"path-plus-edge","t":6,"edges":[[0,1],[1,2],[2,3],[4,5]]},{"name":"star-plus-edge","t":6,"edges":[[0,1],[0,2],[0,3],[4,5]]},{"name":"two-wedges","t":6,"edges":[[0,1],[0,2],[3,4],[3,5]]},{"name":"wedge-two-edges","t":7,"edges":[[0,1],[0,2],[3,4],[5,6]]},{"name":"four-matching","t":8,"edges":[[0,1],[2,3],[4,5],[6,7]]}];
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const wanted=process.argv.slice(2);const result={};for(const g of shapes.filter(g=>g.t<=6&&(!wanted.length||wanted.includes(g.name)))){const {survivors,...summary}=runShape(g,models);if(survivors.length!==summary.completions)throw Error('incomplete survivor bank');
  const geometricObstructions=survivors.map(s=>{const mat=fullMatrix(g,s);const w=(g.name==='four-cycle'?rhombusWitness(mat):mixedRankWitness(mat))||rhombusWitness(mat);if(!w)throw Error('unresolved '+g.name);
  return {matrix:mat.map((r,i)=>r.slice(i+1).join('')).join(''),witness:w};});result[g.name]={...summary,geometricObstructions,remaining:0};
 }console.log(JSON.stringify(result,null,2));
+}
+export {models,canonicalCore,combos,permutations,projectBank,fullMatrix,mixedRankWitness,rhombusWitness};
