@@ -18,7 +18,7 @@ theorem all_eighteen_fold (F : Finset (Fin 22)) (few : F.card ≤ 18) :
   let left := Finset.univ \ F
   have lim : 4 ≤ left.card := by
     change 4 ≤ (Finset.univ \ F).card
-    rw [Finset.card_sdiff (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin]
+    rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ, Fintype.card_fin]
     omega
   obtain ⟨B,sub,sz⟩ := Finset.exists_subset_card_eq lim
   let e : Fin 4 ≃o ↥B := B.orderIsoOfFin sz
