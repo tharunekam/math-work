@@ -1,0 +1,47 @@
+name: W248 original sixth signed-rank Borel replay
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-borel-sixth.yml'
+      - 'research/math-fleet/workers/w248/geometry/borel-chart-census.cpp'
+      - 'research/math-fleet/workers/w248/geometry/collect-sixth-borel.mjs'
+      - 'research/math-fleet/workers/w248/geometry/borel-census/sixth-parabolic-base.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        bucket: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248
+      - name: Compile the independent native projective-row oracle
+        run: |
+          g++ -std=c++17 -O3 -o "$RUNNER_TEMP/borel" research/math-fleet/workers/w248/geometry/borel-chart-census.cpp
+      - name: Verify original signed upper-rank comparisons
+        env:
+          BUCKET: ${{ matrix.bucket }}
+        run: |
+          mkdir -p receipt
+          git rev-parse HEAD > receipt/head.txt
+          node research/math-fleet/workers/w248/geometry/collect-sixth-borel.mjs --bucket="$BUCKET/8" --cpp="$RUNNER_TEMP/borel" --output="$GITHUB_WORKSPACE/receipt/borel-$BUCKET.jsonl"
+      - name: Preserve raw per-level output and its digest
+        if: always()
+        shell: bash
+        run: |
+          cd receipt
+          sha256sum *.jsonl > pieces.sha256
+          cat pieces.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-original-sixth-${{ matrix.bucket }}-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
