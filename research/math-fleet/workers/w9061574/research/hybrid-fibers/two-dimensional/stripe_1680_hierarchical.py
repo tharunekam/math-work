@@ -50,6 +50,7 @@ for i,(k,l) in enumerate(coarse):
         remaining.extend(missing)
 assert unclosed==data["replay"]["original_unclosed"]
 assert remaining==data["replay"]["remaining_fine_cells"]
+assert not unclosed and not remaining, "the complete stripe must leave zero residuals"
 print(len(rows),"compatible ordinary factors;",len(str(m)),"digits in CRT representative")
 print("initial coarse cells",3*5040,"unresolved coarse indices",unclosed)
 print("unresolved finer cells (k,l,common step)",remaining)

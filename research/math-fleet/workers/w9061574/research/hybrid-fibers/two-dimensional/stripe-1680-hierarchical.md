@@ -1,7 +1,9 @@
-# Moving stripe at vertical period 1680
+# Complete moving stripe at vertical period 1680
 
-The common character table and CRT progression are in `stripe-1680-hierarchical.json`. Run `python3 stripe_1680_hierarchical.py` to verify the discrete logarithms, periods, exact CRT, strict factor bounds and every modular coverage claim. It uses the previously checked 31-factor coarse fixture. Every covered small cell lifts to all its nonnegative translates in both exponent coordinates.
+The 2,540-digit representative `seed` modulo `modulus` in `stripe-1680-hierarchical.json` gives an explicit arithmetic progression of multipliers coprime to 6. For every multiplier in the progression, every nonnegative k and every nonnegative t, the number `1 + m·2^k·3^(1680t)` has a proper divisor. All 607 divisor moduli are strictly greater than one and smaller than the first multiplier.
 
-The first coarse torus uses k modulo 5040 and the three vertical residues 0, 1680, 3360 modulo 5040. A refinement with scale H and period n splits an unresolved cell into n² children of scale Hn. Only characters invariant under both Hn coordinate shifts are allowed to certify a child. The residual list in the receipt records every fine cell still open under this verifier.
+Run `python3 stripe_1680_hierarchical.py`. The checker uses Python's standard library and its two JSON inputs. It reconstructs the precise CRT integers, checks every logarithm and period used, verifies the 31-factor fixture on all 15,120 coarse cells, and requires every one of the 45 coarse exceptions to be covered in the finite hierarchy. No residual is permitted.
 
-At this checkpoint the two sections with vertical residues 0 and 1680 are completely protected for every horizontal exponent. The third section has one unresolved refined cell, at (2623,3360) with common step 15120. This is a partial result for the Erdős 203 root.
+The initial torus uses k modulo 5040 and the three vertical residues 0, 1680, 3360 modulo 5040. A local certificate at anchor (k,l), common step H and period n subdivides into n² children of step Hn. Each chosen character is checked to be invariant under both Hn coordinate shifts. A child without an immediate hit is verified by its own attached certificate. The largest common shift in the checked hierarchy is 8,996,400. The final repair at (2623,3360) uses an independent order-19 layer and sixteen subcertificates.
+
+This proves a full infinite stripe inside the two-dimensional exponent plane of Erdős 203. Its quantifier on the vertical exponent is explicitly restricted to multiples of 1680.
