@@ -120,4 +120,4 @@ function combinePowers(q,linear,powers,old,exact,cores,oldProofs,extra=new Map()
  const tail=tailPower(qs,BigInt(e));for(const side of [0,1])charges[side]+=tail;
  return {q,e,rows,tail:String(tail),linear:previous,fractions:previous.map((p,side)=>ratio(BigInt(p.num)*D-BigInt(p.den)*charges[side],BigInt(p.den)*D))};
 }
-export {exactMixedLow,certifyHints,factorGroups,combinePowers};
+export {uniformMixedSharp,tailPower,exactMixedLow,certifyHints,factorGroups,combinePowers};

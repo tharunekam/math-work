@@ -1,0 +1,38 @@
+name: Uniform 7-adic and bounded mixed ternary escape
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-seven-transverse.yml
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/check-7-unbounded.mjs'
+      - 'research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/seven-partial-residue-caps.json'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/one-odd-prime-ternary
+      - name: Recompute all five conductor profiles and all partial residue spectra
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+        run: |
+          set -euo pipefail
+          node --version
+          node --max-old-space-size=512 check-7-unbounded.mjs
+      - name: Independently confirm the 21 partially factored characteristics with GMP
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers/odd-prime-powers-ternary/
+        run: |
+          set -euo pipefail
+          if ! dpkg-query -s libgmp-dev >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y libgmp-dev
+          fi
+          cc -O2 -std=c11 residue-hash.c -lgmp -o "$RUNNER_TEMP/residue-hash"
+          python3 check-residue-hash.py "$RUNNER_TEMP/residue-hash" seven-partial-residue-caps.json

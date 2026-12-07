@@ -109,3 +109,6 @@ assert.deepEqual(conclusion,read('seven-cubic-results.json'));
 assert(100000n*BigInt(bounded[0].num)>3539n*BigInt(bounded[0].den));
 assert(100000n*BigInt(bounded[1].num)>6527n*BigInt(bounded[1].den));
 console.log('q=7, A≤3',JSON.stringify(bounded));
+
+export {core as readCore, raw as sieveRows, supplemental, prime as certifiedPrime, verifiedCaps, twoPrimeGroup as groupedUpperBound};
+export const hints=input.hints;

@@ -10,7 +10,8 @@ root = pathlib.Path(__file__).resolve().parent
 binary = str(pathlib.Path(sys.argv[1]).resolve())
 digest = hashlib.sha256()
 count = 0
-for filename in ("seven-residue-caps.json", "eleven-residue-caps.json"):
+filenames = sys.argv[2:] or ["seven-residue-caps.json", "eleven-residue-caps.json"]
+for filename in filenames:
     groups = json.loads((root / filename).read_text())
     for period, group in sorted(groups.items(), key=lambda pair: int(pair[0])):
         width = group["d"]
