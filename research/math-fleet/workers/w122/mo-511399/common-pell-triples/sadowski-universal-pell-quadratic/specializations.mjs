@@ -121,5 +121,5 @@ function verifySectors(cert){
  if(witnesses!==3888)throw Error('local image witnesses');return {classes:ks.length,distinctFibers:new Set(cert.cases.map(r=>r.v)).size,independentWitnesses:witnesses};
 }
 
-export {verifySectors};
+export {verifySectors, splitSelmer, selmer};
 
