@@ -31,7 +31,7 @@ def rootFlags (s : Row) : Array Bool :=
   ((List.range s.prime).map fun x => ((sites s).map Prod.fst).contains x).toArray
 
 def exceptional (s : Row) (x y : Nat) : Bool :=
-  (x==0 && y==0) || ((rootFlags s)[x]! && x*y%s.prime = =1)
+  (x==0 && y==0) || ((rootFlags s)[x]! && x*y%s.prime == 1)
 
 def hitCount (s : Row) (x y : Nat) : Nat :=
   (sites s).countP fun q => (oldFlags s)[lengthCode s.prime x y q.1 q.2]!
