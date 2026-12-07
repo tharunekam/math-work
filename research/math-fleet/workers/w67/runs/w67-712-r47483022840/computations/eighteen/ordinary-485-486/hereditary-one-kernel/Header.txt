@@ -1,0 +1,22 @@
+prelude
+import BinaryCubic
+
+namespace FleetHelpers.HereditaryOne
+open FleetHelpers.BinaryCubic
+
+theorem scale (a b c d h x y : Int) :
+    bin (a*h*h*h) (b*h*h) (c*h) d x (h*y) = (h*h*h)*bin a b c d x y := by
+  unfold bin
+  simp only [Int.mul_add,Int.mul_comm,Int.mul_left_comm]
+
+theorem descaling (a b c d h : Int) (hp : 0<h)
+    (cert : ∀ x y : Int, 0 ≤ x → 0 ≤ y → 0 ≤ bin (a*h*h*h) (b*h*h) (c*h) d x y) :
+    ∀ x y : Int, 0 ≤ x → 0 ≤ y → 0 ≤ bin a b c d x y := by
+  intro x y hx hy
+  have f := cert x (h*y) hx (Int.mul_nonneg (by omega) hy)
+  rw [scale] at f
+  by_cases good : 0 ≤ bin a b c d x y
+  · exact good
+  · have bad := Int.mul_neg_of_pos_of_neg (Int.mul_pos (Int.mul_pos hp hp) hp)
+        (show bin a b c d x y<0 by omega)
+    omega
