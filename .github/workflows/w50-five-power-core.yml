@@ -1,0 +1,52 @@
+name: W50 sparse five-power direction census
+on:
+  push:
+    branches: ['research/w50-rational-gram-anchors-20261205']
+    paths: ['.github/workflows/w50-five-power-core.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        block: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 38ccda57845c84b442c24c37e21d8f24ae71599a
+          path: w50-pinned
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/rotation-divisibility/integral-diameter/triangle-census
+      - name: Check conductor 3750 and retain every chart
+        run: |
+          set -euo pipefail
+          mkdir output
+          base=research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/conductor-150
+          full=w50-pinned/research/math-fleet/workers/w50/runs/20261204-erdos132/
+          start=$((6799 * ${{ matrix.block }}))
+          stop=$((start + 6799))
+          for ((i=start; i<stop; i+=125)); do
+            end=$((i+125))
+            if ((end>stop)); then end=$stop; fi
+            node "$base/branch-five-core.mjs" "$full" 3750 "$i" "$end" > "output/cases-$i.json"
+          done
+          node - ${{ matrix.block }} <<'NODE'
+          const fs=require('node:fs'), block=Number(process.argv[2]), cases=[];
+          for(const name of fs.readdirSync('output').sort((a,b)=>parseInt(a.slice(6))-parseInt(b.slice(6)))){
+            const r=JSON.parse(fs.readFileSync('output/'+name));
+            if(r.M!==3750 || r.allStars!==54392 || r.limit!==11 || r.unresolved.length)throw Error('unresolved subset or wrong run: '+name);
+            cases.push(...r.cases);
+          }
+          if(cases.length!==6799 || new Set(cases.map(x=>x.S.join('/'))).size!==6799)throw Error('missing or repeated orbit');
+          console.log(JSON.stringify({block,stars:cases.length,nodes:cases.reduce((s,x)=>s+x.nodes,0),maximum:Math.max(...cases.map(x=>x.maximum)),unresolved:0}));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conductor-3750-${{ matrix.block }}
+          path: output
