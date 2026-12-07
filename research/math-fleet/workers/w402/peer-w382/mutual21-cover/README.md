@@ -7,3 +7,5 @@ At a leaf give row r its nonnegative integer weight w(r). Each progression recei
 Run `node verify.mjs /path/to/crossing-residuals21.tsv`. The verifier checks the physical population, reflection, input SHA-256, incidence count, all positive weights, every branch and all four strict inequalities. The optimizing linear program supplied possible weights. The verifier uses no solver. This is a lower bound on the number of crossing progressions needed for this particular finite cover formulation.
 
 A second exhaustive certificate improves the lower bound to 28. It uses 18 leaves, 35 nodes and at most six binary decisions along any branch. Run `node verify.mjs /path/to/crossing-residuals21.tsv lower28.json` to check the stronger file. Each leaf now excludes a cover of size 27 by a strict integer comparison.
+
+The `lower29.json` certificate raises the lower bound to 29 with 143 binary-tree nodes and 72 exact leaves, of maximum depth nine. The same verifier accepts its filename as the second argument.
