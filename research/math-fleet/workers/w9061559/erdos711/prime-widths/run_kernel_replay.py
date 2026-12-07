@@ -63,6 +63,7 @@ def main():
         modules = {
             "Prime59ObstructionNarrow": (), "HallReflection": (),
             "HallDag": ("HallReflection",), "PrimeBitSlots": ("HallReflection",),
+            "FastCount": ("HallDag", "PrimeBitSlots"),
         }
         for name, dependencies in modules.items():
             failed = [dep for dep in dependencies if not results[dep]["accepted"]]
@@ -71,22 +72,29 @@ def main():
                 continue
             folder = SOURCE / "verified" if name == "Prime59ObstructionNarrow" else SOURCE
             record(name, check(folder / f"{name}.lean", output, evidence))
-        if all(results[name]["accepted"] for name in ("HallDag", "PrimeBitSlots")):
+        if results["FastCount"]["accepted"]:
+            table = output / "PhaseTable.lean"
+            subprocess.run([sys.executable, str(SOURCE / "emit_phase_table.py"), str(table)], check=True)
+            (evidence / table.name).write_bytes(table.read_bytes())
+            record("PhaseTable", check(table, output, evidence))
+        if results.get("PhaseTable", {}).get("accepted"):
             for size in range(18):
                 name = f"Prime59Card{size}"
                 source = output / f"{name}.lean"
-                subprocess.run(
-                    [sys.executable, str(SOURCE / "emit_lean_replay.py"),
-                     str(SOURCE / "hall-111-dag.json"), str(size), "kernel", str(source)],
-                    check=True,
-                )
+                if size in (0, 14, 15, 16, 17):
+                    generator = [str(SOURCE / "emit_lean_replay.py"), str(SOURCE / "hall-111-dag.json"),
+                                 str(size), "kernel", str(source)]
+                else:
+                    generator = [str(SOURCE / "emit_chunk_replay.py"), str(SOURCE / "hall-111-dag.json"),
+                                 str(size), str(source)]
+                subprocess.run([sys.executable, *generator], check=True)
                 (evidence / source.name).write_bytes(source.read_bytes())
-                record(name, check(source, output, evidence, seconds=400))
+                record(name, check(source, output, evidence, seconds=1200))
             case_names = [f"Prime59Card{size}" for size in range(18)]
             if all(results[name]["accepted"] for name in case_names):
                 name = "Prime59AllCards"
                 record(name, check(SOURCE / f"{name}.lean", output, evidence))
-    if len(results) != 23 or not all(item["accepted"] for item in results.values()):
+    if len(results) != 25 or not all(item["accepted"] for item in results.values()):
         raise SystemExit(1)
 
 

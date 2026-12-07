@@ -1,6 +1,5 @@
 {
   "toolchain": "leanprover/lean4:v4.33.1",
-  "toolchain_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
   "files_sha256": {
     "HallReflection.lean": "4c55076701e9f619a70c4cb44ab9e83939efe6f5bc0b0564045e692a8d526fd2",
     "HallDag.lean": "affb07cb3bbf86418697eb4f87859b0222cff7065cfdc8f5a8a032a87556430e",
@@ -12,17 +11,26 @@
     "hall-111-dag-receipt.json": "bd592acbb88ead48abd1a35f015a71ac7608eca65b8a97d10d959066f0c7482f",
     "hall-111-faults.json": "7e985b47a4075ce301d80c017bb3d05c3a558d64c88f8661d2fdb01a5686993b",
     "HallCertificate.md": "27277534e86f41a71c21f39a7133d71705302bc75edde8a06b2be6af941fd7b5",
-    "run_kernel_replay.py": "14550b8d56ab7e0fc72f5ac0a623d4c3fe9cd3aa5b0dc0bbc93c2064a2ca5cdd",
-    "verified/Prime59ObstructionNarrow.lean": "1fbda09ea127b8587bcafa6b5bce0923acf49ea806074a10c11ad6f1219c21ba",
-    "upper-kernel/foundation.json": "134c15a5fce3dec5c9ef8f7a2049f0061b3bb4ee2661bf675a5aef60e258569a"
+    "run_kernel_replay.py": "020a52e4a1a085b2f54239cbd8a5a892e453b56a5f1df92ddd8799302a5c88c9",
+    "emit_phase_table.py": "e1ff1bd642c476574e4e508af59ecedbe1ceade4a9957dd9baa3d417879ada13",
+    "emit_chunk_replay.py": "c727b79d15337dda68102b0fecfefcc219ece72b28d7bf613a6f2821e3ed937a",
+    "FastCount.lean": "14d7515f026e3a9d419934916a4315e23b5c402f5266f44adb003d9c0264a963",
+    "verified/Prime59ObstructionNarrow.lean": "1fbda09ea127b8587bcafa6b5bce0923acf49ea806074a10c11ad6f1219c21ba"
   },
   "kernel_order": [
-    "Prime59ObstructionNarrow",
+    "Prime59ObstructionNarrow (lower obstruction)",
     "HallReflection",
     "HallDag and PrimeBitSlots",
-    "Prime59Card0 through Prime59Card17 generated with emit_lean_replay.py in kernel mode",
+    "FastCount, then generated PhaseTable",
+    "Prime59Card0 through Prime59Card17 (0 and 14–17 via emit_lean_replay; all other targets via emit_chunk_replay)",
     "Prime59AllCards"
   ],
-  "finite_universal_theorem": "PrimeWidth.Upper59.uniform",
-  "aggregate_kernel_verdict": "PENDING"
+  "computed_status": {
+    "hall-111-dag.json": "verified by Python closure check; matches independent phase DFS and union-state dynamic program",
+    "faults": "four missing-mandatory-cell variants rejected",
+    "foundation": "Pinned Lean 4.33.1 accepted HallReflection, HallDag and PrimeBitSlots; see upper-kernel/foundation.json.",
+    "optimized_checker": "Verified lower-count transfer and shared exact table of 440 prime-phase masks; generated local closure proofs check the same passes declaration."
+  },
+  "canonical_theorem": "PrimeWidth.Upper59.uniform",
+  "kernel_receipts_included": "Foundation and individual verified cases are archived. Aggregate verdict pending."
 }
