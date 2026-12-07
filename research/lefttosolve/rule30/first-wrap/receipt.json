@@ -1,20 +1,27 @@
 {
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "dependency_base": "490d7c3dc7728332647cacc175e58ae83f16e0ce",
-  "goal": "Constrain the first-wrap correction unconditionally to n mod 8192 in {0,8}, quantify its signed effect on every prefix, and analyze exact joint record samples and earlier gate tests. The registered density theorem remains open.",
+  "dependency_base": "65f048e1955f8ae98e44b2cbff71768744ce9bb2",
+  "goal": "Bound first-wrap agreement of the true singleton center to two circumferences modulo 524288, and count pairs subject to adaptive odd/even record restrictions.",
   "new_modules": [
-    "PersistentPhases",
-    "TriangularSampling",
-    "DyadicCoordinates",
-    "PhaseBijection",
-    "SingletonPhaseCoordinates",
-    "RecordSecondMoment",
-    "DiagonalCensus",
-    "ExceptionalDensity",
-    "RawRingBalance",
-    "TemporalBitScreen",
-    "Wrap4096",
-    "FirstWrapDiscrepancy"
+    "ScalarSteps",
+    "CyclicAnchors",
+    "PairedRecords",
+    "AdaptiveCensus",
+    "PairCensus",
+    "PairSpacing",
+    "PairLags",
+    "AnchorDiscrepancy",
+    "WrapAnchor262144Data",
+    "WrapAnchor262144Page0",
+    "WrapAnchor262144Page8",
+    "WrapAnchor262144Page16",
+    "WrapAnchor262144Page24",
+    "WrapAnchor262144Page32",
+    "WrapAnchor262144Page40",
+    "WrapAnchor262144Page48",
+    "WrapAnchor262144Page56",
+    "WrapAnchor262144",
+    "AnchorPrecision262144"
   ],
   "modules": [
     {
@@ -268,6 +275,139 @@
       "source_sha256": "cd6e1626804c56cd2e87c4d85d1ecb5979fea137bef0df90691feb536b907e14",
       "stdout": "'Rule30FirstWrapDiscrepancy.error_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrapDiscrepancy.singleton_ring_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30FirstWrapDiscrepancy.complete_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "audits": 3
+    },
+    {
+      "name": "ScalarSteps",
+      "path": "first-wrap/ScalarSteps.lean",
+      "source_sha256": "b9c76669e7d576f95e53de47b97dbb480a3579deb4e1c08c5c7705ef96f5953e",
+      "stdout": "'Rule30CyclicAnchors.walk_add' depends on axioms: [propext]\n",
+      "audits": 1
+    },
+    {
+      "name": "CyclicAnchors",
+      "path": "first-wrap/CyclicAnchors.lean",
+      "source_sha256": "d24d994661d6fe116c36b66688d3c173ae7649d440307e2dad0c72dcd65813c3",
+      "stdout": "'Rule30CyclicAnchors.tick_bit' depends on axioms: [propext, Quot.sound]\n'Rule30CyclicAnchors.actual' depends on axioms: [propext, Quot.sound]\n'Rule30CyclicAnchors.boundary' depends on axioms: [propext, Quot.sound]\n'Rule30CyclicAnchors.sample_at_anchor' depends on axioms: [propext, Quot.sound]\n'Rule30CyclicAnchors.rejection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "PairedRecords",
+      "path": "first-wrap/PairedRecords.lean",
+      "source_sha256": "0bdc8f9c3cff71f49541d5f802562af086dbece7739e8545f7b77ef601aec02c",
+      "stdout": "'Rule30PairedRecords.endpoints' depends on axioms: [propext, Quot.sound]\n'Rule30PairedRecords.active_old_phase' depends on axioms: [propext, Quot.sound]\n'Rule30PairedRecords.charge_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30PairedRecords.pair_forces_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30PairedRecords.four_agreements' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "AdaptiveCensus",
+      "path": "first-wrap/AdaptiveCensus.lean",
+      "source_sha256": "3b8dbdf5b9603051a99fcd41557f2d7c3e598f97ef051b7db9da5b73a1d57e27",
+      "stdout": "'Rule30AdaptiveCensus.periodic' depends on axioms: [propext, Quot.sound]\n'Rule30AdaptiveCensus.census' depends on axioms: [propext, Quot.sound]\n'Rule30AdaptiveCensus.value_of_passes' depends on axioms: [propext, Quot.sound]\n'Rule30AdaptiveCensus.tail_bound' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "PairCensus",
+      "path": "first-wrap/PairCensus.lean",
+      "source_sha256": "6a109d46dbbd1dc72834bef0a3266b34d4fa172489f8d879f127c70b6e140481",
+      "stdout": "'Rule30PairCensus.phase_law' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30PairCensus.pair_weight' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30PairCensus.pair_in_census' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30PairCensus.candidate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 4
+    },
+    {
+      "name": "PairSpacing",
+      "path": "first-wrap/PairSpacing.lean",
+      "source_sha256": "9f57483393db936dec39b648daae5aae497bd5bf9fb43ff21cc4c34b01a257ba",
+      "stdout": "'Rule30PairSpacing.local_bound' depends on axioms: [propext, Quot.sound]\n'Rule30PairSpacing.block_bound' depends on axioms: [propext, Quot.sound]\n'Rule30PairSpacing.prefix_bound' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "PairLags",
+      "path": "first-wrap/PairLags.lean",
+      "source_sha256": "38cb388767d9ddb4bb6d994d30955241f86aa86261508f5f7a239e7ea7e5bfee",
+      "stdout": "'Rule30PairLags.all_lags' depends on axioms: [propext, Quot.sound]\n'Rule30PairLags.count_le' depends on axioms: [propext, Quot.sound]\n'Rule30PairLags.finite_precision' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "AnchorDiscrepancy",
+      "path": "first-wrap/AnchorDiscrepancy.lean",
+      "source_sha256": "96e2207b85fe08f06db79ba0720111a71173a83c54c36c5d9830dc220de11143",
+      "stdout": "'Rule30AnchorDiscrepancy.slots_one' depends on axioms: [propext, Quot.sound]\n'Rule30AnchorDiscrepancy.slots_blocks' depends on axioms: [propext, Quot.sound]\n'Rule30AnchorDiscrepancy.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "WrapAnchor262144Data",
+      "path": "first-wrap/WrapAnchor262144Data.lean",
+      "source_sha256": "92671780839acf321a9f5b71585b6a5076d585a2639275a8638cc29b83718b9a",
+      "stdout": "",
+      "audits": 0
+    },
+    {
+      "name": "WrapAnchor262144Page0",
+      "path": "first-wrap/WrapAnchor262144Page0.lean",
+      "source_sha256": "628502166307f189425d3cc1f4f48db63aa27252bca7356ed7644f6af08666de",
+      "stdout": "'WrapAnchor262144.page_0_8' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page8",
+      "path": "first-wrap/WrapAnchor262144Page8.lean",
+      "source_sha256": "5a3f04f2296a13303daea9f4f925ac712ef82155a0e9c48e245ec6d56209ebdc",
+      "stdout": "'WrapAnchor262144.page_8_16' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page16",
+      "path": "first-wrap/WrapAnchor262144Page16.lean",
+      "source_sha256": "e97e6a2f6fabb8297ac5aeaf274e4ca33cfb74771466ea4e5078f1824526a99d",
+      "stdout": "'WrapAnchor262144.page_16_24' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page24",
+      "path": "first-wrap/WrapAnchor262144Page24.lean",
+      "source_sha256": "0e604e804994424d8ff4100a15232abd0800f109deb6ddc0d032f5f3deb752d9",
+      "stdout": "'WrapAnchor262144.page_24_32' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page32",
+      "path": "first-wrap/WrapAnchor262144Page32.lean",
+      "source_sha256": "b45184257183c7a4d8c7ec3d32d628bd79c3bcefa0894772904542fd02db292a",
+      "stdout": "'WrapAnchor262144.page_32_40' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page40",
+      "path": "first-wrap/WrapAnchor262144Page40.lean",
+      "source_sha256": "0f7a233b327bd97f2ff2069fdbf9a866f129bdb8e7f6065c746a719cedd1c923",
+      "stdout": "'WrapAnchor262144.page_40_48' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page48",
+      "path": "first-wrap/WrapAnchor262144Page48.lean",
+      "source_sha256": "c487ae6ed64ce64a00973a19e6c457fc741655774653f9576df2b76044ca0fcc",
+      "stdout": "'WrapAnchor262144.page_48_56' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144Page56",
+      "path": "first-wrap/WrapAnchor262144Page56.lean",
+      "source_sha256": "b5d6e9392126c22dac0ec4a76efeeb3a6e54636468765e849a97e9c7b8df7884",
+      "stdout": "'WrapAnchor262144.page_56_64' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "WrapAnchor262144",
+      "path": "first-wrap/WrapAnchor262144.lean",
+      "source_sha256": "99816ce5a08837cc769f2a846a423b554ae4651b9a24e6cc50078a0f333e4efd",
+      "stdout": "'WrapAnchor262144.anchors' depends on axioms: [propext, Quot.sound]\n'WrapAnchor262144.only_two_classes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "AnchorPrecision262144",
+      "path": "first-wrap/AnchorPrecision262144.lean",
+      "source_sha256": "f9e18be769b6b96bf02668c99a7802cffd55cb7c7600afbf9124a42c5a60a1fe",
+      "stdout": "'Rule30AnchorPrecision262144.prefix_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30AnchorPrecision262144.complete_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
     }
   ]
 }
