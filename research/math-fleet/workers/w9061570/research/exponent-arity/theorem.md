@@ -1,4 +1,6 @@
-# The last exponent is bounded by the number of distinct primes
+# Independent check of the terminal-exponent restriction
+
+The earlier worker proof in [the terminal-span analysis](../structure/terminal-span.md) already gives the sharper restriction $a_k<k$ and, for $k≥3$, $a_k≤k−2$. Its original Git blob is 784a53f554331e647b58405cad0f150b4a332e2d. The calculation below independently rechecks the weaker $a_k≤k$ with two different finite searches. Its contribution is the reduced support cutoff and the per-arity cross-check.
 
 **Theorem.** Suppose the decimal factorization code of $n$ equals $n$, with prime factorization $n=p_1^{a_1}\cdots p_k^{a_k}$ in increasing prime order. Then $a_k\le k$.
 
