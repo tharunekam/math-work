@@ -1,6 +1,6 @@
 # Signed clique reflection for Komjáth’s interlacing construction
 
-Péter Komjáth constructs a graph on increasing tuples from the vertices and edges of a finite graph X. His Theorem 16 gives an induced vertex-Ramsey copy of X with matching clique number and odd girth. The clique-number argument admits a global reversal of the vertex labels. This note proves the corrected statement for the paper’s power weights, gives a concrete example requiring that reversal, and identifies its role in the theorem. [Komjáth, Journal of Graph Theory (2020), definitions and Lemmas 9–14](https://doi.org/10.1002/jgt.22539)
+Péter Komjáth constructs a graph on increasing tuples from the vertices and edges of a finite graph X. His Theorem 16 gives an induced vertex-Ramsey copy of X with matching clique number and, when X has an odd cycle, matching odd girth. The introduction treats bipartite X separately by prescribing a finite odd girth. The clique-number argument admits a global reversal of the vertex labels. This note proves the corrected statement for the paper’s power weights, gives a concrete example requiring that reversal, and identifies its role in the theorem. [Komjáth, Journal of Graph Theory (2020), definitions and Lemmas 9–14](https://doi.org/10.1002/jgt.22539)
 
 ## The statement
 
@@ -16,7 +16,7 @@ The only labels satisfying all three equations are (2,1,0) with ε=−1. The mon
 
 ## Proof
 
-Write rᵢⱼ for the positive offset between rows i<j. For three rows x,y,z write a, b and c for the offsets of xy, yz and xz, respectively. The defining inequalities give x[a+b]<y[b]<z[0]<y[b+1]<x[a+b+2]. Also x[c]<z[0]<x[c+1]. Thus c is a+b or a+b+1. Every offset is at most max wᵢ−B, so a+b+2<t and c+1<t, including the shortest permitted length. Since B divides all offsets, c=a+b. These conclusions use monotonicity and divisibility only.
+Write rᵢⱼ for the positive offset between rows i<j. For three rows x,y,z write a, b and c for the offsets of xy, yz and xz, respectively. The defining inequalities give x[a+b]<y[b]<z[0]<y[b+1]<x[a+b+2]. Also x[c]<z[0]<x[c+1]. Thus c is a+b or a+b+1. Every offset is at most max wᵢ−B, so a+b+2<t and c+1<t, including the shortest permitted length. Since B divides all offsets, c=a+b. The index bounds matter. For t=2 the three increasing tuples (0,1), (2,3), (4,5) interlace pairwise at offset 1, although 1 equals neither 1+1 nor 1+1+1. Thus the unrestricted wording of Lemma 9 needs a size hypothesis. The weights in the graph construction furnish it.
 
 A difference of two distinct weights determines its ordered pair of indices. More generally, if three signed differences sum to zero, the positive endpoints and negative endpoints form the same multiset. To see this, collect the coefficients of the powers of B. Their absolute values are at most three. If a coefficient is nonzero, divide by the smallest power with a nonzero coefficient and reduce modulo B. This makes a nonzero integer of absolute value less than B divisible by B, a contradiction. This also proves the asserted uniqueness for a single difference.
 
@@ -28,8 +28,12 @@ Send the anchor row to that common endpoint, and each remaining row to its other
 
 For the matching lower bound, use the disjoint tuples at positions (wᵢ+k,i), ordered lexicographically, for 0≤k<t. The second coordinate distinguishes different rows and resolves equality in the first coordinate. Row i interlaces with row j, i<j, exactly at wⱼ−wᵢ. Uniqueness of the ordered difference now makes this copy induced, with all edge labels preserved. Hence the tuple graph and X have equal clique number.
 
+## Edge colours
+
+Let A be any palette and let r≥2 be finite. If X has an A-edge-colouring avoiding monochromatic r-cliques, colour each tuple edge by the colour of its unique base role. A monochromatic r-clique would project injectively to a monochromatic r-clique in X by the common-sign theorem. In the other direction, the induced canonical copy restricts any such colouring of the tuple graph to X. Thus the tuple graph has exactly the same edge-arrow property for complete targets as X. For finite X it admits a finite edge-colouring avoiding monochromatic triangles, however large its vertex chromatic number is.
+
 ## Formal scope
 
-KomjathClique.lean implements the actual interlacing inequalities, their three-row composition, the explicit reversal example and the common-side argument. KomjathOffsetArithmetic.lean connects the natural power weights to the previously pinned three-root balance theorem and takes the actual interlacing rows to a complete injective map in one of the two orientations. These new source files are awaiting their own checked receipts. The separate vertex-colouring construction and odd-girth argument in Theorem 16 lie beyond this clique component.
+KomjathClique.lean implements the actual interlacing inequalities, their three-row composition, the explicit reversal example and the common-side argument. KomjathOffsetArithmetic.lean connects the natural power weights to the previously pinned three-root balance theorem and takes the actual interlacing rows to a complete injective map in one of the two orientations. The original five interlacing and common-side declarations were checked with Lean 4.37.0-rc2 at 43f7d58a33e011af3f56e51cbc181da839f244e7. KomjathTupleGraph.lean defines the graph on genuine finite strict rows and derives the injection for an arbitrary indexing of a finite clique. KomjathInducedRow.lean defines the numerical rows giving the lower bound. The first two modules, together with the pinned CayleyRootBalance declarations, have a clean 12-declaration Lean 4.37.0-rc2 receipt at 8e7ee92c8f7084465ff6179fecf30f1815aca5b5. The graph and induced-copy modules are awaiting their own receipts. The separate vertex-colouring construction and odd-girth argument in Theorem 16 lie beyond this clique component.
 
 A related proof with specially chosen congruence weights appears in [AnchoredInducedRamseyTraces.md](AnchoredInducedRamseyTraces.md). The exponent-four balance theorem has a [Lean 4.33.1 receipt](receipts/native-CayleyRootBalance-final.json).
