@@ -22,6 +22,9 @@ elif mode == "rank":
     rank = int(sys.argv[2])
     assert 9 <= rank <= 14
     modules = [f"H2Domain{rank}", f"H2Traversal{rank}", f"H2Continue{rank}"]
+elif mode == "bitplanes":
+    modules = ["H2PlaneCaps", "H2OnlyRows", "H2PlaneTruth", "H2PlaneNumbers", "H2PlaneAlgebra",
+               "H2LocalProof", "H2LookupProof", "H2NumericNear", "H2NumericFar"]
 elif mode == "incremental":
     modules = ["H2Increment", "H2IncrementPilot", "H2IncrementVisit", "H2IncrementRank14"]
 elif mode == "join":
