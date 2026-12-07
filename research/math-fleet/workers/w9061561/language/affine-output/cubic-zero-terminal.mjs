@@ -60,6 +60,14 @@ function exhaustiveFirst(signed, lower, modulus) {
   return value;
 }
 
+export function terminalSuffix(root, modulus) {
+  const q = (9 - root * root) / 8;
+  const digit = modulo(q, 10);
+  const direct = unsignedEndingAt(q - digit, digit, modulus);
+  if (direct !== exhaustiveFirst(q - digit, digit, modulus)) throw new Error("terminal decoding mismatch");
+  return direct;
+}
+
 function inverseUnit(value, modulus) {
   let a = value, b = modulus, x = 1, y = 0;
   while (b) {
