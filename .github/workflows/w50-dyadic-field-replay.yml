@@ -7,6 +7,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-four-field-theorem.md
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-*.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-four-bank/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-nine-patterns.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/three-spoke-palettes/**
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,3 +49,5 @@ jobs:
           node dyadic-nine-patterns.mjs "$GITHUB_WORKSPACE/classification/seven-distances" > /tmp/dyadic-nine-patterns.json
           diff -u dyadic-nine-patterns.json /tmp/dyadic-nine-patterns.json
           node dyadic-four-bank/verify.mjs
+          node three-spoke-palettes/two-gaps.mjs > /tmp/two-gaps.json
+          diff -u three-spoke-palettes/two-gaps.json /tmp/two-gaps.json
