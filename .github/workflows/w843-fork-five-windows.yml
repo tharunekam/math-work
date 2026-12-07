@@ -1,0 +1,88 @@
+name: Verify the exact five-file prime-gap fork on native Windows
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-fork-five-windows.yml'
+      - 'research/math-fleet/workers/w843/research/live-five-fork-windows/inputs.json'
+      - 'research/math-fleet/workers/w843/research/live-five-fork-windows/fork_check.py'
+      - 'research/math-fleet/workers/w843/research/live-five-fork-windows/prepare.py'
+      - 'research/math-fleet/workers/w843/research/live-five-fork-windows/stock.sh'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: windows-2025
+    timeout-minutes: 150
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact Lean source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/research/live-five-fork-windows/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          ref: ff993226cdfcdc5ee5390c16a973e897a2eb673d
+          fetch-depth: 2
+          repository: tharunekam/open-math-agents
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H1.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H2.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H3.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Verify the five-file fork, run canonical lint and restore exact dependencies
+        id: prepare
+        run: python -X utf8 -I harness/research/math-fleet/workers/w843/research/live-five-fork-windows/prepare.py
+      - name: Install the POSIX Python and GNU timeout used by the original checker
+        run: |
+          $msys = 'C:\msys64\usr\bin\bash.exe'
+          if (-not (Test-Path $msys)) { throw 'MSYS2 Bash is unavailable' }
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & $msys --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run each unmodified upstream checker and archive its exact verdict
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w843/research/live-five-fork-windows/stock.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-live-five-fork-windows-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
