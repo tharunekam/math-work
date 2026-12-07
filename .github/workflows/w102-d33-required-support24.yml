@@ -1,0 +1,24 @@
+name: W102 required support 24 in D33
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/third/requests/continuation-*.json']
+permissions:
+  contents: write
+concurrency:
+  group: w102-d33-support24-required-third-hosts
+  cancel-in-progress: false
+jobs:
+  complete:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'research(w102-support24-required)')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 215
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+      - name: Reconstruct the frozen physical results and check the remaining exact native domains
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain/direction-33-native/aperiodic-optional/class-expansion/primary1660-support24/third/continue-hosted.py'
