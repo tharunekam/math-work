@@ -1,0 +1,12 @@
+import ConeMultiplicity
+
+#print axioms ConeMultiplicity.sum_bound
+#print axioms ConeMultiplicity.cap_cone_capacity
+#print axioms ConeMultiplicity.weight_outside_cone
+#print axioms ConeMultiplicity.hill_cone_deficit
+#print axioms ConeMultiplicity.no_projection_from_ordinary
+#print axioms ConeMultiplicity.no_projection_from_short
+#print axioms ConeMultiplicity.hill_small_hyperplanes
+#print axioms ConeMultiplicity.hill_small_hyperplanes_at_member
+#print axioms ConeMultiplicity.hill_small_hyperplanes_at_nonmember
+#print axioms ConeMultiplicity.general_center
