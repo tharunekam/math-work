@@ -1,0 +1,59 @@
+name: Check the 23-point half with 14 even sites and its 17-point opposite bound
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-even-fourteen-opposite.yml'
+      - 'research/math-fleet/workers/w382/native/compact23-packed/parity/**'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      SRC: worker/research/math-fleet/workers/w382/native/compact23-packed/parity
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/native/compact23-packed/parity
+      - name: Replay every matching and all 22 opposite-half programs
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir receipt
+          node "$SRC/reproduce.mjs" | tee receipt/physical.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Restore the exact Lean and Mathlib revisions
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum -c -
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify all three declarations and record the original kernel output
+        run: |
+          set -euo pipefail
+          cd formal
+          lake exe cache get Mathlib.Data.Finset.Card Mathlib.Order.Interval.Finset.Nat Mathlib.Tactic.NormNum
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp "../$SRC/EvenFourteen.lean" .
+          python3 -I "../$SRC/check.py" ../receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w382-even-fourteen-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: warn
