@@ -68,7 +68,11 @@ function enumerateCandidates(K,collect=false,mode={}){
  const localB=[I];let prev=[I],had=new Set([key(I)]);for(let i=1;i<=3;i++){let nx=[];for(let x of prev)for(let t of letters){let y=mul(x,t);if(!had.has(key(y))){had.add(key(y));nx.push(y);}}localB.push(...nx);prev=nx;}
  const far=prev,near=localB.slice(0,localB.length-far.length);
  let ma=0,mtr=0,mc=0,mp=0,both=0,comparisons=0;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const seen=new Set,bad=[],owned=[];let count=0,included=0,exp=0,valid=0,least=2*K;
- for(let [s,kk,c,n]of Q.roots(K))for(let X of cases(s,kk,c,1)){
+ const roots=Q.roots(K).filter(([s,,c])=>{
+   const size=c+Q.states[s][0]+Q.states[s][1];
+   return (mode.closedMin===undefined||size>=mode.closedMin) && (mode.closedMax===undefined||size<=mode.closedMax) && (mode.rootState===undefined||s===mode.rootState);
+ });
+ for(let [s,kk,c,n]of roots)for(let X of cases(s,kk,c,1)){
  count++;
  if(mode.shards){let a=0,b=0,c=0;for(const [i,j,k,l] of X){a=(a+i*i+j*j)%1009;b=(b+i*k+j*l)%1009;c=(c+k*k+l*l)%1009;}
   const bucket=(((a*c-b*b)%1009)+1009)%1009%mode.shards;if(bucket!==mode.shard)continue;}
