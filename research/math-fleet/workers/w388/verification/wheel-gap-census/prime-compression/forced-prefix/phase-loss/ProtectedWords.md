@@ -1,0 +1,33 @@
+# Exact sparse patterns after arbitrary early residue choices
+
+Fix (C>0) and an exponent (A≥1). There are δ=δ(C)>0 and, for every fixed 0<κ<δ, a threshold after which the following holds. Let D be any set of at most x^κ integers in [−x^A,x^A]. Prescribe one forbidden class at every prime p≤x^δ, with all those classes disjoint from D. One can choose the remaining classes through x so that every member of D survives and every integer in [1,⌊Cx⌋] outside D is covered. The points of D outside the interval may constrain the phases. They need not occur near the interval. For data without a prescribed initial vector, the necessary compatibility condition through x^δ suffices.
+
+This is a written corollary of the positive-margin construction of RobustCompletion.md and the fixed-accuracy bounds of PowerPrefixQuantitative.md. It uses the fundamental lemma, Bombieri–Vinogradov, concentration and fractional hypergraph coloring stated there. Finite enumeration below provides separate evidence.
+
+## Keeping the protected sites through the intermediate sieve
+
+Fix the margin and the multirow templates for C as in RobustCompletion.md. Write 0<α<β<1 for the normalized multirow interval, m for the largest template size, v=x^δ, and L=log x. Freeze any compatible early vector. For the remaining independent row phases v<p≤αx the probability of sparing D is exactly
+
+    ∏ (1−ν_p(D)/p) ≥ exp(−O_δ(|D|)),
+
+where ν_p counts occupied residue classes. Indeed |D|/v=o(1) and the sum of 1/p over this band is bounded for fixed δ. The good degree-and-stock event previously used has conditional failure probability at most exp(−c_C v/L^{2m+O(1)}). For each mesh test and each fixed prime or fixed surviving vertex, changing one row alters O_C(x/p+1) contributions, whose squared sensitivities sum to O_C(x²/v). Deviations by a fixed small fraction of x/L^m give the bound. In a test anchored at n, first condition on n surviving. Before imposing D the rows are independent under that conditioning. Multiply by the probability of n surviving and then union over n and the polynomial number of tests. The deterministic fundamental-lemma estimates for the fixed rows are uniform. Since κ<δ, the good event still has probability tending to one after imposing survival of D. No estimate for a sieve in dimension |D| is needed.
+
+## Removing unsafe edges and finishing the cover
+
+Delete from the finite packing all edges whose prime congruence class contains a point d of D. For a fixed q in [αx,βx], each d forbids at most O_(α,C)(1) anchor positions for each of the fixed types, because one full congruence class contains O_(α,C)(1) points of the interval. Hence the q-degree loses O_C(|D|) edges per type. For a fixed site n outside D and a fixed role, only q dividing n−d can be unsafe. A nonzero difference of size O_C(x^A) has O_(A,α,C)(1) prime divisors in that range. For each such q the role fixes the anchor. Thus each required site-degree loses O_(A,C)(|D|), which is o(x/L^m). Vertices of D are no longer demand vertices. Scaling the weights by the same fixed slack as before preserves the degree caps, bounded codegrees and aggregate benefit. The final choice has a positive multiple of x/L unused prime rows in excess of uncovered sites.
+
+Assign the uncovered n outside D greedily to unused fresh primes. At most O_(A,C)(|D|)=o(x/L) labels per site are ineligible, again by divisibility of n−d. The strict slack pays for all exclusions. Give every remaining prime any class that misses D, possible since q>|D|. This proves the result. The exponent supplied by the earlier quantitative proof can be taken κ≫_λ (log C)/C^{1+1/λ} for large C and every fixed λ<1/(exp(exp(−γ))−1), choosing κ to be a fixed proper fraction of its δ. The x-threshold may depend on C,A,κ.
+
+## Consequences for ordinary primorial words
+
+The Chinese remainder theorem identifies an assignment with a translation of the primorial wheel. One unused large prime can be held free. It has at least two permitted residues after all coverage, so two candidate lifts of the start modulo P=∏_{p≤x}p have cyclic separation at least P/q≫Cx. At least one gives a completely unwrapped interval in a single period. Thus any prescribed ordered list of the allowed surviving sites in the window occurs as the complete list there. This includes their sequence of consecutive gaps.
+
+The early sieve leaves ≫_C x/log x sites inside the window uniformly in its phase by the dimension-one lower fundamental lemma at this fixed, sufficiently small δ. Each subset of exactly k=⌊x^κ⌋ of those sites is an allowable prescription, and different subsets give different words. Consequently each fixed early fiber contains at least binom(⌊c_C x/log x⌋,k) distinct complete length-⌊Cx⌋ binary words with precisely k ones. Its logarithm is at least (1−κ−o(1))k log x.
+
+## Exact finite obstruction
+
+The accompanying program exhausts all full CRT shifts for x=11,13,17,19 and all compatible prescriptions of up to three holes (restricted to k≤u for early cutoff u), stopping at height 32 or the first failure. Every first failure is verified independently by searching classes of the remaining primes. For x=19 with only the even class fixed modulo 2 the uniform height for two holes is exactly 30. The interval [1,31] cannot leave exactly {1,9}. Both the zero-hole and one-hole cases pass through 32, the largest height tested. This difference is the effect of preserving sites.
+
+There is a short certificate for the obstruction. Modulo 3 only class 2 is available. The nine remaining demands are 3,7,13,15,19,21,25,27,31. Each of 13,17,19 can cover at most one because the nine residues are pairwise distinct at each such modulus. The rows 5,7,11 must therefore cover six demands. Each can cover at most two while protecting 1 and 9. Row 11 has only the pair {3,25}. Row 5 must use {7,27}, since its other pairs use 3 or 25. Each permissible pair in row 7, namely {7,21}, {3,31}, {13,27}, now repeats a covered site. This rules out the required six distinct demands. The lower bound through 30 uses the complete search.
+
+Earlier W388 PrescriptionAndForcing.md, drawing on François Brunel’s protected-site thinning, already treats polynomially many prescribed sites at bounded total density. The present extension allows arbitrary fixed C and adversarial compatible prime rows through x^δ. For qualitative primorial constellation questions compare Fred B. Holt, [*Eratosthenes sieve supports the k-tuple conjecture*](https://arxiv.org/abs/2502.20470); stronger unrestricted long-gap estimates are due to Ford, Green, Konyagin, Maynard and Tao. None of these assertions identifies an explicit two-sided order of the unrestricted height Y.
