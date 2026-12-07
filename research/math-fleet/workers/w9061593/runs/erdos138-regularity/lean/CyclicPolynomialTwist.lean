@@ -19,7 +19,7 @@ theorem complex_mixed_real {p n : ℕ} [Fact p.Prime] (f : ZMod p → ℝ)
   induction n generalizing x with
   | zero => simp [multiDerivative,complexMixedDerivative]
   | succ m ih =>
-    have l : List.ofFn w=w 0::List.ofFn (Fin.tail w) := List.ofFn_succ w
+    have l : List.ofFn w=w 0::List.ofFn (Fin.tail w) := List.ofFn_succ (f:=w)
     have e : multiDerivative f w x=derivative (multiDerivative f (Fin.tail w)) (w 0) x := by
       rw [← multiDerivative_cons_eq,Fin.cons_self_tail]
     rw [l,complexMixedDerivative,e]
