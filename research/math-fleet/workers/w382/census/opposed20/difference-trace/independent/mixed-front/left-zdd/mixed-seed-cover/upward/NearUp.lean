@@ -7,28 +7,35 @@ open Erdos142Interval90.PhysicalMaskedDecision (availableWord available_on)
 open Erdos142Interval90.WholeRight (Safe)
 open Erdos142Interval90.MixedFront (rowExcluded row_excluded_sound)
 
-def erase (m j : Nat) : Nat := m &&& ((2^22-1) ^^^ 2^j)
+def erase (m j : Nat) : Nat := if m.testBit j then m &&& ((2^22-1) ^^^ 2^j) else m
+
+private theorem erase_le (m j : Nat) : erase m j ≤ m := by
+  cases h : m.testBit j <;> simp [erase,h,Nat.and_le_left]
 
 private theorem erase_bit (m j i : Nat) (inside : i < 22) :
     (erase m j).testBit i = (m.testBit i && decide (j ≠ i)) := by
-  by_cases eq : j = i <;>
-    simp [erase,Nat.testBit_two_pow_sub_one,Nat.testBit_two_pow,inside,eq]
+  by_cases eq : j = i
+  · subst i
+    cases h : m.testBit j <;> simp [erase,h,Nat.testBit_two_pow_sub_one,Nat.testBit_two_pow,inside]
+  · cases h : m.testBit j <;> simp [erase,h,Nat.testBit_two_pow_sub_one,Nat.testBit_two_pow,inside,eq]
 
 def steps (g : Nat → Bool) (m : Nat) : Nat → Bool
   | 0 => true
-  | j+1 => !g (erase m j) && steps g m j
+  | j+1 => (!m.testBit j || !g (erase m j)) && steps g m j
 
 def cell (g : Nat → Bool) (m : Nat) : Bool := g m || steps g m 22
 
 private theorem step_sound (g : Nat → Bool) (m j n : Nat) (inside : j < n)
-    (all : steps g m n = true) : g (erase m j) = false := by
+    (all : steps g m n = true) (negative : g m = false) : g (erase m j) = false := by
   induction n with
   | zero => omega
   | succ n ih =>
     have both := Bool.and_eq_true_iff.mp all
     by_cases eq : j = n
     · subst j
-      simpa using both.1
+      cases h : m.testBit n with
+      | false => simpa [erase,h] using negative
+      | true => simpa [h] using both.1
     · exact ih (by omega) both.2
 
 def shrink (p a : Nat) : Nat → Nat
@@ -41,8 +48,7 @@ private theorem shrink_le (p a n : Nat) : shrink p a n ≤ a := by
   | zero => exact Nat.le_refl _
   | succ n ih =>
     cases h : p.testBit n with
-    | false => simpa only [shrink,h,if_false,erase] using
-        (Nat.and_le_left (n := shrink p a n) (m := (2^22-1) ^^^ 2^n)).trans ih
+    | false => simpa only [shrink,h,if_false] using (erase_le (shrink p a n) n).trans ih
     | true => simpa only [shrink,h,if_true] using ih
 
 private theorem shrink_bit (p a i n : Nat) (inside : i < 22) :
@@ -82,7 +88,7 @@ private theorem shrink_negative (g : Nat → Bool) (checked : ∀ m, m < 2^22 �
     have allowed := checked (shrink p a n) (lt_of_le_of_lt (shrink_le p a n) bound)
     have all : steps g (shrink p a n) 22 = true := by simpa [cell,prior] using allowed
     cases h : p.testBit n with
-    | false => simpa only [shrink,h,if_false] using step_sound g (shrink p a n) n 22 (by omega) all
+    | false => simpa only [shrink,h,if_false] using step_sound g (shrink p a n) n 22 (by omega) all prior
     | true => simpa only [shrink,h,if_true] using prior
 
 theorem contained {g : Nat → Bool} (checked : ∀ m, m < 2^22 → cell g m = true)
