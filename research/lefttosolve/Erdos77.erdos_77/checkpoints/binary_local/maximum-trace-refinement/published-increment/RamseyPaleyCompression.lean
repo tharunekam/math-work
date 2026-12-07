@@ -42,16 +42,19 @@ theorem projection_certificate :
   simp only [hit, exact_actual_rows]
   decide +kernel
 
+private theorem and_right {a b : Bool} (h : (a && b) = true) : b = true := by
+  cases a <;> simp_all
+
 theorem projection_reflects (x y : Nat) (hx : x ∈ outside) (hy : y ∈ outside)
     (h : smallHit (project x) (project y) = true) : hit x y = true := by
   have r := List.all_eq_true.mp projection_certificate x hx
-  have u := List.all_eq_true.mp (Bool.and_eq_true.mp r).2 y hy
-  simpa only [h, Bool.not_true, Bool.false_or] using u
+  have u := List.all_eq_true.mp (and_right r) y hy
+  simpa [h] using u
 
-theorem section_exact (i j : Nat) (hi : i < 7) (hj : j < 7) :
+theorem section_exact (i j : Nat) (hi : i ∈ List.range 7) (hj : j ∈ List.range 7) :
     hit (point i) (point j) = smallHit i j := by
-  have r := List.all_eq_true.mp exact_section i (List.mem_range.mpr hi)
-  exact beq_iff_eq.mp (List.all_eq_true.mp (Bool.and_eq_true.mp r).2 j (List.mem_range.mpr hj))
+  have r := List.all_eq_true.mp exact_section i hi
+  exact beq_iff_eq.mp (List.all_eq_true.mp (and_right r) j hj)
 
 /-- Five pentagon-code words, eight mixed words and four isolate words. -/
 def code : List (Nat × Nat) :=

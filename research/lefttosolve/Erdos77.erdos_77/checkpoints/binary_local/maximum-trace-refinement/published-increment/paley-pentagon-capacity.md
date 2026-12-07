@@ -26,4 +26,4 @@ Lovász’s orthonormal representation of the pentagon has unit vectors u_i and 
 
 The source for the pentagon representation and the original zero-error capacity theorem is László Lovász, “On the Shannon capacity of a graph”, IEEE Transactions on Information Theory 25 (1979), 1–7. https://doi.org/10.1109/TIT.1979.1055985
 
-The projected fibers and square upper and lower statements have candidate Lean sources in the adjacent files. Their joint fresh native replay is pending. The all-dimensions consequence above is a mathematical derivation and has no analytic Lean acceptance receipt yet.
+The projected fibers, seventeen explicit valid words, and the universal seventeen-unit upper bound passed separate strict Lean 4.33.1 native runs. Seven declared axiom checks in the adjacent original stdout use only propext and Quot.sound; the closed witness and row enumeration are axiom-free. The all-dimensions consequence above is a mathematical derivation and has no analytic Lean acceptance receipt yet.
