@@ -1,0 +1,11 @@
+# Negative vertices and codegree-one edges
+
+An edge has codegree one when its two endpoints have just one common neighbor. These edges form a matching in any candidate graph, because each of its 86 possible neighborhoods has at most one vertex of degree one. The six possible neighborhood indices at an endpoint are 6, 9, 12, 22, 28 and 44, with respective variances 6, 8, 8, 6, 6 and 10.
+
+Suppose all negative vertices have a neighborhood of index 44 and an antineighborhood with 19 triangles. They then have deficit −2. Since the deficits sum to zero, some codegree-one edge incident with a negative vertex has nonpositive total deficit. Otherwise the disjoint edges meeting negative vertices all have positive total, and all uncovered vertices have nonnegative deficit. Thus the opposite endpoint u on one such edge must satisfy D(u) ≤ 2.
+
+Its neighborhood consists of v, z and S, where z is the unique common neighbor and S is the eight-element set of exclusive neighbors of u. Write Z for the neighbors of z in S. The degrees in this neighborhood are 1 at v, 1+|Z| at z and deg_S(b)+[b∈Z] at b∈S. Therefore its variance is 4+(|Z|−2)²+Σ(deg_S(b)+[b∈Z]−3)². The inequality D(u) ≤ 2 allows at most 21 triangles in the opposite antineighborhood. At 20 triangles the variance must be at least 8, and at 21 it must equal 10.
+
+The source `verify-matched-edges.cjs` constructs three disjoint five-column indices according to whether the opposite antineighborhood has at most 19, exactly 20 or exactly 21 triangles. It tests the required variances before incidence search. For neighborhood index 44 there are respectively 43,344, 158,776 and 211,960 distinct labeled five-column tuples. The recorded case (44,1843) found no solution. This matching argument is conditional on excluding all alternative negative neighborhoods and requires exhausting all possible balanced edges to settle the negative case globally.
+
+The independent unrestricted searches in `indexed-one-next-26.json` and `codegree-two-third.json` extend the individual total from 49 to 76 deficit −2 pairs. They include (9,4430), (12,4430) and (64,4430). The latter classified 508,469,452 marked-edge frames and reached 50 recursive nodes, with no physical completion. All listed indices refer to the original complete catalogues.

@@ -19,17 +19,20 @@ function geometryIndex(A,B,D,a){
 function frameIndex(buckets){
  const index=new Map;for(const [k,{wg,words}]of buckets){const root=new Map;for(let word of words){let v=root;for(let j=0;j<5;j++){const b=word%256;word=Math.floor(word/256);if(j===4){v.set(b,1);break}let nx=v.get(b);if(!nx)v.set(b,nx=new Map);v=nx}}index.set(k,{wg,root,size:words.length})}return index
 }
-function fastOne(A,B,D,idx,a,b,range=null){
+function fastOne(A,B,D,idx,a,b,range=null,minVariance=null){
  const P=prepare(A[a],B[b],D),s=optimizedSolver(P),{ta,tb}=P,u=P.A.findIndex(m=>count(m)===1),z=vertices(P.A[u])[0],R=1023^(1<<u|1<<z),ri=vertices(R);
  const stats={rows:0,bucketLeaves:0,eligibleCores:0,eligibleFrames:0};
  for(let S=0;S<8192;S++)if(tb.pop[S]===8&&D.labeled[1].has(tb.enc[S])){
   const n=stats.rows++;if(range&&(n<range[0]||n>=range[1]))continue;const W=8191^S,bucket=idx.get(D.label(P.B,W));if(!bucket)continue;
   const wi0=vertices(W),mp=maps(bucket.wg,subgraph(P.B,W))[0],wi=mp.map(i=>wi0[i]),cw=Array(5),set=ri.map(i=>new Set(P.rows[i].map(m=>m&W))),zOpts=new Map;
-  for(const m of P.rows[z]){const sub=m&S;if(tb.edges[sub]||tb.pop[sub]!==14-tb.edges[S])continue;const w=m&W;if(!zOpts.has(w))zOpts.set(w,[]);zOpts.get(w).push(m)}
+  for(const m of P.rows[z]){const sub=m&S;if(tb.edges[sub]||tb.pop[sub]!==14-tb.edges[S])continue;
+   if(minVariance){let f=4+(tb.pop[sub]-2)**2;for(let q=S;q;q&=q-1){const bit=q&-q,j=31-Math.clz32(bit);f+=(tb.pop[P.B[j]&S]+Number((m&bit)!==0)-3)**2}if(f<minVariance)continue}
+   const w=m&W;if(!zOpts.has(w))zOpts.set(w,[]);zOpts.get(w).push(m)}
+  if(minVariance!==null&&!zOpts.size)continue;const zPrefix=[];if(minVariance!==null){zPrefix.push(new Set([0]));let mask=0;for(let j=0;j<5;j++){mask|=1<<wi[j];zPrefix.push(new Set([...zOpts.keys()].map(w=>w&mask)))}}
   const tables=wi.map(j=>{const allowed=new Int16Array(256);allowed.fill(-1);for(const c of P.cols[j]){if(c>>u&1)continue;let p=0;for(let l=0;l<ri.length;l++)p|=((c>>ri[l])&1)<<l;allowed[p]=c}return allowed});
-  function walk(node,depth){if(depth===5){stats.bucketLeaves++;let zw=0;const rowW=Array(10).fill(0);for(let j=0;j<5;j++){if(cw[j]>>z&1)zw|=1<<wi[j];for(const i of ri)rowW[i]|=((cw[j]>>i)&1)<<wi[j]}const opt=zOpts.get(zw);if(!opt||ri.some((i,l)=>!set[l].has(rowW[i])))return;rowW[z]=zw;stats.eligibleCores++;for(const xz of opt){stats.eligibleFrames++;s.accept({u,z,R,S,W,xz,rowW})}return}
-   const j=wi[depth],mask=tables[depth];for(const [packed,nxt] of node){const c=mask[packed];if(c<0)continue;let good=true;for(let l=0;l<depth;l++){const k=wi[l],e=P.B[j]>>k&1,z0=c&cw[l];if(ta.pop[z0]>(e?4:6)-count(P.B[j]&P.B[k])||(e?ta.edges[z0]>0:ta.ind3[1023&~(c|cw[l])])){good=false;break}}if(good){cw[depth]=c;walk(nxt,depth+1)}}
-  }walk(bucket.root,0)
+  function walk(node,depth,zword){if(depth===5){stats.bucketLeaves++;let zw=0;const rowW=Array(10).fill(0);for(let j=0;j<5;j++){if(cw[j]>>z&1)zw|=1<<wi[j];for(const i of ri)rowW[i]|=((cw[j]>>i)&1)<<wi[j]}const opt=zOpts.get(zw);if(!opt||ri.some((i,l)=>!set[l].has(rowW[i])))return;rowW[z]=zw;stats.eligibleCores++;for(const xz of opt){stats.eligibleFrames++;s.accept({u,z,R,S,W,xz,rowW})}return}
+   const j=wi[depth],mask=tables[depth];for(const [packed,nxt] of node){const c=mask[packed];if(c<0)continue;let good=true;for(let l=0;l<depth;l++){const k=wi[l],e=P.B[j]>>k&1,z0=c&cw[l];if(ta.pop[z0]>(e?4:6)-count(P.B[j]&P.B[k])||(e?ta.edges[z0]>0:ta.ind3[1023&~(c|cw[l])])){good=false;break}}if(good){const zw=zword|((c>>z&1)<<j);if(zPrefix.length&&!zPrefix[depth+1].has(zw))continue;cw[depth]=c;walk(nxt,depth+1,zw)}}
+  }walk(bucket.root,0,0)
  }
  return{root:[a,b],D:2*P.t-30-variance(P.A),geometry:stats,search:s.out}
 }
