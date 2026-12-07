@@ -1,0 +1,141 @@
+{
+  "id": "w67-physical-pair-count-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "86a64440b52b3f7ef19072f19c8256c328b453ef",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": []
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "git_blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "git_blob": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PhysicalPairCount",
+      "git_blob": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalMultiplicityLink",
+        "FleetHelpers.BlowupCount"
+      ]
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.PhysicalMultiplicityLink.recover_union_fibre",
+    "FleetHelpers.PhysicalMultiplicityLink.image_two_fibres",
+    "FleetHelpers.PhysicalMultiplicityLink.pairEncode_injective",
+    "FleetHelpers.PhysicalMultiplicityLink.pairFamily_card",
+    "FleetHelpers.PhysicalMultiplicityLink.two_fibres_repeat",
+    "FleetHelpers.PhysicalMultiplicityLink.add_pair_bound"
+  ],
+  "source_identity_checks": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": [],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "blob": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink"
+      ],
+      "match": true
+    },
+    {
+      "module": "FleetHelpers.PhysicalPairCount",
+      "blob": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalMultiplicityLink",
+        "FleetHelpers.BlowupCount"
+      ],
+      "match": true
+    }
+  ],
+  "math_note": {
+    "commit": "86a64440b52b3f7ef19072f19c8256c328b453ef",
+    "blob": "37b133f7e9b8c0c04f8d340b29a71e06bd25047c"
+  },
+  "regression": {
+    "commit": "d09792084d5afa054dc1cbd36d329ccee92899bf",
+    "blob": "254c022c53f2975fff0eac65b45c32914026d0ee",
+    "scope": "252 exact count checks, 48,852 base subsets, 117,204 labelled clique candidates; JS only"
+  },
+  "core_manifest": {
+    "blob": "eb8b454dadd917eeea351c4ced4b483aff3be44f",
+    "modules": 93,
+    "audits": 624,
+    "matching_previous_successful_modules": 13,
+    "matching_previous_axiom_reports": 32
+  },
+  "native_transport": {
+    "requested_bootstrap_commit": "c2e50b73b0d65ff9889c132b211a5e46afa65ab2",
+    "curl_exit": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\n",
+    "bootstrap_exit": null,
+    "compiler_exit": null,
+    "axiom_reports": null,
+    "ordinary_proxy_values_present": false,
+    "git_mirror_config_found": false
+  },
+  "existing_runs_checked": [
+    47817529454,
+    47834728075,
+    47835734769,
+    47844048159,
+    47855561186,
+    47868789741,
+    47736836721,
+    47745642225
+  ],
+  "existing_runs_observation": "All queried jobs queued; no conclusions or artifacts. No duplicate build dispatched.",
+  "scope": "Candidate exact two-fibre cardinality and disjoint addition theorem on the upstream hypergraph signature; arbitrary-base-order mathematical lower bound. No root or new Lean verdict.",
+  "next": "Replay pinned core and Mathlib candidates first when transport or hosted receipts become available; instantiate balanced type links and exact single-repeat counts."
+}
