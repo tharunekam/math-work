@@ -1,0 +1,6 @@
+import PrimePowerRegistered
+#print axioms W9061581.square_ratio_impossible
+#print axioms A226014.full_lift_orbit_impossible
+#print axioms A226014.prime_high_impossible
+#print axioms A226014.registered_proper_prime_power_exclusion
+#print axioms A226014.registered_on_prime_powers
