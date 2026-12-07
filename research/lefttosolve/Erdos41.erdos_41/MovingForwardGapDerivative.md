@@ -32,3 +32,17 @@ If `c≥c₀>0`, choose `M³ c₀≥1728`. The moving-window witness contradicts
 The lower coefficient bound follows automatically in a hypothetical counterexample. The checked theorem `OriginalTwoSidedGapPrice.alternative` gives an eventual lower bound `x²≤C G(x)³`. Evaluating the flat-window upper bound at its first point gives `1≤2C c`. In particular, finite convergence of `G(x)³/x²` implies the desired zero liminf. A zero limit already follows from `OriginalSparseGaps.zero`.
 
 The unrestricted problem still requires handling oscillatory gap counts throughout every sufficiently wide multiplicative window. The finite derivative bound and the implication from interval flatness impose no independent regularity on an arbitrary set.
+
+## A discrete relative drop
+
+There is an integral alternative to the real envelope comparison. If `a² ≤ C G(a)³`, choose `M³ ≥ K³ C`. Cubing shows directly that the small increment `Δ=G(a+R)−G(a)` satisfies `K a Δ<R G(a)`. The independently checked theorem is `RelativeForwardScalar.relative`.
+
+At `K=8`, write `g=G(a)` and `h=g+Δ`. The strictly stronger, location-dependent consequence is
+
+    4a h³ a² < (4a−R) g³ (a+R)².
+
+In ratio form the normalized cubic count therefore drops by more than the fraction `R/(4a)` from the actual anchor to the point one cubic width later. The exact polynomial check is `DirectedForwardScalar.drop`. If `a=R+v`, the identity
+
+    512(4a−R)(a+R)²−4(8a+R)³ = 4R(807R²+1640Rv+704v²)
+
+makes strictness explicit. These two integer implications have independent stock Lean 4.33.1 receipts in `receipts/forward-gap-critical-scalars-kernel.json`.
