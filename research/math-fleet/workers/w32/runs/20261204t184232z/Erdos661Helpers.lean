@@ -8574,10 +8574,6 @@ theorem complement_opposite_slot_exclusion (x w v e alpha beta : ℤ)
     (h : v = e+w+beta-alpha) : False := by
   omega
 
-theorem complement_bisector_identity (ax ay bx by cx cy : ℝ) :
-    (ax-bx)^2+(ay-by)^2-((ax-cx)^2+(ay-cy)^2) =
-      bx^2+by^2-cx^2-cy^2-2*(ax*(bx-cx)+ay*(by-cy)) := by
-  ring
 
 theorem complement_collision_identity (a b c t : ℝ)
     (h : 2*a*(b-c*t) = b^2-c^2) :
@@ -8631,5 +8627,14 @@ theorem line_translation_gap (b B c C t : ℤ)
     have hm := mul_le_mul_of_nonneg_right hb (le_of_lt ht)
     have hc := (abs_lt.mp hgap).1
     nlinarith only [hm, hc, heq]
+
+end Fleet661
+
+namespace Fleet661
+
+theorem complement_bisector_identity_replay (ax ay bx by cx cy : ℝ) :
+    (ax-bx)^2+(ay-by)^2-((ax-cx)^2+(ay-cy)^2) =
+      bx^2+by^2-cx^2-cy^2-2*(ax*(bx-cx)+ay*(by-cy)) := by
+  ring
 
 end Fleet661
