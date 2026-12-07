@@ -1,6 +1,6 @@
 """Check all translated marked-plane identifications newly involving a forced point."""
 from pathlib import Path
-import importlib.util,json,struct,sys
+import hashlib,importlib.util,json,struct,sys
 N=2187
 def main():
     matcher=Path(sys.argv[1]).resolve();prefix=Path(sys.argv[2]);left,right=map(int,sys.argv[3:5])
@@ -23,7 +23,7 @@ def main():
     def axis(x,y):
         d=sub(x,y);return min(d,negative[d])
     result=lib.check_translates(bare,fresh,raw.__getitem__,labels,add,sub,axis)
-    record={'native_rows':[[19,left],[33,right]],'newly_visible_positive_cells':len(fresh)}
+    record={'native_rows':[[19,left],[33,right]],'newly_visible_positive_cells':len(fresh),'saturated_signed_ledger_sha256':hashlib.sha256(raw).hexdigest()}
     claims=[]
     if result:
         record['witness'],claims=result
