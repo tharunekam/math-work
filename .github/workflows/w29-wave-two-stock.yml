@@ -1,0 +1,158 @@
+name: W29 verified second wave for MO 361229
+on:
+  push:
+    branches: [verification/w29-wave-two-stock-20261207]
+    paths: ['.github/workflows/w29-wave-two-stock.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w29-wave-two-stock
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7c594f1483d5bc9ed4e87a1397cdbe3331807544
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/reductions/mo-361229.R1.H2.R1.lean
+            /verification/oma-publication/receipts/mo-361229.R1.H2.R1.json
+            /verification/oma-publication/reductions/mo-361229.R1.H3.R1.lean
+            /verification/oma-publication/receipts/mo-361229.R1.H3.R1.json
+            /verification/oma-publication/proofs/mo-361229.R1.H2.R1.H1.lean
+            /verification/oma-publication/receipts/mo-361229.R1.H2.R1.H1.json
+            /verification/oma-publication/proofs/mo-361229.R1.H2.R1.H2.lean
+            /verification/oma-publication/receipts/mo-361229.R1.H2.R1.H2.json
+            /verification/oma-publication/proofs/mo-361229.R1.H2.R1.H3.lean
+            /verification/oma-publication/receipts/mo-361229.R1.H2.R1.H3.json
+            /verification/oma-publication/proofs/mo-361229.R1.H3.R1.H2.lean
+            /verification/oma-publication/receipts/mo-361229.R1.H3.R1.H2.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: e93be69099de43a2245d2b84003216d628a73ccb
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-361229.lean
+            /reductions/mo-361229.R1.lean
+            /reductions/mo-361229.R1.H2.R1.lean
+            /reductions/mo-361229.R1.H3.R1.lean
+            /proofs/mo-361229.R1.H2.R1.H1.lean
+            /proofs/mo-361229.R1.H2.R1.H2.lean
+            /proofs/mo-361229.R1.H2.R1.H3.lean
+            /proofs/mo-361229.R1.H3.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Materialize the exact six-source tree for the registered MO statement
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs canonical/reductions
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import json,subprocess,hashlib
+          meta=json.loads(r'''{"base":"e93be69099de43a2245d2b84003216d628a73ccb","tree":"e0bb2296fc40014a10b46395441f6b9e9b5b7312","archive":"7c594f1483d5bc9ed4e87a1397cdbe3331807544","formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","files":[{"p":"reductions/mo-361229.R1.H2.R1.lean","src":"verification/oma-publication/reductions/mo-361229.R1.H2.R1.lean","blob":"86783b7dff89d6b2a671789102273a0b4e71fad3","sha":"3bd5263d1f29b407c607645dfd260d187408a16d98fee02dd8722b660ae0a05a","original":"verification/oma-publication/receipts/mo-361229.R1.H2.R1.json","original_sha":"23be81b327b2d654d9944c43fefd02731dcc5276d0319111a13f2eecb54c4bad"},{"p":"reductions/mo-361229.R1.H3.R1.lean","src":"verification/oma-publication/reductions/mo-361229.R1.H3.R1.lean","blob":"9119c4f9e46cf47f0d025eb5d31c5db25b094e85","sha":"d658223d3b4c2f6d5f10d036e5a1bf2b44d459e3138ec1a9f48d0efbe74971ad","original":"verification/oma-publication/receipts/mo-361229.R1.H3.R1.json","original_sha":"a83e129cee12e3e0d320b41b6ba1c991f4290f3ddbfd8a0731902024cb712963"},{"p":"proofs/mo-361229.R1.H2.R1.H1.lean","src":"verification/oma-publication/proofs/mo-361229.R1.H2.R1.H1.lean","blob":"f842852d33f41070fc99a4bad7c604e63d89d1f3","sha":"dbf14f98d7bde94667db1f75e0202c05ecb3775a9b6e73c27637b0f4667a2f1f","original":"verification/oma-publication/receipts/mo-361229.R1.H2.R1.H1.json","original_sha":"658c7d206f4258531f7080c6bdf0ed7f6df64a4de12e8eb27885a9c3dfbed7d7"},{"p":"proofs/mo-361229.R1.H2.R1.H2.lean","src":"verification/oma-publication/proofs/mo-361229.R1.H2.R1.H2.lean","blob":"af110368b73297bedad2ed2e4b61f5918851f455","sha":"d1791bd0faee9e8674248a16dbb472f87ce29d89137e025f235dd5069f44a6d1","original":"verification/oma-publication/receipts/mo-361229.R1.H2.R1.H2.json","original_sha":"a301ceeeea7f871e043f81f4fd46af16f99da8298a7feeb270d89e2895a9e0a7"},{"p":"proofs/mo-361229.R1.H2.R1.H3.lean","src":"verification/oma-publication/proofs/mo-361229.R1.H2.R1.H3.lean","blob":"fffd23d2e266b0faa9b6dfef5529bb936b8d7acd","sha":"a3a9a3850522118f368d0520f910e356f256ff0213c87393e0a5d181dcdd6a3f","original":"verification/oma-publication/receipts/mo-361229.R1.H2.R1.H3.json","original_sha":"f860671f843574363b2f87758d48f2ae5020de30ebb20d836a19896c3b28d339"},{"p":"proofs/mo-361229.R1.H3.R1.H2.lean","src":"verification/oma-publication/proofs/mo-361229.R1.H3.R1.H2.lean","blob":"8e0d2552551a5c5b9131447c7a0afd46729da815","sha":"ed29e33b682b714e9ea917174eb8cf441230664f7973e75be0d59620a5861e3b","original":"verification/oma-publication/receipts/mo-361229.R1.H3.R1.H2.json","original_sha":"d55624d3b8f00c0e03b422378bbe5320d4b9cd250f71508fd9a5f15dda17c4d8"}],"landed":[{"p":"statements/mo-361229.lean","blob":"0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"},{"p":"reductions/mo-361229.R1.lean","blob":"1076c1f64ae39fd3b80a5a03865465e818357253"}]}''')
+          def git(repo,*args):return subprocess.check_output(['git','-C',repo,*args]).decode().strip()
+          assert git('canonical','rev-parse','HEAD')==meta['base'] and git('evidence','rev-parse','HEAD')==meta['archive']
+          assert git('formal','rev-parse','HEAD')==meta['formal']
+          assert json.loads(Path('canonical/data/catalog.json').read_bytes())['meta']['upstreamCommit']==meta['formal']
+          assert Path('formal/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1'
+          for prior in meta['landed']:assert git('canonical','rev-parse','HEAD:'+prior['p'])==prior['blob']
+          files=[]
+          for row in meta['files']:
+              raw=(Path('evidence')/row['src']).read_bytes()
+              original=(Path('evidence')/row['original']).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==row['sha']
+              assert hashlib.sha256(original).hexdigest()==row['original_sha']
+              assert json.loads(original)['verdict']=='accepted'
+              dest=Path('canonical')/row['p']
+              assert not dest.exists()
+              dest.write_bytes(raw)
+              assert git('canonical','hash-object',row['p'])==row['blob']
+              git('canonical','add','--sparse','--',row['p'])
+              files.append(row['p'])
+          assert git('canonical','write-tree')==meta['tree']
+          assert set(git('canonical','diff','--cached','--name-status','--no-renames','HEAD').splitlines())=={'A\t'+p for p in files}
+          Path('results/manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
+          Path('results/paths.txt').write_text('\n'.join(files)+'\n')
+          PY
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >"results/$key.lint.json"
+          done < results/paths.txt
+          (cd canonical && sha256sum tools/check.sh tools/lint.py data/catalog.json) >results/stock-checker.sha256
+          git -C canonical diff --cached --name-status HEAD >results/exact-diff.txt
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Run the unchanged checker separately for each submitted file
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          fsroot="$RUNNER_TEMP/w29-rootfs"
+          mkdir -p "$fsroot"/{usr,etc,tmp,repo,out}
+          for link in bin sbin lib lib64; do ln -s "usr/$link" "$fsroot/$link"; done
+          tar -C "$fsroot" -cf - . | docker import - w29-stock:local >/dev/null
+          rc_all=0
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            out="$PWD/results/$key"
+            mkdir -p "$out"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"$out/command.txt"
+            rc=0
+            timeout -k 20 5400 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w29-stock:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              >"$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" >"$out/exit.txt"
+            if test -s "$out/verdict.json"; then
+              jq -r '.log // "" | split("\n")[] | select(test("[.]lean:[0-9]+:[0-9]+: warning:"))' "$out/verdict.json" >"$out/style-warnings.txt"
+            fi
+            if [ "$rc" != 0 ] || ! jq -e --arg f "$file" '.file == $f and .verdict == "accepted" and ((.errors // []) | length == 0)' "$out/verdict.json" >/dev/null; then
+              rc_all=1
+              tail -30 "$out/checker.log"
+            fi
+          done < results/paths.txt
+          test "$rc_all" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w29-six-exact-stock-${{ github.sha }}
+          path: results/
+          retention-days: 30
