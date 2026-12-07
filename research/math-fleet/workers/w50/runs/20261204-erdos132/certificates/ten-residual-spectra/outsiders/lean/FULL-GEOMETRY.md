@@ -1,0 +1,29 @@
+# Ten-site exceptions with at least eleven ambient sites
+
+For each of the twenty ten-site upper triangles that had no covered nine-site deletion, take an actual planar copy inside A of total squared-distance palette at most seven. The canonical mean-pair threshold for a rare distance is the cardinality of A. Then A has at most fourteen sites, and whenever it has at least eleven sites it has at least five rare distances. Original public L10 row indices are 4, 8, 14, 19, 20, 25, 37, 60, 62, 63, 66, 68, 76, 95, 123, 139, 153, 174, 219 and 226. Row 20 has two distinct quadratic field branches.
+
+The public row source is alonamit1729/planar-distance-sets at f60293a1805d5574a842e128c09d9d1d884dc78c. The physical claim is conditional on containing one of these specific ten-site patterns. A separate lower-order classification is required to assert that a completely arbitrary set must contain such a pattern or a previously covered core.
+
+## From old sites to a finite measured list
+
+A noncollinear k-distance configuration has at most k collinear sites. Otherwise k+1 collinear sites exhaust the palette through the distances to the first point. After translation, let the least positive separation be δ. Successive line coordinates have separation at least δ, and subtracting δ from the next coordinate after δ gives another line coordinate. Thus the first three sites are 0,δ,2δ. For any point off the line its distances to successive sites differ strictly by less than δ, whereas any distinct old distance values differ by at least δ. All three distances would coincide. Three distinct collinear sites have no common equidistant point.
+
+In a ten-site old configuration with k=5 or 6, each outsider of a seven-distance extension is equidistant from three old sites or has ten minus twice the number of new labels old spokes. This latter number exceeds k. Three of these old spokes therefore span a triangle. Three equidistant distinct sites automatically span a triangle. The sorted pins yield at most 120*(1+k³) descriptors per field. A circumcenter descriptor prescribes two zero differences. A labelled descriptor prescribes three actual old squared lengths, including their common absolute scale.
+
+## Algebraic transport
+
+Let a,b,c be the three squared sides, with a,b adjacent to the first pin, U=a+b−c, H=4ab−U². For the two differences of pinned squared distances u,v, put S=a+u and T=b+v. Then H times the first squared spoke equals E=bS²−UST+aT². If z is a fourth old site with squared distances ra,rb,rc to the three pins, H times its spoke is E+H ra−(2bS−UT)(a+ra−rb)−(2aT−US)(b+ra−rc). These identities hold over the actual Euclidean plane without division.
+
+For each old diagram the signed mixed Gram system gives its normalized projective squared distances as rational polynomials in α. The primitive equation has one irreducible factor except at row 20, where it has two. If d is the degree of an irreducible monic branch F and B clears its denominators, write β=Bα. The branch has integer monic polynomial M(Y)=B^d F(Y/B). One positive common multiplier clears every measured hue into an integer polynomial in β. There are only 21 rows; all small-prime irreducibilities reduce to at most 192 pairs of monic factors per row. At the split prime p, an integer polynomial zero at the real root is zero at the selected residue of β. Indeed M divides the polynomial over the rationals by irreducibility; monic polynomial division gives integral divisibility. This proves which modular inequalities exclude physical measurements without constructing an impossible homomorphism from the rationals to positive characteristic.
+
+Across the 21 fields, 36 collinear triangle instances have explicit zero-area identities. Among the remaining 497,168 descriptors, 465,814 violate their specified first squared radius, 23,656 have an exact three-hue match to a carrier site, and 7,698 produce at least eight different residues. The last alternative rules out seven actual squared lengths because the residue list factors through the finite real measurement set. The full earlier two-gap enumeration independently verified all 39,226 possible surviving descriptor differences over the original number fields.
+
+## Exact distances between reconstructed sites
+
+Synthetic sites are affine combinations of three of the actual old sites, with weights X/H,Y/H,1−X/H−Y/H where X=2bS−UT and Y=2aT−US. Every one of the 583 additional matrix checks is accompanied by an explicit integer polynomial quotient by M. These certify the old-to-new and new-to-new distances. The 36 collinear frames are certified in the same way. Once the old-to-new columns are known, the same affine distance identity against each new site gives all the new-to-new entries.
+
+The bit mask consists of exactly the extra carrier sites that belong to A. All site and hue identifications are injective: difference of field evaluations at two equal real values must vanish at the selected split root, and the normalized residue hues are distinct there. Summing the actual directed off-diagonal pairs and dividing by two transports the finite count to the canonical pairMultiplicity. The smallest possible rare count is five among all selected carriers of size 11 to 14. These mask counts are labelled by original core row and field branch and are not counts of Euclidean congruence classes.
+
+## Verification boundaries
+
+The JSON and BigInt replays are exact finite arithmetic. The Lean modules use literal monic-coefficient arrays, quotient witnesses, and actual Euclidean coordinates. Generic finite gates, arithmetic and geometric gates have separate logs. Only an individual kernel exit zero and an approved axiom report certify a Lean declaration. A queued job or a source-only composition does not close the unrestricted thirteen-site problem or the original Erdős conjecture.
