@@ -149,7 +149,7 @@ def theorem(row, lookup, positive, signed):
         body.extend([f"  have m{newly} : {member(newly)} :=", f"    {expr}"])
     lines=[f"/-- Explicit marked incidences, signed sums and exteriority exclude signed total {total}. -/",
            f"theorem specimen323_excludes_41_{total} {{Plane : Type}} (I : Incidence (Fin 2187) Plane)",
-           "    (D : Nat → Nat) (C : SignedPairCompletion I D) (E : SignedEncoding I D)",
+           f"    (D : Nat → Nat) (C : SignedPairCompletion I D) ({'E' if extras else '_E'} : SignedEncoding I D)",
            "    (P : Nat → Plane)"]
     lines.extend(f"    (c{f}p{x} : I.member (P {f}) {x} ↔ {member(k)})" for f,x,k in sorted(used))
     lines.extend(f"    (s{e} : D {e} = {signed[str(e)]})" for e in sorted(base))
