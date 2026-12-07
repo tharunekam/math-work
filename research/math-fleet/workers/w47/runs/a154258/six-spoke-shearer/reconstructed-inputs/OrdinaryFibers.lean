@@ -26,7 +26,7 @@ theorem ordinary_trace_modEq {K : Type*} [Field K] (g : Kˣ)
     (value : (g : K)^a - ((g : K)^a)⁻¹ = (g : K)^b - ((g : K)^b)⁻¹) :
     a ≡ b [MOD orderOf g] := by
   have base : (g : K) ^ orderOf g = 1 := by
-    exact_mod_cast pow_orderOf_eq_one g
+    simpa using congrArg (fun u : Kˣ => (u : K)) (pow_orderOf_eq_one g)
   have period (k : ℕ) : ((g : K)^k) ^ orderOf g = 1 := by
     calc
       _ = ((g : K) ^ orderOf g)^k := by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
