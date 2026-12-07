@@ -102,5 +102,32 @@ theorem ledger {P : Nat → Prop} (B : Unique P) (events : List Incidence)
     omega
   simpa only [List.length_map,List.length_range] using nc.length_le_of_subset cover
 
+/-- Each interval of positive signed labels (q,q+R] has the same capacity,
+even when its nonnegative starting point is arbitrarily large. -/
+theorem translated {P : Nat → Prop} (B : Unique P) (events : List Incidence)
+    (q R : Nat) (unique : events.Nodup) (valid : ∀r∈events,Valid P r)
+    (limited : ∀r∈events,q<label r ∧ label r≤q+R) : events.length≤2*R := by
+  let shifted (r : Incidence) := 2*(label r-q-1)+orientation r
+  have nc : (events.map shifted).Nodup := by
+    apply List.pairwise_map.mpr
+    apply List.Pairwise.imp_of_mem _ unique
+    intro r s hr hs ne same
+    have br := bit r
+    have bs := bit s
+    have pr := (limited r hr).1
+    have ps := (limited s hs).1
+    change 2*(label r-q-1)+orientation r=2*(label s-q-1)+orientation s at same
+    exact ne (injective B r s (valid r hr) (valid s hs) (by omega) (by omega))
+  have cover : events.map shifted ⊆ List.range (2*R) := by
+    intro n hn
+    obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hn
+    apply List.mem_range.mpr
+    have bound := limited r hr
+    have b := bit r
+    dsimp only [shifted]
+    omega
+  simpa only [List.length_map,List.length_range] using nc.length_le_of_subset cover
+
 end Erdos41.ForwardGapIncidences
 #print axioms Erdos41.ForwardGapIncidences.ledger
+#print axioms Erdos41.ForwardGapIncidences.translated
