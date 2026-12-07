@@ -9,7 +9,17 @@ structure V where
   b : Int
   c : Int
   d : Int
-deriving DecidableEq, BEq, Repr, Inhabited
+deriving DecidableEq, Repr, Inhabited
+
+instance : BEq V := ⟨fun a b => decide (a=b)⟩
+
+instance : LawfulBEq V where
+  eq_of_beq := by
+    intro a b h
+    exact of_decide_eq_true (show decide (a=b)=true from h)
+  rfl := by
+    intro a
+    exact decide_eq_true (show a=a from Eq.refl a)
 
 inductive Modulus where
   | linear (p : Int)
