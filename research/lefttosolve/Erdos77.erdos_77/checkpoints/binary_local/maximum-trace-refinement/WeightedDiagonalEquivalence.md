@@ -42,3 +42,9 @@ For clarity, the inverse relation gives the actual canonical formula. Write r_- 
 On the plateau d(t)=k one has R(k,k)≤t<R(k+1,k+1). At the two endpoints the ratios k/log t approximate the reciprocals of log R(k,k)/k and log R(k+1,k+1)/(k+1), respectively. Every sufficiently large k occurs, since R(k+1,k+1)>R(k,k): append a single vertex to an avoiding graph of order R(k,k)−1, which cannot create a monochromatic (k+1)-clique. Rounding the endpoint by one contributes o(1). Taking extrema gives the displayed identities. Consequently if Z(t) tends to z, the value in the registered Ramsey limit would be exp(exp(−z)), and conversely. No convergence of Z(t), or equality of the endpoints, is established here.
 
 This analytic equivalence uses the actual Ramsey inverse in its definitions. It does not transfer an asymptotic from mock mass arrays, certify the value of Erdős 77, or justify a submission to the registered problem by itself.
+
+## Exact finite plateau test
+
+For any integer q, the condition j≤d(j)^q for every j≤t is equivalent to min(t,R(k+1,k+1)−1)≤k^q for every k. To test that k, use the largest j up to t admitting a colouring with guaranteed clique order at most k. Conversely each j belongs to the plateau ending at R(d(j)+1,d(j)+1)−1. This relation and a finite test using upper bounds for small k are in RamseyWeightPlateaux.lean.
+
+The sample integer cutoffs use the previously checked inequality R(k,k)≤4^k. At q=6 every integer k from 2 through 8 has 4^(k+1)−1≤k^6, so the q=6 prefix condition holds through 9^6=531441 vertices. With q=8 the corresponding checks range from 2 through 14, giving 15^8=2562890625 vertices. Thus the transfer theorem gives sufficient weighted exponents 8 and 10, respectively. Finer Ramsey bounds can be substituted verbatim in the exact plateau criterion; neither sample is claimed optimal.
