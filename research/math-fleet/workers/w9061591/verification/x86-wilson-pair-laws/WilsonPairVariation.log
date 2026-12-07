@@ -1,0 +1,31 @@
+WilsonPairVariation.lean:36:51: error: unsolved goals
+g : GaugeGroup
+l : ℕ+
+large : 1 < ↑l
+β : ℝ
+haar : Measure ↥g.image
+inst✝¹ : IsProbabilityMeasure haar
+inst✝ : haar.IsMulLeftInvariant
+x y : Site l
+i j k : Axis
+distinct : i ≠ j
+other : k ≠ j
+away : y k ≠ x k
+s : Set (↥g.image × ↥g.image)
+hs : MeasurableSet s
+this✝³ : SecondCountableTopology (Matrix (Fin (g.n + 1)) (Fin (g.n + 1)) ℂ)
+this✝² : SecondCountableTopology ↥(UnitaryRepresentation g.n)
+this✝¹ : SecondCountableTopology ↥g.image
+μ : Measure (Configuration g l) := wilsonLaw g l β haar
+this✝ : IsProbabilityMeasure μ
+z : Configuration g l → ↥g.image × ↥g.image := fun U => (plaquette U x i j, plaquette U y i j)
+obs : ∀ (a : Site l), Measurable fun U => plaquette U a i j
+mz : Measurable z
+this : IsProbabilityMeasure (Measure.map z μ)
+K : ℝ≥0∞ := ENNReal.ofReal (Real.exp (12 * |β|)) ^ 2
+⊢ (ENNReal.ofReal (Real.exp (12 * |β|))).toReal ^ 2 = Real.exp (12 * |β|) ^ 2
+WilsonPairVariation.lean:67:4: error: `fun_prop` was unable to prove `Continuous fun r => (Real.exp (12 * |r|) ^ 2 - 1) / (Real.exp (12 * |r|) ^ 2 + 1)`
+
+Issues:
+  Failed to prove necessary assumption `∀ (x : ℝ × ℝ), x.2 ≠ 0` when applying theorem `Continuous.div₀`.
+  Failed to prove necessary assumption `∀ (x : ℝ), Real.exp (12 * |x|) ^ 2 + 1 ≠ 0` when applying theorem `Continuous.div₀`.
