@@ -119,3 +119,7 @@ Every H can be realized precisely when each cardinal μ occurs as the size of at
 ## Positive finite row sizes
 
 For rows of sizes `a i + 1`, every graph on the index set can be realized as the crossing graph of a graph without a ray if and only if each finite size occurs just finitely often. The finite-port theorem proves necessity by restricting a complete crossing graph to countably many rows of one fixed size. For sufficiency, give each row one vertex at each level from zero through `a i`. An edge between rows i and j is realized at the lesser of their two top levels. Every ray would remain on one level and would have to visit infinitely many distinct rows whose top is that level. See `FiniteWidthUniversality.lean`.
+
+## Mixing finite and infinite widths
+
+Levels let the two constructions coexist on the same vertices. An infinite row has one private level and can also accommodate all natural-number levels. A finite row of size k+1 uses levels zero through k. If each finite size occurs finitely often and at most μ⁺ infinite rows have size μ, this realizes every graph on the entire index set, including all requested finite-to-infinite edges. Every edge meets a center at its level. Since any ray would stay at that level, finitely many centers there exclude it. The construction is in `RowLevelRepresentation.lean` and `MixedRowWidths.lean`.
