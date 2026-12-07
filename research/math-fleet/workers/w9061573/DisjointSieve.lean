@@ -18,8 +18,13 @@ theorem late_densities {ι : Type*} [Nonempty ι] (lag period : ι → ℕ)
     (lateUnion lag period).HasDensity (∑' i, 1 / (period i : ℝ)) ∧
     (lateUnion lag period).HasLogDensity (∑' i, 1 / (period i : ℝ)) := by
   have h := Erdos25CountableRays.natural_density_disjoint_rays lag period positive separate
+  have hPrefixEq (N : ℕ) : (Icc 1 N).filter (· ∈ lateUnion lag period) =
+      Erdos25CountableRays.rayUnionPrefix lag period N := by
+    ext n
+    simp only [Erdos25CountableRays.rayUnionPrefix, Finset.mem_filter]
+    rfl
   have hn := (Erdos25HarmonicRecovery.hasDensity_iff_prefix_counts (lateUnion lag period) _).2
-    (by simpa only [lateUnion, Set.mem_setOf_eq, Erdos25CountableRays.rayUnionPrefix] using h)
+    (by simpa only [hPrefixEq] using h)
   exact ⟨hn, Erdos25HarmonicRecovery.hasLogDensity_of_hasDensity hn⟩
 
 /-- An early disjoint remainder captures exactly the question of existence of the logarithmic limit. -/
