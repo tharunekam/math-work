@@ -13,7 +13,7 @@ theorem odd_tail_term (n : ℕ) :
       one_div_le_one_div_of_le (by positivity) h
     _ = _ := by
       field_simp
-      <;> ring
+      ring
 
 theorem finite_odd_tail (n : ℕ) :
     (∑ j ∈ Finset.range n, 1 / (2 * (j : ℚ) + 11)^2) ≤
