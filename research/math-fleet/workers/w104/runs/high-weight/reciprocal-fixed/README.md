@@ -1,0 +1,20 @@
+# Reciprocal-fixed Frobenius classes: exact count and trace-pair exclusion
+
+This is a research-only W104/W23 continuation. Original finite and PackedWitness credits remain unchanged. Universal H4 is open.
+
+## Exact count over any local signature
+Let M=2^n-1, L>1 divide M, C=ord_L(2), s=n/C, F=phi(M)/phi(L). For an inverse-closed family S of local Frobenius signatures (one unit representative u mod L per orbit), there are F/s ambient orbits above each signature. Let r count primes dividing M but not L, and bad mean at least one such prime is 3 or 5 mod 8.
+
+A signature can have a reciprocal-fixed ambient orbit only if u^2=2^k mod L for a unique 0<=k<C. For each j in [0,s), d^2=2^(k+Cj) mod M with d=u mod L has exactly 2^r roots if not bad or k+Cj even, zero otherwise. Proof: on a prime dividing L, the prescribed unit root lifts uniquely to the full prime power (odd prime, derivative 2u nonzero); on each remaining prime power there are two roots precisely when the right hand side is a quadratic residue modulo the prime. Supplementary reciprocity for 2 gives the parity criterion. CRT multiplies the root counts. Distinct j have disjoint root sets by ord_M(2)=n. Each fixed ambient orbit contributes s normalized lifts. Thus B=sum over eligible signatures of (2^r/s)*#{j: not bad or k+Cj even} counts fixed ambient rotation orbits; (|S|F/s+B)/2 is the exact reciprocal-class count by Burnside. No differential-uniformity conclusion follows just from this enumeration.
+
+Twelve independent small direct enumerations and 21 larger arithmetic checks reproduced earlier chart sizes 20386,27226,16385,25274,92521 in degrees 28,30,32,36,40. The three degree28 positives form two reciprocal classes; an initial expectation of three was corrected.
+
+## Trace-pair six-input criterion
+Write n=2m, q=2^m, R=q-1, N=q+1. For unit d=-1 mod R, let e=d mod N. Normalization leaves only sign on e, and a reciprocal-fixed orbit is precisely e^2=+/-1 mod N (the rotation witnessing d^2=2^j must have j a multiple of m).
+For u!=1 on the unit circle U, let x=u/(u+1), v=u^e. Then x^q=x+1, and u^-1 corresponds to x+1. The real derivative y=x^d+(x+1)^d satisfies
+    y^2=(u+u^-1)(v+v^-1).
+Indeed a=x^d,b=(x+1)^d satisfy a/b=v and ab=(x(x+1))^-1 by ground inversion. Expand (a+b)^2=ab(a/b+b/a) and (x(x+1))^-1=(u+1)^2/u. If e^2=+/-1, substituting v for u gives the same y by injectivity of squaring. If v differs from u and u^-1, this gives two disjoint trace-one pairs. If the ground absolute trace of 1/y is zero, z^2+z=1/y has two roots in GF(q), which give a further disjoint derivative pair by inversion. Thus six inputs exclude d. Existence of such a trace-zero witness is not established universally.
+
+Complete restricted finite replay: degrees 12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46,48,52,56,60,64,68,72,76,80,82,88,96,120,126,144. All 274 sign classes of +/-1 roots were enumerated with prime-power CRT, 33 inverse classes retained and 241 noninverse classes excluded. 240 trace-pair witnesses and one direct degree12 witness (d=1574,y=3400,inputs 32,33,2464,2465,3362,3363). Independent scalar carryless replay checked 1446 original derivative evaluations and all 33 field irreducibilities. Thus inverse alone survives among reciprocal-fixed orbits WITH inverse ground restriction in these dimensions; this is not an unrestricted classification.
+
+33 uncompiled candidate Lean modules state 241 original-field lower bounds using prior canonical PackedWitness; 1687 explicit difference inverses checked. Earlier degree28/30 queued jobs remain priority. Full local archive reciprocal-fixed-classes-20261207.zip SHA256 5652148df4abd784db84476388f27b2749f2401efd68793e09b83ab86c0eef2c. Arithmetic count JSON 47ef54d14a4f6937526e4534b18bbbbe810ba754d971692c88615f40d3d3f583; raw witnesses JSON 0b732f0d21c4ed3eb1a093465a1518ba180439d21d57801695ae5962e85bf92c; candidate manifest f49ba64fa0e1aec56c8dbca0aa166e06d5d6c85887c46a4f431f5bf98e292716. No kernel acceptance, new registered filing, or attribution claimed.
