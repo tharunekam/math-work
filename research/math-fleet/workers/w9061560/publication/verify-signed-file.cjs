@@ -42,7 +42,9 @@ function verifySignedFile(obj,expected,env){
   }
   const sigDigest=sha256(sigBytes);
   ok(Array.isArray(obj.receipts)&&new Set(obj.receipts.map(s=>s.path)).size===obj.receipts.length,"Duplicate original receipt");
-  for(const r of obj.receipts){const q=entries.get(r.path);ok(Number.isSafeInteger(r.seq)&&r.seq>0&&typeof r.state==="string"&&/^[a-f0-9]{64}$/.test(r.entryHash)&&q&&r.submission===obj.id&&r.handle===obj.handle&&r.sigDigest===sigDigest&&r.gitBlob===q.blob&&r.sha256===q.sha,"Receipt does not match signed manifest");}
+  for(const r of obj.receipts){const q=entries.get(r.path);ok(Number.isSafeInteger(r.seq)&&r.seq>0&&typeof r.state==="string"&&/^[a-f0-9]{64}$/.test(r.entryHash)&&q&&r.submission===obj.id&&r.handle===obj.handle&&r.sigDigest===sigDigest&&r.gitBlob===q.blob&&r.sha256===q.sha,"Receipt does not match signed manifest");
+    const line=["r1",r.seq,r.receivedAt,r.handle,r.path,r.gitBlob,r.sha256,r.submission,r.sigDigest,r.prevHash].join(" ");
+    ok(/^[a-f0-9]{64}$/.test(r.prevHash)&&sha256(encode(line))===r.entryHash,"Hash-chained journal entry mismatch");}
   const wanted=entries.get(expected.path),r=obj.receipts.find(v=>v.path===expected.path);
   ok(wanted&&wanted.blob===expected.blob&&wanted.sha===expected.sha256&&r,"Claimed file absent or differs in the signed record");
   return {submission:obj.id,handle:obj.handle,received_at:obj.received_at,file:r.path,git_blob:r.gitBlob,sha256:r.sha256,seq:r.seq,state:r.state,signature_sha256:sigDigest,namespace:utf8(scope),fingerprint:"SHA256:"+expectedFingerprint,public_key_sha256:keyDigest,signature_algorithm:"rsa-sha2-512",all_manifest_files:entries.size,all_bound_receipts:obj.receipts.length};

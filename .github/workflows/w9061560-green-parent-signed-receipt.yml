@@ -1,0 +1,42 @@
+name: Recover original Green reduction signed receipt
+on:
+  push:
+    branches: ['research/math-fleet/w9061560']
+    paths:
+      - 'research/math-fleet/workers/w9061560/publication/parent-signed-capture.json'
+permissions:
+  contents: read
+jobs:
+  capture:
+    name: Verify the original signed Green reduction receipt
+    runs-on: macos-15
+    timeout-minutes: 38
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/publication/
+      - name: Verify the immutable checker and receipt-reader source
+        env:
+          PUBLICATION: research/math-fleet/workers/w9061560/publication
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          p = pathlib.Path(os.environ["PUBLICATION"])
+          q = json.loads((p / "parent-signed-capture.json").read_bytes())
+          for name, expected in q["inputs"].items():
+              actual = subprocess.check_output(["git","hash-object",str(p / name)],text=True).strip()
+              if actual != expected:
+                  raise SystemExit(f"{name}: Git blob mismatch")
+          PY
+      - name: Capture and verify source-bound public signature and journal entry
+        run: python3 'research/math-fleet/workers/w9061560/publication/capture-signed-parent.py'
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: green-p110-parent-original-signed-receipt
+          path: ${{ runner.temp }}/green-original-signed/
+          if-no-files-found: error
+          retention-days: 30
