@@ -23,23 +23,22 @@ theorem local_counting {k M P : ℕ} (hk : 3 ≤ k) (hp : (P + 1).Prime)
       (1 ≤ b + j*d ∧ b+j*d ≤ M) ∧ χ (b+j*d) = χ b := by
   classical
   let N := P+1
-  letI : NeZero N := ⟨by dsimp [N]; omega⟩
-  letI : Fact N.Prime := ⟨hp⟩
+  haveI : NeZero N := ⟨by dsimp [N]; omega⟩
+  haveI : Fact N.Prime := ⟨hp⟩
   let u : ZMod N → ℝ := localField P M χ δ
   let s := uniformityOrder k
   let A := M/4
   let B := A/k
   have hn : 0 < (N : ℝ) := by exact_mod_cast (Nat.zero_lt_succ P)
-  have hpow : 1 ≤ 2^k := by positivity
+  have hpow : 1 ≤ 2^k := Nat.one_le_pow k 2 (by omega)
   have hkN : k ≤ N := by
     have q := Nat.le_mul_of_pos_right (1024*k) hpow
     dsimp [N]
     omega
   have hCu : cube s u < tolerance k ^ (2^s) := by
     unfold cube
-    rw [cube_vertex_transport (P := P)]
     apply (inv_mul_lt_iff₀ (pow_pos hn _)).mpr
-    exact raw
+    exact (cube_vertex_transport (P := P) (s := s) (localField P M χ δ)).trans_lt raw
   obtain ⟨ap,bp,aN,bN,budget,masslo⟩ := certified_windows (P := N) hk lo hi big
   let w (x r : ZMod N) := triangle A x * triangle B r
   let L : (ZMod N × ZMod N → ℝ) →ₗ[ℝ] ℝ := weightedGrid (((N : ℝ)^2)⁻¹) w
