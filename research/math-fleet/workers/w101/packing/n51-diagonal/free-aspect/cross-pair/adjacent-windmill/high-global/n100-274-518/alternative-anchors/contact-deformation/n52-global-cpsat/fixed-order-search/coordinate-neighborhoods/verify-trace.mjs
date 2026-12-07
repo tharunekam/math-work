@@ -94,7 +94,28 @@ function lineGraph(axis, line) {
     }
     return {feasible:!!fromStart[side],supported,requires};
 }
+function signedEdgeVerifier(axis,line){
+  const target=line===0?side:line===side?-side:0;
+  const choices=labels.map((_,i)=>{
+    const terms=new Set();
+    for(let r=0;r<2;r++)if(active(i,r)){
+      const along=length(i,r,axis),transverse=length(i,r,1-axis);
+      for(const v of domains[axis][i][r])terms.add(v===line?transverse:v+along===line?-transverse:0);
+    }
+    return [...terms];
+  });
+  const add=(s,terms)=>{const next=new Set();for(const x of s)for(const y of terms)next.add(x+y);return next};
+  const left=[new Set([0])],right=Array(n+1);right[n]=new Set([0]);
+  for(let i=0;i<n;i++)left.push(add(left[i],choices[i]));
+  for(let i=n-1;i>=0;i--)right[i]=add(right[i+1],choices[i]);
+  const supports=choices.map((terms,i)=>new Set(terms.filter(c=>{
+    for(const x of left[i])if(right[i+1].has(target-c-x))return true;
+    return false;
+  })));
+  return {supports,totalReachable:left[n].has(target)};
+}
   let previousLine="",cached=null,removed=0,graphKey="",graphCache=null;
+  let oldEdge="",edge=null;
   for(const event of certificate.events) {
     const {axis,i,r,rule}=event;
     const deletedBits=BigInt("0x"+event.removed);
@@ -115,10 +136,17 @@ function lineGraph(axis, line) {
     const nextGraphKey=pathEvent?[stripAxis,stripLine].join("/"):"";
     if(nextGraphKey && nextGraphKey!==graphKey)graphCache=lineGraph(stripAxis,stripLine);
     graphKey=nextGraphKey;
+    const edgeKey=kind==="edgeBalance"?[axis,param].join("/"):"";
+    if(edgeKey && edgeKey!==oldEdge)edge=signedEdgeVerifier(axis,param);
+    oldEdge=edgeKey;
     for(const v of deleted) {
       if(kind==="strip") {
         const contribution=v<=param && param<v+length(i,r,axis)?length(i,r,1-axis):0;
         if(cached.supports[i].has(contribution))throw Error("Deleted a supported strip contribution");
+      } else if(kind==="edgeBalance") {
+        const len=length(i,r,axis),weight=length(i,r,1-axis);
+        const term=v===param?weight:v+len===param?-weight:0;
+        if(edge.supports[i].has(term))throw Error("Deleted a supported signed edge term");
       } else if(kind==="mandatoryPathTile") {
         if(!graphCache.requires(i) || (v<=stripLine && stripLine<v+length(i,r,axis)))throw Error("Unsound required path tile");
       } else if(kind==="noPathEdge") {
@@ -144,6 +172,8 @@ function lineGraph(axis, line) {
     if(active(fail.i,0)||active(fail.i,1))throw Error("Tile survives");
   } else if(fail.type==="strip") {
     if(supportTable(fail.axis,fail.pos).totalReachable)throw Error("Final line can reach the target");
+  } else if(fail.type==="edgeBalance") {
+    if(signedEdgeVerifier(fail.axis,fail.pos).totalReachable)throw Error("Final signed balance survives");
   } else if(fail.type==="linePath") {
     if(lineGraph(fail.axis,fail.pos).feasible)throw Error("A full endpoint path survives");
   } else throw Error("Unrecognized exclusion");

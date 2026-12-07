@@ -34,6 +34,24 @@ export function searchProjectedLayouts(solve,labels,side,hints,radius,options={}
       continue;
     }
     const clone=()=>d.map(group=>group.map(pair=>pair.slice()));
+    if(options.chooseBoundaryCell){
+      const contact=options.chooseBoundaryCell(labels,side,active,sizes,Math.min(80,sizes[chosen]-1));
+      if(contact?.impossible){stats.excluded++;continue}
+      if(contact){
+        stats.cellBranches=(stats.cellBranches??0)+1;
+        const distance=p=>Math.abs(p.x-hints[p.i][1])+Math.abs(p.y-hints[p.i][2])+Number(p.r!==hints[p.i][3]-labels[p.i]);
+        contact.poses.sort((a,b)=>distance(b)-distance(a)||labels[a.i]-labels[b.i]);
+        for(const p of contact.poses){
+          const next=clone();
+          for(const [axis,coord] of [p.x,p.y].entries()){
+            next[axis][p.i][1-p.r]="0";
+            next[axis][p.i][p.r]=bits([coord]);
+          }
+          frontier.push({domains:next,depth:depth+1});
+        }
+        continue;
+      }
+    }
     if(sizes[chosen]<=16){
       stats.poseBranches++;
       const poses=[];

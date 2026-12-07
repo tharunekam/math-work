@@ -12,10 +12,12 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
     }
   }
   const events=[],record=!!options.record;
+  const pathCaches=[new Map(),new Map()];
   function update(axis,i,r,bits,rule){
     const before=domains[axis][i][r];const after=before&bits;
     if(before===after)return false;
     domains[axis][i][r]=after;
+    pathCaches[1-axis].clear();
     if(record)events.push({axis,i,r,rule,removed:(before^after).toString(16)});
     return true;
   }
@@ -53,11 +55,8 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
     }
     return changed;
   }
-function pathConsistency(axis, line) {
-  const transverse = 1-axis;
-  const incoming = Array.from({length:side+1},()=>[]);
-  const canCover = labels.map((_,i)=>[0,1].map(r=>
-    Boolean(domains[axis][i][r] & crosses[size(i,r,axis)][line]) && Boolean(domains[transverse][i][r])));
+  function buildLineGraph(transverse, canCover) {
+    const incoming = Array.from({length:side+1},()=>[]);
   for (let i=0;i<n;i++) for (let r=0;r<2;r++) {
     if (!canCover[i][r]) continue;
     const span = size(i,r,transverse), origins = domains[transverse][i][r].toString(2);
@@ -74,7 +73,7 @@ function pathConsistency(axis, line) {
       avoidable[end]|=avoidable[start]&~(1<<i);
     }
   }
-  if (!reachable[side]) return {error:{type:"linePath",axis,pos:line}};
+  if (!reachable[side]) return {feasible:false};
   const reverse=new Uint8Array(side+1);
   reverse[side]=1;
   const supports=Array.from({length:n},()=>[0n,0n]);
@@ -84,10 +83,29 @@ function pathConsistency(axis, line) {
       supports[i][r]|=1n<<BigInt(start);
     }
   }
+
+    return {feasible:true, supports, avoidable:avoidable[side]};
+  }
+
+  function pathConsistency(axis,line) {
+    const transverse=1-axis;
+    const canCover=labels.map((_,i)=>[0,1].map(r=>
+      Boolean(domains[axis][i][r]&crosses[size(i,r,axis)][line]) && Boolean(domains[transverse][i][r])));
+    let firstMask=0,secondMask=0;
+    for(let i=0;i<n;i++) {
+      if(canCover[i][0])firstMask|=1<<i;
+      if(canCover[i][1])secondMask|=1<<i;
+    }
+    const key=String(firstMask)+"/"+String(secondMask);
+    const cache=pathCaches[axis];
+    let graph=cache.get(key);
+    if(!graph){graph=buildLineGraph(transverse,canCover);cache.set(key,graph);}
+    if(!graph.feasible)return{error:{type:"linePath",axis,pos:line}};
+    const {supports,avoidable}=graph;
   let changed=false;
   for (let i=0;i<n;i++) for(let r=0;r<2;r++) {
     const mask=crosses[size(i,r,axis)][line];
-    const required=(avoidable[side]&(1<<i))===0;
+    const required=(avoidable&(1<<i))===0;
     if (required && update(axis,i,r,mask,["mandatoryPathTile",line])) changed=true;
     if (!supports[i][r] && update(axis,i,r,~mask,["noPathEdge",line])) changed=true;
     if (domains[axis][i][r] && !(domains[axis][i][r]&~mask)) {
@@ -95,6 +113,33 @@ function pathConsistency(axis, line) {
     }
   }
   return {changed};
+}
+function signedCoordinateEdge(axis, cut, attainable) {
+  const target=cut===0?side:cut===side?-side:0;
+  const startBit=cut<side?1n<<BigInt(cut):0n,groups=[];
+  for(let i=0;i<n;i++){
+    const terms=new Set();
+    for(let r=0;r<2;r++)if(domains[1-axis][i][r]){
+      const d=domains[axis][i][r],len=size(i,r,axis),weight=size(i,r,1-axis),endBit=cut>=len?1n<<BigInt(cut-len):0n;
+      if(d&startBit)terms.add(weight);
+      if(d&endBit)terms.add(-weight);
+      if(d&~(startBit|endBit))terms.add(0);
+    }
+    if(!terms.size)return{error:{type:"emptyTile",i}};
+    groups.push([...terms]);
+  }
+  const support=attainable(groups,target);
+  if(!support)return{error:{type:"edgeBalance",axis,pos:cut,target}};
+  let changed=false;
+  for(let i=0;i<n;i++)for(let r=0;r<2;r++){
+    const len=size(i,r,axis),weight=size(i,r,1-axis),endBit=cut>=len?1n<<BigInt(cut-len):0n;
+    let possible=0n;
+    if(support[i].has(weight))possible|=startBit;
+    if(support[i].has(-weight))possible|=endBit;
+    if(support[i].has(0))possible|=~(startBit|endBit);
+    if(update(axis,i,r,possible,["edgeBalance",cut]))changed=true;
+  }
+  return{changed};
 }
   function shifted(bits,allowed,k,reverse){
     let out=allowed&1?bits:0n;
@@ -110,6 +155,14 @@ function pathConsistency(axis, line) {
     if(pairChecks&&pairs())changed=true;
     const b=sync();if(b.error){failure=b.error;break}changed ||= !!b.changed;
     for(let axis=0;axis<2&&!failure;axis++){
+      if(options.signedSupports){
+        for(let cut=0;cut<=side;cut++){
+          const edge=signedCoordinateEdge(axis,cut,options.signedSupports);
+          if(edge.error){failure=edge.error;break}
+          if(edge.changed)changed=true;
+        }
+        if(failure)break;
+      }
       for(let pos=0;pos<side;pos++){
         if (options.endpointPaths) {
           const paths = pathConsistency(axis, pos);

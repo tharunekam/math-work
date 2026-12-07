@@ -53,3 +53,13 @@ Enable this refinement with `endpointPaths: true`. The solver computes unavoidab
 | 11 | 50 | 51 |
 
 For the 32-tile, 86-overlap inventory (11), every complete placement must move at least one original label's origin by 51 grid units in at least one direction. Both orientations were available for every label, with all relative orders free.
+
+## Cell capacities and signed edge sums
+
+Group the cells of the square by the set of tile labels that can cover them. Each group needs one unit of tile area for every cell, and each label supplies exactly its own area. A nonnegative integral flow must assign all the area. When the total flow is too small, the certificate identifies labels whose combined area is smaller than the number of cells forced to use those labels.
+
+For a feasible total flow, a group can give an additional unit to a tile precisely when a return path exists in the residual network. The group-to-tile edges have capacity strictly greater than the square's area. Each already-used edge has a reverse residual arc. Thus the test identifies the whole set of possible tile labels for each group across all integral full flows. It is necessary for a physical packing. A candidate rectangle must lie inside that tile's supported cells and cover any cells whose sole supported label is that tile.
+
+Signed edge balance uses the existing `n52-fusion/coordinate_flow.cjs` support routine. At an interior coordinate the total transverse length starting there equals the total transverse length ending there. At the two walls the signed differences are the side and its negative. The independent trace checker enumerates attainable integer sums directly. Endpoint-graph caching reuses a result only when the transverse origin sets and both masks of eligible tile orientations agree.
+
+The residual-flow implementation matched all 2,780 complete assignments in 1,300 exhaustive small controls. The physical controls preserved all 2,868 recorded tile poses in 132 neighborhoods. Independent conditioning checked 66, 74, and 67 single-group flows in three geometric fixtures that admit an area allocation but cannot contain the indicated whole rectangle.
