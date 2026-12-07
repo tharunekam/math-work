@@ -1,0 +1,167 @@
+name: Verify the two282 registered reduction and positive child
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - .github/workflows/w101-two282-stock.yml
+permissions:
+  contents: read
+concurrency:
+  group: w101-two282-canonical-stock
+  cancel-in-progress: false
+jobs:
+  official_two282:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    env:
+      BASE: b10fc742a331659b20d2ea250fd9f7ac866733b7
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE_COMMIT: c67dbe0a435bb063669bd87653f50ee2524cddb4
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: 6G
+    steps:
+      - name: Read the exact two claimed source files and checker driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ env.SOURCE_COMMIT }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/publication/two282/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the pinned canonical checker and exact parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: canonical
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+      - name: Read the exact Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: ${{ env.FCPIN }}
+          persist-credentials: false
+      - name: Stage the two single-file commits with original canonical lint
+        shell: bash
+        run: python3 work/research/math-fleet/workers/w101/publication/two282/check_stock.py stage "$GITHUB_WORKSPACE"
+      - name: Prepare the canonical bubblewrap sandbox
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true
+          mkdir -p "$BC"
+          free -m > results/memory-before.txt
+          df -h > results/disk-before.txt
+      - name: Install the exact Lean and Mathlib toolchain
+        id: toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Check each file at its own exact parent with the original stock limits
+        shell: bash
+        run: python3 work/research/math-fleet/workers/w101/publication/two282/check_stock.py check "$GITHUB_WORKSPACE"
+      - name: Record the exact public signed and pending paths
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          mkdir -p results
+          python3 - <<'PY'
+          import json
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          paths = ",".join([
+              "reductions/mo-314229.R1.H2.R2.lean",
+              "proofs/mo-314229.R1.H2.R2.H1.lean",
+              "proofs/mo-314229.R1.H2.lean",
+          ])
+          for route in ("queue", "pending"):
+              url = "https://www.lefttosolve.com/api/" + route + "?" + urlencode({"view": "earliest", "paths": paths})
+              record = {"observed": datetime.now(timezone.utc).isoformat(), "requested": url}
+              try:
+                  req = Request(url, headers={"User-Agent": "math-work-proof-priority-audit/1.0"})
+                  with urlopen(req, timeout=25) as response:
+                      record.update(status=response.status, url=response.url, body=json.load(response))
+              except (HTTPError, URLError, OSError, ValueError) as reason:
+                  record["error"] = str(reason)
+              Path("results/site-" + route + ".json").write_text(json.dumps(record, indent=2) + "\n")
+          PY
+      - name: Preserve final resource observations
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p results
+          free -m > results/memory-after.txt
+          df -h > results/disk-after.txt
+      - name: Retain both original verdicts and complete diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-two282-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+      - name: Check the two independently pinned domino lemmas
+        if: always() && steps.toolchain.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 12
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/domino"
+          root="$GITHUB_WORKSPACE/domino"
+          cd formal
+          while read -r name pin blob; do
+            if curl -fsSL --retry 1 --max-time 40 "https://raw.githubusercontent.com/tharunekam/math-work/$pin/research/math-fleet/workers/w101/packing/paired-dominoes/$name.lean" -o "$root/$name.lean"; then
+              git hash-object "$root/$name.lean" > "$root/$name.blob"
+              if [[ "$(cat "$root/$name.blob")" != "$blob" ]]; then
+                echo "source hash mismatch" > "$root/$name.status"
+                continue
+              fi
+              result=0
+              timeout --kill-after=10 240 lake env lean -DwarningAsError=true "$root/$name.lean" > "$root/$name.stdout" 2>&1 || result=$?
+              echo "$result" > "$root/$name.exit"
+            else
+              echo "source fetch failed" > "$root/$name.status"
+            fi
+          done <<'PINS'
+          OddPrefixHalfGrid fa29e5c59aeffa745a5aedf9b5ec92f43c30fad2 7bd9bc5ac08270455349bd34c67f06d838cc1e61
+          PrefixCongruences a7d63234f304bce5a76a9fa490e0a088aecbe74f 2e1aa3469f65d171c628fbd8dd7eca3e2e8b8dda
+          PINS
+      - name: Preserve independent domino diagnostics
+        if: always() && steps.toolchain.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-domino-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: domino/
+          if-no-files-found: warn
