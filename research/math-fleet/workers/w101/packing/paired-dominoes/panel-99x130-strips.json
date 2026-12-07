@@ -1,0 +1,97 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "target": "63-oblong prefix, fixed 64- and 208-squares, proposed 200-square",
+  "statement": "No completion using the displayed 99 by 130 panel can isolate that panel in a spanning strip of its own width or height.",
+  "argument": "Translate the portions on opposite sides of the panel within its strip to form one rectangle. Translate the outside strip(s) alongside one another to form the other rectangle. These two rectangles use disjoint subsets of the 20 other oblongs. Up to transposition the two inventories must tile one of the pairs in the table.",
+  "pairs": [
+    {
+      "rectangles": [
+        [
+          99,
+          70
+        ],
+        [
+          101,
+          200
+        ]
+      ],
+      "area_assignments": 50,
+      "first_search_nodes": 59767,
+      "first_infeasible": 50,
+      "peer_searches": 0
+    },
+    {
+      "rectangles": [
+        [
+          200,
+          70
+        ],
+        [
+          101,
+          130
+        ]
+      ],
+      "area_assignments": 201,
+      "first_search_nodes": 11190242,
+      "first_infeasible": 190,
+      "first_budget_exhausted": 11,
+      "peer_searches": 11,
+      "peer_search_nodes": 312,
+      "peer_infeasible": 11
+    }
+  ],
+  "positive_raster_controls": [
+    [
+      99,
+      130,
+      8,
+      true,
+      false
+    ],
+    [
+      130,
+      99,
+      33,
+      true,
+      false
+    ],
+    [
+      2,
+      4,
+      2,
+      true,
+      false
+    ],
+    [
+      3,
+      6,
+      2,
+      true,
+      false
+    ],
+    [
+      6,
+      12,
+      2,
+      true,
+      false
+    ],
+    [
+      4,
+      8,
+      2,
+      true,
+      false
+    ],
+    [
+      4,
+      5,
+      5,
+      true,
+      false
+    ]
+  ],
+  "inventory_source": "panel-99x130.json",
+  "command": "node check-99x130-strips.mjs",
+  "scope": "Any completion can still cross the supporting lines of the panel. The unrestricted 200-square stock-verifying construction job is separate and remains open."
+}
