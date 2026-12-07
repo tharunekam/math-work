@@ -1,0 +1,53 @@
+name: W9061560 all-title original release sources
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/publication/clearance-0938/request.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Match every captured source head and check official signed and pending routes
+    runs-on: windows-latest
+    timeout-minutes: 75
+    steps:
+      - name: Preserve original source files
+        shell: bash
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/publication/clearance-0938/
+            /research/math-fleet/workers/w9061560/publication/live_guard.py
+            /research/math-fleet/workers/w9061560/partition/verification.json
+      - name: Reconstruct the exact all-title roster
+        shell: bash
+        run: |
+          dir=research/math-fleet/workers/w9061560/publication/clearance-0938
+          node "$dir/verify-metadata.cjs" "$dir"
+      - name: Read each original patch stack or immutable comparison
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          dir=research/math-fleet/workers/w9061560/publication/clearance-0938
+          node "$dir/read-original.cjs" "$dir/request.json" "$dir/roster.json" proof-clearance
+      - name: Check live canonical site and cross-author pending controls
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p proof-clearance
+          python research/math-fleet/workers/w9061560/publication/live_guard.py proof-clearance/official-site.json
+          cat proof-clearance/official-site.json
+      - name: Retain exact source evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-release-through-0938-${{ github.sha }}-${{ github.run_attempt }}
+          path: proof-clearance/
+          if-no-files-found: error
+          retention-days: 30
