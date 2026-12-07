@@ -1,0 +1,55 @@
+"""Grade the physical five-colour reduction against the original geometric kernel archive."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+source=Path(__file__).resolve().parent
+packet=Path(sys.argv[1]).resolve()
+work=Path(sys.argv[2]).resolve()
+out=Path(sys.argv[3]).resolve()
+out.mkdir(parents=True,exist_ok=True)
+work.mkdir(parents=True,exist_ok=True)
+sys.path.insert(0,str(packet/"certificates"))
+from assemble_nine_ten import NAMES, RETAINED_SLOT, digest, restore, slot
+release=packet/"certificates/nine-ten-checked-release.json"
+assert digest(release)=="e9004b9eb6299d1250ffefe9bd3955d204e9702eaee84a1d48868c706a33cf89"
+spec=json.loads(release.read_text())
+records={slot(r["name"]):r for r in spec["artifacts"]}
+assert set(records)==set(NAMES)
+required=["w50-realized-six-geometry"]
+with TemporaryDirectory(dir=work) as tmp:
+    locations=[restore(records[n],work/n,Path(tmp)) for n in required]
+compiled=work/"five-palette"
+compiled.mkdir()
+shutil.copyfile(packet/"certificates/canonical-geometry/NineClassifiedDistances.lean",compiled/"NineClassifiedDistances.lean")
+shutil.copyfile(source/"NineFivePalette.lean",compiled/"NineFivePalette.lean")
+assert (locations[0]/"TenCatalogueConclusion.olean").is_file()
+version=subprocess.check_output(["lean","--version"],text=True).strip()
+assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+existing=[str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
+env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(compiled),*map(str,locations),*existing]))
+report={"compiler":version,"release_sha256":digest(release),"providers":[records[n] for n in required],"modules":[]}
+modules=["NineClassifiedDistances","NineFivePalette"]
+for n in modules:
+    p=compiled/(n+".lean")
+    assert not re.search(r"\b(axiom|sorry|admit|unsafe|native_decide)\b",p.read_text()),n
+    cmd=["lean","-j1","-o",n+".olean",p.name]
+    print("+"," ".join(cmd),flush=True)
+    run=subprocess.run(cmd,cwd=compiled,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+    print(run.stdout,flush=True)
+    log=out/(n+".log")
+    log.write_text(run.stdout)
+    row={"name":n,"source":digest(p),"command":cmd,"exit_code":run.returncode,"stdout":run.stdout}
+    if run.returncode==0: row["object"]=digest(compiled/(n+".olean"))
+    report["modules"].append(row)
+    (out/"physical-five-colour-grade.json").write_text(json.dumps(report,indent=2)+"\n")
+    run.check_returncode()
+    subprocess.run([sys.executable,str(packet/"checks/audit_lean_log.py"),str(p),str(log)],check=True)
+    for th in re.findall(r"^#print axioms (\S+)",p.read_text(),re.M):
+        assert "'"+th+"'" in run.stdout
