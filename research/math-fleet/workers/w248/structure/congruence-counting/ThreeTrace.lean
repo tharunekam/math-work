@@ -34,7 +34,7 @@ def validSource (tau : Int) (x : Mat) : Bool :=
   x == canon x && x.c != 0 && nearZero (x.a+x.d) && x.a*x.d-x.b*x.c == tau &&
   bounded x.a && bounded x.b && bounded x.c && bounded x.d
 
-def hall (tau : Int) (B : List Mat) (k m : Nat) : Bool :=
+noncomputable def hall (tau : Int) (B : List Mat) (k m : Nat) : Bool :=
   B.length == k && (distinct B).length == k && B.all (validSource tau) &&
   (distinct ((B.flatMap moves).filter available)).length == m && decide (m < 2*k)
 
