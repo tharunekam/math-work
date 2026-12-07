@@ -1,0 +1,66 @@
+name: Verify 656 finite-core length identities in the stock Lean kernel
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-eleven-field-equations.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/field-equations/**
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/field-equations
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: dependencies
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Load the upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check all mixed-Gram equations in exact integer arithmetic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir work receipts
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          cp dependencies/"$root"/finite/{ReflectedSparseCore,ReflectedGramCore}.lean work
+          cp dependencies/"$root"/certificates/nine-projective/{NineSpectrumCore,SpectrumDimensions}.lean work
+          cp research/"$root"/certificates/eleven-core/field-equations/*.lean work
+          git -C research rev-parse HEAD > receipts/research-commit.txt
+          git -C dependencies rev-parse HEAD > receipts/checker-commit.txt
+          cd work
+          export LEAN_PATH=.
+          lean --version | tee ../receipts/lean-version.txt
+          for name in ReflectedSparseCore ReflectedGramCore NineSpectrumCore SpectrumDimensions; do
+            lean -j1 -s 65536 -o "$name.olean" "$name.lean" 2>&1 | tee "../receipts/$name.log"
+          done
+          for file in SpectrumRoots*.lean; do
+            lean -j1 -s 65536 "$file" 2>&1 | tee "../receipts/$file.log"
+          done
+          sha256sum *.lean > ../receipts/source-sha256.txt
+          test "$(grep -h -c '^theorem .*_checked' SpectrumRoots*.lean | awk '{s+=$1}END{print s}')" = 329
+          if grep -E 'sorryAx|uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-field-equations-stock
+          path: receipts/
+          if-no-files-found: error
