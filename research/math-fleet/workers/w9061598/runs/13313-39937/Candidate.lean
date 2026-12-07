@@ -1,0 +1,357 @@
+import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1
+import Mathlib.NumberTheory.Fermat
+
+/-!
+# Four new large prime divisors in the simultaneous valuation-six case
+
+Each odd cofactor of 13313^64+1 and 39937^64+1 has Fermat gcd one for
+base two, ruling out every prime power. Coprimality gives four distinct
+new primes, two from each layer, outside all previous fixed seeds.
+Their order constraint and a finite check give the uniform lower bound.
+The two residual steps distinguish four simple sources of unitary factors
+from the presence of a new repeated prime in the support.
+
+The parent reduction, the unitary divisor identity and the earlier seeds
+are due to @ApolloLaboratory. The modular powering recurrence specializes
+the digit method from @astandrik's verified Erdős 1052 checker. The new
+four-prime certificate and this reduction are by @tharunekam.
+-/
+
+open Finset
+
+namespace E1052SimultaneousSubmission
+
+set_option maxRecDepth 4096 in
+private theorem both_fermat_gcd :
+    Nat.gcd ((13313 ^ 64 + 1) / 2 : Nat) ((2 ^ (((13313 ^ 64 + 1) / 2 : Nat) - 1) % ((13313 ^ 64 + 1) / 2 : Nat)) - 1) = 1 ∧
+    Nat.gcd ((39937 ^ 64 + 1) / 2 : Nat) ((2 ^ (((39937 ^ 64 + 1) / 2 : Nat) - 1) % ((39937 ^ 64 + 1) / 2 : Nat)) - 1) = 1 := by
+  let residue16 (a m f : Nat) : Nat → Nat :=
+    Nat.rec (fun _ => 1 % m)
+      (fun _ ih e => ((ih (e / 16)) ^ 16 * a ^ (e % 16)) % m) f
+  have correct (a m f e : Nat) (bound : e < 16 ^ f) :
+      residue16 a m f e = a ^ e % m := by
+    induction f generalizing e with
+    | zero =>
+      have he : e = 0 := by simpa using bound
+      subst e
+      rfl
+    | succ f ih =>
+      have small : e / 16 < 16 ^ f := (Nat.div_lt_iff_lt_mul (by decide)).mpr (by
+        simpa only [Nat.pow_succ] using bound)
+      rw [show residue16 a m (f+1) e = ((residue16 a m f (e/16))^16 * a^(e%16))%m from rfl, ih _ small]
+      have hpow := Nat.pow_mod (a ^ (e / 16)) 16 m
+      have he : (e / 16) * 16 + e % 16 = e := by
+        rw [Nat.mul_comm]
+        exact Nat.div_add_mod e 16
+      calc
+        ((a ^ (e / 16) % m) ^ 16 * a ^ (e % 16)) % m =
+            (((a ^ (e / 16) % m) ^ 16 % m) * a ^ (e % 16)) % m :=
+          (Nat.mod_mul_mod _ _ _).symm
+        _ = (((a ^ (e / 16)) ^ 16 % m) * a ^ (e % 16)) % m := by rw [← hpow]
+        _ = (a ^ ((e / 16) * 16 + e % 16)) % m := by
+          rw [Nat.mod_mul_mod, Nat.pow_add, Nat.pow_mul]
+        _ = a ^ e % m := by rw [he]
+  have finish (m f : Nat) (hlen : m-1 < 16^f)
+      (hc : Nat.gcd m (residue16 2 m f (m-1) - 1) = 1) :
+      Nat.gcd m (2^(m-1) % m - 1) = 1 :=
+    (congrArg (fun r => Nat.gcd m (r-1)) (correct 2 m f (m-1) hlen)).symm.trans hc
+  exact ⟨finish ((13313 ^ 64 + 1) / 2 : Nat) 220 (by decide +kernel) (by dsimp only [residue16]; decide +kernel),
+    finish ((39937 ^ 64 + 1) / 2 : Nat) 245 (by decide +kernel) (by dsimp only [residue16]; decide +kernel)⟩
+
+set_option maxRecDepth 2048 in
+private theorem no_small_factor (k : Nat) (pos : 1 ≤ k) (hi : k < 4097) :
+    ¬ (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) ∧ ¬ (128*k+1) ∣ ((39937 ^ 64 + 1) / 2 : Nat) := by
+  let clearAt (j : Nat) : Bool := decide (((13313 ^ 64 + 1) / 2 : Nat) % (128*j+1) ≠ 0) && decide (((39937 ^ 64 + 1) / 2 : Nat) % (128*j+1) ≠ 0)
+  let tree (h : Nat) : Nat → Bool := Nat.rec clearAt
+    (fun b ih start => ih start && ih (start+2^b)) h
+  have sound (h start j : Nat) (lo : start ≤ j) (bound : j < start+2^h)
+      (clear : tree h start = true) :
+      ¬ (128*j+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) ∧ ¬ (128*j+1) ∣ ((39937 ^ 64 + 1) / 2 : Nat) := by
+    induction h generalizing start with
+    | zero =>
+      have eq : j = start := by simp only [Nat.pow_zero] at bound; omega
+      subst j
+      change (decide (_ ≠ 0) && decide (_ ≠ 0)) = true at clear
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at clear
+      exact ⟨fun hd => clear.1 (Nat.mod_eq_zero_of_dvd hd),
+        fun hd => clear.2 (Nat.mod_eq_zero_of_dvd hd)⟩
+    | succ h ih =>
+      change (tree h start && tree h (start+2^h)) = true at clear
+      simp only [Bool.and_eq_true] at clear
+      by_cases left : j < start + 2^h
+      · exact ih start lo left clear.1
+      · exact ih (start+2^h) (by omega) (by rw [Nat.pow_succ] at bound; omega) clear.2
+  apply sound 12 1 k pos hi
+  dsimp only [tree, clearAt]
+  decide +kernel
+
+theorem first_odd_layer : 2 * ((13313 ^ 64 + 1) / 2 : ℕ) = 13313 ^ 64 + 1 := by decide +kernel
+
+theorem second_odd_layer : 2 * ((39937 ^ 64 + 1) / 2 : ℕ) = 39937 ^ 64 + 1 := by decide +kernel
+
+theorem cofactor_coprime : Nat.gcd ((13313 ^ 64 + 1) / 2 : ℕ) ((39937 ^ 64 + 1) / 2 : ℕ) = 1 := by decide +kernel
+
+theorem first_coprime_earlier : Nat.gcd ((13313 ^ 64 + 1) / 2 : ℕ) (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ) = 1 := by decide +kernel
+
+theorem second_coprime_earlier : Nat.gcd ((39937 ^ 64 + 1) / 2 : ℕ) (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ) = 1 := by decide +kernel
+
+private theorem dvd_sub_one_of_mod_one {x d : Nat} (h : x % d = 1) : d ∣ x - 1 := by
+  refine ⟨x / d, ?_⟩
+  have eq := Nat.div_add_mod x d
+  rw [h] at eq
+  omega
+
+private theorem prime_minus_one_dvd_power_minus_one {p : Nat} (hp : 2 < p) (k : Nat) :
+    p - 1 ∣ p ^ k - 1 := by
+  have hsmall : 1 < p - 1 := by omega
+  have he : p = 1 + (p - 1) := by omega
+  have hmod : p % (p - 1) = 1 := by
+    calc p % (p - 1) = (1 + (p - 1)) % (p - 1) := congrArg (· % (p - 1)) he
+         _ = 1 := by rw [Nat.add_mod_right, Nat.mod_eq_of_lt hsmall]
+  apply dvd_sub_one_of_mod_one
+  rw [Nat.pow_mod, hmod, Nat.one_pow, Nat.mod_eq_of_lt hsmall]
+
+/-- A single Fermat gcd can discard every prime-power representation at once. -/
+theorem not_power_of_fermat {m p k : Nat} (hm : 1 < m) (hp : 2 < p)
+    (fermat : 2 ^ (p - 1) % p = 1)
+    (hg : Nat.gcd m ((2 ^ (m - 1) % m) - 1) = 1) : m ≠ p ^ k := by
+  intro he
+  have hk : k ≠ 0 := by
+    intro h
+    rw [h, Nat.pow_zero] at he
+    omega
+  have hpm : p ∣ m := by
+    rw [he]
+    cases k with
+    | zero => exact (hk rfl).elim
+    | succ t => exact ⟨p ^ t, (Nat.pow_succ p t).trans (Nat.mul_comm _ _)⟩
+  obtain ⟨t, ht⟩ : p - 1 ∣ m - 1 := he ▸ prime_minus_one_dvd_power_minus_one hp k
+  have hrem : (2 ^ (m - 1) % m) % p = 1 := by
+    rw [Nat.mod_mod_of_dvd _ hpm, ht, Nat.pow_mul, Nat.pow_mod, fermat,
+      Nat.one_pow, Nat.mod_eq_of_lt (by omega)]
+  have hcommon := Nat.dvd_gcd hpm (dvd_sub_one_of_mod_one hrem)
+  rw [hg] at hcommon
+  have := Nat.eq_one_of_dvd_one hcommon
+  omega
+
+/-- If all prime divisors of a positive integer equal p, it is a power of p. -/
+theorem power_of_unique_prime {p a : Nat} (hp : Nat.Prime p) (ha : 0 < a)
+    (only : ∀ q : Nat, Nat.Prime q → q ∣ a → q = p) : ∃ k : Nat, a = p ^ k := by
+  induction a using Nat.strongRecOn with
+  | ind a ih =>
+    by_cases h1 : a = 1
+    · exact ⟨0, h1⟩
+    obtain ⟨q, hq, hqa⟩ := Nat.exists_prime_and_dvd (n := a) (by omega)
+    have hqp := only q hq hqa
+    subst q
+    obtain ⟨b, hab⟩ := hqa
+    have hb : 0 < b := by
+      by_cases h : b = 0
+      · simp [hab, h] at ha
+      · omega
+    have lt : b < a := by
+      rw [hab]
+      calc b = 1 * b := (Nat.one_mul b).symm
+           _ < p * b := Nat.mul_lt_mul_of_pos_right hp.one_lt hb
+    have hba : b ∣ a := ⟨p, hab.trans (Nat.mul_comm _ _)⟩
+    obtain ⟨k, hk⟩ := ih b lt hb (fun r hpr hrb => only r hpr (Nat.dvd_trans hrb hba))
+    exact ⟨k+1, by rw [hab, hk, Nat.pow_succ, Nat.mul_comm]⟩
+
+theorem two_primes_of_not_power {a : Nat} (ha : 1 < a)
+    (hnot : ∀ p : Nat, Nat.Prime p → ∀ k : Nat, a ≠ p ^ k) :
+    ∃ p q : Nat, Nat.Prime p ∧ Nat.Prime q ∧ p ∣ a ∧ q ∣ a ∧ p ≠ q := by
+  obtain ⟨p, hp, hpa⟩ := Nat.exists_prime_and_dvd (n := a) (by omega)
+  by_cases h : ∃ q : Nat, Nat.Prime q ∧ q ∣ a ∧ p ≠ q
+  · obtain ⟨q, hq, hqa, hpq⟩ := h
+    exact ⟨p, q, hp, hq, hpa, hqa, hpq⟩
+  · have only (q : Nat) (hq : Nat.Prime q) (hqa : q ∣ a) : q = p := by
+      by_cases eq : q = p
+      · exact eq
+      · exact (h ⟨q, hq, hqa, fun e => eq e.symm⟩).elim
+    obtain ⟨k, hk⟩ := power_of_unique_prime hp (by omega) only
+    exact (hnot p hp k hk).elim
+
+private theorem fermat_two {p : ℕ} (hp : p.Prime) (h2 : 2 < p) : 2 ^ (p-1) % p = 1 := by
+  have cop : Nat.Coprime 2 p := (Nat.coprime_primes Nat.prime_two hp).mpr (by omega)
+  have hf := Nat.ModEq.pow_card_sub_one_eq_one hp cop
+  simpa only [Nat.ModEq, Nat.mod_eq_of_lt hp.one_lt] using hf
+
+private theorem two_in_layer {a : Nat} (ha : 1 < a) (odd : a % 2 = 1)
+    (hg : Nat.gcd a ((2 ^ (a-1) % a)-1) = 1) :
+    ∃ p q : Nat, Nat.Prime p ∧ Nat.Prime q ∧ p ∣ a ∧ q ∣ a ∧ p ≠ q := by
+  apply two_primes_of_not_power ha
+  intro p hp k eq
+  have hp0 := hp.one_lt
+  by_cases he : p = 2
+  · subst p
+    cases k with
+    | zero => rw [Nat.pow_zero] at eq; omega
+    | succ t =>
+      rw [eq, Nat.pow_succ, Nat.mul_mod_left] at odd
+      contradiction
+  · have gt : 2 < p := by omega
+    exact not_power_of_fermat ha gt (fermat_two hp gt) hg eq
+
+theorem four_new_primes {n : Nat}
+    (hfirst : 13313 ^ 64 + 1 ∣ 2*n) (hsecond : 39937 ^ 64 + 1 ∣ 2*n) :
+    ∃ p q r s : Nat,
+      (p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∧ q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∧ r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) ∧ s ∣ ((39937 ^ 64 + 1) / 2 : ℕ)) ∧
+      [p,q,r,s].Nodup ∧ ∀ x ∈ [p,q,r,s], Nat.Prime x ∧ x ∣ n ∧ ¬ x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ) := by
+  rw [← first_odd_layer] at hfirst
+  rw [← second_odd_layer] at hsecond
+  have hA : ((13313 ^ 64 + 1) / 2 : ℕ) ∣ n := Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 2) hfirst
+  have hB : ((39937 ^ 64 + 1) / 2 : ℕ) ∣ n := Nat.dvd_of_mul_dvd_mul_left (by decide : 0 < 2) hsecond
+  obtain ⟨p,q,hp,hq,hpa,hqa,hpq⟩ := two_in_layer (by decide +kernel : 1 < ((13313 ^ 64 + 1) / 2 : ℕ))
+    (by decide +kernel) both_fermat_gcd.1
+  obtain ⟨r,s,hr,hs,hrb,hsb,hrs⟩ := two_in_layer (by decide +kernel : 1 < ((39937 ^ 64 + 1) / 2 : ℕ))
+    (by decide +kernel) both_fermat_gcd.2
+  have separate {x u v : Nat} (hx : Nat.Prime x) (hu : x ∣ u) (hg : u.gcd v = 1) :
+      ¬ x ∣ v := by
+    intro hv
+    have hd := Nat.dvd_gcd hu hv
+    rw [hg] at hd
+    exact (Nat.ne_of_gt hx.one_lt) (Nat.eq_one_of_dvd_one hd)
+  have hpr : p ≠ r := fun eq => separate hp hpa cofactor_coprime (eq ▸ hrb)
+  have hps : p ≠ s := fun eq => separate hp hpa cofactor_coprime (eq ▸ hsb)
+  have hqr : q ≠ r := fun eq => separate hq hqa cofactor_coprime (eq ▸ hrb)
+  have hqs : q ≠ s := fun eq => separate hq hqa cofactor_coprime (eq ▸ hsb)
+  refine ⟨p,q,r,s,⟨hpa,hqa,hrb,hsb⟩,?_,?_⟩
+  · simp [List.nodup_cons, hpq, hpr, hps, hqr, hqs, hrs]
+  · intro x hx
+    simp at hx
+    rcases hx with e | e | e | e <;> subst x
+    · exact ⟨hp, Nat.dvd_trans hpa hA, separate hp hpa first_coprime_earlier⟩
+    · exact ⟨hq, Nat.dvd_trans hqa hA, separate hq hqa first_coprime_earlier⟩
+    · exact ⟨hr, Nat.dvd_trans hrb hB, separate hr hrb second_coprime_earlier⟩
+    · exact ⟨hs, Nat.dvd_trans hsb hB, separate hs hsb second_coprime_earlier⟩
+
+private theorem factor_shape {q b : ℕ} (hq : q.Prime) (hq2 : q ≠ 2)
+    (divides : q ∣ (b ^ 64 + 1) / 2) (even_layer : 2 * ((b ^ 64 + 1) / 2) = b ^ 64 + 1) :
+    ∃ k : ℕ, q = k * 128 + 1 := by
+  have hraw : q ∣ b ^ 64 + 1 := even_layer ▸ divides.trans (Nat.dvd_mul_left _ _)
+  exact Nat.pow_pow_add_primeFactors_one_lt (n := 6) hq hq2 hraw
+
+theorem large_shape {q : ℕ} (hq : q.Prime) (hqold : ¬q ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ))
+    (hd : q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∨ q ∣ ((39937 ^ 64 + 1) / 2 : ℕ)) : 524289 < q ∧ q % 128 = 1 := by
+  have hq2 : q ≠ 2 := fun eq => hqold (eq ▸ (by decide +kernel))
+  obtain ⟨k, hk⟩ : ∃ k : ℕ, q = k * 128 + 1 := by
+    rcases hd with h | h
+    · exact factor_shape hq hq2 h first_odd_layer
+    · exact factor_shape hq hq2 h second_odd_layer
+  have hk0 : 0 < k := by have := hq.one_lt; omega
+  have hkbig : 4097 ≤ k := by
+    by_contra hn
+    have cut := no_small_factor k hk0 (by omega)
+    rw [hk, Nat.mul_comm k 128] at hd
+    exact hd.elim cut.1 cut.2
+  constructor <;> omega
+
+end E1052SimultaneousSubmission
+
+namespace OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1
+
+/-- Four simple large divisors supply four unitary successor factors. -/
+def H1 : Prop :=
+  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →
+    ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →
+    (∀ z ∈ S, 5815 ≤ z ∧ S.card + 3 ≤ z) →
+    ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →
+    3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →
+    (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →
+      ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →
+      (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧
+      ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →
+    (∀ q : ℕ, q.Prime → q ∣ n → q < 2223 → q ∈ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
+    (∀ U : Finset ℕ, U ⊆ n.primeFactors →
+      (∀ q ∈ U, q ∉ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
+      (∀ q ∈ U, n.factorization q = 1) →
+      4194304 * ∏ q ∈ U, (1 + q) < 4196191 * ∏ q ∈ U, q) →
+    5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →
+    4 ≤ S.card → S.card ≤ 16 →
+    ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S →
+    (∃ r ∈ S, r ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) ∧
+      r % 3 = 2 ∧ Even (n.factorization r) ∧ r ∣ 2 ^ padicValNat 2 n + 1) →
+    13313 ∣ 2 ^ padicValNat 2 n + 1 →
+    padicValNat 2 n % 512 = 256 → 13 ∣ padicValNat 2 n →
+    (n.factorization 1238926361552897 % 16 = 8 ∨ 64 ∣ n.factorization 1238926361552897) →
+    n.factorization 13313 % 128 = 64 →
+    n.factorization 39937 % 128 = 64 →
+    ∀ p q r s : ℕ, [p,q,r,s].Nodup →
+    p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →
+    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 524289 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
+    (∀ x ∈ [p,q,r,s], n.factorization x = 1 ∧ x+1 ∣ 2*n) →
+    padicValNat 2 n ≤ A
+
+/-- A large divisor of one of the fixed layers is a further repeated prime. -/
+def H2 : Prop :=
+  ∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →
+    ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →
+    (∀ z ∈ S, 5815 ≤ z ∧ S.card + 3 ≤ z) →
+    ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →
+    3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →
+    (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →
+      ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →
+      (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧
+      ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →
+    (∀ q : ℕ, q.Prime → q ∣ n → q < 2223 → q ∈ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
+    (∀ U : Finset ℕ, U ⊆ n.primeFactors →
+      (∀ q ∈ U, q ∉ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →
+      (∀ q ∈ U, n.factorization q = 1) →
+      4194304 * ∏ q ∈ U, (1 + q) < 4196191 * ∏ q ∈ U, q) →
+    5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →
+    4 ≤ S.card → S.card ≤ 16 →
+    ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S →
+    (∃ r ∈ S, r ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) ∧
+      r % 3 = 2 ∧ Even (n.factorization r) ∧ r ∣ 2 ^ padicValNat 2 n + 1) →
+    13313 ∣ 2 ^ padicValNat 2 n + 1 →
+    padicValNat 2 n % 512 = 256 → 13 ∣ padicValNat 2 n →
+    (n.factorization 1238926361552897 % 16 = 8 ∨ 64 ∣ n.factorization 1238926361552897) →
+    n.factorization 13313 % 128 = 64 →
+    n.factorization 39937 % 128 = 64 →
+    ∀ p q r s : ℕ, [p,q,r,s].Nodup →
+    p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →
+    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 524289 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
+    (∃ x ∈ [p,q,r,s], x ∈ S) →
+    padicValNat 2 n ≤ A
+
+theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.H1 := by
+  classical
+  rintro ⟨A1, step1⟩ ⟨A2, step2⟩
+  refine ⟨max A1 A2, ?_⟩
+  intro n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
+  have force {b : ℕ} (hb : b ∈ S) (hm : n.factorization b % 128 = 64) :
+      b ^ 64 + 1 ∣ 2*n := by
+    obtain ⟨hprime, _, hsquare⟩ := (hS b).mp hb
+    have hbn : b ∣ n := (show b ∣ b^2 by exact ⟨b, by rw [pow_two]⟩).trans hsquare
+    exact (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.layer (d := 64) hm).trans (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.ufac hn hprime hbn)
+  have ha := force (b := 13313) (hmarked (by simp)) hA
+  have hb := force (b := 39937) (hmarked (by simp)) hB
+  obtain ⟨p,q,r,s,⟨hpa,hqa,hrb,hsb⟩,hnodup,hprimes⟩ :=
+    E1052SimultaneousSubmission.four_new_primes ha hb
+  have all (x : ℕ) (hx : x ∈ [p,q,r,s]) :
+      x.Prime ∧ x ∣ n ∧ 524289 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ) := by
+    obtain ⟨hxp,hxn,hxo⟩ := hprimes x hx
+    have layer : x ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∨ x ∣ ((39937 ^ 64 + 1) / 2 : ℕ) := by
+      simp at hx
+      rcases hx with e | e | e | e <;> subst x
+      · exact Or.inl hpa
+      · exact Or.inl hqa
+      · exact Or.inr hrb
+      · exact Or.inr hsb
+    obtain ⟨hxlarge,hxmod⟩ := E1052SimultaneousSubmission.large_shape hxp hxo layer
+    exact ⟨hxp,hxn,hxlarge,hxmod,hxo⟩
+  by_cases repeated : ∃ x ∈ [p,q,r,s], x ∈ S
+  · exact (step2 n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
+      p q r s hnodup hpa hqa hrb hsb all repeated).trans (le_max_right _ _)
+  · have simple (x : ℕ) (hx : x ∈ [p,q,r,s]) : n.factorization x = 1 ∧ x+1 ∣ 2*n := by
+      obtain ⟨hxp,hxn,hxl,_,_⟩ := all x hx
+      have hp : 0 < n.factorization x := hxp.factorization_pos_of_dvd hn.2.ne' hxn
+      have hlt : ¬2 ≤ n.factorization x := fun hge => repeated ⟨x,hx,(hS x).mpr
+        ⟨hxp,by omega,(hxp.pow_dvd_iff_le_factorization hn.2.ne').mpr hge⟩⟩
+      have hone : n.factorization x = 1 := by omega
+      refine ⟨hone, ?_⟩
+      simpa only [hone, pow_one] using OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.ufac hn hxp hxn
+    exact (step1 n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
+      p q r s hnodup hpa hqa hrb hsb all simple).trans (le_max_left _ _)
+
+end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1
