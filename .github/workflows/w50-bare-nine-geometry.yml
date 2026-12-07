@@ -1,0 +1,47 @@
+name: Check small regular-polygon obstruction tables
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/bare/*'
+      - '.github/workflows/w50-bare-nine-geometry.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-bare-nine-geometry
+  cancel-in-progress: false
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/bare/*
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/regular/HeptagonAxisArithmetic.lean
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/regular/HexagonDiameterArithmetic.lean
+            cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Install exact released stock Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean +leanprover/lean4:v4.33.1 --version
+      - name: Check the independent residue and frequency certificates
+        shell: bash
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/bare
+        run: python3 -u grade.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nine-site-bare-kernel-receipts
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/bare/results/
+          retention-days: 45
