@@ -1,0 +1,52 @@
+name: W50 ternary third-grade catalogue
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-ternary-third-grade.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/ternary-third*
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/small-residue-palettes/small-rows.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette/public-282-embedding-frequency-replay.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette/small-physical-spectra.jsonl
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          path: classification
+          persist-credentials: false
+          sparse-checkout: |
+            seven-distances/certificates/L8.json
+            seven-distances/certificates/L9.json
+            seven-distances/certificates/L10.json
+            seven-distances/fifteen/solutions9.json
+          sparse-checkout-cone-mode: false
+      - name: Replay the third level against the pinned catalogue
+        working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git -C "$GITHUB_WORKSPACE/classification" rev-parse HEAD
+          node --version
+          class="$GITHUB_WORKSPACE/classification/seven-distances"
+          spectra="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette"
+          node ternary-third.cjs "$class/certificates/L8.json" "$class/certificates/L9.json" small-residue-palettes/small-rows.json "$spectra/public-282-embedding-frequency-replay.json" > /tmp/ternary-third.json
+          diff -u ternary-third-receipt.json /tmp/ternary-third.json
+          node ternary-third-ten.cjs "$class/certificates/L10.json"
+          node ternary-third-five.cjs "$class/certificates/L9.json" "$class/fifteen/solutions9.json" "$spectra/small-physical-spectra.jsonl" > /tmp/ternary-third-five.json
+          diff -u ternary-third-five-receipt.json /tmp/ternary-third-five.json
+          echo 'All three catalogue checks exited 0.'
