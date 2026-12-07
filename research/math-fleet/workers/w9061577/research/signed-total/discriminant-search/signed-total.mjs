@@ -124,15 +124,18 @@ function floorSquareRoot(value) {
   return root;
 }
 
-function audit(target, bound, lower, useSignBound=false) {
+function audit(target, bound, lower, useSignBound=false, applyResidueFilter=false) {
   // The bounds keep every sieve coefficient exactly representable in Number,
   // and segment storage uses arbitrary-precision integers.
   if (!Number.isSafeInteger(target) || Math.abs(target) > 10_000_000 ||
-      !Number.isSafeInteger(bound) || bound < 1 || bound > 105_000_001 || bound%2 !== 1) {
-    throw Error('expected an odd bound between 1 and 105000001');
+      !Number.isSafeInteger(bound) || bound < 1 || bound > 300_000_001 || bound%2 !== 1) {
+    throw Error('expected an odd bound between 1 and 300000001');
+  }
+  if (!Number.isSafeInteger(lower) || lower < 0 || lower >= bound || (lower !== 0 && lower % 2 !== 1)) {
+    throw Error('expected lower = 0 or a positive odd lower endpoint below the bound');
   }
   const n = BigInt(target);
-  const productAt = s => (s*s*s-s-24n*n)/24n;
+  const productAt = s => (s*s*s-s-24n * n)/24n;
   const maxProduct = [BigInt(bound),-BigInt(bound)]
     .map(s => absolute(productAt(s))).reduce((a,b) => a>b?a:b);
   // A normalized triple has two factors of sign opposite to s. Their ordered
@@ -154,73 +157,109 @@ function audit(target, bound, lower, useSignBound=false) {
     const next=BigInt(candidate+1);
     // For fixed d, (t³-t+24|n|)/24-d²(t+2d) is convex on [0,bound].
     if(2n*next**3n<=absolute(n) ||
-        24n*next**2n*(BigInt(bound)+2n*next)<=BigInt(bound)**3n-BigInt(bound)+24n*absolute(n)) {
+        24n * next**2n*(BigInt(bound)+2n*next)<=BigInt(bound)**3n-BigInt(bound)+24n*absolute(n)) {
       throw Error('global small-factor bound was not established');
     }
     maxSmallDivisor=candidate;
   }
-  const composite = new Uint8Array(maxSmallDivisor+1), progressions = [];
-  let primes = 0, rootClasses = 0;
-  for (let p = 2; p <= maxSmallDivisor; ++p) {
-    if (composite[p]) continue;
-    ++primes;
-    for (let k = p*p; k <= maxSmallDivisor; k += p) composite[k] = 1;
-    const period = p <= 3 ? 6*p : p;
-    const classes = [];
-    if (p <= 3) {
-      // e=(s-1)/2. P(e) is periodic modulo p with period 6p.
-      for (let e = 0; e < period; ++e) {
-        if ((e*(e+1)*(2*e+1)/6-target)%p === 0) classes.push(e);
-      }
-    } else {
-      for (const root of cubicRoots(p,24*target)) {
-        const delta = root-1;
-        classes.push((((delta % 2 === 0 ? delta : delta+p)/2)+p)%p);
-      }
-    }
-    rootClasses += classes.length;
-    if (classes.length) progressions.push({p,period,classes});
+  // All modular products in the prime-field arithmetic use Number.
+  // With modulus p, (p-1)^2 + (p-1) bounds each product plus an addend.
+  const fieldBound = BigInt(maxSmallDivisor);
+  if (fieldBound * fieldBound + fieldBound > BigInt(Number.MAX_SAFE_INTEGER)) {
+    throw Error('prime-field arithmetic would exceed the safe integer range');
   }
-  const squares64 = new Uint8Array(64);
-  for (let i = 0; i < 64; ++i) squares64[i*i%64] = 1;
-  const solutions = new Set(), first = (-bound-1)/2, last = (bound-1)/2;
-  let primeDivisions = 0, smallPositiveDivisors = 0, squareDiscriminants = 0;
-  const zeroProductTotals = [];
-  let oddTotals = 0;
-  const cuts = lower ? [[first,(-lower-3)/2],[(lower+1)/2,last]] : [[first,last]];
-  for (const [left,right] of cuts) for (let start = left; start <= right; start += 32768) {
-    const length = Math.min(32768,right-start+1);
-    oddTotals += length;
-    const remaining = new Array(length), products = new Array(length);
-    const factors = Array.from({length},() => []);
-    for (let i = 0; i < length; ++i) {
-      const product = productAt(BigInt(2*(start+i)+1));
-      products[i] = product;
-      remaining[i] = absolute(product);
-      if (products[i] !== product || remaining[i] !== absolute(product)) {
-        throw Error('segmented integer range exceeded');
+  // A periodic sieve disqualifies a total only if a necessary congruence fails.
+  const filterPeriod = applyResidueFilter ? 120960 : 1;
+  const local = new Uint8Array(filterPeriod).fill(1);
+  for (const q of (applyResidueFilter ? [64,9,5,7] : [])) {
+    const possible = Array.from({length:q},()=>new Uint8Array(q));
+    for(let j=0;j<q;j++) for(let k=j;k<q;k++) for(let l=k;l<q;l++) {
+      possible[(j+k+l)%q][j*k*l%q]=1;
+    }
+    const period=6*q;
+    if (filterPeriod%period) throw Error('invalid common period');
+    for(let e=0;e<period;e++) {
+      const c=((e*(e+1)*(2*e+1)/6-target)%q+q)%q;
+      if(!possible[(2*e+1)%q][c]) {
+        for(let i=e;i<filterPeriod;i+=period) local[i]=0;
       }
     }
-    for (const {p,period,classes} of progressions) {
-      const prime = BigInt(p);
-      for (const residue of classes) {
-        for (let i = ((residue-start)%period+period)%period; i < length; i += period) {
-          let value = remaining[i];
-          if (!value) continue;
-          if (value%prime !== 0n) throw Error('incorrect root progression');
-          let exponent = 0;
-          do {
-            value /= prime;
-            ++exponent;
-          } while (value%prime === 0n);
-          remaining[i] = value;
-          primeDivisions += exponent;
-          factors[i].push([p,exponent]);
+  }
+  const localResidues=local.reduce((sum,x)=>sum+x,0);
+  const composite = new Uint8Array(maxSmallDivisor+1);
+  const primeFor=[], periodFor=[], residueFor=[];
+  let primes=0;
+  for(let p=2;p<=maxSmallDivisor;p++) {
+    if(composite[p]) continue;
+    primes++;
+    for(let k=p*p;k<=maxSmallDivisor;k+=p) composite[k]=1;
+    const period=p<=3?6*p:p;
+    if(p<=3) {
+      for(let e=0;e<period;e++) {
+        if((e*(e+1)*(2*e+1)/6-target)%p===0) {
+          primeFor.push(p);periodFor.push(period);residueFor.push(e);
         }
       }
+    } else {
+      for(const z of cubicRoots(p,24*target)) {
+        const d=z-1;
+        primeFor.push(p);periodFor.push(p);residueFor.push((((d%2===0?d:d+p)/2)+p)%p);
+      }
     }
+  }
+  const rootClasses=primeFor.length, blockSize=32768, squares64=new Uint8Array(64);
+  for(let i=0;i<64;i++) squares64[i*i%64]=1;
+  const solutions=new Set(),zeroProductTotals=[];
+  let primeDivisions=0,smallPositiveDivisors=0,squareDiscriminants=0,oddTotals=0,localSurvivors=0;
+  const first=(-bound-1)/2,last=(bound-1)/2;
+  const cuts=lower?[[first,(-lower-3)/2],[(lower+1)/2,last]]:[[first,last]];
+  for(const [left,right] of cuts) {
+    const count=right-left+1, blocks=Math.ceil(count/blockSize);
+    const firstEvent=new Int32Array(blocks).fill(-1);
+    const nextEvent=new Int32Array(rootClasses),position=new Int32Array(rootClasses);
+    function schedule(id,offset) {
+      if(offset>=count)return;
+      const b=Math.floor(offset/blockSize);
+      nextEvent[id]=firstEvent[b];firstEvent[b]=id;position[id]=offset;
+    }
+    for(let id=0;id<rootClasses;id++) {
+      const period=periodFor[id];
+      schedule(id,((residueFor[id]-left)%period+period)%period);
+    }
+    for(let block=0;block<blocks;block++) {
+      const blockOffset=block*blockSize,start=left+blockOffset;
+      const length=Math.min(blockSize,count-blockOffset);
+      oddTotals+=length;
+      const remaining=new Array(length),products=new Array(length),factors=new Array(length);
+      let residue=(start%filterPeriod+filterPeriod)%filterPeriod;
+      for(let i=0;i<length;i++) {
+        if(local[residue]) {
+          localSurvivors++;
+          const product=productAt(BigInt(2*(start+i)+1));
+          products[i]=product;remaining[i]=absolute(product);factors[i]=[];
+        }
+        if(++residue===filterPeriod)residue=0;
+      }
+      // Visit a root progression only in a block that actually contains one of its indices.
+      let id=firstEvent[block];
+      while(id>=0) {
+        const next=nextEvent[id],p=primeFor[id],period=periodFor[id];
+        let offset=position[id],prime;
+        for(;offset<blockOffset+length;offset+=period) {
+          const i=offset-blockOffset;
+          let value=remaining[i];
+          if(!value)continue;
+          if(prime===undefined)prime=BigInt(p);
+          if(value%prime!==0n)throw Error('incorrect scheduled root');
+          let exponent=0;
+          do {value/=prime;exponent++;} while(value%prime===0n);
+          remaining[i]=value;primeDivisions+=exponent;factors[i].push([p,exponent]);
+        }
+        schedule(id,offset);id=next;
+      }
     for (let i = 0; i < length; ++i) {
       const product = products[i], total = BigInt(2*(start+i)+1);
+      if (product===undefined) continue;
       if (!product) {
         // Taking factors (0,0,total) already produces one representation.
         zeroProductTotals.push(Number(total));
@@ -262,7 +301,8 @@ function audit(target, bound, lower, useSignBound=false) {
       }
     }
   }
-  return {target, bound, lower, normalized, oddTotals, maxSmallDivisor, primes,
+  }
+  return {target, bound, lower, normalized, applyResidueFilter, oddTotals, localSurvivors, localResidues, filterPeriod, maxSmallDivisor, primes,
     rootClasses, primeDivisions, smallPositiveDivisors, discriminants:(normalized?1:2)*smallPositiveDivisors,
     squareDiscriminants, zeroProductTotals, solutions:[...solutions].sort()};
 }
@@ -271,17 +311,17 @@ const expect = (ok, message) => { if (!ok) throw Error(message); };
 for (const [p,expected] of [[97,[58,68]],[227,[59,109]],[13618069,[632304,13301917]]]) {
   expect(cubicRoots(p,210768).sort((a,b)=>a-b).join()===expected.join(),'ramified cubic root regression');
 }
-const small = audit(8782,32767,0);
-expect(small.smallPositiveDivisors===161593 && small.solutions.length===0,'direct-enumeration control');
-const positive = audit(15,31,0);
-expect(positive.solutions.length===6 && positive.solutions.includes('0,1,3'),'positive original-equation control');
-const bands = [[0,5000001,false],[5000001,15000001,false],[15000001,35000001,false],
-  [35000001,65000001,false],[65000001,105000001,true]];
-const totals = {oddTotals:0,smallPositiveDivisors:0,discriminants:0,squareDiscriminants:0};
-for (const [lo,hi,useSignBound] of bands) {
-  const result = audit(8782,hi,lo,useSignBound);
-  console.log(JSON.stringify(result));
-  expect(result.solutions.length===0 && result.zeroProductTotals.length===0,'original integer witness found');
-  for (const name of Object.keys(totals)) totals[name] += result[name];
+const small=audit(8782,32767,0), filtered=audit(8782,32767,0,false,true);
+expect(small.smallPositiveDivisors===161593 && !small.solutions.length,'unfiltered direct enumeration');
+expect(filtered.smallPositiveDivisors===35059 && filtered.localSurvivors===4477,'filtered direct enumeration');
+const positive=audit(15,31,0,false,true);
+expect(positive.solutions.length===6 && positive.solutions.includes('0,1,3'),'positive controls');
+const bands=[[0,5000001,false,false],[5000001,15000001,false,false],[15000001,35000001,false,false],[35000001,65000001,false,false],[65000001,105000001,true,false],[105000001,205000001,true,true]];
+const totals={oddTotals:0,smallPositiveDivisors:0,discriminants:0,squareDiscriminants:0};
+for (const [lo,hi,signBound,residueFilter] of bands) {
+  const r=audit(8782,hi,lo,signBound,residueFilter);
+  console.log(JSON.stringify(r));
+  expect(r.solutions.length===0 && r.zeroProductTotals.length===0,'original integer witness found');
+  for (const name of Object.keys(totals)) totals[name]+=r[name];
 }
 console.log(JSON.stringify(totals));
