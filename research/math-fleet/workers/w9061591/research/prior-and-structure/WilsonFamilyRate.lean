@@ -57,7 +57,7 @@ theorem plaquette_tail_rate {g : GaugeGroup} (haar : Measure g.image) [IsProbabi
     η*(wilsonLaw g l β haar).real {U | η ≤ action (plaquette U x d.val.1 d.val.2)} ≤
       6*((4*((g.n+1:ℕ):ℝ)+(4/3:ℝ)*((g.n+1:ℕ):ℝ)^2*Real.log (5*β))/β) := by
   let F := fun U : Configuration g l => action (plaquette U x d.val.1 d.val.2)
-  have pos := Eventually.of_forall (p := fun U => 0 ≤ F U)
+  have pos : ∀ᵐ U ∂(wilsonLaw g l β haar), 0 ≤ F U := Eventually.of_forall
     (fun U => (WilsonNormalization.action_term_bounds _).1)
   have mark := mul_meas_ge_le_integral_of_nonneg (μ := wilsonLaw g l β haar)
     pos (int_action β haar x d) η
