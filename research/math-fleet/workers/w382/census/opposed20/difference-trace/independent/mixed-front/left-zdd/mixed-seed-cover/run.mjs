@@ -13,9 +13,10 @@ import {coverRouter} from './forest.mjs';
 import {physicalUpper23,physicalCuts,physicalAudit} from './audit.mjs';
 
 const here=dirname(fileURLToPath(import.meta.url)),zdd=dirname(here);
-const [mode,worker,begin='0',stop='127',target=join(here,'output')]=process.argv.slice(2);
+const [mode,worker,begin='0',stop='127',specifiedTarget]=process.argv.slice(2);
+const target=specifiedTarget || (mode?.startsWith('hybrid') ? join(here,'hybrid','output') : join(here,'output'));
 const first=Number(begin),last=Number(stop);
-if(!['audit','produce'].includes(mode)||!worker||!Number.isInteger(first)||!Number.isInteger(last)||
+if(!['audit','produce','hybrid','hybrid-audit'].includes(mode)||!worker||!Number.isInteger(first)||!Number.isInteger(last)||
     first<0||first>=last||last>127)throw Error('mode, pinned footprint20 directory and range 0..127 required');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const json=path=>JSON.parse(readFileSync(path,'utf8'));
@@ -36,7 +37,32 @@ for(const b of rawWords){gap+=(b&127)*place;if(b&128){place*=128;continue;}
 if(gap||place!==1||words.length!==33840)throw Error('incomplete survivor data');
 const cap=physicalUpper23();
 if(hash(cap)!=='511ce8dcfb0d3f8dddde86a7bafcba41d5185943ff7c9fc67d1538a937e3a110')throw Error('capacity table');
-if(mode==='audit'){
+if(mode==='hybrid'||mode==='hybrid-audit'){
+  const up=Buffer.from(readFileSync(join(here,'upward','table.b64'),'utf8').trim(),'base64');
+  if(hash(up)!=='053f8e20c4bfb26104dbf39589ada2637eaa295c1328a8a988118b1c19549192')throw Error('unary table');
+  if(mode==='hybrid-audit'){
+    const {auditHybrid}=await import('./hybrid/audit.mjs');
+    const checker=physicalCuts(footprint.yes.map(r=>r[0]),cap);
+    for(let j=first;j<last;j++){
+      const stem=join(target,String(j*65536).padStart(7,'0')),row=json(stem+'.json');
+      const raw=Buffer.from(readFileSync(stem+'.b64','utf8').trim(),'base64');
+      if(hash(raw)!==row.sha256)throw Error('hybrid packet');
+      console.log(JSON.stringify(auditHybrid(tree,words,up,checker,raw,row)));
+    }
+  }else{
+    const {enrich}=await import('./hybrid/cover.mjs');
+    const startSet=new Set(words),bitmap=new Uint8Array(Math.ceil(8281508/8));let ordinal=0,banked=0;
+    function enumerate(id,w){if(!id)return;if(id===1){if(startSet.has(w)){bitmap[ordinal>>>3]|=1<<(ordinal&7);banked++;}ordinal++;return;}
+      enumerate(tree.low[id],w);enumerate(tree.high[id],w+2**tree.level[id]);}
+    enumerate(manifest.root,0);if(ordinal!==8281508||banked!==33840)throw Error('hybrid bank');
+    const checker=coverRouter(tree,prepareMixed(footprint),cap,bitmap);
+    mkdirSync(target,{recursive:true});
+    for(let j=first;j<last;j++){const v=enrich(tree,checker,up,bitmap,j*65536,Math.min(8281508,(j+1)*65536));
+      const raw=v.bytes;delete v.bytes;v.sha256=hash(raw);v.bytes=raw.length;
+      const stem=join(target,String(v.lo).padStart(7,'0'));writeFileSync(stem+'.b64',Buffer.from(raw).toString('base64')+'\n');
+      writeFileSync(stem+'.json',JSON.stringify(v)+'\n');console.log(JSON.stringify(v));}
+  }
+}else if(mode==='audit'){
   const verifier=physicalAudit(tree,words,physicalCuts(footprint.yes.map(r=>r[0]),cap));
   for(let j=first;j<last;j++){
     const stem=join(target,String(j*65536).padStart(7,'0')),row=json(stem+'.json');

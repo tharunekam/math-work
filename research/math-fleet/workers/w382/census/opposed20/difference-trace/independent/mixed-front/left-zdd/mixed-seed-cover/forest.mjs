@@ -41,5 +41,5 @@ export function coverRouter(tr,fp,cap,survivor){
   const bytes=new Uint8Array(Math.ceil(tags.length/4));for(let j=0;j<tags.length;j++)bytes[j>>>2]|=tags[j]<<(2*(j&3));
   return {bytes,lo,hi,visitedWords,nodes,deep,closures,counts:Object.fromEntries(Object.entries(counters).filter(([k])=>!['max_cover','first_large'].includes(k)).map(([k,v])=>[k,v-old[k]])),max_cover:counters.max_cover};
  }
- return {run,counters};
+ return {run,counters,evaluate};
 }
