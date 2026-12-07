@@ -66,7 +66,7 @@ def main():
     row = json.loads((WORKER / "intake/row.json").read_bytes())
     expected = {
         "verification/oma-publication/ready.json": (WORKER / "intake/ready.json").read_bytes(),
-        row["source"]: (WORKER / "certificate" / row["path"]).read_bytes(),
+        row["source"]: (WORKER / "intake/source.lean").read_bytes(),
         row["receipt"]: (WORKER / "accepted/fork/verdict.json").read_bytes(),
     }
     objects = {name: git("hash-object", "-w", "--stdin", data=data).decode().strip()

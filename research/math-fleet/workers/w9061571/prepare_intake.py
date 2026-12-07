@@ -30,10 +30,19 @@ def main():
         raise SystemExit("A complete receipt commit is required")
 
     directory = Path(__file__).resolve().parent
-    binding = read(directory / "certificate/fork-check.json")
-    source = directory / "certificate" / binding["path"]
     accepted = directory / "accepted/fork"
     receipt = read(accepted / "replay-receipt.json")
+    checks = read(directory / "official-checks.json")
+    matching = [pin for pin in checks.values()
+                if pin["role"] == "fork" and pin["run"] == receipt["run"]
+                and pin["job"] == receipt["job"]]
+    if len(matching) != 1:
+        raise SystemExit("The accepted clean-fork run has no unique source binding")
+    pin = matching[0]
+    binding = read(directory / pin["manifest"])
+    source = directory / pin["source"]
+    if receipt["worker_commit"] != pin["worker"] or receipt["base"] != pin["base"]:
+        raise SystemExit("The accepted run differs from its immutable checker inputs")
     verdict_path = accepted / "verdict.json"
     verdict = read(verdict_path)
     expected = {
@@ -93,6 +102,7 @@ def main():
     }
     book["files"].append(item)
     args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / "source.lean").write_bytes(source.read_bytes())
     (args.output / "ready.json").write_text(json.dumps(book, indent=2, ensure_ascii=False) + "\n")
     (args.output / "row.json").write_text(json.dumps(item, indent=2) + "\n")
     print(json.dumps(item))
