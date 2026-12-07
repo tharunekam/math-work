@@ -1,0 +1,36 @@
+{
+  "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H3.R3.H3.R2.H1.R1": {
+    "canonical_base": "a7ecc827b7144fb5b57aa3029dfb99346dac17f8",
+    "source_blob": "deaf719b12e292cef674e3fde1df6ebec05a9742",
+    "hypotheses": {
+      "H1": "def H1 : Prop :=\n  ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic],\n    Finite (E.Point ⧸ (nsmulAddMonoidHom (α := E.Point) 2).range) ∧\n    Finite {x : E.tateShafarevich // (2 : ℕ) • x = 0} ∧\n    ∃ b : ℕ, ∀ x : E.Point, (2 ^ (b + 1) : ℕ) • x = 0 → (2 ^ b : ℕ) • x = 0",
+      "H2": "def H2 : Prop :=\n  ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (N : ℕ) [NeZero N]\n    (f : CuspForm ((CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) 2),\n    (∀ n : ℕ, 1 ≤ n → (UpperHalfPlane.qExpansion 1 f).coeff n = (E.LFunction n : ℂ)) →\n    let D := Nat.card (E.Point ⧸ (nsmulAddMonoidHom (α := E.Point) 2).range)\n    let T := Nat.card (nsmulAddMonoidHom (α := E.Point) 2).ker\n    let s (n : ℕ) := Nat.card {x : E.tateShafarevich // (2 ^ n : ℕ) • x = 0}\n    let L := ModularForm.L (two_pos : (0 : ℤ) < 2) f\n    ∀ r c m : ℕ, 0 < T → D = 2 ^ r * T →\n    (∀ n ≥ m, 0 < s n ∧ s (n + 1) = 2 ^ c * s n) →\n    (r + c) % 2 = analyticOrderNatAt L 1 % 2",
+      "H3": "def H3 : Prop :=\n  ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (N : ℕ) [NeZero N]\n    (f : CuspForm ((CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) 2),\n    (∀ n : ℕ, 1 ≤ n → (UpperHalfPlane.qExpansion 1 f).coeff n = (E.LFunction n : ℂ)) →\n    let D := Nat.card (E.Point ⧸ (nsmulAddMonoidHom (α := E.Point) 2).range)\n    let T := Nat.card (nsmulAddMonoidHom (α := E.Point) 2).ker\n    let s (n : ℕ) := Nat.card {x : E.tateShafarevich // (2 ^ n : ℕ) • x = 0}\n    let L := ModularForm.L (two_pos : (0 : ℤ) < 2) f\n    ∀ r c m : ℕ, 0 < T → D = 2 ^ r * T →\n    (∀ n ≥ m, 0 < s n ∧ s (n + 1) = 2 ^ c * s n) →\n    analyticOrderNatAt L 1 ≤ 1 →\n    r + c ≤ analyticOrderNatAt L 1 + 1",
+      "H4": "def H4 : Prop :=\n  ∀ (E : WeierstrassCurve.Affine ℚ) [E.IsElliptic] (N : ℕ) [NeZero N]\n    (f : CuspForm ((CongruenceSubgroup.Gamma0 N).map (Matrix.SpecialLinearGroup.mapGL ℝ)) 2),\n    (∀ n : ℕ, 1 ≤ n → (UpperHalfPlane.qExpansion 1 f).coeff n = (E.LFunction n : ℂ)) →\n    let D := Nat.card (E.Point ⧸ (nsmulAddMonoidHom (α := E.Point) 2).range)\n    let T := Nat.card (nsmulAddMonoidHom (α := E.Point) 2).ker\n    let s (n : ℕ) := Nat.card {x : E.tateShafarevich // (2 ^ n : ℕ) • x = 0}\n    let L := ModularForm.L (two_pos : (0 : ℤ) < 2) f\n    ∀ r c m : ℕ, 0 < T → D = 2 ^ r * T →\n    (∀ n ≥ m, 0 < s n ∧ s (n + 1) = 2 ^ c * s n) →\n    2 ≤ analyticOrderNatAt L 1 →\n    r + c ≤ analyticOrderNatAt L 1 + 1"
+    }
+  },
+  "Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H2.R1": {
+    "canonical_base": "a7ecc827b7144fb5b57aa3029dfb99346dac17f8",
+    "source_blob": "ee7c3159856ae5657bb04293ed86e6f6e38db48b",
+    "hypotheses": {
+      "H1": "def H1 : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → 49 ≤ Fintype.card V → Fintype.card V < 64 → (∀ v, G.degree v = 6) →\n    (∀ x y a b, x ≠ y → G.Adj x a → G.Adj y a → G.Adj x b → G.Adj y b → a=b) →\n    (∀ x y, G.Adj x y → ∃ z, G.Adj x z ∧ G.Adj y z) →\n    (∀ a : Fin 8 ↪ V, (∀ i, G.Adj (a i) (a (i+1))) → ∃ i, G.Adj (a i) (a (i+1+1))) →\n    let move := fun (U : Finset (Finset V × V × V)) => U.biUnion fun ⟨S,x,y⟩ =>\n      ((G.neighborFinset y).filter fun z => z ∉ S ∧ ¬ G.Adj x z).image fun z => (insert z S,y,z)\n    ∃ m : ℕ, (m = 8 ∨ m = 16) ∧ ∃ (a b c y x z : V) (S T : Finset V),\n      G.Adj a b ∧ G.Adj a c ∧ (S,x,y) ∈ move^[m-1] {({a,b},a,b)} ∧\n      (T,z,y) ∈ move^[m-1] {({a,c},a,c)} ∧ S ∩ T ⊆ {a,y} ∧\n      ¬ G.Adj c b ∧ ¬ G.Adj x z",
+      "H2": "def H2 : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    G.Connected → 64 ≤ Fintype.card V → (∀ v, G.degree v = 6) →\n    (∀ x y a b, x ≠ y → G.Adj x a → G.Adj y a → G.Adj x b → G.Adj y b → a=b) →\n    (∀ x y, G.Adj x y → ∃ z, G.Adj x z ∧ G.Adj y z) →\n    (∀ a : Fin 8 ↪ V, (∀ i, G.Adj (a i) (a (i+1))) → ∃ i, G.Adj (a i) (a (i+1+1))) →\n    ∃ j : ℕ, 4 ≤ j ∧ ∃ a : Fin (2^j) ↪ V, (∀ i, G.Adj (a i) (a (i+1))) ∧\n      ∀ i, ¬ G.Adj (a i) (a (i+1+1))"
+    }
+  },
+  "Erdos64.erdos_64.R1.H2.R3": {
+    "canonical_base": "a7ecc827b7144fb5b57aa3029dfb99346dac17f8",
+    "source_blob": "897084c2dd26bc04a1575afa006c7975c6381e68",
+    "hypotheses": {
+      "H1": "def H1 : Prop :=\n  ∀ (V : Type) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],\n    Nonempty V → (∀ v, G.degree v = 3) →\n    (∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y) →\n    ∃ (k : ℕ) (v : V) (c : G.Walk v v), 2 ≤ k ∧ c.IsCycle ∧ c.length = 2 ^ k",
+      "H2": "def H2 : Prop :=\n  ∀ (V : Type) (G : SimpleGraph V) [Fintype V] [DecidableRel G.Adj],\n    3 ≤ G.minDegree → (∃ v, 3 < G.degree v) →\n    (∀ ⦃a b⦄, G.Adj a b → G.degree a = 3 ∨ G.degree b = 3) →\n    (∀ a, ∃ b, G.Adj a b ∧ G.degree b = 3) →\n    (∀ a x b y, G.Adj a x → G.Adj x b → G.Adj b y → G.Adj y a → a = b ∨ x = y) →\n    (∀ S : Set {v : V // 3 < G.degree v}, S.Nonempty →\n      ∃ v ∈ S, ({w | w ∈ S ∧ w ≠ v ∧ ∃ x : V,\n        G.degree x = 3 ∧ G.Adj v.val x ∧ G.Adj w.val x} : Set _).ncard < 3) →\n    ∃ (k : ℕ) (v : V) (c : G.Walk v v), 2 ≤ k ∧ c.IsCycle ∧ c.length = 2 ^ k\n\n-- The cycle conversion and lifting lemmas below come from Erdos64.erdos_64.R1.H2.R2."
+    }
+  },
+  "Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1": {
+    "canonical_base": "a7ecc827b7144fb5b57aa3029dfb99346dac17f8",
+    "source_blob": "85dabc01ee22d333069987f3206526bf4604fbbd",
+    "hypotheses": {
+      "H1": "def H1 : Prop :=\n  ∀ c : ℕ, ∃ B : ℕ, ∀ N : ℕ, B ≤ N →\n    ∀ (G : SimpleGraph (Fin N)) [DecidableRel G.Adj], ¬ (cycleGraph 4).IsContained G →\n      (∀ v, N.sqrt ≤ G.degree v + c) →\n      ∃ F : SimpleGraph (Fin N), F ≤ G ∧\n        ∀ [DecidableRel F.Adj] (v : Fin N), F.degree v = 2 * ((N.sqrt - c - 1) / 2)",
+      "H2": "def H2 : Prop :=\n  ∀ c K : ℕ, ∃ k : ℕ, K ≤ k ∧ k % 2 = 0 ∧ ∃ N : ℕ,\n    (k + c + 1) ^ 2 ≤ N ∧ N < (k + c + 3) ^ 2 ∧\n      ∀ (F : SimpleGraph (Fin N)) [DecidableRel F.Adj],\n        (∀ v, F.degree v = k) → (cycleGraph 4).IsContained F"
+    }
+  }
+}
