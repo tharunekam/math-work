@@ -1,0 +1,195 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "inputs": "two-boards-with-208.json",
+  "input_commit": "8793a73f360df1bb41eb053714ca7403f1ea673d",
+  "restriction": "Each available pair (k,k+1) of odd k and its successor must form a (k+1) × (2k+2) block, except for the named releases. All remaining single rectangles and blocks may rotate.",
+  "results": [
+    {
+      "prefix": 67,
+      "square": 210,
+      "available_pairs": 9,
+      "parts_after_joining": 18,
+      "free_pairs": [],
+      "nodes": 1077653,
+      "verdict": "infeasible"
+    },
+    {
+      "prefix": 63,
+      "square": 200,
+      "available_pairs": 10,
+      "parts_after_joining": 18,
+      "free_pairs": [],
+      "nodes": 254231,
+      "verdict": "infeasible"
+    },
+    {
+      "prefix": 63,
+      "square": 200,
+      "available_pairs": 10,
+      "parts_after_joining": 19,
+      "free_pairs": [
+        49
+      ],
+      "nodes": 541997,
+      "verdict": "infeasible"
+    }
+  ],
+  "searches": [
+    {
+      "prefix": 67,
+      "free_pair": 15,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 19,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 23,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 27,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 45,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 49,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 53,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 61,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 67,
+      "free_pair": 65,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 17,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 19,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 23,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 25,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 33,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 37,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 45,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 49,
+      "final_budget": 850000,
+      "visited": 537316,
+      "capped": false,
+      "result": "infeasible"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 53,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    },
+    {
+      "prefix": 63,
+      "free_pair": 61,
+      "final_budget": 850000,
+      "visited": 850001,
+      "capped": true,
+      "result": "undecided"
+    }
+  ],
+  "interpretation": "The unrestricted 200 and 210 squares remain open. A solution at prefix 67 must break at least one of the nine available joins. For prefix 63, allowing only the pair (49,50) to break is also insufficient.",
+  "counts": "The three complete replay counts use a 90,000-entry skyline cache; the exploratory pass counts in searches used separate cache settings.",
+  "command": "node replay-grouped-208-complements.mjs",
+  "checker": "Exhaustive integer geometry, not a Lean stock-check result."
+}
