@@ -18,6 +18,24 @@ def Independent (K : Subfield ℝ) (x : ℝ) : Prop :=
 
 variable {K : Subfield ℝ} {x : ℝ}
 
+/-- Evaluation detects all nonzero affine polynomials. -/
+def LinearAt (K : Subfield ℝ) (x : ℝ) : Prop :=
+  ∀ b c : K, (b:ℝ)*x+(c:ℝ)=0 → (b:ℝ)=0 ∧ (c:ℝ)=0
+
+theorem linear_of_not_mem (outside : x∉K) : LinearAt K x := by
+  intro b c eq
+  by_cases bz : (b:ℝ)=0
+  · exact ⟨bz,by simpa [bz] using eq⟩
+  · exfalso
+    apply outside
+    have expr : x= -(c:ℝ)/(b:ℝ) := (eq_div_iff bz).mpr (by linear_combination eq)
+    rw [expr]
+    exact K.div_mem (K.neg_mem c.property) b.property
+
+theorem inv_not_mem (outside : x∉K) : x⁻¹∉K := by
+  intro h
+  exact outside (by simpa only [inv_inv] using K.inv_mem h)
+
 theorem linear (free : Independent K x) (b c : K) (eq : (b:ℝ)*x+(c:ℝ)=0) :
     (b:ℝ)=0 ∧ (c:ℝ)=0 :=
   (free 0 b c (by simpa using eq)).2
@@ -65,7 +83,7 @@ theorem frame_slopes (free : Independent K x)
   exact ⟨hs,hu,hv⟩
 
 /-- The variance identity excludes three opposite-colour spokes. -/
-theorem not_all_variable (free : Independent K x) (t d a b c : K)
+theorem not_all_variable_linear (free : LinearAt K x) (t d a b c : K)
     (ht : 0<(t:ℝ)) (lt : (t:ℝ)<1) (hd : 0<(d:ℝ)) :
     (1-(t:ℝ))*(x*(a:ℝ))+(t:ℝ)*(x*(b:ℝ))-x*(c:ℝ) ≠
           (t:ℝ)*(1-(t:ℝ))*(d:ℝ) := by
@@ -73,14 +91,20 @@ theorem not_all_variable (free : Independent K x) (t d a b c : K)
   have row : (((1-t)*a+t*b-c:K):ℝ)*x+((-(t*(1-t)*d):K):ℝ)=0 := by
     push_cast
     linear_combination eq
-  have hz := (linear free ((1-t)*a+t*b-c) (-(t*(1-t)*d)) row).2
+  have hz := (free ((1-t)*a+t*b-c) (-(t*(1-t)*d)) row).2
   have positive := mul_pos (mul_pos ht (sub_pos.mpr lt)) hd
   have val : -((t:ℝ)*(1-(t:ℝ))*(d:ℝ))=0 := by simpa using hz
   linarith
 
+theorem not_all_variable (free : Independent K x) (t d a b c : K)
+    (ht : 0<(t:ℝ)) (lt : (t:ℝ)<1) (hd : 0<(d:ℝ)) :
+    (1-(t:ℝ))*(x*(a:ℝ))+(t:ℝ)*(x*(b:ℝ))-x*(c:ℝ) ≠
+          (t:ℝ)*(1-(t:ℝ))*(d:ℝ) :=
+  not_all_variable_linear (linear free) t d a b c ht lt hd
+
 /-- If both end spokes vary then their positive slopes cannot be offset
 by a fixed spoke to the middle of the collinear triangle. -/
-theorem not_middle_fixed (free : Independent K x) (t d a b c : K)
+theorem not_middle_fixed_linear (free : LinearAt K x) (t d a b c : K)
     (ht : 0<(t:ℝ)) (lt : (t:ℝ)<1) (ha : 0<(a:ℝ)) (hb : 0<(b:ℝ)) :
     (1-(t:ℝ))*(x*(a:ℝ))+(t:ℝ)*(x*(b:ℝ))-(c:ℝ) ≠
        (t:ℝ)*(1-(t:ℝ))*(d:ℝ) := by
@@ -88,9 +112,15 @@ theorem not_middle_fixed (free : Independent K x) (t d a b c : K)
   have row : (((1-t)*a+t*b:K):ℝ)*x+((-c-t*(1-t)*d:K):ℝ)=0 := by
     push_cast
     linear_combination eq
-  have zero := (linear free ((1-t)*a+t*b) (-c-t*(1-t)*d) row).1
+  have zero := (free ((1-t)*a+t*b) (-c-t*(1-t)*d) row).1
   have val : (1-(t:ℝ))*(a:ℝ)+(t:ℝ)*(b:ℝ)=0 := by simpa using zero
   exact (add_pos (mul_pos (sub_pos.mpr lt) ha) (mul_pos ht hb)).ne' val
+
+theorem not_middle_fixed (free : Independent K x) (t d a b c : K)
+    (ht : 0<(t:ℝ)) (lt : (t:ℝ)<1) (ha : 0<(a:ℝ)) (hb : 0<(b:ℝ)) :
+    (1-(t:ℝ))*(x*(a:ℝ))+(t:ℝ)*(x*(b:ℝ))-(c:ℝ) ≠
+       (t:ℝ)*(1-(t:ℝ))*(d:ℝ) :=
+  not_middle_fixed_linear (linear free) t d a b c ht lt ha hb
 
 /-- A flat triangle cannot have exactly one varying squared length. -/
 theorem not_flat_one (free : Independent K x) (a b c : K) (ha : 0<(a:ℝ)) :
@@ -130,3 +160,8 @@ end Erdos132.QuadraticPaletteField
 
 #print axioms Erdos132.QuadraticPaletteField.not_flat_one
 #print axioms Erdos132.QuadraticPaletteField.not_flat_two
+
+#print axioms Erdos132.QuadraticPaletteField.linear_of_not_mem
+#print axioms Erdos132.QuadraticPaletteField.inv_not_mem
+#print axioms Erdos132.QuadraticPaletteField.not_all_variable_linear
+#print axioms Erdos132.QuadraticPaletteField.not_middle_fixed_linear

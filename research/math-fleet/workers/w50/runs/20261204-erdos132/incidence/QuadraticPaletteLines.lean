@@ -47,7 +47,7 @@ private theorem pos_dist {a b : ι} (ab : a≠b) : 0<lengthSq M.unit (M.site a) 
 /-- The zero-colour base has a middle determined from its longest side.
 At a fourth site with the two end spokes varying, the middle spoke must vary;
 and the three spokes cannot all vary. -/
-theorem fixed_line_spokes (free : Independent K x) {a b c : ι}
+theorem fixed_line_spokes_linear (free : LinearAt K x) {a b c : ι}
     (ab : a≠b) (ac : a≠c) (bc : b≠c) (flat : Flat (M.site a) (M.site b) (M.site c))
     (rab : M.colour a b=false) (rac : M.colour a c=false) (rbc : M.colour b c=false)
     (long_a : lengthSq M.unit (M.site a) (M.site c)≤lengthSq M.unit (M.site a) (M.site b))
@@ -75,13 +75,24 @@ theorem fixed_line_spokes (free : Independent K x) {a b c : ι}
   rw [M.realized a y,M.realized b y,M.realized c y,vary_a,vary_b] at identity
   cases vc : M.colour c y with
   | false =>
-    exact not_middle_fixed free w d (M.weight a y) (M.weight b y) (M.weight c y)
+    exact not_middle_fixed_linear free w d (M.weight a y) (M.weight b y) (M.weight c y)
       low high (M.weight_pos ay) (M.weight_pos by') (by simpa [vc] using identity)
   | true =>
-    exact not_all_variable free w d (M.weight a y) (M.weight b y) (M.weight c y)
+    exact not_all_variable_linear free w d (M.weight a y) (M.weight b y) (M.weight c y)
       low high (M.weight_pos ab) (by simpa [vc] using identity)
+
+theorem fixed_line_spokes (free : Independent K x) {a b c : ι}
+    (ab : a≠b) (ac : a≠c) (bc : b≠c) (flat : Flat (M.site a) (M.site b) (M.site c))
+    (rab : M.colour a b=false) (rac : M.colour a c=false) (rbc : M.colour b c=false)
+    (long_a : lengthSq M.unit (M.site a) (M.site c)≤lengthSq M.unit (M.site a) (M.site b))
+    (long_b : lengthSq M.unit (M.site b) (M.site c)≤lengthSq M.unit (M.site a) (M.site b))
+    (y : ι) (ay : a≠y) (by' : b≠y)
+    (vary_a : M.colour a y=true) (vary_b : M.colour b y=true) : False :=
+  fixed_line_spokes_linear M (linear free) ab ac bc flat rab rac rbc long_a long_b y ay by' vary_a vary_b
 
 end Erdos132.QuadraticPaletteLines
 
 #print axioms Erdos132.QuadraticPaletteLines.flat_monochrome
 #print axioms Erdos132.QuadraticPaletteLines.fixed_line_spokes
+
+#print axioms Erdos132.QuadraticPaletteLines.fixed_line_spokes_linear
