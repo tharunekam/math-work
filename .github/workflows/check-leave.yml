@@ -50,7 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$MODULE_NAME" in
-            LeaveParity|LiftedDiagonal|PairMoments|PrivatePairs) ;;
+            LeaveParity|LiftedDiagonal|PairMoments|PrivatePairs|SmallOddLeave) ;;
             *) exit 2 ;;
           esac
           mkdir -p results
@@ -104,6 +104,13 @@ jobs:
                   "private_pair_block_same_parity",
                   "common_neighbor_grid_bound",
                   "private_pair_order_le_degree_product_add_two",
+              ),
+              "SmallOddLeave": (
+                  "odd_leave_path_boundary",
+                  "odd_leave_path_six_prefix_impossible",
+                  "odd_leave_six_cycle_impossible",
+                  "odd_leave_cycle_forced_chords",
+                  "odd_leave_pair_cycle_cross_zero",
               ),
               "PairMoments": (
                   "private_pair_cap_of_incidence_moments",
