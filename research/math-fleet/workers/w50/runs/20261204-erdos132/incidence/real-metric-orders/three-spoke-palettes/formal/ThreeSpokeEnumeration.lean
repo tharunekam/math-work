@@ -25,7 +25,7 @@ theorem realize_sorted (done : Complete) (h : Shape) (o b c x y : Plane)
   let bank : Bank := ⟨h,i,j,a⟩
   have hrow := done h (index i) (index_lt i)
   have hc := List.all_eq_true.mp (List.all_eq_true.mp hrow (index j) (List.mem_range.mpr lt)) a ha
-  have good : blank bank.den || bankPass bank = true := by
+  have good : (blank bank.den || bankPass bank) = true := by
     simpa only [casePass,decode_index,bank] using hc
   rcases Bool.or_eq_true.mp good with zero|pass
   · have z := blank_zero (t:=t) bank.den zero
