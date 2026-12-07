@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-quota-and-fields.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CollinearPopular*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTables*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-fields.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
@@ -69,6 +70,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-fields.py
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CollinearPopular*.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
@@ -90,7 +92,7 @@ jobs:
           mkdir receipt
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
-          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldSpoke,FieldSpokeRecognition,FieldSpokeReal,FieldSpokeGroups,FieldSpokeFamily,PlanarGram,FieldSpokePlane,FieldSpokePlaneRows,ExtensionAnchors,FieldQuota,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldTables,FieldTablesReal,FieldTablesPalette,FieldTablesDiameter,FieldReparam,FieldReparamReal}.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldSpoke,FieldSpokeRecognition,FieldSpokeReal,FieldSpokeGroups,FieldSpokeFamily,PlanarGram,FieldSpokePlane,FieldSpokePlaneRows,ExtensionAnchors,FieldSpokeAnchorCover,FieldSpokePlaneIdentify,FieldSpokePlaneWord,FieldSpokePlaneTrial,FieldSpokePlaneOld,FieldSpoke5434,FieldSpokePlaneCover,FieldSpokePlaneComplete,FieldQuota,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldTables,FieldTablesReal,FieldTablesPalette,FieldTablesDiameter,FieldTablesPhysical,FieldReparam,FieldReparamReal}.lean formal/
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean formal/
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CollinearPopular*.lean formal/
           cd formal
@@ -98,9 +100,7 @@ jobs:
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lean --version | tee ../receipt/lean-version.txt
-          for f in CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram FieldSpokePlane FieldSpokePlaneRows ExtensionAnchors FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldReparam FieldReparamData FieldReparamReal; do
-            lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -j1 -s 65536 -o "$1.olean" "$1.lean"' _ "$f" 2>&1 | tee "../receipt/$f.log"
-          done
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-fields.py CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram FieldSpokePlane FieldSpokePlaneRows ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldReparam FieldReparamData FieldReparamReal
           shasum -a 256 Spectrum*.lean Spectrum*.olean FourCoefficient*.lean FourCoefficient*.olean SmallField*.lean SmallField*.olean NormalizedField*.lean NormalizedField*.olean Field*.lean Field*.olean > ../receipt/sha256.txt
           if grep -E 'sorryAx|warning:|error:' ../receipt/*.log; then exit 1; fi
       - if: always()
