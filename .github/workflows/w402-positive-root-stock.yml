@@ -1,0 +1,112 @@
+name: Check the 90170-state positive-subgraph proof on its one-file canonical commit
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-positive-root-stock.yml'
+      - 'research/math-fleet/workers/w402/checker/positive-root-stock/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/checker/positive-root-stock
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 8d64041c6abbf29eba7f75c75351570c21a538a7
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/publication/masked
+            research/math-fleet/workers/w402/unseeded-pair/memo
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 818a5855dd5c3ff010849f0fc431e9fae5a482c8
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos64.erdos_64*.lean
+            /proofs/Erdos64.erdos_64*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Rebuild all 90170 positions and lint the clean registered theorem
+        run: python3 -I harness/research/math-fleet/workers/w402/checker/positive-root-stock/prepare.py
+      - name: Install pinned Lean and restore locked Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) > result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Record the exact canonical target and checker command
+        run: |
+          set -euo pipefail
+          rel=$(jq -r '.files.Root.path' result/clean-tree.json)
+          test -f "canonical/$rel"
+          echo "REL=$rel" >> "$GITHUB_ENV"
+          printf '%s\n' "bash /repo/tools/check.sh $rel /out/verdict.json" > result/command.txt
+          git -C canonical log -1 --format='%H %P %T' > result/clean-commit.txt
+      - name: Run the original upstream checker in isolation
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          rootfs="$RUNNER_TEMP/w402-stock-rootfs"
+          out="$RUNNER_TEMP/w402-stock-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w402-stock-rootfs:local >/dev/null
+          container="w402-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+          rc=0
+          timeout -k 20 3300 docker run --name "$container" --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w402-stock-rootfs:local bash /repo/tools/check.sh "$REL" /out/verdict.json \
+            > result/checker.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > result/checker.exit
+          docker inspect --format '{{json .State}}' "$container" > result/container-state.json
+          cat result/checker.log
+          if test -f "$out/verdict.json"; then cp "$out/verdict.json" result/verdict.json; cat result/verdict.json; fi
+          if test -s result/verdict.json; then
+            python3 -I -c 'import base64,hashlib,json,pathlib; raw=pathlib.Path("result/verdict.json").read_bytes(); print("W402_POSITIVE_ROOT_STOCK "+json.dumps({"length":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode("ascii")}))'
+          fi
+          test "$rc" -eq 0
+          jq -e --arg target "$REL" '.ok and .verdict=="accepted" and .file==$target' result/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-positive-root-stock-${{ github.sha }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
