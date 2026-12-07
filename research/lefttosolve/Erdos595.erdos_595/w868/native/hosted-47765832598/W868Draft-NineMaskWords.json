@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "module": "W868Draft.NineMaskWords",
+  "source": {
+    "repository_path": "research/math-fleet/workers/w868/experiments/NineMaskWords.lean",
+    "sha256": "1e4e7e178cb68353c50e8b1286ea6585cfa14be9f81c495e9b3ba7e9f7c451c5",
+    "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7"
+  },
+  "staged_source": "W868Draft/NineMaskWords.lean",
+  "git_head": "bc7be2a212fca9212f41173772a444521f6be14a",
+  "compiler": {
+    "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\ninfo: w868_core_checks: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "24.6.0",
+    "machine": "x86_64",
+    "python": "3.12.10"
+  },
+  "dependencies": [
+    "W868Draft.NineMaskSemantics"
+  ],
+  "expected_declarations": [
+    "W868.NineMasks.Words.coordinate_bit",
+    "W868.NineMasks.Words.fastCost_eq",
+    "W868.NineMasks.Words.blockWord_bit",
+    "W868.NineMasks.Words.legalWord_true"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms": {
+    "W868.NineMasks.Words.coordinate_bit": [
+      "propext"
+    ],
+    "W868.NineMasks.Words.fastCost_eq": [
+      "propext"
+    ],
+    "W868.NineMasks.Words.blockWord_bit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W868.NineMasks.Words.legalWord_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "passed": true,
+  "source_identical": true,
+  "status": "PASSED",
+  "failures": [],
+  "exit_code": 0,
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "-DmaxRecDepth=8192",
+    "-DmaxHeartbeats=4000000",
+    "-Dexponentiation.threshold=1024",
+    "-o",
+    ".lake/build/lib/lean/W868Draft/NineMaskWords.olean",
+    "W868Draft/NineMaskWords.lean"
+  ],
+  "planned_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "-DmaxRecDepth=8192",
+    "-DmaxHeartbeats=4000000",
+    "-Dexponentiation.threshold=1024",
+    "-o",
+    ".lake/build/lib/lean/W868Draft/NineMaskWords.olean",
+    "W868Draft/NineMaskWords.lean"
+  ],
+  "cwd": "/Users/runner/work/math-work/math-work/pinned-core",
+  "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-NineMaskWords.stdout",
+  "started_at": "2026-12-07T06:53:46.548729+00:00",
+  "finished_at": "2026-12-07T06:54:00.519282+00:00",
+  "elapsed_seconds": 13.963573,
+  "stdout_sha256": "ebc5c7d8c9d83a97b7c9124bd73ab62f4576cc3f400518f6e6438d5c3e3b6b51",
+  "child_user_seconds": 12.968791,
+  "child_system_seconds": 0.952332,
+  "child_peak_rss": 572174336,
+  "child_peak_rss_unit": "bytes",
+  "resource_usage_scope": "Per-command child usage returned by os.wait4",
+  "compiled_artifacts": [
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/NineMaskWords.olean",
+      "sha256": "2c8ac5622f0fa59cf0f35c27c5e647d2c745643f4fe96b13dcd4c782906c667d",
+      "bytes": 64464
+    },
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/NineMaskWords.olean.private",
+      "sha256": "d4f5460a2badd1e02dd0a5ca2379235edef58fb51a53d1210285edc6c3eb0af5",
+      "bytes": 121752
+    },
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/NineMaskWords.olean.server",
+      "sha256": "9b39590e1cca385de499e587178aefce9224648920f8d2c92cb7a6a01557ce63",
+      "bytes": 5512
+    },
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/NineMaskWords.ir",
+      "sha256": "2bda04297d60d5bdb2911736dfbcacc0ff60c21e0f6c9a7ad20bfe9804f69f70",
+      "bytes": 26192
+    }
+  ],
+  "stdout_text": "'W868.NineMasks.Words.coordinate_bit' depends on axioms: [propext]\n'W868.NineMasks.Words.fastCost_eq' depends on axioms: [propext]\n'W868.NineMasks.Words.blockWord_bit' depends on axioms: [propext, Quot.sound]\n'W868.NineMasks.Words.legalWord_true' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stdout_text_complete": true,
+  "stdout_bytes": 306
+}

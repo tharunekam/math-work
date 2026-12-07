@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "module": "W868Draft.CountedCoverLeaves",
+  "source": {
+    "repository_path": "research/math-fleet/workers/w868/experiments/CountedCoverLeaves.lean",
+    "sha256": "731afdc39b8ce0e433ad58c549cbbb7dae3b3281f374f0b7168dac777ce48e86",
+    "source_commit": "77238fb3b8582af46376c5dfc40346d0c95cffa7"
+  },
+  "staged_source": "W868Draft/CountedCoverLeaves.lean",
+  "git_head": "bc7be2a212fca9212f41173772a444521f6be14a",
+  "compiler": {
+    "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\ninfo: w868_core_checks: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "toolchain": "leanprover/lean4:v4.33.1"
+  },
+  "platform": {
+    "system": "Darwin",
+    "release": "24.6.0",
+    "machine": "x86_64",
+    "python": "3.12.10"
+  },
+  "dependencies": [
+    "W868Draft.WeightedCoverCore"
+  ],
+  "expected_declarations": [
+    "W868.PositiveCover.member_budget",
+    "W868.PositiveCover.constant_leaf",
+    "W868.PositiveCover.weighted_leaf"
+  ],
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms": {
+    "W868.PositiveCover.member_budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W868.PositiveCover.constant_leaf": [
+      "propext",
+      "Quot.sound"
+    ],
+    "W868.PositiveCover.weighted_leaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "passed": true,
+  "source_identical": true,
+  "status": "PASSED",
+  "failures": [],
+  "exit_code": 0,
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "-DmaxRecDepth=8192",
+    "-DmaxHeartbeats=4000000",
+    "-Dexponentiation.threshold=1024",
+    "-o",
+    ".lake/build/lib/lean/W868Draft/CountedCoverLeaves.olean",
+    "W868Draft/CountedCoverLeaves.lean"
+  ],
+  "planned_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DwarningAsError=true",
+    "-DmaxRecDepth=8192",
+    "-DmaxHeartbeats=4000000",
+    "-Dexponentiation.threshold=1024",
+    "-o",
+    ".lake/build/lib/lean/W868Draft/CountedCoverLeaves.olean",
+    "W868Draft/CountedCoverLeaves.lean"
+  ],
+  "cwd": "/Users/runner/work/math-work/math-work/pinned-core",
+  "stdout_path": "/Users/runner/work/math-work/math-work/receipts/W868Draft-CountedCoverLeaves.stdout",
+  "started_at": "2026-12-07T06:53:42.977564+00:00",
+  "finished_at": "2026-12-07T06:53:44.593594+00:00",
+  "elapsed_seconds": 1.615241,
+  "stdout_sha256": "256479110cb4eb329123b26f414ad5d4a97b541c56af7fc4baca16865cd38ce2",
+  "child_user_seconds": 0.927684,
+  "child_system_seconds": 0.6528349999999999,
+  "child_peak_rss": 451428352,
+  "child_peak_rss_unit": "bytes",
+  "resource_usage_scope": "Per-command child usage returned by os.wait4",
+  "compiled_artifacts": [
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/CountedCoverLeaves.olean",
+      "sha256": "376a6aafd1c616d86707d8ace2807aa2ba74e57330410d35178c9c3466367992",
+      "bytes": 21368
+    },
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/CountedCoverLeaves.olean.private",
+      "sha256": "c482e89d69e31ecbcc3cd1526c1e8d09e63477301737d74ddc5588dc1bf37674",
+      "bytes": 112368
+    },
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/CountedCoverLeaves.olean.server",
+      "sha256": "baee0e3e786bb53564116ef23afcf8a6be9b8b441b7a766b11e76a4ef5a8b4ba",
+      "bytes": 1928
+    },
+    {
+      "path": "/Users/runner/work/math-work/math-work/pinned-core/.lake/build/lib/lean/W868Draft/CountedCoverLeaves.ir",
+      "sha256": "aa2983c0721f1ad9ca9832aa0549673d64f07df19ab9142cea76fe4c9a5c2046",
+      "bytes": 1248
+    }
+  ],
+  "stdout_text": "'W868.PositiveCover.member_budget' depends on axioms: [propext, Quot.sound]\n'W868.PositiveCover.constant_leaf' depends on axioms: [propext, Quot.sound]\n'W868.PositiveCover.weighted_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stdout_text_complete": true,
+  "stdout_bytes": 246
+}
