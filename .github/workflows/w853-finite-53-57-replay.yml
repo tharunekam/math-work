@@ -1,0 +1,76 @@
+name: W853 full numerical replay for orders 53 through 57
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-finite-53-57-replay.yml'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-53-57-double-repair/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [53, 54, 55, 56, 57]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-53-57-double-repair/
+      - name: Regenerate the inputs and verify every finite and continuous case
+        env:
+          ORDER: ${{ matrix.order }}
+          PACKET: research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-53-57-double-repair
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          cd "$PACKET"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+          
+          order = int(os.environ["ORDER"])
+          command = ["node", "run-cold.js", str(order)]
+          results = Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          start = time.monotonic()
+          with (results / "stdout.log").open("wb") as out, (results / "stderr.log").open("wb") as err:
+              completed = subprocess.run(command, stdout=out, stderr=err, check=False)
+          receipt = {
+              "scope": "full numerical replay for one finite dimension",
+              "order": order,
+              "command": command,
+              "head": os.environ["GITHUB_SHA"],
+              "packet_tree": subprocess.check_output(["git", "rev-parse", "HEAD:" + os.environ["PACKET"]], text=True).strip(),
+              "node": subprocess.check_output(["node", "--version"], text=True).strip(),
+              "exit_code": completed.returncode,
+              "elapsed_seconds": round(time.monotonic() - start, 3),
+              "original_root_verdict": None,
+          }
+          for name in ("stdout", "stderr"):
+              data = (results / (name + ".log")).read_bytes()
+              receipt[name + "_bytes"] = len(data)
+              receipt[name + "_sha256"] = hashlib.sha256(data).hexdigest()
+          (results / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt, indent=2))
+          if completed.returncode:
+              print((results / "stderr.log").read_text(errors="replace")[-12000:], file=sys.stderr)
+          raise SystemExit(completed.returncode)
+          PY
+      - name: Preserve the command output and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finite-order-${{ matrix.order }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 60
