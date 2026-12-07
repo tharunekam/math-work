@@ -153,8 +153,9 @@ function joinFullWords(row,s3,eta,s0,s1,stats,solutions) {
 }
 
 function census(s3,topIndex,method) {
-  if (!["three","four","seams","prefix"].includes(method)) throw Error("unknown sieve method");
-  const useFour=method!=="three", useSeams=method==="seams"||method==="prefix";
+  if (!["three","four","seams","prefix","primitive"].includes(method)) throw Error("unknown sieve method");
+  const useFour=method!=="three", usePrefix=method==="prefix"||method==="primitive";
+  const useSeams=method==="seams"||usePrefix;
   if (!Number.isSafeInteger(s3) || s3<4 || s3>480 || s3%4!==0 || s3%5===0) {
     throw Error("expected a 5-unit multiple of four between 4 and 480");
   }
@@ -196,7 +197,7 @@ function census(s3,topIndex,method) {
     stats.localRows++; stats.arithmeticCandidates+=count;
     const um=residue(u), vm=residue(v), sm=s2%modulus;
     for (const eta of [-1,1]) {
-      if (method==="prefix") {
+      if (usePrefix) {
         if (!prefixPossible(s2,s3,first,first+(count-1)*step,row.d5,v,eta,row.ymax)) continue;
         stats.prefixSignedRows++;
       }
@@ -239,7 +240,7 @@ function census(s3,topIndex,method) {
         }
       }
     }
-  });
+  }, method==="primitive");
   return {s3,topIndex:topIndex??null,method,tops:chosen,stats,solutions};
 }
 
