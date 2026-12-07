@@ -1,0 +1,15 @@
+WilsonSurfaceWord.lean:54:6: error: Type mismatch: After simplification, term
+  Continuous.mul (Continuous.mul (continuous_path i) (Continuous.inv (ca i))) (Continuous.inv (continuous_path i))
+ has type
+  @Continuous (Configuration g l) (↥g.image) Pi.topologicalSpace instTopologicalSpaceSubtype
+    (path i * (a i)⁻¹ * (path i)⁻¹)
+but is expected to have type
+  @Continuous (Configuration g l) (↥g.image) Pi.topologicalSpace instTopologicalSpaceSubtype fun U =>
+    path i U * (a i U)⁻¹ * (path i U)⁻¹
+WilsonSurfaceWord.lean:55:6: error: Type mismatch: After simplification, term
+  Continuous.mul (Continuous.mul (continuous_path i) (ca i)) (Continuous.inv (continuous_path i))
+ has type
+  @Continuous (Configuration g l) (↥g.image) Pi.topologicalSpace instTopologicalSpaceSubtype (path i * a i * (path i)⁻¹)
+but is expected to have type
+  @Continuous (Configuration g l) (↥g.image) Pi.topologicalSpace instTopologicalSpaceSubtype fun U =>
+    path i U * a i U * (path i U)⁻¹

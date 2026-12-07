@@ -1,0 +1,170 @@
+WilsonRectangleTranslation.lean:58:24: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 : GaugeGroup) → (x_1 : ℕ+) → Site x_1 × Axis → ↥x_0.image → Configuration x_0 x_1 → Configuration x_0 x_1
+WilsonRectangleTranslation.lean:58:4: error: unsolved goals
+case first
+g : GaugeGroup
+l : ℕ+
+x : Site l
+d : Directions
+w h : ℕ
+wp : 0 < w
+wle : w ≤ ↑l
+hp : 0 < h
+hlt : h < ↑l
+a : ↥g.image
+U : Configuration g l
+V : Configuration g l := WilsonLocalEnergy.translate (x, (↑d).1) a U
+top : Site l := stripSite x (↑d).2 h
+dirs : (↑d).2 ≠ (↑d).1
+⊢ WilsonLocalEnergy.translate (x, (↑d).1) a U (x, (↑d).1) = a * U (x, (↑d).1)
+WilsonRectangleTranslation.lean:62:19: error: Ambiguous term
+  translate
+Possible interpretations:
+  _root_.translate : ?m.145 → (?m.145 → ?m.144) → ?m.145 → ?m.144
+  
+  WilsonLocalEnergy.translate : Site ?m.145 × Axis →
+    ↥(GaugeGroup.image ?m.144) → Configuration ?m.144 ?m.145 → Configuration ?m.144 ?m.145
+WilsonRectangleTranslation.lean:59:4: error: unsolved goals
+case rest
+g : GaugeGroup
+l : ℕ+
+x : Site l
+d : Directions
+w h : ℕ
+wp : 0 < w
+wle : w ≤ ↑l
+hp : 0 < h
+hlt : h < ↑l
+a : ↥g.image
+U : Configuration g l
+V : Configuration g l := WilsonLocalEnergy.translate (x, (↑d).1) a U
+top : Site l := stripSite x (↑d).2 h
+dirs : (↑d).2 ≠ (↑d).1
+k : ℕ
+kp : 0 < k
+kw : k < w
+ne : (stripSite x (↑d).1 k, (↑d).1) ≠ (x, (↑d).1)
+⊢ WilsonLocalEnergy.translate (x, (↑d).1) a U (stripSite x (↑d).1 k, (↑d).1) = U (stripSite x (↑d).1 k, (↑d).1)
+WilsonRectangleTranslation.lean:72:17: error: Ambiguous term
+  translate
+Possible interpretations:
+  _root_.translate : ?m.238 → (?m.238 → ?m.237) → ?m.238 → ?m.237
+  
+  WilsonLocalEnergy.translate : Site ?m.238 × Axis →
+    ↥(GaugeGroup.image ?m.237) → Configuration ?m.237 ?m.238 → Configuration ?m.237 ?m.238
+WilsonRectangleTranslation.lean:63:69: error: unsolved goals
+g : GaugeGroup
+l : ℕ+
+x : Site l
+d : Directions
+w h : ℕ
+wp : 0 < w
+wle : w ≤ ↑l
+hp : 0 < h
+hlt : h < ↑l
+a : ↥g.image
+U : Configuration g l
+V : Configuration g l := WilsonLocalEnergy.translate (x, (↑d).1) a U
+top : Site l := stripSite x (↑d).2 h
+dirs : (↑d).2 ≠ (↑d).1
+bottom : forward x (↑d).1 w V = a * forward x (↑d).1 w U
+k : ℕ
+a✝ : k < w
+ne : (stripSite top (↑d).1 k, (↑d).1) ≠ (x, (↑d).1)
+⊢ WilsonLocalEnergy.translate (x, (↑d).1) a U (stripSite top (↑d).1 k, (↑d).1) = U (stripSite top (↑d).1 k, (↑d).1)
+WilsonRectangleTranslation.lean:77:17: error: Ambiguous term
+  translate
+Possible interpretations:
+  _root_.translate : ?m.293 → (?m.293 → ?m.292) → ?m.293 → ?m.292
+  
+  WilsonLocalEnergy.translate : Site ?m.293 × Axis →
+    ↥(GaugeGroup.image ?m.292) → Configuration ?m.292 ?m.293 → Configuration ?m.292 ?m.293
+WilsonRectangleTranslation.lean:73:76: error: unsolved goals
+g : GaugeGroup
+l : ℕ+
+x : Site l
+d : Directions
+w h : ℕ
+wp : 0 < w
+wle : w ≤ ↑l
+hp : 0 < h
+hlt : h < ↑l
+a : ↥g.image
+U : Configuration g l
+V : Configuration g l := WilsonLocalEnergy.translate (x, (↑d).1) a U
+top : Site l := stripSite x (↑d).2 h
+dirs : (↑d).2 ≠ (↑d).1
+bottom : forward x (↑d).1 w V = a * forward x (↑d).1 w U
+across : forward top (↑d).1 w V = forward top (↑d).1 w U
+z : Site l
+k : ℕ
+a✝ : k < h
+ne : (stripSite z (↑d).2 k, (↑d).2) ≠ (x, (↑d).1)
+⊢ WilsonLocalEnergy.translate (x, (↑d).1) a U (stripSite z (↑d).2 k, (↑d).2) = U (stripSite z (↑d).2 k, (↑d).2)
+WilsonRectangleTranslation.lean:52:79: error: unsolved goals
+g : GaugeGroup
+l : ℕ+
+x : Site l
+d : Directions
+w h : ℕ
+wp : 0 < w
+wle : w ≤ ↑l
+hp : 0 < h
+hlt : h < ↑l
+a : ↥g.image
+U : Configuration g l
+V : Configuration g l := WilsonLocalEnergy.translate (x, (↑d).1) a U
+top : Site l := stripSite x (↑d).2 h
+dirs : (↑d).2 ≠ (↑d).1
+bottom : forward x (↑d).1 w V = a * forward x (↑d).1 w U
+across : forward top (↑d).1 w V = forward top (↑d).1 w U
+side : ∀ (z : Site l), forward z (↑d).2 h V = forward z (↑d).2 h U
+⊢ a *
+      (forward x (↑d).1 w U *
+        (forward (stripSite x (↑d).1 w) (↑d).2 h U * ((forward top (↑d).1 w U)⁻¹ * (forward x (↑d).2 h U)⁻¹))) =
+    a *
+      (forward x (↑d).1 w U *
+        (forward (stripSite x (↑d).1 w) (↑d).2 h U *
+          ((forward (stripSite x (↑d).2 h) (↑d).1 w U)⁻¹ * (forward x (↑d).2 h U)⁻¹)))
+WilsonRectangleTranslation.lean:62:29: warning: This simp argument is unused:
+  if_neg ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, translate, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonRectangleTranslation.lean:62:39: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, translate, if_neg ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonRectangleTranslation.lean:72:27: warning: This simp argument is unused:
+  if_neg ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, translate, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonRectangleTranslation.lean:72:37: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, translate, if_neg ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonRectangleTranslation.lean:77:27: warning: This simp argument is unused:
+  if_neg ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, translate, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WilsonRectangleTranslation.lean:77:37: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [V, translate, if_neg ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

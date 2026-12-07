@@ -1,0 +1,2 @@
+import WilsonEquivariantLaw
+#print axioms W9061591.WilsonLocalEnergy.equivariant_marginal_bounds
