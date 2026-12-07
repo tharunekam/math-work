@@ -8,13 +8,13 @@ namespace Rule30FirstWrap
 /-- A finite-ring cancellation criterion for the registered integer prefix estimate. -/
 def RingCancellation : Prop :=
   ∀ k : ℕ, 1 ≤ k → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
-    (k : ℤ) * |2 * partial errorTerm N - partial (fun t=>sign (diagonal t)) N| ≤ (N : ℤ)
+    (k : ℤ) * |2 * signedSum errorTerm N - signedSum (fun t=>sign (diagonal t)) N| ≤ (N : ℤ)
 
 private theorem sum_eq_partial (f:Nat→Int) (N:Nat) :
-    (∑ t ∈ Finset.range N, f t) = partial f N := by
+    (∑ t ∈ Finset.range N, f t) = signedSum f N := by
   induction N with
-  | zero=>simp [partial]
-  | succ N ih=>rw [Finset.sum_range_succ,partial,ih]
+  | zero=>simp [signedSum]
+  | succ N ih=>rw [Finset.sum_range_succ,signedSum,ih]
 
 /-- The genuine registered statement follows from the finite criterion once
 the orbit equals the canonical singleton trace. -/
@@ -23,9 +23,9 @@ theorem registered_iff_of_observer (x:Nat→Int→Bool) (ux:Rule30PairSeparation
     OMA.R_Rule30_centerColumn_frequency_half_R1.H2 ↔ RingCancellation := by
   have exact_ (N:Nat) :
       (∑ t ∈ Finset.range N, if Rule30.centerColumn t then (1:ℤ) else -1) =
-        2*partial errorTerm N-partial (fun t=>sign (diagonal t)) N := by
+        2*signedSum errorTerm N-signedSum (fun t=>sign (diagonal t)) N := by
     calc
-      _ = partial (fun t=>sign (x t 0)) N := by
+      _ = signedSum (fun t=>sign (x t 0)) N := by
         simpa only [observe,sign] using sum_eq_partial (fun t=>sign (x t 0)) N
       _ = _ := signed_prefix x ux seed N
   simp only [OMA.R_Rule30_centerColumn_frequency_half_R1.H2,RingCancellation,exact_]
