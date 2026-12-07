@@ -1,6 +1,6 @@
 'use strict';
 // A positive cross product selects one of each pair of simultaneously negated rows.
-function denseCongruenceClasses(K,minN,lo,hi){
+function denseCongruenceClasses(K,minN,lo,hi,onCollision=null){
  let F=0,G=1;for(let i=0;i<K+4;i++)[F,G]=[G,F+G];const maxCount=2*F-6;
  const link=new Int32Array(maxCount+1),topA=new Int32Array(maxCount+1),topB=new Int32Array(maxCount+1),depth=new Uint8Array(maxCount+1);
  const cx=new Int32Array(maxCount+1),cy=new Int32Array(maxCount+1),first=new Int32Array(maxCount+1),rowIds=new Map();
@@ -22,8 +22,11 @@ function denseCongruenceClasses(K,minN,lo,hi){
   let head=0;for(let i=0;i<bins.length;i++){const t=bins[i];bins[i]=head;head+=t;}
   for(let i=1;i<=nRows;i++){out[bins[height+axis[i]]++]=i;out[bins[height-axis[i]]++]=-i;}return out;
  }
- function record(n,a,b,x,y){const pack=s=>((mod(s*topA[a],n)*n+mod(s*topB[a],n))*n+mod(s*cx[x],n))*n+mod(s*cy[x],n);
-  const key=Math.min(pack(1),pack(-1));if(!Number.isSafeInteger(key))throw Error('matrix encoding');
+ function record(n,a,b,x,y,relative){const pack=s=>((mod(s*topA[a],n)*n+mod(s*topB[a],n))*n+mod(s*cx[x],n))*n+mod(s*cy[x],n);
+  const p=pack(1),q=pack(-1),key=Math.min(p,q);if(!Number.isSafeInteger(key))throw Error('matrix encoding');
+  if(onCollision){const s=p===key?1:-1;
+   onCollision(n,key,s*a,[topA[a],topB[a],cx[x],cy[x]],relative*s*b,[topA[b],topB[b],cx[y],cy[y]]);return;
+  }
   let rows=levels.get(n);if(!rows){rows=new Map();levels.set(n,rows);}let cl=rows.get(key);if(!cl){cl=new Map();rows.set(key,cl);}
   if(!cl.has(a))cl.set(a,[topA[a],topB[a],cx[x],cy[x],depth[a],Number(cx[x]===0)]);
   if(!cl.has(b))cl.set(b,[topA[b],topB[b],cx[y],cy[y],depth[b],Number(cx[y]===0)]);
@@ -46,7 +49,7 @@ function denseCongruenceClasses(K,minN,lo,hi){
      if(!ds)throw Error('primitive gap');const zz=sorted[j],y=Math.abs(zz),relative=sign*(zz>0?1:-1);
      for(const n of ds){rowMatches++;for(let a=first[x];a;a=link[a]){const t=topA[a],w=topB[a];
       for(let b=first[y];b;b=link[b]){matrixComparisons++;if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
-       if(a===b)throw Error('unimodular sign');record(n,a,b,x,y);}
+       if(a===b)throw Error('unimodular sign');record(n,a,b,x,y,relative);}
      }}
     }
    }
