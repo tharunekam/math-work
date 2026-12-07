@@ -1,4 +1,4 @@
-name: Verify terminal distances and four-site Gram locks in every finite planar set
+name: Verify terminal distances and linear rarity without three-direction stars
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -19,7 +19,7 @@ jobs:
       - name: Read exact terminal-distance and geometric sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a246aa7c51952a3551ee118bfd781988bf00b95d
+          ref: 13f5461eb7f091aeaa4abc133872ee51a9cbcf3a
           path: evidence
           sparse-checkout: |
             research/math-fleet/workers/w50
@@ -64,10 +64,10 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Verify the transitive proof and exact standard axioms
         working-directory: formal
-        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_terminal_star_budget.py"
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_terminal_diameter_stars.py"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: terminal-star-budget-kernel
+          name: terminal-diameter-stars-kernel
           path: results/
           if-no-files-found: warn
