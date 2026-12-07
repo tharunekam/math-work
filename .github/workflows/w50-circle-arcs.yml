@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-circle-arcs.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-arcs/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-local-ranks/**
 permissions:
   contents: read
 concurrency:
@@ -65,55 +66,9 @@ jobs:
           set -euo pipefail
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Check the three lens lemmas against the exact Mathlib umbrella
+      - name: Check each independent geometric and incidence claim on stock Lean
         working-directory: formal
         shell: bash
         run: |
           set -euo pipefail
-          src=../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencils/Geometry.lean
-          cp "$src" Geometry.lean
-          git -C ../evidence rev-parse HEAD
-          sha256sum Geometry.lean
-          lake env lean -o Geometry.olean Geometry.lean
-          cat > PencilAxioms.lean <<'LEAN'
-          import Geometry
-          #print axioms PinnedPencils.angleKey_inj
-          #print axioms PinnedPencils.further_right
-          #print axioms PinnedPencils.further_left
-          LEAN
-          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean PencilAxioms.lean' | tee pencil-axioms.log
-          if grep -E "sorryAx|failed|error:" pencil-axioms.log; then exit 1; fi
-      - name: Check the sharp centre bound and the canonical quantitative corollary
-        working-directory: formal
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p OMAStatements OMAReductions
-          rs=../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencils
-          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
-          cp ../upstream/reductions/erdos-132.R2.lean OMAReductions/R_erdos_132_R2.lean
-          cp ../upstream/reductions/erdos-132.R3.lean OMAReductions/R_erdos_132_R3.lean
-          cp ../upstream/reductions/erdos-132.R3.H2.R1.lean OMAReductions/R_erdos_132_R3_H2_R1.lean
-          cp "$rs"/Ranking.lean "$rs"/PencilResearchSupport.lean "$rs"/PencilLinear.lean "$rs"/PencilLongBudget.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-rank/*.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilSublinearSpectrum.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilPinnedObstruction.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilExposedSites.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/RobustPencilIncidence.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/RobustPencilEdges.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/ExposedPeelVertex.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-shallow/PencilShallowExposure.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/{DiskBoundaryOrder,DiskBoundaryWitnesses,FiniteVisibility,FiniteVisibilityLabels}.lean .
-          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-arcs/*.lean .
-          cat > check-linear.sh <<'BASH'
-          set -euo pipefail
-          export LEAN_PATH="$PWD:$LEAN_PATH"
-          for name in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 OMAReductions/R_erdos_132_R3 OMAReductions/R_erdos_132_R3_H2_R1 Ranking PencilResearchSupport PencilLinear PencilLongBudget PencilRankBudget PencilLongObstruction PencilSublinearSpectrum PencilPinnedObstruction PencilExposedSites RobustPencilIncidence RobustPencilEdges ExposedPeelVertex PencilShallowExposure DiskBoundaryOrder FiniteSweepBudget TightCircleSides SweepNormal OrderedLineSweep SharpCircleExceptions ChargedCircleShell UpperCircleExcess ArcCommonSupport ArcShallowVertex CyclicGapBlocks CyclicArcRanks; do
-            sha256sum "$name.lean"
-            echo "lean -o $name.olean $name.lean"
-            lean -o "$name.olean" "$name.lean" | tee -a pencil-linear.log
-            echo "PASS $name"
-          done
-          BASH
-          lake env bash check-linear.sh
-          if grep -E 'sorryAx|error:' pencil-linear.log; then exit 1; fi
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-local-ranks/check.py
