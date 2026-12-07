@@ -69,7 +69,9 @@ private def zeroHierarchy {g : GaugeGroup} (C : WilsonFamily g)
   Character := PUnit
   characterSets := borel PUnit
   characterBorel := ⟨rfl⟩
-  phaseMeasure := 0
+  phaseMeasure := by
+    letI : MeasurableSpace PUnit := borel PUnit
+    exact 0
   selected := PUnit.unit
   correlation _ _ _ := 0
   continuation _ _ _ := 0
