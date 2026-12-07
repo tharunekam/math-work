@@ -1,0 +1,7 @@
+# Kernel certificate for the gap of length 760,696
+
+The residue assignment gives one divisor of every integer in an interval of width 760,695. The original canonical interval is defined in FormalConjectures revision 9097e2f90e66d2f6244209cb1c07f7120d17ec53. The proposed Lean proof supplies a small divisor for every site and applies the bridge to the genuine Erdős 687 function.
+
+For a divisor d, start with the bitmap 1. Each doubling takes the union of the previous bitmap and its translate by d times a power of two. Every set bit therefore denotes a multiple of d. Translate the bitmap by the row residue and verify the divisibility of the translated anchor. Union all active rows and test the 4,096-bit window by bitwise intersection. The pinned kernel directly reduces these operations on natural-number literals. Each window has a separate proof boundary. The greatest observed window uses 503 rows and the largest input has 186 windows.
+
+The source generator independently reconstructs the CRT anchor, checks every original residue, assigns every covered site to its first row, and verifies each generated window by a separate JavaScript BigInt bitmap. The new Lean modules have been generated. Their acceptance requires the separate pinned verification receipt. The previous digit-based 7,799-site theorem already has an independent native kernel receipt. The 760,695-site estimate is finite and does not determine the eventual growth of the canonical function.
