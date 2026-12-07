@@ -53,7 +53,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="Lean 4.33.1 executable")
     parser.add_argument("--index", type=Path, default=ROOT / "VERIFICATION-INDEX.json")
-    parser.add_argument("--receipt", type=Path, help="Write full replay log to this new path")
+    parser.add_argument("--receipt", type=Path, help="Write the full replay log to a new path")
+    parser.add_argument("--stock-path", type=Path, action="append", default=[],
+                        help="Additional path to stock modules from the same pinned release")
+    parser.add_argument("--memory-mb", type=int, help="Optional per-process Lean memory bound")
     args = parser.parse_args()
     binary = shutil.which(args.lean)
     if not binary:
@@ -79,22 +82,25 @@ def main():
               "index_sha256": digest(index_bytes), "modules": []}
     with tempfile.TemporaryDirectory(prefix="erdos101-core-") as tmp:
         build = Path(tmp)
-        env = dict(os.environ, LEAN_PATH=str(build), LEAN_NUM_THREADS="1")
+        search = os.pathsep.join([str(build)] + [str(p.resolve()) for p in args.stock_path])
+        env = dict(os.environ, LEAN_PATH=search, LEAN_NUM_THREADS="1")
         version = check([binary, "--version"], build, env)
         if index["pinned_lean_commit"] not in version["stdout"] or "4.33.1," not in version["stdout"]:
             raise ValueError(f"Unexpected Lean toolchain: {version['stdout'].strip()}")
         result["toolchain"] = version
         result["working_directory"] = str(build)
-        result["lean_path"] = str(build)
+        result["lean_path"] = search
         for name, data in sources.items():
             (build / f"{name}.lean").write_bytes(data)
         accepted = set()
         for name in dependency_order(sources):
             entry = files[name]
             flags = [binary, "-j1", "-DwarningAsError=true"]
+            if args.memory_mb:
+                flags += ["-M", str(args.memory_mb)]
             compilation = check(flags + ["-o", f"{name}.olean", f"{name}.lean"], build, env)
             expected = entry["audited_declarations"]
-            driver = f"import {name}\n" + "".join(f"#print axioms {n}\n" for n in expected)
+            driver = f"prelude\nimport {name}\n" + "".join(f"#print axioms {n}\n" for n in expected)
             (build / "WorkerAxiomAudit.lean").write_text(driver)
             audit = check(flags + ["WorkerAxiomAudit.lean"], build, env)
             found = {}
