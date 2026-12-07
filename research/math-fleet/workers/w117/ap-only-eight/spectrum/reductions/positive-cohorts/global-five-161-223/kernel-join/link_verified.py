@@ -62,12 +62,15 @@ for i,lane in enumerate(manifest["lanes"]):
         for path in (run/"engine").glob("*.olean"):
             shutil.copyfile(path,objects/path.name)
 assert set(seen) == {x["id"] for x in manifest["proofs"]}
-for mod in ("FiveRed","AllFiveOriginal"):
+modules = ["FiveRed", "FiveGuardRows"] + ["FiveModel"+str(i) for i in sorted(seen)] + ["AllFiveOriginal", "AuditFive"]
+for mod in modules:
     shutil.copyfile(packet/(mod+".lean"),receipts/(mod+".lean"))
 env = dict(os.environ,LEAN_PATH=str(objects)+os.pathsep+os.environ["LEAN_PATH"])
-compiler = repo/"research/math-fleet/workers/w117/ap-only-eight/compile_module.py"
-subprocess.run([sys.executable,str(compiler),"FiveRed","AllFiveOriginal"],cwd=receipts,env=env,check=True)
-top=json.loads((receipts/"AllFiveOriginal.json").read_bytes())
+compiler = packet/"compile_scoped.py"
+subprocess.run([sys.executable,str(compiler),*modules],cwd=receipts,env=env,check=True)
+proof=json.loads((receipts/"AllFiveOriginal.json").read_bytes())
+assert proof["exit"]==0 and proof["object_sha256"]
+top=json.loads((receipts/"AuditFive.json").read_bytes())
 assert "'W117Five161.globalFive' depends on axioms:" in top["stdout"]
 assert all(x.strip() in {"propext","Classical.choice","Quot.sound"} for x in top["stdout"].split("[")[-1].split("]")[0].split(","))
-(receipts/"linked-source-inputs.json").write_text(json.dumps({"proofs":seen,"final":top},indent=2)+"\n")
+(receipts/"linked-source-inputs.json").write_text(json.dumps({"proofs":seen,"linked_object":proof,"final":top},indent=2)+"\n")

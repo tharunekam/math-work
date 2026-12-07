@@ -1,93 +1,49 @@
-import FiveRed
-import W117ExactFive161Leaf21603Original
-import W117ExactFive161Leaf21604Original
-import W117ExactFive161Leaf21605Original
-import W117ExactFive161Leaf21606Original
-import W117ExactFive161Leaf21607Original
-import W117ExactFive161Leaf21608Original
-import W117ExactFive161Leaf21609Original
-import W117ExactFive161Leaf21610Original
-import W117ExactFive161Leaf21611Original
-import W117ExactFive161Leaf21612Original
-import W117ExactFive161Leaf21613Original
-import W117ExactFive161Leaf21614Original
-import W117ExactFive161Leaf21615Original
-import W117ExactFive161Leaf21616Original
-import W117ExactFive161Leaf21617Original
-import W117ExactFive161Leaf21619Original
-import W117ExactFive161Leaf21620Original
-import W117ExactFive161Leaf21621Original
-import W117ExactFive161Leaf21622Original
+import FiveModel21603
+import FiveModel21604
+import FiveModel21605
+import FiveModel21606
+import FiveModel21607
+import FiveModel21608
+import FiveModel21609
+import FiveModel21610
+import FiveModel21611
+import FiveModel21612
+import FiveModel21613
+import FiveModel21614
+import FiveModel21615
+import FiveModel21616
+import FiveModel21617
+import FiveModel21619
+import FiveModel21620
+import FiveModel21621
+import FiveModel21622
 
 namespace W117Five161
 open Green17Bridge
 
-theorem guardModels (f : Nat → Bool) (c : CNF.Clause Nat) (reds blues : List Nat)
-    (rcheck : reds.all (fun i => decide ((i, false) ∈ c)) = true)
-    (bcheck : blues.all (fun i => decide ((i, true) ∈ c)) = true)
-    (excludes : (∀ i ∈ reds, f i = true) → (∀ i ∈ blues, f i = false) → False) :
-    c.eval f = true := by
-  by_contra no
-  apply excludes
-  · intro i hi
-    cases h : f i with
-    | true => rfl
-    | false =>
-      exfalso
-      apply no
-      exact List.any_eq_true.mpr ⟨(i, false), of_decide_eq_true (List.all_eq_true.mp rcheck i hi), by simp [h]⟩
-  · intro i hi
-    cases h : f i with
-    | false => rfl
-    | true =>
-      exfalso
-      apply no
-      exact List.any_eq_true.mpr ⟨(i, true), of_decide_eq_true (List.all_eq_true.mp bcheck i hi), by simp [h]⟩
-
 theorem globalFive (f : Nat → Bool) (hf : counterexampleCNF.eval f = true)
     (reds : ∀ i ∈ ([160,222,241,248,261] : List Nat), f i = true) : False := by
   apply fiveRed f hf _ reds
-  intro c hc
-  simp only [certifiedRows, List.mem_cons, List.not_mem_nil, or_false] at hc
-  rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact guardModels f _ W117ExactGuardFive161Leaf21603.reds W117ExactGuardFive161Leaf21603.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21603.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21604.reds W117ExactGuardFive161Leaf21604.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21604.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21605.reds W117ExactGuardFive161Leaf21605.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21605.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21606.reds W117ExactGuardFive161Leaf21606.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21606.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21607.reds W117ExactGuardFive161Leaf21607.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21607.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21608.reds W117ExactGuardFive161Leaf21608.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21608.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21609.reds W117ExactGuardFive161Leaf21609.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21609.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21610.reds W117ExactGuardFive161Leaf21610.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21610.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21611.reds W117ExactGuardFive161Leaf21611.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21611.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21612.reds W117ExactGuardFive161Leaf21612.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21612.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21613.reds W117ExactGuardFive161Leaf21613.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21613.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21614.reds W117ExactGuardFive161Leaf21614.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21614.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21615.reds W117ExactGuardFive161Leaf21615.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21615.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21616.reds W117ExactGuardFive161Leaf21616.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21616.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21617.reds W117ExactGuardFive161Leaf21617.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21617.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21619.reds W117ExactGuardFive161Leaf21619.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21619.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21620.reds W117ExactGuardFive161Leaf21620.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21620.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21621.reds W117ExactGuardFive161Leaf21621.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21621.original f hf)
-  · exact guardModels f _ W117ExactGuardFive161Leaf21622.reds W117ExactGuardFive161Leaf21622.blues
-      (by decide +kernel) (by decide +kernel) (W117ExactGuardFive161Leaf21622.original f hf)
+  change ∀ c ∈ [row21603, row21604, row21605, row21606, row21607, row21608, row21609, row21610, row21611, row21612, row21613, row21614, row21615, row21616, row21617, row21619, row21620, row21621, row21622], c.eval f = true
+  refine prependProof f row21603 _ (model21603 f hf) ?_
+  refine prependProof f row21604 _ (model21604 f hf) ?_
+  refine prependProof f row21605 _ (model21605 f hf) ?_
+  refine prependProof f row21606 _ (model21606 f hf) ?_
+  refine prependProof f row21607 _ (model21607 f hf) ?_
+  refine prependProof f row21608 _ (model21608 f hf) ?_
+  refine prependProof f row21609 _ (model21609 f hf) ?_
+  refine prependProof f row21610 _ (model21610 f hf) ?_
+  refine prependProof f row21611 _ (model21611 f hf) ?_
+  refine prependProof f row21612 _ (model21612 f hf) ?_
+  refine prependProof f row21613 _ (model21613 f hf) ?_
+  refine prependProof f row21614 _ (model21614 f hf) ?_
+  refine prependProof f row21615 _ (model21615 f hf) ?_
+  refine prependProof f row21616 _ (model21616 f hf) ?_
+  refine prependProof f row21617 _ (model21617 f hf) ?_
+  refine prependProof f row21619 _ (model21619 f hf) ?_
+  refine prependProof f row21620 _ (model21620 f hf) ?_
+  refine prependProof f row21621 _ (model21621 f hf) ?_
+  refine prependProof f row21622 _ (model21622 f hf) ?_
+  simp
 
 end W117Five161
-#print axioms W117Five161.globalFive
