@@ -1,0 +1,39 @@
+{
+  "status": "research candidate awaiting full stock check",
+  "path": "proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H3.R1.H1.lean",
+  "prior_clean_upstream_base": "2c78561c8fc4cace3431fa2c16e789a477807766",
+  "prior_clean_upstream_tree": "1666c202b99a7208949656257be1abf797ddfcc4",
+  "prerequisite": "reductions/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H3.R1.lean",
+  "source": {
+    "name": "solution.lean",
+    "bytes": 259694,
+    "sha256": "f89566c1d11d708dc4d02e8880f092dd2fac22e7d0c1b5f467cb0fea634948e5",
+    "git_blob": "39ac4926ab22d080d30c963438fc5596d9fc2bd7",
+    "closed_cut_certificates": 194,
+    "closed_exponent_certificates": 42
+  },
+  "inputs": {
+    "worker_commit": "764cc803593edd101bf0624a479ed5ff99ab7af8",
+    "semantic_verifier": {
+      "path": "research/math-fleet/workers/w9061584/verification/floor-and-gcd/solution.lean",
+      "git_blob": "576c7873dff423ccc979608c7f60b7176c731d63",
+      "sha256": "1ed534453b83cec41850d951aee7c9d2474b35d4589cc1d1103ccce11af9e8c3",
+      "native_receipts": "research/math-fleet/workers/w9061584/verification/floor-and-gcd/receipts/"
+    },
+    "factorial_verifier": {
+      "path": "research/math-fleet/workers/w9061584/verification/clean-release-source/solution.lean",
+      "git_blob": "d692d60829a6a2f8ecee85cb14c9b0674e1e373b",
+      "sha256": "3c1912838d36dcf50fe3dc192b39eebc6bdf55309682ee29cd1b3bf7b14cedf2",
+      "factorial_section_sha256": "05742a37a7d2b646d199ca9fed29f83f8a47d0d74f76a619ed47a76931272cbc"
+    }
+  },
+  "edits": [
+    "Copied the complete section defining factorialExponent, tablePow, factorialTree and its proofs from the clean release. The corresponding original section in the floor-and-gcd candidate was byte-identical to the stock-accepted source section.",
+    "Changed the single repeated /-! module-documentation opener, matching the clean release. Reversing the two edits recovers the floor-and-gcd source byte for byte. The prerequisite import and the entire OMA.solution declaration match the clean release byte for byte."
+  ],
+  "verification": {
+    "source_bytes": "Checked UTF-8 length and SHA-256; 194 cut and 42 root declarations preserved.",
+    "whole_candidate": "Full official lint and stock verification pending.",
+    "retained_semantics": "The cached prime products equal the reference floor products. The early gcd exclusion is sound for the retained ordered prime-power tail."
+  }
+}
