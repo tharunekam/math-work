@@ -1,73 +1,37 @@
 {
   "mode": "helpers",
-  "upstream": "0a1ddd33247c1b880268e0528f120eab60a71ced",
+  "upstream": "05a92b83a1929b628131389f00aaa21752fba572",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
     "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite",
-    "Mathlib"
+    "Mathlib",
+    "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
   ],
   "expected_environment": {
-    "upstream": "0a1ddd33247c1b880268e0528f120eab60a71ced",
+    "upstream": "05a92b83a1929b628131389f00aaa21752fba572",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "From literal uniform clique-free hypergraphs through symmetric modulo-six deficiencies, finite sample cancellation and continuous limiting estimates to the sharper registered upper bound.",
+  "purpose": "Ramsey lower bound on empty seven-vertex samples of physical K4-free triples; strict quantitative published-certificate implication conditional on its column inputs; exterior link and coupled singleton inequalities.",
   "helpers": [
     {
-      "module": "FleetHelpers.OddRowGap",
-      "git_blob": "103d807646707d2e6c2eb83a5eff04ad36d36fbe",
+      "module": "FleetHelpers.RamseyReservoir",
+      "git_blob": "3bf1c65b733c8ba707a8be2bd1448653eee329c2",
       "exports": [
-        "FleetHelpers.OddRowGap.lower",
-        "FleetHelpers.OddRowGap.list_base",
-        "FleetHelpers.OddRowGap.list_gap",
-        "FleetHelpers.OddRowGap.bad_deletion",
-        "FleetHelpers.OddRowGap.wrong_row",
-        "FleetHelpers.OddRowGap.row_gap",
-        "FleetHelpers.OddRowGap.add_one_strict_row"
+        "FleetHelpers.RamseyReservoir.common_profile",
+        "FleetHelpers.RamseyReservoir.step"
       ]
     },
     {
-      "module": "FleetHelpers.SymmetricRowGap",
-      "git_blob": "030226c35480a90c2f44fd6d168ba84952ab99fd",
+      "module": "FleetHelpers.TripleRamseyBuild",
+      "git_blob": "693375615ebf85b22130f7f6f015a5dfd6e87615",
       "exports": [
-        "FleetHelpers.SymmetricRowGap.symmetric_gap"
-      ]
-    },
-    {
-      "module": "FleetHelpers.OddSimplexBoundary",
-      "git_blob": "3723f8c67d000c21cc14288cf25efeb4d1131b12",
-      "exports": [
-        "FleetHelpers.OddSimplexBoundary.positive_deficit"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CliqueSwaps",
-      "git_blob": "fd7160a41cf2231fdfbb193950288791c877044e",
-      "exports": [
-        "FleetHelpers.CliqueSwaps.full_mono"
-      ]
-    },
-    {
-      "module": "FleetHelpers.OddSimplexFaces",
-      "git_blob": "80400e2733e36b2819e77196f6653dbbc4dabc7d",
-      "exports": [
-        "FleetHelpers.OddSimplexFaces.erase_edges"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CliqueDegrees",
-      "git_blob": "845dc334132d7a6656811447acf693cbaabf5498",
-      "exports": [
-        "FleetHelpers.CliqueDegrees.mem_cliques"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CliqueFaces",
-      "git_blob": "a2fd49aa54a962c43baded8539b665ddee901764",
-      "exports": [
-        "FleetHelpers.CliqueFaces.weighted_faces"
+        "FleetHelpers.RamseyReservoir.build",
+        "FleetHelpers.RamseyReservoir.graph_choose",
+        "FleetHelpers.RamseyReservoir.mono_triples",
+        "FleetHelpers.RamseyReservoir.reservoir_power"
       ]
     },
     {
@@ -78,122 +42,53 @@
       ]
     },
     {
-      "module": "FleetHelpers.OddSimplexAverage",
-      "git_blob": "d2f4776781fb79950b79ca658a84c8da758d4708",
+      "module": "FleetHelpers.EmptySevenMargin",
+      "git_blob": "4874b1c49a5055825ec319dde72058079af1b4e8",
       "exports": [
-        "FleetHelpers.OddSimplexAverage.sum_faces"
+        "FleetHelpers.EmptySevenMargin.hit",
+        "FleetHelpers.EmptySevenMargin.multiplicity",
+        "FleetHelpers.EmptySevenMargin.fraction",
+        "FleetHelpers.EmptySevenMargin.retained_column"
       ]
     },
     {
-      "module": "FleetHelpers.ThirdSimplexMoment",
-      "git_blob": "00deb1896f83c873049bff5e7ed3f58a897093e8",
+      "module": "FleetHelpers.PublishedSevenMargin",
+      "git_blob": "e3c6ba8cb56b16c7bb0d9702cd39f04fbc82b06a",
       "exports": [
-        "FleetHelpers.ThirdSimplexMoment.row_incidence",
-        "FleetHelpers.ThirdSimplexMoment.local_bound",
-        "FleetHelpers.ThirdSimplexMoment.aggregate"
+        "FleetHelpers.PublishedSevenMargin.released_empty_margin",
+        "FleetHelpers.PublishedSevenMargin.quantitative",
+        "FleetHelpers.PublishedSevenMargin.strictly_below"
       ]
     },
     {
-      "module": "FleetHelpers.CliqueSwapLoss",
-      "git_blob": "6a7dbfd6c5d093103cc0a21b9a5d2dc2446be7d7",
+      "module": "FleetHelpers.RestoredLinkBudgets",
+      "git_blob": "6d4fb26ecee55dc3aed78a955944c0e73dbd81ea",
       "exports": [
-        "FleetHelpers.CliqueSwapLoss.mem_obstructions"
+        "RestoredLinkBudgets.missingFace",
+        "RestoredLinkBudgets.triangleBudget",
+        "RestoredLinkBudgets.jointTriangle",
+        "RestoredLinkBudgets.commonPair"
       ]
     },
     {
-      "module": "FleetHelpers.CliqueBoundaryFlags",
-      "git_blob": "8efe2632e32d3df5ad0864f0684ea4aba2a4abd3",
+      "module": "FleetHelpers.ExteriorTriangleBudget",
+      "git_blob": "912dec60096ba23a3bce10bb1489c8e70c027449",
       "exports": [
-        "FleetHelpers.CliqueBoundaryFlags.boundary_count"
+        "RestoredLinkBudgets.exteriorPair",
+        "RestoredLinkBudgets.exteriorSum",
+        "RestoredLinkBudgets.heavyIndependent",
+        "RestoredLinkBudgets.splitCodegree",
+        "RestoredLinkBudgets.codegreeSum"
       ]
     },
     {
-      "module": "FleetHelpers.CliqueResidueLoss",
-      "git_blob": "6d6ac678e68bbaecf53f8d8fad37884235be0ac8",
+      "module": "FleetHelpers.CoupledSingletons",
+      "git_blob": "9c77feeb3d16e36b8856fc9e9295fbdb50917dfc",
       "exports": [
-        "FleetHelpers.CliqueResidueLoss.cost_subadditive"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CliqueBoundaryUnion",
-      "git_blob": "4ac3c5d4ce78f1e1531650e281fd8227228191ce",
-      "exports": [
-        "FleetHelpers.CliqueBoundaryUnion.deletion_mem"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CliqueRecursion",
-      "git_blob": "987be51d4a53293de979d7513759ee2f36ef491b",
-      "exports": [
-        "FleetHelpers.CliqueRecursion.opposite_counts"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CliqueEndpoints",
-      "git_blob": "2eeb62fdfe8a18408490766807da6e6ca49b1861",
-      "exports": [
-        "FleetHelpers.CliqueEndpoints.full_of_lt"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SimplexBoundaryMoment",
-      "git_blob": "7c00a1b291a369d5963b231d927e8309d5e8ac4e",
-      "exports": [
-        "FleetHelpers.SimplexBoundaryMoment.faces_at_simplex"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Blowup",
-      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
-      "exports": [
-        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupCount",
-      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
-      "exports": [
-        "FleetHelpers.Blowup.mem_sectionEdge"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupDensity",
-      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
-      "exports": [
-        "FleetHelpers.exists_cliqueExtremalNumber_family"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Density",
-      "git_blob": "2a08c05d09c145378f0e3f19d3bac10740c77ae4",
-      "exports": [
-        "FleetHelpers.Erdos712.density_unique"
-      ]
-    },
-    {
-      "module": "FleetHelpers.OddSimplexDensity",
-      "git_blob": "081c565aef2b535748848859d87191884dd73234",
-      "exports": [
-        "FleetHelpers.OddSimplexDensity.choose_step"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ThirdSimplexWeight",
-      "git_blob": "da827010055cba4ce3450152175db5ad88f5358e",
-      "exports": [
-        "FleetHelpers.ThirdSimplexMoment.normalized_weight",
-        "FleetHelpers.ThirdSimplexMoment.accounts",
-        "FleetHelpers.ThirdSimplexMoment.combined"
-      ]
-    },
-    {
-      "module": "FleetHelpers.ThirdSimplexDensity",
-      "git_blob": "0000ced137a7e473a918a0c15f3ca7412621319f",
-      "exports": [
-        "FleetHelpers.ThirdSimplexDensity.normalize",
-        "FleetHelpers.ThirdSimplexDensity.finite",
-        "FleetHelpers.ThirdSimplexDensity.error_vanishes",
-        "FleetHelpers.ThirdSimplexDensity.registered_bound"
+        "FleetHelpers.CoupledSingletons.face_alternative",
+        "FleetHelpers.CoupledSingletons.interval_upper",
+        "FleetHelpers.CoupledSingletons.signature_spend",
+        "FleetHelpers.CoupledSingletons.total_spend"
       ]
     }
   ]
