@@ -91,6 +91,8 @@ for ident in (target+".R1", target+".R2.H2.R1"):
 theorems = {
     "W854OriginalCover":["cut_spec","interval_valid","jump_cover","all_prefixes","residual_suffices"],
     "W854FiveAnchorCover":["fiveAnchorValues","original_intervals","original_of_five","original_of_five_and_four"],
+    "W854SieveCover":["compare_sieve","singleton_rank","necessary_sieve","small_argument","wheel_count","low_five","low_five_blocks","sieve_residual_suffices"],
+    "W854SievedAnchors":["withSmallAnchorValues","period30030","original_of_sieved_residual"],
 }
 for mod, decls in theorems.items():
     all_names = ["W854.OriginalCover."+t for t in decls]

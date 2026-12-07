@@ -6,10 +6,12 @@ on:
       - .github/workflows/w854-original-cover.yml
       - research/math-fleet/workers/w854/rank/original-cover/W854OriginalCover.lean
       - research/math-fleet/workers/w854/rank/original-cover/W854FiveAnchorCover.lean
+      - research/math-fleet/workers/w854/rank/original-cover/W854SieveCover.lean
+      - research/math-fleet/workers/w854/rank/original-cover/W854SievedAnchors.lean
       - research/math-fleet/workers/w854/rank/original-cover/check.py
 permissions:
   contents: read
-  actions: read
+  actions: write
 jobs:
   check:
     runs-on: windows-2025
@@ -42,12 +44,29 @@ jobs:
           ref: ${{ env.FCPIN }}
           path: formal
           persist-credentials: false
+      - name: Retire the prior queued subset only after matching its immutable run identity
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -X utf8 - <<'PY'
+          import json,os,subprocess
+          path="repos/tharunekam/math-work/actions/runs/47875970537"
+          call=subprocess.run(["gh","api",path],capture_output=True,text=True)
+          if call.returncode == 0:
+              run=json.loads(call.stdout)
+              if (run.get("status")=="queued" and run.get("head_sha")=="f446b50cb8aee8ad2811bffc07fbff9e3e5e25ca"
+                  and run.get("head_branch")=="research/math-fleet/w854" and run.get("path")==".github/workflows/w854-original-cover.yml"):
+                  subprocess.run(["gh","api","--method","POST",path+"/cancel"],check=False)
+          PY
       - name: Verify the original finite interval counts
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p results
           cd work/research/math-fleet/workers/w854/rank/original-cover
+          node wheel-coverage.cjs > "$GITHUB_WORKSPACE/results/wheel-coverage.json"
+          node -e "const a=require('./wheel-coverage.json'); const b=require(process.argv[1]); require('node:assert/strict').deepEqual(a,b)" "$GITHUB_WORKSPACE/results/wheel-coverage.json"
           node coverage.cjs > "$GITHUB_WORKSPACE/results/coverage.json"
           node -e "const a = require('./coverage.json'); const b = require(process.argv[1]); require('node:assert/strict').deepEqual(a,b)" "$GITHUB_WORKSPACE/results/coverage.json"
       - name: Install the previously verified native Windows compiler
