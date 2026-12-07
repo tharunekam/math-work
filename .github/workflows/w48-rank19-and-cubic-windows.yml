@@ -1,0 +1,84 @@
+name: W48 rank 19 kernel and cubic-window certificates
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-rank19-and-cubic-windows.yml
+      - research/lefttosolve/Erdos41.erdos_41/Optimal14Depth19.lean
+      - research/lefttosolve/Erdos41.erdos_41/verify_adaptive_unit_horizon.js
+      - research/lefttosolve/Erdos41.erdos_41/verify_tapered_unit_horizon.js
+      - research/lefttosolve/Erdos41.erdos_41/verify_clamped_cubic_windows.js
+      - research/lefttosolve/Erdos41.erdos_41/receipts/tapered-unit-rank75000.json
+      - research/lefttosolve/Erdos41.erdos_41/receipts/clamped-cubic-windows.json
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos41.erdos_41/verify_*unit_horizon.js
+            /research/lefttosolve/Erdos41.erdos_41/verify_clamped_cubic_windows.js
+            /research/lefttosolve/Erdos41.erdos_41/receipts/tapered-unit-rank75000.json
+            /research/lefttosolve/Erdos41.erdos_41/receipts/clamped-cubic-windows.json
+      - name: Reproduce complete integer results
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          set -euo pipefail
+          node --version
+          node verify_tapered_unit_horizon.js > "$RUNNER_TEMP/75000.json"
+          cmp "$RUNNER_TEMP/75000.json" receipts/tapered-unit-rank75000.json
+          node verify_clamped_cubic_windows.js > "$RUNNER_TEMP/windows.json"
+          cmp "$RUNNER_TEMP/windows.json" receipts/clamped-cubic-windows.json
+          node verify_adaptive_unit_horizon.js > "$RUNNER_TEMP/legacy.json"
+          sha256sum "$RUNNER_TEMP/"{75000,windows,legacy}.json
+  fixed-prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos41.erdos_41/*.lean
+            /research/lefttosolve/Erdos41.erdos_41/check_frontier_modules.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Replay the tracked dependency closure and check the two axiom reports
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          set -euo pipefail
+          checker=$(ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1 "$HOME/.elan/bin/elan" which lean)
+          python3 check_frontier_modules.py Optimal14Depth19 --lean "$checker" --memory 5400 \
+            --build-dir "$RUNNER_TEMP/rank19" | tee "$RUNNER_TEMP/rank19.jsonl"
+          python3 - "$RUNNER_TEMP/rank19.jsonl" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path(sys.argv[1]).read_text().splitlines()]
+          assert rows and all(row["source_matches_commit"] and row["exit_status"] == 0 for row in rows)
+          leaf = rows[-1]
+          assert leaf["module"] == "Optimal14Depth19"
+          for decl in ["lower", "attained"]:
+              assert f"Erdos41.Optimal14Depth19.{decl}" in leaf["combined_output"]
+          PY
+      - name: Preserve all kernel diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rank19-kernel-${{ github.sha }}
+          path: ${{ runner.temp }}/rank19.jsonl
+          if-no-files-found: warn
+          retention-days: 14

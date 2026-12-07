@@ -129,7 +129,8 @@ function taperedUpper(profile, buckets, total, rowEnergy, ranks, diagonal) {
     rational(excess*gap.num,gap.den));
   return {upper,components,zero,zeroWeight,gap,excess,R,Z};
 }
-function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaDenom=5,tailPower=3,beta=2,profileSpec=null) {
+function buildModel({n,M,radius,grid,rowLimit,alphaNumer,alphaDenom,tailPower,beta,
+                     profileSpec=null,physicalCap=r=>r**3n}) {
  const N=BigInt(n),h=BigInt(radius)**3n,H=exactNumber(h),K=BigInt(M),g=BigInt(grid);
  const profile=profileSpec?smoothingProfile(h,profileSpec.heights,profileSpec.anchors):null;
  if(profile && profile.pieces.some(p=>!Number.isInteger(p.anchor)||p.anchor<2||p.anchor>n))
@@ -145,11 +146,11 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaD
    while(lo<hi){const mid=(lo+hi+1n)/2n;
      if(100n*lambda*(Z*N**(Z-1n)*mid-mid**Z)<=(Z-1n)*BigInt(rowLimit)*cap*N**Z)lo=mid;else hi=mid-1n;
    }
-   ranks.push({c:exactNumber(r-prev),r:exactNumber(r),power:r**Z,cube:exactNumber(r**3n),
+   ranks.push({c:exactNumber(r-prev),r:exactNumber(r),power:r**Z,cube:exactNumber(physicalCap(r)),
                cut:exactNumber(lo),weightedCut:lambda*lo**Z,lambda});prev=r;
  }
- const ends=[h/16n];
- while(ends.at(-1)<2n*N**3n+h)ends.push(((g+1n)*ends.at(-1)+g-1n)/g);
+ const ends=[h>=16n?h/16n:1n];
+ while(ends.at(-1)<2n*physicalCap(N)+h)ends.push(((g+1n)*ends.at(-1)+g-1n)/g);
  const E=ends.map(exactNumber),edge=Array(E.length).fill(0n),add=Array(E.length+1).fill(0n);
  let total=0n,pairs=0n,modelMass=0n,diagonal=0n;
  const rowEnergy=Array(ranks.length).fill(0n);
@@ -202,12 +203,18 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaD
    if(i&&stack[i-1].mass*cell.width<cell.mass*stack[i-1].width)throw Error('increasing step test');
    lower+=cell.mass**2n/cell.width;
  }
+ return {N,h,cap,profile,total,rowEnergy,ranks,diagonal,lower,pairs,sumMass,
+         buckets:E.length,pools:stack.length};
+}
+function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaDenom=5,tailPower=3,beta=2,profileSpec=null) {
+ const {N,h,cap,profile,total,rowEnergy,ranks,diagonal,lower,pairs,sumMass,buckets,pools}=
+   buildModel({n,M,radius,grid,rowLimit,alphaNumer,alphaDenom,tailPower,beta,profileSpec});
  if(profile){
    const {upper,components,zero,zeroWeight,gap,excess,R,Z}=taperedUpper(profile,m,total,rowEnergy,ranks,diagonal);
    const lhs=lower*upper.den, rhs=profile.mass**2n*upper.num;
    return {n,M,radius,grid,gapBuckets:m,rowLimit,alphaNumer,alphaDenom,tailPower,beta,
            heights:profileSpec.heights,anchors:profileSpec.anchors,ranks:ranks.length,
-           physicalBuckets:E.length,pools:stack.length,pairCount:pairs,vertexCharge:total,
+           physicalBuckets:buckets,pools,pairCount:pairs,vertexCharge:total,
            norm:profile.mass,assignedMass:sumMass,largestRowNorm:R,squaredWeightSum:Z,
            zeroCoefficient:zero,zeroWeight,nonzeroGapExcess:excess,gap,components,
            lowerTimesNormSquared:lower,upper,strict:lhs>rhs,marginPPM:(lhs-rhs)*1000000n/rhs};
@@ -220,7 +227,7 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaD
  const den=h*bound.gapDen;
  const U=2n*total*den+2n*N*total*bound.gapDen+excess*bound.gapNum*h;
  const lhs=lower*den,rhs=h*h*U;
- return {n,M,radius,k,grid,m,extra,rowLimit,alphaNumer,alphaDenom,tailPower,beta,oldGapExcess:excess,ranks:ranks.length,buckets:E.length,pools:stack.length,
+ return {n,M,radius,k,grid,m,extra,rowLimit,alphaNumer,alphaDenom,tailPower,beta,oldGapExcess:excess,ranks:ranks.length,buckets,pools,
    pairCount:pairs,vertexCharge:total,assignedMass:sumMass,lowerTimesHSquared:lower,
    gapNumerator:bound.gapNum,gapDenominator:bound.gapDen,
    anchorComparisonNumerator:bound.high,anchorComparisonDenominator:bound.low,
@@ -228,7 +235,7 @@ function exact(n,M,radius,k,grid,m=2048,extra=4,rowLimit=100,alphaNumer=6,alphaD
    upperNumerator:U,upperDenominator:den,strict:lhs>rhs,marginPPM:(lhs-rhs)*1000000n/rhs};
 }
 
-module.exports = {exact, smoothingProfile};
+module.exports = {exact, smoothingProfile, buildModel};
 
 if (require.main === module) {
   const results=[exact(115000,1900,875,780,500),exact(87500,1125,600,490,850,2048,4,55),
