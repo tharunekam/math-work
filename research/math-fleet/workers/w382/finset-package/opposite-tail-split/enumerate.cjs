@@ -61,4 +61,4 @@ function enumerateMode(even,odd,part,parts,emit){
   if(rows.length)visit(fixedTrie(rows),0,(1n<<BigInt(other.length))-1n);
   return {even,odd,part,parts,first,stop,fixedParity:f,allFixedRows:fixed.length,columns:other.length,nodes,intersections,hits};
 }
-module.exports={enumerateMode};
+module.exports={enumerateMode,halfRows,columns,fixedTrie};

@@ -32,6 +32,8 @@ function prepareFast(ctx){
 }
 function speedWord(word,goal,ctx,stats,inspect,onLive){
   const low=word%(1<<22),high=Math.floor(word/(1<<22)),cap=ctx.capacity;
+  const prune=ctx.pruneForWord?.(word,goal,cap);
+  if(prune===false){stats.words++;stats.nearNodes++;return;}
   const compiled=prepareFast(ctx),a=word%32768,b=Math.floor(word/32768)%32768,c=Math.floor(word/1073741824);
   let available=(1<<22)-1;
   const single=compiled.singles,z=single.stride;
@@ -86,6 +88,7 @@ function speedWord(word,goal,ctx,stats,inspect,onLive){
   // Each free completion chooses a free subset of the remaining near and far masks.
   function descend(near,future,far,used){
     stats.nearNodes++;
+    if(prune&&prune(near,future,far,used))return;
     if(used+cap[future]+cap[far]<goal)return;
     if(!future){finish(near,far,goal-used);return;}
     const bit=future&-future,i=31-Math.clz32(bit),remaining=future^bit;
