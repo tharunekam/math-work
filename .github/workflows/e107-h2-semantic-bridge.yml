@@ -1,0 +1,85 @@
+name: E107 H2 semantic extension kernel
+on:
+  push:
+    branches: [prepared-e107-h2-semantic-bridge-20261207]
+    paths:
+      - 'research/math-fleet/workers/w9061580/erdos-107-reachability-h2/ReachabilityBridge.lean'
+      - '.github/workflows/e107-h2-semantic-bridge.yml'
+permissions:
+  contents: read
+jobs:
+  semantic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061580/erdos-107-reachability-h2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: c9e499348f293a46a04f8d76c677b780306c2cf3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos107.erdos_107*.lean
+            /tools/oma_stage.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install the released compiler and restore the pinned package cache
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y elan
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../results/compiler.txt
+          grep -q 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/compiler.txt
+          lake exe cache get >../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build the canonical imported parent then typecheck the semantic theorem
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical hash-object reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean)" = d059dd3b395b1106ce8620566f0614a5247c4f27
+          cp worker/research/math-fleet/workers/w9061580/erdos-107-reachability-h2/ReachabilityBridge.lean formal/ReachabilityBridge.lean
+          sha256sum formal/ReachabilityBridge.lean >results/source.sha256
+          cd formal
+          mkdir -p OMAReductions OMAStatements
+          cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          [[lean_lib]]
+          name = "OMAStatements"
+          globs = ["OMAStatements.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          lean --run ../canonical/tools/oma_stage.lean ../canonical OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1
+          lake build OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 2>&1 | tee ../results/parent-build.log
+          echo '#print axioms OMA.E107ReachBridge.target_of_rows' >>ReachabilityBridge.lean
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false ReachabilityBridge.lean 2>&1 | tee ../results/lean.log
+          grep -F 'OMA.E107ReachBridge.target_of_rows' ../results/lean.log
+          python3 - <<'PY'
+          import pathlib,re
+          log=pathlib.Path('../results/lean.log').read_text()
+          matches=re.findall(r"depends on axioms:\s*\[([^\]]*)\]",log)
+          assert len(matches)==1,matches
+          assert set(x.strip() for x in matches[0].split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'},matches
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e107-h2-semantic-${{ github.run_id }}
+          path: results/
+          retention-days: 30
