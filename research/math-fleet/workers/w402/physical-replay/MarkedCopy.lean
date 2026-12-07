@@ -32,7 +32,7 @@ def Placement.ofCopy {V : Type u} {edge : V → V → Prop} {a b : V} {small lar
     have ib' : image i < large.size := inside ii ib
     have jb' : image j < large.size := inside jj jb
     have bound := p.small
-    exact ⟨ib,jb,(p.holds _ _ (by omega) (by omega) known).2.2⟩
+    exact ⟨ib,jb,(p.holds (image i) (image j) (by omega) (by omega) known).2.2⟩
 
 theorem impossible_of_copy {V : Type u} {edge : V → V → Prop} {a b : V} {small large : Board}
     (image : Nat → Nat) (ok : validCopy small large image = true)
