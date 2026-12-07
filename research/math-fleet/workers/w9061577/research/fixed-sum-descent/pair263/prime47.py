@@ -8,8 +8,8 @@ for h,coeff,L,indices,alpha in [
     (4,[38,3,21,21,23],9,[25,30,41],44),
     (9,[8,14,45,32,24],39,[27,23,46],43)]:
     file=worker/f'verification/plus263-hensel/p{h}/p{h}.log'
-    line=next(line for line in file.read_text().splitlines() if line.startswith('["prime",47,'))
-    _,p,table=json.loads(line)
+    records=(json.loads(line) for line in file.read_text().splitlines() if line.startswith('["prime",'))
+    _,p,table=next(row for row in records if row[1]==47)
     roots={r:(u,v,a) for r,u,v,a in table}
     rows=[roots[i] for i in indices]
     assert [row[:2] for row in rows]==[(27,42),(34,37),(24,37)]
