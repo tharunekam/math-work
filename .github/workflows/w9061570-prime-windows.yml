@@ -31,6 +31,16 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02c9709418dd6314a22d80e08bb408ea7f0e197a
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/OeisA67599.conjecture.R1.lean
+            /reductions/OeisA67599.conjecture.R2.lean
       - name: Prove the 185-digit cofactor and independently replay the prime and width certificates
         run: |
           set -euo pipefail
@@ -71,18 +81,38 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
           lake exe cache get > ../result/cache.log 2>&1
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/OEIS/67599.lean > ../result/dependency.log 2>&1
+      - name: Compile both unchanged canonical prerequisite reductions
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git -C ../upstream rev-parse HEAD)" = 02c9709418dd6314a22d80e08bb408ea7f0e197a
+          mkdir -p OMAReductions .lake/build/lib/lean/OMAReductions
+          for r in R1 R2; do
+            source="../upstream/reductions/OeisA67599.conjecture.$r.lean"
+            module="OMAReductions/R_OeisA67599_conjecture_$r"
+            case "$r" in
+              R1) expected=f80bee2613ed317ab488834e21e801543d10519a ;;
+              R2) expected=285e2249c67b7535ff83280069fc2bfc28549ebb ;;
+            esac
+            test "$(git hash-object "$source")" = "$expected"
+            cp "$source" "$module.lean"
+            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" > "../result/canonical-$r.log" 2>&1
+          done
       - name: Compile exact helper source and audit axiom closures
         working-directory: formal
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in CompositeWindows CompositeWindowSuite; do
+          for mod in CompositeWindows CompositeWindowSuite CompositeWindowLink; do
             src="$dir/r2/$mod.lean"
             case "$mod" in
               CompositeWindows)
                 decls='euler_multiple quotient_shift base_coprime prime_on_refinement' ;;
               CompositeWindowSuite)
                 decls='quotient_fresh fresh_shift finite_suite quotient_identity first_eq second_eq first_available second_available registered_windows' ;;
+              CompositeWindowLink)
+                decls='first_registered first_h1_iff second_h1_iff' ;;
             esac
             cp "$src" "$mod.lean"
             git hash-object "$mod.lean" > "../result/$mod.source-git"
