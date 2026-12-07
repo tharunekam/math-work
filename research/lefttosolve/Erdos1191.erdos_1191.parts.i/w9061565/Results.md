@@ -112,3 +112,9 @@ The [direct lower-density corollary](SparseDifferenceCase.lean) also states the 
 If an infinite Sidon set S represents every positive difference, any Sidon set T containing all but finitely many elements of S is a subset of S. In particular no deletion of finitely many old elements permits adding a missing mark. The [rigidity theorem](finite/SidonPerfectDifferenceRigidity.lean), the [general finite-repair criterion](finite/SidonFiniteRepairCriterion.lean), and a [double-counting bound on the number of hard insertions](finite/SidonRepairDensity.lean) all passed the compatibility audit. The [density deduction](finite/RepairDensity.md) is a paper argument.
 
 [Verification record and source hashes](verification/difference-density-web.json)
+
+## Differences represented before their own squares
+
+For a represented positive difference d, write a<b for its unique pair. The [early-representation theorem](EarlyDifferenceCase.lean) proves the registered zero lower limit whenever the differences with `b < d²` have lower density zero. This allows every positive integer to be represented. A [construction and proof](EarlyDifferences.md) give a perfect difference set satisfying the hypothesis. For any infinite Sidon sequence obeying the cap with integer coefficient C, the [quantitative bound](EarlyDifferenceDensity.lean) forces at least `W/(3072*(C+1))` such differences below every sufficiently large W. Both Lean theorems passed the 4.36.0 compatibility kernel with zero warnings and errors and only `propext`, `Classical.choice`, and `Quot.sound`. The unrestricted case allows a positive lower density of these representations.
+
+[Stock sparse-difference and finite-rigidity run](https://github.com/tharunekam/math-work/actions/runs/47731711103) · [Stock finite-insertion run](https://github.com/tharunekam/math-work/actions/runs/47729321354)
