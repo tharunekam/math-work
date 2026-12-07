@@ -540,3 +540,14 @@ Restored exact complete target-bounds.json and target2-bounds.json under six-spo
 ## December 7 UTC — uniform 22/23 six-spoke exclusion
 
 See [receipt](six-spoke-shearer/uniform-22-23/receipt.json) and [mathematical note](six-spoke-shearer/uniform-22-23/README.md). Exact 20 cap improvements (12,292,806,469 unsieved candidate checks) close all five remaining tuples. Uniform conditional 22 even/23 odd across all 28 tuples per parity; independent full replay 765 loss rows, 25,067,520 endpoints each, 36,057 orientation scenarios. Next 23/24 frontier 10/28 even, 5/28 odd; 30,796/36,057 unweighted scenarios. Compact uniform replay regenerates exact raw JSON locally; full remote raw allocation restoration pending. Generation six renewed by guarded CAS 87adde00 through 11:05:53Z, W09 handoff unchanged. Root and registered tail OPEN, no Lean verdict or new upstream filing.
+
+
+## December 7 UTC — exact pair factors and next fixed-choice 23/24 census
+
+The live b8b39dec state already has uniform conditional 22 even / 23 odd; the old local 21/22 is historical. The next fixed-choice census is now 19/28 even at 23 and 14/28 odd at 24, versus 8/28 and 2/28 for the same choices before the new factors. The live prior adaptive 10/28 and 5/28 remain valid; their union with the new certificates is not yet reconciled. 23 newly positive fixed-choice certificates have 264 loss rows, 8,650,752 endpoints per exact method. No integer-density interpretation.
+
+For Q1=L_ab L_1/(L_a L_b) and Q3=[L_3ab L_3/(L_3a L_3b)]/Q1, exact ECM discovery followed by Pocklington verification certifies four complete quotient factorizations. Most useful is Q3(7,23)=9661 * 236235695207989 * 9952648158500556841649035737455844289, reducing the cap 5 to 3. The 62-node recursive certificate has no probabilistic assumption; smaller additional primes are checked by trial division. Two recurrence routes check exact state periods, and Counter versus independent sorted/NumPy histogram computations check 51,577,092 ordered incidence cells each. For each pair and phase use max(old aggregate reduction, new explicit reduction), not their sum; this prevents any duplicate prime accounting even if old archives overlap. All nonnegative capacity assertions pass. The raw SHA-256 digests are in receipt.json. The compact replay is transcribed from the locally run source; use inherited targeted archive and three cap tables under uniform-22-23. No root Lean verdict or unrestricted prime-existence claim.
+
+Batch #220573 and #220725 remain open; canonical three target paths absent at ee31f6fd. #220725 was reported nonmergeable at read, no checker failure established. W116 and Erdős 107 holds unchanged. No filing or merge.
+
+See [receipt](six-spoke-shearer/ecm-23-24/receipt.json) and compact sources. Root OPEN.
