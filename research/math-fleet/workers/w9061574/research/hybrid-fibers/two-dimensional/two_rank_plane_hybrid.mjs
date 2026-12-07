@@ -2,16 +2,21 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rankOneSegment } from "./rank_one_plane_cutoff.mjs";
 
-const cert=JSON.parse(readFileSync(new URL("two-rank-plane-hybrid.json",import.meta.url),"utf8"));
-const raw=rankOneSegment(cert.cutoff,cert.projection,cert.weight_scale_bits,[],cert.tail_assigned_to_second_from);
-assert.equal(raw.count,cert.primes);
-const result=conditionalTwin(raw,cert.projection.length);
-assert.deepEqual(result,cert.result);
-assert(result.guarantee>0);
-console.log("All",result.size,"first projective classes leave both conditional scalar deficits positive.");
-console.log("Uniform conditional deficit at least",result.guarantee+"/"+result.unit);
-console.log("Worst first class",result.worst,"winning responsibility mask",result.mask);
-function conditionalTwin(raw,lowCount){
+import { pathToFileURL } from "node:url";
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const cert=JSON.parse(readFileSync(new URL("two-rank-plane-hybrid.json",import.meta.url),"utf8"));
+  const raw=rankOneSegment(cert.cutoff,cert.projection,cert.weight_scale_bits,[],cert.tail_assigned_to_second_from);
+  assert.equal(raw.count,cert.primes);
+  const result=conditionalTwin(raw,cert.projection.length);
+  assert.deepEqual(result,cert.result);
+  assert(result.guarantee>0);
+  console.log("All",result.size,"first projective classes leave both conditional scalar deficits positive.");
+  console.log("Uniform conditional deficit at least",result.guarantee+"/"+result.unit);
+  console.log("Worst first class",result.worst,"winning responsibility mask",result.mask);
+}
+
+export function conditionalTwin(raw,lowCount,denominators=null){
   const {dimensions,scale}=raw, len=raw.bins.length;
   const mults=[[4,3],[3,2],[5,4],[7,6],[11,10],[13,12]].slice(0,lowCount);
   const denom=mults.reduce((s,t)=>s*t[1],1), unit=denom*scale, masks=1<<lowCount;
@@ -50,7 +55,11 @@ function conditionalTwin(raw,lowCount){
   const bestA=new Float64Array(size),bestB=new Float64Array(size);
   for(let mask=0;mask<masks;mask++){
     const a=scores(mask,false),b=transverse(scores(masks-1-mask,true));
-    for(let i=0;i<size;i++){let v=Math.max(0,unit-Math.max(a[i],b[i]));
+    for(let i=0;i<size;i++){let v;
+      if(denominators){
+        const need=(loss,d4)=>loss<=0?0:Number((BigInt(loss)*BigInt(d4)+4n*BigInt(unit)-1n)/(4n*BigInt(unit)));
+        v=Math.min(need(unit-a[i],denominators[mask][0][0]),need(unit-b[i],denominators[masks-1-mask][1][0]));
+      }else v=Math.max(0,unit-Math.max(a[i],b[i]));
       if(v>anti[i]){anti[i]=v;chosen[i]=mask;bestA[i]=a[i];bestB[i]=b[i];}}
   }
   let worst=0;for(let i=1;i<size;i++)if(anti[i]<anti[worst])worst=i;
