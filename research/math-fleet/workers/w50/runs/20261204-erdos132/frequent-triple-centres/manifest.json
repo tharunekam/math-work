@@ -1,0 +1,82 @@
+{
+  "canonical_commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+  "fleet_commit": "8ca6993a9a006f69b544e6b4b966c69638c7241c",
+  "evidence_commit": "f1377606a3e0a3488cff8cebf271aa3f2f682725",
+  "targets": [
+    "Erdos132.FrequentTripleCentres.mem_centres",
+    "Erdos132.FrequentTripleCentres.frequent_degree_mass",
+    "Erdos132.FrequentTripleCentres.few_degree_mass",
+    "Erdos132.FrequentTripleCentres.cardinal"
+  ],
+  "modules": [
+    {
+      "name": "IncidenceBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "imports": []
+    },
+    {
+      "name": "CircleIncidence",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "imports": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "checkout": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "SeparatedCircles",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "TwoRingGeometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "name": "PinnedIncidences",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "name": "FrequentTripleCentres",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/frequent-triple-centres/FrequentTripleCentres.lean",
+      "blob": "0ca2db95fd6875740f9f89968ec6c75227b2073f",
+      "imports": [
+        "PinnedIncidences"
+      ]
+    }
+  ]
+}
