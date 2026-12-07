@@ -1,0 +1,44 @@
+# Quantitative stability of the active-diagonal interval obstruction
+
+Consider the nine-class tight-six support with equal outer masses \(t_i\) on \(A_i,B_i\), inner masses \(U_i=t_i+h\), and \(h=1/3-\sum_i t_i\). The class weights sum to one. Use finite positive weighted graphs or an atomless probability space with a \(\{0,1\}\)-valued triangle-free kernel. Degree is at least \(1/3-e\) on the physical vertices used below. Between different internal phases assume a nonedge has a neighbor in the third phase, in the measurable case with positive conditional common-neighbor mass almost everywhere. Each matched outer endpoint must have a neighbor in its own internal phase. The arguments only require these particular saturation incidences.
+
+Let \(\sigma\) be the minimum of the positive unordered one-way edge masses across each active \(A_iB_i\) and *all three* internal pairs \(X_iX_j\); if a core pair is empty set \(\sigma=0\). Then:
+
+- With three active outer pairs, \(\sigma\le7\,e\).
+- With two active outer pairs and a nonbipartite core, \(\sigma\le11\,e\). In the measurable formulation the core-bipartition conclusion is up to null sets.
+
+The constants come from the actual empirical certificates' linear expressions, via exact integer and rational replay. They do not depend on the number of vertices or on any lower bound on an individual vertex mass.
+
+## Why the ordering survives a degree error
+
+A vertex in \(X_i\) misses at least the edge integral of \(A_iB_i\) in its two outer classes: the missed sets cover that entire diagonal. Write its actual missing outer mass as \(L_u\). Along an oriented edge \(u\in X_i\) to \(v\in X_{i+1}\), the disjoint-neighborhood degree proof gives \(P^+(u)-P^+(v)\ge L_u-e\), and the opposite orientation gives \(-P^-(u)+P^-(v)\ge L_v-e\). Hence
+\[
+          \tau(u)-\tau(v)\ge(L_u+L_v)/2-e,\qquad
+          \tau=(P^+-P^-)/2 .
+\]
+If \(\sigma>2e\), every core edge is strictly descending, since at least one endpoint phase is active. Conversely a cross-phase nonedge requires an actual two-step return path through the third phase, so its order is strictly ascending. Every pair of phases therefore remains a chain graph. Continuous cumulative phase masses and essential marked intervals can be constructed just as in [the measured proof](Measured-two-and-three-active.md). This allows tie atoms belonging to one phase. For two active phases, absence of odd cycles in the sampled core again yields the measurable four-block path.
+
+The total permitted nonneighborhood mass at \(w\in X_i\) is at most \(U_i+e\). An edge between \(X_j,X_k\) gives \(U_i\le U_j+U_k-M_j-M_k+2e\), where \(M_j\) denotes the corresponding outer diagonal integral (zero if inactive). For each active outer pair choose an edge with **both** horizontal endpoint degrees at least \(\sigma\). Edges incident to vertices of horizontal degree less than \(\sigma\) have total mass at most \(2t_i\sigma<\sigma\), since \(t_i\le1/3\). A typical such edge exists whenever the pair has mass at least \(\sigma>0\). Write \(P_i\ge Q_i\) for its two horizontal degrees. Then \(P_i+Q_i\ge U_i-2e\), and \(P_i\le U_i-\sigma+e\): an internal neighbor misses the horizontal neighbors and an entire cover of the opposite core pair. Also \(U_i\ge3\sigma\) because \(U_j\le1/3\) and the \(ij\) edge integral is at most \(U_iU_j\).
+
+## Error of each literal proof premise
+
+Interpret the unit coordinate of the original integer certificates as \(\sigma\). Each nonnegative degree or cap row is valid with the additive error above. A cumulative guard \(Z_{i+1}\ge Z_{i-1}+L\) costs at most \(e\). The span of a single marked endpoint's neighborhood has mass at least \(U_i-P_i-e\) or \(U_i-Q_i-e\); a combined span loses at most \(2e\). At a marked shortest core cycle of length \(\ell\), summing its actual weighted degree lower bounds loses at most \(\ell e\). The shortest cycle still has word length five or seven by the strict ordering.
+
+The [independent replay](verify_measured_interval_slack.py) attaches to each original valid affine lower expression the smallest propagated error in units of \(e\). It adds errors when composing a span or guard; when the same expression has two derivations it keeps the smaller error. In the three-active packet an explicit double of a row receives double the error. For each original positive Farkas combination of rows with positive integer constant \(C\), the perturbed inequalities give \(C\sigma\le(\sum m_j e_j)e\). The exact replay computes the least witnessed ratio available for each ordering, then the maximum over all orderings. Full counts and worst orders are in [the signed rational slack census](measured-interval-slack.json). At \(e=0\) the exact exclusions are recovered.
+
+## Finite consequence for a rounded six-cycle
+
+Suppose \(n=3k+r,\ r=1,2\), the six marks form an induced tight six-cycle and \(\delta\ge k\). Normalize the nine classes by the [actual residue budget](Rounded-six-landmark-defects.md). Assume the resulting nominal nine masses are all positive. The [normal-type residue census](Rounded-complete-one-active-middle.md) gives \(e=10r/(3n)\) for every normal vertex after the uniform rescaling. The loss calculation only uses the defect budget, independently of the middle atlas. If every nonedge between distinct normal core phases and every active outer endpoint's nonedge to its opposing landmark have more than \(2r\) common neighbors in the original graph, they retain a normal common neighbor after removing the at most \(2r\) exceptions. The two preceding conclusions then apply to the rescaled core.
+
+The product measures before and after rescaling differ in total variation by at most \(7r/n\), by independently coupling two vertices with individual variation \(7r/(2n)\). Hence when three diagonals are active, or when two are active and the normal core is nonbipartite, **some relevant original class pair has only \(O(rn)\) edges**. Explicitly its edge count is at most \((7+10K/3)rn\), with \(K=7\) or \(K=11\), respectively. The common-neighbor condition refers to the actual finite graph. A single zero-mass exceptional witness could otherwise destroy strict adjacency comparability after deletion.Suppose \(n=3k+r,\ r=1,2\), the six marks form an induced tight six-cycle in a maximal triangle-free graph, and \(\delta\ge k\). No additional lower bound on any codegree is needed. If a formal ideal core mass is nonpositive, its actual size is at most \(2r/3\) by the [residue equations](Rounded-six-landmark-defects.md). An incident core pair then has at most \(2rn/3\) edges. Otherwise all nine ideal masses are positive. Rescale them as in [the actual normal-type census](Rounded-complete-one-active-middle.md), with \(e=10r/(3n)\) for every normal vertex and \(e_{\rm all}=23r/(6n)<2e\) for every original vertex, even one assigned zero mass.
+
+Every outer vertex \(a\in A_i\) either has a genuine \(X_i\) neighbor or the original opposite core pair is already sparse. In the second case maximality with the landmark \(E_i\) yields a singleton \(w\) of type \(\{E_i\}\). All positive-weight neighbors of \(a\) are in parity \(B\), of total mass at least \(1/3-e\). Since \(a,w\) are adjacent, \(w\) sees at most \(s-1/3+e\) of \(B\); its only allowed other outer class is \(A_i\). It cannot see \(X_i\). Its original independent neighborhood in \(X_j\cup X_k\) has mass at least
+\[
+ (1/3-e_{\rm all})-t_i-(s-1/3+e)
+ = U_j+U_k-e-e_{\rm all}.
+\]
+Therefore the missed mass is a cover of the entire original opposite core pair of size at most \(e+e_{\rm all}<3e\). The argument with \(A,B\) exchanged is identical. In particular this obstruction is already excluded on the strong-pair branch of either theorem.
+
+For the remaining normal graph, greedily add a missing edge between different core phases whenever its endpoints have no common normal neighbor. There are finitely many pairs. Each added edge preserves triangle-freeness; outer witnesses and their adjacencies do not change. This enforces the exact normal common-neighbor condition on all missing cross-phase core pairs. The new normal graph has at least the original degrees and all five or six relevant edge integrals can only increase. A sparse half in this supergraph gives a sparse half in the original normal weighting. An odd core cycle in the original is preserved by completion.
+
+The original uniform product measure and the original rescaled product measure differ in total variation by at most \(7r/n\), by independently coupling two vertices of individual variation at most \(7r/(2n)\). Consequently, with three active pairs, or with two active pairs and a nonbipartite normal core, **some relevant original class pair has at most \((7+10K/3)rn\) edges**, with \(K=7\) or \(K=11\), respectively. For the stronger sparse-half dichotomy with two active pairs see [the stable four-block argument](Stable-two-active-half.md).
