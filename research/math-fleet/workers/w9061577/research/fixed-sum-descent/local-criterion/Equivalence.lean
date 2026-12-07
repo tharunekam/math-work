@@ -40,6 +40,13 @@ private theorem lift_good (p : ℕ) [Fact p.Prime] (c b : ℤ) (z r : ZMod p)
   unfold cubic at hv
   linear_combination hv
 
+/-- Lift a simple residue of X³−X while holding its integral target fixed. -/
+theorem simple_lift (p : ℕ) [Fact p.Prime] (t : ℤ) (z : ZMod p)
+    (he : z^3-z=(t:ZMod p)) (hd : 3*z^2-1≠0) (k : ℕ) :
+    ∃ x : ℤ, (p:ℤ)^(k+1) ∣ x^3-x-t := by
+  obtain ⟨x,_,hx⟩ := lift_good p t 0 z 0 (by simpa using he) hd k
+  exact ⟨x,by simpa using hx⟩
+
 private theorem two_soluble (n j : ℤ) : solubleAt n j 2 := by
   intro k
   obtain ⟨s,hs|hs⟩ : ∃ s : ℤ, j=2*s ∨ j=2*s+1 := ⟨j/2,by omega⟩
