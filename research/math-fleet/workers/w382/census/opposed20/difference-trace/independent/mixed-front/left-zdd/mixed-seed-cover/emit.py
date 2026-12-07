@@ -247,7 +247,7 @@ def range_modules(fr, out, bank, roots, block, page, numeric, rows, fast):
     theorem = f"chunk{bank:03}"
     statement = " ∧ ".join([*types, "True"])
     proof = "⟨"+", ".join([*names,"True.intro"])+"⟩"
-    generated.append(module(out,name,modules,[f"theorem {theorem} : {statement} := {proof}"]))
+    generated.append(module(out,name,modules,[f"theorem {theorem} : {statement} := {proof}",f"#print axioms {theorem}"]))
     ledger = {"chunk":bank, "lo":65536*bank,"hi":min(65536*(bank+1),fr.count[-1]),
               "root_module":name,"theorem":theorem,"modules":generated,
               "subtrees":[{"fuel":f,"id":i,"base":b,"lo":a,"hi":a+fr.count[i],

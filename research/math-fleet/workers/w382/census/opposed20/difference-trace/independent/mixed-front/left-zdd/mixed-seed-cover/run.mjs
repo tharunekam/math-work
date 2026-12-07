@@ -25,7 +25,9 @@ const packed=Buffer.concat(manifest.parts.map(p=>{const raw=readFileSync(join(zd
 const tree=unpackZDD(manifest,i=>{const row=manifest.levels[i];const b=packed.subarray(row.offset,row.offset+row.bytes);
   if(hash(b)!==row.sha256)throw Error('ZDD layer '+i);return b;});
 const {decodeFootprint}=await import(pathToFileURL(resolve(worker,'codec.mjs')));
-const footprint=decodeFootprint(Buffer.from(readFileSync(resolve(worker,'decision.b64'),'utf8').trim(),'base64'));
+const physicalSource=Buffer.from(readFileSync(resolve(worker,'decision.b64'),'utf8').trim(),'base64');
+if(hash(physicalSource)!=='51068771971973fc4beb3338e8c6f1a8164d182afaba2af173a069227bccca81')throw Error('positive footprint source');
+const footprint=decodeFootprint(physicalSource);
 const rawWords=Buffer.from(readFileSync(join(zdd,'..','first-cut-33840','words.b64'),'utf8').trim(),'base64');
 if(hash(rawWords)!=='68740a7ef29147f93a467caa613a878ec74b00d7d058a89bc7b97f03b303a481')throw Error('survivor source');
 let lastWord=0,gap=0,place=1;const words=[];
@@ -53,6 +55,8 @@ if(mode==='audit'){
   visit(manifest.root,0);if(ordinal!==8281508||bank!==33840)throw Error('physical bank mismatch');
   mkdirSync(target,{recursive:true});
   const router=coverRouter(tree,prepareMixed(footprint),cap,bits);
+  // This diagnostic is cumulative in the canonical 127-packet run.
+  if(first>0)router.counters.max_cover=json(join(here,'output',String((first-1)*65536).padStart(7,'0')+'.json')).max_cover;
   for(let j=first;j<last;j++){
     const row=router.run(j*65536,Math.min(8281508,(j+1)*65536)),bytes=row.bytes;
     const stem=join(target,String(row.lo).padStart(7,'0'));
