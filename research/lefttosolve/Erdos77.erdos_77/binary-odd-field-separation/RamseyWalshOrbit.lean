@@ -69,8 +69,12 @@ theorem orbit_rank_bound (v : G → V) (U : Submodule F V) (S : Finset G)
   intro g
   have hinj : LinearMap.ker (action g).toLinearMap = ⊥ :=
     LinearMap.ker_eq_bot.mpr (action g).injective
-  simpa only [orbit, Function.comp_apply, LinearEquiv.coe_coe] using
-    hli.map' (action g).toLinearMap hinj
+  have heq : (fun b : S => v (g+(b : G))) =
+      (action g).toLinearMap ∘ (fun b : S => v (b : G)) := by
+    funext b
+    exact orbit g (b : G)
+  rw [heq]
+  exact hli.map' (action g).toLinearMap hinj
 
 end RamseyWalshOrbit
 
