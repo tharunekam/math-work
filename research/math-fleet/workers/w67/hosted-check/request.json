@@ -1,25 +1,87 @@
 {
   "mode": "helpers",
-  "upstream": "7332a56d8dc881f1708481bf13626f9ceb3eaec5",
+  "upstream": "2f976a63fc65eea085219bd44e02455f35771536",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
     "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite",
     "Mathlib"
   ],
   "expected_environment": {
-    "upstream": "7332a56d8dc881f1708481bf13626f9ceb3eaec5",
+    "upstream": "2f976a63fc65eea085219bd44e02455f35771536",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Validate exact clique swap losses, physical flag arithmetic and the independent residue correction on pinned Mathlib.",
+  "purpose": "Validate the completed union-of-clique-flags bijection and its physical residue loss, signed degree arithmetic, both forced marked descendants and stationary quartic bounds.",
   "helpers": [
+    {
+      "module": "FleetHelpers.TightMarkedCards",
+      "git_blob": "e9797ec40e8fc4cd576f3949ce057765fd26fdc6",
+      "exports": [
+        "FleetHelpers.TightMarkedCards.old_excess",
+        "FleetHelpers.TightMarkedCards.tight_row",
+        "FleetHelpers.TightMarkedCards.union_bound",
+        "FleetHelpers.TightMarkedCards.three_cases",
+        "FleetHelpers.TightMarkedCards.old_fourteen_count"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DegreeKernelArithmetic",
+      "git_blob": "c0cd4054547c47e7091d43adf891a2f33131ba1c",
+      "exports": [
+        "FleetHelpers.DegreeKernelArithmetic.quartic_tangent",
+        "FleetHelpers.DegreeKernelArithmetic.fourth_cost_dual",
+        "FleetHelpers.DegreeKernelArithmetic.correction_bracket",
+        "FleetHelpers.DegreeKernelArithmetic.stationary_residual_cap"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SignedThirteen159",
+      "git_blob": "13d953e16b4003065e5335a9048b32af9a18e546",
+      "exports": [
+        "W67.SignedThirteen159.tight_deletion_exists_arithmetic",
+        "W67.SignedThirteen159.root_role_counts",
+        "W67.SignedThirteen159.single_increment",
+        "W67.SignedThirteen159.some_middle_is_tight",
+        "W67.SignedThirteen159.isolate_deletion",
+        "W67.SignedThirteen159.inherited_mark",
+        "W67.SignedThirteen159.marked_parent",
+        "W67.SignedThirteen159.tight_successors_at_fourteen",
+        "W67.SignedThirteen159.too_few_four_sources"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Regular132",
+      "git_blob": "147c1462e3cf5f5ce34790bffb5e657bd54de155",
+      "exports": [
+        "W67.Regular132.oneHoleFour",
+        "W67.Regular132.oneHoleFive",
+        "W67.Regular132.twoHolesFour",
+        "W67.Regular132.twoHolesFive",
+        "W67.Regular132.holeDegreeEquality",
+        "W67.Regular132.fiveRowCountImpossible"
+      ]
+    },
+    {
+      "module": "FleetHelpers.ForcedElevenArithmetic",
+      "git_blob": "45ae4da00dd3ec96a04de4883c33b9abe6b5f6c5",
+      "exports": [
+        "FleetHelpers.ForcedElevenArithmetic.threeNeighbourhoods",
+        "FleetHelpers.ForcedElevenArithmetic.tightPairCount",
+        "FleetHelpers.ForcedElevenArithmetic.oneLoss",
+        "FleetHelpers.ForcedElevenArithmetic.doubleBound",
+        "FleetHelpers.ForcedElevenArithmetic.fullMixedBound",
+        "FleetHelpers.ForcedElevenArithmetic.tenRegular",
+        "FleetHelpers.ForcedElevenArithmetic.singleSpokeCounts",
+        "FleetHelpers.ForcedElevenArithmetic.exhaustEligible",
+        "FleetHelpers.ForcedElevenArithmetic.noTenthDouble"
+      ]
+    },
     {
       "module": "FleetHelpers.CliqueSwaps",
       "git_blob": "fd7160a41cf2231fdfbb193950288791c877044e",
       "exports": [
-        "FleetHelpers.CliqueSwaps.full_mono",
         "FleetHelpers.CliqueSwaps.bad_swaps_lower"
       ]
     },
@@ -27,7 +89,6 @@
       "module": "FleetHelpers.CliqueDegrees",
       "git_blob": "845dc334132d7a6656811447acf693cbaabf5498",
       "exports": [
-        "FleetHelpers.CliqueDegrees.degree_partition",
         "FleetHelpers.CliqueDegrees.failed_extension_sum"
       ]
     },
@@ -35,21 +96,6 @@
       "module": "FleetHelpers.CliqueSwapLoss",
       "git_blob": "6a7dbfd6c5d093103cc0a21b9a5d2dc2446be7d7",
       "exports": [
-        "FleetHelpers.CliqueSwapLoss.mem_goodSwaps",
-        "FleetHelpers.CliqueSwapLoss.mem_obstructions",
-        "FleetHelpers.CliqueSwapLoss.outsider_mem",
-        "FleetHelpers.CliqueSwapLoss.swap_iff",
-        "FleetHelpers.CliqueSwapLoss.goodSwaps_subset",
-        "FleetHelpers.CliqueSwapLoss.goodSwaps_card_le",
-        "FleetHelpers.CliqueSwapLoss.strict_of_distinct",
-        "FleetHelpers.CliqueSwapLoss.unique_obstruction",
-        "FleetHelpers.CliqueSwapLoss.clique_below_rank",
-        "FleetHelpers.CliqueSwapLoss.clique_at_rank",
-        "FleetHelpers.CliqueSwapLoss.deletionPoints_subset",
-        "FleetHelpers.CliqueSwapLoss.swap_as_deletion",
-        "FleetHelpers.CliqueSwapLoss.swap_deletion_card",
-        "FleetHelpers.CliqueSwapLoss.boundary_variance",
-        "FleetHelpers.CliqueSwapLoss.boundary_deficit",
         "FleetHelpers.CliqueSwapLoss.floor_variance"
       ]
     },
@@ -57,9 +103,6 @@
       "module": "FleetHelpers.CliqueBoundaryFlags",
       "git_blob": "8efe2632e32d3df5ad0864f0684ea4aba2a4abd3",
       "exports": [
-        "FleetHelpers.CliqueBoundaryFlags.boundary_count",
-        "FleetHelpers.CliqueBoundaryFlags.addition_mem",
-        "FleetHelpers.CliqueBoundaryFlags.failure_mem",
         "FleetHelpers.CliqueBoundaryFlags.physical_boundary_sum"
       ]
     },
@@ -67,10 +110,18 @@
       "module": "FleetHelpers.CliqueResidueLoss",
       "git_blob": "6d6ac678e68bbaecf53f8d8fad37884235be0ac8",
       "exports": [
-        "FleetHelpers.CliqueResidueLoss.cost_subadditive",
-        "FleetHelpers.CliqueResidueLoss.cost_sum",
-        "FleetHelpers.CliqueResidueLoss.local_cost",
         "FleetHelpers.CliqueResidueLoss.obstruction_residue"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CliqueBoundaryUnion",
+      "git_blob": "4ac3c5d4ce78f1e1531650e281fd8227228191ce",
+      "exports": [
+        "FleetHelpers.CliqueBoundaryUnion.deletion_mem",
+        "FleetHelpers.CliqueBoundaryUnion.boundary_by_union",
+        "FleetHelpers.CliqueBoundaryUnion.defective_degree",
+        "FleetHelpers.CliqueBoundaryUnion.full_deletion_points",
+        "FleetHelpers.CliqueBoundaryUnion.physical_residue"
       ]
     }
   ]
