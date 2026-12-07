@@ -200,4 +200,103 @@ function verifyForcing() {
   }
   return out;
 }
-console.log(JSON.stringify({matrix:verifyFiniteMatrices(),forcing:verifyForcing()},null,2));
+function verifyForest() {
+  const out={directed_matrices:0,forest_matrix_pairs:0,attaining_ranks:0};
+  for(const [n,p] of [[2,2],[3,2],[4,2],[2,3],[3,3],[2,5]]) {
+    for(let code=0;code<p**(n*n);++code) {
+      const a=rows(n,(i,j)=>Math.floor(code/p**(i*n+j))%p),r=rank(a,p);
+      ++out.directed_matrices;
+      for(let mask=0;mask<1<<(n-1);++mask) {
+        const edge=(i,j)=>Number(j===i+1 && ((mask>>i)&1)!==0);
+        const seeds=new Set([0]);for(let j=1;j<n;++j)if(!edge(j-1,j))seeds.add(j);
+        let errors=0;const marked=new Set(seeds);
+        for(let i=0;i<n;++i)for(let j=i+1;j<n;++j) {
+          const want=edge(i,j);if(a[i][j]!==want||a[j][i]!==want)++errors;
+          if(a[i][j]!==want)marked.add(j);
+        }
+        assert(r+seeds.size+errors>=n && r+marked.size>=n,'forest rank lower bounds');
+        ++out.forest_matrix_pairs;
+      }
+    }
+  }
+  for(let n=1;n<=12;++n)for(let mask=0;mask<1<<(n-1);++mask) {
+    const edges=[];for(let i=0;i<n-1;++i)if((mask>>i)&1)edges.push(i);
+    for(let cuts=0;cuts<=edges.length;++cuts) {
+      const a=rows(n,()=>0);
+      for(const i of edges.slice(cuts)) {
+        --a[i][i];--a[i+1][i+1];a[i][i+1]=a[i+1][i]=1;
+      }
+      for(const p of [2,3,5]) {
+        assert(rank(a,p)===edges.length-cuts,'forest upper construction');++out.attaining_ranks;
+      }
+    }
+  }
+  return out;
+}
+function verifySchur() {
+  const receipt={exhaustive_matrices_and_vectors:0,sampled_large_cases:0,kernel_vectors:0};
+  function check(p,n,A,b,c,allVectors) {
+    const block=rows(n+1,(i,j)=>i===n&&j===n?-1:i===n?c[j]:j===n?b[i]:A[i][j]-b[i]*c[j]);
+    assert(rank(block,p)===rank(A,p)+1,'Schur rank');
+    if(!allVectors)return;
+    const dot=(u,v)=>u.reduce((s,z,i)=>s+z*v[i],0);
+    for(let code=0;code<p**n;++code) {
+      const x=Array.from({length:n},(_,i)=>Math.floor(code/p**i)%p);
+      const old=A.every(row=>dot(row,x)%p===0),cx=dot(c,x)%p;
+      for(let t=0;t<p;++t) {
+        const ext=block.every(row=>dot(row,x.concat(t))%p===0);
+        assert(ext===(old&&t===cx),'Schur kernel reconstruction');++receipt.kernel_vectors;
+      }
+    }
+  }
+  for(const [n,p] of [[1,2],[1,3],[1,5],[1,7],[2,2],[2,3],[3,2]]) {
+    const total=p**(n*n+2*n);
+    for(let z=0;z<total;++z) {
+      const val=i=>Math.floor(z/p**i)%p;
+      const A=rows(n,(i,j)=>val(i*n+j));
+      check(p,n,A,A.map((_,i)=>val(n*n+i)),A.map((_,i)=>val(n*n+n+i)),n<=2);
+    }
+    receipt.exhaustive_matrices_and_vectors+=total;
+  }
+  let state=112131;const rand=p=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state%p;};
+  for(const p of [2,3,5,7,11,31])for(const n of [3,5,8,11])for(let i=0;i<100;++i) {
+    const A=rows(n,()=>rand(p));check(p,n,A,A.map(()=>rand(p)),A.map(()=>rand(p)),false);
+    ++receipt.sampled_large_cases;
+  }
+  return receipt;
+}
+function verifyPadding() {
+  const out={error_supports:0,directed_field_matrices:0,protected_identity_minors:0};
+  for(const [n,s,t] of [[2,1,0],[2,2,1],[3,1,2],[3,2,2],[2,1,3]]) {
+    const size=2*t+2,total=n+s*size;
+    const group=i=>i<n?-1:Math.floor((i-n)/size);
+    const possible=[];
+    for(let i=0;i<total;++i)for(let j=i+1;j<total;++j)possible.push([i,j]);
+    for(let e=0;e<=t;++e) subsets(possible,e,mask=>{
+      const spanned=new Set(mask.flat());
+      const a=[],b=[];
+      for(let g=0;g<s;++g) {
+        const clean=Array.from({length:size},(_,i)=>n+g*size+i).filter(i=>!spanned.has(i));
+        assert(clean.length>=2,'lost clique witnesses');a.push(clean[0]);b.push(clean[1]);
+      }
+      ++out.error_supports;
+      for(const p of [2,3,5]) {
+        const M=rows(total,(i,j)=>{
+          if(i===j)return (2*i+1)%p;
+          if(i<n&&j<n)return (i*7+j+3)%p;
+          return Number(i>=n&&j>=n&&group(i)===group(j));
+        });
+        for(const [i,j] of mask) {M[i][j]=(M[i][j]+1)%p;M[j][i]=(M[j][i]+2)%p;}
+        const old=Array.from({length:n},(_,i)=>i),I=old.concat(a),J=old.concat(b);
+        const sub=rows(n+s,(i,j)=>M[I[i]][J[j]]),oldRank=rank(rows(n,(i,j)=>M[i][j]),p);
+        for(let i=0;i<n+s;++i)for(let j=0;j<n+s;++j)
+          if(i>=n || j>=n)assert(sub[i][j]===Number(i===j),'protected identity minor');
+        assert(rank(sub,p)===oldRank+s && rank(M,p)>=oldRank+s,'failed rank padding');
+        ++out.directed_field_matrices;++out.protected_identity_minors;
+      }
+    });
+  }
+  return out;
+}
+
+console.log(JSON.stringify(({matrix:verifyFiniteMatrices(),forcing:verifyForcing(),forest:verifyForest(),schur:verifySchur(),padding:verifyPadding()}),null,2));

@@ -56,3 +56,11 @@ For t≥4, either some two errors admit the preceding two-seed argument or all a
 Classical graph minimum rank permits arbitrary nonzero edge weights and typically requires symmetry. Barrett, Bowcutt, Cutler, Gibelyou and Owens proved nullity invariance for subdivision adjacent to a vertex of degree one or two in that setting. The integer construction here preserves the prescribed unit weights and the unordered error support. [Minimum rank of edge subdivisions of graphs, ELA 18 (2009), 530–563](https://journals.uwyo.edu/index.php/ela/article/download/661/661/661).
 
 The arguments above are mathematical proofs. The included JavaScript independently checks finite instances. The dedicated Lean task for the earlier five-cycle theorem is recorded in five-cycle.md. The statements here concern the cycle fitting problem within the Erdős 77 research programme.
+
+## Paths and their disjoint unions
+
+For a linear forest on n vertices with p path components (including singletons), the exact minimum error count at rank at most r is max(0,n−p−r), over any field. Seed an endpoint of every path, then use its rows in path order. The one-extra-seed proof shows that t erroneous pairs, including pairs joining different components, give nullity at most p+t. For r<n−p delete n−p−r edges and take minus the Laplacian of every remaining path. Its shifted minor and its all-ones kernel vector give rank equal to its order minus one. For r≥n−p the unmodified forest fits exactly.
+
+One can also preseed each distinct later endpoint of changed upper-triangular entries in the chosen discovery order, permitting all lower-triangular entries to vary freely. The Lean lower bound uses only the unseeded columns. For the upper bound, a Laplacian factors through one coordinate per surviving edge, giving rank at most the number of such edges, and each pair joined once has both prescribed unit entries over any field.
+
+The edge-subdivision argument likewise applies to an arbitrary linear map A:V→W with b:K→W and c:V→K. The enlarged map sends (x,t) to (Ax+b(t−cx),cx−t). Its kernel consists of (x,cx) for x in ker A, so its rank rises by one in finite dimension. On a cycle take the column and row supported on the two edge endpoints.
