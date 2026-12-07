@@ -86,8 +86,16 @@ function scanAxes(K,raw,base,mask,first,last,source,prebuilt){
  }}return {canonical_axis_range:[first,last],tested_singletons:tested,no_original_trigger:unactivated,examined_at_mark33:prior33,held_named_root:held,bounded_cases:bounded,unclassified_at_fixed_point:positiveOnly,new_families:proofs.length,proofs};
 }
 
-const [out,lo,hi]=process.argv.slice(2);if(!out||!/^\d+$/.test(lo)||!/^\d+$/.test(hi)||Number(lo)<1||Number(lo)>Number(hi)||Number(hi)>1457)throw Error('Usage: node D112-global-class-census.mjs NEW_RECEIPT.json FIRST_CANONICAL_AXIS LAST_CANONICAL_AXIS');
+const [out,lo,hi]=process.argv.slice(2);if (out === '--export-physical') {
+  if (!lo || !hi || process.argv.length !== 5 || lo === hi)
+    throw Error('Usage: node D112-global-class-census.mjs --export-physical NEW_LABELS.bin NEW_FLAGS.bin');
+  const b = conditionalClassInput();
+  fs.writeFileSync(lo, new Uint8Array(b.K.buffer), {flag:'wx'});
+  fs.writeFileSync(hi, b.flags, {flag:'wx'});
+} else {
+if(!out||!/^\d+$/.test(lo)||!/^\d+$/.test(hi)||Number(lo)<1||Number(lo)>Number(hi)||Number(hi)>1457)throw Error('Usage: node D112-global-class-census.mjs NEW_RECEIPT.json FIRST_CANONICAL_AXIS LAST_CANONICAL_AXIS');
 const b=conditionalClassInput(),recent=read(path.join(base,'template-bank/joint-independent/global-cap/unique-native-gluing/forest-native/carrier-655-634/absolute-665319.json')),m=inflateZlib(recent.bitmask_zlib_base64,recent.uncompressed_bytes);
 if(sha256(m)!=='f7add9e888ea9c8575768e71e7d0d61d791e90c310f560ab0f33fdd2f2d71e29')throw Error('wrong absolute master');for(let i=0;i<b.mask.length;i++)b.mask[i]|=m[i];
 const preceding=read(path.join(here,'D112-anchor33/manifest.json'));if(preceding.canonical_keys.length!==543)throw Error('wrong mark-33 baseline');for(let h of preceding.canonical_keys){let d=Math.floor(h/N),s=h%N;for(let a of [d,rep(add(d,s)),rep(sub(d,s))]){let j=a*N+s;b.mask[j>>3]|=1<<(j&7)}}
 const result=scanAxes(b.K,b.flags,b.base,b.mask,Number(lo),Number(hi),load('sample'));result.condition='D112=1637';result.input_sha256=sha256(b.mask);fs.writeFileSync(out,JSON.stringify(result)+'\n',{flag:'wx'});
+}
