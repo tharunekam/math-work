@@ -7,7 +7,8 @@ import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
 import {clipPoly} from '../target-22526/replay-positive-cones.mjs';
 import {faceFacets} from '../target-22526/replay-price-faces.mjs';
 import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs';
-import {quickPriceCone} from './quick_extended_price.mjs';
+import {sharpData} from './audit-sharp-prices.mjs';
+import {quickPriceCone} from './sharp-repaired-price.mjs';
 
 const source=fileURLToPath(new URL('.',import.meta.url));
 const [idArg,output,depthArg='2']=process.argv.slice(2);
@@ -16,6 +17,8 @@ assert.ok(Number.isInteger(owner)&&owner>0&&output&&Number.isInteger(depth)&&dep
 const F=JSON.parse(readFileSync(join(source,'price-forest.json'),'utf8'));
 const A=physicalAdj(),P=weightPoly(A,24543),B=blocks(P,A);
 const R=verifySeedForest(F,A).residuals;
+const storedMenus=JSON.parse(readFileSync(join(source,'sharp-root-menus.json'),'utf8'));
+let activeMenu=null;
 const wanted=R.flatMap(({I},k)=>I===owner?[k]:[]);
 assert.ok(wanted.length);
 mkdirSync(output,{recursive:true});
@@ -34,7 +37,7 @@ function discover(V,rows,prev,depth){
     if(old&&!hasPending(old))return old;
     const vertexIds=anchors.concat(face),n=vertexIds.length;
     if(old?.bisect)return old;
-    if(anchors.length&&!old?.children){const q=quickPriceCone(A,{sites:P.sites,vertices:vertexIds.map(i=>V[i])},{extended:true});if(q)return q;}
+    if(anchors.length&&!old?.children){const q=quickPriceCone(A,{sites:P.sites,vertices:vertexIds.map(i=>V[i])},{extended:true,sharpPolicies:activeMenu});if(q)return q;}
     if(remaining===0)return old||{n,pending:true};
     const facets=faceFacets(V,rows,face);
     let apex=old?.pull;
@@ -53,11 +56,16 @@ function discover(V,rows,prev,depth){
 }
 for(const index of wanted){
   const {I,U}=R[index];let t=getTree(index);
+  const menu=storedMenus.roots[index];assert.deepEqual([menu.index,menu.I,menu.U],[index,I,U]);
+  activeMenu=Object.fromEntries(menu.pentagons.map((mask,j)=>{
+    const c=sharpData(mask,B.nb);
+    return [mask,menu.labels[j].map(k=>c.options[k])];
+  }));
   if(t)assert.deepEqual([t.index,t.I,t.U],[index,I,U]);
   if(hasPending(t)){
     const extra=B.owner(I).concat(B.choices(I,1,10).map(([v,s])=>v&U?s:s.map(x=>-x)),B.fail(I,U));
     const {vertices}=clipPoly(P,B.base,extra,16000);
-    let direct=quickPriceCone(A,{sites:P.sites,vertices},{extended:true});
+    let direct=quickPriceCone(A,{sites:P.sites,vertices},{extended:true,sharpPolicies:activeMenu});
     t={index,I,U,...(direct||discover(vertices,B.base.concat(extra),t,depth))};
   }
   const unresolved=hasPending(t);
