@@ -1,0 +1,30 @@
+{
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "method": "Stock addDeclCore checks both the cofinal lambda under the authentic original hypothesis and its application to the original Nat.nth enumeration using Mathlib Nat.nth_injective and Nat.nth_mem_of_infinite. The input set, B3 hypothesis and infinitude are all read from the original problem type. The direct-import source gives the matching theorem; the remaining cofinal physical count needs integer count inversion.",
+  "auditedProofAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "originalObjectSHA256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+  "numericProofSource": "53f54abbb08123b32b64d4ff39dee9727cf60944",
+  "numericClosureImmutableReceipt": "4bbe14628a43acda4384ec280bc61fc7805769bb",
+  "predicateConversionReceipt": "c810e9b77c52d644b3713ecf472f50a21abdb5c5",
+  "numerator": 1544247915653983,
+  "denominator": 1000000000000000,
+  "native": {
+    "command": [
+      "./replay-nth",
+      "original-nth-base.setup.json",
+      "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean"
+    ],
+    "exit": 0,
+    "seconds": 3.01,
+    "peakRSSKiB": 613488,
+    "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.OriginalEllipticLabels.cofinal\nPROOF TERM fun (A : Set.{0} Nat) (B : Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) (f : Nat -> Nat) (injective : forall (i : Nat) (j : Nat), (Eq.{1} Nat (f i) (f j)) -> (Eq.{1} Nat i j)) (sites : forall (i : Nat), Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A (f i)) => Erdos41.SecondEllipticCubicPrice.cofinal f injective (Erdos41.UnfoldedCubicDeadline.indexed_unique Nat A B f sites)\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (forall (f : Nat -> Nat), (forall (i : Nat) (j : Nat), (Eq.{1} Nat (f i) (f j)) -> (Eq.{1} Nat i j)) -> (forall (i : Nat), Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A (f i)) -> (forall (n : Nat), Exists.{1} Nat (fun (j : Nat) => And (LT.lt.{0} Nat instLTNat n j) (LT.lt.{0} Nat instLTNat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) Erdos41.SecondAngularData.p (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (instPowNat.{0} Nat instNatPowNat)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) j (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) Erdos41.SecondAngularData.q (f j))))))\nORIGINAL MODULE CONSTANT COUNT 3\nKERNEL PASS Erdos41.OriginalEllipticLabels.cofinal_nth\nPROOF TERM fun (A : Set.{0} Nat) (B : Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) (infinite : Set.Infinite.{0} Nat A) => Erdos41.OriginalEllipticLabels.cofinal A B (Nat.nth A) (Nat.nth_injective A infinite) (Nat.nth_mem_of_infinite A infinite)\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (Set.Infinite.{0} Nat A) -> (forall (n : Nat), Exists.{1} Nat (fun (j : Nat) => And (LT.lt.{0} Nat instLTNat n j) (LT.lt.{0} Nat instLTNat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) Erdos41.SecondAngularData.p (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (instPowNat.{0} Nat instNatPowNat)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) j (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) Erdos41.SecondAngularData.q (Nat.nth A j)))))\n"
+  },
+  "driverSHA256": "2ce4cdf94405286ba2f87062dc5b81d5c9ef577a72b3f1a9db041ba24ddcad1d",
+  "driverCompilationModule": "OriginalNthReplay"
+}

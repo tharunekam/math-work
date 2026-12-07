@@ -31,6 +31,14 @@ private def closeBinders (binders : List (Name × Expr)) (e : Expr) (proof : Boo
     if proof then .lam n t body .default else .forallE n t body .default) e
 
 public def main (args : List String) : IO UInt32 := do
+  if let "inspect" :: files := args then
+    let parts ← readModuleDataParts (files.toArray.map System.FilePath.mk)
+    for (dat,_) in parts do
+      for n in dat.constNames, ci in dat.constants do
+        if let .str _ last := n then
+          if last == "shifted_infinite" || last == "original_inverse" || last == "lastPositive" || last == "nth_injective" || last == "nth_mem_of_infinite" then
+            IO.println s!"{n} {ci.type}"
+    return 0
   let [setupPath, originalFile] := args
     | throw <| IO.userError "expected module setup and the upstream public object"
   initSearchPath (← findSysroot)
@@ -41,7 +49,7 @@ public def main (args : List String) : IO UInt32 := do
   let fullPredicate ← fromModule officialData `Erdos41.NtupleCondition
   let .defnInfo originalDefinition := fullPredicate
     | throw <| IO.userError "the official predicate must be a definition with its genuine body"
-  let imports : Array Import := #[{ module := `UnfoldedCubicDeadline }, { module := `SecondEllipticCubicPrice }]
+  let imports : Array Import := #[{ module := `UnfoldedCubicDeadline }, { module := `SecondEllipticCubicPrice }, { module := `Mathlib.Data.Nat.Nth }]
   let base ← importModules imports {} 0 (loadExts := false) (level := .exported) (arts := sourceSetup.importArts)
   let env ← match base.addDeclCore 0 200000 (.defnDecl originalDefinition) none (doCheck := true) with
     | .ok verified => pure verified
@@ -85,4 +93,31 @@ public def main (args : List String) : IO UInt32 := do
     IO.println s!"PROOF TERM {value}"
     IO.println s!"CHECKED TYPE {type}"
     IO.println s!"ORIGINAL MODULE CONSTANT COUNT {officialData.constants.size}"
-    return 0
+    let infinite := localVar `infinite
+    let origAfterA ← specialize orig.type A
+    let infTy ← domain (← specialize origAfterA B)
+    let enumerator := mkApp (mkConst `Nat.nth) A
+    let injProof := mkAppN (mkConst `Nat.nth_injective) #[A,infinite]
+    let sitesProof := mkAppN (mkConst `Nat.nth_mem_of_infinite) #[A,infinite]
+    let args := #[A,B,enumerator,injProof,sitesProof]
+    let mut tail := type
+    for arg in args do tail ← specialize tail arg
+    let bs := [(`A,aty),(`B,bty),(`infinite,infTy)]
+    let ntype := closeBinders bs tail false
+    let nvalue := closeBinders bs (mkAppN (mkConst nm) args) true
+    let nname := `Erdos41.OriginalEllipticLabels.cofinal_nth
+    let nd := Declaration.thmDecl {name := nname, levelParams := [], type := ntype, value := nvalue}
+    match checked.addDeclCore 0 200000 nd none (doCheck := true) with
+    | .error ex =>
+      match ex with
+      | .unknownConstant _ name => throw <| IO.userError s!"unknown constant {name}"
+      | .declTypeMismatch _ _ given => throw <| IO.userError s!"type mismatch: {given}"
+      | .appTypeMismatch _ _ app ty actual => throw <| IO.userError s!"application mismatch: {app}; {ty}; {actual}"
+      | _ => throw <| IO.userError "stock kernel rejected the explicit canonical enumeration composition"
+    | .ok done =>
+      let confirmed ← requireConstant done nname
+      if confirmed.type != ntype then throw <| IO.userError "registered type differs"
+      IO.println s!"KERNEL PASS {nname}"
+      IO.println s!"PROOF TERM {nvalue}"
+      IO.println s!"CHECKED TYPE {ntype}"
+      return 0
