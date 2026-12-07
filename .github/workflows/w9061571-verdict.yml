@@ -1,0 +1,30 @@
+name: w9061571 original checker diagnostics
+
+on:
+  push:
+    branches: [research/math-fleet/w9061571]
+    paths:
+      - research/math-fleet/workers/w9061571/ci/inspect-artifact.json
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  inspect:
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - name: Read exactly the bound original artifact request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061571/ci/inspect_artifact.py
+            /research/math-fleet/workers/w9061571/ci/inspect-artifact.json
+      - name: Verify the original Actions digest and extract actual compiler diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w9061571/ci/inspect_artifact.py
