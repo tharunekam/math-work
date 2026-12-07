@@ -252,4 +252,92 @@ theorem exists_ordered_cut_density (F : Finset Ranks) {m : ℕ}
     _ ≤ (256 * m ^ 3) * (m ^ 3 * (captured F u).card) := Nat.mul_le_mul_left _ hscore
     _ = 256 * m ^ 6 * (captured F u).card := by ring
 
+def linkedCut (z : ℕ) (p : ℕ × ℕ) : CutTriple := (p.1, p.1 + z, p.2)
+
+def linkedBox (z : ℕ) (q : Ranks) : Finset (ℕ × ℕ) :=
+  Ico (q.second - z) q.second ×ˢ Ico q.third (q.third + z)
+
+theorem linkedBox_card {z : ℕ} {q : Ranks} (hz : z ≤ q.second) :
+    (linkedBox z q).card = z ^ 2 := by
+  simp only [linkedBox, Finset.card_product, Nat.card_Ico]
+  have h₁ : q.second - (q.second - z) = z := by omega
+  have h₂ : q.third + z - q.third = z := by omega
+  rw [h₁, h₂, pow_two]
+
+theorem linkedBox_mem {z m : ℕ} {q : Ranks} {p : ℕ × ℕ}
+    (hm : q.fourth ≤ m)
+    (hg : z ≤ q.second - q.first ∧ z ≤ q.third - q.second ∧ z ≤ q.fourth - q.third)
+    (hp : p ∈ linkedBox z q) :
+    p ∈ range m ×ˢ range m ∧ linkedCut z p ∈ cutBox q := by
+  have h₁ := q.first_lt_second
+  have h₂ := q.second_lt_third
+  have h₃ := q.third_lt_fourth
+  simp only [linkedBox, linkedCut, cutBox, Finset.mem_product, Finset.mem_Ico,
+    Finset.mem_range] at hp ⊢
+  omega
+
+theorem exists_ordered_cut_cubic (F : Finset Ranks) {m : ℕ}
+    (hF : F.Nonempty) (hmpos : 0 < m) (hm : ∀ q ∈ F, q.fourth ≤ m)
+    (huniq : pairUnique F) :
+    ∃ u ∈ cutCube m, (u.1 < u.2.1 ∧ u.2.1 < u.2.2) ∧
+      u.2.1 = u.1 + (2 * F.card / (3 * m) + 1) ∧
+      4 * F.card ^ 3 ≤ 27 * m ^ 4 * (captured F u).card := by
+  let h := 2 * F.card / (3 * m)
+  let z := h + 1
+  let G := F.filter (wide h)
+  let T : Finset (ℕ × ℕ) := range m ×ˢ range m
+  have hpos : 0 < F.card := Finset.card_pos.mpr hF
+  have hlower : 3 * m * h ≤ 2 * F.card := Nat.mul_div_le _ _
+  have hl : 3 * (m * h) ≤ 2 * F.card := by simpa only [Nat.mul_assoc] using hlower
+  have hupper : 2 * F.card < (h + 1) * (3 * m) :=
+    (Nat.div_lt_iff_lt_mul (by omega : 0 < 3 * m)).mp (Nat.lt_succ_self h)
+  have hgap : 2 * F.card ≤ (3 * m) * z := by
+    change 2 * F.card ≤ (3 * m) * (h + 1)
+    rw [Nat.mul_comm (3 * m) (h + 1)]
+    exact hupper.le
+  have hbad := short_gap_card_le (h := h) F hm huniq
+  have hpart := Finset.card_filter_add_card_filter_not (s := F) (wide h)
+  have hleft : F.card ≤ 3 * G.card := by
+    change F.card ≤ 3 * (F.filter (wide h)).card
+    omega
+  have hsub : G ⊆ F := Finset.filter_subset _ _
+  have hT : T.Nonempty := ⟨(0, 0), by simp [T, hmpos]⟩
+  obtain ⟨p, _, hmax⟩ := T.exists_max_image (fun v => (captured F (linkedCut z v)).card) hT
+  have hdouble : G.card * z ^ 2 ≤ T.card * (captured F (linkedCut z p)).card := by
+    apply Finset.card_mul_le_card_mul
+      (fun (q : Ranks) (v : ℕ × ℕ) => linkedCut z v ∈ cutBox q)
+    · intro q hq
+      have hg : z ≤ q.second - q.first ∧ z ≤ q.third - q.second ∧ z ≤ q.fourth - q.third :=
+        (Finset.mem_filter.mp hq).2
+      have hz : z ≤ q.second := by omega
+      rw [← linkedBox_card hz]
+      apply Finset.card_le_card
+      intro v hv
+      exact (Finset.mem_bipartiteAbove _).mpr (linkedBox_mem (hm q (hsub hq)) hg hv)
+    · intro v hv
+      apply le_trans _ (hmax v hv)
+      apply Finset.card_le_card
+      intro q hq
+      obtain ⟨hqG, hbox⟩ := Finset.mem_filter.mp hq
+      exact Finset.mem_filter.mpr ⟨hsub hqG, hbox⟩
+  have hcount : T.card = m ^ 2 := by simp [T, Finset.card_product, pow_two]
+  rw [hcount] at hdouble
+  have hfin : 4 * F.card ^ 3 ≤ 27 * m ^ 4 * (captured F (linkedCut z p)).card := by
+    calc
+      4 * F.card ^ 3 = F.card * (2 * F.card) ^ 2 := by ring
+      _ ≤ 3 * G.card * ((3 * m) * z) ^ 2 := Nat.mul_le_mul hleft (Nat.pow_le_pow_left hgap 2)
+      _ = (27 * m ^ 2) * (G.card * z ^ 2) := by ring
+      _ ≤ (27 * m ^ 2) * (m ^ 2 * (captured F (linkedCut z p)).card) :=
+        Nat.mul_le_mul_left _ hdouble
+      _ = 27 * m ^ 4 * (captured F (linkedCut z p)).card := by ring
+  have hc : 0 < (captured F (linkedCut z p)).card := by
+    by_contra hn
+    have hz : (captured F (linkedCut z p)).card = 0 := by omega
+    rw [hz, Nat.mul_zero] at hfin
+    have hprod : 0 < 4 * F.card ^ 3 := by positivity
+    omega
+  obtain ⟨q, hq⟩ := Finset.card_pos.mp hc
+  obtain ⟨hqF, hbox⟩ := Finset.mem_filter.mp hq
+  exact ⟨_, cutBox_subset_cube (hm q hqF) hbox, cutBox_strict_order hbox, rfl, hfin⟩
+
 end FourPointLines.StripCuts
