@@ -68,8 +68,7 @@ theorem weighted (s M : ℕ) (U : ℕ → Finset ℂ) (K : ℕ → IntermediateF
     | succ j ih =>
       have lt : j < s := by omega
       have absent : p j ∉ U j := fun h => out j lt (bk j lt _ h)
-      rw [step j lt, card_insert_of_notMem absent, ih (by omega)]
-      omega
+      rw [step j lt, card_insert_of_notMem absent, ih (by omega)] <;> omega
   have ceilings := ReflectionPersistence.tower U K p s (2*M) (by omega) base step out bk ck
   have chain (j : ℕ) (js : j ≤ s) :
       (spectrum (U 0)).card + j*(U 0).card + triangular j ≤
