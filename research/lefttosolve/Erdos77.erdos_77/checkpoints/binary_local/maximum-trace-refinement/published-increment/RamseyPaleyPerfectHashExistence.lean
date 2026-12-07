@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
 import RamseyPaleyPerfectHash
 
 namespace Erdos77PaleyPerfectHash
@@ -9,9 +15,25 @@ open scoped BigOperators
 private def badFive : Finset (Fin 5 → Fin 5) :=
   univ.filter (fun c => ¬ Function.Surjective c)
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem badFive_card : badFive.card = 3005 := by decide +kernel
+private theorem badFive_card : badFive.card = 3005 := by
+  classical
+  let onto := fun f : Fin 5 → Fin 5 => Function.Surjective f
+  let e : {f : Fin 5 → Fin 5 // onto f} ≃ Equiv.Perm (Fin 5) :=
+    { toFun := fun f => Equiv.ofBijective f.val ⟨Finite.injective_iff_surjective.mpr f.property, f.property⟩
+      invFun := fun f => ⟨f,f.surjective⟩
+      left_inv := fun _ => rfl
+      right_inv := fun f => Equiv.ext (fun _ => rfl) }
+  have good : ((univ : Finset (Fin 5 → Fin 5)).filter onto).card = 120 := by
+    rw [← Fintype.card_subtype]
+    calc
+      _ = Fintype.card (Equiv.Perm (Fin 5)) := Fintype.card_congr e
+      _ = 120 := by rw [Fintype.card_perm, Fintype.card_fin]; decide
+  have h := Finset.card_filter_add_card_filter_not (s := (univ : Finset (Fin 5 → Fin 5))) onto
+  change ((univ : Finset (Fin 5 → Fin 5)).filter onto).card + badFive.card =
+    (univ : Finset (Fin 5 → Fin 5)).card at h
+  rw [good] at h
+  have hc : (univ : Finset (Fin 5 → Fin 5)).card = 3125 := by simp
+  omega
 
 private noncomputable def bad {m : ℕ} (g : Fin 5 ↪ Fin m) : Finset (Fin m → Fin 5) :=
   univ.filter (fun c => ¬ Function.Surjective (fun i => c (g i)))
@@ -32,7 +54,6 @@ theorem column_count {m : ℕ} (g : Fin 5 ↪ Fin m) :
     ext f
     simp only [bad, badFive, mem_filter, mem_univ, true_and, mem_map_equiv,
       Equiv.symm_symm, mem_product, and_true]
-    change (¬ Function.Surjective (fun i => f (g i))) ↔ ¬ Function.Surjective (E f).1
     rw [show (E f).1 = (fun i => f (g i)) from funext (eval f)]
   have allcols : 5^m = 3125 * Fintype.card (C → Fin 5) := by
     calc
