@@ -1,0 +1,33 @@
+import WilsonPartitionLower
+import WilsonFreeEnergy
+import WilsonLocalEnergy
+import WilsonContinuumOrder
+import WilsonSiteTranslations
+import WilsonTokenSelection
+import WilsonConditionalDensity
+#print axioms W9061591.WilsonFreeEnergy.action_one
+#print axioms W9061591.WilsonFreeEnergy.action_continuous
+#print axioms W9061591.WilsonFreeEnergy.identity_neighborhood
+#print axioms W9061591.WilsonFreeEnergy.partition_lower_bound
+#print axioms W9061591.WilsonFreeEnergy.exponential_tilt
+#print axioms W9061591.WilsonFreeEnergy.energy_le_free_energy
+#print axioms W9061591.WilsonLocalEnergy.incident_card
+#print axioms W9061591.WilsonLocalEnergy.unchanged_plaquette
+#print axioms W9061591.WilsonLocalEnergy.energy_oscillation
+#print axioms W9061591.WilsonLocalEnergy.boltzmann_local_comparison
+#print axioms W9061591.WilsonContinuum.eventually_suitable
+#print axioms W9061591.WilsonContinuum.converges_subsequence
+#print axioms W9061591.WilsonContinuum.converges_iff_rows
+#print axioms W9061591.WilsonTranslations.shift_apply
+#print axioms W9061591.WilsonTranslations.plaquette_shift
+#print axioms W9061591.WilsonTranslations.energy_shift
+#print axioms W9061591.WilsonTranslations.prior_shift
+#print axioms W9061591.WilsonTranslations.law_shift
+#print axioms W9061591.WilsonTranslations.site_integral_eq
+#print axioms W9061591.WilsonConstruction.retoken_regular
+#print axioms W9061591.WilsonConstruction.retoken_finiteMoment
+#print axioms W9061591.WilsonConstruction.retoken_smear
+#print axioms W9061591.WilsonConstruction.retoken_converges
+#print axioms W9061591.WilsonLocalEnergy.normalized_bounds
+#print axioms W9061591.WilsonLocalEnergy.linkWeight_continuous
+#print axioms W9061591.WilsonLocalEnergy.conditional_density_bounds
