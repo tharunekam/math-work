@@ -80,14 +80,17 @@ def solve_locked(order, first, folder):
             draft = Path(temporary) / "packet.gz"
             child = subprocess.run([*NODE, "generate", str(draft), str(order), *map(str, prefix)],
                                    capture_output=True, text=True)
+            if child.returncode == 0:
+                child = subprocess.run([*NODE, "replay", str(draft)],
+                                       capture_output=True, text=True)
             if child.returncode:
-                recover = (child.returncode in (-9, 137) or "search budget left a prefix of depth" in child.stderr
-                           or "heap out of memory" in child.stderr.lower())
-                if not recover or len(prefix) >= order - 3:
+                resource_failure = (child.returncode in (-9, 137)
+                                    or "search budget left a prefix of depth" in child.stderr
+                                    or "heap out of memory" in child.stderr.lower())
+                if not resource_failure or len(prefix) == order - 1:
                     raise RuntimeError(f"{prefix}: {child.returncode} {child.stderr[-900:]}")
             else:
-                checked = subprocess.run([*NODE, "replay", str(draft)], capture_output=True, text=True, check=True)
-                row = json.loads(checked.stdout)
+                row = json.loads(child.stdout)
                 draft_receipt = Path(temporary) / "receipt.json"
                 write_json(draft_receipt, row)
                 if read_verified(draft, draft_receipt, order, prefix) is None:
