@@ -1,0 +1,7 @@
+# Two-coordinate frequency obstruction
+
+For (n\ge2), put (L=6(n-1)+1), choose a prime (p>6(n-1)(1+L)), and define the heavy-domain model (A=\{i+Lj:0\le i,j<n\}\) in the prime cyclic group. Send (i+Lj) to its high digit (j). Equality of two sixfold input sums is equality of their natural integer lifts. Reduction modulo (L) determines the total first digit and then determines the total second digit. Thus the map is six-Freiman, vanishes at zero and obeys exact addition wherever a sum remains in its domain.
+
+Every scalar affine function on the entire cyclic group agrees with this map at most (n) times: at nonzero slope each second digit determines at most one first digit, and a constant selects a single second digit. The domain contains (n^2) points. Bertrand's postulate gives a choice of prime (p<2(6(n-1)(L+1)+1)), so the input domain has density bounded below independently of (n), yet the maximum fraction of its inputs explained by a global scalar affine map is at most (1/n).
+
+The independent finite checker enumerates all affine functions for (n=6,L=31,p=1009), and all possible sixfold digit-sum pairs. Run it with `node checkers/rank-two-frequency.js`. The accompanying receipt records 36 inputs, 961 sums, 1,018,081 lines, and greatest agreement 6. The Lean file states the general no-carry and incidence lemmas; its full Mathlib kernel check is pending. The example motivates retaining the local Bohr domain in the higher-order model.
