@@ -25,3 +25,21 @@ All charges on the left compete for a *single* palette, including sites chosen f
 For an integer threshold H≥0, a set O of s old sites in [0,h], and high edges oriented with 0<y−z≤H−h, this yields the exact one-sided estimate s times the number of selected edges ≤ H+1−|A∩[0,H]|. It holds with any number of high shells. Fractional weights also follow by summing the per-value multiplicities against any nonnegative weight on P. These finite inequalities hold without a cubic growth hypothesis.
 
 The independent exhaustive replay `checkers/mixed-shell-charge.js` inspects every nonempty subset of [0,16] and its unordered triples including repetitions. Exactly 967 subsets satisfy B₃. Across them it checks 16,712 ordered proper records, 6,824 singleton fibers, and 4,944 double fibers. Imposing x≤y leaves exactly one record in each of the 11,768 occupied fibers. Every occupied value avoids its original set.
+
+## Exact mixed Fourier identity
+
+Write S_F(t)=∑_{x∈F} exp(2πitx). For pairwise disjoint high shells H_j and old sets O_j⊆A∖H_j, the Fourier coefficients of
+
+    S_{O_j}(t) ( |S_{H_j}(t)|² − |H_j| )
+
+are the indicators of the proper signed outputs from shell j. All outputs within that shell are distinct, and different shells have disjoint output sets. Parseval therefore gives the identity
+
+    ∫₀¹ |∑_j c_j S_{O_j}(t)(|S_{H_j}(t)|²−|H_j|)|² dt
+      = ∑_j |c_j|² |O_j| |H_j| (|H_j|−1).
+
+These polynomials are also orthogonal to S_F for every finite F⊆A. More generally, for arbitrary complex site weights f_j on the old sites and g_j,h_j on the high sites, replace the centered product by S_{f_j}(S_{g_j}·conj(S_{h_j})−⟨g_j,h_j⟩). Its squared norm is exactly
+
+    (∑_{x∈O_j}|f_j(x)|²)
+    · [ (∑_{y∈H_j}|g_j(y)|²)(∑_{z∈H_j}|h_j(z)|²) − ∑_{y∈H_j}|g_j(y)h_j(y)|² ].
+
+The cross-shell inner products remain zero with arbitrary separate coefficients. This follows before any analytic approximation since each nonzero Fourier coefficient is one product of three input-site coefficients.
