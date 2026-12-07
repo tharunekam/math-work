@@ -40,6 +40,10 @@ function buildMarkedLP(row,shape,Pcurve){
  inequality(neg,(base-79)*counts[g]+credit+maxHole,'minimum physical degree '+g);}
  return {A,b:B,c:obj,upper:caps,labels};
 }
+module.exports={buildMarkedLP};
+if(require.main===module){
 const fs=require('node:fs'),path=require('node:path'),rd=p=>JSON.parse(fs.readFileSync(path.join(__dirname,p),'utf8'));
 const p=rd('../../two-outsider-profiles/bounds.json').P,expect=new Set(rd('remaining.json').map(q=>JSON.stringify(q)));
 for(const [r,s,num,den,terms] of rd('rooted-certificates.json')){if(!expect.delete(JSON.stringify([r,s])))throw Error('coverage');const m=buildMarkedLP(r,s,p),res=m.c.map(()=>0n);let z=0n;for(const [i,v] of terms){if(!Number.isInteger(v)||v<0)throw Error('multiplier');z+=BigInt(m.b[i])*BigInt(v);for(let j=0;j<res.length;j++)res[j]-=BigInt(m.A[i][j])*BigInt(v);}for(let j=0;j<res.length;j++)if(res[j]>0n)z+=res[j]*BigInt(m.upper[j]);if(z!==BigInt(num)||z>=0n)throw Error('Farkas check');}if(expect.size)throw Error('missing');console.log(JSON.stringify({additional:9,ordinaryCoreLower:332}));
+
+}

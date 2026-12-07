@@ -1,0 +1,43 @@
+name: W67 marked 332-edge core certificates
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [.github/workflows/w67-marked-332-projection.yml]
+permissions:
+  contents: read
+jobs:
+  certificate:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/prescribed-eighteen/intersection-profiles/linear332
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/prescribed-eighteen/intersection-profiles/linear331/rooted.cjs
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/prescribed-eighteen/two-outsider-profiles/bounds.json
+      - name: Install numerical certificate finder
+        run: |
+          python3 -m venv "$RUNNER_TEMP/marked-332"
+          "$RUNNER_TEMP/marked-332/bin/pip" --disable-pip-version-check install scipy==1.15.3
+      - name: Test coarse and full projections and verify integer multipliers
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p receipts
+          "$RUNNER_TEMP/marked-332/bin/python" research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/prescribed-eighteen/intersection-profiles/linear332/highs.py "$SHARD" "receipts/shard-$SHARD.jsonl"
+      - name: Preserve complete or partial certificates
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marked-332-${{ github.run_id }}-${{ matrix.shard }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
