@@ -1,0 +1,3 @@
+import ByteCertified
+#print axioms A257926Finite.primePrefix_correct
+#check A257926Finite.primePrefix_correct
