@@ -5,13 +5,22 @@ import re
 import sys
 
 out = Path(sys.argv[1])
-trace = (out / "bridge.log").read_text()
-match = re.search(r"published_majorant' depends on axioms:\s*\[([^\]]*)\]", trace, re.S)
-if not match:
-    raise ValueError("missing transitive axiom report for published_majorant")
-axioms = sorted(x.strip() for x in match[1].split(",") if x.strip())
-extra = sorted(set(axioms) - {"propext", "Classical.choice", "Quot.sound"})
-result = {"lane": sys.argv[2], "elaboration_exit": 0, "axioms": axioms, "additional_axioms": extra,
+def check(path, name):
+    trace = (out / path).read_text()
+    match = re.search(re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]", trace, re.S)
+    if match:
+        return sorted(x.strip() for x in match[1].split(",") if x.strip())
+    if re.search(re.escape(name) + r"' does not depend on any axioms", trace):
+        return []
+    raise ValueError("missing actual axiom report for " + name)
+
+audit = {"published_majorant": check("bridge.log", "published_majorant")}
+if sys.argv[2] == "target":
+    for theorem in ("registered_clique", "registered_extremum", "registered_limit"):
+        audit[theorem] = check("endpoint.log", theorem)
+permitted = {"propext", "Classical.choice", "Quot.sound"}
+extra = sorted(set().union(*(set(row) for row in audit.values())) - permitted)
+result = {"lane": sys.argv[2], "elaboration_exit": 0, "axioms": audit, "additional_axioms": extra,
           "eligible_on_this_toolchain": not extra and sys.argv[2] == "target"}
 (out / "axiom-audit.json").write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result))

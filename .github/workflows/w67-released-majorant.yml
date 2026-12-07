@@ -33,14 +33,18 @@ jobs:
           out="$GITHUB_WORKSPACE/results"
           src="worker/research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/external-release"
           mkdir "$out"
-          cp "$src"/{RetainedMajorant.lean,request.json} "$out/"
+          cp "$src"/{RetainedMajorant.lean,RegisteredEndpoint.lean,request.json} "$out/"
           test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C release rev-parse HEAD)" = 28b83b6f215cb886d2abdc89b33fdae3f17a7e3f
-          cp "$src/RetainedMajorant.lean" release/RetainedMajorant.lean
+          cp "$src"/{RetainedMajorant.lean,RegisteredEndpoint.lean} release/
           cd release
           if [ "$LANE" = target ]; then
             echo leanprover/lean4:v4.33.1 > lean-toolchain
             sed -i 's/@ "v4.27.0"/@ "0df444a360eaa60ab8c11dca51a86af692955474"/' lakefile.lean
+            cat >> lakefile.lean <<'EOF'
+          require formal_conjectures from git
+            "https://github.com/google-deepmind/formal-conjectures.git" @ "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          EOF
           fi
           elan_installer="$RUNNER_TEMP/w67-elan"
           mkdir -p "$elan_installer"
@@ -57,7 +61,7 @@ jobs:
           export PATH="$compiler_bin:$PATH"
           lean --version | tee "$out/lean-version.txt"
           lake --version > "$out/lake-version.txt"
-          if [ "$LANE" = target ]; then lake update mathlib 2>&1 | tee "$out/update.log"; fi
+          if [ "$LANE" = target ]; then lake update mathlib formal_conjectures 2>&1 | tee "$out/update.log"; fi
           lake exe cache get 2>&1 | tee "$out/cache.log"
           cp lean-toolchain lake-manifest.json "$out/"
           git -C .lake/packages/mathlib rev-parse HEAD | tee "$out/mathlib.txt"
@@ -76,6 +80,13 @@ jobs:
           cd release
           printf '%s\n' 'lake build LeanFlagAlgebras.Core.Examples.FullSevenConverged.TetrahedronDifferential' > "$out/commands.txt"
           printf '%s\n' 'lake env lean RetainedMajorant.lean' >> "$out/commands.txt"
+          if [ "$LANE" = target ]; then
+            test "$(git -C .lake/packages/formal_conjectures rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+            echo "lake build LeanFlagAlgebras.Core.Examples.FullSevenConverged.TetrahedronExtremal FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite" >> "$out/commands.txt"
+            lake build LeanFlagAlgebras.Core.Examples.FullSevenConverged.TetrahedronExtremal FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite 2>&1 | tee "$out/endpoint-build.log"
+            echo "lake env lean RegisteredEndpoint.lean" >> "$out/commands.txt"
+            lake env lean RegisteredEndpoint.lean 2>&1 | tee "$out/endpoint.log"
+          fi
           lake build LeanFlagAlgebras.Core.Examples.FullSevenConverged.TetrahedronDifferential 2>&1 | tee "$out/build.log"
           lake env lean RetainedMajorant.lean 2>&1 | tee "$out/bridge.log"
           printf '0\n' > "$out/bridge-exit.txt"
