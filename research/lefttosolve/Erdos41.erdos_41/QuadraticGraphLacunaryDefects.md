@@ -41,6 +41,16 @@ Ruzsa's triangle inequality with intermediate set $-hH$ gives
 $$|(2br+h)H-2brH|\le\frac{|(2br+2h)H|\,|(2br+h)H|}{|hH|}.$$
 Since $0\in H$, $|hH|\ge\binom{n+h-1}{h}$ and $|kH|\le(k+1)|kG|$. This yields $|kG|\ge \binom{n+h-1}{h}\sqrt{\binom{L}{r}}/(k+1)$ with $k=2br+2h$. Taking $r=2s$ proves the logarithmic power bound. Taking $r=\lfloor L/2\rfloor$ also gives polynomial growth beyond $n^h$ at a dilation $k=O(\log n)$.
 
+## Growth already at the first nonunique order
+
+Set $K_0=|(h+1)G|/|hG|$. Plünnecke's inequality applied to the two sets $hG$ and $G$ gives a nonempty subset $X\subset hG$ with $|X+kG|\le K_0^k|X|$ for every fixed positive $k$ (one may also use the minimal-expansion subset). As $|kG|\le|X+kG|$ and $|hG|=\binom{n+h-1}{h}$ by $B_h$, the preceding estimate gives
+$K_0^{2br+2h}\ge\frac{\sqrt{\binom Lr}}{2br+2h+1}.$
+Given any $\beta<1/(4b)$, take a fixed $r$ with $r/(4br+4h)>\beta$. Thus
+$|(h+1)G|\gg_{\beta,h,d,D}n^h(\log n)^\beta.$
+For the expansion inequality, see G. Petridis, [Plünnecke’s inequality](https://doi.org/10.1017/S096354831100037X), or its [minimal-growth lemma](https://arxiv.org/abs/1101.3507).
+
+The ordinary physical $(h+1)$-sum occupies at most $(h+1)Dn^h+1$ integer values. In particular, some fixed physical total admits $\gg(\log n)^\beta$ different sums of the $d$-th powers. For $h=3,d=2$ this happens already among quadruples. This asserts multiplicity of distinct squared totals. It makes no estimate for the energy of each resulting fibre.
+
 ## Progression rank
 
 Suppose $G\subset P=x_0+\sum_{j=1}^R[0,L_j-1]v_j$ with $\prod L_j\le K n^h$. For $U,V\ge0$, all of $UH-VH$ is contained in
@@ -50,3 +60,11 @@ $$\binom{L}{\lfloor L/2\rfloor}\le h!K(4br+h+1)^{R+1}.$$
 The left side is at least $2^L/(L+1)$. Taking logarithms finishes the rank estimate.
 
 The hypothesis concerns all prefix ranks, as needed for the uniform bounded additive basis. A separate Vandermonde-index estimate in [SharpPhysicalMomentLatticeIndex.md](SharpPhysicalMomentLatticeIndex.md) uses the diameter of a single $B_h$ block and controls ordinary rank-$d$ progressions for the full moment graph.
+
+## Uniform reduction of the marked height modulo a variable modulus
+
+For $M\ge2$, write $G_M=\{(a,a^d\bmod M):a\in A\}\subset\mathbb Z\times(\mathbb Z/M\mathbb Z)$. The same proof gives, for every fixed $\beta<1/(4b)$,
+$$|(h+1)G_M|\gg_{h,d,D,\beta}n^h\bigl(1+\log\min(n,M^{1/(hd)})\bigr)^\beta.$$
+Indeed retain just the positive heights arising from ranks $m_i$ with $D^dm_i^{hd}<M/2$. Every subset sum of all retained heights is less than $M$, since consecutive heights grow by a factor exceeding four. Their distinctness therefore survives reduction. The product injection still uses the entire $hG_M$ and all $n$ physical sites. Ruzsa and Plünnecke apply in this abelian group without modification. Bounded small values of $n$ or $M$ follow by using $hG_M\subset(h+1)G_M$.
+
+In particular, for sufficiently long rows with a fixed prefix cap, a modulus preserving the $d$-th power total of every physically equal $(h+1)$-fold sum is bounded in terms of $h,d,D$. More generally if every physical $(h+1)$-sum has at most $J$ possible marked totals modulo $M$, the same uniform bound on $M$ holds with dependence on $J$. The abelian group and the integer modulus can change with the row.
