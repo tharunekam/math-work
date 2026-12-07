@@ -65,7 +65,8 @@ function max(...xs){return xs.map(x=>q(x)).reduce((a,b)=>le(a,b)?b:a);}
 function explow(x,k){let a=q(1),b=a;for(let i=1;i<=k;i++){a=div(mul(a,x),i);b=add(b,a);}return b;}
 function expup(x,k){const a=div(mul(power(x,k+1)),Array.from({length:k+1},(_,i)=>BigInt(i+1)).reduce((a,b)=>a*b,1n));return up(add(explow(x,k),div(a,sub(1,div(x,k+2)))));}
 const m=q(2544,1000),l=q(1083,1000),e=q(1100,1000),V0=q(3646,1000),lambda0=q(501,1000);
-function cell(N,r,rawFloor,low,high){
+const regionalSupport=require("./natural-schatten-tangents").verify(67,69);
+function cell(N,r,rawFloor,low,high,varianceLow,varianceHigh,rawGain){const rawF=min(sqrtup(div(mul(2,q(1643,100),high),N)),sqrtup(mul(varianceHigh,high)));
  const rho=up(sqrtup(div(high,N))),dr=up(sqrtup(high)),ratio=up(cubert(div(high,N)));
  const minRow=down(sub(1,div(mul(q(294,100),high),N)));
  const maxRow=up(add(add(1,div(mul(10,high),N)),mul(2,m,e,q(656,1000),power(ratio,2))));
@@ -107,8 +108,8 @@ function cell(N,r,rawFloor,low,high){
  const naturalEnergy=q(590055710,1000000000);
  sumsW=min(sumsW,power(add(sqrtup(naturalEnergy),sqrtup(errorEnergy)),2));
  const mixed=up(mul(high,power(add(sqrtup(sumsW),sqrtup(mul(lambda0,varV,sumsA))),2)));
- const change=up(mul(sqrtup(mul(2,q(1643,100))),power(vmax,2),rho)),lam=up(add(sqrtup(add(add(Xfro2,power(change,2)),mul(2,mixed))),varV));
- const traceC=up(add(add(mass,varV),mul(V,sqrtup(mul(2,high)))));
+ const change=up(mul(rawF,power(vmax,2))),lam=up(add(sqrtup(add(add(Xfro2,power(change,2)),mul(2,mixed))),varV));
+ const traceC=up(add(add(mass,varV),min(mul(V,sqrtup(mul(2,high))),mul(power(vmax,2),sqrtup(mul(69,varianceHigh,high))))));
  const D=up(max(1,sub(add(mul(q(1724,1000),power(vmax,2)),mul(power(M,2),dr)),1)));
  const naturalDiff=max(sub(1,power(vmin,2)),sub(power(vmax,2),1));
  const oldRowSquare=up(power(add(add(sqrtup(q(391,1000)),mul(naturalDiff,sqrtup(q(1724,1000)))),mul(power(M,2),sqrtup(mul(2,high)),sqrtup(q(1,N)))),2));
@@ -121,14 +122,14 @@ function cell(N,r,rawFloor,low,high){
  const globalTiers=[{"z":20,"l":975,"h":1007,"s":98494,"g":[334848,239946,187257,157112,140638,133643,134137]},{"z":24,"l":971,"h":1008,"s":102962,"g":[338827,244759,193595,166010,153563,152584,162191]},{"z":28,"l":968,"h":1010,"s":106192,"g":[344236,251058,201766,177608,170989,179645,204448]},{"z":32,"l":964,"h":1011,"s":110347,"g":[348247,255957,208632,188094,187753,206952,249156]},{"z":35,"l":961,"h":1012,"s":113352,"g":[351814,260375,214531,196608,200642,226807,280795]},{"z":40,"l":957,"h":1014,"s":117218,"g":[358041,268273,226013,215052,231881,281147,375104]},{"z":45,"l":953,"h":1016,"s":120928,"g":[364388,276575,238709,236692,270762,351821,505363]},{"z":50,"l":949,"h":1019,"s":124485,"g":[372504,286400,252985,260667,314434,433952,661703]},{"z":55,"l":944,"h":1021,"s":128734,"g":[379414,295536,266502,284761,360795,525266,842890]},{"z":60,"l":940,"h":1023,"s":131980,"g":[386133,305107,283087,315198,419427,640655,1071874]}];const activeGlobal=globalTiers.filter(c=>le(high,q(c.z,1000))&&le(q(c.l,1000),vmin)&&le(vmax,q(c.h,1000)));for(const g of activeGlobal)chosen.push({u:Array(7).fill(1000000000),g:g.g.map(x=>Math.ceil(x/1000))});
  const cubeUpperBound=activeGlobal.reduce((u,a)=>min(u,q(a.s,1000000)),q(1,2));
  const rowSquare=up(chosen.reduce((v,c)=>min(v,q(c.u[0],1000)),min(oldRowSquare,rawRow)));
- const gF=sqrtup(div(mul(2,q(1643,100),high),N)),gV=sqrtup(div(mul(q(391,1000),deltaSq),N));
+ const gF=rawF,gV=sqrtup(div(mul(q(391,1000),deltaSq),N));
  const v4err=mul(add(2,naturalDiff),add(2,t),gV);
  const Fsigned=up(add(sqrtup(add(add(Xfro2,power(change,2)),add(div(mul(2,q(333,100),high),N),mul(2,v4err,gF)))),varV));
  const finiteF=chosen.reduce((v,c)=>min(v,sqrtup(q(c.g[0],1000))),min(lam,Fsigned)); const h=max(finiteF,div(rowSquare,D));
  const cross=up(add(add(mul(V,power(M,2)),mul(2,power(M,3),tv)),add(mul(power(M,2),power(edge,2)),mul(M,add(tv,edge)))));
  const crossLow=down(sub(sub(mul(q(30985,100000),power(vmin,4)),mul(2,power(vmax,2),lambda0,varV)),div(mul(2,cross,high),N)));
 
- const x=opx,z=mul(sqrtup(q(25587,1000)),power(vmax,2),rho),signedOp=mul(sqrtup(q(25550,1000)),power(vmax,2),rho);
+ const x=opx,z=mul(sqrtup(q(25587,1000)),rho,power(vmax,2)),signedOp=mul(min(rawF,mul(sqrtup(q(25550,1000)),rho)),power(vmax,2));
  const topOdd=min(mul(lambda0,power(vmax,2)),add(lambda0,div(mul(1,spv,high),N)));
  const topEven=min(mul(q(235,1000),power(vmax,2)),add(q(235,1000),div(mul(spv,high),N)));
  const mixOdd=up(mul(high,power(add(sqrtup(q(314467880,1000000000)),sqrtup(errorEnergy)),2)));
@@ -232,23 +233,24 @@ function cell(N,r,rawFloor,low,high){
  const Qraw=q(50,100),prefixRaw=add(mul(q(221,1000),high,power(ratio,2)),div(high,6*N*N)),rowVariation=add(div(sqrtup(add(mul(125,prefixRaw),div(mul(121,power(high,2)),4))),N),div(mul(2,power(m,2),sqrtup(div(q(1643,100),N)),high),N));
  const Hnorm=div(sqrtup(mul(Qraw,add(Qraw,sub(mul(2,maxRow),1)))),N);
  const trueSecond=down(sub(q(31122,100000),add(div(mul(q(339,100),high),N),add(mul(4,add(div(mul(q(31134,100000),sminus,high),N),add(mul(q(8,100),sqrtup(div(deltaSq,N))),mul(sqrtup(deltaSq),rowVariation)))),mul(2,Hnorm,deltaSq)))));
+ const sigmaInput=regionalSupport.powers;function powerSupport(t){const a=sigmaInput[2*t-1].map(v=>q(v,10000000000000));const lowering=add(mul(2,add(div(mul(a[1],sminus,high),N),mul(a[2],sqrtup(div(deltaSq,N))))),add(mul(a[5],high,sqrtup(deltaSq)),div(mul(a[4],maxRow,deltaSq),N)));const raw=div(mul(a[3],le(a[3],0)?high:low),2);return down(add(a[0],mul(2*t,sub(raw,lowering))));}
  const dd=[q(1)];let lead=q(1);const maximumOrder=69;let lowerFalling=q(1);
  for(let j=1;2*j<=r;j++){
-   let acc=mul(max(trueSecond,dual,tpLower,crossLow,power(sp,2),mul(power(vmin,4),sub(q(31122,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
+   let acc=mul(max(trueSecond,add(powerSupport(1),power(max(0,sub(mul(power(vmin,2),sub(sqrtup(mul(varianceLow,low)),q(1,1000000000))),mul(add(2,t),sqrtup(div(mul(q(1391,1000),deltaSq),N))))),2)),dual,tpLower,crossLow,power(sp,2),mul(power(vmin,4),sub(q(31122,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
    for(let t=2;t<=j;t++){
      const base=mul(q(6529,100000),power(q(6529,31134),t-2));
      const loss=div(mul(2*t,q(212,10),power(lambda0,2*t-3),high),N);
      const low=mul(power(vmin,4*t),sub(base,loss));
-     acc=add(acc,mul(max(power(sp,2*t),low),dd[j-t]));
+     acc=add(acc,mul(max(power(sp,2*t),low,powerSupport(t)),dd[j-t]));
    }
    dd[j]=div(acc,2*j);lowerFalling=mul(lowerFalling,q(maximumOrder*maximumOrder,(maximumOrder-2*j+1)*(maximumOrder-2*j+2)));
    lead=add(lead,mul(lowerFalling,dd[j]));
  }
  const normalized=down(sub(sub(lead,adverse),tail));
  check(le(0,normalized),"positive stochastic permanent");
- const gain=le(q(48,1000),low)?q(1406,1000):le(q(40,1000),low)?q(1393,1000):le(q(32,1000),low)?q(1383,1000):le(q(22,1000),low)?q(1374,1000):le(q(20,1000),low)?q(1368,1000):le(q(18,1000),low)?q(1360,1000):le(q(16,1000),low)?q(1355,1000):q(1339,1000);
- const endpoint=down(mul(normalized,explow(mul(low,sub(gain,q(1,256))),5)));
- return {lead,restSquare,eig,evenCap,xiSound,rowSquare,f2:power(finiteF,2),trueSecond,tpLower,dd,endpoint,normalized,adverse:up(adverse),tail,scaleLow,lam,traceC,eta,peak,deltaAmp,vmin,vmax};
+ const oldGain=le(q(48,1000),low)?q(1406,1000):le(q(40,1000),low)?q(1393,1000):le(q(32,1000),low)?q(1383,1000):le(q(22,1000),low)?q(1374,1000):le(q(20,1000),low)?q(1368,1000):le(q(18,1000),low)?q(1360,1000):le(q(16,1000),low)?q(1355,1000):q(1339,1000);
+ const b2=add(mul(34,add(mul(q(221,1000),high,power(ratio,2)),div(high,6*N*N))),div(mul(50,power(high,2)),N)),kappa=sub(sub(div(1,power(vmax,2)),q(235,1000)),min(rawF,mul(sqrtup(q(25587,1000)),rho)));check(le(q(1,100),kappa),"capacity quadratic");const gain=max(oldGain,sub(rawGain,div(b2,mul(kappa,low))));const endpoint=down(mul(normalized,explow(mul(low,sub(gain,q(1,256))),5)));
+ return {gain,lead,restSquare,eig,evenCap,xiSound,rowSquare,f2:power(finiteF,2),trueSecond,tpLower,dd,endpoint,normalized,adverse:up(adverse),tail,scaleLow,lam,traceC,eta,peak,deltaAmp,vmin,vmax};
 }
 
 
@@ -260,10 +262,9 @@ function verify(prices,globalTiers,table){
  for(const t of hh){const r=prices.find(v=>same(v,t));check(r&&r.order[0]<=67&&r.order[1]>=69,"order-specific assignment");const rows=r.rows.filter(v=>v.order>=67&&v.order<=69);check(rows.length===3&&rows.every((v,i)=>v.order===i+67),"row moment coverage");for(const v of rows)for(let j=0;j<7;j++)check(v.upper[j]<=t.u[j]&&v.globalUpper[j]<=t.g[j],"scaled moment");}
  for(const t of gg){const r=globalTiers.find(v=>same(v,t));check(r&&r.first<=67&&r.last>=69&&r.unit===1000000,"global assignment");const rows=r.rows.filter(v=>v.order>=67&&v.order<=69);check(rows.length===3&&rows.every((v,i)=>v.order===i+67),"global moment coverage");for(const v of rows){check(v.signedThird<=t.s,"signed third");for(let j=0;j<7;j++)check(v.absolute[j]<=t.g[j],"absolute moment");}}
  check(table.first===ref.first&&table.last===ref.last&&table.tableUnit===ref.tableUnit&&table.curvatureUnit===ref.curvatureUnit,"transport input");for(let j=3;j<=24;j++)check(table.regular[j]<=ref.regular[j]&&table.curvature[j]<=ref.curvature[j],"transport moment");
- const goal=q(1192675,1000000),edges=[2100,2200,2400,2500,2800,3000,3200,3500,4000,4500,5000,5200,5400];let at=2049,worst=q(3),ix=0,cells=0;
- while(at<5400){let hi=Math.min(at+(at<2200?4:24),...edges.filter(z=>z>at)),best;
-  for(;;){best=q(0);for(const r of [12,13,14,10]){const z=cell(67,r,q(64573663,1000000000),q(at,100000),q(hi,100000));if(le(best,z.endpoint))best=z.endpoint;if(le(goal,best))break;}if(le(goal,best)||hi<=at+1)break;hi=at+Math.ceil((hi-at)/2);}
-  check(le(goal,best),"medium cell "+at);if(le(best,worst)){worst=best;ix=at;}at=hi;cells++;}
- return {orders:[67,69],interval:[".02049",".054"],cells,minimumAdjusted:decimal(worst),worstLeft:ix};
+ check(regionalSupport.unit===10000000000000 && regionalSupport.rows.length===3 && regionalSupport.rows.every((r,i)=>r.n===i+67),"natural supporting traces");
+ const plan=require('./conditional-67-plan.json');check(plan.first===67&&plan.last===69,"plan dimension");
+ const cover=require('./conditional-continuous-energy').verifyRanges(plan,cell,q,le,check);
+ return {...cover,powerTraceInputs:regionalSupport};
 }
 module.exports={verify};

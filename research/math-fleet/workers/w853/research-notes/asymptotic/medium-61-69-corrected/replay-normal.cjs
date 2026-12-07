@@ -1,0 +1,10 @@
+'use strict';
+const fs = require('node:fs'),path = require('node:path'),crypto = require('node:crypto');
+const [baseArg, orderArg, outArg] = process.argv.slice(2);
+const base = path.resolve(baseArg), n = Number(orderArg);
+if (![61,64,65,67].includes(n)) throw Error('unknown group');
+const record = require(path.join(base,'cutoff-'+n+'.json'));
+const actual = require(path.join(base,'cutoff-'+n+'-medium.js')).verify(record.prices,record.moments,record.table);
+const bytes = JSON.stringify(actual)+'\n';
+fs.writeFileSync(outArg,bytes);
+console.log(n,crypto.createHash('sha256').update(bytes).digest('hex'));

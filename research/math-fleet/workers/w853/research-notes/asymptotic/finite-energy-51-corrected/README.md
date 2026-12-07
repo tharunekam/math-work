@@ -1,6 +1,6 @@
 # Order 51 after the connected-diagram and Fourier corrections
 
-This packet treats the A085807 comparison at matrix order 51. Write L=Σ(f(d)−d)² and q=L/51². The natural normalized permanent has certified upper 1.193232823259. Each reported direct shell checks a contiguous partition of the full variance interval [0,.642088] at exactly L, with the strict target on every cell.
+This packet treats the A085807 comparison at matrix order 51. Write L=Σ(f(d)−d)² and q=L/51². The natural normalized permanent has certified upper 1.193232823259. Together with the pinned small-energy and continuous proofs, this packet proves the strict comparison for every nonidentity permutation at order 51. Its finite ledger accounts for all 70 even energies from 2 through 140. Each reported direct shell checks a contiguous partition of the full variance interval [0,.642088] at exactly L, with the strict target on every cell.
 
 ## Two required repairs
 
@@ -30,3 +30,23 @@ The graph replay uses the extracted sibling finite-energy-51-first, second, and 
 The final scalar chain covers every even L from 66 through 140. At 66 an interval that failed the previous cutoff is split into subintervals of at most 250/10⁶ with identical inherited valid prices. The exact checker takes the stricter cellwise bound. No constitutive price is interpolated.
 
 The graph thresholds at 40 and 42 were also compared to the earlier frozen native proof and were exactly unchanged, so those two inherited graph-and-terminal proofs apply in full.
+
+## Containment of four additional graph shells
+
+At each of L=44,46,48,52 compute the full signed second-moment row bound and the safe local finite-site shape. The local ledger and raw primitive prices are exactly equal to the original declared-domain inputs, so the feature columns are the same. In a candidate box the true score constraints are lower threshold l, upper threshold h, and four upper bounds b,g,c,j. A newer possibly failing box is contained in a previously enumerated one when l≥l₀, h≤h₀ and its four upper bounds are componentwise no larger. check-inclusions.js replays all cells and compares the complete table to the previously finished combinatorial witness. The inclusion uses only the old graph's exhaustiveness on a stated numerical box. The old medium derivation that selected that box is irrelevant to this implication. Each of the 10,14,16,16 new boxes respectively has a verified covering witness. This completes every even shell L≤56 with the independent low-displacement proof and every even L≥66 with the natural continuous continuation. At that stage the residual energies were 58,60,62,64. Their certificates follow.
+
+## Full order-51 closure
+
+The four residual energies in the preceding historical checkpoint now have completed exact graph certificates. The exact graph searches gave these terminal counts.
+
+| Energy | Visited nodes | Residual permutations | Least log bound ×10⁷ |
+|---:|---:|---:|---:|
+| 56 | 1,387,129 | 111,126 | 14,007 |
+| 58 | 29,262 | 951 | 10,951 |
+| 60 | 89,626 | 3,868 | 21,563 |
+| 62 | 18,523 | 472 | 24,270 |
+| 64 | 1,847 | 14 | 90,919 |
+
+Each leaf satisfies the strict displacement target. Reference 12 alone suffices for every reported terminal. At 56 an independent C++ search and terminal calculation also agree exactly on all node, leaf and cut counts and on the least margin. At 58,60,62,64 the integer JS graph independently constructs stronger conditional variance thresholds. It encodes the permutation's perfect band assignment in an occupied-window/energy DAG, computes exact suffix maxima for nonnegative directions in the recorded price and supporting-plane features, activates only valid matching-prefix bounds, and verifies the exact variational repair at every unpruned leaf. The normal entry uses separately reproducible outward rational term prices, bounded safe-integer operations and exact integer checks. All complete covers are for order 51 only. The original A085807 question across every order is still open within the fleet's remaining range.
+
+Run `python3 verify-order51.py` for the scalar and graph replay. Add `--full-inputs` to reconstruct all 192 supporting planes and the 134 common interval laws in separate small processes. For a single graph call `node replay-portable-graph.js 58` after unpacking. The 31 direct higher-energy shells, the low-energy proof, original conditional boxes and the continuous q≥.054 piece are reconciled in coverage-map.json, verify-coverage.js and production-dependencies.json. The seven reflected intervals reach q=.126, three static intervals reach .180, and the reflected scaling ladder starts at L=468. The finite geometry correction applies at every cap. The positive tail of the predecessor uses the same independent static and reflection arguments. The reference centers and subset directions are recorded explicitly.

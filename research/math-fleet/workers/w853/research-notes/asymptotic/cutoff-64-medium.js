@@ -65,7 +65,8 @@ function max(...xs){return xs.map(x=>q(x)).reduce((a,b)=>le(a,b)?b:a);}
 function explow(x,k){let a=q(1),b=a;for(let i=1;i<=k;i++){a=div(mul(a,x),i);b=add(b,a);}return b;}
 function expup(x,k){const a=div(mul(power(x,k+1)),Array.from({length:k+1},(_,i)=>BigInt(i+1)).reduce((a,b)=>a*b,1n));return up(add(explow(x,k),div(a,sub(1,div(x,k+2)))));}
 const m=q(2544,1000),l=q(1083,1000),e=q(1100,1000),V0=q(3646,1000),lambda0=q(501,1000);
-function cell(N,r,rawFloor,low,high){
+const regionalSupport=require("./natural-schatten-tangents").verify(64,64);
+function cell(N,r,rawFloor,low,high,varianceLow,varianceHigh,rawGain){const rawF=min(sqrtup(div(mul(2,q(1643,100),high),N)),sqrtup(mul(varianceHigh,high)));
  const rho=up(sqrtup(div(high,N))),dr=up(sqrtup(high)),ratio=up(cubert(div(high,N)));
  const minRow=down(sub(1,div(mul(q(294,100),high),N)));
  const maxRow=up(add(add(1,div(mul(10,high),N)),mul(2,m,e,q(656,1000),power(ratio,2))));
@@ -107,8 +108,8 @@ function cell(N,r,rawFloor,low,high){
  const naturalEnergy=q(590055710,1000000000);
  sumsW=min(sumsW,power(add(sqrtup(naturalEnergy),sqrtup(errorEnergy)),2));
  const mixed=up(mul(high,power(add(sqrtup(sumsW),sqrtup(mul(lambda0,varV,sumsA))),2)));
- const change=up(mul(sqrtup(mul(2,q(1643,100))),power(vmax,2),rho)),lam=up(add(sqrtup(add(add(Xfro2,power(change,2)),mul(2,mixed))),varV));
- const traceC=up(add(add(mass,varV),mul(V,sqrtup(mul(2,high)))));
+ const change=up(mul(rawF,power(vmax,2))),lam=up(add(sqrtup(add(add(Xfro2,power(change,2)),mul(2,mixed))),varV));
+ const traceC=up(add(add(mass,varV),min(mul(V,sqrtup(mul(2,high))),mul(power(vmax,2),sqrtup(mul(64,varianceHigh,high))))));
  const D=up(max(1,sub(add(mul(q(1724,1000),power(vmax,2)),mul(power(M,2),dr)),1)));
  const naturalDiff=max(sub(1,power(vmin,2)),sub(power(vmax,2),1));
  const oldRowSquare=up(power(add(add(sqrtup(q(391,1000)),mul(naturalDiff,sqrtup(q(1724,1000)))),mul(power(M,2),sqrtup(mul(2,high)),sqrtup(q(1,N)))),2));
@@ -121,14 +122,14 @@ function cell(N,r,rawFloor,low,high){
  const globalTiers=[{"z":20,"l":975,"h":1007,"s":98526,"g":[335155,240621,188498,159255,144172,139171,142660]},{"z":24,"l":971,"h":1008,"s":102993,"g":[339112,245147,193925,166023,152850,150515,157690]},{"z":28,"l":968,"h":1010,"s":106223,"g":[344576,251553,202259,177792,170331,177283,198928]},{"z":32,"l":964,"h":1011,"s":110380,"g":[348741,256963,210135,190154,190376,209872,252305]},{"z":35,"l":961,"h":1012,"s":113383,"g":[352243,261053,215286,197095,200197,224210,273704]},{"z":40,"l":957,"h":1014,"s":117249,"g":[358550,269119,227080,216003,231972,278938,367745]},{"z":45,"l":953,"h":1016,"s":120959,"g":[364974,277620,240156,238296,271849,350839,498658]},{"z":50,"l":949,"h":1019,"s":124515,"g":[373322,288431,256731,267269,325731,454099,695842]},{"z":55,"l":944,"h":1021,"s":128766,"g":[380351,298190,273218,298549,388310,579753,949847]},{"z":60,"l":940,"h":1023,"s":132013,"g":[386975,306796,285927,319444,425156,647192,1076021]}];const activeGlobal=globalTiers.filter(c=>le(high,q(c.z,1000))&&le(q(c.l,1000),vmin)&&le(vmax,q(c.h,1000)));for(const g of activeGlobal)chosen.push({u:Array(7).fill(1000000000),g:g.g.map(x=>Math.ceil(x/1000))});
  const cubeUpperBound=activeGlobal.reduce((u,a)=>min(u,q(a.s,1000000)),q(1,2));
  const rowSquare=up(chosen.reduce((v,c)=>min(v,q(c.u[0],1000)),min(oldRowSquare,rawRow)));
- const gF=sqrtup(div(mul(2,q(1643,100),high),N)),gV=sqrtup(div(mul(q(391,1000),deltaSq),N));
+ const gF=rawF,gV=sqrtup(div(mul(q(391,1000),deltaSq),N));
  const v4err=mul(add(2,naturalDiff),add(2,t),gV);
  const Fsigned=up(add(sqrtup(add(add(Xfro2,power(change,2)),add(div(mul(2,q(333,100),high),N),mul(2,v4err,gF)))),varV));
  const finiteF=chosen.reduce((v,c)=>min(v,sqrtup(q(c.g[0],1000))),min(lam,Fsigned)); const h=max(finiteF,div(rowSquare,D));
  const cross=up(add(add(mul(V,power(M,2)),mul(2,power(M,3),tv)),add(mul(power(M,2),power(edge,2)),mul(M,add(tv,edge)))));
  const crossLow=down(sub(sub(mul(q(30985,100000),power(vmin,4)),mul(2,power(vmax,2),lambda0,varV)),div(mul(2,cross,high),N)));
 
- const x=opx,z=mul(sqrtup(q(25587,1000)),power(vmax,2),rho),signedOp=mul(sqrtup(q(25550,1000)),power(vmax,2),rho);
+ const x=opx,z=mul(sqrtup(q(25587,1000)),rho,power(vmax,2)),signedOp=mul(min(rawF,mul(sqrtup(q(25550,1000)),rho)),power(vmax,2));
  const topOdd=min(mul(lambda0,power(vmax,2)),add(lambda0,div(mul(1,spv,high),N)));
  const topEven=min(mul(q(235,1000),power(vmax,2)),add(q(235,1000),div(mul(spv,high),N)));
  const mixOdd=up(mul(high,power(add(sqrtup(q(314467880,1000000000)),sqrtup(errorEnergy)),2)));
@@ -232,10 +233,10 @@ function cell(N,r,rawFloor,low,high){
  const Qraw=q(50,100),prefixRaw=add(mul(q(221,1000),high,power(ratio,2)),div(high,6*N*N)),rowVariation=add(div(sqrtup(add(mul(125,prefixRaw),div(mul(121,power(high,2)),4))),N),div(mul(2,power(m,2),sqrtup(div(q(1643,100),N)),high),N));
  const Hnorm=div(sqrtup(mul(Qraw,add(Qraw,sub(mul(2,maxRow),1)))),N);
  const trueSecond=down(sub(q(31122,100000),add(div(mul(q(339,100),high),N),add(mul(4,add(div(mul(q(31134,100000),sminus,high),N),add(mul(q(8,100),sqrtup(div(deltaSq,N))),mul(sqrtup(deltaSq),rowVariation)))),mul(2,Hnorm,deltaSq)))));
- const sigmaInput=[null,[3112596492086,3113322419649,726949530987,-5817534974082,10000033922752,961211223026],null,[653100547592,653331772764,265260279022,-685589303012,1894526941493,125288224868],null,[157991202856,158076405223,70562313441,-151883718422,468767036424,30071018958],null,[39250681894,39280285365,17874726839,-37057053604,117082030886,7471117037],null,[9805396648,9815230910,4484426756,-9233794726,29285977946,1867689984],null,[2452304092,2455481701,1122862557,-2312006258,7327766642,467561605],null,[613442940,614454243,281054540,-579793364,1833686047,117113090]];function powerSupport(t){const a=sigmaInput[2*t-1].map(v=>q(v,10000000000000));const lowering=add(mul(2,add(div(mul(a[1],sminus,high),N),mul(a[2],sqrtup(div(deltaSq,N))))),add(mul(a[5],high,sqrtup(deltaSq)),div(mul(a[4],maxRow,deltaSq),N)));const raw=div(mul(a[3],le(a[3],0)?high:low),2);return down(add(a[0],mul(2*t,sub(raw,lowering))));}
+ const sigmaInput=regionalSupport.powers;function powerSupport(t){const a=sigmaInput[2*t-1].map(v=>q(v,10000000000000));const lowering=add(mul(2,add(div(mul(a[1],sminus,high),N),mul(a[2],sqrtup(div(deltaSq,N))))),add(mul(a[5],high,sqrtup(deltaSq)),div(mul(a[4],maxRow,deltaSq),N)));const raw=div(mul(a[3],le(a[3],0)?high:low),2);return down(add(a[0],mul(2*t,sub(raw,lowering))));}
  const dd=[q(1)];let lead=q(1);const maximumOrder=64;let lowerFalling=q(1);
  for(let j=1;2*j<=r;j++){
-   let acc=mul(max(trueSecond,dual,tpLower,crossLow,power(sp,2),mul(power(vmin,4),sub(q(31122,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
+   let acc=mul(max(trueSecond,add(powerSupport(1),power(max(0,sub(mul(power(vmin,2),sub(sqrtup(mul(varianceLow,low)),q(1,1000000000))),mul(add(2,t),sqrtup(div(mul(q(1391,1000),deltaSq),N))))),2)),dual,tpLower,crossLow,power(sp,2),mul(power(vmin,4),sub(q(31122,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
    for(let t=2;t<=j;t++){
      const base=mul(q(6529,100000),power(q(6529,31134),t-2));
      const loss=div(mul(2*t,q(212,10),power(lambda0,2*t-3),high),N);
@@ -247,9 +248,9 @@ function cell(N,r,rawFloor,low,high){
  }
  const normalized=down(sub(sub(lead,adverse),tail));
  check(le(0,normalized),"positive stochastic permanent");
- const gain=le(q(48,1000),low)?q(1406,1000):le(q(40,1000),low)?q(1393,1000):le(q(32,1000),low)?q(1383,1000):le(q(22,1000),low)?q(1374,1000):le(q(20,1000),low)?q(1368,1000):le(q(18,1000),low)?q(1360,1000):le(q(16,1000),low)?q(1355,1000):q(1339,1000);
- const endpoint=down(mul(normalized,explow(mul(low,sub(gain,q(1,256))),5)));
- return {lead,restSquare,eig,evenCap,xiSound,rowSquare,f2:power(finiteF,2),trueSecond,tpLower,dd,endpoint,normalized,adverse:up(adverse),tail,scaleLow,lam,traceC,eta,peak,deltaAmp,vmin,vmax};
+ const oldGain=le(q(48,1000),low)?q(1406,1000):le(q(40,1000),low)?q(1393,1000):le(q(32,1000),low)?q(1383,1000):le(q(22,1000),low)?q(1374,1000):le(q(20,1000),low)?q(1368,1000):le(q(18,1000),low)?q(1360,1000):le(q(16,1000),low)?q(1355,1000):q(1339,1000);
+ const b2=add(mul(34,add(mul(q(221,1000),high,power(ratio,2)),div(high,6*N*N))),div(mul(50,power(high,2)),N)),kappa=sub(sub(div(1,power(vmax,2)),q(235,1000)),min(rawF,mul(sqrtup(q(25587,1000)),rho)));check(le(q(1,100),kappa),"capacity quadratic");const gain=max(oldGain,sub(rawGain,div(b2,mul(kappa,low))));const endpoint=down(mul(normalized,explow(mul(low,sub(gain,q(1,256))),5)));
+ return {gain,lead,restSquare,eig,evenCap,xiSound,rowSquare,f2:power(finiteF,2),trueSecond,tpLower,dd,endpoint,normalized,adverse:up(adverse),tail,scaleLow,lam,traceC,eta,peak,deltaAmp,vmin,vmax};
 }
 
 
@@ -264,11 +265,9 @@ function verify(prices,globalTiers,table){
 
  const moments=require("./natural-schatten-tangents").verify(61,66),refp=[null,[3112596492086,3113322419649,726949530987,-5817534974082,10000033922752,961211223026],null,[653100547592,653331772764,265260279022,-685589303012,1894526941493,125288224868],null,[157991202856,158076405223,70562313441,-151883718422,468767036424,30071018958],null,[39250681894,39280285365,17874726839,-37057053604,117082030886,7471117037],null,[9805396648,9815230910,4484426756,-9233794726,29285977946,1867689984],null,[2452304092,2455481701,1122862557,-2312006258,7327766642,467561605],null,[613442940,614454243,281054540,-579793364,1833686047,117113090]];check(moments.unit===10000000000000,"natural power unit");
  for(const p of [1,3,5,7,9,11,13])for(let j=0;j<6;j++)check(j===0||j===3?moments.powers[p][j]>=refp[p][j]:moments.powers[p][j]<=refp[p][j],"natural supporting moments");
- const goal=q(1192755,1000000),cells=[];let worst=q(3);
- for(let L=0;1000*L<=48*64*64;L+=2){if(1000*L<=22*64*64)continue;
-  const z=q(L,64*64);let best=q(0),degree=0;
-  for(const r of [12,13,14,10]){const p=cell(64,r,q(64573663,1000000000),z,z);if(le(best,p.endpoint)){best=p.endpoint;degree=r;}if(le(goal,best))break;}
-  check(le(goal,best),"order64 signed energy "+L);if(le(best,worst))worst=best;cells.push([L,degree,decimal(best)]);
- }return {order:64,interval:[".022",".048"],integerEnergyCells:cells,leastAdjusted:decimal(worst),powerTraceInputs:moments};
+ check(regionalSupport.unit===10000000000000 && regionalSupport.rows.length===1 && regionalSupport.rows.every((r,i)=>r.n===i+64),"natural supporting traces");
+ const plan=require('./conditional-64-plan.json');check(plan.first===64&&plan.last===64,"plan dimension");
+ const cover=require('./conditional-continuous-energy').verifyRanges(plan,cell,q,le,check);
+ return {...cover,powerTraceInputs:regionalSupport};
 }
 module.exports={verify};

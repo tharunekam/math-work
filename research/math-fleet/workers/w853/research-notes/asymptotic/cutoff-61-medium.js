@@ -65,6 +65,7 @@ function max(...xs){return xs.map(x=>q(x)).reduce((a,b)=>le(a,b)?b:a);}
 function explow(x,k){let a=q(1),b=a;for(let i=1;i<=k;i++){a=div(mul(a,x),i);b=add(b,a);}return b;}
 function expup(x,k){const a=div(mul(power(x,k+1)),Array.from({length:k+1},(_,i)=>BigInt(i+1)).reduce((a,b)=>a*b,1n));return up(add(explow(x,k),div(a,sub(1,div(x,k+2)))));}
 const m=q(2544,1000),l=q(1083,1000),e=q(1100,1000),V0=q(3646,1000),lambda0=q(501,1000);
+const regionalSupport=require("./natural-schatten-tangents").verify(61,63);
 function cell(N,r,rawFloor,low,high,varianceLow,varianceHigh,rawGain){const rawF=min(sqrtup(div(mul(2,q(1643,100),high),N)),sqrtup(mul(varianceHigh,high)));
  const rho=up(sqrtup(div(high,N))),dr=up(sqrtup(high)),ratio=up(cubert(div(high,N)));
  const minRow=down(sub(1,div(mul(q(294,100),high),N)));
@@ -232,7 +233,7 @@ function cell(N,r,rawFloor,low,high,varianceLow,varianceHigh,rawGain){const rawF
  const Qraw=q(50,100),prefixRaw=add(mul(q(221,1000),high,power(ratio,2)),div(high,6*N*N)),rowVariation=add(div(sqrtup(add(mul(125,prefixRaw),div(mul(121,power(high,2)),4))),N),div(mul(2,power(m,2),sqrtup(div(q(1643,100),N)),high),N));
  const Hnorm=div(sqrtup(mul(Qraw,add(Qraw,sub(mul(2,maxRow),1)))),N);
  const trueSecond=down(sub(q(31122,100000),add(div(mul(q(339,100),high),N),add(mul(4,add(div(mul(q(31134,100000),sminus,high),N),add(mul(q(8,100),sqrtup(div(deltaSq,N))),mul(sqrtup(deltaSq),rowVariation)))),mul(2,Hnorm,deltaSq)))));
- const sigmaInput=[null,[3112596492086,3113322419649,726949530987,-5817534974082,10000033922752,961211223026],null,[653100547592,653331772764,265260279022,-685589303012,1894526941493,125288224868],null,[157991202856,158076405223,70562313441,-151883718422,468767036424,30071018958],null,[39250681894,39280285365,17874726839,-37057053604,117082030886,7471117037],null,[9805396648,9815230910,4484426756,-9233794726,29285977946,1867689984],null,[2452304092,2455481701,1122862557,-2312006258,7327766642,467561605],null,[613442940,614454243,281054540,-579793364,1833686047,117113090]];function powerSupport(t){const a=sigmaInput[2*t-1].map(v=>q(v,10000000000000));const lowering=add(mul(2,add(div(mul(a[1],sminus,high),N),mul(a[2],sqrtup(div(deltaSq,N))))),add(mul(a[5],high,sqrtup(deltaSq)),div(mul(a[4],maxRow,deltaSq),N)));const raw=div(mul(a[3],le(a[3],0)?high:low),2);return down(add(a[0],mul(2*t,sub(raw,lowering))));}
+ const sigmaInput=regionalSupport.powers;function powerSupport(t){const a=sigmaInput[2*t-1].map(v=>q(v,10000000000000));const lowering=add(mul(2,add(div(mul(a[1],sminus,high),N),mul(a[2],sqrtup(div(deltaSq,N))))),add(mul(a[5],high,sqrtup(deltaSq)),div(mul(a[4],maxRow,deltaSq),N)));const raw=div(mul(a[3],le(a[3],0)?high:low),2);return down(add(a[0],mul(2*t,sub(raw,lowering))));}
  const dd=[q(1)];let lead=q(1);const maximumOrder=63;let lowerFalling=q(1);
  for(let j=1;2*j<=r;j++){
    let acc=mul(max(trueSecond,add(powerSupport(1),power(max(0,sub(mul(power(vmin,2),sub(sqrtup(mul(varianceLow,low)),q(1,1000000000))),mul(add(2,t),sqrtup(div(mul(q(1391,1000),deltaSq),N))))),2)),dual,tpLower,crossLow,power(sp,2),mul(power(vmin,4),sub(q(31122,100000),div(mul(q(4811,100),high),N)))),dd[j-1]);
@@ -255,21 +256,6 @@ function cell(N,r,rawFloor,low,high,varianceLow,varianceHigh,rawGain){const rawF
 
 
 
-const schedules=[[2000,2500,2200,2400],[2400,2900,2400,2900],[2900,3500,2900,3500],[3500,4200,3500,4200],[4200,4800,4200,4800],[4800,5400,4800,5400]];
-function shell(j,rows){
- const [ql,qh,start,stop]=schedules[j],goal=q(119285,100000);if(!rows)rows=[61,62,63].map(n=>require("./raw-variance-assignment").pricesForVariance(n,ql,qh));
- const br=rows[0].breaks;check(br[0]===0&&rows.length===3&&rows.every((r,i)=>r.n===i+61&&r.qlo===ql&&r.qhi===qh&&r.unit===1000000&&r.breaks.join(',')===br.join(',')),"energy dual inputs");
- const top=Math.max(...rows.map(r=>r.maxVariance)),nn=br.map((_,i)=>Math.min(...rows.map(r=>r.raw[i])));check(top<=br[br.length-1]*10000,"all raw variance attained");
- let at=start,least=q(3),where=[],count=0;
- while(at<stop){let hi=Math.min(stop,at+(at<2360?15:70)),w=q(4),bin=0;
-  for(;;){w=q(4);for(let i=1;i<br.length&&br[i-1]*10000<top;i++){
-   let best=q(0);for(const degree of [12,13,14,10]){const c=cell(61,degree,q(64573663,1000000000),q(at,100000),q(hi,100000),q(br[i-1],100),q(br[i],100),q(nn[i],1000000));best=max(best,c.endpoint);if(le(goal,best))break;}
-   if(le(best,w)){w=best;bin=i;}if(!le(goal,best))break;
-  }if(le(goal,w)||hi<=at+1)break;hi=at+Math.ceil((hi-at)/2);}
-  check(le(goal,w),"joint direct cell "+at+" to "+hi+" variance "+br[bin-1]+".."+br[bin]+" value "+decimal(w));if(le(w,least)){least=w;where=[at,hi,br[bin-1],br[bin]];}at=hi;count++;
- }
- return {interval:[start,stop],unit:100000,varianceUnit:100,cells:count,min:decimal(least),worstCell:where,rows};
-}
 function verify(prices,globalTiers,table){
  const hh=[{"z":20,"l":975,"h":1007,"u":[419,319,280,330,652,1518,3748],"g":[341,256,234,279,449,893,1983]},{"z":24,"l":971,"h":1008,"u":[424,326,294,376,767,1810,4487],"g":[345,263,247,309,517,1053,2364]},{"z":28,"l":968,"h":1010,"u":[430,335,310,423,883,2102,5227],"g":[351,272,262,340,586,1214,2745]},{"z":32,"l":964,"h":1011,"u":[435,342,326,469,998,2394,5967],"g":[356,279,276,370,655,1374,3126]},{"z":35,"l":961,"h":1012,"u":[439,348,338,504,1085,2613,6521],"g":[360,285,287,393,707,1495,3412]},{"z":40,"l":957,"h":1014,"u":[446,358,359,563,1231,2978,7446],"g":[367,295,305,431,793,1696,3888]},{"z":45,"l":953,"h":1016,"u":[453,369,380,622,1376,3343,8371],"g":[373,305,323,469,879,1896,4365]},{"z":50,"l":949,"h":1019,"u":[462,381,404,682,1522,3709,9296],"g":[382,316,343,509,966,2098,4842]},{"z":55,"l":944,"h":1021,"u":[470,393,426,741,1668,4074,10221],"g":[390,327,361,547,1053,2300,5318]},{"z":60,"l":940,"h":1023,"u":[477,404,449,800,1814,4440,11146],"g":[397,337,380,586,1139,2501,5795]}],gg=[{"z":20,"l":975,"h":1007,"s":98565,"g":[335422,240970,188776,159225,143483,137303,138793]},{"z":24,"l":971,"h":1008,"s":103030,"g":[339520,246045,195668,169081,157951,158957,171258]},{"z":28,"l":968,"h":1010,"s":106262,"g":[345049,252683,204518,182026,177900,190154,220546]},{"z":32,"l":964,"h":1011,"s":110414,"g":[349168,257849,212002,193796,197148,222058,273720]},{"z":35,"l":961,"h":1012,"s":113421,"g":[352852,262544,218475,203330,211813,245600,311665]},{"z":40,"l":957,"h":1014,"s":117287,"g":[359251,270939,231137,224408,248611,310356,426625]},{"z":45,"l":953,"h":1016,"s":120993,"g":[365608,279041,243472,245459,286622,380328,556202]},{"z":50,"l":949,"h":1019,"s":124555,"g":[374061,289806,258793,271841,335738,474290,737485]},{"z":55,"l":944,"h":1021,"s":128803,"g":[381184,299848,275919,302460,393326,584922,951558]},{"z":60,"l":940,"h":1023,"s":132050,"g":[387886,308995,291610,333012,456182,715879,1224355]}],ref={"first":61,"last":69,"scaleBounds":[".93","1.05"],"displacementUpper":".16","binCount":64,"tableUnit":"100000","curvatureUnit":"100","regular":[0,0,0,46160,38459,32697,28251,24740,21919,19619,17722,16140,14807,13674,12705,11869,11143,10522,10116,9757,9448,9184,8946,8728,8528],"curvature":[0,0,0,30518,61036,138921,403255,1175285,3435285,10057884,29473595,86408155,253381142,743092135,2179391721,6392047080,18747812529,54987528281,161279534611,473036934911,1387430389391,4069373309513,11935591605718,35007444769295,102677880675161]};
  function same(t,x){return t.z===x.z&&t.scales[0]===x.l&&t.scales[1]===x.h;}
@@ -279,5 +265,9 @@ function verify(prices,globalTiers,table){
 
  const moments=require("./natural-schatten-tangents").verify(61,66),refp=[null,[3112596492086,3113322419649,726949530987,-5817534974082,10000033922752,961211223026],null,[653100547592,653331772764,265260279022,-685589303012,1894526941493,125288224868],null,[157991202856,158076405223,70562313441,-151883718422,468767036424,30071018958],null,[39250681894,39280285365,17874726839,-37057053604,117082030886,7471117037],null,[9805396648,9815230910,4484426756,-9233794726,29285977946,1867689984],null,[2452304092,2455481701,1122862557,-2312006258,7327766642,467561605],null,[613442940,614454243,281054540,-579793364,1833686047,117113090]];check(moments.unit===10000000000000,"natural power unit");
  for(const p of [1,3,5,7,9,11,13])for(let j=0;j<6;j++)check(j===0||j===3?moments.powers[p][j]>=refp[p][j]:moments.powers[p][j]<=refp[p][j],"natural supporting moments");
- return {orders:[61,63],interval:[".022",".054"],shelves:schedules.map((v,j)=>shell(j)),naturalPowerBounds:moments};}
-module.exports={verify,shell};
+ check(regionalSupport.unit===10000000000000 && regionalSupport.rows.length===3 && regionalSupport.rows.every((r,i)=>r.n===i+61),"natural supporting traces");
+ const plan=require('./conditional-61-plan.json');check(plan.first===61&&plan.last===63,"plan dimension");
+ const cover=require('./conditional-continuous-energy').verifyRanges(plan,cell,q,le,check);
+ return {...cover,powerTraceInputs:regionalSupport};
+}
+module.exports={verify};
