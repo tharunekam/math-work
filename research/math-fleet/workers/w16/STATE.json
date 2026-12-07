@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-07T17:06:19Z",
+  "updated_at": "2026-12-07T17:10:35Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -5090,14 +5090,23 @@
       "alteration_budget": {
         "verified_modules": [
           "RamseyAlterationFactorial",
-          "RamseyAlterationBudget"
+          "RamseyAlterationBudget",
+          "RamseyAlterationFinite"
         ],
-        "axiom_audits": 2,
+        "axiom_audits": 3,
         "axioms": [
           "propext",
           "Quot.sound"
         ],
-        "statement": "For k≥13, 4((k+1)^k)^2≤8^(k−1)(k!)^2. For 2t+3≤k the altered binomial budget follows from this inequality and the falling-factorial estimate. The canonical alteration corollary and finite k<13 are in progress."
+        "statement": "For k≥13, 4((k+1)^k)^2≤8^(k−1)(k!)^2. For 2t+3≤k the altered binomial budget follows from this inequality and the falling-factorial estimate. The canonical alteration corollary and finite k<13 are in progress.",
+        "finite_cases": "Every natural k<13 and each 2t+3≤k satisfies the exact integer alteration budget, with binomial computed as the falling factorial divided by k!. Stock 4.33.1 direct exit zero.",
+        "pending_precise_composition": [
+          "RamseyAlterationCriterion",
+          "RamseyAlterationThree",
+          "RamseyAlterationWidths",
+          "RamseyAlteredOrdinaryRank"
+        ],
+        "attribution": "Erdős 1961 alteration criterion, as formalized by yidiq7 in ProbMethodCombinatorics/Ramsey.lean at 12a1781f83ae71745f9bf2ca67afb717125508e5. The finite cutoff using the integer cubic and relation to ordinary matrix rank are the W16 development."
       }
     },
     "maximum_trace_ratio_pr395": {
