@@ -1,0 +1,99 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "targets": [
+    "Erdos132.CircleSignedGrid.signed_cosine_grid",
+    "Erdos132.CircleSignedGrid.signed_cube",
+    "Erdos132.CircleSignedGrid.common_grid",
+    "Erdos132.CircleSignedGrid.full_spoke_overlap"
+  ],
+  "modules": [
+    {
+      "name": "CircleGapQuadratic",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-grid/CircleGapQuadratic.lean",
+      "checkout": "evidence",
+      "blob": "176da398aa13537b15ffec9f0aa18b17c5593797",
+      "imports": []
+    },
+    {
+      "name": "CircleSignedGrid",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-grid/CircleSignedGrid.lean",
+      "checkout": "evidence",
+      "blob": "3e5176b504e4237a42968b317a7e2517b7f1d5d4",
+      "imports": []
+    },
+    {
+      "name": "CircleOrderedChains",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-grid/CircleOrderedChains.lean",
+      "checkout": "evidence",
+      "blob": "40c98d72119a15086b05128956bd80eea76a66d0",
+      "imports": [
+        "CircleSignedGrid"
+      ]
+    },
+    {
+      "name": "CircleRealTranslations",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-grid/CircleRealTranslations.lean",
+      "checkout": "evidence",
+      "blob": "b3b605b586a6db3934f9f0d73e1b41c4b474a36a",
+      "imports": [
+        "CircleOrderedChains"
+      ]
+    },
+    {
+      "name": "CircleGapCoefficients",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-cosine/CircleGapCoefficients.lean",
+      "checkout": "evidence",
+      "blob": "d86e9143baeb1e196a8470687c72ec1094994524",
+      "imports": [
+        "CircleGapQuadratic"
+      ]
+    },
+    {
+      "name": "CircleCosineTranslations",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-cosine/CircleCosineTranslations.lean",
+      "checkout": "evidence",
+      "blob": "5a4441410a8d1e4fff93330ef452282a4a954777",
+      "imports": [
+        "CircleRealTranslations",
+        "CircleGapCoefficients"
+      ]
+    },
+    {
+      "name": "CircleSignedDifferences",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleSignedDifferences.lean",
+      "blob": "59e812d691e10db1fd17183afc7a9fe5e89bfef8",
+      "imports": [
+        "CircleCosineTranslations"
+      ]
+    },
+    {
+      "name": "CircleFourSignBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleFourSignBudget.lean",
+      "blob": "9d1f339f97e5a545ad534d84b102a83401a7e19f",
+      "imports": [
+        "CircleSignedDifferences"
+      ]
+    },
+    {
+      "name": "CircleSortedPalettes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleSortedPalettes.lean",
+      "blob": "708b6f58a8126f4cf9f72eda046e8230bd9c9b24",
+      "imports": [
+        "CircleFourSignBudget"
+      ]
+    },
+    {
+      "name": "CircleFullSpokeOverlap",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleFullSpokeOverlap.lean",
+      "blob": "f3fd7e7df98de821fd2215dc59a68464c1f73dc2",
+      "imports": [
+        "CircleSortedPalettes"
+      ]
+    }
+  ]
+}

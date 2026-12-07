@@ -1,0 +1,195 @@
+{
+  "problem": "erdos-132",
+  "target": "Erdos132.FourPointTerminal.two_terminals, Erdos132.FourPointTerminal.frequent_star",
+  "statement": "Every finite set of at least four distinct planar sites realizes at least two distinct positive distances whose doubles are absent. If at most one length is rare in the canonical sense, some terminal length is frequent and realized about one site by three pairwise nonparallel displacement vectors.",
+  "scope": "Arbitrary finite real planar sites.",
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "canonical": {
+    "repo": "lefttosolve2/open-math-agents",
+    "commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+    "path": "statements/erdos-132.lean",
+    "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+    "local_path": "OMAStatements/S_erdos_132.lean"
+  },
+  "modules": [
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "module": "CollinearRare",
+      "internal_prerequisites": []
+    },
+    {
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "module": "PlanarGram",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "IncidenceBudget",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CircleIncidence",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "internal_prerequisites": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "module": "SeparatedCircles",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "internal_prerequisites": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "TwoRingGeometry",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "internal_prerequisites": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "module": "PinnedIncidences",
+      "checkout": "fleet",
+      "commit": "bd2114a9527b27e4a950710d2a00e04ae5a3691a",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "internal_prerequisites": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "module": "AffineGramCore",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/AffineGramCore.lean",
+      "commit": "f9497f1922ec3d2f6d1b947975d7fbc51e9481d2",
+      "blob": "2c381d1525ac647d78918aa1b36590e5d61abd6b",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CircleComparisonDet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircleComparisonDet.lean",
+      "commit": "3ee0c467b8026b176e0fccdc53d94f545a457489",
+      "blob": "4c749f1fcd1733f17e9eb95f9a3631394645f903",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "CommonRadiusDirections",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CommonRadiusDirections.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "c9ddfdf6257f959bc238465a994d0a8b8683cfaa",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "PlanarGram",
+        "AffineGramCore",
+        "CircleComparisonDet"
+      ]
+    },
+    {
+      "module": "TerminalAnnulus",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TerminalAnnulus.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "7ab1bcbd63ef25aeaeeb14f50b21acd462f3ac9a",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "TerminalCircleCover",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalCircleCover.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "7a38972593aad791f00ad1dc285be9d010d1587b",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalAnnulus",
+        "CircleIncidence"
+      ]
+    },
+    {
+      "module": "TerminalPacking",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalPacking.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "e4ec991b4992f763b91bd115f68852ddd3fc0f27",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalCircleCover"
+      ]
+    },
+    {
+      "module": "TerminalStarBudget",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TerminalStarBudget.lean",
+      "commit": "e4253c5686d2b242ba4480ba9deaeacc906c2775",
+      "blob": "8bafde8506196a36e98253172ca0d4879ba4e920",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "TerminalPacking",
+        "CommonRadiusDirections",
+        "PinnedIncidences",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "FourPointScaleAlgebra",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourPointScaleAlgebra.lean",
+      "blob": "5a6e52b73f18f2cab5ac798f283f63f1d8b295cb",
+      "commit": "4884b6b99b489bd126e4c3eb90ab282b1371d027",
+      "checkout": "evidence",
+      "internal_prerequisites": []
+    },
+    {
+      "module": "FourPointSeparated",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourPointSeparated.lean",
+      "blob": "80b08dd8cdbb76104908805d97b9474bdd7b327e",
+      "commit": "5eaf3399f09e9f13ca91f59c41f97342d2ad5e3c",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "FourPointScaleAlgebra",
+        "PlanarGram"
+      ]
+    },
+    {
+      "module": "FourPointScaleGap",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourPointScaleGap.lean",
+      "blob": "f1f830b3aa0115e7c7590347babe911ec0abd9fa",
+      "commit": "5eaf3399f09e9f13ca91f59c41f97342d2ad5e3c",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "FourPointSeparated"
+      ]
+    },
+    {
+      "module": "FourPointTerminal",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FourPointTerminal.lean",
+      "blob": "8ab07ac2bb0f4dd302c4248e747ff3f9234bb7d1",
+      "commit": "4884b6b99b489bd126e4c3eb90ab282b1371d027",
+      "checkout": "evidence",
+      "internal_prerequisites": [
+        "FourPointScaleGap",
+        "TerminalStarBudget",
+        "TerminalAnnulus"
+      ]
+    }
+  ],
+  "status": "The three algebraic identities are kernel-verified on native Linux. Full physical verification is pending."
+}

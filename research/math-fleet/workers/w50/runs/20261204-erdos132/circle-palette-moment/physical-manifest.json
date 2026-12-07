@@ -1,0 +1,299 @@
+{
+  "canonical_commit": "59d40954bce334e5dab6607ac79ec70648461fb2",
+  "fleet_commit": "8ca6993a9a006f69b544e6b4b966c69638c7241c",
+  "evidence_commit": "Source Git blobs below are verified at the triggering evidence commit.",
+  "targets": [
+    "Erdos132.CirclePaletteMoment.undiscretized",
+    "Erdos132.CirclePaletteMoment.palette_moment",
+    "Erdos132.CirclePaletteMoment.density_alternative",
+    "Erdos132.CirclePaletteMoment.mixed_moment",
+    "Erdos132.CirclePaletteMoment.calibrated",
+    "Erdos132.CircleSignedGrid.observed_moment_growth",
+    "Erdos132.CircleSignedGrid.rare_moment_growth"
+  ],
+  "modules": [
+    {
+      "name": "IncidenceBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IncidenceBudget.lean",
+      "blob": "7bc9ab232884c377c9ae323bddb19ab2aafeef4e",
+      "imports": []
+    },
+    {
+      "name": "CircleIncidence",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CircleIncidence.lean",
+      "blob": "dc7192b9f625e667e8a32f78e6011f9ab496ca78",
+      "imports": [
+        "IncidenceBudget"
+      ]
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "checkout": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "SeparatedCircles",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/SeparatedCircles.lean",
+      "blob": "3b8aa33ecfaef59be2b8797dd0e1567b5ab7b84a",
+      "imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "TwoRingGeometry",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean",
+      "blob": "95c7bd6b4a7af76af9e59c3c36c6a575a447cce3",
+      "imports": [
+        "SeparatedCircles"
+      ]
+    },
+    {
+      "name": "PinnedIncidences",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PinnedIncidences.lean",
+      "blob": "f5e37bd366c18679632112af1aa3df113b4ae1a8",
+      "imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "name": "CircleOutlierBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleOutlierBudget.lean",
+      "blob": "ebce1ff881e12a56d3deabc0fdfef39cf5b5024e",
+      "imports": [
+        "PinnedIncidences"
+      ]
+    },
+    {
+      "name": "CircleSharedSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleSharedSpokes.lean",
+      "blob": "6877fd1439e3950dc4ee6f7a439e1f5dc44c628f",
+      "imports": [
+        "CircleOutlierBudget"
+      ]
+    },
+    {
+      "name": "CircleOldNewBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleOldNewBudget.lean",
+      "blob": "e94d3c6bf01ea3f7aad36b22b81a492e7a363c7d",
+      "imports": [
+        "CircleSharedSpokes"
+      ]
+    },
+    {
+      "name": "CircleSingleObserver",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleSingleObserver.lean",
+      "blob": "ddf6f1dcd7a0b7936363350e3c9044961e957e47",
+      "imports": [
+        "CircleOldNewBudget"
+      ]
+    },
+    {
+      "name": "CircleMultipleObservers",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-extra-radii/CircleMultipleObservers.lean",
+      "blob": "c8753be43572444abdd0c94ef9d533228c8a543b",
+      "imports": [
+        "CircleSingleObserver"
+      ]
+    },
+    {
+      "name": "RegularRingCoordinates",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCoordinates.lean",
+      "blob": "e51c78246ae0b9c6fe0185a493f44c4302fa469f",
+      "imports": [
+        "TwoRingGeometry"
+      ]
+    },
+    {
+      "name": "FrequencyBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0",
+      "imports": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "CircleGapQuadratic",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-grid/CircleGapQuadratic.lean",
+      "checkout": "evidence",
+      "blob": "176da398aa13537b15ffec9f0aa18b17c5593797",
+      "imports": []
+    },
+    {
+      "name": "CircleSignedGrid",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-grid/CircleSignedGrid.lean",
+      "checkout": "evidence",
+      "blob": "3e5176b504e4237a42968b317a7e2517b7f1d5d4",
+      "imports": []
+    },
+    {
+      "name": "CircleOrderedChains",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-grid/CircleOrderedChains.lean",
+      "checkout": "evidence",
+      "blob": "40c98d72119a15086b05128956bd80eea76a66d0",
+      "imports": [
+        "CircleSignedGrid"
+      ]
+    },
+    {
+      "name": "CircleRealTranslations",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-grid/CircleRealTranslations.lean",
+      "checkout": "evidence",
+      "blob": "b3b605b586a6db3934f9f0d73e1b41c4b474a36a",
+      "imports": [
+        "CircleOrderedChains"
+      ]
+    },
+    {
+      "name": "CircleGapCoefficients",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-cosine/CircleGapCoefficients.lean",
+      "checkout": "evidence",
+      "blob": "d86e9143baeb1e196a8470687c72ec1094994524",
+      "imports": [
+        "CircleGapQuadratic"
+      ]
+    },
+    {
+      "name": "CircleCosineTranslations",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-cosine/CircleCosineTranslations.lean",
+      "checkout": "evidence",
+      "blob": "5a4441410a8d1e4fff93330ef452282a4a954777",
+      "imports": [
+        "CircleRealTranslations",
+        "CircleGapCoefficients"
+      ]
+    },
+    {
+      "name": "CircleSignedDifferences",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleSignedDifferences.lean",
+      "blob": "59e812d691e10db1fd17183afc7a9fe5e89bfef8",
+      "imports": [
+        "CircleCosineTranslations"
+      ]
+    },
+    {
+      "name": "CircleFourSignBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleFourSignBudget.lean",
+      "blob": "9d1f339f97e5a545ad534d84b102a83401a7e19f",
+      "imports": [
+        "CircleSignedDifferences"
+      ]
+    },
+    {
+      "name": "CircleSortedPalettes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleSortedPalettes.lean",
+      "blob": "708b6f58a8126f4cf9f72eda046e8230bd9c9b24",
+      "imports": [
+        "CircleFourSignBudget"
+      ]
+    },
+    {
+      "name": "CircleFullSpokeOverlap",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-signed-palettes/CircleFullSpokeOverlap.lean",
+      "blob": "f3fd7e7df98de821fd2215dc59a68464c1f73dc2",
+      "imports": [
+        "CircleSortedPalettes"
+      ]
+    },
+    {
+      "name": "CirclePhysicalSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-physical-spokes/CirclePhysicalSpokes.lean",
+      "blob": "9cf0d1e504a24dac4490ee9007c7c0ebd8b4d3f1",
+      "imports": [
+        "CircleFullSpokeOverlap"
+      ]
+    },
+    {
+      "name": "CirclePlanarSpokeOverlap",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-physical-spokes/CirclePlanarSpokeOverlap.lean",
+      "blob": "3efb5c11dece9be788c34593baadc8969d0841a5",
+      "imports": [
+        "CirclePhysicalSpokes",
+        "CircleSingleObserver",
+        "RegularRingCoordinates"
+      ]
+    },
+    {
+      "name": "CircleSpokeUnion",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-physical-spokes/CircleSpokeUnion.lean",
+      "blob": "a3e58651dc2e4372ef1e6f021151c961eae1095d",
+      "imports": [
+        "CircleMultipleObservers",
+        "CirclePlanarSpokeOverlap"
+      ]
+    },
+    {
+      "name": "CircleMixedPower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-physical-spokes/CircleMixedPower.lean",
+      "blob": "b1ddf29f73369d5d3fa522a9646281ddac9d6a30",
+      "imports": []
+    },
+    {
+      "name": "CirclePhysicalRadiusGrowth",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-physical-spokes/CirclePhysicalRadiusGrowth.lean",
+      "blob": "717dedc5a0f54286cb7e57b3cd68fdcafc29cc12",
+      "imports": [
+        "CircleSpokeUnion",
+        "CircleMixedPower",
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "name": "CirclePaletteIncidence",
+      "imports": [],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-palette-moment/CirclePaletteIncidence.lean",
+      "checkout": "evidence",
+      "blob": "8eb08e6972d2a2debce2f820e5f9e395ca472024"
+    },
+    {
+      "name": "CirclePaletteMoment",
+      "imports": [],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-palette-moment/CirclePaletteMoment.lean",
+      "checkout": "evidence",
+      "blob": "d65b2c035a73cb85bcf59f84a5c2d7f7e9834f06"
+    },
+    {
+      "name": "CirclePhysicalMoment",
+      "imports": [
+        "CirclePhysicalRadiusGrowth",
+        "CirclePaletteMoment",
+        "CirclePaletteIncidence"
+      ],
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-palette-moment/CirclePhysicalMoment.lean",
+      "checkout": "evidence",
+      "blob": "287962c8e98f9245d65c6185466d17fca4a6bb4d"
+    }
+  ]
+}
