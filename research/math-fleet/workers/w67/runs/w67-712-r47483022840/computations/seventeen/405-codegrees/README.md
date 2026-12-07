@@ -1,0 +1,1 @@
+All 2028 ordinary 405-edge graph types on 17 vertices have every pair codegree at most eleven. The source iterates every pair in every graph and checks the exact 405-bit count, reading the 85-byte rows packed at b504d325515997f23f0e968ac24de0df68562e79. Replay with node scan.js /path/to/math-work.
