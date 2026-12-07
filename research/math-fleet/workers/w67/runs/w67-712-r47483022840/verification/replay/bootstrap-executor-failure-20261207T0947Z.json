@@ -1,0 +1,33 @@
+{
+  "status": "BOOTSTRAP_FAILED_BEFORE_COMPILATION",
+  "run": "w67-712-r47483022840",
+  "generation": 7,
+  "bootstrap_commit": "9effd50d7dbd76163966893e55b85b45655e2137",
+  "bootstrap_blob": "e0d0e136ba4be0df2208f0c756f056b032a4d48d",
+  "bootstrap_sha256": "7ffefe6ff210c0758b7dfe4dcf300e2e6ac445a98eff6ad14b3d192efb990fd3",
+  "pins_commit": "7cece7804499158a64d06e52ba088ad4337e8306",
+  "pins_blob": "2c66f28d2bcddc4e20c7829a2fd7f8abd074e444",
+  "current_pins_blob_matches": true,
+  "expected_lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "command": [
+    "python3",
+    "bootstrap-core.py",
+    "--commit",
+    "7cece7804499158a64d06e52ba088ad4337e8306",
+    "--workdir",
+    "/tmp/w67-pinned/official",
+    "--receipt",
+    "/tmp/w67-pinned/receipt.json",
+    "--emit-receipt"
+  ],
+  "bootstrap_exit": 1,
+  "stdout": "",
+  "stderr": "curl: (6) Could not resolve host: github.com\nfatal: unable to access 'https://github.com/tharunekam/math-work.git/': Could not resolve host: github.com\ncurl: (6) Could not resolve host: github.com\ncurl: (6) Could not resolve host: github.com\nTraceback (most recent call last):\n  File \"/tmp/w67-pinned/bootstrap-core.py\", line 123, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/tmp/w67-pinned/bootstrap-core.py\", line 108, in main\n    lean, directory = tool.result(), staged.result()\n                      ~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 456, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/usr/lib/python3.13/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/usr/lib/python3.13/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n  File \"/tmp/w67-pinned/bootstrap-core.py\", line 40, in compiler\n    download(RELEASE, archive)\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/tmp/w67-pinned/bootstrap-core.py\", line 28, in download\n    run(\"curl\", \"-fsSL\", \"--retry\", \"2\", \"--max-time\", \"600\", \"-o\", str(tmp), url)\n    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/w67-pinned/bootstrap-core.py\", line 22, in run\n    subprocess.run(list(args), cwd=cwd, check=True)\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 577, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['curl', '-fsSL', '--retry', '2', '--max-time', '600', '-o', '/tmp/w67-pinned/official/lean-4.33.1-linux.tar.zst.download', 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst']' returned non-zero exit status 6.\n",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "630797ff3cd0fe12947f377d160c410959d42de7daf8535cf1be0447996225f4",
+  "exit_file_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "compiler_exit": null,
+  "axiom_audit_exit": null,
+  "checker_receipt_present": false,
+  "environment": "This executor has no populated HTTPS_PROXY, https_proxy, ENV_HTTPS_PROXY or ALL_PROXY. Ordinary curl retry of raw source failed exit 6; the bootstrap source was recovered via GitHub connector and verified by git hash-object before execution. No source repair is indicated. Restart on an executor with the configured HTTPS route or the verified release binary."
+}
