@@ -4,6 +4,9 @@ on:
     branches: [research/math-fleet/w50]
     paths: [.github/workflows/w50-physical-fields-windows.yml]
   workflow_dispatch:
+concurrency:
+  group: w50-physical-fields-windows
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -24,6 +27,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -33,7 +37,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 05d46965ef16954b346a7253673b4b11e432939c
+          ref: c1a53355e87d4b3de385e529134a803bd289bb2c
           path: upstream
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -62,6 +66,7 @@ jobs:
           git -C formal rev-parse HEAD | Set-Content (Join-Path $receipt 'formal-project.txt')
           git -C upstream rev-parse HEAD | Set-Content (Join-Path $receipt 'upstream.txt')
           Copy-Item "$root/finite/*.lean" 'formal/'
+          Copy-Item "$root/certificates/eleven-core/FieldReparamData.lean" 'formal/'
           Copy-Item "$root/incidence/CollinearPopular*.lean" 'formal/'
           New-Item -ItemType Directory -Path 'formal/OMAStatements' -Force
           Copy-Item 'upstream/statements/erdos-132.lean' 'formal/OMAStatements/S_erdos_132.lean'
@@ -72,7 +77,7 @@ jobs:
           if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Unexpected mathlib SHA' }
           lake env lean -j1 -s 65536 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean *> ../receipt/canonical-statement.log
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          lake env python "$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlane FieldSpokePlaneRows FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldRegisteredData FieldRegisteredGeometry
+          lake env python "$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlane FieldSpokePlaneRows FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldRegisteredData FieldRegisteredGeometry FieldPairIndices FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredActual FieldReparam FieldReparamData FieldReparamReal FieldReparamMatch FieldReparamRoot FieldPrimitive FieldPrimitiveReal
           exit $LASTEXITCODE
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -10,6 +10,9 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/quota-lean/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SixTerminalColours.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPrimitive*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRegistered*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPairIndices.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparam*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpoke*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SmallFieldPullback.lean
@@ -18,6 +21,9 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourCoefficient*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFields.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFieldList.lean
+concurrency:
+  group: w50-quota-physical-fields
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -81,6 +87,14 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c1a53355e87d4b3de385e529134a803bd289bb2c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
       - name: Check rational irreducibility in the pinned mathematical library
         shell: bash
         run: |
@@ -92,15 +106,19 @@ jobs:
           mkdir receipt
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
-          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficient,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldSpoke,FieldSpokeRecognition,FieldSpokeReal,FieldSpokeGroups,FieldSpokeFamily,PlanarGram,FieldSpokePlane,FieldSpokePlaneRows,ExtensionAnchors,FieldSpokeAnchorCover,FieldSpokePlaneIdentify,FieldSpokePlaneWord,FieldSpokePlaneTrial,FieldSpokePlaneOld,FieldSpoke5434,FieldSpokePlaneCover,FieldSpokePlaneComplete,FieldQuota,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldQuotaEnumerated,FieldTables,FieldTablesReal,FieldTablesPalette,FieldTablesDiameter,FieldTablesPhysical,FieldTablesDecode,FieldTablesMeasured,FieldReparam,FieldReparamReal}.lean formal/
+          cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/*.lean formal/
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/FieldReparamData.lean formal/
           cp evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CollinearPopular*.lean formal/
+          mkdir -p formal/OMAStatements
+          cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
+          git -C upstream rev-parse HEAD > receipt/upstream.txt
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lean --version | tee ../receipt/lean-version.txt
-          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-fields.py CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram FieldSpokePlane FieldSpokePlaneRows ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldReparam FieldReparamData FieldReparamReal
+          lake env lean -j1 -s 65536 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../receipt/canonical-statement.log
+          lake env python3 ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-fields.py CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlane FieldSpokePlaneRows FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldRegisteredData FieldRegisteredGeometry FieldPairIndices FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredActual FieldReparam FieldReparamData FieldReparamReal FieldReparamMatch FieldReparamRoot FieldPrimitive FieldPrimitiveReal
           shasum -a 256 Spectrum*.lean Spectrum*.olean FourCoefficient*.lean FourCoefficient*.olean SmallField*.lean SmallField*.olean NormalizedField*.lean NormalizedField*.olean Field*.lean Field*.olean > ../receipt/sha256.txt
           if grep -E 'sorryAx|warning:|error:' ../receipt/*.log; then exit 1; fi
       - if: always()

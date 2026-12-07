@@ -4,6 +4,10 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/primitive/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_primitive_fields.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPrimitive.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparam*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/registered/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRegisteredData.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPairIndices.lean
@@ -24,6 +28,9 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/spoke-lean/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_table_links.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/four-coefficient-spokes.json
+concurrency:
+  group: w50-field-table-agreement
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -57,6 +64,8 @@ jobs:
         run: |
           set -euo pipefail
           root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          node "$root/certificates/eleven-core/emit_primitive_fields.mjs"
+          git diff --exit-code -- "$root/certificates/eleven-core/primitive"
           python3 "$root/certificates/eleven-core/emit_table_links.py"
           python3 "$root/certificates/eleven-core/emit_registered_fields.py"
           git diff --exit-code -- "$root/certificates/eleven-core/table-links" "$root/certificates/eleven-core/registered"
@@ -78,16 +87,19 @@ jobs:
           git -C formal rev-parse HEAD > receipt/formal-project.txt
           cp work/*.lean work/*.olean formal/
           cp "$root"/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldPairIndices,FieldRegisteredData}.lean formal/
+          cp "$root"/finite/{FieldReparam,FieldReparamMatch,FieldPrimitive}.lean formal/
+          cp "$root/certificates/eleven-core/FieldReparamData.lean" formal/
           for ((i=5*SHARD; i<5*SHARD+5; i++)); do
             page=$(printf '%02d' "$i")
+            cp "$root/certificates/eleven-core/primitive/FieldPrimitivePage$page.lean" formal/
             cp "$root/certificates/eleven-core/registered/FieldRegisteredPage$page.lean" formal/
           done
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lake exe cache get Mathlib
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          pages=(FieldRegisteredPage*.lean)
-          lake env python3 "../$root/checks/grade-eleven-fields.py" SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldPairIndices FieldRegisteredData "${pages[@]%.lean}"
+          pages=(FieldRegisteredPage*.lean FieldPrimitivePage*.lean)
+          lake env python3 "../$root/checks/grade-eleven-fields.py" SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldPairIndices FieldRegisteredData FieldReparam FieldReparamData FieldReparamMatch FieldPrimitive "${pages[@]%.lean}"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
