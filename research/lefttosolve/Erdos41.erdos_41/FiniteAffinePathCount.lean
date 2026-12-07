@@ -1,7 +1,7 @@
 module
 prelude
 public import Init.Data.List.Lemmas
-public import Init.Data.List.Nat.Range
+public import Init.Data.List.Perm
 public import Init.ByCases
 import Lean.Elab.Tactic.Omega
 
