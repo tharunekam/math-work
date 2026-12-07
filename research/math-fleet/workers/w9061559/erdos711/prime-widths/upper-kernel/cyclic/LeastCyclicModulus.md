@@ -13,3 +13,9 @@ From any current union \(U\), every row has a fixed set of step offsets. For eac
 A row can still fit inside a final union of size at most \(k-1\) only if some translate adds at most \(k-1-|U|\) sites. The search counts qualifying translates which meet \(U\) and also allows a disjoint translate whenever the row's whole size fits. If fewer than \(k\) labels could possibly fit, the branch can be dropped immediately. Translation and reflection preserve all the tests, so normalized circular gap sequences can be processed once per seed. The search limit throws an error on exhaustion. Every recorded passing case finished.
 
 Run `node cyclic_hall.js 1 75` and compare its output byte for byte with `least-modulus.json`. Replaying a failure requires only the supplied modulus, list of \((p,\text{start})\) pairs, and the occupied set. The quotient calculation is computational. The separate pinned Lean receipts concern the original interval specialization.
+
+## Independent check by completing a single row
+
+The second verifier normalizes the least selected prime's row to start at zero. It considers every superset with exactly \(k-1\) sites. Any smaller deficient union can be padded to this size in the 75-element group. For every seed that could be smallest, the deficit between its size and \(k-1\) is at most four. For each label it precomputes the missing sites of every translate relative to the seed, then tests all subsets of each possible completion. No connectedness or reflection reduction enters this proof.
+
+Run `node independent75.js least-modulus.json` and compare stdout with `independent75.json`. This verifier checks the 74 smaller counterexamples by direct modular arithmetic and tests 4,135,843 completed sets at 75. Both searches independently return the same least modulus.
