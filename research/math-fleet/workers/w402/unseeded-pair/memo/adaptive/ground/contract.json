@@ -1,0 +1,314 @@
+{
+  "source_candidate_sha256": "7a0ea94e9f0deb26af11195b36cb37610f7f3b5f23805ee9d9d8121c545a5904",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "groups": [
+    {
+      "namespace": "W402.EndpointCapacity",
+      "opens": [],
+      "defs": [
+        [
+          "EndpointCapacity",
+          "flagCount"
+        ],
+        [
+          "EndpointRows",
+          "namedNeighbors"
+        ],
+        [
+          "EndpointSaturation",
+          "visibleDegree"
+        ],
+        [
+          "EndpointSaturation",
+          "highOrMarked"
+        ],
+        [
+          "EndpointSaturation",
+          "saturatedAt"
+        ]
+      ]
+    },
+    {
+      "namespace": "W402.GrowthProgram",
+      "opens": [
+        "NeighborBundles W402.EndpointCapacity W402.EndpointMasks"
+      ],
+      "defs": [
+        [
+          "EndpointInstantiation",
+          "matrixRow"
+        ],
+        [
+          "PrunedBundles",
+          "initialLabels"
+        ],
+        [
+          "PrunedBundles",
+          "initialMask"
+        ],
+        [
+          "PrunedBundles",
+          "prunedLabels"
+        ],
+        [
+          "GuardedBundles",
+          "pastNeighbors"
+        ],
+        [
+          "GuardedBundles",
+          "guardNamed"
+        ],
+        [
+          "GuardedBundles",
+          "guardedChildren"
+        ],
+        [
+          "GuardedBundles",
+          "marksReady"
+        ]
+      ]
+    },
+    {
+      "namespace": "W402.ConcreteMemo",
+      "opens": [
+        "W402.GrowthProgram W402.MemoProof W402.PackedMemo"
+      ],
+      "defs": [
+        [
+          "ConcreteMemo",
+          "highPair"
+        ],
+        [
+          "ConcreteMemo",
+          "deficient"
+        ],
+        [
+          "ConcreteMemo",
+          "splitAt"
+        ],
+        [
+          "ConcreteMemo",
+          "branch"
+        ],
+        [
+          "ConcreteMemo",
+          "decode"
+        ],
+        [
+          "ConcreteMemo",
+          "program"
+        ]
+      ]
+    },
+    {
+      "namespace": "W402.OrientedMemo",
+      "opens": [
+        "W402.GrowthProgram W402.MemoProof W402.PackedMemo",
+        "W402.ConcreteMemo (branch)"
+      ],
+      "defs": [
+        [
+          "OrientedMemo",
+          "readReference"
+        ],
+        [
+          "OrientedMemo",
+          "orientedDecode"
+        ],
+        [
+          "OrientedMemo",
+          "orientedProgram"
+        ]
+      ]
+    }
+  ],
+  "source_modules": [
+    {
+      "name": "EndpointCapacity",
+      "path": "physical-replay/EndpointCapacity.lean",
+      "sha256": "87a7ee01bf947b1b3757e5fcf72c0720e809257c9f69d30b41be5eba72ec9c0b"
+    },
+    {
+      "name": "EndpointRows",
+      "path": "physical-replay/EndpointRows.lean",
+      "sha256": "0c90ca6fd9cd5e2a61214fe7da86bac8c40390df19371f1a26c12593401a3abb"
+    },
+    {
+      "name": "EndpointSaturation",
+      "path": "physical-replay/EndpointSaturation.lean",
+      "sha256": "ec726474eb14e6129289b1dfffc7cb6d575a6ad850c9f608cb4bbb18b517b2f0"
+    },
+    {
+      "name": "EndpointInstantiation",
+      "path": "physical-replay/EndpointInstantiation.lean",
+      "sha256": "965e5e15f4100076f676d9ec504ba409f93d817e096a0d4e216c87855a2ebafd"
+    },
+    {
+      "name": "PrunedBundles",
+      "path": "unseeded-pair/memo/adaptive/PrunedBundles.lean",
+      "sha256": "ad9f89c34036fe586f745c88fe2f0564abfaa89202ff5ea6879d11cda41fa9be"
+    },
+    {
+      "name": "GuardedBundles",
+      "path": "unseeded-pair/memo/adaptive/GuardedBundles.lean",
+      "sha256": "f203b4a6c7f4ddeec5c3a9d0636f460b95eb121a4269952c719c937500d4d046"
+    },
+    {
+      "name": "ConcreteMemo",
+      "path": "unseeded-pair/memo/adaptive/ConcreteMemo.lean",
+      "sha256": "88b824e932a57481254bbf57ec3565ed30aa176d4602e5bee0f7a1bbeed37f45"
+    },
+    {
+      "name": "OrientedMemo",
+      "path": "unseeded-pair/memo/adaptive/OrientedMemo.lean",
+      "sha256": "d3f9739f81a28f7629dc30dd3581c3eecf52be026d83a5be32a7087093306b86"
+    },
+    {
+      "name": "FullMemoCheck",
+      "path": "unseeded-pair/memo/adaptive/FullMemoCheck.lean",
+      "sha256": "ed775293eb58ec56f9103e0898fd5ffc21e8bfc8292eb4f412a7b2904df3b68c"
+    }
+  ],
+  "definitions": [
+    {
+      "module": "EndpointCapacity",
+      "name": "flagCount",
+      "bytes": 124,
+      "definition_sha256": "339f7e64273339a69c50fc8b361df46ec204b9c271611c0a272723e52df86759"
+    },
+    {
+      "module": "EndpointRows",
+      "name": "namedNeighbors",
+      "bytes": 161,
+      "definition_sha256": "2fad9a91aaf0c5ac46eb6763a59ceeee3f9b7968332c8519f73e5597b52b79fc"
+    },
+    {
+      "module": "EndpointSaturation",
+      "name": "visibleDegree",
+      "bytes": 114,
+      "definition_sha256": "0f642574fec8abe974edc7d051c556d93e38c48d0a560244588a46463025a5ab"
+    },
+    {
+      "module": "EndpointSaturation",
+      "name": "highOrMarked",
+      "bytes": 158,
+      "definition_sha256": "8b75e95363ffd296e34d6f593b037b1944ab781acf021f383ddf23c63b7fccf4"
+    },
+    {
+      "module": "EndpointSaturation",
+      "name": "saturatedAt",
+      "bytes": 287,
+      "definition_sha256": "070ef66af08d112542cab189da2cd078781f0d776ffc8c3ce462e9f8beb0416f"
+    },
+    {
+      "module": "EndpointInstantiation",
+      "name": "matrixRow",
+      "bytes": 63,
+      "definition_sha256": "cda1cf5c0ba27210dc1eec7b2993c07b2a2176c0e4acd77def9337776bea1c4a"
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "initialLabels",
+      "bytes": 271,
+      "definition_sha256": "1e9061cb830c9ffd6d37c99b53e2854bb07cbbfaffcada043309cc9f0931ed38"
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "initialMask",
+      "bytes": 150,
+      "definition_sha256": "96ed70520468acd5e1813913e9da7de9605cdd908d6742eb13cc71f901f533e3"
+    },
+    {
+      "module": "PrunedBundles",
+      "name": "prunedLabels",
+      "bytes": 284,
+      "definition_sha256": "2f52bb3f80ef516349d07eab332016da86e3a22edf0728b093ad8fd04afdef37"
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "pastNeighbors",
+      "bytes": 198,
+      "definition_sha256": "89e8c3478788e8db8f141c23c21c40a20d3907a338cb795564aeaa656669cb63"
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "guardNamed",
+      "bytes": 340,
+      "definition_sha256": "eac64b3b36d3b3021c3254817ece27957b0487d9a522613e9d55461eb190ec73"
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "guardedChildren",
+      "bytes": 431,
+      "definition_sha256": "e22bd1439444505e3656cb2f2f0a6329d651f939af2ca6ca5da4eb013ca4f541"
+    },
+    {
+      "module": "GuardedBundles",
+      "name": "marksReady",
+      "bytes": 140,
+      "definition_sha256": "4105271db322bbfeec12029f4683c0eb25fbd7e5530816f65254f4fe11931a8b"
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "highPair",
+      "bytes": 233,
+      "definition_sha256": "365ca2535f7bbce2ca450055fb6745fd43d484c265388cff35878ba395ded2c6"
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "deficient",
+      "bytes": 163,
+      "definition_sha256": "ce8ed48259d600b427a3463c8c5cd0df6993a79166cece4bb6a152b624166ade"
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "splitAt",
+      "bytes": 272,
+      "definition_sha256": "446a00f4e4ef833f9ec80e893f2ba01e4ccab97c5b33569287edde5bd9b14fa4"
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "branch",
+      "bytes": 445,
+      "definition_sha256": "c367ae3711d988824481088d30f9d025ec0f0fe2c9b9bb309c9c49a4dc54125e"
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "decode",
+      "bytes": 644,
+      "definition_sha256": "816c84bdd283f09b603a72f7f685d83ed7337792cb19e0794aed6570ce9509f1"
+    },
+    {
+      "module": "ConcreteMemo",
+      "name": "program",
+      "bytes": 175,
+      "definition_sha256": "16fbb93b5d615220c3bf2a201d5919f11258c3677d39d3beb0e4aef75cd55de0"
+    },
+    {
+      "module": "OrientedMemo",
+      "name": "readReference",
+      "bytes": 439,
+      "definition_sha256": "8a674ebef58466dd0c4903bd4f227a853bbec881133fd9e5dbe3d270ad4c56d6"
+    },
+    {
+      "module": "OrientedMemo",
+      "name": "orientedDecode",
+      "bytes": 719,
+      "definition_sha256": "984e9491d61a8dd711cf7776976ddcc13b8954112d5b130f43af70aa2082960c"
+    },
+    {
+      "module": "OrientedMemo",
+      "name": "orientedProgram",
+      "bytes": 217,
+      "definition_sha256": "6bdf6b7f09e02c8774b071a706f2601f50736ad14765bd77a64447d3e8fa8079"
+    }
+  ],
+  "generated": {
+    "ComputeAdaptive": "a4167ff72221b3224a5cb1dda1fe833438b6035c41a8d792ec28746c8f421815",
+    "ComputeAdaptiveCheck": "0ec40396c9af7b1ffacb372ae0c1e7eb7811035b6acd847ab3a275825af0baea"
+  },
+  "checker_sha256": "88d3e71ec351cef420638aebb523fdd809e7e796f9ef06a3bc383c781bb7ee94",
+  "theorem": "W402.ConcreteMemo.full_checked",
+  "equation": "fullProgram.check 19 initialBoard 115300 126772663926696547 = true",
+  "mathematical_soundness": "Standalone computational check of the exact declarations from the registered single-file candidate. The physical graph implication awaits separate upstream stock verification."
+}

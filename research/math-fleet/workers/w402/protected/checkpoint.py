@@ -71,6 +71,18 @@ def main():
         if record["run_id"] != RUN or record["generation"] != cfg["generation"] or record["phase"] != "work":
             print("The registered task has changed owner, generation, or phase.")
             return
+        checkpoint = loc
+        prior = record.get("checkpoint") or {}
+        if prior.get("commit") and prior["commit"] != loc["commit"]:
+            if not prior.get("path", "").startswith(WORKER):
+                print("A checkpoint outside this worker now owns the handoff.")
+                return
+            relation = api("compare/" + loc["commit"] + "..." + prior["commit"] + "?per_page=1")
+            if relation["status"] == "ahead":
+                checkpoint = prior
+            elif relation["status"] != "behind":
+                print("The candidate and recorded checkpoints do not share the required ancestry.")
+                return
         expires = datetime.fromisoformat(record["expires_at"])
         if expires <= now:
             print("The lease expired before this checkpoint could be applied.")
@@ -79,7 +91,7 @@ def main():
             print("The verified worker already holds a fresh lease.", record["expires_at"])
             return
         action = dict(track="lefttosolve", task=TASK, run_id=RUN, generation=record["generation"],
-                      op="heartbeat", now=now.isoformat(), checkpoint=loc)
+                      op="heartbeat", now=now.isoformat(), checkpoint=checkpoint)
         with TemporaryDirectory() as temp:
             src = Path(temp)
             (src/"state").write_bytes(raw)
@@ -94,7 +106,7 @@ def main():
             return
         assert result["status"] == "heartbeat" and result["expected_blob"] == state_blob
         assert result["expected_head"] == state and result["legacy_head"] == legacy
-        assert result["checkpoint"] == loc and result["generation"] == record["generation"]
+        assert result["checkpoint"] == checkpoint and result["generation"] == record["generation"]
         assert blob(result["content"].encode()) == result["new_blob"]
         if head(LEGACY[0]) != legacy or head(MODERN[0]) != state:
             time.sleep(1)
@@ -118,9 +130,9 @@ def main():
         _, _, current = snapshot(*MODERN)
         live = json.loads(current)["tasks"][key]
         assert live["run_id"] == RUN and live["generation"] == record["generation"]
-        assert live["checkpoint"] == loc and live["expires_at"] == result["expires_at"]
+        assert live["checkpoint"] == checkpoint and live["expires_at"] == result["expires_at"]
         print(json.dumps(dict(commit=new, blob=written["sha"], generation=live["generation"],
-                              checkpoint=loc, expires_at=live["expires_at"]), indent=2))
+                              checkpoint=checkpoint, expires_at=live["expires_at"]), indent=2))
         return
     raise RuntimeError("The two live snapshots changed during all guarded attempts.")
 
