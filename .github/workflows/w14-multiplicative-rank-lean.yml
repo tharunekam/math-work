@@ -1,0 +1,56 @@
+name: W14 multiplicative-rank arithmetic lemmas
+on:
+  push:
+    branches: [research/math-fleet/w14]
+    paths:
+      - research/magic-cubes/20261204/root/mixed36/multiplicative-rank/TwoGeneratorEndgame.lean
+      - .github/workflows/w14-multiplicative-rank-lean.yml
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/magic-cubes/20261204/root/mixed36/multiplicative-rank/TwoGeneratorEndgame.lean
+      - name: Compile two arithmetic lemmas with Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cp 'research/magic-cubes/20261204/root/mixed36/multiplicative-rank/TwoGeneratorEndgame.lean' results/TwoGeneratorEndgame.lean
+          cd results
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          printf '%s\n' 'leanprover/lean4:v4.33.1' > lean-toolchain
+          "$HOME/.elan/bin/lean" --version | tee version.txt
+          git rev-parse HEAD | tee commit.txt
+          sha256sum TwoGeneratorEndgame.lean | tee sha256.txt
+          printf '%s\n' 'lean -DwarningAsError=true TwoGeneratorEndgame.lean' > command.txt
+          set +e
+          "$HOME/.elan/bin/lean" -DwarningAsError=true TwoGeneratorEndgame.lean 2>&1 | tee checker.log
+          result="${PIPESTATUS[0]}"
+          set -e
+          echo "$result" | tee exit-code.txt
+          test "$result" = 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          lines = Path("checker.log").read_text().splitlines()
+          for name in ("power_separation", "final_contradiction"):
+              line = next(row for row in lines if "TwoGenerators." + name + "'" in row)
+              if "does not depend on any axioms" in line:
+                  continue
+              found = re.search(r"depends on axioms: \[(.*?)\]", line)
+              assert found and set(found[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, line
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w14-multiplicative-rank-lemmas-${{ github.sha }}
+          path: results/

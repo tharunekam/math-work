@@ -1,0 +1,5 @@
+## Independent weak-order replay
+
+The [prefix and bitset verifier](rank-two-prefix.js) generates weak orders by inserting each new edge into an existing level or introducing a new level. For every newly completed rectangle it tests minimum multiplicity directly. It uses no connectivity enumeration. The numbers of partial weak orders on prefixes of lengths one through nine are 1, 3, 13, 75, 137, 225, 1675, 2897 and 4207. Independent bitset intersections recover the [same 29,524, 2,790, 452 and zero survivor counts](rank-two-prefix.json).
+
+This verifier gives another proof for interior rays in the pointed case. Choose extreme rays $A,C$ and a strictly interior ray $B$, rescaled to $B=A+C$. Interchange $A,C$ if needed so that $\lambda$ lies strictly between $A,B$. Then the first two tests on $A,B$ in the triangular case still hold. Whenever $A_i\ge A_j$ and $B_i\le B_j$ on distinct signatures, the identity $C=B-A$ forces $C_i<C_j$. None of the 2,790 pairs admits a third weak order satisfying even these inequalities. This supplies a separate check on the interior-ray argument.
