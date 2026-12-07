@@ -13,7 +13,11 @@ import time
 
 root = Path(sys.argv[1]).resolve()
 lean = Path(sys.argv[2]).resolve()
-manifest = json.loads((root / "manifest.json").read_bytes())
+manifest_name = sys.argv[3] if len(sys.argv) > 3 else "manifest.json"
+manifest = json.loads((root / manifest_name).read_bytes())
+search_roots = [root]
+if len(sys.argv) > 4:
+    search_roots.extend(Path(value) for value in Path(sys.argv[4]).read_text().strip().split(os.pathsep))
 receipts = root / "receipts"
 receipts.mkdir(exist_ok=True)
 
@@ -27,7 +31,8 @@ compiler_hash = digest(lean)
 version = subprocess.check_output([str(lean), "--version"], text=True).strip()
 if not re.search(r"Lean \(version 4\.33\.1\b", version):
     raise ValueError("the checked compiler is not the required Lean 4.33.1")
-environment = {**os.environ, "LEAN_PATH": str(root)}
+search_path = os.pathsep.join(map(str, search_roots))
+environment = {**os.environ, "LEAN_PATH": search_path}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 accepted = []
 
@@ -35,10 +40,14 @@ for item in manifest["modules"]:
     source = root / item["path"]
     if digest(source) != item["sha256"]:
         raise ValueError("source differs from its generated manifest")
-    objects = {
-        name: digest(root / (name.replace(".", "/") + ".olean"))
-        for name in item["imports"]
-    }
+    objects = {}
+    for name in item["imports"]:
+        relative = name.replace(".", "/") + ".olean"
+        matches = [directory / relative for directory in search_roots
+                   if (directory / relative).is_file()]
+        if not matches:
+            raise FileNotFoundError("missing checked dependency " + name)
+        objects[name] = digest(matches[0])
     output = source.with_suffix(".olean")
     label = source.stem
     receipt_file = receipts / (label + ".json")
@@ -92,7 +101,7 @@ for item in manifest["modules"]:
         "module": item["module"], "source_sha256": item["sha256"],
         "compiler_sha256": compiler_hash, "lean_version": version,
         "dependency_objects": objects, "command": command,
-        "environment": {"LEAN_PATH": str(root)}, "cwd": str(root),
+        "environment": {"LEAN_PATH": search_path}, "cwd": str(root),
         "wall_seconds": time.monotonic() - start,
         "observed_peak_rss_kib": observed_peak_rss,
         "exit": process.returncode, "timed_out": timed_out,
@@ -108,10 +117,11 @@ for item in manifest["modules"]:
         raise SystemExit(1)
     accepted.append(item["module"])
 
-(receipts / "complete.json").write_text(json.dumps({
+complete_name = "complete.json" if manifest_name == "manifest.json" else Path(manifest_name).stem + "-complete.json"
+(receipts / complete_name).write_text(json.dumps({
     "observed_utc": datetime.now(timezone.utc).isoformat(),
     "checked_entries": manifest["checked_entries"],
     "target_count": manifest["targets"],
     "compiler_sha256": compiler_hash, "modules": accepted,
 }, indent=2) + "\n")
-print("Completed every exact scalar module", flush=True)
+print("Completed every exact module in the manifest", flush=True)
