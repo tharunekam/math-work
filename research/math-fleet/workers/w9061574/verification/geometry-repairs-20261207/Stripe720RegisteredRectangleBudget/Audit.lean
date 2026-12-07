@@ -1,0 +1,5 @@
+import Stripe720RegisteredRectangleBudget
+#print axioms Erdos203Work.RegisteredRectangleBudget.odd_tail_term
+#print axioms Erdos203Work.RegisteredRectangleBudget.finite_odd_tail
+#print axioms Erdos203Work.RegisteredRectangleBudget.finite_odd_tail_lt_twentieth
+#print axioms Erdos203Work.RegisteredRectangleBudget.more_than_half_remains
