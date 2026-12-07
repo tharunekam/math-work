@@ -9,4 +9,6 @@ The public declarations `Erdos132.Mann.six` and `.eight` give `(x i / x j)^30 = 
 * `MannConductor.lean` uses the full p powers to exclude repeated conductor primes. If there are fewer terms than p, a missing residue can be rotated to p−1 so the p−1 independent powers also force a common residue. This proves that a primitive relative conductor divides the product of the primes at most the number of terms.
 * `MannShort.lean` removes the minimal-conductor hypothesis by strong induction on the input order. Equal residues mod p allow a common rotation to be factored out and all exponents divided by p. It then passes from exponents back to the original roots.
 
+`MannBlocks.lean` removes minimality itself for the determinant application. For any zero relation and any given target value, the subsum over precisely those indices with that powered root is zero. A nonminimal relation is split into disjoint strictly smaller zero subsums.
+
 Validation is tracked by `.github/workflows/w50-mann-cyclotomic.yml` using stock Lean 4.33.1 and Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. This source checkpoint was prepared before its kernel verdict. A passing receipt is required before these declarations can serve as checked dependencies.
