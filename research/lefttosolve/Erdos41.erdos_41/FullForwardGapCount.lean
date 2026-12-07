@@ -1,6 +1,7 @@
 module
 prelude
 public import FullForwardGapLedger
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 @[expose] public section
 namespace Erdos41.FullForwardGapCount
@@ -39,6 +40,37 @@ theorem sum (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
     (∑ a ∈ T, (cumulative A (a+R)-cumulative A a)) ≤ 2*R := by
   simpa only [increment] using FullForwardGapLedger.sum A B T old R
 
+/-- Every translated full-gap forward increment has the same 2R budget for all anchors. -/
+theorem translated (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
+    (T : Finset Nat) (old : ∀ a ∈ T,a∈A) (q R : Nat) :
+    (∑ a ∈ T,(cumulative A (q+a+R)-cumulative A (q+a))) ≤ 2*R := by
+  simpa only [increment] using FullForwardGapLedger.translated A B T old q R
+
+/-- Sum the translated budgets over every shift in an arbitrary finite family. -/
+theorem weighted (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
+    (T : Finset Nat) (old : ∀ a ∈ T,a∈A) (Q : Finset Nat) (R : Nat) :
+    (∑ a ∈ T,∑ q ∈ Q,(cumulative A (q+a+R)-cumulative A (q+a))) ≤ Q.card*(2*R) := by
+  classical
+  rw [Finset.sum_comm]
+  have bound := Finset.sum_le_sum (s:=Q) (fun q _ => translated A B T old q R)
+  simpa only [Finset.sum_const,Nat.nsmul_eq_mul] using bound
+
+/-- Every nonnegative integer mixture of shifts pays only its total weight
+times the one-shift bound. -/
+theorem mixture (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
+    (T : Finset Nat) (old : ∀ a ∈ T,a∈A) (Q : Finset Nat) (weight : Nat → Nat) (R : Nat) :
+    (∑ a ∈ T,∑ q ∈ Q,weight q*(cumulative A (q+a+R)-cumulative A (q+a))) ≤
+      (∑ q ∈ Q,weight q)*(2*R) := by
+  classical
+  rw [Finset.sum_comm,Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro q _
+  rw [←Finset.mul_sum]
+  exact Nat.mul_le_mul_left _ (translated A B T old q R)
+
 end Erdos41.FullForwardGapCount
 #print axioms Erdos41.FullForwardGapCount.increment
 #print axioms Erdos41.FullForwardGapCount.sum
+#print axioms Erdos41.FullForwardGapCount.translated
+#print axioms Erdos41.FullForwardGapCount.weighted
+#print axioms Erdos41.FullForwardGapCount.mixture

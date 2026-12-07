@@ -15,6 +15,24 @@ private theorem block (T : Finset Nat) (w : Nat → Nat) (R M t : Nat) (positive
   rw [Nat.mul_comm M t,Nat.mul_assoc] at h
   exact Nat.le_of_mul_le_mul_left h positive
 
+/-- A common weighted budget on the union of disjoint bands yields an anchor
+with a small normalized weight in one of those bands. -/
+theorem of_budget (w : Nat → Nat) (R M k budget : Nat) (many : M*budget<k*R)
+    (T : Nat → Finset Nat) (scale : Nat → Nat)
+    (disj : ∀ i ∈ Finset.range k, ∀ j ∈ Finset.range k, i ≠ j → Disjoint (T i) (T j))
+    (positive : ∀ i<k,0<scale i) (enough : ∀ i<k,scale i≤(T i).card)
+    (totalBudget : ∑ a ∈ (Finset.range k).biUnion T,w a ≤ budget) :
+    ∃ i<k, ∃ a∈T i, M*scale i*w a<R := by
+  classical
+  by_contra! fail
+  have one (i : Nat) (hi : i∈Finset.range k) : R≤M*∑ a ∈ T i, w a :=
+    block _ _ R M _ (positive i (Finset.mem_range.mp hi)) (enough i (Finset.mem_range.mp hi))
+      (fail i (Finset.mem_range.mp hi))
+  have total := Finset.sum_le_sum one
+  simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_range,←Finset.mul_sum] at total
+  rw [←Finset.sum_biUnion disj] at total
+  exact (Nat.not_lt_of_ge (total.trans (Nat.mul_le_mul_left M totalBudget))) many
+
 /-- More than twice M pairwise disjoint old-anchor bands cannot all have the indicated
 lower derivative at every anchor, independently of their scales and the tested width. -/
 theorem witness (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
@@ -25,25 +43,15 @@ theorem witness (A : Set Nat) (B : UnfoldedMixedShellCharge.Condition A)
     (positive : ∀ i<k,0<scale i) (enough : ∀ i<k,scale i≤(T i).card) :
     ∃ i<k, ∃ a∈T i, M*scale i*(cumulative A (a+R)-cumulative A a)<R := by
   classical
-  by_contra! fail
-  let w (a : Nat) := cumulative A (a+R)-cumulative A a
-  have one (i : Nat) (hi : i∈Finset.range k) : R≤M*∑ a ∈ T i, w a :=
-    block _ _ R M _ (positive i (Finset.mem_range.mp hi)) (enough i (Finset.mem_range.mp hi))
-      (fail i (Finset.mem_range.mp hi))
-  have total := Finset.sum_le_sum one
-  simp only [Finset.sum_const,nsmul_eq_mul,Finset.card_range,←Finset.mul_sum] at total
-  let U := (Finset.range k).biUnion T
-  have realBudget := FullForwardGapCount.sum A B U (by
+  refine of_budget _ R M k (2*R) ?_ T scale disj positive enough ?_
+  · have strict := Nat.mul_lt_mul_of_pos_right many Rpos
+    simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using strict
+  · apply FullForwardGapCount.sum A B
     intro a mem
     obtain ⟨i,hi,hai⟩ := Finset.mem_biUnion.mp mem
-    exact old i (Finset.mem_range.mp hi) a hai) R
-  have path : ∑ a ∈ U,w a = ∑ i ∈ Finset.range k,∑ a ∈ T i,w a := Finset.sum_biUnion disj
-  rw [← path] at total
-  have endBound := total.trans (Nat.mul_le_mul_left M realBudget)
-  have impossible := Nat.mul_lt_mul_of_pos_right many Rpos
-  have same : M*(2*R)=2*M*R := by ac_rfl
-  rw [same] at endBound
-  exact (Nat.not_lt_of_ge endBound) impossible
+    exact old i (Finset.mem_range.mp hi) a hai
+
 
 end Erdos41.ForwardBandLedger
 #print axioms Erdos41.ForwardBandLedger.witness
+#print axioms Erdos41.ForwardBandLedger.of_budget
