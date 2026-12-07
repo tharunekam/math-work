@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {pathToFileURL} from 'node:url';
 function canonicalHoles(edges) {
  const n=9,adj=Array.from({length:n},()=>Array(n).fill(0));for(let [i,j] of edges)adj[i][j]=adj[j][i]=1;
  let labels=adj.map(a=>a.reduce((x,y)=>x+y,0));
@@ -25,7 +26,7 @@ function allHoleShapes(canonical){
  return layers;
 }
 
-function fourColourSix(roots){
+export function fourColourSix(roots){
   const bank = new Set();
   function permutations(order, index, run) {
     if(index === order.length){run(order);return;}
@@ -52,7 +53,7 @@ function fourColourSix(roots){
   return bank;
 }
 
-function denseNine(rawModels,graphs,first,last,allowed,limit=0){
+export function denseNine(rawModels,graphs,first,last,allowed,limit=0,obstructionLog=null){
  const n=9;
  const perms=k=>{let ans=[],a=Array.from({length:k},(_,i)=>i);function f(i){if(i===k){ans.push([...a]);return;}for(let j=i;j<k;j++){[a[i],a[j]]=[a[j],a[i]];f(i+1);[a[i],a[j]]=[a[j],a[i]];}}f(0);return ans;},cs=perms(3);
  const pairs=(v)=>{let o=[];for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++)o.push([v[i],v[j]]);return o;};const range=k=>Array.from({length:k},(_,i)=>i);
@@ -81,11 +82,17 @@ function denseNine(rawModels,graphs,first,last,allowed,limit=0){
  const partial=Array.from({length:stages.length+1},()=>[]);
  if(max===4) for(let m=0;m<512;m++){let v=range(n).filter(i=>m>>i&1);if(v.length!==6)continue;let e=pairs(v).map(x=>pos(...x));let marked=e.filter(i=>colour[i]===-2);if(!marked.length)continue;
    for(let d=1;d<=stages.length;d++){let mask=0,sites=[],fresh=false;for(let i=0;i<15;i++)if(slots[e[i]]<=d){mask|=1<<i;sites.push(e[i]);if(slots[e[i]]===d)fresh=true;}
-     if(!fresh||sites.length<8||sites.length>=15)continue;partial[d].push({sites,marked,allowed:projected(mask)});}}
+     if(!fresh||sites.length<8||sites.length>=15)continue;partial[d].push({sites,marked,mask,allowed:projected(mask)});}}
 
  function keep(f,d){function col(i){return colour[i]>=0?colour[i]:f[i];}
-   for(let t of partial[d]){let v=f[t.marked[0]];if(t.marked.some(e=>f[e]!==v))continue;let names=0x7fff,seen=0,key=0;for(let e of t.sites){let c=col(e),p=names>>>(3*c)&7;if(p===7){p=seen++;names=(names&~(7<<(3*c)))|(p<<(3*c));}key=4*key+p;}if(!t.allowed.has(key))return false;}
-  for(let e of at[d]){let names=0x7fff,used=0,code=0;for(let slot of e){let c=col(slot),orig=(names>>>(3*c))&7,old=orig;if(orig===7){old=used++;names=(names&~(7<<(3*c)))|(old<<(3*c));}code=4*code+old;if(used>4)break;}if(used<=4&&!allowed.has(code))return false;}
+   for(let t of partial[d]){let v=f[t.marked[0]];if(t.marked.some(e=>f[e]!==v))continue;let names=0x7fff,seen=0,key=0;for(let e of t.sites){let c=col(e),p=names>>>(3*c)&7;if(p===7){p=seen++;names=(names&~(7<<(3*c)))|(p<<(3*c));}key=4*key+p;}if(!t.allowed.has(key)){
+      if(obstructionLog)obstructionLog(t.mask,key);
+      return false;
+    }}
+  for(let e of at[d]){let names=0x7fff,used=0,code=0;for(let slot of e){let c=col(slot),orig=(names>>>(3*c))&7,old=orig;if(orig===7){old=used++;names=(names&~(7<<(3*c)))|(old<<(3*c));}code=4*code+old;if(used>4)break;}if(used<=4&&!allowed.has(code)){
+      if(obstructionLog)obstructionLog(32767,code);
+      return false;
+    }}
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let once=0,twice=0;for(let x=0;x<n;x++)if(i!==x&&j!==x){let a=col(pos(i,x)),b=col(pos(j,x));if(a<0||b<0)continue;let bit=1<<(5*a+b);if(twice&bit)return false;twice|=once&bit;once|=bit;}}
   return true;}
  function walk(d,h,left,possible){visits++;if(h.reduce((s,a)=>s+Math.max(0,10-a),0)>left)return;possible=possible.filter(f=>keep(f,d));if(!possible.length){circles++;return;}if(d===stages.length){count++;let key=[...h].sort((x,y)=>x-y).join();histograms[key]=(histograms[key]||0)+1;if(examples.length<3)examples.push([...colour].map((v,i)=>v===-2?possible[0][i]:v).join(''));if(limit&&count>=limit)stop=true;return;}
@@ -96,6 +103,7 @@ function denseNine(rawModels,graphs,first,last,allowed,limit=0){
  return {rowCounts:row.map(x=>x?.length??null),result};
 }
 
+function main(){
 const [file,outFile,firstArg,lastArg]=process.argv.slice(2);
 const raw=fs.readFileSync(file);
 const primary=crypto.createHash('sha256').update(raw).digest('hex');
@@ -115,3 +123,6 @@ const receipt={catalogue_sha256:primary,shape_counts:counts,first,last,six_site_
   three_colour_types_by_size:[4,5,6,7].map(n=>[n,small.filter(s=>s.n===n).length]),...data};
 fs.writeFileSync(outFile,JSON.stringify(receipt,null,2)+'\n');
 if(data.result.some(r=>r.solutions || r.stopped))process.exitCode=1;
+
+}
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)main();
