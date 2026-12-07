@@ -1,0 +1,122 @@
+name: W101 original 208-square complements
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths:
+      - '.github/workflows/w101-208-complements.yml'
+permissions:
+  contents: write
+jobs:
+  geometry:
+    strategy:
+      fail-fast: false
+      matrix:
+        prefix: [67, 63]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5ebedd938bfb6b9b1d39d4fd30747264935d351f
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/paired-dominoes/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/verify-coordinates.mjs
+            /research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py
+      - name: Search the unrestricted complement and check all original coordinates
+        id: geometry
+        env:
+          PREFIX: ${{ matrix.prefix }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C work rev-parse HEAD > results/source-commit.txt
+          test "$(cat results/source-commit.txt)" = 5ebedd938bfb6b9b1d39d4fd30747264935d351f
+          python3 -m venv "$RUNNER_TEMP/packing"
+          "$RUNNER_TEMP/packing/bin/pip" install -q ortools==9.14.6206
+          "$RUNNER_TEMP/packing/bin/python" -c 'import ortools; print(ortools.__version__)' > results/ortools-version.txt
+          "$RUNNER_TEMP/packing/bin/python" work/research/math-fleet/workers/w101/packing/paired-dominoes/search-208-complements.py "$PREFIX" results 2>&1 | tee results/geometry.log
+          if test -f results/three-board-packing.json; then
+            node work/research/math-fleet/workers/w101/packing/paired-dominoes/emit-208-certificate.mjs results/three-board-packing.json results/mo-314229.R1.H2.lean
+            echo 'complete=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'complete=false' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.geometry.outputs.complete == 'true'
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c7d5d217d848696320e0b95815a2505311b98cee
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-314229.lean
+            /reductions/mo-314229.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.geometry.outputs.complete == 'true'
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check any full witness with the canonical proof checker
+        if: steps.geometry.outputs.complete == 'true'
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          git -C upstream rev-parse HEAD > results/upstream.sha
+          git -C formal rev-parse HEAD > results/formal-conjectures.sha
+          test "$(git hash-object upstream/statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
+          test "$(git hash-object upstream/reductions/mo-314229.R1.lean)" = b07d4e2eddfa1a7713bb196003e7c4c083f3cd43
+          test "$(git hash-object upstream/tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          lean --version | tee results/lean-version.txt
+          cd formal
+          lake exe cache get > "$top/results/cache.log" 2>&1
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$top/results/mathlib.sha"
+          test "$(cat "$top/results/mathlib.sha")" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cd "$top/upstream"
+          mkdir -p proofs
+          cp "$top/results/mo-314229.R1.H2.lean" proofs/
+          sha256sum proofs/mo-314229.R1.H2.lean | tee "$top/results/proof.sha256"
+          export OMA_FC="$top/formal"
+          echo 'tools/check.sh proofs/mo-314229.R1.H2.lean ../results/verdict.json' > "$top/results/command.txt"
+          rc=0
+          tools/check.sh proofs/mo-314229.R1.H2.lean ../results/verdict.json > ../results/checker.log 2>&1 || rc=$?
+          echo "$rc" > ../results/checker.exit
+          cat ../results/checker.log
+          exit "$rc"
+      - name: Preserve exact geometry and any checker receipts on the worker branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: ${{ matrix.prefix }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import importlib.util,os
+          spec=importlib.util.spec_from_file_location('preserve','work/research/math-fleet/workers/w101/packing/n52-two-additions-resume-20261206/runner-2766/preserve.py')
+          rec=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(rec)
+          root=Path('results')
+          dest='research/math-fleet/workers/w101/packing/paired-dominoes/verification/'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['PREFIX']
+          files={dest+'/'+p.relative_to(root).as_posix():p.read_bytes() for p in root.rglob('*') if p.is_file()}
+          if files: rec.publish(files,'mo-314229: retain original 208-square complement geometry and any complete proof receipt')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-208-complement-${{ matrix.prefix }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
