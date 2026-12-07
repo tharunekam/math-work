@@ -1,0 +1,17 @@
+{
+  "source_commit": "d817cf65a09d8a2c12055cf0ebd9affa6748a9ef",
+  "archive_blob": "8a9ca655d0437e3b175706cc7c9e69b1ac73a1b0",
+  "phase": "clean independent reconstruction",
+  "result": "all 35 SHA-256 outputs byte-identical",
+  "commands": [
+    "sh replay.sh",
+    "node --max-old-space-size=90 --max-semi-space-size=1 exact-characteristics.mjs",
+    "c++ -O1 -std=c++20 exact-characteristics.cpp -o independent",
+    "./independent >independent-small.tsv",
+    "python3 certify.py >closure-results.json",
+    "sha256sum -c expected.sha256"
+  ],
+  "environment": "The initial process was killed after the numerical prefix stages and the five a=5 refinements. With the same files, the final Node stage was restarted using a 90 MiB JS heap, followed by the independent native checker and the manifest.",
+  "final_exit": 0,
+  "stdout": "a5-final-input.tsv: OK\na5-final-results.tsv: OK\na5-recovered.json: OK\na5-terminal.tsv: OK\nclosure-results.json: OK\nconditional-improved.tsv: OK\nexact-high-0-input.tsv: OK\nexact-high-0-summary.json: OK\nexact-high-1-input.tsv: OK\nexact-high-1-summary.json: OK\nindependent-small.tsv: OK\ninput-a5-0.tsv: OK\ninput-a5-1.tsv: OK\ninput-a6-0.tsv: OK\ninput-a6-1.tsv: OK\ninput-mass-0.tsv: OK\ninput-mass-1.tsv: OK\ninput-small-0.tsv: OK\ninput-small-1.tsv: OK\nprime-regions-0.json: OK\nprime-regions-1.json: OK\nresults-a5-0.tsv: OK\nresults-a5-1.tsv: OK\nresults-a6-0.tsv: OK\nresults-a6-1.tsv: OK\nresults-mass-0.tsv: OK\nresults-mass-1.tsv: OK\nsummary-a5-0.json: OK\nsummary-a5-1.json: OK\nsummary-a6-0.json: OK\nsummary-a6-1.json: OK\nsummary-mass-0.json: OK\nsummary-mass-1.json: OK\nsummary-small-0.json: OK\nsummary-small-1.json: OK\n"
+}
