@@ -59,7 +59,7 @@ theorem lower (B M G j D E d : Nat) (bp : 0<B) (dm : d≤M)
   have cut : u^2+(v^2-u^2)=v^2 := by omega
   have den : denominator b (u^2) (v^2-u^2)=30*b^5*v^4 := by
     unfold denominator
-    rw [cut,←Nat.pow_mul]
+    rw [cut,←Nat.pow_mul v 2 2]
   have raw := FirstOffsetComparison.weighted a b u v (B^(6*s)) (A^(6*s))
     (B^6) (A^6) j D E ab uv (Nat.pow_pos bp) (Nat.pow_pos (Nat.succ_pos B)) dp
     retained (GeometricOffsetPowers.shift_lower B d bp)
@@ -79,7 +79,7 @@ theorem lower (B M G j D E d : Nat) (bp : 0<B) (dm : d≤M)
   have mean : W*v^5=b^(5*M) := by
     rw [←vb]
     dsimp only [W]
-    rw [←Nat.pow_mul,←Nat.pow_add]
+    rw [←Nat.pow_mul b d 5,←Nat.pow_add b]
     congr 1
     omega
   have target : cellWeight a b M d=W*u*N := by unfold cellWeight; rw [ua,vb]
