@@ -1,0 +1,67 @@
+name: Verify five-colour six-site hereditary basis and every signed exclusion polynomial
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/base/**'
+      - '.github/workflows/w50-five-colour-six-base.yml'
+permissions:
+  contents: read
+jobs:
+  cap-foundation:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/base
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: c2b14bc8c617fbcb1ef8eea993b1185acc4d5642
+          path: primary
+          persist-credentials: false
+          sparse-checkout: seven-distances/certificates
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 37ffa16375a209732b584fcb72a95f71008db210
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Restore and authenticate original signed polynomial data
+        run: |
+          set -euo pipefail
+          bank=primary/seven-distances/certificates
+          mkdir -p receipts
+          curl --fail --location --retry 3 --silent --show-error https://github.com/alonamit1729/planar-distance-sets/releases/download/g7-certificates-v1/level6.jsonl.gz -o "$bank/level6.jsonl.gz"
+          python "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/base/prepare.py" "$bank" receipts/base.tsv
+      - name: Classify every hereditary candidate by its complete edge-colouring
+        run: |
+          set -euo pipefail
+          c++ -std=c++17 -O3 "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/base/enumerate.cpp" -o "$RUNNER_TEMP/enumerate"
+          "$RUNNER_TEMP/enumerate" < receipts/base.tsv | tee receipts/hereditary.jsonl
+          sha256sum receipts/base.tsv >receipts/normalized-input.sha256
+          rm receipts/base.tsv
+      - name: Independently expand all 116298 signed exact-five polynomials
+        run: |
+          set -euo pipefail
+          sudo apt-get -qq update
+          sudo apt-get -qq install libgmp-dev python3-dev
+          dir="$GITHUB_WORKSPACE/checker/research/math-fleet/workers/w50/runs/20261204-erdos132/checks"
+          cd "$dir"
+          sha256sum -c <<'HASHES'
+          b48c50b281f984f8bb70eb289de0702b1b0c6f7a6fcf7c710ae31bb1df00bc98  gram_coefficients.cpp
+          022b499e4dee826b9ef790824b97ba96e7e34d5194e948d52ced6354308c3b8e  verify_gram_coefficients.py
+          HASHES
+          c++ -std=c++17 -O3 -shared -fPIC $(python3-config --includes) gram_coefficients.cpp -lgmpxx -lgmp -o _gramcoeff.so
+          python verify_gram_coefficients.py "$GITHUB_WORKSPACE/primary/seven-distances/certificates/level6.jsonl.gz" 6 5 116298 64a1448ddc027ed1464551385f9f41b9531724b55dfa5941dcc56625daca9fab "$GITHUB_WORKSPACE/receipts/signed-gmp"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: five-colour-six-site-complete-computational-proof
+          path: receipts
+          retention-days: 45
+          if-no-files-found: error
