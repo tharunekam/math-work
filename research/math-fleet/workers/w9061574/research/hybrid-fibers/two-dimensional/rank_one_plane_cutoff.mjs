@@ -1,21 +1,26 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-const cert=JSON.parse(readFileSync(new URL("rank-one-plane-cutoff.json",import.meta.url),"utf8"));
-const results=rankOneSegment(cert.cutoff,cert.coordinates,cert.scale_bits,[5000000]);
-assert.deepEqual(results,cert.checkpoints);
-const small=checkSmallOrders(cert.cutoff,cert.order_cutoff);
-assert.equal(small.first,null);
-assert.deepEqual(small.exceptional,cert.large_primitive_products);
-const units=1n<<BigInt(cert.scale_bits), best=BigInt(results.at(-1).best);
-assert(best<units);
-const n=((units-best)*BigInt(cert.order_cutoff+1)+units-1n)/units;
-assert.equal(Number(n),cert.minimum_large_primes);
-const product=BigInt(cert.cutoff)**n, ht=BigInt(cert.minimum_coefficient_height);
-assert(6n**(ht-1n)<product && 6n**ht>=product);
-console.log("All projective directions have mass at most",String(best)+"/"+String(units));
-console.log("Each single-form cover needs at least",String(n),"primes above",cert.cutoff,"and height at least",String(ht));
-console.log("For two unimodular forms the uncovered pure fraction is at least",results.at(-1).transverse);
-function rankOneSegment(cut, coordinates, shift=40, checkpoints=[]) {
+import { pathToFileURL } from "node:url";
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const cert=JSON.parse(readFileSync(new URL("rank-one-plane-cutoff.json",import.meta.url),"utf8"));
+  const results=rankOneSegment(cert.cutoff,cert.coordinates,cert.scale_bits,[5000000]);
+  assert.deepEqual(results,cert.checkpoints);
+  const small=checkSmallOrders(cert.cutoff,cert.order_cutoff);
+  assert.equal(small.first,null);
+  assert.deepEqual(small.exceptional,cert.large_primitive_products);
+  const units=1n<<BigInt(cert.scale_bits), best=BigInt(results.at(-1).best);
+  assert(best<units);
+  const n=((units-best)*BigInt(cert.order_cutoff+1)+units-1n)/units;
+  assert.equal(Number(n),cert.minimum_large_primes);
+  const product=BigInt(cert.cutoff)**n, ht=BigInt(cert.minimum_coefficient_height);
+  assert(6n**(ht-1n)<product && 6n**ht>=product);
+  console.log("All projective directions have mass at most",String(best)+"/"+String(units));
+  console.log("Each single-form cover needs at least",String(n),"primes above",cert.cutoff,"and height at least",String(ht));
+  console.log("For two unimodular forms the uncovered pure fraction is at least",results.at(-1).transverse);
+}
+
+export function rankOneSegment(cut, coordinates, shift=40, checkpoints=[], tailFrom=null) {
   function transverseGap(data,dimensions,scale){
   let best=Float64Array.from(data),lo=1;
   for(const {r,Q,full}of dimensions){
@@ -63,8 +68,9 @@ function rankOneSegment(cut, coordinates, shift=40, checkpoints=[]) {
   let totalBuckets=1;
   for(const t of dimensions){t.stride=totalBuckets;totalBuckets*=t.buckets;}
   const bins=new Float64Array(totalBuckets);
+  const tailBins=tailFrom===null ? null : new Float64Array(totalBuckets);
   let count=0,totalUnits=0;
-  function record(p,e){
+  function record(p,e,tau){
     count++;let key=0;
     for(const {r,Q,offsets,stride} of dimensions){
       let h=1;while(h<Q && e%(h*r)===0)h*=r;
@@ -82,6 +88,10 @@ function rankOneSegment(cut, coordinates, shift=40, checkpoints=[]) {
     const units=Math.floor((scale+e-1)/e);
     if(units*e<scale || (units-1)*e>=scale)throw Error("weight rounding");
     bins[key]+=units;totalUnits+=units;
+    if(tailBins){const scaled=Math.floor((scale+tau-1)/tau);
+      if(scaled*tau<scale || (scaled-1)*tau>=scale)throw Error("tail rounding");
+      tailBins[key]+=scaled;
+    }
   }
   function finish(limit){
     if(!Number.isSafeInteger(totalUnits))throw Error("inexact total");
@@ -121,7 +131,7 @@ function rankOneSegment(cut, coordinates, shift=40, checkpoints=[]) {
     const stop=Math.floor((boundary-1)/2);
     for(let lo=from;lo<=stop;lo+=width){
       const hi=Math.min(stop,lo+width-1),len=hi-lo+1,top=2*hi+1;
-      const composite=new Uint8Array(len), e=new Uint32Array(len), rem=new Uint32Array(len);
+      const composite=new Uint8Array(len), e=new Uint32Array(len), rem=new Uint32Array(len), radical=new Uint32Array(len).fill(1), phiRad=new Uint32Array(len).fill(1);
       for(const r of small){
         if(r*r>top)break;
         if(r===2)continue;
@@ -138,18 +148,22 @@ function rankOneSegment(cut, coordinates, shift=40, checkpoints=[]) {
           const p=2*i+1;
           while(rem[j]%r===0)rem[j]/=r;
           while(e[j]%r===0 && pow(2,e[j]/r,p)===1 && pow(3,e[j]/r,p)===1)e[j]/=r;
+          if(tailBins && r>=tailFrom && e[j]%r===0){radical[j]*=r;phiRad[j]*=r-1;}
         }
       }
       for(let j=0;j<len;j++)if(!composite[j]){
         const p=2*(lo+j)+1,r=rem[j];
         if(r>1)while(e[j]%r===0 && pow(2,e[j]/r,p)===1 && pow(3,e[j]/r,p)===1)e[j]/=r;
-        record(p,e[j]);
+        if(tailBins && r>=tailFrom && e[j]%r===0){radical[j]*=r;phiRad[j]*=r-1;}
+        record(p,e[j],e[j]/radical[j]*phiRad[j]);
       }
     }
-    out.push(finish(boundary));from=stop+1;
+    if(!tailBins)out.push(finish(boundary));
+    from=stop+1;
   }
-  return out;
+  return tailBins ? {bins,tailBins,dimensions,count,totalUnits,scale} : out;
 }
+
 function checkSmallOrders(bound,last){
   function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
   const primitive=Array(last+1).fill(1n);
