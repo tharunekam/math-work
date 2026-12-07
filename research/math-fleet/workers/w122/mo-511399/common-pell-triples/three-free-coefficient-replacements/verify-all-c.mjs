@@ -104,7 +104,7 @@ function proveSpecial(row,sources,firstSieve,balancedOrbits) {
   if(X.some(x=>!Number.isSafeInteger(x)))throw Error('large numeric field');
   const s=X.map((h,i)=>squarefreeProduct(E.sf(BigInt(h)),BigInt(ds[i])));
   const D=[[0,1],[0,2],[1,2]].map(([i,j])=>String(squarefreeProduct(s[i],s[j])));
-  const [p,h,n]=row.short?[2000,256,50000]:[4500,310,100000];
+  const [p,h,n]=row.params??(row.short?[2000,256,50000]:[4500,310,100000]);
   const r=firstSieve({X,ds,D,per:[0,1,1]},p,h,n,balancedOrbits,false);
   if(r.status!=='closed'||r.solutions.length||r.indices.length||
       [r.at,r.orbits,r.work].join('/')!==row.terminal.join('/'))throw Error('terminal mismatch '+[row.a,row.b]);

@@ -1,0 +1,7 @@
+# Second coefficient through 20000, third coefficient unrestricted
+
+Across the twelve catalogued five-input signatures, a positive integer triple 1≤a<b<c with b≤20000 exists exactly for the eleven sources whose two smaller coefficients meet the bound. Each is the original model. Sadowski’s t=9932 input list admits no model in this coefficient range.
+
+The same local squareclass and Jacobi tests from UnrestrictedThird.md cover 2,399,880,000 source/pair configurations. Above the established b≤5000 range, two pairs consist of original coefficients and have no ordered extension with c>b, by direct intersections of the ten normalized replacement-graph receipts. Exactly 63 other pairs pass the necessary tests. The independently implemented original generalized norm-orbit solver rules out every positive coefficient c in all 63 cases, using 753 modular residue tests. In particular (69,8008) on the input list 1,3,5,26,3480 closes on the field of discriminant parameter 21864570 at the first residue stage. The largest period used is 365013 for (8,18480). The large period itself does not limit the height of c.
+
+The combined b≤20000 result uses 98 complete generalized Pell systems with 1,079 residue tests, one split factorization, and 25 original coefficient-pair intersections. The choice of a first quadratic field and of the finite modulus range in each proof is recorded. The Pell representatives, bound and exponent classes are recomputed by the original modules at verification time. Run `node verify-all-c.mjs` and `node verify-twenty-thousand.mjs`.
