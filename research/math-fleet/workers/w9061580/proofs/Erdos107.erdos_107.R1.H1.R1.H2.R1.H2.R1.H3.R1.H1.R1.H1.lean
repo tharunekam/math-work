@@ -188,21 +188,34 @@ theorem Clause.holds_cut {a b : Clause} {v} (p : Nat) (ha : a.Holds v) (hb : b.H
     · have hne : i ≠ p := by intro e; subst i; simp [hp] at hi
       exact ⟨i, Or.inr ⟨by simp [cut, Nat.testBit_or, Nat.testBit_xor, hi.1, bnext i hne], hi.2⟩⟩
 
-/-- Table of discrete logarithms for the powers with exponents 0 through 533 modulo 541.
-    Every returned index gives a sound resolution, including for arbitrary inputs. -/
-def pivotIndex (mask : Nat) : Nat :=
-  (0x10e43d76440e25de10445de38c195e1938454a4497177de83905c069ca5e4b66502a8480952ca044c815c9e4781d57a5fb3959a1755a06db272d605e8f62ddd9655520ae0984c340292153041284c445167209ed5cc1679427785577591e7a91b7f0763989266dff1794556c71070996cc7973108585bc5ed313dce92e0fe768b26583054c950b13c82821851a50d59e02c47488575354010a022888a3158d455c25a06120cce7b8005d20e05d48799c80a09e789f95615e75e0747cc27ac25470747f46f1ddba39cb024c1f670558018b17c005189c570c01c9b807589269b66d0a71e8a9735a94247c5892c6f4ab5f1814c9cf3e04f3a9ab2e4393fd0b76d6e2cc7e65cf30c5645508f2592e0b5a24f5bf82df6088ad855866997e0d8f067d830300f1213448cde161d153812504fa10cca80c5128c4b22cec318d5639ad4593770cbb5a4d91883b2112633d017bc670010d5d4e183ddd061925257079c5b724b50a40827c8078dd47e999565b157cf576151820334804030d667b015099564751a1d4917f9441c0981e1076ed303a0fd2c42f2513b081a4674461593f80489631c1180cd0020d51dc7275f857606304241cc6e6e4af078546280026cbf6dd886d4a62a1a81ed2b2a9807384e6a8384296d1f4f258c8e4b5a16f9f52b1855f4ef6080e4ccdd740113e4c91404a3acd46b1362e8d80e92540066430e0771915bc5a2d0071fdd3661b03d1500c83f59414555192414325d064bcfc0b93a68c454f888700cc831c67de0508c6d2b853000be61ca569d2a5fc4d0dd6c3c48d681f4610ee034dc040c8124d34d4d74906537d9016406749af53c3e04d18509053ed391108732dc58106c148bd291291316b231f33b4db31cd23586463c056b83d45d044e0867106b2f1285a9f2368d118c040f1032146a49df134003408697c0021a00100000 >>> (10 * (mask % 541))) % 1024
+def Clause.maskedCut (a b : Clause) (m : Nat) : Clause :=
+  if m &&& (m - 1) = 0 then
+    ⟨(a.pos ^^^ m) ||| b.pos, a.neg ||| (b.neg ^^^ m)⟩
+  else a
+
+theorem Clause.holds_maskedCut {a b : Clause} {v} (m : Nat)
+    (ha : a.Holds v) (hb : b.Holds v) : (a.maskedCut b m).Holds v := by
+  unfold maskedCut
+  split
+  next hs =>
+    by_cases hz : m = 0
+    · subst m
+      simpa [both] using (holds_both_left b ha)
+    · obtain ⟨p, hp⟩ := (Nat.and_sub_one_eq_zero_iff_isPowerOfTwo hz).mp hs
+      simpa only [hp, cut] using (holds_cut p ha hb)
+  next => exact ha
 
 def Clause.resolve (a b : Clause) : Clause :=
-  let forward := a.pos &&& b.neg
-  if forward = 0 then b.cut a (pivotIndex (b.pos &&& a.neg))
-  else a.cut b (pivotIndex forward)
+  if a.pos &&& b.neg = 0 then b.maskedCut a (b.pos &&& a.neg)
+  else a.maskedCut b (a.pos &&& b.neg)
 
 theorem Clause.holds_resolve {a b : Clause} {v} (ha : a.Holds v) (hb : b.Holds v) :
     (a.resolve b).Holds v := by
-  by_cases zero : a.pos &&& b.neg = 0
-  · simpa only [resolve, zero, if_true] using holds_cut (pivotIndex (b.pos &&& a.neg)) hb ha
-  · simpa only [resolve, zero, if_false] using holds_cut (pivotIndex (a.pos &&& b.neg)) ha hb
+  unfold resolve
+  split
+  · exact holds_maskedCut _ hb ha
+  · exact holds_maskedCut _ ha hb
+
 
 def taut : Clause := ⟨1, 1⟩
 
@@ -349,7 +362,7 @@ private theorem read_flag (h : Coloring) (u : Flags) {a d : Point}
   rw [flag_lookup a d had]
 
 private def literal (i : Nat) (s : Bool) : Clause :=
-  if s then ⟨2^i, 0⟩ else ⟨0, 2^i⟩
+  if s then ⟨1 <<< i, 0⟩ else ⟨0, 1 <<< i⟩
 
 private def unite (c d : Clause) : Clause := ⟨c.pos ||| d.pos, c.neg ||| d.neg⟩
 
@@ -359,8 +372,8 @@ private def three (i j k : Nat) (s t u : Bool) : Clause :=
 private theorem literal_holds {v : Nat → Bool} {i : Nat} {s : Bool} (hs : v i = s) :
     (literal i s).Holds v := by
   cases s with
-  | false => exact ⟨i, Or.inr ⟨by simp [literal, Nat.testBit_two_pow], hs⟩⟩
-  | true => exact ⟨i, Or.inl ⟨by simp [literal, Nat.testBit_two_pow], hs⟩⟩
+  | false => exact ⟨i, Or.inr ⟨by simp [literal, Nat.shiftLeft_eq], hs⟩⟩
+  | true => exact ⟨i, Or.inl ⟨by simp [literal, Nat.shiftLeft_eq], hs⟩⟩
 
 private theorem unite_holds {v : Nat → Bool} {c d : Clause} (w : c.Holds v ∨ d.Holds v) :
     (unite c d).Holds v := by
@@ -429,56 +442,86 @@ private theorem quint_rows_hold {h : Coloring} {u : Flags} (H : Constraints h u)
   rcases hc with rfl | rfl <;> apply three_holds <;> simp only [abc, bcd, cde] <;>
     first | exact Q.1 | exact Q.2
 
-private def points := List.finRange 15
+private def pointDigit (word shift : Nat) : Point :=
+  ⟨((word >>> shift) % 16) % 15, Nat.mod_lt _ (by decide)⟩
 
-private def afterPoint (a : Point) : List Point := points.filter (fun b => decide (a < b))
+private def rowPick : List Clause → Nat → Clause
+  | [], _ => taut
+  | c :: _, 0 => c
+  | _ :: cs, k + 1 => rowPick cs k
 
-private theorem increasing {a b : Point} (h : b ∈ afterPoint a) : a < b := by
-  simpa [afterPoint] using (List.mem_filter.mp h).2
+private theorem rowPick_holds {v : Nat → Bool} (cs : List Clause)
+    (hv : ∀ c ∈ cs, c.Holds v) (k : Nat) : (rowPick cs k).Holds v := by
+  induction cs generalizing k with
+  | nil => exact holds_taut v
+  | cons c cs ih =>
+    cases k with
+    | zero => exact hv c (List.Mem.head _)
+    | succ k => exact ih (fun x hx => hv x (List.Mem.tail _ hx)) k
 
-private def allQuads : List Clause :=
-  points.flatMap fun a => (afterPoint a).flatMap fun b =>
-    (afterPoint b).flatMap fun c => (afterPoint c).flatMap fun d => quadRows a b c d
+private def safeQuad (w row : Nat) : Clause :=
+  let a := pointDigit w 0
+  let b := pointDigit w 4
+  let c := pointDigit w 8
+  let d := pointDigit w 12
+  if a < b ∧ b < c ∧ c < d then rowPick (quadRows a b c d) row else taut
 
-private def allQuints : List Clause :=
-  points.flatMap fun a => (afterPoint a).flatMap fun b => (afterPoint b).flatMap fun c =>
-    (afterPoint c).flatMap fun d => (afterPoint d).flatMap fun e => quintRows a b c d e
+private def safeQuint (w row : Nat) : Clause :=
+  let a := pointDigit w 0
+  let b := pointDigit w 4
+  let c := pointDigit w 8
+  let d := pointDigit w 12
+  let e := pointDigit w 16
+  if a < b ∧ b < c ∧ c < d ∧ d < e then rowPick (quintRows a b c d e) row else taut
 
-private theorem all_quads_hold {h : Coloring} {u : Flags} (H : Constraints h u)
-    {cl : Clause} (hc : cl ∈ allQuads) : cl.Holds (assignment h u) := by
-  simp only [allQuads, List.mem_flatMap] at hc
-  obtain ⟨a, _, b, hb, c, hc, d, hd, hcl⟩ := hc
-  exact quad_rows_hold H (increasing hb) (increasing hc) (increasing hd) hcl
+private theorem safeQuad_holds {h : Coloring} {u : Flags} (H : Constraints h u) (w k : Nat) :
+    (safeQuad w k).Holds (assignment h u) := by
+  simp only [safeQuad]
+  split
+  next hs => exact rowPick_holds _ (fun _ hc => quad_rows_hold H hs.1 hs.2.1 hs.2.2 hc) k
+  next => exact holds_taut _
 
-private theorem all_quints_hold {h : Coloring} {u : Flags} (H : Constraints h u)
-    {cl : Clause} (hc : cl ∈ allQuints) : cl.Holds (assignment h u) := by
-  simp only [allQuints, List.mem_flatMap] at hc
-  obtain ⟨a, _, b, hb, c, hc, d, hd, e, he, hcl⟩ := hc
-  exact quint_rows_hold H (increasing hb) (increasing hc) (increasing hd) (increasing he) hcl
+private theorem safeQuint_holds {h : Coloring} {u : Flags} (H : Constraints h u) (w k : Nat) :
+    (safeQuint w k).Holds (assignment h u) := by
+  simp only [safeQuint]
+  split
+  next hs => exact rowPick_holds _ (fun _ hc => quint_rows_hold H hs.1 hs.2.1 hs.2.2.1 hs.2.2.2 hc) k
+  next => exact holds_taut _
 
-def base : Array Clause :=
-  (⟨1, 1⟩ :: ((allQuads ++ allQuints) ++ [literal 1 true])).toArray
+private def binomialTable : Nat := 0x3e916c05b00e0012cb11e04e00d0011ef0dc04200c00114a0a503700b0010d207802d00a00107e05402400900104603801c00800102302301500700100f01400f00600100500a00a005001001004006004001000001003003001000000001002001000000000001001000000000000001
 
-theorem base_valid_of_constraints {h : Coloring} {u : Flags} (H : Constraints h u)
-    (firstColor : h 0 1 2 = true) : ∃ v, Valid v base := by
-  refine ⟨assignment h u, ?_⟩
-  intro c hc
-  simp only [base, List.mem_toArray, List.mem_cons, List.mem_append,
-    List.not_mem_nil, or_false] at hc
-  rcases hc with rfl | (hq | hq) | rfl
-  · exact holds_taut _
-  · exact all_quads_hold H hq
-  · exact all_quints_hold H hq
-  · apply literal_holds
-    calc assignment h u 1 = h 0 1 2 := read_turn h u (a := 0) (b := 1) (c := 2) (by decide) (by decide)
-         _ = true := firstColor
+private def orderedTuple : Nat → Nat → Nat → Nat
+  | 0, _, _ => 0
+  | n+1, k, rank =>
+    if k = 0 then 0 else
+      let count := (binomialTable >>> (12*(5*n + (k-1)))) % 4096
+      if rank < count then (14-n) + ((orderedTuple n (k-1) rank) <<< 4)
+      else orderedTuple n k (rank-count)
 
-theorem target_of_invalid_base (refutation : ∀ v, Valid v base → False) :
-    OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H1 := by
-  apply target_of_normalized_unsat
-  intro h u H hfirst
-  obtain ⟨v, valid⟩ := base_valid_of_constraints H hfirst
-  exact refutation v valid
+def indexClause (i : Nat) : Clause :=
+  if i = 0 then taut
+  else if i ≤ 13650 then safeQuad (orderedTuple 15 4 ((i-1)/10)) ((i-1)%10)
+  else if i ≤ 19656 then safeQuint (orderedTuple 15 5 ((i-13651)/2)) ((i-13651)%2)
+  else if i = 19657 then literal 1 true else taut
+
+theorem indexClause_holds {h : Coloring} {u : Flags} (H : Constraints h u)
+    (firstColor : h 0 1 2 = true) (i : Nat) : (indexClause i).Holds (assignment h u) := by
+  unfold indexClause
+  split
+  next => exact holds_taut _
+  next =>
+    split
+    next => exact safeQuad_holds H _ _
+    next =>
+      split
+      next => exact safeQuint_holds H _ _
+      next =>
+        split
+        next =>
+          apply literal_holds
+          calc assignment h u 1 = h 0 1 2 := read_turn h u (a := 0) (b := 1) (c := 2) (by decide) (by decide)
+               _ = true := firstColor
+        next => exact holds_taut _
 
 end Fleet107
 
@@ -519,128 +562,292 @@ end Fleet107
 
 namespace Fleet107
 
-inductive ClauseTree where
-  | leaf (value : Clause)
-  | fork (half : Nat) (left right : ClauseTree)
+private inductive Rack where
+  | leaf (c : Clause)
+  | node (half : Nat) (lo hi : Rack)
 
-def treeRead : ClauseTree → Nat → Clause
+private def rackRead : Rack → Nat → Clause
   | .leaf c, _ => c
-  | .fork half left right, i =>
-    if i < half then treeRead left i else treeRead right (i - half)
+  | .node half lo hi, i => if i < half then rackRead lo i else rackRead hi (i - half)
 
-def treeWrite : ClauseTree → Nat → Clause → ClauseTree
-  | .leaf _, _, c => .leaf c
-  | .fork half left right, i, c =>
-    if i < half then .fork half (treeWrite left i c) right
-    else .fork half left (treeWrite right (i - half) c)
-
-def treeBuild : Nat → List Clause → ClauseTree × List Clause
-  | 0, [] => (.leaf taut, [])
-  | 0, c :: cs => (.leaf c, cs)
-  | n + 1, cs =>
-    let left := treeBuild n cs
-    let right := treeBuild n left.2
-    (.fork ((1 : Nat) <<< n) left.1 right.1, right.2)
-
-def TreeValid (v : Nat → Bool) : ClauseTree → Prop
+private def rackGood (v : Nat → Bool) : Rack → Prop
   | .leaf c => c.Holds v
-  | .fork _ left right => TreeValid v left ∧ TreeValid v right
+  | .node _ lo hi => rackGood v lo ∧ rackGood v hi
 
-def ClausesHold (v : Nat → Bool) (cs : List Clause) : Prop :=
-  ∀ c ∈ cs, c.Holds v
+private theorem rackRead_sound {v} (t : Rack) (h : rackGood v t) (i : Nat) :
+    (rackRead t i).Holds v := by
+  induction t generalizing i with
+  | leaf => exact h
+  | node half lo hi il ir =>
+    by_cases e : i < half
+    · simpa [rackRead, e] using il h.1 i
+    · simpa [rackRead, e] using ir h.2 (i - half)
 
-theorem treeBuild_valid {v : Nat → Bool} (n : Nat) (cs : List Clause) (hc : ClausesHold v cs) :
-    TreeValid v (treeBuild n cs).1 ∧ ClausesHold v (treeBuild n cs).2 := by
-  induction n generalizing cs with
+private def growRack : Nat → Nat → Nat → Rack
+  | 0, first, m => .leaf (if m % 2 = 0 then taut else indexClause first)
+  | k + 1, first, m =>
+    if m = 0 then .leaf taut else
+      let half := 1 <<< k
+      .node half (growRack k first (m % (1 <<< half)))
+        (growRack k (first + half) (m >>> half))
+
+private theorem growRack_sound {v} (h : ∀ j, (indexClause j).Holds v) (k first m : Nat) :
+    rackGood v (growRack k first m) := by
+  induction k generalizing first m with
   | zero =>
-    cases cs with
-    | nil => exact ⟨holds_taut v, hc⟩
-    | cons c cs =>
-      exact ⟨hc c (List.Mem.head _), fun x hx => hc x (List.Mem.tail _ (show x ∈ cs from hx))⟩
-  | succ n ih =>
-    have hl := ih cs hc
-    have hr := ih (treeBuild n cs).2 hl.2
-    exact ⟨⟨hl.1, hr.1⟩, hr.2⟩
+    change (if m % 2 = 0 then taut else indexClause first).Holds v
+    split
+    · exact holds_taut v
+    · exact h first
+  | succ k ih =>
+    simp only [growRack]
+    split
+    · exact holds_taut v
+    · exact ⟨ih _ _, ih _ _⟩
 
-theorem treeRead_holds {v : Nat → Bool} (t : ClauseTree) (ht : TreeValid v t) (i : Nat) :
-    (treeRead t i).Holds v := by
-  induction t generalizing i with
-  | leaf c => exact ht
-  | fork half l r il ir =>
-    by_cases h : i < half
-    · simpa [treeRead, h] using il ht.1 i
-    · simpa [treeRead, h] using ir ht.2 (i - half)
+private structure CertifiedRack where
+  value : Rack
+  sound : ∀ v, (∀ j, (indexClause j).Holds v) → rackGood v value
 
-theorem treeWrite_valid {v : Nat → Bool} (t : ClauseTree) (ht : TreeValid v t)
-    (i : Nat) (c : Clause) (hc : c.Holds v) : TreeValid v (treeWrite t i c) := by
-  induction t generalizing i with
-  | leaf _ => exact hc
-  | fork half l r il ir =>
-    by_cases h : i < half
-    · simpa [treeWrite, h, TreeValid] using And.intro (il ht.1 i) ht.2
-    · simpa [treeWrite, h, TreeValid] using And.intro ht.1 (ir ht.2 (i - half))
+private def makeRack (first mask : Nat) (t : {r : Rack // r = growRack 9 first mask}) :
+    CertifiedRack := ⟨t.val, fun _ h => t.property.symm ▸ growRack_sound h 9 first mask⟩
 
-def treeParents (t : ClauseTree) : Clause → List Nat → Clause
-  | c, [] => c
-  | c, i :: is => treeParents t (c.resolve (treeRead t i)) is
+private def blankRack : CertifiedRack := ⟨.leaf taut, fun v _ => holds_taut v⟩
 
-theorem treeParents_holds {v : Nat → Bool} (t : ClauseTree) (ht : TreeValid v t)
-    (ids : List Nat) (c : Clause) (hc : c.Holds v) : (treeParents t c ids).Holds v := by
-  induction ids generalizing c with
+private def joinRack (half : Nat) (lo hi : CertifiedRack) : CertifiedRack :=
+  ⟨.node half lo.value hi.value, fun v h => ⟨lo.sound v h, hi.sound v h⟩⟩
+
+set_option maxHeartbeats 0 in
+private def rack0 := makeRack 0 0x2000000000000002048060000000000000020080200800000000000000802008020084000000000000080a0182608d2c0a000000000000200802109025495054 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack1 := makeRack 512 0x100e190280000000000010240900c1305000000000000100401094156f41e0000000000000000000000000000000000000000000000000000000000000000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack2 := makeRack 1024 0x4018160106c0e00000000000000000000000000000000000000000000000000000000000000001004000000000000004010040000000000010040 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack3 := makeRack 1536 0x44010060184000000000000000000000000000000000000000000000000006000000000000000008000000000000110041181000000010000180401856100 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack4 := makeRack 2048 0x2000032000000000008004118061800000000000000000000000000000000000800000000000001800000000002201002000000000008006198260000000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack5 := makeRack 2560 0x80000000000040102200000000000000000000000000000000000018000000000000000000000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack6 := makeRack 3072 0x2000000000000000000000000000000000000000000000000000000000000018040000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack7 := makeRack 3584 0x40902c0200000000010240b02c0a00000004010240b0acab22800000000040102c0b22cae6b80000000004010041b0842e7f9ae00000000000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack8 := makeRack 4096 0x18060b8000000400006018be0980800002000020993613c735e00000000000020192a2ad69de000000000000000000000000000001004000000000000004090 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack9 := makeRack 4608 0x80201800000041000209a260800000040098063b82600000000000802208afe28a80000000000000000000000000000002000060000000000018060000001000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack10 := makeRack 5120 0x8000000000006098000000000026008228800000040088260986698000000000000000000000000000000800008000000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack11 := makeRack 5632 0x40000000000000061000000000008060000000000000000000000002000000002001800000000000201800000000000200c22080000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack12 := makeRack 6144 0xf47ddf77dd9fe0000080743d9fd7fdff67f9fe00000000000000000000000000000000000000000000000000000000000000400000000000000000000000000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack13 := makeRack 6656 0x57d5f5e0000190241fa7f5fdffe7f800000000000180000006018000000601806000000180711c47520000180701d075dd400000601d0743d575df5800002019 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack14 := makeRack 7168 0xd8755d500000601d777dddf580000188711d4f77ddf5e000000000000600000018260000001806018000000609d0755d400000601d2731d573800001907c3d77 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack15 := makeRack 7680 0x826099a70000000000000040000001886000000188601c200000609907c1d40010060992751d47da00000000000060000001806000040180601dd00000649 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack16 := makeRack 8192 0xe000000000000000000000020000000000000020000200c460000000000000060000001887000000180611800000000000221800000063180000006018863800 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack17 := makeRack 8704 0x601f97b9fffff7f800000000000180000006018000000601806000000180681bcf8c0000180681ea7ffef80000621a86a1ebffe7f8000060188625bf7feff9f (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack18 := makeRack 9216 0x65181000006758462c0000180619bf7fc00001816f9b97ffff8000000000001800008060180000006e18868800001826f1ede9e00001827a3bfeffff8000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack19 := makeRack 9728 0x40000401850000869db5000000000000183020006158300000615857900000000001006180000191614000218d671a6000006519c63da70000000000001820 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack20 := makeRack 10240 0x7fbfeffe7f800002000000188001006a18000100679847700022190647f3ffe0024190773ffefe7f80000621acef5ff9fe7f8000000000000000000800186000 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack21 := makeRack 10752 0xf878018875f8f7fe000018000180656086018bf7a00641ffefdf6000806f99efffff0000060000601830018067f8c841907ff9fefc0060199649bdffa00001dc (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack22 := makeRack 11264 0x2c018063fdda018865fdfffe00641dff67ff9fe006018bee7dfdfe7f80000000000000860000401a60000062008601a78418065faf0000060000601878618077 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack23 := makeRack 11776 0x1807e180711f7e019c7fffee01807e1c0661fff2182fffffe01907ffffffe00401b8001c87fe00641ffff780601fffffff801907f7ffffeff8000060080601e (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack24 := makeRack 12288 0xffe09987ffffe01807e190641ffec1d07ffffe019d7ffff9fe0040180601807f780641ffffc086419fefe7fc41c063fc79fe7fe018060182601807c180641e6e (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack25 := makeRack 12800 0x9ff80601806a180621f8641d97ff80601f8f21fa7ff807e3ff9ff80601a86218077fb8781fb9f388611ff9fe7fe018060180601d86e180621ffe01e07e980649 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack26 := makeRack 13312 0xe0fff81fff8010504415415505550555415554055551f07e1e0791fffe7e1b83ff80fe07fef13f9ff907618877b817a9f9f21affff80601f8661b49ffb87d7ff (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack27 := makeRack 13824 0xe002080681f817e057e07ff81fff8000000000000000000000420000800000c003a02a8400104013e1ff84ff840800661be0ff83ff81ffe000001a81f83fe0ff (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack28 := makeRack 14336 0xd781fc08c3e1787f87fe177e000161f81f817c07f6057f8000000000800020080008c6d02a8000393e07607f800970761fe07f857f8200005e1fe1df81ff815f (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack29 := makeRack 14848 0x10000102800a0821c0d035015402004188000800c000640380a0320021c0d037817e000063585f817e0d7e00100000040000e54000008640040001c150 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack30 := makeRack 15360 0xa0aaa0a28a2a8aa82aa0aaa0aae808aa8aa02a0aa82aa82aaa0aaaa00000000002000000000000208112001000000000800808400008600102a1420200018002 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack31 := makeRack 15872 0x8001383e1821e5e91f860828aa0ae5ff8218f97e1fe1ff82ff8a00782e0be1ef83ff80ffe200a80a2aa0aaaa2a82abbaaa2aa0826abe8aa8aaa08aaa2aaaa8aa (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack32 := makeRack 16384 0x2878fe28a0a1a86f808a0022078e3a387e1a21e0f82f8208f83a0fe0af808200a8878a88b87e1a20a3f87f8aa8282e0fe0ff8208286e0fa1bf86ff8002000003 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack33 := makeRack 16896 0x21925875e157df7f875d7d7f5fe1065f5f97f9ffe1075e5f97f97fe1ffe0071f1f85f95fe1ffe07ff8000000040000000000010418014980080020020060078a (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack34 := makeRack 17408 0xb45b55e5d65e7f8679f97e7fe977bf7ff5e5f75f7f875df9ff7fe7565e7f9ff97fe823a65865e1d65f7f84f979fe5fe51e5e5fd7f97fe1567e7f9ff97fe17fe0 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack35 := makeRack 17920 0xfff7f97ffffffffe39efe7fdff97ff061d75df7e5ffff7f9679fdfe7fe38f3e7f8ff87fe18e3e7faff8ffe1ffe80e1440c1465e65b7c0471d75d7879d7dfe015 (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack36 := makeRack 18432 0x867bf9fffffdffffffffe7ffffff97fbf9ffffe19effff9ff97fff5f5d75f5d7fd77dff5d77df7dfd7fdfdffff5ff7ff5f7ff7f7f8ef9f9fe7ffbf7ffffffe7f (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack37 := makeRack 18944 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff87f9fbfefffffffffffffffffffffffffffffffffffffffffffffffffffffff (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxHeartbeats 0 in
+private def rack38 := makeRack 19456 0x3ffffffffffffffffffffffffffffffffffffffffffffffffff (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+
+private def bank := (joinRack 16384 (joinRack 8192 (joinRack 4096 (joinRack 2048 (joinRack 1024 (joinRack 512 rack0 rack1) (joinRack 512 rack2 rack3)) (joinRack 1024 (joinRack 512 rack4 rack5) (joinRack 512 rack6 rack7))) (joinRack 2048 (joinRack 1024 (joinRack 512 rack8 rack9) (joinRack 512 rack10 rack11)) (joinRack 1024 (joinRack 512 rack12 rack13) (joinRack 512 rack14 rack15)))) (joinRack 4096 (joinRack 2048 (joinRack 1024 (joinRack 512 rack16 rack17) (joinRack 512 rack18 rack19)) (joinRack 1024 (joinRack 512 rack20 rack21) (joinRack 512 rack22 rack23))) (joinRack 2048 (joinRack 1024 (joinRack 512 rack24 rack25) (joinRack 512 rack26 rack27)) (joinRack 1024 (joinRack 512 rack28 rack29) (joinRack 512 rack30 rack31))))) (joinRack 8192 (joinRack 4096 (joinRack 2048 (joinRack 1024 (joinRack 512 rack32 rack33) (joinRack 512 rack34 rack35)) (joinRack 1024 (joinRack 512 rack36 rack37) (joinRack 512 rack38 blankRack))) blankRack) blankRack))
+private def cachedOriginal (i : Nat) := rackRead bank.value i
+private theorem cachedOriginal_sound {v} (h : ∀ j, (indexClause j).Holds v) (i : Nat) :
+    (cachedOriginal i).Holds v := rackRead_sound _ (bank.sound v h) _
+
+private def AllRows (v : Nat → Bool) (rs : List Clause) := ∀ c ∈ rs, c.Holds v
+
+private structure Archive where
+  nextId : Nat
+  read : Nat → Clause
+  sound : ∀ v, (∀ j, (indexClause j).Holds v) → ∀ i, (read i).Holds v
+
+private def archive0 : Archive := ⟨19658, cachedOriginal, fun _ h => cachedOriginal_sound h⟩
+
+private def archiveRead (a : Archive) (n : Nat) (rs : List Clause) (i : Nat) :=
+  if i < 19658 then cachedOriginal i else if i < a.nextId then a.read i else rowPick rs (n - 1 - i)
+
+private theorem archiveRead_holds {v} (a : Archive) (n : Nat) (rs : List Clause)
+    (h : (∀ j, (indexClause j).Holds v)) (hr : AllRows v rs) (i : Nat) : (archiveRead a n rs i).Holds v := by
+  unfold archiveRead
+  split
+  · exact cachedOriginal_sound h i
+  · split
+    · exact a.sound v h i
+    · exact rowPick_holds rs hr _
+
+private def rowParents (get : Nat → Clause) : List Nat → Clause → Clause
+  | [], c => c
+  | i :: is, c => rowParents get is (c.resolve (get i))
+
+private theorem rowParents_holds {v} {get : Nat → Clause} (hg : ∀ i, (get i).Holds v)
+    (is : List Nat) (c : Clause) (hc : c.Holds v) : (rowParents get is c).Holds v := by
+  induction is generalizing c with
   | nil => exact hc
-  | cons i is ih => exact ih _ (Clause.holds_resolve hc (treeRead_holds t ht i))
+  | cons i is ih => exact ih _ (Clause.holds_resolve hc (hg i))
 
-def treeNext (t : ClauseTree) (out : Nat) (s : Step) : ClauseTree :=
-  treeWrite t out ((treeParents t (treeRead t s.first) s.rest).both s.weaken)
+private def deriveRow (get : Nat → Clause) (s : Step) : Clause :=
+  (rowParents get s.rest (get s.first)).both s.weaken
 
-theorem treeNext_valid {v : Nat → Bool} (t : ClauseTree) (ht : TreeValid v t)
-    (out : Nat) (s : Step) : TreeValid v (treeNext t out s) :=
-  treeWrite_valid t ht out _ (Clause.holds_both_left _ (treeParents_holds t ht s.rest _
-    (treeRead_holds t ht s.first)))
+private theorem deriveRow_holds {v} {get : Nat → Clause} (hg : ∀ i, (get i).Holds v)
+    (s : Step) : (deriveRow get s).Holds v :=
+  Clause.holds_both_left _ (rowParents_holds hg _ _ (hg s.first))
 
-def treeBlock (dict : Array Nat) : List Nat → ClauseTree × Nat → ClauseTree × Nat
-  | [], state => state
-  | word :: words, state =>
-    treeBlock dict words (treeNext state.1 state.2 (numStep dict word), state.2 + 1)
+private def batchRows (d : Array Nat) (a : Archive) : List Nat → Nat → List Clause → List Clause
+  | [], _, rs => rs
+  | x :: xs, n, rs =>
+    batchRows d a xs (n + 1) (deriveRow (archiveRead a n rs) (numStep d x) :: rs)
 
-theorem treeBlock_valid {v : Nat → Bool} (dict : Array Nat) (words : List Nat)
-    (state : ClauseTree × Nat) (ht : TreeValid v state.1) :
-    TreeValid v (treeBlock dict words state).1 := by
-  induction words generalizing state with
-  | nil => exact ht
-  | cons word words ih =>
-    exact ih _ (treeNext_valid state.1 ht state.2 (numStep dict word))
-
-def treeBlocks (dict : Array Nat) : List (List Nat) → ClauseTree × Nat → ClauseTree × Nat
-  | [], state => state
-  | block :: blocks, state => treeBlocks dict blocks (treeBlock dict block state)
-
-theorem treeBlocks_valid {v : Nat → Bool} (dict : Array Nat) (blocks : List (List Nat))
-    (state : ClauseTree × Nat) (ht : TreeValid v state.1) :
-    TreeValid v (treeBlocks dict blocks state).1 := by
-  induction blocks generalizing state with
-  | nil => exact ht
-  | cons block blocks ih => exact ih _ (treeBlock_valid dict block state ht)
-
-def treeResult (dict : Array Nat) (blocks : List (List Nat)) (db : Array Clause) (id : Nat) :
-    Clause :=
-  let initial := (treeBuild 15 db.toList).1
-  treeRead (treeBlocks dict blocks (initial, db.size)).1 id
-
-theorem unsat_of_tree {v : Nat → Bool} (dict : Array Nat) (blocks : List (List Nat))
-    (db : Array Clause) (id : Nat) (h : treeResult dict blocks db id = empty) : ¬ Valid v db := by
-  intro hd
-  have hcs : ClausesHold v db.toList := by
+private theorem batchRows_hold {v} (d : Array Nat) (a : Archive) (h : (∀ j, (indexClause j).Holds v))
+    (xs : List Nat) (n : Nat) (rs : List Clause) (hr : AllRows v rs) :
+    AllRows v (batchRows d a xs n rs) := by
+  induction xs generalizing n rs with
+  | nil => exact hr
+  | cons x xs ih =>
+    apply ih
     intro c hc
-    exact hd c (Array.mem_def.mpr hc)
-  have hinit := (treeBuild_valid 15 db.toList hcs).1
-  have hdone := treeBlocks_valid dict blocks ((treeBuild 15 db.toList).1, db.size) hinit
-  have hold : (treeResult dict blocks db id).Holds v := treeRead_holds _ hdone id
-  rw [h] at hold
-  exact no_empty hold
+    rcases List.mem_cons.mp hc with eq | old
+    · subst c
+      exact deriveRow_holds (archiveRead_holds a n rs h hr) _
+    · exact hr c old
+
+private def extendArchive (d : Array Nat) (a : Archive) (n : Nat) (xs : List Nat)
+    (rows : { rs : List Clause // rs = batchRows d a xs a.nextId [] }) : Archive where
+  nextId := n
+  read := archiveRead a n rows.val
+  sound := by
+    intro v h i
+    apply archiveRead_holds a _ _ h
+    rw [rows.property]
+    apply batchRows_hold d a h
+    intro c hc
+    cases hc
 
 end Fleet107
-
 namespace Fleet107
 
 def parentDictionary : Array Nat := #[
@@ -6360,18 +6567,363 @@ def stepBlock114 : List Nat := [
 0x80c366bc420e2334b7d1342378b7c726e8b1dfb357d06c56a41c3fbbfd6e8d581910,
 0x388d189eb740]
 
-def proofBlocks : List (List Nat) := [
-stepBlock0, stepBlock1, stepBlock2, stepBlock3, stepBlock4, stepBlock5, stepBlock6, stepBlock7, stepBlock8, stepBlock9, stepBlock10, stepBlock11, stepBlock12, stepBlock13, stepBlock14, stepBlock15, stepBlock16, stepBlock17, stepBlock18, stepBlock19, stepBlock20, stepBlock21, stepBlock22, stepBlock23, stepBlock24, stepBlock25, stepBlock26, stepBlock27, stepBlock28, stepBlock29, stepBlock30, stepBlock31, stepBlock32, stepBlock33, stepBlock34, stepBlock35, stepBlock36, stepBlock37, stepBlock38, stepBlock39, stepBlock40, stepBlock41, stepBlock42, stepBlock43, stepBlock44, stepBlock45, stepBlock46, stepBlock47, stepBlock48, stepBlock49, stepBlock50, stepBlock51, stepBlock52, stepBlock53, stepBlock54, stepBlock55, stepBlock56, stepBlock57, stepBlock58, stepBlock59, stepBlock60, stepBlock61, stepBlock62, stepBlock63, stepBlock64, stepBlock65, stepBlock66, stepBlock67, stepBlock68, stepBlock69, stepBlock70, stepBlock71, stepBlock72, stepBlock73, stepBlock74, stepBlock75, stepBlock76, stepBlock77, stepBlock78, stepBlock79, stepBlock80, stepBlock81, stepBlock82, stepBlock83, stepBlock84, stepBlock85, stepBlock86, stepBlock87, stepBlock88, stepBlock89, stepBlock90, stepBlock91, stepBlock92, stepBlock93, stepBlock94, stepBlock95, stepBlock96, stepBlock97, stepBlock98, stepBlock99, stepBlock100, stepBlock101, stepBlock102, stepBlock103, stepBlock104, stepBlock105, stepBlock106, stepBlock107, stepBlock108, stepBlock109, stepBlock110, stepBlock111, stepBlock112, stepBlock113, stepBlock114]
-
 end Fleet107
-
+namespace Fleet107
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 0 in
-private theorem frontier_empty :
-    Fleet107.treeResult Fleet107.parentDictionary Fleet107.proofBlocks Fleet107.base 25141 = Fleet107.empty := by
-  decide +kernel
-
+private def archive1 : Archive :=
+  extendArchive parentDictionary archive0 19754 (stepBlock0 ++ stepBlock1) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive2 : Archive :=
+  extendArchive parentDictionary archive1 19850 (stepBlock2 ++ stepBlock3) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive3 : Archive :=
+  extendArchive parentDictionary archive2 19946 (stepBlock4 ++ stepBlock5) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive4 : Archive :=
+  extendArchive parentDictionary archive3 20042 (stepBlock6 ++ stepBlock7) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive5 : Archive :=
+  extendArchive parentDictionary archive4 20138 (stepBlock8 ++ stepBlock9) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive6 : Archive :=
+  extendArchive parentDictionary archive5 20234 (stepBlock10 ++ stepBlock11) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive7 : Archive :=
+  extendArchive parentDictionary archive6 20330 (stepBlock12 ++ stepBlock13) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive8 : Archive :=
+  extendArchive parentDictionary archive7 20426 (stepBlock14 ++ stepBlock15) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive9 : Archive :=
+  extendArchive parentDictionary archive8 20522 (stepBlock16 ++ stepBlock17) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive10 : Archive :=
+  extendArchive parentDictionary archive9 20618 (stepBlock18 ++ stepBlock19) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive11 : Archive :=
+  extendArchive parentDictionary archive10 20714 (stepBlock20 ++ stepBlock21) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive12 : Archive :=
+  extendArchive parentDictionary archive11 20810 (stepBlock22 ++ stepBlock23) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive13 : Archive :=
+  extendArchive parentDictionary archive12 20906 (stepBlock24 ++ stepBlock25) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive14 : Archive :=
+  extendArchive parentDictionary archive13 21002 (stepBlock26 ++ stepBlock27) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive15 : Archive :=
+  extendArchive parentDictionary archive14 21098 (stepBlock28 ++ stepBlock29) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive16 : Archive :=
+  extendArchive parentDictionary archive15 21194 (stepBlock30 ++ stepBlock31) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive17 : Archive :=
+  extendArchive parentDictionary archive16 21290 (stepBlock32 ++ stepBlock33) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive18 : Archive :=
+  extendArchive parentDictionary archive17 21386 (stepBlock34 ++ stepBlock35) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive19 : Archive :=
+  extendArchive parentDictionary archive18 21482 (stepBlock36 ++ stepBlock37) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive20 : Archive :=
+  extendArchive parentDictionary archive19 21578 (stepBlock38 ++ stepBlock39) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive21 : Archive :=
+  extendArchive parentDictionary archive20 21674 (stepBlock40 ++ stepBlock41) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive22 : Archive :=
+  extendArchive parentDictionary archive21 21770 (stepBlock42 ++ stepBlock43) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive23 : Archive :=
+  extendArchive parentDictionary archive22 21866 (stepBlock44 ++ stepBlock45) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive24 : Archive :=
+  extendArchive parentDictionary archive23 21962 (stepBlock46 ++ stepBlock47) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive25 : Archive :=
+  extendArchive parentDictionary archive24 22058 (stepBlock48 ++ stepBlock49) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive26 : Archive :=
+  extendArchive parentDictionary archive25 22154 (stepBlock50 ++ stepBlock51) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive27 : Archive :=
+  extendArchive parentDictionary archive26 22250 (stepBlock52 ++ stepBlock53) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive28 : Archive :=
+  extendArchive parentDictionary archive27 22346 (stepBlock54 ++ stepBlock55) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive29 : Archive :=
+  extendArchive parentDictionary archive28 22442 (stepBlock56 ++ stepBlock57) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive30 : Archive :=
+  extendArchive parentDictionary archive29 22538 (stepBlock58 ++ stepBlock59) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive31 : Archive :=
+  extendArchive parentDictionary archive30 22634 (stepBlock60 ++ stepBlock61) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive32 : Archive :=
+  extendArchive parentDictionary archive31 22730 (stepBlock62 ++ stepBlock63) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive33 : Archive :=
+  extendArchive parentDictionary archive32 22826 (stepBlock64 ++ stepBlock65) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive34 : Archive :=
+  extendArchive parentDictionary archive33 22922 (stepBlock66 ++ stepBlock67) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive35 : Archive :=
+  extendArchive parentDictionary archive34 23018 (stepBlock68 ++ stepBlock69) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive36 : Archive :=
+  extendArchive parentDictionary archive35 23114 (stepBlock70 ++ stepBlock71) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive37 : Archive :=
+  extendArchive parentDictionary archive36 23210 (stepBlock72 ++ stepBlock73) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive38 : Archive :=
+  extendArchive parentDictionary archive37 23306 (stepBlock74 ++ stepBlock75) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive39 : Archive :=
+  extendArchive parentDictionary archive38 23402 (stepBlock76 ++ stepBlock77) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive40 : Archive :=
+  extendArchive parentDictionary archive39 23498 (stepBlock78 ++ stepBlock79) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive41 : Archive :=
+  extendArchive parentDictionary archive40 23594 (stepBlock80 ++ stepBlock81) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive42 : Archive :=
+  extendArchive parentDictionary archive41 23690 (stepBlock82 ++ stepBlock83) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive43 : Archive :=
+  extendArchive parentDictionary archive42 23786 (stepBlock84 ++ stepBlock85) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive44 : Archive :=
+  extendArchive parentDictionary archive43 23882 (stepBlock86 ++ stepBlock87) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive45 : Archive :=
+  extendArchive parentDictionary archive44 23978 (stepBlock88 ++ stepBlock89) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive46 : Archive :=
+  extendArchive parentDictionary archive45 24074 (stepBlock90 ++ stepBlock91) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive47 : Archive :=
+  extendArchive parentDictionary archive46 24170 (stepBlock92 ++ stepBlock93) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive48 : Archive :=
+  extendArchive parentDictionary archive47 24266 (stepBlock94 ++ stepBlock95) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive49 : Archive :=
+  extendArchive parentDictionary archive48 24362 (stepBlock96 ++ stepBlock97) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive50 : Archive :=
+  extendArchive parentDictionary archive49 24458 (stepBlock98 ++ stepBlock99) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive51 : Archive :=
+  extendArchive parentDictionary archive50 24554 (stepBlock100 ++ stepBlock101) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive52 : Archive :=
+  extendArchive parentDictionary archive51 24650 (stepBlock102 ++ stepBlock103) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive53 : Archive :=
+  extendArchive parentDictionary archive52 24746 (stepBlock104 ++ stepBlock105) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive54 : Archive :=
+  extendArchive parentDictionary archive53 24842 (stepBlock106 ++ stepBlock107) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive55 : Archive :=
+  extendArchive parentDictionary archive54 24938 (stepBlock108 ++ stepBlock109) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive56 : Archive :=
+  extendArchive parentDictionary archive55 25034 (stepBlock110 ++ stepBlock111) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive57 : Archive :=
+  extendArchive parentDictionary archive56 25130 (stepBlock112 ++ stepBlock113) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private def archive58 : Archive :=
+  extendArchive parentDictionary archive57 25142 (stepBlock114) (by
+  apply Subtype.mk
+  conv => rhs; reduce)
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 0 in
+private theorem finalRow : archive58.read 25141 = empty := by decide +kernel
+theorem archive_refutes (v : Nat → Bool) (h : ∀ i, (indexClause i).Holds v) : False := by
+  exact no_empty (finalRow ▸ archive58.sound v h 25141)
+end Fleet107
 theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H1 := by
-  apply Fleet107.target_of_invalid_base
-  intro v
-  exact Fleet107.unsat_of_tree _ _ _ _ frontier_empty
+  apply OMA.E107FiniteBridge.target_of_normalized_unsat
+  intro h u H hf
+  exact Fleet107.archive_refutes _ (Fleet107.indexClause_holds H hf)
