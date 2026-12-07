@@ -183,7 +183,12 @@ TOML
     metadata="$receipts/$label.receipt.txt"
     start_receipt "$src" "$metadata"
     result=0
-    mapfile -t imports < <(awk '$1 == "import" {for(i=2;i<=NF && $i !~ /^--/;i++) print $i}' "$src" | sort -u)
+    mapfile -t imports < <(awk '
+      $1 == "import" || ($1 == "public" && $2 == "import") {
+        first = ($1 == "public" ? 3 : 2)
+        for (i = first; i <= NF && $i !~ /^--/; i++) print $i
+      }
+    ' "$src" | sort -u)
     if (( ${#imports[@]} )); then
       record_command "$metadata" "$receipts/$label.build.log" lake build "${imports[@]}" || result=$?
     fi
