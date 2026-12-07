@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Nat.Find
 
 set_option autoImplicit false
 set_option warningAsError true

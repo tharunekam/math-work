@@ -18,7 +18,7 @@ def cylinder (S : Set I) (U : Set ((i : S) → X i)) : Set ((i : I) → X i) :=
 
 theorem measurable_cylinder (S : Set I) {U : Set ((i : S) → X i)}
     (hU : MeasurableSet U) : MeasurableSet (cylinder S U) :=
-  (Measurable.of_eval fun (i : S) => measurable_pi_apply i.val) hU
+  (measurable_pi_iff.mpr fun (i : S) => measurable_pi_apply i.val) hU
 
 theorem disjoint_cylinders (S T : Set I) (disj : Disjoint S T)
     {U : Set ((i : S) → X i)} {V : Set ((i : T) → X i)}
@@ -27,9 +27,15 @@ theorem disjoint_cylinders (S T : Set I) (disj : Disjoint S T)
       (Measure.infinitePi P).real (cylinder S U) * (Measure.infinitePi P).real (cylinder T V) := by
   have coords : iIndepFun (fun (i : I) (x : (j : I) → X j) => x i) (Measure.infinitePi P) :=
     iIndepFun_infinitePi (X := fun i => @id (X i)) (fun _ => measurable_id)
-  have split := coords.indepFun_set S T disj (fun i => measurable_pi_apply i)
-  exact (congrArg ENNReal.toReal (split.measure_inter_preimage_eq_mul U V hU hV)).trans
-    ENNReal.toReal_mul
+  have split : Indep (cylinderEvents (X := X) S) (cylinderEvents (X := X) T)
+      (Measure.infinitePi P) :=
+    indep_iSup_of_disjoint (fun i => (measurable_pi_apply (X := X) i).comap_le) coords disj
+  have left : MeasurableSet[cylinderEvents (X := X) S] (cylinder S U) :=
+    measurable_restrict_cylinderEvents S hU
+  have right : MeasurableSet[cylinderEvents (X := X) T] (cylinder T V) :=
+    measurable_restrict_cylinderEvents T hV
+  exact (congrArg ENNReal.toReal
+    (split.indepSet_of_measurableSet left right).measure_inter_eq_mul).trans ENNReal.toReal_mul
 
 /-- Six edge events have a joint realization when their approximations depend on
 coordinates disjoint from both the center and the common refinement. -/

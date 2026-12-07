@@ -85,7 +85,7 @@ theorem high_density_atom {I : Type*} (μ : Measure (I → Bool)) [IsFiniteMeasu
   rw [ca, measureReal_sdiff inter_subset_right (hA.inter hC)] at err2
   have dense : 11 / 12 * μ.real C < μ.real (A ∩ C) := by linarith
   obtain ⟨v, _, hv⟩ := dense_fiber μ (f := fun (x : I → Bool) (i : s) => x i.val)
-    (Measurable.of_eval fun i => measurable_pi_apply i.val) U hA dense
+    (measurable_pi_iff.mpr fun i => measurable_pi_apply i.val) U hA dense
   exact ⟨s, v, hv⟩
 
 end W868.CylinderApproximation
