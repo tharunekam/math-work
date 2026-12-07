@@ -28,7 +28,7 @@ theorem six_necessary (w : Fin 6→Code) (inj : Function.Injective w)
   · let T := ((univ : Finset (Fin 6)).erase i).erase j
     have hji : j∈(univ : Finset (Fin 6)).erase i := mem_erase.mpr ⟨ij.symm,mem_univ _⟩
     have size : T.card=4 := by simp only [T,card_erase_of_mem hji,
-      card_erase_of_mem (mem_univ i),card_univ,Fintype.card_fin]; decide
+      card_erase_of_mem (mem_univ i),card_univ,Fintype.card_fin] <;> decide
     let C := T.image w
     have cs : C.card=4 := (card_image_of_injective _ inj).trans size
     refine ⟨C,cs.ge,?_,?_⟩

@@ -18,7 +18,7 @@ theorem value_nonnegative (p : Tape) {t : ℝ} (ht : 0≤t)
 theorem value_positive (p : Tape) {t : ℝ} (ht : 0<t)
     (h : ∀c∈p,0≤c) (w : ∃c∈p,0<c) : 0<value t p := by
   induction p with
-  | nil => simpa using w
+  | nil => simp at w
   | cons a as ih =>
     have htail : ∀c∈as,0≤c := fun c hc => h c (List.mem_cons_of_mem _ hc)
     obtain ⟨c,mem,pos⟩ := w

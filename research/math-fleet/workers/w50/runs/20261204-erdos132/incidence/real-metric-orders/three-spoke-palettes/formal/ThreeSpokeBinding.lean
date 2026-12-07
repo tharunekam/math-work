@@ -43,9 +43,9 @@ theorem physical_bank (h : Shape) (o b c : Plane) (x : Fin 6→Plane)
     intro v z ne
     by_cases eqc : child v=child z
     · rcases internal v z ne eqc with one|three
-      · exact ⟨_,List.mem_append_left _ (by simp [insideList]),
+      · exact ⟨insideTest h (w i) (w j) a (w v) (w z) 1,List.mem_append_left _ (by simp [insideList]),
           base.inside (sp v) (sp z) (by simpa using one : sqDist (x v) (x z)=((1:ℤ):ℝ))⟩
-      · exact ⟨_,List.mem_append_left _ (by simp [insideList]),
+      · exact ⟨insideTest h (w i) (w j) a (w v) (w z) 3,List.mem_append_left _ (by simp [insideList]),
           base.inside (sp v) (sp z) (by simpa using three : sqDist (x v) (x z)=((3:ℤ):ℝ))⟩
     · obtain ⟨p,hp,hv⟩ := cross v z eqc
       exact ⟨p,List.mem_append_right _ hp,hv⟩
