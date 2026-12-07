@@ -1,4 +1,0 @@
-'use strict';
-function sparse(n,L,words){const out=[];for(const f of words){if(f.length!==n||f[0]!==0||new Set(f).size!==n||f.some(v=>!Number.isInteger(v)||v<0||v>=n)||f.reduce((s,j,i)=>s+(i-j)**2,0)!==L)throw Error('invalid input permutation');out.push(f.flatMap((j,i)=>j===i?[]:[[i,j]]));}return out;}
-function apply(n,L,words,planes,initial,offset=0){let live=initial.slice();const events=[],left=256n*BigInt(n)**2n,right=BigInt(L)*1000000000n;for(const [p,row]of planes.entries()){const next=[];let minimum=null;for(const j of live){let a=BigInt(row.base);for(const [d,k]of words[j])a+=BigInt(row.cost[d][k]);if(left*a>right){if(minimum===null||a<minimum)minimum=a;}else next.push(j);}if(minimum!==null)events.push({plane:p+offset,removed:live.length-next.length,minimum:String(minimum)});live=next;}return {remaining:live,events};}
-module.exports={sparse,apply};
