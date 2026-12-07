@@ -14,17 +14,24 @@ def RectPacking.refineAll {A : Finset ℕ} {w h : ℕ} (p : RectPacking A w h)
   let x := fun k => p.x (owner k) + (q (owner k)).x k
   let y := fun k => p.y (owner k) + (q (owner k)).y k
   let r := fun k => (q (owner k)).rot k
+  have coordinates {i k : ℕ} (eq : owner k = i) :
+      x k = p.x i + (q i).x k ∧ y k = p.y i + (q i).y k ∧ r k = (q i).rot k := by
+    subst i
+    exact ⟨rfl, rfl, rfl⟩
   refine ⟨x, y, r, ?_, ?_, ?_⟩
   · intro k hk
     obtain ⟨i, hi, hk⟩ := Finset.mem_biUnion.mp hk
-    simp only [x, y, r, home i hi k hk]
+    obtain ⟨xk, yk, rk⟩ := coordinates (home i hi k hk)
+    rw [xk, yk, rk]
     obtain ⟨hx, hy⟩ := p.fit i hi
     obtain ⟨cx, cy⟩ := (q i).fit k hk
     exact ⟨by omega, by omega⟩
   · intro k hk l hl ne
     obtain ⟨i, hi, hk⟩ := Finset.mem_biUnion.mp hk
     obtain ⟨j, hj, hl⟩ := Finset.mem_biUnion.mp hl
-    simp only [x, y, r, home i hi k hk, home j hj l hl]
+    obtain ⟨xk, yk, rk⟩ := coordinates (home i hi k hk)
+    obtain ⟨xl, yl, rl⟩ := coordinates (home j hj l hl)
+    rw [xk, yk, rk, xl, yl, rl]
     by_cases same : i = j
     · subst j
       rcases (q i).sep k hk l hl ne with e | e | e | e

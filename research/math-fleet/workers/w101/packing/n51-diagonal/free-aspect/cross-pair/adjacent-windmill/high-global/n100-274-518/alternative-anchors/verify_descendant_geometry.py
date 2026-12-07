@@ -11,7 +11,7 @@ def main():
     groups = [
         ("Side274", GEOMETRY.parent / "Side274.lean", "f87c77c1412f5f41d60c89f58744578dda4aa464",
          ["W101.Side274.tiles", "W101.Side274.finish"]),
-        ("SimultaneousRefinements", WORK / CROSS / "SimultaneousRefinements.lean", "458939977f8d04af01f05730b05ed4869ffd2102",
+        ("SimultaneousRefinements", WORK / CROSS / "SimultaneousRefinements.lean", "e2b421cd4670f1c110480c139ba4c039fc67ef5c",
          ["W101.CrossSquares.RectPacking.refineAll", "W101.CrossSquares.RectPacking.refineDisjoint"]),
     ]
     failures = []
