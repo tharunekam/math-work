@@ -12,6 +12,12 @@ open scoped Classical Finset
 def selected (A : Finset Line) (m : Line) (C : Finset Line) : Finset Line :=
   if C ∈ removed A m then A \ C else C
 
+private theorem selected_when_removed {A C : Finset Line} {m : Line} (h : C ∈ removed A m) :
+    selected A m C = A \ C := by simp [selected, h]
+
+private theorem selected_when_kept {A C : Finset Line} {m : Line} (h : C ∉ removed A m) :
+    selected A m C = C := by simp [selected, h]
+
 private theorem double_compl {A C : Finset Line} (hC : C ⊆ A) :
     A \ (A \ C) = C := by
   ext l
@@ -29,15 +35,15 @@ theorem selected_mem {A C : Finset Line} {m : Line} (hm : m ∈ A)
   by_cases hr : C ∈ removed A m
   · have h := Finset.mem_filter.mp hr
     have hm' : m ∈ A \ C := Finset.mem_sdiff.mpr ⟨hm, h.2⟩
-    rw [selected, if_pos hr]
+    rw [selected_when_removed hr]
     exact Finset.mem_sdiff.mpr ⟨asymp_subset_chambers A (opposite_asymp h.1),
       fun hbad => (Finset.mem_filter.mp hbad).2 hm'⟩
-  · rw [selected, if_neg hr]
+  · rw [selected_when_kept hr]
     exact Finset.mem_sdiff.mpr ⟨hc, hr⟩
 
 theorem selected_of_rep {A C : Finset Line} {m : Line}
     (hr : C ∈ representatives A m) : selected A m C = C :=
-  if_neg (Finset.mem_sdiff.mp hr).2
+  selected_when_kept (Finset.mem_sdiff.mp hr).2
 
 theorem selected_opposite {A C : Finset Line} {m : Line} (hm : m ∈ A)
     (hc : C ∈ chambers A) (ho : A \ C ∈ chambers A) :
@@ -47,11 +53,11 @@ theorem selected_opposite {A C : Finset Line} {m : Line} (hm : m ∈ A)
   · have hm' : m ∉ A \ C := fun H => (Finset.mem_sdiff.mp H).2 h
     have hr' : A \ C ∈ removed A m := Finset.mem_filter.mpr ⟨opposite_asymp ha, hm'⟩
     have hr : C ∉ removed A m := fun H => (Finset.mem_filter.mp H).2 h
-    simp only [selected, if_pos hr', if_neg hr, double_compl (chamber_subset hc)]
+    simp only [selected_when_removed hr', selected_when_kept hr, double_compl (chamber_subset hc)]
   · have hr : C ∈ removed A m := Finset.mem_filter.mpr ⟨ha, h⟩
     have hm' : m ∈ A \ C := Finset.mem_sdiff.mpr ⟨hm, h⟩
     have hr' : A \ C ∉ removed A m := fun H => (Finset.mem_filter.mp H).2 hm'
-    simp only [selected, if_neg hr', if_pos hr]
+    simp only [selected_when_kept hr', selected_when_removed hr]
 
 def affineAt (A : Finset Line) (x : ℝ × ℝ) : Finset (Finset Line) :=
   (chambers A).filter (fun C => x ∈ closure {p | inReg A C p})
@@ -80,17 +86,17 @@ theorem selected_injective_at {A : Finset Line} {m : Line} {x : ℝ × ℝ}
   change C ∈ affineAt A x at hc
   change D ∈ affineAt A x at hd
   by_cases hC : C ∈ removed A m <;> by_cases hD : D ∈ removed A m
-  · simp only [selected, if_pos hC, if_pos hD] at heq
+  · simp only [selected_when_removed hC, selected_when_removed hD] at heq
     have h := congrArg (fun U : Finset Line => A \ U) heq
     change A \ (A \ C) = A \ (A \ D) at h
     rw [double_compl (chamber_subset (Finset.mem_filter.mp hc).1),
       double_compl (chamber_subset (Finset.mem_filter.mp hd).1)] at h
     exact h
-  · simp only [selected, if_pos hC, if_neg hD] at heq
+  · simp only [selected_when_removed hC, selected_when_kept hD] at heq
     exact False.elim (opposite_not_at hoff hc (heq.symm ▸ hd))
-  · simp only [selected, if_neg hC, if_pos hD] at heq
+  · simp only [selected_when_kept hC, selected_when_removed hD] at heq
     exact False.elim (opposite_not_at hoff hd (heq ▸ hc))
-  · simpa only [selected, if_neg hC, if_neg hD] using heq
+  · simpa only [selected_when_kept hC, selected_when_kept hD] using heq
 
 theorem projectiveAt_eq_image {A : Finset Line} {m : Line} (hm : m ∈ A) (x : ℝ × ℝ) :
     projectiveAt A m x = (affineAt A x).image (selected A m) := by
@@ -108,9 +114,9 @@ theorem projectiveAt_eq_image {A : Finset Line} {m : Line} (hm : m ∈ A) (x : �
     refine Finset.mem_filter.mpr ⟨selected_mem hm hC, ?_⟩
     by_cases h : C ∈ removed A m
     · right
-      simpa only [selected, if_pos h, double_compl (chamber_subset hC)] using hc
+      simpa only [selected_when_removed h, double_compl (chamber_subset hC)] using hc
     · left
-      simpa only [selected, if_neg h] using hc
+      simpa only [selected_when_kept h] using hc
 
 theorem card_projectiveAt {A : Finset Line} {m : Line} {x : ℝ × ℝ}
     (hm : m ∈ A) (hoff : ∃ l ∈ A, evalL l x ≠ 0)
