@@ -87,6 +87,13 @@ function rejectTail(m,r,z,lo,stats) {
   throw new Error('Small-factor table exhausted');
 }
 
+function requiredTwo(lo,m,top) {
+  if (lo<=1n) return 1n;
+  let cut=lo**BigInt(m+1);
+  for (let j=m;j>0;j--,cut*=lo) if(top<cut) return 1n<<BigInt(j);
+  return 1n;
+}
+
 function viable(a,s,i,m) {
   let prod=1n, den=1n;
   for (let j=i;j<i+m;j++) {
@@ -115,7 +122,13 @@ function collect(threshold, known=null) {
       const g=gcd(s,2n*a);
       const open=ds.filter(d=>BigInt(d)%g===0n&&!(CORES.get(d)||[]).some(p=>a%p===0n));
       if (open.length) {
-        const top=(LIMIT-1n)/a, mod=s/g;
+        const top=(LIMIT-1n)/a;
+        let den=s;
+        if (process.argv.includes('--two-budget')) {
+          const lifted=s*requiredTwo(PRIMES[i],m,top);
+          if (gcd(lifted,2n*a)===g) den=lifted;
+        }
+        const mod=den/g;
         if (m>1 && top/mod<=16n) {
           ++stats.crtNodes;
           const inv=inverse(2n*a/g,mod);
