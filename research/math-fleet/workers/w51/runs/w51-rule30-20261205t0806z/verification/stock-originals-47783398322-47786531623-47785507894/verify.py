@@ -36,10 +36,20 @@ for run, pin in spec.items():
         assert result["source"]==pin["source"] and result["sponsor"]==pin["sponsor"]
         assert result["lean"]==version and pin["compiler"] in version and "4.35.0" in version
         assert result["release"]==pin["release"]
-        all_modules, accepted, failed = [], [], []
+        all_modules, accepted, failed, blocked = [], [], [], []
         for rec in result["records"]:
             mod = rec["module"]
-            data, out, err = (z.read(mod+suffix) for suffix in [".lean",".stdout",".stderr"])
+            data = z.read(mod+".lean")
+            if "skipped_for_failed_prerequisite" in rec:
+                assert rec["passed"] is False and rec["skipped_for_failed_prerequisite"]
+                assert rec["source_blob"]==blob(data) and rec["source_sha256"]==digest(data)
+                assert mod+".stdout" not in names and mod+".stderr" not in names and mod+".olean" not in names
+                assert mod in pin["worker"] and pin["worker"][mod]["blob"]==blob(data)
+                assert set(rec["skipped_for_failed_prerequisite"]) <= set(failed+blocked)
+                blocked.append(mod)
+                all_modules.append(mod)
+                continue
+            out, err = z.read(mod+".stdout"), z.read(mod+".stderr")
             assert rec["source_blob"]==blob(data) and rec["source_sha256"]==digest(data)
             assert rec["stdout_sha256"]==digest(out) and rec["stderr_sha256"]==digest(err)
             assert rec["command"]==["lean","-j1","--json","-o",mod+".olean",mod+".lean"]
@@ -83,7 +93,7 @@ for run, pin in spec.items():
         members={n:digest(z.read(n)) for n in names}
         summary=dict(run=pin["run"],job=pin["job"],source=pin["source"],artifact=pin["archive"],
                      zip_sha256=digest(raw),zip_git_blob=blob(raw),zip_bytes=len(raw),members=len(names),
-                     accepted=accepted,failed=failed,modules=all_modules,original_checker_sha256=digest(z.read("checker.json")))
+                     accepted=accepted,failed=failed,blocked=blocked,modules=all_modules,original_checker_sha256=digest(z.read("checker.json")))
         save(report/"members.json",members)
         save(report/"summary.json",summary)
         (report/"checker.json").write_bytes(z.read("checker.json"))
