@@ -19,6 +19,6 @@ node('check-inclusions.js')
 for r in json.loads((p/'coverage.json').read_bytes())['formulaImprovedDirect']:
  l=r['L'];m=r['mode'];node('replay.js',m,l,f'{m}-{l}.json')
 for l in range(80,141,2):node('replay.js','prior',l,f'prior-{l}.json')
-for l in [56,58,60,62,64]:node('replay-portable-graph.js',l)
+for l in [50,54,56,58,60,62,64]:node('replay-portable-graph.js',l)
 node('verify-coverage.js')
 print('verified order-51 corrected scalar and graph modules')

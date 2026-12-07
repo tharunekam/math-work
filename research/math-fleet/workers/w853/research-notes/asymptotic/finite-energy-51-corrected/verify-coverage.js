@@ -34,5 +34,8 @@ const continuation=load('preceding-continuation.json');let t=54;
 for(const [q1,q0,,,floor] of continuation.rows){assert.equal(q0,t);assert(q1>q0);assert(BigInt(floor)>want);t=q1;}
 assert.equal(t,126);
 assert(140n*1000n<54n*51n*51n&&142n*1000n>54n*51n*51n);
-assert(468n*1000n<=180n*51n*51n);
+const st=load('preceding-static.json'),lad=load('preceding-reflection-ladder.json');
+for(const row of [...st.shelves].reverse()){assert.equal(row.lo,t);assert(row.cap>t);t=row.cap;}
+assert.equal(t,180);assert.equal(lad.n,51);assert.equal(lad.finalThreshold,468);
+assert(BigInt(lad.finalThreshold)*1000n<=BigInt(t)*51n*51n);
 console.log('order 51: all 70 even finite energies and the continuous handoff accounted for');
