@@ -1,0 +1,9 @@
+# Prefix metric of the actual right-edge odometer
+
+Read the single-seed row from its right edge at age t as a binary 2-adic integer. Let e_r be the least coordinate at which rows 0 and 2^r differ. All earlier coordinates have period 2^r, and the e_r coordinate flips at that lag at every time. At each odd multiple of 2^r the same is true. Thus the exact 2-adic distance between rows at distinct times t,u is 2^(−e_r), where r=v₂(|t−u|).
+
+The prior embedding of ℤ₂ as the right-edge orbit closure is credited to the sponsor's Rule30PrizeKit Odometer module and to Coven, Pivato and Yassawi in the accompanying note. Its extension to 2-adic times shares this exact prefix metric by continuity. The number of length-n prefix cylinders is 2^a(n), where a(n) is the number of e_r<n, and every such cylinder has Haar mass 2^(−a(n)) under the pushforward probability. This follows because two times produce the same prefix exactly when congruent modulo 2^a(n).
+
+The lower and upper box dimensions are respectively liminf and limsup of a(n)/n, equivalently liminf and limsup of r/e_r. For Hausdorff dimension the corresponding cylinders supply the upper bound along a subsequence. If s lies strictly below liminf a(n)/n, every sufficiently deep length-n ball has mass at most 2^(−sn); the mass distribution estimate gives the reverse bound. In particular the W383 Newton-period envelope bounds even the upper box dimension by 1/2. This final inequality uses the established mathematical envelope asymptotic; it is distinct from the existing strictly kernel-verified finite frontier recurrence and is not an assertion of formalized Hausdorff measure theory.
+
+The formal candidate PrefixMetric.agreement is the finite-coordinate exact-distance statement. The closed-boundary proof for individual time rays and the complete center density remain separate.
