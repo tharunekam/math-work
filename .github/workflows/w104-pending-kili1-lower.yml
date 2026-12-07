@@ -1,0 +1,110 @@
+name: W104 conditional lower leaves against pending kili1 reductions
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-pending-kili1-lower.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w104-pending-kili1-lower
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        h: [1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/canonical-residue-retarget/pending-kili1-220494
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b6768b6b46e92dd75ddbc24e2d35ada73039273b
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a401119.lean
+            /reductions/oeis-a401119.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: kili1/open-math-agents
+          ref: a23cbdf1f8276b1c8e168fed7a9e09f24727ff97
+          path: pending
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/oeis-a401119.R1.H${{ matrix.h }}.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate and compile conditional candidate
+        env:
+          H: ${{ matrix.h }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/OMAStatements formal/OMAReductions
+          test "$(git hash-object upstream/statements/oeis-a401119.lean)" = 31bd532a378d07d1900cf213d0fac125832db78f
+          test "$(git hash-object upstream/reductions/oeis-a401119.R1.lean)" = 24a1973c80bfc3b5abe949d11951e4748d931007
+          case "$H" in
+            1) expected=ed463f9fe9897b3e030892c5a3528b5ca5ca3593; leaf=e3cc2f16b29cd2adacfb89fbb83422b6a89804c4 ;;
+            2) expected=6835f21a46e64b858c91a8013ea1f2ab5c07e7b7; leaf=e1acd00d6d7868fbe86a592c3a7d2be5a301eb01 ;;
+            *) exit 1 ;;
+          esac
+          child="pending/reductions/oeis-a401119.R1.H$H.R1.lean"
+          candidate="evidence/research/math-fleet/workers/w104/runs/canonical-residue-retarget/pending-kili1-220494/oeis-a401119.R1.H$H.R1.H1.lean"
+          test "$(git hash-object "$child")" = "$expected"
+          test "$(git hash-object "$candidate")" = "$leaf"
+          cp upstream/statements/oeis-a401119.lean formal/OMAStatements/S_oeis_a401119.lean
+          cp upstream/reductions/oeis-a401119.R1.lean formal/OMAReductions/R_oeis_a401119_R1.lean
+          cp "$child" "formal/OMAReductions/R_oeis_a401119_R1_H${H}_R1.lean"
+          cp "$candidate" formal/Leaf.lean
+          installer=evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >../results/cache.log 2>&1
+          lake env bash -euo pipefail -c '
+            export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+            lean --version | tee ../results/version.log
+            lean -o OMAStatements/S_oeis_a401119.olean OMAStatements/S_oeis_a401119.lean 2>&1 | tee ../results/statement.log
+            lean -o OMAReductions/R_oeis_a401119_R1.olean OMAReductions/R_oeis_a401119_R1.lean 2>&1 | tee ../results/parent.log
+            lean -o "OMAReductions/R_oeis_a401119_R1_H${H}_R1.olean" "OMAReductions/R_oeis_a401119_R1_H${H}_R1.lean" 2>&1 | tee ../results/pending.log
+            lean -o Leaf.olean Leaf.lean 2>&1 | tee ../results/compile.log
+            printf "import Leaf\n#print axioms OMA.solution\n" > Fresh.lean
+            lean Fresh.lean 2>&1 | tee ../results/fresh.log
+          '
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s=Path("../results/fresh.log").read_text()
+          rows=re.findall(r"'OMA\.solution' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",s)
+          assert len(rows)==1,s
+          assert {a.strip() for a in rows[0].split(",") if a.strip()} <= {"propext","Classical.choice","Quot.sound"},s
+          PY
+          cp Leaf.lean Leaf.olean Fresh.lean OMAStatements/S_oeis_a401119.lean OMAReductions/*.lean ../results/
+          cd ../results
+          sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: conditional-kili1-H${{ matrix.h }}-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
