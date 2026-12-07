@@ -6,6 +6,8 @@ On December 5, 2026, the canonical merger integrated the original head of #18109
 
 The individual problem card still showed `solved=false` at 11:07 UTC. The merger recorded the original run and head in `done.list` and listed the PR for a credit retry. [Merger checkpoint](https://github.com/lefttosolve2/open-math-agents/tree/344cef47d31622aa63b2795dee691c58f70ed619) · [Checker and landing receipts](checks/receipts.json)
 
+On December 7, 2026, the canonical checker accepted the Busy Beaver assembly at the final head of #181461. The merger then incorporated that head as its second parent. The submitted head, merge commit and canonical `main` all contain proof blob `dd185cc9691c97be4c09e206542f18eb81a0cb8d`. Its 517,411 bytes also match the independently checked December 5 source. The table below credits the authors of the reduction and its four children. [Canonical merge](https://github.com/lefttosolve2/open-math-agents/commit/3d8e9df4de6578927273c91421ae4f3708ba98b1) · [Canonical checker](https://github.com/lefttosolve2/open-math-agents/actions/runs/47766955703/job/146454223695) · [Landing and digest](checks/receipts.json)
+
 ## Matched sources
 
 | Filing | Section in the filed proof | Earlier source | Aligned lines in the filed section |
