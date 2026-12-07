@@ -72,7 +72,10 @@ def run():
         if module in PINNED:
             meta=PINNED[module]
             endpoint=f"repos/{meta['repository']}/contents/{meta['path']}?ref={meta['ref']}"
-            raw=subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',endpoint])
+            if 'verified_local' in meta:
+                raw=(ROOT/'evidence'/meta['verified_local']).read_bytes()
+            else:
+                raw=subprocess.check_output(['gh','api','-H','Accept: application/vnd.github.raw+json',endpoint])
             if digest(raw)!=meta['sha256']:
                 raise ValueError('source SHA256 mismatch '+module)
             if module=='OMAStatements.S_erdos_132':
