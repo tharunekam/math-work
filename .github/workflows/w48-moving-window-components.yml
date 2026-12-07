@@ -1,0 +1,55 @@
+name: W48 moving-window proof components
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-moving-window-components.yml
+      - research/lefttosolve/Erdos41.erdos_41/TaperedAutocorrelation.lean
+      - research/lefttosolve/Erdos41.erdos_41/ClampedCubicRun.lean
+      - research/lefttosolve/Erdos41.erdos_41/ClampedPhysicalShortfall.lean
+      - research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
+permissions:
+  contents: read
+concurrency:
+  group: w48-moving-window-components
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos41.erdos_41/TaperedAutocorrelation.lean
+            /research/lefttosolve/Erdos41.erdos_41/ClampedCubicRun.lean
+            /research/lefttosolve/Erdos41.erdos_41/ClampedPhysicalShortfall.lean
+            /research/lefttosolve/Erdos41.erdos_41/check_frontier_modules.py
+            /research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
+            /research/lefttosolve/Erdos41.erdos_41/receipts/clamped-cubic-windows.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Cross-check each individual rank pair
+        run: node research/lefttosolve/Erdos41.erdos_41/audit_clamped_cubic_windows.js
+      - name: Check the autocorrelation, rank extraction and counting conversion
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          checker=$("$HOME/.elan/bin/elan" which lean)
+          cd research/lefttosolve/Erdos41.erdos_41
+          python3 check_frontier_modules.py TaperedAutocorrelation ClampedPhysicalShortfall \
+            --lean "$checker" --memory 1600 --build-dir "$RUNNER_TEMP/window-core" \
+            | tee "$RUNNER_TEMP/window-core.jsonl"
+      - name: Keep source hashes, compiler output and exit codes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: window-core-${{ github.sha }}
+          path: ${{ runner.temp }}/window-core.jsonl
+          if-no-files-found: warn
+          retention-days: 14
