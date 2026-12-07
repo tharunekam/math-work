@@ -31,7 +31,7 @@ theorem Selection.size_le {α : Type u} {join : α → α → α} (size : α →
   induction tr with
   | nil => exact Nat.le_refl _
   | skip _ _ ih => exact ih
-  | take _ _ _ ih => exact (grow _ _).trans ih
+  | take _ _ _ ih => exact Nat.le_trans (grow _ _) ih
 
 /-- Decide whether every way of selecting exactly need further rows meets
 the original Hall target. Checking stops when the union is large enough
@@ -59,7 +59,7 @@ theorem passes_sound {α : Type u} (join : α → α → α) (size : α → Nat)
     simpa [passes] using pass
   | cons row tail ih =>
     by_cases enough : target≤size start
-    · exact enough.trans (tr.size_le size grow)
+    · exact Nat.le_trans enough (tr.size_le size grow)
     · have possible := tr.count_le
       simp only [List.length_cons] at possible
       have room : ¬tail.length+1<need := Nat.not_lt_of_ge possible

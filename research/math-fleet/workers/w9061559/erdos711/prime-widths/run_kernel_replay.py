@@ -61,7 +61,7 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         output = Path(directory)
         modules = {
-            "Prime59Obstruction": (), "HallReflection": (),
+            "Prime59ObstructionNarrow": (), "HallReflection": (),
             "HallDag": ("HallReflection",), "PrimeBitSlots": ("HallReflection",),
         }
         for name, dependencies in modules.items():
@@ -69,7 +69,8 @@ def main():
             if failed:
                 record(name, {"accepted": False, "unavailable_dependencies": failed})
                 continue
-            record(name, check(SOURCE / f"{name}.lean", output, evidence))
+            folder = SOURCE / "verified" if name == "Prime59ObstructionNarrow" else SOURCE
+            record(name, check(folder / f"{name}.lean", output, evidence))
         if all(results[name]["accepted"] for name in ("HallDag", "PrimeBitSlots")):
             for size in range(18):
                 name = f"Prime59Card{size}"

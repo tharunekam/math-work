@@ -14,7 +14,9 @@ theorem encode_spec (ys : List Nat) (y : Nat) : (encode ys).testBit y = true ↔
   induction ys with
   | nil => simp [encode]
   | cons z zs ih =>
-    simp [encode, Nat.testBit_two_pow, ih, eq_comm]
+    simp only [encode, Nat.testBit_or, Nat.testBit_two_pow, Bool.or_eq_true_iff,
+      beq_iff_eq, decide_eq_true_eq, ih, List.mem_cons]
+    simp only [Eq.comm (a := z) (b := y)]
 
 def slots (width bits : Nat) : List Nat := (List.range width).filter (bits.testBit ·)
 def size (width bits : Nat) : Nat := (slots width bits).length
@@ -28,7 +30,7 @@ theorem size_grows (width a b : Nat) : size width a ≤ size width (a ||| b) := 
   | nil => exact Nat.le_refl _
   | cons y ys ih =>
     cases ha : a.testBit y <;> cases hb : b.testBit y <;>
-      simp [List.filter_cons, Nat.testBit_or, ha, hb] at * <;> omega
+      simp [Nat.testBit_or, ha, hb] at * <;> omega
 
 def phase (width p r : Nat) : Nat :=
   encode ((List.range width).filter (fun y => (r+y)%p==0))
