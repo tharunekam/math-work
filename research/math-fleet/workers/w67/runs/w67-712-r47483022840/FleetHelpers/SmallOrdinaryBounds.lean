@@ -60,6 +60,34 @@ private theorem fourConstraint (p : Nat → Bool) (xs : List Nat) (a b c d : Nat
     (selectionContains mb pb)) (selectionContains mc pc)) (selectionContains md pd)
   simp [eq] at safe
 
+private theorem half15 (x : Nat) (double : x+x≤15) : x≤7 := by omega
+private theorem third42 (x : Nat) (triple : x+(x+x)≤42) : x≤14 := by omega
+
+private theorem fiveNumbers (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Nat)
+    (k0 : (((x0 + x1) + x2) + x3)≤3)
+    (k1 : (((x0 + x4) + x5) + x6)≤3)
+    (k2 : (((x1 + x4) + x7) + x8)≤3)
+    (k3 : (((x2 + x5) + x7) + x9)≤3)
+    (k4 : (((x3 + x6) + x8) + x9)≤3) : (x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + 0))))))))))≤7 := by
+  have joined := Nat.add_le_add k0 (Nat.add_le_add k1 (Nat.add_le_add k2 (Nat.add_le_add k3 (k4))))
+  have eq : ((((x0 + x1) + x2) + x3)+((((x0 + x4) + x5) + x6)+((((x1 + x4) + x7) + x8)+((((x2 + x5) + x7) + x9)+(((x3 + x6) + x8) + x9)))))=(x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + 0))))))))))+(x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + 0)))))))))) := by
+    simp only [Nat.add_zero] <;> ac_rfl
+  rw [eq] at joined
+  exact half15 _ joined
+
+private theorem sixNumbers (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 : Nat)
+    (k0 : (x3 + (x6 + (x8 + (x9 + (x12 + (x14 + (x15 + (x17 + (x18 + (x19 + 0))))))))))≤7)
+    (k1 : (x2 + (x5 + (x7 + (x9 + (x11 + (x13 + (x15 + (x16 + (x18 + (x19 + 0))))))))))≤7)
+    (k2 : (x1 + (x4 + (x7 + (x8 + (x10 + (x13 + (x14 + (x16 + (x17 + (x19 + 0))))))))))≤7)
+    (k3 : (x0 + (x4 + (x5 + (x6 + (x10 + (x11 + (x12 + (x16 + (x17 + (x18 + 0))))))))))≤7)
+    (k4 : (x0 + (x1 + (x2 + (x3 + (x10 + (x11 + (x12 + (x13 + (x14 + (x15 + 0))))))))))≤7)
+    (k5 : (x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + 0))))))))))≤7) : (x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + (x10 + (x11 + (x12 + (x13 + (x14 + (x15 + (x16 + (x17 + (x18 + (x19 + 0))))))))))))))))))))≤14 := by
+  have joined := Nat.add_le_add k0 (Nat.add_le_add k1 (Nat.add_le_add k2 (Nat.add_le_add k3 (Nat.add_le_add k4 (k5)))))
+  have eq : ((x3 + (x6 + (x8 + (x9 + (x12 + (x14 + (x15 + (x17 + (x18 + (x19 + 0))))))))))+((x2 + (x5 + (x7 + (x9 + (x11 + (x13 + (x15 + (x16 + (x18 + (x19 + 0))))))))))+((x1 + (x4 + (x7 + (x8 + (x10 + (x13 + (x14 + (x16 + (x17 + (x19 + 0))))))))))+((x0 + (x4 + (x5 + (x6 + (x10 + (x11 + (x12 + (x16 + (x17 + (x18 + 0))))))))))+((x0 + (x1 + (x2 + (x3 + (x10 + (x11 + (x12 + (x13 + (x14 + (x15 + 0))))))))))+(x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + 0)))))))))))))))=(x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + (x10 + (x11 + (x12 + (x13 + (x14 + (x15 + (x16 + (x17 + (x18 + (x19 + 0))))))))))))))))))))+((x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + (x10 + (x11 + (x12 + (x13 + (x14 + (x15 + (x16 + (x17 + (x18 + (x19 + 0))))))))))))))))))))+(x0 + (x1 + (x2 + (x3 + (x4 + (x5 + (x6 + (x7 + (x8 + (x9 + (x10 + (x11 + (x12 + (x13 + (x14 + (x15 + (x16 + (x17 + (x18 + (x19 + 0))))))))))))))))))))) := by
+    simp only [Nat.add_zero] <;> ac_rfl
+  rw [eq] at joined
+  exact third42 _ joined
+
 theorem fiveBound (p : Nat → Bool)
     (safe : tetraFree five (pickMask p (five.tripleData.map Prod.fst)) = true) :
     pickCount p (five.tripleData.map Prod.fst) ≤ 7 := by
@@ -78,8 +106,7 @@ theorem fiveBound (p : Nat → Bool)
   have bt4 := everyMem safe (show 840 ∈ five.quadMasks from by decide)
   have h4 := fourConstraint p (five.tripleData.map Prod.fst) 8 64 256 512
     (by decide) (by decide) (by decide) (by decide) bt4
-  change (bit (p 1) + (bit (p 2) + (bit (p 4) + (bit (p 8) + (bit (p 16) + (bit (p 32) + (bit (p 64) + (bit (p 128) + (bit (p 256) + (bit (p 512) + 0)))))))))) ≤ 7
-  omega
+  exact fiveNumbers (bit (p 1)) (bit (p 2)) (bit (p 4)) (bit (p 8)) (bit (p 16)) (bit (p 32)) (bit (p 64)) (bit (p 128)) (bit (p 256)) (bit (p 512)) h0 h1 h2 h3 h4
 
 theorem sixBound (p : Nat → Bool)
     (safe : tetraFree six (pickMask p (six.tripleData.map Prod.fst)) = true) :
@@ -129,14 +156,13 @@ theorem sixBound (p : Nat → Bool)
   have bt14 := everyMem safe (show 819712 ∈ six.quadMasks from by decide)
   have h14 := fourConstraint p (six.tripleData.map Prod.fst) 512 32768 262144 524288
     (by decide) (by decide) (by decide) (by decide) bt14
-  have five0 : (((bit (p 8) + bit (p 64)) + (bit (p 256) + (bit (p 512) + bit (p 4096)))) + ((bit (p 16384) + bit (p 32768)) + (bit (p 131072) + (bit (p 262144) + bit (p 524288))))) ≤ 7 := by omega
-  have five1 : (((bit (p 4) + bit (p 32)) + (bit (p 128) + (bit (p 512) + bit (p 2048)))) + ((bit (p 8192) + bit (p 32768)) + (bit (p 65536) + (bit (p 262144) + bit (p 524288))))) ≤ 7 := by omega
-  have five2 : (((bit (p 2) + bit (p 16)) + (bit (p 128) + (bit (p 256) + bit (p 1024)))) + ((bit (p 8192) + bit (p 16384)) + (bit (p 65536) + (bit (p 131072) + bit (p 524288))))) ≤ 7 := by omega
-  have five3 : (((bit (p 1) + bit (p 16)) + (bit (p 32) + (bit (p 64) + bit (p 1024)))) + ((bit (p 2048) + bit (p 4096)) + (bit (p 65536) + (bit (p 131072) + bit (p 262144))))) ≤ 7 := by omega
-  have five4 : (((bit (p 1) + bit (p 2)) + (bit (p 4) + (bit (p 8) + bit (p 1024)))) + ((bit (p 2048) + bit (p 4096)) + (bit (p 8192) + (bit (p 16384) + bit (p 32768))))) ≤ 7 := by omega
-  have five5 : (((bit (p 1) + bit (p 2)) + (bit (p 4) + (bit (p 8) + bit (p 16)))) + ((bit (p 32) + bit (p 64)) + (bit (p 128) + (bit (p 256) + bit (p 512))))) ≤ 7 := by omega
-  change (bit (p 1) + (bit (p 2) + (bit (p 4) + (bit (p 8) + (bit (p 16) + (bit (p 32) + (bit (p 64) + (bit (p 128) + (bit (p 256) + (bit (p 512) + (bit (p 1024) + (bit (p 2048) + (bit (p 4096) + (bit (p 8192) + (bit (p 16384) + (bit (p 32768) + (bit (p 65536) + (bit (p 131072) + (bit (p 262144) + (bit (p 524288) + 0)))))))))))))))))))) ≤ 14
-  omega
+  have five0 := fiveNumbers (bit (p 8)) (bit (p 64)) (bit (p 256)) (bit (p 512)) (bit (p 4096)) (bit (p 16384)) (bit (p 32768)) (bit (p 131072)) (bit (p 262144)) (bit (p 524288)) h4 h8 h11 h13 h14
+  have five1 := fiveNumbers (bit (p 4)) (bit (p 32)) (bit (p 128)) (bit (p 512)) (bit (p 2048)) (bit (p 8192)) (bit (p 32768)) (bit (p 65536)) (bit (p 262144)) (bit (p 524288)) h3 h7 h10 h12 h14
+  have five2 := fiveNumbers (bit (p 2)) (bit (p 16)) (bit (p 128)) (bit (p 256)) (bit (p 1024)) (bit (p 8192)) (bit (p 16384)) (bit (p 65536)) (bit (p 131072)) (bit (p 524288)) h2 h6 h9 h12 h13
+  have five3 := fiveNumbers (bit (p 1)) (bit (p 16)) (bit (p 32)) (bit (p 64)) (bit (p 1024)) (bit (p 2048)) (bit (p 4096)) (bit (p 65536)) (bit (p 131072)) (bit (p 262144)) h1 h5 h9 h10 h11
+  have five4 := fiveNumbers (bit (p 1)) (bit (p 2)) (bit (p 4)) (bit (p 8)) (bit (p 1024)) (bit (p 2048)) (bit (p 4096)) (bit (p 8192)) (bit (p 16384)) (bit (p 32768)) h0 h5 h6 h7 h8
+  have five5 := fiveNumbers (bit (p 1)) (bit (p 2)) (bit (p 4)) (bit (p 8)) (bit (p 16)) (bit (p 32)) (bit (p 64)) (bit (p 128)) (bit (p 256)) (bit (p 512)) h0 h1 h2 h3 h4
+  exact sixNumbers (bit (p 1)) (bit (p 2)) (bit (p 4)) (bit (p 8)) (bit (p 16)) (bit (p 32)) (bit (p 64)) (bit (p 128)) (bit (p 256)) (bit (p 512)) (bit (p 1024)) (bit (p 2048)) (bit (p 4096)) (bit (p 8192)) (bit (p 16384)) (bit (p 32768)) (bit (p 65536)) (bit (p 131072)) (bit (p 262144)) (bit (p 524288)) five0 five1 five2 five3 five4 five5
 
 private theorem boundFiveLink (chosen links : Nat → Bool)
     (safe : tetraFree five (pickMask chosen (five.tripleData.map Prod.fst)) = true)

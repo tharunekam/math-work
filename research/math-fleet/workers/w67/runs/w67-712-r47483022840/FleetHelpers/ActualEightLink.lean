@@ -58,7 +58,7 @@ theorem exactLinkRecord (i : Nat) (valid : i<3) (old : List Nat)
     change ((((indicator b 5 + (indicator b 6 + indicator b 9)) + (indicator b 10 + (indicator b 12 + indicator b 17))) + ((indicator b 18 + (indicator b 20 + indicator b 24)) + ((indicator b 33 + indicator b 34) + (indicator b 36 + indicator b 40)))) + (((indicator b 48 + (indicator b 65 + indicator b 66)) + ((indicator b 68 + indicator b 72) + (indicator b 80 + indicator b 96))) + ((indicator b 129 + (indicator b 130 + indicator b 132)) + ((indicator b 136 + indicator b 144) + (indicator b 160 + indicator b 192)))))=17
     change indicator b 3 + (indicator b 5 + (indicator b 6 + (indicator b 9 + (indicator b 10 + (indicator b 12 + (indicator b 17 + (indicator b 18 + (indicator b 20 + (indicator b 24 + (indicator b 33 + (indicator b 34 + (indicator b 36 + (indicator b 40 + (indicator b 48 + (indicator b 65 + (indicator b 66 + (indicator b 68 + (indicator b 72 + (indicator b 80 + (indicator b 96 + (indicator b 129 + (indicator b 130 + (indicator b 132 + (indicator b 136 + (indicator b 144 + (indicator b 160 + (indicator b 192 + (0))))))))))))))))))))))))))))=17 at size
     have dead : indicator b 3=0 := by simp [indicator,off]
-    omega
+    simpa only [dead,Nat.zero_add,Nat.add_zero,Nat.add_assoc] using size
   have bounds (j : Nat) (_hj : j<27) : coord b j≤1 := by
     unfold coord indicator
     split <;> omega

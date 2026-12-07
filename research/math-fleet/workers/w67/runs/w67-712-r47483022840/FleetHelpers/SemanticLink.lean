@@ -31,7 +31,9 @@ theorem isoCertificate {n : Nat} {a tar rho : List Nat}
     intro t ht
     have hit : t∈a.map (moved rho) := List.mem_map.mpr (iso.2.2 t ht)
     simpa using hit
-  simp [matchesFamily, lp, len, vertices, edges, inverseEdges]
+  unfold matchesFamily
+  rw [vertices,edges,inverseEdges,lp,len]
+  simp
 
 #print axioms isoCertificate
 end FleetHelpers.SemanticLink

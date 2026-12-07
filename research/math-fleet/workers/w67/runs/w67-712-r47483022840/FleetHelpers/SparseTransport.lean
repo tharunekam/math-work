@@ -32,7 +32,9 @@ private theorem fromMembers {α : Type} (f : α → Bool) (xs : List α) (h : �
   induction xs with
   | nil => rfl
   | cons x xs ih =>
-    exact Bool.and_eq_true.mpr ⟨h x (by simp),ih (fun y hy => h y (List.mem_cons_of_mem x hy))⟩
+    have hx := h x (by simp)
+    have tail := ih (fun y hy => h y (List.mem_cons_of_mem x hy))
+    simp [every,hx,tail]
 
 theorem sound {n : Nat} {d : Domain} {rho : List Nat} (domain : geometryFor n d=true)
     (check : quick d rho=true) : validateTransport n rho=true := by
@@ -62,7 +64,7 @@ theorem sound {n : Nat} {d : Domain} {rho : List Nat} (domain : geometryFor n d=
     intro p hp
     have contained : (moved rho t &&& moved rho p)=moved rho p := by
       simpa using everyMem inner (cards.symm ▸ hp)
-    have allPair : p∈d.pairs := geo.1.symm ▸ List.mem_of_mem_filter hp
+    have allPair : p∈d.pairs := geo.1.symm ▸ (List.mem_filter.mp hp).1
     have h : moved rho p∈d.pairs ∧ moved (inverse rho) (moved rho p)=p := by
       simpa using everyMem pairData allPair
     have present : moved rho p∈sides n (moved rho t) := by

@@ -78,7 +78,7 @@ theorem transportLink {n : Nat} {old link : Nat → Bool} {target rho : List Nat
     obtain ⟨p,hp,forbid⟩ := safe s selected.1 selected.2
     have half := everyMem incidence selected.1
     have keep : moved rho p ∈ sides n (moved rho s) := by simpa using everyMem half hp
-    have inAll : p ∈ FleetHelpers.MarkedCore.masks n 2 := List.mem_of_mem_filter hp
+    have inAll : p ∈ FleetHelpers.MarkedCore.masks n 2 := (List.mem_filter.mp hp).1
     have back : moved (inverse rho) (moved rho p) = p := by simpa using everyMem leftInv inAll
     exact ⟨moved rho p, keep, by simpa [carried, back] using forbid⟩
 
