@@ -69,6 +69,9 @@ class Forest:
         self.stop = array("I", [0]) * size
         self.kind = bytearray(size)
         self.ranges = []
+        self.target = None
+        self.target_cut = None
+        self.seed_override = {}
 
     def children(self, node):
         fuel, i, base, start = node
@@ -85,7 +88,7 @@ class Forest:
 
         def walk(node):
             nonlocal n, visits, banks, closes, close_words
-            _, i, _, a = node
+            _, i, base, a = node
             b = a + self.count[i]
             if not i or b <= lo or a >= hi:
                 return
@@ -97,6 +100,8 @@ class Forest:
                 return
             assert tag < 2 and lo <= a < b <= hi and self.stop[a] == 0
             self.stop[a], self.kind[a] = b, tag
+            if self.target is not None and a <= self.target[0] < self.target[1] <= b:
+                self.target_cut = (tag, base + self.must[i])
             visits += b-a
             if tag == 0:
                 banks += b-a
@@ -125,7 +130,7 @@ class Forest:
         if self.stop[pos] == pos + self.count[i]:
             if self.kind[pos] == 0:
                 return ".bank"
-            return f"(.cut {base + self.must[i]})"
+            return f"(.cut {self.seed_override.get(pos, base + self.must[i])})"
         if i == 1:
             raise ValueError(f"uncovered physical ordinal {pos}")
         a, b = self.children(node)
@@ -197,7 +202,7 @@ def emit(forest, out, start, block, page, numeric):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("out", type=Path)
-    p.add_argument("--ordinal", type=int, default=0)
+    p.add_argument("--ordinal", type=int, default=9)
     p.add_argument("--size", type=int, default=8)
     p.add_argument("--full", action="store_true")
     p.add_argument("--numeric", action="store_true")
@@ -210,8 +215,13 @@ def main():
     assert 1 <= args.block <= args.page and 0 <= args.ordinal < total and args.size > 0
     start = (45, fr.root, 0, 0) if args.full else fr.select(args.ordinal, args.size)
     a, b = start[3], start[3] + fr.count[start[1]]
+    fr.target = (a, b)
     for x in range((a//65536)*65536, b, 65536):
         fr.decode(HERE / "output" / f"{x:07}.json")
+    if fr.target_cut is not None:
+        tag, seed = fr.target_cut
+        fr.stop[a], fr.kind[a] = b, tag
+        fr.seed_override[a] = seed
     if args.full:
         assert fr.ranges == [(x, min(x+65536, total)) for x in range(0, total, 65536)]
     for filename, where in (("MixedPlan.lean", HERE), ("MixedZddRoute.lean", ZDD)):
