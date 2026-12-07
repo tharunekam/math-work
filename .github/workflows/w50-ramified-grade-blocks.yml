@@ -1,0 +1,68 @@
+name: Verify odd-ramification grade block equivalence
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RamifiedGradeBlocks.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RamifiedLeadingNorm.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_ramified_leading_norm.js'
+      - '.github/workflows/w50-ramified-grade-blocks.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify exact types and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir results
+          packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C evidence rev-parse HEAD | tee results/worker-head.txt
+          git -C formal rev-parse HEAD | tee results/formal-head.txt
+          sha256sum "$packet/incidence/RamifiedLeadingNorm.lean" "$packet/incidence/RamifiedGradeBlocks.lean" "$packet/checks/replay_ramified_leading_norm.js" | tee results/source-sha256.txt
+          cp "$packet/incidence/"{RamifiedLeadingNorm,RamifiedGradeBlocks}.lean formal/
+          node "$packet/checks/replay_ramified_leading_norm.js" | tee results/replay.json
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -j1 -o RamifiedLeadingNorm.olean RamifiedLeadingNorm.lean 2>&1 | tee ../results/RamifiedLeadingNorm.log
+          python "$packet/checks/audit_lean_log.py" RamifiedLeadingNorm.lean ../results/RamifiedLeadingNorm.log
+          test "$(grep -Ec "depends on axioms:|does not depend on any axioms" ../results/RamifiedLeadingNorm.log)" = 7
+          printf '%s\n' 'import RamifiedLeadingNorm' '#check @Erdos132.RamifiedLeadingNorm.chart' '#check @Erdos132.RamifiedLeadingNorm.unique' '#check @Erdos132.RamifiedLeadingNorm.even_leading' '#check @Erdos132.RamifiedLeadingNorm.odd_leading' '#check @Erdos132.RamifiedLeadingNorm.equal_even' '#check @Erdos132.RamifiedLeadingNorm.equal_odd' '#check @Erdos132.RamifiedLeadingNorm.parity_disjoint' '#print axioms Erdos132.RamifiedLeadingNorm.chart' '#print axioms Erdos132.RamifiedLeadingNorm.unique' '#print axioms Erdos132.RamifiedLeadingNorm.even_leading' '#print axioms Erdos132.RamifiedLeadingNorm.odd_leading' '#print axioms Erdos132.RamifiedLeadingNorm.equal_even' '#print axioms Erdos132.RamifiedLeadingNorm.equal_odd' '#print axioms Erdos132.RamifiedLeadingNorm.parity_disjoint' > RamifiedLeadingNormReimport.lean
+          lean -j1 RamifiedLeadingNormReimport.lean 2>&1 | tee ../results/reimport.log
+          python "$packet/checks/audit_lean_log.py" RamifiedLeadingNorm.lean ../results/reimport.log
+          lean -j1 -o RamifiedGradeBlocks.olean RamifiedGradeBlocks.lean 2>&1 | tee ../results/RamifiedGradeBlocks.log
+          python "$packet/checks/audit_lean_log.py" RamifiedGradeBlocks.lean ../results/RamifiedGradeBlocks.log
+          test "$(grep -Ec "depends on axioms:|does not depend on any axioms" ../results/RamifiedGradeBlocks.log)" = 11
+          printf '%s\n' 'import RamifiedGradeBlocks' '#check @Erdos132.RamifiedGradeBlocks.zero_divisible' '#check @Erdos132.RamifiedGradeBlocks.lower' '#check @Erdos132.RamifiedGradeBlocks.prefix_iff' '#check @Erdos132.RamifiedGradeBlocks.leading_digit_iff' '#check @Erdos132.RamifiedGradeBlocks.even_sound' '#check @Erdos132.RamifiedGradeBlocks.odd_sound' '#check @Erdos132.RamifiedGradeBlocks.witness_exists' '#check @Erdos132.RamifiedGradeBlocks.even_iff' '#check @Erdos132.RamifiedGradeBlocks.odd_iff' '#check @Erdos132.RamifiedGradeBlocks.even_block' '#check @Erdos132.RamifiedGradeBlocks.odd_block' '#print axioms Erdos132.RamifiedGradeBlocks.zero_divisible' '#print axioms Erdos132.RamifiedGradeBlocks.lower' '#print axioms Erdos132.RamifiedGradeBlocks.prefix_iff' '#print axioms Erdos132.RamifiedGradeBlocks.leading_digit_iff' '#print axioms Erdos132.RamifiedGradeBlocks.even_sound' '#print axioms Erdos132.RamifiedGradeBlocks.odd_sound' '#print axioms Erdos132.RamifiedGradeBlocks.witness_exists' '#print axioms Erdos132.RamifiedGradeBlocks.even_iff' '#print axioms Erdos132.RamifiedGradeBlocks.odd_iff' '#print axioms Erdos132.RamifiedGradeBlocks.even_block' '#print axioms Erdos132.RamifiedGradeBlocks.odd_block' > RamifiedGradeBlocksReimport.lean
+          lean -j1 RamifiedGradeBlocksReimport.lean 2>&1 | tee ../results/blocks-reimport.log
+          python "$packet/checks/audit_lean_log.py" RamifiedGradeBlocks.lean ../results/blocks-reimport.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-ramified-grade-blocks
+          path: results
