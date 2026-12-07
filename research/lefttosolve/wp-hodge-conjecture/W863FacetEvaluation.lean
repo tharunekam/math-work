@@ -30,7 +30,7 @@ private theorem upper_vector {j : ℕ} (a : Fin j) :
   funext b
   refine Fin.cases ?_ (fun i => ?_) b
   · change (1 - ∑ i, axis a i) - (1 - ∑ i, (0 : Param j) i) = axis a.succ 0 - axis 0 0
-    simp [sum_axis, axis_entry]
+    simp [sum_axis, axis_entry, Ne.symm (Fin.succ_ne_zero a)]
   · change axis a i - 0 = axis a.succ i.succ - axis 0 i.succ
     simp [axis_entry]
 
@@ -39,10 +39,10 @@ private theorem lower_vector {j : ℕ} (i : Fin (j+1)) (a : Fin j) :
   funext b
   by_cases h : b = i
   · subst b
-    change i.insertNth 0 (axis a) i - i.insertNth 0 (0 : Param j) i = axis (i.succAbove a) i
+    change i.insertNth (α := fun _ => ℝ) 0 (axis a) i - i.insertNth (α := fun _ => ℝ) 0 (0 : Param j) i = axis (i.succAbove a) i
     simp [axis_entry, Ne.symm (Fin.succAbove_ne i a)]
   · obtain ⟨c, rfl⟩ := Fin.exists_succAbove_eq h
-    change i.insertNth 0 (axis a) (i.succAbove c) - i.insertNth 0 (0 : Param j) (i.succAbove c) =
+    change i.insertNth (α := fun _ => ℝ) 0 (axis a) (i.succAbove c) - i.insertNth (α := fun _ => ℝ) 0 (0 : Param j) (i.succAbove c) =
       axis (i.succAbove a) (i.succAbove c)
     simp [axis_entry]
 
@@ -84,7 +84,7 @@ theorem upper {j : ℕ} (ω : AmbientForm (Param (j+1)) j) (x : Param (j+1)) (u 
   let ℓ : Param (j+1) →L[ℝ] ℝ := ∑ i, coord i
   let F : Param (j+1) →L[ℝ] Param (j+1) [⋀^Fin j]→L[ℝ] ℂ := ℓ.smulRight (ω x)
   let T := ContinuousAlternatingMap.alternatizeUncurryFin F
-  let M := edgeFrame (0 : Fin (j+2))
+  let M : Fin (j+1) → Param (j+1) := edgeFrame (0 : Fin (j+2))
   have axis_one (i : Fin (j+1)) : ℓ (axis i) = 1 := by
     change (∑ b : Fin (j+1), coord b) (axis i) = 1
     rw [sum_apply]
@@ -115,10 +115,10 @@ theorem upper {j : ℕ} (ω : AmbientForm (Param (j+1)) j) (x : Param (j+1)) (u 
     intro i _
     change (-1 : ℤ)^i.val • (ℓ (axis i) • ω x) (i.removeNth axis) = _
     rw [axis_one, one_smul]
-    simpa [zsmul_eq_mul] using
-      (rfl : ((-1 : ℤ)^i.val : ℂ) * ω x (i.removeNth axis) =
-        ((-1 : ℤ)^i.val : ℂ) * coefficient ω i x)
-  have hM : M.det = 1 := by simpa [M] using determinant (0 : Fin (j+2))
-  exact on_face.symm.trans ((complex_top T M hM).trans on_axes)
+    simp [zsmul_eq_mul, coefficient, Fin.removeNth]
+  have hM : (Matrix.of M).det = 1 := by
+    change (edgeFrame (0 : Fin (j+2))).det = 1
+    exact determinant (0 : Fin (j+2))
+  exact on_face.symm.trans ((complex_top T (Matrix.of M) hM).trans on_axes)
 
 end W863FacetEvaluation

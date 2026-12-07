@@ -32,11 +32,14 @@ theorem contDiff_multilinear_apply {D F G : Type*}
   | succ j ih =>
     intro A v hA hv
     let C := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) => F) G
-    let B := fun x => C (A x) (v 0 x)
-    have hcurry : ContDiff ℝ r (fun x => C (A x)) :=
-      (LinearIsometryEquiv.contDiff C).comp hA
+    let L : ContinuousMultilinearMap ℝ (fun _ : Fin (j+1) => F) G →L[ℝ]
+        (F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin j => F) G) :=
+      C.toContinuousLinearEquiv.toContinuousLinearMap
+    let B := fun x => L (A x) (v 0 x)
+    have hcurry : ContDiff ℝ r (fun x => L (A x)) :=
+      L.contDiff.comp hA
     have hB : ContDiff ℝ r B :=
-      ContDiff.clm_apply (f := fun x => C (A x)) (g := v 0) hcurry (hv 0)
+      ContDiff.clm_apply (f := fun x => L (A x)) (g := v 0) hcurry (hv 0)
     have eq : (fun x => B x (fun i => v i.succ x)) = fun x => A x (fun i => v i x) := by
       funext x
       change A x (Fin.cons (v 0 x) (fun i : Fin j => v i.succ x)) = A x (fun i => v i x)
