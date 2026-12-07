@@ -1,0 +1,1 @@
+The monitor verifies the four registered paths by Git blob, byte length, and SHA-256 on canonical main. A landed or merged event creates a single compare-and-swap research record on both the worker branch and its task alias. The three superseded per-file monitors were stopped only after the aggregate monitor successfully established its first observation.
