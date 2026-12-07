@@ -1,4 +1,4 @@
-"""Exact spectral gaps of unordered simple 4=4 seeds on three Bose--Chowla sets.
+"""Exact spectral gaps of unordered simple 4=4 seeds on four Bose--Chowla sets.
 
 Run with Python 3.10+ and the adjacent verify_bose_insertions.py. The output
 brackets the smallest affine-orthogonal eigenvalue of the seed Gram matrix
@@ -104,7 +104,7 @@ def gap_bracket(q):
 
 
 if __name__ == "__main__":
-    for q in (19, 31, 43):
+    for q in (19, 31, 43, 61):
         seeds, lo, hi = gap_bracket(q)
         print(f"q={q}  seeds={seeds}  rank={q-2}  "
               f"{lo}/{DENOMINATOR} < gap/q^4 <= {hi}/{DENOMINATOR}")

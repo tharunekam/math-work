@@ -115,6 +115,7 @@ For the **unordered** simple-seed Gram matrix, divide by \(2(4!)^2\). Its least 
 | 19 | 272 | 17 | 710 | 711 |
 | 31 | 4,953 | 29 | 1,385 | 1,386 |
 | 43 | 37,515 | 41 | 2,029 | 2,030 |
+| 61 | 245,988 | 59 | 2,293 | 2,294 |
 
 ## Integer Bose sets and compression
 
