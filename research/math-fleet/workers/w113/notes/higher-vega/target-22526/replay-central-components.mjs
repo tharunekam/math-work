@@ -47,7 +47,13 @@ export function replay(manifest) {
       const hasPending=t=>Boolean(t.pending)||Boolean(t.children?.some(o=>hasPending(o[1])))||Boolean(t.left&&(hasPending(t.left)||hasPending(t.right)))||Boolean(t.positive&&(hasPending(t.positive)||hasPending(t.negative)));
       if(!hasPending(n))throw Error('already complete or overlapping frontiers');
       for(const k of Object.keys(n))delete n[k];
-      Object.assign(n,JSON.parse(b));
+      const donor=JSON.parse(b);
+      if(sub.packet){
+        if(donor.mask!==manifest.mask || donor.I!==group.I || donor.U!==group.U ||
+          !Array.isArray(donor.path) || donor.path.join('/')!==sub.path.join('/') ||
+          !donor.tree || donor.summary?.open!==0) throw Error('unverified whole-region packet identity');
+        Object.assign(n,donor.tree);
+      }else Object.assign(n,donor);
     }
     by.push(auditPull({mask:22526,allow_pending:true,cores:[root]},p,domain,adj,B,autos,blocks,clipPoly,verifyPortfolio,faceFacets,rank));
   }
