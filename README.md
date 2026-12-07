@@ -1,0 +1,1 @@
+The original 204 exact first- and higher-block supporting matrices are evaluated on all 6087 stock graph terminal words. Each of these supporting matrices is determined by its reference permutation and partition number. The resulting record contains the full ordered word population after each batch.
