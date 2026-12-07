@@ -1,0 +1,1 @@
+Run node base/run.js for the original finite premises and node run.js for both resolvent comparisons. Both are mathematical JavaScript programs. The largest raw lower at order 49 is 1.193837439206 against the certified natural upper 1.193333115146. No checker acceptance is implied.

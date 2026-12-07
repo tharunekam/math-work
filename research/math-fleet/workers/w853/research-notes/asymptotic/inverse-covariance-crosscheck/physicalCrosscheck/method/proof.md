@@ -1,0 +1,11 @@
+# A rational upper covariance for the signed Wick expansion
+
+On the subspace perpendicular to the constants, suppose B is self-adjoint, B≥−νI, and a nominal real symmetric C satisfies ||B−C||≤ε. Take any positive rational a with 2a>ν+ε. Then the scalar function p(x)=x+2a²/(x+2a) majorizes |x| throughout [−ν,∞). For x=−b the difference is 2(a−b)²/(2a−b); for x≥0 it is 2a²/(x+2a). Spectral calculus therefore gives p(B)≥|B|.
+
+At nominal matrix C, calculate a rational symmetric Y and bound ||I−(C+2aI)Y||₂ by ρ. The certificate uses the maximum of the absolute row and column sum norms, safely above their geometric mean. Set g=2a−ν−ε and g₀=2a−ν. The inverse error is at most ρ/g. The resolvent identity gives ||(B+2aI)⁻¹−(C+2aI)⁻¹|| ≤ε/(g₀ g). It follows that
+  |B| ≤ C+2a²Y + [ε+2a² ε/(g₀g)+2a²ρ/g] I.
+For centered B,C the calculation may use the full-space identity in the inverse, followed by orthogonal projection onto the centered subspace. The true and nominal constant directions agree; only the projected covariance is used. The input C is the centered negative of the nominal stochastic matrix, reconstructed from the previously certified scales using integers.
+
+The inverse proposal comes from ordinary floating Gaussian elimination, symmetrized before rounding to integer trillionths. Every matrix product in its residual, every matrix term in the upper bound, and all successor checks use exact integers. Round the proposed final covariance entries down to multiples of 10⁻¹⁴, project their numerator matrix exactly and counter the last entrywise errors by n·10⁻¹⁴ times the centered identity. This produces a rational PSD covariance Loewner-majorizing |B|. The formal argument compares |B| to p(B) before passing to the nearby nominal matrix; domination of B and −B separately does not in general imply domination of |B| by a candidate not commuting with B.
+
+At the order-49 band swap 1↔2 the same exact angular normalization, degree-ten head and marked Newton inequality furnish the recorded numerical bounds at a=ν and a=3ν/4 (rounded up in trillionths). Both continue the pre-existing finite order-49 comparison. The lemma itself applies to any real centered symmetric matrix with these norm and spectral lower bounds.
