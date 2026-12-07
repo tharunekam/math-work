@@ -1,0 +1,16 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {physicalAdj,verifySeedForest} from '../capacity-price-cones/generate-price-forest.mjs';
+import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
+import {verifyHardPricePacket} from '../target-24542/verify_price_checkpoint.mjs';
+const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+const mask = 24543, A = physicalAdj(), P = weightPoly(A,mask);
+const forest = read('price-forest.json'), roots = verifySeedForest(forest,A).residuals;
+const index = Number(process.argv[2]);
+if (process.argv.length !== 3 || !Number.isInteger(index) || !roots[index]) throw Error('Supply one original residual root index');
+const tree = read('checkpoints/root-'+index+'.json');
+assert.deepEqual([tree.index,tree.I,tree.U],[index,roots[index].I,roots[index].U]);
+const expected = read('checkpoints/receipt-'+index+'.json');
+const result = verifyHardPricePacket({mask,allowPending:!!expected.pending,cores:[tree]},P,forest,A);
+assert.deepEqual(result,expected);
+console.log(JSON.stringify(result));
