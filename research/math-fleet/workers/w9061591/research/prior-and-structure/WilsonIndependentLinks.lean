@@ -35,9 +35,10 @@ theorem packTriple_measure {I X : Type*} [Fintype I] [MeasurableSpace X]
   let e₁ := MeasurableEquiv.sumPiEquivProdPi (fun _ : I ⊕ I => X)
   let e₂ := MeasurableEquiv.sumPiEquivProdPi (fun _ : tripleIndex I => X)
   have m₁ : MeasurePreserving e₁.symm (π.prod π) (Measure.pi (fun _ : I ⊕ I => μ)) :=
-    measurePreserving_sumPiEquivProdPi_symm _
+    measurePreserving_sumPiEquivProdPi_symm (X := fun _ : I ⊕ I => X) (fun _ : I ⊕ I => μ)
   have m₂ : MeasurePreserving e₂.symm (π.prod (Measure.pi (fun _ : I ⊕ I => μ)))
-      (Measure.pi (fun _ : tripleIndex I => μ)) := measurePreserving_sumPiEquivProdPi_symm _
+      (Measure.pi (fun _ : tripleIndex I => μ)) := measurePreserving_sumPiEquivProdPi_symm
+        (X := fun _ : tripleIndex I => X) (fun _ : tripleIndex I => μ)
   exact m₂.comp ((MeasurePreserving.id π).prod m₁)
 
 end W9061591.WilsonReflection

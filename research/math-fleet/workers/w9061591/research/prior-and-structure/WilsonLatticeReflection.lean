@@ -27,8 +27,8 @@ theorem reflected_time {l : ℕ+} (t : Axis) (x : Site l) :
   by_cases hk : k=t
   · subst k
     simp [reflected]
-    <;> abel
-  · simp [reflected,hk,Pi.single_eq_of_ne hk]
+    abel
+  · simp [reflected,hk]
 
 def corner {l : ℕ+} (t : Axis) (x : Site l) := reflected t x - Pi.single t 1
 
@@ -45,8 +45,7 @@ theorem corner_twice {l : ℕ+} (t : Axis) (x : Site l) : corner t (corner t x) 
   by_cases h : k=t
   · subst k
     simp [corner,reflected]
-    <;> abel
-  · simp [corner,reflected,h,Pi.single_eq_of_ne h]
+  · simp [corner,reflected,h]
 
 def reflectConfig {g : GaugeGroup} {l : ℕ+} (t : Axis) (U : Configuration g l) : Configuration g l :=
   fun k => if k.2=t then (U (corner t k.1,t))⁻¹ else U (reflected t k.1,k.2)
@@ -68,7 +67,7 @@ theorem temporal_plaquette {g : GaugeGroup} {l : ℕ+} (t i : Axis)
     (hi : i ≠ t) (U : Configuration g l) (x : Site l) :
     plaquette (reflectConfig t U) x i t =
       (U (corner t x,t))⁻¹ * (plaquette U (corner t x) i t)⁻¹ * U (corner t x,t) := by
-  simp only [plaquette,reflectConfig,if_neg hi,if_pos rfl,reflected_time,corner_spatial t i hi,corner_time]
+  simp only [plaquette,reflectConfig,if_neg hi,eq_self,↓reduceIte,reflected_time,corner_spatial t i hi,corner_time]
   dsimp only [corner]
   group
 
