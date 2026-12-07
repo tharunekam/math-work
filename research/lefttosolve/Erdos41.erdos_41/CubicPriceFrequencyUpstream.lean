@@ -1,6 +1,6 @@
 import CubicObstruction
 import StructuralUpstream
-import CubicPriceFrequency
+import CubicPriceDiagonal
 
 namespace Erdos41.CubicPriceFrequency
 
@@ -31,7 +31,12 @@ theorem root_iff_upper_full :
     (type_of% @Erdos41.erdos_41) ↔ FullUpperProportion :=
   root_iff_no_cubic_bound.trans equivalence
 
+theorem root_iff_diagonal_escape :
+    (type_of% @Erdos41.erdos_41) ↔ DiagonalEscape :=
+  root_iff_no_cubic_bound.trans diagonal_iff
+
 end Erdos41.CubicPriceFrequency
 
 #print axioms Erdos41.CubicPriceFrequency.root_iff_no_cubic_bound
 #print axioms Erdos41.CubicPriceFrequency.root_iff_upper_full
+#print axioms Erdos41.CubicPriceFrequency.root_iff_diagonal_escape
