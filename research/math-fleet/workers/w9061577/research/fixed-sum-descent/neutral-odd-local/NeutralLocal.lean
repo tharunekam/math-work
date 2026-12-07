@@ -44,7 +44,8 @@ theorem no_integral_double (k g u v x : ℤ) (prim : u%2=1 ∨ v%2=1) :
 theorem midpoint_26069 (u v x : ℤ) (prim : u%2=1 ∨ v%2=1) :
     difference (6*26069) ((6*26069)^3*(210768-2*26069^3+2*26069)) u v x ≠ 0 := by
   convert no_integral_double 39103
-    (((6*26069)^3*(210768-2*26069^3+2*26069) : ℤ)/64) u v x prim using 1 <;> norm_num
+    (((6*26069)^3*(210768-2*26069^3+2*26069) : ℤ)/64) u v x prim using 1
+  norm_num
 
 #print axioms no_integral_double
 #print axioms midpoint_26069
