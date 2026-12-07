@@ -79,7 +79,7 @@ def emit_root(archive, out, root, weights):
         combined=terms[0]
         for t in terms[1:]:combined="("+combined+" && "+t+")"
         body.append("  change "+combined+"=true")
-        body.append("  rw ["+",".join(y for _,y in items)+"]")
+        body.append("  rw ["+",".join(y for _,y in items)+"] <;> rfl")
         return nm,nm+"_checked"
     tree,th=combine(data["rootNode"],[])
     body.extend(["theorem covered (r : Row) (h : Candidate base r) :",
