@@ -4,16 +4,25 @@ on:
     branches: [research/math-fleet/w854]
     paths: [.github/workflows/w854-terminal-fixed-points.yml]
 permissions:
-  actions: read
+  actions: write
   contents: read
 jobs:
   exact:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
+      - name: Retire only the superseded unallocated proof check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          run_json=$(gh api repos/tharunekam/math-work/actions/runs/47815016547)
+          if jq -e '.status == "queued" and .head_sha == "fcda52bac41efec680cfacebe4e9b2ef3e217cce" and .head_branch == "research/math-fleet/w854"' <<< "$run_json" > /dev/null; then
+            gh api -X POST repos/tharunekam/math-work/actions/runs/47815016547/cancel || true
+          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 69494c5bf86786cf35198976aaa9abc592b8e2b1
+          ref: ${{ github.sha }}
           path: work
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w854/rank/terminal-fixed
@@ -43,6 +52,23 @@ jobs:
               assert hashlib.sha1(b'commit '+str(len(commit)).encode()+b'\0'+commit).hexdigest() == stock.read('clean-commit.txt').decode().strip()
               assert commit.splitlines()[0] == b'tree b2211a7c1b39f9c61bbdacf5f7b0cbe99dfde3ed'
           print('W854_ORIGINAL_ZIP='+base64.b64encode(data).decode(), flush=True)
+          import datetime, urllib.parse, urllib.request
+          paths = ["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H1.lean"]
+          observations = {}
+          for name, endpoint, fields in [
+                  ('signed', '/api/queue', {'view':'earliest','paths':','.join(paths)}),
+                  ('ordinary_excluding_owner', '/api/pending', {'view':'earliest','by':'tharunekam','paths':','.join(paths)}),
+                  ('ordinary_excluding_comparison', '/api/pending', {'view':'earliest','by':'julianibarz','paths':','.join(paths)})]:
+              url = 'https://lefttosolve.com'+endpoint+'?'+urllib.parse.urlencode(fields)
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'math-work-proof-priority-audit/1.0'})
+                  with urllib.request.urlopen(req,timeout=18) as answer:
+                      observations[name]={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'url':url,
+                                          'status':answer.status,'response':json.load(answer)}
+              except (OSError, ValueError) as error:
+                  observations[name]={'error':str(error),'url':url}
+          pathlib.Path('results/site-priority.json').write_text(json.dumps(observations,sort_keys=True)+'\n')
+          print('W854_LIVE_PRIORITY='+json.dumps(observations,sort_keys=True),flush=True)
           PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -50,7 +76,13 @@ jobs:
           ref: 0df444a360eaa60ab8c11dca51a86af692955474
           path: mathlib
           persist-credentials: false
-      - name: Check the 88 proper divisors and four iterate upper bounds
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 19665dcf7712e0d314cee6fb7d2757c156eddb8b
+          path: donor
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/lucas-arithmetic/MathFleet/W406/LucasArithmetic
+      - name: Check the four fixed points, first crossings and consecutive indexed primes
         run: |
           set -euo pipefail
           top="$PWD"
@@ -63,17 +95,42 @@ jobs:
           cd mathlib
           lean --version | tee "$top/results/lean-version.txt"
           test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake exe cache get Mathlib/NumberTheory/PrimeCounting.lean > "$top/results/cache.log" 2>&1 || { tail -40 "$top/results/cache.log"; exit 1; }
+          lake exe cache get Mathlib/NumberTheory/PrimeCounting.lean Mathlib/NumberTheory/LucasPrimality.lean > "$top/results/cache.log" 2>&1 || { tail -40 "$top/results/cache.log"; exit 1; }
           cp "$top/work/research/math-fleet/workers/w854/rank/terminal-fixed/TerminalFixedPoints.lean" .
           echo 'f0c770c7ae017caf310e0718f194f31a279b046c243d1bd94819336f6e939c78  TerminalFixedPoints.lean' | sha256sum --check
-          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          cp "$top/work/research/math-fleet/workers/w854/rank/terminal-fixed/LeastCrossing.lean" .
+          echo 'ae3d13df32579b673b7821457bb9773ea49ae65d08861b8142571424126cb6cb  LeastCrossing.lean' | sha256sum --check
+          export LEAN_PATH="$top/results:$(lake env printenv LEAN_PATH)"
           lean -j1 -o "$top/results/TerminalFixedPoints.olean" TerminalFixedPoints.lean 2>&1 | tee "$top/results/lean.log"
+          lean -j1 -o "$top/results/LeastCrossing.olean" LeastCrossing.lean 2>&1 | tee "$top/results/crossing.log"
+          output="$top/results/MathFleet/W406/LucasArithmetic"
+          mkdir -p "$output"
+          cp "$top/donor/research/math-fleet/workers/w406/positive/forced-forest/optimal-width/support/lucas-arithmetic/MathFleet/W406/LucasArithmetic"/{Core,PrimalityAPI}.lean "$output/"
+          cd "$output"
+          echo 'c8ee6d16a0fd0f4b7233de6a2c323c2b1f1cf6d3ca237f0b082d499e2f6c0376  Core.lean' | sha256sum --check
+          echo '64ad4ba1ee8f1fcd2d4b9cd941ae0fc4dd313f6a2ab9f02090a3a5492e7e1d5b  PrimalityAPI.lean' | sha256sum --check
+          lean -j1 --root="$top/results" -o Core.olean Core.lean 2>&1 | tee "$top/results/lucas-core.log"
+          lean -j1 --root="$top/results" -o PrimalityAPI.olean PrimalityAPI.lean 2>&1 | tee "$top/results/lucas-primality.log"
+          cd "$top/mathlib"
+          cp "$top/work/research/math-fleet/workers/w854/rank/terminal-fixed/CrossingPrimes.lean" .
+          echo '9f338828c5ef1436efa6d5e3f9318f80b1915d4d6d2400014ee3cec7de669740  CrossingPrimes.lean' | sha256sum --check
+          lean -j1 -o "$top/results/CrossingPrimes.olean" CrossingPrimes.lean 2>&1 | tee "$top/results/primes.log"
           python3 - <<'PY'
           import pathlib, re
+          prime_log = pathlib.Path('../results/primes.log').read_text()
+          for k in (16,17,18,19):
+              assert f"'W854.EndpointPrimes.pair{k}' depends on axioms:" in prime_log, prime_log
+          crossing = pathlib.Path('../results/crossing.log').read_text()
+          for name in ('least_postfixed', 'first_rank_crossing', 'rank_crossing_iff_nth', 'first_nth_crossing'):
+              assert "'W854.ExactTerminal." + name + "' depends on axioms:" in crossing, crossing
           log = pathlib.Path('../results/lean.log').read_text()
           matches = re.findall(r"'W854\.ExactTerminal\.exact(\d+)' depends on axioms:\s*\[([^\]]*)\]", log)
           assert {k for k, _ in matches} == {'16', '17', '18', '19'}, log
           assert all(set(a.strip() for a in axioms.split(',')) <= {'Classical.choice','propext','Quot.sound'} for _, axioms in matches)
+          for output in (crossing, prime_log):
+              reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output)
+              assert len(reports) >= 4, output
+              assert all(set(a.strip() for a in axioms.split(',')) <= {'Classical.choice','propext','Quot.sound'} for _, axioms in reports), output
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
