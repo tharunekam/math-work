@@ -1,0 +1,121 @@
+name: Prove that every four-term-progression-free subset of 84 consecutive sites has at most 40 points
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/wide/width84/complete.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w382-wide84-kernel
+  cancel-in-progress: false
+env:
+  HALF: '42'
+  LANES: '64'
+  SOURCE: current/research/math-fleet/workers/w382/wide/check_wide.py
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/wide
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/span
+            research/lefttosolve/oeis-a271648/checker
+      - &compiler
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Check every integer certificate and independently reconstruct all 96,356 dense 42-site halves
+        run: |
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+          node current/research/math-fleet/workers/w382/wide/width84/enumerate.mjs
+          python3 current/research/math-fleet/workers/w382/wide/pack84.py current/research/math-fleet/workers/w382/wide/width84 build/midcases
+          python3 "$SOURCE" prepare build --prior prior/research/math-fleet/workers/w128
+          tar --exclude='AdjacentPackedGroup*.lean' -czf wide-base.tar.gz -C build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wide-base
+          path: wide-base.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - &diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wide-diagnostics-${{ github.job }}-${{ strategy.job-index || 0 }}
+          path: |
+            build/*.command
+            build/*.log
+            build/*.jsonl
+          retention-days: 10
+  cases:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - *checkout
+      - *compiler
+      - &base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: wide-base
+      - &unpack
+        run: mkdir build && tar -xzf wide-base.tar.gz -C build
+      - run: python3 "$SOURCE" lane build --index "${{ matrix.lane }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wide-shard-${{ matrix.lane }}
+          path: wide-lane-*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - *diagnostics
+  join:
+    needs: cases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - *checkout
+      - *compiler
+      - *base
+      - *unpack
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: wide-shard-*
+          merge-multiple: true
+      - name: Join every classification branch and audit the unconditional interval bound
+        run: |
+          for proof in wide-lane-*.tar.gz; do tar -xzf "$proof" -C build; done
+          python3 "$SOURCE" join build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unconditional-width84-${{ github.sha }}
+          path: |
+            build/WideBase.*
+            build/Wide84Complete.*
+            build/Wide84Top*
+            build/AuditWideEnd.*
+            build/wide-*.json
+          if-no-files-found: error
+          retention-days: 30
+      - *diagnostics
