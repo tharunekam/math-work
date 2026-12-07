@@ -9,7 +9,7 @@ namespace Erdos77RankCost
 
 /-- The Cauchy condition for the ratios u(k)/k, written in integers.
 Swapping m and n supplies the other direction of the absolute value. -/
-def RatioCauchy (u : Nat → Nat) : Prop :=
+@[expose] def RatioCauchy (u : Nat → Nat) : Prop :=
   ∀ p : Nat, ∃ start : Nat, ∀ m n, start≤m → start≤n →
     p*(u m*n)≤p*(u n*m)+m*n
 
