@@ -4,6 +4,7 @@
 #include <gmpxx.h>
 #include <iostream>
 #include <numeric>
+#include <string>
 #include <vector>
 
 using U64 = std::uint64_t;
@@ -43,6 +44,7 @@ int main(int argc, char** argv) {
     if (argc != 3 && argc != 4) { std::cerr << "usage: prefix_search MAX_F MAX_DIGITS\n"; return 2; }
     unsigned limit = std::stoul(argv[1]), lengths = std::stoul(argv[2]);
     if (limit < 11 || limit > 100000000 || lengths == 0 || lengths > 200000) return 2;
+    bool list_only = argc == 4 && std::string(argv[3]) == "list";
     std::vector<std::uint16_t> spf(limit/2+1);
     for (unsigned p=3; U64(p)*p<=limit; p+=2) {
         if (spf[p/2]) continue;
@@ -55,6 +57,10 @@ int main(int argc, char** argv) {
         U64 c=a.encoding, d=f-10;
         if (10*c>=d || 100*c<d || std::gcd(10*c,d)!=1) continue;
         ++prefixes;
+        if (list_only) {
+            std::cout << f << " " << c << " " << a.largest << "\n";
+            continue;
+        }
         U64 r=10*c%d;
         for (unsigned l=1;l<=lengths;++l) {
             r = 10*r % d;
@@ -90,6 +96,7 @@ int main(int argc, char** argv) {
             std::cout << "CANDIDATE F="<<f<<" C="<<c<<" L="<<l<<" q="<<q<<" n="<<n<<"\n"<<std::flush;
         }
     }
+    if (list_only) return 0;
     std::cout << "max_prefix="<<limit<<" max_digits="<<lengths<<" eligible_prefixes="<<prefixes
               <<" integral="<<integral<<" ordered="<<ordered<<" probable_primes="<<probable<<"\n";
 }
