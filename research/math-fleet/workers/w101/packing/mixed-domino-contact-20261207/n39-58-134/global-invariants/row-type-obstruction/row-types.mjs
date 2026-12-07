@@ -31,7 +31,8 @@ export function scanTypes(sets,types,firstMin,firstMax,memberLimit=0){
   if(left<min*(types-i)||left>40*(types-i))return;
   if(i===types){partitions++;const all=reach|(reach>>1n);const ids=[];for(let j=0;j<sets.length;j++)if((all&target[j])===target[j])ids.push(j);if(!ids.length)return;
     const byHeight=Array.from({length:41},()=>[]),subsetSum=new Uint16Array(1<<types);
-    for(let m=1;m<subsetSum.length;m++){const bit=m&-m;subsetSum[m]=subsetSum[m^bit]+profile[31-Math.clz32(bit)];
+    if(memberLimit===2){for(let u=0;u<types;u++){byHeight[profile[u]].push(1<<u);for(let v=0;v<u;v++)if(profile[u]+profile[v]<=40)byHeight[profile[u]+profile[v]].push((1<<u)|(1<<v));}}
+    else for(let m=1;m<subsetSum.length;m++){const bit=m&-m;subsetSum[m]=subsetSum[m^bit]+profile[31-Math.clz32(bit)];
       if(subsetSum[m]>40)continue;if(memberLimit){let s=m,t=0;while(s){s&=s-1;t++;}if(t>memberLimit)continue;}
       byHeight[subsetSum[m]].push(m);}
     for(const j of ids){const K=sets[j],stats=results[j],opts=[];let usable=true;const max=Array(types).fill(0);

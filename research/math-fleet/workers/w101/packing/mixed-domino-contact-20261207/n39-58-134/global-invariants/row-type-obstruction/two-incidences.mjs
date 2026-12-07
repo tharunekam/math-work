@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {scanTypes} from './row-types.mjs';
+const read=p=>JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
+const inventories=read('../profile-certificates.json').profiles.map(z=>z.labels);
+const record=read('./two-incidences-nine.json');
+for(const v of record)assert.deepEqual(scanTypes(inventories,9,v.firstMin,v.firstMax,2),v);
+assert.equal(record.reduce((s,v)=>s+v.partitions,0),7456434);
+assert(record.every(v=>v.results.every(r=>r.solutions===0)));
+console.log('On each axis of each inventory at least one label occurs in three or more distinct complete patterns.');

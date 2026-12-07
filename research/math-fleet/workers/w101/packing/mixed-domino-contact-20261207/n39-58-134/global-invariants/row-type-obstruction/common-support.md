@@ -1,0 +1,7 @@
+# Equal row supports cannot be maximized
+
+Two distinct allowed oblong labels can occupy the exact same set of rows only if their heights coincide. Such a pair consists of consecutive labels k,k+1, has height k+1 and contributes joint width 2(k+1) wherever it occurs. Three different labels cannot share the same height. The greatest combinatorially possible number of disjoint adjacent pairs in each inventory is 11, 11, 10, 10, 10 and 11 respectively. Every maximum matching and all orientations of its remaining singletons have been checked.
+
+All 856 such possibilities fail even the fractional complete-line equations on that axis. For each one an integer vector y indexed by the paired or single groups satisfies y·d>0 for the demanded section multiplicity vector d. Every distinct-group section of width 134 has y-weight at most zero. Summing with nonnegative coefficients rules out the required multiplicities. The separate verifier independently enumerates every maximum matching and rotation and checks all separating inequalities via integer knapsack. The coefficients have absolute value at most 18.
+
+Consequently each complete row projection can have at most 10, 10, 9, 9, 9 and 10 pairs of tile labels with identical row support respectively. In particular, at least 15, 15, 16, 16, 16 and 15 distinct tile row-support sets are necessary. Interchanging axes gives the same conclusion for column supports. Run `node verify-common-support.mjs` to replay.
