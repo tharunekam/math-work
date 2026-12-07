@@ -3,6 +3,7 @@ from pathlib import Path
 import argparse,gzip,hashlib,json,os,shutil,subprocess,tarfile,tempfile
 HERE=Path(__file__).resolve().parent
 args=argparse.ArgumentParser()
+args.add_argument('--geometry-source',type=Path,default=HERE.parent,help='directory containing the three finite-site geometry modules')
 args.add_argument('--work',type=Path,help='reuse an extracted work directory')
 args.add_argument('--part',choices=['all','geometry','audit','shells'],default='all')
 args.add_argument('--energy',type=int,nargs='*');args=args.parse_args()
@@ -13,6 +14,12 @@ for f in HERE.iterdir():
 with tarfile.open(HERE/'derivation-51.tar.gz','r:gz') as t:
  assert all(m.isfile() and not m.name.startswith('/') and '..' not in Path(m.name).parts for m in t.getmembers());t.extractall(work,filter="data")
 asym=work/'research-notes/asymptotic'
+if args.part in ('all','geometry'):
+ for name,digest in {'interpolation-shape.js': 'd54e410e9cb593a0bd954212c8005d6f4506f63346985525ae6636b64b34c12e', 'finite-shape-lower-sites.js': '904e69e273aa2315a862e6107011bcb908ce8116ff39515bee22cfef253b4c12', 'finite-shape-sites.js': '3a440c92efa3cfb5fc406f1341ec01e5b99a46bbfc52915a057cab1ebf2052c7'}.items():
+  src=args.geometry_source/name
+  assert hashlib.sha256(src.read_bytes()).hexdigest()==digest, 'finite site geometry module: '+name
+  shutil.copyfile(src,asym/name)
+
 def run(argv,cwd=work):
  a=subprocess.run(argv,cwd=cwd,text=True,stdout=subprocess.PIPE,check=True);return a.stdout
 def node(f,*args,cwd=work):return run(['node','--max-old-space-size=280',f,*map(str,args)],cwd)

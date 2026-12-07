@@ -1,5 +1,7 @@
 "use strict";
 function verify(profile,N0,Z0,part=1,parts=1){
+ if(N0>=51 && N0<58) require("./finite-shape-lower-sites").verify(profile);
+ if(N0>=51 && N0<100) require("./finite-shape-sites").verify(profile);
  const V=1000000000n,G=BigInt(profile.units),C=256,M=profile.cells,u=profile.values.map(BigInt),U=[],L=[];
  for(let a=0;a<C;a++){const w=u.slice(a*M/C,(a+1)*M/C);U[a]=w.reduce((a,b)=>a>b?a:b)+480n;L[a]=w.reduce((a,b)=>a<b?a:b)-480n;}
  const lower=L.map((la,a)=>L.map((lc,c)=>Number(V*la*lc*BigInt(Math.max(0,Math.abs(a-c)-1))/(G*G*BigInt(C*C)))));
