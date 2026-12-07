@@ -4,6 +4,10 @@ The registered problem asks whether one set A of nonnegative integers has ordere
 
 ## December 7 results
 
+The [exact logarithmic weights](exact-fractional-profile.md) and the prescribed H2 weights at their matched amplitude yield [equivalent binary rounding problems](fractional-rounding-transfer.md). Each representation count changes by at most O(log n/log log n) in the transfer. A [second-order coefficient comparison](fractional-coefficient-asymptotics.md) shows why the prefix correction requires changing the set. The [Lean proof of existence, uniqueness and the log₂(n+2) specialization](formal/registered/FractionalLogProfile.lean) has a [clean Lean 4.36.0 kernel receipt](verification/fractional-log-profile-lean4web-436.json). The [pinned Lean 4.33.1 walk and progression receipt](verification/two-stock-lean4web-4331.json) records a separate stock check.
+
+One [748-summand binary certificate](balanced-prefix.md) meets the count band, the strict unit prefix-discrepancy bound and a pointwise square-root bound on the centered quadratic convolution through 32,891. Freezing its 32,767 prefix forces the first unavoidable violation at 32,892. The [stratified excursion calculation](stratified-excursion-spectrum.md) identifies two-sided logarithmic spikes for almost every independent choice across the mass strata.
+
 For the prescribed weight in the registered H2, [the stratified construction](stratified-quadratic-rounding.md) supplies one set with a bounded discrepancy on every prefix and sublogarithmic quadratic error in mean square along every long arithmetic progression. [An exact fractional convolution square root](exact-fractional-profile.md) gives a separate constructive option. The [wider-band integer witness](wider-band-prefix.md) reaches 65,634 and explains the forced failure at the next integer when its 65,632 prefix is fixed.
 
 For each c>0, one independent set satisfies a mean-square logarithmic asymptotic on all long arithmetic progressions, uniformly in both their starting point and common difference, even when both vary with length. [The progression proof](progression-window-energy.md) builds on [the every-interval local energy estimate](local-window-energy.md). [Its prefix energy](random-prefix-energy.md) has asymptotic normalized constant exactly two. [Its pointwise cluster set](random-excursion-spectrum.md) includes values on both sides of c. [The all-scale edit bound](every-scale-random-edits.md) shows that producing any pointwise witness would require changing a positive proportion of its summands on every sufficiently large prefix. Erdős's 1956 paper already records that a random witness almost surely fails to converge pointwise.
@@ -42,6 +46,9 @@ python verify_parabolas.py
 python verify_cyclic_windows.py
 python verify_all_moduli.py
 python verify_dense_seed.py
+node verify_balanced_prefix.js
+node verify_harmonic_profile.js
+python verify_wider_band.py
 node verify_row_cuts.js
 node verify_shifted_seed.js
 node verification/verify_draft_identities.js
