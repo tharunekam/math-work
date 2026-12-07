@@ -15,7 +15,7 @@ async function certifiedTrace(profile, progress){
    }
    let maximum=-1;for(const k of pool){let sum=0;for(const x of windows[k].cells)if(!b.blue[x])sum+=pressure(x);if(sum>maximum){best=k;maximum=sum;}}return[best,least];
  }
- const spec={12:[56964,15434],13:[163697,44964],14:[56953,15487]}[profile], root={red:[],blue:new Uint8Array(N),count:new Uint8Array(windows.length).fill(15)};
+ const spec={11:[208474,56727],12:[56964,15434],13:[163697,44964],14:[56953,15487]}[profile], root={red:[],blue:new Uint8Array(N),count:new Uint8Array(windows.length).fill(15)};
  red(root,108);red(root,110);for(const x of[97,103,109,217])blue(root,x);for(let i=0;i<(profile===14?14:profile);i++)blue(root,56+2*i);if(profile!==14&&!red(root,56+2*profile))throw Error("root contradiction");
  const out=new Uint16Array(spec[0]),pending=[root];let n=0,terminal=0;while(pending.length){const b=pending.pop();if(n>=out.length)throw Error("node bound");const[k,m]=choose(b);out[n++]=k;if(!m)terminal++;else{const children=[];for(const x of windows[k].cells)if(!b.blue[x]){const next={red:b.red.slice(),blue:b.blue.slice(),count:b.count.slice()};if(red(next,x))children.push(next);blue(b,x);}for(let i=children.length-1;i>=0;i--)pending.push(children[i]);}
    if(n%4096===0&&progress)await progress(n);}
