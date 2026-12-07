@@ -10,7 +10,10 @@
     "NearArrivals",
     "ArrivalTally",
     "NearSum",
-    "FarGap"
+    "FarGap",
+    "GapPopulation",
+    "GapInduction",
+    "ExteriorReturns"
   ],
   "modules": [
     {
@@ -243,6 +246,27 @@
       "source_sha256": "9bb4d7f8d4ab59708299c73a2ed984ace29e686178c426b84441918a3284f168",
       "stdout": "'Rule30GapBudget.tally_total' depends on axioms: [propext]\n'Rule30GapBudget.far_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "audits": 2
+    },
+    {
+      "name": "GapPopulation",
+      "path": "uniform-row-recurrence/GapPopulation.lean",
+      "source_sha256": "e08e3400bb1d28c6a019026e62c1a1a26d8f45b8ef71201beb8f71ca16971913",
+      "stdout": "'Rule30GapBudget.sumAt_append' depends on axioms: [propext, Quot.sound]\n'Rule30GapBudget.inside' depends on axioms: [propext, Quot.sound]\n'Rule30GapBudget.scale' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.near_actual' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.short_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 5
+    },
+    {
+      "name": "GapInduction",
+      "path": "uniform-row-recurrence/GapInduction.lean",
+      "source_sha256": "3d6804e70363c80e6f47a9e15a813a728a12708526769032cedc02e60598a86e",
+      "stdout": "'Rule30GapBudget.interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "ExteriorReturns",
+      "path": "uniform-row-recurrence/ExteriorReturns.lean",
+      "source_sha256": "663bd5e197aaf4476857845f7c46050b9a75f7e4e6bed5e7ea3cd61189f3f407",
+      "stdout": "'Rule30GapBudget.exterior_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.exterior_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.terminal_support' depends on axioms: [propext, Quot.sound]\n",
+      "audits": 3
     }
   ]
 }
