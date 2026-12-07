@@ -15,14 +15,16 @@ theorem arity_exponent_threshold (k : Nat) :
     calc
       (15 * 100 ^ (k+1)) * (8*(k+1)+8) =
           (15 * 100 ^ k) * (100 * (8*(k+1)+8)) := by
-            rw [Nat.pow_succ]
-            ac_rfl
+            rw [Nat.pow_succ 100 k, ← Nat.mul_assoc 15 (100^k) 100,
+              Nat.mul_assoc (15*100^k) 100 _]
       _ ≤ (15 * 100 ^ k) * (256 * (8*k+8)) := Nat.mul_le_mul_left _ hlocal
-      _ = ((15 * 100 ^ k) * (8*k+8)) * 256 := by ac_rfl
+      _ = ((15 * 100 ^ k) * (8*k+8)) * 256 := by
+            rw [Nat.mul_comm 256 (8*k+8)]
+            exact (Nat.mul_assoc _ _ _).symm
       _ ≤ 2^(8*k+7) * 256 := Nat.mul_le_mul_right _ ih
       _ = 2^(8*(k+1)+7) := by
-            rw [show 8*(k+1)+7 = (8*k+7)+8 by omega, Nat.pow_add]
-            rfl
+            rw [show 8*(k+1)+7 = (8*k+7)+8 by omega]
+            exact (Nat.pow_add 2 (8*k+7) 8).symm
 
 /-- The exponential lower bound persists beyond any positive threshold. -/
 theorem arity_exponential_tail (B a t : Nat) (ha : 0 < a)
@@ -51,6 +53,8 @@ theorem repeated_prime_cost (p k : Nat) (hp : 2 ≤ p) :
       (k+1+2)*p ≤ (p*(k+2))*p := Nat.mul_le_mul_right p hs
       _ = p*((k+2)*p) := Nat.mul_assoc _ _ _
       _ ≤ p*(2*p^(k+1)) := Nat.mul_le_mul_left p ih
-      _ = 2*p^(k+1+1) := by rw [Nat.pow_succ]; ac_rfl
+      _ = 2*p^(k+1+1) := by
+            rw [Nat.pow_succ p (k+1), Nat.mul_comm p (2*p^(k+1)),
+              Nat.mul_assoc 2 (p^(k+1)) p]
 
 end OeisA67599Research

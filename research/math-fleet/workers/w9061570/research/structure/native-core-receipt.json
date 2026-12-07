@@ -1,0 +1,54 @@
+{
+  "original_source_commit": "89656ccdaea5806a1208f3e608e35a7ddadea512",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "linux_archive": {
+    "browser_download_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "digest": "sha256:890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "size": 570405234,
+    "name": "lean-4.33.1-linux.tar.zst"
+  },
+  "bootstrap_sysroot_bytes": 764014425,
+  "modules": [
+    {
+      "module": "SingletonDivisorRows",
+      "cmd": [
+        "/workspace/scratch/37814e3a7d5e/dec7-registry-recovery/native/runtime/bin/lean",
+        "-DautoImplicit=false",
+        "-o",
+        "SingletonDivisorRows.olean",
+        "SingletonDivisorRows.lean"
+      ],
+      "source": "5c1dcfe672652f769db0715ffb6bd5e71243291d",
+      "output": "",
+      "exit": 0,
+      "olean_sha256": "dbf6fc052cd8d1f8d87e9de19ee1bbd825447804964f651855ef45130af5e470",
+      "audit_exit": 0,
+      "audit": "'OeisA67599Research.singleton_large_proper_divisors' depends on axioms: [propext]\n"
+    },
+    {
+      "name": "FixedArityBounds",
+      "source": "2570d2345db226d25f44b8a1c4ea44b1fb1adb6a",
+      "cmd": [
+        "/workspace/scratch/37814e3a7d5e/dec7-registry-recovery/native/runtime/bin/lean",
+        "-DautoImplicit=false",
+        "-o",
+        "FixedArityBounds.olean",
+        "FixedArityBounds.lean"
+      ],
+      "exit": 0,
+      "output": "",
+      "olean": "0add45f5df960f2aa02962989812bd5eba2f92b01606c368c5950626515d56fc",
+      "audit_exit": 0,
+      "audit": "'OeisA67599Research.arity_exponent_threshold' depends on axioms: [propext, Quot.sound]\n'OeisA67599Research.arity_exponential_tail' depends on axioms: [propext, Quot.sound]\n'OeisA67599Research.repeated_prime_cost' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "repairs": [
+    "FixedArityBounds replaces the unavailable AC reflection tactic with explicit pinned Nat.mul_assoc/mul_comm rewrites, and applies Nat.pow_add at its exact exponent."
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
