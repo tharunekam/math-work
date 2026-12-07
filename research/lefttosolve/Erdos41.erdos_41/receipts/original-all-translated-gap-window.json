@@ -1,0 +1,51 @@
+{
+  "module": "AllGapWindows",
+  "theorem": "Erdos41.OriginalGapIdentity.translated",
+  "sourceSHA256": "3c8e575cb87f229ffc7f5b2c5bce5c6f1fe3469ed2389dcbccc0e3dde575031c",
+  "proofObjectSHA256": "18872a572b4e8e3706f416bae4cea640cb3e3e50e3709ce947aa4e0b148c8105",
+  "upstreamObjectSHA256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+  "proofReceipt": {
+    "module": "AllGapWindows",
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M2200",
+      "-DwarningAsError=true",
+      "--setup=AllGapWindows.setup.json",
+      "-o",
+      "AllGapWindows.olean",
+      "AllGapWindows.lean"
+    ],
+    "cwd": "/tmp/w48-formal-fc-slim/traced",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "sourceSHA256": "3c8e575cb87f229ffc7f5b2c5bce5c6f1fe3469ed2389dcbccc0e3dde575031c",
+    "sourceBytes": 1390,
+    "setupSHA256": "74638841b5ca962bbcbacea3362e2dcd791cf227690df47e944b059fc610fc7d",
+    "stdout": "'Erdos41.AllGapWindows.translated' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "elapsed": 8.974,
+    "maxRSSKiB": 758760,
+    "exit": 0,
+    "passed": true,
+    "objectSHA256": "18872a572b4e8e3706f416bae4cea640cb3e3e50e3709ce947aa4e0b148c8105",
+    "objectBytes": 13304
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checkerSourceSHA256": "075cb7e34a45e6ebb1ac1f3f15fb145e9e094089531fc4021987ab37444170fc",
+  "checkerSHA256": "a2e2285935524d1b98b42db7da5556d591637209b2901b519e1f372b3e57c5e7",
+  "setupSHA256": "da59946e2d07bec09562a4fe7a6fe0c1390286154f9375129683e7835c8fbdfc",
+  "command": [
+    "/tmp/w48-formal-fc-slim/kernel-api/replay-original-j1",
+    "/tmp/w48-formal-fc-slim/traced/translated.kernel-setup.json",
+    "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+    "Erdos41.erdos_41",
+    "AllGapWindows",
+    "Erdos41.AllGapWindows.translated",
+    "Erdos41.OriginalGapIdentity.translated"
+  ],
+  "elapsed": 3.778,
+  "maxRSSKiB": 758760,
+  "exit": 0,
+  "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.OriginalGapIdentity.translated\nPROOF CONSTANT Erdos41.AllGapWindows.translated\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (forall (T : Finset.{0} Nat) (L : Nat) (h : Nat) (K : Nat) (H : Nat), (forall (x : Nat), (Membership.mem.{0, 0} Nat (Finset.{0} Nat) (SetLike.instMembership.{0, 0} (Finset.{0} Nat) Nat (Finset.instSetLike.{0} Nat)) T x) -> (And (Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A x) (And (LE.le.{0} Nat instLENat L x) (LE.le.{0} Nat instLENat x (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) L h))))) -> (LE.le.{0} Nat instLENat (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) (Finset.card.{0} Nat T) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (Set.ncard.{0} Nat (Inter.inter.{0} (Set.{0} Nat) (Set.instInter.{0} Nat) (Erdos41.UnfoldedGapBanach.positiveGaps A) (Set.Icc.{0} Nat Nat.instPreorder K (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) K H))))) (HMul.hMul.{0, 0, 0} Nat Nat Nat (instHMul.{0} Nat instMulNat) (ite.{1} Nat (LE.le.{0} Nat instLENat (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) L h) K) (Nat.decLe (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) L h) K) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2))) (Finset.card.{0} Nat (Erdos41.SharpGapPalette.available A (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) L K) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) L K) h) H))))))\nORIGINAL MODULE CONSTANT COUNT 3\n",
+  "passed": true
+}
