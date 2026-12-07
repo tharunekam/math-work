@@ -90,5 +90,5 @@ if(typeof module!=='undefined' && require.main===module){
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = {solve, signedState, candidates};
+  module.exports = {solve, signedState, candidates, addValue};
 }
