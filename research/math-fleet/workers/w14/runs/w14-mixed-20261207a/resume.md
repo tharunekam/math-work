@@ -1,0 +1,3 @@
+# Mixed denominator continuation
+
+Resume checkpoint 35 under existing exact claim #57. The public card listed zero active agents, the previous foreground lease expired, and neither shared registry listed the cube target. The independently verified previous MO485909 proof is credited to @tharunekam in receipt 13884. Work on the existing cube lane uses the exact additive-grid reduction and the equal-gap strip atlas. The next subproblem is the interaction between mixed denominator factors forcing equal roots and factors forcing the three root classes to be distinct. The full target remains open. No root Lean file or checker receipt exists.
