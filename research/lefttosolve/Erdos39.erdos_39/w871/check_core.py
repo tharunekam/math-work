@@ -47,6 +47,7 @@ TARGETS = {
     "LiftedInventory": ("Erdos39.LiftedInventory", ["drop_spec", "allocate"]),
     "PrefixPrimes": ("Erdos39.PrefixPrimes", ["ordinary67", "ordinary3067", "cyclic34500001"]),
     "PrefixCyclicSimple": ("Erdos39.PrefixCyclicSimple", ["simple_rows", "binding_row"]),
+    "TerminalChain": ("Erdos39.TerminalChain", ["step_exists", "pair_geometry", "terminal_family"]),
     "Horizon123Encoding": ("Erdos39.Horizon123Encoding", ["parameters", "encode_injective", "coded_band"]),
     "InfiniteGreedy": ("Erdos39.InfiniteGreedy",
                        ["mark_bounds", "mark_increasing", "range_sidon", "infinite_sidon_cubic", "cubic_cutoff"]),

@@ -167,17 +167,17 @@ private theorem filter_length {α : Type} (xs : List α) (f : α → Bool) :
 /-- If each of the 2v physical lifts is eligible at w origins, counting the actual
 Boolean incidences in either order gives the required vertex numerator. -/
 theorem terminal_vertex_incidences (rows : List Arc) (physical : List Nat)
-    (admit : Nat → Nat → Bool) (v w : Nat) (H : physical.length = 2*v)
-    (eligible : ∀ a ∈ rows, a.eligible = physical.filter (admit a.origin))
-    (frequency : ∀ i ∈ physical, (rows.filter (fun a => admit a.origin i)).length = w) :
+    (acceptsRank : Nat → Nat → Bool) (v w : Nat) (H : physical.length = 2*v)
+    (eligible : ∀ a ∈ rows, a.eligible = physical.filter (acceptsRank a.origin))
+    (frequency : ∀ i ∈ physical, (rows.filter (fun a => acceptsRank a.origin i)).length = w) :
     total (fun a => a.eligible.length) rows = 2*(v*w) := by
   calc
     total (fun a => a.eligible.length) rows =
-        total (fun a => total (fun i => if admit a.origin i then 1 else 0) physical) rows := by
+        total (fun a => total (fun i => if acceptsRank a.origin i then 1 else 0) physical) rows := by
       apply total_ext
       intro a ha
       rw [eligible a ha, filter_length]
-    _ = total (fun i => total (fun a => if admit a.origin i then 1 else 0) rows) physical :=
+    _ = total (fun i => total (fun a => if acceptsRank a.origin i then 1 else 0) rows) physical :=
       total_transpose rows physical _
     _ = total (fun _ => w) physical := by
       apply total_ext
@@ -262,9 +262,9 @@ theorem terminal_edge_incidences (rows : List Arc) (m : Nat) (code : Nat × Edge
 The result is an actual list of precisely k distinct eligible ranks at one origin. -/
 theorem select_exact_quota (p v w n k : Nat) (hp : 0<p) (rows : List Arc)
     (origins : rows.length=2*p) (physical : List Nat) (H : physical.length=2*v)
-    (admit : Nat → Nat → Bool)
-    (eligible : ∀ a ∈ rows, a.eligible = physical.filter (admit a.origin))
-    (frequency : ∀ i ∈ physical, (rows.filter (fun a => admit a.origin i)).length = w)
+    (acceptsRank : Nat → Nat → Bool)
+    (eligible : ∀ a ∈ rows, a.eligible = physical.filter (acceptsRank a.origin))
+    (frequency : ∀ i ∈ physical, (rows.filter (fun a => acceptsRank a.origin i)).length = w)
     (code : Nat × Edge → Nat) (noRepeats : (occurrences rows).Nodup)
     (bound : ∀ x ∈ occurrences rows, code x < 2*(n*n))
     (inj : ∀ x ∈ occurrences rows, ∀ y ∈ occurrences rows, code x = code y → x=y)
@@ -273,7 +273,7 @@ theorem select_exact_quota (p v w n k : Nat) (hp : 0<p) (rows : List Arc)
       (∀ x ∈ chosen, x ∈ a.eligible) ∧
       (∀ e ∈ a.bad, ¬(e.1 ∈ chosen ∧ e.2 ∈ chosen)) := by
   obtain ⟨a, ha, hd, sub, safe, cnt⟩ := terminal_selection p v w n hp rows origins
-    (terminal_vertex_incidences rows physical admit v w H eligible frequency)
+    (terminal_vertex_incidences rows physical acceptsRank v w H eligible frequency)
     (terminal_edge_incidences rows _ code noRepeats bound inj)
   exact ⟨a, ha, (survivors a).take k, List.length_take_of_le (Nat.le_trans quota cnt),
     List.Nodup.sublist (List.take_sublist _ _) hd, fun x hx => sub x (List.mem_of_mem_take hx),
