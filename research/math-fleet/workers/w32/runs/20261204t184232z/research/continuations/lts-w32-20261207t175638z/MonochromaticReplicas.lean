@@ -20,4 +20,24 @@ theorem replica_rank_one_identity (a b t : ℝ) :
     (a^2+b^2)*t^2 = (t*a)^2+(t*b)^2 := by
   ring
 
+theorem replica_difference_det (a b c d t u : ℝ) :
+    (a^2+b^2-c^2-d^2)*(t^2-u^2) -
+      ((t*a-u*c)^2+(t*b-u*d)^2) =
+      -((u*a-t*c)^2+(u*b-t*d)^2) := by
+  ring
+
+theorem replica_convex_det (a b c d t u s : ℝ) :
+    ((1-s)*(a^2+b^2)+s*(c^2+d^2))*((1-s)*t^2+s*u^2) -
+      (((1-s)*t*a+s*u*c)^2+((1-s)*t*b+s*u*d)^2) =
+      s*(1-s)*((u*a-t*c)^2+(u*b-t*d)^2) := by
+  ring
+
+theorem replica_same_sign_label (a b c d t u : ℝ)
+    (ht : 0 < t) (hu : 0 < u) (hs : t^2 = u^2)
+    (ha : t*a = u*c) (hb : t*b = u*d) :
+    t = u ∧ a = c ∧ b = d := by
+  have h : t = u := by nlinarith
+  subst u
+  exact ⟨rfl, mul_left_cancel₀ (ne_of_gt ht) ha, mul_left_cancel₀ (ne_of_gt ht) hb⟩
+
 end Fleet661
