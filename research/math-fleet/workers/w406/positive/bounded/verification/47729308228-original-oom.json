@@ -1,0 +1,61 @@
+{
+  "run": 47729308228,
+  "job": 146334774347,
+  "source_blob": "93e200dac86414822491dea5f1bcd6d437b43422",
+  "source_sha256": "5f3dc0034212049690fc77bd1260ac30e35c9ddeb4c794a9bb46e3964567e05f",
+  "bytes": 501908,
+  "decisions": 2231,
+  "receipt_blob": "b59b4354ece2f90b919670705cc046da38dd6944",
+  "artifact": 16070424134,
+  "archive_sha256": "86f211215d8f5b943e39c666a5968f3f23e1bf2c3794f1074bce1aee76c9b299",
+  "official": {
+    "verdict": "fault",
+    "reason": "checker produced no verdict (exit 143)"
+  },
+  "command": {
+    "cwd": "/home/runner/work/math-work/math-work/canonical",
+    "argv": [
+      "bash",
+      "tools/batch_check.sh",
+      "commit",
+      "/home/runner/work/math-work/math-work/batch/target",
+      "w406-private-ranked-lifted",
+      "41ef25e070b383a2f59206447f2dae15fa883fe6"
+    ],
+    "env": {
+      "WS": "/home/runner/work/math-work/math-work/canonical",
+      "BC": "/home/runner/work/math-work/math-work/batch",
+      "OMA_FC": "/home/runner/work/math-work/math-work/formal",
+      "ELAN_HOME": "/home/runner/work/math-work/math-work/elan",
+      "CHECK_MEM": "6G"
+    },
+    "scope": "Unchanged canonical commit-mode sandbox with its ordinary per-file check limits."
+  },
+  "original_prepared": {
+    "mode": "ranked-lifted",
+    "canonical_base": "9a596a11d9bbb31bd91be66b152a0844d4db9159",
+    "worker_commit": "cc833751c3512aede6638d9812058fe661fa5f31",
+    "target": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean",
+    "candidate_commit": "41ef25e070b383a2f59206447f2dae15fa883fe6",
+    "candidate_parent": "9a596a11d9bbb31bd91be66b152a0844d4db9159",
+    "candidate_tree": "58e5eb1ca6d7fc392d6212338ed22b515d1afe91",
+    "parent_tree": "321763b9928cfd147f42a13f9a51355a398a00f3",
+    "private_prerequisites": [],
+    "context_label": "w406-private-ranked-lifted",
+    "public_submission_created": false
+  },
+  "timings": "Terminated\ncheck times: wall=821.26 lint=0.97 lintread=0.00 prepare=0.54 stage=0.40 build=4.05 lean=816.26 total=821.24\n",
+  "sandbox": "check times: lintread=0.00 prepare=0.54 stage=0.40 build=4.05 lean=816.26 total=821.24\n",
+  "sampled_peak": 5120897024,
+  "sample_count": 54,
+  "last_sample": {
+    "time": 810.7,
+    "cur": 5120897024,
+    "peak": 5120897024,
+    "max": 6442450944
+  },
+  "journal": [
+    "2026-12-07T14:57:05.402770+00:00 ip-10-0-131-184 systemd[1]: run-rff849e35699e4bfa80050143a2900305.scope: A process of this unit has been killed by the OOM killer."
+  ],
+  "diagnosis": "The ordinary six-GiB cgroup ran out of memory during the submission phase. The official sandbox produced no Lean rejection and no acceptance. The 13-GiB solo run 47785219623 already tests the earlier complete proof of the same registered target. The submitted reduction keeps its exclusive route."
+}
