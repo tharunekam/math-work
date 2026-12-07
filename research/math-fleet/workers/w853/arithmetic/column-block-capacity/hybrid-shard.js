@@ -1,12 +1,12 @@
 "use strict";
 const fs=require("node:fs"),zlib=require("node:zlib"),crypto=require("node:crypto");
-const {build}=require("./build-shard");
+const {generate}=require("./build-shard");
 const {verifyShard}=require("./verify-prefix-shard");
 const table=require("../../research-notes/asymptotic/reflection-scale-panel.json");
 const [mode,file,n,...ds]=process.argv.slice(2);
 if(mode==="generate"){
   const prefix=ds.map(Number);
-  const {packet}=build(Number(n),prefix[0],prefix,table);
+  const {packet}=generate(Number(n),prefix[0],prefix,table);
   fs.writeFileSync(file,zlib.gzipSync(Buffer.from(JSON.stringify(packet)+"\n"),{level:9}));
 }else if(mode==="replay"){
   const raw=zlib.gunzipSync(fs.readFileSync(file)),p=JSON.parse(raw),result=verifyShard(p);

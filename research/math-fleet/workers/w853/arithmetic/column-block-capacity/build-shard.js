@@ -5,7 +5,7 @@ const {makePermanent}=require("./half-permanent");
 const {makeColexLower}=require("./colex-lower");
 const {exact:twoEndedPermanent}=require("./two-ended-permanent");
 const natural=require("../natural-normalized-21-169.json");
-function build(n,first,fixedPrefix=[first],energyTable=null){
+function generate(n,first,fixedPrefix=[first],energyTable=null){
   const q=search(n,first,12000,n-3,fixedPrefix,energyTable);
   const reference=natural.rows.find(r=>r.order===n);
   const exact=[];let oracle=null;
@@ -27,10 +27,13 @@ function build(n,first,fixedPrefix=[first],energyTable=null){
     }
   }
   q.cuts.push(...exact);q.open=[];
-  const receipt=verifyShard(q);
-  return {packet:q,receipt,exact:exact.length};
+  return {packet:q,exact:exact.length};
 }
-module.exports={build};
+function build(n,first,fixedPrefix=[first],energyTable=null){
+  const result=generate(n,first,fixedPrefix,energyTable);
+  return {...result,receipt:verifyShard(result.packet)};
+}
+module.exports={build,generate};
 if(require.main===module){
   const fs=require("node:fs"),zlib=require("node:zlib"),crypto=require("node:crypto");
   const result=build(Number(process.argv[2]),Number(process.argv[3]));
