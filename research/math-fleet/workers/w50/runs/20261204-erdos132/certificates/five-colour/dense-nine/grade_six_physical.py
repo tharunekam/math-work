@@ -45,6 +45,10 @@ compiled.mkdir()
 subprocess.run([sys.executable,str(source/"emit_complete_six_orbits.py"),str(packet/"certificates/models.tsv"),str(compiled)],check=True)
 for n in ("DenseProjection","DenseOrbit","DenseSixRetained","DenseSixPhysical","DenseFiveColourFace"):
     shutil.copyfile(source/(n+".lean"),compiled/(n+".lean"))
+subprocess.run([sys.executable,str(source/"universal-terminals/emit_terminals.py"),str(compiled)],check=True)
+for name in ("FourNineTerminals","FourNineTerminalGeometry","MarkedTerminalGeometry"):
+    shutil.copyfile(source/"four-terminals"/(name+".lean"),compiled/(name+".lean"))
+shutil.copyfile(source/"universal-terminals/UniversalNineTerminalGeometry.lean",compiled/"UniversalNineTerminalGeometry.lean")
 version=subprocess.check_output(["lean","--version"],text=True).strip()
 assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 existing=[str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
@@ -52,6 +56,9 @@ env=dict(os.environ,LEAN_PATH=os.pathsep.join([str(compiled),*map(str,locations)
 report={"compiler":version,"release_sha256":digest(release),"checked_obstruction_sources":617,
         "providers":[records[n] for n in required],"modules":[]}
 modules=["DenseSixRetained","DenseProjection","DenseOrbit",*["DenseTable"+str(i) for i in range(15)],"DenseAllSix","DenseSixPhysical","DenseFiveColourFace"]
+modules=["FourNineTerminals","FourNineTerminalGeometry","MarkedTerminalGeometry",
+    "UniversalNineTerminalGeometry","UniversalNineTerminalPatterns",
+    *["UniversalNineTerminalGroup"+str(i) for i in range(15)],"UniversalNineTerminals",*modules]
 for n in modules:
     p=compiled/(n+".lean")
     cmd=["lean","-j1","-o",n+".olean",p.name]
@@ -64,7 +71,7 @@ for n in modules:
     report["modules"].append(row)
     (out/"six-physical-grade.json").write_text(json.dumps(report,indent=2)+"\n")
     run.check_returncode()
-    if n in ("DenseSixPhysical","DenseSixRetained","DenseFiveColourFace"):
+    if n.startswith("UniversalNineTerminal") or n in ("DenseSixPhysical","DenseSixRetained","DenseFiveColourFace"):
         subprocess.run([sys.executable,str(packet/"checks/audit_lean_log.py"),str(p),str(out/(n+".log"))],check=True)
         for th in re.findall(r"^#print axioms (\S+)",p.read_text(),re.M):
             assert "'"+th+"'" in run.stdout
