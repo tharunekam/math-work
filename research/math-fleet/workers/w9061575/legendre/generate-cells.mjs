@@ -33,5 +33,11 @@ function renderCells(rows, cells, smallTemplate, budget=4096){
 }
 const read=n=>readFileSync(new URL(n,import.meta.url),"utf8");
 const rows=JSON.parse(read("../search/witnesses.json"));
-const cells=JSON.parse(read("../verification/fused-child-counts.json")).map(r=>({...r,data:r.cells.map(([j,value,n])=>({j,value,steps:2*n+1}))}));
-process.stdout.write(renderCells(rows,cells,read("Solution.lean")).source);
+const fixed=process.argv.slice(2).includes("--fixed");
+const dataPath=fixed?"../verification/fixed-child-counts.json":"../verification/fused-child-counts.json";
+const cells=JSON.parse(read(dataPath)).map(r=>({...r,data:r.cells.map(([j,value,n])=>({j,value,steps:2*n+1}))}));
+let proof=renderCells(rows,cells,read("Solution.lean")).source;
+if(fixed)proof=proof.replace("import CellRank","import FixedRank")
+  .replaceAll("Machine.checkedChild cellPi","Machine.checkedFixedChild fixedCellPi")
+  .replaceAll("rank_from_cells","rank_from_fixed_cells");
+process.stdout.write(proof);

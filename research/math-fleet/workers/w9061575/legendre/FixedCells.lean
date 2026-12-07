@@ -5,11 +5,11 @@ namespace A257926Finite.Legendre.Machine
 
 /-- A packed cell contains an output and a step limit. Terminal cells are implicit. -/
 def fixedChild (small data : ℕ → ℕ) (x j : ℕ) : ℕ :=
-  (terminal small j (x / cutoff (j+1))).getD (data j % xBound)
+  (fixedTerminal small j (x / cutoff (j+1))).getD (data j % xBound)
 
 def checkedFixedChild (small data : ℕ → ℕ) (x j : ℕ) : Bool :=
   let y := x / cutoff (j+1)
-  match terminal small j y with
+  match fixedTerminal small j y with
   | some _ => true
   | none => decide (fixedRun small (data j / xBound) (initial j y) = data j % xBound)
 
@@ -17,9 +17,9 @@ theorem fixedChild_correct {small : ℕ → ℕ} (fs : Facts small) (data : ℕ 
     (hx : x < xBound) (hj : j < 1868) (h : checkedFixedChild small data x j = true) :
     fixedChild small data x j = phi (x / cutoff (j+1)) (cutoff j) := by
   have hy := lt_of_le_of_lt (Nat.div_le_self x (cutoff (j+1))) hx
-  cases he : terminal small j (x / cutoff (j+1)) with
+  cases he : fixedTerminal small j (x / cutoff (j+1)) with
   | some v =>
-    simpa [fixedChild, he] using (terminal_spec fs hj hy he).symm
+    simpa [fixedChild, he] using (fixedTerminal_spec fs hj hy he).symm
   | none =>
     have hv : fixedRun small (data j / xBound) (initial j (x / cutoff (j+1))) =
         data j % xBound := by simpa [checkedFixedChild, he] using h
