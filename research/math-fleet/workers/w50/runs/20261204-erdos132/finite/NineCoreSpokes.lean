@@ -1,8 +1,19 @@
-import Init
+module
+prelude
+public import Init.Data.Array.Lemmas
+public import Init.Data.List.Lemmas
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Bool
+public import Init.Data.Prod
+public import Init.RCases
+public import Init.Omega
+public import Init.ByCases
+public import Init.Data.List.Count
+public section
 namespace Erdos132.NineCoreSpokes
 
-def root5521 : List Nat := [0,0,1,2,0,2,3,1,0,0,1,2,3,1,2,2,0,1,1,2,3,3,3,2,2,1,3,2,1,2,1,2,2,2,2,2]
-def stars5521 : List (List Nat) := [
+@[expose] def root5521 : List Nat := [0,0,1,2,0,2,3,1,0,0,1,2,3,1,2,2,0,1,1,2,3,3,3,2,2,1,3,2,1,2,1,2,2,2,2,2]
+@[expose] def stars5521 : List (List Nat) := [
   [1,3,4,4,2,0,3,0,1],
   [1,4,4,4,2,0,3,0,1],
   [2,4,3,2,1,0,2,1,3],
@@ -27,12 +38,12 @@ theorem short5521 (a b : List Nat) (link : Nat) (ha : a ∈ stars5521) (hb : b �
   · subst link
     simp only [List.count_cons_self,List.count_nil]
     omega
-  · have empty : [link].count 0=0 := by simp [eq,Ne.symm eq]
+  · have empty : [link].count 0=0 := by simp [eq]
     rw [empty]
     omega
 
-def root5524 : List Nat := [0,1,2,1,3,2,3,0,2,1,1,2,3,3,0,0,3,2,3,0,3,3,3,2,0,3,0,0,2,3,0,3,3,3,3,3]
-def stars5524 : List (List Nat) := [
+@[expose] def root5524 : List Nat := [0,1,2,1,3,2,3,0,2,1,1,2,3,3,0,0,3,2,3,0,3,3,3,2,0,3,0,0,2,3,0,3,3,3,3,3]
+@[expose] def stars5524 : List (List Nat) := [
   [0,4,1,3,2,3,1,2,0],
   [1,3,0,4,1,1,3,0,2],
   [1,4,1,3,0,0,4,1,2],
@@ -57,7 +68,7 @@ theorem short5524 (a b : List Nat) (link : Nat) (ha : a ∈ stars5524) (hb : b �
   · subst link
     simp only [List.count_cons_self,List.count_nil]
     omega
-  · have empty : [link].count 1=0 := by simp [eq,Ne.symm eq]
+  · have empty : [link].count 1=0 := by simp [eq]
     rw [empty]
     omega
 

@@ -1,4 +1,14 @@
-import Init
+module
+prelude
+public import Init.Data.Array.Lemmas
+public import Init.Data.List.Lemmas
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Bool
+public import Init.Data.Prod
+public import Init.RCases
+public import Init.Omega
+public import Init.ByCases
+public section
 
 namespace Erdos132.StarTrie
 
@@ -9,7 +19,7 @@ inductive Certificate where
   | leaf (rule : Nat)
   | split (zero one two three four : Certificate)
 
-def verify (rules : Array Rule) (depth : Nat) (contextRows : Rule) : Certificate → Bool
+@[expose] def verify (rules : Array Rule) (depth : Nat) (contextRows : Rule) : Certificate → Bool
   | .leaf i =>
       match rules[i]? with
       | none => false

@@ -1,4 +1,15 @@
-import StarTrie
+module
+prelude
+public import Init.Data.Array.Lemmas
+public import Init.Data.List.Lemmas
+public import Init.Data.Fin.Lemmas
+public import Init.Data.Bool
+public import Init.Data.Prod
+public import Init.RCases
+public import Init.Omega
+public import Init.ByCases
+public import StarTrie
+public section
 
 namespace Erdos132.StarRuleGeometry
 open Erdos132.StarTrie
@@ -6,11 +17,11 @@ open Erdos132.StarTrie
 abbrev Base := Nat → Nat → Nat
 
 /-- A fixed edge of the original root, or a spoke into the last vertex. -/
-def edge (base : Base) (last : Nat) (f : Nat → Nat) (i j : Nat) : Nat :=
+@[expose] def edge (base : Base) (last : Nat) (f : Nat → Nat) (i j : Nat) : Nat :=
   if max i j = last then f (min i j) else base (min i j) (max i j)
 
 /-- A leaf certifies a spoke only by positively citing its assigned colour. -/
-def forces (base : Base) (last : Nat) (r : Rule) (i j colour : Nat) : Bool :=
+@[expose] def forces (base : Base) (last : Nat) (r : Rule) (i j colour : Nat) : Bool :=
   if max i j = last then decide ((min i j,colour) ∈ r)
   else decide (base (min i j) (max i j) = colour)
 
@@ -24,11 +35,11 @@ theorem forced (base : Base) (last : Nat) (r : Rule) (f : Nat → Nat)
 
 theorem edge_comm (base : Base) (last : Nat) (f : Nat → Nat) (i j : Nat) :
     edge base last f i j = edge base last f j i := by
-  simp only [edge,max_comm i j,min_comm i j]
+  simp only [edge,Nat.max_comm i j,Nat.min_comm i j]
 
 /-- A finite certificate for every edge of a forbidden pattern, after injecting
 both its sites and its colours into the larger table. -/
-def fits {m : Nat} (base : Base) (last : Nat) (r : Rule)
+@[expose] def fits {m : Nat} (base : Base) (last : Nat) (r : Rule)
     (small : Fin m → Fin m → Nat) (site : Fin m → Nat) (colour : Nat → Nat) : Prop :=
   ∀ a b : Fin m, a < b → forces base last r (site a) (site b) (colour (small a b)) = true
 
@@ -41,7 +52,7 @@ theorem fits_edges {m : Nat} (base : Base) (last : Nat) (r : Rule) (f : Nat → 
 
 /-- The first two positions are the poles of two circles. The other three
 positions would be distinct common circle intersections. -/
-def circles (base : Base) (last : Nat) (r : Rule) (site : Fin 5 → Nat) (u v : Nat) : Prop :=
+@[expose] def circles (base : Base) (last : Nat) (r : Rule) (site : Fin 5 → Nat) (u v : Nat) : Prop :=
   ∀ k : Fin 3, forces base last r (site 0) (site ⟨k.val+2, by omega⟩) u = true ∧
                  forces base last r (site 1) (site ⟨k.val+2, by omega⟩) v = true
 
