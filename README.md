@@ -1,3 +1,1 @@
-# Order 46, energy 38
-
-This adapter runs the original independent primitive, signed angular, and exhaustive bounded energy graph computations. It checks the physical interval union and every raw-cap boundary, and verifies the fifteen actual bank file hashes against the original 408 supporting matrices. `node run.js --full-inputs` also regenerates the initial calibrated data and checks the original Git objects.
+Run node run.js to regenerate the original physical and angular prices, all raw and variance constraints, and the exact Gibbs suffix search. Every possible unpriced raw assignment is removed by a certified support plane, with 15,295 depth-first visits in aggregate. The search has no open words. The bank36 source identities point to twelve original unreduced order-46 production replays. All 408 reference inequalities are used at energy 38 with its own exact threshold.
