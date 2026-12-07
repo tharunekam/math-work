@@ -32,7 +32,10 @@
     "concurrent_work": "The foreground run owns the signed13 equality cases, E334/H24–26 and E484/H31–32, arbitrary-weight multipartite component proofs, their kernel formalization and marked-census audits. The scheduled continuation can pursue its disjoint higher-rank covering work after reading current receipts.",
     "run": "Coordinate foreground and scheduled continuation of this same worker. Reuse the committed census state, read exact receipts, and refresh before staking a claim. If a current owner for w67 has the proof underway, avoid parallel claims and duplicate research.",
     "substantive_only": true,
-    "worker": "w67"
+    "worker": "w67",
+    "verification_requests": [
+      "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/core-recovery-20261207.json"
+    ]
   },
   "historical_landing_cleanup": {
     "accepted_replacements": 4,
@@ -401,7 +404,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-07T05:54:09Z",
+  "updated_at": "2026-12-07T06:09:04Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -3523,7 +3526,11 @@
         ],
         "tree": "f3cc5ffcd6f5541cf006399cf060c5805c7dcc72",
         "scope": "Necessary principal-minor and edge-reversal inequalities at a joint fixed-support minimizer",
-        "five_active_status": "open"
+        "five_active_status": "open",
+        "additional_notes": [
+          "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/scc-interior/SINGLE_ACTIVE_CAPACITY.md",
+          "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/scc-interior/SYMMETRIC_WALL_HESSIAN.md"
+        ]
       },
       "hosted_checks": [
         {
@@ -3574,21 +3581,35 @@
       "boolean_search": {
         "source_commit": "e79eb510eb7b876ef1774134d899ff7553dbd7ef",
         "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-thirteen/boolean-search/",
-        "controls": 65,
-        "control_status": "all passed",
-        "profiles": [
-          "h5-7208",
-          "h5-7210"
-        ],
-        "current_status": "7208 exact Boolean search running in isolated V8",
-        "witness_validation": "All clauses and direct ordinary/hole/fork/tetrahedron counts are independently checked for any SAT model"
+        "controls": 69,
+        "deadline_control": "50 ms discovery budget interrupted a pigeonhole control after 67 ms with a null verdict",
+        "old_7208_status": "Interrupted search unknown; the separate marked-E94 certificate now excludes this case",
+        "next_profile": "h5-7210-pair-cuts",
+        "pair_note": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-thirteen/boolean-search/PAIR_CUTS.md",
+        "current_status": "Strengthened model and bounded engine checkpointed before execution"
       },
       "row_lp_recovery": {
         "packet": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-thirteen/row-lp-v8/",
-        "tree": "04f9751140b800a1b118d5e01597bbbe22c40a16",
+        "tree": "2e9a61cf82755e8baf2f32642f207b2665466ebf",
         "scope": "Row cap seven, complementary-subset bounds and full low-source-set convex hull",
         "controls": "Five LP controls and the cyclic full-model control passed",
-        "exclusion_status": "Search pending; only an independently checked integer certificate will support an exclusion"
+        "exclusion_status": "Search pending; only an independently checked integer certificate will support an exclusion",
+        "latest_7210": "Fractionally feasible after 268 pivots in 30.8 seconds; no exclusion"
+      },
+      "marked_e94": {
+        "packet": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/signed-twelve/marked94-hole/",
+        "tree": "c71b9646725a0eababbb25d69137448851e84244",
+        "scope": "E94/H1 on eleven vertices with ordinary degree 27 at all three hole vertices, 26 at one outside vertex and 25 at the other seven",
+        "parent_types": 199,
+        "orientations": 457,
+        "attachments": 184746,
+        "tetrahedron_free_children": 7440,
+        "profile_compatible_children": 1,
+        "terminal_in_out_assignments": 19683,
+        "terminal_survivors": 0,
+        "independent_replay": "Complete per-parent agreement, followed by a distinct exhaustive terminal replay",
+        "consequence": "The supplied signed-degree and pair-codegree reduction excludes H5 profile 7208",
+        "formal_status": "Lean combinatorial bridge pending"
       }
     }
   }

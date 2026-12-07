@@ -33,7 +33,7 @@ function solveRowBoxPhaseOne(model,factorySource,options={}) {
   if(minimumRow)solver.pivot(tableau,minimumRow,artificial);
   const started=Date.now();
   const [status,value]=solver.simplex(tableau,{precision:options.precision??1e-8,maxPivots:options.maxPivots??10000,checkCycles:false});
-  const report={status,phase:value,variables:variableCount,full_constraints:model.constraints.length,
+  const report={status,phase:status==="optimal"?value:null,variables:variableCount,full_constraints:model.constraints.length,
     distinct_constraints:active.length,pivots:tableau.pivots,elapsed_seconds:(Date.now()-started)/1000};
   if(status!=="optimal")return report;
   if(value<=1e-8){

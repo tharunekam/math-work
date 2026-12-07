@@ -124,6 +124,32 @@ function buildTemplate(profile) {
     }
   }
 
+  function ordinaryLiteral(mask) {
+    if (!forkByMask.has(mask) || holes.has(mask)) {
+      throw Error("An ordinary-triple constraint has an invalid mask");
+    }
+    return -forkByMask.get(mask);
+  }
+  for (const mask of profile.fixedOrdinary || []) add(ordinaryLiteral(mask));
+  for (const count of profile.ordinaryCounts || []) {
+    if (new Set(count.masks).size !== count.masks.length) throw Error("Repeated counted triple");
+    exactCount(count.masks.map(ordinaryLiteral), count.target);
+  }
+  const countedPairs = new Set();
+  for (const count of profile.pairCounts || []) {
+    const [i, j] = count.vertices;
+    if (!Number.isInteger(i) || !Number.isInteger(j) || i < 0 || j <= i || j >= n) {
+      throw Error("Invalid counted vertex pair");
+    }
+    const key = i * n + j;
+    if (countedPairs.has(key)) throw Error("Repeated counted vertex pair");
+    countedPairs.add(key);
+    const literals = triples.filter(triple =>
+      triple.vertices.includes(i) && triple.vertices.includes(j) && !holes.has(triple.mask))
+      .map(triple => -triple.fork);
+    exactCount(literals, count.ordinary);
+  }
+
   const expectedForkDegrees = [];
   for (let v = 0; v < n; v++) {
     const target = (n - 1) * (n - 2) / 2

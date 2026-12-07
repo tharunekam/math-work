@@ -1,47 +1,36 @@
 // Adapted from IanManske/YALPS simplex.ts, Git blob bed72eac43c275ccfa47662750894630b4626ca4.
 // MIT License, Copyright (c) 2022-2023 Ian Manske. See LICENSE.
 function createSimplex(){
+
 const index=(tableau,row,col)=>tableau.matrix[row*tableau.width+col];
 const update=(tableau,row,col,value)=>{tableau.matrix[row*tableau.width+col]=value;};
 const roundToPrecision=(value,precision)=>Math.round(value/precision)*precision;
 
-const pivot = (tableau, row, col) => {
-  tableau.pivots = (tableau.pivots || 0) + 1;
-  const quotient = index(tableau, row, col)
-  const leaving = tableau.variableAtPosition[tableau.width + row]
-  const entering = tableau.variableAtPosition[col]
-  tableau.variableAtPosition[tableau.width + row] = entering
-  tableau.variableAtPosition[col] = leaving
-  tableau.positionOfVariable[leaving] = col
-  tableau.positionOfVariable[entering] = tableau.width + row
-
-  const nonZeroColumns = []
-  // (1 / quotient) * R_pivot -> R_pivot
-  for (let c = 0; c < tableau.width; c++) {
-    const value = index(tableau, row, c)
-    if (Math.abs(value) > 1e-16) {
-      update(tableau, row, c, value / quotient)
-      nonZeroColumns.push(c)
-    } else {
-      update(tableau, row, c, 0.0)
-    }
+const pivot=(tableau,row,col)=>{
+  tableau.pivots=(tableau.pivots||0)+1;
+  const matrix=tableau.matrix,width=tableau.width,height=tableau.height,pivotStart=row*width;
+  const quotient=matrix[pivotStart+col];
+  const leaving=tableau.variableAtPosition[width+row],entering=tableau.variableAtPosition[col];
+  tableau.variableAtPosition[width+row]=entering;tableau.variableAtPosition[col]=leaving;
+  tableau.positionOfVariable[leaving]=col;tableau.positionOfVariable[entering]=width+row;
+  const columns=[];
+  for(let c=0;c<width;c++){
+    const value=matrix[pivotStart+c];
+    if(Math.abs(value)>1e-16){matrix[pivotStart+c]=value/quotient;columns.push(c);}
+    else matrix[pivotStart+c]=0;
   }
-  update(tableau, row, col, 1.0 / quotient)
-
-  // -M[r, col] * R_pivot + R_r -> R_r
-  for (let r = 0; r < tableau.height; r++) {
-    if (r === row) continue
-    const coef = index(tableau, r, col)
-    if (Math.abs(coef) > 1e-16) {
-      for (let i = 0; i < nonZeroColumns.length; i++) {
-        const c = nonZeroColumns[i]
-        update(tableau, r, c, index(tableau, r, c) - coef * index(tableau, row, c))
+  matrix[pivotStart+col]=1/quotient;
+  for(let r=0;r<height;r++){
+    if(r===row)continue;
+    const offset=r*width,coefficient=matrix[offset+col];
+    if(Math.abs(coefficient)>1e-16){
+      for(let i=0;i<columns.length;i++){
+        const c=columns[i];matrix[offset+c]-=coefficient*matrix[pivotStart+c];
       }
-      update(tableau, r, col, -coef / quotient)
+      matrix[offset+col]=-coefficient/quotient;
     }
   }
-}
-
+};
 
 // Checks if the simplex method has encountered a cycle.
 const hasCycle = (history, tableau, row, col) => {

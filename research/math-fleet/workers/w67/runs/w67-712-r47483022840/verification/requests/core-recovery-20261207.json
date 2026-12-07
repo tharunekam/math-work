@@ -1,0 +1,31 @@
+{
+  "id": "w67-core-recovery-20261207",
+  "status": "REQUESTED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "1f0500f20d51221c73bdc433b16282d63fbfb6f6",
+  "sources": [
+    {
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/FleetHelpers/LexicographicCloning.lean",
+      "exports": 5
+    },
+    {
+      "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/FleetHelpers/MixedSquareArithmetic.lean",
+      "exports": 5
+    }
+  ],
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "reason": "Both modules compiled cleanly before the workspace outage. Their exact sources were preserved through GitHub. Complete local receipts remain inaccessible.",
+  "requested_result": "Compile both modules against their published import closure and save the exact commands, source blobs, Lean version, stdout, exit status and axiom reports on W67.",
+  "coordination": "A continuation worker with an available exact Lean environment may complete this verification while the foreground worker continues the signed-template and weighted-component research.",
+  "original_problem_status": "IN_PROGRESS"
+}

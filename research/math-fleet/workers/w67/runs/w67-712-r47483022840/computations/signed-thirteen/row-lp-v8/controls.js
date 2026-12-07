@@ -26,7 +26,7 @@ function runV8RowControls(build,solve,factory) {
   const degrees=Array.from({length:13},(_,v)=>triples.reduce((sum,t)=>sum+(t.vertices.includes(v)?t.value:0),0));
   const pair=[];
   for(let a=0;a<13;a++)for(let b=a+1;b<13;b++)pair.push(triples.reduce((sum,t)=>sum+(t.vertices.includes(a)&&t.vertices.includes(b)?t.value:0),0));
-  const model=build({index:-1,signatures,special_count:2,hole_count:18},{holes,degrees,score:156,pair_lower:pair,pair_upper:pair,only_rows:rows});
+  const model=build({index:-1,signatures,special_count:2,hole_count:18},{holes,degrees,score:156,pair_lower:pair,pair_upper:pair,only_rows:rows,local_clone_vertices:Array.from({length:13},(_,v)=>v)});
   const values=model.options.map(option=>option.kind==="row"||option.mask===0?1:0);
   for(const row of model.constraints)if(row.terms.reduce((sum,[column,value])=>sum+value*values[column],0)>row.bound)throw Error(row.label);
   return {small_lp_controls:records,cyclic:{score:156,ordinary:174,holes:18,row_options:model.row_options,

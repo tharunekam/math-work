@@ -27,6 +27,7 @@ function buildSignedThirteenRowModel(entry,settings={}) {
     else if(order===11)cap=[92,94,95,96,98,100,100,101,101,102][Math.min(h,9)];
     else if(order===12){
       cap=Math.min(136,124+h,122+2*h);
+      if(h===2)cap=Math.min(cap,125);
       if(h<=7)cap=Math.min(cap,131);
       if(h<=9)cap=Math.min(cap,132);
       if(h<=11)cap=Math.min(cap,134);
@@ -131,8 +132,25 @@ function buildSignedThirteenRowModel(entry,settings={}) {
       }
     }
   }
+  class SparseTerms {
+    constructor(row){
+      this.data=new Int32Array(2*row.size);
+      let offset=0;
+      for(const [column,value]of row){this.data[offset++]=column;this.data[offset++]=value;}
+      this.length=row.size;
+    }
+    *[Symbol.iterator](){
+      for(let offset=0;offset<this.data.length;offset+=2)yield [this.data[offset],this.data[offset+1]];
+    }
+    slice(){return Array.from(this);}
+    reduce(callback,initial){
+      let value=initial,index=0;
+      for(const term of this)value=callback(value,term,index++);
+      return value;
+    }
+  }
   const constraints=[];
-  function upperBound(row,bound,label){constraints.push({terms:[...row],bound,label});}
+  function upperBound(row,bound,label){constraints.push({terms:new SparseTerms(row),bound,label});}
   function equal(row,bound,label){upperBound(row,bound,label+" upper");upperBound(new Map([...row].map(([column,value])=>[column,-value])),-bound,label+" lower");}
   for(let v=0;v<n;v++){equal(normal[v],1,"row "+v);equal(vertexForks[v],targetFork[v],"vertex forks "+v);}
   for(let i=0;i<pairs.length;i++){
@@ -192,9 +210,15 @@ function buildSignedThirteenRowModel(entry,settings={}) {
   }
   let lowSetColumns=0;
   if(settings.source_polytope!==false){
-    const total=new Map(),marginals=Array.from({length:n},()=>new Map());
+    const total=new Map(),marginals=Array.from({length:n},()=>new Map()),setOrbits=new Map();
     for(let mask=0;mask<=all;mask++)if(validLow[mask]){
-      const column=options.length;options.push({kind:"low-source-set",mask});lowSetColumns++;
+      const key=subsetKey(mask);
+      if(!setOrbits.has(key)){
+        setOrbits.set(key,options.length);
+        options.push({kind:"low-source-set",mask,key});
+        lowSetColumns++;
+      }
+      const column=setOrbits.get(key);
       addValue(total,column,1);
       for(let v=0;v<n;v++)if(mask>>v&1)addValue(marginals[v],column,-1);
     }
@@ -202,6 +226,39 @@ function buildSignedThirteenRowModel(entry,settings={}) {
     for(let v=0;v<n;v++){
       for(const option of actual[v])if(pop(option.mask)<=1)addValue(marginals[v],option.column,1);
       equal(marginals[v],0,"low-source marginal "+v);
+    }
+  }
+  const localVertices=settings.local_clone_vertices||(
+    score===161&&holes.length===5?Array.from({length:n},(_,v)=>v).filter(v=>degrees[v]===37&&holeDegree[v]===2):[]);
+  const tripleForkCache=new Map();
+  function tripleForkRow(mask){
+    if(!tripleForkCache.has(mask)){
+      const row=new Map();
+      for(let centre=0;centre<n;centre++)if(mask>>centre&1){
+        const destinations=mask^(1<<centre);
+        for(const option of actual[centre])if((option.mask&destinations)===destinations)addValue(row,option.column,1);
+      }
+      tripleForkCache.set(mask,row);
+    }
+    return tripleForkCache.get(mask);
+  }
+  for(const removed of localVertices){
+    const localScore=score-degrees[removed],localHoles=holes.length-holeDegree[removed];
+    const slack=493-(4*localScore-localHoles);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&i!==removed&&j!==removed){
+      const pair=pairIndex[i][j],leftPair=pairIndex[i][removed],rightPair=pairIndex[j][removed];
+      const tripleMask=(1<<i)|(1<<j)|(1<<removed);
+      const localPairHole=holePair[pair]-(holes.includes(tripleMask)?1:0);
+      const leftHole=holeDegree[i]-holePair[leftPair],rightHole=holeDegree[j]-holePair[rightPair];
+      const degreeDifference=degrees[i]-degrees[j]+2*(holePair[leftPair]-holePair[rightPair]);
+      const row=new Map();
+      add(row,pairForks[pair],4);add(row,tripleForkRow(tripleMask),-4);
+      add(row,outgoing[j],9);add(row,arcs[j][removed],-9);
+      add(row,incoming[j],5);add(row,arcs[removed][j],-5);
+      add(row,arcs[i][j],-5);add(row,arcs[j][i],-9);
+      add(row,pairForks[leftPair],-4);add(row,pairForks[rightPair],4);
+      upperBound(row,90-9*localPairHole+4*degreeDifference-leftHole+rightHole+slack,
+        "local tilted replacement "+removed+" "+i+" "+j);
     }
   }
   return {index:entry.index,signatures,holes,degrees,score,maximum_row:maxRow,pair_lower:lower,pair_upper:upper,
