@@ -37,9 +37,30 @@ const tail=p.reduce((v,c,i)=>v.plus(new Rat(c.n<0n?-c.n:c.n,c.d*BigInt(2*i+1)*4n
 if(tail.n>=2n*tail.d)throw Error("Failed endpoint tail test");
 return {atOne:[String(atOne.n),String(atOne.d)],tail:[String(tail.n),String(tail.d)],A:String(A),h,n,minZero:coeffs.filter(x=>x===0n).length,negative:coeffs.map((x,i)=>x<0n?i:-1).filter(i=>i>=0),maxBits:Math.max(...coeffs.map(x=>x.toString(2).length)),ratioScale:String(H).length,bern:coeffs.map(String),rs:rs.map(String),H:String(H),P:p.map(x=>[String(x.n),String(x.d)])};}
 
-for(const [A,h] of [[2**18,6],[2**24,10],[2**30,15]]){
+function chargeCell(row,L,C=0){
+ const a=BigInt(row.A),D=a,q=8n**BigInt(L),b=a*a,c=(a-1n)**2n,H=BigInt(row.H);
+ const dir=Array(2*L+1).fill(0n);
+ for(let j=0;j<=L;j++){const lead=choose(2*j,j)*8n**BigInt(L-j);for(let i=0;i<=j;i++)dir[2*i]+=lead*choose(j,i)*(i%2?-1n:1n);}
+ const cp=Array(2*L+3).fill(0n);for(let i=0;i<dir.length;i++){cp[i]+=D*dir[i];cp[i+2]+=D*dir[i];}cp[0]-=q;cp[1]-=q;
+ const r=Array(2*row.rs.length-1).fill(0n);row.rs.forEach((x,i)=>r[2*i]=BigInt(x));
+ function square(v){let z=Array(2*v.length-1).fill(0n);v.forEach((x,i)=>v.forEach((y,j)=>z[i+j]+=x*y));return z;}
+ const lo=square(cp),up=square(r),deg=Math.max(lo.length-1,up.length+5);
+ const raw=Array.from({length:deg+1},(_,k)=>(b*H)**2n*(lo[k]??0n)-2n*(D-BigInt(C))**2n*c**2n*q**2n*((up[k]??0n)+(up[k-6]??0n)));
+ function hom(v,n){return Array.from({length:n+1},(_,k)=>v.slice(0,k+1).reduce((s,x,i)=>s+x*choose(n-i,k-i),0n));}
+ let bern=hom(raw,deg);
+ const neg=bern.flatMap((x,i)=>x<0n?[i]:[]);let mydeg=deg;
+ while(bern.some(x=>x<0n)&&mydeg<deg+256){const v=bern;bern=[...v,0n].map((x,i)=>x+(v[i-1]??0n));mydeg++;}
+ const qu=Array.from({length:L+1},(_,j)=>choose(2*j,j)*8n**BigInt(L-j)),qq=square(qu);
+ const cap=Array.from({length:2*L+2},(_,j)=>(j?0n:2n*q*q)-2n*(qq[j]??0n)+(qq[j-1]??0n));
+ return {A:row.A,h:row.h,L,C,deg,mydeg,initialNegatives:neg,negatives:bern.filter(x=>x<0n).length,zero:bern.filter(x=>x===0n).length,maxBits:Math.max(...bern.map(x=>x.toString(2).length)),capNegatives:cap.filter(x=>x<0n).length,capZero:cap.filter(x=>x===0n).length};
+}
+
+for(const [A,h,L] of [[2**18,6,18],[2**24,10,24],[2**28,12,28],[2**30,15,30]]){
   const row=checkCell(A,h);
   if(A===2**30&&(row.atOne[0]!=="2845510083786574281361952"||row.atOne[1]!=="2638988580586656847123575")) throw Error("Incorrect full-scale endpoint");
+  const charge = chargeCell(row,L,0);
+  if(charge.negatives || charge.zero || charge.capNegatives || charge.initialNegatives.length) throw Error('Rational charge certificate failed');
   const {bern,rs,H,P,...receipt}=row;
+  receipt.rationalCharge = charge;
   console.log(JSON.stringify(process.argv.includes("--coefficients")?row:receipt));
 }
