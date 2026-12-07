@@ -1,9 +1,10 @@
+import {pathToFileURL} from "node:url";
 import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import {join} from "node:path";
 import {createHash} from "node:crypto";
 import {checkPiece} from "../check-piece.mjs";
 
-function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
+export function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
   const namespace = "Fleet687.Exact149";
   const files = {}, audit = {};
   const identifier = values => values.join("_");
@@ -99,30 +100,32 @@ function renderPhase(primes, plan, certificates, phase, chunkSize = 8) {
   save(final,["Transport","Init.Data.Fin.Lemmas",...roots],finalRows,[...extra,nameOf(phase)]);
   return {files,audit,final,required_sources:requirements.map(t=>t.source)};
 }
-const path = process.argv[2];
-if (!path) throw new Error("expected the generated Lean source directory");
-const read = file => readFileSync(new URL("../" + file, import.meta.url));
-const entries = JSON.parse(read("sealed.json")), witness = JSON.parse(read("witness149.json"));
-const certs = {};
-for (const [key, entry] of Object.entries(entries)) {
-  const raw = read(entry.file);
-  if (createHash("sha256").update(raw).digest("hex") !== entry.sha256) throw new Error("changed certificate " + key);
-  const data = JSON.parse(raw);
-  checkPiece(data);
-  certs[key] = data;
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  const path = process.argv[2];
+  if (!path) throw new Error("expected the generated Lean source directory");
+  const read = file => readFileSync(new URL("../" + file, import.meta.url));
+  const entries = JSON.parse(read("sealed.json")), witness = JSON.parse(read("witness149.json"));
+  const certs = {};
+  for (const [key, entry] of Object.entries(entries)) {
+    const raw = read(entry.file);
+    if (createHash("sha256").update(raw).digest("hex") !== entry.sha256) throw new Error("changed certificate " + key);
+    const data = JSON.parse(raw);
+    checkPiece(data);
+    certs[key] = data;
+  }
+  const phase = process.argv[3] ? process.argv[3].split(",").map(Number) : [0,0,0,0];
+  if (phase.length !== 4 || phase[0] !== 0 || phase.some((value,i) => !Number.isInteger(value) || value < 0 || value >= witness.primes[i])) throw new Error("invalid normalized phase");
+  const result = renderPhase(witness.primes, JSON.parse(read("plan-eleven.json")), certs, phase);
+  mkdirSync(path,{recursive:true});
+  const imported = {
+    WeightedCover: ["leafOK_of_bucketOK", "blockedFromPrimes_of_leaf", "blockedFromPrimes_of_all_residues"],
+    Transport: ["blocked_of_transport"],
+  };
+  const audit = Object.fromEntries(Object.entries(imported).map(([k,v]) => [k,v.map(t => "Fleet687.Weighted."+t)]));
+  for (const [name, lean] of Object.entries(result.files)) {
+    writeFileSync(join(path,name + ".lean"),lean);
+    audit[name] = result.audit[name];
+  }
+  writeFileSync(join(path,"modules.txt"),Object.keys(audit).join("\n") + "\n");
+  writeFileSync(join(path,"audit.json"),JSON.stringify(audit,null,2) + "\n");
 }
-const phase = process.argv[3] ? process.argv[3].split(",").map(Number) : [0,0,0,0];
-if (phase.length !== 4 || phase[0] !== 0 || phase.some((value,i) => !Number.isInteger(value) || value < 0 || value >= witness.primes[i])) throw new Error("invalid normalized phase");
-const result = renderPhase(witness.primes, JSON.parse(read("plan-eleven.json")), certs, phase);
-mkdirSync(path,{recursive:true});
-const imported = {
-  WeightedCover: ["leafOK_of_bucketOK", "blockedFromPrimes_of_leaf", "blockedFromPrimes_of_all_residues"],
-  Transport: ["blocked_of_transport"],
-};
-const audit = Object.fromEntries(Object.entries(imported).map(([k,v]) => [k,v.map(t => "Fleet687.Weighted."+t)]));
-for (const [name, lean] of Object.entries(result.files)) {
-  writeFileSync(join(path,name + ".lean"),lean);
-  audit[name] = result.audit[name];
-}
-writeFileSync(join(path,"modules.txt"),Object.keys(audit).join("\n") + "\n");
-writeFileSync(join(path,"audit.json"),JSON.stringify(audit,null,2) + "\n");
