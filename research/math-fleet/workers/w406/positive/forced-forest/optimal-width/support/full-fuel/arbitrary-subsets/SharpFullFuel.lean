@@ -1540,6 +1540,16 @@ private theorem r216 : Run s216 w216 :=
   Run.step (k := 1) (j := 0) (U := {2057912881}) r215 p4115825761 (by decide +kernel)
     (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
+/-- Coordinates of the common registered prime-383 prefix of all nine words. -/
+theorem registered383_coordinates :
+    let s := evaluate [383,151,127,61,47]
+    s.remaining = 41 ∧ s.floor = 383 ∧ s.threes = 0 ∧ s.scale = 2^46 ∧
+      s.support = ({13,43,47,61,127,151,383} : Finset Nat) := by
+  have state : evaluate [383,151,127,61,47] = s5 := r5.evaluates
+  dsimp only
+  rw [state]
+  decide +kernel
+
 def words : List (List Nat) := [w46,w77,w110,w130,w150,w171,w186,w201,w216]
 
 def FullHistory (ps : List Nat) : Prop :=

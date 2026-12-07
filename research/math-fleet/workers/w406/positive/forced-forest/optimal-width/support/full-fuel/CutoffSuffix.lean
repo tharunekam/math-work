@@ -29,6 +29,22 @@ def WithinTail (base : List Nat) (test : Nat → List Nat → Prop) : List Nat �
   | [] => False
   | p :: qs => test p (qs ++ base) ∨ WithinTail base test qs
 
+/-- Split an existing run at a specified chronological prefix. The starting
+state of the suffix is determined by the prefix word alone. -/
+theorem split_run {ps qs : List Nat} {s : Position} (whole : Run s (qs ++ ps)) :
+    Run (evaluate ps) ps ∧ Tail (evaluate ps) s qs := by
+  induction qs generalizing s with
+  | nil =>
+    change Run s ps at whole
+    rw [whole.evaluates]
+    exact ⟨whole, .nil⟩
+  | cons p qs ih =>
+    change Run s (p :: (qs ++ ps)) at whole
+    cases whole with
+    | step past prime above fuel available sub factor =>
+      obtain ⟨initial, suffix⟩ := ih past
+      exact ⟨initial, .step suffix prime above fuel available sub factor⟩
+
 theorem Tail.edge_loss {W : Position → Prop} {base s : Position} {ps qs : List Nat}
     (initial : Run base ps) (live : W base) (tail : Tail base s qs) :
     s.scale < twiceK s.threes s.support → ¬ W s → WithinTail ps (EdgeLoss W) qs := by
@@ -61,6 +77,7 @@ theorem mapWithinTail {base qs : List Nat} {A B : Nat → List Nat → Prop}
     · exact Or.inl (convert p (List.mem_cons_self ..) _ here)
     · exact Or.inr (ih (fun q hq => convert q (List.mem_cons_of_mem _ hq)) later)
 
+#print axioms split_run
 #print axioms Tail.asRun
 #print axioms Tail.edge_loss
 #print axioms mapWithinTail

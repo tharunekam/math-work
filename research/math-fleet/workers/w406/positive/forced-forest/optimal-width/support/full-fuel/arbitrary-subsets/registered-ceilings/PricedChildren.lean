@@ -1,5 +1,6 @@
 import MathFleet.W406.SharpChildren
 import MathFleet.W406.RegisteredCutoff
+import MathFleet.W406.SharpFullFuel
 
 /-! A W114 witness for the given registered prime implies an authentic
 priced cutoff on each explicitly constructed 41-edge continuation.
@@ -74,5 +75,37 @@ theorem priced281 (witness : HasWitness 41 281 0 (2^40) ({13,43,61,127,151,281} 
   exact priced_tail eligible281 member (crossings281 liveState live zero_dead member)
 
 #print axioms priced281
+
+def prefix383 : List Nat := [383,151,127,61,47]
+
+def words383 : List (List Nat) := Sharp.words.map (fun ps => ps.take 41)
+
+theorem distinct383 : words383.length = 9 ∧ words383.Nodup := by decide +kernel
+
+private theorem reconstruct383 :
+    words383.all (fun ps => decide ((ps ++ prefix383) ∈ Sharp.words)) = true := by
+  decide +kernel
+
+private theorem eligible383 : words383.all (fun qs => qs.all admissible) = true := by
+  decide +kernel
+
+/-- The nine sharp prime-383 continuations each force a genuine priced
+cutoff after the common five-edge prefix. -/
+theorem priced383 (witness : HasWitness 41 383 0 (2^46) ({13,43,47,61,127,151,383} : Finset Nat))
+    {word : List Nat} (member : word ∈ words383) : WithinTail prefix383 PricedCut word := by
+  have full : word ++ prefix383 ∈ Sharp.words :=
+    of_decide_eq_true (List.all_eq_true.mp reconstruct383 word member)
+  obtain ⟨s, history, _, _, zero, _, _, strict⟩ := Sharp.histories _ full
+  obtain ⟨initial, suffix⟩ := split_run history
+  have live : liveState (evaluate prefix383) := by
+    change Derives (evaluate prefix383).remaining (evaluate prefix383).floor
+      (evaluate prefix383).threes (evaluate prefix383).scale (evaluate prefix383).support
+    obtain ⟨level, floor, threes, scale, support⟩ := Sharp.registered383_coordinates
+    rw [level, floor, threes, scale, support]
+    exact hasWitness_derives witness
+  exact priced_tail eligible383 member (Tail.edge_loss initial live suffix strict (zero_dead s zero))
+
+#print axioms distinct383
+#print axioms priced383
 
 end MathFleet.W406.FullFuel.SharpChildren
