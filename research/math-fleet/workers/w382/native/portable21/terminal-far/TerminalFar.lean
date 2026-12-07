@@ -81,5 +81,18 @@ theorem good_of_all {rows : List (Context × Certificate)}
   intro e mem
   exact accepts_sound (List.all_eq_true.mp ok e mem)
 
+def SafeList (cases : List Context) : Prop := ∀ r ∈ cases, Safe r
+
+theorem safe_cases {rows : List (Context × Certificate)} (good : Good rows) : SafeList (rows.map Prod.fst) := by
+  intro r mem
+  obtain ⟨e,inside,rfl⟩ := List.mem_map.mp mem
+  exact good e inside
+
+theorem append_safe {a b : List Context} (ha : SafeList a) (hb : SafeList b) : SafeList (a++b) := by
+  intro r mem
+  rcases List.mem_append.mp mem with left | right
+  · exact ha r left
+  · exact hb r right
+
 #print axioms accepts_sound
 end Erdos142Interval90.TerminalFar
