@@ -35,7 +35,8 @@ for tag, demand, words in [("r",20,[]), ("e",19,[row["word"] for row in expected
 
 # Reuse objects produced by this build. Recursively compile the few extra
 # local imports, including TruthSelections if it was absent from the first closure.
-folders = [here, worker/"lean", worker/"boundary", worker/"census"]
+folders = [here, worker/"lean", worker/"boundary", worker/"census",
+           worker/"census/balanced21/border-kernel"]
 def compile_extra(module):
     if module == "Std" or (build/(module+".olean")).is_file():
         return
@@ -60,6 +61,17 @@ def compile_extra(module):
           "exit_status":0}), flush=True)
 
 compile_extra("SharpFibre"+str(core))
+if core == 23779921756443:
+    family = json.loads((here/"entire-family.json").read_bytes())
+    for dense in family["dense_right_classifications"]:
+        identifier = "d"+str(dense["right"])
+        source = json.loads((here/"data"/(identifier+".json")).read_bytes())
+        assert source["core"] == dense["right"] and source["demand"] == 18
+        assert source["completions"] == dense["left"]
+        result = check_case(build,stock,identifier,here/"data")
+        assert result["core"] == dense["right"] and result["completions"] == dense["left"]
+        cases.append(result)
+    compile_extra("EntireSharpFamily")
 module = "SharpFibre"+str(core)
 ns = "Erdos142Interval90.SharpFibre.C"+str(core)
 targets = [(case["module"],case["namespace"]+".alternatives") for case in cases]
@@ -68,6 +80,11 @@ targets += [("SharpFibre","Erdos142Interval90.SharpFibre."+name) for name in
 targets += [(module,ns+"."+name) for name in ("upper","maximizing_masks","attained")]
 if core == 32588899680539:
     targets.append((module,ns+".exact_fibre"))
+if core == 23779921756443:
+    targets += [("PhysicalChoices","Erdos142Interval90.PhysicalChoices."+name)
+                for name in ("compatible_of_present","patterns_cover","choices_cover")]
+    targets += [("EntireSharpFamily","Erdos142Interval90.SharpFibre.EntireFamily."+name)
+                for name in ("whole_interval","attained")]
 reports = stock.audit(build,"Audit"+module,targets)
 assert set(reports) == {name for _,name in targets}
 receipt = {
@@ -75,5 +92,8 @@ receipt = {
     "core":core,"core_population":core.bit_count(),"maximum_left":19,"maximizers":expected,
     "cases":cases,"axioms":reports,"exit_status":0,"global_upper_40_kernel_accepted":False,
 }
+if core == 23779921756443:
+    receipt["whole_board_maximum"] = 40
+    receipt["whole_board_maximizers"] = family["witnesses"]
 (build/(module+".receipt.json")).write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
 print("W382_SHARP_COMPLETE "+json.dumps(receipt),flush=True)

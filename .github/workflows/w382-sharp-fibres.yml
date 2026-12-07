@@ -56,6 +56,8 @@ jobs:
           printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
       - name: Recheck the original geometry and the packed binary-resolution parents
         run: node current/research/math-fleet/workers/w382/census/sharp-fibres/replay.mjs
+      - name: Independently enumerate every permissible right extension
+        run: node current/research/math-fleet/workers/w382/census/sharp-fibres/replay_family.mjs
       - name: Kernel-check the upper bound, maximizers and their attainment
         run: python3 current/research/math-fleet/workers/w382/census/sharp-fibres/prove.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" ${{ matrix.core }}
       - name: Keep each generated proof and complete compiler outputs
@@ -71,4 +73,6 @@ jobs:
             build/*.receipt.json
             build/*Physical.olean
             build/SharpFibre*.olean
+            build/PhysicalChoices.olean
+            build/EntireSharpFamily.olean
           retention-days: 30

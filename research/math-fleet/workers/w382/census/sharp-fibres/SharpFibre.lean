@@ -12,7 +12,7 @@ theorem below_of_empty {core k : Nat} (excluded : Alternatives core k [])
   apply Nat.lt_of_not_ge
   intro enough
   obtain ⟨word, impossible, _⟩ := excluded free right enough
-  exact List.not_mem_nil impossible
+  cases impossible
 
 /-- Equal populations turn containment of a listed completion into equality of masks. -/
 theorem mask_of_alternatives {core k : Nat} {words : List Nat}
