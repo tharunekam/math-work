@@ -1,0 +1,423 @@
+{
+  "target": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+  "prerequisite": {
+    "path": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean",
+    "blob": "7c55faf79af5b591424c4fc75a9463b59bb2ccfa"
+  },
+  "baseline": {
+    "commit": "14573845ed4ff46bcb85b0dde1146b8e2bdd51ec",
+    "source": "unseeded-pair/memo/positive-subgraphs/complete-closure/candidate.lean",
+    "sha256": "232a753d25303f7e787599412ebee7f8a110bc1fe1b175a8b1e78a18df60b9e0"
+  },
+  "source_sha256": "b8307c1123c76da09a14c27d5cfd1448e5a84c8caa025cb92b4eca4ac7680a16",
+  "bytes": 507309,
+  "stock_limit": 524288,
+  "remaining_bytes": 16979,
+  "coverage_and_conclusion_sha256": "7b1f050882a9b009e3baa4791ece04814ca71bcefb64e30a130aa0e01ad8d84b",
+  "coverage_groups": 82,
+  "wire": {
+    "units": 1063,
+    "checkedNodes": 70868,
+    "copyPayloadOctets": 30933,
+    "guidedExpansions": 22850,
+    "reversedWindows": 131072,
+    "logicalBits": 708371,
+    "tagSymbols": 1226,
+    "instructionBytes": 88547,
+    "tagTableBytes": 4138,
+    "directoryBytes": 6783
+  },
+  "decoders": {
+    "instructions": 88547,
+    "units": 6783,
+    "roots": 12095,
+    "retained": 8859,
+    "tags": 4138,
+    "entries": 12709,
+    "first": 3063,
+    "middle": 3354,
+    "last": 3514
+  },
+  "independent_replay": {
+    "tables": {
+      "instructions": 88547,
+      "units": 6783,
+      "roots": 12095,
+      "retained": 8859,
+      "tags": 4138,
+      "entries": 12709,
+      "first": 3063,
+      "middle": 3354,
+      "last": 3514
+    },
+    "checks": {
+      "embeddings": 11104,
+      "marked": 9349,
+      "reversed": 1755,
+      "checked_directed_edges": 422660
+    },
+    "traversal": {
+      "blocks": 1063,
+      "nodes": 70868,
+      "ordinary": 58263,
+      "high": 439,
+      "boundary": 1062,
+      "local": 6333,
+      "external": 4771,
+      "pruneVisits": 6402091,
+      "maximumBlock": 1018,
+      "maximumDepth": 15,
+      "guidedCalls": 22850,
+      "prefixVisits": 177183
+    }
+  },
+  "ordinary_kernel": "pending",
+  "canonical_checker": "pending",
+  "notes": "Four-edge prefixes are enumerated on the actual board. A guide selects suffix searches with eleven ordinary edge steps, and the generic theorem transports each actual removed bit back to an actual fifteen-edge path. Every guide value is admissible for soundness. Zero uses the old exact traversal. One skips every suffix. The new decoder and entire root theorem have independent physical validation. No timing or proof acceptance is inferred from finite replay.",
+  "matrix_alternative": {
+    "bytes": 519243,
+    "sha256": "2d3e8f081725045c29abbd540e13848c2cd2ef2e8c211acfb6898f80b400721a",
+    "baseline": {
+      "commit": "615f9a19189eb971d6b7a1a005c904222ebc2811",
+      "sha256": "98e0f8396b8aecc1557f61d69f3cb7f5aa6844f352bddf59a2dc09e360a78307"
+    },
+    "tables": {
+      "instructions": 88547,
+      "units": 6783,
+      "roots": 12095,
+      "retained": 8859,
+      "tags": 4138,
+      "entries": 8049,
+      "swaps": 14811
+    },
+    "physical": {
+      "tables": {
+        "instructions": 88547,
+        "units": 6783,
+        "roots": 12095,
+        "retained": 8859,
+        "tags": 4138,
+        "entries": 8049,
+        "swaps": 14811
+      },
+      "checks": {
+        "embeddings": 11104,
+        "swap_applications": 41405,
+        "marked": 9349,
+        "reversed": 1755,
+        "checked_directed_edges": 422660,
+        "max_swaps": 18
+      },
+      "traversal": {
+        "blocks": 1063,
+        "nodes": 70868,
+        "ordinary": 58263,
+        "high": 439,
+        "boundary": 1062,
+        "local": 6333,
+        "external": 4771,
+        "pruneVisits": 6402091,
+        "maximumBlock": 1018,
+        "maximumDepth": 15,
+        "guidedCalls": 22850,
+        "prefixVisits": 177183
+      }
+    }
+  },
+  "rejected_mutations": [
+    [
+      "invalid prefix slot",
+      "local forward reference"
+    ],
+    [
+      "misdirected suffix word",
+      "unready pivot"
+    ],
+    [
+      "incorrect header origin",
+      "unready pivot"
+    ],
+    [
+      "altered embedding digit",
+      "Invalid sparse realization"
+    ],
+    [
+      "omitted nonzero data limb",
+      "unready pivot"
+    ]
+  ],
+  "small_directed_graphs": {
+    "directedGraphs": 4096,
+    "targetedComparisons": 2894336,
+    "nonemptyGuides": 90304,
+    "suffixPathCalls": 73728
+  },
+  "ranked_prefix_alternative": {
+    "source": "RankedPruning.lean",
+    "rule": "Select each next named vertex by its mixed-radix rank among the remaining actual neighbors. Delete a target only after the final ordinary suffix search supplies its path.",
+    "fixed_prefix": 6,
+    "screened_statistics": [
+      {
+        "depth": 6,
+        "variants": [
+          {
+            "threshold": 0,
+            "visits": 5680972,
+            "chosen": 24533,
+            "wordN": 32266,
+            "sets": 1685,
+            "words": 92,
+            "headBits": 385681,
+            "wordsSum": 153483,
+            "delta": 21643,
+            "estimatedRaw": 105415
+          },
+          {
+            "threshold": 35,
+            "visits": 5746047,
+            "chosen": 22207,
+            "wordN": 28702,
+            "sets": 1477,
+            "words": 88,
+            "headBits": 391590,
+            "wordsSum": 135669,
+            "delta": 20143,
+            "estimatedRaw": 103915
+          },
+          {
+            "threshold": 65,
+            "visits": 5971212,
+            "chosen": 19833,
+            "wordN": 24246,
+            "sets": 1136,
+            "words": 85,
+            "headBits": 392111,
+            "wordsSum": 114418,
+            "delta": 17534,
+            "estimatedRaw": 101306
+          },
+          {
+            "threshold": 100,
+            "visits": 6472008,
+            "chosen": 16363,
+            "wordN": 18296,
+            "sets": 765,
+            "words": 82,
+            "headBits": 389934,
+            "wordsSum": 86584,
+            "delta": 13771,
+            "estimatedRaw": 97543
+          },
+          {
+            "threshold": 140,
+            "visits": 7165689,
+            "chosen": 12477,
+            "wordN": 12887,
+            "sets": 530,
+            "words": 80,
+            "headBits": 384392,
+            "wordsSum": 61005,
+            "delta": 9868,
+            "estimatedRaw": 93640
+          }
+        ]
+      },
+      {
+        "depth": 8,
+        "variants": [
+          {
+            "threshold": 0,
+            "visits": 5282579,
+            "chosen": 24725,
+            "wordN": 33962,
+            "sets": 3957,
+            "words": 213,
+            "headBits": 387163,
+            "wordsSum": 199700,
+            "delta": 27801,
+            "estimatedRaw": 111573
+          },
+          {
+            "threshold": 35,
+            "visits": 5338609,
+            "chosen": 22655,
+            "wordN": 30971,
+            "sets": 3676,
+            "words": 208,
+            "headBits": 393649,
+            "wordsSum": 181090,
+            "delta": 26269,
+            "estimatedRaw": 110041
+          },
+          {
+            "threshold": 65,
+            "visits": 5575672,
+            "chosen": 20305,
+            "wordN": 26287,
+            "sets": 2915,
+            "words": 205,
+            "headBits": 394413,
+            "wordsSum": 153714,
+            "delta": 22927,
+            "estimatedRaw": 106699
+          },
+          {
+            "threshold": 100,
+            "visits": 6089869,
+            "chosen": 17029,
+            "wordN": 20168,
+            "sets": 2022,
+            "words": 201,
+            "headBits": 392108,
+            "wordsSum": 118359,
+            "delta": 18200,
+            "estimatedRaw": 101972
+          },
+          {
+            "threshold": 140,
+            "visits": 6859929,
+            "chosen": 13047,
+            "wordN": 14126,
+            "sets": 1334,
+            "words": 195,
+            "headBits": 386284,
+            "wordsSum": 83291,
+            "delta": 13073,
+            "estimatedRaw": 96845
+          }
+        ]
+      },
+      {
+        "depth": 10,
+        "variants": [
+          {
+            "threshold": 0,
+            "visits": 5095228,
+            "chosen": 24780,
+            "wordN": 35993,
+            "sets": 6461,
+            "words": 353,
+            "headBits": 389812,
+            "wordsSum": 245131,
+            "delta": 34030,
+            "estimatedRaw": 117802
+          },
+          {
+            "threshold": 35,
+            "visits": 5155042,
+            "chosen": 22725,
+            "wordN": 32958,
+            "sets": 6093,
+            "words": 348,
+            "headBits": 396432,
+            "wordsSum": 224092,
+            "delta": 32210,
+            "estimatedRaw": 115982
+          },
+          {
+            "threshold": 65,
+            "visits": 5427696,
+            "chosen": 20266,
+            "wordN": 27618,
+            "sets": 4956,
+            "words": 339,
+            "headBits": 396863,
+            "wordsSum": 187899,
+            "delta": 27716,
+            "estimatedRaw": 111488
+          },
+          {
+            "threshold": 100,
+            "visits": 5999686,
+            "chosen": 16933,
+            "wordN": 20825,
+            "sets": 3442,
+            "words": 322,
+            "headBits": 393722,
+            "wordsSum": 141770,
+            "delta": 21521,
+            "estimatedRaw": 105293
+          },
+          {
+            "threshold": 140,
+            "visits": 6805494,
+            "chosen": 12963,
+            "wordN": 14483,
+            "sets": 2148,
+            "words": 300,
+            "headBits": 387358,
+            "wordsSum": 98768,
+            "delta": 15303,
+            "estimatedRaw": 99075
+          }
+        ]
+      },
+      {
+        "depth": 12,
+        "variants": [
+          {
+            "threshold": 0,
+            "visits": 5041105,
+            "chosen": 24771,
+            "wordN": 39276,
+            "sets": 9027,
+            "words": 612,
+            "headBits": 394392,
+            "wordsSum": 302780,
+            "delta": 42211,
+            "estimatedRaw": 125983
+          },
+          {
+            "threshold": 35,
+            "visits": 5123479,
+            "chosen": 22489,
+            "wordN": 35243,
+            "sets": 8368,
+            "words": 599,
+            "headBits": 400479,
+            "wordsSum": 271372,
+            "delta": 39018,
+            "estimatedRaw": 122790
+          },
+          {
+            "threshold": 65,
+            "visits": 5458420,
+            "chosen": 19802,
+            "wordN": 28689,
+            "sets": 6779,
+            "words": 584,
+            "headBits": 399771,
+            "wordsSum": 221139,
+            "delta": 32613,
+            "estimatedRaw": 116385
+          },
+          {
+            "threshold": 100,
+            "visits": 6111914,
+            "chosen": 16279,
+            "wordN": 20873,
+            "sets": 4646,
+            "words": 545,
+            "headBits": 395289,
+            "wordsSum": 161006,
+            "delta": 24459,
+            "estimatedRaw": 108231
+          },
+          {
+            "threshold": 140,
+            "visits": 6978874,
+            "chosen": 12270,
+            "wordN": 14037,
+            "sets": 2771,
+            "words": 510,
+            "headBits": 387732,
+            "wordsSum": 108411,
+            "delta": 16874,
+            "estimatedRaw": 100646
+          }
+        ]
+      }
+    ],
+    "kernel": "pending"
+  }
+}
