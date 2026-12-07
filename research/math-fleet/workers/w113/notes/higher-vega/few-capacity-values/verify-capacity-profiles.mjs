@@ -172,3 +172,5 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  }else if(p.kind==='exceptions'){console.log(JSON.stringify(p.families.map(replay),null,2));}
  else throw Error('unknown physical proof packet');
 }
+
+export {physicalCensus, replay};
