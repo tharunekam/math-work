@@ -12,6 +12,9 @@ on:
       - research/lefttosolve/Erdos41.erdos_41/NonconstantSumThinning.lean
       - research/lefttosolve/Erdos41.erdos_41/RectangularHall.lean
       - research/lefttosolve/Erdos41.erdos_41/SixSiteRectangles.lean
+      - research/lefttosolve/Erdos41.erdos_41/RandomPriorityThinning.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/DyadicHoleGrowth.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/DyadicHoleHistogram.lean
 permissions:
   contents: write
 concurrency:
@@ -44,6 +47,7 @@ jobs:
         run: |
           python - <<'PY'
           from check_quartic_closure import main
-          main(('SignedRecordPivot', 'NonconstantSumThinning', 'SixSiteRectangles', 'GuardedWindowDigits'),
-               'signed-fiber-prefix-thinning-hosted', 'signed fibers, six-site rectangles, and guarded digit projection')
+          main(('SignedRecordPivot', 'NonconstantSumThinning', 'SixSiteRectangles', 'GuardedWindowDigits',
+                'RandomPriorityThinning', 'DyadicHoleGrowth', 'DyadicHoleHistogram'),
+               'signed-fiber-prefix-thinning-hosted', 'signed fibers, guarded projections, odd priority thinning, and dyadic holes')
           PY
