@@ -16,6 +16,18 @@ Here the fractional optimum is attained by an actual set. First a fractional min
 
 On one independent part the edge objective is linear in the selection with the other parts fixed. Replace its fractional selection by a lowest-cost measurable subset of the same mass, splitting a level set as required by atomlessness. The edge integral cannot increase. Repeat through the countable partition. The selections converge in \(L^1\), since they agree on the first \(r\) parts after step \(r\); the edge integral is continuous for this convergence. The result is an indicator of the required size. This last argument applies to any atomless triangle-free graphon and any prescribed selection mass. The finite and graphon versions use unordered edge mass.
 
+## Uniqueness and quantitative stability on the original graphon space
+
+Under the same strict essential minimum-degree hypothesis, the only graphon whose minimum true-half edge mass is \(1/50\) is the balanced complete five-cycle graphon, up to a measurable partition and null sets. More generally, suppose the minimum is at least \(1/50-\varepsilon\) for \(0\le\varepsilon<23/18000000\). There is a measurable partition \(P_0,\ldots,P_4\) of the original atomless probability space such that \(W=0\) almost everywhere outside the cyclic consecutive part pairs. With \(\eta=\sqrt{9/400+2\varepsilon}-3/20\), its weights satisfy
+\[
+  1/5-2\eta\le |P_i|\le1/5+3\eta .
+\]
+On the five unordered consecutive rectangles, the sum of the integrals of \(1-W\) is at most \(5\varepsilon(1/5+3\eta)/(1/10-6\eta)\). Thus equality forces five parts of measure \(1/5\) and \(W=1\) on all ten directed consecutive rectangles.
+
+To prove this, take even finite samples converging in cut distance as above and apply [finite stability](Five-cycle-stability.md). Fractional half minima converge; on the sample step graphons their values equal the normalized even discrete minima by concave transfers. Passing to a subsequence permits finite deficits \(\varepsilon_j\to\varepsilon\), with \(\varepsilon_j<23/18000000\). Relabel the sample kernels onto a common atomless unit interval so that they converge to \(W\) in cut norm. For each sample take the five class indicators \(f_{j,i}\) from a maximal completion. By passing to a subsequence for the five bounded sequences, obtain weak \(L^2\) limits \(0\le f_i\le1\) with \(\sum_i f_i=1\). For each forbidden pair the sample rectangle integral is zero. Cut convergence and compactness of the operator with kernel \(W\) then give \(\int W(x,y)f_i(x)f_h(y)\,dx\,dy=0\) also for the limits. The latter follows because weak convergence of the second factor is taken to norm convergence by the compact operator. The same passage gives convergence of the five class measures and of the total edge integral.
+
+It remains to produce actual classes on the original interval. Partition it into the finitely many support patterns \(J=\{i:f_i(x)>0\}\). On each such region \(D\), divide its mass among the labels \(i\in J\) in amounts \(\int_D f_i\); these sum to \(|D|\), so atomlessness gives a measurable split. Union the pieces of each label into \(P_i\). Every forbidden pair of these new classes has zero edge integral, since on the corresponding supports \(f_i f_h>0\) and \(W\ge0\). The class sizes are exactly \(\int f_i\). The total missing consecutive edge mass is determined solely by their five sizes and the total edge integral of \(W\). Therefore the finite edit bound passes to the actual measurable partition, as claimed.
+
 ## A direct interval bound on every weighted Andrásfai graph
 
 Let \(\Gamma_i\), \(i\ge2\), have cyclic vertex set of size \(3i-1\) and adjacency differences \(i,\ldots,2i-1\). For a probability weighting \(w\), put
