@@ -52,34 +52,44 @@ theorem encode (m : Bool) (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a
       · have ji : j≤i := by omega
         simp [Nat.min_eq_right ji,Nat.max_eq_left ji,sym (q j) (q i)]
 
+theorem initial_path (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a) (ir : ∀a,E a a=false)
+    (source : MarkedSeedTemplates.PathSeed (fun a b => E a b=true)) : ∃k<128,Occurs E 5 (seed false k) := by
+  obtain ⟨a,b,c,d,e,nd,ab,bc,de⟩ := source
+  apply encode false E sym ir [a,b,c,d,e] rfl nd
+  intro i hi j hj which
+  simp only [Required,Pair,Bool.false_eq_true,if_false] at which
+  rcases which with (⟨rfl,rfl⟩|⟨rfl,rfl⟩)|((⟨rfl,rfl⟩|⟨rfl,rfl⟩)|(⟨rfl,rfl⟩|⟨rfl,rfl⟩))
+  · exact ab
+  · exact (sym b a).trans ab
+  · exact bc
+  · exact (sym c b).trans bc
+  · exact de
+  · exact (sym e d).trans de
+
+theorem initial_matching (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a) (ir : ∀a,E a a=false)
+    (source : MarkedSeedTemplates.MatchingSeed (fun a b => E a b=true)) : ∃k<4096,Occurs E 6 (seed true k) := by
+  obtain ⟨a,b,c,d,e,f,nd,ab,cd,ef⟩ := source
+  apply encode true E sym ir [a,b,c,d,e,f] rfl nd
+  intro i hi j hj which
+  simp only [Required,Pair,if_true] at which
+  rcases which with (⟨rfl,rfl⟩|⟨rfl,rfl⟩)|((⟨rfl,rfl⟩|⟨rfl,rfl⟩)|(⟨rfl,rfl⟩|⟨rfl,rfl⟩))
+  · exact ab
+  · exact (sym b a).trans ab
+  · exact cd
+  · exact (sym d c).trans cd
+  · exact ef
+  · exact (sym f e).trans ef
+
+
 theorem initial (E : Fin 10→Fin 10→Bool) (sym : ∀a b,E a b=E b a) (ir : ∀a,E a a=false)
     (source : MarkedSeedTemplates.PathSeed (fun a b => E a b=true) ∨
       MarkedSeedTemplates.MatchingSeed (fun a b => E a b=true)) :
     (∃k<128,Occurs E 5 (seed false k)) ∨ (∃k<4096,Occurs E 6 (seed true k)) := by
-  rcases source with ⟨a,b,c,d,e,nd,ab,bc,de⟩|⟨a,b,c,d,e,f,nd,ab,cd,ef⟩
-  · left
-    apply encode false E sym ir [a,b,c,d,e] rfl nd
-    intro i hi j hj which
-    simp only [Required,Pair,Bool.false_eq_true,if_false] at which
-    rcases which with (⟨rfl,rfl⟩|⟨rfl,rfl⟩)|((⟨rfl,rfl⟩|⟨rfl,rfl⟩)|(⟨rfl,rfl⟩|⟨rfl,rfl⟩))
-    · exact ab
-    · exact (sym b a).trans ab
-    · exact bc
-    · exact (sym c b).trans bc
-    · exact de
-    · exact (sym e d).trans de
-  · right
-    apply encode true E sym ir [a,b,c,d,e,f] rfl nd
-    intro i hi j hj which
-    simp only [Required,Pair,if_true] at which
-    rcases which with (⟨rfl,rfl⟩|⟨rfl,rfl⟩)|((⟨rfl,rfl⟩|⟨rfl,rfl⟩)|(⟨rfl,rfl⟩|⟨rfl,rfl⟩))
-    · exact ab
-    · exact (sym b a).trans ab
-    · exact cd
-    · exact (sym d c).trans cd
-    · exact ef
-    · exact (sym f e).trans ef
+  rcases source with p|m
+  · exact Or.inl (initial_path E sym ir p)
+  · exact Or.inr (initial_matching E sym ir m)
 
 end Erdos132.PhysicalSeedOccurrence
 #print axioms Erdos132.PhysicalSeedOccurrence.encode
+#print axioms Erdos132.PhysicalSeedOccurrence.initial_path
 #print axioms Erdos132.PhysicalSeedOccurrence.initial

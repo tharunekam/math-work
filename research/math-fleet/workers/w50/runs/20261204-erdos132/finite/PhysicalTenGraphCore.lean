@@ -1,4 +1,5 @@
-import PhysicalCatalogueCore
+import PhysicalPathRows
+import PhysicalMatchingMinor
 import PhysicalCertificateDecode
 import PhysicalSeedOccurrence
 
@@ -28,22 +29,22 @@ private theorem terminal : ∀i : Fin 52,
     h<10 ∧ a<10 ∧ b<10 ∧ c<10 ∧ a≠b ∧ a≠c ∧ b≠c ∧ b≠h ∧ c≠h ∧
       g[a]! = 2^h ∧ g[b]! = 2^h ∧ g[c]! = 2^h := by decide +kernel
 
-/-- The full induced-graph census, including both seed templates, every row
-extension, each signed minor, all three frozen-anchor rejections, every
-relabelled representative, and every terminal forcing certificate. -/
-theorem classify_of_rows (rows : CertifiedRows) (E : V→V→Bool) (C : Laws E) : Star E ∨ Four E := by
+/-- The negative identity minor excludes the matching case. A graph containing
+a path seed advances through each certified extension and relabelling until
+the terminal certificate forces a star. -/
+theorem classify_of_path_rows (rows : PathRows) (E : V→V→Bool) (C : Laws E) : Star E ∨ Four E := by
   classical
   apply Classical.byContradiction
   intro absent
   have bad : (¬Star E) ∧ ¬Four E := ⟨fun h => absent (Or.inl h),fun h => absent (Or.inr h)⟩
   have seed := list_alternatives (fun i j => E i j=true)
     (fun a b h => (C.sym b a).trans h) (fun i => by simp [C.ir])
-  have initial : PathSeed (fun a b => E a b=true) ∨ MatchingSeed (fun a b => E a b=true) := by
+  have initial : PathSeed (fun a b => E a b=true) := Classical.byContradiction fun noPath => by
     rcases seed with path|matching|star|four
-    · exact Or.inl path
-    · exact Or.inr matching
-    · exact (bad.1 star).elim
-    · exact (bad.2 four).elim
+    · exact noPath path
+    · exact PhysicalMatchingMinor.impossible E C noPath matching
+    · exact bad.1 star
+    · exact bad.2 four
   let B := fun (n : Nat) (g : Graph) => 5≤n ∧ n≤10 ∧ Occurs E n g
   apply rows.induction B
   · rintro n g w ⟨lo,hi,⟨L⟩⟩ ok
@@ -60,10 +61,12 @@ theorem classify_of_rows (rows : CertifiedRows) (E : V→V→Bool) (C : Laws E) 
   · rintro i ii ⟨_,_,⟨L⟩⟩
     obtain ⟨hh,aa,bb,cc,ab,ac,bc,bh,ch,ra,rb,rc⟩ := terminal ⟨i,ii⟩
     exact bad.1 (terminal_star C L _ _ _ _ hh aa bb cc ab ac bc bh ch ra rb rc)
-  · have init := PhysicalSeedOccurrence.initial E C.sym C.ir initial
-    rcases init with ⟨k,hk,h⟩|⟨k,hk,h⟩
-    · exact Or.inl ⟨k,hk,by decide,by decide,h⟩
-    · exact Or.inr ⟨k,hk,by decide,by decide,h⟩
+  · obtain ⟨k,hk,occ⟩ := PhysicalSeedOccurrence.initial_path E C.sym C.ir initial
+    exact ⟨k,hk,by decide,by decide,occ⟩
+
+theorem classify_of_rows (rows : CertifiedRows) (E : V→V→Bool) (C : Laws E) : Star E ∨ Four E :=
+  classify_of_path_rows ⟨rows.path,rows.extensions⟩ E C
 
 end Erdos132.PhysicalTenGraph
+#print axioms Erdos132.PhysicalTenGraph.classify_of_path_rows
 #print axioms Erdos132.PhysicalTenGraph.classify_of_rows
