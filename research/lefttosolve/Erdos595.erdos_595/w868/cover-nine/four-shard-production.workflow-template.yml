@@ -1,0 +1,486 @@
+name: W868 complete finite positive certificate, four authenticated quarters
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-numeric-production-four.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w868-numeric-production-four
+  cancel-in-progress: false
+env:
+  SHARD_PRESET: production-four
+  OBJECT_MODE: public
+jobs:
+  q0:
+    runs-on: macos-15-intel
+    timeout-minutes: 345
+    outputs:
+      digest: ${{ steps.build.outputs.bundle_sha256 }}
+      attempt: ${{ steps.build.outputs.producer_attempt }}
+      artifact: ${{ steps.build.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-two-shard-plan.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the completed pinned certificate and cross-worker calibrations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/four_production_check.py --evidence evidence --github-gates
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the full q0 interval
+        id: build
+        timeout-minutes: 310
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py build \
+            --evidence evidence --out-dir out-q0 --preset "$SHARD_PRESET" --side q0 --jobs 4 --object-mode "$OBJECT_MODE"
+          cat out-q0/shard-result.json
+          echo "producer_attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=w868-production-four-q0-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Transfer the verified q0 bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: out-q0/shard-q0.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve q0 per-module compiler and source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q0-receipts-${{ github.run_attempt }}
+          path: |
+            out-q0/receipts/
+            out-q0/shard-result.json
+            out-q0/campaign/campaign.json
+            out-q0/campaign/shard-manifest.json
+            out-q0/interval-plan.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve completed public objects and their sources on failure
+        if: ${{ always() && steps.build.outcome != 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q0-recovery-${{ github.run_attempt }}
+          path: |
+            out-q0/kernel-project/W868Draft/
+            out-q0/kernel-project/.lake/build/lib/lean/W868Draft/*.olean
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+  q1:
+    runs-on: macos-15-intel
+    timeout-minutes: 345
+    outputs:
+      digest: ${{ steps.build.outputs.bundle_sha256 }}
+      attempt: ${{ steps.build.outputs.producer_attempt }}
+      artifact: ${{ steps.build.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-two-shard-plan.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the completed pinned certificate and cross-worker calibrations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/four_production_check.py --evidence evidence --github-gates
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the full q1 interval
+        id: build
+        timeout-minutes: 310
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py build \
+            --evidence evidence --out-dir out-q1 --preset "$SHARD_PRESET" --side q1 --jobs 4 --object-mode "$OBJECT_MODE"
+          cat out-q1/shard-result.json
+          echo "producer_attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=w868-production-four-q1-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Transfer the verified q1 bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: out-q1/shard-q1.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve q1 per-module compiler and source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q1-receipts-${{ github.run_attempt }}
+          path: |
+            out-q1/receipts/
+            out-q1/shard-result.json
+            out-q1/campaign/campaign.json
+            out-q1/campaign/shard-manifest.json
+            out-q1/interval-plan.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve completed public objects and their sources on failure
+        if: ${{ always() && steps.build.outcome != 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q1-recovery-${{ github.run_attempt }}
+          path: |
+            out-q1/kernel-project/W868Draft/
+            out-q1/kernel-project/.lake/build/lib/lean/W868Draft/*.olean
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+  q2:
+    needs: [q0]
+    runs-on: macos-15-intel
+    timeout-minutes: 345
+    outputs:
+      digest: ${{ steps.build.outputs.bundle_sha256 }}
+      attempt: ${{ steps.build.outputs.producer_attempt }}
+      artifact: ${{ steps.build.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-two-shard-plan.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the completed pinned certificate and cross-worker calibrations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/four_production_check.py --evidence evidence --github-gates
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the full q2 interval
+        id: build
+        timeout-minutes: 310
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py build \
+            --evidence evidence --out-dir out-q2 --preset "$SHARD_PRESET" --side q2 --jobs 4 --object-mode "$OBJECT_MODE"
+          cat out-q2/shard-result.json
+          echo "producer_attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=w868-production-four-q2-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Transfer the verified q2 bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: out-q2/shard-q2.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve q2 per-module compiler and source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q2-receipts-${{ github.run_attempt }}
+          path: |
+            out-q2/receipts/
+            out-q2/shard-result.json
+            out-q2/campaign/campaign.json
+            out-q2/campaign/shard-manifest.json
+            out-q2/interval-plan.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve completed public objects and their sources on failure
+        if: ${{ always() && steps.build.outcome != 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q2-recovery-${{ github.run_attempt }}
+          path: |
+            out-q2/kernel-project/W868Draft/
+            out-q2/kernel-project/.lake/build/lib/lean/W868Draft/*.olean
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+  q3:
+    needs: [q1]
+    runs-on: macos-15-intel
+    timeout-minutes: 345
+    outputs:
+      digest: ${{ steps.build.outputs.bundle_sha256 }}
+      attempt: ${{ steps.build.outputs.producer_attempt }}
+      artifact: ${{ steps.build.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-two-shard-plan.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the completed pinned certificate and cross-worker calibrations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/four_production_check.py --evidence evidence --github-gates
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the full q3 interval
+        id: build
+        timeout-minutes: 310
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py build \
+            --evidence evidence --out-dir out-q3 --preset "$SHARD_PRESET" --side q3 --jobs 4 --object-mode "$OBJECT_MODE"
+          cat out-q3/shard-result.json
+          echo "producer_attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=w868-production-four-q3-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - name: Transfer the verified q3 bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: out-q3/shard-q3.tar.gz
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - name: Preserve q3 per-module compiler and source receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q3-receipts-${{ github.run_attempt }}
+          path: |
+            out-q3/receipts/
+            out-q3/shard-result.json
+            out-q3/campaign/campaign.json
+            out-q3/campaign/shard-manifest.json
+            out-q3/interval-plan.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Preserve completed public objects and their sources on failure
+        if: ${{ always() && steps.build.outcome != 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-q3-recovery-${{ github.run_attempt }}
+          path: |
+            out-q3/kernel-project/W868Draft/
+            out-q3/kernel-project/.lake/build/lib/lean/W868Draft/*.olean
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+  join:
+    needs: [q0, q1, q2, q3]
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/experiments/
+            /research/math-fleet/workers/w868/ci/
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/cover-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-nine-packet.tar.gz
+            /research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-two-shard-plan.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Authenticate the completed pinned certificate and cross-worker calibrations
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/four_production_check.py --evidence evidence --github-gates
+      - name: Install the pinned Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PYTHON'
+          import hashlib
+          import pathlib
+          import sys
+          expected = "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          actual = hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest()
+          if actual != expected:
+              raise SystemExit("Pinned elan installer checksum mismatch")
+          PYTHON
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Receive the verified q0 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.q0.outputs.artifact }}
+          path: downloads/q0
+      - name: Receive the verified q1 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.q1.outputs.artifact }}
+          path: downloads/q1
+      - name: Receive the verified q2 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.q2.outputs.artifact }}
+          path: downloads/q2
+      - name: Receive the verified q3 bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ${{ needs.q3.outputs.artifact }}
+          path: downloads/q3
+      - name: Rehash imported objects and prove the complete table theorem with a traditional import probe
+        shell: bash
+        env:
+          Q0_SHA: ${{ needs.q0.outputs.digest }}
+          Q0_ATTEMPT: ${{ needs.q0.outputs.attempt }}
+          Q1_SHA: ${{ needs.q1.outputs.digest }}
+          Q1_ATTEMPT: ${{ needs.q1.outputs.attempt }}
+          Q2_SHA: ${{ needs.q2.outputs.digest }}
+          Q2_ATTEMPT: ${{ needs.q2.outputs.attempt }}
+          Q3_SHA: ${{ needs.q3.outputs.digest }}
+          Q3_ATTEMPT: ${{ needs.q3.outputs.attempt }}
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w868/experiments/nine_word_shards.py join \
+            --evidence evidence --out-dir joined --preset "$SHARD_PRESET" \
+            --q0 downloads/q0/shard-q0.tar.gz --q0-sha256 "$Q0_SHA" --q0-attempt "$Q0_ATTEMPT" \
+            --q1 downloads/q1/shard-q1.tar.gz --q1-sha256 "$Q1_SHA" --q1-attempt "$Q1_ATTEMPT" \
+            --q2 downloads/q2/shard-q2.tar.gz --q2-sha256 "$Q2_SHA" --q2-attempt "$Q2_ATTEMPT" \
+            --q3 downloads/q3/shard-q3.tar.gz --q3-sha256 "$Q3_SHA" --q3-attempt "$Q3_ATTEMPT"
+          cat joined/receipts/W868Draft-NineJoinOrdinaryProbe.stdout
+      - name: Preserve the final ordinary-import kernel closure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-production-four-joined-${{ github.run_attempt }}
+          path: |
+            joined/join-result.json
+            joined/receipts/
+            joined/kernel-project/W868Draft/
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30

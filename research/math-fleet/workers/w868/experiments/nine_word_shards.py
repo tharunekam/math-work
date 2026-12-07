@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile, export, and ordinarily re-import two disjoint numerical proof shards.
+"""Compile, export, and ordinarily re-import disjoint numerical proof shards.
 
 The production join alone exposes all_cores. The 64..66 canary uses the
 identical transfer protocol but can expose only a theorem with both bounds.
@@ -27,7 +27,26 @@ COVER = "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine"
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
 COMPILER = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 TOTAL = 14664
-PRESETS = {"canary": (64, 65, 66), "production": (0, 6875, TOTAL)}
+PRESETS = {"canary": (64, 65, 66), "production": (0, 6875, TOTAL),
+           "production-four": (0, 3137, 6875, 10776, TOTAL)}
+ALL_SIDES = ("left", "right", "q0", "q1", "q2", "q3")
+
+
+def is_production(preset: str) -> bool:
+    return preset in ("production", "production-four")
+
+
+def side_labels(preset: str) -> tuple[str, ...]:
+    return ("q0", "q1", "q2", "q3") if preset == "production-four" else ("left", "right")
+
+
+def side_bounds(preset: str, side: str) -> tuple[int, int]:
+    labels = side_labels(preset)
+    if side not in labels:
+        raise ValueError(f"Unexpected side {side!r} for {preset!r}")
+    i = labels.index(side)
+    return PRESETS[preset][i:i+2]
+
 CERTIFICATE = "8cfeeee9ece3ead3c4d57131fb30313cbef23c13c1f624de5ca9f1b7dc589abf"
 TABLE = "a094c28ddb94931121ca6c6d98e81a22c6e84c12eb29817b1b447dbdc4cba3a9"
 TABLE_MODULE = "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
@@ -299,13 +318,12 @@ def export_bundle(args, checker, out: Path, base: Path, head: str, tool_hashes: 
 
 def build_shard(args) -> dict:
     repo, out, head, checker, checker_path, campaign_path, planner_path, tools = context(args)
-    lo, split, hi = PRESETS[args.preset]
-    start, stop = (lo, split) if args.side == "left" else (split, hi)
+    start, stop = side_bounds(args.preset, args.side)
     logs = out / "logs"
     logs.mkdir()
     plan_sha = None
     extra = []
-    if args.preset == "production":
+    if is_production(args.preset):
         campaign = load_python(campaign_path, "w868_campaign")
         inp = out / "plan-inputs"
         inp.mkdir()
@@ -320,7 +338,7 @@ def build_shard(args) -> dict:
     base = out / "campaign"
     run([sys.executable, str(campaign_path), "--evidence", str(repo), "--out-dir", str(base),
          "--start", str(start), "--count", str(stop-start),
-         "--batch-size", "32" if args.preset == "production" else "1",
+         "--batch-size", "32" if is_production(args.preset) else "1",
          "--generate-only", *extra], out, logs / "generate.stdout", checker)
     numeric = json_at(base / "numeric-manifest.json")
     generation = json_at(base / "campaign.json")
@@ -348,8 +366,7 @@ def build_shard(args) -> dict:
 
 
 def expect_root(preset: str, side: str) -> dict:
-    a, b, c = PRESETS[preset]
-    lo, hi = (a, b) if side == "left" else (b, c)
+    lo, hi = side_bounds(preset, side)
     return {"start": lo, "stop": hi, "module": f"W868Draft.NineShard{lo}To{hi}",
             "theorem": f"W868.NineMasks.Shards.checked_{lo}_{hi}", "type": contract(lo, hi)}
 
@@ -391,9 +408,9 @@ def unpack(path: Path, expected_sha: str, destination: Path) -> tuple[dict, dict
 
 
 def check_import_bundle(meta: dict, files: dict, checker, head: str, tool_hashes: dict,
-                        preset: str, side: str) -> dict:
+                        preset: str, side: str, producer_attempt: str | None = None) -> dict:
     root = expect_root(preset, side)
-    expected_plan = PLAN if preset == "production" else None
+    expected_plan = PLAN if is_production(preset) else None
     require(meta["schema_version"] == 1 and meta["status"] == "STRICT_SHARD_VERIFIED"
             and meta["root"] == root and meta["preset"] == preset and meta["side"] == side,
             "Wrong shard domain/root contract")
@@ -406,8 +423,16 @@ def check_import_bundle(meta: dict, files: dict, checker, head: str, tool_hashes
             "Frozen proof corpus differs")
     origin = meta["hosted_context"]
     if os.environ.get("GITHUB_ACTIONS") == "true":
-        for key in ("GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"):
+        for key in ("GITHUB_REPOSITORY", "GITHUB_SHA", "GITHUB_RUN_ID"):
             require(origin.get(key) == os.environ.get(key), "Bundle not from the same hosted run: " + key)
+        current = os.environ.get("GITHUB_RUN_ATTEMPT", "")
+        expected_attempt = current
+        if preset == "production-four" and producer_attempt is not None:
+            require(current.isdecimal() and producer_attempt.isdecimal()
+                    and 1 <= int(producer_attempt) <= int(current), "Invalid independent producer attempt")
+            expected_attempt = producer_attempt
+        require(origin.get("GITHUB_RUN_ATTEMPT") == expected_attempt,
+                "Bundle differs from its independently supplied workflow attempt")
     manifest = json_at(files["evidence/input-manifest.json"])
     run_info = json_at(files["evidence/run.json"])
     summary = json_at(files["evidence/summary.json"])
@@ -524,11 +549,18 @@ def join(args) -> dict:
     platforms = []
     modes = []
     roots = {}
-    for side in ("left", "right"):
+    labels = side_labels(args.preset)
+    for extra in set(ALL_SIDES) - set(labels):
+        require(all(getattr(args, extra+suffix, None) is None for suffix in ("", "_sha256", "_attempt")),
+                "Unexpected additional producer " + extra)
+    for side in labels:
+        require(getattr(args, side, None) is not None and getattr(args, side + "_sha256", None) is not None,
+                "Missing independently identified producer: " + side)
         path = getattr(args, side).resolve()
         expected = getattr(args, side + "_sha256")
         meta, members = unpack(path, expected, out / ("input-" + side))
-        roots[side] = check_import_bundle(meta, members, checker, head, tools, args.preset, side)
+        roots[side] = check_import_bundle(meta, members, checker, head, tools, args.preset, side,
+                                            getattr(args, side + "_attempt", None))
         origin_sha[side] = expected
         platforms.append(meta["platform"])
         modes.append(meta["object_mode"])
@@ -546,9 +578,9 @@ def join(args) -> dict:
                     dest.parent.mkdir(parents=True, exist_ok=True)
                     os.link(members[key], dest)
                     registered[(name, suffix)] = signature
-    require(modes[0] == modes[1] and modes[0] in {"public", "all"}, "Shard object modes differ")
+    require(len(set(modes)) == 1 and modes[0] in {"public", "all"}, "Shard object modes differ")
     for field in ("system", "machine"):
-        require(platforms[0][field] == platforms[1][field], "Incompatible binary platforms")
+        require(len({p[field] for p in platforms}) == 1, "Incompatible binary platforms")
     import platform
     require((platforms[0]["system"], platforms[0]["machine"]) == (platform.system(), platform.machine()),
             "Final reader platform differs from producing kernels")
@@ -568,7 +600,27 @@ def join(args) -> dict:
             and hpath.read_text(encoding="utf-8").strip() == COMPILER,
             "Final reader is not the exact required Lean compiler")
     compiler = dict(toolchain=TOOLCHAIN, version=version, commit=COMPILER)
-    name, theorem, source, probe = join_source(args.preset, roots["left"], roots["right"])
+    intermediate = []
+    if args.preset == "production-four":
+        halves = []
+        for lo_id, hi_id in (("q0", "q1"), ("q2", "q3")):
+            left, right = roots[lo_id], roots[hi_id]
+            lo, hi = left["start"], right["stop"]
+            require(left["stop"] == right["start"], "Misaligned quarter roots")
+            short = f"checked_{lo}_{hi}"
+            ns = "W868.NineMasks.QuarterHalves"
+            middle = dict(start=lo, stop=hi, module=f"W868Draft.NineQuarterHalf{lo}To{hi}",
+                          theorem=ns + "." + short)
+            require(middle["module"] not in sources, "Supplied producer already claims an intermediate join")
+            piece = branch_source(ns, short, lo, hi, left, right)
+            rc = compile_one(checker, project, objects, receipt_dir, env, middle["module"],
+                             piece, [middle["theorem"]], compiler, head)
+            intermediate.append(rc)
+            halves.append(middle)
+        # Reuse the exact two-half production proof and traditional import interface.
+        name, theorem, source, probe = join_source("production", *halves)
+    else:
+        name, theorem, source, probe = join_source(args.preset, roots["left"], roots["right"])
     require(name not in sources, "Input contained the final theorem module already")
     first = compile_one(checker, project, objects, receipt_dir, env, name, source, [theorem], compiler, head)
     legacy = compile_one(checker, project, objects, receipt_dir, env, "W868Draft.NineJoinOrdinaryProbe",
@@ -576,7 +628,7 @@ def join(args) -> dict:
     for (mod, suffix), checksum in registered.items():
         require(file_sha(objects / module_rel(mod).with_suffix(suffix)) == checksum,
                 "Imported compiler object changed during final replay")
-    result = {"status": "ALL_NUMERIC_CORES_KERNEL_VERIFIED" if args.preset == "production"
+    result = {"status": "ALL_NUMERIC_CORES_KERNEL_VERIFIED" if is_production(args.preset)
               else "BOUNDED_TRANSFER_CANARY_KERNEL_VERIFIED",
               "preset": args.preset, "interval": list(PRESETS[args.preset]),
               "evidence_commit": head, "compiler": compiler, "tool_hashes": tools,
@@ -585,11 +637,17 @@ def join(args) -> dict:
               "object_sha256_by_path": {str(module_rel(n).with_suffix(s)): v
                                        for (n, s), v in sorted(registered.items())},
               "root_module": name, "root_theorem": theorem, "root_receipt": first,
-              "legacy_ordinary_import_receipt": legacy, "graph_result_verified": False,
+              "legacy_ordinary_import_receipt": legacy, "intermediate_join_receipts": intermediate,
+              "graph_result_verified": False,
               "finished_at": utc()}
     write_json(out / "join-result.json", result)
+    if args.preset == "production-four":
+        for rc in [*intermediate, first, legacy]:
+            raw_receipt = json.dumps(rc, ensure_ascii=False, indent=2) + "\n"
+            checker.emit_record("W868_IMPORTED_JOIN_RECEIPT",
+                                {"sha256": sha(raw_receipt.encode()), "receipt_json": raw_receipt})
     return {k: v for k, v in result.items()
-            if k not in {"root_receipt", "legacy_ordinary_import_receipt",
+            if k not in {"root_receipt", "legacy_ordinary_import_receipt", "intermediate_join_receipts",
                          "source_sha256_by_module", "object_sha256_by_path"}}
 
 
@@ -602,14 +660,15 @@ def main() -> int:
         cmd.add_argument("--evidence", type=Path, required=True)
         cmd.add_argument("--out-dir", type=Path, required=True)
         cmd.add_argument("--preset", choices=sorted(PRESETS), required=True)
-    make.add_argument("--side", choices=["left", "right"], required=True)
+    make.add_argument("--side", choices=ALL_SIDES, required=True)
     make.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     make.add_argument("--generate-only", action="store_true")
     make.add_argument("--object-mode", choices=["public", "all"], default="public",
                       help="All retains every receipt-bound private/server/IR companion too")
-    for side in ("left", "right"):
-        finish.add_argument("--" + side, type=Path, required=True, help="Bundle file, not a directory")
-        finish.add_argument("--" + side + "-sha256", required=True,
+    for side in ALL_SIDES:
+        finish.add_argument("--" + side, type=Path, help="Bundle file, not a directory")
+        finish.add_argument("--" + side + "-attempt", help="Independent producer job run-attempt output")
+        finish.add_argument("--" + side + "-sha256",
                             help="Independent digest emitted by the producing job (e.g. needs.job.outputs)")
     args = p.parse_args()
     try:

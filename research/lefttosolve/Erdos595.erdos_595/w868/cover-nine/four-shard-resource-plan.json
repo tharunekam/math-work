@@ -1,0 +1,87 @@
+{
+  "status": "PREPARED_RESOURCE_PLAN_NOT_A_COMPILER_RESULT",
+  "basis": "Strict Lean 4.33.1: run 47775786337 (source 1cb4b896d2bd4d5865ce5c0ca19fa3052c9f152b; compiled receipts 779b6fadeaa4b54f8219363f0d9354e6c631ac8a). The original case/row data, per-core proof emitters and contiguous 573-batch schedule are unchanged.",
+  "original_score_plan_sha256": "988db07e54f772ef27517e108f1f06b1b3c177c2092f4fff8b8a643d11b59206",
+  "quarters": [
+    {
+      "side": "q0",
+      "start": 0,
+      "stop": 3137,
+      "cores": 3137,
+      "numerical_batches": 154,
+      "internal_range_and_root_modules": 154,
+      "scores_ms": 19020767,
+      "weight_entries": 48302,
+      "isolated_heavy_pivots": 27,
+      "greedy_four_lane_hours_at_representative_calibration": 2.668,
+      "scenario_hours_assuming_50pct_slowdown_and_30min_other_work": 4.502
+    },
+    {
+      "side": "q1",
+      "start": 3137,
+      "stop": 6875,
+      "cores": 3738,
+      "numerical_batches": 146,
+      "internal_range_and_root_modules": 146,
+      "scores_ms": 18923540,
+      "weight_entries": 45969,
+      "isolated_heavy_pivots": 12,
+      "greedy_four_lane_hours_at_representative_calibration": 2.656,
+      "scenario_hours_assuming_50pct_slowdown_and_30min_other_work": 4.484
+    },
+    {
+      "side": "q2",
+      "start": 6875,
+      "stop": 10776,
+      "cores": 3901,
+      "numerical_batches": 138,
+      "internal_range_and_root_modules": 138,
+      "scores_ms": 19043607,
+      "weight_entries": 44988,
+      "isolated_heavy_pivots": 3,
+      "greedy_four_lane_hours_at_representative_calibration": 2.675,
+      "scenario_hours_assuming_50pct_slowdown_and_30min_other_work": 4.513
+    },
+    {
+      "side": "q3",
+      "start": 10776,
+      "stop": 14664,
+      "cores": 3888,
+      "numerical_batches": 135,
+      "internal_range_and_root_modules": 135,
+      "scores_ms": 18949464,
+      "weight_entries": 43642,
+      "isolated_heavy_pivots": 0,
+      "greedy_four_lane_hours_at_representative_calibration": 2.668,
+      "scenario_hours_assuming_50pct_slowdown_and_30min_other_work": 4.502
+    }
+  ],
+  "totals": {
+    "cores": 14664,
+    "partition_batches": 573,
+    "cost_score_seconds": 75937.378
+  },
+  "observed": {
+    "representative_range": [
+      13184,
+      13216
+    ],
+    "representative_plan_score_seconds": 150.158,
+    "representative_wall_seconds": 300.649814,
+    "representative_peak_bytes": 833335296,
+    "heavy_range": [
+      879,
+      880
+    ],
+    "heavy_plan_score_seconds": 201.895,
+    "heavy_wall_seconds": 225.868158,
+    "heavy_peak_bytes": 658841600
+  },
+  "scheduler": "At most two producers active; four Lean processes per producer. Two waves. No hold on an unused third or fourth paid generator at the same time.",
+  "hard_limits": {
+    "producer_job_minutes": 345,
+    "kernel_step_minutes": 310,
+    "final_join_minutes": 90
+  },
+  "scope": "This is a resource scenario, not an upper bound. It includes a heuristic 50% further slowdown plus 30 minutes for source generation, generic modules, range assembly and packaging. A failed producer can be resumed as a job from the same workflow run; successful producer artifacts are retained separately. The final reader requires authentic per-producer digest and run-attempt metadata, identical overlapping objects, and exact pinned kernel output."
+}
