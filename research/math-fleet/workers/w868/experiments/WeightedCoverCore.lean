@@ -81,9 +81,11 @@ theorem weighted_list {C : Type u} {A : Type v} {blocks : A → C → Bool}
     (price : ∀ s ∈ xs, (charge blocks s colors : Int) ≤ scale * (cost s : Int) + offset)
     (excess : scale * (budget : Int) + offset * (xs.length : Int) < (mass colors : Int)) :
     ∃ c, pool c ∧ ∀ s ∈ xs, blocks s c = false := by
-  by_contra missing
+  apply Classical.byContradiction
+  intro missing
   have hit (p : C × Nat) (inside : p ∈ colors) : ∃ s ∈ xs, blocks s p.1 = true := by
-    by_contra nobody
+    apply Classical.byContradiction
+    intro nobody
     apply missing
     refine ⟨p.1,valid p inside,?_⟩
     intro s mem

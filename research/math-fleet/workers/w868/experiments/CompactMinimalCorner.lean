@@ -1,4 +1,7 @@
-import Mathlib.Topology.Algebra.Semigroup
+module
+public import Mathlib.Topology.Algebra.Semigroup
+
+@[expose] public section
 
 namespace W868.CompactCorner
 
