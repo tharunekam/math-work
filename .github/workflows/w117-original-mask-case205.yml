@@ -1,0 +1,66 @@
+name: W117 original canonical bit-mask certificate for previous signed case 205
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-original-mask-case205.yml']
+permissions:
+  contents: read
+jobs:
+  verified:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9009b78ec9f3f6bf3ea30e60e7772aa801781098
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/eight.zip
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the toolchain and original-source geometry
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          test "$(git -C source rev-parse HEAD)" = "9009b78ec9f3f6bf3ea30e60e7772aa801781098"
+          test "$(git -C formal rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export GITHUB_SHA=9009b78ec9f3f6bf3ea30e60e7772aa801781098
+          cd formal
+          lean --version
+          lake exe cache get Mathlib.Tactic
+          verified="$root/verified"
+          mkdir "$verified"
+          cp "$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/HistoricalRUPBase.lean" "$verified/"
+          cp "$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/bitboard"/*.lean "$verified/"
+          export LEAN_PATH="$verified:${LEAN_PATH:-}"
+          archive="$root/source/research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original/eight.zip"
+          printf '%s  %s\n' c1af887febfca8d32cc60ca603e06960e08c4feb303a0950d6fef28f45faa755 "$archive" | sha256sum -c -
+          unzip -p "$archive" formal/KernelBridge.olean > "$verified/KernelBridge.olean"
+          lake env bash -c 'cd "$1" && python3 "$2" HistoricalRUPBase MaskRUP OriginalMaskRUP Mask205Sample Mask205Full CanonicalMask205' _ "$verified" "$root/source/research/math-fleet/workers/w117/ap-only-eight/compile_module.py"
+          python3 - "$verified" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          root=Path(sys.argv[1])
+          data=json.loads((root/"CanonicalMask205.json").read_text())
+          assert data["exit"]==0 and "W117MaskBound205.original" in data["stdout"]
+          assert data["object_sha256"]==hashlib.sha256((root/"CanonicalMask205.olean").read_bytes()).hexdigest()
+          print("GENUINE original canonical signed case 205",data["source_sha256"],data["object_sha256"])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-mask-rup-case205
+          path: verified/
