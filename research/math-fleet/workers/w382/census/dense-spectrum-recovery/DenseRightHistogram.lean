@@ -1,5 +1,4 @@
 import DenseRightResults
-import SpectrumListChecks
 
 namespace Erdos142Interval90.DenseRightSpectrum.Checked
 open FourTermInterval FourTermInterval.Extrema
