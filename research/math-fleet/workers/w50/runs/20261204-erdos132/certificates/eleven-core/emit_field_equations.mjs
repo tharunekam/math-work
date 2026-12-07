@@ -11,4 +11,8 @@ const fspec=new Map(JSON.parse(read('exact-projective-fields.json')).map(item=>[
 const words=new Map(read('../models.tsv').trim().split('\n').map(l=>l.trim().split(/\s+/)).map(([i,tag,n,w])=>[Number(i),w]));
 const folder=process.argv[2];
 fs.mkdirSync(folder,{recursive:true});
+if(process.argv.includes('--per-root')){
+  for(const g of gs)fs.writeFileSync(folder+'/Root'+g.id+'.lean',emitSpectrumLean(g,fspec.get(g.id),words.get(g.id)));
+  process.exit(0);
+}
 for(let i=0;i<gs.length;i+=8){const block=gs.slice(i,i+8);const name='SpectrumRoots'+block[0].id+'To'+block.at(-1).id+'.lean';const source=block.map((g,j)=>{const data=emitSpectrumLean(g,fspec.get(g.id),words.get(g.id));return j?data.replace(/^import SpectrumDimensions\n\n/,''):data;}).join('\n');fs.writeFileSync(folder+'/'+name,source);}
