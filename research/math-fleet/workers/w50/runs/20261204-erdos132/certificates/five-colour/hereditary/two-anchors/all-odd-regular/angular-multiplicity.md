@@ -1,0 +1,11 @@
+# Quotient multiplicities and the two-thirds period bound
+
+Let A be a finite planar set of n≥5 sites. Let B contain h sites of A on one positive-radius circle, with 3h>2n. If A has at most one rare distance, AngularChordMultiplicity.dense_circle_period recovers a regular N-gon of the same center and radius, with h≤N≤n, containing B and having exactly the same set of chord lengths as B. The stronger ambient theorem that A itself has two rare distances still depends on handling the exterior sites.
+
+For a directed unit quotient q distinct from its inverse, each occurrence between translated sites u and qu gives one unordered pair at chord length r·|q−1|. The two ordered orientations from distinct occurrences are disjoint, precisely because q≠q⁻¹. Every such pair remains in A. This transfers the W50 lower bound 2h−|X/X| for the number of quotient representations to unordered physical multiplicities.
+
+Suppose a label of A is carried by only one pair and 2h−|X/X|≥2. If that label occurs in B, all its angular representatives must be self-inverse; otherwise the representations give at least two pairs. Each label has at most two inverse-related angular directions, so the singleton label uses at most one. If the label is absent from B it uses zero. Counting identity separately now gives |X/X|≤2s, where s is the number of ambient physical lengths.
+
+The ordinary bound |X/X|≤2s+1 and the pair budget give |X/X|≤n, except possibly when n is even, s=n/2 and |X/X|=n+1. At that boundary the weighted budget leaves at most one pair for the unique rare label, while the two-thirds density gives 2h−|X/X|≥2. The sharpened bound rules out the exception. The subgroup argument then applies because 2|X/X|≤2n<3h. The source directly reuses the immutable FrequencyBudget, OddRareMass and CircleMajority declarations.
+
+Independent integer replay checks 1,017,912 non-self-inverse angular directions over 38,970 normalized circle subsets. It checks 155,880 actual ambient planar configurations, obtaining 97,238 strict lower bounds after adding exterior sites and 1,056 nonvacuous heavy singleton cases. The improved 2s estimate is attained in 120 of those cases. The replay records squared coordinate differences and exact rational complex quotients, with the common integer radius-squared denominator. The universal Lean receipt is tracked separately.

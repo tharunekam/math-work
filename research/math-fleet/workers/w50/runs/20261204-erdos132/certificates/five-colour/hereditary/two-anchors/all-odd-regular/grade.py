@@ -9,7 +9,7 @@ import sys
 
 here = Path(__file__).resolve().parent
 manifest = json.loads((here / "modules.json").read_text(encoding="utf8"))
-repos = {key: Path(os.environ["GITHUB_WORKSPACE"], key) for key in ("paper", "research")}
+repos = {key: Path(os.environ["GITHUB_WORKSPACE"], key) for key in ("paper", "research", "majority")}
 target = Path(sys.argv[1]).resolve()
 target.mkdir(parents=True, exist_ok=True)
 env = dict(os.environ)

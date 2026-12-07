@@ -62,7 +62,7 @@ theorem old_code_mem (s : Row) [Fact s.prime.Prime] (one : root s s.order=1)
     {j : ℕ} (hj : j<s.order) (pos : j∈oldIndices s) :
     (2-root s j-(root s j)⁻¹).val∈oldCodes s := by
   have hu : (1 : ZMod s.prime).val=1 :=
-    ZMod.val_one'' s.prime (Fact.out : s.prime.Prime).ne_one
+    ZMod.val_one'' (Fact.out : s.prime.Prime).ne_one
   have prod := pair_product s one hj
   rw [pair_inverse s one hj] at prod
   have chord : (1-root s j)*(1-(root s j)⁻¹)=2-root s j-(root s j)⁻¹ := by

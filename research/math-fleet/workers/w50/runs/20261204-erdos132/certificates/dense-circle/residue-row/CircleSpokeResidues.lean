@@ -54,7 +54,7 @@ theorem pinned_y (x y d : ZMod p) (nz : d≠0) (pin : (x-1)*(y-1)=d) :
     apply nx
     calc
       x=(x.val:ZMod p) := (ZMod.natCast_zmod_val x).symm
-      _=1 := by rw [h]; simp
+      _=1 := by simp [h]
   refine ⟨hn,?_⟩
   rw [pinned_value x d nx,←pin]
   congr 1
@@ -68,8 +68,8 @@ theorem ordinary (s : Row) [Fact s.prime.Prime] (x y : ZMod s.prime)
     rintro ⟨hx,hy⟩
     apply center
     apply Prod.ext
-    · exact (ZMod.natCast_zmod_val x).symm.trans (by rw [hx]; simp)
-    · exact (ZMod.natCast_zmod_val y).symm.trans (by rw [hy]; simp)
+    · exact (ZMod.natCast_zmod_val x).symm.trans (by simp [hx])
+    · exact (ZMod.natCast_zmod_val y).symm.trans (by simp [hy])
   have unequal : x.val*y.val%s.prime≠1 := by
     intro h
     apply off

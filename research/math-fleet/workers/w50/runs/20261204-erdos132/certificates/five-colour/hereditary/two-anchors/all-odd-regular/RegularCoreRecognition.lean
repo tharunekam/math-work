@@ -12,16 +12,16 @@ open scoped Classical
 
 noncomputable def relative (o x : Plane) : ℂ := chart.symm x-chart.symm o
 
-private theorem relative_inj (o : Plane) : Function.Injective (relative o) := by
+theorem relative_inj (o : Plane) : Function.Injective (relative o) := by
   intro x y h
   apply chart.symm.injective
   change chart.symm x-chart.symm o=chart.symm y-chart.symm o at h
   linear_combination h
 
-private theorem relative_norm (o x : Plane) : ‖relative o x‖=dist o x := by
+theorem relative_norm (o x : Plane) : ‖relative o x‖=dist o x := by
   rw [relative,←dist_eq_norm,chart.symm.dist_map,dist_comm]
 
-private theorem relative_chord (o x y : Plane) : ‖relative o x-relative o y‖=dist x y := by
+theorem relative_chord (o x y : Plane) : ‖relative o x-relative o y‖=dist x y := by
   have h : relative o x-relative o y=chart.symm x-chart.symm y := by dsimp [relative];ring
   rw [h,←dist_eq_norm,chart.symm.dist_map]
 
