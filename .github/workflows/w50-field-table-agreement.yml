@@ -4,6 +4,12 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldFivePhysical.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldMaximalCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCoreContext.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRootExcluded.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/excluded-cores/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_physical_exclusions.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/gram-binding/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/physical-cores/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/field-equations/**
@@ -55,6 +61,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
             cleanup/issue84-divisor-density-proof-review/checker
       - name: Load pinned Lean
         run: |
@@ -72,6 +79,8 @@ jobs:
           root=research/math-fleet/workers/w50/runs/20261204-erdos132
           node "$root/certificates/eleven-core/emit_primitive_fields.mjs"
           node "$root/certificates/eleven-core/emit_gram_binding.mjs"
+          node "$root/certificates/eleven-core/emit_physical_exclusions.mjs"
+          git diff --exit-code -- "$root/certificates/eleven-core/excluded-cores"
           git diff --exit-code -- "$root/certificates/eleven-core/gram-binding" "$root/certificates/eleven-core/physical-cores"
           git diff --exit-code -- "$root/certificates/eleven-core/primitive"
           python3 "$root/certificates/eleven-core/emit_table_links.py"
@@ -140,6 +149,34 @@ jobs:
           bindings=(FieldGramPage*.lean)
           actual=(FieldPhysicalPage*.lean)
           lake env python3 "../$root/checks/grade-eleven-fields.py" PlanarGram MixedGram PatternSoundness ReflectedSparseCore ReflectedGramCore NineSpectrumCore SpectrumDimensions ReflectedSparseSoundness ReflectedGramSoundness SpectrumGeometry FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily FieldSpokePlane FieldSpokePlaneRows FieldReparamReal FieldReparamRoot FieldPrimitiveReal FieldHomogeneous FieldPrimitivePlane FieldHomogeneousCore FieldGramBinding FieldGramBindingReal FieldGramPhysical FieldGramNormalized "${roots[@]%.lean}" "${bindings[@]%.lean}" "${actual[@]%.lean}"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c1a53355e87d4b3de385e529134a803bd289bb2c
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Prove each concrete eleven-site exclusion from the original physical context
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          git -C upstream rev-parse HEAD > receipt/upstream.txt
+          mkdir -p formal/OMAStatements
+          cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
+          cp "$root"/finite/{ExtensionAnchors,FieldSpokePlaneIdentify,FieldSpokePlaneWord,FieldSpokePlaneTrial,FieldSpokePlaneOld,FieldSpoke5434,FieldSpokePlaneCover,FieldSpokePlaneComplete,FieldQuotaSites,FieldQuotaGeometry,FieldQuotaCounts,FieldQuotaEnumerated,FieldQuotaPhysicalPairs,FieldQuotaOrient,FieldTablesReal,FieldTablesPalette,FieldTablesDiameter,FieldTablesPhysical,FieldTablesDecode,FieldTablesMeasured,FieldTablesLabels,FieldTablesCorePairs,FieldTablesPrefix,FieldTablesSplit,FieldRegisteredGeometry,FieldRegisteredActual,FieldFivePhysical,FieldCoreContext,FieldMaximalCore,FieldRootExcluded}.lean formal/
+          cp "$root"/incidence/CollinearPopular*.lean formal/
+          for ((i=5*SHARD; i<5*SHARD+5; i++)); do
+            page=$(printf '%02d' "$i")
+            cp "$root/certificates/eleven-core/excluded-cores/FieldExcludedPage$page.lean" formal/
+          done
+          cd formal
+          lake env lean -j1 -s 65536 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../receipt/canonical-statement.log
+          terminal=(FieldExcludedPage*.lean)
+          lake env python3 "../$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine ExtensionAnchors FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredGeometry FieldRegisteredActual FieldFivePhysical FieldCoreContext FieldMaximalCore FieldRootExcluded "${terminal[@]%.lean}"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
