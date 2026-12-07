@@ -15,7 +15,7 @@ sys.path.insert(0, str(worker / "census"))
 from native_project import configure
 
 stock, version, _ = configure(build, prior, executable)
-requested = sys.argv[4] if len(sys.argv) > 4 else "OpposedCapacityCNF"
+requested = sys.argv[4] if len(sys.argv) > 4 else "CentralWindowCNF"
 records = []
 sources = {}
 checked = set()
@@ -36,6 +36,9 @@ namespaces = {
 if requested == "SharpWitnesses":
     exports = {"SharpWitnesses": ["examples"]}
     namespaces = {"SharpWitnesses": "SharpWitnesses"}
+elif requested == "CentralWindowCNF":
+    exports["CentralWindowCNF"] = ["preceding_bound", "clause_sound", "incompatible_of_unsat"]
+    namespaces["CentralWindowCNF"] = "CentralWindowCNF"
 elif requested != "OpposedCapacityCNF":
     raise ValueError("Unknown audit target "+requested)
 

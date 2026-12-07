@@ -1,4 +1,4 @@
-name: Check the two-half SAT encoding and interval-capacity clauses
+name: Check the two-half SAT encoding with windows across its midpoint
 on:
   push:
     branches: [research/math-fleet/w382]
@@ -7,7 +7,9 @@ on:
       - 'research/math-fleet/workers/w382/census/opposed20/OpposedCNF.lean'
       - 'research/math-fleet/workers/w382/census/opposed20/CapacityClause.lean'
       - 'research/math-fleet/workers/w382/census/opposed20/OpposedCapacityCNF.lean'
+      - 'research/math-fleet/workers/w382/census/opposed20/CentralWindowCNF.lean'
       - 'research/math-fleet/workers/w382/census/opposed20/capacity/check.py'
+      - 'research/math-fleet/workers/w382/census/opposed20/capacity/*window*'
 concurrency:
   group: w382-opposed-capacity
   cancel-in-progress: true
@@ -31,6 +33,7 @@ jobs:
             research/math-fleet/workers/w382/census
             research/math-fleet/workers/w382/lean
             research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/checker
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: prior
@@ -54,7 +57,9 @@ jobs:
           "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           & $compiler --version
           if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
-      - name: Compile the exact source closure and audit nine exports
+      - name: Regenerate all crossing clauses and check the finite regressions
+        run: node current/research/math-fleet/workers/w382/census/opposed20/capacity/crossing_window.mjs crossing.cnf
+      - name: Compile the exact source closure and audit twelve exports
         shell: pwsh
         run: |
           python current/research/math-fleet/workers/w382/census/opposed20/capacity/check.py build prior/research/math-fleet/workers/w128 "$env:W382_LEAN"
