@@ -10,28 +10,30 @@ abbrev Vertex := Fin 11
 abbrev Hue := Fin 5
 
 /-- The colour of an unordered edge, using the same packed upper triangle
-as the eleven-point deletion catalogue. -/
-def hue (word : Nat) (i j : Vertex) : Hue :=
+as the finite deletion catalogues. -/
+def hue {n : Nat} (word : Nat) (i j : Fin n) : Hue :=
   let a := min i.val j.val
   let b := max i.val j.val
-  ⟨word / 5^(a*(22-a-1)/2+(b-a-1)) % 5, Nat.mod_lt _ (by decide)⟩
+  ⟨word / 5^(a*(2*n-a-1)/2+(b-a-1)) % 5, Nat.mod_lt _ (by decide)⟩
 
-structure Realization (word : Nat) where
-  point : Vertex → Plane
+structure Configuration (n word : Nat) where
+  point : Fin n → Plane
   value : Hue → ℝ
   injective : Function.Injective point
   edge : ∀ i j, i≠j → sqDist (point i) (point j)=value (hue word i j)
 
-def Framed {word : Nat} (r : Realization word) : Prop :=
-  ∃ a b c : Vertex, ∃ L : ℝ, 0<L ∧
+abbrev Realization (word : Nat) := Configuration 11 word
+
+def Framed {n word : Nat} (r : Configuration n word) : Prop :=
+  ∃ a b c : Fin n, ∃ L : ℝ, 0<L ∧
     sqDist (r.point a) (r.point b)=L ∧ sqDist (r.point a) (r.point c)=L ∧
     sqDist (r.point b) (r.point c)=L ∧
     ∀ h : Hue, ∃ k : Code, r.value h=L*(palette k : ℝ)
 
-structure Model {word : Nat} (r : Realization word) where
-  a : Vertex
-  b : Vertex
-  c : Vertex
+structure Model {n word : Nat} (r : Configuration n word) where
+  a : Fin n
+  b : Fin n
+  c : Fin n
   L : ℝ
   positive : 0<L
   ab : sqDist (r.point a) (r.point b)=L
@@ -39,10 +41,10 @@ structure Model {word : Nat} (r : Realization word) where
   bc : sqDist (r.point b) (r.point c)=L
 
 namespace Model
-variable {word : Nat} {r : Realization word}
+variable {n word : Nat} {r : Configuration n word}
 noncomputable section
 
-def start (r : Realization word) (a b c : Vertex)
+def start (r : Configuration n word) (a b c : Fin n)
     (data : a≠b ∧ a≠c ∧ b≠c ∧ hue word a c=hue word a b ∧ hue word b c=hue word a b) : Model r where
   a := a
   b := b
@@ -54,7 +56,7 @@ def start (r : Realization word) (a b c : Vertex)
   bc := (r.edge b c data.2.2.1).trans ((congrArg r.value data.2.2.2.2).trans (r.edge a b data.1).symm)
 
 def image (m : Model r) (z : Coord) : Plane := put (r.point m.a) (r.point m.b) (r.point m.c) z
-def Loc (m : Model r) (i : Vertex) (z : Coord) : Prop := r.point i=m.image z
+def Loc (m : Model r) (i : Fin n) (z : Coord) : Prop := r.point i=m.image z
 
 theorem first (m : Model r) : m.Loc m.a (0,0) := by simp [Loc,image]
 theorem second (m : Model r) : m.Loc m.b (1,0) := by simp [Loc,image]
@@ -69,7 +71,7 @@ private theorem ordinary {x y z : Plane} (e : sqDist x z=sqDist y z) : dist x z=
 
 /-- Equal pairs of radii force the second common point of two circles.
 All numerical inputs to the step concern vertex indices or lattice integers. -/
-theorem reflect_at (m : Model r) {v a b w : Vertex} {av bv wv vv : Coord}
+theorem reflect_at (m : Model r) {v a b w : Fin n} {av bv wv vv : Coord}
     (ha : m.Loc a av) (hb : m.Loc b bv) (hw : m.Loc w wv)
     (check : a≠b ∧ v≠w ∧ v≠a ∧ v≠b ∧ w≠a ∧ w≠b ∧
       hue word v a=hue word w a ∧ hue word v b=hue word w b ∧
@@ -95,7 +97,7 @@ theorem reflect_at (m : Model r) {v a b w : Vertex} {av bv wv vv : Coord}
     (r.point w) (m.image vv) (r.point v) (r.injective.ne ab) separated (r.injective.ne vw)
     wrong (ordinary expectedA) (ordinary avalue) (ordinary expectedB) (ordinary bvalue)
 
-theorem seen_colour (m : Model r) {a b : Vertex} {av bv : Coord} {h : Hue} {k : Code}
+theorem seen_colour (m : Model r) {a b : Fin n} {av bv : Coord} {h : Hue} {k : Code}
     (ha : m.Loc a av) (hb : m.Loc b bv)
     (test : a≠b ∧ hue word a b=h ∧ level av bv=palette k) :
     r.value h=m.L*(palette k : ℝ) := by
