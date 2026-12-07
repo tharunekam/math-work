@@ -38,6 +38,8 @@ The truncated-divisor estimate below gives τ_n(x)=n^{o(1)}, uniformly. The suff
 
 For h≤(log n)^{a+o(1)} with fixed a≥0 the same argument gives the uniform upper exponent 1+a/(1+a) for the required width. Take any larger exponent first. Then log(2x)≤(log n)^{1+a+o(1)}, and the upper bound for τ_n(x) is smaller than b−h for sufficiently large n.
 
+The conclusion allows exceptional prime-power components as well. For an integer polynomial G set R=L_n/gcd(L_n,G(m)), so L_n divides R G(m). If d divides m+y, then d divides R G(−y). For G(−y) nonzero, the number of possible rows is at most τ_n(R) τ_n(|G(−y)|): factor each divisor of the product canonically by first taking its gcd with R, then taking the remaining divisor of |G(−y)|. Both factors are at most n. If τ_n(R)=n^{o(1)} and G has the small nonzero slot values and degree described above, the n^{1+o(1)} result persists. In particular the idempotent case allows arbitrary residues at o(log n) exceptional primes in (√n,n], since these components occur to the first power and contribute at most 2^{o(log n)} to the number of divisors.
+
 ## The size of an exceptional family period
 
 Let T=T(n,t) be the least positive integer with at least t divisors at most n, where t=b−r+1. For b≤n and 1≤r<b this number exists. Choose c in the interval so that |y|≤H. Map the integer coefficient vectors
