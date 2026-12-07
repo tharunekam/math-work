@@ -1,0 +1,54 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T00:32:07.164714+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "PrefixPrimes.lean": "07b2199ee6fc9c605854202f92293c9e74b866260d807ea292a2a9ded09cba8b",
+    "PrefixCyclicSimple.lean": "a7b4812dcd71412ca8a9b9974197e943b8ffe8cb645d0b5a28465a2976e4fa1e",
+    "PrefixAudit.lean": "66f709e3d064571272405e1aa4a8c3692af6c90f7be3b4a3ba8b8536b31aa32e"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "PrefixPrimes.olean",
+        "PrefixPrimes.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "fa91ae603e1c32fa44cce82448ad8411a0785eb771c30f8bf33bc2ac3e644db7"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "PrefixCyclicSimple.olean",
+        "PrefixCyclicSimple.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "9b600932eacd6bddad1a780dec915b0b08e86d1ac94bc376e1ced9c79b4af66f"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "PrefixAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.PrefixPrimes.ordinary67' depends on axioms: [propext, Quot.sound]\n'Erdos39.PrefixPrimes.ordinary3067' depends on axioms: [propext, Quot.sound]\n'Erdos39.PrefixPrimes.cyclic34500001' depends on axioms: [propext, Quot.sound]\n'Erdos39.PrefixCyclicSimple.simple_rows' depends on axioms: [propext, Quot.sound]\n'Erdos39.PrefixCyclicSimple.binding_row' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ]
+}

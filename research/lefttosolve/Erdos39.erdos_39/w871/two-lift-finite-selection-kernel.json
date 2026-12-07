@@ -1,0 +1,83 @@
+{
+  "scope": "For distinct free residue classes below an odd p, the proof explicitly enumerates both physical lifts and all origins, computes quadratic circular-arc eligibility and forbidden adjacent edges, and selects exactly k distinct eligible ranks. Each selected physical adjacency has mark gap greater than W. The finite theorem takes the native numerical quota and width assumptions.",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "dependencies": [
+    {
+      "source": "ArcOriginSelection.lean",
+      "source_sha256": "51c728c7ac2b0504d854b04327883cdad8bd1ee1852a0e067edd997e60a93068",
+      "compiled_olean_sha256": "741ed090b08eb9cbb87234c2b862039d78101b7a242bbec0c85d6d24df3bb23d"
+    },
+    {
+      "source": "new-kernel/TwoLiftEdgeBudget.lean",
+      "source_sha256": "58eef8803979e9e5292d345e6804789189431997bb3657ea670d94caabdad711",
+      "compiled_olean_sha256": "3dbcbc5664c33dee213a07161837f10e3b68e7013a39ca1777384e4164380ed4"
+    },
+    {
+      "source": "new-kernel/TwoLiftGap.lean",
+      "source_sha256": "e8d70fed905e93d8ab3d15d77697d696a55a8480eada3964f194b668bca95244",
+      "compiled_olean_sha256": "3aa837091efd0c20a9a7054043025912722492446ef8349307d51576c1bd309f"
+    },
+    {
+      "source": "new-kernel/ArcEdgeBudget.lean",
+      "source_sha256": "4553d1b5aafe053e3c4cfeca00b3d8fdf2d860eeaa3faa4ef66280de6eb51adb",
+      "compiled_olean_sha256": "38ce82d3171805b091cd0cbce211e1cb02680943310aff821ab492ceaa37273e"
+    },
+    {
+      "source": "new-kernel/ShiftedArcGeometry.lean",
+      "source_sha256": "42b465b1921c532d5f9e2d2bfc41075a74f9bc94d358c593f5bf1c7d13c669b5",
+      "compiled_olean_sha256": "c7903a8637c1bba788d81c67629d9380e3e9270fa211d86a29a6f94bd0bf0190"
+    }
+  ],
+  "compile": [
+    {
+      "source": "ArcOriginFrequency.lean",
+      "source_sha256": "7a916c557b450a07bf7d3c03174e00648e153f78b9429448a21e75bedec23165",
+      "compiled_olean_sha256": "22f6a80cff3b17d6fde8de89142ab4cb293ac9fde4b0b0f60a97c9e47d2bba8a",
+      "environment": {
+        "LEAN_PATH": "."
+      },
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "ArcOriginFrequency.olean",
+        "ArcOriginFrequency.lean"
+      ],
+      "exit_status": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "source": "TwoLiftFiniteSelection.lean",
+      "source_sha256": "299f9a90c0fc33c720b6647fdd86611ee1b3357042c217fa418f6f4756d9b923",
+      "compiled_olean_sha256": "3a9b4b9af93710a36cd060e6f9b14f4f099021bc93c8d88a80dad43a124bdce6",
+      "environment": {
+        "LEAN_PATH": ".:new-kernel"
+      },
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoLiftFiniteSelection.olean",
+        "TwoLiftFiniteSelection.lean"
+      ],
+      "exit_status": 0,
+      "combined_stdout_stderr": ""
+    }
+  ],
+  "audit": {
+    "environment": {
+      "LEAN_PATH": ".:new-kernel"
+    },
+    "input": "prelude\nimport TwoLiftFiniteSelection\n\n#print axioms Erdos39.ArcOriginSelection.exact_origin_frequency\n#print axioms Erdos39.ArcOriginSelection.shifted_vertex_incidences\n#print axioms Erdos39.TwoLiftFiniteSelection.select\n#eval (((Erdos39.ArcOriginSelection.originList 12).filter\n  (Erdos39.ArcOriginSelection.accepts 12 1 5)))\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-DwarningAsError=true",
+      "TwoLiftFiniteSelectionAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.ArcOriginSelection.exact_origin_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ArcOriginSelection.shifted_vertex_incidences' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.TwoLiftFiniteSelection.select' depends on axioms: [propext, Classical.choice, Quot.sound]\n[11, 10, 9, 1, 0]\n",
+    "stderr": ""
+  }
+}
