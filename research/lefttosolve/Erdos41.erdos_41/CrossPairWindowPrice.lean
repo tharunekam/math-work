@@ -2,6 +2,7 @@ module
 prelude
 public import CrossPairProgressions
 public import Init.Data.List.Range
+public import Init.Data.List.Nat.Range
 public import Init.Data.List.Pairwise
 
 @[expose] public section
@@ -65,8 +66,7 @@ theorem rank_price {P : Nat → Prop} (B : Unique P)
     (strict : ∀ i j, i<j → a i<a j) {w stride start : Nat} (pos : 0<stride)
     (full : ∀ i : Nat, i<w+2 → InTwo P (start+i*stride)) :
     a 0+w*stride ≤ a stride := by
-  rcases Nat.le_or_gt (a 0+w*stride) (a stride) with done|bad
-  · exact done
+  rcases Nat.lt_or_ge (a stride) (a 0+w*stride) with bad|done
   · let points := (List.range (stride+1)).map a
     have distinct : points.Nodup := by
       apply List.pairwise_map.mpr
@@ -94,6 +94,8 @@ theorem rank_price {P : Nat → Prop} (B : Unique P)
     have clash := window B points distinct pos cover full
     simp only [points,List.length_map,List.length_range] at clash
     omega
+
+  · exact done
 
 end Erdos41.CrossPairWindowPrice
 #print axioms Erdos41.CrossPairWindowPrice.window
