@@ -26,7 +26,7 @@ theorem filterCheck_sound {n old last : Nat} {next : Fin (last+1) → Nat} {w : 
   split at checked
   next tag =>
     simp only [tag,ite_true]
-    simpa only [Bool.and_eq_true,bits_eq_raw] using checked
+    simpa only [Bool.and_eq_true,bits_eq_raw,and_assoc] using checked
   next tag =>
     simp only [tag,ite_false]
     exact beq_iff_eq.mp checked
