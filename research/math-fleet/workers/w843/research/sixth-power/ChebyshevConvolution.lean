@@ -61,11 +61,9 @@ private theorem padded_psi {N n : ℕ} (hn : n ≤ N) :
   rw [h]
 
 theorem psi_shell (m : ℕ) :
-    Chebyshev.psi (30*m) - Chebyshev.psi (5*m) ≤
+    Chebyshev.psi ((30*m : ℕ):ℝ) - Chebyshev.psi ((5*m : ℕ):ℝ) ≤
       ∑ d ∈ range (30*m+1), (staircase (30*m/d):ℝ)*M d := by
-  rw [show (30*(m:ℝ))=((30*m:ℕ):ℝ) by simp,
-    show (5*(m:ℝ))=((5*m:ℕ):ℝ) by simp,
-    padded_psi (N:=30*m) (by omega : 30*m≤30*m),
+  rw [padded_psi (N:=30*m) (by omega : 30*m≤30*m),
     padded_psi (N:=30*m) (by omega : 5*m≤30*m),←sum_sub_distrib]
   apply sum_le_sum
   intro d hd
@@ -75,7 +73,7 @@ theorem psi_shell (m : ℕ) :
   · rw [if_pos small,sub_self]
     have sign : (0:ℤ) ≤ staircase (30*m/d) := by
       rcases staircase_zero_or_one (30*m/d) with h|h <;> omega
-    exact mul_nonneg (by exact_mod_cast sign) (ArithmeticFunction.vonMangoldt_nonneg d)
+    exact mul_nonneg (by exact_mod_cast sign) (ArithmeticFunction.vonMangoldt_nonneg (n:=d))
   · have dpos : 0<d := by omega
     have ratioLow : 1≤30*m/d := Nat.div_pos top dpos
     have ratioHigh : 30*m/d<6 := (Nat.div_lt_iff_lt_mul dpos).mpr (by omega)

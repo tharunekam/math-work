@@ -34,6 +34,7 @@ theorem logarithmic_step (m : ℕ) :
   change Real.log (C:ℝ) = _ at c
   have shell := psi_shell m
   rw [staircase_sum] at shell
+  push_cast at shell
   have major := mul_le_mul_of_nonneg_left factorial_log_constant (Nat.cast_nonneg (α:=ℝ) m)
   linarith only [shell,a,b,c,compare,major]
 
