@@ -14,3 +14,6 @@ import CanonicalEHM
 #print axioms OMA.Erdos601EHM.typeLT_sdiff_of_lt_omega0_opow
 #print axioms OMA.Erdos601EHM.omega0_opow_biUnion_finset_lt
 #print axioms OMA.Erdos601EHM.countable_Iic_omega1
+#print axioms OMA.Erdos601EHM.typeLT_finite_lt_omega0
+#print axioms OMA.Erdos601EHM.omega0_opow_union_lt
+#print axioms OMA.Erdos601EHM.typeLT_mono_subset
