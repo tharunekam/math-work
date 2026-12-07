@@ -72,7 +72,8 @@ theorem Rows.covers {anchor cutoff width : Nat} (rows : Rows)
   have both := congrArg (fun v : Nat => v.testBit n) covered
   change (rows.mask &&& intervalMask width).testBit n = (intervalMask width).testBit n at both
   rw [Nat.testBit_and, wanted] at both
-  exact rows.sound good (Bool.and_eq_true.mp both).1
+  simp only [Bool.and_eq_true] at both
+  exact rows.sound good both.1
 
 /-- A local bit certificate can be used as one interval in a larger cover. -/
 theorem Rows.coversFrom (anchor offset cutoff width : Nat) (rows : Rows)
