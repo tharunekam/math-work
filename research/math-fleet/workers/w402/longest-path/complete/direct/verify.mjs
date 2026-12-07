@@ -1,6 +1,6 @@
 // Verify the literal embedding and path witnesses in an untrusted table. The
 // checker contains no graph canonicalizer and no Hamilton-order enumerator.
-export function verifyDirect(order,wire,bank) {
+export function verifyDirect(order,wire,bank,observer={}) {
   const table=[];let ptr=0;
   while(ptr<bank.length) {
     const length=bank[ptr++];
@@ -49,7 +49,7 @@ export function verifyDirect(order,wire,bank) {
       if(!old || active.has(j))throw Error('use of an open branch');
       const s=old.g.length,t=g.length;
       if(s>t)throw Error('oversized source');
-      const image=table[Number(nat())];
+      const image=table[Number(nat())]; observer.reuse?.(id,j,old.g,old.marks,g,marks,image);
       if(!image || image.length!==s)throw Error('reference witness arity');
       if(new Set(image).size!==s)throw Error('reused vertex');
       // The image of the distinguished path is another simple path on the
@@ -66,15 +66,18 @@ export function verifyDirect(order,wire,bank) {
     if(op===1) {if(!badHigh)throw Error('false geometric close');seal();return;}
     let ends=0;
     const u=op>=50 ? op-50 : op>=26 ? op-26 : op-2;
+    const visitedPaths=[];
     const witnesses=op>=50 ? Number(nat()) : Number(op>=26);
     if(witnesses>order)throw Error('endpoint witness count');
     for(let i=0;i<witnesses;i++) {
       const path=table[Number(nat())];
+      visitedPaths.push(path);
       if(!path || path.length!==order || new Set(path).size!==order ||
           path.some(v=>v<0 || v>=order))throw Error('path support');
       for(let t=1;t<path.length;t++)if(!bit(g[path[t-1]],path[t]))throw Error('missing path edge');
       hash.paths++;ends|=(1<<path[0])|(1<<path[order-1]);
     }
+    observer.pivot?.(id,u,g,marks,visitedPaths);
     if(u<0 || u>=g.length || bit(marks,u) || degree(g[u])>=3)throw Error('ineligible pivot');
     const addMark=degree(g[u])===2 && degree(marks)<2 && !near(u,v=>high[v] || bit(marks,v));
     if(addMark)step(g,marks|(1<<u));
