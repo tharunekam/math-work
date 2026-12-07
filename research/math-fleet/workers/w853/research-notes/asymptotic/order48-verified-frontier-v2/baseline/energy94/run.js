@@ -1,0 +1,2 @@
+'use strict';
+const root=require('./sources/high/run'),b=require('./sources/high/order48').open(root.originals()),inputs=require('./sources/production/inputs.json'),expected=require('./ledger.json');const a=b.model(inputs).original(94).M.direct(94,0,true);require('node:assert/strict').deepEqual(a,expected);console.log(JSON.stringify({L:a.L,cells:a.cells.length,missing:a.missing.length,lower:a.lower}));
