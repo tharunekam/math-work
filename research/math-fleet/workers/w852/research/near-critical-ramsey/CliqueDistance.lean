@@ -72,6 +72,9 @@ noncomputable def insidePairs (κ : Type*) [Fintype κ] [LinearOrder κ] : Finse
   classical
   exact Finset.univ.filter (fun p => p.1 < p.2)
 
+theorem card_inside_pairs : (insidePairs κ).card = (Fintype.card κ).choose 2 := by
+  simpa [insidePairs] using (Finset.card_product_filter_lt (s := (Finset.univ : Finset κ)))
+
 noncomputable def goodPairs (M : Whole ι κ K) : Finset (κ × κ) := by
   classical
   exact insidePairs κ \ errors (fun _ _ => 1) (newBlock M)
@@ -149,6 +152,7 @@ end CliqueDistance
 #print axioms CliqueDistance.correction_subset
 #print axioms CliqueDistance.correction_card
 #print axioms CliqueDistance.double_ascending
+#print axioms CliqueDistance.card_inside_pairs
 #print axioms CliqueDistance.inside_partition
 #print axioms CliqueDistance.good_pair_fits
 #print axioms CliqueDistance.exists_schur

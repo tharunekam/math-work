@@ -1,5 +1,6 @@
 import CliqueDistance
 import CliqueSchurMatrix
+import CliqueSchurLift
 import Mathlib.LinearAlgebra.Matrix.Rank
 
 namespace CliqueDistance
@@ -84,6 +85,40 @@ theorem cost_attach_zero (A M : Matrix ι ι K) :
   classical
   simp [extensionCost, old_attach, new_attach, cross_attach, errors, insidePairs]
 
+/-- Exact graph-level distance for arbitrary field entries and both directed
+orientations. The old target can even be asymmetric. Its zero-one symmetric
+specialization is the adjacency matrix of any finite simple graph. -/
+theorem exact_clique (A : Matrix ι ι K) (k : ℕ) :
+    best (extensionCost (κ := κ) A) (k+1) =
+      min (best (outsideCost A) k)
+        ((Fintype.card κ).choose 2 + best (outsideCost A) (k+1)) := by
+  classical
+  rw [← card_inside_pairs (κ := κ)]
+  apply le_antisymm
+  · apply le_min
+    · obtain ⟨M,hr,hc⟩ := attained (outsideCost A) k
+      have lift : (attach (κ := κ) M 1).rank ≤ k+1 :=
+        (CliqueSchurLift.pad_clique_rank_le (J := κ) M).trans (Nat.add_le_add_right hr 1)
+      exact (best_le _ _ _ lift).trans_eq ((cost_attach_one (κ := κ) A M).trans hc)
+    · obtain ⟨M,hr,hc⟩ := attained (outsideCost A) (k+1)
+      have lift : (attach (κ := κ) M 0).rank ≤ k+1 :=
+        (CliqueSchurLift.pad_zero_rank_le (J := κ) M).trans hr
+      have cost := best_le (extensionCost A) _ _ lift
+      rw [cost_attach_zero, hc, Nat.add_comm] at cost
+      exact cost
+  · obtain ⟨M,hr,hc⟩ := attained (extensionCost (κ := κ) A) (k+1)
+    exact ((candidate_bound A k M hr).1).trans_eq hc
+
+/-- Every optimum has zero crossing errors and either zero or all internal
+errors. Tied minima on the two branches are included. -/
+theorem optimum_support (A : Matrix ι ι K) (k : ℕ) (M : Whole ι κ K)
+    (hr : M.rank ≤ k+1) (optimal : extensionCost A M = best (extensionCost A) (k+1)) :
+    crossingCount M = 0 ∧ ((errors (fun _ _ => 1) (newBlock M)).card = 0 ∨
+      (errors (fun _ _ => 1) (newBlock M)).card = (Fintype.card κ).choose 2) := by
+  rw [← card_inside_pairs (κ := κ)]
+  apply (candidate_bound A k M hr).2
+  rw [optimal, exact_clique, card_inside_pairs]
+
 end CliqueDistance
 
 #print axioms CliqueDistance.has_score
@@ -95,3 +130,5 @@ end CliqueDistance
 #print axioms CliqueDistance.cross_attach
 #print axioms CliqueDistance.cost_attach_one
 #print axioms CliqueDistance.cost_attach_zero
+#print axioms CliqueDistance.exact_clique
+#print axioms CliqueDistance.optimum_support
