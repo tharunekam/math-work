@@ -47,7 +47,15 @@ theorem injective_rows {a b : Nat} {k l : Fin 10} (e : value a k = value b l) : 
     · by_cases gt : l.val < k.val
       · have h := columns_strict l k gt; omega
       · omega
-  exact ⟨rfl,Fin.ext ke⟩
+  have hkl : k = l := by
+    cases k with
+    | mk a ha =>
+      cases l with
+      | mk b hb =>
+        change a = b at ke
+        cases ke
+        rfl
+  exact ⟨rfl,hkl⟩
 
 def code (i : Nat) : Nat := value (i/10) ⟨i%10, Nat.mod_lt _ (by decide)⟩
 

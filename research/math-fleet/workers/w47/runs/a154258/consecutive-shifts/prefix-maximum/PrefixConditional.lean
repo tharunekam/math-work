@@ -56,7 +56,7 @@ theorem prefix_fits (rows : ∀ j, j < 465 → certRow j = true) {i k H : Nat} (
     intro x
     have hg := gap_dominance rows (i:=i) (k:=47) (by omega) (by decide)
     have le : entry (i+47) ≤ entry (i+k) :=
-      if e : i+47 = i+k then by rw [e] else Nat.le_of_lt (increasing rows (by omega) hi)
+      if e : i+47 = i+k then Nat.le_of_eq (congrArg entry e) else Nat.le_of_lt (increasing rows (by omega) hi)
     have v := endpoint_values.2
     omega
   have hg := gap_dominance rows hi (by omega : k < 48)
