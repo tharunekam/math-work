@@ -20,7 +20,7 @@ private theorem weighted_bound (u v w a b c d e f g : Nat)
     (Nat.mul_le_mul_left w hc)
   calc
     _ ≤ _ := h
-    _ = _ := by simp only [factor,Nat.mul_add,Nat.add_mul,Nat.mul_assoc]; ac_rfl
+    _ = _ := by simp only [factor,Nat.mul_add,Nat.add_mul,Nat.mul_assoc]; omega
 
 private theorem mul_sample (u v w m : Nat) :
     u*(4*m)+v*(6*m)+w*(10*m)=factor u v w*(2*m) := by
