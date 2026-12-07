@@ -275,14 +275,14 @@
       "request_path": "research/math-fleet/workers/w67/atomic/request.json",
       "upstream_cutoff": "2026-12-05T11:30:02Z"
     },
-    "expires_at": "2026-12-07T04:24:00.000Z",
+    "expires_at": "2026-12-07T05:24:00.000Z",
     "generation": 7,
     "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
     "problem_id": "Erdos712.erdos_712",
     "run_id": "w67-712-r47483022840",
     "status": "IN_PROGRESS",
     "timestamp": "2026-12-05T12:09:53.872769Z",
-    "updated_at": "2026-12-07T02:56:00.000Z",
+    "updated_at": "2026-12-07T03:58:00Z",
     "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
     "worker": "w67",
     "worker_branch": "research/math-fleet/w67",
@@ -290,7 +290,7 @@
       "commit": "14bc0d7c810fd1643311b87fb2f00ecb1546e7f9",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/eighteen/484-residual/EXTENDED.md"
     },
-    "registry_commit": "2106824960fa4de13c3ad3ca7c40f8146d8fb5fe"
+    "registry_commit": "c3dabf0af1d089ed6f0716dd5c13b79c64fca900"
   },
   "newly_landed_fleet_work": {
     "canonical_main": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
@@ -401,7 +401,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-07T03:43:36Z",
+  "updated_at": "2026-12-07T03:58:00Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -2488,6 +2488,90 @@
           "uploaded_to_github": false,
           "internal_files": 98
         }
+      },
+      "thirteen_joint_budget": {
+        "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/pg-thirteen-joint-budget18.md",
+        "commit": "16add7717c7ddde9ec4debf994e4b0d8979933b0",
+        "extra_budget": 18,
+        "scope": "Necessary cap budget at thirteen PG defects; complete native corner searches only. No unrestricted upper bound or root.",
+        "source_blob": "871048f95e691f38d1c39cdd4ee893f7a0a3b892",
+        "joint_runs": [
+          {
+            "pairs": 9,
+            "extras": 21,
+            "nodes": 35064,
+            "terminal_families": 50,
+            "stdout_blob": "1613212705ecf97d6966c607737813fd7dcb3b3d"
+          },
+          {
+            "pairs": 10,
+            "extras": 20,
+            "nodes": 5122540,
+            "terminal_families": 8890,
+            "stdout_blob": "a61d213c5fedbadeb5f02a02bc981456f8c9d20d"
+          },
+          {
+            "pairs": 11,
+            "extras": 19,
+            "nodes": 243671369,
+            "terminal_families": 631371,
+            "stdout_blob": "2189f170d241bf88eab429c354afcab01cc88716"
+          }
+        ],
+        "compile_exit": 0,
+        "execution_exits": [
+          0,
+          0,
+          0
+        ],
+        "stronger_corner": {
+          "pairs": 12,
+          "extras": 18,
+          "status": "interrupted child exit not captured; independent MILP timeout without verified witness; no exclusion"
+        },
+        "lean": {
+          "module": "FleetHelpers.FiveCoverPGThirteenDefect",
+          "blob": "347f5b0c8cb0a3730e22ecb66a2a6b77f5d9212a",
+          "request": "0a5de68d3939a166c614c304f9634dae92cc4544",
+          "run": 47745363005,
+          "status": "queued"
+        }
+      },
+      "budget18_hereditary": {
+        "scope": "Conservative budget-18 native screening; all unknowns retained.",
+        "six": {
+          "commit": "ed461e0c86bda85ae66a5fe9ae449598faa4f5cc",
+          "classes": 4178,
+          "excluded": 1,
+          "excluded_labels": 1404,
+          "remaining_classes": 4177,
+          "remaining_labelled": 20357116,
+          "compile_exit": 0,
+          "execution_exit": 0,
+          "stdout_sha256": "d008cbbf888f9171bfab68a2decdf7b591ac58764d32959146d4cc91a92ef09b"
+        },
+        "seven": {
+          "commit": "408761ddf3893049dd24cd6a532ec218e578867e",
+          "classes": 25353,
+          "labelled": 133722784,
+          "excluded": 2,
+          "excluded_labels": 624,
+          "remaining_classes": 25351,
+          "remaining_labelled": 133722160,
+          "unknown": 18136,
+          "source_blob": "cdda4c37510cf122b234958306afc2139039e0e8",
+          "compile_exit": 0,
+          "replay_exit": 0,
+          "initial_child_exit": null,
+          "stdout_sha256": "1d1f7e73bdbd20749d4242e8539a187e68b0ef9624dbac74964ecc4b40326a3c"
+        },
+        "local_archive": {
+          "name": "w67-budget18-native-receipts.tar.gz",
+          "sha256": "1c8bdb63431008e4ff387dccb7436242218c79ed3c9856c209a70aacf922d6fa",
+          "internal_files": 41,
+          "uploaded_to_github": false
+        },
+        "next": "Extend through eight and later defects using exact integer certificate screening or sharpen the cap-only bound."
       }
     },
     "higher_rank_link_extension": {
