@@ -1,0 +1,9 @@
+function collisionMasks(side,missing,tiles){const n=tiles.length,b=tiles.map((_,i)=>1n<<BigInt(i)),masks=new Map();let positions=0,min=n;for(const w of[missing,missing+1]){const h=2*missing+1-w,X=[],Y=[];
+for(let x=0;x+w<=side;x++){let bits=0n;for(let i=0;i<n;i++)if(x<tiles[i][1]+tiles[i][3]&&tiles[i][1]<x+w)bits|=b[i];X.push(bits);}
+for(let y=0;y+h<=side;y++){let bits=0n;for(let i=0;i<n;i++)if(y<tiles[i][2]+tiles[i][4]&&tiles[i][2]<y+h)bits|=b[i];Y.push(bits);}
+for(let x=0;x<X.length;x++)for(let y=0;y<Y.length;y++){positions++;const m=X[x]&Y[y];if(masks.has(m))continue;let k=0;for(let q=m;q;q&=q-1n)k++;min=Math.min(k,min);masks.set(m,{m:m.toString(16),k,origin:[missing,x,y,w,h]});}}
+const all=[...masks.values()].sort((a,b)=>a.k-b.k),minor=[];for(const z of all){const m=BigInt('0x'+z.m);if(!minor.some(s=>(m&s)===s))minor.push(m);}return{positions,unique:masks.size,min,minimumMasks:all.filter(a=>a.k===min),minimalByInclusion:minor.map(x=>x.toString(16))};}
+function repairBoard(side,placed,missing,obligations,solver,level,cap){const bits=placed.map((_,i)=>1n<<BigInt(i)),required=obligations.map(x=>BigInt('0x'+x)),out={level,considered:0,excludedByOrigin:0,geometric:0,nodes:0,limited:[],witness:null};let remove=[];
+function go(at,m){if(out.witness)return;if(remove.length===level){out.considered++;if(!required.some(x=>(x&m)===x)){out.excludedByOrigin++;return;}const keep=placed.filter((v,i)=>!(bits[i]&m)),pool=[...missing,...remove.map(i=>placed[i][0])],z=solver(side,keep,pool,cap);out.geometric++;out.nodes+=z.nodes;if(z.limit)out.limited.push(m.toString(16));if(z.answer)out.witness=z.answer;return;}for(let i=at;i<=bits.length-level+remove.length;i++){remove.push(i);go(i+1,m|bits[i]);remove.pop();if(out.witness)return;}}
+go(0,0n);return out;}
+export{collisionMasks,repairBoard};
