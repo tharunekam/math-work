@@ -1,5 +1,6 @@
 import InfiniteCodegreeClosure
-import Mathlib
+import Mathlib.Order.Filter.Cofinite
+import Mathlib.Order.Filter.Ultrafilter.Basic
 
 namespace OrdinalRay
 
