@@ -1,0 +1,9 @@
+# Short-relation classification for a strict star
+
+Let b, q, and η be unit roots in a common even cyclic group. Suppose b,q differ from 1, both have real part greater than 1/2, and the true displacement u=1−b−q has |u|≤1 and u=η·conj(u). Then either bq=1, or both b and q are thirtieth roots.
+
+Write the two rows as [1,−b,−q] and η times its entrywise conjugate. Mann's power-fiber theorem makes the sums agree separately within each thirtieth-power class. If b,q do not both have thirtieth power one, each nonempty class on each side has one or two entries. Every entry has modulus one. Each pair is nonzero and has modulus different from one. Indeed |1−b| and |1−q| lie strictly between 0 and 1, and |b+q|>1 follows from the real parts. Hence the opposing counts are equal. Equal nonzero sums of two unit complex numbers determine the pair: if x+y=S then xy=S/conj(S). The reflected and original triples therefore have matching entries.
+
+Looking at the partner of 1 gives η=1,−b, or −q. Checking the remaining partner gives bq=1, b²=−q, or q²=−b. The equalities b²=1, q²=1 are excluded by the strict sector and b,q≠1. The case b=q is excluded by |1−2b|≤1, which would force b=1. Finally, Re(b²)=2Re(b)²−1>−1/2 and Re(−q)<−1/2, and similarly with b and q exchanged. This proves the dichotomy without assigning a partition of the original six terms.
+
+The first three declarations are in MannThreeFibers.lean. MannReflection.lean performs the partner analysis. The public theorem in MannSectorStar.lean is `Erdos132.SectorStar.mirror_or_thirtieth`; its premises are the actual complex roots, scalar inequalities, and reflected displacement equation stated above. The remaining finite μ30-data and opposite-sign restriction are in ThirtyDirections.lean and unrestricted-classification.md. The new source has not yet received a stock kernel result.
