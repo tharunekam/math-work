@@ -1,0 +1,72 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "input_commit": "c992d68bc92a00c915b2a3598a06ce1efd2fd727",
+  "previous_counts_0_through_7": "c2053da9e155be887ee6c7cc4d1464a21733ddab",
+  "new_result": "Every completion of each of the three fixed-board candidate seeds must change at least nine of its originally positioned oblongs.",
+  "new_subsets": 4206125,
+  "scope": "Exhaustive over exactly eight coordinate releases in these seed layouts. All released and originally missing pieces may rotate. The full prefix problem remains open.",
+  "method": "For any free cell with a blocked horizontal neighbor and a blocked vertical neighbor, its covering tile has a corner in that cell. Branch on a corner with the fewest legal oriented tiles. Missing neighbors outside the board count as blocked. Previously placed fixed tiles remain obstacles. The implementation also uses the prior connected component bounds.",
+  "command": "node check-208-seed-repairs.mjs 8 8 --all-corners",
+  "proof_search": [
+    {
+      "seed": 67,
+      "all_subsets": 1562275,
+      "count": 8,
+      "afterHoleCuts": 160048,
+      "tested": 8055,
+      "visits": 9228,
+      "peak": 3,
+      "capped": 0,
+      "solution": null
+    },
+    {
+      "seed": 63,
+      "all_subsets": 1081575,
+      "count": 8,
+      "afterHoleCuts": 260714,
+      "tested": 13462,
+      "visits": 14810,
+      "peak": 8,
+      "capped": 0,
+      "solution": null
+    },
+    {
+      "seed": "63-panel",
+      "all_subsets": 1562275,
+      "count": 8,
+      "afterHoleCuts": 330444,
+      "tested": 44051,
+      "visits": 51787,
+      "peak": 18,
+      "capped": 0,
+      "solution": null
+    }
+  ],
+  "independent_enumeration": [
+    {
+      "seed": 67,
+      "all_subsets": 1562275,
+      "after_area_and_checkerboard": 8055,
+      "physical_nodes": 9228,
+      "cutoffs": 0,
+      "complete_solution": false
+    },
+    {
+      "seed": 63,
+      "all_subsets": 1081575,
+      "after_area_and_checkerboard": 13433,
+      "physical_nodes": 14774,
+      "cutoffs": 0,
+      "complete_solution": false
+    },
+    {
+      "seed": "63-panel",
+      "all_subsets": 1562275,
+      "after_area_and_checkerboard": 44051,
+      "physical_nodes": 51787,
+      "cutoffs": 0,
+      "complete_solution": false
+    }
+  ],
+  "positive_controls": "24 independently replayed substitutions using eight or nine labels on the original 208-square. The checked-in script repeats its original 15 control masks using both physical solvers."
+}

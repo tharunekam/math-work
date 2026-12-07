@@ -1,4 +1,5 @@
 import {readFileSync} from "node:fs";
+import {fillCornerVacancies} from "./vacancy-corners.mjs";
 import {rasterComponents} from "../n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/first-anchor-cp/windmill/release-52/verify-releases.mjs";
 import {enumerateReleaseSets} from "../n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/three-squares/projection-38/first-anchor-cp/windmill/release-52/enumerate-cuts.mjs";
 
@@ -102,7 +103,7 @@ function fillVacancies(board, side, release, missing, budget) {
   return {visits, capped, solution};
 }
 
-function certifyRepairs(board, side, missing, limit, start = 0, budget = 60000) {
+function certifyRepairs(board, side, missing, limit, start = 0, budget = 60000, physical = fillVacancies) {
   const topology = rasterComponents(board, side);
   const allLabels = board.map(t => t[0]).concat(missing);
   const cuts = [];
@@ -120,7 +121,7 @@ function certifyRepairs(board, side, missing, limit, start = 0, budget = 60000) 
       const mask = Number(bits), pool = missing.concat(board.filter((_, i) => mask & (1 << i)).map(t => t[0]));
       if (!candidateRegions(topology, board.length, mask, pool)) return;
       tested++;
-      const result = fillVacancies(board, side, mask, missing, budget);
+      const result = physical(board, side, mask, missing, budget);
       visits += result.visits;
       peak = Math.max(peak, result.visits);
       if (result.capped) capped++;
@@ -140,7 +141,8 @@ inputs.push(["63-panel", 200, panel.placements, panel.missing_labels]);
 const limit = Number(process.argv[2] ?? 7), start = Number(process.argv[3] ?? 0);
 if (!Number.isInteger(limit) || !Number.isInteger(start) || start < 0 || limit < start || limit > 12) throw Error("Invalid release counts");
 for (const [name, side, board, missing] of inputs) {
-  const r = certifyRepairs(board, side, missing, limit, start, limit > 7 ? 160000 : 60000);
+  const allCorners = process.argv.includes("--all-corners");
+  const r = certifyRepairs(board, side, missing, limit, start, allCorners ? 8000 : limit > 7 ? 160000 : 60000, allCorners ? fillCornerVacancies : fillVacancies);
   console.log(JSON.stringify({name, ...r}));
 }
 
@@ -150,4 +152,6 @@ for (let i = 0; i < 15; i++) {
   for (let j = 0; j < 8; j++) mask |= 1 << ((i * 3 + j * 7) % original.placements.length);
   const control = fillVacancies(original.placements, original.side, mask, [], 100000);
   if (!control.solution || control.capped) throw Error("208-square reconstruction failed");
+  const allCorners = fillCornerVacancies(original.placements, original.side, mask, [], 100000);
+  if (!allCorners.solution || allCorners.capped) throw Error("Corner reconstruction failed");
 }
