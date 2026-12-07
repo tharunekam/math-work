@@ -118,3 +118,61 @@ theorem registered_fixed_entries {V : Type*} [Fintype V] (G : SimpleGraph V)
 end W868.CriticalBlocks
 
 #print axioms W868.CriticalBlocks.registered_fixed_entries
+
+namespace W868.CriticalBlocks
+
+open W868.SatProfiles
+
+/-- The sorted class sizes and positive neighbour counts of a graph with a
+colour-saturating centre. No edge-budget or lower bound on the order is needed. -/
+def Numerics (n : Nat) (p : Profile) : Prop :=
+  let (a,b,c,d) := p.1
+  let (i,j,k,l) := p.2
+  (a + b + c + d + 1 = n) ∧ (a ≤ b) ∧ (b ≤ c) ∧ (c ≤ d) ∧
+    (1 ≤ i) ∧ (i ≤ a) ∧ (1 ≤ j) ∧ (j ≤ b) ∧ (1 ≤ k) ∧ (k ≤ c) ∧ (1 ≤ l) ∧ (l ≤ d)
+
+theorem unrestricted_numbering {V : Type*} [Fintype V] (G : SimpleGraph V) (v : V)
+    (c : V → Fin 4) (off : ∀ x y, x ≠ v → y ≠ v → G.Adj x y → c x ≠ c y)
+    (seen : ∀ i : Fin 4, ∃ y, G.Adj v y ∧ c y = i) :
+    ∃ (p : Profile) (f : Fin (Fintype.card V) ≃ V), Numerics (Fintype.card V) p ∧
+      ∀ (x y : Fin (Fintype.card V)) (b : Bool), prescribed p x y=some b →
+        (G.Adj (f x) (f y) ↔ b=true) := by
+  obtain ⟨size,e,one,center,labels,indep,pos,total,_,perm,sorted⟩ := normalize G v c off seen
+  obtain ⟨f,rows⟩ := contiguous_blocks size e perm
+  let s (i : Fin 4) := size (some (perm i,true)) + size (some (perm i,false))
+  let b (i : Fin 4) := size (some (perm i,true))
+  let p := profileOf size perm
+  have lift (i : Nat) (t : BlockTag) (h : (profileWord p)[i]? = some t) :
+      (blockWord size perm)[i]? = some (recolor perm t) := by
+    rw [profile_labels size perm one,List.getElem?_map,h]
+    rfl
+  have le (i j : Fin 4) (h : i≤j) : s i ≤ s j := by
+    rcases Prod.Lex.toLex_le_toLex.mp (sorted h) with lt | ⟨eq,_⟩
+    · exact lt.le
+    · exact eq.le
+  let original (i : Fin 4) := size (some (i,true)) + size (some (i,false))
+  have permSum : (∑ i, s i) = ∑ i, original i := Equiv.sum_comp perm original
+  have sum : 1 + ∑ i, s i = Fintype.card V := by rw [permSum]; exact total
+  have ss : (∑ i, s i) = s 0 + s 1 + s 2 + s 3 := by simp [Fin.sum_univ_succ,Nat.add_assoc]
+  rw [ss] at sum
+  have cap (i : Fin 4) : b i ≤ s i := Nat.le_add_right _ _
+  refine ⟨p,f,?_,fixed_entries G v f p ?_ ?_ ?_⟩
+  · change s 0+s 1+s 2+s 3+1 = _ ∧ _
+    exact ⟨by omega, le 0 1 (by decide), le 1 2 (by decide), le 2 3 (by decide),
+      pos (perm 0),cap 0,pos (perm 1),cap 1,pos (perm 2),cap 2,pos (perm 3),cap 3⟩
+  · intro x hx
+    obtain ⟨q,hq⟩ := rows x none (lift x.val none hx)
+    exact hq.trans (center q)
+  · intro x i t hx
+    obtain ⟨q,hq⟩ := rows x (some (perm i,t)) (lift x.val (some (i,t)) hx)
+    rw [hq]
+    exact (labels (perm i) t q).2.2
+  · intro x y i t z hx hy
+    obtain ⟨q,hq⟩ := rows x (some (perm i,t)) (lift x.val (some (i,t)) hx)
+    obtain ⟨r,hr⟩ := rows y (some (perm i,z)) (lift y.val (some (i,z)) hy)
+    rw [hq,hr]
+    exact indep (perm i) t z q r
+
+end W868.CriticalBlocks
+
+#print axioms W868.CriticalBlocks.unrestricted_numbering
