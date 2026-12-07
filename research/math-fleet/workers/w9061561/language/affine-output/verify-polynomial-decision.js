@@ -119,6 +119,11 @@ for (const q of [[0,1],[0,18],[0,11,20],[0,55,500]]) {
     positiveInstances++;
   }
 }
+const complete=solver.decideOutput([0,1],true);
+insist(complete.status==="INFINITE"&&complete.paths==="17"&&complete.families.length===1,
+  "all seventeen inverse paths for Q=X");
+const only=complete.families[0];
+insist(only.j===2&&only.s===1&&only.leading===2,"complete list for Q=X");
 insist(solver.decideOutput([0]).status==="FINITE","constant zero");
 insist(solver.decideOutput([0,-1]).status==="FINITE","eventually negative");
 insist(solver.decideOutput([3,-1,1]).reason==="borrowed-block theorem","borrowed suffix");

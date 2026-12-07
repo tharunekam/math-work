@@ -1,6 +1,9 @@
 // Decide finiteness for a prescribed decimal polynomial output or output index.
 // node polynomial-decision.js output 0 1       means Q(X) = X
 // node polynomial-decision.js index 0 1 0 1    means S(X) = X + X^3
+// Insert --all after the mode to list all eventual families.
+// The Dec 4 inverse-output construction supplied the earlier integral plateau
+// search; see POLYNOMIAL_OUTPUT_DECISION.md for its generalization and proof.
 "use strict";
 
 function coefficients(values) {
@@ -158,7 +161,7 @@ function difference(n) {
   return result;
 }
 
-function decideOutput(input) {
+function decideOutput(input, allFamilies = false) {
   const Q = coefficients(input), d = Q.length - 1;
   if (!d) return {status: "FINITE", reason: "fixed output"};
   if (Q[d] < 0n) return {status: "FINITE", reason: "eventually negative output"};
@@ -166,35 +169,40 @@ function decideOutput(input) {
   const words = Q.slice().reverse().map(String);
   const minK = words.slice(1).reduce((v, word) => Math.max(v, word.length + 1), 1);
   let paths = 0n;
+  const families = [];
   for (let leading = 1; leading <= 9; leading++) {
     for (const path of inversePaths(words, leading)) {
       paths++;
       const {A, B} = radicand(words, path, leading);
       const identities = squareIdentities(A, B);
       if (!identities.length) continue;
-      const {j, s, denominator, numerators} = identities[0];
-      const K = Math.max(minK, j > d ? Math.ceil((1 - s) / (j - d)) : 0);
-      const h = (j - d) * K + s;
-      const emitted = path.map((p, i) => String(p.emitted).padStart(words[i].length, "0"));
-      const x = 10n ** BigInt(K);
-      const m = materialize(words, leading, emitted, K, h);
-      const root = evaluate(numerators, x);
-      const square = 9n * (8n * m + 1n);
-      const n = (isqrt(8n * m + 1n) - 1n) / 2n;
-      if (root * root !== square * denominator * denominator ||
-          n * (n + 1n) / 2n !== m || difference(m) !== evaluate(Q, x))
-        throw new Error("constructed certificate failed its literal check");
-      return {status: "INFINITE", paths_visited: String(paths), j, s, leading, emitted,
-        radicand_A: String(A), radicand_B: B.map(String),
-        root_numerators: numerators.map(String), root_denominator: String(denominator),
-        first_certified_K: K, sample: {K, h, input_index: String(n), input: String(m),
-          output: String(difference(m))}};
+      for (const {j, s, denominator, numerators} of identities) {
+        const K = Math.max(minK, j > d ? Math.ceil((1 - s) / (j - d)) : 0);
+        const h = (j - d) * K + s;
+        const emitted = path.map((p, i) => String(p.emitted).padStart(words[i].length, "0"));
+        const x = 10n ** BigInt(K);
+        const m = materialize(words, leading, emitted, K, h);
+        const root = evaluate(numerators, x);
+        const square = 9n * (8n * m + 1n);
+        const n = (isqrt(8n * m + 1n) - 1n) / 2n;
+        if (root * root !== square * denominator * denominator ||
+            n * (n + 1n) / 2n !== m || difference(m) !== evaluate(Q, x))
+          throw new Error("constructed certificate failed its literal check");
+        const family = {j, s, leading, emitted,
+          radicand_A: String(A), radicand_B: B.map(String),
+          root_numerators: numerators.map(String), root_denominator: String(denominator),
+          first_certified_K: K, sample: {K, h, input_index: String(n), input: String(m),
+            output: String(difference(m))}};
+        if (!allFamilies) return {status: "INFINITE", paths_visited: String(paths), ...family};
+        families.push(family);
+      }
     }
   }
+  if (families.length) return {status: "INFINITE", paths: String(paths), families};
   return {status: "FINITE", reason: "all inverse paths exhausted", paths: String(paths)};
 }
 
-function decideIndices(input) {
+function decideIndices(input, allFamilies = false) {
   const S = coefficients(input);
   if (S.length === 1 || S[S.length - 1] < 0n)
     return {status: "FINITE", reason: "finitely many nonnegative index values"};
@@ -202,7 +210,7 @@ function decideIndices(input) {
   const square = multiply(scaled, scaled);
   const Q = square.map((v,i) => (v + (scaled[i] ?? 0n)) / 2n);
   // S(10X)(S(10X)+1)/2 has integer coefficients. K here means original k=K+1.
-  return {original_exponent_offset: 1, ...decideOutput(Q)};
+  return {original_exponent_offset: 1, ...decideOutput(Q, allFamilies)};
 }
 
 if (typeof module !== "undefined") module.exports = {
@@ -211,12 +219,14 @@ if (typeof module !== "undefined") module.exports = {
 };
 if (typeof require !== "undefined" && require.main === module) {
   const [mode, ...args] = process.argv.slice(2);
+  const allFamilies = args[0] === "--all";
+  if (allFamilies) args.shift();
   if (!["output", "index"].includes(mode) || !args.length ||
       args.some(x => !/^[+-]?\d+$/.test(x))) {
-    console.error("Usage: node polynomial-decision.js (output|index) a0 a1 ... ad");
+    console.error("Usage: node polynomial-decision.js (output|index) [--all] a0 a1 ... ad");
     process.exitCode = 2;
   } else {
     const solve = mode === "output" ? decideOutput : decideIndices;
-    console.log(JSON.stringify(solve(args), null, 2));
+    console.log(JSON.stringify(solve(args, allFamilies), null, 2));
   }
 }
