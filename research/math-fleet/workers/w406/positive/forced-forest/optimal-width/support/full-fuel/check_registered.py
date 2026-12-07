@@ -83,7 +83,7 @@ def main():
         names.extend(row.get("theorems", []))
         save(record)
     audit = FORMAL / "AuditFullFuel.lean"
-    imports = ["MathFleet.W406.RegisteredCutoff", "MathFleet.W406.RecipeFeasibility"]
+    imports = PLAN.get("audit_imports", ["MathFleet.W406.RegisteredCutoff", "MathFleet.W406.RecipeFeasibility"])
     audit.write_text("".join("import " + x + "\n" for x in imports)
                      + "".join("#print axioms " + t + "\n" for t in names), encoding="utf-8")
     log = run("axioms", ["lake", "env", "lean", "-DwarningAsError=true", str(audit)], record, 600)
