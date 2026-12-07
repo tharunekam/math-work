@@ -59,7 +59,7 @@ theorem impossible {n t : ℕ} (nlarge : 11≤n) (lo : 4≤t) (hi : t≤51)
     rw [Finset.card_sdiff_of_subset inL,hc] at bound
     omega
   let V := A.filter (fun a => f a∈C)
-  have cut := A.card_filter_add_card_filter_not (fun a => f a∈C)
+  have cut := Finset.card_filter_add_card_filter_not (s:=A) (fun a => f a∈C)
   have unused := unlisted_count A f C (real_fiber ht hz x nc)
   have three : 2<V.card := by
     change 2<(A.filter (fun a => f a∈C)).card

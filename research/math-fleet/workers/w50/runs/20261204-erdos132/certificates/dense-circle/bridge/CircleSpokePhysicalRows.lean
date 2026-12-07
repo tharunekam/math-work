@@ -63,7 +63,7 @@ theorem field_capacity (s : Row) [Fact s.prime.Prime] (ht : 0<s.order)
     A.card ≤ fieldHits s q.1 q.2 + 2*k := by
   classical
   let f (a : Fin s.order) := square q (root s a.val)
-  have split := A.card_filter_add_card_filter_not (fun a => f a∈B)
+  have split := Finset.card_filter_add_card_filter_not (s:=A) (fun a => f a∈B)
   have covered := measured_le_field_hits s q A B old
   have newcount := unlisted_count A f B (spoke_fiber_le_two ht hg q nc)
   change (A.filter (fun a => f a∈B)).card ≤ _ at covered

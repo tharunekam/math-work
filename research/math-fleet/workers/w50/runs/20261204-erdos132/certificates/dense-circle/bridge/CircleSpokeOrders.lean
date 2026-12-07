@@ -28,7 +28,7 @@ theorem reflects (s : Row) (h : test s=true) :
       calc
         s.generator^j % s.prime = ((s.generator : ZMod s.prime)^j).val := by
           rw [←Nat.cast_pow,ZMod.val_natCast]
-        _ = 1 := by rw [eq,ZMod.val_one'' s.prime hp.ne_one]
+        _ = 1 := by rw [eq,ZMod.val_one'' hp.ne_one]
     simp [pos.ne',nv] at row
 
 def checkedRows : List Row := [
