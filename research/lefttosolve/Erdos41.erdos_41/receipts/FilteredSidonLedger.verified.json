@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "97cd9d2456ef8c2ffc270064c1e6780cd6432e6fea72e47b30683eda2c7f70f7",
+  "gitBlob": "13f66694a863e533836555134de12761072cc4b2",
+  "oleanSHA256": "d3876de0a6704ba760dec50dc2aedf10a05a44e69683c84046f9da367e9e66a7",
+  "objectBytes": 17848,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "FilteredSidonLedger.olean",
+      "FilteredSidonLedger.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 16.04
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "FilteredSidonLedgerAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.FilteredSidonLedger.capacity : \u2200 {\u03b1 : Type} (rows : List \u03b1) (bins : \u03b1 \u2192 List Int) (w : \u03b1 \u2192 Int) (Q K : Int),\n  0 \u2264 Q \u2192\n    (\u2200 (i : \u03b1), i \u2208 rows \u2192 0 \u2264 w i) \u2192\n      (\u2200 (i : \u03b1), i \u2208 rows \u2192 w i * Erdos41.FilteredSidonLedger.count (bins i) = Q) \u2192\n        Erdos41.IntegerHistogram.total\n              (fun i => Erdos41.FilteredSidonLedger.energy (bins i) - Erdos41.FilteredSidonLedger.mass (bins i)) rows \u2264\n            K \u2192\n          Erdos41.IntegerHistogram.total (fun i => w i * Erdos41.FilteredSidonLedger.mass (bins i) ^ 2) rows \u2264\n            Q * (K + Erdos41.IntegerHistogram.total (fun i => Erdos41.FilteredSidonLedger.mass (bins i)) rows)\n'Erdos41.FilteredSidonLedger.capacity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 8.8
+  }
+}
