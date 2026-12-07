@@ -1,0 +1,28 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {deepStrictEqual} from 'node:assert';
+import {originalRegion, replayBeforeSaving} from './refine-central-region.mjs';
+import {frontierSummary} from './resume-actual-cone.mjs';
+
+const filename = name => fileURLToPath(new URL(name, import.meta.url));
+const read = name => fs.readFileSync(filename(name));
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const manifest = JSON.parse(read('verified-price-portfolios-manifest.json'));
+const label = process.argv[2];
+if (!label) throw Error('Specify one original region: '+ manifest.map(x=>[x.U,...x.route].join('-')).join(', '));
+const active = manifest.find(x=>[x.U,...x.route].join('-')===label);
+if (!active) throw Error('Unknown original region '+label);
+const packed = Buffer.from(read(active.file).toString('ascii').trim(),'base64');
+if (digest(packed)!==active.compressed_sha256) throw Error('Compressed source hash differs');
+const decoded = spawnSync('xz',['-dc'],{input:packed,maxBuffer:32*1024*1024});
+if(decoded.status!==0 || decoded.error) throw Error('Original XZ decompression failed');
+if(digest(decoded.stdout)!==active.packet_sha256) throw Error('Packet source hash differs');
+const packet = JSON.parse(decoded.stdout);
+deepStrictEqual([packet.mask, packet.I, packet.U, packet.path], [22526,668,active.U,active.route]);
+deepStrictEqual(frontierSummary(packet.tree),active.current_frontier);
+const actual = replayBeforeSaving(originalRegion(active.U,active.route),packet.tree);
+deepStrictEqual(actual,packet.original_root_replay);
+deepStrictEqual(actual.polarizations,active.original_parent_polarizations);
+console.log(JSON.stringify({original_region:label,frontier:active.current_frontier,original_parent:actual},null,2));
