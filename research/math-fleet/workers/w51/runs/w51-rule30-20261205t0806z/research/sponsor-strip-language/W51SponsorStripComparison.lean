@@ -5,6 +5,9 @@ import Ruliology.CellularAutomata.Rule30LongRunTails
 Rule30LongRunTails (PRs 437 and 456). The product certificate identifies
 316 jointly productive pairs. It gives an inclusion and an explicit
 strict witness for the observer after nine black center bits. -/
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
 namespace W51.SponsorStripComparison
 
 open W51.StripAutomaton
@@ -57,7 +60,19 @@ private theorem forwards : ∀ (q : Fin 35) (s : State) (a : Bool), related q.va
     match tail5MinDfaStep q.val a with
     | none => True
     | some j => j<35 ∧ jump s a≠dead ∧ related j (jump s a)=true := by
-  decide +kernel
+  have checked : ∀ (q : Fin 35) (s : State) (a : Bool), related q.val s=true →
+      (match tail5MinDfaStep q.val a with
+      | none => true
+      | some j => decide (j<35 ∧ jump s a≠dead ∧ related j (jump s a)=true))=true := by
+    decide +kernel
+  intro q s a link
+  have verified := checked q s a link
+  cases step : tail5MinDfaStep q.val a with
+  | none => trivial
+  | some j =>
+    have result : decide (j<35 ∧ jump s a≠dead ∧ related j (jump s a)=true)=true := by
+      simpa only [step] using verified
+    exact of_decide_eq_true result
 
 private theorem simulate (v : List Bool) (q : Fin 35) (s : State) (link : related q.val s=true)
     (ok : tail5MinDfaAccepts q.val v=true) : accepts s v=true := by

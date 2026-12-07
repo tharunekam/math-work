@@ -10,16 +10,20 @@
   "source_sha256": {
     "W51StripAutomaton": "c9c1a8725e84ae07ee6ce6bb6f81b963adfc304d5b1ec3a0c71df6973110171c",
     "W51SponsorStripLanguage": "e914122ac168a9b8c45320403b4faaf45cb36487106897e69812b9a728703eaa",
-    "W51SponsorStripComparison": "c0ab894f441ad54d6881cce77059d1a105cda33ee694724d0b5aca57b792911d"
+    "W51SponsorStripComparison": "461af9a8e6a89d1256d1ee70d0124d319a6899d212a9f38d8ae8fbbf0d1c3b15"
   },
   "scope": "At least (3/2)^n / 4 pairwise distinct words of length n+9, each excluded as an eventual repeating word at the singleton center. The unrestricted singleton center conjecture remains open.",
   "status": "CORRECTED_NATIVE_CHECK_PENDING",
-  "repair": "Rename the reserved Lean keyword prefix in proof identifiers; the mathematical statements are preserved.",
   "verified_modules": {
     "W51StripAutomaton": {
       "commit": "2af5c3ee24f3877b577451bf2b7609ad1bea24a4",
       "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/strip-language/clean-native/stock-receipts.json",
       "exports": 4
     }
-  }
+  },
+  "repairs": [
+    "Rename the reserved Lean keyword prefix in the physical language source.",
+    "Reflect the finite product-transition obligation through a Boolean equality so the matcher has a computable Decidable instance.",
+    "Raise the recursion limit for the explicit strict witness."
+  ]
 }

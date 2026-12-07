@@ -1,0 +1,76 @@
+{
+  "name": "W51SponsorStripComparison",
+  "command": [
+    "/workspace/scratch/2f6b73a5d39c/w51-sponsor-435/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "--json",
+    "-o",
+    "W51SponsorStripComparison.olean",
+    "W51SponsorStripComparison.lean"
+  ],
+  "workdir": "/workspace/scratch/2f6b73a5d39c/w51-sponsor-435/local-435",
+  "lean": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "source_path": "draft/W51SponsorStripComparison.lean",
+  "source_blob": null,
+  "source_sha256": "c0ab894f441ad54d6881cce77059d1a105cda33ee694724d0b5aca57b792911d",
+  "worker": "58459718e1481d0e04f9b0a9dbb849136ea119f7",
+  "sponsor": "86e18fa1a764f0b208cb6de174422dfcc345dfdd",
+  "deps": {
+    "W51StripAutomaton": "346d5926e0b93bc527dd2f0314d9272773ba2bd97df7c7da31f853b88a539f32"
+  },
+  "elapsed_s": 117.164,
+  "exit": 1,
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "failed to synthesize\n  Decidable\n    (\u2200 (q : Fin 35) (s : State) (a : Bool),\n      related (\u2191q) s = true \u2192\n        match tail5MinDfaStep (\u2191q) a with\n        | none => True\n        | some j => j < 35 \u2227 jump s a \u2260 dead \u2227 related j (jump s a) = true)\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+      "endPos": {
+        "column": 16,
+        "line": 60
+      },
+      "fileName": "W51SponsorStripComparison.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 2,
+        "line": 60
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "maximum recursion depth has been reached\nuse `set_option maxRecDepth <num>` to increase limit\nuse `set_option diagnostics true` to get diagnostic information",
+      "endPos": {
+        "column": 19,
+        "line": 92
+      },
+      "fileName": "W51SponsorStripComparison.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "runtime.maxRecDepth",
+      "pos": {
+        "column": 6,
+        "line": 92
+      },
+      "severity": "error"
+    }
+  ],
+  "reports": {
+    "W51.SponsorStripComparison.five_implies_six": [
+      "propext",
+      "sorryAx",
+      "Quot.sound"
+    ],
+    "W51.SponsorStripComparison.strict_witness": [
+      "propext",
+      "sorryAx"
+    ]
+  },
+  "olean_bytes": 0,
+  "olean_sha256": null,
+  "stdout_sha256": "0fad391aff01e0ad38abe3a1f2c94e429303c00ea0be7550880d01a7fe61ee39",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "passed": false
+}
+
