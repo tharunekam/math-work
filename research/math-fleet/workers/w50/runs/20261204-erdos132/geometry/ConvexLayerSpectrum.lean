@@ -97,4 +97,35 @@ theorem size_le (A : Finset Plane) :
       omega
   · omega
 
+/-- In any sequence of expanding planar sets whose distance counts are sublinear
+in their cardinalities, the rare-distance counts tend to infinity. The hypotheses
+spell out divergence and little-o using only natural-number inequalities. -/
+theorem rare_grows_of_sublinear (A : ℕ → Finset Plane)
+    (expands : ∀ B : ℕ, ∃ N : ℕ, ∀ i ≥ N, B < (A i).card)
+    (sublinear : ∀ c : ℕ, ∃ N : ℕ, ∀ i ≥ N,
+      c * ((A i).offDiag.image (fun p => dist p.1 p.2)).card ≤ (A i).card)
+    (M : ℕ) : ∃ N : ℕ, ∀ i ≥ N, M ≤ (rareDistances (A i)).card := by
+  classical
+  let C := (4*M+1)*(M+1)
+  obtain ⟨N₁, h₁⟩ := expands (4+2*C)
+  obtain ⟨N₂, h₂⟩ := sublinear (4*C)
+  refine ⟨max N₁ N₂, ?_⟩
+  intro i hi
+  let s := ((A i).offDiag.image (fun p => dist p.1 p.2)).card
+  let R := (rareDistances (A i)).card
+  change M ≤ R
+  by_contra! small
+  have he := h₁ i ((le_max_left _ _).trans hi)
+  have hs : (4*C)*s ≤ (A i).card := h₂ i ((le_max_right _ _).trans hi)
+  have hr : (4*R+1)*(R+1) ≤ C :=
+    Nat.mul_le_mul (by omega : 4*R+1 ≤ 4*M+1) (by omega : R+1 ≤ M+1)
+  have hg : (A i).card ≤ 2+C*(2*s+1) := calc
+    (A i).card ≤ 2+(4*R+1)*((R+1)*(2*s+1)) := size_le (A i)
+    _ = 2+((4*R+1)*(R+1))*(2*s+1) := by rw [Nat.mul_assoc]
+    _ ≤ 2+C*(2*s+1) := Nat.add_le_add_left (Nat.mul_le_mul_right _ hr) _
+  have hd := Nat.mul_le_mul_left 2 hg
+  have id : 2*(2+C*(2*s+1)) = (4+2*C)+(4*C)*s := by ring
+  rw [id] at hd
+  omega
+
 end Erdos132.ConvexLayerSpectrum
