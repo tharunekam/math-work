@@ -109,3 +109,9 @@ For infinite row width κ, each prescribed family J of more than κ⁺ rows in a
 At every index size from two through κ⁺, a star forest can have a crossing between every pair of rows. The empty and singleton index sets always work. These cases give the exact equivalence in `RowFreeThreshold.lean`. The finite and singular cases use the same definition of a whole row. The proof imports the formal free-set theorem from the pinned companion set-mapping development. [Hajnal’s set-mapping theorem](https://doi.org/10.4064/fm-50-2-123-128).
 
 For a specified subfamily J of an arbitrary ambient index set, the same sharp equivalence holds with |J| replacing the total number of rows. The negative construction embeds the complete-interaction example on J and leaves all outside vertices isolated. See `PrescribedRowThreshold.lean`.
+
+## Rows of different infinite sizes
+
+For individually prescribed rows `V i`, a graph H on their indices occurs as the graph of inter-row crossings of a rayless graph exactly when each index i can list at most `#(V i)` indices and every edge occurs on at least one endpoint’s list. The construction gives a graph contained in a star forest.
+
+Every H can be realized precisely when each cardinal μ occurs as the size of at most μ⁺ rows. To see sufficiency, a row of size κ lists the smaller-width rows together with its predecessors in its own width class. There are at most κ smaller-width rows altogether, even when κ is singular. This proof permits arbitrarily many distinct widths. `DependentRowInteractions.lean` gives the representation and `RowWidthClasses.lean` proves the cardinal criterion.
