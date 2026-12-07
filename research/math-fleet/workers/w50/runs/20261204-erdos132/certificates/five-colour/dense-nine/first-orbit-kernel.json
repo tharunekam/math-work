@@ -1,0 +1,68 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "input_catalogue_sha256": "896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e",
+  "minimum_bank_sha256": "e3c5090c3dc2f50be9155aa0b3a701d374da61bc14749d01c8e04a1c6cb326d9",
+  "source_sha256": {
+    "DenseProjection.lean": "d39a7d6a783af304e7aa18fd01be3c28fce90f06d8dce555486f692d0bed1aeb",
+    "DenseOrbit.lean": "5e0a100e26086444e83382f4eaf1557e0d4748891ba93c781d5e1739f0103c34",
+    "DenseForbiddenWords.lean": "f709a0e976157c0eecf7ed0d9d4eb1e1e7226ec297a74688eb98c6eb34810f15",
+    "DenseOrbitBatch.lean": "2375efe9c80682d40d8ddd0b6fa9e76187736af8f5bda0d44cae4bb33f48d431"
+  },
+  "source_generation": "python3 emit_orbit_checks.py ../../models.tsv minimum-word-bank.json . --first-id 5359 --last-id 5359 --mask 703",
+  "checks": [
+    {
+      "module": "DenseProjection",
+      "declaration": "Erdos132.DenseProjection.projected",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "command": "LEAN_PATH=. lean -j1 -o DenseProjection.olean DenseProjection.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.DenseProjection.projected' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "DenseProjection",
+      "declaration": "Erdos132.DenseProjection.charts_complete",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "command": "LEAN_PATH=. lean -j1 -o DenseProjection.olean DenseProjection.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.DenseProjection.charts_complete' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "DenseProjection",
+      "declaration": "Erdos132.DenseProjection.oracle_of_all",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "command": "LEAN_PATH=. lean -j1 -o DenseProjection.olean DenseProjection.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.DenseProjection.oracle_of_all' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "DenseOrbit",
+      "declaration": "Erdos132.DenseProjection.forbidden_absent",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "command": "LEAN_PATH=. lean -j1 -o DenseOrbit.olean DenseOrbit.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.DenseProjection.forbidden_absent' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "module": "DenseOrbitBatch",
+      "declaration": "Erdos132.DenseProjection.Batch.excludes_5359",
+      "axioms": [
+        "propext"
+      ],
+      "command": "LEAN_PATH=. lean -j1 -o DenseOrbitBatch.olean DenseOrbitBatch.lean",
+      "exit_code": 0,
+      "stdout": "'Erdos132.DenseProjection.Batch.excludes_5359' depends on axioms: [propext]"
+    }
+  ]
+}

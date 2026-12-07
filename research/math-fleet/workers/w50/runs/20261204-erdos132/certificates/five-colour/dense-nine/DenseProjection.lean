@@ -46,8 +46,8 @@ theorem names_map {α β : Type} [DecidableEq α] [DecidableEq β] (f : α → �
     simp only [List.map_cons,names,index_map f inj,List.length_map]
     by_cases fresh : index a seen=seen.length
     · simp only [if_pos fresh]
-      have rec := ih (seen++[a])
-      simpa only [List.map_append,List.map_cons,List.map_nil] using congrArg (List.cons (index a seen)) rec
+      have tailEq := ih (seen++[a])
+      simpa only [List.map_append,List.map_cons,List.map_nil] using congrArg (List.cons (index a seen)) tailEq
     · simp only [if_neg fresh]
       exact congrArg (List.cons (index a seen)) (ih seen)
 
@@ -69,7 +69,7 @@ theorem projected {ι α β : Type} [DecidableEq α] [DecidableEq β]
   rw [wrap,encoded_map f inj]
 
 /-- Enumerate ordered samples without replacement. Only 720 terminal six-site charts occur. -/
-@[expose] def charts {α : Type} [DecidableEq α] : Nat → List α → List (List α)
+@[expose] noncomputable def charts {α : Type} [DecidableEq α] : Nat → List α → List (List α)
   | 0, _ => [[]]
   | n+1, pool =>
     pool.flatMap fun a =>
