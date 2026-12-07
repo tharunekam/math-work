@@ -1,7 +1,7 @@
 function checkIntermediateDiagonal(low,high) {
   const primes=[],place=n=>10n**BigInt(String(n).length);
   for(let p=2;p<=1500;p++)if(primes.every(d=>p%d!==0))primes.push(p);
-  const out=[],fixed=[];
+  const out=[],fixed=[],cache=new Map();
   for(let k=low;k<=high;k++){
     const e=k-2;let supports=0,trials=0,maxN=0n,largestPrime=0;const hi=15n*10n**BigInt(2*k-2);
     for(let qi=k-1;qi<primes.length;qi++){
@@ -30,7 +30,7 @@ function checkIntermediateDiagonal(low,high) {
           if(low<15||high>19)throw Error("outside validated support window");
           largestPrime=Math.max(q,largestPrime);supports++;
           const qs=[...s,q],budget=n*100n**BigInt(k),scale=1000n;
-          const vals=s.map(x=>{const r=[];let v=1n;for(let a=1;a<160;a++){const D=place(a);r.push({a,pow:v*BigInt(x),w:scale*v/D,block:BigInt(x)*D+BigInt(a),width:place(x)*D});v*=BigInt(x);}return r;});
+          const vals=s.map(x=>{const existing=cache.get(x);if(existing)return existing;const r=[];let v=1n;for(let a=1;a<160;a++){const D=place(a);r.push({a,pow:v*BigInt(x),w:scale*v/D,block:BigInt(x)*D+BigInt(a),width:place(x)*D});v*=BigInt(x);}cache.set(x,r);return r;});
           const qpow=QB**BigInt(e),qblock=QB*place(e)+BigInt(e),qwidth=place(q)*place(e);
           function exps(at,W,N,C){
             if(at===s.length){const actual=N*qpow,code=C*qwidth+qblock;trials++;if(actual>maxN)maxN=actual;if(actual===code)fixed.push(String(actual));return;}
@@ -118,8 +118,8 @@ function independentIntermediate(arity) {
   return {k:arity,supports,trials,largestPrime,maxN:String(maxN),fixed};
 }
 
-const first = checkIntermediateDiagonal(18,19);
-const second = [18,19].map(independentIntermediate);
+const first = checkIntermediateDiagonal(16,19);
+const second = [16,17,18,19].map(independentIntermediate);
 for (const [i,x] of first.out.entries()) {
   const y = second[i];
   for (const key of Object.keys(x)) if (x[key] !== y[key]) throw Error("Independent comparison differs: "+key);
