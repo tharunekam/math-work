@@ -65,8 +65,47 @@ theorem rayless_rectangle_for_unequal_or_uncountable_blocks {X Y : Type}
     (le_antisymm (le_of_not_gt ux) hx)
   exact ⟨A, B, a, b, fun x hA y hB edge => apart y hB x hA edge.symm⟩
 
+/-- When both sides are countable, choose a countable sequence on each side
+and assign each left representative the singleton consisting of itself. -/
+theorem rayless_rectangle_at_two_countable_sides {X Y : Type} (G : SimpleGraph (X ⊕ Y))
+    (none : ¬ HasRay G) (hx : #X = ℵ₀) (hy : #Y = ℵ₀) :
+    ∃ A : Set X, ∃ B : Set Y, #X ≤ #A ∧ #Y ≤ #B ∧
+      ∀ x ∈ A, ∀ y ∈ B, ¬ G.Adj (Sum.inl x) (Sum.inr y) := by
+  classical
+  letI : Infinite X := Cardinal.aleph0_le_mk_iff.mp hx.ge
+  letI : Infinite Y := Cardinal.aleph0_le_mk_iff.mp hy.ge
+  let left := Infinite.natEmbedding X
+  let right := Infinite.natEmbedding Y
+  let bucket (n : ℕ) : Set X := {left n}
+  have heavy (I : Set ℕ) (hi : I.Infinite) : #X ≤ #(⋃ n ∈ I, bucket n) := by
+    have sub : left '' I ⊆ ⋃ n ∈ I, bucket n := by
+      rintro _ ⟨n, hn, rfl⟩
+      exact Set.mem_iUnion.mpr ⟨n, Set.mem_iUnion.mpr ⟨hn, rfl⟩⟩
+    have inf := (hi.image left.injective.injOn).mono sub
+    exact hx.le.trans (Cardinal.aleph0_le_mk_iff.mpr inf.to_subtype)
+  obtain ⟨A, B, a, big, apart⟩ := rectangle_from_weighted_representatives G none left right bucket
+    (fun n x hx _ => by
+      have eq : x = left n := hx
+      rw [eq]) heavy
+  exact ⟨A, B, a, hy.le.trans (Cardinal.aleph0_le_mk_iff.mpr big.to_subtype), apart⟩
+
+/-- Every rayless graph on the disjoint union of any two infinite sets
+contains a full-cardinality empty cross rectangle. -/
+theorem rayless_rectangle_between_infinite_sets {X Y : Type} (G : SimpleGraph (X ⊕ Y))
+    (none : ¬ HasRay G) (hx : ℵ₀ ≤ #X) (hy : ℵ₀ ≤ #Y) :
+    ∃ A : Set X, ∃ B : Set Y, #X ≤ #A ∧ #Y ≤ #B ∧
+      ∀ x ∈ A, ∀ y ∈ B, ¬ G.Adj (Sum.inl x) (Sum.inr y) := by
+  by_cases large : ℵ₀ < #X ∨ ℵ₀ < #Y
+  · exact rayless_rectangle_for_unequal_or_uncountable_blocks G none hx hy large
+  · exact rayless_rectangle_at_two_countable_sides G none
+      (le_antisymm (le_of_not_gt (fun h => large (Or.inl h))) hx)
+      (le_antisymm (le_of_not_gt (fun h => large (Or.inr h))) hy)
+
 end OrdinalRay
 
 #print axioms OrdinalRay.rayless_uncountable_rectangle
 #print axioms OrdinalRay.rayless_rectangle_at_aleph0
 #print axioms OrdinalRay.rayless_rectangle_for_unequal_or_uncountable_blocks
+
+#print axioms OrdinalRay.rayless_rectangle_at_two_countable_sides
+#print axioms OrdinalRay.rayless_rectangle_between_infinite_sets
