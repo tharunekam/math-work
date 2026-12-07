@@ -57,14 +57,26 @@ function continuedQuartic(row,Hlist,decimalPower){
  return{j:row.j,decimalPower,c:String(c),firstDenominatorByLegendre:String(q0),counts,hits};
 }
 
-const power=Number(process.argv[2] ?? 1000);
+const args=process.argv.slice(2), allSmall=args.includes('--small-covers');
+const power=Number(args.find(a=>a!=='--small-covers')??1000);
 if(!Number.isSafeInteger(power)||power<1)throw Error('decimal power must be a positive integer');
-const input=JSON.parse(readFileSync(new URL('./rhs-data.json',import.meta.url),'utf8'));
+const file=name=>JSON.parse(readFileSync(new URL(name,import.meta.url),'utf8'));
 const output=[];
-for(const row of input){
- if(!targets.has(row.j))continue;
- const {G,B}=verifyCovariants(8782,row.j,row.F);
- output.push(continuedQuartic({...row,G,B},targets.get(row.j),power));
+if(allSmall){
+ const models=file('../small-two-covers/forms.json');
+ const reports=file('../small-two-covers/fixed-rhs-report.json');
+ for(const row of reports.filter(r=>r.retained.length)){
+   const model=models.find(r=>r.j===row.j&&r.id===row.id);
+   if(!model)throw Error('missing reduced model');
+   output.push({...continuedQuartic(model,row.retained,power),id:model.id});
+ }
+}else{
+ const input=file('./rhs-data.json');
+ for(const row of input){
+   if(!targets.has(row.j))continue;
+   const {G,B}=verifyCovariants(8782,row.j,row.F);
+   output.push(continuedQuartic({...row,G,B},targets.get(row.j),power));
+ }
+ if(output.length!==targets.size)throw Error('missing input');
 }
-if(output.length!==targets.size)throw Error('missing input');
 console.log(JSON.stringify(output,null,2));

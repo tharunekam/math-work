@@ -1,0 +1,7 @@
+# The 35 remaining quartic values through denominator $10^{1000}$
+
+The [fixed-RHS enumeration](https://github.com/tharunekam/math-work/tree/bfb8f2249c915a199bdc99b89df436d88d9a2cb1/research/math-fleet/workers/w9061577/research/small-two-covers) left 35 necessary positive right-hand sides across 20 small covering forms. The exact continued-fraction method in [the mathematical derivation](https://github.com/tharunekam/math-work/blob/de85db70c152d2623a769e6c41fa08bd88769015/research/math-fleet/workers/w9061577/research/integral-rhs/convergents.md) now covers the entire remaining table. Run `node ../integral-rhs/convergents.mjs 1000 --small-covers` from this directory. The original seven-form mode remains available by omitting the flag.
+
+Across both certified real roots of all 20 forms the first 77514 convergents (distributed as in the receipt) collectively cover all sufficiently large candidate denominators through $10^{1000}$ by Legendre's criterion. All smaller exception denominators and the projective point at infinity are tested directly. There is one retained chart representation, $F_{72}(-5,1)=9$. Its original difference $d=93274715/3$ is nonintegral; the separate proof has eliminated that whole signed fiber. The other 19 charts contain no such representation for $|t|\le10^{1000}$.
+
+This is an exact bound in the specified reduced projective parameter. It does not translate directly into a threshold on the three integer square-pyramidal arguments. Global statements about individual fibers come from the separate unbounded arguments.
