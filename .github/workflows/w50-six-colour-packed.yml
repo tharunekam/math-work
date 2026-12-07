@@ -1,0 +1,66 @@
+name: Six-colour packed Gram certificates in degrees three through five
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-six-colour-packed.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour-packing/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-six-packed.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour-packing
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the arity-independent proof generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: templates
+          persist-credentials: false
+          ref: 22c52c4e81fa2ee8d9d274592e7e44dbfd296e43
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/packed-checker
+      - name: Read the previously verified planar Gram definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: geometry
+          persist-credentials: false
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - name: Install stock Lean
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Load the pinned Mathlib dependencies
+        working-directory: formal
+        run: |
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-six-packed.py" cache
+      - name: Check integer evaluations, real soundness, and the 21 physical exclusions
+        working-directory: formal
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-six-packed.py" verify
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-colour-packed-native-and-physical
+          path: six-packing-result/
