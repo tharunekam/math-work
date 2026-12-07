@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "problem": "oeis-a087597",
+  "scope": "For each fixed integer index polynomial in these boxes the triangular-preimage set is finite over all exponents.",
+  "digit_box": {
+    "degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "each_lower_coefficient": [
+      0,
+      1,
+      2
+    ],
+    "leading_coefficients": [
+      1,
+      2
+    ],
+    "polynomials": 19680,
+    "inverse_paths": 15938997,
+    "infinite_families": 0
+  },
+  "cubic_box": {
+    "degree": 3,
+    "lowerMax": 9,
+    "leading": [
+      4,
+      8,
+      12
+    ],
+    "checked": "3000",
+    "paths": "108160",
+    "maximum_paths": "2906",
+    "infinite": []
+  },
+  "total": {
+    "polynomials": 22680,
+    "inverse_paths": 16047157,
+    "infinite_families": 0
+  },
+  "source_commits": {
+    "original_solver": "01d79fc31d93484e09df9210a7d958ea6e17a9cb",
+    "optimized_solver": "820b3a4e1bb7ed8a4764628aff5a34a500d266b7",
+    "independent_path_counter": "945d2655ef3d11076eea6c29259697ed46e01eb0",
+    "census_cli": "d5be96be0d377356f0ec321a2c20df31c03eb9a9"
+  },
+  "checks": {
+    "original_complete_decisions": [
+      {
+        "degree": 1,
+        "checked": 6,
+        "paths": "145",
+        "max_paths": "42"
+      },
+      {
+        "degree": 2,
+        "checked": 18,
+        "paths": "770",
+        "max_paths": "123"
+      },
+      {
+        "degree": 3,
+        "checked": 54,
+        "paths": "3984",
+        "max_paths": "303"
+      },
+      {
+        "degree": 4,
+        "checked": 162,
+        "paths": "21256",
+        "max_paths": "675"
+      },
+      {
+        "degree": 5,
+        "checked": 486,
+        "paths": "105181",
+        "max_paths": "1505"
+      },
+      {
+        "degree": 6,
+        "checked": 1458,
+        "paths": "533112",
+        "max_paths": "5542"
+      },
+      {
+        "degree": 7,
+        "checked": 4374,
+        "paths": "2587324",
+        "max_paths": "12807"
+      },
+      {
+        "degree": 8,
+        "checked": 13122,
+        "paths": "12687225",
+        "max_paths": "44439"
+      }
+    ],
+    "per_degree_replay": "Optimized implementation returned the identical path count and maximum for every degree and the same empty set of infinite families.",
+    "independent_path_verification": "Ten-state dynamic propagation reproduced every count and maximum, including the separate cubic box.",
+    "taylor_guard_replay": {
+      "tried": 25000,
+      "accepted": 5026
+    },
+    "local_regressions": {
+      "pathSets": 240,
+      "literalRadicands": 2946,
+      "exactIdentities": 1299,
+      "positiveInstances": 100,
+      "knownFiniteIndices": 84
+    }
+  },
+  "runtime": "JavaScript V8 with BigInt. These are ordinary exact calculations; the proof of the decision criterion is separate from Lean kernel verification.",
+  "reproduce": [
+    "node verify-polynomial-decision.js",
+    "node census-polynomial-indices.js 1-8 2 1,2",
+    "node census-polynomial-indices.js 3 9 4,8,12",
+    "node verify-census-path-counts.js"
+  ]
+}
