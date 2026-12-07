@@ -1,0 +1,130 @@
+# Conditional EHM classification below ω₁^(ω+ω)
+
+Let λ=ω₁^(ω+2). Its cofinality is ℵ₁. The equality follows by writing the exponent as (ω+1)+1, applying the cofinality of ordinal multiplication at a nonzero limit right factor, and using regularity of ℵ₁. Therefore a negative λ propagates throughout [λ,λ·ω₁^ω), with λ·ω₁^ω=ω₁^(ω+ω). Under this one explicit hypothesis, the positive limit ordinals below ω₁^(ω+ω) are exactly those below λ. The file proves an implication in ordinary Lean and leaves the hypothesis undecided.
+
+The lower interval uses the original accepted proof OMA.Erdos601EHM.erdos_hajnal_milner_1970_proof by TheWaler (upstream PR #5299). The public Lean 4.36.0 test supplied that exact published theorem statement as a parameter to the last corollary and fully elaborated all constructed propagation lemmas. The saved source directly invokes the published implementation. The eight donor deprecations in this auxiliary replay do not concern the new declarations. The strict native workflow compiles the complete unchanged donor implementation.
+
+```text
+
+  - generic "mathlib-stable.lean:1126:0   ":
+    - text: mathlib-stable.lean:1126:0
+    - generic "Updating ...": 
+    - generic "Pin state to top": 
+    - generic "Pause state": 
+  - generic: 
+  - text:  No info found.
+  - generic "All Messages (  8  3)  " [active]:
+    - text: All Messages (
+    - generic: 
+    - text: "8"
+    - generic: 
+    - text: 3)
+    - generic "Sort by message location": 
+    - generic "Pause 'All Messages'": 
+  - generic "mathlib-stable.lean:1125:0 ":
+    - text: mathlib-stable.lean:1125:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.ehm_criterion_below_double_omega_of_boundary_failure' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:1124:0 ":
+    - text: mathlib-stable.lean:1124:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.ehm_boundary_of_positive_below_double_omega' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:1123:0 ":
+    - text: mathlib-stable.lean:1123:0
+    - generic "Go to source location of message": 
+  - text: "'OrdinalRay.ehm_boundary_cofinality' depends on axioms: ["
+  - generic: propext
+  - text: ","
+  - generic: Classical.choice
+  - text: ","
+  - generic: Quot.sound
+  - text: "]"
+  - generic "mathlib-stable.lean:89:50 ":
+    - text: mathlib-stable.lean:89:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:89:38 ":
+    - text: mathlib-stable.lean:89:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:85:50 ":
+    - text: mathlib-stable.lean:85:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:85:38 ":
+    - text: mathlib-stable.lean:85:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:80:50 ":
+    - text: mathlib-stable.lean:80:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_neg
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_right
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_negdite_eq_right
+  - generic "mathlib-stable.lean:80:38 ":
+    - text: mathlib-stable.lean:80:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:50 ":
+    - text: mathlib-stable.lean:74:50
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - generic "mathlib-stable.lean:74:38 ":
+    - text: mathlib-stable.lean:74:38
+    - generic "Go to source location of message": 
+  - text: "`"
+  - generic: dif_pos
+  - text: "` has been deprecated: Use `"
+  - generic: dite_eq_left
+  - text: "` instead Hint: Replace the deprecated name:"
+  - generic "Apply suggestion": dif_posdite_eq_left
+  - button "Restart File":
+    - generic: Restart File
+- alert
+- alert
+```
