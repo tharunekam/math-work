@@ -1,0 +1,13 @@
+# Stable direct primes from a fixed unitary source
+
+For a fixed integer t≥2 in an unbounded sequence of solutions, pass to a subsequence on which the 2-adic index s_j of its exponent e_j=2^(s_j)m_j is fixed or tends to infinity. Each m_j is odd. Also arrange, by a countable diagonal extraction, that for every odd d the divisibility indicator d|m_j eventually stabilizes. These extractions can be made simultaneously for the fixed binary source and the finitely many stable repeated bases.
+
+If s_j→∞, no fixed odd prime can eventually divide t^e_j+1: for q not dividing t the 2-adic valuation of ord_q(t) is finite, while q dividing t gives residue one for t^e_j+1. If s_j=s is constant, set D={odd d: d|m_j eventually}. This set contains one, is downward closed for divisibility, and is closed under finite least common multiples. An odd prime q is eventually supplied precisely if q does not divide t and
+    ord_q(t) = 2^(s+1)d  with d in D.
+This follows from the fact that the only element of order two in the multiplicative group modulo an odd prime is −1. It gives a complete description of the direct *stable* odd prime support, and does not restrict transient primes.
+
+If D is finite, m=lcm(D) itself belongs to D, and the stable direct support is the finite set of odd prime divisors of t^(2^s m)+1. If D is infinite, there are infinitely many stable direct odd primes, and their odd-order components d are unbounded. An elementary proof avoids a primitive-divisor theorem. Suppose all those primes formed a finite set Q. For any d in D, all prime factors of t^(2^s d)+1 are 2 or members of Q. For q in Q let d_q be the odd part of ord_q(t). Whenever q divides the expression, d_q|d, and odd-prime lifting of the exponent gives
+    v_q(t^(2^s d)+1) = v_q(t^(2^s d_q)+1) + v_q(d/d_q).
+The power of 2 in t^(2^s d)+1 is constant for odd d. Multiplying over finite Q yields t^(2^s d)+1 ≤ C d with C independent of d. This contradicts unbounded d in D. Finally, a bounded collection of possible d_q would give only finitely many possible q since the value t^(2^s d_q)+1 is fixed for each d_q.
+
+For the binary exponent in the registered leaf, s=8 and 13|m_j. For the two specified bases 13313 and 39937, s=6. Thus a diverging exponent need not have infinitely many *stable* prime outputs: its odd part can grow via fresh primes while the stable divisibility profile remains finite. Conversely, an infinite odd-divisor profile forces infinitely many direct stable prime outputs with the stated orders. In the fixed low ranks all but finitely many such direct stable outputs are simple. This statement supplies an independent structural partition of a possible unbounded sequence.
