@@ -1,0 +1,56 @@
+Trimming 0 
+TowerBudget 1 TowerBudget.lean:219:50: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+TowerBudget.lean:240:6: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+
+OrderTwo 1 OrderTwo.lean:640:2: error: Tactic `apply` failed: could not unify the conclusion of `congrArg fun z => (↑(P + 1) ^ 3)⁻¹ * z`
+  @HMul.hMul ℝ ℝ ℝ instHMul (↑(P + 1) ^ 3)⁻¹ ?m.190 = (↑(P + 1) ^ 3)⁻¹ * ?m.191
+with the goal
+  @HMul.hMul ℝ ℝ ℝ instHMul (↑(P + 1) ^ (0 + 2 + 1))⁻¹ (∑ x, ∑ h, ∏ w, f (x + ∑ j, if w j = true then h j else 0)) =
+    (↑(P + 1) ^ 3)⁻¹ * ∑ x, ∑ h, ∏ J, f (x + ∑ j ∈ J, h j)
+
+Note: The full type of `congrArg fun z => (↑(P + 1) ^ 3)⁻¹ * z` is
+  ?m.190 = ?m.191 → (↑(P + 1) ^ 3)⁻¹ * ?m.190 = (↑(P + 1) ^ 3)⁻¹ * ?m.191
+
+P : ℕ
+f : ZMod (P + 1) → ℝ
+h :
+  𝔼 x, 𝔼 h, ∏ w, f (x + ∑ j, if w j = true then h j else 0) = 𝔼 x, 𝔼 v, 𝔼 u, f x * f (x + v) * f (x + u) * f (x + v + u)
+hconst : ∀ (c : ℝ), 𝔼 _t, c = c
+⊢ (↑(P + 1) ^ (0 + 2 + 1))⁻¹ * ∑ x, ∑ h, ∏ w, f (x + ∑ j, if w j = true then h j else 0) =
+    (↑(P + 1) ^ 3)⁻¹ * ∑ x, ∑ h, ∏ J, f (x + ∑ j ∈ J, h j)
+OrderTwo.lean:637:10: error: This simp argument is unused:
+  Fintype.expect_eq_sum_div_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.card_fun]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OrderTwo.lean:637:42: error: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.expect_eq_sum_div_card]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+OrderTwoWindow 1 OrderTwoWindow.lean:1:0: error: unknown module prefix 'OrderTwo'
+
+No directory 'OrderTwo' or file 'OrderTwo.olean' in the search path entries:
+/tmp/oma-w9061582.GZQa9Lf9/reg138-stock
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/Cli/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/batteries/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/Qq/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/aesop/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/proofwidgets/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/importGraph/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/plausible/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/mathlib/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal-clean-bsd/.lake/build/lib/lean
+/home/codespace/.cache/w9061567-verification/tmp.KvSoyB7QAy/lean-4.33.1-linux/lib/lean
+/home/codespace/.cache/w9061567-verification/tmp.KvSoyB7QAy/lean-4.33.1-linux/lib/lean
+
