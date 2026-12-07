@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 // A ball centred at c*2^s, known modulo 2^p. The zero centre means O(2^p).
 const PREC=220;
 const pow2=k=>1n<<BigInt(k);
@@ -55,11 +56,11 @@ function runCyclic(n,r,j,z,G=null,maxDepth=15) {
  const E=curveChart(n,r,j,z),cache=new Map([[0,null],[1,G?G.map(ball):E.K]]);
  function mult(m){if(cache.has(m))return cache.get(m);const h=Math.floor(m/2),Q=mult(h),double=ellipticAdd(E,Q,Q,true),V=m%2?ellipticAdd(E,double,cache.get(1)):double;cache.set(m,V);return V;}
  let period=1;
- while(period<=128){const Q=mult(period);if(val(Q[0])<=-2)break;period++;}
+ while(period<=128){const Q=mult(period);if(Q[0].c && Q[1].c && val(Q[0])<=-2)break;period++;}
  if(period>128)throw Error("no formal subgroup step");
  const accepted=[],rejected=[],unknown=[];
  function walk(i,d,depth){
-   const step=mult(d),k=-val(step[0])/2;if(k<1||!Number.isInteger(k)||val(step[1])!==-3*k)throw Error("bad formal valuation");
+   const step=mult(d),k=-val(step[0])/2;if(!step[0].c||!step[1].c||k<1||!Number.isInteger(k)||val(step[1])!==-3*k)throw Error("bad formal valuation");
    let values=null;try{values=sourceAt(E,mult(i),k);}catch(e){if(e.message!=="indeterminate denominator")throw e;}
    if(values){
      const parity=values.map(v=>v.p<1?null:val(v)===0);
@@ -72,6 +73,8 @@ function runCyclic(n,r,j,z,G=null,maxDepth=15) {
  for(let i=0;i<period;i++)walk(i,period,0);
  return {n,r,period,accepted,rejected,unknown};
 }
+export {ball,val,curveChart,ellipticAdd,sourceAt,runCyclic};
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const fixtures=[
  [4,4,-107,135],[8,1,-4,7],[8782,84,12,-67],
  [8782,102,[-534n,5n],[1052n,5n]],[8782,154,[-1721n,11n],[3423n,11n]],[8782,1274,1024,-2297]
@@ -88,4 +91,5 @@ for(const args of fixtures){
     if(valid!==expected)throw Error("unexpected parity pattern");
   }
   console.log(JSON.stringify(answer));
+}
 }
