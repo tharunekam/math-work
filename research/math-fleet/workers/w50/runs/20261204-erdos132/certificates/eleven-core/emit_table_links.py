@@ -89,12 +89,16 @@ assert stats['groups']==330 and stats['charged_roots']==20 and stats['strict_pai
 for page,offset in enumerate(range(0,len(refs),8)):
     batch = refs[offset:offset+8]
     modules = sorted({module for fm,_,qm,_,_ in batch for module in (fm,qm)})
-    text = 'import FieldTables\n' + ''.join('import %s\n'%module for module in modules)
+    text = 'import FieldTables\nimport FieldSpokeAnchorCover\n' + ''.join('import %s\n'%module for module in modules)
     text += '\nnamespace Erdos132.FieldTables\nset_option maxRecDepth 90000\nset_option maxHeartbeats 5000000\n'
     for _,field,_,quota,key in batch:
         name = 'linked_%d_%d' % key
         text += 'theorem %s : agree %s %s=true := by decide +kernel\n' % (name,field,quota)
         text += '#print axioms %s\n' % name
+        anchor = 'anchors_%d_%d' % key
+        skip = '(some (2,3))' if key == (5434,0) else 'none'
+        text += 'theorem %s : Erdos132.FieldSpoke.AnchorCover.check %s %s=true := by decide +kernel\n' % (anchor,field,skip)
+        text += '#print axioms %s\n' % anchor
     text += 'end Erdos132.FieldTables\n'
     (output/('FieldTableLink%02d.lean'%page)).write_text(text)
 receipt = json.loads((output/'original-declarations.json').read_text())

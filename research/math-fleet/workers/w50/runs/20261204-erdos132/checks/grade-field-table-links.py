@@ -20,14 +20,14 @@ links = links[shard * 5 : shard * 5 + 5]
 commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
 version = subprocess.check_output(['lean', '--version'], text=True).strip()
 assert '4.33.1' in version and '819816b2' in version, version
-sources = [root / 'finite' / (name + '.lean') for name in ('FourCoefficient', 'FieldSpoke', 'FieldQuota', 'FieldTables')]
+sources = [root / 'finite' / (name + '.lean') for name in ('FourCoefficient', 'FieldSpoke', 'FieldQuota', 'FieldTables', 'FieldSpokeAnchorCover')]
 imports = sorted({s for link in links for s in re.findall(r'^import (Field(?:Quota|Spoke)Page\d+)$', link.read_text(), re.M)})
 for name in imports:
     folder = 'quota-lean' if name.startswith('FieldQuota') else 'spoke-lean'
     sources.append(cert / folder / (name + '.lean'))
 sources += links
 audit = []
-for source in sources[4:]:
+for source in sources[5:]:
     if source in links:
         continue
     data = source.read_text()
@@ -64,4 +64,5 @@ for source in sources:
         raise SystemExit(1)
     reports.append({'module': source.stem, 'printed': len(ax)})
 (receipt/'summary.json').write_text(json.dumps(dict(shard=shard, modules=reports,
-    direct_original_declarations=len(audit), link_theorems=sum(x.read_text().count('theorem linked_') for x in links)),indent=2)+'\n')
+    direct_original_declarations=len(audit), link_theorems=sum(x.read_text().count('theorem linked_') for x in links),
+    anchor_theorems=sum(x.read_text().count('theorem anchors_') for x in links)),indent=2)+'\n')
