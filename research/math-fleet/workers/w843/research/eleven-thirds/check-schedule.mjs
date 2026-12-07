@@ -1,0 +1,43 @@
+const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a};
+const R=(a,b=1n)=>{a=BigInt(a);b=BigInt(b);if(!b)throw Error("zero denominator");if(b<0n){a=-a;b=-b}const g=gcd(a,b);return [a/g,b/g]};
+const plus=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const neg=a=>R(-a[0],a[1]);
+const sub=(a,b)=>plus(a,neg(b));
+const mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]);
+const div=(a,b)=>R(a[0]*b[1],a[1]*b[0]);
+const pow=(a,e)=>R(a[0]**BigInt(e),a[1]**BigInt(e));
+const lt=(a,b)=>a[0]*b[1]<b[0]*a[1];
+const le=(a,b)=>!lt(b,a);
+const show=q=>q[0]+"/"+q[1];
+const fact=n=>n<2?1n:BigInt(n)*fact(n-1);
+const A=[65536,34200,17600,10100,6300,2650,1250,650,360,140,64];
+const orders=[0,2,2,2,4,4,4,4,6,6],M=[7228,7383,6173,5246,9624,8351,7268,6567,10496,8700];
+const C=R(11112,10000),corr=R(2,1048576),one=R(1),zero=R(0);
+let losses=zero,topNumerator=0;
+const rows=[];
+for(let j=0;j<orders.length;j++){
+  const r=orders[j],s=R(M[j],10000),rho=div(sub(s,corr),C);
+  let series=zero;
+  for(let k=0;k<=12;k++)series=plus(series,div(pow(rho,k),R(fact(k))));
+  if(!lt(R(A[j],A[j+1]),series))throw Error("log ratio has no certified margin at row "+j);
+  const l2=sub(plus(sub(one,s),div(pow(s,2),R(2))),div(s,R(2000)));
+  const l3=sub(l2,div(pow(s,3),R(6)));
+  const den=r===0?one:r===2?l2:r===4?R(1,3):R(3,10);
+  if(r>=4&&!lt(den,l3))throw Error("cubic lower envelope fails");
+  if(!lt(zero,den))throw Error("nonpositive even truncation");
+  const loss=div(pow(s,r+1),mul(R(fact(r+1)),den));
+  losses=plus(losses,loss);topNumerator+=r*A[j];
+  rows.push({upper:A[j],lower:A[j+1],order:r,mass:show(s),log_upper:show(rho),even_lower:show(den),relative_loss:show(loss)});
+}
+const initial=mul(R(10),div(pow(R(4,5),9),R(fact(9))));
+const ratio=div(pow(R(4,5),2),R(10*11));
+const tailLoss=div(initial,sub(one,ratio)),total=plus(losses,tailLoss);
+if(!lt(total,R(511,512))||!lt(tailLoss,R(1,250000)))throw Error("whole survivor margin absent");
+const tailModulus=mul(R(64),R(52,3));
+const numerator=plus(R(topNumerator),tailModulus);
+const exponent=plus(one,mul(div(numerator,R(65536)),R(1025,1024)));
+if(topNumerator!==170200||!lt(numerator,R(171352))||!lt(plus(exponent,R(1,32)),R(11,3)))throw Error("modulus exponent too large");
+const simpleTail=div(mul(R(25),pow(R(4,5),8)),R(fact(9))); const simpleExponent=plus(one,mul(R(171352,65536),R(1025,1024))); if(!lt(plus(losses,simpleTail),R(511,512))||!lt(simpleExponent,R(29,8))||!lt(plus(R(29,8),R(1,32)),R(11,3)))throw Error("coarser formal budget fails");
+const output={formal_tail_upper:show(simpleTail),formal_total_loss:show(plus(losses,simpleTail)),formal_modulus_exponent:show(simpleExponent),top:rows,total_upper_relative_loss:show(total),tail_relative_loss:show(tailLoss),top_modulus_numerator:topNumerator,
+ tail_modulus_numerator:show(tailModulus),modulus_exponent:show(exponent),density_loss:"1/32",target_exponent:"11/3",ordinary_lean_verdict:null};
+console.log(JSON.stringify(output,null,2));
