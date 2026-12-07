@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "description": "Pinned proof of the bipartite precolouring extension criterion and the earlier-neighbour decomposition.",
+  "verification_status": "PREPARED; the pinned result requires actual compiler receipts.",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib": {
+    "repository_url": "https://github.com/leanprover-community/mathlib4",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+    "lake_manifest_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+    "packages": [
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "cache_roots": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Data.Nat.Pairing",
+      "Mathlib.Data.Set.Finite.Lattice",
+      "Mathlib.Tactic.Choose",
+      "Mathlib.Tactic.Tauto"
+    ]
+  },
+  "target_modules": [
+    "W868Draft.TracePrecolouring",
+    "W868Draft.EarlierNeighbour"
+  ],
+  "provenance": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "supplemental_precolouring": "b6725fae6f24e55d09b24b43362fa71411ebd3ff",
+    "research": "18e52560ae2b7f931abbe53aff0c9500aea94449"
+  },
+  "theorem_scope": "The seven requested declarations concern exact extension of a fixed precolouring and a triangle-free red layer whose blue neighbourhoods use earlier vertices as proper colours. Neither asserts a countably-Ramsey K4-free graph.",
+  "modules": [
+    {
+      "module": "W868Draft.TracePrecolouring",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TracePrecolouring.lean",
+      "sha256": "eed7e7993cc27ae8afc8ee7c028fd99310b154ed3150fe3322718d17918ab591",
+      "source_commit": "c13596dd98e369f3f3ca8beeea14ed27c10d0bdc",
+      "expected_declarations": [
+        "W868.TracePrecolouring.covered_of_layers",
+        "W868.TracePrecolouring.extend",
+        "W868.TracePrecolouring.universal_iff"
+      ]
+    },
+    {
+      "module": "W868Draft.EarlierNeighbour",
+      "repository_path": "research/math-fleet/workers/w868/experiments/EarlierNeighbour.lean",
+      "sha256": "85eff6187b8ce16154dfeb89dbddf3c17aea93c60cab9e4ebc8aae712ca63e4b",
+      "source_commit": "ea819a4c18c83312827b8a028c06a3a9941fad13",
+      "expected_declarations": [
+        "W868.EarlierNeighbour.split",
+        "W868.EarlierNeighbour.red_free",
+        "W868.EarlierNeighbour.colour_blue_neighbourhood",
+        "W868.EarlierNeighbour.finite_blue_neighbourhood"
+      ]
+    }
+  ]
+}
