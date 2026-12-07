@@ -1,0 +1,85 @@
+name: W102 specimen 323 original-incidence native search
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/complete-selections/requests/*.json']
+permissions:
+  contents: read
+concurrency:
+  group: w102-s323-104-physical-native-32
+  cancel-in-progress: false
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'mo-460505: advance original-incidence D41=104')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102
+      - name: Check the exact request and advance unseen native decisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AREA: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/complete-selections
+        run: |
+          set -euo pipefail
+          mapfile -t paths < <(git diff-tree --no-commit-id --name-only --diff-filter=A -r HEAD -- "$AREA/requests")
+          test "${#paths[@]}" = 1
+          python3 "$AREA/advance-physical-native.py" "${paths[0]}" "$RUNNER_TEMP/physical-s323"
+  kernel:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && contains(github.event.head_commit.message, '[two-proof-kernel]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102
+      - name: Check the two marked-incidence exclusions in the official Lean kernel
+        env:
+          SHORT: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+          JUNCTION: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses
+          AREA: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/ambient-clauses/all-fragments/complete-selections
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/native-lean"
+          mkdir -p "$stage" "$GITHUB_WORKSPACE/receipts"
+          for m in TranslatedPlaneConflict ConditionalIntersectionLines SignedThirdExclusion CrossNativeBinary; do cp "$SHORT/$m.lean" "$stage/"; done
+          cp "$JUNCTION/lean-206/NativeJunctionOrbit.lean" "$stage/"
+          cp "$JUNCTION/all-fragments/Native19Row4225.lean" "$AREA/SecondNativeChoice104.lean" "$stage/"
+          if ! command -v elan >/dev/null; then sudo apt-get -qq update && sudo apt-get -y install elan zstd; fi
+          release=leanprover/lean4:v4.33.1
+          elan toolchain install "$release"
+          audit="$GITHUB_WORKSPACE/receipts"
+          cd "$stage"
+          export LEAN_PATH="$PWD"
+          { elan run "$release" lean --version; elan run "$release" lean --githash; } | tee "$audit/toolchain.txt"
+          test "$(tail -1 "$audit/toolchain.txt")" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          grep -nE '\b(sorry|admit)\b|^[[:space:]]*(private[[:space:]]+)?axiom[[:space:]]' *.lean && exit 1
+          for m in TranslatedPlaneConflict ConditionalIntersectionLines SignedThirdExclusion CrossNativeBinary NativeJunctionOrbit Native19Row4225 SecondNativeChoice104; do
+            printf 'lean -j1 -o %s.olean %s.lean\n' "$m" "$m" >> "$audit/commands.txt"
+            elan run "$release" lean -j1 -o "$m.olean" "$m.lean" 2>&1 | tee "$audit/$m.txt"
+            printf '%s 0\n' "$m" >> "$audit/exits.txt"
+          done
+          cat > NativeReimport.lean <<'LEAN'
+          import Native19Row4225
+          import SecondNativeChoice104
+          #print axioms PlaneTranslateCertificate.JunctionFamily.native19_row4225_impossible
+          #print axioms PlaneTranslateCertificate.JunctionFamily.next_native_choice_104_forbidden
+          LEAN
+          elan run "$release" lean -j1 NativeReimport.lean 2>&1 | tee "$audit/reimport.txt"
+          grep -Fx "'PlaneTranslateCertificate.JunctionFamily.native19_row4225_impossible' depends on axioms: [propext]" "$audit/reimport.txt"
+          grep -Fx "'PlaneTranslateCertificate.JunctionFamily.next_native_choice_104_forbidden' depends on axioms: [propext]" "$audit/reimport.txt"
+          sha256sum *.lean *.olean > "$audit/exact-files.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$audit/source-commit.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w102-104-two-physical-proofs
+          path: receipts/
+          retention-days: 90
