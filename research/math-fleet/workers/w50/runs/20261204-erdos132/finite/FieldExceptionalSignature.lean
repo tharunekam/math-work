@@ -22,8 +22,12 @@ def old {n : Nat} (word : Nat) (i j : Fin n) : Nat :=
   let b := max i.val j.val
   (word >>> (3*(a*(2*n-a-1)/2+(b-a-1))))%8
 
+def component : Nat → Nat → Nat
+  | 0,t => t%4
+  | i+1,t => component i (t/4)
+
 def spoke (m t i : Nat) : Nat :=
-  if i=m then 4 else (t >>> (2*(if i<m then i else i-1)))%4
+  if i=m then 4 else component (if i<m then i else i-1) t
 
 def replaced {n : Nat} (word : Nat) (m : Fin n) (t : Nat) : Graph n :=
   fun i j => if i=m then spoke m.val t j.val else if j=m then spoke m.val t i.val else old word i j
