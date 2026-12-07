@@ -21,7 +21,7 @@ private theorem nonzero {B : Finset Plane} {o x : Plane} {r : ℝ}
   rw [zero,norm_zero] at n
   linarith
 
-private theorem value {B : Finset Plane} {o x : Plane} {r : ℝ}
+theorem value {B : Finset Plane} {o x : Plane} {r : ℝ}
     (positive : 0<r) (circle : ∀y∈B,dist o y=r) (hx : x∈B) :
     (encode o x : ℂ)=relative o x := by
   simp [encode,nonzero positive circle hx]
@@ -56,7 +56,7 @@ theorem data_quotient {B : Finset Plane} {o : Plane} {r : ℝ}
       field_simp [nonzero positive circle hy] <;> ring
     rw [fac,norm_mul,ny,mul_comm]
 
-private theorem same_chord {q s : ℂˣ} (nq : ‖(q:ℂ)‖=1) (ns : ‖(s:ℂ)‖=1)
+theorem same_chord {q s : ℂˣ} (nq : ‖(q:ℂ)‖=1) (ns : ‖(s:ℂ)‖=1)
     (distances : ‖(q:ℂ)-1‖=‖(s:ℂ)-1‖) : q=s ∨ q=s⁻¹ := by
   by_cases eq : q=s
   · exact Or.inl eq
