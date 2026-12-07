@@ -21,6 +21,7 @@ theorem realize_six {g : GaugeGroup} (B : Coordinates g) (y : Fin 6 → Color B.
   change S.val (axes i).val.1 (axes i).val.2 0 = v (axes i) at he
   simpa [A,first,v] using he
 
+set_option maxHeartbeats 1000000 in
 noncomputable def gramColumn {g : GaugeGroup} (B : Coordinates g) : Label → sector B 4
   | none => ⟨1,by
       constructor
@@ -34,7 +35,7 @@ noncomputable def gramColumn {g : GaugeGroup} (B : Coordinates g) : Label → se
     let a := axes p.val.1
     let b := axes p.val.2
     ⟨gram B a.val.1 a.val.2 b.val.1 b.val.2 (0 : Fin 0 → Spacetime) (0 : Fin 0 → Spacetime),
-      gram_mem_sector B _ _ _ _ _ _⟩
+      gram_mem_sector (j := 0) (k := 0) B a.val.1 a.val.2 b.val.1 b.val.2 0 0⟩
 
 theorem color_unit {g : GaugeGroup} (B : Coordinates g) (hs : g.IsSimple) :
     ∃ x : Color B.m, inner ℝ x x = 1 := by
@@ -49,6 +50,7 @@ theorem color_unit {g : GaugeGroup} (B : Coordinates g) (hs : g.IsSimple) :
   rw [real_inner_self_eq_norm_sq,norm_smul,Real.norm_eq_abs,abs_inv,abs_of_nonneg (norm_nonneg x),
     inv_mul_cancel₀ (norm_ne_zero_iff.mpr nx),one_pow]
 
+set_option maxHeartbeats 1000000 in
 theorem realize_samples {g : GaugeGroup} (B : Coordinates g) (x : Color B.m)
     (hx : inner ℝ x x = 1) (r : Label) :
     ∃ A : B.Tower, ∀ i : Label, B.eval A (gramColumn B i).val = (tests r i : ℂ) := by
@@ -58,7 +60,8 @@ theorem realize_samples {g : GaugeGroup} (B : Coordinates g) (x : Color B.m)
   cases c with
   | none => simp [gramColumn,tests]
   | some p =>
-    change B.eval A (gram B _ _ _ _ (0 : Fin 0 → Spacetime) (0 : Fin 0 → Spacetime)) = _
+    change B.eval A (gram (j := 0) (k := 0) B (axes p.val.1).val.1 (axes p.val.1).val.2
+      (axes p.val.2).val.1 (axes p.val.2).val.2 0 0) = (tests r (some p) : ℂ)
     rw [eval_gram,ha,ha]
     cases h₁ : active r p.val.1 <;> cases h₂ : active r p.val.2 <;> simp [tests,h₁,h₂,hx]
 

@@ -10,7 +10,8 @@ noncomputable def standard {X : Type*} [MeasurableSpace X] (μ : Measure X) (f :
 
 theorem standard_first {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
     {f : X → ℝ} (hf : Integrable f μ) : (∫ x, standard μ f x ∂μ) = 0 := by
-  rw [standard,integral_div,integral_sub hf (integrable_const _)]
+  simp only [standard,integral_div]
+  rw [integral_sub hf (integrable_const _)]
   simp
 
 theorem standard_second {X : Type*} [MeasurableSpace X] {μ : Measure X} [IsProbabilityMeasure μ]
@@ -50,12 +51,12 @@ noncomputable def standardizedTrace (g : GaugeGroup) (s : ℝ) (haar : Measure g
     unfold standard
     rw [(plaquetteTrace g i j).invariant N p x t U]
   localSupport := by
-    obtain ⟨stencil,local⟩ := (plaquetteTrace g i j).localSupport
+    obtain ⟨stencil,hlocal⟩ := (plaquetteTrace g i j).localSupport
     refine ⟨stencil,?_⟩
     intro N p x
     dsimp only
     intro U V same
     unfold standard
-    rw [local N p x U V same]
+    rw [hlocal N p x U V same]
 
 end W9061591.WilsonUV
