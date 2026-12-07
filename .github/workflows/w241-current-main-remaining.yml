@@ -1,0 +1,167 @@
+name: Erdos107 W241 two remaining signs on exact current-main tree
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-current-main-remaining.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w241-current-main-remainder-20261207
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Check group ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [3, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2
+      CANONICAL: 340bae432377897bfd60a5b6ba385e705f7f4786
+      SOURCE_BASE: 5dbb5723aa7b8526f006d3357afc53ffe3bee51d
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      GROUP: ${{ matrix.group }}
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/split/ready
+            research/math-fleet/workers/w241/verification/current-main-remainder-20261207
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain the canonical checker, catalogue and H2 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/Erdos107*.lean
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H1.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Reconstruct exact clean commit and verify its two source files
+        run: |
+          set -euo pipefail
+          rec="$PWD/evidence/research/math-fleet/workers/w241/verification/current-main-remainder-20261207"
+          packet="$PWD/evidence/research/math-fleet/workers/w241/split/ready"
+          mkdir -p result canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          cp "$rec"/{base,head,tree,changed,commit.raw} result/
+          parent=$(cat "$rec/parent")
+          cd canonical
+          test "$(git rev-parse "HEAD:reductions/$parent.lean")" = 3bf3c5790b884f280845617d5ad9b5bdeda866be
+          for n in 3 4; do
+            f="proofs/$parent.H$n.lean"
+            if git cat-file -e "HEAD:$f" 2>/dev/null; then exit 1; fi
+            cp "$packet/$f" "$f"
+            git add --sparse -- "$f"
+          done
+          echo "be51e04fdb4b627a0e860688ce9f24b45fdd66e5de47519b8b0eeb816538204b  proofs/$parent.H3.lean" | sha256sum -c
+          echo "494cf5b78914844d63f8d9c5848db1d08b7ba49cb84ce79d9d31901f14cd1991  proofs/$parent.H4.lean" | sha256sum -c
+          test "$(git write-tree)" = "$(cat "$rec/tree")"
+          test "$(git hash-object -t commit -w --stdin <"$rec/commit.raw")" = "$(cat "$rec/head")"
+          git switch --detach "$(cat "$rec/head")"
+          git diff --name-only "$CANONICAL" HEAD | diff - "$rec/changed"
+          test -z "$(git status --porcelain)"
+          echo "proofs/$parent.H$GROUP.lean" >../result/selected
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w241-rootfs"
+          out="$RUNNER_TEMP/w241-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w241-lts-rootfs:local >/dev/null
+          failures=0
+          while IFS= read -r file; do
+            tag=$(basename "$file" .lean)
+            dest="result/$tag"
+            mkdir -p "$dest" "$out/$tag"
+            cat >"$out/$tag/profile.sh" <<'PROFILE'
+          set -u
+          snapshot() {
+            for metric in memory.events memory.current memory.peak memory.max pids.events; do
+              if test -r "/sys/fs/cgroup/$metric"; then cp "/sys/fs/cgroup/$metric" "/out/$1.$metric"; fi
+            done
+          }
+          snapshot before
+          rc=0
+          if test -x /usr/bin/time; then
+            /usr/bin/time -v -o /out/checker.time bash /repo/tools/check.sh "$1" /out/verdict.json || rc=$?
+          else
+            bash /repo/tools/check.sh "$1" /out/verdict.json || rc=$?
+          fi
+          snapshot after
+          exit "$rc"
+          PROFILE
+            container="w241-clean-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP"
+            trap 'docker rm -f "$container" >/dev/null 2>&1 || true' EXIT
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$dest/command.txt"
+            sha256sum "canonical/$file" > "$dest/source.sha256"
+            rc=0
+            timeout -k 20 3300 docker run --memory=13g --memory-swap=13g --name "$container" --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out/$tag:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w241-lts-rootfs:local bash /out/profile.sh "$file" \
+              > "$dest/checker.log" 2>&1 || rc=$?
+            docker inspect --format '{{json .State}}' "$container" >"$dest/container-state.json" || true
+            cat "$dest/checker.log"
+            printf '%s\n' "$rc" > "$dest/checker.exit"
+            cp -a "$out/$tag/." "$dest/"
+            if test "$rc" = 0 && jq -e '.ok and .verdict == "accepted"' "$dest/verdict.json"; then
+              echo "Accepted $file"
+            else
+              echo "::error::Upstream checker failed for $file"
+              failures=1
+            fi
+          done <result/selected
+          test "$failures" = 0
+      - name: Archive the unmodified stock checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w241-current-main-leaf-${{ matrix.group }}-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
