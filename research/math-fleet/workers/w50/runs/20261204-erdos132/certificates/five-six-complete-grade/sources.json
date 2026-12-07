@@ -1,0 +1,332 @@
+{
+  "base": [
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "fd56bd4e7fe6894aac9b412cd5ccce3ece352e42",
+      "path": "statements/erdos-132.lean",
+      "original_sha256": "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2",
+      "sha256": "5e1d418f1ae8bb7d965320dbabcf386d72b0a67a93e68ead22095fcb5109dc70",
+      "stage": "prerequisite",
+      "imports": [
+        "Mathlib"
+      ],
+      "audit": []
+    },
+    {
+      "name": "PlanarGram",
+      "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic.Ring"
+      ],
+      "audit": [
+        "sqDist_pos",
+        "sqDist_coords",
+        "gram_eq_zero"
+      ],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "MixedGram",
+      "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean",
+      "sha256": "ab62ca8e9994443282811556106ede8b8a6b37b421d9a8b49dd5ff90f0686834",
+      "imports": [
+        "PlanarGram",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "audit": [
+        "entry_coords",
+        "minor_zero",
+        "excludes_nonzero_identity"
+      ],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "PatternSoundness",
+      "commit": "da2c5beaf259b592982da9d9a513bd539103cd04",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean",
+      "sha256": "4e2adb7737d1a8a0df474051ae51f709969bd06dcfae267028ade80e40e1c1d6",
+      "imports": [
+        "MixedGram"
+      ],
+      "audit": [
+        "realizes_table",
+        "colour_ne_zero",
+        "tableMinor_zero",
+        "minorSum_zero",
+        "excludes_pattern"
+      ],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "ReflectedSparseCore",
+      "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean",
+      "sha256": "d7d2fb0e34b1c43da0d2f97da4f55da7225e96dd4313935e28ed6c6ac0274932",
+      "imports": [
+        "Init"
+      ],
+      "audit": [],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "ReflectedGramCore",
+      "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean",
+      "sha256": "246c2e7ec351edbc96a752f7fb75e84287c70702e1eb23c7ba3fe14915ea1fc4",
+      "imports": [
+        "ReflectedSparseCore"
+      ],
+      "audit": [],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "ReflectedSparseSoundness",
+      "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean",
+      "sha256": "7315df1b4759f4be7dfa02a1f148350c20d51a2cfb2b17393bc80b9298e26d08",
+      "imports": [
+        "ReflectedSparseCore",
+        "Mathlib.Data.Nat.Factors",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Ring"
+      ],
+      "audit": [
+        "equal_of_checked"
+      ],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "ReflectedGramSoundness",
+      "commit": "3d46c51a9d9a2f49ed515de2e61324f732158d62",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramSoundness.lean",
+      "sha256": "aeef57da241cdf51aa736e35709ff53a829b93d345283392c19d4c3f9d462e5c",
+      "imports": [
+        "ReflectedSparseSoundness",
+        "ReflectedGramCore",
+        "PatternSoundness"
+      ],
+      "audit": [
+        "excludes_realization"
+      ],
+      "stage": "prerequisite"
+    },
+    {
+      "name": "PatternRestriction",
+      "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean",
+      "sha256": "a0ae1f42ba5fc58791e5c37863cc2e45f352590901ded9358c8c54d2f491bf20",
+      "stage": "prerequisite",
+      "imports": [
+        "PatternSoundness"
+      ],
+      "audit": [
+        "restrict_realization",
+        "forbidden_subpattern",
+        "comp",
+        "multiplicity_eq_of_relabelling"
+      ]
+    },
+    {
+      "name": "PatternMultiplicity",
+      "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternMultiplicity.lean",
+      "sha256": "4f0a44060f324d3fe98c451d3ca3b9f9acdea08d91f99e8048a70ebe11cfc95b",
+      "stage": "prerequisite",
+      "imports": [
+        "PatternRestriction",
+        "OMAStatements.S_erdos_132"
+      ],
+      "audit": [
+        "same_colour_iff",
+        "pair_count",
+        "row_count"
+      ]
+    },
+    {
+      "name": "PaletteEncoding",
+      "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PaletteEncoding.lean",
+      "sha256": "9dd8e37966bae040d6f3d4a76a889db41183963f25f7f6d1bf81b56f82ae8176",
+      "stage": "prerequisite",
+      "imports": [
+        "PatternMultiplicity",
+        "Mathlib.Data.Fintype.EquivFin"
+      ],
+      "audit": [
+        "exists_encoding"
+      ]
+    },
+    {
+      "name": "PhysicalPrimaryCatalogue",
+      "commit": "9d831a1fb205ca0ec1fcc1bed16c19b83089b3ca",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/PhysicalPrimaryCatalogue.lean",
+      "sha256": "d4c5e069b5fa084b623a3f215c6ab75c97622ac5fd2f3cfa8b54efedba23bee7",
+      "stage": "prerequisite",
+      "imports": [
+        "PaletteEncoding",
+        "ReflectedGramSoundness"
+      ],
+      "audit": [
+        "locate"
+      ]
+    },
+    {
+      "name": "PrimaryObservedValues",
+      "commit": "e55c8610884b3bb580a1817223561159d571a7c4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/PrimaryObservedValues.lean",
+      "sha256": "55a46e9897c551f9888c3159da8fc9cb735e86caddc0940bf9558d358b9fd05f",
+      "stage": "prerequisite",
+      "imports": [
+        "PhysicalPrimaryCatalogue"
+      ],
+      "audit": [
+        "parameters",
+        "embedding_of_equalities"
+      ]
+    },
+    {
+      "name": "SixPhysicalInduction",
+      "commit": "e55c8610884b3bb580a1817223561159d571a7c4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/upper-hereditary/SixPhysicalInduction.lean",
+      "sha256": "c371bd5d516113cdf1c24afc4be1d00e90ba24ebb504d2783dd3bf90d0e95c98",
+      "stage": "prerequisite",
+      "imports": [
+        "PhysicalPrimaryCatalogue"
+      ],
+      "audit": [
+        "extend_parent",
+        "covers_of_complete",
+        "step"
+      ]
+    },
+    {
+      "name": "SixPaletteCompletion",
+      "commit": "e55c8610884b3bb580a1817223561159d571a7c4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/upper-hereditary/SixPaletteCompletion.lean",
+      "sha256": "ee176ded77c57de4bc329abbeb93589c8c552b909cd320b8870b432ae29f0e78",
+      "stage": "prerequisite",
+      "imports": [
+        "SixPhysicalInduction",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Logic.Equiv.Set"
+      ],
+      "audit": [
+        "extend_hues",
+        "complete_of_covers"
+      ]
+    },
+    {
+      "name": "RestrictedGrowth",
+      "commit": "e55c8610884b3bb580a1817223561159d571a7c4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/upper-hereditary/RestrictedGrowth.lean",
+      "sha256": "58ef5e97d650bbeec952db2247ac1ba74a8f5be555bc800e1fd467bb5840fbd6",
+      "stage": "prerequisite",
+      "imports": [
+        "Mathlib.Data.List.Nodup"
+      ],
+      "audit": [
+        "normalize"
+      ]
+    },
+    {
+      "name": "FourSixCharts",
+      "commit": "e55c8610884b3bb580a1817223561159d571a7c4",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/upper-hereditary/FourSixCharts.lean",
+      "sha256": "1675c792c51926e05d8b257044f862156c8da5ef33c902027092b393e06579f9",
+      "stage": "prerequisite",
+      "imports": [
+        "RestrictedGrowth",
+        "PrimaryObservedValues",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "audit": [
+        "all_charts",
+        "exhaust",
+        "exactly_twenty_four"
+      ]
+    },
+    {
+      "name": "FourSixPhysical",
+      "commit": "a2de61fcf23e54fc4116bb57cf29a13edf3559f7",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/upper-hereditary/FourSixPhysical.lean",
+      "sha256": "7d96b3bfa4512620fb897b0a30b2fe0d366f11d6270018e239d8308f09a97099",
+      "imports": [
+        "FourSixCharts",
+        "SixPaletteCompletion",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "stage": "new",
+      "audit": [
+        "physical",
+        "full"
+      ]
+    }
+  ],
+  "new": [
+    {
+      "name": "SixDoubleInduction",
+      "commit": "a2de61fcf23e54fc4116bb57cf29a13edf3559f7",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/upper-hereditary/SixDoubleInduction.lean",
+      "sha256": "0bcc3f5629d7189857ae3ba6b3394c0c89ec8edfa100756a0c45ce80b4a99d51",
+      "imports": [
+        "SixPaletteCompletion"
+      ],
+      "stage": "new",
+      "audit": [
+        "recover_join",
+        "double_step"
+      ]
+    },
+    {
+      "name": "FiveSignedPhysical",
+      "commit": "a2de61fcf23e54fc4116bb57cf29a13edf3559f7",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/lower-five/lean/FiveSignedPhysical.lean",
+      "sha256": "0cbdd89eca078e9a8c9fb726e70206e8bfa18e0c0abf748aee553d7dc3125501",
+      "imports": [
+        "FiveSignedBank",
+        "SixPaletteCompletion"
+      ],
+      "stage": "new",
+      "audit": [
+        "denied"
+      ]
+    },
+    {
+      "name": "FiveRootPhysical",
+      "commit": "a2de61fcf23e54fc4116bb57cf29a13edf3559f7",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/lower-five/lean/FiveRootPhysical.lean",
+      "sha256": "279bfc165a4580f38ab484552399afb839b8b0745082f7ee6b83d9a046e7028c",
+      "imports": [
+        "FiveRootCore",
+        "FourSixPhysical",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "stage": "new",
+      "audit": [
+        "accept_branch"
+      ]
+    },
+    {
+      "name": "FiveSixCatalogue",
+      "commit": "a2de61fcf23e54fc4116bb57cf29a13edf3559f7",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/lower-five/lean/FiveSixCatalogue.lean",
+      "sha256": "013dac53ba78656262d29f9ee68f657f7cd3468944c021e905e1a3cf00101fa0",
+      "imports": [
+        "FiveRootPhysical",
+        "FiveRootBank",
+        "FiveSignedPhysical"
+      ],
+      "stage": "new",
+      "audit": [
+        "full",
+        "physical"
+      ]
+    }
+  ]
+}
