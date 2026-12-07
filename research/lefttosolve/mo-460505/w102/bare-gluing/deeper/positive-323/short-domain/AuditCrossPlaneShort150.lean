@@ -1,0 +1,3 @@
+import CrossPlaneShort150
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.CrossPlane.CrossPlaneShort150.trial150_checked
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.CrossPlane.CrossPlaneShort150.nonshort150

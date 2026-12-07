@@ -1,0 +1,3 @@
+import CrossPlaneSignedTrace
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.CrossPlane.separated_sum_conflict
+#print axioms PlaneTranslateCertificate.SignedJoinTrace.IncidenceClasses.CrossPlane.checked_excludes
