@@ -49,4 +49,39 @@ function meetInMiddle(n,order,extensions,maxChecked,keepPrimes){
  return {moduli:rows.map(z=>String(z.m)),residue_counts:rows.map(z=>z.values.length),combined_modulus:String(M),total_classes:String(rows.reduce((a,z)=>a*BigInt(z.values.length),1n)),
    left_count:left.length,right_count:right.length,representatives_checked:checked,smallest_nontrivial:String(first),last_checked:String(last),first_unchecked:String(T),cofactor_cap:k,primitive_cap:k+1};
 }
-module.exports={residueClasses,explicitCensus,meetInMiddle};
+function auditPrefix(n,order,extensions,report){
+ const items=residueClasses(order,extensions).filter(z=>report.moduli.includes(String(z.m)));
+ if(items.length!==report.moduli.length)throw Error("wrong moduli");
+ const limit=BigInt(report.first_unchecked),parts=[[],[]],cost=[1,1];
+ for(const z of items.slice().sort((a,b)=> a.m<b.m?-1:1)){const t=cost[0]<=cost[1]?0:1;parts[t].push(z);cost[t]*=z.values.length;}
+ function expand(sub){let modulus=1n,roots=[0n];for(const row of sub){
+  const next=[],inv=invert(modulus,row.m);
+  for(const v of row.values)for(const a of roots)next.push(a+modulus*positiveMod((v-a)*inv,row.m));
+  modulus*=row.m;roots=next;
+ }return {modulus,roots};}
+ const A=expand(parts[0]),B=expand(parts[1]),P=A.modulus,Q=B.modulus,inv=invert(P,Q);
+ if(P*Q!==BigInt(report.combined_modulus))throw Error("split modulus");
+ const ys=B.roots.map(b=>b*inv%Q).sort((a,b)=>a<b?-1:a>b?1:0);
+ function lower(x){let a=0,b=ys.length;while(a<b){const j=(a+b)>>1;if(ys[j]<x)a=j+1;else b=j;}return a;}
+ let count=0,min=null,max=0n,product=1n,chunk=1n;
+ for(const a of A.roots){
+  if(a>=limit)continue;
+  const offset=a*inv%Q,span=(limit-a-1n)/P;
+  function visit(lo,hi){const end=lower(hi+1n);for(let j=lower(lo);j<end;j++){
+   const v=a+P*positiveMod(ys[j]-offset,Q);
+   if(v>=limit||v<1n)throw Error("range");if(v===1n)continue;
+   count++;if(min===null||v<min)min=v;if(v>max)max=v;chunk*=v;
+   if(count%8===0){product=product*chunk%n;chunk=1n;}
+  }}
+  if(span>=Q-1n)visit(0n,Q-1n);
+  else if(offset+span<Q)visit(offset,offset+span);
+  else{visit(offset,Q-1n);visit(0n,offset+span-Q);}
+ }
+ product=product*chunk%n;
+ let aa=n,bb=product;while(bb)[aa,bb]=[bb,aa%bb];
+ if(aa!==1n)throw Error("nontrivial batch gcd "+aa);
+ if(count!==report.representatives_checked||String(min)!==report.smallest_nontrivial||String(max)!==report.last_checked)throw Error("independent unsorted prefix");
+ for(const item of items)if(!item.values.includes(limit%item.m))throw Error("cutoff not admissible");
+ return {checked:count,minimum:String(min),maximum:String(max),residue_product:String(product),gcd:String(aa),left_count:A.roots.length,right_count:B.roots.length};
+}
+module.exports={residueClasses,explicitCensus,meetInMiddle,auditPrefix};
