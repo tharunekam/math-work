@@ -5,6 +5,14 @@ import sys
 import replay_modern_endpoints
 
 TARGETS = {
+    "OriginalSignedForwardGapFibres": ["Erdos41.OriginalSignedForwardGapFibres.native", "Erdos41.OriginalSignedForwardGapFibres.corrected"],
+    "OriginalTranslatedGapLedger": ["Erdos41.OriginalTranslatedGapLedger.translated"],
+    "OriginalTranslatedForwardMovingDip": [
+        "Erdos41.OriginalTranslatedForwardMovingDip.shifted",
+        "Erdos41.OriginalTranslatedForwardMovingDip.family",
+        "Erdos41.OriginalTranslatedForwardMovingDip.mixture",
+        "Erdos41.OriginalTranslatedForwardMovingDip.alternative",
+    ],
     "OriginalForwardMovingDip": ["Erdos41.OriginalForwardMovingDip.dip"],
     "OriginalCriticalGapProfileBatch": [
         "Erdos41.OriginalCriticalGapProfileBatch.zero_of_limit",
