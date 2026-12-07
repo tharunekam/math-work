@@ -1,0 +1,15 @@
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipChecked,untarChecked,decodeUtf8} from '../archive_recovery.mjs';
+import {seedSupports,pickSeedCoverage} from './support.mjs';
+const file=name=>readFileSync(new URL(name,import.meta.url));
+const sha=b=>createHash('sha256').update(b).digest('hex');
+const archive=file('../numeric-certificate-data.tar.gz');
+if(sha(archive)!=='d50c00d632b1368e341062069e1a9d06039f5e419d16bc05082504b87ea37e3c')throw Error('original archive differs');
+const numeric=untarChecked(gunzipChecked(new Uint8Array(archive)))['numeric.json'];
+const data=JSON.parse(decodeUtf8(numeric));
+const {results,tests,checkedLeaves}=seedSupports(data,0,data.rows.length);
+const chosen=pickSeedCoverage(data,results);
+const table=chosen.map(row=>row.join('\t')).join('\n')+'\n';
+if(table!==file('cover.tsv').toString('utf8'))throw Error('different exhaustive support cover');
+console.log(JSON.stringify({rows:results.length,chosen:chosen.length,tests,checkedLeaves,table_sha256:sha(table)}));
