@@ -245,5 +245,99 @@ theorem closure_iff_sector {A C : Finset Line} {x : ℝ × ℝ} (hc : C ∈ cham
       ∃ v, regularDirection A x v ∧ C = sectorPattern A x v :=
   (closure_iff_weak hc).trans (weak_iff_sector hc)
 
+
+def incident (A : Finset Line) (x : ℝ × ℝ) : Finset Line :=
+  A.filter (fun h => evalL h x = 0)
+
+def fixedPositive (A : Finset Line) (x : ℝ × ℝ) : Finset Line :=
+  A.filter (fun h => 0 < evalL h x)
+
+def conePattern (I : Finset Line) (v : ℝ × ℝ) : Finset Line :=
+  I.filter (fun h => 0 < evalLin h v)
+
+private theorem cone_iff {I B : Finset Line} :
+    B ∈ asymp I ↔ ∃ v, (∀ h ∈ I, evalLin h v ≠ 0) ∧ B=conePattern I v := by
+  constructor
+  · intro hb
+    obtain ⟨sub,v,hv⟩ := Finset.mem_filter.mp hb
+    refine ⟨v,?_,?_⟩
+    · intro h hh hz
+      have pos := hv h hh
+      rw [hz,mul_zero] at pos
+      exact lt_irrefl _ pos
+    · ext h
+      by_cases hh : h ∈ I
+      · have pos := hv h hh
+        by_cases hm : h ∈ B
+        · rw [sgnC_mem hm,one_mul] at pos
+          simp [conePattern,hh,hm,pos]
+        · rw [sgnC_notMem hm,neg_one_mul] at pos
+          have hn : ¬ 0 < evalLin h v := by linarith
+          simp [conePattern,hh,hm,hn]
+      · have out : h ∉ B := fun hB => hh (Finset.mem_powerset.mp sub hB)
+        simp [conePattern,hh,out]
+  · rintro ⟨v,reg,rfl⟩
+    refine Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr (Finset.filter_subset _ _),v,?_⟩
+    intro h hh
+    exact signed_positive (reg h hh) (by simp [conePattern,hh])
+
+theorem split_sector (A : Finset Line) (x v : ℝ × ℝ) :
+    sectorPattern A x v = conePattern (incident A x) v ∪ fixedPositive A x := by
+  ext h
+  simp only [sectorPattern,conePattern,incident,fixedPositive,Finset.mem_filter,Finset.mem_union]
+  tauto
+
+/-- Restricting to the lines through x gives all local directions; the
+strict signs of all other lines are fixed throughout the local chambers. -/
+theorem incident_chambers (A : Finset Line) (x : ℝ × ℝ) :
+    (chambers A).filter (fun C => x ∈ closure {p | inReg A C p}) =
+      (asymp (incident A x)).image (fun B => B ∪ fixedPositive A x) := by
+  ext C
+  constructor
+  · intro h
+    obtain ⟨hc,hx⟩ := Finset.mem_filter.mp h
+    obtain ⟨v,reg,rfl⟩ := (closure_iff_sector hc).mp hx
+    refine Finset.mem_image.mpr ⟨conePattern (incident A x) v, cone_iff.mpr ⟨v,?_,rfl⟩,
+      (split_sector A x v).symm⟩
+    intro h hh
+    obtain ⟨hm,zero⟩ := Finset.mem_filter.mp hh
+    exact reg h hm zero
+  · intro h
+    obtain ⟨B,hB,rfl⟩ := Finset.mem_image.mp h
+    obtain ⟨v,nonzero,rfl⟩ := cone_iff.mp hB
+    have reg : regularDirection A x v := by
+      intro h hm zero
+      exact nonzero h (Finset.mem_filter.mpr ⟨hm,zero⟩)
+    rw [← split_sector]
+    have hc := sector_realized reg
+    exact Finset.mem_filter.mpr ⟨hc,(closure_iff_sector hc).mpr ⟨v,reg,rfl⟩⟩
+
+/-- A point on k≥1 lines is in the topological closures of exactly 2k
+chambers in the sibling's actual real affine arrangement. -/
+theorem incident_chamber_count {A : Finset Line} {x : ℝ × ℝ}
+    (hne : (incident A x).Nonempty)
+    (hnz : ∀ l ∈ A, l.1 ≠ 0 ∨ l.2.1 ≠ 0)
+    (hnp : ∀ l ∈ A, ∀ h ∈ A, l ≠ h → crossL l h ≠ 0) :
+    ((chambers A).filter (fun C => x ∈ closure {p | inReg A C p})).card = 2*mult A x := by
+  rw [incident_chambers]
+  change _ = 2*(incident A x).card
+  have inj : Set.InjOn (fun B : Finset Line => B ∪ fixedPositive A x)
+      (asymp (incident A x) : Set (Finset Line)) := by
+    intro B hB D hD eq
+    have bs := Finset.mem_powerset.mp (Finset.mem_filter.mp hB).1
+    have ds := Finset.mem_powerset.mp (Finset.mem_filter.mp hD).1
+    ext h
+    by_cases hi : h ∈ incident A x
+    · have hz := (Finset.mem_filter.mp hi).2
+      have out : h ∉ fixedPositive A x := by simp [fixedPositive,hz]
+      have he := Finset.ext_iff.mp eq h
+      simpa only [Finset.mem_union,out,or_false] using he
+    · have hb : h ∉ B := fun hm => hi (bs hm)
+      have hd : h ∉ D := fun hm => hi (ds hm)
+      simp [hb,hd]
+  rw [Finset.card_image_of_injOn inj]
+  exact card_asymp_eq _ hne (fun l hl => hnz l (Finset.mem_filter.mp hl).1)
+    (fun l hl h hh => hnp l (Finset.mem_filter.mp hl).1 h (Finset.mem_filter.mp hh).1)
+
 end
 end OMA.P_Erdos101_erdos_101_R22_H1.WallCuts
