@@ -1,0 +1,3 @@
+# Historical run16b recovery, 2026-12-07
+
+This exact gzip blob contains the 26,817-byte independently exported historical model (238 support entries, 476 side caps; 224 joint records; 206 side records). Uncompress with `gzip -dk reconstructed-run16b-model.json.gz`. Expected decoded SHA-256 `b7c3d13cac27410f3166d6eac952bd6ab04c888e574513903ca4b89b3febf632`; compressed SHA-256 `76d265f530c5431e4318acf842bb1ea0d6c87dd45d5470c3c0893b2048794e4c`. This is NOT the old pinned run16b-exact-model.json (expected 2f65e3377e38b559351dc708f6265b8587ff34ed8dcdbe362467ad41dcb942ec) and not the current 28/29 model. No root or upstream solution claimed.
