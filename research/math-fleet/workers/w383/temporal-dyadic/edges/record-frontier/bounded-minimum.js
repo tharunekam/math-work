@@ -70,4 +70,4 @@ function bounded(target,targetWidth,baseWidth=26){
   return {target,targetWidth,baseWidth,stages};
 }
 
-console.log(JSON.stringify(bounded(131072,31),null,2));
+for (const [period,width] of [[131072,31],[262144,33]]) console.log(JSON.stringify(bounded(period,width),null,2));
