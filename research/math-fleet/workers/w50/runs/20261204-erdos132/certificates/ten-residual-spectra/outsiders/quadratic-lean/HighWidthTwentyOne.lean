@@ -1,20 +1,19 @@
 import OddRareMass
 
 namespace Erdos132.TenMeasuredCarriers
-open Erdos132.PlanarGram (Plane)
-open Erdos132.CollinearPalette (lengths)
+open scoped Classical
 open OMA.S_erdos_132 (rareDistances pairMultiplicity)
 
 /-- At high width the global frequency budget alone handles the ten-core
 branches. No structure of the ten-site input is used in this theorem. -/
-theorem eleven_labels_many_rare (A : Finset Plane) (lo : 11≤A.card) (hi : A.card≤21)
-    (many : 11≤(lengths A).card) :
+theorem eleven_labels_many_rare (A : Finset (EuclideanSpace ℝ (Fin 2))) (lo : 11≤A.card) (hi : A.card≤21)
+    (many : 11≤(A.offDiag.image (fun p => dist p.1 p.2)).card) :
     (A.card≤16 → 5≤(rareDistances A).card) ∧
     (A.card≤18 → 4≤(rareDistances A).card) ∧
     (A.card≤20 → 3≤(rareDistances A).card) ∧ 2≤(rareDistances A).card := by
   classical
   let n:=A.card
-  let D:=lengths A
+  let D:=A.offDiag.image (fun p => dist p.1 p.2)
   let R:=rareDistances A
   have incl : R⊆D := Finset.filter_subset _ _
   have partition := Finset.card_sdiff_add_card_eq_card incl
