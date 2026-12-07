@@ -1,0 +1,60 @@
+name: Check incremental dense-22 propagation on the same stock kernel
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-h2-incremental-kernel.yml'
+permissions:
+  actions: read
+  contents: read
+env:
+  CANDIDATE: 68994412ff93430c7287a40405f4abe33681f269
+  WORK: research/math-fleet/workers/w382/finset-package/portable-h2
+  LAB: research/math-fleet/workers/w382/native/h2-standalone/geometry
+  ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H2.lean
+jobs:
+  incremental:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/finset-package/portable-h2
+            research/math-fleet/workers/w382/native/h2-standalone/geometry
+      - name: Install the immutable ordinary Lean binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore the accepted matching generic objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir diagnostics
+          python3 -I "worker/$WORK/diagnostic/restore-base.py" | tee diagnostics/original-base.json
+      - name: Rebuild the incremental standalone and check its complete source digest
+        run: |
+          set -euo pipefail
+          node "worker/$WORK/diagnostic/incremental-source.mjs" "worker/$WORK/$ID" "worker/$LAB" build
+          cmp "worker/$WORK/alternatives/incremental/$ID" build/H2IncrementStandalone.lean
+          printf '%s  %s\n' b4911216d3951a6f0a177940a96a12321ab7623421b45549b8ee3f507b7b5de6 build/H2IncrementStandalone.lean | sha256sum -c -
+      - name: Compile the generic theorem, the same 32-word calibration and the entire rank-14 export
+        run: python3 -I "worker/$WORK/diagnostic/kernel.py" incremental
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h2-incremental-kernel-${{ github.run_id }}
+          path: |
+            build/H2Increment*.olean*
+            diagnostics/
+          retention-days: 30
