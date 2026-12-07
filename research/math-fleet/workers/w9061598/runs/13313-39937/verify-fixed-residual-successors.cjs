@@ -120,7 +120,10 @@ function selfTest() {
 }
 
 
-selfTest();
-const result = evaluate(Number(process.argv[2]));
-console.log(JSON.stringify(result));
-if (result.divisors.length) process.exitCode = 1;
+module.exports = { integerRoot, selfTest };
+if (require.main === module) {
+  selfTest();
+  const result = evaluate(Number(process.argv[2]));
+  console.log(JSON.stringify(result));
+  if (result.divisors.length) process.exitCode = 1;
+}
