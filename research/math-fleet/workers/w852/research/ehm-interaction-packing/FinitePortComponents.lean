@@ -44,7 +44,7 @@ theorem hasRay_of_finitely_many_port_classes {I V : Type} (G : SimpleGraph (I ×
   let port (a b : ℕ) := if a < b then first (f a) (f b) else last (f b) (f a)
   have increasing_edge (a b : ℕ) (h : a < b) :
       G.Adj (toLex (row a,port a b)) (toLex (row b,port b a)) := by
-    simpa only [row,port,if_pos h,if_neg (not_lt.mpr h.le)] using crossed (f a) (f b) (distinct.ne h.ne)
+    simpa [row,port,h,not_lt.mpr h.le] using crossed (f a) (f b) (distinct.ne h.ne)
   have linked (a b : ℕ) (ne : a ≠ b) : G.Adj (toLex (row a,port a b)) (toLex (row b,port b a)) := by
     rcases lt_or_gt_of_ne ne with h | h
     · exact increasing_edge a b h
@@ -53,8 +53,8 @@ theorem hasRay_of_finitely_many_port_classes {I V : Type} (G : SimpleGraph (I ×
     ⟨row b,(inj.comp distinct).ne ne.symm,port b a,linked a b ne⟩
   have tag (a b : ℕ) (ne : a ≠ b) : color (f a) (port a b) = if a < b then c.1 else c.2 := by
     rcases lt_or_gt_of_ne ne with h | h
-    · simpa only [port,if_pos h] using congrArg Prod.fst (mono a b h)
-    · simpa only [port,if_neg (not_lt.mpr h.le)] using congrArg Prod.snd (mono b a h)
+    · simpa [port,h] using congrArg Prod.fst (mono a b h)
+    · simpa [port,not_lt.mpr h.le] using congrArg Prod.snd (mono b a h)
   let z (n : ℕ) := if n % 2 = 0 then n else n+2
   have zi : Function.Injective z := by
     intro a b h
@@ -75,8 +75,9 @@ theorem hasRay_of_finitely_many_port_classes {I V : Type} (G : SimpleGraph (I ×
       apply connect (f (z (n+1))) _ _ (external _ _ back) (external _ _ front)
       rw [tag _ _ back,tag _ _ front]
       by_cases lt : z (n+1) < z n
-      · simp only [if_pos lt,if_pos ((sameSide n).mp lt)]
-      · simp only [if_neg lt,if_neg (fun h => lt ((sameSide n).mpr h))]
+      · simp [lt,(sameSide n).mp lt]
+      · have other : ¬ z (n+1) < z (n+2) := fun h => lt ((sameSide n).mpr h)
+        simp [lt,other]
   · intro n
     exact linked _ _ (zi.ne (by omega))
 
