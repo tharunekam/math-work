@@ -13,9 +13,13 @@ open scoped Cardinal
 
 /-- Transfer rowwise injections with simultaneously independent images to an
 order copy of the full lexicographic product. -/
-theorem countable_column_copy (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord.cof)
-    (β : Ordinal.{0}) (countable : β.card ≤ ℵ₀)
-    (G : SimpleGraph (β.ToType × κ.ord.ToType)) (noRay : ¬ HasRay G) :
+theorem column_copy_of_independent_levels (κ : Cardinal.{0})
+    (β : Ordinal.{0})
+    (G : SimpleGraph (β.ToType × κ.ord.ToType))
+    (pick : β.ToType → κ.ord.ToType → κ.ord.ToType)
+    (inj : ∀ i, Function.Injective (pick i))
+    (apart : ∀ x y : β.ToType × κ.ord.ToType, x ≠ y →
+      ¬ G.Adj (x.1, pick x.1 x.2) (y.1, pick y.1 y.2)) :
     ∃ S : Set (β.ToType × κ.ord.ToType), G.IsIndepSet S ∧
       ∃ e : Prod.Lex (fun i j : β.ToType => i < j) (fun x y : κ.ord.ToType => x < y) ↪r
         Prod.Lex (fun i j : β.ToType => i < j) (fun x y : κ.ord.ToType => x < y),
@@ -23,10 +27,6 @@ theorem countable_column_copy (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord.cof)
   classical
   let I := β.ToType
   let K := κ.ord.ToType
-  letI : Countable β.ToType := Cardinal.mk_le_aleph0_iff.mp (by simpa using countable)
-  obtain ⟨F, _, cover⟩ :=
-    OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation _ G noRay
-  obtain ⟨pick, inj, apart⟩ := countable_independent_columns κ cof I G F cover
   let image (x : I × K) : I × K := (x.1, pick x.1 x.2)
   let S := Set.range image
   have independent : G.IsIndepSet S := by
@@ -65,6 +65,22 @@ theorem countable_column_copy (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord.cof)
         · simp [eq] }
   exact ⟨S, independent, e, fun x => (row x.1 x.2).property⟩
 
+/-- Cofinality above aleph one supplies independent levels in every countable strip. -/
+theorem countable_column_copy (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord.cof)
+    (β : Ordinal.{0}) (countable : β.card ≤ ℵ₀)
+    (G : SimpleGraph (β.ToType × κ.ord.ToType)) (noRay : ¬ HasRay G) :
+    ∃ S : Set (β.ToType × κ.ord.ToType), G.IsIndepSet S ∧
+      ∃ e : Prod.Lex (fun i j : β.ToType => i < j) (fun x y : κ.ord.ToType => x < y) ↪r
+        Prod.Lex (fun i j : β.ToType => i < j) (fun x y : κ.ord.ToType => x < y),
+        ∀ x, e x ∈ S := by
+  classical
+  let I := β.ToType
+  letI : Countable β.ToType := Cardinal.mk_le_aleph0_iff.mp (by simpa using countable)
+  obtain ⟨F, _, cover⟩ :=
+    OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation _ G noRay
+  obtain ⟨pick, inj, apart⟩ := countable_independent_columns κ cof I G F cover
+  exact column_copy_of_independent_levels κ β G pick inj apart
+
 /-- Every countable ordinal multiple κ·β, where κ is initial and has
 cofinality greater than aleph one, satisfies the registered partition property. -/
 theorem at_initial_times_countable (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord.cof)
@@ -82,4 +98,4 @@ end OrdinalRay
 #print axioms OrdinalRay.countable_column_copy
 #print axioms OrdinalRay.at_initial_times_countable
 
-#print axioms OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation
+#print axioms OrdinalRay.column_copy_of_independent_levels
