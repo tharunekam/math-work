@@ -8,7 +8,8 @@ theorem two_root (j z N : ℚ) (h : z^3-z=N-2*j^3+2*j) :
 theorem abscissa_zero (t c x : ℚ) (ht : t≠0) (h : x^3-t^2*x+t^3*c=0) :
     (-x/t)^3-(-x/t)=c := by
   have hi : t^3*((-x/t)^3-(-x/t)-c)=-(x^3-t^2*x+t^3*c) := by
-    field_simp [ht] <;> ring
+    field_simp [ht]
+    ring
   rw [h, neg_zero] at hi
   exact sub_eq_zero.mp ((mul_eq_zero.mp hi).resolve_left (pow_ne_zero _ ht))
 
@@ -30,6 +31,10 @@ theorem ratio_invariant (t c : ℚ) (ht : t≠0) (hc : 27*c^2-4≠0) :
     6912*(-t^2)^3/(4*(-t^2)^3+27*(t^3*c)^2) = -6912/(27*c^2-4) := by
   have hi : 4*(-t^2)^3+27*(t^3*c)^2=t^6*(27*c^2-4) := by ring
   rw [hi]
-  field_simp [ht,hc] <;> ring
+  field_simp [ht,hc]
+
+#print axioms abscissa_zero
+#print axioms quartic_dyadic
+#print axioms ratio_invariant
 
 end W9061577.FixedSumTorsion
