@@ -2516,12 +2516,20 @@
       "witness_convention": "zero-based start and positive step",
       "run": 47735973133,
       "arithmetic_bridge": {
-        "status": "IN_PROGRESS",
+        "status": "PARTIAL_KERNEL_VERIFIED",
         "modules": [
           "ArithmeticBorder",
           "PhysicalArithmeticBorder"
         ],
-        "statement": "The native shifted-intersection mask agrees sitewise with the physical three-against-one omissions; the infinite-variable theorem is checked against the complete source closure."
+        "accepted_module": "ArithmeticBorder",
+        "source_sha256": "c92034869b9c207d3becb605ae0c7d3aea57d0818a80110c9cf6baf916ca28ce",
+        "olean_sha256": "b4827cae103d15acbd2c8c5b00f039a4dd465e466340254d4efbe3a02b1463cd",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "receipt": "checker/balanced21/strict/ArithmeticBorder.json",
+        "remaining": "PhysicalArithmeticBorder is under ordinary kernel recheck."
       },
       "bitmask_iff_verified": {
         "status": "VERIFIED",
@@ -2531,6 +2539,11 @@
           "Quot.sound"
         ],
         "scope": "For any physical half-words the per-site directional constraint is equivalent to an empty intersection of their 22-bit border masks. Both directions follow from a free 90-site board."
+      },
+      "attainment": {
+        "status": "RECHECKING_AFTER_INCOMPLETE_OUTPUT",
+        "rejected_receipt": "checker/balanced21/strict/incomplete-storage-attempt/assessment.json",
+        "required": "A fresh nonempty object and all original axiom audits are required by the repaired runner."
       }
     },
     "packed_progression_equivalence": {
@@ -2541,6 +2554,20 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    "sat_calibration": {
+      "status": "UNKNOWN",
+      "variables": 1560,
+      "clauses": 7055,
+      "cpu_seconds": 15.58,
+      "wall_seconds": 300.08,
+      "conflicts": 300461,
+      "source": "native/balanced21-sat",
+      "native_encoding_tests": {
+        "half_assignments": 3586,
+        "balanced_assignments": 6372
+      },
+      "remaining": "Produce a refutation and its ordinary Lean replay."
     }
   },
   "opposed_21_20": {
@@ -2559,7 +2586,7 @@
       "words_passing_separate_reverse_test": 43664460,
       "forward_pairs": 13147146896,
       "pair_upper_after_separate_tests": 2454508604,
-      "word_sum_mod_2pow64": 8870576437723444000
+      "word_sum_mod_2pow64": "8870576437723443888"
     },
     "qualification": "The directional upper bound permits different partners. Exact joint enumeration and formal coverage are outstanding.",
     "first_joint_range": {
