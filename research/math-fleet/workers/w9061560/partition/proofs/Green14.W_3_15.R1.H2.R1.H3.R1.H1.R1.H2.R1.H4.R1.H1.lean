@@ -1332,9 +1332,6 @@ lemma branch {N : Nat} {s : Nat × Nat} (p : Nat)
   | false =>
     exact h2 c hn fr (fun x hx h => (bit_or.mp h).elim (fb x hx) (fun hp => by rw [hbit_uniq x (by simpa using hp)]; exact hcp))
 
-lemma chk (g r0 r1 r2 r3 h c : Nat) {s : Nat × Nat}
-    (hk : reject3 218 g r0 r1 r2 r3 h c s = true) : ClosedState 218 s :=
-  reject3_sound (by decide) hk
 lemma br {s : Nat × Nat} (p : Nat)
     (h1 : ClosedState 218 (Nat.lor s.1 (Nat.shiftLeft 1 p), s.2))
     (h2 : ClosedState 218 (s.1, Nat.lor s.2 (Nat.shiftLeft 1 p))) :
