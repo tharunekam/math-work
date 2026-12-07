@@ -1,0 +1,7 @@
+# Resolving profiles in the 17-vertex quadratic-residue graph
+
+Use the quadratic residues modulo 17 for red differences. This is the Greenwood–Gleason construction (1955), DOI https://doi.org/10.4153/CJM-1955-001-4. The registered exact result R(4,4)=18 is credited independently at https://github.com/lefttosolve2/open-math-agents/pull/338. R(3,3)=6. Thus a subset of five vertices avoiding a monochromatic triangle is a genuine smaller critical copy.
+
+Direct enumeration of all 2,380 four-subsets verifies that this graph has no monochromatic K4. Among all 6,188 five-subsets exactly 272 avoid monochromatic triangles. Every such set M determines 12 distinct red-neighborhood traces on the 12 vertices outside M. Exactly 11 of those outsiders see both colors in M. The 272 copies form the full orbit of {0,1,3,7,8} under affine permutations x ↦ ax+b, a ≠ 0, on the prime field. Its stabilizer is trivial. Square multipliers preserve colors and nonsquare multipliers interchange them. Each vertex belongs to 80 of these old critical copies.
+
+For the displayed set in increasing order the 12 bitmasks are 7,21,14,24,27,18,12,20,1,2,9,31. The outside vertices are listed in increasing order in the JSON. The complete census and the independent affine orbit calculation concern this explicit graph. No classification of all possible 17-vertex colorings is needed for the calculation. This is a small genuine instance of strong row diversity at successive critical orders, not an argument that it holds at every k or implies the Erdős 77 limit.
