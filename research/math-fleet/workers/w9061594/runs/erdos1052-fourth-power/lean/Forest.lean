@@ -1,11 +1,11 @@
 import Graham
-import Core
+import Valuation
 import Weights
 
 /-! The residual forest after removing the forced primes 41 and 7. The path argument
 adapts @julianibarz's canonical PR #176524 and Graham's chain estimates. Only two
-terminal chains can receive a factor 3; their weights and those of the remaining
-Mersenne terminals are bounded separately. -/
+terminal chains can receive a factor 3. The two endpoint estimates bound these
+chains and the remaining Mersenne terminals. -/
 
 namespace E1052Fourth
 
@@ -13,7 +13,8 @@ open Finset
 open scoped BigOperators
 
 /-- The rational abundance of the residual primes for the fourth-power core. -/
-theorem forest_abundance {a : ℕ} {T : Finset ℕ} (hodd : Odd a)
+theorem forest_abundance {a : ℕ} {T : Finset ℕ}
+    (hcount : (T.filter (fun p => 3 ∣ p+1)).card ≤ 2)
     (hT : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 7)
     (hbal : (2^a+1) * (∏ p ∈ T, (p+1)) = 2^(a-4) * 3^3 * (∏ p ∈ T, p)) :
     (∏ p ∈ T, (1 + 1/(p:ℚ))) ≤ 16384/9765 := by
@@ -36,7 +37,6 @@ theorem forest_abundance {a : ℕ} {T : Finset ℕ} (hodd : Odd a)
     rw [if_neg hr3, if_pos hr] at h
     exact Finset.card_le_one.mp ((supplier_count hrP T).trans (by omega))
       p (mem_filter.mpr ⟨hp,hpdiv⟩) u (mem_filter.mpr ⟨hu,hudiv⟩)
-  have hcount := terminal_budget hodd hT hbal
   obtain ⟨g,hg⟩ := exists_child ({3} : Finset ℕ)
   let L := T.filter (fun p => g p ∉ T)
   have hchain : (∏ p ∈ T, (1 + 1/(p:ℚ))) ≤ ∏ p ∈ L, beta p := by

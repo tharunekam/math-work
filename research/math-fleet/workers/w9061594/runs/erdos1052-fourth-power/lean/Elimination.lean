@@ -12,6 +12,6 @@ theorem no_fourth_core {a : ℕ} {S : Finset ℕ} (ha : 5 ≤ a) (ho : Odd a)
   have h9 : 9 ≤ a := by
     obtain ⟨n,hn⟩ := ho
     omega
-  exact exclude_large h9 (fun p hp => (hT p hp).1) equation (forest_abundance ho hT equation)
+  exact exclude_large h9 (fun p hp => (hT p hp).1) equation (forest_abundance (terminal_budget ho hT equation) hT equation)
 
 end E1052Fourth

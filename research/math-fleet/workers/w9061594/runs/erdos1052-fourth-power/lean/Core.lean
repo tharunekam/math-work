@@ -58,12 +58,15 @@ theorem terminal_budget {a : ℕ} {T : Finset ℕ} (odd : Odd a)
   have hne : 3 ∉ T := fun h => (hT 3 h).2.2.1 rfl
   have z : (2 : ZMod 3) ^ a + 1 = 0 := by rw [show (2 : ZMod 3) = -1 by decide, odd.neg_one_pow]; ring
   have dv : 3 ∣ 2 ^ a + 1 := (ZMod.natCast_eq_zero_iff _ _).mp (by push_cast; exact z)
-  have pos := Nat.Prime.factorization_pos_of_dvd Nat.prime_three (Nat.succ_ne_zero _) dv
-  have h := balance_valuation (Nat.succ_ne_zero _) Nat.prime_three (by decide : 3 ≠ 2)
-    (fun p hp => (hT p hp).1) bal
-  simp [hne] at h
-  have count := supplier_count Nat.prime_three T
-  omega
+  have pos : 0 < (2 ^ a + 1).factorization 3 :=
+    Nat.prime_three.factorization_pos_of_dvd (Nat.succ_ne_zero _) dv
+  have exactVal : (2 ^ a + 1).factorization 3 + (∑ p ∈ T, (p + 1).factorization 3) = 3 := by
+    calc
+      _ = (if (3 : ℕ) = 3 then 3 else 0) + (if 3 ∈ T then 1 else 0) :=
+        @balance_valuation (2 ^ a + 1) (a - 4) 3 3 3 T (Nat.succ_ne_zero _) Nat.prime_three
+          (by decide) (fun p hp => (hT p hp).1) bal
+      _ = 3 := by rw [if_pos rfl, if_neg hne]
+  exact (supplier_count Nat.prime_three T).trans (by omega)
 
 private theorem two_not_dvd_core {T : Finset ℕ} (hT : ∀ p ∈ T, p.Prime ∧ p ≠ 2 ∧ p ≠ 3 ∧ p ≠ 7) :
     ¬ 2 ∣ (∏ p ∈ T, p) := by
