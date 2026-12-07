@@ -1,0 +1,13 @@
+# The least edge count at vertex-cover number seven
+
+Every finite $K_4$-free graph with a vertex cover of size at most seven and at most 28 edges is four-colourable. The edge bound is sharp.
+
+Take a seven-vertex cover $H$, adding isolated vertices if the entire graph has fewer than seven vertices or enlarging a smaller cover as needed. Vertices outside the cover form an independent set. Each of their neighbourhoods $S$ is a triangle-free subset of $V(H)$. A proper four-colouring $f$ of $H$ extends to all these vertices precisely when $f(S)$ omits a colour for every attached neighbourhood. A three-colourable core always extends.
+
+The seven-vertex catalogue leaves 18 four-chromatic, four-clique-free cores. For each such core the verifier lists all proper colourings up to colour permutation. It enumerates all 128 subsets of the core, drops those containing a triangle, and records which colourings use every colour on each surviving subset. In this way a neighbourhood $S$ gives a set $B(S)$ of blocked colourings at a cost of $|S|$ edges. If two neighbourhoods block exactly the same colourings, only the cheaper one is required. Duplicating a neighbourhood cannot reduce the minimum cost.
+
+For each fixed core, start with cost zero for the empty set of blocked colourings. Process each different nonempty offer $B(S)$ once. For every previously attainable blocked set $M$, retain the old cost for $M$, and offer the old cost plus $|S|$ for $M \cup B(S)$. Keep the minimum among all offers for each resulting set. Induction over the processed offers proves that each final entry is the minimum cost of attaining its specific union. Thus the entry for the union of all proper colourings is exactly the least number of attachment edges forcing five colours. Adding the number of edges in $H$ gives the least number of edges in the entire obstruction.
+
+The minimum over all 18 cores is 29. Five core types attain 29 and three have a four-colouring that extends to every independent family of allowable attachments. The remaining ten have higher finite thresholds. Every finite threshold has an explicit attaining list of neighbourhoods in the machine-readable output. The construction is $K_4$-free because its core is $K_4$-free, the attachments are independent, and each attachment has a triangle-free neighbourhood.
+
+The exhaustive calculation uses the graph catalogue and its verified permutations from `SevenColourFamilies.md`. Run `python seven_cover_cost.py seven-colouring-family.json.gz` to reproduce the case-by-case thresholds and attaining neighbourhoods. The table is stored in `seven-cover-cost.json`.
