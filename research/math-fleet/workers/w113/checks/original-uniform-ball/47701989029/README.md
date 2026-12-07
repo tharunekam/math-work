@@ -1,0 +1,9 @@
+# Native acceptance of the original uniform ball and elementary-transfer family
+
+GitHub Actions run [47701989029](https://github.com/tharunekam/math-work/actions/runs/47701989029), attempt 1, native job [146247881302](https://github.com/tharunekam/math-work/actions/runs/47701989029/job/146247881302), accepted all 15 registered Lean modules on ebadd2d89693b923c639490a1135f1e4a45fc732. The returned ZIP 16019917420 is 9,561,901 bytes, SHA-256 f5745fdc2c9608d3e5f0c84e5b6772247548421b940a2ea91ddda152e58e07cb.
+
+The registered original Vega graph now has a sparse half for all normalized nonnegative weights within L1 distance 2/25 of uniform. Within radius 1/13 its unordered sparse half costs at most 1/52. For every ordered pair of physical coordinates and every real t in [0,1], the elementary-transfer center has a half with unordered cost at most 3/169. Every normalized nonnegative weighting within L1 distance 38/4225 of such a center has a sparse half. The graph, adjacency and half predicates in the final statements come from the original W113 graph.
+
+The three fresh native objects are UniformBallWhole, UniformBallRegistered and SingleTransferReal. The other 12 original inputs are included unchanged in the authenticated nested archive of run 47665202851. Each of the five fresh theorem reports lists propext, Classical.choice and Quot.sound. The complete module ledger and original logs are preserved.
+
+Run `python verify_original_archive.py` to check all ten archive parts, the complete ZIP, the 15 pinned source blobs and all 15 source/object/stdout hashes, all module commands/zero exits, all 24 theorem axiom reports, the two final accepted verdicts, and the exact bytes of the 12 replayed native input modules. The contiguous raw binary files in archive.parts.json concatenate in manifest order to the original ZIP without transformation. The JSON produced by the verifier matches independent-readback.json.
