@@ -1,0 +1,59 @@
+name: W248 vector marginal reconstruction
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/VectorMarginals.lean'
+      - 'research/math-fleet/workers/w248/structure/congruence-counting/*vector*'
+      - '.github/workflows/w248-vector-marginals.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/structure/congruence-counting
+            research/math-fleet/workers/w248/enumeration
+      - name: Reconstruct physical signed upper tails and check finite trades
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/structure/congruence-counting
+          mkdir -p receipt
+          cp "$src/VectorMarginals.lean" receipt/
+          g++ -std=c++17 -O3 "$src/vector-marginal-small-bfs.cpp" -o "$RUNNER_TEMP/signed-tails"
+          "$RUNNER_TEMP/signed-tails" > "$RUNNER_TEMP/small.jsonl"
+          python3 "$src/vector-marginal-inputs.py" research/math-fleet/workers/w248/enumeration > "$RUNNER_TEMP/high.jsonl"
+          python3 "$src/verify-quotient-superlevels.py" "$RUNNER_TEMP/small.jsonl" "$RUNNER_TEMP/high.jsonl" > receipt/coarea.jsonl
+          python3 "$src/verify-prime-vector-reconstruction.py" "$RUNNER_TEMP/small.jsonl" "$RUNNER_TEMP/high.jsonl" > receipt/prime.jsonl
+          python3 "$src/verify-tangent-vector-reconstruction.py" "$RUNNER_TEMP/small.jsonl" "$RUNNER_TEMP/high.jsonl" > receipt/tangent.jsonl
+          python3 "$src/verify-three-vector-trades.py" > receipt/trades.json
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open("receipt/trades.json"))' "$src/three-vector-trades.json"
+          python3 -c 'import json; assert sum(1 for x in open("receipt/coarea.jsonl"))>=400; assert sum(json.loads(s)["certificate"] for s in open("receipt/prime.jsonl"))>=60; assert sum(1 for x in open("receipt/tangent.jsonl"))>=400'
+      - name: Compile the two three-direction arguments
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c | tee receipt/release.log
+          tar -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          leanbin="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$leanbin" --version | tee receipt/version.log
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/version.log
+          "$leanbin" -j1 -R receipt -o receipt/VectorMarginals.olean receipt/VectorMarginals.lean 2>&1 | tee receipt/lean.log
+          test -s receipt/VectorMarginals.olean
+          test "$(grep -Ec 'depends on axioms|does not depend on any axioms' receipt/lean.log)" -eq 5
+          if grep -F sorryAx receipt/lean.log; then exit 1; fi
+          sha256sum receipt/*.lean receipt/*.olean > receipt/hashes.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-vector-marginals-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
