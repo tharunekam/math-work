@@ -31,7 +31,7 @@ jobs:
             "$tool" "$pin" --version
             cd research/math-fleet/workers/w9061566/lean
             export LEAN_PATH="$PWD"
-            for module in BlockSums RectangleBound FiniteCount ConcreteBlock RectangleTest BasisCount BasisTest FiniteExceptions DigitProgram BasisWidth; do
+            for module in BlockSums RectangleBound FiniteCount ConcreteBlock RectangleTest BasisCount BasisTest FiniteExceptions RepresentationCount DigitProgram BasisWidth UniformWidth; do
               sha256sum "$module.lean" || exit "$?"
               echo "lean $pin -j1 -DwarningAsError=true -o $module.olean $module.lean"
               "$tool" "$pin" -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" || exit "$?"

@@ -1,5 +1,7 @@
 # A long interval with bounded ordered representations
 
+The finite-plane construction below is Ruzsa’s three-parabola construction. Multiplying its second coordinate by 2 changes our coefficient set {2,3,3/2} into his {4,6,3}. His 1990 Theorem 1 already proves the moving-interval obstruction with the same cardinality and multiplicity constants, a longer covered interval and additional difference estimates. The lift below is included as a reproducible comparison for the digit-width argument. See Imre Z. Ruzsa, [A Just Basis](https://doi.org/10.1007/BF01302934), Lemma 2.2 and Theorem 1.
+
 This construction tests how much information is lost by replacing an additive basis with a single dense finite slice. For every prime p>7 with 2 a quadratic nonresidue modulo p there is an explicit set A of at most 12p nonnegative integers below 2p²+p such that A+A contains the entire interval [p²+p,2p²+p), and every integer has at most 288 ordered representations. The threshold where coverage starts grows with p.
 
 ## Three parabolas
