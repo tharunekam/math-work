@@ -44,6 +44,8 @@ let proof=renderCells(rows,cells,read("Solution.lean")).source;
 if(fixed)proof=proof.replace("import CellRank","import FixedRank")
   .replaceAll("Machine.checkedChild cellPi","Machine.checkedFixedChild fixedCellPi")
   .replaceAll("rank_from_cells","rank_from_fixed_cells");
+if(fixed && !short)
+  proof=proof.replace(/(rank_from_fixed_cells d\d+ \d+ \d+ \d+ )\(by decide \+kernel\)/g, "$1(by norm_num1)");
 if(short){
   proof=proof.replace("import FixedRank","import ShortRank")
     .replace("open OMA.S_oeis_a257926","open OMA.S_oeis_a257926 ShortPi CommonPrimeTest")

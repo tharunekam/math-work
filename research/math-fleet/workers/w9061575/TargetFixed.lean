@@ -4101,7 +4101,7 @@ private theorem h219187_0 : allOK c219187 86 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_219187 : prime 19544 = 219187 :=
-  rank_from_fixed_cells d219187 86 219187 19544 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d219187 86 219187 19544 (by norm_num1) (by decide +kernel)
     h219187_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4119,7 +4119,7 @@ private theorem h260747_0 : allOK c260747 92 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_260747 : prime 22893 = 260747 :=
-  rank_from_fixed_cells d260747 92 260747 22893 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d260747 92 260747 22893 (by norm_num1) (by decide +kernel)
     h260747_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4137,7 +4137,7 @@ private theorem h266177_0 : allOK c266177 92 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_266177 : prime 23329 = 266177 :=
-  rank_from_fixed_cells d266177 92 266177 23329 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d266177 92 266177 23329 (by norm_num1) (by decide +kernel)
     h266177_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4155,7 +4155,7 @@ private theorem h267569_0 : allOK c267569 92 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_267569 : prime 23445 = 267569 :=
-  rank_from_fixed_cells d267569 92 267569 23445 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d267569 92 267569 23445 (by norm_num1) (by decide +kernel)
     h267569_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4173,7 +4173,7 @@ private theorem h304009_0 : allOK c304009 96 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_304009 : prime 26322 = 304009 :=
-  rank_from_fixed_cells d304009 96 304009 26322 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d304009 96 304009 26322 (by norm_num1) (by decide +kernel)
     h304009_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4191,7 +4191,7 @@ private theorem h412589_0 : allOK c412589 111 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_412589 : prime 34816 = 412589 :=
-  rank_from_fixed_cells d412589 111 412589 34816 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d412589 111 412589 34816 (by norm_num1) (by decide +kernel)
     h412589_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4209,7 +4209,7 @@ private theorem h620777_0 : allOK c620777 133 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_620777 : prime 50674 = 620777 :=
-  rank_from_fixed_cells d620777 133 620777 50674 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d620777 133 620777 50674 (by norm_num1) (by decide +kernel)
     h620777_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4227,7 +4227,7 @@ private theorem h645083_0 : allOK c645083 134 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_645083 : prime 52456 = 645083 :=
-  rank_from_fixed_cells d645083 134 645083 52456 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d645083 134 645083 52456 (by norm_num1) (by decide +kernel)
     h645083_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4245,7 +4245,7 @@ private theorem h666529_0 : allOK c666529 136 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_666529 : prime 54060 = 666529 :=
-  rank_from_fixed_cells d666529 136 666529 54060 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d666529 136 666529 54060 (by norm_num1) (by decide +kernel)
     h666529_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4263,7 +4263,7 @@ private theorem h731447_0 : allOK c731447 142 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_731447 : prime 58890 = 731447 :=
-  rank_from_fixed_cells d731447 142 731447 58890 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d731447 142 731447 58890 (by norm_num1) (by decide +kernel)
     h731447_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4281,7 +4281,7 @@ private theorem h773501_0 : allOK c773501 146 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_773501 : prime 61992 = 773501 :=
-  rank_from_fixed_cells d773501 146 773501 61992 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d773501 146 773501 61992 (by norm_num1) (by decide +kernel)
     h773501_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4299,7 +4299,7 @@ private theorem h817757_0 : allOK c817757 149 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_817757 : prime 65250 = 817757 :=
-  rank_from_fixed_cells d817757 149 817757 65250 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d817757 149 817757 65250 (by norm_num1) (by decide +kernel)
     h817757_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4317,7 +4317,7 @@ private theorem h892667_0 : allOK c892667 155 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_892667 : prime 70752 = 892667 :=
-  rank_from_fixed_cells d892667 155 892667 70752 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d892667 155 892667 70752 (by norm_num1) (by decide +kernel)
     h892667_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4335,7 +4335,7 @@ private theorem h1127177_0 : allOK c1127177 173 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_1127177 : prime 87672 = 1127177 :=
-  rank_from_fixed_cells d1127177 173 1127177 87672 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d1127177 173 1127177 87672 (by norm_num1) (by decide +kernel)
     h1127177_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4353,7 +4353,7 @@ private theorem h1340627_0 : allOK c1340627 186 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_1340627 : prime 102899 = 1340627 :=
-  rank_from_fixed_cells d1340627 186 1340627 102899 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d1340627 186 1340627 102899 (by norm_num1) (by decide +kernel)
     h1340627_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4371,7 +4371,7 @@ private theorem h1347527_0 : allOK c1347527 186 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_1347527 : prime 103385 = 1347527 :=
-  rank_from_fixed_cells d1347527 186 1347527 103385 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d1347527 186 1347527 103385 (by norm_num1) (by decide +kernel)
     h1347527_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4389,7 +4389,7 @@ private theorem h1483637_0 : allOK c1483637 194 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_1483637 : prime 113012 = 1483637 :=
-  rank_from_fixed_cells d1483637 194 1483637 113012 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d1483637 194 1483637 113012 (by norm_num1) (by decide +kernel)
     h1483637_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4407,7 +4407,7 @@ private theorem h1683497_0 : allOK c1683497 206 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_1683497 : prime 126990 = 1683497 :=
-  rank_from_fixed_cells d1683497 206 1683497 126990 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d1683497 206 1683497 126990 (by norm_num1) (by decide +kernel)
     h1683497_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4425,7 +4425,7 @@ private theorem h1849319_0 : allOK c1849319 212 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_1849319 : prime 138499 = 1849319 :=
-  rank_from_fixed_cells d1849319 212 1849319 138499 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d1849319 212 1849319 138499 (by norm_num1) (by decide +kernel)
     h1849319_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4443,7 +4443,7 @@ private theorem h2129627_0 : allOK c2129627 227 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_2129627 : prime 157857 = 2129627 :=
-  rank_from_fixed_cells d2129627 227 2129627 157857 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d2129627 227 2129627 157857 (by norm_num1) (by decide +kernel)
     h2129627_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4461,7 +4461,7 @@ private theorem h2369819_0 : allOK c2369819 237 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_2369819 : prime 174240 = 2369819 :=
-  rank_from_fixed_cells d2369819 237 2369819 174240 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d2369819 237 2369819 174240 (by norm_num1) (by decide +kernel)
     h2369819_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4479,7 +4479,7 @@ private theorem h2650829_0 : allOK c2650829 253 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_2650829 : prime 193315 = 2650829 :=
-  rank_from_fixed_cells d2650829 253 2650829 193315 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d2650829 253 2650829 193315 (by norm_num1) (by decide +kernel)
     h2650829_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4497,7 +4497,7 @@ private theorem h2675039_0 : allOK c2675039 253 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_2675039 : prime 194938 = 2675039 :=
-  rank_from_fixed_cells d2675039 253 2675039 194938 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d2675039 253 2675039 194938 (by norm_num1) (by decide +kernel)
     h2675039_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4515,7 +4515,7 @@ private theorem h3379289_0 : allOK c3379289 277 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_3379289 : prime 242164 = 3379289 :=
-  rank_from_fixed_cells d3379289 277 3379289 242164 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d3379289 277 3379289 242164 (by norm_num1) (by decide +kernel)
     h3379289_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4533,7 +4533,7 @@ private theorem h3810269_0 : allOK c3810269 292 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_3810269 : prime 270664 = 3810269 :=
-  rank_from_fixed_cells d3810269 292 3810269 270664 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d3810269 292 3810269 270664 (by norm_num1) (by decide +kernel)
     h3810269_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4551,7 +4551,7 @@ private theorem h3944231_0 : allOK c3944231 294 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_3944231 : prime 279532 = 3944231 :=
-  rank_from_fixed_cells d3944231 294 3944231 279532 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d3944231 294 3944231 279532 (by norm_num1) (by decide +kernel)
     h3944231_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4569,7 +4569,7 @@ private theorem h3973691_0 : allOK c3973691 296 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_3973691 : prime 281448 = 3973691 :=
-  rank_from_fixed_cells d3973691 296 3973691 281448 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d3973691 296 3973691 281448 (by norm_num1) (by decide +kernel)
     h3973691_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4587,7 +4587,7 @@ private theorem h4537571_0 : allOK c4537571 315 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_4537571 : prime 318360 = 4537571 :=
-  rank_from_fixed_cells d4537571 315 4537571 318360 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d4537571 315 4537571 318360 (by norm_num1) (by decide +kernel)
     h4537571_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4605,7 +4605,7 @@ private theorem h6015017_0 : allOK c6015017 358 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_6015017 : prime 413832 = 6015017 :=
-  rank_from_fixed_cells d6015017 358 6015017 413832 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d6015017 358 6015017 413832 (by norm_num1) (by decide +kernel)
     h6015017_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4623,7 +4623,7 @@ private theorem h6428957_0 : allOK c6428957 365 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_6428957 : prime 440249 = 6428957 :=
-  rank_from_fixed_cells d6428957 365 6428957 440249 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d6428957 365 6428957 440249 (by norm_num1) (by decide +kernel)
     h6428957_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4641,7 +4641,7 @@ private theorem h7648931_0 : allOK c7648931 397 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_7648931 : prime 517671 = 7648931 :=
-  rank_from_fixed_cells d7648931 397 7648931 517671 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d7648931 397 7648931 517671 (by norm_num1) (by decide +kernel)
     h7648931_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4659,7 +4659,7 @@ private theorem h7752971_0 : allOK c7752971 399 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_7752971 : prime 524224 = 7752971 :=
-  rank_from_fixed_cells d7752971 399 7752971 524224 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d7752971 399 7752971 524224 (by norm_num1) (by decide +kernel)
     h7752971_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4677,7 +4677,7 @@ private theorem h7806257_0 : allOK c7806257 401 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_7806257 : prime 527555 = 7806257 :=
-  rank_from_fixed_cells d7806257 401 7806257 527555 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d7806257 401 7806257 527555 (by norm_num1) (by decide +kernel)
     h7806257_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4695,7 +4695,7 @@ private theorem h8895839_0 : allOK c8895839 424 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_8895839 : prime 595960 = 8895839 :=
-  rank_from_fixed_cells d8895839 424 8895839 595960 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d8895839 424 8895839 595960 (by norm_num1) (by decide +kernel)
     h8895839_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4713,7 +4713,7 @@ private theorem h8929631_0 : allOK c8929631 424 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_8929631 : prime 598094 = 8929631 :=
-  rank_from_fixed_cells d8929631 424 8929631 598094 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d8929631 424 8929631 598094 (by norm_num1) (by decide +kernel)
     h8929631_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4731,7 +4731,7 @@ private theorem h10416347_0 : allOK c10416347 451 0 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_10416347 : prime 690410 = 10416347 :=
-  rank_from_fixed_cells d10416347 451 10416347 690410 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d10416347 451 10416347 690410 (by norm_num1) (by decide +kernel)
     h10416347_0 (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4752,7 +4752,7 @@ private theorem h13806887_1 : allOK c13806887 1 512 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_13806887 : prime 898363 = 13806887 :=
-  rank_from_fixed_cells d13806887 513 13806887 898363 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d13806887 513 13806887 898363 (by norm_num1) (by decide +kernel)
     (joinOK 512 1 0 h13806887_0 h13806887_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4773,7 +4773,7 @@ private theorem h14310557_1 : allOK c14310557 9 512 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_14310557 : prime 928935 = 14310557 :=
-  rank_from_fixed_cells d14310557 521 14310557 928935 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d14310557 521 14310557 928935 (by norm_num1) (by decide +kernel)
     (joinOK 512 9 0 h14310557_0 h14310557_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4794,7 +4794,7 @@ private theorem h17534729_1 : allOK c17534729 57 512 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_17534729 : prime 1123470 = 17534729 :=
-  rank_from_fixed_cells d17534729 569 17534729 1123470 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d17534729 569 17534729 1123470 (by norm_num1) (by decide +kernel)
     (joinOK 512 57 0 h17534729_0 h17534729_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4815,7 +4815,7 @@ private theorem h18554747_1 : allOK c18554747 73 512 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_18554747 : prime 1184422 = 18554747 :=
-  rank_from_fixed_cells d18554747 585 18554747 1184422 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d18554747 585 18554747 1184422 (by norm_num1) (by decide +kernel)
     (joinOK 512 73 0 h18554747_0 h18554747_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4836,7 +4836,7 @@ private theorem h18671537_1 : allOK c18671537 73 512 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_18671537 : prime 1191474 = 18671537 :=
-  rank_from_fixed_cells d18671537 585 18671537 1191474 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d18671537 585 18671537 1191474 (by norm_num1) (by decide +kernel)
     (joinOK 512 73 0 h18671537_0 h18671537_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4857,7 +4857,7 @@ private theorem h20305541_1 : allOK c20305541 93 512 = true := by decide +kernel
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_20305541 : prime 1288737 = 20305541 :=
-  rank_from_fixed_cells d20305541 605 20305541 1288737 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d20305541 605 20305541 1288737 (by norm_num1) (by decide +kernel)
     (joinOK 512 93 0 h20305541_0 h20305541_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4878,7 +4878,7 @@ private theorem h25860797_1 : allOK c25860797 162 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_25860797 : prime 1616355 = 25860797 :=
-  rank_from_fixed_cells d25860797 674 25860797 1616355 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d25860797 674 25860797 1616355 (by norm_num1) (by decide +kernel)
     (joinOK 512 162 0 h25860797_0 h25860797_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4899,7 +4899,7 @@ private theorem h26347247_1 : allOK c26347247 168 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_26347247 : prime 1644797 = 26347247 :=
-  rank_from_fixed_cells d26347247 680 26347247 1644797 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d26347247 680 26347247 1644797 (by norm_num1) (by decide +kernel)
     (joinOK 512 168 0 h26347247_0 h26347247_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4920,7 +4920,7 @@ private theorem h27785969_1 : allOK c27785969 181 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_27785969 : prime 1728980 = 27785969 :=
-  rank_from_fixed_cells d27785969 693 27785969 1728980 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d27785969 693 27785969 1728980 (by norm_num1) (by decide +kernel)
     (joinOK 512 181 0 h27785969_0 h27785969_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4941,7 +4941,7 @@ private theorem h28361147_1 : allOK c28361147 188 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_28361147 : prime 1762512 = 28361147 :=
-  rank_from_fixed_cells d28361147 700 28361147 1762512 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d28361147 700 28361147 1762512 (by norm_num1) (by decide +kernel)
     (joinOK 512 188 0 h28361147_0 h28361147_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4962,7 +4962,7 @@ private theorem h30515897_1 : allOK c30515897 213 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_30515897 : prime 1887840 = 30515897 :=
-  rank_from_fixed_cells d30515897 725 30515897 1887840 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d30515897 725 30515897 1887840 (by norm_num1) (by decide +kernel)
     (joinOK 512 213 0 h30515897_0 h30515897_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -4983,7 +4983,7 @@ private theorem h30617891_1 : allOK c30617891 215 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_30617891 : prime 1893825 = 30617891 :=
-  rank_from_fixed_cells d30617891 727 30617891 1893825 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d30617891 727 30617891 1893825 (by norm_num1) (by decide +kernel)
     (joinOK 512 215 0 h30617891_0 h30617891_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5004,7 +5004,7 @@ private theorem h30824681_1 : allOK c30824681 215 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_30824681 : prime 1905840 = 30824681 :=
-  rank_from_fixed_cells d30824681 727 30824681 1905840 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d30824681 727 30824681 1905840 (by norm_num1) (by decide +kernel)
     (joinOK 512 215 0 h30824681_0 h30824681_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5025,7 +5025,7 @@ private theorem h31998557_1 : allOK c31998557 227 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_31998557 : prime 1973720 = 31998557 :=
-  rank_from_fixed_cells d31998557 739 31998557 1973720 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d31998557 739 31998557 1973720 (by norm_num1) (by decide +kernel)
     (joinOK 512 227 0 h31998557_0 h31998557_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5046,7 +5046,7 @@ private theorem h32609327_1 : allOK c32609327 234 512 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_32609327 : prime 2009095 = 32609327 :=
-  rank_from_fixed_cells d32609327 746 32609327 2009095 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d32609327 746 32609327 2009095 (by norm_num1) (by decide +kernel)
     (joinOK 512 234 0 h32609327_0 h32609327_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5067,7 +5067,7 @@ private theorem h35409089_1 : allOK c35409089 442 333 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_35409089 : prime 2170320 = 35409089 :=
-  rank_from_fixed_cells d35409089 775 35409089 2170320 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d35409089 775 35409089 2170320 (by norm_num1) (by decide +kernel)
     (joinOK 333 442 0 h35409089_0 h35409089_1) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5091,7 +5091,7 @@ private theorem h41601071_2 : allOK c41601071 259 573 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_41601071 : prime 2524962 = 41601071 :=
-  rank_from_fixed_cells d41601071 832 41601071 2524962 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d41601071 832 41601071 2524962 (by norm_num1) (by decide +kernel)
     (joinOK 61 771 0 h41601071_0 (joinOK 512 259 61 h41601071_1 h41601071_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5115,7 +5115,7 @@ private theorem h45761069_2 : allOK c45761069 295 571 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_45761069 : prime 2761542 = 45761069 :=
-  rank_from_fixed_cells d45761069 866 45761069 2761542 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d45761069 866 45761069 2761542 (by norm_num1) (by decide +kernel)
     (joinOK 59 807 0 h45761069_0 (joinOK 512 295 59 h45761069_1 h45761069_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5139,7 +5139,7 @@ private theorem h47645681_2 : allOK c47645681 312 570 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_47645681 : prime 2868155 = 47645681 :=
-  rank_from_fixed_cells d47645681 882 47645681 2868155 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d47645681 882 47645681 2868155 (by norm_num1) (by decide +kernel)
     (joinOK 58 824 0 h47645681_0 (joinOK 512 312 58 h47645681_1 h47645681_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5163,7 +5163,7 @@ private theorem h50816627_2 : allOK c50816627 340 568 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_50816627 : prime 3047172 = 50816627 :=
-  rank_from_fixed_cells d50816627 908 50816627 3047172 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d50816627 908 50816627 3047172 (by norm_num1) (by decide +kernel)
     (joinOK 56 852 0 h50816627_0 (joinOK 512 340 56 h50816627_1 h50816627_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5187,7 +5187,7 @@ private theorem h65449247_2 : allOK c65449247 450 562 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_65449247 : prime 3865512 = 65449247 :=
-  rank_from_fixed_cells d65449247 1012 65449247 3865512 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d65449247 1012 65449247 3865512 (by norm_num1) (by decide +kernel)
     (joinOK 50 962 0 h65449247_0 (joinOK 512 450 50 h65449247_1 h65449247_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5211,7 +5211,7 @@ private theorem h66613289_2 : allOK c66613289 458 561 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_66613289 : prime 3930340 = 66613289 :=
-  rank_from_fixed_cells d66613289 1019 66613289 3930340 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d66613289 1019 66613289 3930340 (by norm_num1) (by decide +kernel)
     (joinOK 49 970 0 h66613289_0 (joinOK 512 458 49 h66613289_1 h66613289_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5235,7 +5235,7 @@ private theorem h68536547_2 : allOK c68536547 472 561 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_68536547 : prime 4037022 = 68536547 :=
-  rank_from_fixed_cells d68536547 1033 68536547 4037022 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d68536547 1033 68536547 4037022 (by norm_num1) (by decide +kernel)
     (joinOK 49 984 0 h68536547_0 (joinOK 512 472 49 h68536547_1 h68536547_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5259,7 +5259,7 @@ private theorem h72430157_2 : allOK c72430157 496 559 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_72430157 : prime 4252584 = 72430157 :=
-  rank_from_fixed_cells d72430157 1055 72430157 4252584 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d72430157 1055 72430157 4252584 (by norm_num1) (by decide +kernel)
     (joinOK 47 1008 0 h72430157_0 (joinOK 512 496 47 h72430157_1 h72430157_2)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5286,7 +5286,7 @@ private theorem h86192441_3 : allOK c86192441 506 639 = true := by decide +kerne
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_86192441 : prime 5009004 = 86192441 :=
-  rank_from_fixed_cells d86192441 1145 86192441 5009004 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d86192441 1145 86192441 5009004 (by norm_num1) (by decide +kernel)
     (joinOK 127 1018 0 (joinOK 44 83 0 h86192441_0 h86192441_1) (joinOK 512 506 127 h86192441_2 h86192441_3)) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5316,7 +5316,7 @@ private theorem h101667029_4 : allOK c101667029 134 1098 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_101667029 : prime 5851889 = 101667029 :=
-  rank_from_fixed_cells d101667029 1232 101667029 5851889 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d101667029 1232 101667029 5851889 (by norm_num1) (by decide +kernel)
     (joinOK 74 1158 0 (joinOK 41 33 0 h101667029_0 h101667029_1) (joinOK 512 646 74 h101667029_2 (joinOK 512 134 586 h101667029_3 h101667029_4))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5349,7 +5349,7 @@ private theorem h127987787_5 : allOK c127987787 241 1121 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_127987787 : prime 7270366 = 127987787 :=
-  rank_from_fixed_cells d127987787 1362 127987787 7270366 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d127987787 1362 127987787 7270366 (by norm_num1) (by decide +kernel)
     (joinOK 97 1265 0 (joinOK 38 59 0 h127987787_0 (joinOK 29 30 38 h127987787_1 h127987787_2)) (joinOK 512 753 97 h127987787_3 (joinOK 512 241 609 h127987787_4 h127987787_5))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5382,7 +5382,7 @@ private theorem h128315177_5 : allOK c128315177 243 1121 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_128315177 : prime 7287872 = 128315177 :=
-  rank_from_fixed_cells d128315177 1364 128315177 7287872 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d128315177 1364 128315177 7287872 (by norm_num1) (by decide +kernel)
     (joinOK 97 1267 0 (joinOK 38 59 0 h128315177_0 (joinOK 29 30 38 h128315177_1 h128315177_2)) (joinOK 512 755 97 h128315177_3 (joinOK 512 243 609 h128315177_4 h128315177_5))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5415,7 +5415,7 @@ private theorem h134361629_5 : allOK c134361629 270 1119 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_134361629 : prime 7611296 = 134361629 :=
-  rank_from_fixed_cells d134361629 1389 134361629 7611296 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d134361629 1389 134361629 7611296 (by norm_num1) (by decide +kernel)
     (joinOK 95 1294 0 (joinOK 37 58 0 h134361629_0 (joinOK 28 30 37 h134361629_1 h134361629_2)) (joinOK 512 782 95 h134361629_3 (joinOK 512 270 607 h134361629_4 h134361629_5))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5448,7 +5448,7 @@ private theorem h138074411_5 : allOK c138074411 318 1086 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_138074411 : prime 7809460 = 138074411 :=
-  rank_from_fixed_cells d138074411 1404 138074411 7809460 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d138074411 1404 138074411 7809460 (by norm_num1) (by decide +kernel)
     (joinOK 94 1310 0 (joinOK 37 57 0 h138074411_0 (joinOK 28 29 37 h138074411_1 h138074411_2)) (joinOK 480 830 94 h138074411_3 (joinOK 512 318 574 h138074411_4 h138074411_5))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5484,7 +5484,7 @@ private theorem h145499897_6 : allOK c145499897 296 1143 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_145499897 : prime 8205120 = 145499897 :=
-  rank_from_fixed_cells d145499897 1439 145499897 8205120 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d145499897 1439 145499897 8205120 (by norm_num1) (by decide +kernel)
     (joinOK 92 1347 0 (joinOK 36 56 0 h145499897_0 (joinOK 27 29 36 h145499897_1 h145499897_2)) (joinOK 539 808 92 (joinOK 27 512 92 h145499897_3 h145499897_4) (joinOK 512 296 631 h145499897_5 h145499897_6))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5520,7 +5520,7 @@ private theorem h149862551_6 : allOK c149862551 318 1140 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_149862551 : prime 8437113 = 149862551 :=
-  rank_from_fixed_cells d149862551 1458 149862551 8437113 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d149862551 1458 149862551 8437113 (by norm_num1) (by decide +kernel)
     (joinOK 89 1369 0 (joinOK 35 54 0 h149862551_0 (joinOK 26 28 35 h149862551_1 h149862551_2)) (joinOK 539 830 89 (joinOK 27 512 89 h149862551_3 h149862551_4) (joinOK 512 318 628 h149862551_5 h149862551_6))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5556,7 +5556,7 @@ private theorem h153324671_6 : allOK c153324671 333 1140 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_153324671 : prime 8620703 = 153324671 :=
-  rank_from_fixed_cells d153324671 1473 153324671 8620703 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d153324671 1473 153324671 8620703 (by norm_num1) (by decide +kernel)
     (joinOK 89 1384 0 (joinOK 35 54 0 h153324671_0 (joinOK 26 28 35 h153324671_1 h153324671_2)) (joinOK 539 845 89 (joinOK 27 512 89 h153324671_3 h153324671_4) (joinOK 512 333 628 h153324671_5 h153324671_6))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5604,7 +5604,7 @@ private theorem h221057231_10 : allOK c221057231 355 1381 = true := by decide +k
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_221057231 : prime 12177525 = 221057231 :=
-  rank_from_fixed_cells d221057231 1736 221057231 12177525 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d221057231 1736 221057231 12177525 (by norm_num1) (by decide +kernel)
     (joinOK 119 1617 0 (joinOK 50 69 0 (joinOK 31 19 0 h221057231_0 h221057231_1) (joinOK 23 46 50 h221057231_2 (joinOK 23 23 73 h221057231_3 h221057231_4))) (joinOK 238 1379 119 (joinOK 22 216 119 h221057231_5 (joinOK 20 196 141 h221057231_6 h221057231_7)) (joinOK 512 867 357 h221057231_8 (joinOK 512 355 869 h221057231_9 h221057231_10)))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5655,7 +5655,7 @@ private theorem h224620271_11 : allOK c224620271 34 1715 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_224620271 : prime 12363148 = 224620271 :=
-  rank_from_fixed_cells d224620271 1749 224620271 12363148 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d224620271 1749 224620271 12363148 (by norm_num1) (by decide +kernel)
     (joinOK 139 1610 0 (joinOK 71 68 0 (joinOK 30 41 0 h224620271_0 (joinOK 18 23 30 h224620271_1 h224620271_2)) (joinOK 23 45 71 h224620271_3 (joinOK 23 22 94 h224620271_4 h224620271_5))) (joinOK 552 1058 139 (joinOK 21 531 139 h224620271_6 (joinOK 19 512 160 h224620271_7 h224620271_8)) (joinOK 512 546 691 h224620271_9 (joinOK 512 34 1203 h224620271_10 h224620271_11)))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5706,7 +5706,7 @@ private theorem h227803907_11 : allOK c227803907 45 1713 = true := by decide +ke
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_227803907 : prime 12528435 = 227803907 :=
-  rank_from_fixed_cells d227803907 1758 227803907 12528435 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d227803907 1758 227803907 12528435 (by norm_num1) (by decide +kernel)
     (joinOK 137 1621 0 (joinOK 69 68 0 (joinOK 30 39 0 h227803907_0 (joinOK 17 22 30 h227803907_1 h227803907_2)) (joinOK 23 45 69 h227803907_3 (joinOK 23 22 92 h227803907_4 h227803907_5))) (joinOK 552 1069 137 (joinOK 21 531 137 h227803907_6 (joinOK 19 512 158 h227803907_7 h227803907_8)) (joinOK 512 557 689 h227803907_9 (joinOK 512 45 1201 h227803907_10 h227803907_11)))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
@@ -5760,7 +5760,7 @@ private theorem h258678281_12 : allOK c258678281 242 1624 = true := by decide +k
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 0 in
 private theorem ranked_258678281 : prime 14127728 = 258678281 :=
-  rank_from_fixed_cells d258678281 1866 258678281 14127728 (by decide +kernel) (by decide +kernel)
+  rank_from_fixed_cells d258678281 1866 258678281 14127728 (by norm_num1) (by decide +kernel)
     (joinOK 131 1735 0 (joinOK 66 65 0 (joinOK 30 36 0 h258678281_0 (joinOK 15 21 30 h258678281_1 h258678281_2)) (joinOK 22 43 66 h258678281_3 (joinOK 22 21 88 h258678281_4 h258678281_5))) (joinOK 58 1677 131 (joinOK 21 37 131 h258678281_6 (joinOK 19 18 152 h258678281_7 h258678281_8)) (joinOK 923 754 189 (joinOK 411 512 189 h258678281_9 h258678281_10) (joinOK 512 242 1112 h258678281_11 h258678281_12)))) (by decide +kernel)
 
 set_option maxRecDepth 32768 in
