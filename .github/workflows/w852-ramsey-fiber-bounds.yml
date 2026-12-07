@@ -1,0 +1,77 @@
+name: Check the three Ramsey fiber lemmas and finite arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-ramsey-fiber-bounds.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Use the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7fd3059fb78fe45dff7f7947d5ff762742171db8
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w852/research/ramsey-binary-rank
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Reproduce both arithmetic certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git rev-parse HEAD | tee results/commit.txt
+          test "$(git rev-parse HEAD)" = '7fd3059fb78fe45dff7f7947d5ff762742171db8'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/ramsey-binary-rank/BinaryRamseyRank.md')" = '043f4ab8095acc574bf4f0c36a0020d40ebcfbc3'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/ramsey-binary-rank/verify.py')" = 'f04ecf3d2340e86ac79c6c359764d7810a69c18c'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/ramsey-binary-rank/verify.mjs')" = '16ceaaa31e08c603c10aeb5ea2ab092b434f01b3'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/ramsey-binary-rank/FiberBounds.lean')" = '4454c116ec331a07502fdf079ac1f148a1203569'
+          dir=research/math-fleet/workers/w852/research/ramsey-binary-rank
+          python3 "$dir/verify.py" | tee results/python.txt
+          node "$dir/verify.mjs" | tee results/javascript.json
+      - name: Check the three declarations and their axioms on Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          toolchain=leanprover/lean4:v4.33.1
+          elan toolchain install "$toolchain"
+          elan run "$toolchain" lean --version | tee results/version.txt
+          dir=research/math-fleet/workers/w852/research/ramsey-binary-rank
+          cp "$dir/FiberBounds.lean" .
+          echo 'lean -DwarningAsError=true -o FiberBounds.olean FiberBounds.lean' | tee results/command.txt
+          elan run "$toolchain" lean -DwarningAsError=true -o FiberBounds.olean FiberBounds.lean 2>&1 | tee results/build.log
+          cat > Audit.lean <<'EOF'
+          import FiberBounds
+          #print axioms RamseyRank.odd_fiber_bound
+          #print axioms RamseyRank.even_fiber_bound
+          #print axioms RamseyRank.small_rank_exclusions
+          EOF
+          LEAN_PATH=. elan run "$toolchain" lean -DwarningAsError=true Audit.lean 2>&1 | tee results/axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          output = Path("results/axioms.txt").read_text()
+          for name in ("odd_fiber_bound", "even_fiber_bound", "small_rank_exclusions"):
+              assert f"RamseyRank.{name}" in output, name
+          allow = {"propext", "Classical.choice", "Quot.sound"}
+          for group in re.findall(r"\[([^\]]*)\]", output):
+              reported = {item.strip() for item in group.split(",") if item.strip()}
+              assert reported <= allow, reported - allow
+          assert "sorryAx" not in output
+          PY
+          echo 0 > results/exit.txt
+      - name: Save checker evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ramsey-fiber-checks
+          path: results/
+          if-no-files-found: error
