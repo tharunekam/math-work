@@ -1,3 +1,4 @@
+import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { least, pow, primary, linePairs } from "./stripe_720_whole_plane.mjs";
@@ -149,6 +150,8 @@ assert.equal(Math.min(...fresh.map(r=>r[0])),expected.minimum_fresh_prime);
 assert.equal(Math.min(...fresh.map(r=>r[1])),expected.minimum_fresh_order);
 const T=args.length===2?Number(args[1]):2520, saved=expected.covered_by_current_roster.find(r=>r.T===T);
 assert(saved);
+const direct=import.meta.url===pathToFileURL(process.argv[1]).href;
+if(direct){
 assert.deepEqual(changeBudget(T,rows,fresh,saved.cutoff),saved);
 console.log("Even adding every one of",fresh.length,"new ordinary-image primes through",
     expected.prime_cutoff,"and changing any",saved.changes_tolerated,
@@ -167,6 +170,8 @@ if(checkOrders){
   console.log("Exhaustive integer gcds for",audit.eligible_exponents,"ordinary-smooth orders through",audit.limit,
     "leave no additional prime, with required larger-prime counts",audit.required_greater_than_five_million,
     "or",audit.required_greater_than_five_million_after_two_changes,"after two old phase changes.");
+}
+
 }
 
 function unrestrictedTail(T,rows,fresh,cutoff){
@@ -209,7 +214,7 @@ function independentGridTranslations(T,rows){
   return {T,rows:rows.length,raw:String(total),missing:[String(remaining/g),String(d/g)],
     maxima,other_grid_cap:cost};
 }
-if(checkCore){
+if(direct && checkCore){
   const translated=expected.translated.find(r=>r.T===T);
   assert.deepEqual(independentGridTranslations(T,rows),translated);
   console.log("After any common invertible affine change and independent grid translations,",
@@ -219,3 +224,5 @@ if(checkCore){
     console.log("Preserving",r.fixed,"initial phases, with all later phases arbitrary:",r.margin.join("/"));
   }
 }
+
+export { rows, fresh, residualWeights };
