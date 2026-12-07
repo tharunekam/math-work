@@ -88,7 +88,7 @@ function run(rank) {
 if (typeof module !== "undefined") {
   module.exports = {run};
   if (require.main === module) {
-    const lastRank = process.argv[2] === undefined ? 14 : Number(process.argv[2]);
+    const lastRank = process.argv[2] === undefined ? 15 : Number(process.argv[2]);
     if (!Number.isSafeInteger(lastRank) || lastRank < 0 || lastRank > 30) {
       throw new Error("Supply an integer maximum dyadic rank from 0 to 30.");
     }
