@@ -43,7 +43,10 @@ theorem unit_lower_entry (a b c k : Int)
     (det_one : a*(-1-a)-b*c=1) (trace_increment : k*c=2) :
     c=1 ∨ c= -1 := by
   have hp : k.natAbs*c.natAbs=2 := by
-    simpa only [Int.natAbs_mul] using congrArg Int.natAbs trace_increment
+    calc
+      k.natAbs*c.natAbs = (k*c).natAbs := (Int.natAbs_mul k c).symm
+      _ = (2 : Int).natAbs := congrArg Int.natAbs trace_increment
+      _ = 2 := by decide
   have hdiv : c.natAbs ∣ 2 := ⟨k.natAbs, by simpa [Nat.mul_comm] using hp.symm⟩
   have hb : c.natAbs ≤ 2 := Nat.le_of_dvd (by decide) hdiv
   have ha : c=0 ∨ c=1 ∨ c= -1 ∨ c=2 ∨ c= -2 := by
