@@ -1,1 +1,0 @@
-Run node run.js --full-inputs to rebuild original prices, graph leaves and every exact supporting plane from the original occupancy law. The inventory is stored once. The final integer threshold is 10^9 times the shell energy divided by 256*47^2.
