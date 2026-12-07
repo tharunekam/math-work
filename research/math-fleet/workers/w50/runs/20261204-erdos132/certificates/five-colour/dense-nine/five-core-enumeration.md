@@ -1,0 +1,9 @@
+# Maximum five-site ordinary cores
+
+Suppose a nine-site colouring has at most two exceptional colours, and each of the other three colours occurs on at least ten pairs. Choose an ordinary clique of maximum size. Every exterior vertex uses at least one exceptional edge to that clique. Every intermediate table must spend at least one more exceptional edge for each still unplaced vertex. These necessary inequalities bound both the remaining exceptional edges and the number of final ordinary slots.
+
+With a five-site ordinary clique, the initial table is one of 21 three-colour models. The search enumerates every spoke tuple and joins them in nondecreasing code order. Equal tuples are allowed. For every pair of exterior sites it tries all five mutual-edge hues. Each additional exterior site must use mutually compatible previous pairs. Every complete six-site subset using at most four distance hues lies in the established 111-model catalogue. The independent two-circle common-neighbour test and the absence of an ordinary clique larger than five supply additional pruning.
+
+There are 21,580 retained singleton spokes over the 21 roots, 1,727,883 unordered compatible pairs, and 4,334,067 pair colourings. The remaining colour counts and induced-subset tests leave 7,972 three-site extensions. All 74,802 final candidate assignments fail. Positive geometric hypotheses in the interpretation are the existing physical catalogue, injectivity of sites and the circle bound. This file records an exact finite computation. The universal Lean verification of the search is separate from these counts.
+
+Run `node maximum_ordinary_core.mjs ../../models.tsv five-cores.json 5`. Optional trailing arguments restrict the first and last catalogue IDs. The all-root output SHA-256 is `62ecc01b2f6b6fe11ae4a5bb3cb60d76348e955a80cad82344d517218dba3982`.
