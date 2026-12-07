@@ -83,8 +83,9 @@ theorem normalized_budget {n e D δ : ℝ} (hD : 0 ≤ D)
   have hb : (3*n-e)*lensDrop δ ≤ Real.pi*(radius*D+radius^2) := by
     linarith only [hbase,harea]
   calc
-    _ ≤ (Real.pi*D^2)*(radius*D+radius^2) := by
-      convert mul_le_mul_of_nonneg_right hb (sq_nonneg D) using 1 <;> ring
+    _ ≤ (Real.pi*(radius*D+radius^2))*D^2 :=
+      mul_le_mul_of_nonneg_right hb (sq_nonneg D)
+    _ = (Real.pi*D^2)*(radius*D+radius^2) := by ac_rfl
     _ ≤ (2*Real.sqrt 3*n)*(radius*D+radius^2) :=
       mul_le_mul_of_nonneg_right hdensity (by positivity)
     _ = n*(2*(Real.sqrt 3*radius)*D+2*(Real.sqrt 3*radius)*radius) := by ring
