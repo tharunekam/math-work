@@ -1,7 +1,7 @@
 import {pathToFileURL} from 'node:url';
 import dense from './positive-direction-integral-census.cjs';
 import {integralSignedWordCounts} from '../../geometry/signed-integral-word-counts.mjs';
-function weightedLayers(K,minN,dense,wordCount){
+function weightedLayers(K,minN,dense,wordCount,maxN=Infinity){
  let a=0,b=1;for(let i=0;i<K+4;i++)[a,b]=[b,a+b];const limit=2*a-6,stride=2*limit+1;
  if(!Number.isSafeInteger(stride*stride))throw Error('endpoint packing');
  const groups=new Map(),plusW=new Uint32Array(limit+1),minusW=new Uint32Array(limit+1),plusH=new Uint8Array(limit+1),minusH=new Uint8Array(limit+1);let pointCount=0;
@@ -15,7 +15,7 @@ function weightedLayers(K,minN,dense,wordCount){
   }else{if(!members.includes(i))members.push(i);if(!members.includes(j))members.push(j);}
   put(i,A);put(j,B);
  }
- const scan=dense(K,minN,0,2**20,collect);if(scan.levels.length)throw Error('double collection');
+ const scan=dense(K,minN,0,2**20,collect,null,{acceptLevel:n=>n<=maxN});if(scan.levels.length)throw Error('double collection');
  const levels=[];for(const [n,group] of [...groups].sort((a,b)=>a[0]-b[0])){
   const delta=Array.from({length:K+1},()=>[0,0n,0n]);let largest=0;
   for(let members of group.values()){if(typeof members==='number'){const u=Math.floor(members/stride);members=[u-limit,members-u*stride-limit];}largest=Math.max(largest,members.length);
@@ -31,5 +31,5 @@ function weightedLayers(K,minN,dense,wordCount){
  }
  const {levels:ignored,...stats}=scan;return {stats,distinctIntegralEndpoints:pointCount,levels};
 }
-export function weightedSignedLayers(K,minN=1341){return weightedLayers(K,minN,dense.denseCongruenceClasses,integralSignedWordCounts);}
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)console.log(JSON.stringify(weightedSignedLayers(Number(process.argv[2]||25),Number(process.argv[3]||1341))));
+export function weightedSignedLayers(K,minN=1341,maxN=Infinity){return weightedLayers(K,minN,dense.denseCongruenceClasses,integralSignedWordCounts,maxN);}
+if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url)console.log(JSON.stringify(weightedSignedLayers(Number(process.argv[2]||25),Number(process.argv[3]||1341),Number(process.argv[4]||Infinity))));
