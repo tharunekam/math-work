@@ -1,0 +1,138 @@
+name: Stock Linux checker for the BSD quartic and Fibonacci sieve
+on:
+  push:
+    branches: [research/math-fleet/w9061582]
+    paths:
+      - '.github/workflows/w9061582-linux-stock.yml'
+      - 'research/math-fleet/workers/w9061582/proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 135
+    env:
+      BASE: eaa7d9e2bb27066f8f2a5a5493a2b67039912812
+      FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      ML_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - name: Fetch the current BSD proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work-bsd
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061582/proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean
+      - name: Fetch the pinned Fibonacci reduction and runtime installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work-fib
+          ref: fa29e29366ceb2ddd14c82ff4acbdb17ebb2b486
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/oeis-a154258.R1.H2.R1.H2.R1.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Fetch clean BSD checker tree and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: canonical-bsd
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.lean
+            /reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.lean
+            /reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.lean
+      - name: Fetch clean Fibonacci checker tree and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: canonical-fib
+          ref: ${{ env.BASE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a154258.lean
+            /reductions/oeis-a154258.R1.lean
+            /reductions/oeis-a154258.R1.H2.R1.lean
+      - name: Fetch the official Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_PIN }}
+          path: formal
+          persist-credentials: false
+      - name: Verify each one-file tree and run its canonical linter
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results/{bsd,fib}
+          prepare() {
+            local id=$1 target=$2 source=$3 snapshot=$4
+            local root="$GITHUB_WORKSPACE/canonical-$id" report="$GITHUB_WORKSPACE/results/$id"
+            cd "$root"
+            test "$(git rev-parse HEAD)" = "$BASE"
+            test ! -e "$target"
+            mkdir -p "$(dirname "$target")"
+            cp "$GITHUB_WORKSPACE/$snapshot/$source" "$target"
+            git add --sparse "$target"
+            test "$(git diff --cached --name-only)" = "$target"
+            test "$(git hash-object "$target")" = "$(git -C "$GITHUB_WORKSPACE/$snapshot" rev-parse "HEAD:$source")"
+            git -c user.name='Lean verification' -c user.email='lean-check@users.noreply.github.com' commit -qm 'Check exact submitted Lean source'
+            git rev-parse HEAD HEAD^ "HEAD:$target" > "$report/git-objects.txt"
+            git -C "$GITHUB_WORKSPACE/$snapshot" rev-parse HEAD >> "$report/git-objects.txt"
+            sha256sum "$target" > "$report/source.sha256"
+            python3 -I tools/lint.py "$target" data/catalog.json | tee "$report/lint.json"
+          }
+          prepare bsd 'proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean' 'research/math-fleet/workers/w9061582/proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean' work-bsd
+          prepare fib 'reductions/oeis-a154258.R1.H2.R1.H2.R1.lean' 'research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/oeis-a154258.R1.H2.R1.H2.R1.lean' work-fib
+      - name: Install the pinned Lean and Mathlib once
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 work-fib/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh | sha256sum -c -
+          sh work-fib/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(git rev-parse HEAD)" = "$FC_PIN"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get || lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$ML_PIN"
+          lean --version | tee ../results/lean-version.txt
+          cp lean-toolchain lake-manifest.json ../results/
+      - name: Run both unmodified official checkers
+        shell: bash
+        run: |
+          set -uo pipefail
+          failure=0
+          verify() {
+            local id=$1 target=$2
+            local report="$GITHUB_WORKSPACE/results/$id" result
+            cd "$GITHUB_WORKSPACE/canonical-$id"
+            printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$target" "$report/verdict.json" | tee "$report/command.txt"
+            bash tools/check.sh "$target" "$report/verdict.json" 2>&1 | tee "$report/check.log"
+            result=${PIPESTATUS[0]}
+            printf '%s\n' "$result" > "$report/exit.txt"
+            if [[ "$result" != 0 ]] || ! jq -e --arg p "$target" '.verdict=="accepted" and .file==$p' "$report/verdict.json"; then failure=1; fi
+          }
+          verify bsd 'proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean'
+          verify fib 'reductions/oeis-a154258.R1.H2.R1.H2.R1.lean'
+          exit "$failure"
+      - name: Store exact checker outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quartic-and-fibonacci-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
