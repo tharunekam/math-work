@@ -1,0 +1,83 @@
+name: Verify the 98 exceptional obstructions from the stock physical catalogue
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-eleven-stock-catalogue.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExceptionalCatalogueTransfer.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExceptionalTwoPins.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/stock-physical/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-stock-physical.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/generate_exceptional_stock_blocks.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  physical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - name: Read the 98 new applications
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the successful physical catalogue release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: stock
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Read the eleven-site geometry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: mainworker
+          ref: 681601d9f21943288830d3c63e5a9127fc38f916
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f3926bbf3a4bad7761ca6d4936e9ce6864039705
+          path: oma
+          persist-credentials: false
+          sparse-checkout: statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Restore signed catalogues and grade 433 physical applications
+        working-directory: formal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: lake env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade-eleven-stock-physical.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eleven-stock-98-and-433
+          path: stock-physical-receipt/

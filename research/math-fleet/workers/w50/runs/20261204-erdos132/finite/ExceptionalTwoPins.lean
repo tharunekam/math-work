@@ -1,5 +1,5 @@
 import ExceptionalCatalogueTransfer
-import CircleIncidence
+import Mathlib.Geometry.Euclidean.Sphere.Basic
 
 namespace Erdos132.FieldTables.Exceptional.Leaves
 open Erdos132.PlanarGram (Plane sqDist)
