@@ -56,7 +56,7 @@ def branch(false, true, hypotheses, depth, cut=True):
         if not missing:
             counts['maximum_depth'] = max(counts['maximum_depth'],depth)
             counts['leaves'] += 1
-            args = [*map(str,vertices), *['rfl']*len(vertices), *['h%d'%i for i in indices]]
+            args = [*map(str,vertices), *(['rfl']*len(vertices)), *['h%d'%i for i in indices]]
             return '(Witness.%s %s)' % (name, ' '.join(args))
         for i in range(len(edges)):
             if missing & (1<<i):
@@ -78,7 +78,8 @@ def branch(false, true, hypotheses, depth, cut=True):
     i = scores.index(max(scores))
     lo = branch(false | (1<<i), true, hypotheses+[(i,'false')], depth+1)
     hi = branch(false, true | (1<<i), hypotheses+[(i,'true')], depth+1)
-    return '(splitBit (g %d %d) (fun h%d =>\n%s) (fun h%d =>\n%s))' % (*edges[i],i,lo,i,hi)
+    pad = '  ' * (depth+2)
+    return '(splitBit (g %d %d) (fun h%d =>\n%s%s) (fun h%d =>\n%s%s))' % (*edges[i],i,pad,lo,i,pad,hi)
 
 term = branch(0,0,[],0)
 source = 'prelude\n'+''.join('import %s\n'%p for p in pages)
@@ -87,5 +88,5 @@ source += 'theorem frozen_or_diamond (g : Nat → Nat → Bool) : Witness g :=\n
 source += '\n\n#print axioms frozen_or_diamond\nend Erdos132.RamseySeven\n'
 (here/'RamseySeven.lean').write_text(source)
 assert counts == {'internal':2218,'leaves':2219,'maximum_depth':19}, counts
-assert len(pages) == 32
+assert len(pages) == 30
 print(json.dumps(counts))
