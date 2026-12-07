@@ -1,0 +1,56 @@
+name: Verify geometric propagation and twelve physical exclusions with the original masked table
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/wide/width84/BitPropagation.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/InteriorCapacity.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/ExteriorSearch.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/ExteriorGround.lean'
+      - 'research/math-fleet/workers/w382/wide/width84/ground-exterior.*'
+      - 'research/math-fleet/workers/w382/wide/width84/check-exterior-ground.py'
+      - '.github/workflows/w382-exterior-ground.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/wide/width84
+            research/lefttosolve/oeis-a271648/checker
+      - name: Verify all single insertions on 16 sites and each two-half witness
+        run: node current/research/math-fleet/workers/w382/wide/width84/ground-exterior.mjs
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Restore the exact original ordinary capacity proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15983683182/zip -o table.zip
+          printf '%s  %s\n' df0c9f95a6e67895cd7bda0d81755b322f7c250efec124a1700cd8024cd25370 table.zip | sha256sum -c -
+          unzip -q table.zip -d build
+          test -s build/MaskCapacity20Complete.olean
+      - name: Compile the finite exclusions and audit their axioms
+        run: python3 current/research/math-fleet/workers/w382/wide/width84/check-exterior-ground.py build prior/research/math-fleet/workers/w128
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exterior-ground-${{ github.sha }}
+          path: |
+            build/BitPropagation.*
+            build/InteriorCapacity.*
+            build/ExteriorSearch.*
+            build/ExteriorGround.*
+            build/AuditExteriorGround.*
+            build/exterior-ground-receipt.json
+          retention-days: 30
