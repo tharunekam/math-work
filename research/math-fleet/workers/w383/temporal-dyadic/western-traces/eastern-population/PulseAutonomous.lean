@@ -1,5 +1,6 @@
 prelude
 import Init.Omega
+import Init.Data.List.Lemmas
 import FlipTransfer
 
 namespace Rule30CheckerPulse
