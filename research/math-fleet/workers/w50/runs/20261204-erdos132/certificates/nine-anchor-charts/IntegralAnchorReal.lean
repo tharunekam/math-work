@@ -5,7 +5,7 @@ import Mathlib.Tactic.Ring
 
 namespace Erdos132.IntegralAnchor
 
-def value (β : ℝ) (x : Coeff) : ℝ := x.1+x.2*β
+noncomputable def value (β : ℝ) (x : Coeff) : ℝ := x.1+x.2*β
 
 theorem value_plus (β : ℝ) (u v : Coeff) : value β (plus u v) = value β u + value β v := by
   simp only [value,plus,Int.cast_add]
