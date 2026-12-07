@@ -17,7 +17,7 @@ original_lean_path = [str(Path(s).resolve()) for s in os.environ["LEAN_PATH"].sp
 imports = restore_nine_ten(packet/"certificates/nine-ten-checked-release.json", dest, packet)
 local = Path.cwd().resolve()
 compiled = {f.stem for folder in [local, *imports] for f in folder.glob("*.olean")}
-targets = ["TenProfileSignature", "TwelveWordCoverage"]
+targets = ["TenStarCounts", "TenProfileSignature", "TwelveWordCoverage"]
 todo = order(packet, targets, compiled)
 if not todo or todo[-1].stem != targets[-1]:
     raise ValueError("the twelve-point reduction must be checked from source")
