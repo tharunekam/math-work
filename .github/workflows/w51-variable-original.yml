@@ -1,0 +1,43 @@
+name: W51 recover original variable-gap theorem and official planner receipts
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309/archive-reader.py
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309/archive-pins.json
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309/planner-replays.json
+      - .github/workflows/w51-variable-original.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination
+      - name: Download and verify the exact original successful ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/16037986893/zip > "$RUNNER_TEMP/variable-gaps-original.zip"
+          python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309/archive-reader.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309/archive-pins.json "$RUNNER_TEMP/variable-gaps-original.zip" recovered
+      - name: Reproduce the outstanding official byte-level planner outputs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/replay_exact.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/variable-white-gaps/47754215309/planner-replays.json recovered/planner
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-original-variable-gaps-${{ github.sha }}-${{ github.run_attempt }}
+          path: recovered/
+          retention-days: 30
+          if-no-files-found: error
