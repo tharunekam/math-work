@@ -90,4 +90,4 @@ function scanHeight(W,H,L,options={}) {
  function visit(start){const id=idx++;if(id<ordinal||id>=end)return;const r=eng.run(start,cap,{optional:true,accept:q=>{z.projections++;const p=recoverRect(W,H,labels,q,options.geometryCap??35000);z.geometry+=p.nodes;if(p.limited)z.limitedGeometry++;if(p.answer){z.physical.push({id,tiles:p.answer,profile:q});return true;}return false;}});z.nodes+=r.nodes;if(r.status==='limit')z.limitedRoots.push(id);}
  z.rawRoots=boundaryRoots(W,H,labels,visit);return z;
 }
-export {scanHeight,recoverRect};
+export {scanHeight,recoverRect,boundaryRoots,projectionEngine};
