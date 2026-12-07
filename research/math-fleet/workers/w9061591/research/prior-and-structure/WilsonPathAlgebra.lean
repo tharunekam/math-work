@@ -44,7 +44,7 @@ theorem strip_stokes {G : Type*} [Group G] (bottom top side : ℕ → G) (m : �
   | succ m h =>
     change strip bottom top side (m+1) = «prefix» _ m * oriented false _ _
     rw [← h]
-    simp only [strip,stripTransport,stripCell,oriented,if_false,«prefix»]
+    simp only [strip,stripTransport,stripCell,oriented,Bool.false_eq_true,↓reduceIte,«prefix»]
     group
 
 def stripSite {l : ℕ+} (x : Site l) (i : Axis) : ℕ → Site l
