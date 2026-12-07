@@ -6,47 +6,39 @@ namespace A257926Finite.Legendre.Machine
 theorem terminal_spec {small : ℕ → ℕ} (fs : Facts small) {a x v : ℕ}
     (ha : a < 1868) (hx : x < xBound) (h : terminal small a x = some v) :
     phi x (cutoff a) = v := by
-  unfold terminal at h
-  split at h
-  · rename_i he
-    have hv := Option.some.inj h
-    rw [he, ← fs.wheel_ok, hv]
-  · split at h
-    · rename_i he
-      have hv := Option.some.inj h
-      rw [he, phi_zero, hv]
-    · rename_i hx0
-      split at h
-      · rename_i hle
-        have hv := Option.some.inj h
-        rw [phi_of_le (by omega) hle, hv]
-      · rename_i hgt
-        split at h
-        · rename_i hp
-          have hv := Option.some.inj h
-          have hh := terminal_count fs (⟨a,x,false⟩ : Request) ⟨ha,hx⟩
-            (by simpa using Nat.pos_of_ne_zero hx0) (by dsimp; omega) hp.1 hp.2
-          exact hh.symm.trans hv
-        · cases h
-
+  by_cases h0 : a = 0
+  · have hv : wheel x = v := by simpa [terminal, h0] using h
+    rw [h0]
+    exact (fs.wheel_ok x).symm.trans hv
+  by_cases hx0 : x = 0
+  · have hv : 0 = v := by simpa [terminal, h0, hx0] using h
+    rw [hx0, phi_zero]
+    exact hv
+  by_cases hl : x ≤ cutoff a
+  · have hv : 1 = v := by simpa [terminal, h0, hx0, hl] using h
+    exact (phi_of_le (Nat.pos_of_ne_zero hx0) hl).trans hv
+  by_cases hc : x < 200000 ∧ x ≤ cutoff a * cutoff a
+  · have hv : small x + 1 - (a+5) = v := by simpa [terminal, h0, hx0, hl, hc] using h
+    have hh := terminal_count fs (⟨a,x,false⟩ : Request) ⟨ha,hx⟩
+      (Nat.pos_of_ne_zero hx0) (by change cutoff a ≤ x; omega) hc.1 hc.2
+    exact hh.symm.trans hv
+  · simp [terminal, h0, hx0, hl, hc] at h
 
 theorem transition_terminal {small : ℕ → ℕ} {a x v : ℕ} (acc tail sign : ℕ)
     (h : terminal small a x = some v) : transition small acc tail a x sign = leaf acc tail sign v := by
-  unfold terminal at h
-  unfold transition
-  split at h <;> rename_i h0
-  · rw [if_pos h0]
-    rw [Option.some.inj h]
-  · rw [if_neg h0]
-    split at h <;> rename_i hx
-    · rw [if_pos hx, Option.some.inj h]
-    · rw [if_neg hx]
-      split at h <;> rename_i hp
-      · rw [if_pos hp, Option.some.inj h]
-      · rw [if_neg hp]
-        split at h <;> rename_i hq
-        · rw [if_pos hq, Option.some.inj h]
-        · cases h
+  by_cases h0 : a = 0
+  · have hv : wheel x = v := by simpa [terminal, h0] using h
+    simp [transition, h0, hv]
+  by_cases hx : x = 0
+  · have hv : 0 = v := by simpa [terminal, h0, hx] using h
+    simp [transition, h0, hx, ← hv]
+  by_cases hp : x ≤ cutoff a
+  · have hv : 1 = v := by simpa [terminal, h0, hx, hp] using h
+    simp [transition, h0, hx, hp, ← hv]
+  by_cases hq : x < 200000 ∧ x ≤ cutoff a * cutoff a
+  · have hv : small x + 1 - (a+5) = v := by simpa [terminal, h0, hx, hp, hq] using h
+    simp [transition, h0, hx, hp, hq, hv]
+  · simp [terminal, h0, hx, hp, hq] at h
 
 theorem fusedStep_eq (small : ℕ → ℕ) (w : ℕ) : fusedStep small w = fusedUnpack small w := by
   cases w <;> rfl
@@ -80,26 +72,28 @@ theorem fused_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod 
     have hr := hall r List.mem_cons_self
     have hs : ∀ j ∈ rs, j.Valid := fun j hj => hall j (List.mem_cons_of_mem _ hj)
     rw [fused_cons small ha r rs hr]
-    unfold fusedTransition
     cases he : terminal small r.a r.x with
-    | some v => exact discharge hs (terminal_spec fs hr.1 hr.2 he).symm hv
+    | some v =>
+      simpa only [fusedTransition, he] using
+        (discharge hs (terminal_spec fs hr.1 hr.2 he).symm hv)
     | none =>
       have hn : r.a ≠ 0 := by intro h0; simp [terminal, h0] at he
       have hb := expand fs ha hr hn hs hv
-      split
-      · rename_i h1
-        apply discharge hs _ hv
-        rw [h1, fs.wheel_ok, fs.wheel_ok]
-        have hp := phi_step (fs.next_ok 0 (by decide)) r.x
-        omega
+      by_cases h1 : r.a = 1
+      · have hp : phi r.x (cutoff 0) = phi r.x (cutoff 1) +
+            phi (r.x / cutoff 1) (cutoff 0) := phi_step (fs.next_ok 0 (by decide)) r.x
+        have hw : wheel r.x - wheel (r.x/cutoff r.a) = phi r.x (cutoff r.a) := by
+          rw [h1, fs.wheel_ok, fs.wheel_ok]
+          omega
+        simpa only [fusedTransition, he, if_pos h1] using (discharge hs hw hv)
       · cases ht : terminal small (r.a-1) (r.x/cutoff r.a) with
-        | none => exact hb
+        | none => simpa only [fusedTransition, he, if_neg h1, ht] using hb
         | some u =>
           have hm := step_preserves fs hb
           rw [children_eq, step_cons small ha (rightReq r) (leftReq r :: rs) (right_valid hr)] at hm
           have hh : terminal small (rightReq r).a (rightReq r).x = some u := ht
           rw [transition_terminal _ _ _ hh, flipped_sign] at hm
-          exact hm
+          simpa only [fusedTransition, he, if_neg h1, ht, stack, leftReq] using hm
 
 theorem fused_run_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod modulus} {w : ℕ}
     (hw : Represents target w) (n : ℕ) : Represents target (fusedRun small n w) := by
