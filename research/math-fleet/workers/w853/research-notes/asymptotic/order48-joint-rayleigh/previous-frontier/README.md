@@ -1,0 +1,1 @@
+Order 48 fixed-energy strict comparisons. The exact unresolved positive even energies are in coverage.json. Each new case is rooted as a full executable tree. Run node run.js to check the interval and graph receipts, or node run.js --full to re-execute their original calculations.
