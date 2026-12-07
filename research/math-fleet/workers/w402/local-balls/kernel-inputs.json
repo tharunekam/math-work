@@ -493,7 +493,7 @@
   },
   "PackedMemo": {
     "path": "unseeded-pair/memo/data/PackedMemo.lean",
-    "sha256": "903854ec21b774f83da2fc929330874d6d7aca4014712ac95f8f6eb6b9bd25dd",
+    "sha256": "11e9e50cc2a169ffc3a26ce8411e303c202f53e46369b402947f30c9ce86c4f4",
     "imports": [
       "Init"
     ],
@@ -505,7 +505,7 @@
   },
   "GraphMemoData": {
     "path": "unseeded-pair/memo/data/GraphMemoData.lean",
-    "sha256": "b93216b69cd57b14ea46f011b806bb65f9032826583be55b3de6642f7dce46da",
+    "sha256": "82996bff5be5f18b9a61f51df86877d7ed5fcec8bd9cbcf314ea44c524479b2b",
     "imports": [
       "Init"
     ],
@@ -527,6 +527,37 @@
       "W402.ConcreteMemo.check_impossible"
     ]
   },
+  "MinimalDegreeReduction": {
+    "path": "unseeded-pair/memo/MinimalDegreeReduction.lean",
+    "sha256": "0c75e838dc908296cebb14ba268bad5f9b10138034588e756bf1be111b860487",
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected",
+      "Mathlib.Combinatorics.SimpleGraph.Copy",
+      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "Mathlib.Combinatorics.SimpleGraph.DeleteEdges",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.List.Nodup",
+      "Mathlib.Tactic.Push"
+    ],
+    "exports": [
+      "W402.suffice_two_nonadjacent"
+    ]
+  },
+  "EdgeMinimal": {
+    "path": "edge-minimal/EdgeMinimal.lean",
+    "sha256": "03c0d32cc9fc33a861c7e72a68372bea07681ff37e4a71e6e13375fbbc975bc5",
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.DeleteEdges",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Order.Minimal",
+      "Mathlib.Tactic"
+    ],
+    "exports": [
+      "exists_tight_spanning",
+      "independent_high_vertices"
+    ]
+  },
   "FullMemoCheck": {
     "path": "unseeded-pair/memo/FullMemoCheck.lean",
     "sha256": "5f3f666023546f4cf2c416613f36d0e8bdd418c55cdcd0bcdbb04e61c8eb56c7",
@@ -540,5 +571,18 @@
       "W402.ConcreteMemo.bounded_unrealizable"
     ],
     "timeout_seconds": 1800
+  },
+  "CompactFinal": {
+    "path": "unseeded-pair/memo/CompactFinal.lean",
+    "sha256": "19d2a1e64df889e6fd4ad26f3bd6dea5896e698483d0ac6f7c513ff7322ae790",
+    "imports": [
+      "FullMemoCheck",
+      "MinimalDegreeReduction",
+      "EdgeMinimal"
+    ],
+    "exports": [
+      "W402.ConcreteMemo.initial_realizable",
+      "W402.ConcreteMemo.bounded_two_defects"
+    ]
   }
 }

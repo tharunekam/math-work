@@ -5,7 +5,7 @@ Every decoded reference is subsequently checked by the marked graph embedding te
 namespace W402.PackedMemo
 
 def byte (word : Nat → Nat) (position : Nat) : Nat :=
-  (word (position / 256) >>> (8 * (position % 256))) &&& 255
+  (word (position / 1024) >>> (8 * (position % 1024))) &&& 255
 
 def varint (word : Nat → Nat) : Nat → Nat → Option (Nat × Nat)
   | 0, _ => none

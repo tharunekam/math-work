@@ -2,7 +2,7 @@ from pathlib import Path
 import argparse
 import hashlib,json,sys
 
-CHUNK_BYTES=256
+CHUNK_BYTES=1024
 
 def lookup(name,data):
     values=[int.from_bytes(data[i:i+CHUNK_BYTES],"little") for i in range(0,len(data),CHUNK_BYTES)]

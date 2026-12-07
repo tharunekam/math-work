@@ -8,10 +8,10 @@ if (!dataPath || !receiptPath) {
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const functionBytes = readFileSync(new URL("./replay_guarded.function.js", import.meta.url));
 const sourceBytes = readFileSync(dataPath);
-if (hash(functionBytes) !== "38b5b886116b2b6d65d196fbb7b5f25322b867f8821f99777b50ed92240a1248") {
+if (hash(functionBytes) !== "de225fb0f757294e089ecf94df1e6dd99bcbdd72f8970e91389184a9dc662051") {
   throw new Error("The recorded independent replay source differs");
 }
-if (hash(sourceBytes) !== "b93216b69cd57b14ea46f011b806bb65f9032826583be55b3de6642f7dce46da") {
+if (hash(sourceBytes) !== "82996bff5be5f18b9a61f51df86877d7ed5fcec8bd9cbcf314ea44c524479b2b") {
   throw new Error("The original packed data source differs");
 }
 const replay = eval("(" + functionBytes.toString("utf8") + ")");

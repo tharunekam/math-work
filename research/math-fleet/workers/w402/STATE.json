@@ -16,11 +16,16 @@
   "step_proved": true,
   "official_checked": false,
   "protected_claim": {
-    "commit": "072eb34d82d4d355f47ec95a078d0d28d1932fc8",
+    "commit": "04dc43dffd0d5e8a206e577968bc73fd4108cee9",
     "generation": 1,
     "phase": "work",
-    "last_renewal": "072eb34d82d4d355f47ec95a078d0d28d1932fc8",
-    "expires_at": "2026-12-06T23:08:00Z"
+    "last_renewal": "04dc43dffd0d5e8a206e577968bc73fd4108cee9",
+    "expires_at": "2026-12-07T07:22:57Z",
+    "renewed_at": "2026-12-07T05:52:57Z",
+    "receipt": "claims/20261207T055257Z.json",
+    "runtime": "V8 exact source-equivalent adapter",
+    "prior_original_python_byte_regression": true,
+    "current_original_python_replay": "pending"
   },
   "exhaustive_orders": [
     3,
@@ -1424,7 +1429,22 @@
     "production_packet": "80668e03486b44d69ca1bee1",
     "state": "SUBMITTED",
     "signature_files": "checker/production-2152/signatures.json",
-    "original_signer_packet": "checker/production-2152/w402-original.json"
+    "original_signer_packet": "checker/production-2152/w402-original.json",
+    "latest_packet_observation": {
+      "at": "2026-12-07T04:35:06.760725Z",
+      "status": "queued",
+      "accepted": 6,
+      "rejected": 0,
+      "bytes": 6024,
+      "sha256": "1610e5a70fd2ba638ccae771c2b34703a2d9a30f8b9959b697dd623085a796e3",
+      "receipt": "publication/observations/20261207T043506-w402.meta.json"
+    },
+    "latest_canonical_observation": {
+      "at": "2026-12-07T04:53:04.527413Z",
+      "head": "4421d4fd90981b2bb53646ec36a33b35f9f1399d",
+      "found": 0,
+      "receipt": "publication/observations/20261207T045304-canonical.json"
+    }
   },
   "complete_proof_packages": {
     "manifest": "publication/two-complete-proofs.json",
@@ -1475,5 +1495,71 @@
     ],
     "ordinary_accepted_theorems": 5,
     "stock_status": "The six previously submitted files retain their original signed priority. The remaining official files are still being checked."
+  },
+  "compact_memo": {
+    "data_source": "unseeded-pair/memo/data/GraphMemoData.lean",
+    "data_sha256": "82996bff5be5f18b9a61f51df86877d7ed5fcec8bd9cbcf314ea44c524479b2b",
+    "complete_independent_replay": {
+      "commit": "1373b20ea089f977dda2748344eed0b9fd75c903",
+      "receipt": "unseeded-pair/memo/data/guarded-replay-20261207.json",
+      "nodes": 169648,
+      "depth": 20,
+      "retained": 9944,
+      "references": 10674,
+      "checked_reference_edges": 4233059,
+      "original_streams_and_trace_exact": true,
+      "formal_verdict": false,
+      "rechunked_receipt": "unseeded-pair/memo/data/guarded-replay-1024-20261207.json"
+    },
+    "accepted_core": {
+      "source_commit": "05a5cca72bef8f3ff6de2b98538dea0993d6b63f",
+      "receipt_directory": "unseeded-pair/memo/core-accepted",
+      "modules": [
+        "MemoResult",
+        "PackedMemo",
+        "BundleInvariant"
+      ],
+      "strict": true,
+      "compiler": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+    },
+    "pending": {
+      "modules": 46,
+      "full_ground_timeout_seconds": 1800,
+      "full_ground_verdict": "pending",
+      "final_wrapper": "unseeded-pair/memo/CompactFinal.lean",
+      "final_wrapper_verdict": "pending",
+      "previous_kernel_run": 47758793872,
+      "current_kernel_run": "awaiting registration"
+    },
+    "registered_byte_limit": 524288,
+    "previous_source_commit": "d9c21496161abd96d252ee35df1e27167c2af29c",
+    "clean_candidate": {
+      "path": "publication/compact/candidate.lean",
+      "bytes": 520751,
+      "sha256": "d936b334a1011f2ba002cd09d925268d604db4ec7ebe4bd98d23bae02192708c",
+      "ordinary_kernel_verdict": "pending",
+      "canonical_stock_verdict": "pending",
+      "checked_word_bytes": 1024
+    }
+  },
+  "publisher_degree_reductions": {
+    "status": "READY_FOR_PUBLISH",
+    "intake_commit": "e110b39f6ea3a5dd62582a7e0c8703d8f27ed409",
+    "receipt_commit": "2c01b1d764289505042956dfaa7c924747d61c6b",
+    "worker_enrollment_record": "publication/clean-degree/enrollment-20261207.json",
+    "original_run": 47735913546,
+    "original_job": 146355825355,
+    "original_artifact": 16029604198,
+    "archive_sha256": "19bea5a33d07127c46d57f012cd99715029a24f55c42eac20ece8d841434fba8",
+    "accepted_declarations": [
+      "D2",
+      "D3",
+      "D4"
+    ],
+    "prerequisite_seq": 52021,
+    "mode": "three independent ready rows",
+    "new_signed_receipts": [],
+    "canonical_presence": "pending",
+    "original_nonfatal_module_docstring_warnings_retained": true
   }
 }

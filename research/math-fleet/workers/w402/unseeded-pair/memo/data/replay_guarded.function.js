@@ -7,16 +7,17 @@ async function replayGuarded(source, onProgress = async () => {}) {
     assert(match, "missing data field " + name);
     return Number(match[1]);
   }
+  const chunkBytes = metadata("chunkBytes");
   function bytesOf(name, nextName, length) {
     const start = source.indexOf("noncomputable def " + name + " ");
     const stop = source.indexOf("noncomputable def " + nextName, start + 1);
     assert(start >= 0 && stop > start, "missing word table " + name);
     const values = [...source.slice(start, stop).matchAll(/0x([0-9a-f]+)/g)]
       .map(match => BigInt("0x" + match[1]));
-    assert(values.length === Math.ceil(length / 256), "word count differs " + name);
+    assert(values.length === Math.ceil(length / chunkBytes), "word count differs " + name);
     const bytes = new Uint8Array(length);
     for (let position = 0; position < length; position++) {
-      bytes[position] = Number((values[Math.floor(position / 256)] >> BigInt(8 * (position % 256))) & 255n);
+      bytes[position] = Number((values[Math.floor(position / chunkBytes)] >> BigInt(8 * (position % chunkBytes))) & 255n);
     }
     return bytes;
   }
