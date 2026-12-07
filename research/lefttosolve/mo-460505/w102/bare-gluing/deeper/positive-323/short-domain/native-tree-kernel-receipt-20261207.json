@@ -1,0 +1,75 @@
+{
+  "problem": "mo-460505",
+  "specimen": 323,
+  "source_commit": "59e03d4956837f38bc248c067cd61bda0ebb8d30",
+  "source_scope": "research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain",
+  "lean_version": "4.33.1",
+  "lean_git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "official_linux_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "modules": [
+    {
+      "module": "NativeHostProofTree",
+      "source_bytes": 3013,
+      "source_sha256": "87c18336958138f8b9ea30809181100da538fbe1c5efeb7c8f204a253fee0a02",
+      "source_git_blob": "887d5409b6db6d1f3716983c0ee85ecab8a51ae0",
+      "object_bytes": 61816,
+      "object_sha256": "a9f47c56bbb7315153ac074fa7666c2e79c81f54f87970ccd63924c4df9261e6",
+      "argv": [
+        "/tmp/w102-lean-4.33.1/bin/lean",
+        "-DElab.async=false",
+        "-j1",
+        "-M700",
+        "-R",
+        ".",
+        "-o",
+        "NativeHostProofTree.olean",
+        "NativeHostProofTree.lean"
+      ],
+      "exit_status": 0
+    },
+    {
+      "module": "Specimen323D33NativeDisjunction",
+      "source_bytes": 6412,
+      "source_sha256": "e4e6756b1f5a925c7432c0959f343de9e31e5ed6c7d4942b3b8d34fa5b0102e0",
+      "source_git_blob": "306d81404c3fe5b5a38e9a372755391d376eebeb",
+      "object_bytes": 958160,
+      "object_sha256": "715a66400ffb4afad3ba4afc492a335dfa50637ca7a9b12f190199c7eb85f9fe",
+      "argv": [
+        "/tmp/w102-lean-4.33.1/bin/lean",
+        "-DElab.async=false",
+        "-j1",
+        "-M700",
+        "-R",
+        ".",
+        "-o",
+        "Specimen323D33NativeDisjunction.olean",
+        "Specimen323D33NativeDisjunction.lean"
+      ],
+      "exit_status": 0
+    }
+  ],
+  "fresh_import": {
+    "file": "AuditNativeHostTrees.lean",
+    "source": "import Specimen323D33NativeDisjunction\n#print axioms W102.NativeHostTrees.Certificate.excludes\n#print axioms W102.NativeHostTrees.agrees_cons\n#print axioms W102.NativeHostTrees.excludes_realization\n#print axioms W102.NativeHostTrees.Specimen323.original_case_counts\n#print axioms W102.NativeHostTrees.Specimen323.original_certificate\n#print axioms W102.NativeHostTrees.Specimen323.excludes_sum33_of_tree\n\n",
+    "source_sha256": "0c9da7fef173c041fa6d2b4d53c23e8711398702bfe33de504cfa6c50675b6be",
+    "exit_status": 0,
+    "raw_stdout": "'W102.NativeHostTrees.Certificate.excludes' does not depend on any axioms\n'W102.NativeHostTrees.agrees_cons' depends on axioms: [propext]\n'W102.NativeHostTrees.excludes_realization' depends on axioms: [propext]\n'W102.NativeHostTrees.Specimen323.original_case_counts' does not depend on any axioms\n'W102.NativeHostTrees.Specimen323.original_certificate' depends on axioms: [propext, Quot.sound]\n'W102.NativeHostTrees.Specimen323.excludes_sum33_of_tree' depends on axioms: [propext]\n",
+    "raw_stdout_sha256": "b386dda416f2f0edc7d8a652b44d7d731b818f85c7e0adb710b6f98dcbd43321",
+    "replay_argv": [
+      "lean",
+      "-DElab.async=false",
+      "-j1",
+      "-M700",
+      "-R",
+      ".",
+      "AuditNativeHostTrees.lean"
+    ],
+    "replay_environment": {
+      "LEAN_PATH": "."
+    }
+  },
+  "mathematical_scope": "The generic certificate rules out a completion when every allowed native row occurs in its split and every leaf contradicts that completion. The specialization verifies the listed D(1297)=33 alternative counts and combines supplied geometric coverage and leaf refutations. The original-coordinate leaf replays and their prerequisites are recorded separately."
+}
