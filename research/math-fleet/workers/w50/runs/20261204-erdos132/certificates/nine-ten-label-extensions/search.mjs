@@ -104,6 +104,8 @@ function classify(data, budget, maxSize=40) {
 
 const budget=Number(process.argv[2]);
 if(![2,3,4].includes(budget))throw Error('use number of additional labels: 2, 3, or 4');
+const maxSize=process.argv.length>3?Number(process.argv[3]):40;
+if(!Number.isInteger(maxSize)||maxSize<14||maxSize>40)throw Error('cap must lie in [14,40]');
 const out={};
-for(const name of ['E1','E2','F'])out[name]=classify(buildCores(data[name],14,budget),budget);
+for(const name of ['E1','E2','F'])out[name]=classify(buildCores(data[name],14,budget),budget,maxSize);
 console.log(JSON.stringify(out,null,2));
