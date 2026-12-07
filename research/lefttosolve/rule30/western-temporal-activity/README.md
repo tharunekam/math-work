@@ -12,3 +12,17 @@ The fixed-distance proofs verify finite potential tables on all local updates an
 On the actual singleton orbit, the two endpoint constants at distance three are attained. The six updates starting at time 666 have four flips at site −3 and zero at the center. The seven rows starting at time 68 have three black pairs ending at −3 and zero at the center. The Lean kernel computes the packed singleton rows from the distinguished one-cell seed and checks both counts.
 
 Run `python3 check.py` with Lean 4.33.1 on PATH. The checker uses the standard library, verifies every source hash, invokes the kernel in dependency order, and compares every axiom audit against the recorded output. The singleton center density remains open.
+
+## The later singleton endpoint
+
+The full certificate derives the actual singleton row at time 54,703 from the previous verified rows. Across the next eight updates, the center has zero flips while sites −1, −3 and −6 have two, four and eight flips, respectively. One earlier twelve-row window starting at 30,198 has five adjacent-black pairs ending at site −6 and zero ending at the center. The larger time window is checked from the one-cell initial condition using generated intermediate natural-number literals. Every proposed literal has an equality proof checked by the kernel.
+
+The extended modules also give the all-even distance flip estimate, monotonicity on odd western sites in a constant center cone, and at most one disagreement on its even western sites. Two explicit finite-support orbits attain the three flip endpoint bounds and the three static pair bounds simultaneously in their respective windows.
+
+Run `python3 check.py --full` to regenerate and audit the entire extended chain. The additional proof modules, including generated sources, are bound to their exact SHA-256 hashes in `late-receipt.json`.
+
+## Joint optimality at three sites
+
+For every choice of nonnegative integer weights u, v and w on western distances 1, 3 and 6, the least universal coefficient multiplying the corresponding center count is 2u+3v+5w. This holds for both temporal flips and adjacent-black pairs. A single spatial-period-155, temporal-period-10 orbit realizes the three leading ratios simultaneously. The respective least additive errors are 2u+4v+8w and u+3v+6w. The two finite seeds realize them with zero center count, so increasing the leading coefficient cannot lower those errors.
+
+The full checker includes the periodic orbit and all four optimality theorems. Across the original and extended modules the recorded total is 52 axiom audits in 25 modules.
