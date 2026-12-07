@@ -1,0 +1,3 @@
+# A fifteen-point marked maximizer outside the high-deletion roster
+
+Independent integral-weight and four-state searches both found physical labelled witnesses with 272 edges, pair codegree eleven, and maximum fourteen-deletion exactly 218. Deleting the roots gives ordinary E173 row 3182 of source blob b2d1adc82e4a171eed973c1451fce92f295535ef. In witness.json the roots are 13 and 14; in marked-words.txt they are relabelled to 0 and 1. The remaining vertices appear in old order. The archive contains 2 marked isomorphism class(es) among the two displayed words. Run node verify.cjs for a direct source-free check over all 1,365 four-sets. It establishes the fifteen-point attainment only.

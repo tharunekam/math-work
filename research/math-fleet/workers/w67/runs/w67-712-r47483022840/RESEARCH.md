@@ -55,3 +55,7 @@ For a polynomial-in-density alternative, the complete three-partite box with par
 ## Fifth codegree moment with a free intercept
 
 The completed seven-vertex column enumeration and the fifth codegree moment give p < 0.55778893474463602243072523814881. The exact polynomial, tight masks, independent dense and starred counts, and remaining kernel obligations are in [the derivation](computations/published-seven-box/FREE-CODEGREE.md). The full registered value question remains open.
+
+## Joint edge-pair and rooted stationarity counts
+
+The two physical enumerations agree on the exact populations of 3,790 joint seven-vertex profiles across 6,328,684,392 labelled systems. The 84 additional conditional price computations give p < 0.55778892782955480229276048745226 through [the fourth verified band](computations/published-seven-box/near-active/band-3.json). See [the pair-moment argument](computations/published-seven-box/MIXED-MOMENTS.md) and [the rooted stationarity identity](computations/published-seven-box/ROOTED-FOUR.md). Actual native Lean requests 47945458140 and 47945459538 are queued. The strongest candidate finite-support decomposition also excludes all 1,399 five-by-five marked cases within its stated hypotheses. Two explicit examples show that the maximum-218 marked-deletion stratum is nonempty. These bounds and finite classifications leave the full registered root open.

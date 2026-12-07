@@ -1,0 +1,7 @@
+# All four outneighbors at E270 mark 33 delete to E217
+
+The unique four-row has ordinary degree 55, hole degree two, blank degree three and seven incoming five-rows. First enumerate all 327 multisets of fifteen signatures and the 26 high-row surviving types from the original mark 33 census. Every one of the thirteen types with a deletion at E216 among the outneighbors is eliminated in this packet, using direct finite reverse-unit-propagation certificates. Three more all-E217 types (112, 134, 136) and subsequently type 96 are also excluded, leaving nine of the original 26.
+
+In every remaining template each outneighbor deletes to E217/A67/H16 and has ordinary degree 53, hole degree three, blank degree three and exactly three incoming five-rows. A five-row outneighbor has two incoming six-rows; a six-row outneighbor has one. At least one outneighbor has each outdegree. The constant 15-point score 251 remains an upper bound with unresolved equality.
+
+Run `node classification.cjs` to verify the complete surviving-type partition and the row metadata, `node first/replay.cjs`, `node first/basis/replay.cjs`, `node compact/replay.cjs`, `node stars/replay.cjs` and `node extras-replay.cjs` to check all 17 excluded multisets. The proof formats list each learned clause terminated by zero. The independent checker derives contradictions using unit propagation on the original CNFs. The star version additionally couples every triple through vertex 0 to its three pair states. Every trace spelling used in the conclusion appears in scope.json.

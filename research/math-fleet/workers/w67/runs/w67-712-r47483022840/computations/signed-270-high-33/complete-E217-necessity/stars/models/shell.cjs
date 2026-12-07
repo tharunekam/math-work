@@ -1,0 +1,1 @@
+function shell(P,L,eng,kept){const base=rowTable(P,L,eng.O),tables=new Map,out=[];highMatrices(P,L,eng.O,M=>{if(!canonicalHigh(P,M))return;if(!tables.has(M[0]))tables.set(M[0],strongTable(P,L,eng,M[0],kept));if(localMatrix(P,L,M,tables.get(M[0]),true)===0)out.push(M.slice());},Infinity,base);return out;}

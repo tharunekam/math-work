@@ -1,0 +1,5 @@
+function signatures216(grade,prior){
+const data=grade.grade14.find(o=>o.R.E===216&&o.R.ds[0]===3),z={...data.R,exact:prior.exact},pool=initial();for(let v of data.z.planes)pool[v.r].push(v);let raw=roots(z,pool).L;
+const filter=x=>{const e=216-x.p,h=15-x.h,A=68-13+x.b;if(e===172&&h<15||e===173&&h<=17&&(h!==15||A!==57))return false;for(let t=1;t<=5;t++){const k=t*(t+1)/2,j=t*(t+1)*(t-1)/6,n=14+t,E=216+t*x.p+k*x.d,H=15+t*x.h+k*x.b+j,A=68+t*(13-x.b),F=E-H; if(E>[0,275,335,405,486,574][t]||F>[0,251,308,372,446,528][t])return false;if(t===1&&(F===251&&(E!==270||A!==78)||2*E+A>(E===275?625:624)||E>=274&&A>75||E===273&&(A>76||H<27||H===28||H===29))||t===2&&(2*E+A>756||E===335&&A>85||E===334&&A>88||E===333&&A>89||E===332&&A>91)||t===3&&(2*E+A>907||E+A>503||E+2*A>603||E===405&&(A>96||H<50))||t===4&&(2*E+A>1080||E+A>595||E+2*A>707||E>=485&&A>108)||t===5&&(2*E+A>1272||E+A>698||E+2*A>823))return false;
+}return true;};const l=raw.map(v=>v.filter(filter));return {raw:raw.map(v=>v.length),L:l.flat(),cut:l.map(v=>v.length)};
+}

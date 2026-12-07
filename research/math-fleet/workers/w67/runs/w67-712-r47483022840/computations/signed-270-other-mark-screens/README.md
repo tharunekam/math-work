@@ -1,0 +1,3 @@
+# Marked four-row census at roots 9, 16 and 23
+
+Run `node verify.cjs`. The generator reconstructs the fifteen-point signature and pair-state tables from the frozen rank-14/15/19 inputs, retains the raw indices of all existing root decorations, excludes thirteen-point E172/H≤14 below the thirty-blank ceiling, and enumerates the four six-rows modulo permutations of identical vertex signatures. At root 23 all 171 signature multisets give nine residual types, all forcing four E217 outneighbor deletions. At roots 9 and 16 the number of residual signature multisets is 20 of 190 and 28 of 161. The JSON receipts retain every per-multiset triple of counts and the child strata. These are necessary restrictions; classifications of the remaining directed templates are open.
