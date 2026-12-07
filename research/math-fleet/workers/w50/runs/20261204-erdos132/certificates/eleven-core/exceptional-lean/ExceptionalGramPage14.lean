@@ -3,7 +3,6 @@ namespace Erdos132.FieldTables.Exceptional
 open Erdos132.ReflectedPattern
 set_option maxRecDepth 150000
 set_option maxHeartbeats 0
-set_option maxMemory 5000
 
 def raw231 : Certificate := {word:=443356808,scale:=1,factors:=[(0,0),(0,0),(2,0)],terms:=[(52507152,[(1,1)]),(70337040,[(1,-1)]),(70332944,[(1,1)]),(69284368,[(1,-1)])]}
 theorem gram231 : checked 5 4 raw231=true := by decide +kernel
