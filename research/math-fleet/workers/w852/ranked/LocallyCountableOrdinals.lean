@@ -47,10 +47,9 @@ theorem locally_countable_blocks_with_tail {I V Y : Type} [LinearOrder I] [WellF
   · rw [OMA.Erdos601EHM.typeLT_union_le_add before, OMA.Erdos601EHM.typeLT_image_strictMono lm,
       OMA.Erdos601EHM.typeLT_image_strictMono rm, fullA, fullB, OMA.Erdos601EHM.typeLT_sumLex]
 
-/-- On every limit ordinal, every locally countable graph has a ray or
-an independent set of the full order type. The ordinal has no cardinality
-restriction. -/
-theorem locally_countable_partition_at_limit (α : Ordinal.{0}) (lim : Order.IsSuccLimit α)
+/-- For locally countable graphs on any ordinal, a positive countable remainder suffices. -/
+theorem locally_countable_partition_of_remainder (α : Ordinal.{0})
+    (tail : HasPathOrIndepSetOfType (α % ω_ 1))
     (G : SimpleGraph α.ToType) (degree : ∀ x, (G.neighborSet x).Countable) :
     HasRay G ∨ ∃ S : Set α.ToType, G.IsIndepSet S ∧ typeLT S = α := by
   classical
@@ -62,13 +61,6 @@ theorem locally_countable_partition_at_limit (α : Ordinal.{0}) (lim : Order.IsS
   have split : ω_ 1 * γ + δ = α := Ordinal.div_add_mod _ _
   have small : δ < ω_ 1 := Ordinal.mod_lt _ (Ordinal.omega_pos 1).ne'
   let _ : Countable δ.ToType := OMA.Erdos601EHM.countable_toType_of_lt_omega1 small
-  have tail : HasPathOrIndepSetOfType δ := by
-    by_cases zero : δ = 0
-    · rw [zero]
-      exact at_empty_ordinal
-    · have sumLimit : Order.IsSuccLimit (ω_ 1 * γ + δ) := split.symm ▸ lim
-      have limδ := (Ordinal.isSuccLimit_add_iff.mp sumLimit).resolve_right (fun both => zero both.1)
-      exact OMA.Erdos601EHM.hasPathOrIndep_of_countable_limit _ small limδ
   let X := (γ.ToType ×ₗ (ω_ 1 : Ordinal.{0}).ToType) ⊕ₗ δ.ToType
   have size : typeLT X = α := by
     change typeLT ((γ.ToType ×ₗ (ω_ 1 : Ordinal.{0}).ToType) ⊕ₗ δ.ToType) = α
@@ -81,9 +73,29 @@ theorem locally_countable_partition_at_limit (α : Ordinal.{0}) (lim : Order.IsS
   obtain ⟨S, free, full⟩ := actual
   exact ⟨S, free, full.trans size⟩
 
+/-- On every limit ordinal, every locally countable graph has a ray or
+an independent set of the full order type. The ordinal has no cardinality
+restriction. -/
+theorem locally_countable_partition_at_limit (α : Ordinal.{0}) (lim : Order.IsSuccLimit α)
+    (G : SimpleGraph α.ToType) (degree : ∀ x, (G.neighborSet x).Countable) :
+    HasRay G ∨ ∃ S : Set α.ToType, G.IsIndepSet S ∧ typeLT S = α := by
+  apply locally_countable_partition_of_remainder α _ G degree
+  let γ := α / ω_ 1
+  let δ := α % ω_ 1
+  have split : ω_ 1 * γ + δ = α := Ordinal.div_add_mod _ _
+  have small : δ < ω_ 1 := Ordinal.mod_lt _ (Ordinal.omega_pos 1).ne'
+  change HasPathOrIndepSetOfType δ
+  by_cases zero : δ = 0
+  · rw [zero]
+    exact at_empty_ordinal
+  · have sumLimit : Order.IsSuccLimit (ω_ 1 * γ + δ) := split.symm ▸ lim
+    have limδ := (Ordinal.isSuccLimit_add_iff.mp sumLimit).resolve_right (fun both => zero both.1)
+    exact OMA.Erdos601EHM.hasPathOrIndep_of_countable_limit _ small limδ
+
 end OrdinalRay
 
 #print axioms OrdinalRay.locally_countable_comap
 #print axioms OrdinalRay.rayless_comap
 #print axioms OrdinalRay.locally_countable_blocks_with_tail
 #print axioms OrdinalRay.locally_countable_partition_at_limit
+#print axioms OrdinalRay.locally_countable_partition_of_remainder
