@@ -7,6 +7,8 @@ Write L(n)=log(n+1), using natural logarithms. Suppose A solves the original ord
 
 Consequently a solution cannot retain bounded additive error from c log n outside O(N/log N) exceptions. In particular, correcting only the exceptional outputs of the coded-shift example cannot work, even if one replaces its input set entirely. Align c with the example's 2/log 2 when making this comparison. The fluctuation scale √log n is still smaller than the o(log n) window permitted by the original problem.
 
+The later [strict-gap theorem](strict-square-root-obstruction.md) improves the coefficient one to 1+5·10⁻¹³, with no root assumption for its prefix energy bound. Under a pointwise root this improves the exception conclusion to every κ<sqrt(c(1+5·10⁻¹³)), including κ=√c. In the last paragraph of the proof below, compare (κ²+Bδ²)/c to this improved bound. [Nearby oscillations](nearby-oscillations.md) supplies a quantitative local version.
+
 ## Proof
 
 Use normalized arc measure on the circle, radius 0<r<1, and write F(z)=Σ 1_A(n)z^n, G(z)=cΣ L(n)z^n. The coefficient of F² at n equals r_A(n); all series converge absolutely on this circle. The L1 norm of F(re^{iθ})² is the L2 norm squared of F(re^{iθ}), hence equals F(r²) by Parseval.
