@@ -130,7 +130,8 @@ theorem population (r : Rank) (cost price depth cap : Nat) (bound : r.maxValue �
   have step (t : Nat) : cost*bit (x t (z+2))+f (t+1) ≤ price*bit (x t z)+f t := by
     have h := local_budget r cost price depth cert (x t z) (cells x t z)
     rw [←next_row x law t z] at h
-    exact h
+    change cost*bit (x t (z+1+Int.ofNat 1))+f (t+1) ≤ price*bit (x t z)+f t at h
+    simpa only [show z+1+Int.ofNat 1=z+2 by omega] using h
   have terms (i : Nat) :
       cost*total (fun j=>bit (x (a+j) (z+2))) i + f (a+i) ≤
       price*total (fun j=>bit (x (a+j) z)) i + f a := by

@@ -40,7 +40,7 @@ private theorem telescope (cost budget pot : Nat → Nat) (cap a n : Nat)
   have p:=bounded (a+n)
   omega
 
-private def pot_excess_center_black_per_rise (l b r : Bool) : Nat :=
+private def pot_excess_center_black_per_rise (l b _r : Bool) : Nat :=
   (if l then (if b then 1 else 2) else (if b then 0 else 1))
 
 private theorem local_excess_center_black_per_rise : ∀ w l b r e : Bool,

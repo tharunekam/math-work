@@ -18,7 +18,7 @@ private theorem descend : ∀ a1 a2 a3 a4 a5 r : Bool,
 
 /-- Nine consecutive black boundary values settle the next pair for the following row. -/
 theorem black_boundary_nine (x : Orbit) (law : Law x) (a : Nat) (z : Int)
-    (held : ∀ i < 9, x (a+i) z = true) :
+    (held : ∀ i, i < 9 → x (a+i) z = true) :
     x (a+9) (z+1) = false ∧ x (a+9) (z+2) = true := by
   let p (t : Nat) := height (x t (z+1)) (x t (z+2)) (x t (z+3)) (x t (z+4)) (x t (z+5))
   have step (t : Nat) (black : x t z = true) : p (t+1) ≤ p t - 1 := by
@@ -47,11 +47,12 @@ private def site (z : Int) (j : Nat) := z + Int.ofNat (2*j)
 private theorem site_succ (z : Int) (j : Nat) :
     site z (j+1) = site z j + 2 := by
   unfold site
-  omega
+  rw [Nat.mul_succ]
+  exact (Int.add_assoc z (Int.ofNat (2*j)) 2).symm
 
 /-- A continuously black site forces a growing checkerboard to its east. -/
 theorem even_black (x : Orbit) (law : Law x) (a j t : Nat) (z : Int)
-    (ht : 9*j ≤ t) (held : ∀ i ≤ t, x (a+i) z = true) :
+    (ht : 9*j ≤ t) (held : ∀ i, i ≤ t → x (a+i) z = true) :
     x (a+t) (z + Int.ofNat (2*j)) = true := by
   change x (a+t) (site z j) = true
   induction j generalizing t with
@@ -74,7 +75,7 @@ theorem even_black (x : Orbit) (law : Law x) (a j t : Nat) (z : Int)
 
 /-- Both members of every pair have settled by the stated time. -/
 theorem eastern_checker (x : Orbit) (law : Law x) (a j t : Nat) (z : Int)
-    (ht : 9*(j+1) ≤ t) (held : ∀ i ≤ t, x (a+i) z = true) :
+    (ht : 9*(j+1) ≤ t) (held : ∀ i, i ≤ t → x (a+i) z = true) :
     x (a+t) (z + Int.ofNat (2*j) + 1) = false ∧
     x (a+t) (z + Int.ofNat (2*j) + 2) = true := by
   let start := t-9
