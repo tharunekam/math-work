@@ -1,0 +1,9 @@
+# Every weighting through independence mass 39/100 on original mask 22526
+
+For every normalized original 22526 weighting with maximum independent-set mass at most **39/100**, the minimum unordered energy of a half is at most **1/50**. Its U2 and reflected U32 price regions satisfy **999999/50000000** throughout this cap. U34 satisfies the same strict estimate through the larger cap 11/28. The original 79 other representatives retain their weak bound. The same statement therefore applies to any physical weighted graph mapping to this target whose pushforward capacities meet the corresponding cap.
+
+The new U2 section has 3,681 true physical generators and 136,197 generator/common-table pairs. In 187 generators the common choice has a secondary conditional distribution on literal boxed endpoints. There are 7,097 terms in these conditional tables. All remaining choices are deterministic. The independent checker verifies the 1,162 alternative endpoint codes, 1,510 signed-square rows and **6,776,721** distinct mixed coefficients including the diagonal. After subtracting a normalized slack of 1/1000000, the minimum diagonal residual is 38529692681516209/1612901612900000000000, and every off-diagonal residual is positive.
+
+The optimization used simultaneous changes to the true endpoint distribution and the signed-square row. Certification uses only the resulting recorded integer coordinates. Conditional means yield the off-diagonal mixed energy after conditioning on the original common lottery. A diagonal uses the mean of the realized self energy. This distinction keeps the interpolation proof valid for every real point of the full section.
+
+Run `python verify_randomized_caps.py fractional-cap-U2-39-100.json` and compare with `fractional-cap-U2-39-100-replay.json`. [Original conditional physical checker, U34 certificate and 7/18 predecessor](https://github.com/tharunekam/math-work/commit/98020a4f341684dc7a0c0da702cc412891c7fe02)
