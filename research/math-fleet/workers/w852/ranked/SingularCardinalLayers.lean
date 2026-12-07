@@ -35,7 +35,7 @@ theorem union_below_cofinality {V I : Type u} (c : Cardinal.{u}) (inf : ℵ₀ �
 
 /-- Deleting fewer than c vertices leaves c vertices in an initially large set. -/
 theorem large_after_deletion {V : Type u} (c : Cardinal.{u}) (inf : ℵ₀ ≤ c)
-    (A U : Set V) (large : c ≤ #A) (small : #U < c) : c ≤ #(A \ U) := by
+    (A U : Set V) (large : c ≤ #A) (small : #U < c) : c ≤ #(A \ U : Set V) := by
   by_contra! h
   exact (Cardinal.add_lt_of_lt inf h small).not_ge
     (large.trans (Cardinal.le_mk_sdiff_add_mk A U))
