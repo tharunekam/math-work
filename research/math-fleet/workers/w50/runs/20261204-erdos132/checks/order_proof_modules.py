@@ -4,9 +4,9 @@ import re
 
 DIRECTORIES = ("finite", "incidence", "diameter", "lines", "rings", "certificates/integration")
 
-def order(packet, targets, precompiled=()):
+def order(packet, targets, precompiled=(), directories=DIRECTORIES):
     table = {}
-    for folder in DIRECTORIES:
+    for folder in directories:
         for path in (packet / folder).glob("*.lean"):
             table.setdefault(path.stem, []).append(path)
     done = set(precompiled)

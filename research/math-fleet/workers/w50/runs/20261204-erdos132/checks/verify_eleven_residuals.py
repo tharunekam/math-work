@@ -138,10 +138,17 @@ def main():
     if grade_receipt != receipt:
         grade_receipt.symlink_to(receipt,target_is_directory=True)
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*targets],cwd=local,env=env,check=True)
-    for name in targets:
+    from order_proof_modules import DIRECTORIES, order
+    compiled = {path.stem for folder in [fields,compact,*imports,local] for path in folder.glob("*.olean")}
+    paths = order(packet, ["ElevenSixResiduals"], compiled, (*DIRECTORIES,"certificates/eleven-core/exceptional-lean"))
+    for source in paths:
+        shutil.copyfile(source, local/source.name)
+    subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*[p.stem for p in paths]],
+                   cwd=local,env=env,check=True)
+    for name in [*targets,"ElevenSixResiduals"]:
         shutil.copyfile(local/(name+".lean"), receipt/(name+".lean"))
         shutil.copyfile(local/(name+".olean"), receipt/(name+".olean"))
-    print("Verified the reduction to thirteen exact exceptional words.", flush=True)
+    print("Verified the reduction to eleven exact exceptional six-site words.", flush=True)
 
 if __name__ == "__main__":
     main()
