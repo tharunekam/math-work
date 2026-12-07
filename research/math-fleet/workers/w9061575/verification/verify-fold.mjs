@@ -44,4 +44,6 @@ function auditFold(source,rows,api) {
 }
 
 const read=p=>readFileSync(new URL(p,import.meta.url),"utf8");
-console.log(JSON.stringify(auditFold(read("../legendre/SolutionFold.lean"),divisorCover(JSON.parse(read("../search/witnesses.json"))),arithmetic),null,2));
+const input=process.argv[2]??"SolutionFold";
+if(!["SolutionFold","SolutionFoldBounded"].includes(input))throw Error("unknown fold source");
+console.log(JSON.stringify(auditFold(read("../legendre/"+input+".lean"),divisorCover(JSON.parse(read("../search/witnesses.json"))),arithmetic),null,2));
