@@ -14,7 +14,7 @@ theorem large_sign_class {β : Type*} (S : Finset β) (sign : β→Fin 4) :
     ⟨(0 : Fin 4),mem_univ _,small 0⟩
   have impossible : 4*(∑c : Fin 4,(S.filter (fun z => sign z=c)).card)<4*S.card := by
     rw [mul_sum]
-    simpa using strict
+    simpa [Nat.mul_comm] using strict
   omega
 
 /-- Summing four sign classes costs at most the factor four given by
@@ -34,7 +34,7 @@ theorem signed_cube (I g N D : ℕ) (dp : 0<D) (core : N≤9*D^2)
       _=7812500*D^4 := by ring
       _≤_ := Nat.mul_le_mul_right _ (by decide)
   · have i16 : I≤16 := by omega
-    have d1 : 1≤D^2 := by positivity
+    have d1 : 1≤D^2 := by change 0<D^2; positivity
     have lift : D^2≤D^4 := calc
       _=D^2*1 := by simp
       _≤D^2*D^2 := Nat.mul_le_mul_left _ d1
