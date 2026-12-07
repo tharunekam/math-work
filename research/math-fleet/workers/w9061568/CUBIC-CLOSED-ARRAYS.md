@@ -43,3 +43,21 @@ Put τ=D²+1. Distinct irreducible projected curves share fewer than τ points. 
     ms² ≪ sm+s²+(m²)^[τ/(2τ−1)] (s²)^[(2τ−2)/(2τ−1)]+m².
 
 Put x=s²/m and divide by m². Since s≤m, this reduces to x≪1+x^[1−1/(2τ−1)]. The last exponent is strictly below one and all constants are absolute, proving s=O(√m). The incidence theorem is used with m² possible endpoint points and s² possible curves. See [Fox, Pach, Sheffer, Suk and Zahl, Theorem 6.1](https://arxiv.org/pdf/1407.5705#page=17).
+
+## Exterior centers with many secants, without a rectangle
+
+Let A,B be sets of at most m points each on a single geometrically irreducible real cubic. They may overlap. For 0<δ≤1 let V be s exterior centers, with at most a fixed L of them on any line. Suppose each center is on lines joining at least δm distinct ordered pairs (a,b) from A×B with a≠b. Then
+
+    s = O_L(δ^(−6) √m).
+
+Every pair determines a single line containing at most L centers. Hence s≤Lm/δ. Removing singular endpoints costs O(1) pairs per center: a center and the singular point determine a line that can meet the cubic in at most three distinct points. If δm is bounded, the elementary pair bound already gives O_L(δ^(−3/2)√m). Otherwise every center outside the bounded exceptional set still supplies at least a constant multiple of δm pairs. When s is bounded the conclusion also follows directly.
+
+Cauchy–Schwarz over the middle points gives at least a constant multiple of δ²ms² two-step chains after these removals. The exceptional center pairs and the possible isolated real points of curves are handled as in the preceding section. Thus
+
+    δ²ms² ≪ ms + s² + I(m²,s²).
+
+Use the full degree-108 coefficient family from [CUBIC-EXPONENT.md](deletion/CUBIC-EXPONENT.md), of dimension K=binom(110,2)−1. With ε=1/[2(5K−4)], the Sharir–Zahl leading incidence term is m^[4K/(5K−4)] s^[2−3/(5K−4)]. Its other terms are m^(4/3)s^(4/3), m² and s². If the leading term dominates, put a=(K−4)/(5K−4) and b=3/(5K−4). Then m^a s^b≪δ^(−2). Writing X=s/√m, the elementary pair bound gives √m≥δX/L. Consequently X≪_L δ^[−(1+a+b/2)/(a+b)]. The exponent magnitude is 6−1/[2(K−1)]<6. If the m^(4/3)s^(4/3) term dominates, s≪δ^(−3)√m. The additive terms give at most O_L(δ^(−2)√m), using the elementary pair bound when s² dominates. This argument needs neither complete transversal classes nor disjoint row marks. The correspondence estimates and the curve-family incidence theorem supply the geometric inputs. See [Sharir and Zahl, Theorem 1.3](https://arxiv.org/pdf/1604.07877).
+
+The degree-four parameter count in [CUBIC-PARAMETERS.md](deletion/CUBIC-PARAMETERS.md) gives the further bound O_{L,η}(δ^(−9/2−η) √m) for any fixed η>0. Its leading incidence term is m s^(7/4+2ε). In that case s≪_ε δ^[−2/(1/4−2ε)]. Taking the geometric mean with Lm/δ gives the stated exponent by choosing a sufficiently small fixed ε.
+
+The field-algebra part of the elementary interpolation argument is formalized in [CubicEliminant.lean](deletion/CubicEliminant.lean). All four declarations passed on the comparison release using only the standard axioms recorded in [the receipt](CUBIC-ELIMINANT-CHECK.json).
