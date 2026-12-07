@@ -56,6 +56,45 @@ $$
 
 holds. Among the $h$ subcylinders $[a_i+q_i t]_{q_i h}$, the fraction meeting a compatible $C_j$ equals the summand. Indeed $q_i t\equiv a_j-a_i\bmod g$, $g=\gcd(q_i h,q_j)$, is soluble exactly under the compatibility condition and occupies one class modulo $g/\gcd(q_i,q_j)$, a divisor of $h$. A union bound leaves a disjoint subcylinder. This test depends only on the prior moduli and their pairwise compatibility with the current residue. No enumeration of first-hit integers or proof that every survivor has a short witness is required. The estimate is sufficient, and it can be replaced by an exact count on the $h$ subcylinders.
 
+## A local strengthening allowing many intersections
+
+Fix $a,b\ge0$ with $a+b<c$. Work separately in each dyadic block $Q\le q_i<2Q$. A row qualifies if for some $h\le\exp(aR(q_i))$ and some $u\equiv a_i\bmod q_i$ the lifted cylinder $[u]_{q_i h}$ intersects at most $\exp(bR(q_i))$ of the earlier original cylinders **within this block**. No restriction is imposed on intersections with rows from smaller dyadic blocks. No $F_i$ membership is required of the witness $u$. For every $0<\gamma<c-a-b$ the number of qualifying rows is $O_{a,b,\gamma}(Q\exp(-\gamma R(Q)))$, and their reciprocals sum over all dyadic blocks. Therefore their entire activated union has finite-prefix approximation in upper ordinary density, under arbitrary residues.
+
+Indeed, choose one lift per qualifying row, and then keep one representative lift of each distinct period $d\in\mathcal D$. In original increasing row order each representative lift intersects at most $m=\lfloor\exp(bR(2Q))\rfloor$ preceding representative lifts: each preceding lift is contained in its own original cylinder. Greedy coloring assigns at most $m+1$ colors to all representatives so that lifts of the same color are pairwise disjoint. Periods are distinct in every color. Thus $|\mathcal D|\le (m+1) f(N)$ for $N=2Q\exp(aR(2Q))$. Hölder bounds the count of original rows by
+
+$$
+  ((m+1) f(N))^{1-1/k}
+  \biggl(\sum_{d\le N}\tau(d)^k\biggr)^{1/k}
+  \le Q\exp\bigl([a-(c-b)(1-1/k)+o(1)]R(Q)\bigr).
+$$
+
+Take fixed $k$ sufficiently large. This establishes the estimate and its summability.
+
+There is a direct probabilistic sufficient test for this version. Choose a given $h$ and draw $t$ uniformly modulo $h$. By the exact congruence count above, the expected number of earlier same-block rows meeting $[a_i+q_i t]_{q_i h}$ equals
+
+$$
+ \sum_{\substack{j<i,\ Q\le q_j\\a_i\equiv a_j\ (\mathrm{mod}\,\gcd(q_i,q_j))}}
+ \frac{\gcd(q_i,q_j)}{\gcd(q_i h,q_j)}.
+$$
+
+If this expectation is at most $\exp(bR(q_i))$, at least one draw qualifies. More generally it suffices that any individual draw qualifies, whether or not the expectation satisfies the sufficient bound. Consequently, for each fixed $(a,b)$ with $a+b<c$, any exceptional contribution to the density problem must survive after restricting to rows for which **every** lift of relative period at most $\exp(aR(q_i))$ intersects more than $\exp(bR(q_i))$ preceding original cylinders in the same dyadic block. This is a necessary condition for either failure of logarithmic density or discrepancy from the proposed finite-prefix value. It is not a construction of either phenomenon.
+
+**Random subcollections.** Fix a dyadic block and any distribution of random subcollections in it. In each sampled outcome suppose that every selected row has a chosen subcylinder of relative period at most $\exp(aR(q_i))$ and that those chosen subcylinders are pairwise disjoint. Their choices can vary with the outcome. The counting proof in the first theorem uses only this disjointness. Therefore for every $0<\gamma<c-a$ the expected number of selected labels, which is the sum of their individual inclusion probabilities, is $O_{a,\gamma}(Q\exp(-\gamma R(Q)))$. In particular the labels whose inclusion probabilities are at least $\exp(-bR(q_i))$ have a summable reciprocal sum if $a+b<c$. This bound requires neither independent sampling nor a common fixed set of successful lifts.
+
+**Internal intersection partners.** Choose any subfamily of rows before processing the blocks. In each finite dyadic block, repeatedly remove any remaining row which admits a lift of relative period at most $\exp(aR(q_i))$ intersecting at most $\exp(bR(q_i))$ *other still-present original cylinders* in the chosen subfamily. Record that lift, and stop when no row qualifies. There is no prescribed order or limit on the number of removals. In reverse removal order, a recorded lift intersects at most $\lfloor\exp(bR(2Q))\rfloor$ previous recorded lifts, all of which lie in original cylinders still present at its removal. Keep one recorded representative per period and use the same greedy coloring and divisor moment. The entire collection removed in the block contains $O_{a,b,\gamma}(Q\exp(-\gamma R(Q)))$ labels. The removed original rows over all blocks therefore have summable reciprocal mass. In the remaining subfamily, at each label *every* allowed lift intersects more than $\exp(bR(q_i))$ other remaining original cylinders in that block. The conclusion applies inside any preselected collection, so the requisite intersection partners can be drawn from the same collection. This deletion rule tests all other still-present rows. The earlier-row-only rule below has a different stopping behavior.
+
+## Repeated removal
+
+Empty original $F_i$ can first be discarded together, without changing any union of the activated rows up to any prefix. At row $i$ with empty $F_i$, its full class is covered by the preceding full classes, whose rows are already active at each $n\ge q_i$. Induction on the prefix justifies simultaneous deletion. Every remaining $F_i$ is nonempty and can only expand when earlier rows are subsequently removed.
+
+Now repeatedly recompute the first-hit cells on the remaining increasing sequence and remove every row satisfying the short-certificate bound with the same fixed $a$ in that round. Ignore the finitely many rows $q_i<3$ by assigning them bound $h_i\le1$ in this round rule. Each round removes its least remaining row since that row has $h_i=1$, so each fixed label is removed after finitely many rounds. Write $r_i$ for its round. For any fixed $b\ge0$ with $a+b<c$,
+
+$$
+ \sum_{\substack{i:\,F_i\ne\varnothing,\,q_i\ge3\\r_i\le\exp(bR(q_i))}}\frac1{q_i}<\infty.
+$$
+
+Indeed for $q_i\in[Q,2Q)$ there are at most $\exp(bR(2Q))$ relevant rounds. The same uniform dyadic bound applies to each round, irrespective of the remaining sequence. With $b<\gamma<c-a$ their total reciprocal mass is $O(\exp((b-\gamma+o(1))R(Q)))$ on this block, which sums over dyadic $Q$. Thus a discrepancy must persist even after disregarding all these shallow rounds. This makes no assertion that every label is removed in so few rounds.
+
 ## Sources
 
 Régis de la Bretèche, Kevin Ford and Joseph Vandehey, “On non-intersecting arithmetic progressions”, *Acta Arithmetica* **157** (2013), 381–392, Theorem 1. The authors define $L(\alpha,x)=\exp(\alpha\sqrt{\log x\,\log\log x})$ and obtain the upper constant $\sqrt3/2$ with that normalization. [Author's paper](https://www.ford126.web.illinois.edu/wwwpapers/NAP.pdf)
