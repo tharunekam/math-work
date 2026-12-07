@@ -6,7 +6,7 @@ Let $c(t)$ be the center bit at time $t$ in the single-black-seed Rule 30 orbit 
 
 `Rule30Cube.registered_H2_of_degree_control` gives a second sufficient condition. For any bit sequence $f$, let $d_k(t)$ count how many of the lowest $k$ binary-digit flips of $t$ change $f(t)$. Cancellation on complete pairs proves the following bound for every $D≥0$.
 
-$$D\,|S_f(N)|\ \le\ \sum_{t<N}|D-d_k$t$|+2^k-1.$$
+$$D\,|S_f(N)|\ \le\ \sum_{t<N}|D-d_k(t)|+2^k-1.$$
 
 Thus `DegreeControl Rule30.centerColumn` implies the registered discrepancy hypothesis. The estimate on the actual center degrees and the center-density prize remain open.
 
