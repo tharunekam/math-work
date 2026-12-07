@@ -1,7 +1,0 @@
-'use strict';
-function moves(words){return words.map(f=>{const v=[];for(let i=1;i<f.length;i++)if(f[i]!==i)v.push(i*f.length+f[i]);return v;});}
-function choose(G,words,mv,active,n,L){const first=active[0];if(first===undefined)throw Error('empty branch');const bound=Number(BigInt(L)*1000000000n/(256n*BigInt(n)**2n));if(!Number.isSafeInteger(bound))throw Error('threshold');for(let part=0;part<4;part++){const p=G.at(words[first],part);let cap=Math.abs(p.base);if(!Number.isSafeInteger(cap))throw Error('base');
- const flat=new Float64Array(n*n);for(let i=0;i<n;i++){let upper=0;for(let j=0;j<n;j++){const v=p.cost[i][j];if(!Number.isSafeInteger(v))throw Error('noninteger tangent');flat[i*n+j]=v;upper=Math.max(upper,Math.abs(v));}cap+=upper;if(!Number.isSafeInteger(cap))throw Error('partial sum bound');}
- function score(k){let v=p.base;const m=mv[k];for(let j=0;j<m.length;j++)v+=flat[m[j]];return v;}
- if(score(first)<=bound)continue;let minimum=Infinity;const remaining=[];for(const k of active){const v=score(k);if(v<=bound)remaining.push(k);else minimum=Math.min(minimum,v);}return {remaining,step:{first,part,removed:active.length-remaining.length,minimum:String(minimum)}};}return {remaining:active,step:null};}
-module.exports={moves,choose};
