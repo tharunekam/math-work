@@ -58,7 +58,7 @@ theorem energy_le_free_energy {g : GaugeGroup} {l : ℕ+}
   have hi : Integrable s μ := hs.integrable_of_hasCompactSupport isClosed_closure.isCompact
   have hix : Integrable (Real.exp ∘ s) μ :=
     (Real.continuous_exp.comp hs).integrable_of_hasCompactSupport isClosed_closure.isCompact
-  have jensen := Real.convexOn_exp.map_integral_le Real.continuous_exp.continuousOn isClosed_univ
+  have jensen := convexOn_exp.map_integral_le Real.continuous_exp.continuousOn isClosed_univ
     (Filter.Eventually.of_forall fun U => Set.mem_univ (s U)) hi hix
   have tilt : (∫ U, Real.exp (s U) ∂μ) = Z⁻¹ := by
     simpa only [μ,wilsonLaw,prior,s,neg_mul] using exponential_tilt prior s hs.measurable hz
