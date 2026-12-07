@@ -47,7 +47,7 @@ theorem weighted_degree [Fintype V] (k : ℕ) (big : 262144≤k) (v : V)
   classical
   let S := G.neighborFinset v
   let D := diagonalRamsey k-1
-  let F := S.powerset.filter (fun J => G.IsClique (J : Set V))
+  let F : Finset (Finset V) := S.powerset.filter (fun J : Finset V => G.IsClique (J : Set V))
   have ne : F.Nonempty := ⟨∅,by simp [F]⟩
   obtain ⟨I,hF,hmax⟩ := Finset.exists_max_image F Finset.card ne
   have mem := Finset.mem_filter.mp hF
