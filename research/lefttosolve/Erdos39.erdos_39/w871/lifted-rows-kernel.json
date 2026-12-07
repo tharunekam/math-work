@@ -1,0 +1,75 @@
+{
+  "scope": "One natural-number dyadic row family for every scale 72 through 123 simultaneously, with exact quotas and no repeated positive within-row differences across the 52 rows. All these differences strictly exceed the old diameter.",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "environment": {
+    "LEAN_PATH": ".:new-kernel"
+  },
+  "dependencies": [
+    {
+      "source": "Arc123Arithmetic.lean",
+      "source_sha256": "00b35197fda7731b26a8e366fd2b6facf7c79b20b05cc79781eb475e6b67dc20",
+      "compiled_olean_sha256": "630c955064ca30e3970903a1fc447ac6af971f6566d7a98b04f643609023c26d"
+    },
+    {
+      "source": "TwoLiftGap.lean",
+      "source_sha256": "e8d70fed905e93d8ab3d15d77697d696a55a8480eada3964f194b668bca95244",
+      "compiled_olean_sha256": "3aa837091efd0c20a9a7054043025912722492446ef8349307d51576c1bd309f"
+    },
+    {
+      "source": "DyadicRowPlacement.lean",
+      "source_sha256": "e3f973065a7d7615e013e79ceb8440913980fbdcbc41292a21ecd07e430e7eee",
+      "compiled_olean_sha256": "8d58fb97cee6850600f1f916e51a67e12545ec5a6a39c3c749ebb6e64e6fc255"
+    },
+    {
+      "source": "JointLiftScales.lean",
+      "source_sha256": "6c5e468cf9d8c81e61717ff098ccacb7dd72744d0e7d36d7c67c4f80038b4874",
+      "compiled_olean_sha256": "8e86fce2a2c2593f4ea3da6b1452080cb333af281b2e7ec5f18de9b4858c8531"
+    }
+  ],
+  "compile": [
+    {
+      "source": "LiftedDyadicPlacement.lean",
+      "source_sha256": "7e0799455a837ec930818210d69b2fc981182bb034d6aa602d58ebd061d00bab",
+      "compiled_olean_sha256": "ac2fb1c6738ce1a970fe221118b58f77f1c21b7a4ea8046e9ea2a1ab615d41e0",
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "LiftedDyadicPlacement.olean",
+        "LiftedDyadicPlacement.lean"
+      ],
+      "exit_status": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "source": "LiftedRows.lean",
+      "source_sha256": "40d55dd1269975d89ab11f244ffa213c4428ed26d31835b52980c03418978098",
+      "compiled_olean_sha256": "e81635521fb1d1fb93fffa3d86d966da875747a46b0f7ce0a9013d4e111a8557",
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "LiftedRows.olean",
+        "LiftedRows.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "audit": {
+    "input": "prelude\nimport LiftedRows\n\n#print axioms Erdos39.LiftedDyadicPlacement.from_physical\n#print axioms Erdos39.LiftedRows.family\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "LiftedRowsAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.LiftedDyadicPlacement.from_physical' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.LiftedRows.family' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  }
+}

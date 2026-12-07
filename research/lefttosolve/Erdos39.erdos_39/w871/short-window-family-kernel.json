@@ -1,0 +1,229 @@
+{
+  "scope": "Deterministically defined quota-size lists in the 23 short windows, with chosen origins, actual quadratic eligibility, modulo-p class exclusivity, physical gap and dyadic translated-span guarantees. Actual astronomical scans are represented by their proved finite definitions, not materialized.",
+  "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiler_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "environment": {
+    "LEAN_PATH": ".:new-kernel"
+  },
+  "compile": [
+    {
+      "source": "CircularWindowSelection.lean",
+      "source_sha256": "26f133f370113c25331c0a5fca629a132ff7ff88bad9a4532357d260a998018a",
+      "compiled_olean_sha256": "ae09fd823b78ae070991675c38c4a70fb38a7d02430976384e37509827797d54",
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "CircularWindowSelection.olean",
+        "CircularWindowSelection.lean"
+      ],
+      "exit_status": 0,
+      "combined_stdout_stderr": ""
+    },
+    {
+      "source": "ShortWindowFamily.lean",
+      "source_sha256": "6b6204beb0112f64b10c3ea18978344e65288527ba42b430b300d9bc45441be5",
+      "compiled_olean_sha256": "740f02facb0bb5781784002bad4f67519b96ce8858aa625a622e95fbf48449e2",
+      "argv": [
+        "./new-kernel/minimal/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ShortWindowFamily.olean",
+        "ShortWindowFamily.lean"
+      ],
+      "exit_status": 0,
+      "combined_stdout_stderr": ""
+    }
+  ],
+  "audit": {
+    "input": "prelude\nimport ShortWindowFamily\n\n#print axioms Erdos39.CircularWindowSelection.winner_spec\n#print axioms Erdos39.ShortWindowFamily.rank_count\n#print axioms Erdos39.ShortWindowFamily.member\n#print axioms Erdos39.ShortWindowFamily.pool_bounds\n#print axioms Erdos39.ShortWindowFamily.class_exclusive\n#print axioms Erdos39.ShortWindowFamily.gap_bounds\n#print axioms Erdos39.ShortWindowFamily.ranked_placement\n#eval (List.range 23).map (fun i => (76+i,Erdos39.ShortWindowFamily.start i,\n  Erdos39.ShortWindowFamily.length i,Erdos39.Arc123Arithmetic.quota (76+i)))\n#eval Erdos39.CircularWindowSelection.winner 12 5 (fun x => 4*x*x+x) [0,1,4,7,9,14]\n",
+    "argv": [
+      "./new-kernel/minimal/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "ShortWindowAudit.lean"
+    ],
+    "exit_status": 0,
+    "stdout": "'Erdos39.CircularWindowSelection.winner_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShortWindowFamily.rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShortWindowFamily.member' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShortWindowFamily.pool_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShortWindowFamily.class_exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShortWindowFamily.gap_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.ShortWindowFamily.ranked_placement' depends on axioms: [propext, Classical.choice, Quot.sound]\n[(76, 6274606, 186249229, 45180459),\n (77, 192523835, 256770131, 62287465),\n (78, 449293966, 354106343, 85899346),\n (79, 803400309, 488493334, 118499029),\n (80, 1291893643, 674087036, 163520469),\n (81, 1965980679, 930470252, 225714075),\n (82, 2896450931, 1284739576, 311652956),\n (83, 4181190507, 1774397112, 430434397),\n (84, 5955587619, 2451358156, 594652044),\n (85, 8406945775, 3387506706, 821743563),\n (86, 11794452481, 4682397964, 1135859120),\n (87, 16476850445, 6473939720, 1570452475),\n (88, 22950790165, 8953207370, 2171874821),\n (89, 31903997535, 12384996141, 3004360355),\n (90, 44288993676, 17136337358, 4156943773),\n (91, 61425331034, 23716071929, 5753060030),\n (92, 85141402963, 32829778043, 7963868739),\n (93, 117971181006, 45456023512, 11026751511),\n (94, 163427204518, 62952239326, 15270994831),\n (95, 226379443844, 87201745609, 21153455710),\n (96, 313581189453, 120817958690, 29308098367),\n (97, 434399148143, 167428063348, 40614807626),\n (98, 601827211491, 232067135054, 56294995343)]\n5\n",
+    "stderr": ""
+  },
+  "dependencies": [
+    {
+      "source": "ArcOriginFrequency.lean",
+      "source_sha256": "7a916c557b450a07bf7d3c03174e00648e153f78b9429448a21e75bedec23165"
+    },
+    {
+      "source": "new-kernel/Arc123Arithmetic.lean",
+      "source_sha256": "00b35197fda7731b26a8e366fd2b6facf7c79b20b05cc79781eb475e6b67dc20"
+    },
+    {
+      "source": "new-kernel/TwoLiftSmallWindow.lean",
+      "source_sha256": "16fee648435b35d150a537426502a308625406c504cc0d1d34e3e80001e5f439"
+    },
+    {
+      "source": "new-kernel/DyadicRowPlacement.lean",
+      "source_sha256": "e3f973065a7d7615e013e79ceb8440913980fbdcbc41292a21ecd07e430e7eee"
+    }
+  ],
+  "integer_window_replay": {
+    "rows": [
+      [
+        76,
+        6274606,
+        186249229,
+        45180459
+      ],
+      [
+        77,
+        192523835,
+        256770131,
+        62287465
+      ],
+      [
+        78,
+        449293966,
+        354106343,
+        85899346
+      ],
+      [
+        79,
+        803400309,
+        488493334,
+        118499029
+      ],
+      [
+        80,
+        1291893643,
+        674087036,
+        163520469
+      ],
+      [
+        81,
+        1965980679,
+        930470252,
+        225714075
+      ],
+      [
+        82,
+        2896450931,
+        1284739576,
+        311652956
+      ],
+      [
+        83,
+        4181190507,
+        1774397112,
+        430434397
+      ],
+      [
+        84,
+        5955587619,
+        2451358156,
+        594652044
+      ],
+      [
+        85,
+        8406945775,
+        3387506706,
+        821743563
+      ],
+      [
+        86,
+        11794452481,
+        4682397964,
+        1135859120
+      ],
+      [
+        87,
+        16476850445,
+        6473939720,
+        1570452475
+      ],
+      [
+        88,
+        22950790165,
+        8953207370,
+        2171874821
+      ],
+      [
+        89,
+        31903997535,
+        12384996141,
+        3004360355
+      ],
+      [
+        90,
+        44288993676,
+        17136337358,
+        4156943773
+      ],
+      [
+        91,
+        61425331034,
+        23716071929,
+        5753060030
+      ],
+      [
+        92,
+        85141402963,
+        32829778043,
+        7963868739
+      ],
+      [
+        93,
+        117971181006,
+        45456023512,
+        11026751511
+      ],
+      [
+        94,
+        163427204518,
+        62952239326,
+        15270994831
+      ],
+      [
+        95,
+        226379443844,
+        87201745609,
+        21153455710
+      ],
+      [
+        96,
+        313581189453,
+        120817958690,
+        29308098367
+      ],
+      [
+        97,
+        434399148143,
+        167428063348,
+        40614807626
+      ],
+      [
+        98,
+        601827211491,
+        232067135054,
+        56294995343
+      ]
+    ],
+    "total_selected": 202285106504,
+    "first_rank": 6274606,
+    "last_exclusive": 833894346545,
+    "small_origin_checks": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      4,
+      3,
+      3,
+      4,
+      3,
+      2,
+      2
+    ]
+  }
+}

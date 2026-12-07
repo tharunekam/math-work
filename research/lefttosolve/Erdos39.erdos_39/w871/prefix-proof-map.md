@@ -1,13 +1,13 @@
-# Prefix obligations for the 124-scale family
+# Verified prefix of the 124-scale family
 
-The retained prefix covers scales 0 through 71. Its outputs for the lifted construction are the 72 blocks, their prescribed cardinalities and dyadic locations, uniqueness of their within-block positive differences across all 72 blocks, and the common diameter bound 322,000,000,000,000. The first 42 lists and the cyclic ruler for the remaining 30 rows are now checked in the core kernel.
+The retained prefix covers scales 0 through 71. Its outputs for the lifted construction are the 72 blocks, their prescribed cardinalities and dyadic locations, uniqueness of their within-block positive differences across all 72 blocks, and the common diameter bound 322,000,000,000,000. [Prefix72.lean](Prefix72.lean) proves all of these properties simultaneously for the complete 72-row prefix.
 
-| Scales | Existing evidence | Remaining construction or interface |
+| Scales | Existing evidence | Verified integration |
 |---|---|---|
 | 0–22 | [SeedFinite.lean](SeedFinite.lean) constructs 23 lists with their exact quotas and dyadic locations. The 33 points give 15 positive within-block gaps, each identifying its block and endpoints. Their maximum is 29. | [EarlyPrefix.lean](EarlyPrefix.lean) includes all these lists in the combined forbidden-difference inventory. |
 | 23–41 | [OrdinaryFamily.lean](OrdinaryFamily.lean) constructs all 19 translated lists from the rulers at 67 and 3,067. The kernel verifies the quotas, dyadic placement, recovery of the block and endpoints from each positive gap, and the bounds $29<d\le4,918,589$. | [EarlyPrefix.lean](EarlyPrefix.lean) joins them to the seed and proves the 716,791-entry inventory covers every positive difference across the 42 rows. An independent replay finds 716,791 distinct values. [Receipt](early-prefix-kernel.json) |
-| 42–71 | The core kernel verifies the entire cyclic ruler at 34,500,001, including recovery of both indices from any nonzero oriented difference and offset recovery across different arc origins. The 30-row schedule allows 716,791 forbidden pairs and a minimum surplus of 1,117. | Prune forbidden edges, select the exact quota in an arc, then carry the remaining distinct indices into the next row. |
-| Interface at 72 | The lifted construction bounds every later positive difference strictly above 322,000,000,000,000. | Combine this strict bound with the prefix diameter bound and concatenate the two indexed block families. This proves cross-family distinctness. The dyadic labels then supply the input to the checked bounded Sidon assembly. |
+| 42–71 | The core kernel verifies the entire cyclic ruler at 34,500,001, including recovery of both indices from any nonzero oriented difference and offset recovery across different arc origins. The 30-row schedule allows 716,791 forbidden pairs and a minimum surplus of 1,117. | [CyclicPrefixFamily.lean](CyclicPrefixFamily.lean) constructs all 30 successive allocations, and [CyclicPoints.lean](CyclicPoints.lean) places their marks and proves gap uniqueness. |
+| Interface at 72 | The lifted construction bounds every later positive difference strictly above 322,000,000,000,000. | [FiniteHorizon123.lean](FiniteHorizon123.lean) uses this strict bound to join all 124 rows and establish the coded Sidon statement. |
 
 For the cyclic ruler, set $q=34,500,001$ and $m=q(q-1)=1,190,250,034,500,000$. The primitive-root witness is 11. Its residues at exponents $(q-1)/r$ for $r=2,3,5,23$ are 34,500,000, 27,554,945, 20,854,972 and 5,773,031. [CyclicPrimitive.lean](CyclicPrimitive.lean) verifies the multiplicative order and proves injectivity of $i\mapsto 11^i$ modulo $q$ on $0\le i<q-1$.
 

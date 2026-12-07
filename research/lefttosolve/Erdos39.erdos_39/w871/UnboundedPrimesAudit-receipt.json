@@ -1,0 +1,40 @@
+{
+  "schema": "native-lean-kernel-replay-v1",
+  "replayed_utc": "2026-12-07T01:18:37.553214+00:00",
+  "tool": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "source_release": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "files": {
+    "UnboundedPrimes.lean": "e5b34acc063178d42655951e07036c48c4ef28c629155c8da43be6e231d72932",
+    "UnboundedPrimesAudit.lean": "1f660beff3532655ac869171027d8742a568d2edeefb19e5e3273a27e72ab7aa"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        "UnboundedPrimes.olean",
+        "UnboundedPrimes.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "a0d70d86d246f543bdaa92477f07ca549c5c67b9d55875a33f046ff79f22e03f"
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "UnboundedPrimesAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Erdos39.UnboundedPrimes.prime_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos39.UnboundedPrimes.exists_prime_above' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Dyadic Sidon blocks through scale 123
 
-For every integer $0\le j\le123$, there are sets $B_j\subseteq[2^j,2^{j+1})\cap\mathbb N$ of size $k_j=\lceil 2^{j/2}/(j+2)^2\rceil$ such that every positive difference from a pair in a single block occurs just once among all the blocks. These 124 blocks contain **742,200,785,480,940** points. The largest block contains **208,701,085,205,325** points. The construction is finite. The unbounded block problem and Erdős 39 remain open.
+For every integer $0\le j\le123$, there are sets $B_j\subseteq[2^j,2^{j+1})\cap\mathbb N$ of size $k_j=\lceil 2^{j/2}/(j+2)^2\rceil$ such that every positive difference from a pair in a single block occurs just once among all the blocks. These 124 blocks contain **742,200,785,480,940** points. The largest block contains **208,701,085,205,325** points. [FiniteHorizon123.lean](FiniteHorizon123.lean) proves the full coded 124-band existence and cardinality statement in the pinned kernel. The unbounded block problem and Erdős 39 remain open. [50-module kernel receipt](finite-124-kernel.json)
 
 For scales 0 through 71 use the greedy, ordinary-ruler and cyclic-ruler prefix described in [the scale-122 construction](arc-horizon.md). Its largest block diameter is at most $W=322,000,000,000,000$. The replay reconstructs the prefix sizes, span bounds and capacities.
 
@@ -82,3 +82,5 @@ All three primes in the earlier bands are also kernel-verified. At scales 42–7
 The 25 terminal selections can be made in one sequence. From any duplicate-free inventory of 774,797,628,489,712 classes below the prime, Lean constructs one list of 25 blocks in the required order. Each block meets its exact quota and passes precisely its unused residue classes to its successor. Every positive mark gap exceeds the earlier diameter and is less than its scale bound. The final unused list has exactly 32,799,248,006,395 classes. [Terminal family theorem](TerminalChain.lean)
 
 [TerminalFamily.lean](TerminalFamily.lean) exhibits a starting class inventory and one simultaneous 25-block terminal allocation. It proves that every rank consumes a class from that starting inventory, that different blocks use disjoint classes, and that every positive mark difference recovers the block and both physical ranks.
+
+[LiftedRows.lean](LiftedRows.lean) gives one simultaneous family on every scale from 72 to 123. Every positive difference recovers its scale and both endpoints. The [retirement proof](InitialLiftInventory.lean) removes precisely the earlier rows’ residue classes before any terminal allocation. [Kernel receipt](lifted-rows-kernel.json)

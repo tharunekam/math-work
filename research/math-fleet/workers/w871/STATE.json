@@ -15,7 +15,7 @@
   },
   "uniform_partial": "The generic rank-transfer theorem constructs an infinite family from any positive increasing Sidon sequence whose cumulative counts cover the quotas. The mathematical corollary applies the published Cilleruelo exponent sqrt(2) - 1. Its source theorem and asymptotic specialization have not been formalized here.",
   "lean_verification": "Standalone core subtheorems have native Lean 4.33.1 receipts. The older Mathlib-dependent assembly is tracked separately. The registered root remains open.",
-  "next": "Fetch the current head and run the pinned Lean checker, repair failed declarations and save genuine receipts. The remaining mathematical objective is one uniform near-square-root Sidon family for all scales. The generic graph window bound cannot begin a fresh band at any index >= 75. New work must use more than the total forbidden-difference count or another strategy.",
+  "next": "Construct an infinite Sidon set meeting the near-square-root requirement at every sufficiently large cutoff. The 124-scale result is a finite theorem. The older Mathlib-dependent workflow is a separate check.",
   "finite_lean_declaration": "Erdos39.Finite113.finite_polynomial_envelope",
   "finite_lean_source": "Finite113.lean",
   "verification_command": "cd formal && lake env bash \"$GITHUB_WORKSPACE/research/research/lefttosolve/Erdos39.erdos_39/w871/check-sidon.sh\"",
@@ -55,7 +55,7 @@
       "review_lifted_horizon.py"
     ],
     "kernel_arithmetic": "Arc123Arithmetic.lean",
-    "verification": "Paper construction and two independent integer calculations. The conditional assembly and numeric bounds are kernel-checked; the full block-selection theorem has not been verified in Lean.",
+    "verification": "All 124 bands, exact cardinality and Sidon uniqueness verified together with pinned native Lean 4.33.1. Two independent integer calculations corroborate the quotas and construction budgets.",
     "kernel_terminal_family": "TerminalChain.terminal_family verifies 25 simultaneous allocations from any admissible starting inventory and pair_geometry verifies the gap bounds. TerminalFamily.exists_family supplies one such pool; difference_unique recovers the block and both physical ranks.",
     "kernel_prefix": "SeedFinite and OrdinaryFamily give concrete 0–41 rows. CyclicPrimitive, CyclicRuler and CyclicUnwrap provide the concrete cyclic ruler and translations for 42–71.",
     "verified_terminal_set": {
@@ -66,7 +66,9 @@
       ],
       "source": "TerminalSidon.lean",
       "declaration": "Erdos39.TerminalSidon.exists_sidon_in_bands"
-    }
+    },
+    "theorem": "Erdos39.FiniteHorizon123.exists_sidon_in_all_bands",
+    "receipt": "finite-124-kernel.json"
   },
   "finite_coded_existence": {
     "cardinality": 742200785480940,
@@ -74,7 +76,7 @@
     "multiplier": 491,
     "offset": 123,
     "proof": "lifted-horizon.md",
-    "full_existence_kernel_verified": false
+    "full_existence_kernel_verified": true
   },
   "formal_status": {
     "finite_assembly_through": 113,
@@ -88,7 +90,8 @@
     "weighted_difference_law": "critical-block-law.md",
     "valuation_limit": "valuation-capacity.md",
     "status": "Mathematical proofs; all-scale construction remains open.",
-    "single_cyclic_template": "cyclic-concentration.md"
+    "single_cyclic_template": "cyclic-concentration.md",
+    "dense_prefix_obstruction": "dense-prefix-obstruction.md"
   },
   "core_kernel": {
     "lean": "4.33.1",
@@ -139,7 +142,26 @@
       "StationaryFamily.lean",
       "CircularWindowSelection.lean",
       "ShortWindowFamily.lean",
-      "InitialLiftAccounting.lean"
+      "InitialLiftAccounting.lean",
+      "CyclicPrefixSelection.lean",
+      "CyclicPrefixFamily.lean",
+      "InitialLiftInventory.lean",
+      "JointLiftRanks.lean",
+      "JointLiftScales.lean",
+      "LiftedDyadicPlacement.lean",
+      "LiftedRows.lean",
+      "HorizonRowsAssembly.lean",
+      "CyclicPoints.lean",
+      "Prefix72.lean",
+      "FiniteHorizon123.lean",
+      "PeakExtension.lean",
+      "PeakSequence.lean",
+      "UnboundedPrimes.lean",
+      "PeakPrefix.lean",
+      "PeakHorizon.lean",
+      "SidonGapCount.lean",
+      "PeakDips.lean",
+      "PeakDipRate.lean"
     ],
     "scope": "Standalone core lemmas including all 124 quotas, terminal arithmetic, conditional encoded Sidon assembly, sparse schedules, and an unconditional infinite cubic example. The general near-square-root lower bound remains open.",
     "replay": "check_core.py"
@@ -148,5 +170,13 @@
     "source": "InfiniteGreedy.lean",
     "bound": "A(X) >= floor(X^(1/3)) for positive integers X",
     "verification": "infinite-greedy-kernel.json"
+  },
+  "infinite_peaks": {
+    "declaration": "Erdos39.PeakHorizon.peaks_with_all_bands",
+    "scope": "One infinite Sidon set agrees with the complete 124-band prefix through its entire range. For unbounded primes p the count below 4*p^2 is at least p.",
+    "source": "PeakHorizon.lean",
+    "all_sufficiently_large_cutoffs": false,
+    "receipt": "infinite-peaks-kernel.json",
+    "dips": "PeakDipRate.peaks_and_dips proves that this construction falls below X^(1/3) infinitely often."
   }
 }

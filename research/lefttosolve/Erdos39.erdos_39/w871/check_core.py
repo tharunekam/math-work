@@ -22,7 +22,7 @@ TARGETS = {
                          ["quota_spec", "cyclic_rows", "cyclic_order", "square_intervals",
                           "starter_spans", "short_rows", "full_rows", "totals"]),
     "BoundedDyadicCodec": ("Erdos39.BoundedDyadicCodec", ["decode", "scale122"]),
-    "BoundedSidonAssembly": ("Erdos39.BoundedSidonAssembly", ["encoded_is_sidon"]),
+    "BoundedSidonAssembly": ("Erdos39.BoundedSidonAssembly", ["encoded_is_sidon", "encode_injective", "scale123"]),
     "BinaryResidues": ("Erdos39.BinaryResidues",
                        ["count_asTrie", "fits_actual", "product_le_power", "no_actual_scale_29_assignment"]),
     "ShiftedArcGeometry": ("Erdos39.ShiftedArcGeometry",
@@ -40,7 +40,7 @@ TARGETS = {
     "TwoLiftEdgeBudget": ("Erdos39.TwoLiftEdge", ["edgeCode_injective"]),
     "ArcOriginSelection": ("Erdos39.ArcOriginSelection",
                            ["terminal_selection", "terminal_vertex_incidences", "terminal_edge_incidences",
-                            "select_exact_quota"]),
+                            "select_exact_quota", "finite_origin_mean"]),
     "TwoLiftSmallWindow": ("Erdos39.TwoLiftSmallWindow", ["adjacent_exact", "window_pair", "scale76to98"]),
     "ArcOriginFrequency": ("Erdos39.ArcOriginSelection", ["exact_origin_frequency", "shifted_vertex_incidences"]),
     "TwoLiftFiniteSelection": ("Erdos39.TwoLiftFiniteSelection", ["select"]),
@@ -66,6 +66,25 @@ TARGETS = {
     "CircularWindowSelection": ("Erdos39.CircularWindowSelection", ["incidence_count", "winner_spec"]),
     "ShortWindowFamily": ("Erdos39.ShortWindowFamily", ["rank_count", "member", "pool_bounds", "class_exclusive", "gap_bounds", "ranked_placement"]),
     "InitialLiftAccounting": ("Erdos39.InitialLiftAccounting", ["budget", "total"]),
+    "CyclicPrefixSelection": ("Erdos39.CyclicPrefixSelection", ["select"]),
+    "CyclicPrefixFamily": ("Erdos39.CyclicPrefixFamily", ["exists_state"]),
+    "InitialLiftInventory": ("Erdos39.InitialLiftInventory", ["rank_count", "class_exclusive", "pool_spec", "terminal"]),
+    "JointLiftRanks": ("Erdos39.JointLiftRanks", ["class_exclusive", "pair_unique"]),
+    "JointLiftScales": ("Erdos39.JointLiftScales", ["family"]),
+    "LiftedDyadicPlacement": ("Erdos39.LiftedDyadicPlacement", ["from_physical"]),
+    "LiftedRows": ("Erdos39.LiftedRows", ["family"]),
+    "HorizonRowsAssembly": ("Erdos39.HorizonRowsAssembly", ["assemble", "splice"]),
+    "CyclicPoints": ("Erdos39.CyclicPoints", ["row_spec", "gap_unique", "gap_not_forbidden"]),
+    "Prefix72": ("Erdos39.Prefix72", ["row_spec", "diameter", "gap_unique"]),
+    "FiniteHorizon123": ("Erdos39.FiniteHorizon123", ["exists_sidon_in_all_bands"]),
+    "PeakExtension": ("Erdos39.PeakExtension", ["point_bounds", "point_inc", "extend", "sums"]),
+    "PeakSequence": ("Erdos39.PeakSequence", ["infinite_peaks"]),
+    "UnboundedPrimes": ("Erdos39.UnboundedPrimes", ["exists_prime_above"]),
+    "PeakPrefix": ("Erdos39.PeakPrefix", ["ruler_of_sums", "from_finite", "preserve_cutoff"]),
+    "PeakHorizon": ("Erdos39.PeakHorizon", ["extend_any", "peaks_with_all_bands"]),
+    "SidonGapCount": ("Erdos39.SidonGapCount", ["bound"]),
+    "PeakDips": ("Erdos39.PeakDips", ["before_prime_block", "paired_cutoffs"]),
+    "PeakDipRate": ("Erdos39.PeakDipRate", ["peaks_and_dips"]),
     "InfiniteGreedy": ("Erdos39.InfiniteGreedy",
                        ["mark_bounds", "mark_increasing", "range_sidon", "infinite_sidon_cubic", "cubic_cutoff"]),
     "SparseAnchorRatio": ("Erdos39.SparseAnchor",
@@ -105,14 +124,14 @@ def replay(repo, revision, lean, modules):
                 raise ValueError(f"forbidden proof declaration or placeholder in {filename}")
             (work / filename).write_bytes(src)
             receipt["sha256"][filename] = hashlib.sha256(src).hexdigest()
-            run("-DwarningAsError=true", "-o", mod + ".olean", filename)
+            run("-j1", "-DwarningAsError=true", "-o", mod + ".olean", filename)
             namespace, names = TARGETS[mod]
             declarations.extend(namespace + "." + name for name in names)
         audit = ["prelude", *("import " + m for m in modules),
                  *("#print axioms " + decl for decl in declarations)]
         receipt["audit_source"] = "\n".join(audit) + "\n"
         (work / "Audit.lean").write_text(receipt["audit_source"])
-        reports = run("-DwarningAsError=true", "Audit.lean").splitlines()
+        reports = run("-j1", "-DwarningAsError=true", "Audit.lean").splitlines()
         for decl in declarations:
             prefix = f"'{decl}' depends on axioms: "
             if f"'{decl}' does not depend on any axioms" in reports:
