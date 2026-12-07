@@ -1,0 +1,69 @@
+{
+  "EndpointProgram": {
+    "path": "physical-replay/EndpointProgram.lean",
+    "sha256": "7ad115b5657dca71de72146e454075ac72baf50b17da6f56efd2382959eee577",
+    "exports": [
+      "W402.GrowthProgram.check_sound"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "EndpointPlacement": {
+    "path": "physical-replay/EndpointPlacement.lean",
+    "sha256": "87f352b7a0b9743d19a3fa3f7bd94f44a0a56839b69dd8482b84e78ff20697a8",
+    "exports": [
+      "W402.GrowthProgram.adjacent_add",
+      "W402.GrowthProgram.Placement.named",
+      "W402.GrowthProgram.Placement.fresh"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ]
+  },
+  "MarkedCopy": {
+    "path": "physical-replay/MarkedCopy.lean",
+    "sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofCopy",
+      "W402.GrowthProgram.impossible_of_copy"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "MemoProof": {
+    "path": "unseeded-pair/memo/MemoProof.lean",
+    "sha256": "933cb93901c2335f3b85e2f7e8464c0803fd1b49911910b429fd6182439b3be8",
+    "exports": [
+      "W402.MemoProof.Cache.get_safe",
+      "W402.MemoProof.Cache.put_safe",
+      "W402.MemoProof.Program.visit_sound"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "MemoGraph": {
+    "path": "unseeded-pair/memo/MemoGraph.lean",
+    "sha256": "7c9b8926a09ae5a3dc6487543e0f45a9809c900da626fcb6fdf595bd77e56667",
+    "exports": [
+      "W402.MemoGraph.impossible"
+    ],
+    "imports": [
+      "MemoProof",
+      "MarkedCopy"
+    ]
+  },
+  "FirstCopy": {
+    "path": "unseeded-pair/memo/FirstCopy.lean",
+    "sha256": "7f161d680d291ba2d4875e487a40b5bb2b716ee4a7e7ea09aecebc6f0018a5e0",
+    "exports": [
+      "W402.MemoGraph.FirstCopy.verified",
+      "W402.MemoGraph.FirstCopy.transfer"
+    ],
+    "imports": [
+      "MemoGraph"
+    ]
+  }
+}
