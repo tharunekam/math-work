@@ -1,0 +1,89 @@
+{
+  "measured_utc": "2026-12-07T01:22:25.336602+00:00",
+  "base": "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+  "previous_base": "a2111c8b20e3352d7064ca65112dc4eafe67d88c",
+  "current_controls": {
+    "tools/check.sh": "6098833f653126b3398d5827a352e3c171291b22",
+    "tools/large_proofs.txt": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+    "tools/lint.py": "1de1860775096b64aa201a05483e73a5b8309d61",
+    "tools/oma_audit.lean": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+    "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+    "tools/proof_checkout.py": "a13369755aaf056681e56e446673c55d7fbd145d",
+    "data/catalog.json": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+    "data/extra.json": "59b2553869490d189666e27e2829ef474745ade8",
+    "data/extra2.json": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+    "data/extra3.json.gz": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+    "data/placeholders.json": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+    "reductions/wp-hodge-conjecture.R1.lean": "cb32d038145b3bdac3941eebfd41887b6c2a8c2d",
+    "reductions/wp-hodge-conjecture.R2.lean": "7b0280e074290122934c65030e3b17cc2b8d0f0d",
+    "statements/wp-hodge-conjecture.lean": "3a83d9fa72d8630839eee225f00391912cac7dac"
+  },
+  "control_changes": {},
+  "proof_entries": {
+    "proofs/wp-hodge-conjecture.R2.H2.lean": null,
+    "proofs/wp-hodge-conjecture.R2.H2.R1.H1.lean": null,
+    "proofs/wp-hodge-conjecture.R2.H2.R1.H2.lean": null,
+    "proofs/wp-hodge-conjecture.lean": null,
+    "proofs/wpc-yang-mills-existence-and-mass-gap.lean": null,
+    "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2.lean": null
+  },
+  "worker": "4851f0a2593437160ad7d9bba1dc9c29be35fd3f",
+  "native_lean_verdict": null,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "/workspace/scratch/b9360704fd2d/native-recovery/verify-upstream-4cc9f8ec/assemble_hodge_r2h2.py",
+    "/workspace/scratch/b9360704fd2d/native-recovery/check-pushed-4851f0a2/worker.git",
+    "4851f0a2593437160ad7d9bba1dc9c29be35fd3f",
+    "/workspace/scratch/b9360704fd2d/native-recovery/verify-upstream-4cc9f8ec/clean",
+    "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+    "/workspace/scratch/b9360704fd2d/native-recovery/verify-upstream-4cc9f8ec/clean/proofs/wp-hodge-conjecture.R2.H2.lean",
+    "--receipt",
+    "/workspace/scratch/b9360704fd2d/native-recovery/verify-upstream-4cc9f8ec/assembly.json",
+    "--stock-lint"
+  ],
+  "assembly_exit": 0,
+  "inputs": 83,
+  "proof_blob": "83b5a55852488ff35d67505d19bbcca5b403edee",
+  "proof_sha256": "ee3a8e9d64d345e6e6ec865c5102db22df308a0f7edde8dd0c1149b766195b75",
+  "proof_bytes": 454308,
+  "checker_blob": "f19279e5768e75dbff0122d9b7b117ef0237c155",
+  "stock_lint": {
+    "file": "proofs/wp-hodge-conjecture.R2.H2.lean",
+    "type": "step",
+    "problem": "wp-hodge-conjecture.R2.H2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_wp_hodge_conjecture_R2",
+    "errors": [],
+    "target": "OMA.R_wp_hodge_conjecture_R2.H2",
+    "prerequisite": "reductions/wp-hodge-conjecture.R2.lean",
+    "needsReduction": "wp-hodge-conjecture.R2"
+  },
+  "changed": [
+    "A\tproofs/wp-hodge-conjecture.R2.H2.lean"
+  ],
+  "private_commit": "25d80b92c9cbc2a62d24b5b16da7f3d5a5cc5ad3",
+  "private_tree": "73108d0a83928f1f06fde37fa96ad7ef196c5734",
+  "new_canonical_reduction": {
+    "commit": "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+    "path": "reductions/wp-hodge-conjecture.R1.H2.R1.lean",
+    "source_blob": "06f8b6cef0ba12b8f4c6397d7f0d000c170261d7",
+    "parent_target": "OMA.R_wp_hodge_conjecture_R1.H2",
+    "split": [
+      "Hard Lefschetz with localized linear sections for Hodge 2-cycles",
+      "The smooth projective divisor statement restricted to dimension at least three"
+    ],
+    "divisor_comparison": {
+      "old_path": "reductions/wp-hodge-conjecture.R1.lean",
+      "old_declaration": "OMA.R_wp_hodge_conjecture_R1.H1",
+      "new_declaration": "OMA.R_wp_hodge_conjecture_R1_H2_R1.H2",
+      "check": "After collapsing whitespace, changing the unique dimension assumption 2 ≤ d to 3 ≤ d makes the two full proposition bodies identical.",
+      "old_body_normalized_sha256": "696c875d0a5a7400dd184ec587aa0d512125f213e748d376fad0bcfb7711b687",
+      "new_body_normalized_sha256": "4f4576dc92a8020a7a847b110558648540f1e3f2268006635796c649756fd1d0"
+    },
+    "ordinary_support_scope": "The registered R2.H2 statement, parent and checker retain their previous blobs. The R1.H2 reduction supplies two conditional targets and does not fill the ordinary R2.H2 proof path."
+  }
+}
