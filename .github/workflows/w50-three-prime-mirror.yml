@@ -4,6 +4,7 @@ on:
     branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeMirror.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeCoefficients.lean'
       - '.github/workflows/w50-three-prime-mirror.yml'
   workflow_dispatch:
 permissions:
@@ -56,18 +57,24 @@ jobs:
         run: |
           set -euo pipefail
           lean --version | tee version.txt
-          sha256sum ThreePrimeMirror.lean | tee source-sha256.txt
+          sha256sum ThreePrimeMirror.lean ThreePrimeCoefficients.lean | tee source-sha256.txt
           lean -j1 -o ThreePrimeMirror.olean ThreePrimeMirror.lean > kernel.log 2>&1 || { cat kernel.log; exit 1; }
           cat kernel.log
           grep -F "Erdos132.ThreePrimeMirror.no_three_mirrors" kernel.log
           if grep -E "sorryAx|warning:|error:" kernel.log; then exit 1; fi
-          sha256sum ThreePrimeMirror.olean > object-sha256.txt
+          lean -j1 -o ThreePrimeCoefficients.olean ThreePrimeCoefficients.lean > coefficients.log 2>&1 || { cat coefficients.log; exit 1; }
+          cat coefficients.log
+          grep -F 'Erdos132.ThreePrimeCoefficients.reciprocal_four_terms' coefficients.log
+          if grep -E 'sorryAx|warning:|error:' coefficients.log; then exit 1; fi
+          sha256sum ThreePrimeMirror.olean ThreePrimeCoefficients.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: arbitrary-field-mirror-kernel
           path: |
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeMirror.*
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/ThreePrimeCoefficients.*
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/coefficients.log
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/kernel.log
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/*-sha256.txt
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/mixed-order-length-graphs/universal-six-terms/version.txt
