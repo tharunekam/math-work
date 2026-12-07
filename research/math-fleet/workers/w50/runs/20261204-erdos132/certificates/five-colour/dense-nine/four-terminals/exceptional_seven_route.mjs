@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 function edges(n) {
   const out = [];
@@ -61,9 +62,9 @@ function allSix(retained) {
   if(keys.size!==47306) throw Error('Unexpected six-site orbit inventory');
   return keys;
 }
-function obstruction(w,n,bank) {
+function obstruction(w,n,bank,checkCircles=true) {
   const d=(a,b)=>w[index(n,a,b)];
-  for(let a=0;a<n;a++) for(let b=a+1;b<n;b++) {
+  for(let a=0;checkCircles&&a<n;a++) for(let b=a+1;b<n;b++) {
     let singles=0,doubles=0;
     for(let c=0;c<n;c++) if(c!==a&&c!==b) {
       const x=d(a,c),y=d(b,c), bit=1<<(5*x+y);
@@ -111,7 +112,7 @@ function canonical(w,rareEdges) {
   }
   return [lowest,witness];
 }
-function reconstructSeven(six,bank) {
+function reconstructSeven(six,bank,sixOnly) {
   const output={};
   for(const [kind,shape] of Object.entries(shapes)) {
     const typ=graphType(6,shape), forms=new Map, accepted=[], roots=[];
@@ -122,7 +123,7 @@ function reconstructSeven(six,bank) {
       roots.push([s.id,rare]);
       for(let row=0;row<729;row++) {
         const w=E[7].map(([a,b])=>b===6?Math.floor(row/3**a)%3:base[index(6,a,b)]);
-        examined++; if(obstruction(w,7,bank))continue;
+        examined++; if(obstruction(w,7,bank,!sixOnly))continue;
         const [key,p]=canonical(w,shape);
         if(key===undefined)throw Error('No seven-site relabelling');
         if(!forms.has(key))forms.set(key,{id:s.id,rare,row,permutation:p});
@@ -164,7 +165,7 @@ function extensions(t,m,del,old,kind) {
   if(!sig.size)throw Error('Colour-class deletion or shape is wrong');
   return [...sig.values()];
 }
-function finish(bases,bank) {
+function finish(bases,bank,sixOnly) {
   const charts=[], cases=[],terminals=[];
   for(const [t,m,del,old,kind] of chosen) {
     const patterns=extensions(t,m,del,old,kind);
@@ -176,12 +177,13 @@ function finish(bases,bank) {
         const count=mask.filter(c=>c===9).length,pass=[];
         for(let row=0;row<3**count;row++) {
           let j=0; const w=mask.map(c=>c!==9?c:Math.floor(row/3**j++)%3);
-          if([0,1,2].some(c=>base.filter(x=>x===c).length+w.filter(x=>x===c).length>10))continue;
+          if(!sixOnly&&[0,1,2].some(c=>base.filter(x=>x===c).length+w.filter(x=>x===c).length>10))continue;
           const all=E[8].map(([a,b])=>b===7?w[a]:base[index(7,a,b)]);
-          if(!obstruction(all,8,bank))pass.push([row,w]);
+          if(!obstruction(all,8,bank,!sixOnly))pass.push([row,w]);
         }
         cache.set(k,pass); return pass;
       }
+      if(sixOnly)for(const {u,v} of patterns) { rows(u); rows(v); }
       let candidates=0,balanced=0;
       for(const {u,v,last} of patterns) for(const [rx,x] of rows(u))for(const [ry,y] of rows(v))
         for(const c of last===9?[0,1,2]:[last]) {
@@ -198,21 +200,23 @@ function finish(bases,bank) {
   }
   return {charts,cases,terminals};
 }
-function solve(input) {
+export function solve(input,sixOnly=false) {
   const six=input.trim().split(/\r?\n/).map(line=>{
     const [id,tag,n,w]=line.split(' ');return {id:+id,tag,n:+n,w};
   }).filter(s=>s.n===6&&s.tag==='K');
   if(six.length!==111)throw Error('Missing six-site roots');
-  const bank=allSix(six), bases=reconstructSeven(six,bank), output=finish(bases,bank);
+  const bank=allSix(six), bases=reconstructSeven(six,bank,sixOnly), output=finish(bases,bank,sixOnly);
   return {six_site_roots:six.length,orbit_keys:bank.size,bases,...output};
 }
 
-const [catalogue, destination]=process.argv.slice(2);
-if(!catalogue||!destination)throw Error('usage: node exceptional_seven_route.mjs models.tsv output.json');
-const sha = s => createHash('sha256').update(s).digest('hex');
-const raw=fs.readFileSync(catalogue);
-if(sha(raw)!=='896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e')throw Error('Catalogue digest mismatch');
-const payload=JSON.stringify(solve(raw.toString('utf8')))+'\n';
-if(sha(payload)!=='83870175b5dc995710ad410b9df2c9a951116ee836a35afdf4fe66d25e9727c3')throw Error('Witness transcript digest mismatch');
-fs.writeFileSync(destination,payload);
-console.log(sha(payload),destination);
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const [catalogue, destination]=process.argv.slice(2);
+  if(!catalogue||!destination)throw Error('usage: node exceptional_seven_route.mjs models.tsv output.json');
+  const sha = s => createHash('sha256').update(s).digest('hex');
+  const raw=fs.readFileSync(catalogue);
+  if(sha(raw)!=='896a69a6ea5656afd626777fe93ea8d0ee627d71abfeddba020c6e11465fce4e')throw Error('Catalogue digest mismatch');
+  const payload=JSON.stringify(solve(raw.toString('utf8')))+'\n';
+  if(sha(payload)!=='83870175b5dc995710ad410b9df2c9a951116ee836a35afdf4fe66d25e9727c3')throw Error('Witness transcript digest mismatch');
+  fs.writeFileSync(destination,payload);
+  console.log(sha(payload),destination);
+}
