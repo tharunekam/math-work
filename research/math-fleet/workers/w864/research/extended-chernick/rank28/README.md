@@ -1,0 +1,7 @@
+# Twenty-eight factors
+
+For every positive eligible parameter in the 28-factor extended Chernick family, the product cannot be one more than a fourth power. The square-root and valuation arguments are in the parent README. The exact tail begins at t = 5414207939112022325474778247913513727228740993715177157606316272125768992953465813321140467338.
+
+For the sole remaining branch t = 18 x^4, x ≤ 131693884065636202098475. An odd prime divisor of a fourth power plus one has multiplicative order eight for the fourth root modulo the prime, so it is 1 modulo 8. At each odd prime up to 2400 the program tests whether the remaining fourth root equation can hold, and, for primes outside 1 modulo 8, whether any factor of the original product would vanish. Each of 5, 11, 13, 19, 29, 37, 53, 61 permits only x = 0 modulo that prime. Write x = 47126487265 y, where 1 ≤ y ≤ 2794476985417.
+
+The first wheel has 642675 admitted classes modulo A = 736092791. The second has 525825 modulo B = 98107259. For a first-wheel class r, every possibility has y = r + A k with 0 ≤ k ≤ floor((y_max − r)/A). Sort the second-wheel residues multiplied by A⁻¹ modulo B. The entries in the circular interval starting at r A⁻¹ determine exactly the admissible k. The interval length is less than B, so each positive y occurs once. This enumerates 13078321 values. Each fails at least one remaining modular condition. Run `node verify.cjs` to recompute every coefficient, residue table, wheel and count. The general base-3 pseudoprime problem remains open.
