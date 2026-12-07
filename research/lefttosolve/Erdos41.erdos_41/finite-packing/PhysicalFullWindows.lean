@@ -1,6 +1,7 @@
 module
 prelude
-public import Init
+public import Init.Data.Nat.Lemmas
+public import Init.RCases
 
 @[expose] public section
 namespace Erdos41.PhysicalFullWindows
