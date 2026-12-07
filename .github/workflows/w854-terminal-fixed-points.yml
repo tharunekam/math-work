@@ -1,4 +1,4 @@
-name: Check the four exact forward fixed points
+name: Check the complete A247824 first-hitting ranges
 on:
   push:
     branches: [research/math-fleet/w854]
@@ -9,30 +9,33 @@ permissions:
 jobs:
   exact:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 95
     steps:
-      - name: Retire only the superseded unallocated proof check
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          run_json=$(gh api repos/tharunekam/math-work/actions/runs/47815016547)
-          if jq -e '.status == "queued" and .head_sha == "fcda52bac41efec680cfacebe4e9b2ef3e217cce" and .head_branch == "research/math-fleet/w854"' <<< "$run_json" > /dev/null; then
-            gh api -X POST repos/tharunekam/math-work/actions/runs/47815016547/cancel || true
-          fi
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           path: work
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w854/rank/terminal-fixed
+          sparse-checkout: |
+            research/math-fleet/workers/w854/rank/terminal-fixed
+            research/math-fleet/workers/w854/rank/complete-basins
+            research/math-fleet/workers/w854/rank/two-slope-split
+            research/math-fleet/workers/w854/publication/accepted-slope-pair/original
+            research/math-fleet/workers/w854/publication/next-forward-band
       - name: Bind the accepted trajectory files and original checker receipts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir results
-          gh api repos/tharunekam/math-work/actions/artifacts/16051814299/zip > results/accepted.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          directory = Path('work/research/math-fleet/workers/w854/publication/accepted-slope-pair/original')
+          matches = [file for file in directory.glob('*.zip') if hashlib.sha256(file.read_bytes()).hexdigest() == '8b0f8cac8dda9fad763ad4cfb55ef2aa08f5de779ecf686d5521e0ce1d0c216e']
+          assert len(matches) == 1
+          Path('results/accepted.zip').write_bytes(matches[0].read_bytes())
+          PY
           echo '8b0f8cac8dda9fad763ad4cfb55ef2aa08f5de779ecf686d5521e0ce1d0c216e  results/accepted.zip' | sha256sum --check
           python3 - <<'PY'
           import base64, hashlib, io, json, pathlib, subprocess, zipfile
@@ -51,9 +54,12 @@ jobs:
               commit = stock.read('clean.commit')
               assert hashlib.sha1(b'commit '+str(len(commit)).encode()+b'\0'+commit).hexdigest() == stock.read('clean-commit.txt').decode().strip()
               assert commit.splitlines()[0] == b'tree b2211a7c1b39f9c61bbdacf5f7b0cbe99dfde3ed'
-          print('W854_ORIGINAL_ZIP='+base64.b64encode(data).decode(), flush=True)
           import datetime, urllib.parse, urllib.request
           paths = ["reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H2.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H2.R1.H1.lean","reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean","proofs/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.H1.lean"]
+          request_path = root.parents[1] / 'publication/next-forward-band/request.json'
+          request = json.loads(request_path.read_text())
+          additional = [p for p in request.get('current_paths',[]) if isinstance(p,str) and p.endswith('.lean')]
+          paths = list(dict.fromkeys([*paths, *additional]))
           observations = {}
           for name, endpoint, fields in [
                   ('signed', '/api/queue', {'view':'earliest','paths':','.join(paths)}),
@@ -67,8 +73,60 @@ jobs:
                                           'status':answer.status,'response':json.load(answer)}
               except (OSError, ValueError) as error:
                   observations[name]={'error':str(error),'url':url}
+          observations['canonical'] = {}
+          try:
+              base = 'https://api.github.com/repos/lefttosolve2/open-math-agents/'
+              headers = {'Accept':'application/vnd.github+json','User-Agent':'math-work-proof-priority-audit/1.0'}
+              main_req = urllib.request.Request(base+'git/ref/heads/main', headers=headers)
+              with urllib.request.urlopen(main_req, timeout=12) as answer:
+                  head = json.load(answer)['object']['sha']
+              controls = ['reductions/OeisA247824.conjecture_2.R2.H2.R1.lean']
+              report = {'head':head,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'paths':{}}
+              observations['canonical'] = report
+              for path in dict.fromkeys(controls+[p for p in paths if p.startswith('reductions/')]):
+                  req = urllib.request.Request(base+'contents/'+path+'?ref='+head,headers=headers)
+                  try:
+                      with urllib.request.urlopen(req,timeout=8) as answer:
+                          item = json.load(answer)
+                          report['paths'][path] = {'status':answer.status,'blob':item['sha']}
+                  except urllib.error.HTTPError as e:
+                      report['paths'][path] = {'status':e.code}
+                  except (OSError,ValueError) as e:
+                      report['paths'][path] = {'error':str(e)}
+          except (OSError,ValueError) as e:
+              observations['canonical']['error'] = str(e)
           pathlib.Path('results/site-priority.json').write_text(json.dumps(observations,sort_keys=True)+'\n')
           print('W854_LIVE_PRIORITY='+json.dumps(observations,sort_keys=True),flush=True)
+          PY
+      - name: Retire the superseded queued checks after restoring the complete original archive
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          base = 'repos/tharunekam/math-work/'
+          def get(path):
+              return json.loads(subprocess.check_output(['gh','api',base+path]))
+          merged = get('pulls/436')
+          candidates = [
+              (47820643001, '7c70823a83d097392e7ee48b8836f4e1e428cc3e', 'w854-terminal-fixed-points.yml'),
+              (47815016547, 'fcda52bac41efec680cfacebe4e9b2ef3e217cce', 'w854-terminal-fixed-points.yml')]
+          if merged.get('merged') and merged.get('merge_commit_sha') == 'e8feff3b209ce7830f59a6de5c834e650c3ef75d':
+              candidates.append((47811222719,'5a65a4602bef12baa5c477f57836924859a47cb4','w854-accepted-pair-receipts.yml'))
+          for run, head, workflow in candidates:
+              path = f'actions/runs/{run}'
+              def pending():
+                  item = get(path)
+                  return (item['status']=='queued' and item['head_sha']==head and
+                          item['head_branch']=='research/math-fleet/w854' and
+                          item['path']=='.github/workflows/'+workflow and
+                          item['head_repository']['full_name']=='tharunekam/math-work')
+              if not pending():
+                  continue
+              jobs = get(path+'/jobs?per_page=100')
+              if jobs['total_count'] == len(jobs['jobs']) and all(j['status']=='queued' for j in jobs['jobs']) and pending():
+                  subprocess.run(['gh','api','-X','POST',base+path+'/cancel'], check=False)
           PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -132,6 +190,28 @@ jobs:
               assert len(reports) >= 4, output
               assert all(set(a.strip() for a in axioms.split(',')) <= {'Classical.choice','propext','Quot.sound'} for _, axioms in reports), output
           PY
+      - name: Check the 817 threshold intervals and classify all 51,185,081 starting values
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          test -s "$top/results/TerminalFixedPoints.olean"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          export LEAN_BASIN_BINARY="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          rank="$top/work/research/math-fleet/workers/w854/rank"
+          cd "$top/mathlib"
+          python3 - "$rank" <<'PY' > "$top/results/basin-imports.txt"
+          from pathlib import Path
+          import re, sys
+          path = next((Path(sys.argv[1])/'two-slope-split/proofs').glob('*.H1.lean'))
+          imports = re.findall(r'^(?:public )?import\s+([\w.]+)', path.read_text(), flags=re.M)
+          selected = sorted({name.replace('.','/')+'.lean' for name in imports if name == 'Mathlib' or name.startswith('Mathlib.')})
+          assert selected, imports
+          print('\n'.join(selected))
+          PY
+          mapfile -t imports < "$top/results/basin-imports.txt"
+          lake exe cache get "${imports[@]}" > "$top/results/basin-cache.log" 2>&1 || { tail -40 "$top/results/basin-cache.log"; exit 1; }
+          python3 "$rank/complete-basins/check_native.py" "$rank" "$top/results" "$top/mathlib"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
