@@ -1,0 +1,49 @@
+name: W50 dyadic four-residue field proof arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-dyadic-field-replay.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-four-field-theorem.md
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-*.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/dyadic-four-bank/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/small-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: f60293a1805d5574a842e128c09d9d1d884dc78c
+          path: classification
+          persist-credentials: false
+          sparse-checkout: |
+            seven-distances/certificates/L9.json
+            seven-distances/fifteen/solutions9.json
+          sparse-checkout-cone-mode: false
+      - name: Check dyadic obstruction and exact public inputs
+        working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          git -C "$GITHUB_WORKSPACE/classification" rev-parse HEAD
+          node --version
+          for module in dyadic-four-replay dyadic-deepest-diamond dyadic-upper-palettes; do
+            node "$module.mjs" > "/tmp/$module.json"
+            diff -u "$module.json" "/tmp/$module.json"
+            echo "$module exit 0"
+          done
+          node dyadic-nine-patterns.mjs "$GITHUB_WORKSPACE/classification/seven-distances" > /tmp/dyadic-nine-patterns.json
+          diff -u dyadic-nine-patterns.json /tmp/dyadic-nine-patterns.json
+          node dyadic-four-bank/verify.mjs
