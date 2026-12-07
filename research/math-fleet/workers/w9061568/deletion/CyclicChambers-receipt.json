@@ -1,0 +1,49 @@
+{
+  "checked_at": "2026-12-07T01:59:24.951416+00:00",
+  "upstream_snapshot": "def3976f019e278b2142b7f9f83e6916f1589aff",
+  "worker_base": "8208a93db991502d53c6c48b4b7bda740e666a55",
+  "source": "CyclicChambers.lean",
+  "source_git_blob": "678a9e48a5b07ff58c84b5577591c861a1502124",
+  "source_sha256": "db1638f6ff83acb47d0d71735aeaf8dfc4d757b151b473bf27f2d83c36c86b27",
+  "kernel_object_sha256": "39ce5293066a64facb164caf8ca567f2d18a5c40ceb80c8eea65518ac2f02de9",
+  "working_directory": "/tmp",
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_PATH": "/tmp"
+  },
+  "version": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "native_check": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "CyclicChambers.olean",
+      "CyclicChambers.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "driver": "import CyclicChambers\n#print axioms CyclicChambers.double_edge_obstruction\n#print axioms CyclicChambers.opposite_quadrangle_obstruction\n",
+  "axiom_audit": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "CyclicChambersAudit.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "'CyclicChambers.double_edge_obstruction' depends on axioms: [propext, Quot.sound]\n'CyclicChambers.opposite_quadrangle_obstruction' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": ""
+  },
+  "scope": "Abstract cyclic incidence arrangements: a double-double side cannot border two triangles using opposite germs, and opposite sides of an all-double quadrangle cannot both border triangles. Minimum required counts are three and four vertices, respectively."
+}

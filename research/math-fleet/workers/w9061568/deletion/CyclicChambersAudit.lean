@@ -1,0 +1,3 @@
+import CyclicChambers
+#print axioms CyclicChambers.double_edge_obstruction
+#print axioms CyclicChambers.opposite_quadrangle_obstruction
