@@ -48,3 +48,29 @@ Take S to consist of precisely the odd primes ≤Y dividing φ(m). For an ordina
 All other ordinary factors have p>Y and avoid p=1 modulo each odd ℓ≤Y outside S, because ℓ|p−1 would imply ℓ|φ(m). Use (4) up to Z=L⁴. Above Z the reciprocal loss from actual prime divisors is O(log m/Z)=O(L^(−2)). Since log(2+log Z)/log Y=(1+o(1))/C at fixed C, summing these three bounds gives (1).
 
 On an ordinary time dyad H≤T<2H, eligible m have all primes ≤2H. Under normalized squarefree reciprocal weights on that set of primes, let W=log m/log(2H). The total unnormalized weight is O(log H). For every fixed λ>0 the expectation E exp(λW) is uniformly bounded: its logarithm is ≤Σ_(p≤2H)[exp(λ log p/log(2H))−1]/p=O_λ(1), by convexity and the first Mertens estimate. If log m>(log T)² then W≥0.9 log H for large H. For fixed j, W^j on this range is ≤O_j(H^(−5)) exp(8W). Multiplication by O(H/log²H) shows the total V_j of discarded labels on this dyad is O_j(H^(−3)), summable. All eligible labels with bounded starting time are finite in number. Finally, on large positive labels R_m=x+1/T, so in (2) the true log(R_F/R_m) is ≥δ−o(1). Take K/C smaller than δ/[4ζ(2)(1+δ/2)] to contradict (1) on every remaining late label.
+
+## A uniform Brun tail that needs no height or rank cutoff
+
+Independently of x, eligibility and T, every squarefree m and Y≥3 satisfy
+
+    log(R_F/R_m) ≤ σ_(−1)(d_Y)−1 + O(σ_(−1)(d)/log Y).                     (5)
+
+More precisely put H_i=2^iY, D(H)=σ_(−1)(d_H) and b_i=Σ_(ℓ|d,H_i<ℓ≤2H_i)1/ℓ over odd prime divisors. The large-prime remainder on the right may be replaced by
+
+    O( Σ_(i≥0) D(2H_i) min(b_i,1/log² H_i) ).                              (6)
+
+Only shells actually containing a divisor of d contribute. This gives a fixed finite cutoff, as opposed to a cutoff that grows with terminal time, for every family with bounded σ_(−1)(d). For example a fixed δ>0, a bound M on σ_(−1)(d), and log(R_F/x)≥δ force σ_(−1)(d_Y)≥1+δ/2 at all sufficiently late labels for some fixed Y=exp(O(1+M/δ)). Conversely, if d has no odd prime divisor ≤Y at such a label, σ_(−1)(d)≫δ log Y. These conclusions allow unrestricted magnitudes, ranks and multiplicities of all the unprescribed factors.
+
+The local form (6) also permits total σ_(−1)(d) to diverge along the family. For example, if uniformly at all H≥H₀>e^e one has σ_(−1)(d_H)≤C log H/(log log H)^(1+ε), the tail after Y≥H₀ has size O_(C,ε)((log log Y)^(−ε)). This follows by summing 1/[log H_i (log log H_i)^(1+ε)] over the geometrically spaced H_i. Thus this much growth of the allowed small-divisor profile still permits a fixed finite cutoff for (2).
+
+To prove (5)–(6), use the elementary two-linear-form upper sieve. Uniformly in every positive even integer a, the number of primes ℓ in H<ℓ≤2H for which aℓ+1 is also prime satisfies
+
+    #ℓ ≪ (a/φ(a)) H/log² H.                                                 (7)
+
+There is no size restriction on a. For the sieve on ℓ forbid the classes 0 and −1/a modulo each odd prime not dividing a, and just 0 at primes dividing a. It is enough, in the proof of (3), to use the two-class condition at the odd primes ≤H^ε and the one-class condition elsewhere, translating the second forbidden residue independently at each prime. The Chinese remainder count and Selberg diagonalization depend only on the number of classes. The local product is ≪(a/φ(a))/log H exactly as in (3), and the loss of log z in the lower bound for its sieve denominator is ≤ε log H+O(1). Both primes are larger than the sieve level for large H. Thus (7) holds even if a is very large. Small H are absorbed. In particular the sum of 1/ℓ in this dyad is O((a/φ(a))/log² H).
+
+For each p with odd(p−1) not dividing d_Y, choose its largest odd prime factor ℓ>Y and write p−1=2^j uℓ with j≥1. Here u divides d and its prime factors are ≤ℓ, including the possibility of repeated ℓ. At H_i<ℓ≤2H_i we may use every u|d_(2H_i). At fixed j,u the reciprocal sum in ℓ is at most both b_i and the bound from (7) with a=2^j u. Multiplying by 1/(2^j u), summing j, and using positivity gives (6). The Euler-factor estimate needed here is
+
+    Σ_(u|n) [u/φ(u)]/u ≪ σ_(−1)(n).
+
+Indeed the local normalized ratio is at most 1+1/[ℓ(ℓ−1)] for unrestricted exponents, and the finite-exponent ratio is no larger: it is the mean of 1 on exponent zero and ℓ/(ℓ−1) on positive exponents under the weights ℓ^(−j). Their product is absolutely bounded. The extra factor 2 in (2^j u)/φ(2^j u) is harmless. Summing the second member of the minimum with D(2H_i)≤σ_(−1)(d) yields (5). The small-odd-part portion was already bounded by σ_(−1)(d_Y)−1. This proof acts directly on the prime factors of the actual integer m.
