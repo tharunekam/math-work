@@ -28,7 +28,8 @@ theorem marginal_square (p m z k : ℝ) (hz : 0 ≤ z) (hm : z ≤ m)
 theorem optimal_cap (a c k q z : ℝ) (hc : 0 < c) (hk : 0 < k) :
     a*q*z - (c/k)*z^2 =
       k*a^2*q^2/(4*c) - (c/k)*(z-k*a*q/(2*c))^2 := by
-  field_simp [ne_of_gt hc, ne_of_gt hk] <;> ring
+  field_simp [ne_of_gt hc, ne_of_gt hk]
+  ring
 
 theorem incoming_factor (q : ℝ) (hl : 0 ≤ q) (hu : q ≤ 1) :
     2*q^2 - q^3 ≤ 1 := by
