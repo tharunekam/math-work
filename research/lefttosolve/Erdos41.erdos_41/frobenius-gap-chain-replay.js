@@ -64,6 +64,7 @@ function audit(p,e,m,kind,h){
   check(missing<=starts*A.length,"missing gap budget");check(D.size===A.length*(A.length-1)/2,"Sidon labels");
   return {s,Q,v,kind,h,cycles:cycles.sort((a,b)=>a-b),sites:A.length,starts,missing,diameter:A.length?A.at(-1)-A[0]:0};
 }
-for(const z of [[3,1,1,"quartic",2],[3,1,3,"quartic",2],[5,1,1,"quartic",2],
+module.exports = {field};
+if (require.main === module) for(const z of [[3,1,1,"quartic",2],[3,1,3,"quartic",2],[5,1,1,"quartic",2],
  [7,1,1,"quartic",2],[3,2,1,"quartic",2],[11,1,1,"quartic",2],[2,2,1,"cubic",1],[2,2,2,"cubic",2]])
  console.log(JSON.stringify(audit(...z)));
