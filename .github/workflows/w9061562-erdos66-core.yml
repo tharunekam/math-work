@@ -43,9 +43,19 @@ jobs:
           set -euo pipefail
           lean --version
           export LEAN_PATH=.
-          for mod in MixedShiftBijection DigitPartition DyadicCount ShiftBand HeavyTail FiniteParity DyadicExtension PrefixCompactness OrderedCompactness FinitePrefix; do
-            sha256sum "$mod.lean"
-            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$mod.olean" "$mod.lean"
+          check_module() {
+            local source="$1"
+            sha256sum "$source"
+            lean -j1 -DautoImplicit=false -DwarningAsError=true -o "${source%.lean}.olean" "$source"
+            test -s "${source%.lean}.olean"
+          }
+          check_module MixedShiftBijection.lean
+          check_module PrefixCompactness.lean
+          for source in *.lean; do
+            case "$source" in
+              MixedShiftBijection.lean|PrefixCompactness.lean|PairCount.lean) continue ;;
+            esac
+            check_module "$source"
           done
       - name: Replay the integer constructions
         working-directory: research/math-fleet/workers/w9061562/runs/erdos66
