@@ -1,0 +1,11 @@
+# Coupled singleton capacities in a three-mark model
+
+Let A have three generic marked vertices and let B have k generic marks, either five or six. For every B mark t let s_t be the weight of the A atom with singleton incoming signature {t} on these marks, or zero if absent. Positivity of the selected support and its minimality give distinct nonempty signatures. At most one A atom has weight above one half. Let p_t,r_t be the weight and threshold-one residual at t. Put I_t=Σ_{a→t}p_a r_a and L_t=6I_t−3r_t²=8M_t, where M_t is the through-vertex missing-triple weight. For two distinct B marks t,u let G_tu be an upper bound on eight times the total selected middle mass on the pair t,u. One valid choice is three times the total generic marked A weight distinguishing t and u.
+
+If s_t s_u>0, their owners x_t,x_u and the two B vertices form a directed square. An A-pair face through t or u requires 8s_ts_u≤max(L_t,L_u). Either B-pair face forces 8min(s_t,s_u)≤G_tu and requires 8p_tp_u≤6max(p_t r_t,p_u r_u). Indeed, even a marked singleton owner x_v satisfies 8M_x≤6p_v r_v under vertex stationarity. Thus if the product test fails, one can bound the smaller singleton weight by G_tu/8, dropping that alternative entirely if the latter incoming-price test fails. The pair restrictions are vacuous when either owner is absent.
+
+Fix a largest singleton weight h=s_t, including every t in turn, and enclose it in an interval [l,d]. Every other singleton s_u is at most min(1/2,d). It is also bounded by the larger of max(L_t,L_u)/(8l) and the permitted B-pair bound. If l=0 keep the box upper for this pair. Enumerating twelve equal intervals of [0,1] and all k choices gives a rigorous upper on Σs_t. Existing per-owner caps and known singleton weights may further restrict each box. If a known nonsingleton exceeds one half then h≤1/2. If every singleton is absent the total is zero.
+
+Finally k−Σ_{t marked}r_t is the total outgoing capacity of the marked B rows. Each A signature of size d spends d times its mass. Therefore 2A≤k−Σr_t+Σs_t−Σ_{known d≥3}(d−2)p_a. This deduction holds for five or six opposite marks and does not require a strict residual away from a wall.
+
+The finite integer replay six_mark_large_cap.mjs includes the cut under the branch name singletons. Its exhaustive mass conclusions depend on separately documented whole-case receipts.
