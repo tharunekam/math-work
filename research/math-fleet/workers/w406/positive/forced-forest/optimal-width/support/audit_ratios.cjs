@@ -1,7 +1,7 @@
 "use strict";
 // Exact, independent replay of the path-ratio theorem on the W114 reference 47
 // tree and W406's least-support remaining arms of the registered finite-43 root.
-function auditRatios(reader, outer, required) {
+function auditRatios(reader, outer, required, observeEdge) {
   const root={level:46,b:43,c:2,D:"16777216",X:[13,19,31,43]};
   const primeSet=new Set(required.map(String));
   const distinct=new Set(), ratioByState=new WeakMap(), byDepth=[];
@@ -25,6 +25,7 @@ function auditRatios(reader, outer, required) {
     return terminal;
   }
   function edge(s,t) {
+    if (observeEdge) observeEdge(s,t);
     const [n,d]=ratioByState.get(s),p=BigInt(t.b);
     if(p<=BigInt(s.b)||p%2n!==1n||!primeSet.has(String(p)))throw Error("Invalid successor prime");
     const raw=n*(p+1n), den=d*p, g=gcd(raw,den);
@@ -77,5 +78,8 @@ if(require.main===module){
   const reader=new (require(decoder).DegreeReader)(read(path.join(numerical,"47-degree-v2.lean"),"55cc2f51e4ea2e0e7de456c96ecf1d8aac56a8b6"),json(path.join(numerical,"47-degree-v2-cursors.json"),"69d229c8f7c0189e87e45cc70ee1249000dfc985"));
   const outer=JSON.parse(fs.readFileSync(path.resolve(__dirname,"../outer-certificate.json"),"utf8"));
   const required=json(path.join(__dirname,"forest-primes/targets.json"),"a749827ca080ddeaa8fffe6f6c8ec355551750d2");
-  console.log(JSON.stringify(auditRatios(reader,outer,required),null,2));
+  const fast = process.argv.includes('--fast') ? require('./audit_fast.cjs').makeFastAudit() : undefined;
+  const result = auditRatios(reader,outer,required,fast?.visit);
+  if (fast) result.fast = fast.finish();
+  console.log(JSON.stringify(result,null,2));
 }
