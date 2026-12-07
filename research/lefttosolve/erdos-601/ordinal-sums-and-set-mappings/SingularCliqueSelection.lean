@@ -25,12 +25,12 @@ theorem singular_independent_set {V : Type u} (G : SimpleGraph V)
   have next (i : I) (prev : ∀ j : I, j < i → Part) :
       ∃ X : Part, d i ≤ #X.val ∧
         ∀ j h, ∀ x ∈ X.val, x ∉ forbidden (prev j h).val := by
-    let J := {j : I // j < i}
+    let J := ↥(Set.Iio i)
     let U : Set V := ⋃ j : J, forbidden (prev j.val j.property).val
     have width : #J < c.ord.cof := by
       have h := Cardinal.mk_Iio_lt i
         (by change (#c.ord.cof.ord.ToType).ord = typeLT c.ord.cof.ord.ToType; simp)
-      simpa only [J, I, Cardinal.mk_toType, Cardinal.card_ord] using h
+      exact h.trans_eq (show #I = c.ord.cof by simp [I])
     have removed : #U < c := union_below_cofinality c hc.aleph0_le width
       (fun j : J => forbidden (prev j.val j.property).val) (fun j => (prev j.val j.property).property.2.2)
     obtain ⟨X, sub, cardX, indep, cost⟩ :=

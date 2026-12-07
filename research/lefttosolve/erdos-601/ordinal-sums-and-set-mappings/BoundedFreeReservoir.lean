@@ -33,7 +33,7 @@ theorem bounded_row_deletion_small {V X : Type} (μ κ : Cardinal.{0})
     (infinite : ℵ₀ ≤ μ) (degree : μ < κ) (short : #X < κ)
     (f : X → V) (F : V → Set V) (small : ∀ x, #(F x) ≤ μ) :
     #(⋃ x, insert (f x) (F (f x))) < κ := by
-  have bound : (⨆ x, #(insert (f x) (F (f x)))) ≤ μ :=
+  have bound : (⨆ x, #(insert (f x) (F (f x)) : Set V)) ≤ μ :=
     ciSup_le' (fun x => Cardinal.mk_insert_le.trans
       (Cardinal.add_le_of_le infinite (small (f x)) (Cardinal.one_le_aleph0.trans infinite)))
   exact (Cardinal.mk_iUnion_le (fun x => insert (f x) (F (f x)))).trans_lt
