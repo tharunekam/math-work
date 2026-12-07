@@ -4,6 +4,10 @@ on:
     branches: [research/math-fleet/w50]
     paths:
       - .github/workflows/w50-field-table-agreement.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/restore_field_shards.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/root-atlas/**
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/emit_root_atlas.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCatalogue*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldExceptionalRechart.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/archive-eleven-field-shard.py
@@ -119,7 +123,8 @@ jobs:
           root=research/math-fleet/workers/w50/runs/20261204-erdos132
           git rev-parse HEAD > receipt/source.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
-          cp work/*.lean work/*.olean formal/
+          cp work/*.lean work/*.olean* formal/
+          find work -maxdepth 1 -name '*.ir' -exec cp -t formal/ {} +
           cp "$root"/finite/{SpectrumIrreducibility,SpectrumFields,SpectrumFieldList,FourCoefficientReal,SmallFieldPullback,NormalizedFieldList,FieldPairIndices,FieldRegisteredData}.lean formal/
           cp "$root"/finite/{FieldReparam,FieldReparamMatch,FieldPrimitive}.lean formal/
           cp "$root/certificates/eleven-core/FieldReparamData.lean" formal/
@@ -193,4 +198,61 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-original-field-table-agreement-${{ matrix.shard }}
+          path: receipt/
+  atlas:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify all 165 canonical words against the four original grades
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          cert="$root/certificates/eleven-core"
+          node "$cert/emit_root_atlas.mjs"
+          git diff --exit-code -- "$cert/root-atlas"
+          mkdir receipt
+          git rev-parse HEAD > receipt/source.txt
+          git -C formal rev-parse HEAD > receipt/formal-project.txt
+          python3 "$root/checks/restore_field_shards.py" formal receipt
+          cp "$cert/root-atlas"/*.lean formal/
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          blocks=(FieldAtlas[0-9]*.lean)
+          test "${#blocks[@]}" = 22
+          lake env python3 "../$root/checks/grade-eleven-fields.py" FieldAtlasCases "${blocks[@]%.lean}" FieldRootAtlas
+          sha256sum FieldAtlas*.lean FieldAtlas*.olean FieldRootAtlas.{lean,olean} > ../receipt/atlas-sha256sums.txt
+          files=(FieldAtlas*.lean FieldAtlas*.olean* FieldRootAtlas.lean FieldRootAtlas.olean*)
+          tar --zstd -cf ../receipt/atlas-compiled.tar.zst "${files[@]}"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-eleven-root-atlas
           path: receipt/

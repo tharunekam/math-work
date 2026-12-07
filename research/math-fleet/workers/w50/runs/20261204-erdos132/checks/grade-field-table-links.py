@@ -35,7 +35,7 @@ for source in sources[5:]:
     namespace = re.search(r'^namespace (\S+)$', data, re.M)[1]
     for theorem in re.findall(r'^theorem (\w+_(?:covered|checked))\s*:', data, re.M):
         audit.append(namespace + '.' + theorem)
-audit_file = work / 'OriginalTableAxioms.lean'
+audit_file = work / f'OriginalTableAxioms{shard}.lean'
 audit_file.write_text(''.join('import '+m+'\n' for m in imports) + '\n' +
                       ''.join('#print axioms '+s+'\n' for s in audit))
 assert audit
