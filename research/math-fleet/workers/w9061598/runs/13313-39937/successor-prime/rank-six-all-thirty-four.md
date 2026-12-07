@@ -1,0 +1,11 @@
+# Every exceptional rank-six forest profile requires 34 additional simple primes below 2^59
+
+Use the simultaneous 13313/39937 hypotheses and the exceptional 10321 rank-six family represented by the seed masks in `../global/rank-six-singleton-tail.js`. Besides the seven fixed core simple primes, every admissible profile contains at least 34 simple primes less than 2^59.
+
+The preceding rank-six forest has 36,620 completed selections of 34 below 2^50. The 562 terminal 33-entry prefixes and the 54 named 33-entry extensions from the remaining 32-entry prefixes give 616 cases for a 34th prime. The complete 4r−1 and 16r−1 exclusions from the 63-prime calculation establish that an actual 33rd prime required below 2^54 cannot be missing from these extensions. The reciprocal and saturation arguments apply to the initial forest without an assumption on the final support size.
+
+The repeated prime r is greater than 2^50, and any simple root involving r is at least 2^55. We use these two previously verified floors in the reciprocal tail. The exceptional fixed mark 10321 has exponent divisible by 512, as established in `../global/Dyadic10321.md`. Hence using 10321^6 as a lower bound on its prime power is admissible and improves the old conservative 10321^4 abundance correction. This matters on row 564.
+
+Five candidate rows already have uncorrected normalized abundance at least one, which makes equality impossible after including the remaining strictly increasing factors. For each of the other 611 rows the lower shortfall exceeds the upper reciprocal contribution if every remaining simple exceeds the indicated cutoff. Of them, 534 force another prime below 2^51, 33 more below 2^52, 27 more below 2^53, eight more below 2^54, two more below 2^55, and six more below 2^56. The last row, number 564, gives the lower shortfall 2,205,506,505 versus the upward bound 1,410,755,039 at 2^59−1, both scaled by 10^26. This accounts for every case.
+
+The established total-support lower bound for this exceptional rank-six family is 63. The new result locates 34 additional low simple primes in every branch. It supplies a stronger input toward the next total-support bound. Run `node replay-rank-six-all-thirty-four.cjs` to reproduce all 616 rows and directed comparisons.
