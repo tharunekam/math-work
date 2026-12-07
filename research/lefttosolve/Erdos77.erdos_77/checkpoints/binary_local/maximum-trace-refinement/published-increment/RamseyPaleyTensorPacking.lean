@@ -73,9 +73,10 @@ theorem packing_is_indicator (t : List Nat) : packing t=0 ∨ packing t=1 := by
   induction t with
   | nil => exact Or.inr rfl
   | cons v t ih =>
-    rcases ih with h|h <;> simp only [packing,h,Nat.mul_zero,Nat.mul_one]
-    · exact Or.inl rfl
-    · unfold retained
+    rcases ih with h|h
+    · exact Or.inl (by simp only [packing,h,Nat.mul_zero])
+    · rw [packing,h,Nat.mul_one]
+      unfold retained
       split <;> simp
 
 
