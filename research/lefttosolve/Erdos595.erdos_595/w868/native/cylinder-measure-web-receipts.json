@@ -1,0 +1,120 @@
+{
+  "description": "Supplemental strict Lean elaboration, with source equality independently confirmed against the committed raw files.",
+  "worker": "w868",
+  "problem": "Erdos595.erdos_595",
+  "root_verified": false,
+  "checks": [
+    {
+      "schema_version": 1,
+      "problem_id": "Erdos595.erdos_595",
+      "worker": "w868",
+      "recorded_at": "2026-12-07 07:23:30 UTC",
+      "source_path": "research/math-fleet/workers/w868/experiments/CylinderApproximation.lean",
+      "source_sha256": "f26acfb5104e1e8bf354bc043ece43973405b5e404e30db5e78797bf3c2ef421",
+      "compiler": "4.37.0-rc2",
+      "verification_method": "Lean web editor, warningAsError and exact clipboard readback",
+      "input_equals_source": true,
+      "errors": 0,
+      "warnings": 0,
+      "passed": true,
+      "pinned_4_33_1_verified": false,
+      "root_verified": false,
+      "declarations": [
+        {
+          "declaration": "W868.CylinderApproximation.finite_approximation",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.CylinderApproximation.high_density_atom",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostic_transcript": "- iframe:\n  - generic \"mathlib-release.lean:1:0   \":\n    - text: mathlib-release.lean:1:0\n    - generic \"Updating ...\": \n    - generic \"Pin state to top\": \n  - generic: \n  - text:  No info found.\n  - generic \"All Messages (  2)  \":\n    - text: All Messages (\n    - generic: \n    - text: 2)\n    - generic \"Sort by message location\": \n  - generic \"mathlib-release.lean:93:0 \":\n    - text: mathlib-release.lean:93:0\n  - text: \"'W868.CylinderApproximation.finite_approximation' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:94:0 \":\n    - text: mathlib-release.lean:94:0\n  - text: \"'W868.CylinderApproximation.high_density_atom' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - button \"Restart File\":\n    - generic: Restart File\n- alert\n- alert",
+      "statement": "In a finite measure on an arbitrary Boolean product with the product sigma algebra, every positive measurable event has conditional density greater than 11/12 on some positive atom of a finite coordinate restriction. The approximation theorem preceding it works for arbitrary measurable coordinate spaces.",
+      "source_commit": "ddbd9a3acee6b1b06c820d2975f57ee17e53de2b",
+      "raw_github_readback_equals_source": true
+    },
+    {
+      "schema_version": 1,
+      "problem_id": "Erdos595.erdos_595",
+      "worker": "w868",
+      "recorded_at": "2026-12-07 07:17:51 UTC",
+      "source_path": "research/math-fleet/workers/w868/experiments/ResidualProduct.lean",
+      "source_sha256": "f631067341dbdeb4323075d91c96d91f6db7716f05dfcec96489924b31928743",
+      "verification_input": "import Mathlib.Probability.Independence.InfinitePi\nimport Mathlib.MeasureTheory.Measure.Real\nimport Mathlib.Tactic.Linarith\n\nset_option autoImplicit false\nset_option warningAsError true\n\nnamespace W868.ResidualMeasure\n\nopen MeasureTheory Set\n\nvariable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsFiniteMeasure μ]\n\nprivate theorem local_error (A D C : Set Ω) :\n    μ.real (A ∩ C) ≤ μ.real (D ∩ C) + μ.real ((A ∩ C) \\ D) := by\n  have cover : A ∩ C ⊆ (D ∩ C) ∪ ((A ∩ C) \\ D) := by\n    intro x hx\n    by_cases hd : x ∈ D\n    · exact Or.inl ⟨hd, hx.2⟩\n    · exact Or.inr ⟨hx, hd⟩\n  exact (measureReal_mono cover).trans (measureReal_union_le _ _)\n\ntheorem transfer_density {A D C G : Set Ω} {p ε : ℝ} (inside : G ⊆ C)\n    (positive : 0 < μ.real G)\n    (dense : 11 / 12 * μ.real C < μ.real (A ∩ C))\n    (loss : μ.real ((A ∩ C) \\ D) ≤ ε) (gain : μ.real ((D ∩ C) \\ A) ≤ ε)\n    (accuracy : 48 * ε ≤ μ.real G)\n    (center : μ.real (D ∩ C) = p * μ.real C)\n    (joint : μ.real (D ∩ G) = p * μ.real G) :\n    7 / 8 * μ.real G < μ.real (A ∩ G) := by\n  have order : μ.real G ≤ μ.real C := measureReal_mono inside\n  have cpos : 0 < μ.real C := lt_of_lt_of_le positive order\n  have first := local_error μ A D C\n  rw [center] at first\n  have comparison : (43 / 48 : ℝ) * μ.real C < p * μ.real C := by linarith\n  have bound : (43 / 48 : ℝ) < p := (mul_lt_mul_iff_left₀ cpos).mp comparison\n  have smaller : (D ∩ G) \\ A ⊆ (D ∩ C) \\ A := by\n    intro x hx\n    exact ⟨⟨hx.1.1, inside hx.1.2⟩, hx.2⟩\n  have second := local_error μ D A G\n  rw [joint] at second\n  have last : μ.real ((D ∩ G) \\ A) ≤ ε := (measureReal_mono smaller).trans gain\n  have scaled := mul_lt_mul_of_pos_right bound positive\n  linarith\n\ntheorem sixfold_mass {G : Set Ω} (A : Fin 6 → Set Ω)\n    (measG : MeasurableSet G) (measA : ∀ i, MeasurableSet (A i))\n    (dense : ∀ i, 7 / 8 * μ.real G < μ.real (A i ∩ G)) :\n    μ.real G / 4 ≤ μ.real (G ∩ ⋂ i, A i) := by\n  classical\n  have bad : ∀ i, μ.real (G \\ A i) ≤ μ.real G / 8 := by\n    intro i\n    have same : G \\ A i = G \\ (A i ∩ G) := by ext x; simp\n    rw [same, measureReal_sdiff (inter_subset_right : A i ∩ G ⊆ G) ((measA i).inter measG)]\n    linarith [dense i]\n  have badUnion := measureReal_iUnion_fintype_le (μ := μ) (fun i : Fin 6 => G \\ A i)\n  have badSum : (∑ i : Fin 6, μ.real (G \\ A i)) ≤ ∑ _i : Fin 6, μ.real G / 8 :=\n    Finset.sum_le_sum fun i _ => bad i\n  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,\n    Nat.cast_ofNat] at badSum\n  have cover : G ⊆ (G ∩ ⋂ i, A i) ∪ (⋃ i, G \\ A i) := by\n    intro x hx\n    by_cases all : ∀ i, x ∈ A i\n    · exact Or.inl ⟨hx, mem_iInter.mpr all⟩\n    · obtain ⟨i, hi⟩ := Classical.not_forall.mp all\n      exact Or.inr (mem_iUnion.mpr ⟨i, hx, hi⟩)\n  have total := (measureReal_mono (μ := μ) cover).trans (measureReal_union_le _ _)\n  linarith\n\ntheorem sixfold_positive_of_approximations {G : Set Ω}\n    (A C D : Fin 6 → Set Ω) (p : Fin 6 → ℝ) (ε : ℝ)\n    (measG : MeasurableSet G) (measA : ∀ i, MeasurableSet (A i))\n    (inside : ∀ i, G ⊆ C i) (positive : 0 < μ.real G)\n    (dense : ∀ i, 11 / 12 * μ.real (C i) < μ.real (A i ∩ C i))\n    (loss : ∀ i, μ.real ((A i ∩ C i) \\ D i) ≤ ε)\n    (gain : ∀ i, μ.real ((D i ∩ C i) \\ A i) ≤ ε)\n    (accuracy : 48 * ε ≤ μ.real G)\n    (center : ∀ i, μ.real (D i ∩ C i) = p i * μ.real (C i))\n    (joint : ∀ i, μ.real (D i ∩ G) = p i * μ.real G) :\n    0 < μ.real (G ∩ ⋂ i, A i) := by\n  have estimate := sixfold_mass μ A measG measA (fun i =>\n    transfer_density μ (inside i) positive (dense i) (loss i) (gain i)\n      accuracy (center i) (joint i))\n  linarith\n\nend W868.ResidualMeasure\n\n#print axioms W868.ResidualMeasure.transfer_density\n#print axioms W868.ResidualMeasure.sixfold_mass\n#print axioms W868.ResidualMeasure.sixfold_positive_of_approximations\n\nset_option autoImplicit false\nset_option warningAsError true\n\nnamespace W868.ResidualProduct\n\nopen MeasureTheory ProbabilityTheory Set\n\nvariable {I : Type*} {X : I → Type*} [∀ i, MeasurableSpace (X i)]\n    (P : (i : I) → Measure (X i)) [∀ i, IsProbabilityMeasure (P i)]\n\n/-- The event that the restriction to S belongs to a prescribed measurable set. -/\ndef cylinder (S : Set I) (U : Set ((i : S) → X i)) : Set ((i : I) → X i) :=\n  (fun (x : (i : I) → X i) (j : S) => x j.val) ⁻¹' U\n\ntheorem measurable_cylinder (S : Set I) {U : Set ((i : S) → X i)}\n    (hU : MeasurableSet U) : MeasurableSet (cylinder S U) :=\n  (Measurable.of_eval fun (i : S) => measurable_pi_apply i.val) hU\n\ntheorem disjoint_cylinders (S T : Set I) (disj : Disjoint S T)\n    {U : Set ((i : S) → X i)} {V : Set ((i : T) → X i)}\n    (hU : MeasurableSet U) (hV : MeasurableSet V) :\n    (Measure.infinitePi P).real (cylinder S U ∩ cylinder T V) =\n      (Measure.infinitePi P).real (cylinder S U) * (Measure.infinitePi P).real (cylinder T V) := by\n  have coords : iIndepFun (fun (i : I) (x : (j : I) → X j) => x i) (Measure.infinitePi P) :=\n    iIndepFun_infinitePi (X := fun i => @id (X i)) (fun _ => measurable_id)\n  have split := coords.indepFun_set S T disj (fun i => measurable_pi_apply i)\n  exact (congrArg ENNReal.toReal (split.measure_inter_preimage_eq_mul U V hU hV)).trans\n    ENNReal.toReal_mul\n\n/-- Six edge events have a joint realization when their approximations depend on\ncoordinates disjoint from both the center and the common refinement. -/\ntheorem sixfold_cylinders (a : Fin 6 → Set ((i : I) → X i))\n    (center star : Fin 6 → Set I) (joint : Set I)\n    (c : (i : Fin 6) → Set ((j : center i) → X j))\n    (d : (i : Fin 6) → Set ((j : star i) → X j)) (g : Set ((j : joint) → X j))\n    (ε : ℝ)\n    (ha : ∀ i, MeasurableSet (a i)) (hc : ∀ i, MeasurableSet (c i))\n    (hd : ∀ i, MeasurableSet (d i)) (hg : MeasurableSet g)\n    (sc : ∀ i, Disjoint (star i) (center i)) (sj : ∀ i, Disjoint (star i) joint)\n    (inside : ∀ i, cylinder joint g ⊆ cylinder (center i) (c i))\n    (positive : 0 < (Measure.infinitePi P).real (cylinder joint g))\n    (dense : ∀ i, 11 / 12 * (Measure.infinitePi P).real (cylinder (center i) (c i)) <\n      (Measure.infinitePi P).real (a i ∩ cylinder (center i) (c i)))\n    (loss : ∀ i, (Measure.infinitePi P).real\n      ((a i ∩ cylinder (center i) (c i)) \\ cylinder (star i) (d i)) ≤ ε)\n    (gain : ∀ i, (Measure.infinitePi P).real\n      ((cylinder (star i) (d i) ∩ cylinder (center i) (c i)) \\ a i) ≤ ε)\n    (accuracy : 48 * ε ≤ (Measure.infinitePi P).real (cylinder joint g)) :\n    0 < (Measure.infinitePi P).real (cylinder joint g ∩ ⋂ i, a i) :=\n  W868.ResidualMeasure.sixfold_positive_of_approximations (Measure.infinitePi P) a\n    (fun i => cylinder (center i) (c i)) (fun i => cylinder (star i) (d i))\n    (fun i => (Measure.infinitePi P).real (cylinder (star i) (d i))) ε\n    (measurable_cylinder joint hg) ha inside positive dense loss gain accuracy\n    (fun i => disjoint_cylinders P _ _ (sc i) (hd i) (hc i))\n    (fun i => disjoint_cylinders P _ _ (sj i) (hd i) hg)\n\nend W868.ResidualProduct\n\n#print axioms W868.ResidualProduct.measurable_cylinder\n#print axioms W868.ResidualProduct.disjoint_cylinders\n#print axioms W868.ResidualProduct.sixfold_cylinders\n",
+      "verification_input_sha256": "f67a6ecd2608639c53f8806dbf744e3ae3cdd087ded74e580859222d5a5e57a0",
+      "dependency": "research/math-fleet/workers/w868/experiments/ResidualMeasure.lean",
+      "dependency_sha256": "668a32cfaf24d3fd8bf4efba51f90161f47f11cc50e4582a33058d8e9c331787",
+      "compiler": "4.37.0-rc2",
+      "verification_method": "Lean web editor strict elaboration; dependency body followed by the new module body, and the explicit Mathlib imports for both",
+      "input_exactly_read_back": true,
+      "errors": 0,
+      "warnings": 0,
+      "passed": true,
+      "pinned_4_33_1_verified": false,
+      "root_verified": false,
+      "declarations": [
+        {
+          "declaration": "W868.ResidualMeasure.transfer_density",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.ResidualMeasure.sixfold_mass",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.ResidualMeasure.sixfold_positive_of_approximations",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.ResidualProduct.measurable_cylinder",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.ResidualProduct.disjoint_cylinders",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "declaration": "W868.ResidualProduct.sixfold_cylinders",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "diagnostic_transcript": "- iframe:\n  - generic \"mathlib-release.lean:1:0   \":\n    - text: mathlib-release.lean:1:0\n    - generic \"Updating ...\": \n    - generic \"Pin state to top\": \n  - generic: \n  - text:  No info found.\n  - generic \"All Messages (  6)  \":\n    - text: All Messages (\n    - generic: \n    - text: 6)\n    - generic \"Sort by message location\": \n  - generic \"mathlib-release.lean:88:0 \":\n    - text: mathlib-release.lean:88:0\n  - text: \"'W868.ResidualMeasure.transfer_density' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:89:0 \":\n    - text: mathlib-release.lean:89:0\n  - text: \"'W868.ResidualMeasure.sixfold_mass' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:90:0 \":\n    - text: mathlib-release.lean:90:0\n  - text: \"'W868.ResidualMeasure.sixfold_positive_of_approximations' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:150:0 \":\n    - text: mathlib-release.lean:150:0\n  - text: \"'W868.ResidualProduct.measurable_cylinder' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:151:0 \":\n    - text: mathlib-release.lean:151:0\n  - text: \"'W868.ResidualProduct.disjoint_cylinders' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - generic \"mathlib-release.lean:152:0 \":\n    - text: mathlib-release.lean:152:0\n  - text: \"'W868.ResidualProduct.sixfold_cylinders' depends on axioms: [\"\n  - generic: propext\n  - text: \",\"\n  - generic: Classical.choice\n  - text: \",\"\n  - generic: Quot.sound\n  - text: \"]\"\n  - button \"Restart File\":\n    - generic: Restart File\n- alert\n- alert",
+      "statement": "On an arbitrary product of probability spaces, disjoint coordinate supports give exact cylinder independence. For six edge events this supplies both multiplicative probabilities needed by the density transfer, implying a positive common realization under the explicit approximation and accuracy hypotheses.",
+      "source_commit": "bb018cd452db74643571fa495009b34e9cb74cb6",
+      "raw_github_readback_equals_source": true
+    }
+  ]
+}
