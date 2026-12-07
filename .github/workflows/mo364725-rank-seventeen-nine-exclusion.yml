@@ -42,6 +42,8 @@ jobs:
           test "$(git hash-object SeventeenNineExclusion.lean)" = 32cd7fa234b817b4785b3e54bcfb07939de2b2c5
           sha256sum SeventeenNineExclusion.lean ORDER-SEVENTEEN-NINE-EXCLUSION.md CHECK.json checkNineExclusion.js > ../../../../../results/SHA256SUMS
           test "$(git hash-object checkNineExclusion.js)" = 2fb6537a75c7b6d255e9e1819dea2485b4edb2ec
+          test "$(git hash-object CHECK.json)" = c70e1693805239a75384d04165f8ca3b3783d024
+          test "$(git hash-object ORDER-SEVENTEEN-NINE-EXCLUSION.md)" = 76865cf6c137b045de086372de6a9495b26d324d
           node checkNineExclusion.js | tee ../../../../../results/local-check.txt
           diff -u CHECK.json ../../../../../results/local-check.txt
           cd ../../../../..
