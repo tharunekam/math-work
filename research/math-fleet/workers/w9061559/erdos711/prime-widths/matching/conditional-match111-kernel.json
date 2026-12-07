@@ -1,0 +1,51 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "base_setup_sha256": "92e638bb8eed6ffe9660ba340b8fb9665ec2d1328501e55af6e511d9352c4ede",
+  "compile_args": [
+    "--setup=setup.json",
+    "-j1",
+    "-M2200",
+    "-o",
+    "NAME.olean",
+    "-i",
+    "NAME.ilean",
+    "NAME.lean"
+  ],
+  "status": "Kernel-checked implication from the explicit finite Hall estimate, conditional on that estimate.",
+  "public_imports": "The two prerequisite modules expose the repaired source declarations under public module headers. The bridge source is compiled unchanged.",
+  "replay": "replay_conditional_matching.py",
+  "replay_sha256": "8c35bd36a766bdcb640565614f9d089af0fa80c6bbe06a7d77269543cacee75f",
+  "runs": [
+    {
+      "module": "HallReflection",
+      "original_sha256": "4c55076701e9f619a70c4cb44ab9e83939efe6f5bc0b0564045e692a8d526fd2",
+      "compiled_sha256": "a7109430349758efb7c30a3d47881d156d968d07c4930f11160d1b93e53a4c50",
+      "output_olean_sha256": "0e616671dfbbf560f2c096f71aa042c221c28b7fdf7596a0ddb51204c4e13db0",
+      "setup_sha256": "b0db80b44c692930ba433dcbb0756378520739a5799f78f1076d85be7e1cabbb",
+      "exit_code": 0,
+      "seconds": 2.66,
+      "stdout": "'PrimeWidth.Hall.passes_sound' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "PrimeBitSlots",
+      "original_sha256": "4a65ea2a77a0cd62d046e9f04f2e0262922666c7785df17cb92ab7aef770fff0",
+      "compiled_sha256": "82e44137c84c7c0bc7595521966c325d57d442770b6f60e367d28232423c8376",
+      "output_olean_sha256": "9527f641ad79f9e9a3e9c72afe856c8698f1a97fcfa6e4cccb9f331b13dfe8d7",
+      "setup_sha256": "121e89cef7ac29cc643953cabeb2a11f48d9743422fbc655a5b2a0c031511af2",
+      "exit_code": 0,
+      "seconds": 2.33,
+      "stdout": "PrimeBitSlots.lean:22:6: warning: This simp argument is unused:\n  beq_iff_eq\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [encode, Nat.testBit_or, Nat.testBit_two_pow, Bool.or_eq_true_iff, decide_eq_true_eq, ih,\n    List.mem_cons]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'PrimeWidth.BitSlots.uniform_hall' depends on axioms: [propext, Quot.sound]\n'PrimeWidth.BitSlots.slots_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeWidth.BitSlots.neighbor_spec' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "Prime59MatchingConditional",
+      "original_sha256": "f111f1ffd3eafb7b58c12d3aa7ac19519f6f4101bdaec792cd650e7a74cc2f5c",
+      "compiled_sha256": "f111f1ffd3eafb7b58c12d3aa7ac19519f6f4101bdaec792cd650e7a74cc2f5c",
+      "output_olean_sha256": "c4b10ccaae1fbcb6f4edb147ec347ab4c028598696b74026195c70e625c3271a",
+      "setup_sha256": "22e741092654a6ae6d77b6aabc9ffe0d74197b3f49273efe29e3d56d3c664ea9",
+      "exit_code": 0,
+      "seconds": 23.78,
+      "stdout": "'PrimeWidth.Conditional59.match111' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
