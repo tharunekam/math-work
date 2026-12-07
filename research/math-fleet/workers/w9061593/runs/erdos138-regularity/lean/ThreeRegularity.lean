@@ -37,7 +37,7 @@ theorem quantitative_three (χ : ℕ → Fin 2) :
       _ ≤ (M : ℝ)^(1/2^45 : ℝ) := Real.rpow_le_rpow_of_exponent_le hMone dyadic_gain_le
       _ ≤ _ := hlen
     exact Or.inr ⟨V,hnext i hi M V.len hM hθlen,
-      (add_le_add_left dyadic_gain_le _).trans hdens⟩
+      (add_le_add (le_refl (density ψ M)) dyadic_gain_le).trans hdens⟩
 
 
 /-- The witnesses for the case of three terms in the registered local regularity assertion. -/
