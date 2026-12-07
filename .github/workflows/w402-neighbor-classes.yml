@@ -1,0 +1,47 @@
+name: Verify canonical twin-class neighbor selection and simultaneous placement
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-neighbor-classes.yml'
+      - 'research/math-fleet/workers/w402/unseeded-pair/classes-check/kernel-inputs.json'
+      - 'research/math-fleet/workers/w402/unseeded-pair/classes-check/stage.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/local-balls
+            research/math-fleet/workers/w402/physical-replay
+            research/math-fleet/workers/w402/unseeded-pair
+            research/math-fleet/workers/w402/ranked-advice
+      - name: Verify the pinned x86_64 Linux Lean release
+        run: |
+          set -eu
+          test "$(uname -m)" = x86_64
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get -qq update && apt-get -qq install -y zstd; else sudo apt-get -qq update && sudo apt-get -qq install -y zstd; fi
+          fi
+          archive="$RUNNER_TEMP/ball-lean.tar.zst"
+          curl --fail --location --retry 2 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst" -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check exact neighbor selection and retained vertex image
+        run: |
+          set -eu
+          python3 research/math-fleet/workers/w402/unseeded-pair/classes-check/stage.py stage
+          python3 stage/local-balls/verify_modules.py "$(command -v lean)" graph-receipts
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-neighbor-classes-${{ github.sha }}
+          path: graph-receipts/
+          if-no-files-found: warn

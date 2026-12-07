@@ -1,0 +1,120 @@
+{
+  "EndpointProgram": {
+    "path": "physical-replay/EndpointProgram.lean",
+    "sha256": "7ad115b5657dca71de72146e454075ac72baf50b17da6f56efd2382959eee577",
+    "exports": [
+      "W402.GrowthProgram.check_sound"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "EndpointPlacement": {
+    "path": "physical-replay/EndpointPlacement.lean",
+    "sha256": "87f352b7a0b9743d19a3fa3f7bd94f44a0a56839b69dd8482b84e78ff20697a8",
+    "exports": [
+      "W402.GrowthProgram.adjacent_add",
+      "W402.GrowthProgram.Placement.named",
+      "W402.GrowthProgram.Placement.fresh"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ]
+  },
+  "TwinExchange": {
+    "path": "ranked-advice/TwinExchange.lean",
+    "sha256": "20e4991fc3ac604d3c5fc163c10bed002137301d945ceeb08bf4cf2c5655283d",
+    "exports": [
+      "W402.RankedAdvice.transpose_edges",
+      "W402.RankedAdvice.Placement.exchange",
+      "W402.RankedAdvice.Placement.exchange_representative"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "MarkedTwins": {
+    "path": "physical-replay/MarkedTwins.lean",
+    "sha256": "d1a5c6ef4a9966815a35e7e219a96ead2d3992188143dbb2af99acb37ace5c20",
+    "exports": [
+      "W402.GrowthProgram.Placement.swapTwins"
+    ],
+    "imports": [
+      "EndpointPlacement",
+      "TwinExchange"
+    ]
+  },
+  "TwinPrefix": {
+    "path": "unseeded-pair/TwinPrefix.lean",
+    "sha256": "b897158d719b20350bc55d517db7c804e607a653657b65de59ab7c251b69363a",
+    "exports": [
+      "W402.RankedAdvice.Shuffles.widen",
+      "W402.RankedAdvice.Shuffles.fixed",
+      "W402.RankedAdvice.prefix_covers"
+    ],
+    "imports": [
+      "TwinExchange"
+    ]
+  },
+  "MarkedPrefix": {
+    "path": "unseeded-pair/MarkedPrefix.lean",
+    "sha256": "40330a87f772f9e01d7101a6add76e913bd862a4f0d6d98a47f9bf301f61a632",
+    "exports": [
+      "W402.GrowthProgram.Placement.of_shuffles",
+      "W402.GrowthProgram.Placement.realize_prefix"
+    ],
+    "imports": [
+      "MarkedTwins",
+      "TwinPrefix"
+    ]
+  },
+  "NeighborBundles": {
+    "path": "physical-replay/NeighborBundles.lean",
+    "sha256": "9d79266b0fffe915cf2ab3012975d73bd2843b804e0beb2757d9020f82139695",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.Choice.mem",
+      "W402.GrowthProgram.NeighborBundles.covers",
+      "W402.GrowthProgram.NeighborBundles.place_named"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "PlacedBundle": {
+    "path": "physical-replay/PlacedBundle.lean",
+    "sha256": "89e5758ed1faa8f2601cdb6078d322aadedfdd9a7cfff6614e4da68ac0159d41",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.addNamed_size",
+      "W402.GrowthProgram.NeighborBundles.place_fresh_list",
+      "W402.GrowthProgram.NeighborBundles.place_bundle"
+    ],
+    "imports": [
+      "NeighborBundles"
+    ]
+  },
+  "MarkedClasses": {
+    "path": "unseeded-pair/MarkedClasses.lean",
+    "sha256": "a14b2592da4d82581f32e0d70a9fb484e0bed977e46f31d741230f63870fb153",
+    "exports": [
+      "W402.RankedAdvice.Shuffles.bounded",
+      "W402.GrowthProgram.Placement.prefix_with_image",
+      "W402.GrowthProgram.Placement.realize_classes"
+    ],
+    "imports": [
+      "MarkedPrefix"
+    ]
+  },
+  "CanonicalBundle": {
+    "path": "unseeded-pair/CanonicalBundle.lean",
+    "sha256": "567f2fba27694cae0eb139e0a9946413f7ff0ab00ca22d46b2ffb6bd93a9c3a4",
+    "exports": [
+      "W402.GrowthProgram.prefix_choice",
+      "W402.GrowthProgram.selected_mem",
+      "W402.GrowthProgram.Placement.canonical_bundle"
+    ],
+    "imports": [
+      "MarkedClasses",
+      "PlacedBundle"
+    ]
+  }
+}
