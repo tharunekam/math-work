@@ -1,0 +1,94 @@
+module
+
+public import W51TwoSpikeCover
+
+@[expose] public section
+namespace W51.Catalogue17x28
+open Ruliology.CellularAutomata.Rule30MassCounterexamples (cut)
+open Ruliology.CellularAutomata.Rule30MassCounterexamples.Suffix (row)
+open Ruliology.CellularAutomata.Rule30PeriodTwoMass (tr gstep)
+open Ruliology.CellularAutomata.Rule30SevenSpacedSpike.SevenSpikeGReplay (Tape Valid)
+open W51.TwoSpikeCover (Cover tape_leaf branch finish suffix_deadline)
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 120000
+
+private def tape : Tape := ⟨268566528, 448, 512, 0xe6c4008000035ce2fdb980039f81c29c0001d37883f58003a23c30b80001d13b63218001cafead2400037881b64d80003dcbdaa00001a936a29980009531fffc00023a5c2ed58001cdea475800029a9fc641800290d25dc400035e9ceded8000c76b368000039bcdb7b980037f44149c0003029e5df58003c5e9c6b800039b6eed2180033577cb240003a702e84d80015debe4a00001b2312899800104bd5dfc0002906b74d58003687851580001bef6d8418003ab01ebc400030c0677ed8000567988800003b6de65b98003b6c92a9c000129457bf58001a86d68b80001cd4cdb218002dcbac5240002c7c95e4d800006bdb2a000019476ba998003f8e5d7fc00039e0536d580026078ff58000177adae418001c6a5f5c40002834dd5ed8002afc08e800000a7a82fb98003116f3c9c000246d9f5f5800100ab7eb80002ef6255218002be81d32400005e7bb04d80008786aca00000ead870998001586b95fc00030fcc3cd58001dd3399580002979560418003134fa3c400036d489fed8003a5a680800001f96e7db98002cc52429c0002268903f580013465b0b8000122b5e3218003e7be2d2400021f9e364d800307e05aa0000334e32299800333d07ffc000269cbaed58003d89fc7580003133246418001d71addc40002bbeb6ded80027796b68000020c6437b98003f743949c00006f92ddf58002cef446b8000375a56d2180014ab84b2400021690684d8002ae1364a0000360e0a89980013b3eddfc0003760bf4d58003bd4dd1580003202658418001d07b6bc400030df9f7ed80022bbc088000007f31e5b98003b570aa9c00023875fbf58003cd8ee8b800039d195b218003380045240001896dde4d800340cc32a0000223a93a998002215c57fc0001659fb6d58000a3607f58000363b62e418003574575c40001ea6b55ed800309630e800002e219afb98002414fbc9c00032fa775f58003f717feb8000004bcd521800329f353240000a40e304d8000056b2ca000026058f0998002771f15fc000116a5bcd58003c9ec195800038370e04180022e9a23c40002aefc1fed8002b80800800002c276fdb98000f225c29c0000b3dc83f58002725030b80003ac576321800233a2ad240000a7ddb64d80032f97daa0000311f2a2998000fe9dfffc00013af82ed58000eae647580003968bc6418000b5be5dc400010860eded800332b73680000312f9b7b980015d88149c0001013a5df580027c35c6b80001e902ed218001ed23cb240000c8aee84d8000ebdfe4a0000055fd289980016d215dfc0002085f74d58003216c51580003a27ad841800263bdebc4000188e277ed8002c33588800000f5d265b98003f80d2a9c000031397bf58003d15968b800024de0db218001b306c5240002297d5e4d80006669b2a00001dbc2ba9980027c21d7fc000377e136d580026a44ff5800025ab1ae418002c669f5c40003f7e1d5ed8003a5048e80000280dc2fb980009d2b3c9c00001995f5f580038d0f7eb800009fae5521800289edd3240003c357b04d8003b012aca00000819c709980030b9795fc000075603cd5800022c799580002d63960418001f52ba3c400012e7c9fed80031eb28080000247527db98001853e429c0000d5a503f580038341b0b80003fe99e321800145c22d240002fae2364d800139a45aa0000089b722998001b2247ffc00023847aed5800224abc7580001fee646418000c1beddc40001dedf6ded8003db72b680000260b037b980012a3f949c0003d52eddf580003b8046b800027f796d2180016f1c4b240000e86c684d8002b4df64a0000245f4a89980036f72ddfc00026447f4d580037361d1580001152a58418000503f6bc40001b43df7ed8000c1c0088000021be5e5b9800124c4aa9c00003ae1fbf58001812ae8b800030d255b218000aa9c452400013449de4d8003f4c832a00003bc053a998003ca9857fc00028d3bb6d58003978c7f580001c6622e4180012ea975c4000034cf55ed8000daef0e800000d5edafb980004b83bc9c0000f98b75f580038973feb80003d320d5218002d67f53240002817a304d8002b7372ca00003c234f0998003338315fc00002949bcd58001fd9019580001ceace0418002908623c40000a3481fed8001d97c00800001e85afdb980003ef9c29c00034b4083f58000eb2430b800026bc3632180000436ad240003bef9b64d80008743daa00002703ea2998000dbc9fffc0003cf242ed580002f02475800037ba7c64180032cda5dc400026c34eded8001693336800001f5c5b7b98001b2ac149c00021cf65df5800076d1c6b80000ac86ed218000b23fcb24000249bae84d80031d33e4a00003ef4928998002eba55dfc00003ae374d5800242f051580002fdbed8418003ecd9ebc40002d5ae77ed8001f6b188800002c2d665b98001b9612a9c00011d2d7bf58002157568b80003a5c4db21800331e2c5240000b3515e4d80019175b2a0000323aeba9980039c9dd7fc0003e2bd36d5800248b0ff5800035805ae4180000cadf5c4000188d5d5ed8002ffa88e80000362c02fb980034c473c9c0002ba91f5f580039bd37eb80000111a552180030f39d32400032043b04d8003e24eaca000022f0070998000092395fc0000e8f43cd58003f76b99580000252d604180009b87a3c4000110f09fed800123de8080000306667db98000b73a429c0000765103f58003344db0b80003017de3218003fde62d2400039a86364d80011d285aa00000f4fb22998002ebe87ffc00000db3aed580036457c7580001697a46418000e122ddc40003a6a36ded800207aeb6800003586c37b9800053cb949c000072faddf58001879c46b80000441d6d2180016d004b2400013228684d8003472b64a000027c28a8998002bbe6ddfc00023523f4d580030395d1580002c35e58418002b2336bc400022eb1f7ed80028ed4088000010ef9e5b980019a38aa9c0003305dfbf58002dcb6e8b80003ce015b2180036788452400030dd5de4d8003504432a00001e3313a998002bb2457fc0001d877b6d580034c487f580002b26e2e418001801d75c400012c9355ed8000f93b0e8000007731afb98002d177bc9c0000956f75f58000e9effeb800006464d5218000c8ab53240001d036304d8002fba32ca00002b740f09980005cc715fc000098fdbcd58000e134195800003908e0418002f64223c40000f0941fed8000b1f00080000212eefdb98002caddc29c0000c60483f58002bfc830b8000182af632180018eeaad2400001ea5b64d80034f9fdaa00002147aa29980018665fffc000256c02ed58000ec0e47580003bcd3c641800380565dc4000060a8eded8000bf2f36800001fd51b7b980035fc0149c0002e9525df5800392edc6b8000004caed218001c90bcb240002c6d6e84d800151e7e4a00000f30528998002d3595dfc0001f8d774d580038e04515800019932d84180035845ebc4000377ea77ed8000165d88800003e59a65b98000f2652a9c000142917bf58000310168b80002dc68db218002c37ec5240003a2c55e4d80016561b2a00003839aba998001b339d7fc0003f09936d58003bf8cff5800030c19ae418001b381f5c400032459d5ed8003dacc8e8000014b342fb98003b7a33c9c0003837df5f5800303777eb800027e9655218001a5f5d3240002b08fb04d800184baaca000003c247099800248bf95fc0003f1983cd580006c3f995800026621604180037563a3c40001dd849fed8000292a808000002f5a7db980024476429c00027d5d03f580012fe9b0b80002a331e321800364ba2d240000181a364d80004c6c5aa00000efef22998001ee7c7ffc0000c7ffaed580022283c75800021c2e46418002e2e6ddc40001c8576ded800250aab6800001c63837b98000d777949c00009706ddf58001622846b800003c416d218002df844b2400001db4684d8000348764a00001695ca8998000700addfc0000a8aff4d580014f39d1580000acd25841800102576bc400035955f7ed800091e8088000027eade5b98003a96caa9c0002fa49fbf58002bdb2e8b8000141dd5b218001e334452400010a31de4d80024d6032a000027b5d3a998003afc057fc00012253b6d580021f447f5800033c5a2e418000999175c400033c1755ed8000c6970e8000035825afb98001547bbc9c00030b0375f5800198abfeb800010578d521800074075324000248a2304d8002cf7f2ca00001c14cf0998003593b15fc00001391bcd58001ff4819580001e114e0418001a73e23c4000025801fed800000040080000⟩
+
+private theorem sound : Valid tape := by
+  constructor <;> decide +kernel
+
+private theorem cover : Cover tape.q 31 0 1 :=
+  branch (a := 0) (p := 1)
+    (branch (a := 0) (p := 2)
+      (branch (a := 0) (p := 4)
+        (branch (a := 0) (p := 8)
+          (tape_leaf tape sound 31 0 16 3 (by decide) (by decide +kernel))
+          (branch (a := 8) (p := 16)
+            (branch (a := 8) (p := 32)
+              (branch (a := 8) (p := 64)
+                (tape_leaf tape sound 31 8 128 9 (by decide) (by decide +kernel))
+                (branch (a := 72) (p := 128)
+                  (branch (a := 72) (p := 256)
+                    (branch (a := 72) (p := 512)
+                      (tape_leaf tape sound 31 72 1024 15 (by decide) (by decide +kernel))
+                      (branch (a := 584) (p := 1024)
+                        (branch (a := 584) (p := 2048)
+                          (tape_leaf tape sound 31 584 4096 21 (by decide) (by decide +kernel))
+                          (branch (a := 2632) (p := 4096)
+                            (branch (a := 2632) (p := 8192)
+                              (branch (a := 2632) (p := 16384)
+                                (tape_leaf tape sound 31 2632 32768 31 (by decide) (by decide +kernel))
+                                (tape_leaf tape sound 31 19016 32768 29 (by decide) (by decide +kernel)))
+                              (branch (a := 10824) (p := 16384)
+                                (tape_leaf tape sound 31 10824 32768 29 (by decide) (by decide +kernel))
+                                (tape_leaf tape sound 31 27208 32768 30 (by decide) (by decide +kernel))))
+                            (tape_leaf tape sound 31 6728 8192 25 (by decide) (by decide +kernel))))
+                        (tape_leaf tape sound 31 1608 2048 19 (by decide) (by decide +kernel))))
+                    (tape_leaf tape sound 31 328 512 13 (by decide) (by decide +kernel)))
+                  (tape_leaf tape sound 31 200 256 12 (by decide) (by decide +kernel))))
+              (branch (a := 40) (p := 64)
+                (tape_leaf tape sound 31 40 128 9 (by decide) (by decide +kernel))
+                (branch (a := 104) (p := 128)
+                  (branch (a := 104) (p := 256)
+                    (branch (a := 104) (p := 512)
+                      (tape_leaf tape sound 31 104 1024 18 (by decide) (by decide +kernel))
+                      (tape_leaf tape sound 31 616 1024 15 (by decide) (by decide +kernel)))
+                    (tape_leaf tape sound 31 360 512 13 (by decide) (by decide +kernel)))
+                  (tape_leaf tape sound 31 232 256 12 (by decide) (by decide +kernel)))))
+            (branch (a := 24) (p := 32)
+              (branch (a := 24) (p := 64)
+                (tape_leaf tape sound 31 24 128 9 (by decide) (by decide +kernel))
+                (tape_leaf tape sound 31 88 128 11 (by decide) (by decide +kernel)))
+              (tape_leaf tape sound 31 56 64 6 (by decide) (by decide +kernel)))))
+        (branch (a := 4) (p := 8)
+          (tape_leaf tape sound 31 4 16 3 (by decide) (by decide +kernel))
+          (tape_leaf tape sound 31 12 16 2 (by decide) (by decide +kernel))))
+      (branch (a := 2) (p := 4)
+        (branch (a := 2) (p := 8)
+          (tape_leaf tape sound 31 2 16 2 (by decide) (by decide +kernel))
+          (tape_leaf tape sound 31 10 16 3 (by decide) (by decide +kernel)))
+        (tape_leaf tape sound 31 6 8 0 (by decide) (by decide +kernel))))
+    (branch (a := 1) (p := 2)
+      (branch (a := 1) (p := 4)
+        (tape_leaf tape sound 31 1 8 0 (by decide) (by decide +kernel))
+        (tape_leaf tape sound 31 5 8 0 (by decide) (by decide +kernel)))
+      (branch (a := 3) (p := 4)
+        (tape_leaf tape sound 31 3 8 0 (by decide) (by decide +kernel))
+        (tape_leaf tape sound 31 7 8 0 (by decide) (by decide +kernel))))
+
+/-- Every positive reference length gives a physical G-word violation by the recorded delay. -/
+theorem deadline (n : Nat) (hn : 0<n) :
+    ∃ d, d≤31 ∧ gstep (tr (row n 268566528)) (cut n+d)=false :=
+  finish (q := 268566528) cover (by decide +kernel) n hn
+
+/-- The same bound holds for every finite row with the same relevant suffix bits. -/
+theorem arbitrary_tail (n tail : Nat) (hn : 0<n)
+    (same : tail % 2^(31+1) = (268566528 : Nat) % 2^(31+1)) :
+    ∃ d, d≤31 ∧ gstep (tr (row n tail)) (cut n+d)=false :=
+  suffix_deadline deadline n tail hn same
+
+#print axioms deadline
+#print axioms arbitrary_tail
+end W51.Catalogue17x28
