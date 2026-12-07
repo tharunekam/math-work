@@ -77,8 +77,12 @@ function thirdFamily(j,upper,lane=0,lanes=1) {
  return {j,n,magnitude,cutoff:upper,lane,lanes,minimum:Number.isFinite(length)?length:null,minimizingRepresentatives:count,witness,normalizedCandidates:result.matrices,normalizedAccepted:result.accepted,entryBound:result.entryBound,traceBound:result.traceBound,constructiveUpper:j>=2?16*j+1:magnitude};
 }
 import {readFileSync} from 'node:fs';
-const packet=JSON.parse(readFileSync(new URL('borel-census/third-translation-family.json',import.meta.url),'utf8'));
-const j=Number(process.argv[2]), lane=process.argv.length>3?Number(process.argv[3]):null;
-if(!Number.isInteger(j)||j<1||j>7)throw Error('choose j=1,...,7; optional lane 0..3 at j=6 or 0..15 at j=7');
-const choices=packet.runs.filter(r=>r.j===j&&(lane===null||r.lane===lane));if(!choices.length)throw Error('no such lane');
-for(const r of choices){const actual=thirdFamily(r.j,r.cutoff,r.lane,r.lanes);for(const k of Object.keys(r))if(JSON.stringify(actual[k])!==JSON.stringify(r[k]))throw Error('mismatch '+k);console.log(JSON.stringify(actual));}
+import {pathToFileURL} from 'node:url';
+export {parabolicLiftLane,boundedLength};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  const packet=JSON.parse(readFileSync(new URL('borel-census/third-translation-family.json',import.meta.url),'utf8'));
+  const j=Number(process.argv[2]), lane=process.argv.length>3?Number(process.argv[3]):null;
+  if(!Number.isInteger(j)||j<1||j>7)throw Error('choose j=1,...,7; optional lane 0..3 at j=6 or 0..15 at j=7');
+  const choices=packet.runs.filter(r=>r.j===j&&(lane===null||r.lane===lane));if(!choices.length)throw Error('no such lane');
+  for(const r of choices){const actual=thirdFamily(r.j,r.cutoff,r.lane,r.lanes);for(const k of Object.keys(r))if(JSON.stringify(actual[k])!==JSON.stringify(r[k]))throw Error('mismatch '+k);console.log(JSON.stringify(actual));}
+}
