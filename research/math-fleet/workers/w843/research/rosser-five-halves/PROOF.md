@@ -1,6 +1,6 @@
 # An alternating sieve with a five-halves Jacobsthal exponent
 
-The proposed estimate is ∃ C, ∀ x ≥ 2, Y(x)^2 ≤ C*x^5. Its numerical first-discard bounds have been independently replayed. Eleven Lean modules give the ordered-prefix, error-sign, retained-divisor, shell-mass and rounding lemmas. Their native kernel check and the integration of the full dynamic program with the CRT interval estimate are pending. This result does not settle the nearly linear Erdős 687 conjecture.
+The proposed estimate is ∃ C, ∀ x ≥ 2, Y(x)^2 ≤ C*x^5. Its numerical first-discard bounds have been independently replayed. Twelve Lean modules give the ordered-prefix, error-sign, retained-divisor, shell-mass and rounding lemmas. Their native kernel check and the integration of the full dynamic program with the CRT interval estimate are pending. This result does not settle the nearly linear Erdős 687 conjecture.
 
 ## The large primes
 
@@ -31,3 +31,5 @@ The established dyadic Euler-product argument gives q_all^32*x≥1 for sufficien
 Run `python3 -I reproduce.py recurrence.json`. This standard-library implementation recomputes both sparse integer recurrences, compares all intermediate totals, and performs all direct finite checks. `node exact-recurrence.mjs` independently emits the dense recurrence. IntegerRecurrence.lean implements a third independent recurrence and six small closed kernel checks. Its two full-size results still need a chunked kernel replay. The published numeric bounds, the generic Lean checks and the full Jacobsthal theorem have distinct verification statuses.
 
 LowShellBudget.lean gives an exact finite telescoping identity for the shell charges rather than passing to an infinite series. The generator generate_kernel.py emits 256 independent four-band transition checks, two complete parity chains and all 256 boundary arrays. A full kernel acceptance requires every one of those checks and the two assembled chains.
+
+OrderedSupports.lean shows that distinct input-prime lists give unique finite-set representatives for the retained terms. Its proof uses the pinned List.sublist_cons_iff and the five-argument disjointness clause in List.nodup_append.

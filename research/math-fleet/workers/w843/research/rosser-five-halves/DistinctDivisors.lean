@@ -38,7 +38,8 @@ theorem retained_unique (stop : Bool) (gate : Gate) (charge : ι→Nat)
     · simpa [cut] using skip
     · rw [if_neg cut,List.nodup_append]
       refine ⟨skip,take.map_on (fun a _ b _ eq => (List.cons.inj eq).2),?_⟩
-      intro term hs ht
+      intro term hs other ht equal
+      subst other
       obtain ⟨tail,_,rfl⟩ := List.mem_map.mp ht
       exact fresh (retained_only_input stop gate charge rest parity cost hs (List.mem_cons_self ..))
 
