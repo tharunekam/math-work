@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {replaySeed as original} from '../reader.mjs';
+import {buildDirectPivots} from './encode.mjs';
+import {replaySeed as hinted} from './reader.mjs';
+const read=n=>fs.readFileSync(new URL(n,import.meta.url),'utf8');
+const old=read('../antichain/candidate.lean'),expected=JSON.parse(read('checked.json'));
+const rows=[];
+await original(old,[0,0],{start(i,g,d){rows[i]={g:g.slice(),d};},end(i,e,g,p){Object.assign(rows[i],{e,p});}},true);
+const out=buildDirectPivots(old,rows);
+if(out.source!==read('candidate.lean')||createHash('sha256').update(out.source).digest('hex')!==expected.source_sha256)throw Error('source reconstruction differs');
+const z=await hinted(out.source,[0,0],{start(i,g,d){let r=rows[i];if(r.d!==d||g.length!==r.g.length||g.some((v,j)=>v!==r.g[j]))throw Error('wrong board at '+i);},end(i,e,g,p){if(rows[i].p!==p||rows[i].e!==e)throw Error('wrong subtree at '+i);}},true);
+for(const [key,value] of Object.entries(expected.physical))if(z.report[key]!==value)throw Error('graph replay disagrees at '+key);
+console.log(JSON.stringify({sha256:expected.source_sha256,meta:out.metadata,physical:z.report},null,2));
