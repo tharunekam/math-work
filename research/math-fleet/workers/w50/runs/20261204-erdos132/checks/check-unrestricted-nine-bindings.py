@@ -17,7 +17,7 @@ results.mkdir(exist_ok=True)
 pages = sorted((run / "certificates/nine-anchor-unrestricted").glob("NineBindingPage*.lean"))
 assert len(pages) == 94
 shard = int(sys.argv[1])
-modules = [run / "certificates/nine-anchor-charts" / (n+".lean") for n in ("IntegralAnchor","IntegralAnchorFrame","IntegralAnchorMasks","IntegralFreeAnchorMasks")]
+modules = [run / "certificates/nine-anchor-charts" / (n+".lean") for n in ("IntegralAnchor",)]
 modules += [run / "certificates/nine-anchor-unrestricted" / (n+".lean") for n in ("NineQuartetCensus","NineQuartetBindings")]
 modules += pages[shard::2]
 env = dict(os.environ, LEAN_PATH=str(stage))

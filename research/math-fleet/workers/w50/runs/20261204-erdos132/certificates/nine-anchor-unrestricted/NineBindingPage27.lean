@@ -1,5 +1,4 @@
 import NineQuartetBindings
-import IntegralFreeAnchorMasks
 
 namespace Erdos132.NineQuartetCensus.Binding27
 set_option maxHeartbeats 16000000
