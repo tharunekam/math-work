@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w9061562/runs/erdos66/formal/core/*.lean'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*.py'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/*.js'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/*-replay.json'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/prefix-*.json'
       - '.github/workflows/w9061562-erdos66-core.yml'
@@ -52,14 +53,26 @@ jobs:
         run: |
           set -euo pipefail
           python verify_prefixes.py
-          python verify_digital.py > "$RUNNER_TEMP/digital-replay.json"
-          python verify_coded.py > "$RUNNER_TEMP/coded-replay.json"
+          node verify_row_cuts.js
           python - <<'PY'
-          import json, os
+          import json
+          import subprocess
+          import sys
           from pathlib import Path
-          for model in ("digital", "coded"):
-              name = model + "-replay.json"
-              assert json.loads(Path(name).read_text()) == json.loads((Path(os.environ["RUNNER_TEMP"]) / name).read_text())
+
+          scripts = {
+              "verify_coded.py": "coded-replay.json",
+              "verify_digital.py": "digital-replay.json",
+              "verify_parabolas.py": "parabola-replay.json",
+              "verify_cyclic_windows.py": "cyclic-windows-replay.json",
+              "verify_all_moduli.py": "all-moduli-replay.json",
+              "verify_dense_seed.py": "dense-seed-replay.json",
+          }
+          for script, expected in scripts.items():
+              result = subprocess.run([sys.executable, script], check=True, capture_output=True, text=True)
+              if json.loads(result.stdout) != json.loads(Path(expected).read_text()):
+                  raise SystemExit(f"{script} disagrees with {expected}")
+              print(f"{script} reproduced {expected}")
           PY
       - name: Check the antidiagonal count against pinned Mathlib
         shell: bash

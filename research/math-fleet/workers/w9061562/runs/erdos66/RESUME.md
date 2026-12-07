@@ -2,7 +2,11 @@
 
 The registered problem asks whether one set A of nonnegative integers has ordered counts r_A(n)∼c log n at every sufficiently large integer, for some c>0. The research below supplies partial results. The upstream path is proofs/Erdos66.erdos_66.lean. A full root proof and official checker receipt are still outstanding.
 
-## Current integer result
+## Strongest integer result
+
+Read almost-quadratic-windows.md. For every c>0 a single set has uniformly logarithmic counts at every integer in successive intervals [U_j,V_j], where V_j∼U_j²/(4(log U_j)^5) and the next interval starts at (2+o(1))V_j. The same set has bounded additive error on every fixed shorter power interval up to U_j^(2−δ). The dense interval inserted at each stage forces a spike in the subsequent excluded sums. The original all-integers problem remains open. dense-seed-power-windows.md gives the finite-stage counting argument and the constraints of this approach.
+
+## Finite cyclic and product constructions
 
 Read controlled-spacing.md and subpower-integer-windows.md. Given c>0 and any fixed h(x)≥1 with h(x)=o(log x), one set S attains the ratio c uniformly for every integer in each of the intervals [X_j,X_j exp(h(X_j))], where X_j tends to infinity. The starts satisfy log X_{j+1}/log X_j→2. The intervals are selected during construction. Uniformity in the unprotected gaps remains open. The proof uses mixed radix to split each count between two consecutive quotient targets, both with a common asymptotic. The ordinary proof has been checked independently. No Lean theorem in this branch claims its analytic conclusion.
 
@@ -25,6 +29,7 @@ python verify_prefixes.py
 python verify_parabolas.py
 python verify_cyclic_windows.py
 python verify_all_moduli.py
+python verify_dense_seed.py
 node verify_row_cuts.js
 ```
 
