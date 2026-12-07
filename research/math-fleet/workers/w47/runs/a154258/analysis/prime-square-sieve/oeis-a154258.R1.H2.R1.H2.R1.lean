@@ -64,7 +64,7 @@ private theorem sifted_prime_or_square {m n r : ℕ} (cap : n<(m+1)^2)
   have parity : r%2=1 := by obtain ⟨z,hz⟩:=odd;omega
   have ev : (m*(m+1))%2=0 := by
     rw [Nat.mul_mod,Nat.add_mod]
-    rcases Nat.mod_two_eq_zero_or_one m with h|h <;> rw [h] <;> decide
+    rcases Nat.mod_two_eq_zero_or_one m with h|h <;> rw [h]
   have b1 : b≠m+1 := by
     intro e
     rw [qm,e] at eq
@@ -110,7 +110,7 @@ theorem exact_conditions : OMA.R_oeis_a154258_R1_H2_R1.H2 ↔ H1 ∧ H2 := by
       intro sq
       have dv : m∣p := ⟨m,by rw [sq,pow_two]⟩
       have mone:=mp.one_lt
-      have mlt : m<m^2 := by rw [pow_two];exact (Nat.lt_mul_iff_one_lt_right (by omega)).2 mone
+      have mlt : m < m ^ 2 := by rw [pow_two];exact (Nat.lt_mul_iff_one_lt_right (by omega)).2 mone
       rcases pp.eq_one_or_self_of_dvd m dv with h|h <;> omega
     exact ⟨p,s,t,ne,odd_prime_size pp odd,odd,hs,ht,par,eq,prime_sieve pp _⟩
 
