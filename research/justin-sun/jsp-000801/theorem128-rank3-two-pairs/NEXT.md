@@ -1,5 +1,0 @@
-# Consequence and next obligation
-
-In rank three, any two independent short relations of support exactly two have different supports. They either share a coordinate, in which case both are supported on a common three-coordinate subset and PR147 applies, or have disjoint support, in which case the present theorem applies. Therefore every possible rank-three 38-odd obstruction has at most one independent two-coordinate short relation (equivalently, at most one unordered pair of basis elements with ratio 3). This is an arbitrary-height restriction for every dissociated six-basis of a counterexample.
-
-Next: handle rank-three spaces with exactly one such pair using collapse to five coordinates and a two-dimensional short-row image; handle zero-pair spaces by a general normalized rational relation-space inventory and sound quotient constraints. The separate ranks four and five and the all-cardinality problem remain unresolved. Do not repeat the 20 proportional-triple families or the 322 new two-pair patterns. End-to-end Lean certification remains a separate obligation.

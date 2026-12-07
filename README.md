@@ -1,9 +1,1 @@
-# Math Work
-
-Lean proofs, mathematical research notes, and reproducible verification.
-
-- [Research](research/) contains proof development and supporting arguments.
-- [Verification](verification/) contains checker results and proof archives.
-- [Publication records](verification/oma-publication/) track submissions and upstream acceptance.
-
-See the [repository rules](AGENTS.md) and [contribution workflow](ORCHESTRATION.md) to get started.
+Fixing first label a costs at least a(a−1) units of energy. An increasing completion attains that bound by the rearrangement inequality. The four largest-label sectors in the manifest are therefore complete. Full-input mode regenerates the original Gibbs planes and elimination in all four cases. The scalar low boundary and the maximum possible variance after the whole first=6 sector is removed give the closed interval [.206741,.698259] of still possible L36 exceptions. Other first labels and the remaining middle energies are outside these certificates.

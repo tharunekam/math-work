@@ -1,0 +1,2 @@
+'use strict';
+const assert=require('node:assert/strict'),s=require('./sectors');const a=s.verify(48,require('./scale').certifyScale);assert.deepEqual(a,require('./expected.json'));const d=require('./direct-audit').audit(s.scales);assert.deepEqual(d,require('./audit.json'));console.log(JSON.stringify({n:48,verifiedBounds:a.lines.length,positiveLeadingMinors:a.lines.reduce((v,r)=>v+r.positiveLeadingMinors,0),direct:d}));
