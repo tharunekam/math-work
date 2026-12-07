@@ -1,0 +1,9 @@
+# Completion of the 331-edge ordinary-core exclusion
+
+The nine configurations left by the ordinary projection all fail upon restoring the two marked roots. The first 120 certificates are in the same directory. Thus any eighteen-vertex family of 481 triples with prescribed pair codegree fourteen must leave 332, 333 or 334 ordinary triples when the marked roots are removed.
+
+The sampled ordinary inequalities now include the caps with marked pair u,v. For every subsample, adding both special roots adds one two-root triple per selected common vertex. Among the selected common pairs, each pair outside the hole set has exactly one rooted copy. To bound its count below in the sum over all subsamples, subtract the h highest pair inclusion weights with multiplicity. The u-spoke and v-spoke contribution each has one default copy plus a second on its doubled set. The known number of blank spokes can remove at most the highest single-point inclusion weights outside that doubled set. One can similarly sum the two one-root restrictions; the uv-codegree then rises by one on exactly b of them. All these are lower counts, so upper bounds on each restriction give valid linear inequalities.
+
+Every common vertex has degree at least 79 by P(17,13)=402. Impose the sum of this degree bound separately for each membership class. Internal ordinary u-link edges at doubled S-points are paid by holes, and the same holds at T for v. One subtraction of each incident hole suffices except at S∩T, where the unused positive term is at most h times min(2,class size). The nine Farkas certificates are evaluated over integers. Their nonnegative linear combinations, completed by variable upper bounds where needed, give a negative upper bound on zero.
+
+Run node verify.cjs and node rooted.cjs. The old-core argument concerns this constrained finite case.
