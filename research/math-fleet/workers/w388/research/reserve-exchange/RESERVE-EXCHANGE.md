@@ -1,0 +1,30 @@
+# Reassigning prime rows at a fixed cutoff
+
+The 12,007 primes through 128257 cover **836705** consecutive integers. The 12,070 primes through 128959 cover **838309** consecutive integers. In each vector file, coordinate i gives one residue modulo the i-th prime in ascending order. An independent trial-division pass in JavaScript reconstructed the moduli and marked every incidence. The included Python program repeats the full verification using the standard library. These are constructive lower bounds for the registered Erdős 687(i) function Y. The asymptotic target remains open.
+
+| Cutoff | Earlier width | First reassigned width | Final width | Final covered integers |
+|---|---:|---:|---:|---:|
+| 128257 | 810048 | 818538 | 836706 | 836705 |
+| 128959 | 812046 | 820634 | 838310 | 838309 |
+
+The first reassignments retain complete coverage of the earlier open interval even after omitting 407 and 405 entire prime rows, respectively. The data list every omitted row by its zero-based index in the increasing prime list and the translation of the earlier interval. Direct verification only needs the resulting vectors and omitted indices. Every vector leaves precisely its two displayed endpoints uncovered. Translating its residue classes carries the covered interval to the defining interval for Y. Standard CRT separately identifies an equivalent interval of integers each sharing a prime factor with the primorial.
+
+## How the exchanges work
+
+Start with an interval I and a set A of k old prime rows whose removal leaves exactly k uncovered sites U. Those k sites can always be reassigned to the k rows in any bijection. Retain all other old rows as fixed. Remove an additional fixed row, and let D be just the newly exposed sites in I, assessed after all previously selected removals. For each d in D, choose a row q in A and an anchor u in U with d congruent to u modulo q. If these choices have distinct rows and distinct anchors, assign each chosen row the resulting common residue. Reassign unused rows bijectively to the remaining anchors. The additional row is now spare. The same argument works for multiple donors if every newly exposed site is counted after the preceding donors are removed, and the chosen rows and anchors are globally disjoint.
+
+To spend the spare rows, record the uncovered points immediately to the left and right of I in the retained classes. Select initial segments on both sides totalling at most the number of spare labels. Assign a different spare row to each selected point. The interval between the next unselected points on the two sides is covered. If either of those points acquired another hit, continue to the next uncovered point. Ascending-prime direct enumeration then checks all sites and both outer endpoints. This construction was repeated on its output at each cutoff.
+
+## A restriction on an actual maximizing cover
+
+Let I be an interval of H consecutive integers covered by an optimal assignment for the given prime cutoff. If one row can be liberated while retaining coverage of I, assigning it to the next integer extends the cover, contradicting maximality.
+
+Let a set A of k prime rows leave precisely k uncovered anchors U when removed. For any q in A the residues of U modulo q must be distinct. Otherwise one row q covers two anchors, and the remaining k−2 anchors use at most k−2 rows, giving a spare. Choose an outside donor prime, and write D for the s additional exposed sites when this prime is also removed. Form for each d in D the possible pairs (q,u) with q in A, u in U and q dividing d−u. Suppose each q in A exceeds the square root of H. Each of these graphs is a matching: a row q has at most one anchor of its residue, and two distinct such primes cannot both divide the nonzero difference d−u of absolute value less than H. If the numbers of possible pairs, put in ascending order, are a_1,…,a_s, maximality forces a_j ≤ 2(j−1) for some j. Indeed, the preceding j−1 choices occupy at most two edges each in the next matching. If every displayed strict reverse inequality held, disjoint choices would liberate the donor.
+
+For s=2 there is stronger arithmetic. Assume both sites have at least two available pairs and retain the 2-row among the fixed labels. Choose (p,u),(q,v) in the matching of the first site d. Every option for the second site e must meet both pairs, giving exactly the two possibilities (p,v),(q,u). Since e has at least two, both occur. Thus each of p,q divides d+e−u−v. The four sites share the surviving parity of the 2-row, so this difference is also even. Distinct odd primes p,q have 2pq>2H, whereas the absolute difference is <2H. Therefore **d+e=u+v**. For example, if both donor sites lie strictly to the right of all anchors, or both to their left, at least one donor site has at most one available pair. The assertion constrains every maximizing assignment with the stated tight reserve. A numerical improved witness need not itself be a maximizer.
+
+## Reproducing the finite bounds
+
+Run `python3 verify.py` or `node verify.cjs` from this directory. The Python verifier generates primes by trial division; the JavaScript verifier generates them by Eratosthenes' sieve. Both count every congruence incidence through each outer endpoint and repeat the deletion tests. The raw SHA-256 hashes and incidence counts are in direct-replay.json. A separately implemented check of the final endpoint and omitted-row claims is recorded in independent-replay.json.
+
+The original four-vector worker snapshot is [428c131f](https://github.com/tharunekam/math-work/commit/428c131fbdbdeb96cac4f0ba143f68fa2dbf6f60). A stock Lean check of the 838309-site construction against the registered function is [tracked independently](https://github.com/tharunekam/math-work/actions/runs/47895022430); this packet establishes the finite lower bounds by complete integer enumeration. A Lean source for the auxiliary two-site arithmetic implication is staged on the worker. The exact gap maxima at these two large cutoffs remain unknown.
