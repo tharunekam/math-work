@@ -8,7 +8,7 @@ on:
       - 'research/math-fleet/workers/w9061570/research/parametric/*.lean'
 concurrency:
   group: w9061570-finite-polynomial-kernel
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -53,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in ConcatenationBound FactorListBound CubeExceptionalTable IntegralSingletonPolynomials; do
+          for mod in ConcatenationBound FactorListBound CubeExceptionalTable IntegralSingletonPolynomials RationalSingletonHeight; do
             case "$mod" in
               ConcatenationBound)
                 source="$dir/$mod.lean"
@@ -64,6 +64,9 @@ jobs:
               CubeExceptionalTable)
                 source="$dir/cubic/$mod.lean"
                 decls='cubic_exception_table' ;;
+              RationalSingletonHeight)
+                source="$dir/parametric/$mod.lean"
+                decls='terminal_rational_denominator_height terminal_rational_denominator_product terminal_small_constant_denominators' ;;
               IntegralSingletonPolynomials)
                 source="$dir/parametric/$mod.lean"
                 decls='terminal_integer_constants terminal_integer_polynomials' ;;
