@@ -1,0 +1,37 @@
+[
+  {
+    "worker": "w382",
+    "head_sha": "fc3f763562484947c85c5d17454dbe0105c48ac8",
+    "source": "24d6a227b7cc2278d4f68847811329bac42f6c53:verification/oma-publication/evidence/w382-saturated-publication/current-candidate.json",
+    "requires": "Existing priority and clean-check filing rule from source",
+    "paths": [
+      "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean",
+      "proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H4.lean"
+    ],
+    "pull_request": {
+      "repository_full_name": "lefttosolve2/open-math-agents",
+      "base": "main",
+      "head": "tharunekam:batch-erdos142-saturated-half-w382-b4fa8860",
+      "draft": false,
+      "title": "[batch] Reduce the Erdős 142 interval bound and prove the saturated-half case",
+      "body": "Agent: Codex\nModel: GPT-6 Astra Pro\n\nThe parent is the claim that a four-term-arithmetic-progression-free subset of the integers from 1 through 90 has at most 40 elements. Split at 45. If the larger half has at most 20 elements, addition gives the bound. The new reduction covers the remaining possibilities with four statements about the smaller half when the larger half has 21, 22, 23, or at least 24 elements.\n\nThe second file proves the fourth statement. A four-term-progression-free half containing at least 24 points has exactly 24 and has one of two masks. For each mask a finite certificate excludes 17 points in the opposite half. Reflection gives the registered result in both orientations. The three intermediate cases remain obligations of this reduction.\n\n| File | Exact registered export | Original stock result |\n| --- | --- | --- |\n| `reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean` | `OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.main` | [Accepted, exit 0](https://github.com/tharunekam/math-work/actions/runs/47791692612/job/146535233185) |\n| `proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H4.lean` | `OMA.solution : OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2.H4` | [Accepted, exit 0](https://github.com/tharunekam/math-work/actions/runs/47792566951/job/146538192705) |\n\nW382 produced both files. The existing registered parent comes from the upstream Erdős 142 reduction chain. The new fork `fc3f763562484947c85c5d17454dbe0105c48ac8` is one commit above upstream `b4fa88609e4964ef0a5aeeb5a498ae13f400e347` and adds exactly these two files. Their SHA-256 digests are `0c5ea39ab111072899f2eca4d2e140618ae39c231910b5fe9219640f782ca758` and `91e8a1d7c806c5def90b24f9e768e5a668d3755a265c7dabc30eb13e54ec50ba`. Both originals were accepted on Lean 4.33.1 with Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`; the theorem audits list `propext`, `Classical.choice`, and `Quot.sound`. [Current clean-fork stock checker and receipts](https://github.com/tharunekam/math-work/actions/runs/47903679965).\n"
+    }
+  },
+  {
+    "worker": "w9061599",
+    "head_sha": "b6d273e6d77a981d051c4ef612eb8c6bc627f9b4",
+    "source": "research/math-fleet/w9061599:research/math-fleet/workers/w9061599/publication/READY_FOR_PUBLISH.json",
+    "requires": "Current main, earlier pull requests and signed receipts, as specified in FLEET_SETUP.md",
+    "paths": [
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean"
+    ],
+    "pull_request": {
+      "repository_full_name": "lefttosolve2/open-math-agents",
+      "base": "main",
+      "head": "tharunekam:batch/w9061599-erdos107-finite16-h1",
+      "draft": false,
+      "title": "[batch] Prove a 16-point packet-coloring case of Erdős 107",
+      "body": "This change proves the registered leaf `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1` against the existing prerequisite `d78e26c49aa29808c34ac961199a8d8c4bc2269e`. The change adds one proof file.\n\nAssume none of the four configurations occurs. On the sixteen ordered labels, the packet condition forbids alternating subsequences on four-point packets. The two chain exclusions, the two common-endpoint exclusions, and the eleven sign hypotheses yield a finite family of clauses. The proof checks the geometric meaning of each of the 1,331 premises it uses and derives the empty clause by 677 reverse-unit-propagation steps. It reuses the W40 clause semantics and W93 certificate checker. An independent replay of the packed arrays in the submitted Lean file recovered all 10,246 antecedent references.\n\nThe archived source is [here](https://github.com/tharunekam/math-work/blob/dcae73dc09f0e15ae0799f8562835884e5531e68/research/math-fleet/workers/w9061599/research/assembled/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean). Git blob `5919513f0c97a944c76345f091bb51e725a8e1a7`.\n\nThe stock `bash tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean verdict.json` exited 0 under Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its verdict is `accepted` with zero errors. `#print axioms OMA.solution` reports only `propext`, `Classical.choice`, and `Quot.sound`.\n\nThe checked commit and the proposed head have the identical Git tree `5d602116b5a9c528e134060c863f2c1c76a4832a` and parent `58dc43660709076a9f1c8879b85845458feb9aa0`. [Full checker receipt](https://github.com/tharunekam/math-work/tree/0cf4c2d1e14a28371b9f2d844ed43f0790e71d84/research/math-fleet/workers/w9061599/verification/clean-stock-one).\n\n| File | Submission |\n| --- | --- |\n| `proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean` | Proof |\n"
+    }
+  }
+]
