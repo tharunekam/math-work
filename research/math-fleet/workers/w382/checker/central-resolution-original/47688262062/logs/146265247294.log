@@ -1,0 +1,845 @@
+﻿2026-12-07T00:49:20.5470438Z Current runner version: '2.338.2'
+2026-12-07T00:49:20.5486728Z ##[group]Runner Image Provisioner
+2026-12-07T00:49:20.5487456Z Hosted Compute Agent
+2026-12-07T00:49:20.5487862Z Version: 20261111.635
+2026-12-07T00:49:20.5488296Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T00:49:20.5488830Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T00:49:20.5489314Z Worker ID: {e6ce07cf-90c6-4220-bccf-fb2acfdc1a29}
+2026-12-07T00:49:20.5489823Z Region: us-west-2
+2026-12-07T00:49:20.5490524Z Cloud: AWS
+2026-12-07T00:49:20.5490922Z ##[endgroup]
+2026-12-07T00:49:20.5492020Z ##[group]Operating System
+2026-12-07T00:49:20.5492452Z Ubuntu
+2026-12-07T00:49:20.5492907Z 24.04.5
+2026-12-07T00:49:20.5493267Z LTS
+2026-12-07T00:49:20.5493623Z ##[endgroup]
+2026-12-07T00:49:20.5494018Z ##[group]Runner Image
+2026-12-07T00:49:20.5494428Z Image: ubuntu-24.04
+2026-12-07T00:49:20.5494977Z Version: 20261129.29.1
+2026-12-07T00:49:20.5495977Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T00:49:20.5497043Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T00:49:20.5497705Z ##[endgroup]
+2026-12-07T00:49:20.5498499Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T00:49:20.5500086Z Contents: read
+2026-12-07T00:49:20.5500698Z Metadata: read
+2026-12-07T00:49:20.5501115Z ##[endgroup]
+2026-12-07T00:49:20.5502614Z Secret source: Actions
+2026-12-07T00:49:20.5503339Z Cache mode: write
+2026-12-07T00:49:20.5503812Z Prepare workflow directory
+2026-12-07T00:49:20.5728047Z Prepare all required actions
+2026-12-07T00:49:20.5778937Z Getting action download info
+2026-12-07T00:49:20.9112608Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T00:49:21.8915765Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T00:49:22.1982902Z Complete job name: cases (3309)
+2026-12-07T00:49:22.2693192Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T00:49:22.2694616Z with:
+2026-12-07T00:49:22.2695297Z   path: current
+2026-12-07T00:49:22.2696050Z   persist-credentials: false
+2026-12-07T00:49:22.2699349Z   sparse-checkout: research/math-fleet/workers/w382/boundary
+research/math-fleet/workers/w382/lean
+research/math-fleet/workers/w382/extrema
+research/math-fleet/workers/w382/census
+research/math-fleet/workers/w382/segments
+research/math-fleet/workers/w382/search
+research/math-fleet/workers/w382/pages
+
+2026-12-07T00:49:22.2702880Z   repository: tharunekam/math-work
+2026-12-07T00:49:22.2709463Z   token: ***
+2026-12-07T00:49:22.2710368Z   ssh-strict: true
+2026-12-07T00:49:22.2711164Z   ssh-user: git
+2026-12-07T00:49:22.2711930Z   clean: true
+2026-12-07T00:49:22.2712722Z   sparse-checkout-cone-mode: true
+2026-12-07T00:49:22.2713640Z   fetch-depth: 1
+2026-12-07T00:49:22.2714428Z   fetch-tags: false
+2026-12-07T00:49:22.2715217Z   show-progress: true
+2026-12-07T00:49:22.2716115Z   lfs: false
+2026-12-07T00:49:22.2716854Z   submodules: false
+2026-12-07T00:49:22.2717693Z   set-safe-directory: true
+2026-12-07T00:49:22.2718545Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:49:22.2719608Z ##[endgroup]
+2026-12-07T00:49:25.0497241Z Syncing repository: tharunekam/math-work
+2026-12-07T00:49:25.0498495Z ##[group]Getting Git version info
+2026-12-07T00:49:25.0498949Z Working directory is '/home/runner/work/math-work/math-work/current'
+2026-12-07T00:49:25.0499555Z [command]/usr/bin/git version
+2026-12-07T00:49:25.2738084Z git version 2.56.1
+2026-12-07T00:49:25.2752268Z ##[endgroup]
+2026-12-07T00:49:25.2759830Z Temporarily overriding HOME='/home/runner/work/_temp/4cfa0053-0317-4f1d-8fd9-a7189b244f73' before making global git config changes
+2026-12-07T00:49:25.2761191Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:49:25.2762992Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/current
+2026-12-07T00:49:25.3796153Z ##[group]Initializing the repository
+2026-12-07T00:49:25.3799776Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/current
+2026-12-07T00:49:25.3923458Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:49:25.3923976Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:49:25.3924540Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:49:25.3924908Z hint: call:
+2026-12-07T00:49:25.3925151Z hint:
+2026-12-07T00:49:25.3925619Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:49:25.3926081Z hint:
+2026-12-07T00:49:25.3926456Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:49:25.3926959Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:49:25.3927373Z hint:
+2026-12-07T00:49:25.3927687Z hint: 	git branch -m <name>
+2026-12-07T00:49:25.3928037Z hint:
+2026-12-07T00:49:25.3928477Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:49:25.3942303Z Initialized empty Git repository in /home/runner/work/math-work/math-work/current/.git/
+2026-12-07T00:49:25.3949389Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-07T00:49:25.3996437Z ##[endgroup]
+2026-12-07T00:49:25.3996942Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:49:25.3998429Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:49:25.4018371Z ##[endgroup]
+2026-12-07T00:49:25.4018832Z ##[group]Setting up auth
+2026-12-07T00:49:25.4023172Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:49:25.4049725Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:49:25.6772236Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:49:25.6795124Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:49:25.6937523Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:49:25.6958311Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:49:25.7101769Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:49:25.7124515Z ##[endgroup]
+2026-12-07T00:49:25.7125105Z ##[group]Fetching the repository
+2026-12-07T00:49:25.7135685Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +6aa7642c2d2ce1e1a5f80a3d85b01673466b2c28:refs/remotes/origin/research/math-fleet/w382
+2026-12-07T00:49:26.2748953Z From https://github.com/tharunekam/math-work
+2026-12-07T00:49:26.2749481Z  * [new ref]         6aa7642c2d2ce1e1a5f80a3d85b01673466b2c28 -> origin/research/math-fleet/w382
+2026-12-07T00:49:26.2752971Z ##[endgroup]
+2026-12-07T00:49:26.2753617Z ##[group]Determining the checkout info
+2026-12-07T00:49:26.2755533Z ##[endgroup]
+2026-12-07T00:49:26.2756128Z ##[group]Setting up sparse checkout
+2026-12-07T00:49:26.2762104Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w382/boundary research/math-fleet/workers/w382/lean research/math-fleet/workers/w382/extrema research/math-fleet/workers/w382/census research/math-fleet/workers/w382/segments research/math-fleet/workers/w382/search research/math-fleet/workers/w382/pages
+2026-12-07T00:49:26.2857791Z ##[endgroup]
+2026-12-07T00:49:26.2858358Z ##[group]Checking out the ref
+2026-12-07T00:49:26.2860830Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w382 refs/remotes/origin/research/math-fleet/w382
+2026-12-07T00:49:27.3035543Z Updating files:   0% (1/743)
+2026-12-07T00:49:27.3036575Z Updating files:   1% (8/743)
+2026-12-07T00:49:27.3038734Z Updating files:   2% (15/743)
+2026-12-07T00:49:27.3060078Z Updating files:   3% (23/743)
+2026-12-07T00:49:27.3060809Z Updating files:   4% (30/743)
+2026-12-07T00:49:27.3061107Z Updating files:   5% (38/743)
+2026-12-07T00:49:27.3061477Z Updating files:   6% (45/743)
+2026-12-07T00:49:27.3061763Z Updating files:   7% (53/743)
+2026-12-07T00:49:27.3062084Z Updating files:   8% (60/743)
+2026-12-07T00:49:27.3062393Z Updating files:   9% (67/743)
+2026-12-07T00:49:27.3062666Z Updating files:  10% (75/743)
+2026-12-07T00:49:27.3071131Z Updating files:  11% (82/743)
+2026-12-07T00:49:27.3071694Z Updating files:  12% (90/743)
+2026-12-07T00:49:27.3072214Z Updating files:  13% (97/743)
+2026-12-07T00:49:27.3081467Z Updating files:  14% (105/743)
+2026-12-07T00:49:27.3082142Z Updating files:  15% (112/743)
+2026-12-07T00:49:27.3082790Z Updating files:  16% (119/743)
+2026-12-07T00:49:27.3087187Z Updating files:  17% (127/743)
+2026-12-07T00:49:27.3095022Z Updating files:  18% (134/743)
+2026-12-07T00:49:27.3097108Z Updating files:  19% (142/743)
+2026-12-07T00:49:27.3155526Z Updating files:  20% (149/743)
+2026-12-07T00:49:27.3170059Z Updating files:  21% (157/743)
+2026-12-07T00:49:27.3179600Z Updating files:  22% (164/743)
+2026-12-07T00:49:27.3183928Z Updating files:  23% (171/743)
+2026-12-07T00:49:27.3186642Z Updating files:  24% (179/743)
+2026-12-07T00:49:27.3241746Z Updating files:  25% (186/743)
+2026-12-07T00:49:27.3255338Z Updating files:  26% (194/743)
+2026-12-07T00:49:27.3276195Z Updating files:  27% (201/743)
+2026-12-07T00:49:27.3296327Z Updating files:  28% (209/743)
+2026-12-07T00:49:27.3367514Z Updating files:  29% (216/743)
+2026-12-07T00:49:27.3595008Z Updating files:  30% (223/743)
+2026-12-07T00:49:27.3854077Z Updating files:  31% (231/743)
+2026-12-07T00:49:27.3935166Z Updating files:  32% (238/743)
+2026-12-07T00:49:27.3957022Z Updating files:  33% (246/743)
+2026-12-07T00:49:27.3987458Z Updating files:  34% (253/743)
+2026-12-07T00:49:27.3994653Z Updating files:  35% (261/743)
+2026-12-07T00:49:27.4167026Z Updating files:  36% (268/743)
+2026-12-07T00:49:27.4446234Z Updating files:  37% (275/743)
+2026-12-07T00:49:27.4759357Z Updating files:  38% (283/743)
+2026-12-07T00:49:27.4950747Z Updating files:  39% (290/743)
+2026-12-07T00:49:27.5270518Z Updating files:  40% (298/743)
+2026-12-07T00:49:27.5279240Z Updating files:  41% (305/743)
+2026-12-07T00:49:27.5290478Z Updating files:  42% (313/743)
+2026-12-07T00:49:27.5316397Z Updating files:  43% (320/743)
+2026-12-07T00:49:27.5323468Z Updating files:  44% (327/743)
+2026-12-07T00:49:27.5332778Z Updating files:  45% (335/743)
+2026-12-07T00:49:27.5343885Z Updating files:  46% (342/743)
+2026-12-07T00:49:27.5346989Z Updating files:  47% (350/743)
+2026-12-07T00:49:27.5350857Z Updating files:  48% (357/743)
+2026-12-07T00:49:27.5353548Z Updating files:  49% (365/743)
+2026-12-07T00:49:27.5356148Z Updating files:  50% (372/743)
+2026-12-07T00:49:27.5358182Z Updating files:  51% (379/743)
+2026-12-07T00:49:27.5382940Z Updating files:  52% (387/743)
+2026-12-07T00:49:27.5390651Z Updating files:  53% (394/743)
+2026-12-07T00:49:27.5402090Z Updating files:  54% (402/743)
+2026-12-07T00:49:27.5405799Z Updating files:  55% (409/743)
+2026-12-07T00:49:27.5408731Z Updating files:  56% (417/743)
+2026-12-07T00:49:27.5411386Z Updating files:  57% (424/743)
+2026-12-07T00:49:27.5413699Z Updating files:  58% (431/743)
+2026-12-07T00:49:27.5487686Z Updating files:  59% (439/743)
+2026-12-07T00:49:27.5502921Z Updating files:  60% (446/743)
+2026-12-07T00:49:27.5505140Z Updating files:  61% (454/743)
+2026-12-07T00:49:27.5508321Z Updating files:  62% (461/743)
+2026-12-07T00:49:27.5518295Z Updating files:  63% (469/743)
+2026-12-07T00:49:27.5520202Z Updating files:  64% (476/743)
+2026-12-07T00:49:27.5538900Z Updating files:  65% (483/743)
+2026-12-07T00:49:27.5552687Z Updating files:  66% (491/743)
+2026-12-07T00:49:27.5558959Z Updating files:  67% (498/743)
+2026-12-07T00:49:27.5561864Z Updating files:  68% (506/743)
+2026-12-07T00:49:27.5564273Z Updating files:  69% (513/743)
+2026-12-07T00:49:27.5568363Z Updating files:  70% (521/743)
+2026-12-07T00:49:27.5572023Z Updating files:  71% (528/743)
+2026-12-07T00:49:27.5575490Z Updating files:  72% (535/743)
+2026-12-07T00:49:27.5579387Z Updating files:  73% (543/743)
+2026-12-07T00:49:27.5584079Z Updating files:  74% (550/743)
+2026-12-07T00:49:27.5589941Z Updating files:  75% (558/743)
+2026-12-07T00:49:27.5698055Z Updating files:  76% (565/743)
+2026-12-07T00:49:27.6260888Z Updating files:  77% (573/743)
+2026-12-07T00:49:27.6343977Z Updating files:  78% (580/743)
+2026-12-07T00:49:27.6344702Z Updating files:  79% (587/743)
+2026-12-07T00:49:27.6356130Z Updating files:  80% (595/743)
+2026-12-07T00:49:27.6360660Z Updating files:  81% (602/743)
+2026-12-07T00:49:27.6363250Z Updating files:  82% (610/743)
+2026-12-07T00:49:27.6365589Z Updating files:  83% (617/743)
+2026-12-07T00:49:27.6367504Z Updating files:  84% (625/743)
+2026-12-07T00:49:27.6369003Z Updating files:  85% (632/743)
+2026-12-07T00:49:27.6371185Z Updating files:  86% (639/743)
+2026-12-07T00:49:27.6373103Z Updating files:  87% (647/743)
+2026-12-07T00:49:27.6384082Z Updating files:  88% (654/743)
+2026-12-07T00:49:27.6398050Z Updating files:  89% (662/743)
+2026-12-07T00:49:27.6414313Z Updating files:  90% (669/743)
+2026-12-07T00:49:27.6424864Z Updating files:  91% (677/743)
+2026-12-07T00:49:27.6426181Z Updating files:  92% (684/743)
+2026-12-07T00:49:27.6428282Z Updating files:  93% (691/743)
+2026-12-07T00:49:27.6434517Z Updating files:  94% (699/743)
+2026-12-07T00:49:27.6438490Z Updating files:  95% (706/743)
+2026-12-07T00:49:27.6439990Z Updating files:  96% (714/743)
+2026-12-07T00:49:27.6450128Z Updating files:  97% (721/743)
+2026-12-07T00:49:27.6452126Z Updating files:  98% (729/743)
+2026-12-07T00:49:27.6454463Z Updating files:  99% (736/743)
+2026-12-07T00:49:27.6454897Z Updating files: 100% (743/743)
+2026-12-07T00:49:27.6455497Z Updating files: 100% (743/743), done.
+2026-12-07T00:49:27.6521386Z Switched to a new branch 'research/math-fleet/w382'
+2026-12-07T00:49:27.6531474Z branch 'research/math-fleet/w382' set up to track 'origin/research/math-fleet/w382'.
+2026-12-07T00:49:27.6540211Z ##[endgroup]
+2026-12-07T00:49:27.6579783Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:49:27.6597738Z 6aa7642c2d2ce1e1a5f80a3d85b01673466b2c28
+2026-12-07T00:49:27.6604932Z ##[group]Removing auth
+2026-12-07T00:49:27.6608084Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:49:27.6630190Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:49:27.6790998Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:49:27.6812374Z http.https://github.com/.extraheader
+2026-12-07T00:49:27.6817208Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T00:49:27.6837972Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:49:27.6989419Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:49:27.7009068Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:49:27.7155159Z ##[endgroup]
+2026-12-07T00:49:27.7385362Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T00:49:27.7385711Z with:
+2026-12-07T00:49:27.7385938Z   path: prior
+2026-12-07T00:49:27.7386207Z   ref: ea256c557a19175ef7970286c71faa34f7479641
+2026-12-07T00:49:27.7386518Z   persist-credentials: false
+2026-12-07T00:49:27.7386797Z   sparse-checkout: research/math-fleet/workers/w128
+2026-12-07T00:49:27.7387180Z   repository: tharunekam/math-work
+2026-12-07T00:49:27.7389442Z   token: ***
+2026-12-07T00:49:27.7389722Z   ssh-strict: true
+2026-12-07T00:49:27.7389969Z   ssh-user: git
+2026-12-07T00:49:27.7390178Z   clean: true
+2026-12-07T00:49:27.7390824Z   sparse-checkout-cone-mode: true
+2026-12-07T00:49:27.7391113Z   fetch-depth: 1
+2026-12-07T00:49:27.7391331Z   fetch-tags: false
+2026-12-07T00:49:27.7391556Z   show-progress: true
+2026-12-07T00:49:27.7391774Z   lfs: false
+2026-12-07T00:49:27.7391963Z   submodules: false
+2026-12-07T00:49:27.7392224Z   set-safe-directory: true
+2026-12-07T00:49:27.7392547Z   allow-unsafe-pr-checkout: false
+2026-12-07T00:49:27.7392821Z ##[endgroup]
+2026-12-07T00:49:27.8024092Z Syncing repository: tharunekam/math-work
+2026-12-07T00:49:27.8028164Z ##[group]Getting Git version info
+2026-12-07T00:49:27.8028693Z Working directory is '/home/runner/work/math-work/math-work/prior'
+2026-12-07T00:49:27.8049651Z [command]/usr/bin/git version
+2026-12-07T00:49:27.8074574Z git version 2.56.1
+2026-12-07T00:49:27.8086597Z ##[endgroup]
+2026-12-07T00:49:27.8095055Z Temporarily overriding HOME='/home/runner/work/_temp/3c312e63-0069-41ff-8df2-5186b0fa5ebe' before making global git config changes
+2026-12-07T00:49:27.8095748Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T00:49:27.8098001Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/prior
+2026-12-07T00:49:27.8119428Z ##[group]Initializing the repository
+2026-12-07T00:49:27.8122790Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/prior
+2026-12-07T00:49:27.8146655Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T00:49:27.8147170Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T00:49:27.8147751Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T00:49:27.8148129Z hint: call:
+2026-12-07T00:49:27.8148345Z hint:
+2026-12-07T00:49:27.8148638Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T00:49:27.8148924Z hint:
+2026-12-07T00:49:27.8149209Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T00:49:27.8149642Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T00:49:27.8150009Z hint:
+2026-12-07T00:49:27.8150394Z hint: 	git branch -m <name>
+2026-12-07T00:49:27.8150653Z hint:
+2026-12-07T00:49:27.8150964Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T00:49:27.8151457Z Initialized empty Git repository in /home/runner/work/math-work/math-work/prior/.git/
+2026-12-07T00:49:27.8154563Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-07T00:49:27.8175512Z ##[endgroup]
+2026-12-07T00:49:27.8175979Z ##[group]Disabling automatic garbage collection
+2026-12-07T00:49:27.8178171Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T00:49:27.8197623Z ##[endgroup]
+2026-12-07T00:49:27.8198140Z ##[group]Setting up auth
+2026-12-07T00:49:27.8202818Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:49:27.8222785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:49:27.8368025Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:49:27.8389296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:49:27.8529293Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:49:27.8550950Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:49:27.8694938Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T00:49:27.8717551Z ##[endgroup]
+2026-12-07T00:49:27.8718148Z ##[group]Fetching the repository
+2026-12-07T00:49:27.8723985Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin ea256c557a19175ef7970286c71faa34f7479641
+2026-12-07T00:49:28.1407509Z From https://github.com/tharunekam/math-work
+2026-12-07T00:49:28.1407966Z  * branch            ea256c557a19175ef7970286c71faa34f7479641 -> FETCH_HEAD
+2026-12-07T00:49:28.1410515Z ##[endgroup]
+2026-12-07T00:49:28.1410959Z ##[group]Determining the checkout info
+2026-12-07T00:49:28.1412042Z ##[endgroup]
+2026-12-07T00:49:28.1412445Z ##[group]Setting up sparse checkout
+2026-12-07T00:49:28.1415898Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w128
+2026-12-07T00:49:28.1438024Z ##[endgroup]
+2026-12-07T00:49:28.1438539Z ##[group]Checking out the ref
+2026-12-07T00:49:28.1441724Z [command]/usr/bin/git checkout --progress --force ea256c557a19175ef7970286c71faa34f7479641
+2026-12-07T00:49:28.5476327Z Note: switching to 'ea256c557a19175ef7970286c71faa34f7479641'.
+2026-12-07T00:49:28.5476711Z 
+2026-12-07T00:49:28.5476945Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T00:49:28.5477366Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T00:49:28.5477803Z state without impacting any branches by switching back to a branch.
+2026-12-07T00:49:28.5478005Z 
+2026-12-07T00:49:28.5478208Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T00:49:28.5478623Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T00:49:28.5478865Z 
+2026-12-07T00:49:28.5478968Z   git switch -c <new-branch-name>
+2026-12-07T00:49:28.5479136Z 
+2026-12-07T00:49:28.5479259Z Or undo this operation with:
+2026-12-07T00:49:28.5479413Z 
+2026-12-07T00:49:28.5479564Z   git switch -
+2026-12-07T00:49:28.5479672Z 
+2026-12-07T00:49:28.5479865Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T00:49:28.5480126Z 
+2026-12-07T00:49:28.5480564Z HEAD is now at ea256c5 Verify the next endpoint plateau: every 4-AP-free selector has at most 21 points in width 38
+2026-12-07T00:49:28.5482053Z ##[endgroup]
+2026-12-07T00:49:28.5547654Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T00:49:28.5566111Z ea256c557a19175ef7970286c71faa34f7479641
+2026-12-07T00:49:28.5572161Z ##[group]Removing auth
+2026-12-07T00:49:28.5574931Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T00:49:28.5595190Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T00:49:28.5756496Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T00:49:28.5773861Z http.https://github.com/.extraheader
+2026-12-07T00:49:28.5781113Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T00:49:28.5801901Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T00:49:28.5949582Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T00:49:28.5969346Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T00:49:28.6113354Z ##[endgroup]
+2026-12-07T00:49:28.6218871Z ##[group]Run set -euo pipefail
+2026-12-07T00:49:28.6219301Z [36;1mset -euo pipefail[0m
+2026-12-07T00:49:28.6219628Z [36;1mtest "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-07T00:49:28.6220040Z [36;1mtest "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641[0m
+2026-12-07T00:49:28.6221037Z [36;1mpython3 -m py_compile current/research/math-fleet/workers/w382/boundary/check_central_resolution.py[0m
+2026-12-07T00:49:28.6221721Z [36;1mcurl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst[0m
+2026-12-07T00:49:28.6222421Z [36;1mprintf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -[0m
+2026-12-07T00:49:28.6222891Z [36;1mmkdir lean-native[0m
+2026-12-07T00:49:28.6223149Z [36;1mtar --zstd -xf lean.tar.zst -C lean-native[0m
+2026-12-07T00:49:28.6223438Z [36;1mrm lean.tar.zst[0m
+2026-12-07T00:49:28.6223800Z [36;1mcompiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"[0m
+2026-12-07T00:49:28.6224155Z [36;1m"$compiler" --version[0m
+2026-12-07T00:49:28.6224443Z [36;1mprintf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"[0m
+2026-12-07T00:49:29.1055955Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:49:29.1056242Z ##[endgroup]
+2026-12-07T00:49:29.1442576Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-07T00:49:29.1443106Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-07T00:49:29.1443380Z 
+2026-12-07T00:49:29.2949450Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-07T00:49:29.2949963Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-07T00:49:30.6903563Z 
+2026-12-07T00:49:31.4739199Z   9  543M    9 50.0M    0     0  32.3M      0  0:00:16  0:00:01  0:00:15 32.3M
+2026-12-07T00:49:31.8557822Z   9  543M    9 50.2M    0     0  21.5M      0  0:00:25  0:00:02  0:00:23  273k
+2026-12-07T00:49:32.8475141Z  20  543M   20  110M    0     0  40.6M      0  0:00:13  0:00:02  0:00:11 51.5M
+2026-12-07T00:49:33.8546210Z  43  543M   43  236M    0     0  63.9M      0  0:00:08  0:00:03  0:00:05 86.6M
+2026-12-07T00:49:34.8546917Z  69  543M   69  380M    0     0  80.6M      0  0:00:06  0:00:04  0:00:02  104M
+2026-12-07T00:49:35.3042987Z  93  543M   93  510M    0     0  89.3M      0  0:00:06  0:00:05  0:00:01  110M
+2026-12-07T00:49:35.3043786Z 100  543M  100  543M    0     0  88.3M      0  0:00:06  0:00:06 --:--:--  128M
+2026-12-07T00:49:35.7084080Z lean.tar.zst: OK
+2026-12-07T00:49:41.4801552Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-07T00:49:41.4939454Z ##[group]Run python3 current/research/math-fleet/workers/w382/boundary/check_central_resolution.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" 3309
+2026-12-07T00:49:41.4940676Z [36;1mpython3 current/research/math-fleet/workers/w382/boundary/check_central_resolution.py build prior/research/math-fleet/workers/w128 "$W382_LEAN" 3309[0m
+2026-12-07T00:49:41.4969428Z shell: /usr/bin/bash -e {0}
+2026-12-07T00:49:41.4969689Z env:
+2026-12-07T00:49:41.4970010Z   W382_LEAN: /home/runner/work/math-work/math-work/lean-native/lean-4.33.1-linux/bin/lean
+2026-12-07T00:49:41.4970530Z ##[endgroup]
+2026-12-07T00:49:49.8978854Z {"kernel": "CentralRef3309Values0000", "exit_status": 0}
+2026-12-07T00:49:50.0482434Z {"kernel": "CentralRef3309Values0001", "exit_status": 0}
+2026-12-07T00:49:50.7178313Z {"kernel": "CentralRef3309Values0002", "exit_status": 0}
+2026-12-07T00:49:50.8671702Z {"kernel": "CentralRef3309Values0003", "exit_status": 0}
+2026-12-07T00:49:51.5391775Z {"kernel": "CentralRef3309Values0004", "exit_status": 0}
+2026-12-07T00:49:51.6862935Z {"kernel": "CentralRef3309Values0005", "exit_status": 0}
+2026-12-07T00:49:52.3582269Z {"kernel": "CentralRef3309Values0006", "exit_status": 0}
+2026-12-07T00:49:52.4545758Z {"kernel": "CentralRef3309Values0007", "exit_status": 0}
+2026-12-07T00:49:53.1265231Z {"kernel": "CentralRef3309Values0008", "exit_status": 0}
+2026-12-07T00:49:53.2237612Z {"kernel": "CentralRef3309Values0009", "exit_status": 0}
+2026-12-07T00:49:53.8950120Z {"kernel": "CentralRef3309Values0010", "exit_status": 0}
+2026-12-07T00:49:53.9927685Z {"kernel": "CentralRef3309Values0011", "exit_status": 0}
+2026-12-07T00:49:54.7141511Z {"kernel": "CentralRef3309Values0012", "exit_status": 0}
+2026-12-07T00:49:54.7618518Z {"kernel": "CentralRef3309Values0013", "exit_status": 0}
+2026-12-07T00:49:55.4823778Z {"kernel": "CentralRef3309Values0014", "exit_status": 0}
+2026-12-07T00:49:55.5311168Z {"kernel": "CentralRef3309Values0015", "exit_status": 0}
+2026-12-07T00:49:56.3009540Z {"kernel": "CentralRef3309Values0017", "exit_status": 0}
+2026-12-07T00:49:56.3045140Z {"kernel": "CentralRef3309Values0016", "exit_status": 0}
+2026-12-07T00:49:57.1235376Z {"kernel": "CentralRef3309Values0018", "exit_status": 0}
+2026-12-07T00:49:57.1235867Z {"kernel": "CentralRef3309Values0019", "exit_status": 0}
+2026-12-07T00:49:57.9456911Z {"kernel": "CentralRef3309Values0021", "exit_status": 0}
+2026-12-07T00:49:57.9490366Z {"kernel": "CentralRef3309Values0020", "exit_status": 0}
+2026-12-07T00:49:58.7683056Z {"kernel": "CentralRef3309Values0022", "exit_status": 0}
+2026-12-07T00:49:58.7685332Z {"kernel": "CentralRef3309Values0023", "exit_status": 0}
+2026-12-07T00:49:59.5907876Z {"kernel": "CentralRef3309Values0025", "exit_status": 0}
+2026-12-07T00:49:59.5908398Z {"kernel": "CentralRef3309Values0024", "exit_status": 0}
+2026-12-07T00:50:00.4133827Z {"kernel": "CentralRef3309Values0027", "exit_status": 0}
+2026-12-07T00:50:00.4134353Z {"kernel": "CentralRef3309Values0026", "exit_status": 0}
+2026-12-07T00:50:01.2359650Z {"kernel": "CentralRef3309Values0028", "exit_status": 0}
+2026-12-07T00:50:01.2396048Z {"kernel": "CentralRef3309Values0029", "exit_status": 0}
+2026-12-07T00:50:02.0085296Z {"kernel": "CentralRef3309Values0031", "exit_status": 0}
+2026-12-07T00:50:02.0570759Z {"kernel": "CentralRef3309Values0030", "exit_status": 0}
+2026-12-07T00:50:02.7769897Z {"kernel": "CentralRef3309Values0032", "exit_status": 0}
+2026-12-07T00:50:02.8262793Z {"kernel": "CentralRef3309Values0033", "exit_status": 0}
+2026-12-07T00:50:03.5978108Z {"kernel": "CentralRef3309Values0034", "exit_status": 0}
+2026-12-07T00:50:03.6453038Z {"kernel": "CentralRef3309Values0035", "exit_status": 0}
+2026-12-07T00:50:04.4152821Z {"kernel": "CentralRef3309Values0037", "exit_status": 0}
+2026-12-07T00:50:04.4187408Z {"kernel": "CentralRef3309Values0036", "exit_status": 0}
+2026-12-07T00:50:05.2381238Z {"kernel": "CentralRef3309Values0039", "exit_status": 0}
+2026-12-07T00:50:05.2416339Z {"kernel": "CentralRef3309Values0038", "exit_status": 0}
+2026-12-07T00:50:06.0604436Z {"kernel": "CentralRef3309Values0040", "exit_status": 0}
+2026-12-07T00:50:06.0636803Z {"kernel": "CentralRef3309Values0041", "exit_status": 0}
+2026-12-07T00:50:06.8829535Z {"kernel": "CentralRef3309Values0042", "exit_status": 0}
+2026-12-07T00:50:06.8830161Z {"kernel": "CentralRef3309Values0043", "exit_status": 0}
+2026-12-07T00:50:07.7056339Z {"kernel": "CentralRef3309Values0044", "exit_status": 0}
+2026-12-07T00:50:07.7091885Z {"kernel": "CentralRef3309Values0045", "exit_status": 0}
+2026-12-07T00:50:08.4777028Z {"kernel": "CentralRef3309Values0046", "exit_status": 0}
+2026-12-07T00:50:08.5280761Z {"kernel": "CentralRef3309Values0047", "exit_status": 0}
+2026-12-07T00:50:09.2965374Z {"kernel": "CentralRef3309Values0048", "exit_status": 0}
+2026-12-07T00:50:09.3469862Z {"kernel": "CentralRef3309Values0049", "exit_status": 0}
+2026-12-07T00:50:10.1155272Z {"kernel": "CentralRef3309Values0050", "exit_status": 0}
+2026-12-07T00:50:10.1701718Z {"kernel": "CentralRef3309Values0051", "exit_status": 0}
+2026-12-07T00:50:10.9354425Z {"kernel": "CentralRef3309Values0052", "exit_status": 0}
+2026-12-07T00:50:10.9398003Z {"kernel": "CentralRef3309Values0053", "exit_status": 0}
+2026-12-07T00:50:11.7583046Z {"kernel": "CentralRef3309Values0054", "exit_status": 0}
+2026-12-07T00:50:11.7595858Z {"kernel": "CentralRef3309Values0055", "exit_status": 0}
+2026-12-07T00:50:12.1238560Z {"kernel": "CentralRef3309Values0056", "exit_status": 0}
+2026-12-07T00:50:12.2751620Z {"kernel": "CentralRef3309Wires", "exit_status": 0}
+2026-12-07T00:50:12.6909247Z {"kernel": "CentralRef3309Table", "exit_status": 0}
+2026-12-07T00:50:13.3224739Z {"kernel": "CentralRef3309Input0000", "exit_status": 0}
+2026-12-07T00:50:13.3723573Z {"kernel": "CentralRef3309Input0001", "exit_status": 0}
+2026-12-07T00:50:13.9881332Z {"kernel": "CentralRef3309Input0002", "exit_status": 0}
+2026-12-07T00:50:14.0381761Z {"kernel": "CentralRef3309Input0003", "exit_status": 0}
+2026-12-07T00:50:14.7540482Z {"kernel": "CentralRef3309Input0004", "exit_status": 0}
+2026-12-07T00:50:14.8541062Z {"kernel": "CentralRef3309Input0005", "exit_status": 0}
+2026-12-07T00:50:15.6199938Z {"kernel": "CentralRef3309Input0006", "exit_status": 0}
+2026-12-07T00:50:15.7708152Z {"kernel": "CentralRef3309Input0007", "exit_status": 0}
+2026-12-07T00:50:16.5866731Z {"kernel": "CentralRef3309Input0008", "exit_status": 0}
+2026-12-07T00:50:16.7869679Z {"kernel": "CentralRef3309Input0009", "exit_status": 0}
+2026-12-07T00:50:17.6531697Z {"kernel": "CentralRef3309Input0010", "exit_status": 0}
+2026-12-07T00:50:18.0036470Z {"kernel": "CentralRef3309Input0011", "exit_status": 0}
+2026-12-07T00:50:18.9197996Z {"kernel": "CentralRef3309Input0012", "exit_status": 0}
+2026-12-07T00:50:19.3711524Z {"kernel": "CentralRef3309Input0013", "exit_status": 0}
+2026-12-07T00:50:20.3369229Z {"kernel": "CentralRef3309Input0014", "exit_status": 0}
+2026-12-07T00:50:20.8880859Z {"kernel": "CentralRef3309Input0015", "exit_status": 0}
+2026-12-07T00:50:21.1529894Z {"kernel": "CentralRef3309Input0016", "exit_status": 0}
+2026-12-07T00:50:21.8041969Z {"kernel": "CentralRef3309Input0017", "exit_status": 0}
+2026-12-07T00:50:22.1692702Z {"kernel": "CentralRef3309Input0018", "exit_status": 0}
+2026-12-07T00:50:22.8712474Z {"kernel": "CentralRef3309Input0019", "exit_status": 0}
+2026-12-07T00:50:23.3361575Z {"kernel": "CentralRef3309Input0020", "exit_status": 0}
+2026-12-07T00:50:24.0874817Z {"kernel": "CentralRef3309Input0021", "exit_status": 0}
+2026-12-07T00:50:24.6532279Z {"kernel": "CentralRef3309Input0022", "exit_status": 0}
+2026-12-07T00:50:25.5551987Z {"kernel": "CentralRef3309Input0023", "exit_status": 0}
+2026-12-07T00:50:26.1725676Z {"kernel": "CentralRef3309Input0024", "exit_status": 0}
+2026-12-07T00:50:27.1729384Z {"kernel": "CentralRef3309Input0025", "exit_status": 0}
+2026-12-07T00:50:27.7900890Z {"kernel": "CentralRef3309Input0026", "exit_status": 0}
+2026-12-07T00:50:28.9913242Z {"kernel": "CentralRef3309Input0027", "exit_status": 0}
+2026-12-07T00:50:29.7581837Z {"kernel": "CentralRef3309Input0028", "exit_status": 0}
+2026-12-07T00:50:31.0102150Z {"kernel": "CentralRef3309Input0029", "exit_status": 0}
+2026-12-07T00:50:31.8266415Z {"kernel": "CentralRef3309Input0030", "exit_status": 0}
+2026-12-07T00:50:33.1293245Z {"kernel": "CentralRef3309Input0031", "exit_status": 0}
+2026-12-07T00:50:33.2438299Z {"kernel": "CentralRef3309Input0032", "exit_status": 0}
+2026-12-07T00:50:34.5467525Z {"kernel": "CentralRef3309Input0033", "exit_status": 0}
+2026-12-07T00:50:34.7612955Z {"kernel": "CentralRef3309Input0034", "exit_status": 0}
+2026-12-07T00:50:35.5777813Z {"kernel": "CentralRef3309Input0036", "exit_status": 0}
+2026-12-07T00:50:36.2942002Z {"kernel": "CentralRef3309Input0037", "exit_status": 0}
+2026-12-07T00:50:36.3653866Z {"kernel": "CentralRef3309Input0035", "exit_status": 0}
+2026-12-07T00:51:06.8156886Z {"kernel": "CentralRef3309Segment0000", "exit_status": 0}
+2026-12-07T00:51:16.5044534Z {"kernel": "CentralRef3309Segment0001", "exit_status": 0}
+2026-12-07T00:51:40.9398232Z {"kernel": "CentralRef3309Segment0002", "exit_status": 0}
+2026-12-07T00:51:49.4753103Z {"kernel": "CentralRef3309Segment0003", "exit_status": 0}
+2026-12-07T00:52:17.1189969Z {"kernel": "CentralRef3309Segment0004", "exit_status": 0}
+2026-12-07T00:52:17.4988775Z {"kernel": "CentralRef3309Segment0005", "exit_status": 0}
+2026-12-07T00:52:42.7276761Z {"kernel": "CentralRef3309Segment0006", "exit_status": 0}
+2026-12-07T00:52:44.4652546Z {"kernel": "CentralRef3309Segment0007", "exit_status": 0}
+2026-12-07T00:53:10.4748568Z {"kernel": "CentralRef3309Segment0009", "exit_status": 0}
+2026-12-07T00:53:16.9555336Z {"kernel": "CentralRef3309Segment0008", "exit_status": 0}
+2026-12-07T00:53:46.2043730Z {"kernel": "CentralRef3309Segment0010", "exit_status": 0}
+2026-12-07T00:53:50.6270138Z {"kernel": "CentralRef3309Segment0011", "exit_status": 0}
+2026-12-07T00:54:22.0863434Z {"kernel": "CentralRef3309Segment0012", "exit_status": 0}
+2026-12-07T00:54:33.1677328Z {"kernel": "CentralRef3309Segment0013", "exit_status": 0}
+2026-12-07T00:54:56.3147085Z {"kernel": "CentralRef3309Segment0014", "exit_status": 0}
+2026-12-07T00:55:06.0409820Z {"kernel": "CentralRef3309Segment0015", "exit_status": 0}
+2026-12-07T00:55:29.5389516Z {"kernel": "CentralRef3309Segment0016", "exit_status": 0}
+2026-12-07T00:55:41.9215973Z {"kernel": "CentralRef3309Segment0017", "exit_status": 0}
+2026-12-07T00:56:01.4111838Z {"kernel": "CentralRef3309Segment0018", "exit_status": 0}
+2026-12-07T00:56:14.8421951Z {"kernel": "CentralRef3309Segment0019", "exit_status": 0}
+2026-12-07T00:56:38.1943486Z {"kernel": "CentralRef3309Segment0020", "exit_status": 0}
+2026-12-07T00:56:51.2214901Z {"kernel": "CentralRef3309Segment0021", "exit_status": 0}
+2026-12-07T00:57:17.3292366Z {"kernel": "CentralRef3309Segment0022", "exit_status": 0}
+2026-12-07T00:57:22.9925166Z {"kernel": "CentralRef3309Segment0023", "exit_status": 0}
+2026-12-07T00:57:49.8543193Z {"kernel": "CentralRef3309Segment0025", "exit_status": 0}
+2026-12-07T00:57:53.7597918Z {"kernel": "CentralRef3309Segment0024", "exit_status": 0}
+2026-12-07T00:58:20.7233969Z {"kernel": "CentralRef3309Segment0026", "exit_status": 0}
+2026-12-07T00:58:29.2914249Z {"kernel": "CentralRef3309Segment0027", "exit_status": 0}
+2026-12-07T00:59:03.8172063Z {"kernel": "CentralRef3309Segment0028", "exit_status": 0}
+2026-12-07T00:59:21.8522827Z {"kernel": "CentralRef3309Segment0029", "exit_status": 0}
+2026-12-07T00:59:41.7517080Z {"kernel": "CentralRef3309Segment0030", "exit_status": 0}
+2026-12-07T00:59:55.3721419Z {"kernel": "CentralRef3309Segment0031", "exit_status": 0}
+2026-12-07T01:00:21.3838176Z {"kernel": "CentralRef3309Segment0032", "exit_status": 0}
+2026-12-07T01:00:35.4566313Z {"kernel": "CentralRef3309Segment0033", "exit_status": 0}
+2026-12-07T01:01:06.2796387Z {"kernel": "CentralRef3309Segment0034", "exit_status": 0}
+2026-12-07T01:01:08.6352701Z {"kernel": "CentralRef3309Segment0035", "exit_status": 0}
+2026-12-07T01:01:42.4615665Z {"kernel": "CentralRef3309Segment0036", "exit_status": 0}
+2026-12-07T01:01:44.3149486Z {"kernel": "CentralRef3309Segment0037", "exit_status": 0}
+2026-12-07T01:02:23.8532037Z {"kernel": "CentralRef3309Segment0038", "exit_status": 0}
+2026-12-07T01:02:27.5106470Z {"kernel": "CentralRef3309Segment0039", "exit_status": 0}
+2026-12-07T01:02:52.2740401Z {"kernel": "CentralRef3309Segment0041", "exit_status": 0}
+2026-12-07T01:02:59.1821717Z {"kernel": "CentralRef3309Segment0040", "exit_status": 0}
+2026-12-07T01:03:38.8686673Z {"kernel": "CentralRef3309Segment0043", "exit_status": 0}
+2026-12-07T01:03:44.7809071Z {"kernel": "CentralRef3309Segment0042", "exit_status": 0}
+2026-12-07T01:04:19.0590714Z {"kernel": "CentralRef3309Segment0045", "exit_status": 0}
+2026-12-07T01:04:24.3676072Z {"kernel": "CentralRef3309Segment0044", "exit_status": 0}
+2026-12-07T01:04:55.4963188Z {"kernel": "CentralRef3309Segment0047", "exit_status": 0}
+2026-12-07T01:04:56.8985043Z {"kernel": "CentralRef3309Segment0046", "exit_status": 0}
+2026-12-07T01:05:37.5967524Z {"kernel": "CentralRef3309Segment0048", "exit_status": 0}
+2026-12-07T01:05:38.6007002Z {"kernel": "CentralRef3309Segment0049", "exit_status": 0}
+2026-12-07T01:06:10.6325820Z {"kernel": "CentralRef3309Segment0050", "exit_status": 0}
+2026-12-07T01:06:19.8503759Z {"kernel": "CentralRef3309Segment0051", "exit_status": 0}
+2026-12-07T01:06:47.6237833Z {"kernel": "CentralRef3309Segment0052", "exit_status": 0}
+2026-12-07T01:07:07.6190878Z {"kernel": "CentralRef3309Segment0053", "exit_status": 0}
+2026-12-07T01:07:37.2004709Z {"kernel": "CentralRef3309Segment0054", "exit_status": 0}
+2026-12-07T01:07:46.0705253Z {"kernel": "CentralRef3309Segment0055", "exit_status": 0}
+2026-12-07T01:08:26.0277861Z {"kernel": "CentralRef3309Segment0056", "exit_status": 0}
+2026-12-07T01:08:35.3988178Z {"kernel": "CentralRef3309Segment0057", "exit_status": 0}
+2026-12-07T01:09:07.5397453Z {"kernel": "CentralRef3309Segment0058", "exit_status": 0}
+2026-12-07T01:09:15.9102194Z {"kernel": "CentralRef3309Segment0059", "exit_status": 0}
+2026-12-07T01:09:54.6068472Z {"kernel": "CentralRef3309Segment0061", "exit_status": 0}
+2026-12-07T01:09:55.1562761Z {"kernel": "CentralRef3309Segment0060", "exit_status": 0}
+2026-12-07T01:10:38.3195058Z {"kernel": "CentralRef3309Segment0063", "exit_status": 0}
+2026-12-07T01:10:41.0254129Z {"kernel": "CentralRef3309Segment0062", "exit_status": 0}
+2026-12-07T01:11:11.9567227Z {"kernel": "CentralRef3309Segment0064", "exit_status": 0}
+2026-12-07T01:11:14.4611813Z {"kernel": "CentralRef3309Segment0065", "exit_status": 0}
+2026-12-07T01:11:58.0612706Z {"kernel": "CentralRef3309Segment0067", "exit_status": 0}
+2026-12-07T01:11:59.7652293Z {"kernel": "CentralRef3309Segment0066", "exit_status": 0}
+2026-12-07T01:12:38.5576737Z {"kernel": "CentralRef3309Segment0068", "exit_status": 0}
+2026-12-07T01:12:45.6721211Z {"kernel": "CentralRef3309Segment0069", "exit_status": 0}
+2026-12-07T01:13:20.7041771Z {"kernel": "CentralRef3309Segment0070", "exit_status": 0}
+2026-12-07T01:13:27.7664000Z {"kernel": "CentralRef3309Segment0071", "exit_status": 0}
+2026-12-07T01:13:56.5321613Z {"kernel": "CentralRef3309Segment0073", "exit_status": 0}
+2026-12-07T01:14:01.0424092Z {"kernel": "CentralRef3309Segment0072", "exit_status": 0}
+2026-12-07T01:14:39.5769958Z {"kernel": "CentralRef3309Segment0074", "exit_status": 0}
+2026-12-07T01:14:48.6942095Z {"kernel": "CentralRef3309Segment0075", "exit_status": 0}
+2026-12-07T01:15:30.4993610Z {"kernel": "CentralRef3309Segment0076", "exit_status": 0}
+2026-12-07T01:15:32.5530004Z {"kernel": "CentralRef3309Segment0077", "exit_status": 0}
+2026-12-07T01:16:14.3029232Z {"kernel": "CentralRef3309Segment0079", "exit_status": 0}
+2026-12-07T01:16:19.7134470Z {"kernel": "CentralRef3309Segment0078", "exit_status": 0}
+2026-12-07T01:16:55.2058720Z {"kernel": "CentralRef3309Segment0080", "exit_status": 0}
+2026-12-07T01:17:02.9189281Z {"kernel": "CentralRef3309Segment0081", "exit_status": 0}
+2026-12-07T01:17:42.7132917Z {"kernel": "CentralRef3309Segment0082", "exit_status": 0}
+2026-12-07T01:17:48.1745941Z {"kernel": "CentralRef3309Segment0083", "exit_status": 0}
+2026-12-07T01:18:25.6648059Z {"kernel": "CentralRef3309Segment0084", "exit_status": 0}
+2026-12-07T01:18:25.9655705Z {"kernel": "CentralRef3309Segment0085", "exit_status": 0}
+2026-12-07T01:19:09.3691260Z {"kernel": "CentralRef3309Segment0086", "exit_status": 0}
+2026-12-07T01:19:11.1729547Z {"kernel": "CentralRef3309Segment0087", "exit_status": 0}
+2026-12-07T01:19:58.4472925Z {"kernel": "CentralRef3309Segment0088", "exit_status": 0}
+2026-12-07T01:20:04.4099379Z {"kernel": "CentralRef3309Segment0089", "exit_status": 0}
+2026-12-07T01:20:44.8188117Z {"kernel": "CentralRef3309Segment0090", "exit_status": 0}
+2026-12-07T01:20:47.7744056Z {"kernel": "CentralRef3309Segment0091", "exit_status": 0}
+2026-12-07T01:21:27.3758158Z {"kernel": "CentralRef3309Segment0092", "exit_status": 0}
+2026-12-07T01:21:38.0446919Z {"kernel": "CentralRef3309Segment0093", "exit_status": 0}
+2026-12-07T01:22:12.4831924Z {"kernel": "CentralRef3309Segment0094", "exit_status": 0}
+2026-12-07T01:22:21.0975717Z {"kernel": "CentralRef3309Segment0095", "exit_status": 0}
+2026-12-07T01:22:53.8805314Z {"kernel": "CentralRef3309Segment0096", "exit_status": 0}
+2026-12-07T01:23:04.4978931Z {"kernel": "CentralRef3309Segment0097", "exit_status": 0}
+2026-12-07T01:23:39.2229011Z {"kernel": "CentralRef3309Segment0098", "exit_status": 0}
+2026-12-07T01:23:53.7505880Z {"kernel": "CentralRef3309Segment0099", "exit_status": 0}
+2026-12-07T01:24:24.0627810Z {"kernel": "CentralRef3309Segment0100", "exit_status": 0}
+2026-12-07T01:24:32.5859553Z {"kernel": "CentralRef3309Segment0101", "exit_status": 0}
+2026-12-07T01:25:12.4127999Z {"kernel": "CentralRef3309Segment0102", "exit_status": 0}
+2026-12-07T01:25:19.4353247Z {"kernel": "CentralRef3309Segment0103", "exit_status": 0}
+2026-12-07T01:26:01.5733663Z {"kernel": "CentralRef3309Segment0105", "exit_status": 0}
+2026-12-07T01:26:03.9171583Z {"kernel": "CentralRef3309Segment0104", "exit_status": 0}
+2026-12-07T01:26:34.2460641Z {"kernel": "CentralRef3309Segment0106", "exit_status": 0}
+2026-12-07T01:26:42.8993872Z {"kernel": "CentralRef3309Segment0107", "exit_status": 0}
+2026-12-07T01:27:08.8740466Z {"kernel": "CentralRef3309Segment0108", "exit_status": 0}
+2026-12-07T01:27:32.0943190Z {"kernel": "CentralRef3309Segment0109", "exit_status": 0}
+2026-12-07T01:27:48.5068466Z {"kernel": "CentralRef3309Segment0110", "exit_status": 0}
+2026-12-07T01:28:10.5248589Z {"kernel": "CentralRef3309Segment0111", "exit_status": 0}
+2026-12-07T01:28:35.1528564Z {"kernel": "CentralRef3309Segment0112", "exit_status": 0}
+2026-12-07T01:28:50.7640076Z {"kernel": "CentralRef3309Segment0113", "exit_status": 0}
+2026-12-07T01:29:20.1441613Z {"kernel": "CentralRef3309Segment0114", "exit_status": 0}
+2026-12-07T01:29:35.9069582Z {"kernel": "CentralRef3309Segment0115", "exit_status": 0}
+2026-12-07T01:30:00.2832309Z {"kernel": "CentralRef3309Segment0116", "exit_status": 0}
+2026-12-07T01:30:18.9446427Z {"kernel": "CentralRef3309Segment0117", "exit_status": 0}
+2026-12-07T01:30:41.0721634Z {"kernel": "CentralRef3309Segment0118", "exit_status": 0}
+2026-12-07T01:31:01.5285980Z {"kernel": "CentralRef3309Segment0119", "exit_status": 0}
+2026-12-07T01:31:26.8668607Z {"kernel": "CentralRef3309Segment0120", "exit_status": 0}
+2026-12-07T01:31:40.9592965Z {"kernel": "CentralRef3309Segment0121", "exit_status": 0}
+2026-12-07T01:32:05.8509047Z {"kernel": "CentralRef3309Segment0122", "exit_status": 0}
+2026-12-07T01:32:23.8999116Z {"kernel": "CentralRef3309Segment0123", "exit_status": 0}
+2026-12-07T01:32:42.0824344Z {"kernel": "CentralRef3309Segment0124", "exit_status": 0}
+2026-12-07T01:32:59.7289134Z {"kernel": "CentralRef3309Segment0125", "exit_status": 0}
+2026-12-07T01:33:14.7553399Z {"kernel": "CentralRef3309Segment0126", "exit_status": 0}
+2026-12-07T01:33:31.0987949Z {"kernel": "CentralRef3309Segment0127", "exit_status": 0}
+2026-12-07T01:33:54.8433859Z {"kernel": "CentralRef3309Segment0128", "exit_status": 0}
+2026-12-07T01:34:23.9582783Z {"kernel": "CentralRef3309Segment0129", "exit_status": 0}
+2026-12-07T01:34:45.6018650Z {"kernel": "CentralRef3309Segment0130", "exit_status": 0}
+2026-12-07T01:35:13.3155844Z {"kernel": "CentralRef3309Segment0131", "exit_status": 0}
+2026-12-07T01:35:27.3407010Z {"kernel": "CentralRef3309Segment0132", "exit_status": 0}
+2026-12-07T01:35:52.2483730Z {"kernel": "CentralRef3309Segment0133", "exit_status": 0}
+2026-12-07T01:36:05.4713301Z {"kernel": "CentralRef3309Segment0134", "exit_status": 0}
+2026-12-07T01:36:36.3919716Z {"kernel": "CentralRef3309Segment0135", "exit_status": 0}
+2026-12-07T01:36:44.4551923Z {"kernel": "CentralRef3309Segment0136", "exit_status": 0}
+2026-12-07T01:37:16.4779609Z {"kernel": "CentralRef3309Segment0137", "exit_status": 0}
+2026-12-07T01:37:27.4447066Z {"kernel": "CentralRef3309Segment0138", "exit_status": 0}
+2026-12-07T01:37:57.4701182Z {"kernel": "CentralRef3309Segment0139", "exit_status": 0}
+2026-12-07T01:38:08.2304388Z {"kernel": "CentralRef3309Segment0140", "exit_status": 0}
+2026-12-07T01:38:46.2144126Z {"kernel": "CentralRef3309Segment0141", "exit_status": 0}
+2026-12-07T01:38:49.5627550Z {"kernel": "CentralRef3309Segment0142", "exit_status": 0}
+2026-12-07T01:39:24.2426174Z {"kernel": "CentralRef3309Segment0143", "exit_status": 0}
+2026-12-07T01:39:26.5422105Z {"kernel": "CentralRef3309Segment0144", "exit_status": 0}
+2026-12-07T01:40:01.6189329Z {"kernel": "CentralRef3309Segment0145", "exit_status": 0}
+2026-12-07T01:40:07.8291827Z {"kernel": "CentralRef3309Segment0146", "exit_status": 0}
+2026-12-07T01:40:45.5657901Z {"kernel": "CentralRef3309Segment0147", "exit_status": 0}
+2026-12-07T01:40:53.1792003Z {"kernel": "CentralRef3309Segment0148", "exit_status": 0}
+2026-12-07T01:41:28.0568605Z {"kernel": "CentralRef3309Segment0149", "exit_status": 0}
+2026-12-07T01:41:37.2218847Z {"kernel": "CentralRef3309Segment0150", "exit_status": 0}
+2026-12-07T01:42:12.8996206Z {"kernel": "CentralRef3309Segment0151", "exit_status": 0}
+2026-12-07T01:42:26.6213831Z {"kernel": "CentralRef3309Segment0152", "exit_status": 0}
+2026-12-07T01:42:55.3394158Z {"kernel": "CentralRef3309Segment0153", "exit_status": 0}
+2026-12-07T01:43:17.9722893Z {"kernel": "CentralRef3309Segment0154", "exit_status": 0}
+2026-12-07T01:43:37.5244631Z {"kernel": "CentralRef3309Segment0155", "exit_status": 0}
+2026-12-07T01:44:07.5768261Z {"kernel": "CentralRef3309Segment0156", "exit_status": 0}
+2026-12-07T01:44:27.1233792Z {"kernel": "CentralRef3309Segment0157", "exit_status": 0}
+2026-12-07T01:44:48.9101371Z {"kernel": "CentralRef3309Segment0158", "exit_status": 0}
+2026-12-07T01:45:19.3769384Z {"kernel": "CentralRef3309Segment0159", "exit_status": 0}
+2026-12-07T01:45:42.5164881Z {"kernel": "CentralRef3309Segment0160", "exit_status": 0}
+2026-12-07T01:46:08.7763899Z {"kernel": "CentralRef3309Segment0161", "exit_status": 0}
+2026-12-07T01:46:28.2128240Z {"kernel": "CentralRef3309Segment0162", "exit_status": 0}
+2026-12-07T01:46:51.6184934Z {"kernel": "CentralRef3309Segment0163", "exit_status": 0}
+2026-12-07T01:47:11.6024752Z {"kernel": "CentralRef3309Segment0164", "exit_status": 0}
+2026-12-07T01:47:41.1203741Z {"kernel": "CentralRef3309Segment0165", "exit_status": 0}
+2026-12-07T01:48:03.1074327Z {"kernel": "CentralRef3309Segment0166", "exit_status": 0}
+2026-12-07T01:48:27.5661481Z {"kernel": "CentralRef3309Segment0167", "exit_status": 0}
+2026-12-07T01:48:54.8130597Z {"kernel": "CentralRef3309Segment0168", "exit_status": 0}
+2026-12-07T01:49:11.4591341Z {"kernel": "CentralRef3309Segment0169", "exit_status": 0}
+2026-12-07T01:49:38.5107444Z {"kernel": "CentralRef3309Segment0170", "exit_status": 0}
+2026-12-07T01:50:01.2213288Z {"kernel": "CentralRef3309Segment0171", "exit_status": 0}
+2026-12-07T01:50:25.3206981Z {"kernel": "CentralRef3309Segment0172", "exit_status": 0}
+2026-12-07T01:50:50.9362077Z {"kernel": "CentralRef3309Segment0173", "exit_status": 0}
+2026-12-07T01:51:13.5759709Z {"kernel": "CentralRef3309Segment0174", "exit_status": 0}
+2026-12-07T01:51:30.7724578Z {"kernel": "CentralRef3309Segment0175", "exit_status": 0}
+2026-12-07T01:51:55.0651419Z {"kernel": "CentralRef3309Segment0176", "exit_status": 0}
+2026-12-07T01:52:16.2662039Z {"kernel": "CentralRef3309Segment0177", "exit_status": 0}
+2026-12-07T01:52:36.3032674Z {"kernel": "CentralRef3309Segment0178", "exit_status": 0}
+2026-12-07T01:53:04.3198557Z {"kernel": "CentralRef3309Segment0179", "exit_status": 0}
+2026-12-07T01:53:14.2857780Z {"kernel": "CentralRef3309Segment0180", "exit_status": 0}
+2026-12-07T01:53:45.3060822Z {"kernel": "CentralRef3309Segment0181", "exit_status": 0}
+2026-12-07T01:54:00.6811412Z {"kernel": "CentralRef3309Segment0182", "exit_status": 0}
+2026-12-07T01:54:34.4539236Z {"kernel": "CentralRef3309Segment0183", "exit_status": 0}
+2026-12-07T01:54:50.7827037Z {"kernel": "CentralRef3309Segment0184", "exit_status": 0}
+2026-12-07T01:55:20.3965169Z {"kernel": "CentralRef3309Segment0185", "exit_status": 0}
+2026-12-07T01:55:26.7572043Z {"kernel": "CentralRef3309Segment0186", "exit_status": 0}
+2026-12-07T01:56:02.0842511Z {"kernel": "CentralRef3309Segment0187", "exit_status": 0}
+2026-12-07T01:56:09.8476639Z {"kernel": "CentralRef3309Segment0188", "exit_status": 0}
+2026-12-07T01:56:49.5276469Z {"kernel": "CentralRef3309Segment0189", "exit_status": 0}
+2026-12-07T01:56:54.0852895Z {"kernel": "CentralRef3309Segment0190", "exit_status": 0}
+2026-12-07T01:57:30.6636973Z {"kernel": "CentralRef3309Segment0191", "exit_status": 0}
+2026-12-07T01:57:32.7672736Z {"kernel": "CentralRef3309Segment0192", "exit_status": 0}
+2026-12-07T01:58:19.3105834Z {"kernel": "CentralRef3309Segment0193", "exit_status": 0}
+2026-12-07T01:58:20.5155473Z {"kernel": "CentralRef3309Segment0194", "exit_status": 0}
+2026-12-07T01:59:01.5479775Z {"kernel": "CentralRef3309Segment0195", "exit_status": 0}
+2026-12-07T01:59:02.8012653Z {"kernel": "CentralRef3309Segment0196", "exit_status": 0}
+2026-12-07T01:59:45.8948221Z {"kernel": "CentralRef3309Segment0197", "exit_status": 0}
+2026-12-07T01:59:48.7480893Z {"kernel": "CentralRef3309Segment0198", "exit_status": 0}
+2026-12-07T02:00:31.8945159Z {"kernel": "CentralRef3309Segment0199", "exit_status": 0}
+2026-12-07T02:00:36.4037831Z {"kernel": "CentralRef3309Segment0200", "exit_status": 0}
+2026-12-07T02:01:15.2428175Z {"kernel": "CentralRef3309Segment0201", "exit_status": 0}
+2026-12-07T02:01:20.2036632Z {"kernel": "CentralRef3309Segment0202", "exit_status": 0}
+2026-12-07T02:02:04.0515315Z {"kernel": "CentralRef3309Segment0203", "exit_status": 0}
+2026-12-07T02:02:17.2759893Z {"kernel": "CentralRef3309Segment0204", "exit_status": 0}
+2026-12-07T02:03:03.9254010Z {"kernel": "CentralRef3309Segment0206", "exit_status": 0}
+2026-12-07T02:03:06.7800859Z {"kernel": "CentralRef3309Segment0205", "exit_status": 0}
+2026-12-07T02:03:41.5039432Z {"kernel": "CentralRef3309Segment0207", "exit_status": 0}
+2026-12-07T02:03:51.5286821Z {"kernel": "CentralRef3309Segment0208", "exit_status": 0}
+2026-12-07T02:04:27.8990948Z {"kernel": "CentralRef3309Segment0209", "exit_status": 0}
+2026-12-07T02:04:32.0607048Z {"kernel": "CentralRef3309Segment0210", "exit_status": 0}
+2026-12-07T02:05:11.6937576Z {"kernel": "CentralRef3309Segment0212", "exit_status": 0}
+2026-12-07T02:05:12.3397766Z {"kernel": "CentralRef3309Segment0211", "exit_status": 0}
+2026-12-07T02:05:54.6818069Z {"kernel": "CentralRef3309Segment0214", "exit_status": 0}
+2026-12-07T02:05:57.6398447Z {"kernel": "CentralRef3309Segment0213", "exit_status": 0}
+2026-12-07T02:06:37.7850204Z {"kernel": "CentralRef3309Segment0215", "exit_status": 0}
+2026-12-07T02:06:39.3377666Z {"kernel": "CentralRef3309Segment0216", "exit_status": 0}
+2026-12-07T02:07:21.8345197Z {"kernel": "CentralRef3309Segment0217", "exit_status": 0}
+2026-12-07T02:07:32.4022436Z {"kernel": "CentralRef3309Segment0218", "exit_status": 0}
+2026-12-07T02:08:07.2833898Z {"kernel": "CentralRef3309Segment0219", "exit_status": 0}
+2026-12-07T02:08:20.8597730Z {"kernel": "CentralRef3309Segment0220", "exit_status": 0}
+2026-12-07T02:08:48.2196558Z {"kernel": "CentralRef3309Segment0221", "exit_status": 0}
+2026-12-07T02:09:04.9967717Z {"kernel": "CentralRef3309Segment0222", "exit_status": 0}
+2026-12-07T02:09:26.7018829Z {"kernel": "CentralRef3309Segment0223", "exit_status": 0}
+2026-12-07T02:09:45.2859246Z {"kernel": "CentralRef3309Segment0224", "exit_status": 0}
+2026-12-07T02:10:17.8657271Z {"kernel": "CentralRef3309Segment0225", "exit_status": 0}
+2026-12-07T02:10:29.4894202Z {"kernel": "CentralRef3309Segment0226", "exit_status": 0}
+2026-12-07T02:11:01.6570485Z {"kernel": "CentralRef3309Segment0227", "exit_status": 0}
+2026-12-07T02:11:15.2348713Z {"kernel": "CentralRef3309Segment0228", "exit_status": 0}
+2026-12-07T02:11:41.5418840Z {"kernel": "CentralRef3309Segment0229", "exit_status": 0}
+2026-12-07T02:11:58.3767297Z {"kernel": "CentralRef3309Segment0230", "exit_status": 0}
+2026-12-07T02:12:22.7303732Z {"kernel": "CentralRef3309Segment0231", "exit_status": 0}
+2026-12-07T02:12:41.9660536Z {"kernel": "CentralRef3309Segment0232", "exit_status": 0}
+2026-12-07T02:13:07.4786538Z {"kernel": "CentralRef3309Segment0233", "exit_status": 0}
+2026-12-07T02:13:25.8642123Z {"kernel": "CentralRef3309Segment0234", "exit_status": 0}
+2026-12-07T02:13:51.6275976Z {"kernel": "CentralRef3309Segment0235", "exit_status": 0}
+2026-12-07T02:14:10.8171319Z {"kernel": "CentralRef3309Segment0236", "exit_status": 0}
+2026-12-07T02:14:37.2273899Z {"kernel": "CentralRef3309Segment0237", "exit_status": 0}
+2026-12-07T02:14:53.7605437Z {"kernel": "CentralRef3309Segment0238", "exit_status": 0}
+2026-12-07T02:15:16.9156446Z {"kernel": "CentralRef3309Segment0239", "exit_status": 0}
+2026-12-07T02:15:34.9067934Z {"kernel": "CentralRef3309Segment0240", "exit_status": 0}
+2026-12-07T02:16:06.7804978Z {"kernel": "CentralRef3309Segment0241", "exit_status": 0}
+2026-12-07T02:16:25.8692024Z {"kernel": "CentralRef3309Segment0242", "exit_status": 0}
+2026-12-07T02:16:54.7297836Z {"kernel": "CentralRef3309Segment0243", "exit_status": 0}
+2026-12-07T02:17:03.1545884Z {"kernel": "CentralRef3309Segment0244", "exit_status": 0}
+2026-12-07T02:17:39.3763297Z {"kernel": "CentralRef3309Segment0245", "exit_status": 0}
+2026-12-07T02:17:45.9461209Z {"kernel": "CentralRef3309Segment0246", "exit_status": 0}
+2026-12-07T02:18:19.6121569Z {"kernel": "CentralRef3309Segment0247", "exit_status": 0}
+2026-12-07T02:18:35.7956450Z {"kernel": "CentralRef3309Segment0248", "exit_status": 0}
+2026-12-07T02:18:56.4472191Z {"kernel": "CentralRef3309Segment0249", "exit_status": 0}
+2026-12-07T02:19:26.2492001Z {"kernel": "CentralRef3309Segment0250", "exit_status": 0}
+2026-12-07T02:19:44.0983735Z {"kernel": "CentralRef3309Segment0251", "exit_status": 0}
+2026-12-07T02:20:22.4229065Z {"kernel": "CentralRef3309Segment0252", "exit_status": 0}
+2026-12-07T02:20:30.4954897Z {"kernel": "CentralRef3309Segment0253", "exit_status": 0}
+2026-12-07T02:21:00.6148098Z {"kernel": "CentralRef3309Segment0254", "exit_status": 0}
+2026-12-07T02:21:12.7395484Z {"kernel": "CentralRef3309Segment0255", "exit_status": 0}
+2026-12-07T02:21:46.3621387Z {"kernel": "CentralRef3309Segment0256", "exit_status": 0}
+2026-12-07T02:22:03.4960111Z {"kernel": "CentralRef3309Segment0257", "exit_status": 0}
+2026-12-07T02:22:29.8627079Z {"kernel": "CentralRef3309Segment0258", "exit_status": 0}
+2026-12-07T02:22:46.5927627Z {"kernel": "CentralRef3309Segment0259", "exit_status": 0}
+2026-12-07T02:23:04.6934450Z {"kernel": "CentralRef3309Segment0260", "exit_status": 0}
+2026-12-07T02:23:22.4761091Z {"kernel": "CentralRef3309Segment0261", "exit_status": 0}
+2026-12-07T02:23:49.2892769Z {"kernel": "CentralRef3309Segment0262", "exit_status": 0}
+2026-12-07T02:24:07.5763166Z {"kernel": "CentralRef3309Segment0263", "exit_status": 0}
+2026-12-07T02:24:42.1002249Z {"kernel": "CentralRef3309Segment0264", "exit_status": 0}
+2026-12-07T02:24:53.1249866Z {"kernel": "CentralRef3309Segment0265", "exit_status": 0}
+2026-12-07T02:25:32.7566969Z {"kernel": "CentralRef3309Segment0266", "exit_status": 0}
+2026-12-07T02:25:41.2774737Z {"kernel": "CentralRef3309Segment0267", "exit_status": 0}
+2026-12-07T02:26:16.7476640Z {"kernel": "CentralRef3309Segment0268", "exit_status": 0}
+2026-12-07T02:26:39.1433083Z {"kernel": "CentralRef3309Segment0269", "exit_status": 0}
+2026-12-07T02:27:08.1134786Z {"kernel": "CentralRef3309Segment0270", "exit_status": 0}
+2026-12-07T02:27:25.4427268Z {"kernel": "CentralRef3309Segment0271", "exit_status": 0}
+2026-12-07T02:27:58.4226657Z {"kernel": "CentralRef3309Segment0272", "exit_status": 0}
+2026-12-07T02:28:18.8650625Z {"kernel": "CentralRef3309Segment0273", "exit_status": 0}
+2026-12-07T02:28:52.3378110Z {"kernel": "CentralRef3309Segment0274", "exit_status": 0}
+2026-12-07T02:29:01.2089313Z {"kernel": "CentralRef3309Segment0275", "exit_status": 0}
+2026-12-07T02:29:21.3062432Z {"kernel": "CentralRef3309Segment0276", "exit_status": 0}
+2026-12-07T02:29:44.5075198Z {"kernel": "CentralRef3309Segment0277", "exit_status": 0}
+2026-12-07T02:30:00.3889640Z {"kernel": "CentralRef3309Segment0278", "exit_status": 0}
+2026-12-07T02:30:35.6617500Z {"kernel": "CentralRef3309Segment0279", "exit_status": 0}
+2026-12-07T02:30:45.7817692Z {"kernel": "CentralRef3309Segment0280", "exit_status": 0}
+2026-12-07T02:31:17.2991270Z {"kernel": "CentralRef3309Segment0281", "exit_status": 0}
+2026-12-07T02:31:28.1171375Z {"kernel": "CentralRef3309Segment0282", "exit_status": 0}
+2026-12-07T02:31:58.3335771Z {"kernel": "CentralRef3309Segment0283", "exit_status": 0}
+2026-12-07T02:32:08.9536348Z {"kernel": "CentralRef3309Segment0284", "exit_status": 0}
+2026-12-07T02:32:45.8356924Z {"kernel": "CentralRef3309Segment0285", "exit_status": 0}
+2026-12-07T02:32:49.2413058Z {"kernel": "CentralRef3309Segment0286", "exit_status": 0}
+2026-12-07T02:32:54.6185555Z {"kernel": "CentralRef3309Segment0287", "exit_status": 0}
+2026-12-07T02:32:54.9353772Z {"kernel": "CentralRef3309Sources000", "exit_status": 0}
+2026-12-07T02:32:55.1358100Z {"kernel": "CentralRef3309Steps000", "exit_status": 0}
+2026-12-07T02:32:55.5512818Z {"kernel": "CentralRef3309Coverage", "exit_status": 0}
+2026-12-07T02:32:56.1170498Z {"kernel": "CentralRef3309Physical", "exit_status": 0}
+2026-12-07T02:32:56.4840886Z {"source": "6aa7642c2d2ce1e1a5f80a3d85b01673466b2c28", "run": "47688262062", "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "core": 3309, "cnf_sha256": "9d4a14a63916cf31058adb54715d7d3cd498c93543b871160e62d1e10aad3f2a", "input_rows": 3151, "used_input_rows": 1207, "used_edges": 60, "derived_rows": 27565, "resolutions": 673977, "certificate_sha256": "03636e8606aa9a3249e92d3cf175a597df013076131c5e45bd2bbf92c50000bb", "axioms": {"Erdos142Interval90.CentralRef3309.excluded": ["Classical.choice", "Quot.sound", "propext"], "Erdos142Interval90.CentralRef3309.GeometricCoverage.covered": ["Classical.choice", "Quot.sound", "propext"], "Erdos142Interval90.CentralResolution.bound": ["Classical.choice", "Quot.sound", "propext"]}, "exit_status": 0, "target": "Erdos142Interval90.CentralRef3309.excluded", "full_upper40_kernel_verified": false}
+2026-12-07T02:32:56.5118007Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T02:32:56.5118295Z with:
+2026-12-07T02:32:56.5118448Z   name: central-resolution-3309
+2026-12-07T02:32:56.5118751Z   path: build/CentralRef*
+build/CentralResolution*
+build/*.command
+build/*.log
+build/*.jsonl
+
+2026-12-07T02:32:56.5119064Z   retention-days: 30
+2026-12-07T02:32:56.5119228Z   if-no-files-found: warn
+2026-12-07T02:32:56.5119398Z   compression-level: 6
+2026-12-07T02:32:56.5119553Z   overwrite: false
+2026-12-07T02:32:56.5119762Z   include-hidden-files: false
+2026-12-07T02:32:56.5119935Z env:
+2026-12-07T02:32:56.5120176Z   W382_LEAN: /home/runner/work/math-work/math-work/lean-native/lean-4.33.1-linux/bin/lean
+2026-12-07T02:32:56.5120723Z ##[endgroup]
+2026-12-07T02:32:56.6385566Z (node:12487) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T02:32:56.6386290Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T02:32:56.7640698Z With the provided path, there will be 1594 files uploaded
+2026-12-07T02:32:56.7641430Z Artifact name is valid!
+2026-12-07T02:32:56.7641680Z Root directory input is valid!
+2026-12-07T02:32:57.2430696Z Beginning upload of artifact content to blob storage
+2026-12-07T02:32:58.0491952Z (node:12487) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T02:32:59.1768468Z Uploaded bytes 8388608
+2026-12-07T02:32:59.8554297Z Uploaded bytes 16777216
+2026-12-07T02:32:59.9089870Z Uploaded bytes 25165824
+2026-12-07T02:33:00.6599394Z Uploaded bytes 33554432
+2026-12-07T02:33:01.3446167Z Uploaded bytes 41943040
+2026-12-07T02:33:02.0461434Z Uploaded bytes 50331648
+2026-12-07T02:33:02.7625965Z Uploaded bytes 58720256
+2026-12-07T02:33:03.5280659Z Uploaded bytes 67108864
+2026-12-07T02:33:04.3248752Z Uploaded bytes 75497472
+2026-12-07T02:33:05.0657709Z Uploaded bytes 83886080
+2026-12-07T02:33:05.8522152Z Uploaded bytes 92274688
+2026-12-07T02:33:06.4943586Z Uploaded bytes 100663296
+2026-12-07T02:33:07.2480089Z Uploaded bytes 109051904
+2026-12-07T02:33:07.9666743Z Uploaded bytes 117440512
+2026-12-07T02:33:08.6559863Z Uploaded bytes 125829120
+2026-12-07T02:33:09.3933298Z Uploaded bytes 134217728
+2026-12-07T02:33:10.1100102Z Uploaded bytes 142606336
+2026-12-07T02:33:10.7957945Z Uploaded bytes 150994944
+2026-12-07T02:33:11.5691575Z Uploaded bytes 159383552
+2026-12-07T02:33:12.2465655Z Uploaded bytes 167772160
+2026-12-07T02:33:13.0142482Z Uploaded bytes 176160768
+2026-12-07T02:33:13.6736378Z Uploaded bytes 184549376
+2026-12-07T02:33:14.3716541Z Uploaded bytes 192937984
+2026-12-07T02:33:15.0998600Z Uploaded bytes 201326592
+2026-12-07T02:33:15.9061455Z Uploaded bytes 209715200
+2026-12-07T02:33:16.5491007Z Uploaded bytes 218103808
+2026-12-07T02:33:17.2097659Z Uploaded bytes 226492416
+2026-12-07T02:33:17.9348037Z Uploaded bytes 234881024
+2026-12-07T02:33:18.6441788Z Uploaded bytes 243269632
+2026-12-07T02:33:19.3879944Z Uploaded bytes 251658240
+2026-12-07T02:33:20.1715206Z Uploaded bytes 260046848
+2026-12-07T02:33:20.8895356Z Uploaded bytes 268435456
+2026-12-07T02:33:21.6391282Z Uploaded bytes 276824064
+2026-12-07T02:33:21.9116972Z Uploaded bytes 281193352
+2026-12-07T02:33:22.0069464Z Finished uploading artifact content to blob storage!
+2026-12-07T02:33:22.0070103Z SHA256 digest of uploaded artifact zip is 4d9d014d9fb1f75970cc119713f0e5b9d1633b507e0c0d0b14e03e26cd16d5a2
+2026-12-07T02:33:22.0075298Z Finalizing artifact upload
+2026-12-07T02:33:22.5334432Z Artifact central-resolution-3309.zip successfully finalized. Artifact ID 16024126802
+2026-12-07T02:33:22.5335056Z Artifact central-resolution-3309 has been successfully uploaded! Final size is 281193352 bytes. Artifact ID is 16024126802
+2026-12-07T02:33:22.5340908Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47688262062/artifacts/16024126802
+2026-12-07T02:33:22.5552254Z Post job cleanup.
+2026-12-07T02:33:22.6158007Z [command]/usr/bin/git version
+2026-12-07T02:33:22.6183145Z git version 2.56.1
+2026-12-07T02:33:22.6206275Z Temporarily overriding HOME='/home/runner/work/_temp/51de7899-1608-473c-89f0-ab23c2497c32' before making global git config changes
+2026-12-07T02:33:22.6207040Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:33:22.6210082Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/prior
+2026-12-07T02:33:22.6237518Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:33:22.6262611Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:33:22.6421227Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:33:22.6444546Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:33:22.6595033Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:33:22.6617072Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:33:22.6863030Z Post job cleanup.
+2026-12-07T02:33:22.7453224Z [command]/usr/bin/git version
+2026-12-07T02:33:22.7478525Z git version 2.56.1
+2026-12-07T02:33:22.7501100Z Temporarily overriding HOME='/home/runner/work/_temp/f2a33064-0af4-4867-9d8c-483ae11c08c4' before making global git config changes
+2026-12-07T02:33:22.7501756Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T02:33:22.7504366Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/current
+2026-12-07T02:33:22.7529568Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T02:33:22.7556246Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T02:33:22.7707034Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T02:33:22.7731484Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T02:33:22.7884232Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T02:33:22.7907213Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T02:33:22.8154806Z Cleaning up orphan processes
+2026-12-07T02:33:22.8377461Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
