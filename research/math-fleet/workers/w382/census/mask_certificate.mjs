@@ -3,7 +3,7 @@ import {readFileSync, writeFileSync} from "node:fs";
 import {maskCapacities, checkMaskCapacities} from "./catalogue_search.mjs";
 
 export function certificateEntries(width, capacities) {
-  if (width < 1 || width > 20 || capacities.length !== 2 ** width) {
+  if (width < 1 || width > 21 || capacities.length !== 2 ** width) {
     throw Error("unsupported masked capacity certificate");
   }
   const bytes = new Uint8Array(2 * capacities.length);
@@ -45,7 +45,7 @@ export function certificateEntries(width, capacities) {
 
 const [widthText, output] = process.argv.slice(2);
 const width = Number(widthText);
-if (![10, 12, 16, 20].includes(width) || !output) {
+if (![10, 12, 16, 20, 21].includes(width) || !output) {
   throw Error("usage: node mask_certificate.mjs WIDTH OUTPUT");
 }
 const capacities = maskCapacities(width);

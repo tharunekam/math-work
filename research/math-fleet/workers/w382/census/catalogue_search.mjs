@@ -1,7 +1,7 @@
 /** Compute the largest four-term-progression-free submask of every available mask. */
 export function maskCapacities(width) {
-  if (!Number.isInteger(width) || width < 1 || width > 20) {
-    throw Error("mask capacity width must be between 1 and 20");
+  if (!Number.isInteger(width) || width < 1 || width > 21) {
+    throw Error("mask capacity width must be between 1 and 21");
   }
   const size = 2 ** width;
   const capacities = new Uint8Array(size);
