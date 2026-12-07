@@ -1,6 +1,6 @@
 # Cubic output indices with bounded constant coefficient
 
-Let \(D\) take the absolute differences of consecutive decimal digits, from left to right, and \(T_n=n(n+1)/2\). Fix an integer polynomial \(S\) of degree three with positive leading coefficient and \(S(0)\le 10{,}000{,}000\). There are only finitely many triangular inputs \(m\) with \(D(m)=T_{S(10^k)}\), \(k\ge0\), and \(S(10^k)\ge0\). The other three coefficients of \(S\) are unrestricted.
+Let \(D\) take the absolute differences of consecutive decimal digits, from left to right, and \(T_n=n(n+1)/2\). Fix an integer polynomial \(S\) of degree three with positive leading coefficient and \(S(0)\le 10{,}000{,}000\). There are only finitely many triangular inputs \(m\) with \(D(m)=T_{S(10^k)}\), \(k\ge0\), and \(S(10^k)\ge0\). The other three coefficients of \(S\) are unrestricted. A [subsequent exhaustive terminal-root bound](QUARTIC_ROOT_BOUND.md) increases the upper limit on \(S(0)\) to \(14{,}862{,}704\).
 
 If \(S(0)<0\), the continuous polynomial \(S\) takes the value \(-1/2\) at some positive real number. There \(T_{S(X)}=-1/8\), so this output polynomial has a negative coefficient. The borrowed-block exclusion in the cited polynomial reduction proves finiteness. The computation below covers the remaining \(0\le S(0)\le10{,}000{,}000\).
 

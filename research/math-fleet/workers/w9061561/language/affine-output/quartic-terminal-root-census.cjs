@@ -6,6 +6,7 @@ const {liftTerminal} = require("./quartic-terminal-range.cjs");
 const maxRoot = 94000000;
 const priorLimit = 10000000;
 const crossCheck = process.argv.includes("--cross-check");
+const fiveDivisible = process.argv.includes("--five-roots");
 
 function assert(test, message) {
   if (!test) throw new Error(message);
@@ -55,7 +56,7 @@ function remainingRoots() {
   let tested=0;
   assert(Number.isSafeInteger(maxRoot*maxRoot), "root square bound exceeds safe range");
   for (let r=1; r<=maxRoot; r+=2) {
-    if (r%5!==1 && r%5!==4) continue;
+    if (fiveDivisible ? r%5!==0 : (r%5!==1 && r%5!==4)) continue;
     const t=(9-r*r)/8, lower=mod10(t), signed=(t-lower)/10;
     const word=forwardWord(signed,lower);
     ++tested;
@@ -69,9 +70,14 @@ function remainingRoots() {
     if (s===null) continue;
     assert(inverseWord(word.unsigned,word.digit).some(
       end=>end.digit===lower && end.signed===signed), "unsigned inverse failed");
-    const row=liftTerminal({s,r,digit:word.digit},caches);
-    assert(row.counts.at(-1)===0,"surviving root in decimal lift");
-    rows.push(row);
+    const terminal={s,r,digit:word.digit};
+    if (fiveDivisible) {
+      rows.push(terminal);
+    } else {
+      const row=liftTerminal(terminal,caches);
+      assert(row.counts.at(-1)===0,"surviving root in decimal lift");
+      rows.push(row);
+    }
   }
   return {tested,rows};
 }
@@ -108,7 +114,24 @@ function rootCap(C) {
 }
 
 const {tested,rows}=remainingRoots();
-const coefficients=[12,13,17,18,22].map(rootCap);
-console.log(JSON.stringify({priorTerminalLimit:priorLimit,maxPositiveRoot:maxRoot,
-  oddRootsInResiduesOneAndFour:tested,independentDigitCarryCheck:crossCheck,
-  abovePriorTerminalLimit:rows,coefficients},null,2));
+if (fiveDivisible) {
+  assert(rows.length===0,"a new terminal root for magnitude 8 or 8000 was found");
+  const bound=BigInt(maxRoot+1)**2n;
+  let low=0n, high=BigInt(maxRoot);
+  while (low+1n<high) {
+    const mid=(low+high)/2n;
+    if (10n*(2n*mid+1n)**2n-1n<bound) low=mid;
+    else high=mid;
+  }
+  console.log(JSON.stringify({priorTerminalLimit:priorLimit,maxPositiveRoot:maxRoot,
+    oddRootsDivisibleByFive:tested,independentDigitCarryCheck:crossCheck,
+    abovePriorTerminalLimit:rows,largestExcludedCubicConstant:Number(low),
+    squareBound:(10n*(2n*low+1n)**2n-1n).toString(),
+    nextEligibleRootSquare:bound.toString(),
+    nextConstantSquareBound:(10n*(2n*high+1n)**2n-1n).toString()},null,2));
+} else {
+  const coefficients=[12,13,17,18,22].map(rootCap);
+  console.log(JSON.stringify({priorTerminalLimit:priorLimit,maxPositiveRoot:maxRoot,
+    oddRootsInResiduesOneAndFour:tested,independentDigitCarryCheck:crossCheck,
+    abovePriorTerminalLimit:rows,coefficients},null,2));
+}

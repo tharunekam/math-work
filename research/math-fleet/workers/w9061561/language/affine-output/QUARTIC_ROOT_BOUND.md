@@ -1,6 +1,6 @@
 # A uniform bound on the normalized quartic terminal root
 
-In the normalized magnitude-400 presentation of the cubic-output problem, every compatible positive constant \(r\) of the centered input quartic must exceed \(94{,}000{,}000\). Consequently its normalized cubic leading coefficient has magnitude at least \(920\), with all lower coefficients unrestricted. [Plateau presentation and the previous leading bound](QUARTIC_PHASE_400_BOUNDS.md) · [Ten-million terminal-index exclusion](CUBIC_TERMINAL_BOUND.md)
+Every compatible positive constant \(r\) of the normalized centered input quartic exceeds \(94{,}000{,}000\), in all three residual phases of the cubic-output problem. Thus for every integer cubic \(S\) of positive leading coefficient with \(S(0)\le14{,}862{,}704\), only finitely many triangular inputs \(m\) satisfy \(D(m)=T_{S(10^k)}\) with nonnegative index. In magnitude 400 the normalized cubic leading coefficient also has magnitude at least \(920\), with all lower coefficients unrestricted. [Plateau presentation and the previous leading bound](QUARTIC_PHASE_400_BOUNDS.md) · [Ten-million terminal-index exclusion](CUBIC_TERMINAL_BOUND.md)
 
 ## Complete terminal-root census
 
@@ -13,6 +13,12 @@ Starting at \(d\), the signed value \(e\) determines the unsigned word and its u
 Loop over the \(18{,}800{,}000\) positive odd roots \(r\le94{,}000{,}000\) in the two permitted residue classes. The direct decoder repeatedly takes the next digit \((d+e)\bmod10\). A second decoder independently computes \(t,e\) with arbitrary precision, reads the ordinary magnitude digits of \(e\), and incorporates their original sign. At each place with magnitude digit \(b\), accumulated carry \(c\) and lower physical digit \(d\), write \(d+\operatorname{sign}(e)b+c=d'+10c'\) with \(0\le d'\le9\). Emit \(\lvert d'-d\rvert\) and continue with \(d',c'\). Treat missing magnitude digits as zero until the carry vanishes. This is direct base-ten addition with carries. The two decoders agree on the exact unsigned integer and upper physical digit for every root in the loop.
 
 An exact square-residue filter modulo \(11\cdot13\cdot17\cdot19\) accelerates the triangular test. Every remaining square is certified by its arbitrary-precision consecutive-square bounds. Only \((s,r,d_{\rm upper})=(17{,}987{,}324,56{,}306{,}219,7)\) remains above the prior terminal cutoff. Inverting the unsigned word reproduces its original signed integer and lower digit. Its magnitude-400 decimal lift has \(32,96,0\) surviving states at widths one through three. Thus the root bound holds independently of the nonconstant coefficients. [Terminal signed digits and residue lifts](QUARTIC_TERMINAL_RANGE.md)
+
+## Other magnitudes and the constant-coefficient consequence
+
+The two other residual magnitudes, 8 and 8000, both require \(5\mid r\). Run the same independently cross-checked census on the \(9{,}400{,}000\) positive odd multiples of five through \(94{,}000{,}000\). There is no triangular unsigned terminal word above \(T_{10{,}000{,}000}\). The earlier theorem excludes all smaller terminal indices, so no normalized quartic root up to this bound survives in any phase. [Magnitude-8 divisibility](QUARTIC_TERMINAL_RANGE.md) · [Magnitude-8000 divisibility and fixed-index reduction](CUBIC_TERMINAL_BOUND.md)
+
+If \(s=S(0)\ge0\), its terminal root must satisfy \(r^2\le 10(2s+1)^2-1\). For \(s=14{,}862{,}704\) the right side is \(8{,}835{,}999{,}402{,}172{,}809\), below \(94{,}000{,}001^2=8{,}836{,}000{,}188{,}000{,}001\). This proves finiteness for all nonnegative constants through \(14{,}862{,}704\). At the next integer the square bound becomes \(8{,}836{,}000{,}591{,}189{,}209\). Negative constants were excluded by the borrowed-block theorem. The same denominator-clearing argument as in the ten-million theorem extends this conclusion to cubics in \(\mathbb Z[1/10][X]\) at integral nonnegative specializations. [Constant root inequality](QUARTIC_TERMINAL_RANGE.md) · [Negative constants and denominator clearing](CUBIC_TERMINAL_BOUND.md)
 
 ## Consequence for the normalized leading coefficient
 
@@ -36,6 +42,7 @@ Run the signed-magnitude cross-check and the high-group bounds together in this 
 
 ~~~sh
 node quartic-terminal-root-census.cjs --cross-check
+node quartic-terminal-root-census.cjs --cross-check --five-roots
 ~~~
 
-The JSON records every remaining terminal tuple, every modular lift count and the high-group witnesses achieving the largest computed bounds. This is an ordinary computational certificate. [Replay](quartic-terminal-root-census.cjs) · [Exact stdout](quartic-phase-400-root-bound.json)
+The JSON records every remaining terminal tuple, every modular lift count and the high-group witnesses achieving the largest computed bounds. This is an ordinary computational certificate. [Replay](quartic-terminal-root-census.cjs) · [Magnitude-400 stdout](quartic-phase-400-root-bound.json) · [Magnitudes 8 and 8000 stdout](quartic-five-root-bound.json)
