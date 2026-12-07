@@ -42,10 +42,15 @@ function topCandidates(s3) {
   if (valid.some(t => t.r4!==8)) throw Error('unexpected normalized phase');
   return {top,valid};
 }
-function forEachMiddleRow(s3,tops,visit) {
+function forEachMiddleRow(s3,tops,visit,primitive = false) {
   for (const top of tops) {
     const v=top.r2/4;
-    for (let s2=2;s2<=115*Math.abs(top.r2);s2+=2) {
+    // In the magnitude-eight phase the stripped third group determines s2 modulo four.
+    // The stripped fifth group forces 5 not to divide s2 (CUBIC_COEFFICIENT_VALUATIONS.md).
+    const first = primitive && s3%8!==0 ? 4 : 2;
+    const increment = primitive ? 4 : 2;
+    for (let s2=first;s2<=115*Math.abs(top.r2);s2+=increment) {
+      if (primitive && s2%5===0) continue;
       for (const [d5,e5] of downward(10*s2*s3,top.lower)) {
         if (e5%8!==0) continue;
         const u=-e5/8;
