@@ -1,4 +1,4 @@
-name: Verify terminal distances and linear Euclidean star incidences
+name: Verify terminal distances and the robust Euclidean affine obstruction
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -16,10 +16,10 @@ jobs:
     env:
       PYTHONUTF8: 1
     steps:
-      - name: Read exact terminal-distance and star-incidence modules
+      - name: Read exact terminal-distance and physical affine sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: bbd1f6c46129640a7f330d859240598a25880fd1
+          ref: d77d5c3662f464fd6668d69d45d693524a5e36a5
           path: evidence
           sparse-checkout: |
             research/math-fleet/workers/w50
@@ -64,10 +64,10 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
       - name: Verify the transitive proof and exact standard axioms
         working-directory: formal
-        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_terminal_star_incidence.py"
+        run: lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_pinned_affine_robust.py"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: terminal-star-incidences-kernel
+          name: pinned-affine-robust-kernel
           path: results/
           if-no-files-found: warn
