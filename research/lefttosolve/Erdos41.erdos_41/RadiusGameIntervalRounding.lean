@@ -73,10 +73,7 @@ theorem dual {J : Type*} (scales : Finset J) (P : J → Finset Int)
     ∃ T : Finset Int,(T.card:ℝ)*g≤(d:ℝ) ∧
       ∀ j∈scales,∃ t∈T,∃ I∈cover j,Inside I t := by
   classical
-  apply (round scales cover atoms w positive d hd g hg valid size ?_).elim
-  · rintro T ⟨budget,hit⟩
-    exact ⟨T,by simpa [probability] using budget,hit⟩
-  · intro j hj
+  have dense (j : J) (hj : j∈scales) : g≤∑ I ∈ cover j,mass atoms w I := by
     apply (payoff j hj).trans
     unfold mass
     rw [Finset.sum_comm]
@@ -93,6 +90,8 @@ theorem dual {J : Type*} (scales : Finset J) (P : J → Finset Int)
         (if Inside I x then w x else 0)≤∑ A ∈ cover j,if Inside A x then w x else 0)
     · rw [if_neg own]
       exact Finset.sum_nonneg nonneg
+  obtain ⟨T,budget,hit⟩ := round scales cover atoms w positive d hd g hg valid size dense
+  exact ⟨T,by simpa [probability] using budget,hit⟩
 
 end Erdos41.RadiusGameIntervalRounding
 #print axioms Erdos41.RadiusGameIntervalRounding.round
