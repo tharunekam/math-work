@@ -1,15 +1,13 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-function signedBiplanes(
-  common,
-  left,
-  right,
+import { pathToFileURL } from 'node:url'
+export function enumerateSignedColumns(
+  base,
   order,
   cap = 1000000,
   visit = () => {},
 ) {
-  const base = [...common, ...common, ...left, ...right],
-    masks = Array.from({ length: 11 }, (_, v) =>
+  const masks = Array.from({ length: 11 }, (_, v) =>
       base.reduce((m, b, h) => m + (((b >> v) & 1) << h), 0),
     ),
     pc = (x) => {
@@ -23,7 +21,7 @@ function signedBiplanes(
     overlaps = [],
     depth = Array(12).fill(0)
   let covered = 0
-  for (let h = 0; h < 11; h++) {
+  for (let h = 0; h < order.length; h++) {
     const v = order[h],
       see = masks[v] & covered,
       free = see & (see - 1),
@@ -78,16 +76,9 @@ function signedBiplanes(
       return
     }
     depth[h]++
-    if (h === 11) {
+    if (h === order.length) {
       solutions++
-      const rows = base.flatMap((b, j) =>
-        [0, 1].map((e) =>
-          Array.from({ length: 11 }, (_, i) => i)
-            .filter((i) => (b >> i) & 1)
-            .map((i) => 2 * i + (((X[i] >> j) & 1) ^ e)),
-        ),
-      )
-      visit(rows)
+      visit(X.slice())
       return
     }
     const v = order[h],
@@ -133,20 +124,29 @@ function signedBiplanes(
   dfs(0)
   return { nodes, depth, solutions, stop }
 }
-const T = JSON.parse(
-  readFileSync(
-    new URL('./seventeen-support-classification.json', import.meta.url),
-  ),
-).models
-const order = Array.from({ length: 11 }, (_, i) => i)
-const output = T.map((o) => {
-  const result = signedBiplanes(o.common, o.left, o.right, order, 5000000)
-  assert.equal(result.stop, false)
-  assert.equal(result.solutions, 0)
-  return { automorphisms: o.supportAutomorphisms, order, ...result }
-})
-assert.deepEqual(
-  output.map((r) => r.nodes),
-  [1982276, 2248868],
-)
-console.log(JSON.stringify(output, null, 2))
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
+  const T = JSON.parse(
+    readFileSync(
+      new URL('./seventeen-support-classification.json', import.meta.url),
+    ),
+  ).models
+  const order = Array.from({ length: 11 }, (_, i) => i)
+  const output = T.map((o) => {
+    const result = enumerateSignedColumns(
+      [...o.common, ...o.common, ...o.left, ...o.right],
+      order,
+      5000000,
+    )
+    assert.equal(result.stop, false)
+    assert.equal(result.solutions, 0)
+    return { automorphisms: o.supportAutomorphisms, order, ...result }
+  })
+  assert.deepEqual(
+    output.map((r) => r.nodes),
+    [1982276, 2248868],
+  )
+  console.log(JSON.stringify(output, null, 2))
+}
