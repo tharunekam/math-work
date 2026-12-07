@@ -82,17 +82,26 @@ private theorem mapWithin {A B : ℕ → List ℕ → Prop} :
       (fun earlier => Or.inr (mapWithin earlier
         (fun q member tail prop => transform q (List.mem_cons_of_mem p member) tail prop)))
 
+/-- Every nonterminal history ending at zero fuel must lose an eligible edge
+at a priced row of any witness for the registered finite-43 statement. -/
+theorem registered_cutoff_of_history {s : Position} {ps : List ℕ}
+    (history : NonterminalPrefixes s ps) (zero : s.remaining = 0)
+    (admissible : ∀ p ∈ ps, 1 ≤ twos (p+1) ∧
+      2^(twos (p+1)) ≤ p+1 ∧ p ∉ ({23,137,547} : Finset ℕ))
+    (registered : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1.H2) : Within PricedCut ps := by
+  have root : derivable start := hasWitness_derives (target_iff_hasWitness.mp registered)
+  have lost : ¬ derivable s := by
+    change ¬ Derives s.remaining s.floor s.threes s.scale s.support
+    rw [zero]
+    exact fun impossible => impossible
+  exact mapWithin (boundary_of_lost root history lost)
+    (fun p member _ loss => priced_of_loss (admissible p member) loss)
+
 theorem registered_cutoff :
     OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R3_H4_R1_H1_R1_H1_R1_H2_R1.H2 →
-    Within PricedCut fullWord := by
-  intro registered
-  have root : derivable start := hasWitness_derives (target_iff_hasWitness.mp registered)
-  have lost : ¬ derivable endpoint := by
-    change ¬ Derives endpoint.remaining endpoint.floor endpoint.threes endpoint.scale endpoint.support
-    rw [endpoint_empty]
-    exact fun impossible => impossible
-  exact mapWithin (boundary_of_lost root full_path lost)
-    (fun p member _ loss => priced_of_loss (eligible_at p member) loss)
+    Within PricedCut fullWord :=
+  registered_cutoff_of_history full_path endpoint_empty eligible_at
 
+#print axioms registered_cutoff_of_history
 #print axioms registered_cutoff
 end MathFleet.W406.FullFuel
