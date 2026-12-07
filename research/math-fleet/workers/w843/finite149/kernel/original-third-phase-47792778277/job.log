@@ -1,0 +1,1464 @@
+﻿2026-12-07T16:43:30.1251668Z Current runner version: '2.338.2'
+2026-12-07T16:43:30.1278904Z ##[group]Runner Image Provisioner
+2026-12-07T16:43:30.1279867Z Hosted Compute Agent
+2026-12-07T16:43:30.1280534Z Version: 20261111.635
+2026-12-07T16:43:30.1281154Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T16:43:30.1281858Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T16:43:30.1282584Z Worker ID: {6db8b3c5-fe60-416f-a776-874c45c7fa39}
+2026-12-07T16:43:30.1283261Z Region: westcentralus
+2026-12-07T16:43:30.1283771Z Cloud: Azure
+2026-12-07T16:43:30.1284287Z ##[endgroup]
+2026-12-07T16:43:30.1285644Z ##[group]Operating System
+2026-12-07T16:43:30.1286234Z Microsoft Windows Server 2025
+2026-12-07T16:43:30.1286820Z 10.0.26100
+2026-12-07T16:43:30.1287304Z Datacenter
+2026-12-07T16:43:30.1287797Z ##[endgroup]
+2026-12-07T16:43:30.1288300Z ##[group]Runner Image
+2026-12-07T16:43:30.1288885Z Image: windows-2025-vs2026
+2026-12-07T16:43:30.1289455Z Version: 20261129.326.1
+2026-12-07T16:43:30.1291056Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-07T16:43:30.1292717Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-07T16:43:30.1293927Z ##[endgroup]
+2026-12-07T16:43:30.1294983Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T16:43:30.1296878Z Contents: read
+2026-12-07T16:43:30.1297484Z Metadata: read
+2026-12-07T16:43:30.1298035Z ##[endgroup]
+2026-12-07T16:43:30.1300330Z Secret source: Actions
+2026-12-07T16:43:30.1301226Z Cache mode: write
+2026-12-07T16:43:30.1301939Z Prepare workflow directory
+2026-12-07T16:43:30.1681445Z Prepare all required actions
+2026-12-07T16:43:30.1752280Z Getting action download info
+2026-12-07T16:43:30.4590869Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T16:43:30.5844125Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T16:43:30.9223738Z Complete job name: canonical
+2026-12-07T16:43:31.0972150Z ##[group]Run git config --global core.autocrlf false
+2026-12-07T16:43:31.0973015Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-07T16:43:31.1527495Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T16:43:31.1528472Z ##[endgroup]
+2026-12-07T16:43:32.0524205Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T16:43:32.0526432Z with:
+2026-12-07T16:43:32.0527704Z   ref: 7cdbc3aeccda6234711d3f0f58504266ec29e065
+2026-12-07T16:43:32.0529403Z   path: evidence
+2026-12-07T16:43:32.0530664Z   persist-credentials: false
+2026-12-07T16:43:32.0535144Z   sparse-checkout: research/math-fleet/workers/w843/finite149
+research/math-fleet/workers/w843/finite-next
+research/math-fleet/workers/w843/research/tenth-power
+
+2026-12-07T16:43:32.0539263Z   repository: tharunekam/math-work
+2026-12-07T16:43:32.0552612Z   token: ***
+2026-12-07T16:43:32.0553778Z   ssh-strict: true
+2026-12-07T16:43:32.0554970Z   ssh-user: git
+2026-12-07T16:43:32.0556131Z   clean: true
+2026-12-07T16:43:32.0557383Z   sparse-checkout-cone-mode: true
+2026-12-07T16:43:32.0558849Z   fetch-depth: 1
+2026-12-07T16:43:32.0560033Z   fetch-tags: false
+2026-12-07T16:43:32.0561257Z   show-progress: true
+2026-12-07T16:43:32.0562510Z   lfs: false
+2026-12-07T16:43:32.0563705Z   submodules: false
+2026-12-07T16:43:32.0564947Z   set-safe-directory: true
+2026-12-07T16:43:32.0566400Z   allow-unsafe-pr-checkout: false
+2026-12-07T16:43:32.0567870Z ##[endgroup]
+2026-12-07T16:43:32.2053862Z Syncing repository: tharunekam/math-work
+2026-12-07T16:43:32.2056597Z ##[group]Getting Git version info
+2026-12-07T16:43:32.2057896Z Working directory is 'D:\a\math-work\math-work\evidence'
+2026-12-07T16:43:32.2646196Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T16:43:32.2998501Z git version 2.56.1.windows.1
+2026-12-07T16:43:32.3045340Z ##[endgroup]
+2026-12-07T16:43:32.3059590Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\910b248f-d90a-40c2-b832-5b7590e18be4\.gitconfig'
+2026-12-07T16:43:32.3080642Z Temporarily overriding HOME='D:\a\_temp\910b248f-d90a-40c2-b832-5b7590e18be4' before making global git config changes
+2026-12-07T16:43:32.3083249Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:43:32.3090415Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-07T16:43:32.3470856Z ##[group]Initializing the repository
+2026-12-07T16:43:32.3481041Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\evidence
+2026-12-07T16:43:32.4315973Z Initialized empty Git repository in D:/a/math-work/math-work/evidence/.git/
+2026-12-07T16:43:32.4366982Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-07T16:43:32.5024999Z ##[endgroup]
+2026-12-07T16:43:32.5026600Z ##[group]Disabling automatic garbage collection
+2026-12-07T16:43:32.5033821Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T16:43:32.5453541Z ##[endgroup]
+2026-12-07T16:43:32.5454234Z ##[group]Setting up auth
+2026-12-07T16:43:32.5466147Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:43:32.5893957Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T16:43:33.9964298Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:43:34.0339261Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T16:43:34.5737678Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:43:34.6120824Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T16:43:35.1650754Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T16:43:35.2037892Z ##[endgroup]
+2026-12-07T16:43:35.2038392Z ##[group]Fetching the repository
+2026-12-07T16:43:35.2050533Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 7cdbc3aeccda6234711d3f0f58504266ec29e065
+2026-12-07T16:43:36.3591636Z From https://github.com/tharunekam/math-work
+2026-12-07T16:43:36.3592895Z  * branch            7cdbc3aeccda6234711d3f0f58504266ec29e065 -> FETCH_HEAD
+2026-12-07T16:43:36.3635634Z ##[endgroup]
+2026-12-07T16:43:36.3636324Z ##[group]Determining the checkout info
+2026-12-07T16:43:36.3638360Z ##[endgroup]
+2026-12-07T16:43:36.3639025Z ##[group]Setting up sparse checkout
+2026-12-07T16:43:36.3648968Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w843/finite149 research/math-fleet/workers/w843/finite-next research/math-fleet/workers/w843/research/tenth-power
+2026-12-07T16:43:36.4155741Z ##[endgroup]
+2026-12-07T16:43:36.4156358Z ##[group]Checking out the ref
+2026-12-07T16:43:36.4166956Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 7cdbc3aeccda6234711d3f0f58504266ec29e065
+2026-12-07T16:43:37.2344262Z Note: switching to '7cdbc3aeccda6234711d3f0f58504266ec29e065'.
+2026-12-07T16:43:37.2344631Z 
+2026-12-07T16:43:37.2345065Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T16:43:37.2345684Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T16:43:37.2348037Z state without impacting any branches by switching back to a branch.
+2026-12-07T16:43:37.2348343Z 
+2026-12-07T16:43:37.2348549Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T16:43:37.2348989Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T16:43:37.2349232Z 
+2026-12-07T16:43:37.2349429Z   git switch -c <new-branch-name>
+2026-12-07T16:43:37.2349622Z 
+2026-12-07T16:43:37.2349774Z Or undo this operation with:
+2026-12-07T16:43:37.2349962Z 
+2026-12-07T16:43:37.2350044Z   git switch -
+2026-12-07T16:43:37.2350165Z 
+2026-12-07T16:43:37.2350371Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T16:43:37.2350673Z 
+2026-12-07T16:43:37.2351546Z HEAD is now at 7cdbc3a W843 Erdős 687: prove the reciprocal-prime shell estimate by Abel summation and enroll the 493-report third finite phase
+2026-12-07T16:43:37.2432361Z ##[endgroup]
+2026-12-07T16:43:37.2913331Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T16:43:37.3254576Z 7cdbc3aeccda6234711d3f0f58504266ec29e065
+2026-12-07T16:43:37.3297965Z ##[group]Removing auth
+2026-12-07T16:43:37.3306327Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:43:37.3684261Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T16:43:37.9391870Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:43:37.9730120Z http.https://github.com/.extraheader
+2026-12-07T16:43:37.9786379Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T16:43:38.0200579Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T16:43:38.5555706Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:43:38.5937821Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T16:43:39.1532310Z ##[endgroup]
+2026-12-07T16:43:39.1908949Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T16:43:39.1909400Z with:
+2026-12-07T16:43:39.1909648Z   repository: google-deepmind/formal-conjectures
+2026-12-07T16:43:39.1909972Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T16:43:39.1910231Z   path: formal
+2026-12-07T16:43:39.1910432Z   persist-credentials: false
+2026-12-07T16:43:39.1912785Z   token: ***
+2026-12-07T16:43:39.1912988Z   ssh-strict: true
+2026-12-07T16:43:39.1913204Z   ssh-user: git
+2026-12-07T16:43:39.1913382Z   clean: true
+2026-12-07T16:43:39.1913581Z   sparse-checkout-cone-mode: true
+2026-12-07T16:43:39.1913822Z   fetch-depth: 1
+2026-12-07T16:43:39.1914005Z   fetch-tags: false
+2026-12-07T16:43:39.1914199Z   show-progress: true
+2026-12-07T16:43:39.1914393Z   lfs: false
+2026-12-07T16:43:39.1914564Z   submodules: false
+2026-12-07T16:43:39.1914760Z   set-safe-directory: true
+2026-12-07T16:43:39.1914997Z   allow-unsafe-pr-checkout: false
+2026-12-07T16:43:39.1915288Z ##[endgroup]
+2026-12-07T16:43:39.3013938Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-07T16:43:39.3021065Z ##[group]Getting Git version info
+2026-12-07T16:43:39.3021561Z Working directory is 'D:\a\math-work\math-work\formal'
+2026-12-07T16:43:39.3604091Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T16:43:39.3955670Z git version 2.56.1.windows.1
+2026-12-07T16:43:39.4003195Z ##[endgroup]
+2026-12-07T16:43:39.4015288Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\97994cb1-8395-4560-aab4-5affaf8af492\.gitconfig'
+2026-12-07T16:43:39.4035745Z Temporarily overriding HOME='D:\a\_temp\97994cb1-8395-4560-aab4-5affaf8af492' before making global git config changes
+2026-12-07T16:43:39.4036450Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:43:39.4045713Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-07T16:43:39.4421853Z ##[group]Initializing the repository
+2026-12-07T16:43:39.4431629Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\formal
+2026-12-07T16:43:39.4839945Z Initialized empty Git repository in D:/a/math-work/math-work/formal/.git/
+2026-12-07T16:43:39.4891557Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-07T16:43:39.5295419Z ##[endgroup]
+2026-12-07T16:43:39.5295817Z ##[group]Disabling automatic garbage collection
+2026-12-07T16:43:39.5296299Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T16:43:39.5666846Z ##[endgroup]
+2026-12-07T16:43:39.5667322Z ##[group]Setting up auth
+2026-12-07T16:43:39.5681163Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:43:39.6054861Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T16:43:40.1819965Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:43:40.2212695Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T16:43:40.7694281Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:43:40.8080396Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T16:43:41.3880790Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T16:43:41.4270989Z ##[endgroup]
+2026-12-07T16:43:41.4274115Z ##[group]Fetching the repository
+2026-12-07T16:43:41.4284898Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T16:43:42.2363140Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-07T16:43:42.2363705Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-07T16:43:42.2411901Z ##[endgroup]
+2026-12-07T16:43:42.2412362Z ##[group]Determining the checkout info
+2026-12-07T16:43:42.2414468Z ##[endgroup]
+2026-12-07T16:43:42.2424479Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-07T16:43:42.2826735Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-07T16:43:42.3192162Z ##[group]Checking out the ref
+2026-12-07T16:43:42.3201102Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T16:43:42.9496137Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-07T16:43:42.9496624Z 
+2026-12-07T16:43:42.9496937Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T16:43:42.9497704Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T16:43:42.9498819Z state without impacting any branches by switching back to a branch.
+2026-12-07T16:43:42.9499279Z 
+2026-12-07T16:43:42.9499555Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T16:43:42.9500672Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T16:43:42.9501081Z 
+2026-12-07T16:43:42.9501230Z   git switch -c <new-branch-name>
+2026-12-07T16:43:42.9501493Z 
+2026-12-07T16:43:42.9501627Z Or undo this operation with:
+2026-12-07T16:43:42.9501847Z 
+2026-12-07T16:43:42.9501970Z   git switch -
+2026-12-07T16:43:42.9502146Z 
+2026-12-07T16:43:42.9502495Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T16:43:42.9502996Z 
+2026-12-07T16:43:42.9503540Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-07T16:43:42.9566171Z ##[endgroup]
+2026-12-07T16:43:42.9968139Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T16:43:43.0303975Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T16:43:43.0348006Z ##[group]Removing auth
+2026-12-07T16:43:43.0356531Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:43:43.0741990Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T16:43:43.6221775Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:43:43.6569897Z http.https://github.com/.extraheader
+2026-12-07T16:43:43.6615862Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T16:43:43.6996357Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T16:43:44.2584038Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:43:44.2961531Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T16:43:44.8719630Z ##[endgroup]
+2026-12-07T16:43:44.9050285Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T16:43:44.9050721Z with:
+2026-12-07T16:43:44.9050941Z   ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T16:43:44.9051221Z   path: native-loader
+2026-12-07T16:43:44.9051453Z   persist-credentials: false
+2026-12-07T16:43:44.9051960Z   sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+2026-12-07T16:43:44.9052650Z   repository: tharunekam/math-work
+2026-12-07T16:43:44.9055002Z   token: ***
+2026-12-07T16:43:44.9055192Z   ssh-strict: true
+2026-12-07T16:43:44.9055381Z   ssh-user: git
+2026-12-07T16:43:44.9055566Z   clean: true
+2026-12-07T16:43:44.9055781Z   sparse-checkout-cone-mode: true
+2026-12-07T16:43:44.9056022Z   fetch-depth: 1
+2026-12-07T16:43:44.9056202Z   fetch-tags: false
+2026-12-07T16:43:44.9056391Z   show-progress: true
+2026-12-07T16:43:44.9056580Z   lfs: false
+2026-12-07T16:43:44.9056755Z   submodules: false
+2026-12-07T16:43:44.9056997Z   set-safe-directory: true
+2026-12-07T16:43:44.9057234Z   allow-unsafe-pr-checkout: false
+2026-12-07T16:43:44.9057462Z ##[endgroup]
+2026-12-07T16:43:45.0192699Z Syncing repository: tharunekam/math-work
+2026-12-07T16:43:45.0201867Z ##[group]Getting Git version info
+2026-12-07T16:43:45.0202859Z Working directory is 'D:\a\math-work\math-work\native-loader'
+2026-12-07T16:43:45.0825550Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T16:43:45.1187375Z git version 2.56.1.windows.1
+2026-12-07T16:43:45.1235461Z ##[endgroup]
+2026-12-07T16:43:45.1246530Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\dd0ea320-4b63-4f38-8e7d-e936cedbc531\.gitconfig'
+2026-12-07T16:43:45.1266544Z Temporarily overriding HOME='D:\a\_temp\dd0ea320-4b63-4f38-8e7d-e936cedbc531' before making global git config changes
+2026-12-07T16:43:45.1267640Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T16:43:45.1277285Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-07T16:43:45.1657543Z ##[group]Initializing the repository
+2026-12-07T16:43:45.1667523Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work\native-loader
+2026-12-07T16:43:45.2077363Z Initialized empty Git repository in D:/a/math-work/math-work/native-loader/.git/
+2026-12-07T16:43:45.2124483Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-07T16:43:45.2509794Z ##[endgroup]
+2026-12-07T16:43:45.2510196Z ##[group]Disabling automatic garbage collection
+2026-12-07T16:43:45.2523108Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T16:43:45.2906845Z ##[endgroup]
+2026-12-07T16:43:45.2907379Z ##[group]Setting up auth
+2026-12-07T16:43:45.2920292Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:43:45.3297642Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T16:43:45.9198298Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:43:45.9583103Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T16:43:46.4940943Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:43:46.5318762Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T16:43:47.0667044Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T16:43:47.1051020Z ##[endgroup]
+2026-12-07T16:43:47.1051427Z ##[group]Fetching the repository
+2026-12-07T16:43:47.1063158Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T16:43:47.6268730Z From https://github.com/tharunekam/math-work
+2026-12-07T16:43:47.6269427Z  * branch            4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf -> FETCH_HEAD
+2026-12-07T16:43:47.6309463Z ##[endgroup]
+2026-12-07T16:43:47.6310084Z ##[group]Determining the checkout info
+2026-12-07T16:43:47.6312209Z ##[endgroup]
+2026-12-07T16:43:47.6312677Z ##[group]Setting up sparse checkout
+2026-12-07T16:43:47.6322376Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+2026-12-07T16:43:47.6714588Z ##[endgroup]
+2026-12-07T16:43:47.6714983Z ##[group]Checking out the ref
+2026-12-07T16:43:47.6725510Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T16:43:48.1988745Z Note: switching to '4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf'.
+2026-12-07T16:43:48.1989227Z 
+2026-12-07T16:43:48.1989556Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T16:43:48.1990329Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T16:43:48.1991085Z state without impacting any branches by switching back to a branch.
+2026-12-07T16:43:48.1991532Z 
+2026-12-07T16:43:48.1991806Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T16:43:48.1993287Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T16:43:48.1993705Z 
+2026-12-07T16:43:48.1993863Z   git switch -c <new-branch-name>
+2026-12-07T16:43:48.1994107Z 
+2026-12-07T16:43:48.1994271Z Or undo this operation with:
+2026-12-07T16:43:48.1994498Z 
+2026-12-07T16:43:48.1994625Z   git switch -
+2026-12-07T16:43:48.1994799Z 
+2026-12-07T16:43:48.1995134Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T16:43:48.1995658Z 
+2026-12-07T16:43:48.1996313Z HEAD is now at 4242bf1 Erdos687 verify unchanged admissible-tuple certificates on pinned native Windows kernel; 0 placeholders
+2026-12-07T16:43:48.2050477Z ##[endgroup]
+2026-12-07T16:43:48.2447272Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T16:43:48.2797278Z 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+2026-12-07T16:43:48.2839732Z ##[group]Removing auth
+2026-12-07T16:43:48.2848431Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T16:43:48.3217412Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T16:43:48.8706099Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T16:43:48.9035980Z http.https://github.com/.extraheader
+2026-12-07T16:43:48.9081130Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T16:43:48.9454386Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T16:43:49.5395956Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T16:43:49.5774691Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T16:43:50.1356853Z ##[endgroup]
+2026-12-07T16:43:50.1644655Z ##[group]Run python -X utf8 -I evidence/research/math-fleet/workers/w843/research/tenth-power/windows.py
+2026-12-07T16:43:50.1645503Z [36;1mpython -X utf8 -I evidence/research/math-fleet/workers/w843/research/tenth-power/windows.py[0m
+2026-12-07T16:43:50.1646036Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-07T16:43:50.1713045Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T16:43:50.1713402Z ##[endgroup]
+2026-12-07T16:44:14.3565802Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-07T16:46:34.6057863Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-07T16:46:34.6059475Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-07T16:46:34.6060727Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-07T16:46:34.6061830Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-07T16:46:34.6062824Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-07T16:46:34.6063781Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-07T16:46:34.6064792Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-07T16:46:34.6065723Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-07T16:46:34.6066668Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-07T16:46:34.6067306Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-07T16:46:34.6068224Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-07T16:46:34.6069033Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-07T16:46:34.6069828Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-07T16:46:34.6070608Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-07T16:46:34.6071416Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-07T16:46:34.6072295Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-07T16:46:34.6073102Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-07T16:46:34.6073884Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-07T16:46:34.6075084Z ✔ [2/6] Built Cache.Cli (1.1s)
+2026-12-07T16:46:34.6075620Z ✔ [3/6] Built Cache.Lean (1.1s)
+2026-12-07T16:46:34.6076097Z ✔ [7/27] Built Batteries.Tactic.OpenPrivate (1.9s)
+2026-12-07T16:46:34.6076777Z ✔ [8/27] Built Cache.Infra (1.9s)
+2026-12-07T16:46:34.6077219Z ✔ [9/27] Built Cache.Cli:c.o (1.9s)
+2026-12-07T16:46:34.6077636Z ✔ [10/27] Built Cache.Lean:c.o (1.9s)
+2026-12-07T16:46:34.6080575Z ✔ [11/27] Built Cache.Infra:c.o (299ms)
+2026-12-07T16:46:34.6082875Z ✔ [12/27] Built Cache.IO (2.5s)
+2026-12-07T16:46:34.6085669Z ✔ [13/27] Built Batteries.Tactic.OpenPrivate:c.o (2.5s)
+2026-12-07T16:46:34.6086431Z ✔ [14/27] Built Cache.Hashing (1.0s)
+2026-12-07T16:46:34.6086885Z ✔ [15/27] Built Cache.IO:c.o (1.9s)
+2026-12-07T16:46:34.6087430Z ✔ [16/27] Built Cache.Hashing:c.o (510ms)
+2026-12-07T16:46:34.6087871Z ✔ [17/27] Built Cache.Requests (3.2s)
+2026-12-07T16:46:34.6088252Z ✔ [18/27] Built Cache.Marker (1.6s)
+2026-12-07T16:46:34.6088623Z ✔ [19/27] Built Cache.Requests:c.o (3.2s)
+2026-12-07T16:46:34.6089012Z ✔ [20/27] Built Cache.Query (1.8s)
+2026-12-07T16:46:34.6089528Z ✔ [21/27] Built Cache.Marker:c.o (1.8s)
+2026-12-07T16:46:34.6089905Z ✔ [22/27] Built Cache.Warning (1.7s)
+2026-12-07T16:46:34.6090460Z ✔ [23/27] Built Cache.Query:c.o (1.6s)
+2026-12-07T16:46:34.6090944Z ✔ [24/27] Built Cache.Main (2.2s)
+2026-12-07T16:46:34.6091299Z ✔ [25/27] Built Cache.Warning:c.o (2.1s)
+2026-12-07T16:46:34.6091655Z ✔ [26/27] Built Cache.Main:c.o (1.0s)
+2026-12-07T16:46:34.6094153Z ✔ [27/27] Built cache:exe (1.8s)
+2026-12-07T16:46:34.6094530Z Current branch: HEAD
+2026-12-07T16:46:34.6094883Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-07T16:46:34.6095806Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-07T16:46:34.6096406Z 
+2026-12-07T16:46:34.6096619Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 178 KB/s], Decompressed: 0
+2026-12-07T16:46:34.6097184Z Downloaded: 52 file(s) [attempted 52/8690 = 0%, 798 KB/s], Decompressed: 19
+2026-12-07T16:46:34.6097751Z Downloaded: 119 file(s) [attempted 119/8690 = 1%, 1219 KB/s], Decompressed: 19
+2026-12-07T16:46:34.6098703Z Downloaded: 173 file(s) [attempted 173/8690 = 1%, 1089 KB/s], Decompressed: 52
+2026-12-07T16:46:34.6099213Z Downloaded: 239 file(s) [attempted 239/8690 = 2%, 2068 KB/s], Decompressed: 52
+2026-12-07T16:46:34.6099701Z Downloaded: 307 file(s) [attempted 307/8690 = 3%, 5906 KB/s], Decompressed: 52
+2026-12-07T16:46:34.6100206Z Downloaded: 398 file(s) [attempted 398/8690 = 4%, 408 KB/s], Decompressed: 52
+2026-12-07T16:46:34.6100699Z Downloaded: 469 file(s) [attempted 469/8690 = 5%, 370 KB/s], Decompressed: 52
+2026-12-07T16:46:34.6101186Z Downloaded: 555 file(s) [attempted 555/8690 = 6%, 728 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6101719Z Downloaded: 636 file(s) [attempted 636/8690 = 7%, 885 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6102213Z Downloaded: 674 file(s) [attempted 674/8690 = 7%, 652 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6102699Z Downloaded: 703 file(s) [attempted 703/8690 = 8%, 175 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6103199Z Downloaded: 758 file(s) [attempted 758/8690 = 8%, 1368 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6103916Z Downloaded: 828 file(s) [attempted 828/8690 = 9%, 504 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6104437Z Downloaded: 879 file(s) [attempted 879/8690 = 10%, 1519 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6104958Z Downloaded: 893 file(s) [attempted 893/8690 = 10%, 969 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6105461Z Downloaded: 975 file(s) [attempted 975/8690 = 11%, 1232 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6106019Z Downloaded: 1027 file(s) [attempted 1027/8690 = 11%, 1970 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6106555Z Downloaded: 1070 file(s) [attempted 1070/8690 = 12%, 545 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6107083Z Downloaded: 1138 file(s) [attempted 1138/8690 = 13%, 6348 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6107599Z Downloaded: 1212 file(s) [attempted 1212/8690 = 13%, 387 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6108105Z Downloaded: 1232 file(s) [attempted 1232/8690 = 14%, 369 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6108622Z Downloaded: 1271 file(s) [attempted 1271/8690 = 14%, 898 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6109376Z Downloaded: 1331 file(s) [attempted 1331/8690 = 15%, 1010 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6110211Z Downloaded: 1378 file(s) [attempted 1378/8690 = 15%, 215 KB/s], Decompressed: 157
+2026-12-07T16:46:34.6111098Z Downloaded: 1410 file(s) [attempted 1410/8690 = 16%, 1115 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6111919Z Downloaded: 1414 file(s) [attempted 1414/8690 = 16%, 258 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6112714Z Downloaded: 1478 file(s) [attempted 1478/8690 = 17%, 1199 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6113488Z Downloaded: 1535 file(s) [attempted 1535/8690 = 17%, 335 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6114294Z Downloaded: 1594 file(s) [attempted 1594/8690 = 18%, 261 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6115176Z Downloaded: 1644 file(s) [attempted 1644/8690 = 18%, 2336 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6116034Z Downloaded: 1693 file(s) [attempted 1693/8690 = 19%, 566 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6116890Z Downloaded: 1766 file(s) [attempted 1766/8690 = 20%, 958 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6118956Z Downloaded: 1794 file(s) [attempted 1794/8690 = 20%, 111 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6119965Z Downloaded: 1832 file(s) [attempted 1832/8690 = 21%, 1397 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6120862Z Downloaded: 1887 file(s) [attempted 1887/8690 = 21%, 2066 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6121723Z Downloaded: 1952 file(s) [attempted 1952/8690 = 22%, 250 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6122557Z Downloaded: 2015 file(s) [attempted 2015/8690 = 23%, 1144 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6123443Z Downloaded: 2075 file(s) [attempted 2075/8690 = 23%, 939 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6124328Z Downloaded: 2145 file(s) [attempted 2145/8690 = 24%, 782 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6125193Z Downloaded: 2188 file(s) [attempted 2188/8690 = 25%, 3535 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6126023Z Downloaded: 2234 file(s) [attempted 2234/8690 = 25%, 78 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6126606Z Downloaded: 2239 file(s) [attempted 2239/8690 = 25%, 151 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6127148Z Downloaded: 2305 file(s) [attempted 2305/8690 = 26%, 3143 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6127814Z Downloaded: 2368 file(s) [attempted 2368/8690 = 27%, 1676 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6128637Z Downloaded: 2373 file(s) [attempted 2373/8690 = 27%, 815 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6129443Z Downloaded: 2420 file(s) [attempted 2420/8690 = 27%, 45 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6130332Z Downloaded: 2483 file(s) [attempted 2483/8690 = 28%, 492 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6130906Z Downloaded: 2544 file(s) [attempted 2544/8690 = 29%, 1144 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6132248Z Downloaded: 2609 file(s) [attempted 2609/8690 = 30%, 1159 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6132778Z Downloaded: 2659 file(s) [attempted 2659/8690 = 30%, 1864 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6133298Z Downloaded: 2712 file(s) [attempted 2712/8690 = 31%, 1012 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6133822Z Downloaded: 2746 file(s) [attempted 2746/8690 = 31%, 162 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6134405Z Downloaded: 2801 file(s) [attempted 2801/8690 = 32%, 2007 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6134935Z Downloaded: 2851 file(s) [attempted 2851/8690 = 32%, 484 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6135453Z Downloaded: 2893 file(s) [attempted 2893/8690 = 33%, 52 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6135971Z Downloaded: 2939 file(s) [attempted 2939/8690 = 33%, 291 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6136476Z Downloaded: 2985 file(s) [attempted 2985/8690 = 34%, 65 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6136986Z Downloaded: 3032 file(s) [attempted 3032/8690 = 34%, 164 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6137490Z Downloaded: 3067 file(s) [attempted 3067/8690 = 35%, 25 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6137994Z Downloaded: 3076 file(s) [attempted 3076/8690 = 35%, 51 KB/s], Decompressed: 547
+2026-12-07T16:46:34.6138879Z Downloaded: 3124 file(s) [attempted 3124/8690 = 35%, 160 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6139427Z Downloaded: 3165 file(s) [attempted 3165/8690 = 36%, 125 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6139944Z Downloaded: 3214 file(s) [attempted 3214/8690 = 36%, 66 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6140641Z Downloaded: 3260 file(s) [attempted 3260/8690 = 37%, 337 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6141519Z Downloaded: 3301 file(s) [attempted 3301/8690 = 37%, 814 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6142093Z Downloaded: 3351 file(s) [attempted 3351/8690 = 38%, 139 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6142605Z Downloaded: 3388 file(s) [attempted 3388/8690 = 38%, 247 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6143176Z Downloaded: 3402 file(s) [attempted 3402/8690 = 39%, 85 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6144064Z Downloaded: 3451 file(s) [attempted 3451/8690 = 39%, 651 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6144888Z Downloaded: 3491 file(s) [attempted 3491/8690 = 40%, 348 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6145430Z Downloaded: 3573 file(s) [attempted 3573/8690 = 41%, 1321 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6146151Z Downloaded: 3589 file(s) [attempted 3589/8690 = 41%, 1793 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6146678Z Downloaded: 3651 file(s) [attempted 3651/8690 = 42%, 2123 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6147202Z Downloaded: 3689 file(s) [attempted 3689/8690 = 42%, 113 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6147731Z Downloaded: 3751 file(s) [attempted 3751/8690 = 43%, 3932 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6148353Z Downloaded: 3775 file(s) [attempted 3775/8690 = 43%, 2846 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6149274Z Downloaded: 3842 file(s) [attempted 3842/8690 = 44%, 1971 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6150150Z Downloaded: 3923 file(s) [attempted 3923/8690 = 45%, 1187 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6151064Z Downloaded: 3972 file(s) [attempted 3972/8690 = 45%, 488 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6151968Z Downloaded: 4047 file(s) [attempted 4047/8690 = 46%, 773 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6152867Z Downloaded: 4110 file(s) [attempted 4110/8690 = 47%, 425 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6153757Z Downloaded: 4150 file(s) [attempted 4150/8690 = 47%, 253 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6154660Z Downloaded: 4229 file(s) [attempted 4229/8690 = 48%, 1194 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6155590Z Downloaded: 4315 file(s) [attempted 4315/8690 = 49%, 235 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6156487Z Downloaded: 4411 file(s) [attempted 4411/8690 = 50%, 4519 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6157566Z Downloaded: 4478 file(s) [attempted 4478/8690 = 51%, 1099 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6158275Z Downloaded: 4541 file(s) [attempted 4541/8690 = 52%, 700 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6159135Z Downloaded: 4564 file(s) [attempted 4564/8690 = 52%, 1374 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6159697Z Downloaded: 4611 file(s) [attempted 4611/8690 = 53%, 3123 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6160224Z Downloaded: 4661 file(s) [attempted 4661/8690 = 53%, 448 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6160750Z Downloaded: 4714 file(s) [attempted 4714/8690 = 54%, 4725 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6161297Z Downloaded: 4778 file(s) [attempted 4778/8690 = 54%, 1167 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6161812Z Downloaded: 4817 file(s) [attempted 4817/8690 = 55%, 251 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6162329Z Downloaded: 4849 file(s) [attempted 4849/8690 = 55%, 1789 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6162867Z Downloaded: 4897 file(s) [attempted 4897/8690 = 56%, 368 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6163379Z Downloaded: 4971 file(s) [attempted 4971/8690 = 57%, 554 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6163893Z Downloaded: 5031 file(s) [attempted 5031/8690 = 57%, 818 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6164442Z Downloaded: 5087 file(s) [attempted 5087/8690 = 58%, 304 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6164953Z Downloaded: 5131 file(s) [attempted 5131/8690 = 59%, 4896 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6165475Z Downloaded: 5175 file(s) [attempted 5175/8690 = 59%, 27 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6166063Z Downloaded: 5223 file(s) [attempted 5223/8690 = 60%, 3292 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6166581Z Downloaded: 5264 file(s) [attempted 5264/8690 = 60%, 1163 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6167102Z Downloaded: 5314 file(s) [attempted 5314/8690 = 61%, 194 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6167619Z Downloaded: 5355 file(s) [attempted 5355/8690 = 61%, 793 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6168136Z Downloaded: 5428 file(s) [attempted 5428/8690 = 62%, 1488 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6168802Z Downloaded: 5502 file(s) [attempted 5502/8690 = 63%, 246 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6169329Z Downloaded: 5587 file(s) [attempted 5587/8690 = 64%, 1167 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6169880Z Downloaded: 5664 file(s) [attempted 5664/8690 = 65%, 1179 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6170400Z Downloaded: 5748 file(s) [attempted 5748/8690 = 66%, 326 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6170910Z Downloaded: 5809 file(s) [attempted 5809/8690 = 66%, 1726 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6171431Z Downloaded: 5883 file(s) [attempted 5883/8690 = 67%, 504 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6171942Z Downloaded: 5929 file(s) [attempted 5929/8690 = 68%, 1407 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6172464Z Downloaded: 6015 file(s) [attempted 6015/8690 = 69%, 2642 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6172972Z Downloaded: 6044 file(s) [attempted 6044/8690 = 69%, 130 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6173486Z Downloaded: 6065 file(s) [attempted 6065/8690 = 69%, 2619 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6174031Z Downloaded: 6111 file(s) [attempted 6111/8690 = 70%, 423 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6174542Z Downloaded: 6160 file(s) [attempted 6160/8690 = 70%, 178 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6175046Z Downloaded: 6239 file(s) [attempted 6239/8690 = 71%, 462 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6175558Z Downloaded: 6272 file(s) [attempted 6272/8690 = 72%, 598 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6176077Z Downloaded: 6302 file(s) [attempted 6302/8690 = 72%, 413 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6176589Z Downloaded: 6376 file(s) [attempted 6376/8690 = 73%, 642 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6177224Z Downloaded: 6385 file(s) [attempted 6385/8690 = 73%, 114 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6177778Z Downloaded: 6451 file(s) [attempted 6451/8690 = 74%, 882 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6178339Z Downloaded: 6526 file(s) [attempted 6526/8690 = 75%, 1625 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6179215Z Downloaded: 6618 file(s) [attempted 6618/8690 = 76%, 6061 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6179750Z Downloaded: 6679 file(s) [attempted 6679/8690 = 76%, 452 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6180272Z Downloaded: 6697 file(s) [attempted 6697/8690 = 77%, 1414 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6180785Z Downloaded: 6730 file(s) [attempted 6730/8690 = 77%, 226 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6181298Z Downloaded: 6754 file(s) [attempted 6754/8690 = 77%, 258 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6181814Z Downloaded: 6818 file(s) [attempted 6818/8690 = 78%, 390 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6182368Z Downloaded: 6884 file(s) [attempted 6884/8690 = 79%, 1169 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6182883Z Downloaded: 6965 file(s) [attempted 6965/8690 = 80%, 392 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6183417Z Downloaded: 7053 file(s) [attempted 7053/8690 = 81%, 756 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6183937Z Downloaded: 7104 file(s) [attempted 7104/8690 = 81%, 2764 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6184458Z Downloaded: 7183 file(s) [attempted 7183/8690 = 82%, 2203 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6184984Z Downloaded: 7233 file(s) [attempted 7233/8690 = 83%, 3729 KB/s], Decompressed: 1405
+2026-12-07T16:46:34.6185500Z Downloaded: 7316 file(s) [attempted 7316/8690 = 84%, 412 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6186019Z Downloaded: 7323 file(s) [attempted 7323/8690 = 84%, 548 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6186565Z Downloaded: 7403 file(s) [attempted 7403/8690 = 85%, 166 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6187080Z Downloaded: 7417 file(s) [attempted 7417/8690 = 85%, 1337 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6187596Z Downloaded: 7487 file(s) [attempted 7487/8690 = 86%, 150 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6188726Z Downloaded: 7550 file(s) [attempted 7550/8690 = 86%, 2335 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6189304Z Downloaded: 7629 file(s) [attempted 7629/8690 = 87%, 3217 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6189822Z Downloaded: 7647 file(s) [attempted 7647/8690 = 87%, 2722 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6190372Z Downloaded: 7698 file(s) [attempted 7698/8690 = 88%, 69 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6190889Z Downloaded: 7780 file(s) [attempted 7780/8690 = 89%, 1624 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6191403Z Downloaded: 7828 file(s) [attempted 7828/8690 = 90%, 464 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6191917Z Downloaded: 7882 file(s) [attempted 7882/8690 = 90%, 1623 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6192434Z Downloaded: 7891 file(s) [attempted 7891/8690 = 90%, 983 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6192973Z Downloaded: 7961 file(s) [attempted 7961/8690 = 91%, 1022 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6193483Z Downloaded: 8025 file(s) [attempted 8025/8690 = 92%, 84 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6193999Z Downloaded: 8065 file(s) [attempted 8065/8690 = 92%, 273 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6194508Z Downloaded: 8113 file(s) [attempted 8113/8690 = 93%, 515 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6195018Z Downloaded: 8183 file(s) [attempted 8183/8690 = 94%, 393 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6195532Z Downloaded: 8269 file(s) [attempted 8269/8690 = 95%, 3124 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6196046Z Downloaded: 8328 file(s) [attempted 8328/8690 = 95%, 191 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6196566Z Downloaded: 8385 file(s) [attempted 8385/8690 = 96%, 2760 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6197234Z Downloaded: 8438 file(s) [attempted 8438/8690 = 97%, 505 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6197752Z Downloaded: 8503 file(s) [attempted 8503/8690 = 97%, 1647 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6198271Z Downloaded: 8562 file(s) [attempted 8562/8690 = 98%, 42 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6198785Z Downloaded: 8596 file(s) [attempted 8596/8690 = 98%, 290 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6199623Z Downloaded: 8647 file(s) [attempted 8647/8690 = 99%, 1417 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6200159Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 2514 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6200696Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 2514 KB/s], Decompressed: 3124
+2026-12-07T16:46:34.6201163Z Decompressed 8690 file(s)
+2026-12-07T16:46:34.6201477Z Already decompressed 8690 file(s)
+2026-12-07T16:46:34.6202525Z {"command": ["D:\\a\\_temp\\w843-lean-47792778277\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe", "exe", "cache", "get"], "cwd": "D:\\a\\math-work\\math-work\\formal", "exit": 0, "log_sha256": "d55ae021ba7d0d28b379d449d87fc844e3f32687a3a36432732606e260445c0b", "seconds": 140.25}
+2026-12-07T17:03:21.5757897Z ✔ [8705/8712] Built FormalConjecturesForMathlib.Algebra.Group.Action.Pointwise.Set.Basic (15s)
+2026-12-07T17:03:21.5759862Z ✔ [8706/8713] Built FormalConjecturesForMathlib.Algebra.GradedMonoid (15s)
+2026-12-07T17:03:21.5760929Z ✔ [8707/8714] Built FormalConjecturesForMathlib.Algebra.GCDMonoid.Finset (15s)
+2026-12-07T17:03:21.5762002Z ✔ [8708/8715] Built FormalConjecturesForMathlib.Order.Filter.atTopBot.Finset (15s)
+2026-12-07T17:03:21.5763137Z ✔ [8709/8715] Built FormalConjecturesForMathlib.Algebra.Group.Indicator (9.3s)
+2026-12-07T17:03:21.5764315Z ✔ [8710/8716] Built FormalConjecturesForMathlib.Algebra.Group.Pointwise.Finset.Basic (11s)
+2026-12-07T17:03:21.5765581Z ✔ [8711/8717] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.PoissonBracket (14s)
+2026-12-07T17:03:21.5766980Z ✔ [8712/8718] Built FormalConjecturesForMathlib.Algebra.Homology.DerivedCategory.Ext.GradedAlgebra (19s)
+2026-12-07T17:03:21.5768062Z ✔ [8713/8719] Built FormalConjecturesForMathlib.Algebra.MvPolynomial.RegularFunction (13s)
+2026-12-07T17:03:21.5769316Z ✔ [8714/8720] Built FormalConjecturesForMathlib.Algebra.Group.GrowthFunction (22s)
+2026-12-07T17:03:21.5770136Z ✔ [8715/8720] Built FormalConjecturesForMathlib.Algebra.Polynomial.Algebra (14s)
+2026-12-07T17:03:21.5771035Z ✔ [8716/8722] Built FormalConjecturesForMathlib.Algebra.Order.Group.Pointwise.Interval (21s)
+2026-12-07T17:03:21.5771801Z ✔ [8717/8723] Built FormalConjecturesForMathlib.Algebra.Polynomial.Basic (12s)
+2026-12-07T17:03:21.5772502Z ✔ [8718/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.HasseDeriv (13s)
+2026-12-07T17:03:21.5773193Z ✔ [8719/8724] Built FormalConjecturesForMathlib.Algebra.Polynomial.Irreducible (14s)
+2026-12-07T17:03:21.5773849Z ✔ [8720/8727] Built FormalConjecturesForMathlib.Algebra.Powerfree (12s)
+2026-12-07T17:03:21.5774552Z ✔ [8721/8728] Built FormalConjecturesForMathlib.Algebra.QuadraticAlgebra.Instances (14s)
+2026-12-07T17:03:21.5775261Z ✔ [8722/8728] Built FormalConjecturesForMathlib.Algebra.Ring.PythagorasNumber (11s)
+2026-12-07T17:03:21.5775911Z ✔ [8723/8728] Built FormalConjecturesForMathlib.Algebra.WeylAlgebra (13s)
+2026-12-07T17:03:21.5776735Z ✔ [8724/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.MinimalDiscriminant (18s)
+2026-12-07T17:03:21.5777618Z ✔ [8725/8733] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Regulator (16s)
+2026-12-07T17:03:21.5778432Z ✔ [8726/8734] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.Tamagawa (18s)
+2026-12-07T17:03:21.5779184Z ✔ [8727/8735] Built FormalConjecturesForMathlib.FieldTheory.AbsoluteGaloisGroup (16s)
+2026-12-07T17:03:21.5779909Z ✔ [8728/8735] Built FormalConjecturesForMathlib.AlgebraicGeometry.ProjectiveSpace (16s)
+2026-12-07T17:03:21.5780900Z ✔ [8729/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.GlobalPeriod (18s)
+2026-12-07T17:03:21.5781623Z ✔ [8730/8736] Built FormalConjecturesForMathlib.AlgebraicGeometry.VectorBundle (14s)
+2026-12-07T17:03:21.5782238Z ✔ [8731/8739] Built FormalConjecturesForMathlib.Analysis.Asymptotics.Basic (13s)
+2026-12-07T17:03:21.5783070Z ✔ [8732/8740] Built FormalConjecturesForMathlib.RepresentationTheory.Homological.ContCohomology.Sha (17s)
+2026-12-07T17:03:21.5783948Z ✔ [8733/8740] Built FormalConjecturesForMathlib.Analysis.Equidistribution.ModOne (15s)
+2026-12-07T17:03:21.5784834Z ✔ [8734/8740] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Group (13s)
+2026-12-07T17:03:21.5785562Z ✔ [8735/8742] Built FormalConjecturesForMathlib.Analysis.Fourier.SpectralSets (18s)
+2026-12-07T17:03:21.5786283Z ✔ [8736/8743] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Order (13s)
+2026-12-07T17:03:21.5787106Z ✔ [8737/8743] Built FormalConjecturesForMathlib.AlgebraicGeometry.EllipticCurve.TateShafarevich (19s)
+2026-12-07T17:03:21.5788055Z ✔ [8738/8744] Built FormalConjecturesForMathlib.Analysis.Matrix.Spectrum (16s)
+2026-12-07T17:03:21.5788787Z ✔ [8739/8745] Built FormalConjecturesForMathlib.Analysis.MvPolynomial.MahlerMeasure (18s)
+2026-12-07T17:03:21.5789680Z ✔ [8740/8746] Built FormalConjecturesForMathlib.Analysis.Real.Cardinality (14s)
+2026-12-07T17:03:21.5790299Z ✔ [8741/8747] Built FormalConjecturesForMathlib.Analysis.HasGaps (15s)
+2026-12-07T17:03:21.5791000Z ✔ [8742/8747] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.AdditiveCharacter (15s)
+2026-12-07T17:03:21.5791788Z ✔ [8743/8750] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.Log.Basic (21s)
+2026-12-07T17:03:21.5792548Z ✔ [8744/8751] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.LogIntegral (19s)
+2026-12-07T17:03:21.5793234Z ✔ [8745/8752] Built FormalConjecturesForMathlib.Combinatorics.AP.Basic (14s)
+2026-12-07T17:03:21.5793914Z ✔ [8746/8753] Built FormalConjecturesForMathlib.Analysis.SpecialFunctions.NthRoot (16s)
+2026-12-07T17:03:21.5795042Z ✔ [8747/8754] Built FormalConjecturesForMathlib.Order.Filter.Cofinite (12s)
+2026-12-07T17:03:21.5796144Z ✔ [8748/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.Convolution (14s)
+2026-12-07T17:03:21.5797654Z ✔ [8749/8754] Built FormalConjecturesForMathlib.Combinatorics.Additive.DifferenceBasis (11s)
+2026-12-07T17:03:21.5798969Z ✔ [8750/8757] Built FormalConjecturesForMathlib.Combinatorics.Additive.GowersNorm (14s)
+2026-12-07T17:03:21.5800337Z ✔ [8751/8758] Built FormalConjecturesForMathlib.Combinatorics.Additive.RestrictedSumset (10s)
+2026-12-07T17:03:21.5801553Z ✔ [8752/8759] Built FormalConjecturesForMathlib.Combinatorics.Additive.Basis (13s)
+2026-12-07T17:03:21.5802646Z ✔ [8753/8760] Built FormalConjecturesForMathlib.Combinatorics.Additive.Coset (30s)
+2026-12-07T17:03:21.5803771Z ✔ [8754/8761] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.VCDim (12s)
+2026-12-07T17:03:21.5804962Z ✔ [8755/8761] Built FormalConjecturesForMathlib.Combinatorics.Digraph.Tournament (12s)
+2026-12-07T17:03:21.5806216Z ✔ [8756/8761] Built FormalConjecturesForMathlib.Combinatorics.DistinctSubsetProducts (12s)
+2026-12-07T17:03:21.5807306Z ✔ [8757/8765] Built FormalConjecturesForMathlib.Combinatorics.Basic (22s)
+2026-12-07T17:03:21.5808578Z ✔ [8758/8767] Built FormalConjecturesForMathlib.Combinatorics.Enumerative.Partition.Basic (13s)
+2026-12-07T17:03:21.5810127Z ✔ [8759/8768] Built FormalConjecturesForMathlib.Combinatorics.Additive.VCDim (15s)
+2026-12-07T17:03:21.5811195Z ✔ [8760/8770] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Basic (12s)
+2026-12-07T17:03:21.5812174Z ✔ [8761/8771] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.PropertyB (10s)
+2026-12-07T17:03:21.5813081Z ✔ [8762/8772] Built FormalConjecturesForMathlib.Combinatorics.LatinSquare (11s)
+2026-12-07T17:03:21.5814066Z ✔ [8763/8772] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (10s)
+2026-12-07T17:03:21.5814985Z ✔ [8764/8772] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite (12s)
+2026-12-07T17:03:21.5816029Z ✔ [8765/8774] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Graphon (17s)
+2026-12-07T17:03:21.5817009Z ✔ [8766/8774] Built FormalConjecturesForMathlib.Combinatorics.Roommates (11s)
+2026-12-07T17:03:21.5817751Z ✔ [8767/8775] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.Sunflower (13s)
+2026-12-07T17:03:21.5818675Z ✔ [8768/8775] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (14s)
+2026-12-07T17:03:21.5819380Z ✔ [8769/8775] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Uniform (13s)
+2026-12-07T17:03:21.5820104Z ✔ [8770/8778] Built FormalConjecturesForMathlib.Combinatorics.Hypergraph.Extremal (17s)
+2026-12-07T17:03:21.5820766Z ✔ [8771/8779] Built FormalConjecturesForMathlib.Data.Set.Triplewise (12s)
+2026-12-07T17:03:21.5821493Z ✔ [8772/8779] Built FormalConjecturesForMathlib.Combinatorics.SetTheory.PartitionRelation (11s)
+2026-12-07T17:03:21.5822335Z ✔ [8773/8780] Built FormalConjecturesForMathlib.Combinatorics.LimitObjects.Tournamenton (17s)
+2026-12-07T17:03:21.5823006Z ✔ [8774/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degrees (14s)
+2026-12-07T17:03:21.5823716Z ✔ [8775/8781] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Balanced (11s)
+2026-12-07T17:03:21.5824437Z ✔ [8776/8782] Built FormalConjecturesForMathlib.Combinatorics.SetFamily.UnionFree (11s)
+2026-12-07T17:03:21.5825153Z ✔ [8777/8783] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Boundary (11s)
+2026-12-07T17:03:21.5825868Z ✔ [8778/8784] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Chordal (12s)
+2026-12-07T17:03:21.5826956Z ✔ [8779/8786] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Circumference (11s)
+2026-12-07T17:03:21.5828388Z ✔ [8780/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.AnnihilationNumber (14s)
+2026-12-07T17:03:21.5829956Z ✔ [8781/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Clique (12s)
+2026-12-07T17:03:21.5831043Z ✔ [8782/8788] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.List (11s)
+2026-12-07T17:03:21.5832394Z ✔ [8783/8789] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CompleteGraphEdgeCount (10s)
+2026-12-07T17:03:21.5834038Z ✔ [8784/8790] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Connectivity (11s)
+2026-12-07T17:03:21.5835361Z ✔ [8785/8791] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cvetkovic (14s)
+2026-12-07T17:03:21.5836611Z ✔ [8786/8792] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Cycle (12s)
+2026-12-07T17:03:21.5837898Z ✔ [8787/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Coloring.Vertex (16s)
+2026-12-07T17:03:21.5839355Z ✔ [8788/8793] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.CycleRank (12s)
+2026-12-07T17:03:21.5840706Z ✔ [8789/8796] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Decomposition (12s)
+2026-12-07T17:03:21.5842047Z ✔ [8790/8797] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Degeneracy (11s)
+2026-12-07T17:03:21.5843316Z ✔ [8791/8798] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.DiamExtra (11s)
+2026-12-07T17:03:21.5844593Z ✔ [8792/8799] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination (12s)
+2026-12-07T17:03:21.5845815Z ✔ [8793/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.VertexDistance (15s)
+2026-12-07T17:03:21.5847131Z ✔ [8794/8800] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (11s)
+2026-12-07T17:03:21.5848537Z ✔ [8795/8801] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalAlpha (12s)
+2026-12-07T17:03:21.5850384Z ✔ [8796/8802] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.FractionalChromaticNumber (13s)
+2026-12-07T17:03:21.5851950Z ✔ [8797/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HarmonicIndex (11s)
+2026-12-07T17:03:21.5871338Z ✔ [8798/8803] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Eccentricity (14s)
+2026-12-07T17:03:21.5872738Z ✔ [8799/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.HomDensity (13s)
+2026-12-07T17:03:21.5874099Z ✔ [8800/8804] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Hypercube (10s)
+2026-12-07T17:03:21.5875397Z ✔ [8801/8809] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Homogeneous (15s)
+2026-12-07T17:03:21.5876719Z ✔ [8802/8810] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence (12s)
+2026-12-07T17:03:21.5878054Z ✔ [8803/8811] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Induced (12s)
+2026-12-07T17:03:21.5879169Z ✔ [8804/8811] Built FormalConjecturesForMathlib.Data.Finset.Card (10s)
+2026-12-07T17:03:21.5880363Z ✔ [8805/8812] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LargestInducedTree (13s)
+2026-12-07T17:03:21.5881741Z ✔ [8806/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Matching (13s)
+2026-12-07T17:03:21.5883096Z ✔ [8807/8813] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski (13s)
+2026-12-07T17:03:21.5884250Z ✔ [8808/8814] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Johnson (11s)
+2026-12-07T17:03:21.5885018Z ✔ [8809/8815] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.LovaszTheta (19s)
+2026-12-07T17:03:21.5885793Z ✔ [8810/8816] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.PathCover (12s)
+2026-12-07T17:03:21.5886533Z ✔ [8811/8817] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Petersen (11s)
+2026-12-07T17:03:21.5887380Z ✔ [8812/8818] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.InducedTreeNeighborhood (13s)
+2026-12-07T17:03:21.5888209Z ✔ [8813/8819] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Prod (11s)
+2026-12-07T17:03:21.5889549Z ✔ [8814/8820] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.QuasiLineGraph (11s)
+2026-12-07T17:03:21.5890341Z ✔ [8815/8821] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (12s)
+2026-12-07T17:03:21.5891037Z ✔ [8816/8822] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Residue (11s)
+2026-12-07T17:03:21.5892786Z ✔ [8817/8823] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Saturation (13s)
+2026-12-07T17:03:21.5893585Z ✔ [8818/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SizeRamsey (11s)
+2026-12-07T17:03:21.5894393Z ✔ [8819/8824] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SubgraphIsomorphism (11s)
+2026-12-07T17:03:21.5895224Z ✔ [8820/8827] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SpanningTree (13s)
+2026-12-07T17:03:21.5896023Z ✔ [8821/8828] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.SzegedIndex (14s)
+2026-12-07T17:03:21.5896822Z ✔ [8822/8829] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Temperature (11s)
+2026-12-07T17:03:21.5897620Z ✔ [8823/8830] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.TotalColouring (11s)
+2026-12-07T17:03:21.5898477Z ✔ [8824/8832] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WellTotallyDominated (10s)
+2026-12-07T17:03:21.5899212Z ✔ [8825/8833] Built FormalConjecturesForMathlib.Geometry.Euclidean (15s)
+2026-12-07T17:03:21.5899911Z ✔ [8826/8833] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.WienerIndex (14s)
+2026-12-07T17:03:21.5900635Z ✔ [8827/8834] Built FormalConjecturesForMathlib.Combinatorics.YoungDiagram (10s)
+2026-12-07T17:03:21.5901344Z ✔ [8828/8836] Built FormalConjecturesForMathlib.Computability.AutomaticSequence (10s)
+2026-12-07T17:03:21.5902087Z ✔ [8829/8836] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage (17s)
+2026-12-07T17:03:21.5902784Z ✔ [8830/8838] Built FormalConjecturesForMathlib.Computability.BitstringEncoding (12s)
+2026-12-07T17:03:21.5903431Z ✔ [8831/8838] Built FormalConjecturesForMathlib.Computability.DFA (12s)
+2026-12-07T17:03:21.5904051Z ✔ [8832/8839] Built FormalConjecturesForMathlib.Computability.Primrec (11s)
+2026-12-07T17:03:21.5905002Z ✔ [8833/8841] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.UnitDistancePlaneGraph (17s)
+2026-12-07T17:03:21.5905961Z ✔ [8834/8842] Built FormalConjecturesForMathlib.Data.Bool.Basic (4.9s)
+2026-12-07T17:03:21.5906733Z ✔ [8835/8843] Built FormalConjecturesForMathlib.Computability.TuringMachine.PostTuringMachine (10s)
+2026-12-07T17:03:21.5907524Z ✔ [8836/8843] Built FormalConjecturesForMathlib.Computability.Complexity (12s)
+2026-12-07T17:03:21.5908199Z ✔ [8837/8844] Built FormalConjecturesForMathlib.Data.Finset.Powerset (11s)
+2026-12-07T17:03:21.5909316Z ✔ [8838/8845] Built FormalConjecturesForMathlib.Combinatorics.StableMarriage.Unbalanced (17s)
+2026-12-07T17:03:21.5910022Z ✔ [8839/8846] Built FormalConjecturesForMathlib.Data.Finset.Prod (11s)
+2026-12-07T17:03:21.5910697Z ✔ [8840/8847] Built FormalConjecturesForMathlib.Data.Int.IntermediateValue (5.5s)
+2026-12-07T17:03:21.5911445Z ✔ [8841/8848] Built FormalConjecturesForMathlib.Computability.TuringMachine.BusyBeavers (13s)
+2026-12-07T17:03:21.5912180Z ✔ [8842/8848] Built FormalConjecturesForMathlib.Data.Int.Order.Basic (5.5s)
+2026-12-07T17:03:21.5912814Z ✔ [8843/8849] Built FormalConjecturesForMathlib.Data.Finset.ReciprocalSum (11s)
+2026-12-07T17:03:21.5913439Z ✔ [8844/8850] Built FormalConjecturesForMathlib.Data.Nat.Init (3.4s)
+2026-12-07T17:03:21.5914065Z ✔ [8845/8851] Built FormalConjecturesForMathlib.Data.Nat.Factorization.Basic (11s)
+2026-12-07T17:03:21.5914678Z ✔ [8846/8852] Built FormalConjecturesForMathlib.Data.Nat.Full (13s)
+2026-12-07T17:03:21.5915358Z ✔ [8847/8853] Built FormalConjecturesForMathlib.Computability.TuringMachine.Notation (14s)
+2026-12-07T17:03:21.5916083Z ✔ [8848/8854] Built FormalConjecturesForMathlib.Data.Nat.MaxPrimeFac (11s)
+2026-12-07T17:03:21.5916727Z ✔ [8849/8855] Built FormalConjecturesForMathlib.Data.Nat.Prime.Composite (10s)
+2026-12-07T17:03:21.5917347Z ✔ [8850/8856] Built FormalConjecturesForMathlib.Data.Nat.Prime.Defs (10s)
+2026-12-07T17:03:21.5917977Z ✔ [8851/8857] Built FormalConjecturesForMathlib.Data.Nat.Prime.Finset (10s)
+2026-12-07T17:03:21.5918579Z ✔ [8852/8858] Built FormalConjecturesForMathlib.Data.Nat.PerfectPower (19s)
+2026-12-07T17:03:21.5919347Z ✔ [8853/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Infinite (10s)
+2026-12-07T17:03:21.5919956Z ✔ [8854/8859] Built FormalConjecturesForMathlib.Data.Nat.Prime.Nth (12s)
+2026-12-07T17:03:21.5920544Z ✔ [8855/8861] Built FormalConjecturesForMathlib.Data.Real.NearestInt (12s)
+2026-12-07T17:03:21.5921171Z ✔ [8856/8863] Built FormalConjecturesForMathlib.Data.Real.Constants (19s)
+2026-12-07T17:03:21.5921757Z ✔ [8857/8864] Built FormalConjecturesForMathlib.Data.Nat.Squarefree (19s)
+2026-12-07T17:03:21.5922331Z ✔ [8858/8865] Built FormalConjecturesForMathlib.Data.Set.CountUpTo (10s)
+2026-12-07T17:03:21.5922922Z ✔ [8859/8866] Built FormalConjecturesForMathlib.Data.Set.Interval (10s)
+2026-12-07T17:03:21.5923562Z ✔ [8860/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Basic (11s)
+2026-12-07T17:03:21.5924245Z ✔ [8861/8867] Built FormalConjecturesForMathlib.Order.Interval.Finset.Nat (11s)
+2026-12-07T17:03:21.5924857Z ✔ [8862/8868] Built FormalConjecturesForMathlib.Data.Sym.Sym2 (10s)
+2026-12-07T17:03:21.5925419Z ✔ [8863/8869] Built FormalConjecturesForMathlib.Data.ZMod.Fp (11s)
+2026-12-07T17:03:21.5926063Z ✔ [8864/8869] Built FormalConjecturesForMathlib.Data.ZMod.PerfectDifferenceSet (10s)
+2026-12-07T17:03:21.5926881Z ✔ [8865/8871] Built FormalConjecturesForMathlib.Dynamics.SymbolicDynamics.BlockComplexity (16s)
+2026-12-07T17:03:21.5927620Z ✔ [8866/8875] Built FormalConjecturesForMathlib.FieldTheory.MilnorKTheory (15s)
+2026-12-07T17:03:21.5928239Z ✔ [8867/8876] Built FormalConjecturesForMathlib.Data.Set.Density (22s)
+2026-12-07T17:03:21.5929143Z ✔ [8868/8877] Built FormalConjecturesForMathlib.FieldTheory.MvRatFunc.Defs (14s)
+2026-12-07T17:03:21.5929849Z ✔ [8869/8877] Built FormalConjecturesForMathlib.Geometry.Group.WordProd (12s)
+2026-12-07T17:03:21.5931400Z ✔ [8870/8877] Built FormalConjecturesForMathlib.Topology.MetricSpace.GromovProduct (13s)
+2026-12-07T17:03:21.5932068Z ✔ [8871/8879] Built FormalConjecturesForMathlib.Geometry.Metric (13s)
+2026-12-07T17:03:21.5932795Z ✔ [8872/8880] Built FormalConjecturesForMathlib.Geometry.Manifold.LieGroupPresentation (17s)
+2026-12-07T17:03:21.5933523Z ✔ [8873/8881] Built FormalConjecturesForMathlib.Geometry.Group.WordMetric (15s)
+2026-12-07T17:03:21.5934229Z ✔ [8874/8882] Built FormalConjecturesForMathlib.Topology.MetricSpace.Hyperbolic (16s)
+2026-12-07T17:03:21.5934918Z ✔ [8875/8882] Built FormalConjecturesForMathlib.Logic.Equiv.Fin.Rotate (13s)
+2026-12-07T17:03:21.5935544Z ✔ [8876/8883] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (31s)
+2026-12-07T17:03:21.5936182Z ✔ [8877/8883] Built FormalConjecturesForMathlib.GroupTheory.DerivedLength (11s)
+2026-12-07T17:03:21.5936848Z ✔ [8878/8884] Built FormalConjecturesForMathlib.Geometry.Group.Hyperbolic (13s)
+2026-12-07T17:03:21.5937571Z ✔ [8879/8885] Built FormalConjecturesForMathlib.Geometry.«3d» (16s)
+2026-12-07T17:03:21.5938275Z ✔ [8880/8886] Built FormalConjecturesForMathlib.GroupTheory.ElementOrders (11s)
+2026-12-07T17:03:21.5939052Z ✔ [8881/8887] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.InvolutionFixedPoints (11s)
+2026-12-07T17:03:21.5939898Z ✔ [8882/8888] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.MovedPoints (11s)
+2026-12-07T17:03:21.5940658Z ✔ [8883/8889] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.OrbitCounts (12s)
+2026-12-07T17:03:21.5941300Z ✔ [8884/8890] Built FormalConjecturesForMathlib.Geometry.«2d» (20s)
+2026-12-07T17:03:21.5942003Z ✔ [8885/8891] Built FormalConjecturesForMathlib.GroupTheory.GroupAction.TransitivityDegree (14s)
+2026-12-07T17:03:21.5942732Z ✔ [8886/8892] Built FormalConjecturesForMathlib.GroupTheory.PrimeDivisors (13s)
+2026-12-07T17:03:21.5943404Z ✔ [8887/8893] Built FormalConjecturesForMathlib.GroupTheory.RationalClasses (12s)
+2026-12-07T17:03:21.5944115Z ✔ [8888/8894] Built FormalConjecturesForMathlib.GroupTheory.SubgroupCounts (11s)
+2026-12-07T17:03:21.5944785Z ✔ [8889/8895] Built FormalConjecturesForMathlib.Lean.Elab.InfoTree.Util (1.5s)
+2026-12-07T17:03:21.5945417Z ✔ [8890/8896] Built FormalConjecturesForMathlib.GroupTheory.Torsion (12s)
+2026-12-07T17:03:21.5946277Z ✔ [8891/8899] Built FormalConjecturesForMathlib.LinearAlgebra.AffineSpace.Simplex.Basic (12s)
+2026-12-07T17:03:21.5947065Z ✔ [8892/8901] Built FormalConjecturesForMathlib.InformationTheory.FiniteEntropy (17s)
+2026-12-07T17:03:21.5947802Z ✔ [8893/8902] Built FormalConjecturesForMathlib.LinearAlgebra.GeneralLinearGroup (14s)
+2026-12-07T17:03:21.5948564Z ✔ [8894/8902] Built FormalConjecturesForMathlib.LinearAlgebra.QuadraticForm.UInvariant (14s)
+2026-12-07T17:03:21.5949693Z ✔ [8895/8903] Built FormalConjecturesForMathlib.NumberTheory.AdditiveComplement (8.6s)
+2026-12-07T17:03:21.5950429Z ✔ [8896/8904] Built FormalConjecturesForMathlib.NumberTheory.AdditionChain (11s)
+2026-12-07T17:03:21.5951093Z ✔ [8897/8905] Built FormalConjecturesForMathlib.ModelTheory.Encoding (13s)
+2026-12-07T17:03:21.5951772Z ✔ [8898/8905] Built FormalConjecturesForMathlib.NumberTheory.AdditivelyComplete (12s)
+2026-12-07T17:03:21.5952456Z ✔ [8899/8906] Built FormalConjecturesForMathlib.NumberTheory.AlmostPrime (12s)
+2026-12-07T17:03:21.5953156Z ✔ [8900/8906] Built FormalConjecturesForMathlib.LinearAlgebra.SpecialLinearGroup (14s)
+2026-12-07T17:03:21.5953833Z ✔ [8901/8906] Built FormalConjecturesForMathlib.NumberTheory.Amicable (12s)
+2026-12-07T17:03:21.5954473Z ✔ [8902/8912] Built FormalConjecturesForMathlib.ModelTheory.Decidability (13s)
+2026-12-07T17:03:21.5955221Z ✔ [8903/8912] Built FormalConjecturesForMathlib.NumberTheory.AntichainPowers (13s)
+2026-12-07T17:03:21.5955860Z ✔ [8904/8913] Built FormalConjecturesForMathlib.ModelTheory.Real (15s)
+2026-12-07T17:03:21.5956606Z ✔ [8905/8914] Built FormalConjecturesForMathlib.NumberTheory.ArithmeticFunction.PrimeSeries (16s)
+2026-12-07T17:03:21.5957365Z ✔ [8906/8915] Built FormalConjecturesForMathlib.NumberTheory.NormalNumber (13s)
+2026-12-07T17:03:21.5958788Z ✔ [8907/8915] Built FormalConjecturesForMathlib.NumberTheory.BeurlingPrimes (12s)
+2026-12-07T17:03:21.5960166Z ✔ [8908/8916] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.Subgroups (23s)
+2026-12-07T17:03:21.5961795Z ✔ [8909/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (25s)
+2026-12-07T17:03:21.5963110Z ✔ [8910/8917] Built FormalConjecturesForMathlib.NumberTheory.AutomaticNumber (16s)
+2026-12-07T17:03:21.5964326Z ✔ [8911/8918] Built FormalConjecturesForMathlib.NumberTheory.CoveringSystem (11s)
+2026-12-07T17:03:21.5965545Z ✔ [8912/8919] Built FormalConjecturesForMathlib.NumberTheory.DiophantineApproximation.ZNumber (11s)
+2026-12-07T17:03:21.5966586Z ✔ [8913/8920] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (32s)
+2026-12-07T17:03:21.5967330Z ✔ [8914/8921] Built FormalConjecturesForMathlib.NumberTheory.DirichletCharacter.Basic (12s)
+2026-12-07T17:03:21.5968265Z ✔ [8915/8922] Built FormalConjecturesForMathlib.NumberTheory.Divisors (11s)
+2026-12-07T17:03:21.5968997Z ✔ [8916/8923] Built FormalConjecturesForMathlib.NumberTheory.Harmonic (13s)
+2026-12-07T17:03:21.5969986Z ✔ [8917/8924] Built FormalConjecturesForMathlib.NumberTheory.ExpansionEntropy (16s)
+2026-12-07T17:03:21.5970649Z ✔ [8918/8925] Built FormalConjecturesForMathlib.NumberTheory.Lacunary (16s)
+2026-12-07T17:03:21.5971483Z ✔ [8919/8926] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (34s)
+2026-12-07T17:03:21.5972349Z ✔ [8920/8926] Built FormalConjecturesForMathlib.NumberTheory.LegendreSymbol.Basic (14s)
+2026-12-07T17:03:21.5973179Z ✔ [8921/8927] Built FormalConjecturesForMathlib.NumberTheory.NumberField.FundamentalDiscriminant (12s)
+2026-12-07T17:03:21.5974037Z ✔ [8922/8928] Built FormalConjecturesForMathlib.NumberTheory.MultiplicativelyIndependent (15s)
+2026-12-07T17:03:21.5974831Z ✔ [8923/8929] Built FormalConjecturesForMathlib.NumberTheory.NumberField.Quadratic (14s)
+2026-12-07T17:03:21.5975592Z ✔ [8924/8930] Built FormalConjecturesForMathlib.NumberTheory.NumericalSemigroup (11s)
+2026-12-07T17:03:21.5976310Z ✔ [8925/8931] Built FormalConjecturesForMathlib.NumberTheory.PerfectNumber (12s)
+2026-12-07T17:03:21.5977273Z ✔ [8926/8932] Built FormalConjecturesForMathlib.NumberTheory.PolygonalNumber (8.4s)
+2026-12-07T17:03:21.5978070Z ✔ [8927/8933] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (23s)
+2026-12-07T17:03:21.5978820Z ✔ [8928/8934] Built FormalConjecturesForMathlib.NumberTheory.PisotNumber (18s)
+2026-12-07T17:03:21.5979505Z ✔ [8929/8935] Built FormalConjecturesForMathlib.NumberTheory.PracticalNumbers (12s)
+2026-12-07T17:03:21.5980179Z ✔ [8930/8936] Built FormalConjecturesForMathlib.NumberTheory.PrimeGap (13s)
+2026-12-07T17:03:21.5980817Z ✔ [8931/8937] Built FormalConjecturesForMathlib.NumberTheory.PrimesInAP (12s)
+2026-12-07T17:03:21.5981526Z ✔ [8932/8938] Built FormalConjecturesForMathlib.NumberTheory.PrimitivePrimeDivisor (10s)
+2026-12-07T17:03:21.5982236Z ✔ [8933/8939] Built FormalConjecturesForMathlib.NumberTheory.Primitive (12s)
+2026-12-07T17:03:21.5982922Z ✔ [8934/8940] Built FormalConjecturesForMathlib.NumberTheory.Refactorable (11s)
+2026-12-07T17:03:21.5983609Z ✔ [8935/8941] Built FormalConjecturesForMathlib.NumberTheory.SierpinskiNumber (10s)
+2026-12-07T17:03:21.5984282Z ✔ [8936/8941] Built FormalConjecturesForMathlib.NumberTheory.SmoothScale (15s)
+2026-12-07T17:03:21.5984965Z ✔ [8937/8943] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (18s)
+2026-12-07T17:03:21.5985645Z ✔ [8938/8944] Built FormalConjecturesForMathlib.NumberTheory.Untouchable (12s)
+2026-12-07T17:03:21.5986284Z ✔ [8939/8945] Built FormalConjecturesForMathlib.Order.Bounds.Basic (8.3s)
+2026-12-07T17:03:21.5986930Z ✔ [8940/8946] Built FormalConjecturesForMathlib.NumberTheory.WieferichPrime (10s)
+2026-12-07T17:03:21.5987669Z ✔ [8941/8946] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (17s)
+2026-12-07T17:03:21.5988431Z ✔ [8942/8948] Built FormalConjecturesForMathlib.Order.Nat (7.2s)
+2026-12-07T17:03:21.5988996Z ✔ [8943/8950] Built FormalConjecturesForMathlib.Order.Unimodular (11s)
+2026-12-07T17:03:21.5989960Z ✔ [8944/8953] Built FormalConjecturesForMathlib.Probability.FiniteMethod (11s)
+2026-12-07T17:03:21.5990684Z ✔ [8945/8954] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.TrivialModule (14s)
+2026-12-07T17:03:21.5991459Z ✔ [8946/8955] Built FormalConjecturesForMathlib.RepresentationTheory.CharacterDegree (15s)
+2026-12-07T17:03:21.5992393Z ✔ [8947/8956] Built FormalConjecturesForMathlib.RingTheory.Ideal.Defs (10s)
+2026-12-07T17:03:21.5993413Z ✔ [8948/8956] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (14s)
+2026-12-07T17:03:21.5994670Z ✔ [8949/8957] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (15s)
+2026-12-07T17:03:21.5995875Z ✔ [8950/8957] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (16s)
+2026-12-07T17:03:21.5997174Z ✔ [8951/8958] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (14s)
+2026-12-07T17:03:21.5998341Z ✔ [8952/8959] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (11s)
+2026-12-07T17:03:21.5999190Z ✔ [8953/8959] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (12s)
+2026-12-07T17:03:21.5999891Z ✔ [8954/8959] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (15s)
+2026-12-07T17:03:21.6000595Z ✔ [8955/8961] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Arithmetic (11s)
+2026-12-07T17:03:21.6001364Z ✔ [8956/8962] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (15s)
+2026-12-07T17:03:21.6002130Z ✔ [8957/8964] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (12s)
+2026-12-07T17:03:21.6002744Z ✔ [8958/8965] Built FormalConjecturesForMathlib.Tactic.Linter.Term (1.8s)
+2026-12-07T17:03:21.6003399Z ✔ [8959/8966] Built FormalConjecturesForMathlib.SetTheory.Cardinal.Continuum (11s)
+2026-12-07T17:03:21.6004205Z ✔ [8960/8967] Built FormalConjecturesForMathlib.SetTheory.Cardinal.ContinuumHypothesis (11s)
+2026-12-07T17:03:21.6004983Z ✔ [8961/8968] Built FormalConjecturesForMathlib.SetTheory.Cardinal.SimpleGraph (11s)
+2026-12-07T17:03:21.6005979Z ✔ [8962/8968] Built FormalConjecturesForMathlib.Topology.AbsoluteNeighborhoodRetract (11s)
+2026-12-07T17:03:21.6006738Z ✔ [8963/8969] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (11s)
+2026-12-07T17:03:21.6007463Z ✔ [8964/8970] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (13s)
+2026-12-07T17:03:21.6008146Z ✔ [8965/8972] Built FormalConjecturesForMathlib.Topology.Discrete (11s)
+2026-12-07T17:03:21.6008839Z ✔ [8966/8972] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (12s)
+2026-12-07T17:03:21.6009837Z ✔ [8967/8972] Built FormalConjecturesForMathlib.Topology.GDelta (11s)
+2026-12-07T17:03:21.6010531Z ✔ [8968/8979] Built FormalConjecturesForMathlib.Topology.Homogeneous (10s)
+2026-12-07T17:03:21.6011162Z ✔ [8969/8980] Built FormalConjecturesUtil.Linters.CopyrightLinter (1.9s)
+2026-12-07T17:03:21.6011849Z ✔ [8970/8982] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (11s)
+2026-12-07T17:03:21.6012492Z ✔ [8971/8983] Built FormalConjecturesUtil.Attributes.AMS (4.7s)
+2026-12-07T17:03:21.6013111Z ✔ [8972/8983] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (2.1s)
+2026-12-07T17:03:21.6013735Z ✔ [8973/8984] Built FormalConjecturesUtil.Linters.ImportLinter (2.5s)
+2026-12-07T17:03:21.6014343Z ✔ [8974/8986] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (3.0s)
+2026-12-07T17:03:21.6015027Z ✔ [8976/8988] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (2.8s)
+2026-12-07T17:03:21.6015646Z ✔ [8977/8988] Built FormalConjecturesUtil.Linters.NamespaceLinter (1.9s)
+2026-12-07T17:03:21.6016232Z ✔ [8978/8988] Built FormalConjecturesUtil.Linters.StubLinter (2.0s)
+2026-12-07T17:03:21.6016788Z ✔ [8979/8988] Built FormalConjecturesUtil.Attributes.Basic (6.6s)
+2026-12-07T17:03:21.6017643Z ✔ [8980/8988] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (12s)
+2026-12-07T17:03:21.6018382Z ✔ [8981/8988] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (4.6s)
+2026-12-07T17:03:21.6019037Z ✔ [8982/8988] Built FormalConjecturesUtil.Linters.FormalProofLinter (4.6s)
+2026-12-07T17:03:21.6019636Z ✔ [8983/8988] Built FormalConjecturesUtil.Linters.CategoryLinter (4.7s)
+2026-12-07T17:03:21.6020205Z ✔ [8984/8988] Built FormalConjecturesUtil.Linters.AMSLinter (4.8s)
+2026-12-07T17:03:21.6020758Z ✔ [8985/8988] Built FormalConjecturesForMathlib (16s)
+2026-12-07T17:03:21.6021203Z ✔ [8986/8988] Built FormalConjecturesUtil (17s)
+2026-12-07T17:03:21.6021720Z ✔ [8987/8988] Built FormalConjectures.GreensOpenProblems.«46» (18s)
+2026-12-07T17:03:21.6022297Z ✔ [8988/8988] Built FormalConjectures.ErdosProblems.«687» (18s)
+2026-12-07T17:03:21.6022773Z Build completed successfully (8988 jobs).
+2026-12-07T17:03:21.6023969Z {"command": ["D:\\a\\_temp\\w843-lean-47792778277\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe", "build", "FormalConjectures/ErdosProblems/687.lean"], "cwd": "D:\\a\\math-work\\math-work\\formal", "exit": 0, "log_sha256": "a953059024472acaa0874e918d5abf9a25ec28899a713f9c5c586240883769eb", "seconds": 1006.547}
+2026-12-07T17:20:04.6320554Z TenthArithmetic 1 D:\a\math-work\math-work\results\abel\sources\TenthArithmetic.lean:25:4: error: Type mismatch: After simplification, term
+2026-12-07T17:20:04.6321403Z   log_pow 2 2
+2026-12-07T17:20:04.6321700Z  has type
+2026-12-07T17:20:04.6321946Z   True
+2026-12-07T17:20:04.6322317Z but is expected to have type
+2026-12-07T17:20:04.6322717Z   log 4 = 2 * log 2
+2026-12-07T17:20:04.6323562Z 'Fleet687.Bonferroni.large_shell_constant' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+2026-12-07T17:20:04.6324829Z 'Fleet687.Bonferroni.large_shell_upper_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T17:20:04.6326201Z 'Fleet687.Bonferroni.large_shell_rank_two_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T17:20:04.6327516Z 'Fleet687.Bonferroni.tenth_power_error_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T17:20:04.6329699Z 'Fleet687.Bonferroni.tenth_power_window_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-07T17:20:04.6330490Z 
+2026-12-07T17:20:04.6330811Z W843_ORIGINAL_FAMILY abel {"exit": 1, "modules": 2, "expected_exports": 7}
+2026-12-07T17:20:04.6331747Z WeightedCover 0 'Fleet687.Weighted.leafOK_of_bucketOK' depends on axioms: [propext]
+2026-12-07T17:20:04.6332855Z 'Fleet687.Weighted.blockedFromPrimes_of_leaf' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6333882Z 'Fleet687.Weighted.blockedFromPrimes_of_all_residues' depends on axioms: [propext]
+2026-12-07T17:20:04.6334423Z 
+2026-12-07T17:20:04.6334914Z Transport 0 'Fleet687.Weighted.blocked_of_transport' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6335541Z 
+2026-12-07T17:20:04.6335694Z Spec149 0 
+2026-12-07T17:20:04.6336403Z P149_0_1_2_0_0_L000 0 'Fleet687.Exact149.blocked_0_1_2_0_0_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6337374Z 'Fleet687.Exact149.blocked_0_1_2_0_0_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6338264Z 'Fleet687.Exact149.blocked_0_1_2_0_0_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6339112Z 'Fleet687.Exact149.blocked_0_1_2_0_0_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6339873Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6340435Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6340990Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6341554Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6341899Z 
+2026-12-07T17:20:04.6342176Z P149_0_1_2_0_0_L001 0 'Fleet687.Exact149.blocked_0_1_2_0_0_4_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6343991Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6344786Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6345356Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6346096Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6346848Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6347584Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6348156Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6348506Z 
+2026-12-07T17:20:04.6348797Z P149_0_1_2_0_0_L002 0 'Fleet687.Exact149.blocked_0_1_2_0_0_4_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6349915Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6350821Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6351691Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6352452Z 'Fleet687.Exact149.blocked_0_1_2_0_0_4_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6353175Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6354053Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6354704Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6355288Z 
+2026-12-07T17:20:04.6355753Z P149_0_1_2_0_0_L003 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6356737Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6357304Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6357839Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6358897Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6359472Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6360086Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6360950Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6361591Z 
+2026-12-07T17:20:04.6362111Z P149_0_1_2_0_0_L004 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6363166Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6364119Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6365096Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6366432Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6367353Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6368356Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6369348Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6369889Z 
+2026-12-07T17:20:04.6370414Z P149_0_1_2_0_0_L005 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6371485Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6372669Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6373649Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6374626Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6400984Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6401942Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6402955Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6403556Z 
+2026-12-07T17:20:04.6404034Z P149_0_1_2_0_0_L006 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6405065Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6405977Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6407156Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6407912Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6408499Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6409074Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6409797Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6410380Z 
+2026-12-07T17:20:04.6410839Z P149_0_1_2_0_0_L007 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6411864Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6412810Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6413714Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6414858Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6415729Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6416610Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6417459Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6418018Z 
+2026-12-07T17:20:04.6418463Z P149_0_1_2_0_0_L008 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6419511Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6420407Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6421325Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6422220Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6423120Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6424057Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6424999Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6425600Z 
+2026-12-07T17:20:04.6426079Z P149_0_1_2_0_0_L009 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6427482Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6428686Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6429676Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6430695Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6431669Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6432631Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6433628Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6434209Z 
+2026-12-07T17:20:04.6434755Z P149_0_1_2_0_0_L010 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6435863Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6436808Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6437746Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_19' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6438706Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_20' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6439631Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_21' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6440619Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_22' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6441557Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_23' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6442083Z 
+2026-12-07T17:20:04.6442650Z P149_0_1_2_0_0_L011 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_24' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6443760Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_25' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6444772Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_26' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6445796Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_27' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6448095Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_28' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6449099Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_29' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6450144Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17_30' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6451206Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6451831Z 
+2026-12-07T17:20:04.6452329Z P149_0_1_2_0_0_L012 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_19' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6453395Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_20' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6454343Z Traceback (most recent call last):
+2026-12-07T17:20:04.6455347Z   File "D:\a\math-work\math-work\evidence\research\math-fleet\workers\w843\research\tenth-power\windows.py", line 119, in <module>
+2026-12-07T17:20:04.6456272Z     main()
+2026-12-07T17:20:04.6457022Z   File "D:\a\math-work\math-work\evidence\research\math-fleet\workers\w843\research\tenth-power\windows.py", line 108, in main
+2026-12-07T17:20:04.6458321Z     checked_command([lake, "env", sys.executable, "-X", "utf8", "-I", driver, WORKER, RESULT], env, "kernel-families")
+2026-12-07T17:20:04.6459686Z   File "D:\a\math-work\math-work\evidence\research\math-fleet\workers\w843\research\tenth-power\windows.py", line 53, in checked_command
+2026-12-07T17:20:04.6460882Z     raise subprocess.CalledProcessError(process.returncode, command)
+2026-12-07T17:20:04.6465458Z subprocess.CalledProcessError: Command '[WindowsPath('D:/a/_temp/w843-lean-47792778277/toolchain/lean-4.33.1-windows/bin/lake.exe'), 'env', 'C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe', '-X', 'utf8', '-I', WindowsPath('D:/a/math-work/math-work/evidence/research/math-fleet/workers/w843/research/tenth-power/run.py'), WindowsPath('D:/a/math-work/math-work/evidence/research/math-fleet/workers/w843'), WindowsPath('D:/a/math-work/math-work/results')]' returned non-zero exit status 1.
+2026-12-07T17:20:04.6469666Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_21' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6470738Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_22' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6471763Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_23' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6472780Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_24' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6473870Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_25' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6474886Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_26' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6475463Z 
+2026-12-07T17:20:04.6476018Z P149_0_1_2_0_0_L013 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_27' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6477146Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_28' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6478155Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6479154Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6480141Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6481155Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6482140Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6483127Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6483694Z 
+2026-12-07T17:20:04.6484232Z P149_0_1_2_0_0_L014 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6485490Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6486490Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_19' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6487469Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_20' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6488753Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_21' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6489746Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_22' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6490737Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6491708Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6492317Z 
+2026-12-07T17:20:04.6492805Z P149_0_1_2_0_0_L015 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6493874Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6494827Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6495822Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6496791Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6497761Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6498742Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6499703Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6500466Z 
+2026-12-07T17:20:04.6500959Z P149_0_1_2_0_0_L016 0 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6502039Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6503053Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6504016Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6504981Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6505940Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6506884Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6507825Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6508410Z 
+2026-12-07T17:20:04.6509116Z P149_0_1_2_0_0_L017 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6510214Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6511161Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6512093Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6513017Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6513940Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6514878Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6515814Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6516392Z 
+2026-12-07T17:20:04.6516862Z P149_0_1_2_0_0_L018 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6517941Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6519037Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6519991Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6520929Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6521880Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6522852Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6523806Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6524401Z 
+2026-12-07T17:20:04.6524882Z P149_0_1_2_0_0_L019 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6525947Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6526910Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6527872Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6529093Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6530053Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6531014Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6531964Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6532552Z 
+2026-12-07T17:20:04.6533035Z P149_0_1_2_0_0_L020 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6534231Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6535200Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6536232Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6537218Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6538187Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6539147Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6540114Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6540718Z 
+2026-12-07T17:20:04.6541220Z P149_0_1_2_0_0_L021 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6542317Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6543399Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6544385Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6545373Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6546347Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6547320Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6548292Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6549116Z 
+2026-12-07T17:20:04.6549630Z P149_0_1_2_0_0_L022 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_19' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6550769Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_20' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6551744Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_21' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6552843Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8_22' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6553837Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6554812Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6555855Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6556825Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6557416Z 
+2026-12-07T17:20:04.6557903Z P149_0_1_2_0_0_L023 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6559019Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6559986Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6560935Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6561903Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6562875Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6563836Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6564779Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6565360Z 
+2026-12-07T17:20:04.6565873Z P149_0_1_2_0_0_L024 0 'Fleet687.Exact149.blocked_0_1_2_0_0_6_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6566921Z 'Fleet687.Exact149.blocked_0_1_2_0_0_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6568003Z 'Fleet687.Exact149.blocked_0_1_2_0_0_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6569144Z 'Fleet687.Exact149.blocked_0_1_2_0_0_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6570092Z 'Fleet687.Exact149.blocked_0_1_2_0_0_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6571021Z 'Fleet687.Exact149.blocked_0_1_2_0_0_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6571966Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6572914Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6573489Z 
+2026-12-07T17:20:04.6574003Z P149_0_1_2_0_0_L025 0 'Fleet687.Exact149.blocked_0_1_2_0_0_12_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6575052Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6576007Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6576963Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6577909Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6578861Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6579808Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6580797Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6581340Z 
+2026-12-07T17:20:04.6581857Z P149_0_1_2_0_0_L026 0 'Fleet687.Exact149.blocked_0_1_2_0_0_12_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6582925Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6583886Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6584842Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6585786Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6586860Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6587850Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6588401Z 
+2026-12-07T17:20:04.6588913Z P149_0_1_2_0_0_Root 0 'Fleet687.Exact149.blocked_0_1_2_0_0_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6590243Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6591278Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6592274Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6593241Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6594209Z 'Fleet687.Exact149.blocked_0_1_2_0_0_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6595203Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6596188Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6597558Z 'Fleet687.Exact149.blocked_0_1_2_0_0_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6598499Z 'Fleet687.Exact149.blocked_0_1_2_0_0_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6599217Z 'Fleet687.Exact149.blocked_0_1_2_0_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6599560Z 
+2026-12-07T17:20:04.6599846Z P149_0_1_2_0_1_L000 0 'Fleet687.Exact149.blocked_0_1_2_0_1_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6600465Z 'Fleet687.Exact149.blocked_0_1_2_0_1_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6601226Z 'Fleet687.Exact149.blocked_0_1_2_0_1_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6601833Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6602421Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6602976Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6603602Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6604182Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6604756Z 
+2026-12-07T17:20:04.6605244Z P149_0_1_2_0_1_L001 0 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6605886Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6606492Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6607057Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6607679Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6608239Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6608784Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6609334Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6609679Z 
+2026-12-07T17:20:04.6609959Z P149_0_1_2_0_1_L002 0 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6610633Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6611217Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6611779Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6612342Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6613068Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6613641Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6614198Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6614541Z 
+2026-12-07T17:20:04.6614867Z P149_0_1_2_0_1_L003 0 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6615492Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6616053Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6616605Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6617155Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6617690Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6618237Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6618787Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6619131Z 
+2026-12-07T17:20:04.6619440Z P149_0_1_2_0_1_L004 0 'Fleet687.Exact149.blocked_0_1_2_0_1_3_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6620058Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6620620Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6621177Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6621829Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6623647Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6624897Z 'Fleet687.Exact149.blocked_0_1_2_0_1_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6625855Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6626374Z 
+2026-12-07T17:20:04.6626871Z P149_0_1_2_0_1_L005 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6627879Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6628771Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6629653Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6630555Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6631479Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6632400Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6633303Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6633809Z 
+2026-12-07T17:20:04.6634294Z P149_0_1_2_0_1_L006 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6635307Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6636442Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6637290Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6638132Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6639049Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6639907Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6641017Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6641519Z 
+2026-12-07T17:20:04.6641980Z P149_0_1_2_0_1_L007 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6642916Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6643784Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6644939Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6645790Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6646664Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6647521Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6648377Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6648879Z 
+2026-12-07T17:20:04.6649362Z P149_0_1_2_0_1_L008 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6650331Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6651207Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6652088Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6652993Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6653873Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6654944Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6655885Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6656412Z 
+2026-12-07T17:20:04.6656882Z P149_0_1_2_0_1_L009 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6657849Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6658704Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6659557Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6660406Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6661268Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6662138Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6663002Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6663535Z 
+2026-12-07T17:20:04.6664010Z P149_0_1_2_0_1_L010 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6665365Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6666277Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6667623Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6668647Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6669645Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6670608Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6671628Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6672188Z 
+2026-12-07T17:20:04.6672934Z P149_0_1_2_0_1_L011 0 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6674028Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6674996Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6675952Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6676906Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6677855Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6678823Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6679765Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6680303Z 
+2026-12-07T17:20:04.6680823Z P149_0_1_2_0_1_L012 0 'Fleet687.Exact149.blocked_0_1_2_0_1_6_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6681898Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6682886Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6684052Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6685014Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6686010Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6686965Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6687913Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6688619Z 
+2026-12-07T17:20:04.6689114Z P149_0_1_2_0_1_L013 0 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6690210Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6691179Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6692171Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6693131Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6694161Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6695126Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6696087Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6696646Z 
+2026-12-07T17:20:04.6697173Z P149_0_1_2_0_1_L014 0 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6698256Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6699221Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6700183Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6701309Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6702193Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6703261Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6704157Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6704670Z 
+2026-12-07T17:20:04.6705139Z P149_0_1_2_0_1_L015 0 'Fleet687.Exact149.blocked_0_1_2_0_1_6_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6706110Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6707155Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6708020Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6708883Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6709728Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6710584Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6711434Z 'Fleet687.Exact149.blocked_0_1_2_0_1_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6711943Z 
+2026-12-07T17:20:04.6712386Z P149_0_1_2_0_1_L016 0 'Fleet687.Exact149.blocked_0_1_2_0_1_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6713343Z 'Fleet687.Exact149.blocked_0_1_2_0_1_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6714196Z 'Fleet687.Exact149.blocked_0_1_2_0_1_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6715050Z 'Fleet687.Exact149.blocked_0_1_2_0_1_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6715896Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6716759Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6717600Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6718448Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6718950Z 
+2026-12-07T17:20:04.6719423Z P149_0_1_2_0_1_L017 0 'Fleet687.Exact149.blocked_0_1_2_0_1_12_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6720533Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6721394Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6722254Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6723116Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6724181Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6725054Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6725913Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6726435Z 
+2026-12-07T17:20:04.6726902Z P149_0_1_2_0_1_L018 0 'Fleet687.Exact149.blocked_0_1_2_0_1_12_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6727868Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6728703Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6729841Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6730726Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6731187Z 
+2026-12-07T17:20:04.6731601Z P149_0_1_2_0_1_Root 0 'Fleet687.Exact149.blocked_0_1_2_0_1_3_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6732481Z 'Fleet687.Exact149.blocked_0_1_2_0_1_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6733303Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6734133Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6734952Z 'Fleet687.Exact149.blocked_0_1_2_0_1_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6735788Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6736619Z 'Fleet687.Exact149.blocked_0_1_2_0_1_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6738649Z 'Fleet687.Exact149.blocked_0_1_2_0_1_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6739414Z 'Fleet687.Exact149.blocked_0_1_2_0_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6739710Z 
+2026-12-07T17:20:04.6739991Z P149_0_1_2_0_2_L000 0 'Fleet687.Exact149.blocked_0_1_2_0_2_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6740582Z 'Fleet687.Exact149.blocked_0_1_2_0_2_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6741056Z 'Fleet687.Exact149.blocked_0_1_2_0_2_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6741527Z 'Fleet687.Exact149.blocked_0_1_2_0_2_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6741999Z 'Fleet687.Exact149.blocked_0_1_2_0_2_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6742459Z 'Fleet687.Exact149.blocked_0_1_2_0_2_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6742909Z 'Fleet687.Exact149.blocked_0_1_2_0_2_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6743360Z 'Fleet687.Exact149.blocked_0_1_2_0_2_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6743629Z 
+2026-12-07T17:20:04.6743886Z P149_0_1_2_0_2_L001 0 'Fleet687.Exact149.blocked_0_1_2_0_2_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6744408Z 'Fleet687.Exact149.blocked_0_1_2_0_2_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6744871Z 'Fleet687.Exact149.blocked_0_1_2_0_2_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6745334Z 'Fleet687.Exact149.blocked_0_1_2_0_2_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6745789Z 'Fleet687.Exact149.blocked_0_1_2_0_2_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6746063Z 
+2026-12-07T17:20:04.6747241Z P149_0_1_2_0_2_Root 0 'Fleet687.Exact149.blocked_0_1_2_0_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6747591Z 
+2026-12-07T17:20:04.6747846Z P149_0_0_0_1_7_L000 0 'Fleet687.Exact149.blocked_0_0_0_1_7_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6748393Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6748876Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6749354Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6749812Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6750272Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6751106Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6751581Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6751861Z 
+2026-12-07T17:20:04.6752117Z P149_0_0_0_1_7_L001 0 'Fleet687.Exact149.blocked_0_0_0_1_7_1_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6752639Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6753099Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6753572Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6754056Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6754518Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6754990Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6755470Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6755759Z 
+2026-12-07T17:20:04.6756011Z P149_0_0_0_1_7_L002 0 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6756542Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6757130Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6757628Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6758115Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6758584Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6759045Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6759505Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6759786Z 
+2026-12-07T17:20:04.6760043Z P149_0_0_0_1_7_L003 0 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6760588Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6761079Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6761547Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6762012Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6762481Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6762945Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6763417Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_17' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6763700Z 
+2026-12-07T17:20:04.6763942Z P149_0_0_0_1_7_L004 0 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13_18' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6764591Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_14' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6765053Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_15' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6765518Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1_16' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6765986Z 'Fleet687.Exact149.blocked_0_0_0_1_7_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6766443Z 'Fleet687.Exact149.blocked_0_0_0_1_7_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6766887Z 'Fleet687.Exact149.blocked_0_0_0_1_7_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6767331Z 'Fleet687.Exact149.blocked_0_0_0_1_7_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6767603Z 
+2026-12-07T17:20:04.6767843Z P149_0_0_0_1_7_L005 0 'Fleet687.Exact149.blocked_0_0_0_1_7_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6768370Z 'Fleet687.Exact149.blocked_0_0_0_1_7_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6768817Z 'Fleet687.Exact149.blocked_0_0_0_1_7_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6769262Z 'Fleet687.Exact149.blocked_0_0_0_1_7_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6769719Z 'Fleet687.Exact149.blocked_0_0_0_1_7_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6770179Z 'Fleet687.Exact149.blocked_0_0_0_1_7_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6770688Z 'Fleet687.Exact149.blocked_0_0_0_1_7_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6771257Z 
+2026-12-07T17:20:04.6771512Z P149_0_0_0_1_7_Root 0 'Fleet687.Exact149.blocked_0_0_0_1_7_1_13' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6772051Z 'Fleet687.Exact149.blocked_0_0_0_1_7_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6772517Z 'Fleet687.Exact149.blocked_0_0_0_1_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6772799Z 
+2026-12-07T17:20:04.6773043Z P149_0_1_2_0_7_L000 0 'Fleet687.Exact149.blocked_0_1_2_0_7_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6773556Z 'Fleet687.Exact149.blocked_0_1_2_0_7_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6774102Z 'Fleet687.Exact149.blocked_0_1_2_0_7_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6774570Z 'Fleet687.Exact149.blocked_0_1_2_0_7_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6775013Z 'Fleet687.Exact149.blocked_0_1_2_0_7_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6775452Z 'Fleet687.Exact149.blocked_0_1_2_0_7_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6775905Z 'Fleet687.Exact149.blocked_0_1_2_0_7_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6776348Z 'Fleet687.Exact149.blocked_0_1_2_0_7_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6776613Z 
+2026-12-07T17:20:04.6776861Z P149_0_1_2_0_7_L001 0 'Fleet687.Exact149.blocked_0_1_2_0_7_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6777365Z 'Fleet687.Exact149.blocked_0_1_2_0_7_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6777820Z 'Fleet687.Exact149.blocked_0_1_2_0_7_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6778272Z 'Fleet687.Exact149.blocked_0_1_2_0_7_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6778721Z 'Fleet687.Exact149.blocked_0_1_2_0_7_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6778999Z 
+2026-12-07T17:20:04.6779242Z P149_0_1_2_0_7_Root 0 'Fleet687.Exact149.blocked_0_1_2_0_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6779566Z 
+2026-12-07T17:20:04.6779803Z P149_0_1_2_0_8_L000 0 'Fleet687.Exact149.blocked_0_1_2_0_8_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6780307Z 'Fleet687.Exact149.blocked_0_1_2_0_8_1' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6780852Z 'Fleet687.Exact149.blocked_0_1_2_0_8_2' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6781766Z 'Fleet687.Exact149.blocked_0_1_2_0_8_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6782899Z 'Fleet687.Exact149.blocked_0_1_2_0_8_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6783361Z 'Fleet687.Exact149.blocked_0_1_2_0_8_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6783814Z 'Fleet687.Exact149.blocked_0_1_2_0_8_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6784254Z 'Fleet687.Exact149.blocked_0_1_2_0_8_7' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6784519Z 
+2026-12-07T17:20:04.6784758Z P149_0_1_2_0_8_L001 0 'Fleet687.Exact149.blocked_0_1_2_0_8_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6785257Z 'Fleet687.Exact149.blocked_0_1_2_0_8_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6785705Z 'Fleet687.Exact149.blocked_0_1_2_0_8_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6786160Z 'Fleet687.Exact149.blocked_0_1_2_0_8_11' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6786612Z 'Fleet687.Exact149.blocked_0_1_2_0_8_12' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6786886Z 
+2026-12-07T17:20:04.6787130Z P149_0_1_2_0_8_Root 0 'Fleet687.Exact149.blocked_0_1_2_0_8' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6787451Z 
+2026-12-07T17:20:04.6787701Z Seven149_0_1_2_0 0 'Fleet687.Exact149.transfer_0_1_2_0_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6788217Z 'Fleet687.Exact149.blocked_0_1_2_0_3' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6788682Z 'Fleet687.Exact149.transfer_0_1_2_0_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6789140Z 'Fleet687.Exact149.blocked_0_1_2_0_4' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6789583Z 'Fleet687.Exact149.transfer_0_1_2_0_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6790030Z 'Fleet687.Exact149.blocked_0_1_2_0_5' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6790482Z 'Fleet687.Exact149.transfer_0_1_2_0_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6790924Z 'Fleet687.Exact149.blocked_0_1_2_0_6' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6791515Z 'Fleet687.Exact149.transfer_0_1_2_0_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6791986Z 'Fleet687.Exact149.blocked_0_1_2_0_9' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6792443Z 'Fleet687.Exact149.transfer_0_1_2_0_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6792909Z 'Fleet687.Exact149.blocked_0_1_2_0_10' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6793379Z 'Fleet687.Exact149.blocked_0_1_2_0' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:20:04.6793663Z 
+2026-12-07T17:20:04.6793948Z W843_ORIGINAL_FAMILY third-phase {"exit": 0, "modules": 68, "expected_exports": 493, "accepted_exports": 493}
+2026-12-07T17:20:04.6795971Z {"command": ["D:\\a\\_temp\\w843-lean-47792778277\\toolchain\\lean-4.33.1-windows\\bin\\lake.exe", "env", "C:\\hostedtoolcache\\windows\\Python\\3.12.10\\x64\\python.exe", "-X", "utf8", "-I", "D:\\a\\math-work\\math-work\\evidence\\research\\math-fleet\\workers\\w843\\research\\tenth-power\\run.py", "D:\\a\\math-work\\math-work\\evidence\\research\\math-fleet\\workers\\w843", "D:\\a\\math-work\\math-work\\results"], "cwd": "D:\\a\\math-work\\math-work\\formal", "exit": 1, "log_sha256": "9fffed1219d90a564242717f6d0d741d3e095c7a2104e9486e4a6f976f60cec1", "seconds": 1003.032}
+2026-12-07T17:20:04.7422713Z ##[error]Process completed with exit code 1.
+2026-12-07T17:20:04.7814085Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T17:20:04.7814650Z with:
+2026-12-07T17:20:04.7814948Z   name: w843-abel-and-149-7cdbc3aeccda6234711d3f0f58504266ec29e065
+2026-12-07T17:20:04.7815296Z   path: results/
+2026-12-07T17:20:04.7815507Z   if-no-files-found: warn
+2026-12-07T17:20:04.7815942Z   retention-days: 30
+2026-12-07T17:20:04.7816155Z   compression-level: 6
+2026-12-07T17:20:04.7816360Z   overwrite: false
+2026-12-07T17:20:04.7816565Z   include-hidden-files: false
+2026-12-07T17:20:04.7816795Z ##[endgroup]
+2026-12-07T17:20:05.3603732Z (node:5708) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T17:20:05.3604437Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T17:20:05.4346456Z With the provided path, there will be 222 files uploaded
+2026-12-07T17:20:05.4353655Z Artifact name is valid!
+2026-12-07T17:20:05.4355361Z Root directory input is valid!
+2026-12-07T17:20:05.8409583Z Beginning upload of artifact content to blob storage
+2026-12-07T17:20:07.0187024Z (node:5708) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T17:20:08.0031275Z Uploaded bytes 8388608
+2026-12-07T17:20:08.4752914Z Uploaded bytes 16777216
+2026-12-07T17:20:09.2582393Z Uploaded bytes 22581719
+2026-12-07T17:20:09.3209465Z Finished uploading artifact content to blob storage!
+2026-12-07T17:20:09.3219402Z SHA256 digest of uploaded artifact zip is 74144c30d5579bf330d193b43cb5aef0faedb797dcb9cf297d9c8082e94bf52c
+2026-12-07T17:20:09.3221799Z Finalizing artifact upload
+2026-12-07T17:20:09.7304321Z Artifact w843-abel-and-149-7cdbc3aeccda6234711d3f0f58504266ec29e065.zip successfully finalized. Artifact ID 16085757653
+2026-12-07T17:20:09.7305707Z Artifact w843-abel-and-149-7cdbc3aeccda6234711d3f0f58504266ec29e065 has been successfully uploaded! Final size is 22581719 bytes. Artifact ID is 16085757653
+2026-12-07T17:20:09.7335177Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47792778277/artifacts/16085757653
+2026-12-07T17:20:09.7764824Z Post job cleanup.
+2026-12-07T17:20:09.9463480Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:20:09.9841493Z git version 2.56.1.windows.1
+2026-12-07T17:20:09.9906897Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\5735ebc5-c80c-4ddd-a339-32e25ca77a85\.gitconfig'
+2026-12-07T17:20:09.9933568Z Temporarily overriding HOME='D:\a\_temp\5735ebc5-c80c-4ddd-a339-32e25ca77a85' before making global git config changes
+2026-12-07T17:20:09.9935305Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:20:09.9945531Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\native-loader
+2026-12-07T17:20:10.0354375Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:20:10.0753509Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:20:10.7501890Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:20:10.7918729Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:20:11.4007668Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:20:11.4409888Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:20:12.0355209Z Post job cleanup.
+2026-12-07T17:20:12.2091745Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:20:12.2447159Z git version 2.56.1.windows.1
+2026-12-07T17:20:12.2507209Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\d438edd4-129b-489d-a811-0ffd82ab2087\.gitconfig'
+2026-12-07T17:20:12.2528825Z Temporarily overriding HOME='D:\a\_temp\d438edd4-129b-489d-a811-0ffd82ab2087' before making global git config changes
+2026-12-07T17:20:12.2530179Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:20:12.2540187Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\formal
+2026-12-07T17:20:12.2931609Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:20:12.3323808Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:20:12.8991753Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:20:12.9401975Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:20:13.5075929Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:20:13.5482879Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:20:14.1686473Z Post job cleanup.
+2026-12-07T17:20:14.3546171Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:20:14.3907590Z git version 2.56.1.windows.1
+2026-12-07T17:20:14.3975161Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\2b505485-1ff4-4e4e-8a8f-2033b2c376ad\.gitconfig'
+2026-12-07T17:20:14.3996856Z Temporarily overriding HOME='D:\a\_temp\2b505485-1ff4-4e4e-8a8f-2033b2c376ad' before making global git config changes
+2026-12-07T17:20:14.3998062Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:20:14.4008945Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work\evidence
+2026-12-07T17:20:14.4415160Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:20:14.4824337Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:20:15.0774814Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:20:15.1196658Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:20:15.7111314Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:20:15.7528563Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:20:16.3720438Z Cleaning up orphan processes
+2026-12-07T17:20:16.4079871Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
