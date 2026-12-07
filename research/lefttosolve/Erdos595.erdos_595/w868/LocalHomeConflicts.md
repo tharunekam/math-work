@@ -1,6 +1,6 @@
-# Local home conflicts: a gluing obstruction independent of tree structure
+# Gluing countable covers using local home conflicts
 
-Written proof; not the original root, and not an upstream filing. Builds on ranked-bag-gluing.md and DisjointSupportReduction.md. The concurrent five-coordinate sharp finite/countable palette theorem is a separate result.
+This theorem builds on ranked-bag-gluing.md and DisjointSupportReduction.md. The Lean source now includes the full countable-cover construction and the passage from arbitrary covered pieces to their assigned edges.
 
 ## Theorem (local conflict gluing)
 
@@ -21,4 +21,8 @@ Proof. Choose a proper colouring t_v:C_v→ℕ independently for each v and a tr
 
 For a ZFC witness constructed from finite gadgets, one must arrange interactions with uncountably chromatic local home-conflict quotients on a full-cardinality residual, and also rule out countable triangle-avoiding colourings there. The necessary condition is not sufficient; the connected transitive example already warns against treating local conditions as witnesses. A useful direction is to prescribe and couple the local quotient graphs, with consistency of shared edge homes at both endpoints, while avoiding K4. The point-countable method cannot implement that coupling.
 
-The exact upstream predicate is the countable union of triangle-free graphs, equivalent to the avoiding colourings used above. The short proof is in ZFC and does not use the disproved projective direction converse. No pinned Lean replay of this new theorem is claimed. Local Lean and DNS were unavailable; do not file this as a registered step or a root.
+## Lean verification
+
+The theorem `W868.LocalHomeConflicts.cover_from_homes` takes arbitrary graphs on the same vertex type, a countable triangle-free cover for each piece, a symmetric edge-home assignment, and countable labels separating the homes at each triangle. It constructs a cover satisfying the exact upstream predicate `Erdos595.IsCountableUnionOfTriangleFree`. The intermediate theorem `countable_cover` explicitly builds the countable family of graphs and proves every member triangle-free.
+
+The complete source passed Lean 4.37.0-rc2 with `autoImplicit` disabled and warnings treated as errors. All four axiom audits use only `propext`, `Classical.choice` and `Quot.sound`. The exact Lean 4.33.1 replay remains pending. The cardinal consequences above retain their written proofs. Erdős 595 remains open.
