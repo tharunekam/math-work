@@ -21,6 +21,7 @@ modules = [
     ('congruence', 'RegularPathRigidity'),
     ('congruence', 'RegularCircleCentroid'),
     ('congruence', 'RegularCycleClosure'),
+    ('congruence', 'RegularThirteenPhysical'),
 ]
 files = {n: source / folder / (n + '.lean') for folder, n in modules}
 imports = {n: re.findall(r'^import ([\w.]+)', f.read_text(), re.M) for n,f in files.items()}

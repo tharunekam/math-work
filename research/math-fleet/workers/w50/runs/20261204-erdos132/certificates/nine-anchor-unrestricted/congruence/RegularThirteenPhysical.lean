@@ -59,7 +59,7 @@ private theorem pathFacts {r : Row} {p : Fin 13 → ℂ} {d : ℕ → ℝ}
       distanceAt w sep (by decide : 1<13) (by decide : 0<13) (by decide),
       steps ⟨j,by omega⟩ h]
   · intro i j hi hj diff eq
-    exact nonzero_diff inj sep (by omega) (by omega) diff (sub_eq_zero.mpr (sub_right_inj.mp eq))
+    exact nonzero_diff inj sep (by omega) (by omega) diff (sub_eq_zero.mpr (add_right_cancel (by simpa only [sub_eq_add_neg] using eq)))
 
 private theorem rimRadii {r : Row} {p : Fin 13 → ℂ} {d : ℕ → ℝ}
     (w : wordRealized r p d) (sep : separation r) (radii : sameRadii r 12) :
