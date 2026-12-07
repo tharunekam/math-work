@@ -1,0 +1,40 @@
+name: Replay both accepted original W9061560 Green parent archives
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/publication/macos-parent-accepted.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    name: Verify ${{ matrix.custody }} original ZIP
+    runs-on: macos-15-intel
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        custody: [worker, clean-fork]
+    steps:
+      - name: Read the exact verifier and source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/publication/macos-parent-accepted.json
+            /research/math-fleet/workers/w9061560/publication/replay_macos_parent.py
+            /research/math-fleet/workers/w9061560/publication/verify_receipt.py
+            /research/math-fleet/workers/w9061560/partition/reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.lean
+      - name: Select Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify and return the unmodified digest-bound stock archive
+        working-directory: research/math-fleet/workers/w9061560/publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CUSTODY: ${{ matrix.custody }}
+        run: python3 replay_macos_parent.py macos-parent-accepted.json "$CUSTODY"

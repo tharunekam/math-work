@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import subprocess
 
+from verify_receipt import MAC_BASE, MAC_FORK, MAC_ROLES, MAC_RUN, MAC_TARGET, MAC_WORKER
+
 NAMESPACE = "research/math-fleet/workers/w9061560"
 ARCHIVE = "verification/oma-publication"
 FORMAL = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
@@ -72,6 +74,24 @@ def paths_for_phase(repo, rev, binding, phase):
     return [(p, reduction, blobs[reduction]) for p in leaves if p not in blobs]
 
 
+def jobs_for_release(linux_jobs, binding, phase, macos_parent):
+    if not macos_parent:
+        return linux_jobs
+    require(phase == "reduction", "Only the new reduction has native macOS roles")
+    require(binding["base"] == MAC_BASE and binding["head"] == MAC_FORK
+            and MAC_TARGET in binding["files"], "Wrong macOS source family")
+    jobs = {}
+    for phase_name, custody in [("initial", "worker"), ("fork", "clean-fork")]:
+        source_worker, source_manifest, job = MAC_ROLES[custody]
+        jobs[phase_name] = {
+            "run": MAC_RUN, "jobs": {"reduction": job}, "commit": MAC_WORKER,
+            "source_commit": source_worker, "custody": custody,
+            "manifest_blob": source_manifest,
+            "receipt_directory": f"{MAC_RUN}/{custody}/reduction",
+        }
+    return jobs
+
+
 def checked_receipts(accepted, jobs, binding, role, file, spec):
     for phase in ("initial", "fork"):
         root = accepted / phase / role
@@ -86,6 +106,16 @@ def checked_receipts(accepted, jobs, binding, role, file, spec):
         require(record.get("fork_head") == (binding["head"] if phase == "fork" else None)
                 and record["checker_exit"] == 0 and set(record["axioms"]) <= AXIOMS,
                 "unverified stock result")
+        if "custody" in source:
+            require(record.get("execution_platform") == "macos-15-intel"
+                    and record.get("platform_role") == source["custody"]
+                    and record.get("source_worker_commit") == source["source_commit"]
+                    and record.get("source_manifest_blob") == source["manifest_blob"]
+                    and "enforced_memory_limit_bytes" in record
+                    and record["enforced_memory_limit_bytes"] is None
+                    and type(record.get("observed_rusage_children_maxrss_bytes")) is int
+                    and record["observed_rusage_children_maxrss_bytes"] > 0,
+                    "Native source or resource receipt mismatch")
         verdict = read(root / "verdict.json")
         require(verdict["file"] == file and verdict["ok"] and verdict["verdict"] == "accepted"
                 and verdict["errors"] == [], "stock verdict missing")
@@ -99,12 +129,14 @@ def main():
     p.add_argument("accepted", type=Path)
     p.add_argument("receipt_commit")
     p.add_argument("output", type=Path)
+    p.add_argument("--macos-parent", action="store_true",
+                   help="Use the two pinned native original checker roles for the reduction")
     args = p.parse_args()
     require(re.fullmatch("[0-9a-f]{40}", args.receipt_commit), "invalid durable receipt commit")
     here = Path(__file__).resolve().parent
     worker = here.parent
-    jobs = read(here / "hosted-jobs.json")
     binding = read(worker / "partition/verification.json")
+    jobs = jobs_for_release(read(here / "hosted-jobs.json"), binding, args.phase, args.macos_parent)
     require(binding["head"], "missing exact clean fork")
     upstream = main_head(args.upstream_repo)
     selected = paths_for_phase(args.upstream_repo, upstream, binding, args.phase)
@@ -134,18 +166,20 @@ def main():
         receipt_path = ARCHIVE + "/receipts/" + Path(path).stem + ".json"
         run = jobs["fork"]["run"]
         job = jobs["fork"]["jobs"][role]
+        source_commit = jobs["initial"].get("source_commit", jobs["initial"]["commit"])
+        receipt_directory = jobs["fork"].get("receipt_directory", f"{run}/{role}")
         book["files"].append(dict(
             path=path, source=source_path, receipt=receipt_path, sha256=spec["sha256"],
             blob=spec["git_blob"], receipt_sha256=digest(final),
             kind="new reduction" if role == "reduction" else "new proof",
             author_worker="w9061560", source_branch="research/math-fleet/w9061560",
-            source_commit=jobs["initial"]["commit"], source_path=NAMESPACE + "/partition/" + path,
+            source_commit=source_commit, source_path=NAMESPACE + "/partition/" + path,
             checked_against=binding["base"], verified_clean_commit=binding["head"],
             prerequisite_path=prerequisite, prerequisite_blob=prerequisite_blob,
             prerequisite_main_at_preparation=upstream, formal_commit=FORMAL, mathlib_commit=MATHLIB,
             checker_run=f"https://github.com/tharunekam/math-work/actions/runs/{run}/job/{job}",
             receipt_source_commit=args.receipt_commit,
-            receipt_source_path=f"{NAMESPACE}/stock/{run}/{role}/verdict.json",
+            receipt_source_path=f"{NAMESPACE}/stock/{receipt_directory}/verdict.json",
             receipt_source_blob=git_blob(final)))
         outputs[source_path] = sources[path]
         outputs[receipt_path] = final
