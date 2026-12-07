@@ -17,8 +17,9 @@ print("SOURCE COMMIT", subprocess.check_output(["git", "-C", str(evidence), "rev
 print("LEAN", subprocess.check_output(["lean", "--version"], text=True).strip(), flush=True)
 allowed = {"propext", "Quot.sound", "Classical.choice"}
 failures = set()
-files = ["CircleSpokeTable", "CircleMajority", "CirclePortfolio", "CircleSlope"]
+files = ["CircleSpokeTable", "CircleMajority", "CirclePortfolio", "CircleSlope", "CircleGrid"]
 files.extend(f"CircleSpokeRows{i:02d}" for i in range(13))
+files.append("CircleSpokeBank")
 for name in files:
     file = name + ".lean"
     text = (source / file).read_text()
@@ -26,6 +27,10 @@ for name in files:
         raise ValueError(f"Forbidden declaration in {file}")
     if name.startswith("CircleSpokeRows") and "CircleSpokeTable" in failures:
         print("BLOCKED", name, "by CircleSpokeTable", flush=True)
+        failures.add(name)
+        continue
+    if name == "CircleSpokeBank" and any(v.startswith("CircleSpokeRows") for v in failures):
+        print("BLOCKED", name, "by row failure", flush=True)
         failures.add(name)
         continue
     shutil.copyfile(source / file, root / file)
