@@ -1,0 +1,38 @@
+{
+  "problem": "Sun A154258, seven-prime window supporting result",
+  "dependency_revision": "ee37bf4dc60a08f46bbc2c8c9d742bf8d767752a",
+  "dependencies": [
+    {
+      "path": "research/math-fleet/workers/w47/runs/a154258/hard-rectangle-proth/lean/RectangleArithmetic.lean",
+      "canonical_git_blob": "23431a67b9e260385fc459ffd71d56b9d8fd58af"
+    },
+    {
+      "path": "research/math-fleet/workers/w47/runs/a154258/hard-rectangle-proth/height-quartets/QuartetCore.lean",
+      "canonical_git_blob": "5443be27d2a3a85a17a1cc45f5d422dbb611d4fd"
+    },
+    {
+      "path": "research/math-fleet/workers/w47/runs/a154258/consecutive-shifts/ShiftDigits.lean",
+      "canonical_git_blob": "2d9abd947626b5845ca7b0d57e2ebd6b738fb015"
+    },
+    {
+      "path": "research/math-fleet/workers/w47/runs/a154258/consecutive-shifts/ExplicitWindows.lean",
+      "canonical_git_blob": "ab00dcf56d2b96b9b9b2b7a6cb2e0a3fd67b1dfe"
+    },
+    {
+      "path": "research/math-fleet/workers/w47/runs/a154258/consecutive-shifts/prefix-maximum/seven-primes/SevenPrimeWindows.lean",
+      "canonical_git_blob": "44c47ca5d3671253c9a990349040b0c05c36f3b8"
+    }
+  ],
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_file": "PrimeObstructions.lean",
+  "source_sha256": "9007a6b0d8836e1cd21ac136cab42a8e7775e9abaed3e60bbe4cbd97f5e85b5e",
+  "source_git_blob": "0acb3b76a69ba58da57a90a5f04e2b65e199ee24",
+  "source_as_checked": "module\nprelude\npublic import SevenPrimeWindows\npublic import Init.Data.List.Nat.Range\nimport Init.ByCases\nimport Init.RCases\n@[expose] public section\nnamespace SunA154258.ConsecutiveShifts.PrimeObstructions\nopen SunA154258.HardRectangle SunA154258.ConsecutiveShifts.SevenPrimeWindows\n\ndef OddPrime (p : Nat) : Prop :=\n  3 ≤ p ∧ p%2=1 ∧ ∀ d, 2 ≤ d → d < p → p%d ≠ 0\n\ndef primeCheck (p : Nat) : Bool :=\n  3 ≤ p && p%2 == 1 && (List.range p).all (fun d => d < 2 || p%d != 0)\n\ntheorem primeCheck_iff (p : Nat) : primeCheck p = true ↔ OddPrime p := by\n  simp only [primeCheck, Bool.and_eq_true_iff, decide_eq_true_eq, beq_iff_eq, OddPrime]\n  constructor\n  · intro ⟨⟨lo,odd⟩,all⟩\n    refine ⟨lo,odd,?_⟩\n    intro d hd lt\n    have ok := (List.all_eq_true.mp all) d (List.mem_range.mpr lt)\n    simpa only [decide_eq_false (Nat.not_lt_of_ge hd), Bool.false_or,bne_iff_ne] using ok\n  · intro ⟨lo,odd,no⟩\n    refine ⟨⟨lo,odd⟩,List.all_eq_true.mpr ?_⟩\n    intro d mem\n    by_cases hd : d < 2\n    · simp [hd]\n    · simp [hd, no d (by omega) (List.mem_range.mp mem)]\n\ntheorem prime_block (n : Nat) (lo : 7 ≤ n) (hi : n ≤ 133) :\n    ∃ p s t, p ∈ [5,11,17,47,53,59,83] ∧ OddPrime p ∧ 2 ≤ s ∧ 2 ≤ t ∧\n    (fastFib s % 2 = 1 ∨ fastFib t % 2 = 1) ∧ n = p+fastFib s+(fastFib t)^2 := by\n  let j : Fin 127 := ⟨n-7,by omega⟩\n  obtain ⟨p,s,t,⟨d,mem,eq⟩,hs,ht,par,row⟩ := actual127 j\n  subst p\n  have all : [0,6,12,42,48,54,78].all (fun d=>primeCheck (5+d)) = true := by decide +kernel\n  have prime := (primeCheck_iff (5+d)).mp (List.all_eq_true.mp all d mem)\n  have named : (5+d) ∈ [5,11,17,47,53,59,83] := by\n    simp only [List.mem_cons,List.not_mem_nil,or_false] at mem ⊢\n    omega\n  have e : 7+j.val=n := by dsimp [j]; omega\n  exact ⟨5+d,s,t,named,prime,hs,ht,par,e ▸ row⟩\n\ndef certified (q : Nat) (ds keep : List Nat) : Bool :=\n  (List.range q).all (fun a => ds.any (fun d => (a+d)%q == 0)) &&\n  (List.range (q+1)).all (fun a => decide (a ∈ keep) || ds.any (fun d => !primeCheck (a+d)))\n\ntheorem restrict_base (q : Nat) (hq : 2 ≤ q) (ds keep : List Nat)\n    (cert : certified q ds keep = true) (p : Nat) (each : ∀ d ∈ ds, OddPrime (p+d)) : p ∈ keep := by\n  have hc := Bool.and_eq_true_iff.mp cert\n  by_cases h : p ≤ q\n  · have x := List.all_eq_true.mp hc.2 p (List.mem_range.mpr (by omega))\n    rcases Bool.or_eq_true_iff.mp x with yes|bad\n    · exact of_decide_eq_true yes\n    · obtain ⟨d,mem,v⟩ := List.any_eq_true.mp bad\n      have yes := (primeCheck_iff (p+d)).mpr (each d mem)\n      simp [yes] at v\n  · have x := List.all_eq_true.mp hc.1 (p%q) (List.mem_range.mpr (Nat.mod_lt _ (by omega)))\n    obtain ⟨d,mem,v⟩ := List.any_eq_true.mp x\n    have zero : ((p%q)+d)%q=0 := beq_iff_eq.mp v\n    have add : (p+d)%q = ((p%q)+d)%q := by rw [Nat.add_mod p d,Nat.add_mod (p%q) d,Nat.mod_mod]\n    exact False.elim ((each d mem).2.2 q hq (by omega) (add.trans zero))\n\nstructure Constraint where\n  divisor : Nat\n  offsets : List Nat\n  possibleBases : List Nat\n\ndef Constraint.valid (x : Constraint) : Bool :=\n  2 ≤ x.divisor && certified x.divisor x.offsets x.possibleBases\n\ndef constraints : List Constraint := [\n  ⟨3,[0,2,4,6,42,48,98],[]⟩,\n  ⟨3,[0,2,4,6,42,48,96],[]⟩,\n  ⟨3,[0,50,52,64,82,96,130],[]⟩,\n  ⟨3,[0,4,14,40,46,58,78],[]⟩,\n  ⟨5,[0,6,12,42,48,54,86],[]⟩,\n  ⟨5,[0,6,12,42,48,54,78],[5]⟩,\n  ⟨3,[0,6,12,38,42,52,86],[]⟩,\n  ⟨3,[0,6,12,42,54,68,106],[]⟩,\n  ⟨5,[0,6,12,32,38,44,60],[]⟩,\n  ⟨3,[0,6,12,44,50,58,90],[]⟩,\n  ⟨3,[0,6,12,38,44,52,84],[]⟩,\n  ⟨5,[0,64,66,70,96,102,108],[]⟩\n]\n\ntheorem all_certified : constraints.all Constraint.valid = true := by decide +kernel\n\ntheorem all_base_restrictions (c : Constraint) (hc : c ∈ constraints) (p : Nat)\n    (each : ∀ d ∈ c.offsets, OddPrime (p+d)) : p ∈ c.possibleBases := by\n  have ok := Bool.and_eq_true_iff.mp (List.all_eq_true.mp all_certified c hc)\n  exact restrict_base c.divisor (of_decide_eq_true ok.1) c.offsets c.possibleBases ok.2 p each\n\ntheorem only_surviving_pattern (c : Constraint) (hc : c ∈ constraints) (p : Nat)\n    (each : ∀ d ∈ c.offsets, OddPrime (p+d)) :\n    p=5 ∧ c.offsets=[0,6,12,42,48,54,78] := by\n  have hp := all_base_restrictions c hc p each\n  have table : constraints.all (fun x =>\n    (x.possibleBases == []) || (x.possibleBases == [5] && x.offsets == [0,6,12,42,48,54,78])) = true := by decide +kernel\n  have h := List.all_eq_true.mp table c hc\n  simp only [Bool.or_eq_true_iff, Bool.and_eq_true_iff,beq_iff_eq] at h\n  rcases h with none | ⟨base,off⟩\n  · simp [none] at hp\n  · exact ⟨by simpa only [base,List.mem_cons,List.not_mem_nil,or_false] using hp,off⟩\n\n#print axioms only_surviving_pattern\n#print axioms prime_block\n#print axioms all_base_restrictions\nend SunA154258.ConsecutiveShifts.PrimeObstructions\n",
+  "command": "LEAN_PATH=. MALLOC_ARENA_MAX=1 /workspace/scratch/67dd7de704d1/lean-4.33.1-linux/bin/lean -j1 --root=. -DautoImplicit=false -o PrimeObstructions.olean PrimeObstructions.lean",
+  "working_directory": "/tmp/w47-sharp-recovery",
+  "exit_status": 0,
+  "stdout": "'SunA154258.ConsecutiveShifts.PrimeObstructions.only_surviving_pattern' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.PrimeObstructions.prime_block' depends on axioms: [propext, Quot.sound]\n'SunA154258.ConsecutiveShifts.PrimeObstructions.all_base_restrictions' depends on axioms: [propext, Quot.sound]\n",
+  "stdout_sha256": "09402cdb3ac65abd407f9ec66e641ceb9da1447f0a70d7fe999887b741e52b0a",
+  "olean_sha256": "390f68d2e8a1c7e66595bd93eaaa2bc6edb0dca7e9e8098b4385b4ada54528b3",
+  "scope": "For every integer n from 7 through 133 the theorem supplies an eligible Fibonacci representation with an odd prime from the named set. The other two theorems classify the allowed prime bases of the twelve normalized offset shapes. Their applicability to every original seven-prime window uses the independent finite cover enumeration and geometric reduction."
+}
