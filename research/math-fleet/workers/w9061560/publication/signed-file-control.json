@@ -1,0 +1,60 @@
+{
+  "scope": "Verification of the existing W245 signed production record is a control for the incoming Green reduction. This is not a new Green submission.",
+  "fixture": {
+    "repository": "tharunekam/math-work",
+    "worker_ref": "research/math-fleet/w245",
+    "path": "research/math-fleet/workers/w245/publication/signed-submission.json",
+    "git_blob": "a321788fbab3408a77e7168b29fe2e5137c4a24a",
+    "sha256": "70b8f50bb398870bb69b62ba126088c746ec5b704ccbf1031bbbcd9e69856734"
+  },
+  "verifier": {
+    "path": "publication/verify-signed-file.cjs",
+    "git_blob": "f515d05b509efb967b30f23dae67f6640f7d9758",
+    "format": "OpenSSH SSHSIG version 1, namespace lefttosolve-submit, RSA public key pinned to the W245 SSH-keygen verified fingerprint",
+    "source_references": [
+      "https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig",
+      "https://www.rfc-editor.org/rfc/rfc8332#section-3",
+      "https://www.rfc-editor.org/rfc/rfc8017#section-9.2"
+    ]
+  },
+  "public_signature_verification": {
+    "submission": "23f03ac3e2cb31bdf9241d0f",
+    "handle": "tharunekam",
+    "received_at": "2026-12-06T02:15:37.191Z",
+    "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.R1.H1.lean",
+    "git_blob": "6cb8412f7e8a293bc9b7bd3d932c7866916ced8f",
+    "sha256": "822edec8aaf5725408665e2f60044db793f0a67f6438274bba70d21793f4f01e",
+    "seq": 46809,
+    "state": "queued",
+    "signature_sha256": "fdee23c046c5812bc36ebdb1cf6f8670cd88e9c889d42d8fc60f394f09c6d942",
+    "namespace": "lefttosolve-submit",
+    "fingerprint": "SHA256:BPZ5tShDqMW9LvLWz0IW851Kb0ov3jOdU8JFh5Et+Mc",
+    "public_key_sha256": "04f679b52843a8c5bd2ef2d6cf4216f39d4a6f4a2fde339d53c24587912df8c7",
+    "signature_algorithm": "rsa-sha2-512",
+    "all_manifest_files": 6,
+    "all_bound_receipts": 6
+  },
+  "tamper_controls": [
+    [
+      "target digest",
+      "Receipt does not match signed manifest"
+    ],
+    [
+      "signature bytes",
+      "Full-length RSA SHA-512 signature mismatch"
+    ],
+    [
+      "signing manifest",
+      "Full-length RSA SHA-512 signature mismatch"
+    ],
+    [
+      "receipt sigDigest",
+      "Receipt does not match signed manifest"
+    ]
+  ],
+  "sha512_controls": [
+    "empty string",
+    "abc"
+  ],
+  "received_green_submission": null
+}
