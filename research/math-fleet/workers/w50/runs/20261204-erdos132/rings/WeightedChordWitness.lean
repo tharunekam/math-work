@@ -22,7 +22,10 @@ theorem scale_internal (n : ℕ) {c : ℝ} (hc : c ≠ 0) (r w : ℝ) :
   have test : sqChord n 0 (c*r) (c*r) (i.val+1)=c^2*w ↔ sqChord n 0 r r (i.val+1)=w := by
     rw [scale_chord]
     exact ⟨mul_left_cancel₀ (pow_ne_zero 2 hc),congrArg (fun x : ℝ => c^2*x)⟩
-  rw [test]
+  by_cases eq : sqChord n 0 r r (i.val+1)=w
+  · simp only [if_pos (test.mpr eq), if_pos eq]
+  · have scaled := fun h => eq (test.mp h)
+    simp only [if_neg scaled, if_neg eq]
 
 theorem scale_cross (n m p : ℕ) {c : ℝ} (hc : c ≠ 0) (r s w : ℝ) :
     crossRows n m p (c*r) (c*s) (c^2*w) = crossRows n m p r s w := by
@@ -32,7 +35,10 @@ theorem scale_cross (n m p : ℕ) {c : ℝ} (hc : c ≠ 0) (r s w : ℝ) :
   have test : sqChord n p (c*r) (c*s) i.val=c^2*w ↔ sqChord n p r s i.val=w := by
     rw [scale_chord]
     exact ⟨mul_left_cancel₀ (pow_ne_zero 2 hc),congrArg (fun x : ℝ => c^2*x)⟩
-  rw [test]
+  by_cases eq : sqChord n p r s i.val=w
+  · simp only [if_pos (test.mpr eq), if_pos eq]
+  · have scaled := fun h => eq (test.mp h)
+    simp only [if_neg scaled, if_neg eq]
 
 noncomputable def total (n m p : ℕ) (r w : ℝ) : ℕ :=
   internalRows n r w + internalRows m 1 w + crossRows n m p r 1 w
