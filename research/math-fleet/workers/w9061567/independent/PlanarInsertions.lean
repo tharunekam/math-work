@@ -38,11 +38,11 @@ theorem survives {v : Valuation} {p : Partial} {row : List Lit}
   obtain ⟨⟨j, b⟩, hj, hval⟩ := h
   refine ⟨(j, b), List.mem_filter.mpr ⟨hj, ?_⟩, hval⟩
   cases hb : p j with
-  | none => simp [hb]
+  | none => simp
   | some s =>
     have hsb : s = b := (hp j s hb).symm.trans hval
     subst s
-    cases b <;> simp [hb]
+    cases b <;> simp
 
 def consecutive (s : Bool) : List Nat → List Lit
   | a :: b :: c :: rest => (atom a b c, !s) :: consecutive s (b :: c :: rest)
