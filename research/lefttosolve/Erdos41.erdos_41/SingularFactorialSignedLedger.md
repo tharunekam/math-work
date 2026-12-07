@@ -5,7 +5,7 @@ There is one integer row with all the tangent, Sidon and four-site exclusions of
     r(d) <= (2/3+o(1)) log |d| / log log |d|   as |d| tends to infinity,
     sup_(X>=1) (1/X) sum_(|d|<=X) r(d)! / L^(r(d)) < infinity
 
-for a fixed L>1. The counts use all sites in the infinite row, not only those up to the label cutoff. The second statement in particular implies every global entropy estimate of the preceding paper with tau<1 in place of tau<1/3. We do not assert a universal bounded multiplicity.
+for a fixed L>1. The counts use all sites in the infinite row, including sites beyond the label cutoff. The same 2/3 maximum for both ordinary and signed labels already appears in [AlmostBoundedIntegerTripleFibres.md](AlmostBoundedIntegerTripleFibres.md), and [NearUniqueCriticalIntegerFibres.md](NearUniqueCriticalIntegerFibres.md) gives fixed-order averaged factorial tails. The simultaneous endpoint factorial-moment bound and preservation of a linear number of six-site conflicts per shell are the additional assertions proved here. The second statement in particular implies every global entropy estimate of the preceding paper with tau<1 in place of tau<1/3. We do not assert a universal bounded multiplicity.
 
 Write B for the Sidon row before the alterations below, p_x for its independent raw probabilities and M_d for the raw disjoint-support matching number at a signed label d. The preceding paper proved a uniform lambda bound on the expected total proper raw representations at each d and P(M_d>=k)<=lambda^k/k!. It also proved a uniform power-saving on the probability that any raw representation of a label |d|<=X uses a site above X^1.1. Both apply here without changing the jitter or shell process.
 
