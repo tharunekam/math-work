@@ -1,0 +1,58 @@
+name: W382 interval and endpoint Lean kernels
+on:
+  push:
+    branches: [prepared-w382-catalogue45-coverage-20261207]
+    paths:
+      - '.github/workflows/w382-interval-endpoint-lean.yml'
+      - 'research/math-fleet/workers/w382/finset-package/opposite-tail-split/IntervalCaps.lean'
+      - 'research/math-fleet/workers/w382/finset-package/opposite-tail-split/EndpointLift.lean'
+      - 'research/math-fleet/workers/w382/finset-package/opposite-tail-split/CatalogueConsequences.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/opposite-tail-split
+      - name: Verify pinned Lean compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $zip 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -Algorithm SHA256 $zip).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler digest mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP/lean-w382-endpoint" $zip | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check full-interval implication, endpoint theorems and all finite witnesses
+        shell: pwsh
+        working-directory: research/math-fleet/workers/w382/finset-package/opposite-tail-split
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lean = (Get-ChildItem -Recurse "$env:RUNNER_TEMP/lean-w382-endpoint" -Filter lean.exe | Select-Object -First 1).FullName
+          if (!$lean) { throw 'no pinned lean executable' }
+          $env:LEAN_PATH = (Get-Location).Path
+          & $lean --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($module in @('IntervalCaps','EndpointLift','CatalogueConsequences')) {
+            & $lean -o "$module.olean" "$module.lean"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          @'
+          import CatalogueConsequences
+          #print axioms W382Interval.ninety
+          #print axioms W382Interval.oldCoreForty
+          #print axioms W382Interval.completeSucc
+          #print axioms W382Interval.ninetyThreeBoundary
+          #print axioms W382Interval.witness91
+          #print axioms W382Interval.noListedExtension
+          #print axioms W382Interval.bound92OfCatalogue
+          '@ | Set-Content -Encoding utf8NoBOM W382EndpointAudit.lean
+          $audit = & $lean W382EndpointAudit.lean
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $audit | Write-Output
+          if (($audit -join ' ') -match 'sorryAx|native_decide|ofReduceBool') { throw 'unexpected axiom' }
