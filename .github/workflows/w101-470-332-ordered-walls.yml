@@ -1,0 +1,45 @@
+name: W101 solve the 470 by 332 ordered-wall complement
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-470-332-ordered-walls.yml']
+permissions:
+  contents: read
+jobs:
+  solve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    env:
+      MODEL: research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/event-projection/ordered_wall_cp.py
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d8c03249ab1a1873e7edd63abe5b710df39bf3fa
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/moews/event-projection/
+            /research/math-fleet/workers/w101/packing/n51-diagonal/free-aspect/cross-pair/adjacent-windmill/high-global/n100-274-518/alternative-anchors/four69-search/extent-inventory/full-width-bands/native-cp/rect_cp.py
+      - name: Prepare the pinned solver
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/python -m pip install 'ortools==9.15.6755'
+      - name: Replay two independent controls and solve the complete remaining inventory
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git rev-parse HEAD | tee results/source-commit.txt
+          test "$(git rev-parse HEAD)" = d8c03249ab1a1873e7edd63abe5b710df39bf3fa
+          .venv/bin/python --version | tee results/python.txt
+          .venv/bin/python -m pip freeze > results/packages.txt
+          sha256sum "$MODEL" "$(dirname "$MODEL")"/owner1-470-by-332-{frontier,skyline-65000,pairs-2200,pairs-16000,partial-coordinates}.json > results/input-hashes.txt
+          printf '.venv/bin/python %s results --seconds 1500 --workers 4\n' "$MODEL" > results/command.txt
+          .venv/bin/python "$MODEL" results --seconds 1500 --workers 4 2>&1 | tee results/stdout
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w101-470-332-ordered-walls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
