@@ -1,0 +1,76 @@
+{
+  "modules": [
+    {
+      "name": "TraceGalois",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/TraceGalois.lean",
+      "checkout": "evidence",
+      "blob": "965ec1a11782f503365d3f1eee1a93021d5678b5",
+      "imports": []
+    },
+    {
+      "name": "DiamondPhysical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
+      "checkout": "evidence",
+      "blob": "d3a51ba7bbf00127498e2d7122a7e98ce7830abd",
+      "imports": []
+    },
+    {
+      "name": "DiamondSemilinear",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondSemilinear.lean",
+      "checkout": "evidence",
+      "blob": "eff9169f53117ec7420136a508350a17994bc7cf",
+      "imports": [
+        "TraceGalois",
+        "DiamondPhysical"
+      ]
+    },
+    {
+      "name": "DiamondBranch",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondBranch.lean",
+      "checkout": "evidence",
+      "blob": "b59285d5e7d24970e6a9b73fe93fb753a99227dc",
+      "imports": []
+    },
+    {
+      "name": "DiamondPairEquations",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondPairEquations.lean",
+      "checkout": "evidence",
+      "blob": "e5baef1282747cc72755c2e74b4d7f62ea799b69",
+      "imports": [
+        "DiamondBranch",
+        "DiamondPhysical"
+      ]
+    },
+    {
+      "name": "DiamondEight",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondEight.lean",
+      "checkout": "evidence",
+      "blob": "5595e567f02bb55f9f16bf1c323e5d66857c5ed7",
+      "imports": [
+        "DiamondPairEquations",
+        "DiamondSemilinear"
+      ]
+    }
+  ],
+  "targets": [
+    "Erdos132.TraceGalois.exists_power",
+    "Erdos132.TraceGalois.trace_doubles",
+    "Erdos132.TraceGalois.three_values",
+    "Erdos132.TraceGalois.slope_descends",
+    "Erdos132.DiamondPhysical.square",
+    "Erdos132.DiamondPhysical.equality_iff",
+    "Erdos132.DiamondPhysical.ordered_bound",
+    "Erdos132.DiamondPhysical.old_trace",
+    "Erdos132.DiamondPhysical.shifted",
+    "Erdos132.DiamondSemilinear.lift",
+    "Erdos132.DiamondSemilinear.powered",
+    "Erdos132.DiamondBranch.simple",
+    "Erdos132.DiamondBranch.difference_ne",
+    "Erdos132.DiamondBranch.charge",
+    "Erdos132.DiamondElimination.two_seconds",
+    "Erdos132.DiamondElimination.relations",
+    "Erdos132.DiamondElimination.eight",
+    "Erdos132.DiamondElimination.odd_grid",
+    "Erdos132.DiamondElimination.physical_eight"
+  ]
+}

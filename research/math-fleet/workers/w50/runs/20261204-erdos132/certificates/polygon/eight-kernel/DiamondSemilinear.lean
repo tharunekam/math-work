@@ -25,7 +25,7 @@ theorem lift (K : IntermediateField ℚ ℂ) (σ : K≃ₐ[ℚ]K) :
     apply B.repr.injective
     ext i
     simp only [coordinate,map_add,Finsupp.add_apply]
-  let f : ℂ→+ℂ := ⟨⟨g,zero⟩,additive⟩
+  let f : ℂ→+ℂ := { toFun := g, map_zero' := zero, map_add' := additive }
   refine ⟨f,?_,?_⟩
   · intro x y eq
     apply B.repr.injective
