@@ -92,6 +92,15 @@ def register(name):
 for module in extra:
     register(module)
 
+toolchain_lib = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip()) / "lib" / "lean"
+
+
+def supplied_by_toolchain(module):
+    parts = module.split(".")
+    return (parts[0] in {"Init", "Std", "Lean", "Lake"}
+            and toolchain_lib.joinpath(*parts).with_suffix(".olean").is_file())
+
+
 built = set()
 for name, (source, decls, expected) in sources.items():
     raw = source.read_bytes()
@@ -108,7 +117,9 @@ for name, (source, decls, expected) in sources.items():
     save()
     if blocked:
         continue
-    external = [dep for dep in imports if dep not in sources and dep not in built]
+    row["toolchain_imports"] = [dep for dep in imports if supplied_by_toolchain(dep)]
+    external = [dep for dep in imports
+                if dep not in sources and dep not in built and dep not in row["toolchain_imports"]]
     if external:
         if not run(["lake", "build", *external], name):
             continue

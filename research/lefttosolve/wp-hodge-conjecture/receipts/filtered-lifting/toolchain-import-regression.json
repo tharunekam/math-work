@@ -1,0 +1,56 @@
+{
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "Actual minimal Lake project reproduces the failed library-target lookup and checks a Rat theorem under lake env lean. The integration checker recognizes only existing oleans supplied with the pinned toolchain.",
+  "old_checker": "38643440f09f678cdd68e9024c4bb4512b5e7aea",
+  "new_checker": "7ca7b1aeb2afadbbe4eef646b98c67ec501af463",
+  "workflow_before": "3012aa26684988ca4a5b670b86d693ea09d8409d",
+  "workflow_after": "b761ef0fca85887b83ac7669fdc72ba195b10f03",
+  "registered_upstream": "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+  "configuration": "name = \"W863CoreCheck\"\nversion = \"0.1.0\"\n",
+  "proof": "prelude\nimport Init.Data.Rat.Lemmas\n\ntheorem cancel_nonzero {a b : Rat} (h : b \u2260 0) : a / b * b = a := Rat.div_mul_cancel h\n\n#print axioms cancel_nonzero\n",
+  "precompiled_olean": {
+    "module": "Init.Data.Rat.Lemmas",
+    "sha256": "191b15300bc99900e455c9a8be4436f55cbaa1481a0aa1cbe094db7ca318a2f5"
+  },
+  "negative": {
+    "argv": [
+      "lake",
+      "build",
+      "Init.Data.Rat.Lemmas"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "info: W863CoreCheck: no previous manifest, creating one from scratch\ninfo: toolchain not updated; no toolchain information found\nerror: unknown target `Init.Data.Rat.Lemmas`\n"
+  },
+  "positive": {
+    "argv": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DautoImplicit=false",
+      "-DwarningAsError=true",
+      "--json",
+      "Check.lean"
+    ],
+    "exit": 0,
+    "stdout": "{\"caption\":\"\",\"data\":\"'cancel_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":6},\"fileName\":\"Check.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":6},\"severity\":\"information\"}\n",
+    "stderr": ""
+  },
+  "source_extracted_helper_results": {
+    "Init.Data.Rat.Lemmas": true,
+    "Init": true,
+    "Std.Data": true,
+    "Lean.Environment": true,
+    "Lake": true,
+    "Init.W863NonexistentFixture": false,
+    "Mathlib.Analysis.Calculus.ContDiff.Comp": false,
+    "W863SpectralLifting": false
+  },
+  "source_extracted_build_selection": [
+    "Mathlib.Analysis.Calculus.ContDiff.Comp"
+  ],
+  "bash_syntax_exit": 0,
+  "yaml_parsed_expected_changes_only": true,
+  "measured_utc": "2026-12-07T01:45:42.262039+00:00"
+}

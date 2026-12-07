@@ -11,7 +11,7 @@ permissions:
   contents: read
 concurrency:
   group: w863-scheme-points
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   compare:
     runs-on: ubuntu-24.04
@@ -19,7 +19,7 @@ jobs:
     env:
       DONOR: c7d5c94b44882a3b58e598a0bd22741e3b11eb8c
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      REGISTERED: 0281fef4f7e05d7174d6a5e12872b1117cc1d402
+      REGISTERED: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 0281fef4f7e05d7174d6a5e12872b1117cc1d402
+          ref: 4cc9f8ec0aa65558a50cafca7d553beac4cbff4f
           persist-credentials: false
           path: registered
           sparse-checkout-cone-mode: false
