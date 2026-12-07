@@ -113,7 +113,7 @@ theorem obstruction_not_global (h2 : (2 : K) ≠ 0) :
   have h12 : (-1 : K) = y 1 * y 2 := by simpa [obstruction] using hy 1 2
   have he : (1 : K) = -1 := calc
     1 = (-1 : K) * (-1) := by ring
-    _ = (y 0 * y 1) * (y 0 * y 2) := by rw [h01, h02]
+    _ = (y 0 * y 1) * (y 0 * y 2) := congrArg₂ (· * ·) h01 h02
     _ = (y 0 * y 0) * (y 1 * y 2) := by ring
     _ = -1 := by rw [← h00, ← h12, one_mul]
   apply h2
