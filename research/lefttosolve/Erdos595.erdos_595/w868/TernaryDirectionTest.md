@@ -1,0 +1,29 @@
+# A coordinate test for ternary Cayley candidates
+
+Let A be a vector space of arbitrary dimension over the ternary field. Let S be a symmetric connection set containing no zero, and identify each pair {a,−a} in S with one projective direction. Two vertices of the Cayley graph are adjacent when their difference lies in S.
+
+**Theorem.** Fix any basis B. Form a graph J on B by joining two distinct basis indices whenever they occur together in a connection vector. If J admits a vertex colouring by at most continuum many colours, the Cayley graph is a countable union of triangle-free graphs. Consequently, every proposed ternary Cayley witness must have a co-support graph of chromatic number greater than the continuum in every basis.
+
+The dimension of A and the cardinality of S may exceed the continuum. The hypothesis concerns the interaction between coordinates in actual connection vectors. For example it applies to direct sums with arbitrarily many summands whenever each connection vector uses coordinates from just one summand of countable rank. The same coordinate colours can be reused in all summands.
+
+## Colouring projective directions
+
+The following argument works over every countable field. Properly colour J by infinite binary words. In the finite support of any one direction all the coordinate colours are different. Choose the least finite length at which their prefixes are all distinct. Order the support by these prefixes, scale the direction so the first coefficient is one, and record the prefix length and the ordered list of prefix–coefficient pairs. The set of records is countable.
+
+Suppose three distinct projective directions of the same record are collinear. Their normalized representatives x,y,z admit a dependence αx+βy+γz=0 with all three scalars nonzero. At a fixed prefix in their common record each vector has exactly one contributing coordinate. If the three actual basis indices there are not all equal, at least one occurs only once there. No other prefix can supply that same basis index, since its binary code has a unique prefix of that length. The coefficient of that basis index in the dependence is consequently nonzero. This contradiction proves that the actual indices agree in every prefix position. The recorded coefficients agree as well, making the directions identical. Thus no three distinct collinear directions have the same record.
+
+A triangle of a ternary Cayley graph is either an affine generator line or its three sides have distinct collinear projective directions. Use the projective record as the first edge colour. To distinguish the edges on each generator line, choose a well-order of B and take the least nonzero coordinate of the edge direction. Append the bit specifying whether either endpoint has value zero at that coordinate. The three points of an affine line take all three ternary residues there. Exactly two of its three edges receive bit one. These countably many edge colours avoid all monochromatic triangles.
+
+This argument also applies when an independent countable colouring of S with no monochromatic collinear triple is already available. It gives a necessary direction-colouring test for arbitrary ternary Cayley candidates. For the special free Cayley construction, projection of the noncollinear triangles and restriction to the embedded graph give the stronger equivalence. [Free Cayley transfer](CayleyTriangleTransfer.md)
+
+## Four-cliques in projective terms
+
+In a ternary affine plane there are three parallel lines of each direction. Any four points therefore determine every one of the plane's four directions. Four coplanar vertices form a clique only if S contains the full projective line. Conversely if S contains that line, all nine affine plane vertices are pairwise adjacent. Four affinely independent points can be translated to 0,a,b,c for independent a,b,c. They form a clique exactly when all six projective directions of a,b,c,a−b,a−c,b−c belong to S. These two tests are exhaustive. A family with no monochromatic avoiding direction colouring still needs an argument against edge colourings that vary with the translated position.
+
+## Why small abelian gain labels do not force a new witness
+
+There is a related obstruction when one decorates ordered edges xy with gains g_xy in an abelian group Γ. A triangle x<y<z is balanced when g_xy+g_yz=g_xz. If the subgraph of zero-gain edges admits a countable triangle-avoiding colouring and |Γ| is at most the continuum, the full balanced-triangle system also admits a countable avoiding colouring.
+
+Such a Γ embeds in the countable power of the circle group. Every nonzero point g in this metrizable separable group has an open neighbourhood U with (U+U) disjoint from U, by 2g ≠ g and continuity. A countable basis gives a countable cover of Γ minus zero by sum-free sets. Give each nonzero-gain edge the first set containing its gain. Use a disjoint palette for the zero-gain edges and their original colouring. A monochromatic balanced triangle in the nonzero palette would give three elements of a sum-free set with one equal to the sum of the other two. The argument remains valid after any vertex switching, since adding differences of a vertex potential preserves balanced triangles. [Abelian embedding theorem, Lemma 3.4](https://link.springer.com/content/pdf/10.1007/s00013-026-02282-7.pdf)
+
+For groups of size greater than the continuum there cannot be a countable sum-free cover of all nonzero group elements. On the complete graph with vertex set Γ, colour an ordered pair x<y by the hypothetical colour of y−x. The Erdős–Rado partition relation gives a monochromatic triangle and its three differences violate sum-freeness. This example has four-cliques. It establishes the boundary of the gain obstruction and supplies no positive answer to Erdős 595.
