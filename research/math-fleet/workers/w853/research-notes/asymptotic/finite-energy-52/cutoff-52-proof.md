@@ -1,0 +1,23 @@
+# Exact comparison of all distance relabellings at order 52
+
+Let D_ij=|i−j| for 1≤i,j≤52. Extend a permutation f of 1,…,51 by f(0)=0 and set A_ij=f(D_ij). Every nonidentity f strictly increases the permanent. The estimates in this calculation establish log(per A/per D)>L/(256·52²), where L=Σ_d(f(d)−d)², with the same displacement adjustment as the preceding finite-order arguments.
+
+The exact natural normalized permanent lies in [1193186061087,1193186062639]/10¹². The order-specific signed, Fourier, natural-cofactor, variance and reflected capacity inputs are recomputed by the ordinary entry. The capacity ladder covers q=L/52²≥.126. The even reflection certificate covers .054≤q≤.126 in seven intervals with successive endpoints .054,.055,.057,.060,.070,.085,.100,.126. Its least lower bound is 1200238947269/10¹². The group action preserves the sum of labels, so L is even. Identity is the unique zero-energy case and 148/52²>.054.
+
+| Even energy | Proof |
+|---|---|
+| 2–36 | The unconditioned local scalar inequality has positive slack in every cell. |
+| 38–48 | The local scalar inequality has positive slack using past-primitive prices. Energy 48 also uses the denser local grid. |
+| 50–80 | The cumulative set, displacement and group comparison described below handles each unresolved cell of the local inequality. |
+| 82 | Every unresolved local cell passes its conditional scalar comparison. |
+| 84–108 | The Gaussian and reflected bounds use the past-primitive assignment prices. At 96 and 98, a fine lattice subdivides the uncertain raw-variance cells. |
+| 110–136 | The same comparison uses the ordinary primitive prices. |
+| 138–146 | Direct Gaussian or reflected comparison passes the full raw-variance range. |
+
+In the middle range the nonnegative prefixes P_d=Σ_{i≤d}(f(i)−i), their past sum, dyadic rounding and curvature comparison are those of the order-53 argument. For energies 56…66 the Gram upper bound is tightened by fixing the previous prefix as well as the current one. The edge bound and support proof are in edge-primitive-bound.md. The raw-variance grid covers every residual local cell. Its two variance tests, three corrected gain tests and uncorrected local slope test give six necessary inequalities for any exceptional profile. To these add 104 valid log-permanent tangent tests, comprising the natural band occupancy plane and 103 group references. The axes and supplementary nonnegative directions in choices52.json are only pruning proposals. Each direction tested by the verifier is a nonnegative sum of the underlying inequalities.
+
+A layered integer dynamic program computes the maximum possible remaining score of each direction. During depth-first enumeration a cell is removed only when its threshold exceeds a certified remaining maximum. The permutation windows, energy check and fixed terminal state are the exact-energy-path construction. An independently implemented C++ enumerator checks all its encoded state and edge identities. Each output line carries the full moved labels and surviving cell mask. A separate JavaScript traversal compares the complete stream in order and its SHA-256.
+
+There were 7,982,475 visited partial assignments and 620,918 full profiles over 16 energy shells. One four-block reference suffices for every full profile. Its groups have sizes 18,8,8,18. The reference label order is 6,4,1,2,3,5 at distances 1…6 and 51,49,50 at distances 49…51, and is natural elsewhere. The fixed-law proof computes a lower log gain from explicit integer group marginals and the given target. The least first-pass log gain over nonempty streams was 88012/10⁷. This is greater than 80/(256·52²). Every primary lower bound is rounded down. Empty streams require no logarithm comparison. The ordinary entry evaluates the nonlinear comparison directly on every leaf with separately rounded column probabilities. The native first pass uses separately rounded integer reciprocals to bound those probabilities, so the lower numerical values from the two evaluators may differ.
+
+Run node cutoff-52.js from the finite-energy-52 directory of the worker tree to regenerate the order-specific calibration, all 104 tangent planes, the fixed reference and all 73 energies. The first-pass archive contains the original compact raw permutation streams and numerical data. The Python checker verifies the structured summary and hashes against these bytes. The fixed-reference audit additionally reconstructs the reference group law by an independent four-coordinate forward/backward dynamic program and checks selected target inequalities directly with exact fractions.
