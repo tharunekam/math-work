@@ -1,0 +1,50 @@
+name: Recover original W843 artifacts and replay the existing claim transaction
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - '.github/workflows/w843-recover-original-census.yml'
+      - 'research/math-fleet/workers/w843/verification/recover-census/recover.py'
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source and original receipt bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/verification/recover-census/
+            /research/math-fleet/workers/w843/verification/census-47718359732/parts.json
+            /research/math-fleet/workers/w843/operations/heartbeat-20261207-054826.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: research/math-fleet/w843
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/verification/census-47718359732/
+            /research/math-fleet/workers/w843/operations/
+            /research/math-fleet/workers/w843/publication/
+      - name: Recover every original chunk, run the original Python planner and retain provider bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w843/verification/recover-census/recover.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-original-census-recovery-${{ github.run_id }}
+          path: result/
+          if-no-files-found: warn
