@@ -1,0 +1,5 @@
+# Marked subgraph pruning for the two-defect theorem
+
+The search keeps a collection of earlier completed boards. When an earlier board injects into a proposed new pattern with both marked vertices preserved up to interchange, every placement of the new pattern also places the earlier one. This makes the new pattern redundant. Both directions of these comparisons are used solely when selecting candidates for reuse. The unchanged proof checker validates each emitted injection directly.
+
+The generator starts from the original 115,300-node input and emits 69,806 positions. A separate reader reconstructs every board and checks all 11,104 references and 422,660 positive edge incidences. The registry statement, original graph reduction, cursor interpretation and Lean soundness proof come from the previous 449,206-byte candidate. This source changes only the numerical input and cursor. Its SHA-256 is c2643478ed6a323ff78062a718563802882a4ae20701a5f741f8515b50395f16 and its UTF-8 size is 452881. The stock checker result is pending.
