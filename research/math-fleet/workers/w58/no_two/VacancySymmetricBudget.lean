@@ -102,9 +102,9 @@ theorem potential_row {α : Type*} [Fintype α] (a : α → ℝ) (i : α) :
   have ht (j : α) : potential a i j = a i + a j - (if j = i then 2*a i else 0) := by
     by_cases h : j = i
     · subst j
-      simp [potential] <;> ring
+      simp [potential]; ring
     · simp [potential, h, Ne.symm h]
-  simp [ht, Finset.sum_sub_distrib, Finset.sum_add_distrib, nsmul_eq_mul] <;> ring
+  simp [ht, Finset.sum_sub_distrib, Finset.sum_add_distrib, nsmul_eq_mul]; ring
 
 def rowPotential {α : Type*} [Fintype α] (r : α → ℝ) (i : α) : ℝ :=
   r i / ((Fintype.card α : ℝ) - 2) -
@@ -116,10 +116,17 @@ theorem rowPotential_rows {α : Type*} [Fintype α] (r : α → ℝ)
   have hsize : (3 : ℝ) ≤ (Fintype.card α : ℝ) := by exact_mod_cast hcard
   have h1 : (Fintype.card α : ℝ) - 1 ≠ 0 := by linarith
   have h2 : (Fintype.card α : ℝ) - 2 ≠ 0 := by linarith
-  rw [potential_row]
-  simp only [rowPotential, Finset.sum_sub_distrib, Finset.sum_div,
-    Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-  field_simp [h1, h2] <;> ring
+  have hs : (∑ j, rowPotential r j) =
+      (∑ j, r j) / ((Fintype.card α : ℝ) - 2) -
+        (Fintype.card α : ℝ) *
+          ((∑ j, r j) / (2 * ((Fintype.card α : ℝ) - 1) * ((Fintype.card α : ℝ) - 2))) := by
+    simp only [rowPotential, Finset.sum_sub_distrib]
+    rw [← Finset.sum_div]
+    simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  rw [potential_row, hs]
+  unfold rowPotential
+  field_simp [h1, h2]
+  ring
 
 /-- The explicit least-energy pair potential gives the orthogonal
 decomposition for every symmetric zero-diagonal finite array. -/
@@ -150,6 +157,7 @@ theorem centered_disjoint_covariance {α : Type*} [Fintype α]
     _ = (Fintype.card α : ℝ)*(u*v) - u*(∑ x, b x) - (∑ x, a x)*v := by
       simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul,
         Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+      ring
     _ = _ := by rw [ha, hb]; ring
 
 open NoTwoDegree
@@ -166,7 +174,7 @@ theorem empty_times_face {n : ℕ} (H : SimpleGraph (Vertex n))
     (x : Vertex n) (i j : Fin n) :
     emptyFlag H x i j * faceMean H x i j = 0 := by
   by_cases h : i ≠ j ∧ face H x i j = 0
-  · simp [emptyFlag, faceMean, h, h.1, h.2]
+  · simp [emptyFlag, faceMean, h]
   · simp [emptyFlag, h]
 
 private theorem sum_flip {n : ℕ} (f : Vertex n → ℝ) (i : Fin n) :
@@ -181,7 +189,9 @@ private theorem sum_flip {n : ℕ} (f : Vertex n → ℝ) (i : Fin n) :
 theorem face_mean_sum {n : ℕ} (H : SimpleGraph (Vertex n)) {i j : Fin n} (hne : i ≠ j) :
     (∑ x, faceMean H x i j) =
       ((∑ x, (edge H x i : ℝ)) + (∑ x, (edge H x j : ℝ))) / 2 := by
-  simp only [faceMean, if_neg hne, face, Nat.cast_add, Finset.sum_div, Finset.sum_add_distrib]
+  simp only [faceMean, if_neg hne, face, Nat.cast_add]
+  rw [← Finset.sum_div]
+  simp only [Finset.sum_add_distrib]
   rw [sum_flip (fun x => (edge H x j : ℝ)) i, sum_flip (fun x => (edge H x i : ℝ)) j]
   ring
 
