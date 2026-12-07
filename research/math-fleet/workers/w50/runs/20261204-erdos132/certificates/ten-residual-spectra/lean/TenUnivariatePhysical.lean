@@ -91,14 +91,14 @@ theorem Model.length_value {m : Model} {bank : List Poly} {X : ℕ → ℝ}
 
 /-- The first identities are consequences of planar mixed Gram minors. The second
 list consists only of polynomial multiples and sums of previous identities. -/
-theorem physical_bank (base next : System) [NeZero base.palette] (hk : base.palette ≤ 8)
+theorem physical_bank (base derived : System) [NeZero base.palette] (hk : base.palette ≤ 8)
     (baseOK : base.checkedAt 10=true)
-    (nextOK : next.checkedFrom 10 (base.equations.map (fun e=>e.target))=true)
-    (empty : next.codes=[]) (units : next.equations.all (fun e=>e.nonzeroFactors.isEmpty)=true)
+    (nextOK : derived.checkedFrom 10 (base.equations.map (fun e=>e.target))=true)
+    (empty : derived.codes=[]) (units : derived.equations.all (fun e=>e.nonzeroFactors.isEmpty)=true)
     (p : Fin 10 → Plane) (x : Fin base.palette → ℝ) (inj : Function.Injective x)
     (nz : ∀ i, x i≠0)
     (edges : ∀ i j, i<j → sqDist (p i) (p j)=x (colour (k:=base.palette) base.word i j)) :
-    Vanishes (assign x) (next.equations.map (fun e=>e.target)) := by
+    Vanishes (assign x) (derived.equations.map (fun e=>e.target)) := by
   have prior : Vanishes (assign x) (base.equations.map (fun e=>e.target)) := by
     intro t ht
     obtain ⟨e,member,rfl⟩ := List.mem_map.mp ht
