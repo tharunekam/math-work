@@ -1,0 +1,24 @@
+import FieldTables
+import FieldQuotaPage7
+import FieldSpokePage18
+
+namespace Erdos132.FieldTables
+set_option maxRecDepth 90000
+set_option maxHeartbeats 5000000
+theorem linked_5510_0 : agree Erdos132.FieldSpoke.Data.r5510_0 Erdos132.FieldQuota.root5510_0=true := by decide +kernel
+#print axioms linked_5510_0
+theorem linked_5511_0 : agree Erdos132.FieldSpoke.Data.r5511_0 Erdos132.FieldQuota.root5511_0=true := by decide +kernel
+#print axioms linked_5511_0
+theorem linked_5512_0 : agree Erdos132.FieldSpoke.Data.r5512_0 Erdos132.FieldQuota.root5512_0=true := by decide +kernel
+#print axioms linked_5512_0
+theorem linked_5513_0 : agree Erdos132.FieldSpoke.Data.r5513_0 Erdos132.FieldQuota.root5513_0=true := by decide +kernel
+#print axioms linked_5513_0
+theorem linked_5514_0 : agree Erdos132.FieldSpoke.Data.r5514_0 Erdos132.FieldQuota.root5514_0=true := by decide +kernel
+#print axioms linked_5514_0
+theorem linked_5515_0 : agree Erdos132.FieldSpoke.Data.r5515_0 Erdos132.FieldQuota.root5515_0=true := by decide +kernel
+#print axioms linked_5515_0
+theorem linked_5516_0 : agree Erdos132.FieldSpoke.Data.r5516_0 Erdos132.FieldQuota.root5516_0=true := by decide +kernel
+#print axioms linked_5516_0
+theorem linked_5517_0 : agree Erdos132.FieldSpoke.Data.r5517_0 Erdos132.FieldQuota.root5517_0=true := by decide +kernel
+#print axioms linked_5517_0
+end Erdos132.FieldTables
