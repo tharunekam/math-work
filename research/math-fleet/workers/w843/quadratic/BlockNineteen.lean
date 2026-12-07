@@ -1,5 +1,6 @@
 import BlockPaired
 import BlockWindow
+import BlockCanonical
 
 /-! Keep the actual cutoff in the two largest prime blocks. -/
 
