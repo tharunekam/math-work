@@ -92,7 +92,65 @@ def row(literals):
     return '[' + ', '.join(f'({abs(x)-1}, {str(x > 0).lower()})' for x in literals) + ']'
 
 
-def clausewise(out, inputs, names, rules):
+def segmented_formula(out, inputs, needed):
+    """Split the exact input around used rows and build a balanced append tree."""
+    out.write('def decode (rows : Array (List Int)) : CNF Nat :=\n')
+    out.write('  ⟨rows.map (fun c => c.map (fun l => (l.natAbs - 1, decide (0 < l))))⟩\n\n')
+    out.write('private theorem sat_append {a : Nat → Bool} {f g : CNF Nat}\n')
+    out.write('    (h : (f ++ g).eval a = true) : f.eval a = true ∧ g.eval a = true := by\n')
+    out.write('  rw [CNF.eval_append, Bool.and_eq_true_iff] at h\n  exact h\n\n')
+    nodes, cursor = [], 0
+    for i in [*sorted(needed), len(inputs)]:
+        # Do not force reduction of irrelevant input rows in the semantic proof.
+        while cursor < i:
+            end = min(i, cursor + 64)
+            name = f'block{cursor}'
+            body = ',\n  '.join(str(c) for c in inputs[cursor:end])
+            out.write(f'def {name} : CNF Nat := decode #[\n  {body}]\n\n')
+            nodes.append((name, None, None, None))
+            cursor = end
+        if i < len(inputs):
+            name = f'leaf{i}'
+            out.write(f'def {name} : CNF Nat := CNF.empty.add {row(inputs[i])}\n\n')
+            nodes.append((name, i, None, None))
+            cursor += 1
+    index = 0
+    while len(nodes) > 1:
+        following = []
+        for k in range(0, len(nodes)-1, 2):
+            left, right = nodes[k:k+2]
+            name = f'node{index}'
+            index += 1
+            out.write(f'def {name} : CNF Nat := {left[0]} ++ {right[0]}\n')
+            following.append((name, None, left, right))
+        if len(nodes) % 2:
+            following.append(nodes[-1])
+        nodes = following
+    tree = nodes[0]
+    out.write(f'\ndef formula : CNF Nat := {tree[0]}\n\n')
+    return tree
+
+
+def segment_facts(out, tree, inputs):
+    def visit(t, sat):
+        name, leaf, left, right = t
+        if left is None:
+            if leaf is None:
+                return
+            out.write(f'    have c{leaf} : CNF.Clause.eval a {row(inputs[leaf])} = true := by\n')
+            out.write(f'      simpa only [{name}, CNF.eval_add, CNF.eval_empty, Bool.and_true] using {sat}\n')
+            return
+        if not contains(t):
+            return
+        out.write(f'    have sat_{name} := sat_append (f := {left[0]}) (g := {right[0]}) {sat}\n')
+        visit(left, f'sat_{name}.1')
+        visit(right, f'sat_{name}.2')
+    def contains(t):
+        return t[1] is not None or (t[2] is not None and (contains(t[2]) or contains(t[3])))
+    visit(tree, 'h')
+
+
+def clausewise(out, inputs, names, rules, tree=None):
     """Separate reflection into individual entailments and localize row lookup."""
     needed = {i for _, ids in rules for i in ids if i < len(inputs)}
     chunks = sorted({i // 64 for i in needed})
@@ -112,14 +170,17 @@ def clausewise(out, inputs, names, rules):
     out.write('set_option maxRecDepth 32768 in\nset_option maxHeartbeats 4000000 in\n')
     out.write('theorem formula_unsat : formula.Unsat := by\n  intro a\n  cases h : formula.eval a with\n')
     out.write('  | false => rfl\n  | true =>\n    exfalso\n')
-    out.write("    have sat : ∀ c ∈ formula.clauses, c.eval a = true := Array.all_eq_true'.mp h\n")
-    for k in chunks:
-        out.write(f'    have partSat{k} (c : Clause) (hc : c ∈ {names[k]}) : c.eval a = true := by\n')
-        out.write('      apply sat c\n      simp [formula, hc]\n')
-    for i in sorted(needed):
-        k, j = divmod(i, 64)
-        out.write(f'    have c{i} : CNF.Clause.eval a {row(inputs[i])} = true :=\n')
-        out.write(f'      partSat{k} _ (Array.getElem_mem (xs := {names[k]}) (i := {j}) (by decide))\n')
+    if tree is not None:
+        segment_facts(out, tree, inputs)
+    else:
+        out.write("    have sat : ∀ c ∈ formula.clauses, c.eval a = true := Array.all_eq_true'.mp h\n")
+        for k in chunks:
+            out.write(f'    have partSat{k} (c : Clause) (hc : c ∈ {names[k]}) : c.eval a = true := by\n')
+            out.write('      apply sat c\n      simp [formula, hc]\n')
+        for i in sorted(needed):
+            k, j = divmod(i, 64)
+            out.write(f'    have c{i} : CNF.Clause.eval a {row(inputs[i])} = true :=\n')
+            out.write(f'      partSat{k} _ (Array.getElem_mem (xs := {names[k]}) (i := {j}) (by decide))\n')
     for k, (target, ids) in enumerate(rules):
         i = len(inputs) + k
         chain = 'holds_nil a'
@@ -135,9 +196,15 @@ def main():
         ap.add_argument(n, type=Path)
     ap.add_argument('--namespace', required=True)
     ap.add_argument('--checker-module', default='W868Draft.UnitPropagation')
-    ap.add_argument('--clausewise', action='store_true')
-    ap.add_argument('--split-bcp', action='store_true')
+    ap.add_argument('--clausewise', action=argparse.BooleanOptionalAction, default=True,
+                    help='check each derived clause in isolation (default)')
+    ap.add_argument('--split-bcp', action='store_true',
+                    help='slice the implication graph of a single root-level conflict')
+    ap.add_argument('--segmented', action='store_true',
+                    help='keep signed DIMACS rows and use a balanced semantic proof of input membership')
     args = ap.parse_args()
+    if args.segmented and not args.clausewise:
+        ap.error('--segmented needs clausewise replay')
     manifest = json.loads(Path(__file__).with_name('critical-lower-sat.json').read_text())
     m = manifest['cases'][args.cnf.stem]
     data = args.cnf.read_bytes()
@@ -160,15 +227,19 @@ def main():
         out.write(f'module\nprelude\npublic import {args.checker_module}\n\n@[expose] public section\n\n')
         out.write(f'namespace {args.namespace}\n\nopen Std.Sat W868.UnitPropagation\n\n')
         out.write(f'/- {args.cnf.stem}\nDIMACS SHA-256 {m["cnf_sha256"]}\nLRAT SHA-256 {m["lrat_sha256"]}\n-/\n\n')
-        names = []
-        for k in range(0, len(raw), 64):
-            name = f'part{k//64}'
-            names.append(name)
-            body = ',\n  '.join(row(c[:-1]) for c in raw[k:k+64])
-            out.write(f'def {name} : Array Clause := #[\n  {body}]\n\n')
-        out.write('def formula : CNF Nat := ⟨' + ' ++ '.join(names) + '⟩\n\n')
+        names, tree = [], None
+        if args.segmented:
+            needed = {i for _, hs in rules for i in hs if i < len(raw)}
+            tree = segmented_formula(out, [c[:-1] for c in raw], needed)
+        else:
+            for k in range(0, len(raw), 64):
+                name = f'part{k//64}'
+                names.append(name)
+                body = ',\n  '.join(row(c[:-1]) for c in raw[k:k+64])
+                out.write(f'def {name} : Array Clause := #[\n  {body}]\n\n')
+            out.write('def formula : CNF Nat := ⟨' + ' ++ '.join(names) + '⟩\n\n')
         if args.clausewise:
-            clausewise(out, [c[:-1] for c in raw], names, rules)
+            clausewise(out, [c[:-1] for c in raw], names, rules, tree)
         else:
             actions = [f'⟨{row(t)}, {hs}⟩' for t, hs in rules]
             out.write('def rules : List Rule := [\n  ' + ',\n  '.join(actions) + ']\n\n')
