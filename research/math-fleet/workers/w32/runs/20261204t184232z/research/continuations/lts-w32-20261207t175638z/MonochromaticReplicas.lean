@@ -36,7 +36,9 @@ theorem replica_same_sign_label (a b c d t u : ℝ)
     (ht : 0 < t) (hu : 0 < u) (hs : t^2 = u^2)
     (ha : t*a = u*c) (hb : t*b = u*d) :
     t = u ∧ a = c ∧ b = d := by
-  have h : t = u := by nlinarith
+  have hfac : (t-u)*(t+u) = 0 := by nlinarith [hs]
+  have h : t = u := by
+    rcases mul_eq_zero.mp hfac with h | h <;> linarith
   subst u
   exact ⟨rfl, mul_left_cancel₀ (ne_of_gt ht) ha, mul_left_cancel₀ (ne_of_gt ht) hb⟩
 
