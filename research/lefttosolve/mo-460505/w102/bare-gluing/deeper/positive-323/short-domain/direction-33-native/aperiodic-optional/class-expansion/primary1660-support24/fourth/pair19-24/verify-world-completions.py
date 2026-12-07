@@ -55,7 +55,7 @@ def main():
         survivors=[]
         for r in geom['results']:
             if r.get('intersection',{}).get('status')=='bounded':
-                survivors.append(r['key'])
+                survivors.append(r.get('key',r['keys'][1]))
         assert survivors==geom['open']
         canonical_keys = {tuple(r['keys']) for r in geom['results'] if r['physical']['status']=='join_contradiction' or r.get('intersection',{}).get('status')=='excluded'}
         assert canonical_keys=={tuple(c['keys']) for c in world['compact']}
