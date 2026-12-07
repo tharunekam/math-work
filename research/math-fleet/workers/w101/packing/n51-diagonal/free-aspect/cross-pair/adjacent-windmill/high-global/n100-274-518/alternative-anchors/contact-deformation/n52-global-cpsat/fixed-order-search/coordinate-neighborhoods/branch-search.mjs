@@ -1,4 +1,5 @@
 export function searchProjectedLayouts(solve,labels,side,hints,radius,options={}) {
+  const [width,height]=Array.isArray(side)?side:[side,side];
   const n=labels.length,cap=options.nodes??1000;
   const values=hex=>{
     const s=BigInt("0x"+hex).toString(2),positions=[];
@@ -23,11 +24,11 @@ export function searchProjectedLayouts(solve,labels,side,hints,radius,options={}
         const r=active[0][i][0].length&&active[1][i][0].length?0:1;
         return [k,active[0][i][r][0],active[1][i][r][0],k+r,k+1-r];
       });
-      const cells=new Uint8Array(side*side);
+      const cells=new Uint8Array(width*height);
       let valid=true;
       for(const [k,x,y,w,h] of tiles) {
-        if(x<0||y<0||x+w>side||y+h>side)valid=false;
-        for(let a=x;a<x+w;a++)for(let b=y;b<y+h;b++)if(cells[b*side+a]++)valid=false;
+        if(x<0||y<0||x+w>width||y+h>height)valid=false;
+        for(let a=x;a<x+w;a++)for(let b=y;b<y+h;b++)if(cells[b*width+a]++)valid=false;
       }
       stats.leaves++;
       if(valid&&cells.every(v=>v===1))return{status:"packing",stats,tiles,frontier};
@@ -83,3 +84,4 @@ export function searchProjectedLayouts(solve,labels,side,hints,radius,options={}
   }
   return{status:frontier.length?"partial":"exhausted",stats,frontier};
 }
+

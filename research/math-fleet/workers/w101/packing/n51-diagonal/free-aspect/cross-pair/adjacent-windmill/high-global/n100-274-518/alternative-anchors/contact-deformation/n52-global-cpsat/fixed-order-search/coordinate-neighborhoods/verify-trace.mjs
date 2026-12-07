@@ -1,10 +1,11 @@
 export function verifyProjectionTrace(row) {
   const { labels, side, hints, maxExcludedRadius: radius, certificate } = row;
+  const sides = Array.isArray(side) ? side : [side,side];
   const n = labels.length;
   const length = (i, r, axis) => labels[i] + (axis === 0 ? r : 1-r);
   const initial = (axis, i, r) => {
     const low = Math.max(0, hints[i][axis+1] - radius);
-    const high = Math.min(side - length(i,r,axis), hints[i][axis+1] + radius);
+    const high = Math.min(sides[axis] - length(i,r,axis), hints[i][axis+1] + radius);
     const values = new Set();
     const restriction = row.initialDomains ? BigInt("0x" + row.initialDomains[axis][i][r]) : null;
     for (let v = low; v <= high; v++) {
@@ -27,6 +28,7 @@ export function verifyProjectionTrace(row) {
     });
   }
   function addOptions(previous, choices) {
+    const side=previous.length-1;
     const next = new Uint8Array(side+1);
     for (let t=0;t<=side;t++) if(previous[t]) {
       for (const v of choices) if(t+v<=side) next[t+v]=1;
@@ -34,6 +36,7 @@ export function verifyProjectionTrace(row) {
     return next;
   }
   function supportTable(axis, line) {
+    const side=sides[1-axis];
     const choices = lineOptions(axis,line);
     const empty = new Uint8Array(side+1);
     empty[0]=1;
@@ -69,6 +72,7 @@ export function verifyProjectionTrace(row) {
     return false;
   }
 function lineGraph(axis, line) {
+    const side=sides[1-axis];
     const edges = Array.from({length:side+1},()=>[]);
     for(let i=0;i<n;i++)for(let r=0;r<2;r++)if(active(i,r)){
       const possible = [...domains[axis][i][r]].some(v=>v<=line && line<v+length(i,r,axis));
@@ -98,7 +102,7 @@ function lineGraph(axis, line) {
     return {feasible:!!fromStart[side],supported,requires};
 }
 function signedEdgeVerifier(axis,line){
-  const target=line===0?side:line===side?-side:0;
+  const target=line===0?sides[1-axis]:line===sides[axis]?-sides[1-axis]:0;
   const choices=labels.map((_,i)=>{
     const terms=new Set();
     for(let r=0;r<2;r++)if(active(i,r)){

@@ -1,5 +1,7 @@
 export function verifySplit(labels, side, parent, children, point) {
   if (!children.length) throw Error("An open branch needs at least one child");
+  const sides=Array.isArray(side)?side:[side,side];
+  side=Math.max(...sides);
   const n=labels.length;
   const binary=state=>state.map(group=>group.map(pair=>pair.map(h=>BigInt("0x"+h))));
   const before=binary(parent), after=children.map(binary), constrained=[];
@@ -24,7 +26,7 @@ export function verifySplit(labels, side, parent, children, point) {
     }
     return{kind:"tile",i,poses,children:children.length};
   }
-  if(!point||point.some(t=>!Number.isInteger(t)||t<0||t>=side))throw Error("Missing in-board covering cell");
+  if(!point||point.length!==2||point.some((t,a)=>!Number.isInteger(t)||t<0||t>=sides[a]))throw Error("Missing in-board covering cell");
   const [cx,cy]=point,needed=new Set(),seen=new Set();
   for(let i=0;i<n;i++)for(let r=0;r<2;r++){
     const xs=positions(before[0][i][r]).filter(x=>x<=cx&&cx<x+labels[i]+r);

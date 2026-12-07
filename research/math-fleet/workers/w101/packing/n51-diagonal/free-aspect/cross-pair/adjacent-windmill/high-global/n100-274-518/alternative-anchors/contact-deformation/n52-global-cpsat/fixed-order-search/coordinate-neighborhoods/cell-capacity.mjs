@@ -145,26 +145,30 @@ export function cellPacking(labels, side, hints, radius, options = {}) {
 }
 
 export function boundaryCellOptions(labels,side,positions,poseCounts,maximum){
+  const [wBoard,hBoard]=Array.isArray(side)?side:[side,side];
   const n=labels.length;
   const cover=[0,1].map(axis=>labels.map((k,i)=>[0,1].map(r=>{
-    const len=k+(axis===0?r:1-r),line=new Int16Array(side+1);
+    const len=k+(axis===0?r:1-r),side=axis===0?wBoard:hBoard,line=new Int16Array(side+1);
     for(const p of positions[axis][i][r]){line[p]++;line[p+len]--}
     let total=0;
     for(let p=0;p<side;p++){total+=line[p];line[p]=total}
     return line;
   })));
   const cells=new Set();
-  for(let p=0;p<side;p++){cells.add(p);cells.add((side-1)*side+p);cells.add(p*side);cells.add(p*side+side-1)}
+  for(let p=0;p<Math.max(wBoard,hBoard);p++){
+    if(p<wBoard){cells.add(p);cells.add((hBoard-1)*wBoard+p)}
+    if(p<hBoard){cells.add(p*wBoard);cells.add(p*wBoard+wBoard-1)}
+  }
   for(let i=0;i<n;i++)if(poseCounts[i]===1){
     const r=positions[0][i][0].length&&positions[1][i][0].length?0:1;
     const x=positions[0][i][r][0],y=positions[1][i][r][0],w=labels[i]+r,h=labels[i]+1-r;
     for(const a of [x-1,x,x+w-1,x+w])for(const b of [y-1,y,y+h-1,y+h]){
-      if(a>=0&&b>=0&&a<side&&b<side)cells.add(b*side+a);
+      if(a>=0&&b>=0&&a<wBoard&&b<hBoard)cells.add(b*wBoard+a);
     }
   }
   let best=maximum+1,point=null;
   for(const p of cells){
-    const x=p%side,y=Math.floor(p/side);let total=0,guaranteed=false;
+    const x=p%wBoard,y=Math.floor(p/wBoard);let total=0,guaranteed=false;
     for(let i=0;i<n&&total<best;i++){
       let count=0;
       for(let r=0;r<2;r++)count+=cover[0][i][r][x]*cover[1][i][r][y];

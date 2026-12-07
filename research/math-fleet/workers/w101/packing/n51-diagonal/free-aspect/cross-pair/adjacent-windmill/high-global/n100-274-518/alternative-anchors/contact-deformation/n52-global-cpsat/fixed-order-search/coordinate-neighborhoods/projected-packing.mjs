@@ -1,5 +1,8 @@
 export function projectedPacking(labels, side, hints, radius, options = {}) {
-  if (labels.reduce((area,k)=>area+k*(k+1),0)!==side*side) throw Error("Inventory area mismatch");
+  const sides = Array.isArray(side) ? side : [side,side];
+  if (sides.length !== 2 || sides.some(s => !Number.isSafeInteger(s) || s <= 0)) throw Error("Invalid board dimensions");
+  if (labels.reduce((area,k)=>area+k*(k+1),0)!==sides[0]*sides[1]) throw Error("Inventory area mismatch");
+  side = Math.max(...sides);
   const range=(a,b)=>{a=Math.max(0,a);b=Math.min(side-1,b);return b<a?0n:((1n<<BigInt(b-a+1))-1n)<<BigInt(a)};
   const size=(i,r,axis)=>labels[i]+(axis===0?r:1-r);
   const n=labels.length, top=1n<<BigInt(side), limit=(top<<1n)-1n;
@@ -9,7 +12,7 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
   }
   const tileBits = labels.map((_,i) => 1n << BigInt(i));
   const domains=[0,1].map(axis=>labels.map((k,i)=>[0,1].map(r=>range(hints[i][axis+1]-radius,
-    Math.min(hints[i][axis+1]+radius,side-size(i,r,axis))))));
+    Math.min(hints[i][axis+1]+radius,sides[axis]-size(i,r,axis))))));
   if (options.initialDomains) {
     for (let a=0;a<2;a++) for (let i=0;i<n;i++) for (let r=0;r<2;r++) {
       domains[a][i][r] &= BigInt("0x" + options.initialDomains[a][i][r]);
@@ -60,6 +63,7 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
     return changed;
   }
   function buildLineGraph(transverse, canCover) {
+    const side=sides[transverse];
     const incoming = Array.from({length:side+1},()=>[]);
   for (let i=0;i<n;i++) for (let r=0;r<2;r++) {
     if (!canCover[i][r]) continue;
@@ -119,8 +123,8 @@ export function projectedPacking(labels, side, hints, radius, options = {}) {
   return {changed};
 }
 function signedCoordinateEdge(axis, cut, attainable) {
-  const target=cut===0?side:cut===side?-side:0;
-  const startBit=cut<side?1n<<BigInt(cut):0n,groups=[];
+  const target=cut===0?sides[1-axis]:cut===sides[axis]?-sides[1-axis]:0;
+  const startBit=cut<sides[axis]?1n<<BigInt(cut):0n,groups=[];
   for(let i=0;i<n;i++){
     const terms=new Set();
     for(let r=0;r<2;r++)if(domains[1-axis][i][r]){
@@ -160,14 +164,15 @@ function signedCoordinateEdge(axis, cut, attainable) {
     const b=sync();if(b.error){failure=b.error;break}changed ||= !!b.changed;
     for(let axis=0;axis<2&&!failure;axis++){
       if(options.signedSupports){
-        for(let cut=0;cut<=side;cut++){
+        for(let cut=0;cut<=sides[axis];cut++){
           const edge=signedCoordinateEdge(axis,cut,options.signedSupports);
           if(edge.error){failure=edge.error;break}
           if(edge.changed)changed=true;
         }
         if(failure)break;
       }
-      for(let pos=0;pos<side;pos++){
+      for(let pos=0;pos<sides[axis];pos++){
+        const top=1n<<BigInt(sides[1-axis]);
         if (options.endpointPaths) {
           const paths = pathConsistency(axis, pos);
           if (paths.error) { failure = paths.error; break; }
