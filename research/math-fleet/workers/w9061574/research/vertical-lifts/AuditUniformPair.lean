@@ -1,0 +1,2 @@
+import UniformSeventhPair
+#print axioms Erdos203Work.UniformSeventh.complete_pair
