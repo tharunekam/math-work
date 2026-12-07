@@ -71,6 +71,8 @@ def check_flags(f, op, trials, rng):
             for j in range(i+1,f.d+1):
                 if j>w[i]:
                     assert (j-i)*(w[j]-w[i])>=i
+                    assert (j-i)*(w[j]-j+1)>=i
+                    assert (w[i]-i+1)*(w[j]-w[i])>=i
                     checked += 1
         sample.append(w)
     return dict(flag_count=trials, nonvacuous_jumps=checked,

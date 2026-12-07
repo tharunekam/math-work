@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "f556714c8aefbff16fb9e27a498fdac0feffdc4025131f20aa7c8482536a5c6a",
+  "gitBlob": "ab3a91a6cb2e978c76d6fb416d3a1b416646f64a",
+  "oleanSHA256": "4a3d2b1afb67ebe5c85e65876d0a83b839e54757fa3502e63305a30f3d74489a",
+  "objectBytes": 12480,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "BilinearReturnSpacing.olean",
+      "BilinearReturnSpacing.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 3.28
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "BilinearReturnSpacingAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.BilinearReturnSpacing.separated : \u2200 {m n E : Nat} (w : Nat \u2192 Nat),\n  w m \u2264 m + E \u2192 w n \u2264 n + E \u2192 (w m < n \u2192 m \u2264 (n - m) * (w n - (n - 1))) \u2192 m + E < n \u2192 m \u2264 (n - m) * (E + 1)\n@Erdos41.BilinearReturnSpacing.leaders : \u2200 {M E : Nat} (a : Nat \u2192 Nat) (k : Nat),\n  M \u2264 a 0 \u2192\n    a k \u2264 2 * M \u2192\n      (\u2200 (i : Nat), i < k \u2192 M \u2264 (a (i + 1) - a i) * (E + 1)) \u2192\n        (\u2200 (i : Nat), i < k \u2192 a i \u2264 a (i + 1)) \u2192 k * M \u2264 M * (E + 1)\n'Erdos41.BilinearReturnSpacing.separated' depends on axioms: [propext, Quot.sound]\n'Erdos41.BilinearReturnSpacing.leaders' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 1.53
+  }
+}
