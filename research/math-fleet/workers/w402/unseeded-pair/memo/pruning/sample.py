@@ -1,23 +1,9 @@
 from pathlib import Path
+import argparse
 import hashlib,json,sys,time
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"iso-memo"))
-from verify_memo import MemoReplay,unpack
-from physical_replay import indices,remove_paths
 
 class StopSample(Exception):
     pass
-
-class Sample(MemoReplay):
-    def __init__(self,root,limit):
-        super().__init__((root/"case14.raw").read_bytes(),(root/"case14.bin").read_bytes(),
-            json.loads((root/"case14.json").read_bytes()),unpack((root/"case14.per").read_bytes()),14)
-        self.limit=limit
-        self.samples=[]
-    def node(self,graph):
-        if len(self.samples)>=self.limit:
-            raise StopSample()
-        self.samples.append((self.cursor,graph.copy(),self.tape[self.cursor]))
-        super().node(graph)
 
 def initial_targets(graph,pivot):
     degrees=[row.bit_count() for row in graph]
@@ -33,31 +19,53 @@ def initial_targets(graph,pivot):
         result|=1<<y
     return result
 
-def prune(graph,depth,vertex,used,targets,counters):
-    counters[0]+=1
-    if depth==0:
-        return targets&~(1<<vertex)
-    for next_vertex in indices(graph[vertex]):
-        if not targets:
-            return 0
-        if not used>>next_vertex&1:
-            targets=prune(graph,depth-1,next_vertex,used|(1<<next_vertex),targets,counters)
-    return targets
-
-def full_endpoints(graph,depth,vertex,used,counters,limit):
-    counters[0]+=1
-    if counters[0]>limit:
-        raise StopSample()
-    if depth==0:
-        return 1<<vertex
-    result=0
-    for next_vertex in indices(graph[vertex]&~used):
-        result|=full_endpoints(graph,depth-1,next_vertex,used|(1<<next_vertex),counters,limit)
-    return result
-
 def main():
-    here=Path(__file__).resolve().parent
-    root=here.parent/"iso-memo"
+    parser=argparse.ArgumentParser(description="Compare requested-endpoint pruning against the original certificate traversal.")
+    parser.add_argument("original",type=Path,help="Directory containing case14 inputs, verify_memo.py, and physical_replay.py")
+    parser.add_argument("--output",type=Path,default=Path(__file__).resolve().parent)
+    args=parser.parse_args()
+    root=args.original.resolve()
+    here=args.output.resolve()
+    here.mkdir(parents=True,exist_ok=True)
+    sys.path.insert(0,str(root))
+    from verify_memo import MemoReplay,unpack
+    from physical_replay import indices,remove_paths
+
+    def prune(graph,depth,vertex,used,targets,counters):
+        counters[0]+=1
+        if depth==0:
+            return targets&~(1<<vertex)
+        for next_vertex in indices(graph[vertex]):
+            if not targets:
+                return 0
+            if not used>>next_vertex&1:
+                targets=prune(graph,depth-1,next_vertex,used|(1<<next_vertex),targets,counters)
+        return targets
+
+    def full_endpoints(graph,depth,vertex,used,counters,limit):
+        counters[0]+=1
+        if counters[0]>limit:
+            raise StopSample()
+        if depth==0:
+            return 1<<vertex
+        result=0
+        for next_vertex in indices(graph[vertex]&~used):
+            result|=full_endpoints(graph,depth-1,next_vertex,used|(1<<next_vertex),counters,limit)
+        return result
+
+
+    class Sample(MemoReplay):
+        def __init__(self,root,limit):
+            super().__init__((root/"case14.raw").read_bytes(),(root/"case14.bin").read_bytes(),
+                json.loads((root/"case14.json").read_bytes()),unpack((root/"case14.per").read_bytes()),14)
+            self.limit=limit
+            self.samples=[]
+        def node(self,graph):
+            if len(self.samples)>=self.limit:
+                raise StopSample()
+            self.samples.append((self.cursor,graph.copy(),self.tape[self.cursor]))
+            super().node(graph)
+
     sample=Sample(root,128)
     try:
         sample.run()

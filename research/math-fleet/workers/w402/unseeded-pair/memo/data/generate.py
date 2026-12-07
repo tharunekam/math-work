@@ -1,7 +1,6 @@
 from pathlib import Path
+import argparse
 import hashlib,json,sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"iso-memo"))
-from verify_memo import unpack
 
 CHUNK_BYTES=256
 
@@ -16,8 +15,15 @@ def lookup(name,data):
     return f"noncomputable def {name} (index : Nat) : Nat :=\n  if index < {len(values)} then\n    {body}\n  else 0\n",values
 
 def main():
-    out=Path(__file__).resolve().parent
-    original=out.parent/"iso-memo"
+    parser=argparse.ArgumentParser(description="Reproduce the bounded-chunk Lean data from the original graph certificate.")
+    parser.add_argument("original",type=Path,help="Directory containing the original case14 streams, metadata, and verify_memo.py")
+    parser.add_argument("--output",type=Path,default=Path(__file__).resolve().parent)
+    args=parser.parse_args()
+    out=args.output.resolve()
+    original=args.original.resolve()
+    sys.path.insert(0,str(original))
+    from verify_memo import unpack
+    out.mkdir(parents=True,exist_ok=True)
     pivots=(original/"case14.bin").read_bytes()
     references=(original/"case14.per").read_bytes()
     aliases=unpack(references)
