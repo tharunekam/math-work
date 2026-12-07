@@ -1,0 +1,727 @@
+﻿2026-12-07T17:45:40.5065905Z Current runner version: '2.338.2'
+2026-12-07T17:45:40.5092329Z ##[group]Runner Image Provisioner
+2026-12-07T17:45:40.5093158Z Hosted Compute Agent
+2026-12-07T17:45:40.5093699Z Version: 20261111.635
+2026-12-07T17:45:40.5094249Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T17:45:40.5094886Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T17:45:40.5095457Z Worker ID: {9c12dca9-d1a1-47e3-bec1-18f6d130abb8}
+2026-12-07T17:45:40.5096112Z Region: eastus3
+2026-12-07T17:45:40.5096858Z Cloud: Azure
+2026-12-07T17:45:40.5097374Z ##[endgroup]
+2026-12-07T17:45:40.5098735Z ##[group]Operating System
+2026-12-07T17:45:40.5099361Z Microsoft Windows Server 2022
+2026-12-07T17:45:40.5099958Z 10.0.20348
+2026-12-07T17:45:40.5100570Z Datacenter
+2026-12-07T17:45:40.5101090Z ##[endgroup]
+2026-12-07T17:45:40.5101560Z ##[group]Runner Image
+2026-12-07T17:45:40.5102080Z Image: windows-2022
+2026-12-07T17:45:40.5102614Z Version: 20261129.381.1
+2026-12-07T17:45:40.5104412Z Included Software: https://github.com/actions/runner-images/blob/win22/20261129.381/images/windows/Windows2022-Readme.md
+2026-12-07T17:45:40.5106078Z Image Release: https://github.com/actions/runner-images/releases/tag/win22%2F20261129.381
+2026-12-07T17:45:40.5107107Z ##[endgroup]
+2026-12-07T17:45:40.5108323Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T17:45:40.5110442Z Contents: read
+2026-12-07T17:45:40.5111272Z Metadata: read
+2026-12-07T17:45:40.5111817Z ##[endgroup]
+2026-12-07T17:45:40.5113865Z Secret source: Actions
+2026-12-07T17:45:40.5114724Z Cache mode: write
+2026-12-07T17:45:40.5115305Z Prepare workflow directory
+2026-12-07T17:45:40.5447529Z Prepare all required actions
+2026-12-07T17:45:40.5515622Z Getting action download info
+2026-12-07T17:45:40.7688703Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T17:45:40.8674125Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-07T17:45:41.1336294Z Complete job name: native (0)
+2026-12-07T17:45:41.2662893Z ##[group]Run git config --global core.autocrlf false
+2026-12-07T17:45:41.2663991Z [36;1mgit config --global core.autocrlf false[0m
+2026-12-07T17:45:41.2664691Z [36;1mgit config --global core.longpaths true[0m
+2026-12-07T17:45:41.2814514Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:45:41.2815542Z ##[endgroup]
+2026-12-07T17:45:42.0382574Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-07T17:45:42.0384117Z with:
+2026-12-07T17:45:42.0384949Z   persist-credentials: false
+2026-12-07T17:45:42.0390088Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
+research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-charts
+research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projection
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+
+2026-12-07T17:45:42.0395393Z   repository: tharunekam/math-work
+2026-12-07T17:45:42.0402706Z   token: ***
+2026-12-07T17:45:42.0403445Z   ssh-strict: true
+2026-12-07T17:45:42.0404343Z   ssh-user: git
+2026-12-07T17:45:42.0405100Z   clean: true
+2026-12-07T17:45:42.0405899Z   sparse-checkout-cone-mode: true
+2026-12-07T17:45:42.0406851Z   fetch-depth: 1
+2026-12-07T17:45:42.0407753Z   fetch-tags: false
+2026-12-07T17:45:42.0408561Z   show-progress: true
+2026-12-07T17:45:42.0409359Z   lfs: false
+2026-12-07T17:45:42.0410131Z   submodules: false
+2026-12-07T17:45:42.0410920Z   set-safe-directory: true
+2026-12-07T17:45:42.0411831Z   allow-unsafe-pr-checkout: false
+2026-12-07T17:45:42.0412804Z ##[endgroup]
+2026-12-07T17:45:42.2503780Z Syncing repository: tharunekam/math-work
+2026-12-07T17:45:42.2506942Z ##[group]Getting Git version info
+2026-12-07T17:45:42.2508278Z Working directory is 'D:\a\math-work\math-work'
+2026-12-07T17:45:42.3249370Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:45:42.3538091Z git version 2.56.1.windows.1
+2026-12-07T17:45:42.3578633Z ##[endgroup]
+2026-12-07T17:45:42.3592305Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\276d8663-74ce-4056-8d37-5495bc762db7\.gitconfig'
+2026-12-07T17:45:42.3614426Z Temporarily overriding HOME='D:\a\_temp\276d8663-74ce-4056-8d37-5495bc762db7' before making global git config changes
+2026-12-07T17:45:42.3617056Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:45:42.3624313Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work
+2026-12-07T17:45:42.3929483Z Deleting the contents of 'D:\a\math-work\math-work'
+2026-12-07T17:45:42.3934758Z ##[group]Initializing the repository
+2026-12-07T17:45:42.3944256Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\math-work\math-work
+2026-12-07T17:45:42.4607662Z Initialized empty Git repository in D:/a/math-work/math-work/.git/
+2026-12-07T17:45:42.4649220Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/tharunekam/math-work
+2026-12-07T17:45:42.5390254Z ##[endgroup]
+2026-12-07T17:45:42.5391760Z ##[group]Disabling automatic garbage collection
+2026-12-07T17:45:42.5399705Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-07T17:45:42.5832592Z ##[endgroup]
+2026-12-07T17:45:42.5834274Z ##[group]Setting up auth
+2026-12-07T17:45:42.5850560Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:45:42.6190956Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:45:43.8141850Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:45:43.8452056Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:45:44.3608489Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:45:44.3927385Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:45:44.8836304Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-07T17:45:44.9146765Z ##[endgroup]
+2026-12-07T17:45:44.9147824Z ##[group]Fetching the repository
+2026-12-07T17:45:44.9160399Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +5d3a80226b8dff7ce4e6081e89ccddec115f6eb8:refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-07T17:45:45.7297335Z From https://github.com/tharunekam/math-work
+2026-12-07T17:45:45.7299606Z  * [new ref]         5d3a80226b8dff7ce4e6081e89ccddec115f6eb8 -> origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-07T17:45:45.7336017Z ##[endgroup]
+2026-12-07T17:45:45.7336925Z ##[group]Determining the checkout info
+2026-12-07T17:45:45.7339149Z ##[endgroup]
+2026-12-07T17:45:45.7340056Z ##[group]Setting up sparse checkout
+2026-12-07T17:45:45.7350982Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/finite research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-charts research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projection research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+2026-12-07T17:45:45.7822035Z ##[endgroup]
+2026-12-07T17:45:45.7822806Z ##[group]Checking out the ref
+2026-12-07T17:45:45.7835676Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B evidence/erdos-132-w50-extreme-layer-count refs/remotes/origin/evidence/erdos-132-w50-extreme-layer-count
+2026-12-07T17:45:46.8351149Z Switched to a new branch 'evidence/erdos-132-w50-extreme-layer-count'
+2026-12-07T17:45:46.8408137Z branch 'evidence/erdos-132-w50-extreme-layer-count' set up to track 'origin/evidence/erdos-132-w50-extreme-layer-count'.
+2026-12-07T17:45:46.8462115Z ##[endgroup]
+2026-12-07T17:45:46.8863319Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-07T17:45:46.9144626Z 5d3a80226b8dff7ce4e6081e89ccddec115f6eb8
+2026-12-07T17:45:46.9181425Z ##[group]Removing auth
+2026-12-07T17:45:46.9190910Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:45:46.9495436Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:45:47.4607112Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:45:47.4879035Z http.https://github.com/.extraheader
+2026-12-07T17:45:47.4915250Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T17:45:47.5227500Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:45:48.0238712Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:45:48.0547660Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:45:48.5550480Z ##[endgroup]
+2026-12-07T17:45:48.5833079Z ##[group]Run $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+2026-12-07T17:45:48.5833818Z [36;1m$archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"[0m
+2026-12-07T17:45:48.5834691Z [36;1mcurl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive[0m
+2026-12-07T17:45:48.5835456Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-07T17:45:48.5835921Z [36;1m$actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()[0m
+2026-12-07T17:45:48.5836655Z [36;1mif ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }[0m
+2026-12-07T17:45:48.5837347Z [36;1mWrite-Host "Verified release SHA256 $actual"[0m
+2026-12-07T17:45:48.5837797Z [36;1m7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6[0m
+2026-12-07T17:45:48.5838372Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-07T17:45:48.5838827Z [36;1m$native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"[0m
+2026-12-07T17:45:48.5839338Z [36;1m$native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append[0m
+2026-12-07T17:45:48.5840189Z [36;1m& "$native\lean.exe" --version[0m
+2026-12-07T17:45:48.5840572Z [36;1mif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }[0m
+2026-12-07T17:45:48.5880182Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:45:48.5880607Z ##[endgroup]
+2026-12-07T17:45:52.2372868Z Verified release SHA256 c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d
+2026-12-07T17:46:21.0652622Z Everything is Ok
+2026-12-07T17:46:21.0654417Z 
+2026-12-07T17:46:21.0656804Z Folders: 624
+2026-12-07T17:46:21.0658778Z Files: 17502
+2026-12-07T17:46:21.0660606Z Size:       3214049530
+2026-12-07T17:46:21.0661557Z Compressed: 842456015
+2026-12-07T17:46:21.1518680Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-07T17:46:21.1981261Z ##[group]Run python "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-integral-projective-normalization.py" 0
+2026-12-07T17:46:21.1982481Z [36;1mpython "research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-integral-projective-normalization.py" 0[0m
+2026-12-07T17:46:21.2022399Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-07T17:46:21.2022800Z ##[endgroup]
+2026-12-07T17:46:22.8051853Z + lean -j1 -o ReflectedSparseCore.olean ReflectedSparseCore.lean
+2026-12-07T17:46:23.3599525Z 
+2026-12-07T17:46:23.3714330Z + lean -j1 -o ReflectedGramCore.olean ReflectedGramCore.lean
+2026-12-07T17:46:23.9365961Z 
+2026-12-07T17:46:23.9377071Z + lean -j1 -o NineSpectrumCore.olean NineSpectrumCore.lean
+2026-12-07T17:46:24.7732401Z 
+2026-12-07T17:46:24.7741751Z + lean -j1 -o IntegralAnchor.olean IntegralAnchor.lean
+2026-12-07T17:46:25.4702682Z 'Erdos132.IntegralAnchor.covers_center' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:46:25.4703814Z 'Erdos132.IntegralAnchor.covers_generated' depends on axioms: [propext, Quot.sound]
+2026-12-07T17:46:25.4704271Z 
+2026-12-07T17:46:25.4714592Z + lean -j1 -o IntegralProjection.olean IntegralProjection.lean
+2026-12-07T17:46:26.0338664Z 
+2026-12-07T17:46:26.0668315Z + lean -j1 -o IntegralProjectionPage00.olean IntegralProjectionPage00.lean
+2026-12-07T17:46:27.3285790Z 'Erdos132.IntegralProjection.Page00.row1_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3286770Z 'Erdos132.IntegralProjection.Page00.row2_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3287724Z 'Erdos132.IntegralProjection.Page00.row3_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3288644Z 'Erdos132.IntegralProjection.Page00.row4_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3289675Z 'Erdos132.IntegralProjection.Page00.row5_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3291413Z 'Erdos132.IntegralProjection.Page00.row6_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3293148Z 'Erdos132.IntegralProjection.Page00.row7_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3295066Z 'Erdos132.IntegralProjection.Page00.row13_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3296959Z 'Erdos132.IntegralProjection.Page00.row15_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3298835Z 'Erdos132.IntegralProjection.Page00.row16_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3299807Z 'Erdos132.IntegralProjection.Page00.row19_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3300596Z 'Erdos132.IntegralProjection.Page00.row20_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3301480Z 'Erdos132.IntegralProjection.Page00.row21_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3302318Z 'Erdos132.IntegralProjection.Page00.row22_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3303156Z 'Erdos132.IntegralProjection.Page00.row24_checked' depends on axioms: [propext]
+2026-12-07T17:46:27.3303658Z 
+2026-12-07T17:46:27.3310921Z + lean -j1 -o IntegralProjectionPage01.olean IntegralProjectionPage01.lean
+2026-12-07T17:46:28.6192359Z 'Erdos132.IntegralProjection.Page01.row25_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6193182Z 'Erdos132.IntegralProjection.Page01.row27_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6193893Z 'Erdos132.IntegralProjection.Page01.row28_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6194603Z 'Erdos132.IntegralProjection.Page01.row29_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6195253Z 'Erdos132.IntegralProjection.Page01.row30_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6195922Z 'Erdos132.IntegralProjection.Page01.row35_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6196574Z 'Erdos132.IntegralProjection.Page01.row36_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6197560Z 'Erdos132.IntegralProjection.Page01.row40_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6200083Z 'Erdos132.IntegralProjection.Page01.row42_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6200678Z 'Erdos132.IntegralProjection.Page01.row44_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6201271Z 'Erdos132.IntegralProjection.Page01.row50_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6201830Z 'Erdos132.IntegralProjection.Page01.row53_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6202372Z 'Erdos132.IntegralProjection.Page01.row54_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6202927Z 'Erdos132.IntegralProjection.Page01.row55_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6203468Z 'Erdos132.IntegralProjection.Page01.row56_checked' depends on axioms: [propext]
+2026-12-07T17:46:28.6203797Z 
+2026-12-07T17:46:28.6205637Z + lean -j1 -o IntegralProjectionPage02.olean IntegralProjectionPage02.lean
+2026-12-07T17:46:29.8095401Z 'Erdos132.IntegralProjection.Page02.row58_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8096232Z 'Erdos132.IntegralProjection.Page02.row59_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8096893Z 'Erdos132.IntegralProjection.Page02.row60_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8097555Z 'Erdos132.IntegralProjection.Page02.row63_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8098142Z 'Erdos132.IntegralProjection.Page02.row64_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8098736Z 'Erdos132.IntegralProjection.Page02.row65_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8099374Z 'Erdos132.IntegralProjection.Page02.row67_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8099948Z 'Erdos132.IntegralProjection.Page02.row71_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8100506Z 'Erdos132.IntegralProjection.Page02.row72_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8101061Z 'Erdos132.IntegralProjection.Page02.row74_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8101595Z 'Erdos132.IntegralProjection.Page02.row75_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8102178Z 'Erdos132.IntegralProjection.Page02.row76_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8102725Z 'Erdos132.IntegralProjection.Page02.row77_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8103270Z 'Erdos132.IntegralProjection.Page02.row78_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8103837Z 'Erdos132.IntegralProjection.Page02.row81_checked' depends on axioms: [propext]
+2026-12-07T17:46:29.8104142Z 
+2026-12-07T17:46:29.8110010Z + lean -j1 -o IntegralProjectionPage03.olean IntegralProjectionPage03.lean
+2026-12-07T17:46:31.0818873Z 'Erdos132.IntegralProjection.Page03.row82_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0819800Z 'Erdos132.IntegralProjection.Page03.row84_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0820498Z 'Erdos132.IntegralProjection.Page03.row85_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0821230Z 'Erdos132.IntegralProjection.Page03.row86_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0821907Z 'Erdos132.IntegralProjection.Page03.row88_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0822556Z 'Erdos132.IntegralProjection.Page03.row89_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0823239Z 'Erdos132.IntegralProjection.Page03.row90_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0823834Z 'Erdos132.IntegralProjection.Page03.row94_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0824474Z 'Erdos132.IntegralProjection.Page03.row95_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0825052Z 'Erdos132.IntegralProjection.Page03.row99_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0825616Z 'Erdos132.IntegralProjection.Page03.row100_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0826181Z 'Erdos132.IntegralProjection.Page03.row101_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0827849Z 'Erdos132.IntegralProjection.Page03.row104_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0828794Z 'Erdos132.IntegralProjection.Page03.row105_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0829411Z 'Erdos132.IntegralProjection.Page03.row106_checked' depends on axioms: [propext]
+2026-12-07T17:46:31.0829761Z 
+2026-12-07T17:46:31.0832967Z + lean -j1 -o IntegralProjectionPage04.olean IntegralProjectionPage04.lean
+2026-12-07T17:46:32.3483803Z 'Erdos132.IntegralProjection.Page04.row107_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3484578Z 'Erdos132.IntegralProjection.Page04.row108_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3485303Z 'Erdos132.IntegralProjection.Page04.row112_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3485979Z 'Erdos132.IntegralProjection.Page04.row115_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3486694Z 'Erdos132.IntegralProjection.Page04.row116_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3487355Z 'Erdos132.IntegralProjection.Page04.row118_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3487982Z 'Erdos132.IntegralProjection.Page04.row119_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3488606Z 'Erdos132.IntegralProjection.Page04.row120_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3489173Z 'Erdos132.IntegralProjection.Page04.row121_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3489718Z 'Erdos132.IntegralProjection.Page04.row122_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3490317Z 'Erdos132.IntegralProjection.Page04.row125_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3490842Z 'Erdos132.IntegralProjection.Page04.row127_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3491399Z 'Erdos132.IntegralProjection.Page04.row128_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3491946Z 'Erdos132.IntegralProjection.Page04.row129_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3492499Z 'Erdos132.IntegralProjection.Page04.row130_checked' depends on axioms: [propext]
+2026-12-07T17:46:32.3492855Z 
+2026-12-07T17:46:32.3498193Z + lean -j1 -o IntegralProjectionPage05.olean IntegralProjectionPage05.lean
+2026-12-07T17:46:33.5404363Z 'Erdos132.IntegralProjection.Page05.row131_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5405152Z 'Erdos132.IntegralProjection.Page05.row132_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5405921Z 'Erdos132.IntegralProjection.Page05.row134_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5406599Z 'Erdos132.IntegralProjection.Page05.row135_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5407273Z 'Erdos132.IntegralProjection.Page05.row137_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5407962Z 'Erdos132.IntegralProjection.Page05.row138_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5408638Z 'Erdos132.IntegralProjection.Page05.row139_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5409360Z 'Erdos132.IntegralProjection.Page05.row140_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5410043Z 'Erdos132.IntegralProjection.Page05.row141_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5410621Z 'Erdos132.IntegralProjection.Page05.row142_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5411203Z 'Erdos132.IntegralProjection.Page05.row145_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5411757Z 'Erdos132.IntegralProjection.Page05.row146_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5412301Z 'Erdos132.IntegralProjection.Page05.row147_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5412911Z 'Erdos132.IntegralProjection.Page05.row148_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5413464Z 'Erdos132.IntegralProjection.Page05.row149_checked' depends on axioms: [propext]
+2026-12-07T17:46:33.5413779Z 
+2026-12-07T17:46:33.5426054Z + lean -j1 -o IntegralProjectionPage06.olean IntegralProjectionPage06.lean
+2026-12-07T17:46:34.7092467Z 'Erdos132.IntegralProjection.Page06.row150_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7093707Z 'Erdos132.IntegralProjection.Page06.row151_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7094403Z 'Erdos132.IntegralProjection.Page06.row152_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7095096Z 'Erdos132.IntegralProjection.Page06.row153_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7095793Z 'Erdos132.IntegralProjection.Page06.row154_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7096439Z 'Erdos132.IntegralProjection.Page06.row155_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7097126Z 'Erdos132.IntegralProjection.Page06.row156_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7097783Z 'Erdos132.IntegralProjection.Page06.row158_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7098422Z 'Erdos132.IntegralProjection.Page06.row160_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7098984Z 'Erdos132.IntegralProjection.Page06.row161_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7099527Z 'Erdos132.IntegralProjection.Page06.row163_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7100077Z 'Erdos132.IntegralProjection.Page06.row164_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7100605Z 'Erdos132.IntegralProjection.Page06.row165_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7101185Z 'Erdos132.IntegralProjection.Page06.row166_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7101760Z 'Erdos132.IntegralProjection.Page06.row167_checked' depends on axioms: [propext]
+2026-12-07T17:46:34.7102113Z 
+2026-12-07T17:46:34.7114054Z + lean -j1 -o IntegralProjectionPage07.olean IntegralProjectionPage07.lean
+2026-12-07T17:46:35.9453081Z 'Erdos132.IntegralProjection.Page07.row168_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9454123Z 'Erdos132.IntegralProjection.Page07.row169_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9454828Z 'Erdos132.IntegralProjection.Page07.row170_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9455547Z 'Erdos132.IntegralProjection.Page07.row172_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9456206Z 'Erdos132.IntegralProjection.Page07.row173_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9456815Z 'Erdos132.IntegralProjection.Page07.row174_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9457475Z 'Erdos132.IntegralProjection.Page07.row175_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9458113Z 'Erdos132.IntegralProjection.Page07.row176_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9458702Z 'Erdos132.IntegralProjection.Page07.row177_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9459303Z 'Erdos132.IntegralProjection.Page07.row182_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9459891Z 'Erdos132.IntegralProjection.Page07.row184_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9460467Z 'Erdos132.IntegralProjection.Page07.row185_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9461026Z 'Erdos132.IntegralProjection.Page07.row186_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9461571Z 'Erdos132.IntegralProjection.Page07.row187_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9462146Z 'Erdos132.IntegralProjection.Page07.row189_checked' depends on axioms: [propext]
+2026-12-07T17:46:35.9462492Z 
+2026-12-07T17:46:35.9468626Z + lean -j1 -o IntegralProjectionPage08.olean IntegralProjectionPage08.lean
+2026-12-07T17:46:37.1839904Z 'Erdos132.IntegralProjection.Page08.row190_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1841179Z 'Erdos132.IntegralProjection.Page08.row191_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1841944Z 'Erdos132.IntegralProjection.Page08.row192_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1842616Z 'Erdos132.IntegralProjection.Page08.row193_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1843477Z 'Erdos132.IntegralProjection.Page08.row194_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1845796Z 'Erdos132.IntegralProjection.Page08.row195_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1847267Z 'Erdos132.IntegralProjection.Page08.row196_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1848657Z 'Erdos132.IntegralProjection.Page08.row197_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1849487Z 'Erdos132.IntegralProjection.Page08.row198_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1850062Z 'Erdos132.IntegralProjection.Page08.row199_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1850619Z 'Erdos132.IntegralProjection.Page08.row200_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1851194Z 'Erdos132.IntegralProjection.Page08.row201_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1851742Z 'Erdos132.IntegralProjection.Page08.row202_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1852294Z 'Erdos132.IntegralProjection.Page08.row203_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1852854Z 'Erdos132.IntegralProjection.Page08.row204_checked' depends on axioms: [propext]
+2026-12-07T17:46:37.1853192Z 
+2026-12-07T17:46:37.1863313Z + lean -j1 -o IntegralProjectionPage09.olean IntegralProjectionPage09.lean
+2026-12-07T17:46:38.4241799Z 'Erdos132.IntegralProjection.Page09.row205_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4242753Z 'Erdos132.IntegralProjection.Page09.row207_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4243520Z 'Erdos132.IntegralProjection.Page09.row208_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4244131Z 'Erdos132.IntegralProjection.Page09.row209_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4244742Z 'Erdos132.IntegralProjection.Page09.row210_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4245387Z 'Erdos132.IntegralProjection.Page09.row211_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4245968Z 'Erdos132.IntegralProjection.Page09.row214_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4246591Z 'Erdos132.IntegralProjection.Page09.row215_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4247156Z 'Erdos132.IntegralProjection.Page09.row218_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4247690Z 'Erdos132.IntegralProjection.Page09.row220_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4248242Z 'Erdos132.IntegralProjection.Page09.row221_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4248789Z 'Erdos132.IntegralProjection.Page09.row222_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4249349Z 'Erdos132.IntegralProjection.Page09.row224_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4249953Z 'Erdos132.IntegralProjection.Page09.row226_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4250501Z 'Erdos132.IntegralProjection.Page09.row227_checked' depends on axioms: [propext]
+2026-12-07T17:46:38.4250826Z 
+2026-12-07T17:46:38.4259575Z + lean -j1 -o IntegralProjectionPage10.olean IntegralProjectionPage10.lean
+2026-12-07T17:46:39.6329290Z 'Erdos132.IntegralProjection.Page10.row228_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6330303Z 'Erdos132.IntegralProjection.Page10.row229_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6331096Z 'Erdos132.IntegralProjection.Page10.row230_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6331760Z 'Erdos132.IntegralProjection.Page10.row231_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6332360Z 'Erdos132.IntegralProjection.Page10.row232_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6332964Z 'Erdos132.IntegralProjection.Page10.row233_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6333564Z 'Erdos132.IntegralProjection.Page10.row234_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6334208Z 'Erdos132.IntegralProjection.Page10.row235_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6334806Z 'Erdos132.IntegralProjection.Page10.row236_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6335712Z 'Erdos132.IntegralProjection.Page10.row237_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6337172Z 'Erdos132.IntegralProjection.Page10.row238_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6337731Z 'Erdos132.IntegralProjection.Page10.row240_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6338290Z 'Erdos132.IntegralProjection.Page10.row241_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6338849Z 'Erdos132.IntegralProjection.Page10.row243_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6339418Z 'Erdos132.IntegralProjection.Page10.row244_checked' depends on axioms: [propext]
+2026-12-07T17:46:39.6339747Z 
+2026-12-07T17:46:39.6345476Z + lean -j1 -o IntegralProjectionPage11.olean IntegralProjectionPage11.lean
+2026-12-07T17:46:40.8871086Z 'Erdos132.IntegralProjection.Page11.row245_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8871919Z 'Erdos132.IntegralProjection.Page11.row247_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8872792Z 'Erdos132.IntegralProjection.Page11.row248_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8873511Z 'Erdos132.IntegralProjection.Page11.row250_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8874310Z 'Erdos132.IntegralProjection.Page11.row251_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8874988Z 'Erdos132.IntegralProjection.Page11.row252_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8875658Z 'Erdos132.IntegralProjection.Page11.row254_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8876329Z 'Erdos132.IntegralProjection.Page11.row255_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8876932Z 'Erdos132.IntegralProjection.Page11.row256_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8877500Z 'Erdos132.IntegralProjection.Page11.row258_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8878079Z 'Erdos132.IntegralProjection.Page11.row259_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8878644Z 'Erdos132.IntegralProjection.Page11.row260_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8879220Z 'Erdos132.IntegralProjection.Page11.row261_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8879781Z 'Erdos132.IntegralProjection.Page11.row262_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8880327Z 'Erdos132.IntegralProjection.Page11.row264_checked' depends on axioms: [propext]
+2026-12-07T17:46:40.8880701Z 
+2026-12-07T17:46:40.8888626Z + lean -j1 -o IntegralProjectionPage12.olean IntegralProjectionPage12.lean
+2026-12-07T17:46:42.1387308Z 'Erdos132.IntegralProjection.Page12.row265_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1388145Z 'Erdos132.IntegralProjection.Page12.row266_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1388861Z 'Erdos132.IntegralProjection.Page12.row269_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1389553Z 'Erdos132.IntegralProjection.Page12.row270_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1390212Z 'Erdos132.IntegralProjection.Page12.row272_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1390832Z 'Erdos132.IntegralProjection.Page12.row273_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1391434Z 'Erdos132.IntegralProjection.Page12.row275_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1392117Z 'Erdos132.IntegralProjection.Page12.row276_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1392785Z 'Erdos132.IntegralProjection.Page12.row277_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1393365Z 'Erdos132.IntegralProjection.Page12.row278_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1393923Z 'Erdos132.IntegralProjection.Page12.row279_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1394463Z 'Erdos132.IntegralProjection.Page12.row280_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1394990Z 'Erdos132.IntegralProjection.Page12.row281_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1396630Z 'Erdos132.IntegralProjection.Page12.row282_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1397362Z 'Erdos132.IntegralProjection.Page12.row283_checked' depends on axioms: [propext]
+2026-12-07T17:46:42.1397659Z 
+2026-12-07T17:46:42.1404458Z + lean -j1 -o IntegralProjectionPage13.olean IntegralProjectionPage13.lean
+2026-12-07T17:46:43.3125501Z 'Erdos132.IntegralProjection.Page13.row284_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3126588Z 'Erdos132.IntegralProjection.Page13.row287_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3127529Z 'Erdos132.IntegralProjection.Page13.row289_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3128426Z 'Erdos132.IntegralProjection.Page13.row290_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3129148Z 'Erdos132.IntegralProjection.Page13.row291_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3129888Z 'Erdos132.IntegralProjection.Page13.row292_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3130606Z 'Erdos132.IntegralProjection.Page13.row293_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3131781Z 'Erdos132.IntegralProjection.Page13.row294_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3132464Z 'Erdos132.IntegralProjection.Page13.row295_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3133067Z 'Erdos132.IntegralProjection.Page13.row296_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3133611Z 'Erdos132.IntegralProjection.Page13.row297_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3134172Z 'Erdos132.IntegralProjection.Page13.row298_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3134736Z 'Erdos132.IntegralProjection.Page13.row299_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3135303Z 'Erdos132.IntegralProjection.Page13.row300_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3135871Z 'Erdos132.IntegralProjection.Page13.row301_checked' depends on axioms: [propext]
+2026-12-07T17:46:43.3136220Z 
+2026-12-07T17:46:43.3147625Z + lean -j1 -o IntegralProjectionPage14.olean IntegralProjectionPage14.lean
+2026-12-07T17:46:44.5215022Z 'Erdos132.IntegralProjection.Page14.row302_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5216157Z 'Erdos132.IntegralProjection.Page14.row303_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5217088Z 'Erdos132.IntegralProjection.Page14.row305_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5218066Z 'Erdos132.IntegralProjection.Page14.row306_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5219233Z 'Erdos132.IntegralProjection.Page14.row307_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5220581Z 'Erdos132.IntegralProjection.Page14.row308_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5221579Z 'Erdos132.IntegralProjection.Page14.row310_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5222585Z 'Erdos132.IntegralProjection.Page14.row311_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5223641Z 'Erdos132.IntegralProjection.Page14.row312_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5224704Z 'Erdos132.IntegralProjection.Page14.row313_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5225729Z 'Erdos132.IntegralProjection.Page14.row314_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5226758Z 'Erdos132.IntegralProjection.Page14.row315_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5227779Z 'Erdos132.IntegralProjection.Page14.row316_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5228760Z 'Erdos132.IntegralProjection.Page14.row317_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5229666Z 'Erdos132.IntegralProjection.Page14.row318_checked' depends on axioms: [propext]
+2026-12-07T17:46:44.5230231Z 
+2026-12-07T17:46:44.5240019Z + lean -j1 -o IntegralProjectionPage15.olean IntegralProjectionPage15.lean
+2026-12-07T17:46:45.7122140Z 'Erdos132.IntegralProjection.Page15.row322_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7122957Z 'Erdos132.IntegralProjection.Page15.row323_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7124182Z 'Erdos132.IntegralProjection.Page15.row325_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7124899Z 'Erdos132.IntegralProjection.Page15.row326_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7125560Z 'Erdos132.IntegralProjection.Page15.row327_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7126206Z 'Erdos132.IntegralProjection.Page15.row328_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7126856Z 'Erdos132.IntegralProjection.Page15.row329_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7127522Z 'Erdos132.IntegralProjection.Page15.row331_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7128112Z 'Erdos132.IntegralProjection.Page15.row332_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7128695Z 'Erdos132.IntegralProjection.Page15.row333_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7129290Z 'Erdos132.IntegralProjection.Page15.row334_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7129849Z 'Erdos132.IntegralProjection.Page15.row335_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7130395Z 'Erdos132.IntegralProjection.Page15.row336_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7130983Z 'Erdos132.IntegralProjection.Page15.row337_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7131557Z 'Erdos132.IntegralProjection.Page15.row338_checked' depends on axioms: [propext]
+2026-12-07T17:46:45.7131916Z 
+2026-12-07T17:46:45.7140284Z + lean -j1 -o IntegralProjectionPage16.olean IntegralProjectionPage16.lean
+2026-12-07T17:46:46.9543085Z 'Erdos132.IntegralProjection.Page16.row340_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9543996Z 'Erdos132.IntegralProjection.Page16.row341_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9544654Z 'Erdos132.IntegralProjection.Page16.row342_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9545253Z 'Erdos132.IntegralProjection.Page16.row343_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9545922Z 'Erdos132.IntegralProjection.Page16.row346_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9546572Z 'Erdos132.IntegralProjection.Page16.row347_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9547212Z 'Erdos132.IntegralProjection.Page16.row348_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9547808Z 'Erdos132.IntegralProjection.Page16.row350_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9548364Z 'Erdos132.IntegralProjection.Page16.row352_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9548913Z 'Erdos132.IntegralProjection.Page16.row353_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9549463Z 'Erdos132.IntegralProjection.Page16.row354_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9550007Z 'Erdos132.IntegralProjection.Page16.row355_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9550571Z 'Erdos132.IntegralProjection.Page16.row357_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9551102Z 'Erdos132.IntegralProjection.Page16.row360_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9551665Z 'Erdos132.IntegralProjection.Page16.row361_checked' depends on axioms: [propext]
+2026-12-07T17:46:46.9551975Z 
+2026-12-07T17:46:46.9561737Z + lean -j1 -o IntegralProjectionPage17.olean IntegralProjectionPage17.lean
+2026-12-07T17:46:48.1741657Z 'Erdos132.IntegralProjection.Page17.row362_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1742583Z 'Erdos132.IntegralProjection.Page17.row363_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1743306Z 'Erdos132.IntegralProjection.Page17.row365_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1744008Z 'Erdos132.IntegralProjection.Page17.row367_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1744822Z 'Erdos132.IntegralProjection.Page17.row370_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1745496Z 'Erdos132.IntegralProjection.Page17.row371_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1746451Z 'Erdos132.IntegralProjection.Page17.row372_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1747206Z 'Erdos132.IntegralProjection.Page17.row373_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1747755Z 'Erdos132.IntegralProjection.Page17.row375_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1748302Z 'Erdos132.IntegralProjection.Page17.row376_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1748848Z 'Erdos132.IntegralProjection.Page17.row377_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1749381Z 'Erdos132.IntegralProjection.Page17.row379_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1749941Z 'Erdos132.IntegralProjection.Page17.row380_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1750485Z 'Erdos132.IntegralProjection.Page17.row381_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1751082Z 'Erdos132.IntegralProjection.Page17.row385_checked' depends on axioms: [propext]
+2026-12-07T17:46:48.1751398Z 
+2026-12-07T17:46:48.1760938Z + lean -j1 -o IntegralProjectionPage18.olean IntegralProjectionPage18.lean
+2026-12-07T17:46:49.4657507Z 'Erdos132.IntegralProjection.Page18.row386_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4658399Z 'Erdos132.IntegralProjection.Page18.row387_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4659196Z 'Erdos132.IntegralProjection.Page18.row388_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4659919Z 'Erdos132.IntegralProjection.Page18.row389_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4660612Z 'Erdos132.IntegralProjection.Page18.row390_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4661284Z 'Erdos132.IntegralProjection.Page18.row391_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4661937Z 'Erdos132.IntegralProjection.Page18.row392_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4662612Z 'Erdos132.IntegralProjection.Page18.row393_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4663292Z 'Erdos132.IntegralProjection.Page18.row394_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4663910Z 'Erdos132.IntegralProjection.Page18.row395_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4664630Z 'Erdos132.IntegralProjection.Page18.row396_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4665184Z 'Erdos132.IntegralProjection.Page18.row397_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4665750Z 'Erdos132.IntegralProjection.Page18.row398_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4666300Z 'Erdos132.IntegralProjection.Page18.row399_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4666850Z 'Erdos132.IntegralProjection.Page18.row400_checked' depends on axioms: [propext]
+2026-12-07T17:46:49.4667198Z 
+2026-12-07T17:46:49.4677395Z + lean -j1 -o IntegralProjectionPage19.olean IntegralProjectionPage19.lean
+2026-12-07T17:46:50.6323353Z 'Erdos132.IntegralProjection.Page19.row401_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6324215Z 'Erdos132.IntegralProjection.Page19.row402_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6324967Z 'Erdos132.IntegralProjection.Page19.row403_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6325676Z 'Erdos132.IntegralProjection.Page19.row404_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6326334Z 'Erdos132.IntegralProjection.Page19.row405_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6326980Z 'Erdos132.IntegralProjection.Page19.row406_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6327662Z 'Erdos132.IntegralProjection.Page19.row407_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6328311Z 'Erdos132.IntegralProjection.Page19.row409_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6328947Z 'Erdos132.IntegralProjection.Page19.row410_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6329497Z 'Erdos132.IntegralProjection.Page19.row411_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6330054Z 'Erdos132.IntegralProjection.Page19.row412_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6331716Z 'Erdos132.IntegralProjection.Page19.row413_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6332283Z 'Erdos132.IntegralProjection.Page19.row414_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6332886Z 'Erdos132.IntegralProjection.Page19.row415_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6333426Z 'Erdos132.IntegralProjection.Page19.row416_checked' depends on axioms: [propext]
+2026-12-07T17:46:50.6333725Z 
+2026-12-07T17:46:50.6342982Z + lean -j1 -o IntegralProjectionPage20.olean IntegralProjectionPage20.lean
+2026-12-07T17:46:51.8629477Z 'Erdos132.IntegralProjection.Page20.row417_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8630479Z 'Erdos132.IntegralProjection.Page20.row419_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8631152Z 'Erdos132.IntegralProjection.Page20.row421_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8631837Z 'Erdos132.IntegralProjection.Page20.row422_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8632558Z 'Erdos132.IntegralProjection.Page20.row423_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8633137Z 'Erdos132.IntegralProjection.Page20.row424_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8633773Z 'Erdos132.IntegralProjection.Page20.row425_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8634406Z 'Erdos132.IntegralProjection.Page20.row426_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8634958Z 'Erdos132.IntegralProjection.Page20.row427_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8635499Z 'Erdos132.IntegralProjection.Page20.row428_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8636050Z 'Erdos132.IntegralProjection.Page20.row429_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8636722Z 'Erdos132.IntegralProjection.Page20.row430_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8637370Z 'Erdos132.IntegralProjection.Page20.row432_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8637955Z 'Erdos132.IntegralProjection.Page20.row433_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8638581Z 'Erdos132.IntegralProjection.Page20.row434_checked' depends on axioms: [propext]
+2026-12-07T17:46:51.8638892Z 
+2026-12-07T17:46:51.8647969Z + lean -j1 -o IntegralProjectionPage21.olean IntegralProjectionPage21.lean
+2026-12-07T17:46:53.0940539Z 'Erdos132.IntegralProjection.Page21.row435_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0941461Z 'Erdos132.IntegralProjection.Page21.row436_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0942101Z 'Erdos132.IntegralProjection.Page21.row437_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0942735Z 'Erdos132.IntegralProjection.Page21.row439_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0943358Z 'Erdos132.IntegralProjection.Page21.row440_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0943942Z 'Erdos132.IntegralProjection.Page21.row442_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0944584Z 'Erdos132.IntegralProjection.Page21.row443_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0945219Z 'Erdos132.IntegralProjection.Page21.row444_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0945867Z 'Erdos132.IntegralProjection.Page21.row445_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0946457Z 'Erdos132.IntegralProjection.Page21.row446_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0947027Z 'Erdos132.IntegralProjection.Page21.row449_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0947616Z 'Erdos132.IntegralProjection.Page21.row451_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0948173Z 'Erdos132.IntegralProjection.Page21.row452_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0948713Z 'Erdos132.IntegralProjection.Page21.row454_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0949280Z 'Erdos132.IntegralProjection.Page21.row455_checked' depends on axioms: [propext]
+2026-12-07T17:46:53.0949915Z 
+2026-12-07T17:46:53.0961974Z + lean -j1 -o IntegralProjectionPage22.olean IntegralProjectionPage22.lean
+2026-12-07T17:46:54.3330418Z 'Erdos132.IntegralProjection.Page22.row457_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3331124Z 'Erdos132.IntegralProjection.Page22.row458_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3331838Z 'Erdos132.IntegralProjection.Page22.row459_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3332418Z 'Erdos132.IntegralProjection.Page22.row461_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3332997Z 'Erdos132.IntegralProjection.Page22.row462_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3333566Z 'Erdos132.IntegralProjection.Page22.row464_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3334103Z 'Erdos132.IntegralProjection.Page22.row466_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3334668Z 'Erdos132.IntegralProjection.Page22.row467_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3335294Z 'Erdos132.IntegralProjection.Page22.row468_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3335849Z 'Erdos132.IntegralProjection.Page22.row473_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3336423Z 'Erdos132.IntegralProjection.Page22.row475_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3336970Z 'Erdos132.IntegralProjection.Page22.row476_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3337549Z 'Erdos132.IntegralProjection.Page22.row477_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3338120Z 'Erdos132.IntegralProjection.Page22.row478_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3338669Z 'Erdos132.IntegralProjection.Page22.row479_checked' depends on axioms: [propext]
+2026-12-07T17:46:54.3339025Z 
+2026-12-07T17:46:54.3353864Z + lean -j1 -o IntegralProjectionPage23.olean IntegralProjectionPage23.lean
+2026-12-07T17:46:55.5459439Z 'Erdos132.IntegralProjection.Page23.row480_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5460475Z 'Erdos132.IntegralProjection.Page23.row481_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5461222Z 'Erdos132.IntegralProjection.Page23.row482_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5461949Z 'Erdos132.IntegralProjection.Page23.row484_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5462591Z 'Erdos132.IntegralProjection.Page23.row486_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5463277Z 'Erdos132.IntegralProjection.Page23.row487_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5463957Z 'Erdos132.IntegralProjection.Page23.row488_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5464601Z 'Erdos132.IntegralProjection.Page23.row489_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5465175Z 'Erdos132.IntegralProjection.Page23.row490_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5465730Z 'Erdos132.IntegralProjection.Page23.row491_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5466336Z 'Erdos132.IntegralProjection.Page23.row493_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5466906Z 'Erdos132.IntegralProjection.Page23.row494_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5467457Z 'Erdos132.IntegralProjection.Page23.row495_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5468054Z 'Erdos132.IntegralProjection.Page23.row496_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5468607Z 'Erdos132.IntegralProjection.Page23.row498_checked' depends on axioms: [propext]
+2026-12-07T17:46:55.5468947Z 
+2026-12-07T17:46:55.5485041Z + lean -j1 -o IntegralProjectionPage24.olean IntegralProjectionPage24.lean
+2026-12-07T17:46:56.7531462Z 'Erdos132.IntegralProjection.Page24.row500_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7532218Z 'Erdos132.IntegralProjection.Page24.row502_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7532815Z 'Erdos132.IntegralProjection.Page24.row504_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7533769Z 'Erdos132.IntegralProjection.Page24.row505_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7534556Z 'Erdos132.IntegralProjection.Page24.row506_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7535165Z 'Erdos132.IntegralProjection.Page24.row507_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7535710Z 'Erdos132.IntegralProjection.Page24.row509_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7536246Z 'Erdos132.IntegralProjection.Page24.row510_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7536807Z 'Erdos132.IntegralProjection.Page24.row512_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7537358Z 'Erdos132.IntegralProjection.Page24.row513_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7537890Z 'Erdos132.IntegralProjection.Page24.row514_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7538474Z 'Erdos132.IntegralProjection.Page24.row515_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7539014Z 'Erdos132.IntegralProjection.Page24.row516_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7539597Z 'Erdos132.IntegralProjection.Page24.row517_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7540158Z 'Erdos132.IntegralProjection.Page24.row518_checked' depends on axioms: [propext]
+2026-12-07T17:46:56.7540494Z 
+2026-12-07T17:46:56.7552955Z + lean -j1 -o IntegralProjectionPage25.olean IntegralProjectionPage25.lean
+2026-12-07T17:46:57.9932948Z 'Erdos132.IntegralProjection.Page25.row519_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9933790Z 'Erdos132.IntegralProjection.Page25.row521_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9934528Z 'Erdos132.IntegralProjection.Page25.row523_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9935275Z 'Erdos132.IntegralProjection.Page25.row524_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9935982Z 'Erdos132.IntegralProjection.Page25.row525_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9936767Z 'Erdos132.IntegralProjection.Page25.row526_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9937502Z 'Erdos132.IntegralProjection.Page25.row528_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9938161Z 'Erdos132.IntegralProjection.Page25.row531_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9938731Z 'Erdos132.IntegralProjection.Page25.row532_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9939297Z 'Erdos132.IntegralProjection.Page25.row533_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9939860Z 'Erdos132.IntegralProjection.Page25.row534_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9940422Z 'Erdos132.IntegralProjection.Page25.row535_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9940998Z 'Erdos132.IntegralProjection.Page25.row536_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9941559Z 'Erdos132.IntegralProjection.Page25.row537_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9942159Z 'Erdos132.IntegralProjection.Page25.row538_checked' depends on axioms: [propext]
+2026-12-07T17:46:57.9942491Z 
+2026-12-07T17:46:57.9955687Z + lean -j1 -o IntegralProjectionPage26.olean IntegralProjectionPage26.lean
+2026-12-07T17:46:59.2279963Z 'Erdos132.IntegralProjection.Page26.row539_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2280952Z 'Erdos132.IntegralProjection.Page26.row540_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2281679Z 'Erdos132.IntegralProjection.Page26.row541_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2282348Z 'Erdos132.IntegralProjection.Page26.row542_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2283054Z 'Erdos132.IntegralProjection.Page26.row543_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2283717Z 'Erdos132.IntegralProjection.Page26.row544_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2284315Z 'Erdos132.IntegralProjection.Page26.row545_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2284945Z 'Erdos132.IntegralProjection.Page26.row547_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2286035Z 'Erdos132.IntegralProjection.Page26.row548_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2287056Z 'Erdos132.IntegralProjection.Page26.row550_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2287614Z 'Erdos132.IntegralProjection.Page26.row552_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2288156Z 'Erdos132.IntegralProjection.Page26.row553_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2288710Z 'Erdos132.IntegralProjection.Page26.row554_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2289249Z 'Erdos132.IntegralProjection.Page26.row555_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2289795Z 'Erdos132.IntegralProjection.Page26.row556_checked' depends on axioms: [propext]
+2026-12-07T17:46:59.2290132Z 
+2026-12-07T17:46:59.2302203Z + lean -j1 -o IntegralProjectionPage27.olean IntegralProjectionPage27.lean
+2026-12-07T17:47:00.4216127Z 'Erdos132.IntegralProjection.Page27.row558_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4217293Z 'Erdos132.IntegralProjection.Page27.row559_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4218002Z 'Erdos132.IntegralProjection.Page27.row560_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4218697Z 'Erdos132.IntegralProjection.Page27.row561_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4219363Z 'Erdos132.IntegralProjection.Page27.row563_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4220014Z 'Erdos132.IntegralProjection.Page27.row564_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4220680Z 'Erdos132.IntegralProjection.Page27.row565_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4221289Z 'Erdos132.IntegralProjection.Page27.row566_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4221888Z 'Erdos132.IntegralProjection.Page27.row567_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4222568Z 'Erdos132.IntegralProjection.Page27.row568_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4223171Z 'Erdos132.IntegralProjection.Page27.row569_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4224881Z 'Erdos132.IntegralProjection.Page27.row571_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4226312Z 'Erdos132.IntegralProjection.Page27.row573_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4227029Z 'Erdos132.IntegralProjection.Page27.row574_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4227682Z 'Erdos132.IntegralProjection.Page27.row575_checked' depends on axioms: [propext]
+2026-12-07T17:47:00.4228076Z 
+2026-12-07T17:47:00.4240745Z + lean -j1 -o IntegralProjectionPage28.olean IntegralProjectionPage28.lean
+2026-12-07T17:47:01.6350817Z 'Erdos132.IntegralProjection.Page28.row576_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6351617Z 'Erdos132.IntegralProjection.Page28.row577_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6352304Z 'Erdos132.IntegralProjection.Page28.row579_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6353042Z 'Erdos132.IntegralProjection.Page28.row580_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6353719Z 'Erdos132.IntegralProjection.Page28.row581_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6354358Z 'Erdos132.IntegralProjection.Page28.row582_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6355027Z 'Erdos132.IntegralProjection.Page28.row583_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6355616Z 'Erdos132.IntegralProjection.Page28.row584_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6356234Z 'Erdos132.IntegralProjection.Page28.row585_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6356821Z 'Erdos132.IntegralProjection.Page28.row586_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6357361Z 'Erdos132.IntegralProjection.Page28.row587_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6357909Z 'Erdos132.IntegralProjection.Page28.row589_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6358734Z 'Erdos132.IntegralProjection.Page28.row590_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6359453Z 'Erdos132.IntegralProjection.Page28.row591_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6359994Z 'Erdos132.IntegralProjection.Page28.row592_checked' depends on axioms: [propext]
+2026-12-07T17:47:01.6360297Z 
+2026-12-07T17:47:01.6373488Z + lean -j1 -o IntegralProjectionPage29.olean IntegralProjectionPage29.lean
+2026-12-07T17:47:02.8749692Z 'Erdos132.IntegralProjection.Page29.row593_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8750670Z 'Erdos132.IntegralProjection.Page29.row594_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8751311Z 'Erdos132.IntegralProjection.Page29.row596_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8752008Z 'Erdos132.IntegralProjection.Page29.row597_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8752603Z 'Erdos132.IntegralProjection.Page29.row598_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8753224Z 'Erdos132.IntegralProjection.Page29.row599_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8753847Z 'Erdos132.IntegralProjection.Page29.row600_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8754436Z 'Erdos132.IntegralProjection.Page29.row601_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8755050Z 'Erdos132.IntegralProjection.Page29.row602_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8755622Z 'Erdos132.IntegralProjection.Page29.row603_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8756196Z 'Erdos132.IntegralProjection.Page29.row604_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8756778Z 'Erdos132.IntegralProjection.Page29.row605_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8757335Z 'Erdos132.IntegralProjection.Page29.row606_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8757896Z 'Erdos132.IntegralProjection.Page29.row607_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8758450Z 'Erdos132.IntegralProjection.Page29.row608_checked' depends on axioms: [propext]
+2026-12-07T17:47:02.8758796Z 
+2026-12-07T17:47:02.8772728Z + lean -j1 -o IntegralProjectionPage30.olean IntegralProjectionPage30.lean
+2026-12-07T17:47:04.0703217Z 'Erdos132.IntegralProjection.Page30.row609_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0704128Z 'Erdos132.IntegralProjection.Page30.row611_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0704818Z 'Erdos132.IntegralProjection.Page30.row612_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0705396Z 'Erdos132.IntegralProjection.Page30.row615_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0706012Z 'Erdos132.IntegralProjection.Page30.row616_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0706595Z 'Erdos132.IntegralProjection.Page30.row617_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0707162Z 'Erdos132.IntegralProjection.Page30.row618_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0707807Z 'Erdos132.IntegralProjection.Page30.row619_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0708416Z 'Erdos132.IntegralProjection.Page30.row620_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0709051Z 'Erdos132.IntegralProjection.Page30.row621_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0709617Z 'Erdos132.IntegralProjection.Page30.row622_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0710187Z 'Erdos132.IntegralProjection.Page30.row623_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0710771Z 'Erdos132.IntegralProjection.Page30.row624_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0711338Z 'Erdos132.IntegralProjection.Page30.row625_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0711906Z 'Erdos132.IntegralProjection.Page30.row626_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.0712250Z 
+2026-12-07T17:47:04.0725638Z + lean -j1 -o IntegralProjectionPage31.olean IntegralProjectionPage31.lean
+2026-12-07T17:47:04.8120657Z 'Erdos132.IntegralProjection.Page31.row627_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.8121625Z 'Erdos132.IntegralProjection.Page31.row628_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.8122274Z 'Erdos132.IntegralProjection.Page31.row629_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.8122827Z 'Erdos132.IntegralProjection.Page31.row631_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.8123372Z 'Erdos132.IntegralProjection.Page31.row632_checked' depends on axioms: [propext]
+2026-12-07T17:47:04.8123737Z 
+2026-12-07T17:47:04.9249847Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-07T17:47:04.9250391Z with:
+2026-12-07T17:47:04.9250666Z   name: integral-normalization-0
+2026-12-07T17:47:04.9251001Z   path: results/
+2026-12-07T17:47:04.9251314Z   if-no-files-found: warn
+2026-12-07T17:47:04.9251605Z   compression-level: 6
+2026-12-07T17:47:04.9251881Z   overwrite: false
+2026-12-07T17:47:04.9252159Z   include-hidden-files: false
+2026-12-07T17:47:04.9252506Z ##[endgroup]
+2026-12-07T17:47:05.1060258Z (node:7996) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T17:47:05.1061064Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T17:47:05.1218242Z With the provided path, there will be 38 files uploaded
+2026-12-07T17:47:05.1223618Z Artifact name is valid!
+2026-12-07T17:47:05.1225272Z Root directory input is valid!
+2026-12-07T17:47:05.3896857Z Beginning upload of artifact content to blob storage
+2026-12-07T17:47:05.4569721Z (node:7996) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-07T17:47:05.5416795Z Uploaded bytes 13714
+2026-12-07T17:47:05.5706527Z Finished uploading artifact content to blob storage!
+2026-12-07T17:47:05.5708600Z SHA256 digest of uploaded artifact zip is 31154261c5374b5e275ea98bd11a8cb4210e0908ae061022f8bb35672cc86b50
+2026-12-07T17:47:05.5711658Z Finalizing artifact upload
+2026-12-07T17:47:05.9716008Z Artifact integral-normalization-0.zip successfully finalized. Artifact ID 16088357789
+2026-12-07T17:47:05.9717219Z Artifact integral-normalization-0 has been successfully uploaded! Final size is 13714 bytes. Artifact ID is 16088357789
+2026-12-07T17:47:05.9727120Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47734313999/artifacts/16088357789
+2026-12-07T17:47:06.0097070Z Post job cleanup.
+2026-12-07T17:47:06.2058555Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-07T17:47:06.2402478Z git version 2.56.1.windows.1
+2026-12-07T17:47:06.2447308Z Copying 'C:\Users\runneradmin\.gitconfig' to 'D:\a\_temp\286115df-8dca-416f-a5aa-3374370943b0\.gitconfig'
+2026-12-07T17:47:06.2476342Z Temporarily overriding HOME='D:\a\_temp\286115df-8dca-416f-a5aa-3374370943b0' before making global git config changes
+2026-12-07T17:47:06.2477827Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T17:47:06.2488187Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\math-work\math-work
+2026-12-07T17:47:06.2902955Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T17:47:06.3241806Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-07T17:47:06.8214454Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T17:47:06.8537563Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-07T17:47:07.3423496Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T17:47:07.3741625Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-07T17:47:07.8938176Z Cleaning up orphan processes
+2026-12-07T17:47:07.9037684Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
