@@ -49,9 +49,26 @@ def decoded(name):
     assert next(raw, None) is None
     return phases, cases
 
-def restrict(rays, x, y):
-    return [[t for t in ray if t[0] != 19] for ray in rays
-            if all((a*x+b*y-c) % n == 0 for p,n,a,b,c in ray if p == 19)]
+def restrict(rays, x, y, prime=19):
+    return [[t for t in ray if t[0] != prime] for ray in rays
+            if all((a*x+b*y-c) % n == 0 for p,n,a,b,c in ray if p == prime)]
+
+def check_projection(eligible, H, label):
+    if [] not in eligible:
+        margins = []
+        for prime in primes:
+            if prime==19:
+                continue
+            unary=[v[0] for v in eligible if len(v)==1 and v[0][0]==prime]
+            n=max((v[1] for v in unary),default=1)
+            s=gcd(n,H)
+            good={(u%s,v%s) for u,v in product(range(n),repeat=2)
+                  if all((a*u+b*v-c)%t!=0 for _,t,a,b,c in unary)}
+            margins.append((s,good))
+        tests=[v for v in eligible if len(v)>1 and all(H%w[1]==0 for w in v)]
+        for u,v in product(range(H),repeat=2):
+            assert any((u%s,v%s) not in G for s,G in margins) or any(
+                all((a*u+b*v-c)%t==0 for _,t,a,b,c in ray) for ray in tests),(label,H,u,v)
 
 z = read('stripe-720-first-fresh.json')
 k,l,B,C,D = z['source']
@@ -66,7 +83,9 @@ rays = [[(p,h,a%h,b%h,c%h) for p,h in factors(n)] for n,a,b,c in image(rows,z['s
 orig = [(x,y) for x,y in product(range(19),repeat=2) if [] not in restrict(rays,x,y)]
 assert len(orig) == 43
 used, closed = set(), set()
-for packet in sorted(base.glob('deep-19-v*.b64')):
+packets = [(p, None) for p in sorted(base.glob('deep-19-v*.b64'))]
+packets += [(p, int(p.stem.split('-')[-1])) for p in sorted(base.glob('deep-19-17-case-*.b64'))]
+for packet, parent in packets:
     phases, cases = decoded(packet.name)
     for p, phase19, c in phases:
         assert p not in used and modulus % p and all(p%i for i in range(2,isqrt(p)+1))
@@ -99,24 +118,19 @@ for packet in sorted(base.glob('deep-19-v*.b64')):
                 X,Y=1,next(j for j in range(19) if pow(u,j,p)==v)
             ray.append((19,19,X,Y,phase19))
         rays.append(ray)
-    for i,H in cases:
-        assert i not in closed and 0<=i<len(orig) and H>0 and H%19
-        eligible = restrict(rays,*orig[i])
-        if [] not in eligible:
-            margins = []
-            for prime in primes:
-                if prime==19:
-                    continue
-                unary=[v[0] for v in eligible if len(v)==1 and v[0][0]==prime]
-                n=max((v[1] for v in unary),default=1)
-                s=gcd(n,H)
-                good={(u%s,v%s) for u,v in product(range(n),repeat=2)
-                      if all((a*u+b*v-c)%t!=0 for _,t,a,b,c in unary)}
-                margins.append((s,good))
-            tests=[v for v in eligible if len(v)>1 and all(H%w[1]==0 for w in v)]
-            for u,v in product(range(H),repeat=2):
-                assert any((u%s,v%s) not in G for s,G in margins) or any(
-                    all((a*u+b*v-c)%t==0 for _,t,a,b,c in ray) for ray in tests),(i,H,u,v)
-        closed.add(i)
+    if parent is None:
+        for i,H in cases:
+            assert i not in closed and 0<=i<len(orig) and H>0 and H%19
+            check_projection(restrict(rays,*orig[i]),H,i)
+            closed.add(i)
+    else:
+        assert parent not in closed and 0<=parent<len(orig)
+        local = restrict(rays,*orig[parent])
+        levels = dict(cases)
+        assert len(levels)==len(cases) and all(0<=j<17*17 and H>0 and H%17 and H%19 for j,H in cases)
+        for j in range(17*17):
+            x,y=divmod(j,17)
+            check_projection(restrict(local,x,y,17),levels.get(j,1),(parent,j))
+        closed.add(parent)
     print(packet.name, len(phases), 'new primes;', len(closed), 'of 43 eliminated')
 print('Residual positions', [(i,v) for i,v in enumerate(orig) if i not in closed])
