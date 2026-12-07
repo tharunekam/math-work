@@ -4,8 +4,6 @@
 "use strict";
 
 const {phase8} = require('./quartic-phase-8-terminal-lift.cjs');
-const LIMIT = Number(process.argv[2] || 1000000);
-if (!Number.isInteger(LIMIT) || LIMIT<0 || LIMIT>10000000) throw new RangeError('limit must be an integer in [0, 10000000]');
 const MAX_WIDTH = 6;
 
 function insist(condition, why) {
@@ -161,14 +159,20 @@ function liftTerminal(row, caches) {
   return {...row, counts};
 }
 
-const direct=fromRoots(LIMIT);
-const inverse=fromIndices(LIMIT);
-insist(JSON.stringify(direct)===JSON.stringify(inverse.rows),
-       "the independent terminal searches disagree");
-const caches=new Map();
-const terminal=direct.filter(row=>row.r%5!==0).map(row=>liftTerminal(row,caches));
-const other=direct.filter(row=>row.r%5===0).map(row=>phase8(row,MAX_WIDTH,{mod,exact,unsignedSuffix}));
-insist(other.every(row=>row.counts.at(-1)===0), 'a phase 8 residue survived');
-insist(terminal.every(row=>row.counts.at(-1)===0), "a residue class survived the last width");
-console.log(JSON.stringify({limit:LIMIT, phase400CandidateCount:terminal.length, phase8CandidateCount:other.length,
-  viableDigitWords:inverse.viableDigitWords, independentTerminalListsMatch:true, phase400:terminal, phase8:other},null,2));
+module.exports = {liftTerminal};
+
+if (require.main === module) {
+  const LIMIT = Number(process.argv[2] || 1000000);
+  if (!Number.isInteger(LIMIT) || LIMIT<0 || LIMIT>10000000) throw new RangeError('limit must be an integer in [0, 10000000]');
+  const direct=fromRoots(LIMIT);
+  const inverse=fromIndices(LIMIT);
+  insist(JSON.stringify(direct)===JSON.stringify(inverse.rows),
+         "the independent terminal searches disagree");
+  const caches=new Map();
+  const terminal=direct.filter(row=>row.r%5!==0).map(row=>liftTerminal(row,caches));
+  const other=direct.filter(row=>row.r%5===0).map(row=>phase8(row,MAX_WIDTH,{mod,exact,unsignedSuffix}));
+  insist(other.every(row=>row.counts.at(-1)===0), 'a phase 8 residue survived');
+  insist(terminal.every(row=>row.counts.at(-1)===0), "a residue class survived the last width");
+  console.log(JSON.stringify({limit:LIMIT, phase400CandidateCount:terminal.length, phase8CandidateCount:other.length,
+    viableDigitWords:inverse.viableDigitWords, independentTerminalListsMatch:true, phase400:terminal, phase8:other},null,2));
+}

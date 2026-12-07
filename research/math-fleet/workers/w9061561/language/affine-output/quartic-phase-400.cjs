@@ -46,7 +46,7 @@ function forwardWord(signed, lower) {
     const jump = next - digit;
     unsigned = safe(unsigned + place * Math.abs(jump));
     signed = safe((signed - jump) / 10);
-    place = safe(place * 10);
+    if (signed !== 0) place = safe(place * 10);
     digit = next;
   }
   return { digit, unsigned };
@@ -246,9 +246,13 @@ function census(C) {
   return result;
 }
 
-wordControls();
-signControls();
-polynomialControls();
-const results = [2, 3, 7, 8].map(census);
-check(results.every(row => row.full.length === 0), "a normalized coefficient tuple survived");
-console.log(JSON.stringify({fourDigitControls:10000, signControls:true, polynomialControls:true, results}, null, 2));
+module.exports = {highPaths, inverseWord, forwardWord};
+
+if (require.main === module) {
+  wordControls();
+  signControls();
+  polynomialControls();
+  const results = [2, 3, 7, 8].map(census);
+  check(results.every(row => row.full.length === 0), "a normalized coefficient tuple survived");
+  console.log(JSON.stringify({fourDigitControls:10000, signControls:true, polynomialControls:true, results}, null, 2));
+}
