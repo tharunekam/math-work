@@ -1,0 +1,37 @@
+{
+  "sourceRevision": "eea759151b2639683fa78dcc604d6d3e8371764a",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "cbf61f52b443e3981a0181423410565e65606efafa9001f21dacbb11cc72ddcd",
+  "gitBlob": "9df476c0e3921aaacfc3d1148b002abcc6f65853",
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects",
+  "compile": {
+    "arguments": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M512",
+      "-DwarningAsError=true",
+      "-o",
+      "AffineRoundingReflection.olean",
+      "AffineRoundingReflection.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.AffineRoundingReflection.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.AffineRoundingReflection.no_new_collision' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "elapsed": 5.614
+  },
+  "independentAudit": {
+    "arguments": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M512",
+      "-DwarningAsError=true",
+      "AffineInterceptAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "Erdos41.AffineRoundingReflection.reflect_sum : \u2200 (p q h l w : Nat) (offset : Nat \u2192 Nat),\n  0 < q \u2192\n    h * (q - 1 + w) < p \u2192\n      (\u2200 (x : Nat), l \u2264 offset x \u2227 offset x \u2264 l + w) \u2192\n        \u2200 (xs ys : List Nat),\n          xs.length = h \u2192\n            ys.length = h \u2192\n              (List.map (Erdos41.AffineRoundingReflection.site p q offset) xs).sum =\n                  (List.map (Erdos41.AffineRoundingReflection.site p q offset) ys).sum \u2192\n                xs.sum = ys.sum\n'Erdos41.AffineRoundingReflection.reflect_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.AffineRoundingReflection.no_new_collision : \u2200 (p q h c : Nat),\n  0 < q \u2192\n    h * (q - 1) < p \u2192\n      \u2200 (P : Nat \u2192 Prop),\n        Erdos41.RoundedDilation.Ordinary h P \u2192\n          \u2200 (xs ys : List Nat),\n            (\u2200 (x : Nat), x \u2208 xs \u2192 P x) \u2192\n              (\u2200 (y : Nat), y \u2208 ys \u2192 P y) \u2192\n                xs.length = h \u2192\n                  ys.length = h \u2192\n                    (List.map (Erdos41.AffineRoundingReflection.site p q fun x => c) xs).sum =\n                        (List.map (Erdos41.AffineRoundingReflection.site p q fun x => c) ys).sum \u2192\n                      xs.Perm ys\n'Erdos41.AffineRoundingReflection.no_new_collision' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "elapsed": 1.608
+  },
+  "objectBytes": 20960,
+  "completedUTC": "2026-12-07T11:51:50.812106+00:00"
+}
