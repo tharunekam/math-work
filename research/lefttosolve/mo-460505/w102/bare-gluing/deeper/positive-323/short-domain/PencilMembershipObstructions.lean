@@ -159,7 +159,7 @@ private theorem points1023_3 :
 
 /-- Explicit marked incidences, signed sums and exteriority exclude signed total 1023. -/
 theorem specimen323_excludes_41_1023 {Plane : Type} (I : Incidence (Fin 2187) Plane)
-    (D : Nat → Nat) (C : SignedPairCompletion I D) (E : SignedEncoding I D)
+    (D : Nat → Nat) (C : SignedPairCompletion I D) (_E : SignedEncoding I D)
     (P : Nat → Plane)
     (c169p1028 : I.member (P 169) 1028 ↔ I.member (P 1796) 209)
     (c268p159 : I.member (P 268) 159 ↔ I.member (P 169) 79)
@@ -353,7 +353,7 @@ private theorem points1934_21 :
 
 /-- Explicit marked incidences, signed sums and exteriority exclude signed total 1934. -/
 theorem specimen323_excludes_41_1934 {Plane : Type} (I : Incidence (Fin 2187) Plane)
-    (D : Nat → Nat) (C : SignedPairCompletion I D) (E : SignedEncoding I D)
+    (D : Nat → Nat) (C : SignedPairCompletion I D) (_E : SignedEncoding I D)
     (P : Nat → Plane)
     (c106p320 : I.member (P 106) 320 ↔ I.member (P 106) 250)
     (c321p487 : I.member (P 321) 487 ↔ I.member (P 321) 1620)
