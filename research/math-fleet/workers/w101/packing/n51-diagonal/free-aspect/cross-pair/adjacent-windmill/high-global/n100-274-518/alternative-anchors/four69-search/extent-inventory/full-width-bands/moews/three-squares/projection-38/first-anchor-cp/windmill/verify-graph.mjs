@@ -1,0 +1,4 @@
+export function checkHinge(labels,offsets,pair){
+ const n=labels.length,g=n,group=offsets.map(z=>z!==null),rank=new Array(n);pair.q.forEach((v,i)=>rank[v]=i);const ret=[];
+ for(let d=0;d<2;d++){const edges=[],siz=labels.map((k,i)=>group[i]?offsets[i][2+d]:k+(d?1-pair.rotation[i]:pair.rotation[i]));for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){let i=pair.p[a],j=pair.p[b];if((rank[i]<rank[j]?0:1)!==d||group[i]&&group[j])continue;let delta=(group[i]?offsets[i][d]:0)+siz[i]-(group[j]?offsets[j][d]:0);edges.push([group[i]?g:i,group[j]?g:j,delta]);}const pos=Array(n+1).fill(0);let update=false;for(let step=0;step<=n;step++){update=false;for(const [u,v,delta] of edges)if(pos[u]+delta>pos[v]){pos[v]=pos[u]+delta;update=true;}if(!update)break;}if(update)return null;ret.push(Math.max(...labels.map((_,i)=>(group[i]?pos[g]+offsets[i][d]:pos[i])+siz[i])));}return ret;
+}
