@@ -25,7 +25,6 @@ theorem evalPhi_correct {cutoff wheel small : ℕ → ℕ} {cap length : ℕ}
   | succ a ih =>
     have hn := hc a (by omega)
     rw [evalPhi]
-    dsimp only
     split
     · rename_i hx
       subst x
