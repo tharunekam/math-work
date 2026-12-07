@@ -1,0 +1,103 @@
+name: Verify two distances within a factor of two on four planar sites
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths: [.github/workflows/w50-four-point-scale-gap.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w50-four-point-scale-gap
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the exact metric and algebraic sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4884b6b99b489bd126e4c3eb90ab282b1371d027
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the original planar Gram identities
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd2114a9527b27e4a950710d2a00e04ae5a3691a
+          path: fleet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+      - name: Restore the exact source import closures
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Ring Mathlib.Algebra.Ring.GrindInstances Mathlib.Data.Finset.Card Mathlib.Data.Finset.Prod Mathlib.Data.Finset.Max Mathlib.Tactic.Linarith
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Verify the four planar sites in increasing dependency order
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          audit="../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py"
+          cp "../fleet/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean" PlanarGram.lean
+          test "$(git hash-object PlanarGram.lean)" = c325bd25c4885c1a89353f405b9630ff71045c8f
+          cp "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourPointScaleAlgebra.lean" FourPointScaleAlgebra.lean
+          test "$(git hash-object FourPointScaleAlgebra.lean)" = 5a6e52b73f18f2cab5ac798f283f63f1d8b295cb
+          cp "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourPointSeparated.lean" FourPointSeparated.lean
+          test "$(git hash-object FourPointSeparated.lean)" = f0237d988cd03dfda7128682190090c9c464665e
+          cp "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourPointScaleGap.lean" FourPointScaleGap.lean
+          test "$(git hash-object FourPointScaleGap.lean)" = e06f2e880b8ac01a880ebb9bad96e26f16d0b945
+          for module in PlanarGram FourPointScaleAlgebra FourPointSeparated FourPointScaleGap; do
+            sha256sum "$module.lean"
+            echo "+ lean -j1 -o $module.olean $module.lean"
+            lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; lean -j1 -o "$1.olean" "$1.lean"' bash "$module" 2>&1 | tee "$module.log"
+            python3 "$audit" "$module.lean" "$module.log"
+          done
+      - name: Check the sharpness family and terminal circle equations independently
+        if: ${{ !cancelled() }}
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/"
+          cp "$base/finite/FourPointScaleSharp.lean" .
+          test "$(git hash-object FourPointScaleSharp.lean)" = 43e3b7a7497fca197683033af140c34a7cb8b19c
+          cp "$base/finite/TerminalCirclePolynomial.lean" .
+          test "$(git hash-object TerminalCirclePolynomial.lean)" = 8b5e57fcb27c113f94e56998713df7ad61f860cf
+          result=0
+          for module in FourPointScaleSharp TerminalCirclePolynomial; do
+            sha256sum "$module.lean"
+            echo "+ lean -j1 -o $module.olean $module.lean"
+            if lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"; then
+              python3 "$base/checks/audit_lean_log.py" "$module.lean" "$module.log" || result=1
+            else
+              result=1
+            fi
+          done
+          exit "$result"
