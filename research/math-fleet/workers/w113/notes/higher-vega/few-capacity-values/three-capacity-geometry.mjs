@@ -1,8 +1,11 @@
 import {copositiveOnTriples} from './copositivity-three.mjs';
 function makeHost(name){
-  if(Number.isSafeInteger(name)&&name>0&&name<65536){
-    const a=makeHost('vega'),sites=a.map((_,i)=>i).filter(i=>(name>>i)&1);
-    return sites.map(i=>sites.reduce((mask,j,k)=>mask|(((a[i]>>j)&1)<<k),0));
+  const marked=typeof name==='string' && /^marked[1-9][0-9]*$/.test(name);
+  if(marked || typeof name==='number'){
+    const mask=marked?Number(name.slice(6)):name;
+    if(!Number.isSafeInteger(mask)||mask<1||mask>65535)throw Error('invalid support mask');
+    const a=makeHost(marked?'marks':'vega'),sites=a.map((_,i)=>i).filter(i=>(mask>>i)&1);
+    return sites.map(i=>sites.reduce((row,j,k)=>row|(((a[i]>>j)&1)<<k),0));
   }
   if(name!=='marks'&&name!=='vega')throw Error('unknown capacity template');
   const id=Array.from({length:16},(_,j)=>j);
