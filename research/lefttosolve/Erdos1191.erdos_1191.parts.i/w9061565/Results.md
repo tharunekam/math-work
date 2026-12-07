@@ -6,18 +6,22 @@ For an increasing finite Sidon ruler whose first mark has index zero, let `d(H)`
 
 | H | Marks | Previous worker upper bound | New upper bound | Binding index k | Distinct unordered sums, including doubles |
 |---|---:|---:|---:|---:|---:|
-| 11 | 2,049 | 352937/294912 | 16663/14336 | 6 | 2,100,225 |
-| 12 | 4,097 | 45055/28672 | 8984095/5767168 | 10 | 8,394,753 |
+| 11 | 2,049 | 352937/294912 | 57368915/50331648 | 11 | 2,100,225 |
+| 12 | 4,097 | 45055/28672 | 1631825/1048576 | 10 | 8,394,753 |
 
 The files in [finite](finite) include both integer lists, their reconstruction parameters, two independent enumeration methods, and collision certificates. These commands independently check the stated bounds and every unordered sum from this directory.
 
 ```sh
+node verify-sums.cjs finite/h11-114-marks.txt 57368915 50331648 11
+node verify-sums.cjs finite/h12-second-exchange-marks.txt 1631825 1048576 12
 node verify-sums.cjs finite/h11-x202-marks.txt 16663 14336 11
 node verify-sums.cjs finite/h11.txt 149 128 11
 node verify-sums.cjs finite/h12.txt 2042241 1310720 12
 ```
 
 ## Rebuilding the horizon-eleven ruler
+
+The best horizon-eleven ruler on this branch attains 57368915/50331648 at its final mark, 57,368,915. Its 1,995 modular marks and 54 exceptional marks give 2,049 in total. All 2,098,176 positive differences and 2,100,225 unordered sums are distinct. Reproduce it with `python finite/h11-x202-replay.py finite/h11-114-parameters.json`. The mark list has SHA-256 `626a0ee9c8c2f210763c24573169b9cdf6852425702dc40601914114609f3281`.
 
 The first horizon-eleven example on this branch achieved 149/128. Its successor replaces 1,638 original coordinates while retaining 407 of the 2,000 marks in the repair described below. It contains 202 and has ninth mark 190. Its single binding scale is k=6, where mark 64 is 33,326. The last mark is 58,484,583. Reconstruct it with `python finite/h11-x202-replay.py finite/h11-x202-parameters.json`. The complete coordinate list, the all-pairs check, and the modular check agree.
 
@@ -33,6 +37,13 @@ Starting from `finite/h12.txt` (SHA-256 `eb5dfa584fd0b5a08a2dec155c47d06d26efe3b
 ```
 
 Extend this seed with the original affine Ruzsa residues (p=4139, g=2, multiplier 8394359, rotation 7125318). Visit every nonnegative lift through 339,828,902 in increasing order, retaining a candidate exactly when all unordered sums remain distinct. Allow repeated residue classes. Sort the final set and retain the first 4,097 marks. This reproduces the complete new ruler byte for byte, including the final line break, with SHA-256 `d2bce941704bcbd63d5159c5e9abcf49ec0563ec42b8c88fbe5ecb26099a21e9`. The last mark is 327,448,291. A direct check of all 8,394,753 unordered sums and an independent modular difference check give the maximum 8984095/5767168 at k=10.
+
+A second exchange from that ruler removes 20,438,780, 50,682,204, 63,795,188, and 81,287,536, and inserts 12,270,128. Apply the same lift rule through 339,762,138. The resulting 4,097 marks reach 1631825/1048576 at scale 10. The direct sum sort and modular difference audit agree. The mark list has SHA-256 `fb9405f4b70c2a15cb815488b7fdb8fac84129de4952d662ba79e221246e48b9`.
+
+```sh
+python finite/h12-exchange-replay.py finite/h12.txt finite/h12-exchange.json > /tmp/erdos1191-h12-first.txt
+python finite/h12-exchange-replay.py /tmp/erdos1191-h12-first.txt finite/h12-second-exchange.json | cmp - finite/h12-second-exchange-marks.txt
+```
 
 ## Which gap changes can improve the 149/128 ruler?
 
@@ -65,3 +76,7 @@ Undo the affine transformation modulo p(p−1). On the Ruzsa core, an index j ha
 For every fixed integer cap coefficient D and initial length m, `RankPrefixStabilization.projected_sets_stabilize` proves the existence of one finite horizon beyond which every admissible m-prefix extends to an infinite Sidon ruler under the same dyadic caps. Different completions may change every later coordinate. The proof extends W69's compactness argument and gives no numerical bound on the stabilization horizon. For any fixed D and prefix length m admitting an infinite ruler, minimizing the sum of the first m coordinates yields an infinite witness with an additional property. Beyond some finite horizon, any ordered, cap-preserving competitor that lowers one of those m coordinates and raises none of them must exhibit two distinct unordered index pairs with equal sums. The later coordinates can change arbitrarily. Lean 4.36 checked this criterion with the three permitted axioms. Proving that for each D a finite horizon admits no ruler remains the missing step.
 
 [Lean sources for the two-cut proof](finite/H11TwoCutValues.lean) · [Exact cardinality](finite/H11TwoCutCount.lean) · [Prefix extension](RankPrefixStabilization.lean) · [Compatibility audit](verification/two-cut-web-lean.json) · [Initial research notes and prior work](Research.md)
+
+## Simultaneous minimality of every finite prefix
+
+If an infinite capped Sidon ruler exists at a fixed coefficient, a single infinite ruler minimizes all its prefixes in lexicographic order. For every prefix length there is a horizon beyond which each finite capped Sidon ruler that agrees up to an index has an equal or larger value at that index, regardless of its later coordinates. Thus cofinally many finite improvements of a bounded prefix for every infinite candidate would rule out that coefficient. Proving the existence of such improvements for every coefficient remains open. Both declarations in [RankLexObstruction.lean](RankLexObstruction.lean) were checked in Lean 4.36.0 with only `propext`, `Classical.choice` and `Quot.sound`.
