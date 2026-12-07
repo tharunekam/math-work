@@ -1,0 +1,29 @@
+# Independent orientations of two genuine cubic parents
+
+Let \(A,B\subset\mathbb F_q^3\) be arbitrary ordinary \(B_3\) sets, of sizes between \(c q\) and \(Cq\) for fixed \(c,C>0\). Consider their disjoint **tagged** union, with tags 0 and 1 in \(\mathbb Z/4\mathbb Z\). For uniform \(M\in{\rm GL}_3(\mathbb F_q)\), except on an event of probability \(O_{c,C}(1/q)\), the pair of parents \(A,MB\) has \(\Omega_{c,C}(q)\) pairwise site-disjoint witnesses
+\[
+ a_1+a_2+M b_1=a_3+a_4+M b_2,
+\]
+with four distinct \(A\) sites and two distinct \(B\) sites. Translating either donor has no effect. In particular an arbitrary sufficiently small fixed fraction of sites may be erased from each and an obstruction remains.
+
+For a stronger adaptive version, specify at most \(q^\kappa\) candidate \(B_3\) parents of the indicated sizes before drawing \(m\) independently oriented old donors, each of those sizes. Each old donor may have its own deterministic shape. If \(m>\kappa\), with probability \(1-O_{m,c,C}(q^{\kappa-m})\), **every** candidate has such a robust obstruction with some old donor. Thus e.g. the entire adaptive orientation family of a new donor can be tested at once using ten earlier independent orientations. No prior compatibility between those earlier donors is assumed or needed.
+
+## Incidence calculation
+
+For \(z\ne0\) let \(w(z)\) count the ordered pair \((P,Q)\) of disjoint unordered two-element subsets of \(A\) with \(\sum P-\sum Q=z\). Sidon uniqueness rules out \(z=0\), so
+\(\sum w=\binom{|A|}{2}\binom{|A|-2}{2}\).
+For a fixed vertex in \(P\) and fixed \(z\), the remaining positive vertex and the unordered negative pair are determined. Indeed two such proper signed completions give an equality of three-sums on transposing the single sites; the disjointness of positive and negative supports forces equality of the distinguished vertices, then of the pair. The same holds on the other side. Hence \(w(z)\le |A|/2\). Let \(D\) be the \(|B|(|B|-1)\) distinct nonzero directed site gaps of \(B\), by its own Sidon property. Put \(X=\sum_{d\in D}w(Md)\). Its expectation is
+\[
+ |D|\,\frac{\binom{|A|}{2}\binom{|A|-2}{2}}{q^3-1}\asymp q^3.
+\]
+For \(d,e\) linearly independent, \((Md,Me)\) is distributed as two independent nonzero uniform vectors conditioned on noncollinearity. The event excluded from this conditioning has probability \((q-1)/(q^3-1)\). The covariance of their weights thus has absolute value \(O(q^{-2}\|w\|_\infty^2)=O(1)\). For dependent \(d,e\), use the bound \(O(q^2)\). Each fixed \(d\) has at most \(q-1\) members of \(D\) on its line. Consequently \(\operatorname{Var}X=O(q^4+q^5)\), yielding \(X\gg q^3\) outside probability \(O(1/q)\).
+
+A fixed \(A\)-site belongs to at most \(2|D|\) records by signed completion. A fixed \(B\)-site belongs to at most \(2(|B|-1)\|w\|_\infty\), by listing its directed gaps. Greedily taking a record and removing all that meet its six sites gives \(\gg q\) disjoint records. For a fixed candidate and independently oriented old donors the individual failure events are independent, by applying the calculation to the inverse relative orientation. A union bound gives the catalogue statement. In particular a distribution of a single relative orientation supported on the compatible orientations has relative entropy at least \(\log q-O_{c,C}(1)\) with respect to the uniform distribution; this follows from the measure of that event.
+
+## Integer realization at cubic diameter
+
+For \(q\) prime, write the standard three representatives of each field site in \([0,q-1]\). Each digit may be lifted by adding \(0,q,\) or \(2q\); encode the resulting three digits in base \(9q\). Each individual donor is an ordinary integer \(B_3\): there is no carry in a sum of three digits and reducing each coordinate modulo \(q\) recovers a valid field identity. Its diameter is \(O(q^3)\). Give the donors disjoint integer translates to distinguish their sites; both translations drop out of the displayed mixed equality.
+
+Give each old donor independent uniform per-site per-digit lifts. An incoming candidate's lifts may instead be specified arbitrarily in advance, including as a function of its proposed orientation and its individual site. Given a modular six-site witness, the three ordinary coordinate discrepancies before the lifts are multiples \(kq\) with \(|k|\le2\), since each side has three ordinary residues. The signed difference of the two candidate lifts adds at most \(2q\) in either direction. The four old lifts can attain every net correction from \(-4q\) to \(4q\) via two positive and two negative choices. The chance of an exact equality in all three digit coordinates is at least \(3^{-12}\). Conditional on the candidate lifts and the field orientations, all the disjoint witnesses use disjoint old randomness. A binomial lower-tail bound leaves \(\gg q\) fully disjoint integer witnesses except with probability \(e^{-\Omega(q)}\). This proves both the pair and the polynomial catalogue statements with actual integer equalities and erasures. Catalogue cardinality here counts any prescribed alternative lift schemes as well as orientations. Completely arbitrary correlated digit lifts with exponentially many possibilities are outside the bound of the catalogue calculation.
+
+A coupled construction exists at a given finite scale. Split one genuine modular \(B_3\) parent into disjoint subsets and retain their common orientations. Modular mixed equalities respecting the colour counts are then trivial by the mother row's uniqueness, regardless of the independently chosen bounded digit lifts. A translation of one physical subset exceeding three times the original total diameter distinguishes the four possible colour counts. This produces comparable compatible finite blocks whenever the partition is balanced, but does not produce compatible initial segments at an unbounded sequence of scales.
