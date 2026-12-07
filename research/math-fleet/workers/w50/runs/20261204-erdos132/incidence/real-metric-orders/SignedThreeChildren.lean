@@ -112,6 +112,46 @@ theorem rich_population (T : Finset I) (digit : I→k) (small : (T.image digit).
   rw [sites_count T tag] at big ⊢
   exact SignedThirdStructure.rich_size _ _ _ _ big
 
+
+/-- Actual third-level population in a single physical subparent for the
+whole observed signed bank. With two colors this parent has at least seven
+sites, with three at least ten; neither can exceed twelve. -/
+theorem physical {K G : Type*} [Field K] [LinearOrderedCommGroupWithZero G]
+    (v : Valuation K G) (S : Finset K) (color : K→K→D) {e : K} (ne : e≠0)
+    (δ : SignedKrullLevel.Residue v) (nz : δ≠0) (char : (3:SignedKrullLevel.Residue v)=0)
+    (signed : ∀a∈S,∀b∈S,b≠a→∀x∈S,∀y∈S,y≠x→color x y=color a b→SignedKrullLevel.SignedRatio v (y-x) (b-a))
+    (small : ∀p a,(SignedValuationLevel.child S (SignedKrullLevel.parent v e) (SignedKrullLevel.digit v e ne) p a).card≤4)
+    (sym : ∀x y,color x y=color y x) (seen : (SignedBankLabels.labels v S color ne δ).Nonempty)
+    (high : ∀d∈SignedBankLabels.labels v S color ne δ,S.card<pairCount S color d) :
+    let C := SignedBankLabels.labels v S color ne δ
+    let group := SignedValuationLevel.subparent (SignedKrullLevel.parent v e) (SignedKrullLevel.digit v e ne) δ
+    ∃p∈S.image group,3*C.card<(cell S group p).card ∧ (cell S group p).card≤12 ∧
+      C.card*(cell S group p).card<∑d∈C,pairCount (cell S group p) color d := by
+  classical
+  let C := SignedBankLabels.labels v S color ne δ
+  let digit := SignedKrullLevel.digit v e ne
+  let parent := SignedKrullLevel.parent v e
+  let group := SignedValuationLevel.subparent parent digit δ
+  obtain ⟨p,mp,richer⟩ := SignedRichParent.physical v S color ne δ nz char signed sym seen high
+  let T := cell S group p
+  have count : (T.image digit).card≤3 := by
+    obtain ⟨u,_,eq⟩ := mem_image.mp mp
+    change ((S.filter (fun x => group x=p)).image digit).card≤3
+    rw [←eq]
+    exact SignedValuationLevel.subparent_digits S parent digit δ u
+  have distinct (x : K) (hx : x∈T) (y : K) (hy : y∈T) (ne' : x≠y)
+      (d : color x y∈C) : digit x≠digit y := by
+    have support := SignedBankLabels.support v S color ne δ nz signed
+      (mem_filter.mp hx).1 (mem_filter.mp hy).1 ne'.symm d
+    intro eq
+    have difference := support.2
+    change digit y-digit x=δ ∨ digit y-digit x= -δ at difference
+    rw [eq,sub_self] at difference
+    exact difference.elim (fun x => nz x.symm) (fun x => nz (neg_eq_zero.mp x.symm))
+  have upper := SignedThirdStructure.size S parent digit δ 4 small mp
+  exact ⟨p,mp,rich_population T digit count color C sym distinct richer,upper,richer⟩
+
 end Erdos132.SignedThreeChildren
 #print axioms Erdos132.SignedThreeChildren.cross_count
 #print axioms Erdos132.SignedThreeChildren.rich_population
+#print axioms Erdos132.SignedThreeChildren.physical
