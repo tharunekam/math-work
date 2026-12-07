@@ -3,6 +3,7 @@ prelude
 public import Init.Grind
 public import Init.GrindInstances.Ring.Nat
 public import Init.Omega
+public import Init.Data.Nat.Mod
 public import Init.Data.Nat.Power2
 
 @[expose] public section
