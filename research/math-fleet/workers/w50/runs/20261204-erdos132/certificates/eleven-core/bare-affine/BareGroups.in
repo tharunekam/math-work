@@ -1,0 +1,73 @@
+prelude
+import Init.Prelude
+
+namespace Erdos132.BareGroups
+
+structure Signed where
+  pos : Nat
+  neg : Nat
+
+def pos (n : Nat) : Signed := Signed.mk n 0
+def neg (n : Nat) : Signed := Signed.mk 0 n
+def plus (a b : Signed) : Signed :=
+  Signed.mk (Nat.add a.pos b.pos) (Nat.add a.neg b.neg)
+def times (a b : Signed) : Signed :=
+  Signed.mk (Nat.add (Nat.mul a.pos b.pos) (Nat.mul a.neg b.neg))
+    (Nat.add (Nat.mul a.pos b.neg) (Nat.mul a.neg b.pos))
+
+def minus (a b : Signed) : Signed :=
+  Signed.mk (Nat.add a.pos b.neg) (Nat.add a.neg b.pos)
+def same (a b : Signed) : Prop :=
+  Eq (Nat.add a.pos b.neg) (Nat.add b.pos a.neg)
+
+inductive Coord where
+  | a | b | c | d
+
+structure Vec where
+  a : Signed
+  b : Signed
+  c : Signed
+  d : Signed
+
+def nth (v : Vec) : Coord → Signed
+  | .a => v.a
+  | .b => v.b
+  | .c => v.c
+  | .d => v.d
+
+def vadd (u v : Vec) : Vec :=
+  Vec.mk (plus u.a v.a) (plus u.b v.b) (plus u.c v.c) (plus u.d v.d)
+
+def vsub (u v : Vec) : Vec :=
+  Vec.mk (minus u.a v.a) (minus u.b v.b) (minus u.c v.c) (minus u.d v.d)
+
+def smul (k : Signed) (u : Vec) : Vec :=
+  Vec.mk (times k u.a) (times k u.b) (times k u.c) (times k u.d)
+
+-- The selector is the index of the highest retained coefficient.
+def shift (degree : Coord) (m v : Vec) : Vec :=
+  let z := pos 0
+  let out := match degree with
+    | .a => Vec.mk z z z z
+    | .b => Vec.mk z v.a z z
+    | .c => Vec.mk z v.a v.b z
+    | .d => Vec.mk z v.a v.b v.c
+  vsub out (smul (nth v degree) m)
+
+def mul (degree : Coord) (m u v : Vec) : Vec :=
+  let v1 := shift degree m v
+  let v2 := shift degree m v1
+  let v3 := shift degree m v2
+  vadd (vadd (smul u.a v) (smul u.b v1)) (vadd (smul u.c v2) (smul u.d v3))
+
+def cross (degree : Coord) (m a b c d : Vec) : Vec :=
+  vsub (mul degree m a d) (mul degree m c b)
+
+inductive Sign where
+  | above | below
+
+def nonzeroAt (v : Vec) (i : Coord) (sign : Sign) (offset : Nat) : Prop :=
+  same (nth v i) (match sign with
+    | .above => pos (Nat.succ offset)
+    | .below => neg (Nat.succ offset))
+
