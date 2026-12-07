@@ -1,0 +1,29 @@
+name: Recover the two original marked graph kernel diagnostic archives
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-original-marked-diagnostics.yml'
+      - 'research/math-fleet/workers/w402/verification/graph-recovery-47745437475/inputs.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/verification/graph-recovery-47745437475
+      - name: Read the original archives and verify their registered SHA-256 digests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w402/verification/graph-recovery-47745437475/recover.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-original-marked-diagnostics-${{ github.run_id }}
+          path: original-recovery
+          retention-days: 30
