@@ -1,5 +1,6 @@
 import UnitLifts
 import GroupBounds
+import Mathlib.Algebra.BigOperators.Fin
 
 namespace A226014
 
@@ -37,7 +38,8 @@ noncomputable def subgroupLiftsEquiv (R p : ℕ) [NeZero R] [NeZero p] (hp : p �
     have hv : unitLiftsEquiv R p hp (u.val, i) = unitLiftsEquiv R p hp (v.val, j) :=
       congrArg Subtype.val he
     have hpair := (unitLiftsEquiv R p hp).injective hv
-    exact Prod.ext (Subtype.ext (congrArg Prod.fst hpair)) (congrArg Prod.snd hpair)
+    have hij : i = j := congrArg (fun w : (ZMod R)ˣ × Fin p => w.2) hpair
+    exact Prod.ext (Subtype.ext (congrArg Prod.fst hpair)) hij
   · rintro ⟨z, hz⟩
     obtain ⟨⟨y, j⟩, he⟩ := (unitLiftsEquiv R p hp).surjective z
     change liftUnit R p hp y j = z at he
@@ -77,11 +79,11 @@ theorem subgroup_parity_lifts (R k : ℕ) [NeZero R] (hp : 2 * k + 1 ∣ R) (hR 
     change (∑ j : Fin (2 * k + 1), (liftUnit R (2 * k + 1) hp y.val j :
       ZMod ((2 * k + 1) * R)).val % 2) = _
     simp_rw [lift_unit_val]
-    rw [Fin.sum_univ_eq_sum_range]
-    exact sum_odd_lifts R _ hR k
+    exact (Finset.sum_range (fun j : ℕ => ((y.val : ZMod R).val + j * R) % 2)).symm.trans
+      (sum_odd_lifts R _ hR k)
   simp_rw [one]
   rw [Finset.sum_add_distrib]
-  simp [Nat.card_eq_fintype_card, Nat.mul_comm]
+  simp [Nat.card_eq_fintype_card, Nat.mul_comm] <;> rfl
 
 end A226014
 
