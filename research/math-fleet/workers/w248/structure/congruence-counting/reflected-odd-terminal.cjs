@@ -66,7 +66,8 @@ function centered(K,cap,opts,even){
  }
  for(const a of [0,1])for(let x=0;x<2;x++)for(let y=0;y<2;y++){
    const state=12*a+2*x+y,h=a?2:x+y,m=K/2+a;
-   for(let c=1;2*c-h<=cap;c++)for(const half of branch(state,m,c,1,true))
+   if(opts.axis==='swapped'||opts.states&&!opts.states.includes(state))continue;
+   for(let c=1;2*c-h<=cap;c++)if(2*c-h>=(opts.minCost||0))for(const half of branch(state,m,c,1,true))
      test([...half,...half.map(ref)],2*c-h,'fixed');
  }
  const flip=i=>prepend(S,ref(i)),p0=mul(S,T),p1=mul(S,V);
@@ -79,10 +80,11 @@ function centered(K,cap,opts,even){
   }return vals;
  }
  for(let a of [0,1])for(let i=0;i<=K/2-a;i++){
+  if(opts.axis==='fixed'||opts.indices&&(i<opts.indices[0]||i>opts.indices[1]))continue;
   const j=K/2-a-i;
   for(const x of params(a,i,cap))for(const y of params(a,j,cap)){
     if(!a&&i&&j&&!(x.C&&y.C))continue;
-    const h=a||x.C||y.C?2:0,cost=h+2*(x.cost+y.cost);if(cost>cap)continue;
+    const h=a||x.C||y.C?2:0,cost=h+2*(x.cost+y.cost);if(cost>cap||cost<(opts.minCost||0))continue;
     for(const A of branch(x.state,i,x.cost,-1))for(const B of branch(y.state,j,y.cost,1)){
       const X=[...A.map(t=>prepend(p0,t)),...B.map(t=>prepend(p1,t))];
       test([...(a?[I,S]:[]),...X,...X.map(flip)],cost,'swapped');
