@@ -78,6 +78,8 @@ def selected_sources(workspace, mode):
         (workspace / "work", "prime47", "reductions/" + SECOND + ".lean"),
         (workspace / "work", "prime61/small-horizon", "reductions/" + THIRD + ".lean"),
     ]
+    if mode == "tail103-split":
+        return [*chain[:2], (workspace / "work", "prime47/isolated/per-exponent", "proofs/" + SECOND + ".H2.lean")]
     if mode == "tail103":
         return [*chain[:2], (workspace / "work", "prime47/isolated", "proofs/" + SECOND + ".H2.lean")]
     if mode in TWO_POSITIVE_MODES:
@@ -111,7 +113,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "prime61", "prime383", "tail103", "tail103-split", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -149,7 +151,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "outer61-deferred", "outer61-rows", "outer61-paged"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "finite47", "tail103", "tail103-split", "outer61-deferred", "outer61-rows", "outer61-paged"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -226,6 +228,9 @@ def stage(workspace):
         if mode == "prime127-h4" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("a833864aa611cc9f44c1e353f682fb83a5add19d", "b613a6ba25bb626ef58a2fb9fe859e27fddae684596f89381120c0004b77b845", 181156):
                 raise ValueError("The 1193-state witness for the registered prime281 child differs")
+        if mode == "tail103-split" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ("f5112b46e0bdca343f88638467795ab452d00648", "bcf61802b9970097c59dbd00fc18d18cd08043ae5c85369521c6e151f92e46b2", 98125):
+                raise ValueError("The direct prime103 proof differs from its 281 exact exponent checks")
         if mode == "tail103" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != (
                 "48d7cf017ed058f4b64a4d7bbc3fd4c6b4a76db1", "a774dcadad04c252cca47880f8f76ac0af09998f98ca3f32e80b4a4fd97107fe", 13050,

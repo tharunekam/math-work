@@ -996,6 +996,10 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
           lean --version | tee ../results/lean-version.txt
+          if [[ "$MODE" == tail103-split ]]; then
+            probe="$GITHUB_WORKSPACE/work/research/math-fleet/workers/w406/positive/prime47/isolated/per-exponent/FiniteAssembly.lean"
+            timeout -k 10 180 lean -DwarningAsError=true "$probe" | tee ../results/finite-case-assembly.log
+          fi
           lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
           timeout 1200 lake build 'FormalConjectures.ErdosProblems.«1052»' > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
@@ -1157,15 +1161,15 @@ jobs:
   bounded_tail103:
     permissions:
       contents: write
-    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[tail103]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[tail103]') || contains(github.event.head_commit.message, '[tail103-split]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
       group: math-fleet-w406-bounded-tail103
       cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      MODE: tail103
-      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      MODE: ${{ contains(github.event.head_commit.message, '[tail103-split]') && 'tail103-split' || 'tail103' }}
+      BASE: def3976f019e278b2142b7f9f83e6916f1589aff
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.lean
