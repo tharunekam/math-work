@@ -1,4 +1,6 @@
+prelude
 import NineQuartetCensus
+import Init.Data.List.Nat.Range
 
 namespace Erdos132.NineQuartetCensus
 
@@ -18,17 +20,18 @@ theorem alternatives (d : Table) (checked : d.checked=true) {i j k l : Nat}
   let a := digit code 0
   let b := digit code 1
   let c := digit code 2
+  have branches : (if code.testBit 12=true then
+      decide (d.oldLabels≤a ∧ d.oldLabels≤b ∧ a≠b ∧ 0<d.frequency i j k l a ∧
+        0<d.frequency i j k l b ∧ (6≤d.oldLabels ∨ (d.oldLabels≤c ∧ c≠a ∧ c≠b ∧ 0<d.frequency i j k l c)))
+      else decide (a≠b ∧ a≠c ∧ b≠c ∧ 0<d.frequency i j k l a ∧ d.frequency i j k l a≤13 ∧
+        0<d.frequency i j k l b ∧ d.frequency i j k l b≤13 ∧
+        0<d.frequency i j k l c ∧ d.frequency i j k l c≤13))=true := valid
   by_cases tag : code.testBit 12=true
-  · have all : d.oldLabels≤a ∧ d.oldLabels≤b ∧ a≠b ∧
-        0<d.frequency i j k l a ∧ 0<d.frequency i j k l b ∧
-        (6≤d.oldLabels ∨ (d.oldLabels≤c ∧ c≠a ∧ c≠b ∧ 0<d.frequency i j k l c)) := by
-      apply of_decide_eq_true
-      simpa only [Table.good,show d.certificate i j k l=code from rfl,tag,if_pos rfl] using valid
-    rcases all with ⟨ha,hb,ab,pa,pb,h⟩
+  · rw [if_pos tag] at branches
+    obtain ⟨ha,hb,ab,pa,pb,h⟩ := of_decide_eq_true branches
     exact Or.inl ⟨a,b,digit_lt _ _,digit_lt _ _,ha,hb,ab,pa,pb,h.imp_right fun e => ⟨c,digit_lt _ _,e⟩⟩
-  · right
-    refine ⟨a,b,c,digit_lt _ _,digit_lt _ _,digit_lt _ _,of_decide_eq_true ?_⟩
-    simpa only [Table.good,←show d.certificate i j k l=code from rfl,if_neg tag] using valid
+  · rw [if_neg tag] at branches
+    exact Or.inr ⟨a,b,c,digit_lt _ _,digit_lt _ _,digit_lt _ _,of_decide_eq_true branches⟩
 
 end Erdos132.NineQuartetCensus
 #print axioms Erdos132.NineQuartetCensus.alternatives

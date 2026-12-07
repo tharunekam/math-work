@@ -1,12 +1,7 @@
 import IntegralAnchorMasks
+import IntegralFreeFrame
 
 namespace Erdos132.IntegralAnchor
-
-def Datum.freeAnchors (d : Datum) : Bool :=
-  (d.charts.all fun c => checkColumns d c) &&
-  (List.range 512).all fun m =>
-    ((List.range 9).countP m.testBit < 9-2*(7-d.lengths.length)) ||
-    d.charts.any (fun c => containsPins m c.pins)
 
 theorem anchors_of_free {d : Datum} (h : d.freeAnchors=true) : d.anchors=true := by
   obtain ⟨first,rows⟩ := Bool.and_eq_true_iff.mp h
