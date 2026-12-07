@@ -1,0 +1,17 @@
+# Cubic-span tripling-style chains for every prime power at least three
+
+For every prime power s≥3 the minimum fraction of internal gaps missing after division by s, among n-site B₃ rows of diameter ≤Dn³, has order 1/log D as D grows after n. *FrobeniusGapLossConstant.md* and *QuarticGapNormPartition.md* give the exact leading constant log s for odd s and for s=2^e when 2 or 3 divides e. For the other even s the universal lower constant log s and the upper constant 2log s hold. This construction is needed only for the latter cases; it works for all even s≥4.
+
+Let Q=s^m with m odd, K=F_Q, and choose a field containing K and F_(s²). The additive polynomial x^s−x maps F_(s²) onto the trace-zero elements of F_s's quadratic extension; in particular x^s=x+1 has s solutions in F_(s²), none in F_s. Equivalently, its s distinct roots satisfy x^(s²)=x in characteristic two. Group the roots into pairs {x,x+1}. Choose roots θ,η from different pairs. Both remain quadratic over K and have distinct minimal polynomials there: Q-Frobenius restricts to s-Frobenius on F_(s²) since m is odd. Put ξ=(θ,η) in the algebra E=F_(Q²)×F_(Q²); no nonzero polynomial of degree less than four over K can vanish at ξ, since it would have to be divisible by both distinct irreducible quadratics.
+
+Take the projective classes of 1 and ξ+a for a∈K in the group G=E^*/K^*, with K^* embedded diagonally. All are units. If two triple products agree up to a diagonal scalar then their two monic polynomials, with 1 factors omitted, agree at ξ up to that scalar. Their difference has degree at most three and is identically zero, forcing complete multiset equality. This is an ordinary modular B₃ row of Q+1 distinct sites. The s-th power map fixes 1 and sends ξ+a to ξ+(1+a^s), hence permutes the chart exactly.
+
+Using one generator of F_(Q²)^* in both factors identifies G with Z/(Q²−1)×Z/(Q+1): a pair of exponents (i,j) maps to (i−j mod Q²−1, j mod Q+1). The kernel is precisely the diagonal multiples of Q+1. For fixed h, partition each multiplication-by-s orbit in the chart into disjoint length-(h+1) segments. The pointwise fixed set of its j-th iterate in the whole group has at most (s^j−1)² elements. The argument of *FrobeniusGapLossConstant.md* retains (1−o(1))Q chart sites in complete segments as Q→∞.
+
+Let U=Q+1 and V=Q²−1. For each segment start take coordinates 0≤u<U and 0≤v<V (the small coordinate first). Put B=3s^h U. Use the physical integer sites
+
+    s^j (u+Bv),       0≤j≤h.
+
+Every sum of three unreduced low coordinates is strictly below B. Accordingly an equality of two physical triple sums fixes the exact sums of the low coordinates by reduction modulo B, and then the exact sums of the high coordinates. Reducing separately modulo U and V gives an equality in G. Since the used modular labels are distinct and modular B₃, the physical sites are B₃. They are positive because a nontrivial segment cannot contain the fixed identity. Their maximum is O(s^(2h)Q³). Every gap between two noninitial sites divides by s to an old gap.
+
+For any sufficiently large prescribed n at fixed h choose the least admissible Q≥2n, so Q≤2s² n. Retain full segments and at most one truncated segment to hit exactly n sites. The missing-gap fraction is at most 1/(h+1)+1/n with cubic price at most C_s s^(2h), uniformly in h. Taking h=floor(log_s(D/C_s)/2) yields the stated upper leading constant; the lower limit follows from the finite residue compression theorem. At s=2 an ordinary B₃ row misses every halved gap.
