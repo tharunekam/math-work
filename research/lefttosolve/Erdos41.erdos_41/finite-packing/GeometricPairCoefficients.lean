@@ -40,7 +40,8 @@ private theorem dot (x y a b D : Int) (cost : x^2+y^2≤2*D^2) :
 private theorem natural_dot (x y a b D : Nat) (cost : x^2+y^2≤2*D^2) :
     ((x*a^2+y*b^2:Nat):Int)^2≤2*(((D^2*a^4:Nat):Int)+((D^2*b^4:Nat):Int)) := by
   have paid : (x:Int)^2+(y:Int)^2≤2*(D:Int)^2 := by
-    simpa only [cast_pow,cast_add,cast_mul] using Int.ofNat_le.mpr cost
+    have two : ((2:Nat):Int)=2 := rfl
+    simpa only [cast_pow,cast_add,cast_mul,two] using Int.ofNat_le.mpr cost
   have h := dot (x:Int) (y:Int) ((a:Int)^2) ((b:Int)^2) (D:Int) paid
   simp only [cast_pow,cast_add,cast_mul]
   have aa : ((a:Int)^2)^2=(a:Int)^4 := by grind
@@ -60,8 +61,8 @@ theorem budget (M D : Nat) (W : Nat → Nat) (c : Coefficients)
       simpa only [Nat.min_eq_right ko,Nat.max_eq_left ko,Int.add_comm] using h
   · have z : pair M W c j k=0 := by change (if d≤M then _ else 0)=0; rw [if_neg dm]
     rw [z]
-    have a := Int.ofNat_zero_le (D^2*(W j)^4)
-    have b := Int.ofNat_zero_le (D^2*(W k)^4)
+    have a := Int.natCast_nonneg (D^2*(W j)^4)
+    have b := Int.natCast_nonneg (D^2*(W k)^4)
     omega
 
 theorem charge_mass (D J : Nat) (K W : Nat → Nat) :
