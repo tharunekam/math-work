@@ -560,3 +560,7 @@ Using the exact post-ECM capacities at 5224ffbf, test scenario-dependent free co
 ## Uniform 23/24 conditional six-spoke exclusion (2026-12-07)
 
 Four complete Lucas quotient factorizations, with independent elliptic/Pocklington primality verification, reduce caps 4→3, 5→2, 10→3, 12→3. All eight remaining targets now pass; 568 new orientation scenarios excluded, uniform 23 even / 24 odd across 28/28 each. 42 loss rows and 1,376,256 exact endpoints per method; 11 incidence rows and 114,697,260 logical cells per method. See [receipt](six-spoke-shearer/ecpp-uniform-23-24/receipt.json) and [evidence](six-spoke-shearer/ecpp-uniform-23-24/evidence.tar.gz). Inherited positives retained; remaining 226-digit residual excluded. Root OPEN; no Lean verdict, counterexample or submission. Next level 24/25 not yet reconciled.
+
+## 7 December — targeted triple-quotient cutoff refinement
+
+48 new strict rank reductions by one on three-spoke supports. All 48 exact prior quotients checked by independent Lucas recurrence and pinned SHA; two screens give 3,152,798 sieved and 9,956,019 unsieved candidates, no divisor hits. Distinct-prime product bound improves all 48. Exact raw blob `10ece9f3b67bf012824d2d3cd23757e34880ab64` and reproducible screen source in `six-spoke-shearer/phase-triple-24-25`. Live concurrent uniform 23/24 already closed; these new caps are independent and are inputs to the 24/25 frontier, not a claim of an additional uniform theorem. Root OPEN.
