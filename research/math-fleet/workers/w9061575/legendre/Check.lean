@@ -29,7 +29,9 @@ theorem joinOK {f : ℕ → Bool} (m n k : ℕ) (hm : allOK f m k = true)
     change (f k && allOK f (m+n) (k+1)) = true
     rw [Bool.and_eq_true]
     refine ⟨hm.1, ih (k+1) hm.2 ?_⟩
-    convert hn using 1 <;> omega
+    have he : k + 1 + m = k + (m + 1) := by omega
+    rw [he]
+    exact hn
 
 abbrev Gap (d p : ℕ) := d < p ∧ p.Prime ∧
   ∀ i : Fin (p - (d+1)), ¬(d+1+i.val).Prime
