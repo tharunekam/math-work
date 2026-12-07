@@ -78,8 +78,9 @@ theorem anchors_ordered (m d : Nat) (hm : 0<m) :
     norm_num at root
     have mp : 0<(m:ℤ) := by exact_mod_cast hm
     have factor : (0-2*(m:ℤ))^2-4*(m:ℤ)*d = 0 := by nlinarith
-    have := mul_pos mp (show (0:ℤ)<m by omega)
-    exact_mod_cast (show (m:ℤ)=(d:ℤ) by nlinarith)
+    have prod : (m:ℤ)*((m:ℤ)-d)=0 := by nlinarith [factor]
+    have eq := sub_eq_zero.mp ((mul_eq_zero.mp prod).resolve_left (ne_of_gt mp))
+    exact_mod_cast eq
   let C := ([a,b]:List Pin).toFinset
   have pairs : C.offDiag = {(a,b),(b,a)} := by
     ext ⟨u,v⟩

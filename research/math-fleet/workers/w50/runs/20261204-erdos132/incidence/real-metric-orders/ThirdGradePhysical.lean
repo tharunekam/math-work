@@ -97,7 +97,7 @@ theorem anchored (A : Finset Plane) (palette : List Nat) (m d : Nat)
       simp [p1]
     simp [e,e']
   have nd : full.Nodup := by
-    apply List.nodup_append.mpr
+    apply List.nodup_append'.mpr
     refine ⟨(List.nodup_reverse.mpr (List.nodup_dedup _)),?_,?_⟩
     · simpa [anchors] using u
     · intro p hp h
