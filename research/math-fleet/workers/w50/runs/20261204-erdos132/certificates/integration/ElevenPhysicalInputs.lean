@@ -1,11 +1,12 @@
 import ElevenMaximalRoot
 import FieldRootExcluded
+import FieldMaximumCore
 
 namespace Erdos132.ElevenMaximalRoot
 open Finset
 open Erdos132.PlanarGram (Plane)
-open Erdos132.NineTenReduction (spectrum)
-open Erdos132.FieldTables (physicalCore mem_physicalCore avoids MaximalAvoiding ElevenCoreContext)
+open Erdos132.NineTenReduction (spectrum spectrum_mono)
+open Erdos132.FieldTables (physicalCore mem_physicalCore avoids MaximalAvoiding MaximumAvoiding maximum_avoiding ElevenCoreContext)
 open OMA.S_erdos_132 (rareDistances pairMultiplicity)
 
 private theorem spectrum_positive {A : Finset Plane} {d : ℝ} (hd : d∈spectrum A) : 0<d := by
@@ -17,13 +18,35 @@ short lengths. The proof constructs the positive, injective original palette,
 its multiplicity lower bounds and an enumeration of every physical core site. -/
 theorem physical_inputs (A : Finset Plane) (size : A.card=11) (few : (rareDistances A).card≤1) :
     ∃ (n : Nat) (x : Nat → Plane) (R : Nat → ℝ), 6≤n ∧ n≤9 ∧ ElevenCoreContext A n x R ∧
+      MaximumAvoiding A (physicalCore n x) (R 4) ∧
       ∀ i j : Fin n, i<j → ∃ k : Fin 4, dist (x i.val) (x j.val)=R k.val := by
   classical
-  obtain ⟨D,dA,palette,B,sub,pal,four,six,nine,lo,hi,within,extend,_⟩ := necessary A size few
+  obtain ⟨D,dA,palette,seed,seedSub,pal,four,sixSeed,_,lo,hi,seedWithin,_,_⟩ := necessary A size few
   obtain ⟨D',_,largest,_,only,_,_,_⟩ := ElevenDeletion.necessary A size few
   have rare : D∈rareDistances A := Finset.mem_filter.mpr ⟨dA,by omega,by omega⟩
   rw [only,Finset.mem_singleton] at rare
   subst D'
+  have seedSafe : avoids seed D := by
+    intro u hu v hv ne
+    exact (Finset.mem_erase.mp (pal ▸ seedWithin u hu v hv ne)).1
+  obtain ⟨B,maximum,lower⟩ := maximum_avoiding A seed D seedSub seedSafe
+  have sub := maximum.1
+  have six : 6≤B.card := sixSeed.trans lower
+  have incl : spectrum B⊆palette := by
+    intro d hd
+    obtain ⟨⟨u,v⟩,edge,rfl⟩ := Finset.mem_image.mp hd
+    obtain ⟨hu,hv,uv⟩ := Finset.mem_offDiag.mp edge
+    rw [pal]
+    exact Finset.mem_erase.mpr ⟨maximum.2.1 u hu v hv uv,Finset.mem_image.mpr
+      ⟨(u,v),Finset.mem_offDiag.mpr ⟨sub hu,sub hv,uv⟩,rfl⟩⟩
+  have within (u : Plane) (hu : u∈B) (v : Plane) (hv : v∈B) (ne : u≠v) :
+      dist u v∈palette := incl (Finset.mem_image.mpr ⟨(u,v),Finset.mem_offDiag.mpr ⟨hu,hv,ne⟩,rfl⟩)
+  have nine : B.card≤9 := by
+    by_contra! large
+    obtain ⟨T,subset,ten⟩ := Finset.exists_subset_card_eq (show 10≤B.card by omega)
+    have lo := (NineTenComplete.nine_and_ten.2 T ten).1
+    have hi := Finset.card_le_card ((spectrum_mono subset).trans incl)
+    omega
   let short : Fin 4 ≃ ↥palette := (Finset.equivFinOfCardEq four).symm
   let R (i : Nat) : ℝ := if h : i<4 then (short ⟨i,h⟩).val else D
   let positions : Fin B.card ≃ ↥B := B.equivFin.symm
@@ -54,17 +77,7 @@ theorem physical_inputs (A : Finset Plane) (size : A.card=11) (few : (rareDistan
     have e : (positions ⟨i,hi⟩).val=(positions ⟨j,hj⟩).val :=
       (lookup ⟨i,hi⟩).symm.trans (same.trans (lookup ⟨j,hj⟩))
     exact ne (congrArg Fin.val (positions.injective (Subtype.ext e)))
-  have indep : avoids B D := by
-    intro u hu v hv uv
-    exact (Finset.mem_erase.mp (pal ▸ within u hu v hv uv)).1
-  have maximal : MaximalAvoiding A B D := by
-    refine ⟨indep,?_⟩
-    intro C includes contained safe
-    apply Finset.Subset.antisymm _ includes
-    intro p hp
-    by_contra pb
-    obtain ⟨b,hb,e⟩ := extend p (contained hp) pb
-    exact safe p hp b (includes hb) (fun eq => pb (eq.symm ▸ hb)) e
+  have maximal := maximum.maximal
   have positive (k : Nat) (hk : k<4) : 0<R k :=
     spectrum_positive (Finset.mem_erase.mp (old ⟨k,hk⟩)).2
   have top (k : Nat) (hk : k<4) : R k<R 4 := by
@@ -85,7 +98,7 @@ theorem physical_inputs (A : Finset Plane) (size : A.card=11) (few : (rareDistan
         ⟨(u,v),Finset.mem_offDiag.mpr ⟨hu,hv,ne⟩,rfl⟩
       obtain ⟨k,hit⟩ := ranges _ (pal.symm ▸ Finset.mem_erase.mpr ⟨e,mem⟩)
       exact ⟨k.val,k.isLt.le,hit⟩
-  refine ⟨B.card,x,R,six,nine,?_,?_⟩
+  refine ⟨B.card,x,R,six,nine,?_,?_,?_⟩
   · refine ⟨size,core.symm ▸ sub,inject,?_,?_,positive,?_,top,all,?_,popular⟩
     · simpa only [core,last] using maximal
     · intro k hk
@@ -96,6 +109,7 @@ theorem physical_inputs (A : Finset Plane) (size : A.card=11) (few : (rareDistan
       rw [lookR,lookR] at eq
       exact short.injective (Subtype.ext eq)
     · simpa only [last] using hi
+  · simpa only [core,last] using maximum
   · intro i j lt
     apply ranges
     exact within _ ((lookup i).symm ▸ (positions i).property)
