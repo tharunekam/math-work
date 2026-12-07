@@ -1,0 +1,49 @@
+{
+  "source_commit": "fc152e06163cf6941d569c9455fd34619aaac9b2",
+  "git_blob": "29c86051debfb2776c9e6b0f9ab20201e587def9",
+  "source_sha256": "fdec44f0d86253d695fc6149aa65a9c8d11919faa80f77c382c14047e55ab75e",
+  "lean_version": "4.33.1",
+  "lean_githash": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "dependency_sources": "502ad9a47191297d33f3ac460df42be8a0ebed42",
+  "complete_dependency_replay": "0d6d4e40083a965b22f10736014d295577eabbb2",
+  "environment": {
+    "MALLOC_ARENA_MAX": "1",
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_PATH": "fresh audited module directory"
+  },
+  "audit_source": "prelude\nimport QuinticPolynomials323\n#print axioms W102.Sextic323.QuinticPolynomials.quintic_has_vertical_model\n#print axioms W102.Sextic323.QuinticPolynomials.no_nonzero_degree_five_component\n",
+  "commands": [
+    {
+      "argv": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-DElab.async=false",
+        "-j1",
+        "-M",
+        "750",
+        "-o",
+        "QuinticPolynomials323.olean",
+        "QuinticPolynomials323.lean"
+      ],
+      "exit": 0,
+      "peak_kib": 489652,
+      "elapsed_s": 38.26,
+      "stdout": "",
+      "olean_sha256": "0b1ac0ab8129dca192363bc9d50ee49277891747eb74dc85288b0054c0a3e3b0"
+    },
+    {
+      "argv": [
+        "/dev/shm/w102-public-lean4331-core/lean-4.33.1-linux/bin/lean",
+        "-DElab.async=false",
+        "-j1",
+        "-M",
+        "750",
+        "AuditQuintic.lean"
+      ],
+      "exit": 0,
+      "peak_kib": 456876,
+      "elapsed_s": 8.409,
+      "stdout": "'W102.Sextic323.QuinticPolynomials.quintic_has_vertical_model' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'W102.Sextic323.QuinticPolynomials.no_nonzero_degree_five_component' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+    }
+  ],
+  "statement": "Every ordinary ternary scalar polynomial of total degree at most five, represented by an arbitrary finite list of coefficient/vertical exponent/horizontal variable monomials (including repeated variables), has the vertical model required by the stress proof. Every linear functional matching it on all protected observations vanishes. Thus every nonzero scalar component of the signed difference data requires algebraic degree ≥6."
+}
