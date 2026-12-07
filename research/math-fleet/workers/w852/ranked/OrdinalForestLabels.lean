@@ -7,11 +7,12 @@ namespace OrdinalRay
 open Set Ordinal Cardinal
 open scoped Cardinal
 
-/-- A chain-free forest admits distinct ordinal labels strictly increasing
-towards its roots, all below the successor of the vertex cardinality. -/
-theorem FiniteAncestorOrder.distinct_ordinal_labels {V : Type} (t : FiniteAncestorOrder V)
+/-- Use a well-order extending the descendant relation as the alphabet.
+Its order type has exactly the cardinality of the original vertex set. -/
+theorem FiniteAncestorOrder.exact_size_ordinal_labels {V : Type} (t : FiniteAncestorOrder V)
     (no : ¬ t.hasInfiniteChain) :
-    ∃ e : V ↪ (Order.succ #V).ord.ToType, ∀ x y, t.lt x y → e x < e y := by
+    ∃ θ : Ordinal.{0}, θ.card = #V ∧
+      ∃ e : V ↪ θ.ToType, ∀ x y, t.lt x y → e x < e y := by
   classical
   let : PartialOrder V := t.toPartialOrder
   have wf : WellFounded t.lt := by
@@ -21,24 +22,29 @@ theorem FiniteAncestorOrder.distinct_ordinal_labels {V : Type} (t : FiniteAncest
     have down : StrictAnti f := strictAnti_nat_of_succ_lt desc
     exact no ⟨f,down.injective,fun i j h => Or.inr (down h).le⟩
   obtain ⟨s,inc,well⟩ := WellFounded.exists_well_order_ge t.lt
-  have bound : Ordinal.type s < (Order.succ #V).ord := by
-    apply Cardinal.lt_ord.mpr
-    simpa only [Ordinal.card_type] using Order.lt_succ (#V)
-  let K := (Order.succ #V).ord.ToType
-  obtain ⟨e⟩ : Nonempty (s ↪r (fun x y : K => x < y)) :=
-    Ordinal.type_le_iff'.mp (bound.le.trans_eq (Ordinal.type_toType _).symm)
-  exact ⟨e.toEmbedding,fun x y xy => e.map_rel_iff.mpr (inc x y xy)⟩
+  let θ := Ordinal.type s
+  obtain ⟨e⟩ : Nonempty (s ↪r (fun x y : θ.ToType => x < y)) :=
+    Ordinal.type_le_iff'.mp (Ordinal.type_toType θ).symm.le
+  exact ⟨θ,Ordinal.card_type s,e.toEmbedding,fun x y xy => e.map_rel_iff.mpr (inc x y xy)⟩
 
-/-- Label each vertex by the finite set of ordinal labels of its ancestors.
-A descendant adds only labels below all the old ones. This embeds the
-entire chain-free forest into a fixed, itself chain-free, forest. -/
-theorem FiniteAncestorOrder.embeds_in_finite_end_forest {V : Type} (t : FiniteAncestorOrder V)
+/-- A chain-free forest admits distinct labels in the successor initial ordinal. -/
+theorem FiniteAncestorOrder.distinct_ordinal_labels {V : Type} (t : FiniteAncestorOrder V)
     (no : ¬ t.hasInfiniteChain) :
-    ∃ e : V ↪ Finset (Order.succ #V).ord.ToType,
-      ∀ x y, FiniteEndExtension (e x) (e y) ↔ t.le x y := by
+    ∃ e : V ↪ (Order.succ #V).ord.ToType, ∀ x y, t.lt x y → e x < e y := by
+  obtain ⟨θ,size,e,inc⟩ := t.exact_size_ordinal_labels no
+  have bound : θ < (Order.succ #V).ord := Cardinal.lt_ord.mpr (size.trans_lt (Order.lt_succ _))
+  let A := (Order.succ #V).ord.ToType
+  obtain ⟨f⟩ : Nonempty ((fun x y : θ.ToType => x < y) ↪r (fun x y : A => x < y)) :=
+    Ordinal.type_le_iff'.mp ((Ordinal.type_toType θ).le.trans (bound.le.trans_eq (Ordinal.type_toType _).symm))
+  exact ⟨e.trans f.toEmbedding,fun x y xy => f.map_rel_iff.mpr (inc x y xy)⟩
+
+/-- The finite set of ancestors converts any strictly increasing labelling into
+an embedding preserving and reflecting end-extension. -/
+theorem FiniteAncestorOrder.end_embedding_of_labels {V A : Type} [LinearOrder A]
+    (t : FiniteAncestorOrder V) (label : V ↪ A) (incr : ∀ x y, t.lt x y → label x < label y) :
+    ∃ e : V ↪ Finset A, ∀ x y, FiniteEndExtension (e x) (e y) ↔ t.le x y := by
   classical
   let : PartialOrder V := t.toPartialOrder
-  obtain ⟨label,incr⟩ := t.distinct_ordinal_labels no
   let U (x : V) := (t.upper_finite x).toFinset
   let code (x : V) := (U x).map label
   have member (x y : V) : label y ∈ code x ↔ t.le x y := by simp [code,U]
@@ -66,7 +72,17 @@ theorem FiniteAncestorOrder.embeds_in_finite_end_forest {V : Type} (t : FiniteAn
     exact t.le_antisymm _ _ xy yx
   exact ⟨⟨code,injective⟩,law⟩
 
+/-- Embed the whole forest into the fixed successor-ordinal alphabet. -/
+theorem FiniteAncestorOrder.embeds_in_finite_end_forest {V : Type} (t : FiniteAncestorOrder V)
+    (no : ¬ t.hasInfiniteChain) :
+    ∃ e : V ↪ Finset (Order.succ #V).ord.ToType,
+      ∀ x y, FiniteEndExtension (e x) (e y) ↔ t.le x y := by
+  obtain ⟨label,inc⟩ := t.distinct_ordinal_labels no
+  exact t.end_embedding_of_labels label inc
+
 end OrdinalRay
 
+#print axioms OrdinalRay.FiniteAncestorOrder.exact_size_ordinal_labels
 #print axioms OrdinalRay.FiniteAncestorOrder.distinct_ordinal_labels
+#print axioms OrdinalRay.FiniteAncestorOrder.end_embedding_of_labels
 #print axioms OrdinalRay.FiniteAncestorOrder.embeds_in_finite_end_forest
