@@ -50,7 +50,7 @@ export function prepareMixed(fp){
   }
   return {accepts:fp.accepts,ids,rules};
 }
-export function scanMixed(bytes,part,fp,cap,from=part.first,to=part.stop,router=null){
+export function scanMixed(bytes,part,fp,cap,from=part.first,to=part.stop,router=null,selectedOrdinals=null){
   const cache=new Map(),hist=new Uint32Array(fp.rules.length),firstBounds=Array(46).fill(0);
   const nearBitmap=new Uint8Array(Math.ceil((to-from)/8)),survivorBitmap=nearBitmap.slice();
   let prior=part.prior,gap=0,power=1,ordinal=part.first,total=0,forward=0,reverse=0,balanced=0,
@@ -62,6 +62,7 @@ export function scanMixed(bytes,part,fp,cap,from=part.first,to=part.stop,router=
     prior+=gap;gap=0;power=1;
     const ord=ordinal++;if(ord<from)continue;if(ord>=to)break;
     total++;
+    if(selectedOrdinals && !(selectedOrdinals[(ord-from)>>3]&(1<<((ord-from)&7))))continue;
     const av=((1<<22)-1)^forbidden(prior);
     let ids=cache.get(av);
     if(ids===undefined){
@@ -94,7 +95,7 @@ export function scanMixed(bytes,part,fp,cap,from=part.first,to=part.stop,router=
     one_split_incidences:oneSplit,two_split_incidences:twoSplit,surviving_left:survivors,first_bound_histogram:firstBounds}};
 }
 
-export function tailRouter(cap){
+export function tailRouter(cap,observer={}){
   if(cap[(1<<22)-1]>=20)throw Error("near-only bound");
   let old=-1,seen=new Set(),leftTouched=0;
   const counts={positive_seeds:0,additional_near_subsets:0,distinct_prefixes_tested:0,free_prefixes:0,
@@ -118,6 +119,7 @@ export function tailRouter(cap){
           const [,ff]=availAfterInsertion(left,t);
           if(cap[ff]>=k){
             counts.final_capacity_passes++;
+            observer.frontier?.(left,t,ff,k);
             function supply(available,chosen,need){
               if(need){
                 while(population32(available)>=need){const b=available&-available;available^=b;supply(available,chosen|b,need-1);}return;
@@ -128,6 +130,7 @@ export function tailRouter(cap){
               if(firstWindow(BigInt(right),45))return;
               counts.physically_free_right++;
               const inward=reflect45(right),leftFront=reflect45(left)%2**22;
+              observer.right?.(left,inward);
               if(forbidden(inward)&leftFront)return;
               counts.opposed++;
               const hit=firstWindow(prefix|(BigInt(chosen)<<67n),90);
