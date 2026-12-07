@@ -14,27 +14,29 @@ jobs:
       - name: Check out the immutable proof and pinned installer
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a1e216792ead58de0035931570e7222e9860c07e
+          ref: 7565e784ad272525e7574d0ac24ec030428bd355
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w852/research/three-matchings
             cleanup/issue84-divisor-density-proof-review/checker
-      - name: Check all seven submitted files and replay the certificate
+      - name: Check all nine submitted files and replay the certificate
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p receipt
           git rev-parse HEAD | tee receipt/commit.txt
-          test "$(git rev-parse HEAD)" = 'a1e216792ead58de0035931570e7222e9860c07e'
+          test "$(git rev-parse HEAD)" = '7565e784ad272525e7574d0ac24ec030428bd355'
           test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/certificate.json')" = 'ab0407868d3978d96f25b37859e366106830c710'
           test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/generate.mjs')" = '63a3c7334d247d35b538dbdcaf15ec3c77e4228b'
-          test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/README.md')" = '9865a8b70f7e1bb691ce8450a93020ff028b61b4'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/README.md')" = '349866696113d144435c39b6d0fa8db98bee687a'
           test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/CanonicalRup.lean')" = '15645a08fe75f44b99e5801ce3045046ec33316f'
           test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/MatchingData.lean')" = 'e245ebed0dd28be9c1be0496c6ddb8617e6dc2f7'
           test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/MatchingChecks.lean')" = 'f5ee2aa5c775441407d8ae96891c902130a72531'
           test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/MatchingSemantics.lean')" = '661fec7b153dd31ef92d2127f511db6c0828c14a'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/PrivateDistance.lean')" = '52770979b8bc0bc504483d144ad7b1d897e644ab'
+          test "$(git hash-object 'research/math-fleet/workers/w852/research/three-matchings/DonorAssignment.lean')" = '587fc36f3c02fbaa19188271e536d34c0dca3116'
           node research/math-fleet/workers/w852/research/three-matchings/generate.mjs | tee receipt/propagation.json
-      - name: Compile every Lean module and inspect the two concluding declarations
+      - name: Compile all six Lean modules and inspect the matching and donor conclusions
         shell: bash
         run: |
           set -euo pipefail
@@ -48,15 +50,15 @@ jobs:
           src=research/math-fleet/workers/w852/research/three-matchings
           cp "$src"/*.lean .
           export LEAN_PATH=.
-          for module in CanonicalRup MatchingData MatchingChecks MatchingSemantics; do
+          for module in CanonicalRup PrivateDistance MatchingData MatchingChecks MatchingSemantics DonorAssignment; do
             echo "lean -DwarningAsError=true -o $module.olean $module.lean" | tee -a receipt/commands.txt
             elan run "$toolchain" lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "receipt/$module.log"
           done
           python3 - <<'PY'
           from pathlib import Path
           import re
-          text = Path("receipt/MatchingSemantics.log").read_text()
-          for theorem in ("ThreeMatching.rainbow_of_three_matchings'", "ThreeMatching.rainbow_of_three_matchings_bv4'"):
+          text = Path("receipt/MatchingSemantics.log").read_text() + Path("receipt/DonorAssignment.log").read_text()
+          for theorem in ("ThreeMatching.rainbow_of_three_matchings'", "ThreeMatching.rainbow_of_three_matchings_bv4'", "ThreeMatching.not_contained_of_spacing'", "ThreeMatching.three_donor_assignment'"):
               assert theorem in text, theorem
           for group in re.findall(r"\[([^\]]*)\]", text):
               names = {name.strip() for name in group.split(",") if name.strip()}
