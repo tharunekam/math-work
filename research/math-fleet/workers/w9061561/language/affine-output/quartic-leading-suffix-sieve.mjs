@@ -45,6 +45,8 @@ function buildFilters() {
       const offset=10*residue(coefficient(5+10*c));
       if (start===undefined) {
         for (let d=0;d<10;d++) insert(result,absolute[offset+d],c);
+      } else if (Array.isArray(start)) {
+        for (const d of start) insert(result,absolute[offset+d],c);
       } else {
         insert(result,absolute[offset+start],c);
       }
@@ -53,6 +55,46 @@ function buildFilters() {
     return result;
   }
   return {terminal,group};
+}
+
+function buildFourDigitCheck(s3) {
+  const longModulus=10000, shortModulus=1000;
+  const abs=new Uint16Array(longModulus*10);
+  for (let signed=0;signed<longModulus;signed++) for (let initial=0;initial<10;initial++) {
+    let e=signed,d=initial,word=0,place=1;
+    for (let i=0;i<4;i++,place*=10) {
+      const next=((d+e)%10+10)%10,jump=next-d;
+      e=(e-jump)/10; word+=place*Math.abs(jump); d=next;
+    }
+    abs[10*signed+initial]=word;
+  }
+  const terminals=Array.from({length:1000},()=>[]);
+  const mod=n=>(n%longModulus+longModulus)%longModulus;
+  for (let r=5;r<4*longModulus;r+=10) {
+    const n=(9-r*r)/8,a=mod(n)%10;
+    terminals[((r%longModulus)-5)/10].push(abs[10*mod(n-a)+a]);
+  }
+  function permits(e,b,starts) {
+    const offset=10*mod(e);
+    if (starts===undefined) {
+      for (let d=0;d<10;d++) if (abs[offset+d]===b) return true;
+    } else {
+      for (const d of starts) if (abs[offset+d]===b) return true;
+    }
+    return false;
+  }
+  return function fourDigit(row,eta,s0,s1,shortRoots) {
+    const c=s0%longModulus,a=s1%longModulus,b=row.s2%longModulus;
+    const y=2*c+1,u=mod(row.u),v=mod(row.v);
+    const B0=5*c*(c+1)%longModulus,B1=5*y*a%longModulus;
+    const B2=5*(a*a+y*b)%longModulus,B4=5*(b*b+2*s3*a)%longModulus;
+    for (const smallest of shortRoots) for (let r=smallest;r<longModulus;r+=shortModulus) {
+      if (abs[10*mod(-2*v*v-2*eta*r)+row.d4]!==B4) continue;
+      if (!terminals[(r-5)/10].includes(B0)) continue;
+      if (permits(-eta*r*u,B1,row.firstStarts) && permits(-2*u*u-eta*r*v,B2,row.secondStarts)) return true;
+    }
+    return false;
+  };
 }
 
 function decodeExact(e,d) {
@@ -65,6 +107,24 @@ function decodeExact(e,d) {
     d=next;
   }
   return [output,d];
+}
+
+function prefixPossible(s2,s3,first,last,top,v,eta,ymax) {
+  const smallest=5*(s2*s2+2*first*s3), largest=5*(s2*s2+2*last*s3);
+  if (!Number.isSafeInteger(largest)) throw Error("group-four prefix bound exceeds exact integer range");
+  const low=String(smallest),high=String(largest);
+  if (low.length!==high.length) return true;
+  let i=0;
+  while (i<low.length && low[i]===high[i]) i++;
+  if (!i) return true;
+  const scale=10**(low.length-i), fixed=-2*v*v;
+  const radius=2*Math.ceil(19*ymax/6);
+  const min=eta===1 ? fixed-radius : fixed, max=eta===1 ? fixed : fixed+radius;
+  for (const [,prefix] of downward(Number(low.slice(0,i)),top)) {
+    const center=prefix*scale;
+    if (center+scale-1>=min && center-scale+1<=max) return true;
+  }
+  return false;
 }
 
 function joinFullWords(row,s3,eta,s0,s1,stats,solutions) {
@@ -92,24 +152,38 @@ function joinFullWords(row,s3,eta,s0,s1,stats,solutions) {
   }
 }
 
-function census(s3,topIndex) {
-  if (!Number.isSafeInteger(s3) || s3<4 || s3>92 || s3%4!==0 || s3%5===0) {
-    throw Error("expected a 5-unit multiple of four between 4 and 92");
+function census(s3,topIndex,method) {
+  if (!["three","four","seams","prefix"].includes(method)) throw Error("unknown sieve method");
+  const useFour=method!=="three", useSeams=method==="seams"||method==="prefix";
+  if (!Number.isSafeInteger(s3) || s3<4 || s3>200 || s3%4!==0 || s3%5===0) {
+    throw Error("expected a 5-unit multiple of four between 4 and 200");
   }
   const tops=downward(5*s3*s3,8).filter(([,e])=>e%40===0 && e%80!==0)
     .map(([lower,e])=>({lower,e,r2:-e/2}));
   const chosen=topIndex===undefined ? tops : tops.slice(topIndex,topIndex+1);
   if (topIndex!==undefined && chosen.length!==1) throw Error("invalid top-row index");
-  const {terminal,group}=buildFilters();
+  const {terminal,group}=buildFilters(), fourDigit=useFour ? buildFourDigitCheck(s3) : undefined;
   const cache1=new Map(),cache2=new Map(),cache4=new Map(),solutions=[];
-  const stats={highRows:0,maxY:0,localRows:0,arithmeticCandidates:0,residueIterations:0,
-    modularSurvivors:0,upperSeamMatches:0,squareTerminal:0,firstMatches:0,complete:0};
+  const stats={highRows:0,maxY:0,modNineSeamRows:0,prefixSignedRows:0,localRows:0,arithmeticCandidates:0,residueIterations:0,
+    modularSurvivors:0,fourDigitSurvivors:0,upperSeamMatches:0,squareTerminal:0,firstMatches:0,complete:0};
   forEachMiddleRow(s3,chosen,row=>{
     const {s2,u,v,d4,B3,ymax}=row;
     stats.highRows++;
     stats.maxY=Math.max(stats.maxY,ymax);
     // E3=-4uv has v2=2 and is divisible by 100; hence v2(B3)=2.
     if (s3%8===0 ? s2%4!==2 : s2%4!==0) return;
+    // Modulo nine, signed jumps telescope between the two endpoint digits.
+    let firstDigit=9, secondDigit=9;
+    if (useSeams) {
+      const mod9=n=>(n%9+9)%9, u9=mod9(u), v9=mod9(v);
+      const signedRoot=mod9(5*(d4-row.d5-2*v9*v9));
+      firstDigit=mod9(signedRoot*signedRoot);
+      secondDigit=mod9(firstDigit-signedRoot*u9);
+      if (mod9(secondDigit-2*u9*u9-signedRoot*v9)!==mod9(row.d3)) return;
+      stats.modNineSeamRows++;
+      row.firstStarts=firstDigit ? [firstDigit] : [0,9];
+      row.secondStarts=secondDigit ? [secondDigit] : [0,9];
+    }
     const sum=(B3/5-s3)/2, common=gcd(s2,s3);
     if (!Number.isInteger(sum) || sum%common!==0) return;
     const basicStep=s3/common, step=basicStep%2===0 ? basicStep : 2*basicStep;
@@ -121,11 +195,15 @@ function census(s3,topIndex) {
     const initialConstant=(sum-first*s2)/s3, constantStep=step*s2/s3;
     stats.localRows++; stats.arithmeticCandidates+=count;
     const um=residue(u), vm=residue(v), sm=s2%modulus;
-    // Allow all lower starting digits in groups one and two.
-    // Reflection exchanges the two signed orientations for group one.
-    const group1=group(cache1,um,r=>-r*um);
     for (const eta of [-1,1]) {
-      const group2=group(cache2,um+modulus*(vm+modulus*(eta+1)),r=>-2*um*um-eta*r*vm);
+      if (method==="prefix") {
+        if (!prefixPossible(s2,s3,first,first+(count-1)*step,row.d5,v,eta,row.ymax)) continue;
+        stats.prefixSignedRows++;
+      }
+      const group1=group(cache1,um+modulus*(firstDigit+10*(eta+1)),
+        r=>-eta*r*um,row.firstStarts);
+      const group2=group(cache2,um+modulus*(vm+modulus*(secondDigit+10*(eta+1))),
+        r=>-2*um*um-eta*r*vm,row.secondStarts);
       const group4=group(cache4,vm+modulus*(d4+10*(eta+1)),r=>-2*vm*vm-2*eta*r,d4);
       const periods=Math.min(modulus,count);
       let constant=residue(initialConstant), linear=first;
@@ -141,15 +219,32 @@ function census(s3,topIndex) {
           possible |= terminal[offset0+i]&group1[offset1+i]&group2[offset2+i]&group4[offset4+i];
         }
         if (!possible) continue;
+        const shortRoots=[];
+        for (let i=0;i<slots;i++) {
+          let mask=(terminal[offset0+i]&group1[offset1+i]&group2[offset2+i]&group4[offset4+i])>>>0;
+          while (mask) {
+            const position=31-Math.clz32(mask&-mask);
+            shortRoots.push(5+10*(32*i+position));
+            mask=(mask&(mask-1))>>>0;
+          }
+        }
         for (let j=z;j<count;j+=modulus) {
           stats.modularSurvivors++;
-          joinFullWords(row,s3,eta,initialConstant-j*constantStep,first+j*step,stats,solutions);
+          const s0=initialConstant-j*constantStep, s1=first+j*step;
+          if (useFour) {
+            if (!fourDigit(row,eta,s0,s1,shortRoots)) continue;
+            stats.fourDigitSurvivors++;
+          }
+          joinFullWords(row,s3,eta,s0,s1,stats,solutions);
         }
       }
     }
   });
-  return {s3,topIndex:topIndex??null,tops:chosen,stats,solutions};
+  return {s3,topIndex:topIndex??null,method,tops:chosen,stats,solutions};
 }
 
-const terms=process.argv.slice(2).map(Number);
-console.log(JSON.stringify(census(terms[0]??32,terms[1])));
+const args=process.argv.slice(2);
+const methodOption=args.find(s=>s.startsWith("--method="));
+const method=methodOption ? methodOption.slice("--method=".length) : "three";
+const terms=args.filter(s=>!s.startsWith("--method=")).map(Number);
+console.log(JSON.stringify(census(terms[0]??32,terms[1],method)));
