@@ -7,7 +7,7 @@ def encode : (n : Nat) → (Fin n → Nat) → Nat
 
 theorem encode_bound {n : Nat} (f : Fin n → Nat) (small : ∀ i,f i<4) : encode n f<4^n := by
   induction n with
-  | zero => decide
+  | zero => change 0 < 1; decide
   | succ n ih =>
     have h := ih (fun j => f j.succ) (fun j => small j.succ)
     have z := small (0 : Fin (n+1))
@@ -54,7 +54,11 @@ theorem encode_singleton {n : Nat} (m : Fin (n+1)) (f : Fin (n+1) → Nat)
     have back : lift j=i := by
       apply Fin.ext
       dsimp [lift,j]
-      split <;> split <;> omega
+      by_cases lt : i.val < m.val
+      · simp [lt]
+      · have lower : ¬i.val-1 < m.val := by omega
+        simp [lt,lower]
+        omega
     rw [spoke,if_neg ne]
     change component j.val (encode n g)=f i
     rw [component_encode g short]
