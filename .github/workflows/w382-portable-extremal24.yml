@@ -1,4 +1,4 @@
-name: Check the two 24-point extremizers and rule out 17 right sites with the official kernel
+name: Recheck the two 24-point extremizers with official kernel resource diagnostics
 on:
   push:
     branches: [research/math-fleet/w382]
@@ -115,6 +115,26 @@ jobs:
           for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
           tar -C "$rootfs" -cf - . | docker import - w382-portable-extremal24:local >/dev/null
           cmd=(bash /repo/tools/check.sh "$ITEM" /out/verdict.json)
+          cat >"$out/observe.sh" <<'DIAGNOSTICS'
+          #!/bin/bash
+          set -u
+          snapshot() {
+            local file
+            for file in memory.events memory.events.local memory.peak memory.max memory.current cpu.max; do
+              if [[ -r /sys/fs/cgroup/$file ]]; then cat "/sys/fs/cgroup/$file" >"/out/$1-$file"; fi
+            done
+          }
+          snapshot before
+          cat /proc/self/limits > /out/process-limits.txt
+          # Only numeric shell exit codes survive this filter. It discards checker payloads.
+          exec 3> >(LC_ALL=C awk '/^[+]+ RC=[0-9]+$/ { print; fflush() }' >/out/lean-exit-trace.txt)
+          BASH_XTRACEFD=3 bash -x /repo/tools/check.sh "$1" "$2"
+          rc=$?
+          exec 3>&-
+          wait
+          snapshot after
+          exit "$rc"
+          DIAGNOSTICS
           printf '%s ' "${cmd[@]}" >result/command.txt
           printf '\n' >>result/command.txt
           rc=0
@@ -125,9 +145,12 @@ jobs:
             -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
             -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
-            -w /repo w382-portable-extremal24:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+            -w /repo w382-portable-extremal24:local bash /out/observe.sh "$ITEM" /out/verdict.json >result/checker.stdout 2>result/checker.stderr || rc=$?
           printf '%s\n' "$rc" >result/checker.exit
           if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
+          for file in "$out"/{before-*,after-*,process-limits.txt,lean-exit-trace.txt}; do
+            if [[ -f "$file" ]]; then cp "$file" result/; fi
+          done
           cat result/checker.stdout
           cat result/checker.stderr >&2
           test "$rc" = 0

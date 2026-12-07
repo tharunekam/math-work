@@ -411,7 +411,8 @@ theorem group_capacity {n w : Nat} {s : Nat → Bool} (free : Free s n)
   · have facts : 0<c%32 ∧ c/32+3*(c%32)<n ∧ (residue w c).length=2 := by
       simpa only [validGroup,if_neg single,decide_eq_true_eq] using valid
     have omission : ∃ i ∈ residue w c, s i = false := by
-      by_contra! none
+      apply Classical.byContradiction
+      intro none
       have on (i : Nat) (member : i ∈ sites c) : s i = true := by
         cases hit : w.testBit i with
         | true => exact (fixed _ hit).2
@@ -419,7 +420,7 @@ theorem group_capacity {n w : Nat} {s : Nat → Bool} (free : Free s n)
           have inside : i ∈ residue w c := List.mem_filter.mpr ⟨member,by simp [hit]⟩
           cases h : s i with
           | true => rfl
-          | false => exact False.elim (by simpa [h] using none i inside)
+          | false => exact False.elim (none ⟨i,inside,h⟩)
       exact free (c/32) (c%32) facts.1 facts.2.1
         (on _ (by simp [sites])) (on _ (by simp [sites])) (on _ (by simp [sites])) (on _ (by simp [sites]))
     obtain ⟨i,mem,off⟩ := omission
@@ -594,20 +595,95 @@ theorem profile_classifies {s : Nat → Bool} (free : Free s 45) {p t : Nat} (pa
   · exact Or.inl (first ▸ known)
   · exact Or.inr (second ▸ known)
 
-def listed : List Nat → Nat
-  | [] => 0
-  | w::ws => 2^w ||| listed ws
+namespace SparseEnumeration
 
-theorem mem_of_listed {word : Nat} (ws : List Nat) (hit : (listed ws).testBit word = true) :
-    word ∈ ws := by
-  induction ws with
-  | nil => simp [listed] at hit
-  | cons w ws ih =>
-    rw [listed,Nat.testBit_or,Bool.or_eq_true] at hit
-    rcases hit with here | rest
-    · simp only [Nat.testBit_two_pow,decide_eq_true_eq] at here
-      exact List.mem_cons.mpr (Or.inl (by omega))
-    · exact List.mem_cons.mpr (Or.inr (ih rest))
+/-- A finite bitset supported at positions greater than or equal to its offset. -/
+structure Piece where
+  offset : Nat
+  bits : Nat
+
+def Piece.merge (a b : Piece) : Piece :=
+  if a.offset ≤ b.offset then ⟨a.offset, a.bits ||| (b.bits <<< (b.offset-a.offset))⟩
+  else ⟨b.offset, b.bits ||| (a.bits <<< (a.offset-b.offset))⟩
+
+def Supported (ws : List Nat) (a : Piece) : Prop :=
+  ∀ j, a.bits.testBit j = true → a.offset+j ∈ ws
+
+theorem merge_supported {ws : List Nat} {a b : Piece} (ha : Supported ws a) (hb : Supported ws b) :
+    Supported ws (a.merge b) := by
+  intro j h
+  have aux (x y : Piece) (hx : Supported ws x) (hy : Supported ws y) (order : x.offset ≤ y.offset)
+      (hit : (x.bits ||| (y.bits <<< (y.offset-x.offset))).testBit j = true) : x.offset+j ∈ ws := by
+    rw [Nat.testBit_or,Bool.or_eq_true] at hit
+    rcases hit with first | shifted
+    · exact hx _ first
+    · rw [Nat.testBit_shiftLeft,Bool.and_eq_true,decide_eq_true_eq] at shifted
+      have point := hy _ shifted.2
+      rwa [show y.offset+(j-(y.offset-x.offset)) = x.offset+j by omega] at point
+  by_cases order : a.offset ≤ b.offset
+  · simp only [Piece.merge,if_pos order] at h ⊢
+    exact aux a b ha hb order h
+  · simp only [Piece.merge,if_neg order] at h ⊢
+    exact aux b a hb ha (by omega) h
+
+def pairs : List Piece → List Piece
+  | [] => []
+  | [a] => [a]
+  | a::b::rest => a.merge b :: pairs rest
+
+theorem pairs_supported {ws : List Nat} : ∀ xs, (∀ x ∈ xs, Supported ws x) →
+    ∀ x ∈ pairs xs, Supported ws x
+  | [], _, x, h => by simp [pairs] at h
+  | [a], hs, x, h => by simpa only [pairs] using hs x h
+  | a::b::rest, hs, x, h => by
+    simp only [pairs,List.mem_cons] at h
+    rcases h with rfl | found
+    · exact merge_supported (hs _ (by simp)) (hs _ (by simp))
+    · exact pairs_supported rest (fun y hy => hs y (by simp [hy])) x found
+
+def collect : Nat → List Piece → Piece
+  | 0, _ => ⟨0,0⟩
+  | _+1, [] => ⟨0,0⟩
+  | _+1, [x] => x
+  | fuel+1, a::b::rest => collect fuel (pairs (a::b::rest))
+
+theorem collect_supported {ws : List Nat} : ∀ fuel xs, (∀ x ∈ xs, Supported ws x) →
+    Supported ws (collect fuel xs) := by
+  intro fuel
+  induction fuel with
+  | zero => intro xs _ j h; simp [collect] at h
+  | succ fuel ih =>
+    intro xs hs
+    cases xs with
+    | nil => intro j h; simp [collect] at h
+    | cons a rest =>
+      cases rest with
+      | nil => exact hs a (by simp)
+      | cons b rest => exact ih _ (pairs_supported _ hs)
+
+def sparseListed (ws : List Nat) : Nat :=
+  let p := collect ws.length (ws.map fun w => ⟨w,1⟩)
+  p.bits <<< p.offset
+
+theorem mem_of_sparse {w : Nat} (ws : List Nat) (hit : (sparseListed ws).testBit w = true) : w ∈ ws := by
+  let xs : List Piece := ws.map fun u => ⟨u,1⟩
+  let p := collect ws.length xs
+  have safe : Supported ws p := collect_supported _ _ (by
+    intro x hx
+    obtain ⟨u,mem,rfl⟩ := List.mem_map.mp hx
+    intro j bit
+    change (1 : Nat).testBit j = true at bit
+    have atZero : (0 : Nat) = j := by
+      rw [show (1 : Nat) = 2^0 by decide,Nat.testBit_two_pow,decide_eq_true_eq] at bit
+      omega
+    subst j
+    simpa using mem)
+  change (p.bits <<< p.offset).testBit w = true at hit
+  rw [Nat.testBit_shiftLeft,Bool.and_eq_true,decide_eq_true_eq] at hit
+  have mem := safe _ hit.2
+  rwa [show p.offset+(w-p.offset)=w by omega] at mem
+
+end SparseEnumeration
 
 def Family (p t : Nat) (rows : List Profile) : Prop := ∀ r ∈ rows, r.accepts p t = true
 
@@ -619,13 +695,13 @@ theorem appendFamilies {p t : Nat} {a b : List Profile} (left : Family p t a) (r
   · exact right r h
 
 theorem family_classifies {s : Nat → Bool} (free : Free s 45) (p k t : Nat) (parity : p≤1)
-    (rows : List Profile) (complete : validMasks (23-p) k = listed (rows.map Profile.word))
+    (rows : List Profile) (complete : validMasks (23-p) k = SparseEnumeration.sparseListed (rows.map Profile.word))
     (safe : Family p t rows) (size : count (part s p) 0 (23-p) = k)
     (enough : t ≤ count (part s (1-p)) 0 (22+p)) : Classified s := by
   have half := restricted free p (23-p) (fun j inside => by omega)
   have member := valid_member half size
   rw [complete] at member
-  obtain ⟨r,mem,word⟩ := List.mem_map.mp (mem_of_listed _ member)
+  obtain ⟨r,mem,word⟩ := List.mem_map.mp (SparseEnumeration.mem_of_sparse _ member)
   exact profile_classifies free parity word.symm enough (safe r mem)
 
 private def even13Part000 : List Profile := [
@@ -2234,7 +2310,7 @@ private theorem even13Safe : Family 0 11 even13 := even13Group36Safe
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem even13Complete : validMasks 23 13 = listed (even13.map Profile.word) := by
+private theorem even13Complete : validMasks 23 13 = SparseEnumeration.sparseListed (even13.map Profile.word) := by
   decide +kernel
 
 private def even14Part000 : List Profile := [
@@ -2262,7 +2338,7 @@ private theorem even14Safe : Family 0 10 even14 := even14Part000Safe
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem even14Complete : validMasks 23 14 = listed (even14.map Profile.word) := by
+private theorem even14Complete : validMasks 23 14 = SparseEnumeration.sparseListed (even14.map Profile.word) := by
   decide +kernel
 
 private def odd13Part000 : List Profile := [
@@ -2554,7 +2630,7 @@ private theorem odd13Safe : Family 1 11 odd13 := odd13Group5Safe
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem odd13Complete : validMasks 22 13 = listed (odd13.map Profile.word) := by
+private theorem odd13Complete : validMasks 22 13 = SparseEnumeration.sparseListed (odd13.map Profile.word) := by
   decide +kernel
 
 private def odd12Part000 : List Profile := [
@@ -8275,7 +8351,7 @@ private theorem odd12Safe : Family 1 12 odd12 := odd12Group131Safe
 
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem odd12Complete : validMasks 22 12 = listed (odd12.map Profile.word) := by
+private theorem odd12Complete : validMasks 22 12 = SparseEnumeration.sparseListed (odd12.map Profile.word) := by
   decide +kernel
 
 set_option maxHeartbeats 0 in
@@ -8305,29 +8381,1394 @@ theorem classify24 {s : Nat → Bool} (free : Free s 45) (total : count s 0 45 =
       exact family_classifies free 1 12 12 (by decide) odd12 odd12Complete odd12Safe eq
         (by change 12 ≤ count (part s 0) 0 23; omega)
 
-private theorem no_right_seventeen {s : Nat → Bool} (free : Free s 90) {fixed program : Nat}
-    (left : Known s 45 fixed)
-    (checked : evaluate 90 fixed 17 (List.range' 45 45) (fun _ => false) program = true) :
-    count s 45 45 ≤ 16 := by
+end OMA.Erdos142Dense24
+
+namespace OMA.Erdos142Dense24.IntervalBounds
+open OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R1.FourTermInterval
+
+theorem free_translate {chosen : Nat → Bool} {n start width : Nat}
+    (h : Free chosen n) (inside : start+width ≤ n) :
+    Free (fun j => chosen (start+j)) width := by
+  intro a d hd hend h0 h1 h2 h3
+  apply h (start+a) d hd (by omega) h0
+  · simpa only [Nat.add_assoc] using h1
+  · simpa only [Nat.add_assoc] using h2
+  · simpa only [Nat.add_assoc] using h3
+
+theorem count_translate (chosen : Nat → Bool) (start i width : Nat) :
+    count (fun j => chosen (start+j)) i width = count chosen (start+i) width := by
+  induction width generalizing i with
+  | zero => rfl
+  | succ width ih =>
+    simp only [count, ih, Nat.add_assoc]
+
+
+namespace Capped
+def CapsValid (values : List Nat) : Prop :=
+  ∀ n, n < values.length → ∀ s : Nat → Bool, Free s n → count s 0 n ≤ values[n]!
+
+theorem first : CapsValid [0] := by
+  intro n range s _
+  have eq : n=0 := by simpa using range
+  subst n
+  simp [count]
+
+theorem extend {cs : List Nat} {b : Nat} (old : CapsValid cs)
+    (new : ∀ s : Nat → Bool, Free s cs.length → count s 0 cs.length ≤ b) :
+    CapsValid (cs++[b]) := by
+  intro n hn s free
+  by_cases before : n<cs.length
+  · simpa only [List.getElem!_eq_getElem?_getD,List.getElem?_append_left before] using old n before s free
+  · have last : n=cs.length := by simp only [List.length_append,List.length_singleton] at hn; omega
+    subst n
+    simpa only [List.getElem!_eq_getElem?_getD,List.getElem?_append_right (Nat.le_refl cs.length),Nat.sub_self,List.getElem?_cons_zero,Option.getD_some] using new s free
+
+def bound (cs : List Nat) (n : Nat) : Nat := if n<cs.length then cs[n]! else n
+
+theorem bound_sound {cs : List Nat} (known : CapsValid cs) {s : Nat → Bool} {n : Nat}
+    (free : Free s n) (start width : Nat) (inside : start+width≤n) :
+    count s start width ≤ bound cs width := by
+  by_cases shorter : width<cs.length
+  · have direct := known width shorter (fun j=>s (start+j)) (free_translate free inside)
+    simpa only [bound,if_pos shorter,count_translate,Nat.add_zero] using direct
+  · simpa only [bound,if_neg shorter] using count_le s start width
+
+theorem next {cs : List Nat} (known : CapsValid cs) (positive : 0<cs.length) :
+    ∀ s : Nat → Bool, Free s cs.length → count s 0 cs.length≤cs[cs.length-1]!+1 := by
+  intro s free
+  have shorter := known (cs.length-1) (by omega) (fun j=>s (1+j))
+    (free_translate free (by omega))
+  rw [count_translate,Nat.add_zero] at shorter
+  have one : cs.length = (cs.length-1)+1 := by omega
+  have head : count s 0 cs.length = (if s 0 then 1 else 0) + count s 1 (cs.length-1) := by
+    calc
+      count s 0 cs.length = count s 0 ((cs.length-1)+1) := congrArg (count s 0) one
+      _ = (if s 0 then 1 else 0) + count s 1 (cs.length-1) := rfl
+  cases chosen : s 0 <;> simp [chosen] at head <;> omega
+
+
+end Capped
+namespace ForwardCapped
+open Capped
+
+/-- A proved implication from selected bits to excluded bits. -/
+structure Rule (width : Nat) where
+  required : Nat
+  excluded : Nat
+  sound : ∀ selection : Nat → Bool, Free selection width →
+    (∀ point, required.testBit point = true → selection point = true) →
+    ∀ point, excluded.testBit point = true → selection point = false
+
+def Rule.forward (width start step : Nat) (positive : 0 < step)
+    (inside : start + 3*step < width) : Rule width where
+  required := 2^start ||| 2^(start+step) ||| 2^(start+2*step)
+  excluded := 2^(start+3*step)
+  sound := by
+    intro selection free selected point omitted
+    have last : point = start+3*step := by
+      simp only [Nat.testBit_two_pow, decide_eq_true_eq] at omitted
+      omega
+    apply Bool.eq_false_iff.mpr
+    intro chosen
+    apply free start step positive inside
+    · apply selected start
+      simp [Nat.testBit_or, Nat.testBit_two_pow]
+    · apply selected (start+step)
+      simp [Nat.testBit_or, Nat.testBit_two_pow]
+    · apply selected (start+2*step)
+      simp [Nat.testBit_or, Nat.testBit_two_pow]
+    · simpa only [last] using chosen
+
+/-- Store literal masks while retaining the original rule's proof. -/
+def Rule.cached (row : Rule width) (required excluded : Nat)
+    (same : row.required = required ∧ row.excluded = excluded) : Rule width where
+  required := required
+  excluded := excluded
+  sound := by
+    rcases same with ⟨rfl, rfl⟩
+    exact row.sound
+
+private theorem selected_of_subset {selection : Nat → Bool} {prior required : Nat}
+    (subset : prior &&& required = required)
+    (past : ∀ point, prior.testBit point = true → selection point = true) :
+    ∀ point, required.testBit point = true → selection point = true := by
+  intro point present
+  have bit := congrArg (fun word : Nat => word.testBit point) subset
+  simp only [Nat.testBit_and, present, Bool.and_true] at bit
+  exact past point bit
+
+def applyRule (prior banned : Nat) (row : Rule width) : Nat :=
+  if prior &&& row.required = row.required then banned ||| row.excluded else banned
+
+theorem applyRule_sound {selection : Nat → Bool} {width prior banned : Nat}
+    (free : Free selection width)
+    (past : ∀ point, prior.testBit point = true → selection point = true)
+    (empty : ∀ point, banned.testBit point = true → selection point = false)
+    (row : Rule width) :
+    ∀ point, (applyRule prior banned row).testBit point = true → selection point = false := by
+  unfold applyRule
+  split
+  · rename_i subset
+    intro point member
+    rw [Nat.testBit_or, Bool.or_eq_true] at member
+    rcases member with previous | added
+    · exact empty point previous
+    · exact row.sound selection free (selected_of_subset subset past) point added
+  · exact empty
+
+def propagate (prior : Nat) : List (Rule width) → Nat → Nat
+  | [], banned => banned
+  | row :: rows, banned => propagate prior rows (applyRule prior banned row)
+
+theorem propagate_sound {selection : Nat → Bool} {width prior : Nat}
+    (free : Free selection width)
+    (past : ∀ point, prior.testBit point = true → selection point = true)
+    (rows : List (Rule width)) (banned : Nat)
+    (empty : ∀ point, banned.testBit point = true → selection point = false) :
+    ∀ point, (propagate prior rows banned).testBit point = true → selection point = false := by
+  induction rows generalizing banned with
+  | nil => exact empty
+  | cons row rows ih =>
+    exact ih (applyRule prior banned row) (applyRule_sound free past empty row)
+
+/-- The table can contain any sound rules. Their proofs justify every exclusion. -/
+def search (cap : Nat → Nat) (table : Nat → List (Rule width)) :
+    Nat → Nat → Nat → Nat → Nat → Bool
+  | _, _, _, _, 0 => true
+  | 0, _, _, _, _+1 => false
+  | left+1, point, prior, banned, need+1 =>
+    decide (need+1 ≤ cap (left+1)) &&
+      (search cap table left (point+1) prior banned (need+1) ||
+        (!banned.testBit point &&
+          search cap table left (point+1) (prior ||| 2^point)
+            (propagate (prior ||| 2^point) (table point) banned) need))
+
+
+theorem complete {cap : Nat → Nat} {selection : Nat → Bool} {width : Nat}
+    (table : Nat → List (Rule width)) (free : Free selection width)
+    (bounded : ∀ start length, start+length ≤ width → count selection start length ≤ cap length)
+    (remaining start prior banned need : Nat) (inside : start+remaining ≤ width)
+    (past : ∀ point, prior.testBit point = true → selection point = true)
+    (empty : ∀ point, banned.testBit point = true → selection point = false)
+    (enough : need ≤ count selection start remaining) :
+    search cap table remaining start prior banned need = true := by
+  induction remaining generalizing start prior banned need with
+  | zero =>
+    have noNeed : need = 0 := by
+      simpa only [count] using Nat.eq_zero_of_le_zero enough
+    simp only [noNeed, search]
+  | succ remaining ih =>
+    cases need with
+    | zero => rfl
+    | succ need =>
+      have capacity : need+1 ≤ cap (remaining+1) :=
+        Nat.le_trans enough (bounded start (remaining+1) inside)
+      simp only [search, capacity, decide_true, Bool.true_and,
+        Bool.or_eq_true, Bool.and_eq_true]
+      cases chosen : selection start with
+      | false =>
+        left
+        exact ih (start+1) prior banned (need+1) (by omega) past empty
+          (by simpa [count, chosen] using enough)
+      | true =>
+        right
+        have allowed : banned.testBit start = false := by
+          apply Bool.eq_false_iff.mpr
+          intro member
+          have impossible := empty start member
+          rw [chosen] at impossible
+          contradiction
+        refine ⟨by simp only [allowed, Bool.not_false], ?_⟩
+        have nextPast : ∀ point, (prior ||| 2^start).testBit point = true →
+            selection point = true := by
+          intro point member
+          rw [Nat.testBit_or, Bool.or_eq_true] at member
+          rcases member with previous | added
+          · exact past point previous
+          · simp only [Nat.testBit_two_pow, decide_eq_true_eq] at added
+            have same : point = start := by omega
+            simpa only [same] using chosen
+        have nextEmpty := propagate_sound free nextPast (table start) banned empty
+        apply ih (start+1) (prior ||| 2^start)
+          (propagate (prior ||| 2^start) (table start) banned) need
+          (by omega) nextPast nextEmpty
+        simp only [count, chosen, if_true] at enough
+        omega
+
+theorem upper {capacities : List Nat} (known : CapsValid capacities) {bound : Nat}
+    (table : Nat → List (Rule capacities.length))
+    (checked : search (Capped.bound capacities) table capacities.length 0 0 0 (bound+1) = false) :
+    ∀ selection : Nat → Bool, Free selection capacities.length →
+      count selection 0 capacities.length ≤ bound := by
+  intro selection free
   apply Nat.le_of_not_lt
-  intro high
-  have below : Known s 90 fixed := fun i on => ⟨by have h := (left i on).1; omega, (left i on).2⟩
-  have inside (i : Nat) (h : i ∈ List.range' 45 45) : i < 90 := (List.mem_range'_1.mp h).2
-  obtain ⟨_,_,bad⟩ := evaluate_sound free below inside
-    (by rw [natural_count]; omega : 17 ≤ (List.range' 45 45).countP s) checked
-  exact Bool.noConfusion bad
+  intro large
+  have impossible := complete table free (bound_sound known free)
+    capacities.length 0 0 0 (bound+1) (by omega) (by simp) (by simp) (by omega)
+  rw [checked] at impossible
+  contradiction
 
-private def rightPlan1 : Nat := 0x17a09d07202ef1c7c1660af05882b41560a9052828c14209d04d825c12a091045823c11a08702d81840be05d03181940ce06d03981a40e2083037820410a07d03d
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 65536 in
-private theorem rightPlan1Empty : evaluate 90 31804531573431 17 (List.range' 45 45) (fun _ => false) rightPlan1 = true := by
+end ForwardCapped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap01
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 1) : count selection 0 1 ≤ 1 :=
+  next Capped.first (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1] := extend Capped.first upper_bound
+
+end ForwardCap01
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap02
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 2) : count selection 0 2 ≤ 2 :=
+  next ForwardCap01.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2] := extend ForwardCap01.all upper_bound
+
+end ForwardCap02
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap03
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 3) : count selection 0 3 ≤ 3 :=
+  next ForwardCap02.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3] := extend ForwardCap02.all upper_bound
+
+end ForwardCap03
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap04
+
+private def rows02 : List (ForwardCapped.Rule 4) :=
+  [(ForwardCapped.Rule.forward 4 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 4) :=
+  if point < 4 then (if point < 2 then [] else (if point < 3 then rows02 else [])) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 4 then (if length < 2 then (if length < 1 then 0 else 1) else (if length < 3 then 2 else 3)) else length
+
+private theorem fastCap_values :
+    (List.range 4).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3] length)) = true := by
   decide +kernel
 
-private def rightPlan2 : Nat := 0x15b41660b105682a41560a7052828c14209f04e826c13209704a824411a093044823c11608702e817c0b6065030819c0c607103681a40f208503e81bc0d608103981dc0ea07b03f
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3] length := by
+  by_cases inside : length < 4
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 4 0 0 0 4 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 4) : count selection 0 4 ≤ 3 := by
+  apply ForwardCapped.upper ForwardCap03.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3] := extend ForwardCap03.all upper_bound
+
+end ForwardCap04
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap05
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 5) : count selection 0 5 ≤ 4 :=
+  next ForwardCap04.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4] := extend ForwardCap04.all upper_bound
+
+end ForwardCap05
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap06
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 6) : count selection 0 6 ≤ 5 :=
+  next ForwardCap05.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5] := extend ForwardCap05.all upper_bound
+
+end ForwardCap06
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap07
+
+private def rows02 : List (ForwardCapped.Rule 7) :=
+  [(ForwardCapped.Rule.forward 7 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 7) :=
+  [(ForwardCapped.Rule.forward 7 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 7) :=
+  [(ForwardCapped.Rule.forward 7 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 7 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 7) :=
+  [(ForwardCapped.Rule.forward 7 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 7) :=
+  if point < 7 then (if point < 3 then (if point < 1 then [] else (if point < 2 then [] else rows02)) else (if point < 5 then (if point < 4 then rows03 else rows04) else (if point < 6 then rows05 else []))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 7 then (if length < 3 then (if length < 1 then 0 else (if length < 2 then 1 else 2)) else (if length < 5 then 3 else (if length < 6 then 4 else 5))) else length
+
+private theorem fastCap_values :
+    (List.range 7).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5] length := by
+  by_cases inside : length < 7
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 7 0 0 0 6 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 7) : count selection 0 7 ≤ 5 := by
+  apply ForwardCapped.upper ForwardCap06.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5] := extend ForwardCap06.all upper_bound
+
+end ForwardCap07
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap08
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 8) : count selection 0 8 ≤ 6 :=
+  next ForwardCap07.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6] := extend ForwardCap07.all upper_bound
+
+end ForwardCap08
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap09
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 9) : count selection 0 9 ≤ 7 :=
+  next ForwardCap08.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7] := extend ForwardCap08.all upper_bound
+
+end ForwardCap09
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap10
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 10) : count selection 0 10 ≤ 8 :=
+  next ForwardCap09.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8] := extend ForwardCap09.all upper_bound
+
+end ForwardCap10
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap11
+
+private def rows02 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 11 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 11) :=
+  [(ForwardCapped.Rule.forward 11 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 11) :=
+  if point < 11 then (if point < 5 then (if point < 2 then [] else (if point < 3 then rows02 else (if point < 4 then rows03 else rows04))) else (if point < 8 then (if point < 6 then rows05 else (if point < 7 then rows06 else rows07)) else (if point < 9 then rows08 else (if point < 10 then rows09 else [])))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 11 then (if length < 5 then (if length < 2 then (if length < 1 then 0 else 1) else (if length < 3 then 2 else 3)) else (if length < 8 then (if length < 6 then 4 else 5) else (if length < 9 then 6 else (if length < 10 then 7 else 8)))) else length
+
+private theorem fastCap_values :
+    (List.range 11).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8] length := by
+  by_cases inside : length < 11
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 11 0 0 0 9 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 11) : count selection 0 11 ≤ 8 := by
+  apply ForwardCapped.upper ForwardCap10.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8] := extend ForwardCap10.all upper_bound
+
+end ForwardCap11
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap12
+
+private def rows02 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 2 3 (by decide +kernel) (by decide +kernel)).cached 292 2048 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 12 5 2 (by decide +kernel) (by decide +kernel)).cached 672 2048 (by decide +kernel)]
+
+private def rows10 : List (ForwardCapped.Rule 12) :=
+  [(ForwardCapped.Rule.forward 12 8 1 (by decide +kernel) (by decide +kernel)).cached 1792 2048 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 12) :=
+  if point < 12 then (if point < 6 then (if point < 3 then (if point < 1 then [] else (if point < 2 then [] else rows02)) else (if point < 4 then rows03 else (if point < 5 then rows04 else rows05))) else (if point < 9 then (if point < 7 then rows06 else (if point < 8 then rows07 else rows08)) else (if point < 10 then rows09 else (if point < 11 then rows10 else [])))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 12 then (if length < 6 then (if length < 3 then (if length < 1 then 0 else (if length < 2 then 1 else 2)) else (if length < 4 then 3 else (if length < 5 then 3 else 4))) else (if length < 9 then (if length < 7 then 5 else (if length < 8 then 5 else 6)) else (if length < 10 then 7 else 8))) else length
+
+private theorem fastCap_values :
+    (List.range 12).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8] length := by
+  by_cases inside : length < 12
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 12 0 0 0 9 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 12) : count selection 0 12 ≤ 8 := by
+  apply ForwardCapped.upper ForwardCap11.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8] := extend ForwardCap11.all upper_bound
+
+end ForwardCap12
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap13
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 13) : count selection 0 13 ≤ 9 :=
+  next ForwardCap12.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9] := extend ForwardCap12.all upper_bound
+
+end ForwardCap13
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap14
+
+private def rows02 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 2 3 (by decide +kernel) (by decide +kernel)).cached 292 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 0 4 (by decide +kernel) (by decide +kernel)).cached 273 4096 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 5 2 (by decide +kernel) (by decide +kernel)).cached 672 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 3 3 (by decide +kernel) (by decide +kernel)).cached 584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 1 4 (by decide +kernel) (by decide +kernel)).cached 546 8192 (by decide +kernel)]
+
+private def rows10 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 8 1 (by decide +kernel) (by decide +kernel)).cached 1792 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 6 2 (by decide +kernel) (by decide +kernel)).cached 1344 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 4 3 (by decide +kernel) (by decide +kernel)).cached 1168 8192 (by decide +kernel)]
+
+private def rows11 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 9 1 (by decide +kernel) (by decide +kernel)).cached 3584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 14 7 2 (by decide +kernel) (by decide +kernel)).cached 2688 8192 (by decide +kernel)]
+
+private def rows12 : List (ForwardCapped.Rule 14) :=
+  [(ForwardCapped.Rule.forward 14 10 1 (by decide +kernel) (by decide +kernel)).cached 7168 8192 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 14) :=
+  if point < 14 then (if point < 7 then (if point < 3 then (if point < 1 then [] else (if point < 2 then [] else rows02)) else (if point < 5 then (if point < 4 then rows03 else rows04) else (if point < 6 then rows05 else rows06))) else (if point < 10 then (if point < 8 then rows07 else (if point < 9 then rows08 else rows09)) else (if point < 12 then (if point < 11 then rows10 else rows11) else (if point < 13 then rows12 else [])))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 14 then (if length < 7 then (if length < 3 then (if length < 1 then 0 else (if length < 2 then 1 else 2)) else (if length < 5 then 3 else (if length < 6 then 4 else 5))) else (if length < 10 then (if length < 8 then 5 else (if length < 9 then 6 else 7)) else (if length < 12 then 8 else (if length < 13 then 8 else 9)))) else length
+
+private theorem fastCap_values :
+    (List.range 14).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9] length := by
+  by_cases inside : length < 14
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 14 0 0 0 10 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 14) : count selection 0 14 ≤ 9 := by
+  apply ForwardCapped.upper ForwardCap13.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9] := extend ForwardCap13.all upper_bound
+
+end ForwardCap14
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap15
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 15) : count selection 0 15 ≤ 10 :=
+  next ForwardCap14.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10] := extend ForwardCap14.all upper_bound
+
+end ForwardCap15
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap16
+
+private def rows02 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 2 3 (by decide +kernel) (by decide +kernel)).cached 292 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 0 4 (by decide +kernel) (by decide +kernel)).cached 273 4096 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 5 2 (by decide +kernel) (by decide +kernel)).cached 672 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 3 3 (by decide +kernel) (by decide +kernel)).cached 584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 1 4 (by decide +kernel) (by decide +kernel)).cached 546 8192 (by decide +kernel)]
+
+private def rows10 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 8 1 (by decide +kernel) (by decide +kernel)).cached 1792 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 6 2 (by decide +kernel) (by decide +kernel)).cached 1344 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 4 3 (by decide +kernel) (by decide +kernel)).cached 1168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 2 4 (by decide +kernel) (by decide +kernel)).cached 1092 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 0 5 (by decide +kernel) (by decide +kernel)).cached 1057 32768 (by decide +kernel)]
+
+private def rows11 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 9 1 (by decide +kernel) (by decide +kernel)).cached 3584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 7 2 (by decide +kernel) (by decide +kernel)).cached 2688 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 5 3 (by decide +kernel) (by decide +kernel)).cached 2336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 3 4 (by decide +kernel) (by decide +kernel)).cached 2184 32768 (by decide +kernel)]
+
+private def rows12 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 10 1 (by decide +kernel) (by decide +kernel)).cached 7168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 8 2 (by decide +kernel) (by decide +kernel)).cached 5376 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 6 3 (by decide +kernel) (by decide +kernel)).cached 4672 32768 (by decide +kernel)]
+
+private def rows13 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 11 1 (by decide +kernel) (by decide +kernel)).cached 14336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 16 9 2 (by decide +kernel) (by decide +kernel)).cached 10752 32768 (by decide +kernel)]
+
+private def rows14 : List (ForwardCapped.Rule 16) :=
+  [(ForwardCapped.Rule.forward 16 12 1 (by decide +kernel) (by decide +kernel)).cached 28672 32768 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 16) :=
+  if point < 16 then (if point < 8 then (if point < 4 then (if point < 2 then [] else (if point < 3 then rows02 else rows03)) else (if point < 6 then (if point < 5 then rows04 else rows05) else (if point < 7 then rows06 else rows07))) else (if point < 12 then (if point < 10 then (if point < 9 then rows08 else rows09) else (if point < 11 then rows10 else rows11)) else (if point < 14 then (if point < 13 then rows12 else rows13) else (if point < 15 then rows14 else [])))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 16 then (if length < 8 then (if length < 4 then (if length < 2 then (if length < 1 then 0 else 1) else (if length < 3 then 2 else 3)) else (if length < 6 then (if length < 5 then 3 else 4) else 5)) else (if length < 12 then (if length < 10 then (if length < 9 then 6 else 7) else 8) else (if length < 14 then (if length < 13 then 8 else 9) else (if length < 15 then 9 else 10)))) else length
+
+private theorem fastCap_values :
+    (List.range 16).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10] length := by
+  by_cases inside : length < 16
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 16 0 0 0 11 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 16) : count selection 0 16 ≤ 10 := by
+  apply ForwardCapped.upper ForwardCap15.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10] := extend ForwardCap15.all upper_bound
+
+end ForwardCap16
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap17
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 17) : count selection 0 17 ≤ 11 :=
+  next ForwardCap16.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11] := extend ForwardCap16.all upper_bound
+
+end ForwardCap17
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap18
+
+private def rows02 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 2 3 (by decide +kernel) (by decide +kernel)).cached 292 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 0 4 (by decide +kernel) (by decide +kernel)).cached 273 4096 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 5 2 (by decide +kernel) (by decide +kernel)).cached 672 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 3 3 (by decide +kernel) (by decide +kernel)).cached 584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 1 4 (by decide +kernel) (by decide +kernel)).cached 546 8192 (by decide +kernel)]
+
+private def rows10 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 8 1 (by decide +kernel) (by decide +kernel)).cached 1792 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 6 2 (by decide +kernel) (by decide +kernel)).cached 1344 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 4 3 (by decide +kernel) (by decide +kernel)).cached 1168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 2 4 (by decide +kernel) (by decide +kernel)).cached 1092 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 0 5 (by decide +kernel) (by decide +kernel)).cached 1057 32768 (by decide +kernel)]
+
+private def rows11 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 9 1 (by decide +kernel) (by decide +kernel)).cached 3584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 7 2 (by decide +kernel) (by decide +kernel)).cached 2688 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 5 3 (by decide +kernel) (by decide +kernel)).cached 2336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 3 4 (by decide +kernel) (by decide +kernel)).cached 2184 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 1 5 (by decide +kernel) (by decide +kernel)).cached 2114 65536 (by decide +kernel)]
+
+private def rows12 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 10 1 (by decide +kernel) (by decide +kernel)).cached 7168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 8 2 (by decide +kernel) (by decide +kernel)).cached 5376 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 6 3 (by decide +kernel) (by decide +kernel)).cached 4672 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 4 4 (by decide +kernel) (by decide +kernel)).cached 4368 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 2 5 (by decide +kernel) (by decide +kernel)).cached 4228 131072 (by decide +kernel)]
+
+private def rows13 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 11 1 (by decide +kernel) (by decide +kernel)).cached 14336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 9 2 (by decide +kernel) (by decide +kernel)).cached 10752 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 7 3 (by decide +kernel) (by decide +kernel)).cached 9344 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 5 4 (by decide +kernel) (by decide +kernel)).cached 8736 131072 (by decide +kernel)]
+
+private def rows14 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 12 1 (by decide +kernel) (by decide +kernel)).cached 28672 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 10 2 (by decide +kernel) (by decide +kernel)).cached 21504 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 8 3 (by decide +kernel) (by decide +kernel)).cached 18688 131072 (by decide +kernel)]
+
+private def rows15 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 13 1 (by decide +kernel) (by decide +kernel)).cached 57344 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 18 11 2 (by decide +kernel) (by decide +kernel)).cached 43008 131072 (by decide +kernel)]
+
+private def rows16 : List (ForwardCapped.Rule 18) :=
+  [(ForwardCapped.Rule.forward 18 14 1 (by decide +kernel) (by decide +kernel)).cached 114688 131072 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 18) :=
+  if point < 18 then (if point < 9 then (if point < 4 then (if point < 2 then [] else (if point < 3 then rows02 else rows03)) else (if point < 6 then (if point < 5 then rows04 else rows05) else (if point < 7 then rows06 else (if point < 8 then rows07 else rows08)))) else (if point < 13 then (if point < 11 then (if point < 10 then rows09 else rows10) else (if point < 12 then rows11 else rows12)) else (if point < 15 then (if point < 14 then rows13 else rows14) else (if point < 16 then rows15 else (if point < 17 then rows16 else []))))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 18 then (if length < 9 then (if length < 4 then (if length < 2 then (if length < 1 then 0 else 1) else (if length < 3 then 2 else 3)) else (if length < 6 then (if length < 5 then 3 else 4) else (if length < 7 then 5 else (if length < 8 then 5 else 6)))) else (if length < 13 then (if length < 11 then (if length < 10 then 7 else 8) else 8) else (if length < 15 then 9 else (if length < 16 then 10 else (if length < 17 then 10 else 11))))) else length
+
+private theorem fastCap_values :
+    (List.range 18).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11] length := by
+  by_cases inside : length < 18
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 18 0 0 0 12 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 18) : count selection 0 18 ≤ 11 := by
+  apply ForwardCapped.upper ForwardCap17.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11] := extend ForwardCap17.all upper_bound
+
+end ForwardCap18
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap19
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 19) : count selection 0 19 ≤ 12 :=
+  next ForwardCap18.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12] := extend ForwardCap18.all upper_bound
+
+end ForwardCap19
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap20
+
+private def rows02 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 2 3 (by decide +kernel) (by decide +kernel)).cached 292 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 0 4 (by decide +kernel) (by decide +kernel)).cached 273 4096 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 5 2 (by decide +kernel) (by decide +kernel)).cached 672 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 3 3 (by decide +kernel) (by decide +kernel)).cached 584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 1 4 (by decide +kernel) (by decide +kernel)).cached 546 8192 (by decide +kernel)]
+
+private def rows10 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 8 1 (by decide +kernel) (by decide +kernel)).cached 1792 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 6 2 (by decide +kernel) (by decide +kernel)).cached 1344 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 4 3 (by decide +kernel) (by decide +kernel)).cached 1168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 2 4 (by decide +kernel) (by decide +kernel)).cached 1092 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 0 5 (by decide +kernel) (by decide +kernel)).cached 1057 32768 (by decide +kernel)]
+
+private def rows11 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 9 1 (by decide +kernel) (by decide +kernel)).cached 3584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 7 2 (by decide +kernel) (by decide +kernel)).cached 2688 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 5 3 (by decide +kernel) (by decide +kernel)).cached 2336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 3 4 (by decide +kernel) (by decide +kernel)).cached 2184 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 1 5 (by decide +kernel) (by decide +kernel)).cached 2114 65536 (by decide +kernel)]
+
+private def rows12 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 10 1 (by decide +kernel) (by decide +kernel)).cached 7168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 8 2 (by decide +kernel) (by decide +kernel)).cached 5376 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 6 3 (by decide +kernel) (by decide +kernel)).cached 4672 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 4 4 (by decide +kernel) (by decide +kernel)).cached 4368 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 2 5 (by decide +kernel) (by decide +kernel)).cached 4228 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 0 6 (by decide +kernel) (by decide +kernel)).cached 4161 262144 (by decide +kernel)]
+
+private def rows13 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 11 1 (by decide +kernel) (by decide +kernel)).cached 14336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 9 2 (by decide +kernel) (by decide +kernel)).cached 10752 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 7 3 (by decide +kernel) (by decide +kernel)).cached 9344 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 5 4 (by decide +kernel) (by decide +kernel)).cached 8736 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 3 5 (by decide +kernel) (by decide +kernel)).cached 8456 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 1 6 (by decide +kernel) (by decide +kernel)).cached 8322 524288 (by decide +kernel)]
+
+private def rows14 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 12 1 (by decide +kernel) (by decide +kernel)).cached 28672 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 10 2 (by decide +kernel) (by decide +kernel)).cached 21504 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 8 3 (by decide +kernel) (by decide +kernel)).cached 18688 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 6 4 (by decide +kernel) (by decide +kernel)).cached 17472 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 4 5 (by decide +kernel) (by decide +kernel)).cached 16912 524288 (by decide +kernel)]
+
+private def rows15 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 13 1 (by decide +kernel) (by decide +kernel)).cached 57344 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 11 2 (by decide +kernel) (by decide +kernel)).cached 43008 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 9 3 (by decide +kernel) (by decide +kernel)).cached 37376 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 7 4 (by decide +kernel) (by decide +kernel)).cached 34944 524288 (by decide +kernel)]
+
+private def rows16 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 14 1 (by decide +kernel) (by decide +kernel)).cached 114688 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 12 2 (by decide +kernel) (by decide +kernel)).cached 86016 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 10 3 (by decide +kernel) (by decide +kernel)).cached 74752 524288 (by decide +kernel)]
+
+private def rows17 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 15 1 (by decide +kernel) (by decide +kernel)).cached 229376 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 20 13 2 (by decide +kernel) (by decide +kernel)).cached 172032 524288 (by decide +kernel)]
+
+private def rows18 : List (ForwardCapped.Rule 20) :=
+  [(ForwardCapped.Rule.forward 20 16 1 (by decide +kernel) (by decide +kernel)).cached 458752 524288 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 20) :=
+  if point < 20 then (if point < 10 then (if point < 5 then (if point < 2 then [] else (if point < 3 then rows02 else (if point < 4 then rows03 else rows04))) else (if point < 7 then (if point < 6 then rows05 else rows06) else (if point < 8 then rows07 else (if point < 9 then rows08 else rows09)))) else (if point < 15 then (if point < 12 then (if point < 11 then rows10 else rows11) else (if point < 13 then rows12 else (if point < 14 then rows13 else rows14))) else (if point < 17 then (if point < 16 then rows15 else rows16) else (if point < 18 then rows17 else (if point < 19 then rows18 else []))))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 20 then (if length < 10 then (if length < 5 then (if length < 2 then (if length < 1 then 0 else 1) else (if length < 3 then 2 else 3)) else (if length < 7 then (if length < 6 then 4 else 5) else (if length < 8 then 5 else (if length < 9 then 6 else 7)))) else (if length < 15 then (if length < 12 then 8 else (if length < 13 then 8 else 9)) else (if length < 17 then 10 else (if length < 18 then 11 else (if length < 19 then 11 else 12))))) else length
+
+private theorem fastCap_values :
+    (List.range 20).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12] length := by
+  by_cases inside : length < 20
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 20 0 0 0 13 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 20) : count selection 0 20 ≤ 12 := by
+  apply ForwardCapped.upper ForwardCap19.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12] := extend ForwardCap19.all upper_bound
+
+end ForwardCap20
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap21
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 21) : count selection 0 21 ≤ 13 :=
+  next ForwardCap20.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13] := extend ForwardCap20.all upper_bound
+
+end ForwardCap21
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap22
+
+private def rows02 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 0 1 (by decide +kernel) (by decide +kernel)).cached 7 8 (by decide +kernel)]
+
+private def rows03 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 1 1 (by decide +kernel) (by decide +kernel)).cached 14 16 (by decide +kernel)]
+
+private def rows04 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 2 1 (by decide +kernel) (by decide +kernel)).cached 28 32 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 0 2 (by decide +kernel) (by decide +kernel)).cached 21 64 (by decide +kernel)]
+
+private def rows05 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 3 1 (by decide +kernel) (by decide +kernel)).cached 56 64 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 1 2 (by decide +kernel) (by decide +kernel)).cached 42 128 (by decide +kernel)]
+
+private def rows06 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 4 1 (by decide +kernel) (by decide +kernel)).cached 112 128 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 2 2 (by decide +kernel) (by decide +kernel)).cached 84 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 0 3 (by decide +kernel) (by decide +kernel)).cached 73 512 (by decide +kernel)]
+
+private def rows07 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 5 1 (by decide +kernel) (by decide +kernel)).cached 224 256 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 3 2 (by decide +kernel) (by decide +kernel)).cached 168 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 1 3 (by decide +kernel) (by decide +kernel)).cached 146 1024 (by decide +kernel)]
+
+private def rows08 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 6 1 (by decide +kernel) (by decide +kernel)).cached 448 512 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 4 2 (by decide +kernel) (by decide +kernel)).cached 336 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 2 3 (by decide +kernel) (by decide +kernel)).cached 292 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 0 4 (by decide +kernel) (by decide +kernel)).cached 273 4096 (by decide +kernel)]
+
+private def rows09 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 7 1 (by decide +kernel) (by decide +kernel)).cached 896 1024 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 5 2 (by decide +kernel) (by decide +kernel)).cached 672 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 3 3 (by decide +kernel) (by decide +kernel)).cached 584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 1 4 (by decide +kernel) (by decide +kernel)).cached 546 8192 (by decide +kernel)]
+
+private def rows10 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 8 1 (by decide +kernel) (by decide +kernel)).cached 1792 2048 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 6 2 (by decide +kernel) (by decide +kernel)).cached 1344 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 4 3 (by decide +kernel) (by decide +kernel)).cached 1168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 2 4 (by decide +kernel) (by decide +kernel)).cached 1092 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 0 5 (by decide +kernel) (by decide +kernel)).cached 1057 32768 (by decide +kernel)]
+
+private def rows11 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 9 1 (by decide +kernel) (by decide +kernel)).cached 3584 4096 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 7 2 (by decide +kernel) (by decide +kernel)).cached 2688 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 5 3 (by decide +kernel) (by decide +kernel)).cached 2336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 3 4 (by decide +kernel) (by decide +kernel)).cached 2184 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 1 5 (by decide +kernel) (by decide +kernel)).cached 2114 65536 (by decide +kernel)]
+
+private def rows12 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 10 1 (by decide +kernel) (by decide +kernel)).cached 7168 8192 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 8 2 (by decide +kernel) (by decide +kernel)).cached 5376 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 6 3 (by decide +kernel) (by decide +kernel)).cached 4672 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 4 4 (by decide +kernel) (by decide +kernel)).cached 4368 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 2 5 (by decide +kernel) (by decide +kernel)).cached 4228 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 0 6 (by decide +kernel) (by decide +kernel)).cached 4161 262144 (by decide +kernel)]
+
+private def rows13 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 11 1 (by decide +kernel) (by decide +kernel)).cached 14336 16384 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 9 2 (by decide +kernel) (by decide +kernel)).cached 10752 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 7 3 (by decide +kernel) (by decide +kernel)).cached 9344 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 5 4 (by decide +kernel) (by decide +kernel)).cached 8736 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 3 5 (by decide +kernel) (by decide +kernel)).cached 8456 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 1 6 (by decide +kernel) (by decide +kernel)).cached 8322 524288 (by decide +kernel)]
+
+private def rows14 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 12 1 (by decide +kernel) (by decide +kernel)).cached 28672 32768 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 10 2 (by decide +kernel) (by decide +kernel)).cached 21504 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 8 3 (by decide +kernel) (by decide +kernel)).cached 18688 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 6 4 (by decide +kernel) (by decide +kernel)).cached 17472 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 4 5 (by decide +kernel) (by decide +kernel)).cached 16912 524288 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 2 6 (by decide +kernel) (by decide +kernel)).cached 16644 1048576 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 0 7 (by decide +kernel) (by decide +kernel)).cached 16513 2097152 (by decide +kernel)]
+
+private def rows15 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 13 1 (by decide +kernel) (by decide +kernel)).cached 57344 65536 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 11 2 (by decide +kernel) (by decide +kernel)).cached 43008 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 9 3 (by decide +kernel) (by decide +kernel)).cached 37376 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 7 4 (by decide +kernel) (by decide +kernel)).cached 34944 524288 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 5 5 (by decide +kernel) (by decide +kernel)).cached 33824 1048576 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 3 6 (by decide +kernel) (by decide +kernel)).cached 33288 2097152 (by decide +kernel)]
+
+private def rows16 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 14 1 (by decide +kernel) (by decide +kernel)).cached 114688 131072 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 12 2 (by decide +kernel) (by decide +kernel)).cached 86016 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 10 3 (by decide +kernel) (by decide +kernel)).cached 74752 524288 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 8 4 (by decide +kernel) (by decide +kernel)).cached 69888 1048576 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 6 5 (by decide +kernel) (by decide +kernel)).cached 67648 2097152 (by decide +kernel)]
+
+private def rows17 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 15 1 (by decide +kernel) (by decide +kernel)).cached 229376 262144 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 13 2 (by decide +kernel) (by decide +kernel)).cached 172032 524288 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 11 3 (by decide +kernel) (by decide +kernel)).cached 149504 1048576 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 9 4 (by decide +kernel) (by decide +kernel)).cached 139776 2097152 (by decide +kernel)]
+
+private def rows18 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 16 1 (by decide +kernel) (by decide +kernel)).cached 458752 524288 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 14 2 (by decide +kernel) (by decide +kernel)).cached 344064 1048576 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 12 3 (by decide +kernel) (by decide +kernel)).cached 299008 2097152 (by decide +kernel)]
+
+private def rows19 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 17 1 (by decide +kernel) (by decide +kernel)).cached 917504 1048576 (by decide +kernel),
+   (ForwardCapped.Rule.forward 22 15 2 (by decide +kernel) (by decide +kernel)).cached 688128 2097152 (by decide +kernel)]
+
+private def rows20 : List (ForwardCapped.Rule 22) :=
+  [(ForwardCapped.Rule.forward 22 18 1 (by decide +kernel) (by decide +kernel)).cached 1835008 2097152 (by decide +kernel)]
+
+def rows (point : Nat) : List (ForwardCapped.Rule 22) :=
+  if point < 22 then (if point < 11 then (if point < 5 then (if point < 2 then [] else (if point < 3 then rows02 else (if point < 4 then rows03 else rows04))) else (if point < 8 then (if point < 6 then rows05 else (if point < 7 then rows06 else rows07)) else (if point < 9 then rows08 else (if point < 10 then rows09 else rows10)))) else (if point < 16 then (if point < 13 then (if point < 12 then rows11 else rows12) else (if point < 14 then rows13 else (if point < 15 then rows14 else rows15))) else (if point < 19 then (if point < 17 then rows16 else (if point < 18 then rows17 else rows18)) else (if point < 20 then rows19 else (if point < 21 then rows20 else []))))) else []
+
+def fastCap (length : Nat) : Nat :=
+  if length < 22 then (if length < 11 then (if length < 5 then (if length < 2 then (if length < 1 then 0 else 1) else (if length < 3 then 2 else 3)) else (if length < 8 then (if length < 6 then 4 else 5) else (if length < 9 then 6 else (if length < 10 then 7 else 8)))) else (if length < 16 then (if length < 13 then 8 else (if length < 14 then 9 else (if length < 15 then 9 else 10))) else (if length < 19 then (if length < 17 then 10 else 11) else (if length < 20 then 12 else (if length < 21 then 12 else 13))))) else length
+
+private theorem fastCap_values :
+    (List.range 22).all (fun length =>
+      decide (fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13] length)) = true := by
+  decide +kernel
+
+theorem fastCap_eq (length : Nat) : fastCap length = Capped.bound [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13] length := by
+  by_cases inside : length < 22
+  · exact of_decide_eq_true (List.all_eq_true.mp fastCap_values length (List.mem_range.mpr inside))
+  · simp [fastCap, Capped.bound, inside]
+
+private theorem rejected : ForwardCapped.search fastCap rows 22 0 0 0 14 = false := by
+  decide +kernel
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 22) : count selection 0 22 ≤ 13 := by
+  apply ForwardCapped.upper ForwardCap21.all rows ?_ selection free
+  rw [← funext fastCap_eq]
+  exact rejected
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13] := extend ForwardCap21.all upper_bound
+
+end ForwardCap22
+end Capped
+
+namespace Capped
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+namespace ForwardCap23
+
+theorem upper_bound (selection : Nat → Bool) (free : Free selection 23) : count selection 0 23 ≤ 14 :=
+  next ForwardCap22.all (by decide +kernel) selection free
+
+theorem all : CapsValid [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14] := extend ForwardCap22.all upper_bound
+
+end ForwardCap23
+end Capped
+
+end OMA.Erdos142Dense24.IntervalBounds
+
+namespace OMA.Erdos142Dense24.RightInterval
+open OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R1.FourTermInterval OMA.Erdos142Dense24.IntervalBounds.Capped
+
+/-- Every set bit denotes an actual selected site of the physical interval. -/
+def Known (s : Nat → Bool) (word : Nat) := ∀ i, word.testBit i = true → i < 90 ∧ s i = true
+
+/-- The fourth site of a progression can be any of its four positions. -/
+def forced (w d : Nat) : Nat :=
+  (((w >>> d) &&& (w >>> (2*d))) &&& (w >>> (3*d))) |||
+  (((w <<< d) &&& (w >>> d)) &&& (w >>> (2*d))) |||
+  (((w <<< (2*d)) &&& (w <<< d)) &&& (w >>> d)) |||
+  (((w <<< (3*d)) &&& (w <<< (2*d))) &&& (w <<< d))
+
+theorem forced_clear {s : Nat → Bool} (free : Free s 90) {w : Nat} (known : Known s w)
+    (i d : Nat) (inside : i < 90) (pos : 0 < d) (on : s i = true) :
+    (forced w d).testBit i = false := by
+  apply Bool.eq_false_iff.mpr
+  intro hit
+  have shiftRight (k : Nat) : (w >>> k).testBit i = w.testBit (i+k) := by
+    simp only [Nat.testBit_shiftRight,Nat.add_comm]
+  simp only [forced,Nat.testBit_or,Bool.or_eq_true,Nat.testBit_and,Bool.and_eq_true,
+    shiftRight,Nat.testBit_shiftLeft,decide_eq_true_eq] at hit
+  rcases hit with ((a | b) | c) | d'
+  · exact free i d pos (known _ a.2).1 on (known _ a.1.1).2 (known _ a.1.2).2 (known _ a.2).2
+  · obtain ⟨⟨⟨first,point⟩,third⟩,last⟩ := b
+    have eq1 : i-d+d=i := by omega
+    have eq2 : i-d+2*d=i+d := by omega
+    have eq3 : i-d+3*d=i+2*d := by omega
+    apply free (i-d) d pos (by rw [eq3]; exact (known _ last).1) (known _ point).2
+    · simpa only [eq1] using on
+    · simpa only [eq2] using (known _ third).2
+    · simpa only [eq3] using (known _ last).2
+  · obtain ⟨⟨⟨first,point⟩,⟨_,second⟩⟩,last⟩ := c
+    have eq1 : i-2*d+d=i-d := by omega
+    have eq2 : i-2*d+2*d=i := by omega
+    have eq3 : i-2*d+3*d=i+d := by omega
+    apply free (i-2*d) d pos (by rw [eq3]; exact (known _ last).1) (known _ point).2
+    · simpa only [eq1] using (known _ second).2
+    · simpa only [eq2] using on
+    · simpa only [eq3] using (known _ last).2
+  · obtain ⟨⟨⟨first,point⟩,⟨_,second⟩⟩,⟨_,third⟩⟩ := d'
+    have eq1 : i-3*d+d=i-2*d := by omega
+    have eq2 : i-3*d+2*d=i-d := by omega
+    have eq3 : i-3*d+3*d=i := by omega
+    apply free (i-3*d) d pos (by rwa [eq3]) (known _ point).2
+    · simpa only [eq1] using (known _ second).2
+    · simpa only [eq2] using (known _ third).2
+    · simpa only [eq3] using on
+
+def forbidden (word : Nat) : Nat → Nat
+  | 0 => 0
+  | k+1 => forced word (k+1) ||| forbidden word k
+
+theorem forbidden_clear {s : Nat → Bool} (free : Free s 90) {w : Nat} (known : Known s w)
+    {i : Nat} (inside : i < 90) (selected : s i = true) (k : Nat) :
+    (forbidden w k).testBit i = false := by
+  induction k with
+  | zero => simp [forbidden]
+  | succ k ih => simp only [forbidden,Nat.testBit_or,forced_clear free known i (k+1) inside
+      (Nat.zero_lt_succ k) selected,ih,Bool.or_self]
+
+theorem count_mono {s t : Nat → Bool} (a n : Nat)
+    (supported : ∀ i, a ≤ i → i < a+n → s i = true → t i = true) :
+    count s a n ≤ count t a n := by
+  induction n generalizing a with
+  | zero => exact Nat.le_refl 0
+  | succ n ih =>
+    have tail := ih (a+1) (fun i lo hi => supported i (by omega) (by omega))
+    rw [count,count]
+    cases hs : s a with
+    | false => cases t a <;> simp <;> omega
+    | true =>
+      have ht := supported a (Nat.le_refl _) (by omega) hs
+      simp only [ht,↓reduceIte]
+      omega
+
+def budget (cs : List Nat) (blocked : Nat) (a : Nat) : List Nat → Nat
+  | [] => 0
+  | n::ns => min (bound cs n) (count (fun i => !blocked.testBit i) a n) + budget cs blocked (a+n) ns
+
+theorem budget_bound {s : Nat → Bool} (free : Free s 90) {cs : List Nat} (caps : CapsValid cs)
+    (blocked : Nat) (allowed : ∀ i, i < 90 → s i = true → blocked.testBit i = false)
+    (ns : List Nat) (a : Nat) (fits : a+ns.sum ≤ 90) :
+    count s a ns.sum ≤ budget cs blocked a ns := by
+  induction ns generalizing a with
+  | nil => exact Nat.le_refl 0
+  | cons n ns ih =>
+    simp only [List.sum_cons] at fits ⊢
+    rw [count_append,budget]
+    apply Nat.add_le_add _ (ih (a+n) (by omega))
+    apply Nat.le_min.mpr
+    refine ⟨bound_sound caps free a n (by omega),count_mono a n ?_⟩
+    intro i _ hi selected
+    simp only [allowed i (by omega) selected, Bool.not_false]
+
+inductive Certificate
+  | leaf (widths : List Nat)
+  | split (site : Nat) (omitted selected : Certificate)
+
+def Certificate.check (cs : List Nat) (target : Nat) (known excluded : Nat) : Certificate → Bool
+  | .leaf widths => decide (widths.sum = 45) &&
+      decide (budget cs (excluded ||| forbidden known 29) 45 widths ≤ target)
+  | .split j no yes => decide (j < 90) &&
+      no.check cs target known (excluded ||| 2^j) && yes.check cs target (known ||| 2^j) excluded
+
+theorem Certificate.sound {s : Nat → Bool} (free : Free s 90) {cs : List Nat} (caps : CapsValid cs)
+    (cert : Certificate) (target known excluded : Nat) (selected : Known s known)
+    (omitted : ∀ i, excluded.testBit i = true → s i = false)
+    (checked : cert.check cs target known excluded = true) : count s 45 45 ≤ target := by
+  induction cert generalizing known excluded with
+  | leaf widths =>
+    simp only [Certificate.check,Bool.and_eq_true,decide_eq_true_eq] at checked
+    have allowed (i : Nat) (inside : i < 90) (on : s i = true) :
+        (excluded ||| forbidden known 29).testBit i = false := by
+      have off : excluded.testBit i = false := by
+        apply Bool.eq_false_iff.mpr
+        intro hit
+        exact Bool.noConfusion (on.symm.trans (omitted i hit))
+      simp only [Nat.testBit_or,off,forbidden_clear free selected inside on, Bool.or_self]
+    have upper := budget_bound free caps _ allowed widths 45 (by rw [checked.1]; decide)
+    rw [checked.1] at upper
+    exact Nat.le_trans upper checked.2
+  | split j no yes noIH yesIH =>
+    simp only [Certificate.check,Bool.and_eq_true,decide_eq_true_eq] at checked
+    cases hj : s j with
+    | false =>
+      apply noIH known (excluded ||| 2^j) selected _ checked.1.2
+      intro i hit
+      rw [Nat.testBit_or,Bool.or_eq_true,Nat.testBit_two_pow,decide_eq_true_eq] at hit
+      rcases hit with old | eq
+      · exact omitted i old
+      · subst i; exact hj
+    | true =>
+      apply yesIH (known ||| 2^j) excluded _ omitted checked.2
+      intro i hit
+      rw [Nat.testBit_or,Bool.or_eq_true,Nat.testBit_two_pow,decide_eq_true_eq] at hit
+      rcases hit with old | eq
+      · exact selected i old
+      · subst i; exact ⟨checked.1.1,hj⟩
+
+end OMA.Erdos142Dense24.RightInterval
+
+namespace OMA.Erdos142Dense24.RightInterval
+open OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R1.FourTermInterval
+open OMA.Erdos142Dense24.IntervalBounds.Capped
+
+set_option maxRecDepth 65536 in
+private def tree1 : Certificate := (.split 59 (.split 60 (.split 53 (.leaf [22,23]) (.split 63 (.leaf [22,23]) (.leaf [1,5,23,16]))) (.split 53 (.split 63 (.leaf [22,23]) (.leaf [22,20,1,1,1])) (.split 63 (.split 85 (.split 74 (.split 73 (.leaf [22,23]) (.leaf [22,23])) (.leaf [23,22])) (.leaf [1,1,23,20])) (.split 74 (.leaf [22,23]) (.leaf [22,23]))))) (.split 53 (.split 60 (.split 58 (.leaf [22,23]) (.split 63 (.leaf [22,23]) (.leaf [1,20,12,12]))) (.split 63 (.leaf [22,7,16]) (.leaf [22,7,16]))) (.split 60 (.split 63 (.split 58 (.leaf [22,23]) (.leaf [1,5,23,4,12])) (.leaf [1,5,23,4,12])) (.split 63 (.leaf [22,23]) (.leaf [22,23])))))
 set_option maxHeartbeats 0 in
 set_option maxRecDepth 65536 in
-private theorem rightPlan2Empty : evaluate 90 32608170874599 17 (List.range' 45 45) (fun _ => false) rightPlan2 = true := by
-  decide +kernel
+private theorem checked1 : tree1.check [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14] 16 31804531573431 0 = true := by decide +kernel
+
+theorem right1 {s : Nat → Bool} (free : Free s 90) (left : OMA.Erdos142Dense24.Known s 45 31804531573431) :
+    count s 45 45 ≤ 16 := by
+  apply tree1.sound free ForwardCap23.all 16 31804531573431 0 _ _ checked1
+  · intro j bit
+    exact ⟨Nat.lt_trans (left j bit).1 (by decide),(left j bit).2⟩
+  · intro j impossible
+    simp only [Nat.zero_testBit] at impossible
+    exact False.elim (Bool.noConfusion impossible)
+
+set_option maxRecDepth 65536 in
+private def tree2 : Certificate := (.leaf [22,23])
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 65536 in
+private theorem checked2 : tree2.check [0, 1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14] 16 32608170874599 0 = true := by decide +kernel
+
+theorem right2 {s : Nat → Bool} (free : Free s 90) (left : OMA.Erdos142Dense24.Known s 45 32608170874599) :
+    count s 45 45 ≤ 16 := by
+  apply tree2.sound free ForwardCap23.all 16 32608170874599 0 _ _ checked2
+  · intro j bit
+    exact ⟨Nat.lt_trans (left j bit).1 (by decide),(left j bit).2⟩
+  · intro j impossible
+    simp only [Nat.zero_testBit] at impossible
+    exact False.elim (Bool.noConfusion impossible)
+
+end OMA.Erdos142Dense24.RightInterval
+
+namespace OMA.Erdos142Dense24
+open OMA.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R1.FourTermInterval
 
 theorem dense24 {s : Nat → Bool} (free : Free s 90) (size : count s 0 45 = 24) :
     count s 45 45 ≤ 16 := by
@@ -8335,8 +9776,8 @@ theorem dense24 {s : Nat → Bool} (free : Free s 90) (size : count s 0 45 = 24)
     intro a d pos length
     exact free a d pos (by omega)
   rcases classify24 half size with first | second
-  · exact no_right_seventeen free first rightPlan1Empty
-  · exact no_right_seventeen free second rightPlan2Empty
+  · exact RightInterval.right1 free first
+  · exact RightInterval.right2 free second
 
 end OMA.Erdos142Dense24
 
