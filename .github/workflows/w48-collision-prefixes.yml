@@ -1,0 +1,62 @@
+name: W48 collision-prefix alteration
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-collision-prefixes.yml
+      - research/lefttosolve/Erdos41.erdos_41/LinearCollisionPruning.lean
+      - research/lefttosolve/Erdos41.erdos_41/LinearCollisionQuota.lean
+      - research/lefttosolve/Erdos41.erdos_41/ConditionalCollisionSelection.lean
+      - research/lefttosolve/Erdos41.erdos_41/derandomize_collision_prefixes.js
+      - research/lefttosolve/Erdos41.erdos_41/verify_conditional_collision_selection.js
+      - research/lefttosolve/Erdos41.erdos_41/verify_linear_collision_density.js
+permissions:
+  contents: read
+concurrency:
+  group: w48-collision-prefixes
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos41.erdos_41/LinearCollisionPruning.lean
+            /research/lefttosolve/Erdos41.erdos_41/LinearCollisionQuota.lean
+            /research/lefttosolve/Erdos41.erdos_41/ConditionalCollisionSelection.lean
+            /research/lefttosolve/Erdos41.erdos_41/derandomize_collision_prefixes.js
+            /research/lefttosolve/Erdos41.erdos_41/verify_conditional_collision_selection.js
+            /research/lefttosolve/Erdos41.erdos_41/verify_linear_collision_density.js
+            /research/lefttosolve/Erdos41.erdos_41/check_frontier_modules.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Compare exact collision counts and conditional expectations
+        working-directory: research/lefttosolve/Erdos41.erdos_41
+        run: |
+          set -euo pipefail
+          node verify_linear_collision_density.js
+          node verify_conditional_collision_selection.js
+      - name: Check the deterministic Lean deductions
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          checker=$("$HOME/.elan/bin/elan" which lean)
+          cd research/lefttosolve/Erdos41.erdos_41
+          python3 check_frontier_modules.py LinearCollisionQuota ConditionalCollisionSelection \
+            --lean "$checker" --memory 1600 --build-dir "$RUNNER_TEMP/collision-prefixes" \
+            | tee "$RUNNER_TEMP/collision-prefixes.jsonl"
+      - name: Keep source hashes, compiler output and exit codes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: collision-prefixes-${{ github.sha }}
+          path: ${{ runner.temp }}/collision-prefixes.jsonl
+          if-no-files-found: warn
+          retention-days: 14
