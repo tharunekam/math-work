@@ -1,5 +1,7 @@
 # All recurring rational inputs with two prescribed marks
 
+The earlier W122 [full two-mark classification](../../../../fixed-pair-sections/CompleteTwoMarkClassification.md) proves the coefficient-line result inside a stronger theorem on the Pell conic. It also treats two possible simple-pole sections in the radical field. The proof here is an independent argument for the rational subfield. The 705-family arithmetic census and its 2,942 explicit regular progressions determine which individual rectangles realize the moving input.
+
 **Theorem.** Fix any positive integers \(a<b\) and \(h<k\). Suppose \(H(c)\in\mathbb Q(c)\) is a single rational function such that infinitely many positive integers \(c>b\) give three positive integral marked inputs \(h,k,H(c)\) on \((a,b,c)\). The three inputs may coincide. Then
 \[
  H=h,\qquad H=k,\qquad\text{or}\qquad H=R=\frac{c-a-b}{ab}.

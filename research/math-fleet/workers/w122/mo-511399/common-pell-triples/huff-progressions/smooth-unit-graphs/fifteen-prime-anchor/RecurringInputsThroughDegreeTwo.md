@@ -1,5 +1,7 @@
 # Recurring inputs through degree two with two fixed marks
 
+The earlier W122 [full two-mark classification](../../../../fixed-pair-sections/CompleteTwoMarkClassification.md) proves the coefficient-line result inside a stronger theorem on the Pell conic. It also treats two possible simple-pole sections in the radical field. The proof here is an independent argument for the rational subfield. The 705-family arithmetic census and its 2,942 explicit regular progressions determine which individual rectangles realize the moving input.
+
 Let \(a<b\) and \(h<k\) be any distinct pairs of positive integers. A marked input on \((a,b,c)\) is a positive integer \(x\) for which \((1+ax)(1+bx)(1+cx)\) is a square.
 
 **Theorem.** Suppose a fixed rational function \(H(c)\in\mathbb Q(c)\) of degree at most two gives a positive integral marked input for infinitely many positive integers \(c>b\) that also have both \(h\) and \(k\) marked. Then

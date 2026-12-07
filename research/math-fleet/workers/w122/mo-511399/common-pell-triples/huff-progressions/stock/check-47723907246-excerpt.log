@@ -1,0 +1,21 @@
+2026-12-07T11:44:00.1353950Z fd5fadf53a39d9f597b038fb79785a77e4167665
+2026-12-07T11:44:09.6348880Z 2e33ceb807891c1839488d793929c3b7e8d9f5a2
+2026-12-07T11:44:11.4480400Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-07T11:44:12.9458400Z {"file": "reductions/mo-511399.R2.lean", "type": "reduction", "problem": "mo-511399.R2", "hypotheses": ["∀ K V k l n w s k' l' n' w' s' a b c x : ℕ,\n    0 < l → 0 < n → 0 < w →\n    k*l = K → n*w = V → k*w*s = n*l*(k+w) →\n    k'*l' = K → n'*w' = V → k'*w'*s' = n'*l'*(k'+w') →\n    l'*(k'+w') = l*(k+w)*(a*x+1) →\n    l'*w' = l*w*(b*x+1) → w'*s' = w*s*(c*x+1) →\n    IsSquare ((a*x+1)*(b*x+1)*(c*x+1))", "∃ K V S a b c : ℕ, ∃ k l n w s : Fin 7 → ℕ, ∃ x : Fin 6 → ℕ,\n    0 < a ∧ a < b ∧ b < c ∧ Function.Injective x ∧ (∀ i, 0 < x i) ∧\n    (∀ i, 0 < l i ∧ 0 < n i ∧ 0 < w i ∧ k i*l i = K ∧ n i*w i = V ∧\n      n i+s i = l i ∧ k i*w i*s i = n i*l i*(k i+w i)) ∧\n    a*(l 0*(k 0+w 0)) = S ∧ b*(l 0*w 0) = S ∧ c*(w 0*s 0) = S ∧\n    ∀ i : Fin 6, l i.succ*(k i.succ+w i.succ) = l 0*(k 0+w 0)+S*x i"], "module": "OMAReductions.R_mo_511399_R2", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_mo_511399_R2.main", "imports": "OMAStatements.S_mo_511399", "errors": [], "target": "type_of% @OMA.S_mo_511399.main", "decl": "OMA.S_mo_511399.main", "prerequisite": "statements/mo-511399.lean"}
+2026-12-07T11:44:13.6262450Z {"file": "proofs/mo-511399.R2.H1.lean", "type": "step", "problem": "mo-511399.R2.H1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.solution", "imports": "OMAReductions.R_mo_511399_R2", "errors": [], "target": "OMA.R_mo_511399_R2.H1", "prerequisite": "reductions/mo-511399.R2.lean", "needsReduction": "mo-511399.R2"}
+2026-12-07T11:44:46.8078630Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-07T11:47:23.1714040Z ##[group]Run set -euo pipefail
+2026-12-07T11:47:23.1715500Z set -euo pipefail
+2026-12-07T11:47:23.1716350Z export OMA_FC="$PWD/formal"
+2026-12-07T11:47:23.1716900Z cd canonical
+2026-12-07T11:47:23.1717220Z for path in reductions/mo-511399.R2.lean proofs/mo-511399.R2.H1.lean; do
+2026-12-07T11:47:23.1717940Z   name="$(basename "$path")"
+2026-12-07T11:47:23.1718940Z   bash tools/check.sh "$path" "../results/$name.verdict.json" 2>&1 | tee "../results/$name.log"
+2026-12-07T11:47:23.1724470Z   jq -e '.ok and .verdict == "accepted"' "../results/$name.verdict.json"
+2026-12-07T11:47:23.1725270Z done
+2026-12-07T11:55:58.1482370Z true
+2026-12-07T12:04:14.4917570Z true
+2026-12-07T12:04:15.6451190Z With the provided path, there will be 13 files uploaded
+2026-12-07T12:04:16.2843820Z SHA256 digest of uploaded artifact zip is a330b1c6090cb553de1b7ddb1c3b94ab1b22f1d44a2f093a2e0a7e3e0bb26e01
+2026-12-07T12:04:16.7088730Z Artifact huff-factor-pair-stock-fd5fadf53a39d9f597b038fb79785a77e4167665-1.zip successfully finalized. Artifact ID 16058375845
+2026-12-07T12:04:16.7114680Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47723907246/artifacts/16058375845
