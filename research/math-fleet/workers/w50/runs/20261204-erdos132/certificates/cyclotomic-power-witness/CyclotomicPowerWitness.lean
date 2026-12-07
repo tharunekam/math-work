@@ -24,7 +24,7 @@ theorem power_automorphism (F : Type*) [Field F] [Algebra ℚ F]
   obtain ⟨k,_,hk⟩ := hz.eq_pow_of_pow_eq_one hx
   rw [←hk,map_pow,spec,←pow_mul,←pow_mul,Nat.mul_comm e k]
 
-abbrev circleField (z : ℂ) : IntermediateField ℚ ℂ := IntermediateField.adjoin ℚ {z}
+noncomputable abbrev circleField (z : ℂ) : IntermediateField ℚ ℂ := IntermediateField.adjoin ℚ {z}
 
 theorem generator_mem (z : ℂ) : z∈circleField z :=
   IntermediateField.subset_adjoin ℚ {z} (Set.mem_singleton z)
@@ -49,6 +49,13 @@ theorem physical_double {n : ℕ} [NeZero n] {z : ℂ}
     ∃ σ : circleField z ≃ₐ[ℚ] circleField z,
       ∀ x : circleField z, x^n=1 → σ x=x^2 :=
   physical_power hz (Nat.coprime_two_left.mpr odd)
+
+/-- Use the algebra structure from the splitting-field realization. -/
+set_option backward.isDefEq.respectTransparency false in
+local instance rationalCyclotomicInstance (n : ℕ) [NeZero n] :
+    IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ) := by
+  letI : NeZero (n : ℚ) := ⟨Nat.cast_ne_zero.mpr (NeZero.ne n)⟩
+  exact CyclotomicField.isCyclotomicExtension n ℚ
 
 /-- The same construction with an arbitrary choice of the physical generator:
 the canonical abstract extension is embedded so that its zeta lands at z. -/
