@@ -1,0 +1,61 @@
+{
+  "scope": "Every normalized new five-hue rooted six-site chart above the public five-site catalogue, every required exact-five signed six-site polynomial identity, and the sparse nine-site consequences",
+  "pass": true,
+  "lean_kernel_receipt": false,
+  "commit": "195ae6be9639f153cdeaa8f680609a42ed563a0c",
+  "run": 47760348891,
+  "job": 146433139663,
+  "artifact": {
+    "id": 16044629655,
+    "size": 6609335,
+    "digest": "sha256:ab3e5c5cfac98e77eaa9bc909984833036ad69a76661c9daf311d4e3585d5a4f",
+    "name": "complete-842031-six-site-charts-and-116298-identities"
+  },
+  "rooted_six": {
+    "primary": "alonamit1729/planar-distance-sets@f60293a1805d5574a842e128c09d9d1d884dc78c",
+    "primarySixCompressedSha": "64a1448ddc027ed1464551385f9f41b9531724b55dfa5941dcc56625daca9fab",
+    "inputFiveRoots": 678,
+    "rawSpokes": 877400,
+    "rootedCases": 842031,
+    "positiveShapes": 1620,
+    "positivePresentations": 11606,
+    "algebraicExclusions": 116298,
+    "excludedPresentations": 830425,
+    "binaryFormat": "five little-endian uint32 per row: public five-site id; five base-five spokes; owner (1+six-site list index or 1048576+zero-based obstruction source line); six base-eight site digits; five base-eight colour-map digits. Least significant first for maps. Colour map takes original six-site palette to fixed five-site presentation."
+  },
+  "sparse_nine": {
+    "six": 1620,
+    "coarseSeven": 429,
+    "coarseEight": 169,
+    "raw": {
+      "1": 3832,
+      "2": 306421
+    },
+    "afterFive": [
+      611,
+      15332
+    ],
+    "afterSix": [
+      420,
+      737
+    ],
+    "image": 470,
+    "costly": 165,
+    "free": 471
+  },
+  "integer_identities": {
+    "rows": 116298,
+    "degree_histogram": {
+      "3": 116269,
+      "4": 28,
+      "5": 1
+    },
+    "mode": "public symbolic sparse integer polynomial verifier, exact coefficients",
+    "checker_sha256": "81a4e06be786ea56824220e7da85f432bc8cf991e10e7cc2866655698ff17297"
+  },
+  "commands": [
+    "node checks/five-palette-six-foundation.mjs public/seven-distances/certificates level6.jsonl.gz results",
+    "node checks/sparse-nine-from-six.mjs public/seven-distances/certificates results/sparse-nine-from-six.json",
+    "python checks/check-all-six-five-identities.py level6.jsonl.gz public/seven-distances/certificates/check.py results/integers.json"
+  ]
+}
