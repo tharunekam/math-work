@@ -66,7 +66,7 @@ def supports : List Record := [
   (8172,88485169408),
   (8176,149535670272)]
 
-def verifies (r : Record) : Bool :=
+noncomputable def verifies (r : Record) : Bool :=
   every 13 (fun i => every 13 (fun j =>
     either (no (both (both (bit r.1 i) (bit r.1 j)) (edge i j))) (cycleTest r i j)))
 
