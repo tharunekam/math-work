@@ -15,4 +15,4 @@ For configurations satisfying all of the registered side conditions, bound |A|�
 
 Yi Yu's supported-interval theorem gives a constant error for A contained in [N/V,N] with fixed V<r+1−1/r+1/r². The support condition is an additional hypothesis. Bedert's theorem treats two summands. These are separate starting points for the interval and divisor arguments. [Yi Yu, 2026](https://aixiv.online/abs/2612.01341) · [Benjamin Bedert, 2023](https://arxiv.org/abs/2301.07065)
 
-The exact official target is aliased in `LowerHalf.lean`. That file develops consequences of its hypotheses. The full H2 proof remains open.
+The exact official target is aliased in `LowerHalf.lean`. That file develops consequences of its hypotheses. The exact H2 bound follows from Jordan’s previously verified general theorem. See [the resolution and checked implication](PriorResult.md).
