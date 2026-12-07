@@ -1,0 +1,26 @@
+# Common frequencies and synchronized quadratic models for Erdős 138
+
+The accepted prime-cyclic cubic inverse supplies graph energy, finite Balog–Szemerédi–Gowers, a Freiman-6 restriction, a Bohr set, and quadratic-window correlation. The higher-order construction retains a prescribed Fourier character of every full mixed derivative. All orientations see the same character when their tuples encode the same mixed derivative.
+
+Let the registered cube have dimension $s$. There are $m=s-2$ frequency coordinates. Starting from a heavy set of density at least $δ^8(δ/2)^{10000}$ and a Fourier squared-modulus threshold $η=δ^8/2$, a single coordinate restriction sends a density $α$ to at least
+
+
+$$
+\frac{\alpha}{2}\,\frac{\min(\eta,\alpha/2)^{1062}}{3\cdot 2^{290}}.
+$$
+
+The restricted set is contained in the old one. Every Freiman-6 law obtained on a previous coordinate survives further restriction. The resulting single domain has a separate Freiman-6 law on every fiber of every coordinate. With $δ=2^{-2^{2k+8}}$, its binary density exponent is at most $2^{13k+22}$. A pair of distinct shifts of one fixed lower derivative has a common further-shift set of density at least half the square of that retained density.
+
+On any such common set the vector of chosen scalar frequencies is one Freiman-6 map into a product of cyclic groups. The accepted Bohr extension and affine-slice theorem depend on the domain and accept an arbitrary additive codomain. They produce one affine progression for every coordinate of this vector, with the same starting point and nonzero direction. The quadratic extraction then gives both derivatives one common physical cyclic direction and length. For $b$ the retained binary density exponent, the explicit length lower bound is $p^{1/C}$ and the correlation threshold is $e^{-C}$, where $C=2^{220}\log(3\cdot2^b)^{12}$. The prior intersection obstruction for independently chosen directions does not apply to this conclusion.
+
+The separate Freiman laws also imply that every complete Cartesian product of cyclic additive parallelograms has equal mixed alternating frequency sums on all of its translated subcubes. Iterated Cauchy–Schwarz bounds the probability of these configurations below by the domain density to the power $4^m$. The resulting ambient probability is at least $2^{-2^{15k+22}}$. Reindexing the two independent origins and taking an average gives one anchor $s$ whose mixed frequency difference agrees at that same probability with the values at other origins, with both full cubes in the common domain. On the set of side vectors giving complete cubes at $s$, the anchored predictor vanishes when a side is zero and is additive in each side wherever $a,b,a+b$ are in that domain.
+
+For $k=6$, the registered cube has order five and three frequency coordinates. The exact recursion gives the common-domain binary exponent 12,605,132,565,867,460,291. Multiplying by $4^3$ gives 806,728,484,215,517,458,624 for the configuration probability. Its ceiling base-two logarithm is 70, while the corresponding registered reserve is 24,576.
+
+A separate exhaustive JavaScript calculation tested this combinatorial argument on the entire plane over the field with three elements. It enumerated all 262,144 partial maps and all 512 domains. Among the 50,950 maps whose rows and columns satisfy the required affine law, it checked 2,686,230 complete configurations, 3,432,996 partial side-additivity identities, and 3,990,168 instances of closure under zeroing sides. All checks passed. The reproducible script and raw counts are in the checker and receipts directories for this run.
+
+These Lean files are research candidates for the open $k\ge6$ child. The remaining step is quantitative agreement with a single multilinear function on a progression box of admissible width, followed by integration into the required host density increment. Gowers' original progression proof derives a box-agreement theorem in Corollary 16.11 and performs polynomial integration in Proposition 17.7 and Theorem 18.1. [Gowers, GAFA 11 (2001)](https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/sz-thm-gowers-proof.pdf)
+
+The earlier cyclic sixteen-test and column collision exports have individual successful Lean 4.33.1 receipts and a nine-export axiom transcript at worker 97e6146328f523b12feba6810246f48b0b5914b2. The common-domain modules have a separate native verification run, and their full mathematical implications depend on its compiler verdict. [Common-domain checker](https://github.com/tharunekam/math-work/actions/runs/47884451373)
+
+For the independent $k=4,5$ submission, the official four-file checker was queued on 856165de02f383c776609124d9bf952353f0223a. The subsequent seven-commit diff through c1b49a260c7592cbbfde7d727484c4a9c4f91b61 affected only community reports and three unrelated proofs. All candidate paths remained vacant, the registered R2 parent stayed at blob f6d591ff53fe0549f56226298e4c16884b015b44, and tools/check.sh stayed at 811104a5e4640936c6756b6af84cebb84c13f9bc. [Four-file checker](https://github.com/tharunekam/math-work/actions/runs/47879555180) · [Existing upstream PR](https://github.com/lefttosolve2/open-math-agents/pull/222000)
