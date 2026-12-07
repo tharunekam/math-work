@@ -36,11 +36,18 @@ roots = [
     "WilsonTraceShortDistance", "WilsonTokenCardinality", "WilsonPermutation", "WilsonKernelRiesz", "WilsonQuadratureGrid",
     "WilsonBareTraceMoments", "WilsonQuadratureExact", "WilsonTestQuadrature",
     "WilsonBareTraceConvergence", "WilsonKernelGaussian", "WilsonSusceptibility",
-    "WilsonSmoothLimitBound", "WilsonSeparatedKernel"
+    "WilsonSmoothLimitBound", "WilsonSeparatedKernel", "WilsonTokenObstruction",
+    "WilsonPhaseObstruction", "WilsonScalarRelabel", "WilsonBoundedPhaseGrowth", "WilsonJointPlaquette"
 ]
 audits = {
     "WilsonTokenCardinality": ["W9061591.WilsonReconstruction.complex_token_embedding"],
     "WilsonPermutation": ["W9061591.WilsonPermutation.any_limit_pairing_permute"],
+    "WilsonTokenObstruction": ["W9061591.WilsonReconstruction.bare_trace_excludes_reconstruction"],
+    "WilsonPhaseObstruction": ["W9061591.WilsonShortDistance.phase_nontrivial"],
+    "WilsonScalarRelabel": ["W9061591.WilsonRescaling.converges"],
+    "WilsonBoundedPhaseGrowth": ["W9061591.WilsonShortDistance.bounded_moments_force_phase_growth",
+        "W9061591.WilsonUV.complex_weighted_bare_convergence"],
+    "WilsonJointPlaquette": ["W9061591.WilsonFreeEnergy.continuous_patch_concentrates"],
     "WilsonSmoothLimitBound": ["W9061591.WilsonKernel.smooth_Wilson_limit_bound"],
     "WilsonSeparatedKernel": ["W9061591.WilsonUV.separated_pair_kernel"],
     "WilsonTraceShortDistance": ["W9061591.WilsonShortDistance.trace_norm_diverges"],

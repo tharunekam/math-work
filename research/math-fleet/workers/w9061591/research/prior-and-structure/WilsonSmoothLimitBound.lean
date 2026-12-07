@@ -16,7 +16,7 @@ theorem candidate_test_integrable {n : ℕ} {F : Points n → ℂ}
     · exact (map_continuous t).continuousAt.mul ((smooth x h).continuousAt ((WilsonFamily.separated n).isOpen.mem_nhds h))
     · have out : x ∉ tsupport t := fun hx => h (t.tsupport_subset hx)
       have ev := notMem_tsupport_iff_eventuallyEq.mp out
-      apply (continuousAt_const (c := (0:ℂ))).congr
+      apply (show ContinuousAt (fun _ : Points n => (0:ℂ)) x from continuousAt_const).congr
       filter_upwards [ev] with y hy
       change (0:ℂ) = t y*F y
       rw [show t y = 0 from hy,zero_mul]
