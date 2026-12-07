@@ -3,7 +3,7 @@
 // A temporal word is stored least significant bit first. The zero initial
 // A bit fixes one antiderivative of its western forcing. The initial B bit
 // chooses between a word and its bitwise complement.
-function search(rank) {
+function search(rank, prefix = null) {
   if (!Number.isInteger(rank) || rank<0 || rank>17) {
     throw Error("Use an integer dyadic exponent from 0 through 17.");
   }
@@ -71,8 +71,10 @@ function search(rank) {
     }
     const rightBit=1n<<BigInt(sites);
     const complementMask=mask(childPeriod||ticks+1);
-    stack.push({period:childPeriod,a:nextA,b:nextB,sites:sites+1,word});
-    stack.push({period:childPeriod,a:nextA,b:nextB^complementMask,sites:sites+1,word:word|rightBit});
+    const fixed = prefix && sites<prefix.width;
+    const chosen = fixed && (prefix.word & rightBit)!==0n;
+    if (!fixed || !chosen) stack.push({period:childPeriod,a:nextA,b:nextB,sites:sites+1,word});
+    if (!fixed || chosen) stack.push({period:childPeriod,a:nextA,b:nextB^complementMask,sites:sites+1,word:word|rightBit});
   }
   return {rank,lag,firstImpossibleWidth:counts.length+1,widestSurvivingWordHex:widestWord.toString(16),
     totalWords:periodicVisits+truncatedVisits,periodicVisits,truncatedVisits,exactWordCountsByWidth:counts};

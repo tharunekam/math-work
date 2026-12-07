@@ -50,7 +50,7 @@ function splitTrace(lag) {
 
 // Keep A(t) in bit 2t and B(t) in 2t+1. The same DFS may now track
 // initial choices without reconstructing words, supplying a second count.
-function interleavedTrace(lag) {
+function interleavedTrace(lag, prefix = null) {
   const ticks = 3 * lag;
   const even = ((1n << BigInt(2 * (ticks + 1))) - 1n) / 3n;
   const mask = 3n * even;
@@ -65,7 +65,10 @@ function interleavedTrace(lag) {
     if (a & tests) continue;
     const b = xorPrefix((a | (trace << 1n)) & even, 2 * ticks, mask, 2);
     const child = a | (b << 1n);
-    pending.push([sites + 1, child], [sites + 1, child ^ (2n * even)]);
+    const fixed = prefix && sites < prefix.width;
+    const chosen = fixed && ((prefix.word >> BigInt(sites)) & 1n) !== 0n;
+    if (!fixed || !chosen) pending.push([sites + 1, child]);
+    if (!fixed || chosen) pending.push([sites + 1, child ^ (2n * even)]);
   }
   return counts;
 }
@@ -96,7 +99,7 @@ function run(rank) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = {run};
+  module.exports = {run, interleavedTrace};
   if (require.main === module) {
     const lastRank = process.argv[2] === undefined ? 16 : Number(process.argv[2]);
     if (!Number.isSafeInteger(lastRank) || lastRank < 0 || lastRank > 16) {

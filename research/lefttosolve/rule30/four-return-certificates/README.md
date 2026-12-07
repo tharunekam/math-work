@@ -50,3 +50,7 @@ Two implementations verify the uniform bound. The first integrates periodic forc
 Run `node verify.js` in this directory for the two complete tables. The verifier checks every saved count, witness, and period against the calculations. For a short startup check, run `node verify.js 6`. The full calculation uses nonnegative arbitrary-precision bit arithmetic and needs no packages. The JSON tables retain the exact counts at each width. The all-unit table lists the maximum temporal period among live states in its minimal-period search.
 
 The recurrence and its binding to the genuine singleton phases are in [DiagonalReturn.lean](../first-wrap/DiagonalReturn.lean). The generic kernel proof of temporal shooting is in [SectionShoot.lean](../first-wrap-section/SectionShoot.lean). The numerical widths in this directory were verified by exhaustive computation and direct witness simulations.
+
+An unconditional lower width applies to every starting word and all positive multiples of a dyadic lag. The first 1+r−⌊B(r)/2⌋ sites of A repeat at lag 2^r, where B(r) counts an explicit sequence growing by iterated exponentiation. [Proof and finite checks](UNIVERSAL-WIDTH.md)
+
+For a resumable rank-16 replay, `node verify-shard.js 16 5 i clocked` and `node verify-shard.js 16 5 i interleaved` check shard i, from 0 through 15. The exported reconstruction function checks that all shards are present and accounts for their common shallow nodes.
