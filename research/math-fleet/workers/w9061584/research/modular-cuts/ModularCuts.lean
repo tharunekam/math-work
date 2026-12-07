@@ -16,14 +16,17 @@ theorem sigma_prime_power_succ {p : ℕ} (hp : p.Prime) (a : ℕ) :
 
 theorem add_one_dvd_odd_sigma {p a : ℕ} (hp : p.Prime) (ha : Odd a) :
     p + 1 ∣ sigma 1 (p ^ a) := by
-  obtain ⟨k,hk⟩ := ha
-  have ea : a = 2*k+1 := by omega
-  rw [ea]
+  suffices all_k : ∀ k : ℕ, p+1 ∣ sigma 1 (p^(2*k+1)) by
+    obtain ⟨k,hk⟩ := ha
+    have ea : a = 2*k+1 := by omega
+    rw [ea]
+    exact all_k k
+  intro k
   induction k with
   | zero =>
     change p+1 ∣ sigma 1 (p^(0+1))
     rw [sigma_prime_power_succ hp]
-    have h0 : sigma 1 (p^0) = 1 := by simp [sigma_one_apply]
+    have h0 : sigma 1 (p^0) = 1 := by simp
     simpa only [h0,one_mul] using (dvd_refl (p+1))
   | succ k ih =>
     rw [show 2 * (k+1) + 1 = (2*k+1+1)+1 by omega,

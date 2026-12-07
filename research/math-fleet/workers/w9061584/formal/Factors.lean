@@ -12,8 +12,11 @@ theorem geometric_cast_sigma {p : ℕ} (hp : p.Prime) (e : ℕ) :
   induction e with
   | zero => simp [geometric]
   | succ e ih =>
-    rw [geometric_succ, ih, sigma_one_apply_prime_pow hp, sigma_one_apply_prime_pow hp,
-      Finset.sum_range_succ]
+    have hrec : sigma 1 (p^(e+1)) = sigma 1 (p^e)*p+1 := by
+      rw [sigma_one_apply_prime_pow hp, sigma_one_apply_prime_pow hp,
+        Finset.sum_range_succ', pow_zero, Finset.sum_mul]
+      simp_rw [pow_succ]
+    rw [geometric, ih, hrec]
     push_cast
     ring
 
@@ -33,10 +36,10 @@ theorem cofactor_residue {S A R T E g m a e u v : ℤ}
     (hs : S=g*m) (ha : A=g*a) (he : E=g*e) (hg : g≠0)
     (hz : u*a+v*m=1) (h : S*T=A*R+E) : m ∣ R+u*e := by
   have hh : m*T=a*R+e := by
-    apply eq_of_mul_eq_mul_left hg
-    linear_combination h + T*hs - R*ha - he
+    apply mul_left_cancel₀ hg
+    linear_combination h - T*hs + R*ha + he
   refine ⟨u*T+v*R, ?_⟩
-  linear_combination R*hz - u*hh
+  linear_combination -R*hz - u*hh
 
 /-- Reduction of the exponent-at-least-two interval to an actual coprime factorization. -/
 theorem terminal_power {a p e E : ℕ} (hp : p.Prime)
