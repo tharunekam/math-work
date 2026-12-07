@@ -223,7 +223,7 @@ jobs:
             printf '%s\toriginal\n' "$module" >> "$out/module-forms.tsv"
           done
           set +x
-          printf '%s\n' 'import H11InsertionUpper' 'import SidonInsertion' 'import RankPrefixObstruction' 'import RankExchangeObstruction' 'set_option pp.width 10000' > Audit.lean
+          printf '%s\n' 'import H11InsertionUpper' 'import SidonInsertion' 'import RankPrefixObstruction' 'import RankExchangeObstruction' > Audit.lean
           for decl in $DECLARATIONS; do
             printf '#print axioms %s\n' "$decl" >> Audit.lean
           done
