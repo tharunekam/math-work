@@ -1,0 +1,204 @@
+{
+  "id": "w67-disjoint-type-pools-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "90b3e7fc17321d2b788970e94c49f026e0618b68",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": [],
+      "new_candidate": false
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "new_candidate": false
+    },
+    {
+      "module": "FleetHelpers.TypeTransversalCount",
+      "git_blob": "dfdf2c7070be42947bc3ec3857f1a94d6477f70b",
+      "imports_in_run": [
+        "FleetHelpers.BlowupCount"
+      ],
+      "new_candidate": true,
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.CloneChoiceDoubleCount",
+      "git_blob": "618dd8f7e059f847989bb1a00ee6616780922abf",
+      "imports_in_run": [
+        "FleetHelpers.BlowupCount"
+      ],
+      "new_candidate": true,
+      "placeholder_token": false
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.TypeTransversalCount.encode_type",
+    "FleetHelpers.TypeTransversalCount.encode_injOn",
+    "FleetHelpers.TypeTransversalCount.encode_injective",
+    "FleetHelpers.TypeTransversalCount.image_encode",
+    "FleetHelpers.TypeTransversalCount.card_liftFamily",
+    "FleetHelpers.CloneChoiceDoubleCount.sum_filter_swap",
+    "FleetHelpers.CloneChoiceDoubleCount.extensions_card",
+    "FleetHelpers.CloneChoiceDoubleCount.constant_assignment_count"
+  ],
+  "math_note": {
+    "commit": "06d81b6fb6497810f7af9e0796bfb3e7a4bccfe7",
+    "blob": "a01a346bd110dae8b2a08fdc0d6d1d464c70ad6b"
+  },
+  "regression": {
+    "commit": "4519e50f0aeca222429b89b4fb6092537f462c4d",
+    "blob": "9f8a7ccaa0b7085695a1cb0251205a8e64003667",
+    "cross_count_tests": 1678,
+    "multiple_pool_tests": 468,
+    "unequal_clone_mass_tests": 839,
+    "pair_side_tests": 536
+  },
+  "core_manifest": {
+    "blob": "eb8b454dadd917eeea351c4ced4b483aff3be44f",
+    "modules": 93,
+    "audits": 624,
+    "previous_partial_receipt_blob": "237b0198b5a375ab691e8a9b159a6a3669b4dc43",
+    "matching_successful_modules": 13,
+    "matching_current_audit_names": 76,
+    "individual_matches": [
+      {
+        "name": "WordSampling",
+        "blob": "87c3ebf7e11f46f03a749f2afa4cad699e1cc461",
+        "covered": 2,
+        "total": 2,
+        "unique_reports": 4
+      },
+      {
+        "name": "WordCloning",
+        "blob": "962f9bb98d70ab5e556289b7c0aea676b7e519b6",
+        "covered": 6,
+        "total": 6,
+        "unique_reports": 6
+      },
+      {
+        "name": "HoleSensitiveCloning",
+        "blob": "a6f3749fd27adf928b887c732020f86105d9164b",
+        "covered": 6,
+        "total": 6,
+        "unique_reports": 6
+      },
+      {
+        "name": "LexicographicCloning",
+        "blob": "337e577fd944a141aab864da2b9759298bd837ad",
+        "covered": 5,
+        "total": 5,
+        "unique_reports": 5
+      },
+      {
+        "name": "MixedSquareArithmetic",
+        "blob": "da0c1cef8d57d64e8edc6907be5342af97e4b85d",
+        "covered": 5,
+        "total": 5,
+        "unique_reports": 5
+      },
+      {
+        "name": "IntegerBoxCertificate",
+        "blob": "60641397569cfa88dc2d3253dd10e88f860b1d49",
+        "covered": 2,
+        "total": 2,
+        "unique_reports": 2
+      },
+      {
+        "name": "TwelveRowHistograms",
+        "blob": "4f063360f7183c6a3c9d00a06ae6a5558f85b002",
+        "covered": 5,
+        "total": 5,
+        "unique_reports": 5
+      },
+      {
+        "name": "TwelveRowIndegree",
+        "blob": "104de1a301ec42b3ce3c5b8b302d87e0394ef257",
+        "covered": 7,
+        "total": 7,
+        "unique_reports": 7
+      },
+      {
+        "name": "TwelveRowPrices",
+        "blob": "44ef2713f0b28c9402d72c4fb28356fd1a4de45b",
+        "covered": 3,
+        "total": 3,
+        "unique_reports": 3
+      },
+      {
+        "name": "SixHoleDeletion",
+        "blob": "288d354caed00fc173417b4c9024295e62cb2b5e",
+        "covered": 10,
+        "total": 10,
+        "unique_reports": 10
+      },
+      {
+        "name": "SignedTenSixtySix",
+        "blob": "d1aaa31ead7269c546ced42fa2e4a3845df0cc62",
+        "covered": 14,
+        "total": 14,
+        "unique_reports": 14
+      },
+      {
+        "name": "MarkedNinetyFour",
+        "blob": "de3c30cd011d4e12a205feeffe99efb325927d10",
+        "covered": 9,
+        "total": 9,
+        "unique_reports": 9
+      },
+      {
+        "name": "TerminalFiveHoleMatrix",
+        "blob": "c472ac81bcca3fe986c9d0d7376dc5395d24fadc",
+        "covered": 2,
+        "total": 2,
+        "unique_reports": 2
+      }
+    ]
+  },
+  "native_transport": {
+    "bootstrap_commit": "c2e50b73b0d65ff9889c132b211a5e46afa65ab2",
+    "curl_exit": 6,
+    "stderr": "curl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\ncurl: (6) Could not resolve host: raw.githubusercontent.com\n",
+    "bootstrap_exit": null,
+    "compiler_exit": null,
+    "axiom_reports": null,
+    "ordinary_proxy_values_present": false,
+    "git_mirror_config_found": false
+  },
+  "hosted_runs": {
+    "ids": [
+      47736836721,
+      47745642225,
+      47817529454,
+      47834728075,
+      47835734769,
+      47844048159,
+      47855561186,
+      47868789741,
+      47871082755
+    ],
+    "observation": "All nine queried verify jobs queued, null conclusions, no artifacts."
+  },
+  "lease": {
+    "generation": 7,
+    "expires_at": "2026-12-07T19:01:40Z",
+    "control_blob": "acab0baf29b72a8f126a78e2ac474e7776362c86"
+  },
+  "scope": "Candidate nonuniform type-transversal cardinality and complete assignment double count; constructive bounds for all r>=4 including graph and directed split pools. No official checker verdict or exact density."
+}
