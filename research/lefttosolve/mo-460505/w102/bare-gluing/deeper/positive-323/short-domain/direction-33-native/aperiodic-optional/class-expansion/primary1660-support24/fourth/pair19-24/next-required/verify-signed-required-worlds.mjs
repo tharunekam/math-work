@@ -188,6 +188,13 @@ export function verifyDomains(packet, inputs, codec) {
       const f=bank.get(p.source),v=new Map(table),w=new Map(f);
       must(h.fixed.includes(p.source)&&v.has(p.axis)&&w.has(p.axis)&&(v.get(p.axis)!==0||w.get(p.axis)!==0)&&
         !same(table,f),'distinct vector planes through a long direction');
+    }else if(p.reason==='signed_clash'){
+      must(p.totals.length===2 && p.totals[0]!==p.totals[1] && p.totals.every(t=>
+        [...facts].some(c=>c%N===t && familyAxes(Math.floor(c/N),t).includes(p.d))),'opposite signed requirements');
+    }else if(p.reason==='vector_intersection'){
+      const prior=bank.get(p.source),a=new Map(table),b=new Map(prior);
+      must(h.fixed.includes(p.source) && p.axes.length===2 && p.axes[0]!==p.axes[1] &&
+        p.axes.every(d=>a.has(d)&&b.has(d)) && !same(table,prior),'two vector planes share a rank-two space');
     }else if(p.reason==='short_cap'){
       const [a,b,c]=p.axes;must(new Set(p.axes).size===3&&p.axes.every(v=>incidence.get(v)===0)&&
         [rep(add(a,b)),rep(sub(a,b))].includes(c),'collinear triple of short directions');
