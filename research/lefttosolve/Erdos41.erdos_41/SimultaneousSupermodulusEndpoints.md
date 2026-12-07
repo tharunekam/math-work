@@ -1,0 +1,31 @@
+# Simultaneous exact endpoint at every supermodulus, and stable alternatives
+
+For an ordinary integer \(B_3\) row of diameter \(X\), write \(V(Q)\) for the number of vertices in nonsingleton residue fibres modulo \(Q\), and \(H=\lfloor X/M\rfloor\) for a given anchor \(M\). The exact inequality of *SharpDoubleFibreSpectra.md* gives
+\[
+       V(dM)\le U_d:=2\Big\lceil \lfloor H/d\rfloor/2\Big\rceil
+       \qquad(d\ge1).
+\]
+There is one row that attains every one of these bounds simultaneously for each \(H\ge1\) and every prescribed \(M\ge C H^2\). Use the spectrum \(J=(H/2,H]\cap\mathbb Z\) in the quartic integer realization. The row has diameter exactly \(MH\), and all its fibres modulo \(M\) are different doubles. No vertices in different such fibres can collide at \(dM\). The fibre with quotient gap \(g\in J\) persists precisely when \(d\mid g\), giving
+\[
+ V(dM)=2\left(\lfloor H/d\rfloor-\lfloor H/(2d)\rfloor\right)=U_d .
+\]
+
+Conversely, equality for every \(d\) forces the double spectrum to be \(J\). Equality at \(d=1\) already rules out fibres of size greater than two. If \(D\) consists of the true double gaps, then \(V(dM)/2=|D\cap d\mathbb Z|\). Descending induction from \(H\) determines membership of \(g\) by subtracting from \(V(gM)/2\) the already known memberships of \(2g,3g,\ldots\). Thus \(D=J\). More generally a finite nonnegative vector \(v_1,\ldots,v_H\) occurs as the half-count vector at every supermodulus of a row having only single and double anchor fibres, with all quotient gaps \(\le H\) and a sufficiently large prescribed anchor, if and only if its descending divisor inverse is binary with sum-free support. Necessity follows from actual edges; sufficiency uses the diameter-optimal realization (a singleton covers the empty spectrum). A row with its largest gap quotient below \(H\) may have diameter below \(MH\).
+
+The final level really can be required for exact rigidity. Take \(H=2^a\), \(a\ge1\), \(k=H/2\), and \(D=\{k,\ldots,2k-1\}\). This set is sum-free and differs from \(J\) only at \(k\) and \(H\). For every \(d<H\), \(d\mid H\) if and only if \(d\mid k\); hence the two divisibility vectors agree throughout the first \(H-1\) places but differ at \(H\). To realize this as an example with actual \(\lfloor X/M\rfloor=H\) as well, take the width-optimal pure-double row for \(D\), which has diameter \((H-1)M\), then choose a single extra site in the interval from \(H M+\min A\) to \((H+1)M+\min A-1\) in a fresh residue, avoiding the finitely many old three-sum insertion obstructions. Taking \(M\) sufficiently large as a function of \(H\) ensures a choice: for a fixed candidate old row each nontrivial collision involving the new point forbids at most one integer for a nonzero coefficient in \(\{-3,-2,-1,1,2,3\}\), with \(O(H^5)\) possible constant terms (after cancellation, at most five old terms), while forbidden residues contribute \(O(H)\) sites in this interval. This optional extra vertex is unnecessary if \(H\) is only an allowed ambient width. It establishes exact finite indistinguishability for actual diameter, without a quadratic upper restriction on the large anchor used in this auxiliary example.
+
+## Quantitative stability at all supermoduli
+
+Put \(E=U_1-V(M)\). Suppose \(\lceil H/2\rceil-2E>2H/5+1\), which holds for \(E<H/20-1\). There are at most \(3E\) vertices in anchor fibres having size at least three. Indeed the exact cut bound gives
+\[
+ \sum_{r:s_r\ge2}\big(2\lfloor s_r^2/4\rfloor-s_r\big)\le E .
+\]
+For \(s\ge3\) the summand is at least \(s/3\). The true double fibres therefore have a sum-free gap set \(D\) with \(|D|\ge\lceil H/2\rceil-2E\).
+
+The large sum-free set theorem gives either \(D\) is all odd, or \(\min D\ge|D|\). In the first case at most \(2E\) odd values from \([1,H]\) are missing. For every odd \(d\), this gives \(U_d-4E\le V(dM)\le U_d\), and for every even \(d\) one has \(V(dM)\le3E\) because only vertices from the larger anchor fibres can persist. In the second case at most \(2E+1\) elements of \(D\) are below or equal to \(H/2\). Thus at most \(4E+1\) members of the upper-half spectrum \(J\) are missing, giving, at once for every \(d\),
+\[
+ U_d-(8E+2)\le V(dM)\le U_d .
+\]
+In particular \(V(2M)>3E\) forces this second conclusion. The cited structural input is Theorem 1.1 of Deshouillers, Freiman, Sós and Temkin, *On the structure of sum-free sets, 2*, Astérisque 258 (1999), pp. 149–161.
+
+https://www.numdam.org/item/AST_1999__258__149_0.pdf
