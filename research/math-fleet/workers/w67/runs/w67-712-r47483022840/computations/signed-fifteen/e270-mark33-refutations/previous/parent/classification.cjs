@@ -1,0 +1,6 @@
+const fs=require('node:fs'),p=require('node:path'),R=__dirname,read=f=>JSON.parse(fs.readFileSync(p.join(R,f),'utf8')),make=require('./stars/inputs/pairs.cjs'),engine=require('./stars/inputs/triangles.cjs'),high=require('./stars/inputs/high.cjs');
+const prefix='stars/inputs/',{L,o}=make(read(prefix+'graded-input.json'),read(prefix+'rank19-input.json'),read(prefix+'prior-rows.json')),E=engine(L,o),stage=read(prefix+'stage33.json'),scope=read('scope.json'),positive=[],remaining=[];
+high.enumerateProfiles(33,L,E.O,P=>positive.push(P.slice()));
+if(positive.length!==327)throw Error('signature count');
+let one=0,zero=0;for(let i=0;i<positive.length;i++){if(!stage.results[i][3])continue;const H=positive[i].slice(1).filter(k=>L[k].inc[0]).map(k=>L[k]);if(H.length!==4)throw Error('bad outdegree');const n=H.filter(x=>270-x.p===216).length;if(n===1){one++;if(!(i in scope))throw Error('open 216 deletion');}else if(n===0)zero++;else throw Error('unexpected child');if(i in scope){if(!fs.existsSync(p.join(R,scope[i])))throw Error('missing proof');continue;}remaining.push(i);if(H.some(x=>x.p!==53||x.h!==3||x.b!==3||x.inc[1]!==3||x.inc[2]!==7-x.d)||new Set(H.map(x=>x.d)).size!==2)throw Error('bad asserted structure');}
+if(one!==13||zero!==13||remaining.length!==9)throw Error('bad census');console.log(JSON.stringify({one,zero,remaining}));

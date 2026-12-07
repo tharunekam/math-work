@@ -1,0 +1,2 @@
+const fs=require('node:fs'),path=require('node:path'),base=__dirname,read=f=>JSON.parse(fs.readFileSync(path.join(base,f),'utf8')),prep=require('./prepare.cjs'),make=require('./inputs/pairs.cjs'),engine=require('./inputs/triangles.cjs'),enc=require('./encode.cjs').encode;
+const {L,o}=make(read('inputs/graded-input.json'),read('inputs/rank19-input.json'),read('inputs/prior-rows.json')),eng=engine(L,o);module.exports=id=>enc(prep(read('models/p'+id+'.json'),L,eng));

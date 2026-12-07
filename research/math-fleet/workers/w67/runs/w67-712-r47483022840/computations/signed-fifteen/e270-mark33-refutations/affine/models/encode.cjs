@@ -1,0 +1,127 @@
+/* n=15, labels 0 | 1..10 | 11..14 distinguish outgoing degree 4/5/6. */
+function encode(data, extra={}) {
+  const {v,M,tables,domains}=data, n=15, V=Array.from({length:n},(_,i)=>i);
+  let variables=1;
+  const clauses=[[1]], fresh=()=>++variables;
+  function add(...terms){
+    const s=new Set(terms);if(s.has(1)||[...s].some(x=>s.has(-x)))return;
+    s.delete(-1);clauses.push([...s]);
+  }
+  function and(a,b){
+    if(a===-1||b===-1||a===-b)return -1;
+    if(a===1||a===b)return b;if(b===1)return a;
+    const f=fresh();add(-f,a);add(-f,b);add(f,-a,-b);return f;
+  }
+  function or(xs){
+    let s=[...new Set(xs)].filter(x=>x!==-1);
+    if(s.includes(1))return 1;if(!s.length)return -1;if(s.length===1)return s[0];
+    let t=fresh();for(let x of s)add(-x,t);add(-t,...s);return t;
+  }
+  function un(lits,need=lits.length){
+    const cap=Math.min(need,lits.length);
+    if(cap<=0)return [];
+    const pos=lits.filter(x=>x===1).length;
+    if(pos>=cap)return Array(cap).fill(1);
+    const xs=lits.filter(x=>Math.abs(x)!==1),len=xs.length,m=Math.min(len,cap-pos);
+    if(len<=1||!m)return Array(pos).fill(1).concat(xs.slice(0,m));
+    const l=un(xs.slice(0,len>>1),m),r=un(xs.slice(len>>1),m),o=Array.from({length:m},fresh);
+    for(let i=0;i<=l.length;i++)for(let j=0;j<=r.length&&i+j<=m;j++){
+      if(i+j)add(o[i+j-1],...(i?[-l[i-1]]:[]),...(j?[-r[j-1]]:[]));
+      if(i+j<m)add(-o[i+j],...(i<l.length?[l[i]]:[]),...(j<r.length?[r[j]]:[]));
+    }
+    return Array(pos).fill(1).concat(o);
+  }
+  function test(o,k){if(k<0||k>o.length)return [-1];return [...(k?[o[k-1]]:[]),...(k<o.length?[-o[k]]:[])];}
+  const exact=(xs,k)=>{for(let l of test(un(xs,k+1),k))add(l);};
+  const arc=V.map(i=>V.map(j=>i===j?-1:i===0?(v[j].inc[0]?1:-1):i>=11&&M?(M[j]&(1<<(i-11))?1:-1):fresh()));
+  for(let i of V)for(let j=i+1;j<n;j++)add(-arc[i][j],-arc[j][i]);
+  for(let i of V){exact(arc[i],v[i].d);exact(V.slice(11).map(j=>arc[j][i]),v[i].inc[2]);exact(V.slice(1,11).map(j=>arc[j][i]),v[i].inc[1]);}
+  if(extra.pinArcs)for(let i of V)for(let j of V)add(extra.pinArcs[i][j]?arc[i][j]:-arc[i][j]);
+  if(domains)for(let i of V){
+    const memo=new Map;
+    function choose(k,ds){
+      if(!ds.length)return -1;if(k===10)return 1;
+      let key=k+':'+ds.map(x=>x>>k).join(',');
+      if(memo.has(key))return memo.get(key);
+      let b=arc[k+1][i],z=choose(k+1,ds.filter(m=>!(m&(1<<k)))),o=choose(k+1,ds.filter(m=>m&(1<<k)));
+      const t=z===o?z:or([and(-b,z),and(b,o)]);
+      memo.set(key,t);return t;
+    }
+    add(choose(0,domains[i]));
+  }
+  if(data.lexGroups)for(const group of data.lexGroups)for(let u=0;u<group.length;u++)for(let w=u+1;w<group.length;w++){
+    const a=group[u],b=group[w],swap=x=>x===a?b:x===b?a:x;
+    let prefix=1;
+    if(data.shell||data.M){
+      if(a>=11||b>=11)continue;
+      for(let k=11;k<15;k++)prefix=and(prefix,or([and(arc[k][a],arc[k][b]),and(-arc[k][a],-arc[k][b])]));
+    }
+    for(const i of V)for(const j of V){
+      const x=arc[i][j],y=arc[swap(i)][swap(j)];if(x===y)continue;
+      add(-prefix,-x,y);
+      prefix=and(prefix,or([and(x,y),and(-x,-y)]));
+    }
+  }
+  const holes={},nonordinary={},hs=V.map(()=>[]),pair=V.map(()=>V.map(()=>[])),triples=[];
+  for(let i of V)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++){
+    let a=[i,j,k],m=(1<<i)|(1<<j)|(1<<k),f=or([and(arc[i][j],arc[i][k]),and(arc[j][i],arc[j][k]),and(arc[k][i],arc[k][j])]);
+    let h=f===1?-1:fresh();
+    if(extra.pinHoles)add(extra.pinHoles.includes(m)?h:-h);
+    add(-h,-f);holes[m]=h;nonordinary[m]=or([h,f]);triples.push(m);
+    for(const u of a)hs[u].push(h);
+    for(const [u,w]of [[i,j],[j,k],[i,k]])pair[u][w].push(h);
+  }
+  for(let i of V)exact(hs[i],v[i].h);
+  for(let i of V)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)for(let l=k+1;l<n;l++){
+    let a=[i,j,k,l],m=a.reduce((v,i)=>v|(1<<i),0);add(...a.map(i=>nonordinary[m^(1<<i)]));
+  }
+  if(data.shell){
+    const vars=[];for(let j of V)for(let t=0;t<4;t++)vars.push(arc[11+t][j]);
+    const memo=new Map();
+    function sel(k,words){
+      if(!words.length)return -1;if(k===60)return 1;
+      const b=vars[k],i=k>>2,bit=1<<(k&3),z=sel(k+1,words.filter(m=>!(m[i]&bit))),o=sel(k+1,words.filter(m=>m[i]&bit));
+      if(z===o)return z;const key=k+','+z+','+o;if(memo.has(key))return memo.get(key);
+      const f=or([and(-b,z),and(b,o)]);memo.set(key,f);return f;
+    } add(sel(0,data.shell));
+  }
+  if(data.fullTables)for(let i of V)for(let j=i+1;j<n;j++){
+    const opts=data.fullTables[i][j],clim=1+Math.max(0,...opts.map(v=>v[2])),hlim=1+Math.max(0,...opts.map(v=>v[4]));
+    const cm5=un(V.slice(1,11).map(k=>and(arc[k][i],arc[k][j])),clim),cm6=un(V.slice(11).map(k=>and(arc[k][i],arc[k][j]))),holes=un(pair[i][j],hlim),choices=[];
+    for(let [ab,ba,c5,c6,h] of data.fullTables[i][j]){
+      const f=[ab?arc[i][j]:-arc[i][j],ba?arc[j][i]:-arc[j][i],...test(cm5,c5),...test(cm6,c6),...test(holes,h)];
+      if(!f.includes(-1))choices.push(f.reduce(and,1));
+    } add(...choices);
+  }
+  if(tables)for(let i of V)for(let j=i+1;j<n;j++){
+    let opts=tables[i][j],cm=un(V.slice(1,11).map(k=>and(arc[k][i],arc[k][j]))),h=un(pair[i][j],1+Math.max(0,...opts.map(x=>x[3]))),cover=[];
+    for(let [back,ab,c,k] of opts){
+      const factor=[ab?arc[i][j]:-arc[i][j],...(j>=1&&j<=10?[back?arc[j][i]:-arc[j][i]]:[]),...test(cm,c),...test(h,k)];
+      if(factor.includes(-1))continue;
+      cover.push(factor.reduce(and,1));
+    }
+    add(...cover);
+  }
+  return {variables,clauses,arc,holes};
+}
+function inspect(data,rows,holes){
+  const V=Array.from({length:15},(_,i)=>i),H=new Set(holes),O=new Set(),F=new Set(),p=V.map(()=>0),h=V.map(()=>0),deg=rows.map(r=>r.filter(Boolean).length);
+  for(const i of V){
+    if(rows[i][i]||V.some(j=>rows[i][j]&&rows[j][i]))throw Error('loop/opposite');
+    const inc=[0,0,0];for(const j of V)if(rows[j][i])inc[deg[j]-4]++;
+    if(deg[i]!==data.v[i].d||inc.join()!==data.v[i].inc.join())throw Error('degree signature');
+    if(data.M&&V.slice(11).reduce((m,j)=>m+(rows[j][i]?(1<<(j-11)):0),0)!==data.M[i])throw Error('marked row');
+  }
+  for(const i of V)for(let j=i+1;j<15;j++)for(let k=j+1;k<15;k++){
+    const T=[i,j,k],m=T.reduce((a,t)=>a|(1<<t),0);
+    const fork=T.some(t=>T.every(y=>y===t||rows[t][y]));
+    if(fork&&H.has(m))throw Error('fork hole');
+    if(fork){F.add(m);continue;}if(H.has(m)){for(let t of T)h[t]++;}else{O.add(m);for(let t of T)p[t]++;}
+  }
+  if(H.size+O.size+F.size!==455||V.some(i=>h[i]!==data.v[i].h||p[i]!==data.v[i].p))throw Error('ordinary/hole degree');
+  for(const i of V)for(let j=i+1;j<15;j++)for(let k=j+1;k<15;k++)for(let l=k+1;l<15;l++){
+    let T=[i,j,k,l],m=T.reduce((a,t)=>a|(1<<t),0);if(T.every(t=>O.has(m^(1<<t))))throw Error('ordinary K4');
+  }
+  return {E:O.size,A:deg.reduce((a,b)=>a+b),H:H.size,F:O.size-H.size};
+}
+module.exports={encode,inspect};
