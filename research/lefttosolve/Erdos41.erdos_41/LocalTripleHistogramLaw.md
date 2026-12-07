@@ -36,3 +36,25 @@ In particular, let \(\kappa\) be an unordered triple of colors, \(m_c\) its mult
 The color-pattern indicators are disjoint. Their joint microscopic distribution is the mixture of the corresponding color-pattern atoms and the empty cell. For disjoint sets of unordered color patterns and their physical indicator histograms \(H_{J,n},H_{K,n}\) with weak densities \(g_J,g_K\), their local centered product consequently tends to \(-\int\phi g_Jg_K\). The product before centering vanishes in every cell.
 
 The physical conclusions use integer bins before modular wraparound; they also apply to a modulus exceeding the span of the relevant sums. At a general critical modulus different unordered triples may share a cell. The modular companion proves the surviving lattice-spacing bound in [CriticalHistogramMesh.md](CriticalHistogramMesh.md). For each bounded continuous physical prediction \(g\), the modular array also satisfies \(\sum_r(R_r-g(r/q))^2\ge\sum_r\operatorname{dist}(g(r/q),6\mathbb Z)^2-9n^2\). At \(q\asymp n^3\), vanishing mean squared error would force the continuous image of \(g\) into \(6\mathbb Z\), hence force \(g\) to be constant. The equidistribution proven for \(q=o(n^3)\) is consistent with these critical-scale fluctuations.
+
+## Sharpness of the color-pattern occupation constraint
+
+Every finite family of measurable pattern profiles \(p_\kappa\ge0\) on \([0,1]\) satisfying \(\sum_\kappa p_\kappa\le1\) can be realized by a sequence of single-label lattice bin arrays at the level of the stated joint moments. Split the \(L\) lattice cells into consecutive blocks of at most \(\lceil\sqrt L\rceil\) cells. In block \(B\), allocate exactly \(\lfloor L\int_Bp_\kappa\rfloor\) cells to each pattern \(\kappa\) and leave any remaining cells empty. The total allocation fits because the block length in cells is \(L|B|\). For a continuous test, the oscillation within each block tends uniformly to zero. The total normalized rounding error per pattern is at most the number of blocks divided by \(L\). Therefore each pattern indicator converges weakly to its prescribed profile. Every function of the joint label vector is a finite linear combination of these indicators and the constant function, which proves the simultaneous assertion for all joint moments of that fixed family.
+
+This construction supplies an array of occupation labels. To recover an actual \(B_3\) set, assigned bins would additionally have to be the individual triple sums of a common set of sites. Continuum principal profiles that satisfy the occupation capacity can meet all these isolated tensor moment identities; further restrictions must use that additive consistency or an additional convergence hypothesis.
+
+## A quantitative consequence of a common affine change of scale
+
+Suppose \(b_i=\lfloor\alpha a_i+\beta\rfloor\), with fixed \(\alpha>1\), and suppose the new row is also \(B_3\). Every slope \(\alpha>3\) from the common-affine collision theorem has this property. Fix any finite vector of role weights, attached to the original indices and carried to the corresponding new indices. The occupied sums of the two rows are in bijection, via their unique unordered site multisets. For matching sums \(s,s'\), the full vectors of ordered representation weights agree exactly and \(|s'-\alpha s|\le 3(|\beta|+1)\). In particular their global physical squared energies agree at each finite rank, for arbitrary real or complex tensor weights.
+
+Write \(H_n,H'_n\) for the raw vector histograms and suppose the original has weak local density \(g\). With \(\phi\ge0\) continuous of compact support, take a scalar linear combination of the roles, or use the squared Euclidean norm. The transported weak density is \(g'(x)=g(x/\alpha)/\alpha\). Its principal energy satisfies
+\[
+ \int\phi(x/\alpha)|g'(x)|^2\,dx=\alpha^{-1}\int\phi(y)|g(y)|^2\,dy.
+\]
+Uniform continuity and the bounded difference between matching sums give the same limit \(E_\phi\) for \(\int\phi|H_n|^2\) and \(\int\phi(x/\alpha)|H'_n(x)|^2dx\) whenever either limit exists. For uniformly bounded tensor weights the histograms are uniformly bounded, so weak convergence also controls the cross term against \(\phi g'\). Thus
+\[
+ \lim_n\int\phi(x/\alpha)|H'_n(x)-g'(x)|^2\,dx
+ =E_\phi-\alpha^{-1}\int\phi|g|^2
+ \ \ge\ (1-\alpha^{-1})E_\phi .
+\]
+The inequality uses weak lower semicontinuity of the original quadratic energy. It holds simultaneously in every direction of a finite role vector and hence as a positive-semidefinite covariance inequality. Any slope above three leaves more than two thirds of each nonzero role energy outside its macroscopic principal profile. It concerns bins of one original integer in physical coordinates; tests modulo periods smaller than the cubic spatial scale can still have vanishing relative discrepancy.
