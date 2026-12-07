@@ -1,0 +1,9 @@
+import Specimen323NativeMark114
+import Specimen323NativeMark1308
+import Specimen323NativeMark377
+import Specimen323NativeMark448
+
+#print axioms PlaneTranslateCertificate.NativeMark.specimen323_bare_excludes_114_1426
+#print axioms PlaneTranslateCertificate.NativeMark.specimen323_bare_excludes_1308_63
+#print axioms PlaneTranslateCertificate.NativeMark.specimen323_bare_excludes_377_1891
+#print axioms PlaneTranslateCertificate.NativeMark.specimen323_bare_excludes_448_847
