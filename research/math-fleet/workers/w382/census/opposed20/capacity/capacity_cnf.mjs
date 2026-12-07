@@ -175,15 +175,15 @@ function verifyCapacityCNF(formula) {
   return {annotated_clauses:rows.length,exact_literal_order:true};
 }
 
-function verifySmallBoards() {
+function verifySmallBoards(makeFormula = buildCapacityCNF, audit = verifyCapacityCNF) {
   let boards = 0;
   let satisfying = 0;
   const perWidth = [];
   for (let width=1;width<=8;width++) {
     const leftMinimum = Math.floor((width+1)/2);
     const rightMinimum = Math.floor(width/2);
-    const formula = buildCapacityCNF(width,leftMinimum,rightMinimum);
-    verifyCapacityCNF(formula);
+    const formula = makeFormula(width,leftMinimum,rightMinimum);
+    audit(formula);
     let accepted = 0;
     for (let mask=0;mask<2**(2*width);mask++) {
       const bits=Array.from({length:2*width},(_,index)=>Boolean((mask>>>index)&1));
