@@ -27,7 +27,10 @@ theorem extend_hues {α β : Type*} [Fintype α] [Fintype β] (f g : α ↪ β) 
   refine ⟨σ,?_⟩
   intro i
   change σ (a (Sum.inl (e i)))=b (Sum.inl (q i))
-  simp only [σ,inside,Equiv.trans_apply,Equiv.symm_apply_apply,Equiv.sumCongr_apply]
+  change b ((Equiv.sumCongr inside complement) (a.symm (a (Sum.inl (e i)))) ) = b (Sum.inl (q i))
+  rw [a.symm_apply_apply]
+  change b (Sum.inl (q (e.symm (e i)))) = b (Sum.inl (q i))
+  rw [e.symm_apply_apply]
 
 theorem complete_of_covers {n : ℕ} {keys : List Key} (h : Covers n 6 keys)
     (bound : ∀ key ∈ keys, key.1 ≤ 6) : Complete n keys := by
