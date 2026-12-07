@@ -57,4 +57,18 @@ theorem hierarchy_rank_growth {g : GaugeGroup} {C : WilsonFamily g}
   have bound := t.card_le_card_of_linearIndependent (b.linearIndependent.map' L (LinearMap.ker_eq_bot.mpr hL))
   exact (six_variable_rank_lower k).trans (by simpa only [Fintype.card_fin] using bound)
 
+theorem reconstructed_labels_infinite {g : GaugeGroup} {C : WilsonFamily g} (T : Hierarchy C)
+    (hg : g.IsSimple) (hc : HasCurvatureFieldContent T) (hr : T.Reconstructed) :
+    ¬ FiniteDimensional ℂ T.labels.carrier := by
+  intro hf
+  let k := Module.finrank ℂ T.labels.carrier
+  let a := Module.finBasis ℂ (T.Field (k*4))
+  let b := Module.finBasis ℂ T.labels.carrier
+  have small := b.card_le_card_of_linearIndependent
+    (a.linearIndependent.map' (T.toLabel (k*4)) (LinearMap.ker_eq_bot.mpr (hr.injective _)))
+  have upper : Module.finrank ℂ (T.Field (k*4)) ≤ k := by simpa only [Fintype.card_fin] using small
+  have large : k+1 ≤ (k+6).choose k := by
+    simpa only [Nat.choose_succ_self_right] using Nat.choose_le_choose k (show k+1 ≤ k+6 by omega)
+  exact Nat.not_succ_le_self k (large.trans ((hierarchy_rank_growth T hg hc k).trans upper))
+
 end W9061591.MaxwellSectors
