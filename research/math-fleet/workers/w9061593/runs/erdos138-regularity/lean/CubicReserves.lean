@@ -6,9 +6,15 @@ namespace E138Regularity.Cubic
 
 open OMA.E138Regularity
 
+private theorem small_dyadic (n : ℕ) (h : 8 ≤ n) : 256 ≤ (2:ℕ)^n :=
+  (by decide : 256 ≤ (2:ℕ)^8).trans (Nat.pow_le_pow_right Nat.zero_lt_two h)
+
+private theorem cast_dyadic (n : ℕ) : ((2^n : ℕ):ℝ) = (2:ℝ)^n := by
+  simp only [Nat.cast_pow, Nat.cast_ofNat]
+
 private theorem loss_large {k : ℕ} (hk : 4 ≤ k) :
     6 + 2 * 2^280 ≤ lossExponent k := by
-  have eight : 8 ≤ (2:ℕ)^280 := Nat.pow_le_pow_right (by decide : 0 < 2) (by decide : 3 ≤ 280)
+  have base := small_dyadic 280 (by decide)
   have h : 6 + 2 * (2:ℕ)^280 ≤ 2^282 := by
     rw [show (282:ℕ) = 280+2 by decide, pow_add]
     omega
@@ -20,7 +26,7 @@ private theorem loss_large {k : ℕ} (hk : 4 ≤ k) :
 private theorem exp_cost_bound :
     Real.exp ((2:ℝ)^280) ≤ (4:ℝ)^((2:ℕ)^280) := by
   let n : ℕ := 2^280
-  have powcast : (n:ℝ) = (2:ℝ)^280 := by simp [n]
+  have powcast : (n:ℝ) = (2:ℝ)^280 := cast_dyadic 280
   rw [← powcast, ← mul_one (n:ℝ), Real.exp_nat_mul]
   exact pow_le_pow_left₀ (Real.exp_pos 1).le (Real.exp_one_lt_three.le.trans (by norm_num)) _
 
@@ -45,7 +51,7 @@ and degree-two freezing is greater than the scheduled increment exponent. -/
 theorem gain_le_cubic_length_exponent {k : ℕ} (hk : 4 ≤ k) :
     stepGain k ≤ 1/(2:ℝ)^346 := by
   have small : 346 ≤ 6 + 2*(2:ℕ)^280 := by
-    have : 256 ≤ (2:ℕ)^280 := Nat.pow_le_pow_right (by decide : 0<2) (by decide : 8 ≤ 280)
+    have base := small_dyadic 280 (by decide)
     omega
   rw [stepGain, ← one_div]
   exact one_div_le_one_div_of_le (by positivity)
