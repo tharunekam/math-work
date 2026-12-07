@@ -55,8 +55,82 @@ theorem high_degree_full_inside_full_suborder {V : Type} [LinearOrder V] [WellFo
     lim principal full
   exact fun mem => absent (spectrum_comap_subset G (Subtype.val : S → V) (fun _ _ h => h) mem)
 
+/-- Delete the vertices with only countably many neighbors remaining in S. -/
+def uncountableDegreeStep {V : Type} (G : SimpleGraph V) (S : Set V) : Set V :=
+  {x | x ∈ S ∧ ¬ (G.neighborSet x ∩ S : Set V).Countable}
+
+/-- Countability of the internal neighborhood agrees in the induced type
+and in the corresponding subset of the ambient type. -/
+theorem induced_neighbors_countable_iff {V : Type} (G : SimpleGraph V) (S : Set V) (x : S) :
+    ((G.induce S).neighborSet x).Countable ↔ (G.neighborSet x.val ∩ S : Set V).Countable := by
+  have eq : Subtype.val '' ((G.induce S).neighborSet x) = G.neighborSet x.val ∩ S := by
+    ext v
+    constructor
+    · rintro ⟨y, edge, rfl⟩
+      exact ⟨edge,y.property⟩
+    · rintro ⟨edge, inside⟩
+      exact ⟨⟨v,inside⟩,edge,rfl⟩
+  constructor
+  · intro small
+    rw [← eq]
+    exact small.image _
+  · intro small
+    have inc : (G.induce S).neighborSet x ⊆ (Subtype.val : S → V) ⁻¹' (G.neighborSet x.val ∩ S) := by
+      intro y edge
+      exact ⟨edge,y.property⟩
+    exact (small.preimage (Subtype.val_injective : Function.Injective (Subtype.val : S → V))).mono inc
+
+/-- The operation preserving only vertices of uncountable internal degree
+preserves the full order type in every principal-limit counterexample. -/
+theorem uncountableDegreeStep_full {V : Type} [LinearOrder V] [WellFoundedLT V]
+    (G : SimpleGraph V) (rayless : ¬ HasRay G) {α : Ordinal.{0}} (lim : Order.IsSuccLimit α)
+    (principal : Ordinal.IsPrincipal (· + ·) α) (absent : α ∉ independentSpectrum G)
+    (S : Set V) (full : typeLT S = α) : typeLT (uncountableDegreeStep G S) = α := by
+  let H := ({x : S | ¬ ((G.induce S).neighborSet x).Countable} : Set S)
+  have eq : uncountableDegreeStep G S = (Subtype.val : S → V) '' H := by
+    ext v
+    constructor
+    · rintro ⟨inside, many⟩
+      exact ⟨⟨v,inside⟩,fun ct => many ((induced_neighbors_countable_iff G S _).mp ct),rfl⟩
+    · rintro ⟨x, many, rfl⟩
+      exact ⟨x.property,fun ct => many ((induced_neighbors_countable_iff G S x).mpr ct)⟩
+  rw [eq, OMA.Erdos601EHM.typeLT_image_strictMono (show StrictMono (Subtype.val : S → V) from fun _ _ h => h)]
+  exact high_degree_full_inside_full_suborder G rayless lim principal absent S full
+
+/-- Successive removals of vertices with countable internal degree. -/
+def uncountableDegreeLayers {V : Type} (G : SimpleGraph V) : ℕ → Set V
+  | 0 => Set.univ
+  | n + 1 => uncountableDegreeStep G (uncountableDegreeLayers G n)
+
+/-- Every finite stage of uncountable-degree pruning is still of the
+entire order type in a principal-limit counterexample. Degrees are
+recomputed inside the previous stage at each iteration. -/
+theorem uncountableDegreeLayers_full {V : Type} [LinearOrder V] [WellFoundedLT V]
+    (G : SimpleGraph V) (rayless : ¬ HasRay G) {α : Ordinal.{0}} (lim : Order.IsSuccLimit α)
+    (principal : Ordinal.IsPrincipal (· + ·) α) (size : typeLT V = α)
+    (absent : α ∉ independentSpectrum G) (n : ℕ) : typeLT (uncountableDegreeLayers G n) = α := by
+  induction n with
+  | zero => exact OMA.Erdos601EHM.typeLT_univ.trans size
+  | succ n ih => exact uncountableDegreeStep_full G rayless lim principal absent _ ih
+
+/-- At a successor stage each surviving vertex has a neighbor at the
+preceding stage outside any prescribed countable exceptional set. -/
+theorem fresh_neighbor_in_prior_layer {V : Type} (G : SimpleGraph V) (n : ℕ) {x : V}
+    (live : x ∈ uncountableDegreeLayers G (n+1)) (F : Set V) (small : F.Countable) :
+    ∃ y ∈ uncountableDegreeLayers G n, G.Adj x y ∧ y ∉ F := by
+  have many : ¬ (G.neighborSet x ∩ uncountableDegreeLayers G n : Set V).Countable := live.2
+  obtain ⟨y, ⟨edge, inside⟩, fresh⟩ :=
+    Set.not_subset.mp (fun sub => many (small.mono sub))
+  exact ⟨y,inside,edge,fresh⟩
+
 end OrdinalRay
 
 #print axioms OrdinalRay.high_degree_in_every_full_suborder
 #print axioms OrdinalRay.high_degree_vertices_full_type
 #print axioms OrdinalRay.high_degree_full_inside_full_suborder
+#print axioms OrdinalRay.uncountableDegreeStep
+#print axioms OrdinalRay.induced_neighbors_countable_iff
+#print axioms OrdinalRay.uncountableDegreeStep_full
+#print axioms OrdinalRay.uncountableDegreeLayers
+#print axioms OrdinalRay.uncountableDegreeLayers_full
+#print axioms OrdinalRay.fresh_neighbor_in_prior_layer
