@@ -63,6 +63,7 @@ theorem step_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod m
         apply discharge hs _ hv
         rw [he, phi_zero]
       · rename_i hx
+        dsimp only
         split
         · rename_i he
           exact discharge hs (phi_of_le (by omega) he).symm hv

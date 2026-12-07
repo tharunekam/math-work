@@ -11,7 +11,7 @@ structure Facts (small : ℕ → ℕ) : Prop where
 def signed (negative : Bool) (v : ℕ) : ZMod modulus :=
   if negative then -(v : ZMod modulus) else v
 
-def value : List Request → ZMod modulus
+noncomputable def value : List Request → ZMod modulus
   | [] => 0
   | r::rs => signed r.negative (phi r.x (cutoff r.a)) + value rs
 
