@@ -9,8 +9,9 @@ open W9061584.Sorted ArithmeticFunction
 private theorem scan_barrier (p : ℕ) (hp : p.Prime) : PrimeBarrier p :=
   fun _ before hlo => primeAt_barrier hp before hlo
 
+set_option maxRecDepth 8192 in
 /-- A successful scan reaches the true least remaining prime and its exact exponent.
-    The table index returned to the continuation precedes every remaining prime. -/
+    All table entries before the returned index are smaller than every remaining prime. -/
 theorem primeScan_rest {n a p : ℕ} {ps : List ℕ} (h : Rest n a (p::ps))
     (P : Problem n) (hn : ps ≠ []) (cont : ℕ → ℕ → ℕ → Bool) (fuel i : ℕ)
     (before : ∀ k < i, ∀ q ∈ p::ps, primeAt k < q)
@@ -26,8 +27,10 @@ theorem primeScan_rest {n a p : ℕ} {ps : List ℕ} (h : Rest n a (p::ps))
       intro k hk
       simp only [List.length_cons] at hk
       exact (primeAt_prime (i := i+k) (by omega)).two_le
-    have hv : viable a (sigma 1 a) i (ps.length+1) = true :=
-      viable_of_rest scan_barrier h P before hw
+    have hv : viable a (sigma 1 a) i (ps.length+1) = true := by
+      simpa only [List.length_cons] using
+        (viable_of_rest (n := n) (a := a) (i := i) (ps := p::ps)
+          scan_barrier h P before hw)
     have both :
         powerScan (fun aa ss => cont aa ss (i+1)) (primeAt i) (primeAt (i+1))
           a (sigma 1 a) (i+1) ps.length 74 (primeAt i) (primeAt i+1) = true ∧
@@ -61,7 +64,8 @@ theorem primeScan_rest {n a p : ℕ} {ps : List ℕ} (h : Rest n a (p::ps))
       have final : viable (a*p^(n.factorization p))
           (sigma 1 a*powSum p (n.factorization p)) (i+1) ps.length = true := by
         rw [← h.sigma_mul_head]
-        exact viable_of_rest scan_barrier h.push P tailBefore tailWindow
+        exact viable_of_rest (n := n) (a := a*p^(n.factorization p)) (i := i+1)
+          (ps := ps) scan_barrier h.push P tailBefore tailWindow
       have powers : powerScan (fun aa ss => cont aa ss (i+1)) p (primeAt (i+1))
           a (sigma 1 a) (i+1) ps.length 74 (p^1) (powSum p 1) = true := by
         simpa only [hit,pow_one,powSum,Nat.one_mul] using both.1
