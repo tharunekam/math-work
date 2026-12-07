@@ -20,7 +20,7 @@ theorem physical_choice {s : System} {weights : List Int} {choices : List Primit
     (measure : ∀ i j, i<j → sqDist (p i) (p j)=q (colour (k:=s.palette) s.word i j)) :
     ∃ h∈choices, valAt (assign q) (seed weights h)=0 :=
   choose_branch bound (assign q)
-    (s.realizationAt pal checked p q distinct (fun c => (positive c).ne') measure)
+    (ReflectedSpectrum.System.realizationAt (s:=s) pal checked p q distinct (fun c => (positive c).ne') measure)
 
 private theorem colour_value {n k : Nat} [NeZero k] (w : Nat) {i j : Fin n}
     (ij : i<j) : (colour (k:=k) w i j).val=digit w (offset n (i.val,j.val))%k := by
@@ -51,7 +51,7 @@ theorem physical_branch {s : System} {prior : Poly} {weights : List Int}
   let Z := valAt X (linear 0 weights)
   have actual (k : Fin s.palette) : Q k.val=q k := ReflectedSpectrum.key_value cap q k
   have pos : 0<Q 0 := (actual ⟨0,by omega⟩).symm ▸ positive ⟨0,by omega⟩
-  have zeros := s.realizationFrom cap checked (fun i => x i.val) q initial distinct (fun c => (positive c).ne') measure
+  have zeros := ReflectedSpectrum.System.realizationFrom (s:=s) cap checked (fun i => x i.val) q initial distinct (fun c => (positive c).ne') measure
   have ge := coordinate_equations bound X zeros
   have fac : homogeneous Z (Q 0) (h.factor.length-1) h.factor=0 := by
     simpa only [seed,eval_hom,X,Q,Z] using branch

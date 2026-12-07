@@ -42,6 +42,14 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /statements/erdos-132.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: certificates-base
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
       - name: Check the official compiler release digest and install stock Lean
         shell: pwsh
         run: |
@@ -70,6 +78,10 @@ jobs:
           Copy-Item "$root/incidence/CollinearPopular*.lean" 'formal/'
           New-Item -ItemType Directory -Path 'formal/OMAStatements' -Force
           Copy-Item 'upstream/statements/erdos-132.lean' 'formal/OMAStatements/S_erdos_132.lean'
+          $deps = Join-Path $env:GITHUB_WORKSPACE 'certificates-base/research/math-fleet/workers/w50/runs/20261204-erdos132'
+          foreach ($f in @('MixedGram','PatternSoundness','ReflectedSparseCore','ReflectedGramCore','ReflectedSparseSoundness','ReflectedGramSoundness')) { Copy-Item "$deps/finite/$f.lean" 'formal/' }
+          foreach ($f in @('NineSpectrumCore','SpectrumDimensions','SpectrumGeometry')) { Copy-Item "$deps/certificates/nine-projective/$f.lean" 'formal/' }
+          git -C certificates-base rev-parse HEAD | Set-Content (Join-Path $receipt 'certificates-base.txt')
           Set-Location formal
           if ((Get-Content 'lean-toolchain' -Raw).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'Unexpected Lean toolchain' }
           lake exe cache get Mathlib
@@ -77,7 +89,7 @@ jobs:
           if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Unexpected mathlib SHA' }
           lake env lean -j1 -s 65536 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean *> ../receipt/canonical-statement.log
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          lake env python "$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlane FieldSpokePlaneRows FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldRegisteredData FieldRegisteredGeometry FieldPairIndices FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredActual FieldReparam FieldReparamData FieldReparamReal FieldReparamMatch FieldReparamRoot FieldPrimitive FieldPrimitiveReal
+          lake env python "$root/checks/grade-eleven-fields.py" CollinearPopular CollinearPopularLine SpectrumIrreducibility SpectrumFields SpectrumFieldList FourCoefficient FourCoefficientReal SmallFieldPullback NormalizedFieldList FieldSpoke FieldSpokeRecognition FieldSpokeReal FieldSpokeGroups FieldSpokeFamily PlanarGram ExtensionAnchors FieldSpokeAnchorCover FieldSpokePlane FieldSpokePlaneRows FieldSpokePlaneIdentify FieldSpokePlaneWord FieldSpokePlaneTrial FieldSpokePlaneOld FieldSpoke5434 FieldSpokePlaneCover FieldSpokePlaneComplete FieldQuota FieldQuotaSites FieldQuotaGeometry FieldQuotaCounts FieldQuotaEnumerated FieldQuotaPhysicalPairs FieldQuotaOrient FieldTables FieldTablesReal FieldTablesPalette FieldTablesDiameter FieldTablesPhysical FieldTablesDecode FieldTablesMeasured FieldRegisteredData FieldRegisteredGeometry FieldPairIndices FieldTablesLabels FieldTablesCorePairs FieldTablesPrefix FieldTablesSplit FieldRegisteredActual FieldReparam FieldReparamData FieldReparamReal FieldReparamMatch FieldReparamRoot FieldPrimitive FieldPrimitiveReal FieldHomogeneous FieldPrimitivePlane FieldHomogeneousCore MixedGram PatternSoundness ReflectedSparseCore ReflectedGramCore NineSpectrumCore SpectrumDimensions ReflectedSparseSoundness ReflectedGramSoundness SpectrumGeometry FieldGramBinding FieldGramBindingReal FieldGramPhysical
           exit $LASTEXITCODE
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
