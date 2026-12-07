@@ -48,7 +48,8 @@ function denseCongruenceClasses(K,minN,lo,hi,onCollision=null,onRowMatch=null,op
     for(let j=start;j<end;j++){const gap=(position[j]-p)/scale,ds=divisors[gap];
      if(!ds)throw Error('primitive gap');const zz=sorted[j],y=Math.abs(zz),relative=sign*(zz>0?1:-1);
      for(const n of ds){rowMatches++;for(let a=first[x];a;a=link[a]){const t=topA[a],w=topB[a];
-      for(let b=first[y];b;b=link[b]){matrixComparisons++;if(onRowMatch)onRowMatch(n,relative,topA[a],topB[a],topA[b],topB[b],depth[a]+depth[b]);if(options.translationsOnly)continue;if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
+      for(let b=first[y];b;b=link[b]){matrixComparisons++;if(onRowMatch){const detailed=onRowMatch(n,relative,topA[a],topB[a],topA[b],topB[b],depth[a]+depth[b]);
+        if(detailed===true&&options.onDetailedMatch)options.onDetailedMatch(n,relative,[topA[a],topB[a],cx[x],cy[x]],[topA[b],topB[b],cx[y],cy[y]],depth[a],depth[b]);}if(options.translationsOnly)continue;if((t-relative*topA[b])%n||(w-relative*topB[b])%n)continue;
        if(a===b)throw Error('unimodular sign');record(n,a,b,x,y,relative);}
      }}
     }
