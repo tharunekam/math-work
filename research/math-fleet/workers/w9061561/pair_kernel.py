@@ -37,7 +37,17 @@ def canonical_definitions(path):
 def membership_source(rows):
     audited = [NAMESPACE + "." + item for item in ("member_of_pair", "infinite_of_unbounded_pairs")]
     audited += ["W9061561.SuffixTriangleLift.triangular_suffix_progression", "W9061561.SuffixTriangleLift.mirror_good"]
-    lines = ["import TriangularPairs", "import SuffixTriangleLift", "", "namespace " + NAMESPACE,
+    audited.extend([
+        "W9061561.DifferenceSuffix.suffix_iff",
+        "W9061561.DifferenceSuffix.universal_extension",
+        "W9061561.RegisteredDifferenceSuffix.registered_suffix",
+        "W9061561.RegisteredDifferenceSuffix.arbitrary_legal_word_then_one",
+        "W9061561.PrefixInterval.interval_in_class",
+        "W9061561.SuffixCounts.transitions_match_the_digit_rule",
+        "W9061561.SuffixCounts.scalar_recurrence",
+        "W9061561.SuffixCounts.strict_growth_certificate",
+    ])
+    lines = ["import TriangularPairs", "import SuffixTriangleLift", "import DifferenceSuffix", "import RegisteredDifferenceSuffix", "import PrefixInterval", "import SuffixCounts", "", "namespace " + NAMESPACE,
              "open OMA.S_oeis_a087597", "set_option maxRecDepth 16384",
              "set_option maxHeartbeats 8000000", ""]
     indices = set()
@@ -75,8 +85,10 @@ def main():
     source = formal / "OMAStatements/S_oeis_a087597.lean"
     source.parent.mkdir(exist_ok=True)
     source.write_bytes(canonical_definitions(args.statement))
-    for module in ("TriangularPairs", "SuffixTriangleLift"):
+    for module in ("TriangularPairs", "SuffixTriangleLift", "DifferenceSuffix",
+                   "RegisteredDifferenceSuffix", "PrefixInterval"):
         shutil.copyfile(HERE / (module + ".lean"), formal / (module + ".lean"))
+    shutil.copyfile(HERE / "language/SuffixCounts.lean", formal / "SuffixCounts.lean")
     rows = [CONTROL]
     if args.census:
         census = json.loads(args.census.read_bytes())
@@ -95,7 +107,8 @@ def main():
         (result / "kernel-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
     save()
-    for module in ["OMAStatements/S_oeis_a087597", "TriangularPairs", "SuffixTriangleLift", "TriangleMembership"]:
+    for module in ["OMAStatements/S_oeis_a087597", "TriangularPairs", "SuffixTriangleLift", "DifferenceSuffix",
+                   "RegisteredDifferenceSuffix", "PrefixInterval", "SuffixCounts", "TriangleMembership"]:
         src = formal / (module + ".lean")
         assert not re.search(r"\b(?:sorry|admit|axiom|unsafe|native_decide)\b", src.read_text())
         target = Path(".lake/build/lib/lean") / (module + ".olean")
@@ -125,3 +138,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

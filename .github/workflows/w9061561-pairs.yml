@@ -8,6 +8,10 @@ on:
       - research/math-fleet/workers/w9061561/TriangularPairs.lean
       - research/math-fleet/workers/w9061561/pair_kernel.py
       - research/math-fleet/workers/w9061561/SuffixTriangleLift.lean
+      - research/math-fleet/workers/w9061561/DifferenceSuffix.lean
+      - research/math-fleet/workers/w9061561/RegisteredDifferenceSuffix.lean
+      - research/math-fleet/workers/w9061561/PrefixInterval.lean
+      - research/math-fleet/workers/w9061561/language/SuffixCounts.lean
 
 permissions:
   contents: read
@@ -16,7 +20,7 @@ jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061561'
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    timeout-minutes: 85
     env:
       PACKET: research/math-fleet/workers/w9061561
       INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
@@ -82,6 +86,11 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           curl -fsSL --retry 3 https://raw.githubusercontent.com/lefttosolve2/open-math-agents/437f7c22da6e52a18d7d81e4b544f642e32aafbd/statements/oeis-a087597.lean -o "$RUNNER_TEMP/statement.lean"
+          python3 "evidence/$PACKET/language/verify_language.py" --output results/language-replay.json
+          python3 "evidence/$PACKET/language/build_lean.py"
+          git -C evidence diff --exit-code -- "$PACKET/language/SuffixCounts.lean"
+          node "evidence/$PACKET/suffix-check.js" > results/suffix-replay.json
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(sys.argv[2]))' results/suffix-replay.json "evidence/$PACKET/suffix-receipt.json"
           python3 -I "evidence/$PACKET/pair_kernel.py" "$PWD/formal" "$PWD/results" "$RUNNER_TEMP/statement.lean"
 
       - name: Retain compiler output and run binding
@@ -92,3 +101,4 @@ jobs:
           path: results/
           if-no-files-found: error
           retention-days: 30
+

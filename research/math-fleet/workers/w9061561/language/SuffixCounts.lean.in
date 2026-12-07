@@ -1,0 +1,98 @@
+
+/-- A bit represents the reflected endpoint pair {j,9-j}. -/
+def digitMask (state distance : ℕ) : ℕ :=
+  ((List.range 5).map (fun j =>
+    if (List.range 10).any (fun i =>
+      decide ((state / 2 ^ min i (9-i)) % 2 = 1 ∧ max i j - min i j = distance))
+    then 2 ^ j else 0)).sum
+
+private def next (s : Fin 32) (d : Fin 10) : Fin 32 :=
+  ⟨(edges[s.val]!)[d.val]! % 32, Nat.mod_lt _ (by decide)⟩
+
+theorem transitions_match_the_digit_rule :
+    ∀ s : Fin 32, ∀ d : Fin 10, (next s d).val = digitMask s.val d.val := by
+  decide +kernel
+
+abbrev V := Fin 32 → ℤ
+
+def advance (v : V) (s : Fin 32) : ℤ := ∑ d : Fin 10, v (next s d)
+
+/-- The initial accepting vector excludes the empty mask and the pair {2,7} alone. -/
+def counts : ℕ → V
+  | 0 => fun s => if s.val = 0 ∨ s.val = 4 then 0 else 1
+  | k+1 => advance (counts k)
+
+private def sample (n : ℕ) (s : Fin 32) : ℤ := (samples[n]!)[s.val]!
+private def coeff (i : Fin 29) : ℤ := coefficients[i.val]!
+private def defect (s : Fin 32) : ℤ := fixedPoint[s.val]!
+
+private theorem seed : ∀ s : Fin 32, sample 0 s = counts 0 s := by decide +kernel
+
+private theorem consecutive :
+    ∀ i : Fin 28, ∀ s : Fin 32, sample (i.val+1) s = advance (sample i.val) s := by
+  decide +kernel
+
+private theorem samples_correct (k : ℕ) (hk : k ≤ 28) : sample k = counts k := by
+  induction k with
+  | zero => exact funext seed
+  | succ k ih =>
+    have hk' : k < 28 := by omega
+    funext s
+    calc
+      sample (k+1) s = advance (sample k) s := consecutive ⟨k, hk'⟩ s
+      _ = advance (counts k) s := by rw [ih (by omega)]
+      _ = counts (k+1) s := rfl
+
+private theorem defect_data : ∀ s : Fin 32, (∑ i : Fin 29, coeff i * sample i.val s) = defect s := by
+  decide +kernel
+
+private theorem fixed_data : ∀ s : Fin 32, advance defect s = defect s := by decide +kernel
+
+private def weighted (n : ℕ) (s : Fin 32) : ℤ :=
+  ∑ i : Fin 29, coeff i * counts (n+i.val) s
+
+private theorem weighted_zero : weighted 0 = defect := by
+  funext s
+  unfold weighted
+  simp only [Nat.zero_add]
+  calc
+    (∑ i : Fin 29, coeff i * counts i.val s) = ∑ i : Fin 29, coeff i * sample i.val s := by
+      apply Finset.sum_congr rfl
+      intro i _
+      rw [samples_correct i.val (by have := i.isLt; omega)]
+    _ = defect s := defect_data s
+
+private theorem weighted_succ (n : ℕ) : weighted (n+1) = advance (weighted n) := by
+  funext s
+  have indexShift (i : Fin 29) : n+1+i.val = (n+i.val)+1 := by omega
+  simp only [weighted, indexShift, counts, advance, Finset.mul_sum]
+  exact Finset.sum_comm
+
+private theorem weighted_fixed (n : ℕ) : weighted n = defect := by
+  induction n with
+  | zero => exact weighted_zero
+  | succ n ih =>
+    calc
+      weighted (n+1) = advance (weighted n) := weighted_succ n
+      _ = advance defect := congrArg advance ih
+      _ = defect := funext fixed_data
+
+/-- The scalar count obeys its 28th-order recurrence for every length. -/
+theorem scalar_recurrence (n : ℕ) :
+    (∑ i : Fin 29, coefficients[i.val]! * counts (n+i.val) 31) = 0 := by
+  change weighted n 31 = 0
+  exact (congrFun (weighted_fixed n) 31).trans (by decide +kernel : defect 31 = 0)
+
+/-- An explicit positive vector bounds the one-step growth in every nonempty state. -/
+theorem strict_growth_certificate : ∀ s : Fin 31,
+    let t : Fin 32 := ⟨s.val+1, by have := s.isLt; omega⟩
+    let v : V := fun i => positiveVector[i.val]!
+    0 < v t ∧ @lo@ * v t < @scale@ * advance v t ∧
+      @scale@ * advance v t < @hi@ * v t := by
+  decide +kernel
+
+#print axioms transitions_match_the_digit_rule
+#print axioms scalar_recurrence
+#print axioms strict_growth_certificate
+
+end W9061561.SuffixCounts
