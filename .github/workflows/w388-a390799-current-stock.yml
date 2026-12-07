@@ -1,0 +1,137 @@
+name: Stock check the W01 shorter A390799 proof at its live incumbent
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: ['.github/workflows/w388-a390799-current-stock.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7ed19b9c89fc50ee5b32b994264caeef4bdecf92
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/proofs/oeis-a390799.R1.H1.lean
+            /verification/oma-publication/receipts/oeis-a390799.R1.H1.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 801681a9028a92428403f2836ae87d5a0ec6024e
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/oeis-a390799.R1.H1.lean
+            /reductions/oeis-a390799.R1.lean
+            /statements/oeis-a390799.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate incumbent, prior receipt, candidate, and normalized lengths
+        shell: python
+        run: |
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          import subprocess
+          meta = json.loads(r'''{"canonical":"801681a9028a92428403f2836ae87d5a0ec6024e","archive":"7ed19b9c89fc50ee5b32b994264caeef4bdecf92","formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53","pins":{"proofs/oeis-a390799.R1.H1.lean":"dfe8d7260bf6fa1db7f376b98d583c49a8cc92c0","reductions/oeis-a390799.R1.lean":"ad60a7489dacdfd5cac1f0e9c211c1250fbfe161","statements/oeis-a390799.lean":"dbcfdfc59bdd14830120e34e4a70a0298f4d660f","tools/check.sh":"811104a5e4640936c6756b6af84cebb84c13f9bc","tools/prooflen.py":"989a33b2cd9cbda33b76a0ce6d33d7b39129a264"},"registered":{"blob":"3dfdfc9d76798c91afe333d7fe6e9fbb40cce390","kind":"shorter proof","path":"proofs/oeis-a390799.R1.H1.lean","receipt":"verification/oma-publication/receipts/oeis-a390799.R1.H1.json","receipt_sha256":"4297fab19e5a361790c2ddc8f288b89a396290a7fe2ab88cd256f50910ef90bd","sha256":"0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e","source":"verification/oma-publication/proofs/oeis-a390799.R1.H1.lean","source_branch":"archive/fleet-worker-checkpoints-20261203","source_commit":"929088cf204ce0f233cb521f890fdaea3888e660","source_path":"research/math-fleet/workers/w01/runs/20261130T0740Z/a390799-clean-head/artifact/oeis-a390799.R1.H1.lean"}}''')
+          row = meta["registered"]
+          def git(repo, *args):
+              return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
+          for folder, ref in (("canonical", meta["canonical"]), ("formal", meta["formal"]), ("evidence", meta["archive"])):
+              assert git(folder, "rev-parse", "HEAD") == ref
+          for p, sha in meta["pins"].items():
+              assert git("canonical", "rev-parse", "HEAD:" + p) == sha
+              assert git("canonical", "hash-object", p) == sha
+          raw = (Path("evidence") / row["source"]).read_bytes()
+          prior = (Path("evidence") / row["receipt"]).read_bytes()
+          assert sha256(raw).hexdigest() == row["sha256"]
+          assert sha256(prior).hexdigest() == row["receipt_sha256"]
+          assert json.loads(prior)["verdict"] == "accepted"
+          assert git("evidence", "hash-object", row["source"]) == row["blob"]
+          assert json.loads(Path("canonical/data/catalog.json").read_bytes())["meta"]["upstreamCommit"] == meta["formal"]
+          assert Path("formal/lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1"
+          results = Path("results")
+          results.mkdir()
+          target = Path("canonical") / row["path"]
+          (results / "incumbent.lean").write_bytes(target.read_bytes())
+          target.write_bytes(raw)
+          assert git("canonical", "hash-object", row["path"]) == row["blob"]
+          assert git("canonical", "diff", "--name-only") == row["path"]
+          lengths = subprocess.check_output(["python3", "-I", "tools/prooflen.py", "../results/incumbent.lean", row["path"]], cwd="canonical")
+          assert lengths.startswith(b"shorter "), lengths
+          (results / "normalized-lengths.txt").write_bytes(lengths)
+          (results / "prior-verdict.json").write_bytes(prior)
+          (results / "manifest.json").write_text(json.dumps(meta, indent=2)+"\n")
+          (results / "paths.txt").write_text(row["path"]+"\n")
+          print(lengths.decode().strip(), flush=True)
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Run the unchanged checker separately for each submitted file
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          fsroot="$RUNNER_TEMP/w388-shorter-rootfs"
+          mkdir -p "$fsroot"/{usr,etc,tmp,repo,out}
+          for link in bin sbin lib lib64; do ln -s "usr/$link" "$fsroot/$link"; done
+          tar -C "$fsroot" -cf - . | docker import - w388-shorter-stock:local >/dev/null
+          rc_all=0
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            out="$PWD/results/$key"
+            mkdir -p "$out"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"$out/command.txt"
+            rc=0
+            timeout -k 20 5400 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w388-shorter-stock:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              >"$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" >"$out/exit.txt"
+            if [ "$rc" != 0 ] || ! jq -e --arg f "$file" '.file == $f and .verdict == "accepted"' "$out/verdict.json" >/dev/null; then
+              rc_all=1
+              tail -30 "$out/checker.log"
+            fi
+          done < results/paths.txt
+          test "$rc_all" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w388-a390799-current-stock-${{ github.sha }}
+          path: results/
+          retention-days: 30
