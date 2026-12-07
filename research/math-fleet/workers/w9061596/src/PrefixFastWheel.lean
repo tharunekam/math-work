@@ -6,7 +6,8 @@ namespace PrefixFastWheel
 
 open private TernaryCheck.Cand TernaryCheck.State TernaryCheck.keep TernaryCheck.fermat
   TernaryCheck.powMod FastSharp.keepLit FastSharp.runOf
-  FastSharp.sel FastSharp.maxF FastSharp.minF FastSharp.cdivF FastSharp.jump FastSharp.memState FastSharp.findEnd FastSharp.body FastSharp.sortCands FastSharp.lenL FastSharp.kOf FastSharp.leafF FastSharp.K from OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H1_R1_H2_R1_H2_R2_H3_R1
+  FastSharp.sel FastSharp.maxF FastSharp.minF FastSharp.cdivF FastSharp.jump FastSharp.memState FastSharp.findEnd FastSharp.body FastSharp.sortCands FastSharp.lenL FastSharp.kOf FastSharp.leafF FastSharp.K
+  FastSharp.K.tnum FastSharp.K.tden FastSharp.K.lnum FastSharp.K.lden FastSharp.K.B FastSharp.K.v from OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R1_H1_R2_H2_R1_H1_R1_H2_R1_H2_R2_H3_R1
 
 private theorem rejects_divisor {q r : ℕ} (hq : 1 < q) (hr : q < r) (hd : q ∣ r) :
     TernaryCheck.fermat q r = false := by
@@ -104,14 +105,14 @@ private def with_node (oracle : Nat → Bool) (k : FastSharp.K) (pm : Nat → Na
     (rec : Nat → Nat → List Nat → Nat → Nat → Nat) (num den : Nat) (tops : List Nat) (H sp : Nat) :
     Nat :=
   FastSharp.sel (FastSharp.memState fr (num, den, tops, H, sp)) 1
-    (FastSharp.sel (Nat.ble (Nat.mul k.tnum den) (Nat.mul num k.tden)) 1
-      (FastSharp.sel (Nat.ble (Nat.mul k.lnum den) (Nat.mul num k.lden)) 0
+    (FastSharp.sel (Nat.ble (Nat.mul (FastSharp.K.tnum k) den) (Nat.mul num (FastSharp.K.tden k))) 1
+      (FastSharp.sel (Nat.ble (Nat.mul (FastSharp.K.lnum k) den) (Nat.mul num (FastSharp.K.lden k))) 0
         ((fun D t => Option.rec (motive := fun _ => Nat) 0
             (fun E => FastSharp.body k pm leaf rec num den sp tops E
-              (FastSharp.sortCands (with_successors oracle tops D (FastSharp.minF (Nat.sub k.B 1) (Nat.mul 8 E))
-                (Nat.sub (Nat.sub k.v 1) sp))))
+              (FastSharp.sortCands (with_successors oracle tops D (FastSharp.minF (Nat.sub (FastSharp.K.B k) 1) (Nat.mul 8 E))
+                (Nat.sub (Nat.sub (FastSharp.K.v k) 1) sp))))
             (FastSharp.findEnd k leaf num den t sp 128 (FastSharp.maxF D (Nat.add (Nat.mul 2 t) 1))))
-          (FastSharp.maxF H (Nat.div (Nat.mul num k.tden) (Nat.sub (Nat.mul k.tnum den) (Nat.mul num k.tden))))
+          (FastSharp.maxF H (Nat.div (Nat.mul num (FastSharp.K.tden k)) (Nat.sub (Nat.mul (FastSharp.K.tnum k) den) (Nat.mul num (FastSharp.K.tden k)))))
           (FastSharp.lenL tops))))
 
 private def with_run (oracle : Nat → Bool) (k : FastSharp.K) (pm : Nat → Nat) (leaf : Nat → Nat → Nat) (fr : List TernaryCheck.State) (f : Nat) :
