@@ -14,8 +14,9 @@ def ceilingN (p : ℕ) := p^2-cut p
 def band (p : ℕ) := Ioc (ceilingN p-p/100000) (ceilingN p)
 def primeBlock (r : ℕ) := (Ioc r (2*r)).filter Nat.Prime
 
-noncomputable def good (h : ℕ → ℕ) (r : ℕ) :=
-  (Ioc (r^2) ((2*r)^2)).filter (fun n => Real.sqrt n + 125001/100000 ≤ (h n : ℝ))
+noncomputable def good (h : ℕ → ℕ) (r : ℕ) : Finset ℕ := by
+  classical
+  exact (Ioc (r^2) ((2*r)^2)).filter (fun n : ℕ => Real.sqrt (n : ℝ) + 125001/100000 ≤ (h n : ℝ))
 
 private theorem small_cut (p : ℕ) : cut p + p/100000 ≤ p := by
   unfold cut
@@ -32,6 +33,7 @@ private theorem extent {p : ℕ} (hp : 0 < p) :
   have he : t^2+(t+1) ≤ (t+1)^2 := by nlinarith
   unfold ceilingN
   simp only [Nat.succ_sub_one]
+  simp only [Nat.succ_eq_add_one] at h hs ⊢
   omega
 
 theorem band_card (p : ℕ) : (band p).card = p/100000 := by
