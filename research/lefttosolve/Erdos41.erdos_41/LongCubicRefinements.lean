@@ -8,13 +8,13 @@ namespace Erdos41.LongCubicRefinements
 set_option maxRecDepth 65536
 set_option maxHeartbeats 30000000
 
-def rank27 : List Nat := [0,3,18,26,43,107,160,263,386,602,874,1185,1495,1854,2292,2714,5090,7553,8950,11616,14731,15659,18942,21849,25127,28238,31369]
+def rank27 : List Nat := [0,3,18,26,43,107,160,263,386,602,874,1185,1495,1854,2292,2714,5090,8951,9109,12149,13887,15310,18362,21473,24989,28246,31587]
 
-theorem attains27 : GlobalCubicCertificate.Attains rank27 27 25127 15625 24 := by
+theorem attains27 : GlobalCubicCertificate.Attains rank27 27 14123 8788 25 := by
   exact ⟨by decide,by decide,DescendingRowAudit.increasing_row _ (by decide +kernel),
     by decide,by decide,by decide⟩
 
-theorem upper27 : FrontierMinimax.numerator 15625 27≤25127 :=
+theorem upper27 : FrontierMinimax.numerator 8788 27≤14123 :=
   GlobalCubicValue.upper (by decide) attains27
 
 def rank29 : List Nat := [0,3,8,26,43,107,161,267,568,601,1071,1464,2084,2726,3118,3865,5518,6294,8087,13386,14595,16933,19866,23420,28010,30390,35620,39362,42987]
