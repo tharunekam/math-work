@@ -42,7 +42,7 @@ theorem opposite_cap {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     ⟨C,hC,hit⟩ | ⟨C,hC,hit⟩
   · exact red _ (hit.insert (fun x hx =>
       by simpa only [SimpleGraph.mem_neighborFinset] using (Finset.mem_sdiff.mp (Finset.mem_filter.mp (hC hx)).1).1))
-  · apply blue _ (hit.insert ?_)
+  · refine blue (insert i C) (hit.insert ?_)
     intro x hx
     have h := Finset.mem_filter.mp (hC hx)
     exact ⟨fun eq => (Finset.mem_sdiff.mp h.1).2 (eq ▸ hi),h.2⟩
@@ -50,7 +50,7 @@ theorem opposite_cap {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
 private theorem exists_maximum {V : Type*} [DecidableEq V] (G : SimpleGraph V) (S : Finset V) :
     ∃ I ⊆ S, G.IsClique (I : Set V) ∧ ∀ J ⊆ S, G.IsClique (J : Set V) → J.card ≤ I.card := by
   classical
-  let F := S.powerset.filter (fun J => G.IsClique (J : Set V))
+  let F : Finset (Finset V) := S.powerset.filter (fun J : Finset V => G.IsClique (J : Set V))
   have ne : F.Nonempty := ⟨∅, by simp [F]⟩
   obtain ⟨I,hI,maxI⟩ := Finset.exists_max_image F Finset.card ne
   have mem := Finset.mem_filter.mp hI
