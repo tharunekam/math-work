@@ -1,0 +1,45 @@
+name: W248 streamed signed sphere enumeration
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - 'research/math-fleet/workers/w248/enumeration/row-fiber/row_fibers_stream.cpp'
+      - '.github/workflows/w248-streamed-row-fibers.yml'
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        bounds: [[1199,1204],[1205,1212],[1213,1220],[1221,1230],[1231,1240],[1241,1250],[1251,1260],[1261,1270],[1271,1280],[1281,1290],[1291,1300]]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w248/enumeration/row-fiber
+      - name: Compute original signed spheres and verify committed reference levels
+        shell: bash
+        env:
+          FIRST: ${{ matrix.bounds[0] }}
+          LAST: ${{ matrix.bounds[1] }}
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w248/enumeration/row-fiber
+          mkdir -p receipt
+          g++ -std=c++17 -O3 -march=native "$src/row_fibers_stream.cpp" -o "$RUNNER_TEMP/stream"
+          for n in $(seq "$FIRST" "$LAST"); do
+            "$RUNNER_TEMP/stream" --stream "$n" >> receipt/signed.jsonl
+          done
+          python3 "$src/verify_streamed_archive.py" "$src" receipt/signed.jsonl "$FIRST" "$LAST"
+          sha256sum receipt/signed.jsonl > receipt/sha256.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-stream-${{ matrix.bounds[0] }}-${{ matrix.bounds[1] }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
