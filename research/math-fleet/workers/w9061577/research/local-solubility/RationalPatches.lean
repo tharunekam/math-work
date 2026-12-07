@@ -33,15 +33,18 @@ theorem prime_power (p e : ℕ) (hp : p.Prime) : Solves (ZMod (p^e)) := by
   by_cases h : p=3
   · subst p
     have hc : Nat.Coprime 125 (3^e) := (show Nat.Coprime 125 3 by decide).pow_right _
-    exact transfer 125 183802 (-152552) (-138790) _ (ZMod.coe_mul_inv_eq_one 125 hc) clear125
+    exact transfer 125 183802 (-152552) (-138790) ((125:ZMod (3^e))⁻¹)
+      (by simpa only [Int.cast_ofNat, Nat.cast_ofNat] using ZMod.coe_mul_inv_eq_one 125 hc) clear125
   · have hc : Nat.Coprime 3 (p^e) := by
       simpa using Nat.coprime_pow_primes 1 e (show Nat.Prime 3 by decide) hp (Ne.symm h)
-    exact transfer 3 46637464 (-46637251) (-1121196) _ (ZMod.coe_mul_inv_eq_one 3 hc) clear3
+    exact transfer 3 46637464 (-46637251) (-1121196) ((3:ZMod (p^e))⁻¹)
+      (by simpa only [Int.cast_ofNat, Nat.cast_ofNat] using ZMod.coe_mul_inv_eq_one 3 hc) clear3
 
 private theorem map_solution {R S : Type*} [CommRing R] [CommRing S]
     (φ : R →+* S) (h : Solves R) : Solves S := by
   obtain ⟨a,b,c,h⟩ := h
-  exact ⟨φ a,φ b,φ c,by simpa [sixP] using congrArg φ h⟩
+  have hn : φ (52692:R)=(52692:S) := map_natCast φ 52692
+  exact ⟨φ a,φ b,φ c,by simpa [sixP,hn] using congrArg φ h⟩
 
 private theorem product_solution {R S : Type*} [CommRing R] [CommRing S]
     (hR : Solves R) (hS : Solves S) : Solves (R × S) := by
@@ -69,7 +72,7 @@ theorem every_modulus (m : ℕ) (hm : m>0) :
     ∃ a b c : ℤ, (m:ℤ) ∣ sixP a / 6 + sixP b / 6 + sixP c / 6 - 8782 := by
   let M := 6*m
   have hM : M≠0 := by dsimp [M]; omega
-  letI : NeZero M := ⟨hM⟩
+  haveI : NeZero M := ⟨hM⟩
   obtain ⟨x,y,z,h⟩ := modular M hM
   let a : ℤ := x.val
   let b : ℤ := y.val
