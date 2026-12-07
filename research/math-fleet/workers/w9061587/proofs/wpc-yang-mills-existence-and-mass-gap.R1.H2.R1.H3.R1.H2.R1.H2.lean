@@ -26,5 +26,6 @@ theorem OMA.solution :
     exact (hprop.reconstruction.root (fun _ : Fin 2 => ⟨4, T.centeredTrace⟩)
       (Hierarchy.timePair r) hmono).symm.trans (hvanish _ _ htube)
   apply hprop.nonfree.excludes []
-  filter_upwards [self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0] with r hr
+  have hpos : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0 := self_mem_nhdsWithin
+  filter_upwards [hpos] with r hr
   simpa [Hierarchy.wickProfile] using htrace r hr
