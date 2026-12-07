@@ -21,7 +21,7 @@ theorem split_count (s : Nat → Bool) (a n m : Nat) :
   | zero => simp [count]
   | succ k ih =>
     have finish : a+1+k = a+(k+1) := by omega
-    cases bit : s a <;> simp [Nat.succ_add,count,bit,ih,finish,Nat.add_assoc]
+    cases bit : s a <;> simp [Nat.succ_add,count,bit,ih,finish,Nat.add_assoc] <;> omega
 
 theorem count_equal {s t : Nat → Bool} (a n : Nat)
     (same : ∀ i, a ≤ i → i < a+n → s i = t i) : count s a n = count t a n := by
