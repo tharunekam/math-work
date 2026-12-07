@@ -79,6 +79,20 @@ def compile_file(relative, data, root_name, expected):
             "command":cmd,"theorems":expected,"exit":0}
 
 registry = {}
+name="W854AnchoredHigh"
+data=(sources/(name+".lean")).read_bytes()
+high_error=None
+try:
+    registry[name]=compile_file(Path(name+".lean"),data,name,["W854.AnchoredHigh."+ident for ident in ("theta_band","five_count_budget","high_all")])
+    shutil.copy2(objects/(name+".olean"),out/(name+".olean"))
+except RuntimeError as exc:
+    high_error=str(exc)
+(out/"anchored-high-result.json").write_text(json.dumps({"original_five_archive":artifact,
+    "source_sha256":sha(data),"result":registry.get(name),"error":high_error}, indent=2)+"\n")
+if os.getenv("PRIOR_OWNS_COVER")=="1":
+    if high_error:
+        raise RuntimeError(high_error)
+    raise SystemExit(0)
 for ident in (target+".R1", target+".R2.H2.R1"):
     p = "reductions/" + ident + ".lean"
     expected = subprocess.check_output(["git", "-C", str(canonical), "rev-parse", "HEAD:"+p], text=True).strip()
@@ -102,3 +116,6 @@ for mod, decls in theorems.items():
     shutil.copy2(objects/(mod+".olean"),out/(mod+".olean"))
 (out/"kernel.json").write_text(json.dumps({"lean":"4.33.1","native_five_artifact":artifact,
     "canonical":os.environ["BASE"],"results":registry},indent=2)+"\n",encoding="utf-8")
+
+if high_error:
+    raise RuntimeError(high_error)

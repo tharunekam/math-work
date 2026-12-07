@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w854/rank/original-cover/W854FiveAnchorCover.lean
       - research/math-fleet/workers/w854/rank/original-cover/W854SieveCover.lean
       - research/math-fleet/workers/w854/rank/original-cover/W854SievedAnchors.lean
+      - research/math-fleet/workers/w854/rank/original-cover/W854AnchoredHigh.lean
       - research/math-fleet/workers/w854/rank/original-cover/check.py
 permissions:
   contents: read
@@ -51,13 +52,24 @@ jobs:
         run: |
           python -X utf8 - <<'PY'
           import json,os,subprocess
-          path="repos/tharunekam/math-work/actions/runs/47875970537"
-          call=subprocess.run(["gh","api",path],capture_output=True,text=True)
-          if call.returncode == 0:
-              run=json.loads(call.stdout)
-              if (run.get("status")=="queued" and run.get("head_sha")=="f446b50cb8aee8ad2811bffc07fbff9e3e5e25ca"
-                  and run.get("head_branch")=="research/math-fleet/w854" and run.get("path")==".github/workflows/w854-original-cover.yml"):
-                  subprocess.run(["gh","api","--method","POST",path+"/cancel"],check=False)
+          known={47875970537:"f446b50cb8aee8ad2811bffc07fbff9e3e5e25ca",
+                 47880309461:"ea9f2284b740a70e45d53c408bea41f2cd1c372a"}
+          for ident, expected in known.items():
+              path="repos/tharunekam/math-work/actions/runs/"+str(ident)
+              result=subprocess.run(["gh","api",path],capture_output=True,text=True)
+              if result.returncode:
+                  continue
+              run=json.loads(result.stdout)
+              if (run.get("head_sha")!=expected or run.get("head_branch")!="research/math-fleet/w854" or
+                  run.get("path")!=".github/workflows/w854-original-cover.yml"):
+                  continue
+              if run["status"]=="queued":
+                  jobs=json.loads(subprocess.check_output(["gh","api",path+"/jobs"],text=True))["jobs"]
+                  if all(j["status"]=="queued" for j in jobs):
+                      subprocess.run(["gh","api","--method","POST",path+"/cancel"],check=False)
+              elif ident==47880309461 and (run["status"]=="in_progress" or run.get("conclusion")=="success"):
+                  with open(os.environ["GITHUB_ENV"],"a",encoding="utf-8") as f:
+                      f.write("PRIOR_OWNS_COVER=1\n")
           PY
       - name: Verify the original finite interval counts
         shell: bash
@@ -65,6 +77,7 @@ jobs:
           set -euo pipefail
           mkdir -p results
           cd work/research/math-fleet/workers/w854/rank/original-cover
+          python -X utf8 replay_anchored_high.py > "$GITHUB_WORKSPACE/results/anchored-high-replay.json"
           node wheel-coverage.cjs > "$GITHUB_WORKSPACE/results/wheel-coverage.json"
           node -e "const a=require('./wheel-coverage.json'); const b=require(process.argv[1]); require('node:assert/strict').deepEqual(a,b)" "$GITHUB_WORKSPACE/results/wheel-coverage.json"
           node coverage.cjs > "$GITHUB_WORKSPACE/results/coverage.json"
