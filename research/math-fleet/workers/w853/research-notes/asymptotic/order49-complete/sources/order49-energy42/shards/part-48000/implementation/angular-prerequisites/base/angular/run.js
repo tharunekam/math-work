@@ -1,0 +1,1 @@
+const fs=require("node:fs"),path=require("node:path"),r=require("./angular.cjs").verify(49,49);if(JSON.stringify(r)!==JSON.stringify(JSON.parse(fs.readFileSync(path.join(__dirname,"degree49.json"),"utf8"))))throw Error("angular bound differs");console.log(JSON.stringify(r));

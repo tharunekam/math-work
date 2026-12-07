@@ -1,0 +1,36 @@
+name: W853 whole order 49 arithmetic replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths:
+      - '.github/workflows/w853-order49-complete.yml'
+      - 'research/math-fleet/workers/w853/research-notes/asymptotic/order49-complete/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      PROOF: research/math-fleet/workers/w853/research-notes/asymptotic/order49-complete
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/research-notes/asymptotic/order49-complete
+      - name: Check all 70 original receipt identities and the complete energy partition
+        run: node "$PROOF/reconcile.js"
+      - name: Recompute from the original input files
+        run: |
+          set -euo pipefail
+          node --version
+          node "$PROOF/reconcile.js" --full | tee order49-native-replay.log
+      - name: Save the native arithmetic replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order49-full-native-replay
+          path: order49-native-replay.log
+          if-no-files-found: warn

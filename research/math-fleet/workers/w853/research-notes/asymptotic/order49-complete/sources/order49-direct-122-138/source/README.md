@@ -1,0 +1,1 @@
+Run a fresh, fully bound order-49 finite comparison using `node run.js 24 priced`, for example. Its covered flag quantifies over the complete energy shell. A nonempty missing list or a failed local inequality leaves the relevant part open. Run `node kernel/inputs/run.js` to regenerate all exact inputs.

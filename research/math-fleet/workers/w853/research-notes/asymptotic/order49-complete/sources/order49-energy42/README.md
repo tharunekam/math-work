@@ -1,0 +1,1 @@
+Run node run.js in this directory. The normal entry reconstructs the finite natural calibration, all original supporting planes, all active tests and the full streamed graph, then checks each original block of up to 2,000 words. Every residual clears its corresponding certified permanent bound. The assertion applies to this order and energy only.

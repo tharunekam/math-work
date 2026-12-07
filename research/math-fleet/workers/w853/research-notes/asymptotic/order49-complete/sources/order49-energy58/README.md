@@ -1,0 +1,1 @@
+Run node run.js. Its normal entry recreates the original finite mathematical inputs and projected supporting planes, every surviving graph word, all actual variance cells, and the complete deterministic numerical word proof. The strict scope is this one dimension and energy.

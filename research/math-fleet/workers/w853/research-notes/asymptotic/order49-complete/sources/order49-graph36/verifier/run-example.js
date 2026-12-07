@@ -1,0 +1,1 @@
+'use strict';const fs=require('node:fs'),path=require('node:path'),read=k=>fs.readFileSync(path.join(__dirname,k),'utf8');console.log(JSON.stringify(require('./verifier/verify').verify(read,!process.argv.includes('--cached-inputs'))));

@@ -1,0 +1,11 @@
+# Order 49, energy 66 through 98
+
+All seventeen even displacement energies in this interval pass the original strict normalized-permanent comparison with reference upper 1.193333115437. The minimum among these computed lower bounds is 1.1933341 at L=68, in units of ten-millionths. The comparison includes the original quantitative log gap L/(256·49²) through the inherited scalar solver. All physical inputs, exact angular coefficients, endpoint geometry, and decompositions are in the base tree.
+
+Let H and J bound the first and second singular values, with J≤H, and let F² bound the sum of their squares. For each k≥2 the sum of the k-th powers is at most F²H^(k−2). Separate the largest singular value a and bound the remaining k−2 powers by J^(k−2). This gives a²H^(k−2)+(F²−a²)J^(k−2), which increases with a²; using the smaller of H² and F² gives H^k+max(0,F²−H²)J^(k−2) as another valid bound. The marked portion of the previous estimate is retained. The two bounds apply to the summed absolute moments before the Gaussian coefficient computation.
+
+L=70 through 78 additionally try the larger collection of positive Markov parameters in moremarks.js. Taking the minimum of valid upper bounds preserves the inequality. At L=66 and 68, subcell.js bisects only unclosed variance intervals up to three times. Each closed child uses the same assignment bounds valid on its parent and recomputes the interval-dependent analytic bounds. Adjacent children share their common endpoint. Each final receipt stores all intervals and their successful score.
+
+An earlier tentative argument proposed applying the global squared elementary-symmetric-polynomial majorant independently to selected eigenvalue monomials. The bound on a sum of nonnegative terms does not bound its coefficients individually. For instance, 4x²y²≤(x²+y²)² for real x,y although 4 exceeds its x²y² coefficient 2. The seventeen receipts here use only the aggregate unsigned estimate proved above.
+
+Run `node run.js --full-inputs` from this directory for all seventeen complete original input and scalar replays. Supply individual even energies after the script name to reproduce corresponding full cell partitions. Each regenerated JSON is compared exactly against its receipt, and each minimum must exceed the original outward reference.

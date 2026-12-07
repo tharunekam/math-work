@@ -1,0 +1,1 @@
+"use strict";const fs=require("node:fs"),path=require("node:path"),read=k=>fs.readFileSync(path.join(__dirname,k),"utf8");console.log(JSON.stringify(require("./source/verify-graph").verify(k=>k.startsWith("engine/")?read("source/"+k):read(k),32,"scalar/scalar.json",[],"result.json")));
