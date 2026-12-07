@@ -22,7 +22,7 @@ if (start < 0 || shared.split('\n').length - 1 !== 246 || !read('FiniteRazborov.
 const startJ=jsrc.indexOf('  have hsum_eq :',jsrc.indexOf('lemma grotzsch_min_deg_le'));
 const endJ=jsrc.indexOf('  have hsum_le :',startJ);
 if(!read('GrotzschPhysical.lean').includes(jsrc.slice(startJ,endJ))) throw Error('Changed original Jin degree double count');
-const names=['GrotzschTightRows.lean','GrotzschPhysical.lean','GrotzschCutCensus.lean','FiniteRazborov.lean'];
+const names=['GrotzschPatterns.lean','GrotzschMarking.lean','GrotzschFifteen.lean','GrotzschTightRows.lean','GrotzschPhysical.lean','GrotzschCutCensus.lean','FiniteRazborov.lean'];
 for(const n of names)if(/^\s*(?:axiom\s|sorry\b|admit\b)|\bnative_decide\b/m.test(read(n))) throw Error('Unexpected proof shortcut in '+n);
 console.log(JSON.stringify({stock_git_blobs:expected,verbatim_counting_lines:shared.trimEnd().split('\n').length,
   sources:Object.fromEntries(names.map(n=>[n,sha('sha256',read(n))])),state:'source provenance only'}, null, 2));
