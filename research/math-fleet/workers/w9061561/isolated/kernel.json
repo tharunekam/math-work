@@ -1,0 +1,87 @@
+{
+  "timestamp_utc": "2026-12-07T00:44:02.566776+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "executable_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-o",
+        "DigitNorm.olean",
+        "DigitNorm.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 8.051
+    },
+    {
+      "command": [
+        "lean",
+        "Guard.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W9061561.DigitNorm.decimal_identity' depends on axioms: [propext, Quot.sound]\n'W9061561.DigitNorm.centered_identity' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_seconds": 1.99
+    },
+    {
+      "command": [
+        "lean",
+        "-o",
+        "ElevenSquareSupport.olean",
+        "ElevenSquareSupport.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 5.371
+    },
+    {
+      "command": [
+        "lean",
+        "Guard.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W9061561.ElevenSquareSupport.square_has_interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W9061561.ElevenSquareSupport.no_binomial_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_seconds": 1.776
+    }
+  ],
+  "modules": {
+    "DigitNorm": {
+      "source_git_blob": "f93871e09ba89b41d313c15f31bdd4406e50bf92",
+      "source_sha256": "bcc46775f6b5f8c9681201ff05da68610327589a0e13a451d15d2ee98a50999b",
+      "source_bytes": 1776,
+      "olean_sha256": "2c885c67b207fab00deeb97376fe57272b546e5402c56614043df9441f6485bb",
+      "guard_source": "prelude\nimport DigitNorm\n#print axioms W9061561.DigitNorm.decimal_identity\n#print axioms W9061561.DigitNorm.centered_identity\n",
+      "guard_sha256": "b4c62f651fba4e6c9e7c5fd79230ce8289b609136a153b20ea0bb10d1450592f",
+      "exported_theorems": [
+        "W9061561.DigitNorm.decimal_identity",
+        "W9061561.DigitNorm.centered_identity"
+      ],
+      "observed_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ElevenSquareSupport": {
+      "source_git_blob": "2cc750bdf76051fc30cf3d56fadd1c3c945f06f0",
+      "source_sha256": "8a514a39c133b23dbac8e748a1199985636012f69b1acf698c55845a4fc13876",
+      "source_bytes": 2718,
+      "olean_sha256": "0b788406a3702880d27ecc391afb81849110397c5675d85daa12f073980f0d5c",
+      "guard_source": "prelude\nimport ElevenSquareSupport\n#print axioms W9061561.ElevenSquareSupport.square_has_interior\n#print axioms W9061561.ElevenSquareSupport.no_binomial_square\n",
+      "guard_sha256": "ec65772d84091c8c57af1bf5659d0d1e5f4fbc0383f85d053cb3785413c23819",
+      "exported_theorems": [
+        "W9061561.ElevenSquareSupport.square_has_interior",
+        "W9061561.ElevenSquareSupport.no_binomial_square"
+      ],
+      "observed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "exit": 0
+}
