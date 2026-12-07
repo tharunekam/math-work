@@ -31,10 +31,10 @@ theorem quarter {v : ℂ} (nz : v≠0) : ¬(fits v ∧ fits (-v) ∧ fits (Compl
   have iu : ‖Complex.I*v‖=‖v‖ := by simp [norm_mul]
   rw [ir] at yr
   rw [ir,iu] at yn
-  have xs : |2*v.re|*|2*v.re|≤1*‖v‖^2 := mul_le_mul xr xn (abs_nonneg _) (by norm_num)
-  have ys : |2*(-v.im)|*|2*(-v.im)|≤1*‖v‖^2 := mul_le_mul yr yn (abs_nonneg _) (by norm_num)
-  have rex : |2*v.re|*|2*v.re|=(2*v.re)^2 := by rw [←pow_two,sq_abs]
-  have iex : |2*(-v.im)|*|2*(-v.im)|=(2*(-v.im))^2 := by rw [←pow_two,sq_abs]
+  have xs : |2*v.re| * |2*v.re|≤1*‖v‖^2 := mul_le_mul xr xn (abs_nonneg _) (by norm_num)
+  have ys : |2*(-v.im)| * |2*(-v.im)|≤1*‖v‖^2 := mul_le_mul yr yn (abs_nonneg _) (by norm_num)
+  have rex : |2*v.re| * |2*v.re|=(2*v.re)^2 := by rw [←pow_two,sq_abs]
+  have iex : |2*(-v.im)| * |2*(-v.im)|=(2*(-v.im))^2 := by rw [←pow_two,sq_abs]
   rw [rex] at xs
   rw [iex] at ys
   have positive := norm_pos_iff.mpr nz

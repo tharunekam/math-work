@@ -6,7 +6,7 @@ open scoped ComplexConjugate
 
 def P (t : ℂ) : ℂ := t^3 - t - 1
 def Q (t : ℂ) : ℂ := 1 - t^2 - t^3
-def B (t : ℂ) : ℂ := P t / Q t
+noncomputable def B (t : ℂ) : ℂ := P t / Q t
 
 theorem bezout (t : ℂ) : -t * P t + (1-t) * Q t = 1 := by
   unfold P Q

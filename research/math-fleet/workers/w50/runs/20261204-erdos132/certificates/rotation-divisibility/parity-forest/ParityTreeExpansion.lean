@@ -9,15 +9,15 @@ variable {ι R : Type*} [Fintype ι] [DecidableEq ι] [CommRing R]
 
 /-- Expand a comparison determinant by choosing one incidence row from each pair. -/
 theorem expand (A B : Matrix ι ι R) :
-    (A+B).det = ∑ s : Finset ι, (s.piecewise A B : Matrix ι ι R).det :=
+    (A+B).det = ∑ s : Finset ι, (Matrix.det (s.piecewise A B : Matrix ι ι R)) :=
   Matrix.detRowAlternating.toMultilinearMap.map_add_univ A B
 
 def scaled (w : ι → R) (B : Matrix ι ι R) : Matrix ι ι R :=
   Matrix.of (fun i j => w i * B i j)
 
 theorem selected (s : Finset ι) (w : ι → R) (A B : Matrix ι ι R) :
-    (s.piecewise A (scaled w B) : Matrix ι ι R).det =
-      (∏ i, if i ∈ s then 1 else w i) * (s.piecewise A B : Matrix ι ι R).det := by
+    (Matrix.det (s.piecewise A (scaled w B) : Matrix ι ι R)) =
+      (∏ i, if i ∈ s then 1 else w i) * (Matrix.det (s.piecewise A B : Matrix ι ι R)) := by
   let c (i : ι) := if i ∈ s then 1 else w i
   have eq : (s.piecewise A (scaled w B) : Matrix ι ι R) =
       Matrix.of (fun i j => c i * (s.piecewise A B i) j) := by
@@ -28,7 +28,7 @@ theorem selected (s : Finset ι) (w : ι → R) (A B : Matrix ι ι R) :
 
 theorem weighted (w : ι → R) (A B : Matrix ι ι R) :
     (A+scaled w B).det = ∑ s : Finset ι,
-      (∏ i, if i ∈ s then 1 else w i) * (s.piecewise A B : Matrix ι ι R).det := by
+      (∏ i, if i ∈ s then 1 else w i) * (Matrix.det (s.piecewise A B : Matrix ι ι R)) := by
   rw [expand]
   exact Finset.sum_congr rfl (fun s _ => selected s w A B)
 
@@ -47,16 +47,16 @@ theorem counted_parity {κ : Type*} [Fintype κ] (c : κ → ℤ)
 /-- For any assignments of unit complex numbers to the row variables, the specialized
 determinant is bounded by the actual number of nonzero signed tree minors. -/
 theorem unit_bound (w : ι → ℂ) (unit : ∀ i, ‖w i‖ = 1) (A B : Matrix ι ι ℂ)
-    (small : ∀ s : Finset ι, (s.piecewise A B : Matrix ι ι ℂ).det = 0 ∨
-      ‖(s.piecewise A B : Matrix ι ι ℂ).det‖ = 1) :
+    (small : ∀ s : Finset ι, (Matrix.det (s.piecewise A B : Matrix ι ι ℂ)) = 0 ∨
+      ‖(Matrix.det (s.piecewise A B : Matrix ι ι ℂ))‖ = 1) :
     ‖(A+scaled w B).det‖ ≤
-      ((Finset.univ.filter (fun s : Finset ι => (s.piecewise A B : Matrix ι ι ℂ).det ≠ 0)).card : ℝ) := by
+      ((Finset.univ.filter (fun s : Finset ι => (Matrix.det (s.piecewise A B : Matrix ι ι ℂ)) ≠ 0)).card : ℝ) := by
   classical
   rw [weighted]
   apply (norm_sum_le _ _).trans
   have term (s : Finset ι) :
-      ‖(∏ i, if i ∈ s then (1 : ℂ) else w i) * (s.piecewise A B : Matrix ι ι ℂ).det‖ =
-      if (s.piecewise A B : Matrix ι ι ℂ).det ≠ 0 then (1:ℝ) else 0 := by
+      ‖(∏ i, if i ∈ s then (1 : ℂ) else w i) * (Matrix.det (s.piecewise A B : Matrix ι ι ℂ))‖ =
+      if (Matrix.det (s.piecewise A B : Matrix ι ι ℂ)) ≠ 0 then (1:ℝ) else 0 := by
     have p : ‖∏ i, if i ∈ s then (1:ℂ) else w i‖ = 1 := by
       rw [norm_prod]
       have all (i : ι) : ‖if i ∈ s then (1:ℂ) else w i‖ = 1 := by
@@ -65,7 +65,7 @@ theorem unit_bound (w : ι → ℂ) (unit : ∀ i, ‖w i‖ = 1) (A B : Matrix 
     rw [norm_mul,p,one_mul]
     rcases small s with z | v
     · simp [z]
-    · have nz : (s.piecewise A B : Matrix ι ι ℂ).det ≠ 0 := by
+    · have nz : (Matrix.det (s.piecewise A B : Matrix ι ι ℂ)) ≠ 0 := by
         intro z; rw [z,norm_zero] at v; exact zero_ne_one v
       simp [nz,v]
   simp_rw [term]

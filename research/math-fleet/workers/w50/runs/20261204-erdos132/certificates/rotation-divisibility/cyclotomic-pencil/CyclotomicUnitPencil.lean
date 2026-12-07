@@ -11,7 +11,7 @@ theorem parameter {z q : ℂ} (nz : z ≠ 0) (ne : z ≠ 1)
     (phase : ((1-z)/z) / conj ((1-z)/z) = q) : pencil q z := by
   have nc : conj z ≠ 0 := by simpa using nz
   have nu : (1-z)/z ≠ 0 := div_ne_zero (sub_ne_zero.mpr ne.symm) nz
-  have nv : conj ((1-z)/z) ≠ 0 := by simpa using nu
+  have nv : conj ((1-z)/z) ≠ 0 := fun h => nu ((starRingEnd ℂ).injective (h.trans (map_zero _).symm))
   have h := (div_eq_iff nv).mp phase
   simp only [map_div₀,map_sub,map_one] at h
   field_simp [nz,nc] at h
@@ -24,7 +24,7 @@ theorem anchors (q : ℂ) : pencil q 0 ∧ pencil q 1 := by
 theorem real_member {z : ℂ} : pencil 1 z ↔ conj z = z := by
   simp [pencil,sub_eq_zero]
 
-def center (q : ℂ) : ℂ := 1/(1-q)
+noncomputable def center (q : ℂ) : ℂ := 1/(1-q)
 
 theorem circle_equation {z q : ℂ} (nq : q ≠ 1) (unit : q * conj q = 1) :
     pencil q z ↔ (z - center q) * conj (z - center q) = center q * conj (center q) := by
