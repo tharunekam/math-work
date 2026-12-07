@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "45d4ce6de157348ba4ee1e4fbc9449153f9a406d",
+  "source_commit": "aa86ce244d7396093597aeba1711bd934a77534d",
+  "run_id": "47707054616",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyTightGainUncrossing",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/TightGainUncrossing.lean",
+      "sha256": "4660b4d5bdddfd2e321730f0c063e1a15de1ee4855feae3cea7535b42393495c",
+      "bytes": 12359
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyTightGainUncrossing.olean",
+        "RamseyTightGainUncrossing.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "819dbc86b8917a979fee13d9665d371479c05a3a836572c414d904b3df2107e8"
+}

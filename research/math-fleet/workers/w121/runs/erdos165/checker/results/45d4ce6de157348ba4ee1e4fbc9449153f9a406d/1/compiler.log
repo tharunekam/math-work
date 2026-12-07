@@ -1,0 +1,39 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (786ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (786ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (860ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.1s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyTightGainUncrossing.olean RamseyTightGainUncrossing.lean
+RamseyTightGainUncrossing.lean:60:27: warning: Try `simp at hi` instead of `simpa using hi`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+RamseyTightGainUncrossing.lean:155:6: warning: Try `simp at hjP` instead of `simpa using hjP`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+RamseyTightGainUncrossing.lean:163:10: warning: Try `simp at hjY` instead of `simpa using hjY`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+RamseyTightGainUncrossing.lean:172:33: warning: Try `simp at hi` instead of `simpa using hi`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+RamseyTightGainUncrossing.lean:215:11: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+RamseyTightGainUncrossing.lean:239:12: error: typeclass instance problem is stuck
+  DecidableEq ?m.244
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `DecidableEq` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'Erdos165.TightGainUncrossing.tight_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.tight_uncrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.disjoint_tight_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.slot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.core_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.ambient_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.ambient_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TightGainUncrossing.core_arc_witness' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyTightGainUncrossing.olean', 'RamseyTightGainUncrossing.lean']' returned non-zero exit status 1.
