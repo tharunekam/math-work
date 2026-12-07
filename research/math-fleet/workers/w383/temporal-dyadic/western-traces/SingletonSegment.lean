@@ -17,8 +17,9 @@ theorem packed_add (a n : Nat) : packed (a+n)=advance n (packed a) := by
   induction n generalizing a with
   | zero => rfl
   | succ n ih =>
-    rw [show a+(n+1)=(a+1)+n by omega,ih]
-    rfl
+    change packed (a+(n+1))=advance n (next (packed a))
+    rw [show a+(n+1)=(a+1)+n by omega]
+    exact ih (a+1)
 
 def fromRow (row a t : Nat) (z : Int) :=
   read (advance t row) (z+((a+t:Nat):Int))
