@@ -1,5 +1,8 @@
 import Mathlib
 
+set_option autoImplicit false
+set_option warningAsError true
+
 namespace W868.KomjathClique
 
 universe u v w
@@ -55,7 +58,7 @@ theorem common_side {J : Type u} {V : Type v} (pos neg : J → V) (q : J)
     (∀ i, pos i = pos q) ∨ (∀ i, neg i = neg q) := by
   by_cases h : ∀ i, pos i = pos q
   · exact Or.inl h
-  push_neg at h
+  push Not at h
   obtain ⟨j, hj⟩ := h
   have nj : neg j = neg q := (pair j q).resolve_left hj
   right

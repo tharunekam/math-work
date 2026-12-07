@@ -20,12 +20,12 @@ theorem witness_comm (G : SimpleGraph V) (x y : V) : Witness G x y ↔ Witness G
 def red (G : SimpleGraph V) : SimpleGraph V where
   Adj x y := G.Adj x y ∧ ¬ Witness G x y
   symm := ⟨fun x y h => ⟨h.1.symm,fun w => h.2 ((witness_comm G x y).2 w)⟩⟩
-  loopless := ⟨fun x h => h.1.ne rfl⟩
+  loopless := ⟨fun _ h => h.1.ne rfl⟩
 
 def blue (G : SimpleGraph V) : SimpleGraph V where
   Adj x y := G.Adj x y ∧ Witness G x y
   symm := ⟨fun x y h => ⟨h.1.symm,(witness_comm G x y).1 h.2⟩⟩
-  loopless := ⟨fun x h => h.1.ne rfl⟩
+  loopless := ⟨fun _ h => h.1.ne rfl⟩
 
 theorem split (G : SimpleGraph V) : red G ⊔ blue G = G := by
   ext x y
