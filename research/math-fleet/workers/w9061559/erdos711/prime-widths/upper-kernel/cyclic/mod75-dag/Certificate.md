@@ -36,3 +36,5 @@ cmp tested.json fault-controls.json
 ~~~
 
 `RowDAGSoundness.lean` states the generic local inference soundness. Its data type includes cardinality, an impossible size, counting a row for free, and the complete take-or-skip split. The concrete JSON remains a certificate checked by the independent JavaScript implementation. Formal instantiation would also need Lean validation of the prime row preprocessing, certificate nodes, child indices and the 136-way seed reduction.
+
+The first bounded pinned-Lean run for this generic source timed out before reporting a theorem verdict. The independent computational comparisons and fault checks have their own positive receipts above.
