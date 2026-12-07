@@ -18,13 +18,13 @@ open SimpleGraph Cardinal Ordinal
 
 private theorem cliqueFreeOfPairwise {A : Type} {G : SimpleGraph A} {n : ℕ}
     (h : ∀ f : Fin n → A, ¬ ∀ i j, i ≠ j → G.Adj (f i) (f j)) : G.CliqueFree n := by
-  rw [cliqueFree_iff]
+  rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin]
   exact ⟨fun f => h f (fun _ _ hij => f.toHom.map_rel hij)⟩
 
 private theorem pairwiseImpossible {A : Type} {G : SimpleGraph A} {n : ℕ}
     (h : G.CliqueFree n) (f : Fin n → A) (hf : ∀ i j, i ≠ j → G.Adj (f i) (f j)) :
     False := by
-  rw [cliqueFree_iff] at h
+  rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin] at h
   exact h.false ⟨⟨f, fun hij => hf _ _ hij⟩,
     fun _ _ he => not_not.mp fun hn => (hf _ _ hn).ne he⟩
 
@@ -133,7 +133,8 @@ private theorem small_backward (L D : Type) [LinearOrder L] [WellFoundedLT L] [C
   let E := {x : Vertex L D // x.level < z.level ∧ (vertexGraph L D).Adj x z}
   have hits (x : E) : x.val.val.lowerEdge z.val := adj_lowerEdge x.property.1 x.property.2
   let key (x : E) : D := (hits x).choose.val
-  apply Countable.of_injective key
+  obtain ⟨code, inject⟩ := Countable.exists_injective_nat D
+  refine ⟨⟨code ∘ key, inject.comp ?_⟩⟩
   intro x y eq
   have slots : (hits x).choose = (hits y).choose := Subtype.ext eq
   apply Subtype.ext
@@ -143,7 +144,7 @@ private theorem small_backward (L D : Type) [LinearOrder L] [WellFoundedLT L] [C
 private theorem slot_palette (L D : Type) [LinearOrder L] [Countable D] :
     ∃ c : Vertex L D → Vertex L D → ℕ, W868.TracePrecolouring.Good (vertexGraph L D) c := by
   classical
-  letI : Encodable D := Encodable.ofCountable D
+  let : Encodable D := Encodable.ofCountable D
   let paint (x y : Vertex L D) : ℕ :=
     if h : x.val.lowerEdge y.val then Encodable.encode h.choose.val else 0
   let c (x y : Vertex L D) : ℕ :=
@@ -233,7 +234,7 @@ private theorem initialCopy_exists {A X L : Type} [LinearOrder A] [WellFoundedLT
     have hinj : Function.Injective f := fun _ _ he => hmono.injective (congrArg level he)
     exact h ⟨⟨f, hinj⟩, r, fun a => (spec a _ (hf a)).2.1, fun a b => matchAll (hf a) (hf b)⟩
   let t := wf.min {a | seq a = none} missing
-  have ht : seq t = none := wf.min_mem _ missing
+  have ht : seq t = none := wf.min_mem {a | seq a = none} missing
   have before (a : Set.Iio t) : seq a.val ≠ none :=
     wf.notMem_of_lt_min (s := {a | seq a = none}) (hs := missing) a.property
   choose f hf using fun a => someValue a.val (before a)
