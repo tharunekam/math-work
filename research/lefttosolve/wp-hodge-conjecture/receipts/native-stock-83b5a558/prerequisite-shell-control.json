@@ -1,0 +1,64 @@
+{
+  "evidence_commit": "e554e921b165a6d759488f43aa020dd7ccbd88c4",
+  "candidate_worker_commit": "4851f0a2593437160ad7d9bba1dc9c29be35fd3f",
+  "candidate_blob": "83b5a55852488ff35d67505d19bbcca5b403edee",
+  "checked_commit": "25d80b92c9cbc2a62d24b5b16da7f3d5a5cc5ad3",
+  "run_blob": "7cc57bb48b0fb0ecbb6f6e11d0f01207ad4fe967",
+  "stderr_blob": "b0bb50310bbd6e0f7212b6c1e99a6218dbb3d0f6",
+  "verdict_blob": "dad6cba99aaa32b7e33f937c3aae5e764fe124e1",
+  "real_run": {
+    "checker_exit": 2,
+    "verdict": "fault",
+    "stage_seconds": 10.3,
+    "build_seconds": 40.49,
+    "stage_timeout": 60,
+    "build_timeout": 1200,
+    "stage_log": "",
+    "build_log": "",
+    "stage_child_status": null,
+    "build_child_status": null,
+    "signal": null,
+    "explanation": "The checker returned before either cap. It retained neither child exit status."
+  },
+  "same_prerequisite": {
+    "upstream": [
+      "4cc9f8ec0aa65558a50cafca7d553beac4cbff4f",
+      "0281fef4f7e05d7174d6a5e12872b1117cc1d402"
+    ],
+    "identical_git_blobs": {
+      "tools/check.sh": "6098833f653126b3398d5827a352e3c171291b22",
+      "tools/oma_stage.lean": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "reductions/wp-hodge-conjecture.R2.lean": "7b0280e074290122934c65030e3b17cc2b8d0f0d",
+      "statements/wp-hodge-conjecture.lean": "3a83d9fa72d8630839eee225f00391912cac7dac"
+    },
+    "hosted_run": 47698757241,
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "stage_seconds": 0.38,
+    "build_seconds": 5.35,
+    "proof_seconds": 34.14,
+    "checked_older_candidate": "76ebccb4901a60d36f7344ab203a4d66a9c9f667",
+    "older_candidate_verdict": "rejected",
+    "archive_entries": [
+      "receipt.json",
+      "check.stderr",
+      "verdict.json"
+    ]
+  },
+  "synthetic_shell_control": {
+    "scope": "Shell exit propagation only. The two subprocesses terminated themselves deliberately. This control ran without a Lean or Lake process.",
+    "driver_sh": "set -uo pipefail\nemit() { printf '%s|%s\\n' \"$1\" \"$2\"; }\nSTAGING_LOG=\"$(timeout 60 sh -c 'kill -KILL \"$$\"' 2>&1)\" || { printf 'fallback: %s\\n' \"$STAGING_LOG\" >&2; }\nLOG=\"$(timeout 1200 sh -c 'kill -KILL \"$$\"' 2>&1)\" || { emit fault \"$LOG\"; exit 2; }\n",
+    "command": "PS4='+ ${LINENO} prev=$? ' BASH_XTRACEFD=3 bash -x driver.sh 3>trace",
+    "stage_child_status": 137,
+    "build_child_status": 137,
+    "outer_status": 2,
+    "stdout": "fault|\n",
+    "stderr": "fallback: \n",
+    "trace_markers": [
+      "+ 3 prev=137 STAGING_LOG=",
+      "+ 4 prev=137 LOG="
+    ]
+  },
+  "replay": "For a supplemental native run on a trusted clean checkout, trace only the staging and prerequisite commands to a private descriptor and extract their assignment statuses. Avoid retaining the later stock axiom audit marker. Use the unmodified, untraced checker for acceptance."
+}
