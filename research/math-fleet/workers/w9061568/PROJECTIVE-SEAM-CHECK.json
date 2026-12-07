@@ -1,0 +1,112 @@
+{
+  "scope": "Independent comparison replay of the exact worker proof and the upstream chamber-count dependencies. Registry target R22.H2 remains incomplete.",
+  "checker": {
+    "service": "https://live.lean-lang.org/",
+    "reported_version": "Lean 4.36.0 (stable), Mathlib",
+    "kind": "Web editor diagnostics and #print axioms",
+    "errors": 0,
+    "warnings": 2,
+    "new_source_warnings": 0,
+    "infos": 3,
+    "process_exit_code": null,
+    "note": "The web editor exposes diagnostics, not a process exit code. This is a comparison receipt; the project pin is Lean 4.33.1."
+  },
+  "observed_utc": "2026-12-07 08:03:35 UTC",
+  "resume_role": "A projective supporting line's two affine tails have the same pair of neighboring chamber representatives with opposite signs.",
+  "upstream": {
+    "repo": "lefttosolve2/open-math-agents",
+    "ref": "def3976f019e278b2142b7f9f83e6916f1589aff",
+    "path": "proofs/Erdos101.erdos_101.R22.H1.lean",
+    "sha256": "f8a31c96368bc5f0d3c9634665c74ab40fd5a174455cbe2f35e71be46d51b255",
+    "line_ranges_inclusive": [
+      [
+        16,
+        46
+      ],
+      [
+        167,
+        608
+      ],
+      [
+        675,
+        1172
+      ]
+    ],
+    "header": "import Mathlib\n\nnamespace OMA.P_Erdos101_erdos_101_R22_H1\nnoncomputable section\nopen scoped Classical Finset BigOperators\n",
+    "footer": "\nend\nend OMA.P_Erdos101_erdos_101_R22_H1\n"
+  },
+  "source_chain": [
+    {
+      "path": "deletion/ProjectiveFaceCount.lean",
+      "ref": "d1143741f84564ff19af5be3813eafaaa59d574b",
+      "sha256": "07c2d45be744c12106524123d3aafdfbed32b87ea4c4342253fbc73c0ac407a5",
+      "remove_prefix": "import UpstreamMelchiorR22H1\n"
+    },
+    {
+      "path": "deletion/WallCuts.lean",
+      "ref": "48db2323b8581d6086ac568ea9880ea95083c886",
+      "sha256": "5e4244ecd76dcd5dc15bb78583e9bb94ad5ebf2770873be044c8c94a192aba7d",
+      "line_ranges_inclusive": [
+        [
+          2,
+          340
+        ]
+      ],
+      "footer": "\nend\nend OMA.P_Erdos101_erdos_101_R22_H1.WallCuts\n"
+    },
+    {
+      "path": "deletion/ProjectiveVertexFaces.lean",
+      "ref": "22f12307e4fff4bf980ca9816f0fa8054e40fa0c",
+      "sha256": "f40d4a4f0cf963fe83b5f217b069c8819bb519da69da2c3594827878d0aed819",
+      "remove_prefix": "import ProjectiveFaceCount\nimport WallCuts\n"
+    },
+    {
+      "path": "deletion/ProjectiveSeam.lean",
+      "ref": "f55f1cc2bec7d1e1a69878fa3a6c24d7a216566a",
+      "sha256": "fd25d0abc0ad97eed55f8c26bb9b486137344930fb64c5d6a14ea2d6084d8d03",
+      "remove_prefix": "import ProjectiveVertexFaces\n"
+    }
+  ],
+  "checker_input_utf8_bytes": 85941,
+  "checker_input_sha256": "c27546313b5dda0831bf65c7b29526cdcbfba320058d7f9f1415d7eabdae7a9e",
+  "warnings": [
+    {
+      "line": 40,
+      "column": 74,
+      "symbol": "if_pos",
+      "affects": "unchanged upstream source",
+      "kind": "deprecation"
+    },
+    {
+      "line": 41,
+      "column": 78,
+      "symbol": "if_neg",
+      "affects": "unchanged upstream source",
+      "kind": "deprecation"
+    }
+  ],
+  "axiom_queries": [
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.exists_tail_bounds",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.opposite_tail_patterns",
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_tail_chambers"
+  ],
+  "axiom_reports": {
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.exists_tail_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.opposite_tail_patterns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.P_Erdos101_erdos_101_R22_H1.ProjectiveSeam.selected_tail_chambers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "reproduce": "python3 prepare-projective-face-check.py path/to/Erdos101.erdos_101.R22.H1.lean PROJECTIVE-SEAM-CHECK.json > /tmp/ProjectiveSeamComparison.lean ; open this output in the Lean 4.36.0 + Mathlib editor",
+  "upstream_checker_verdict": null
+}
