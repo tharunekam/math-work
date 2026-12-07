@@ -94,4 +94,4 @@ function coverC11Profiles(L,placed,P){
  const rest=d.slice(0,index).concat(d.slice(index+1));for(const v of best){chosen.push(v.q);const hit=dfs(rest,mask|v.m);chosen.pop();if(hit)return hit;}return null;}return dfs(pools,pre);
 }
 function verifyDirectionTable(base){if(base.length!==13)throw Error('13 blocks');const pairs=new Set;for(const q of base)for(let a=0;a<11;a++){const row=q.map(x=>11*Math.floor(x/11)+(x%11+a)%11);if(new Set(row).size!==6)throw Error('block');for(let i=0;i<6;i++)for(let j=0;j<i;j++){const k=[row[i],row[j]].sort((a,b)=>a-b).join(',');if(pairs.has(k))throw Error('repeated '+k);pairs.add(k);}}if(pairs.size!==2145)throw Error('missing');return true;}
-export {c11matrices,canonOrbitMatrix,fastMatrices,affineSets,buildFiveAllowed,unrestrictedFive,fiveDomainCheck,buildKAllowed,kProfileDomain,alignC11,coverC11Profiles,verifyDirectionTable};
+export {pairKProfiles,c11matrices,canonOrbitMatrix,fastMatrices,affineSets,buildFiveAllowed,unrestrictedFive,fiveDomainCheck,buildKAllowed,kProfileDomain,alignC11,coverC11Profiles,verifyDirectionTable};
