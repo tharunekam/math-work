@@ -37,3 +37,5 @@ If any i has no star points, all six graph triangles through i occur twice. Ever
 2. **Twenty triangle points.** Every graph triangle ijk is represented by two new points. They form a physical line with the complementary core edge ab. The ten core points thus have ten disjoint lines attached, each with exactly two of the twenty new points. H(t) contains the three pairs attached to its complementary triangle's core points.
 
 These are necessary equality patterns. This argument does not construct a complete geometry with either pattern and does not require an exterior four-clique in every geometry. The adjoining checker verifies the finite index patterns independently.
+
+The [six-companion and fifteen-plane extension certificates](../disjoint-plane-midpoint-flags/pentahedron-sixtynine.md) exclude these 65-point patterns, and then exclude unions of sizes 66, 67 and 68. Every configuration considered here consequently covers at least 69 physical points.
