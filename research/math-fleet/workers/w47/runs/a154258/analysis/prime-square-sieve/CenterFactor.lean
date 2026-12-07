@@ -72,5 +72,27 @@ theorem at_most_one_return {m s a b : ℕ} (hm : m.Prime) (pos : 0<a) (lt : a<b)
   exact (Nat.not_le_of_gt (lt_of_le_of_lt (Nat.fib_mono bd) height))
     (Nat.le_of_dvd (Nat.fib_pos.mpr positive) bad)
 
+def shiftedResidual (m s a : ℕ) := m*m+Nat.fib s-Nat.fib (s+4*a)
+
+private theorem return_of_divisibility {m s a : ℕ}
+    (cap : Nat.fib (s+4*a) ≤ m*m+Nat.fib s) (dvd : m∣shiftedResidual m s a) :
+    Nat.fib (s+4*a) ≡ Nat.fib s [MOD m] := by
+  have sum : shiftedResidual m s a + Nat.fib (s+4*a) = m*m+Nat.fib s :=
+    Nat.sub_add_cancel cap
+  apply Nat.ModEq.add_left_cancel (Nat.modEq_zero_iff_dvd.mpr dvd)
+  rw [sum]
+  exact (Nat.modEq_zero_iff_dvd.mpr (dvd_mul_right m m)).add (Nat.ModEq.refl _)
+
+/-- For n=m²+F_s+F_t² the same fixed t cancels when testing the shifted residual. -/
+theorem no_two_center_factors {m s a b : ℕ} (hm : m.Prime) (pos : 0<a) (lt : a<b)
+    (height : Nat.fib (4*b)<m) (cap : Nat.fib (s+4*b)≤m*m+Nat.fib s) :
+    ¬ (m∣shiftedResidual m s a ∧ m∣shiftedResidual m s b) := by
+  rintro ⟨ra,rb⟩
+  have firstCap : Nat.fib (s+4*a) ≤ m*m+Nat.fib s :=
+    le_trans (Nat.fib_mono (by omega)) cap
+  exact at_most_one_return hm pos lt height
+    ⟨return_of_divisibility firstCap ra,return_of_divisibility cap rb⟩
+
+#print axioms no_two_center_factors
 #print axioms at_most_one_return
 end SunA154258.CenterFactor
