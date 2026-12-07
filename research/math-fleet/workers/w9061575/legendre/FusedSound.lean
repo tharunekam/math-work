@@ -93,7 +93,7 @@ theorem fused_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod 
           rw [children_eq, step_cons small ha (rightReq r) (leftReq r :: rs) (right_valid hr)] at hm
           have hh : terminal small (rightReq r).a (rightReq r).x = some u := ht
           rw [transition_terminal _ _ _ hh, flipped_sign] at hm
-          simpa only [fusedTransition, he, if_neg h1, ht, stack, leftReq] using hm
+          simpa only [fusedTransition, he, if_neg h1, ht, stack, leftReq, Request.sign] using hm
 
 theorem fused_run_preserves {small : ℕ → ℕ} (fs : Facts small) {target : ZMod modulus} {w : ℕ}
     (hw : Represents target w) (n : ℕ) : Represents target (fusedRun small n w) := by
