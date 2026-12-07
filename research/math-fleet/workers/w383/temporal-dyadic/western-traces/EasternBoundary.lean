@@ -22,8 +22,9 @@ theorem black_boundary_nine (x : Orbit) (law : Law x) (a : Nat) (z : Int)
     x (a+9) (z+1) = false ∧ x (a+9) (z+2) = true := by
   let p (t : Nat) := height (x t (z+1)) (x t (z+2)) (x t (z+3)) (x t (z+4)) (x t (z+5))
   have step (t : Nat) (black : x t z = true) : p (t+1) ≤ p t - 1 := by
+    have fw (i : Int) : x (t+1) i=tick (x t (i-1)) (x t i) (x t (i+1)) := law t i
     dsimp only [p]
-    simp only [law, show z+1-1=z by omega, show z+1+1=z+2 by omega,
+    simp only [fw, show z+1-1=z by omega, show z+1+1=z+2 by omega,
       show z+2-1=z+1 by omega, show z+2+1=z+3 by omega,
       show z+3-1=z+2 by omega, show z+3+1=z+4 by omega,
       show z+4-1=z+3 by omega, show z+4+1=z+5 by omega,

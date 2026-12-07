@@ -53,7 +53,7 @@ theorem black_white_forces_fall (x : Orbit) (law : Law x) (a j : Nat) (z : Int)
   have step (t : Nat) (lt : t<2*j+2) (p : x (a+t) z=true) : x (a+(t+1)) z=true := by
     cases h : x (a+t+1) z with
     | false => exact False.elim (no ⟨t,lt,p,h⟩)
-    | true => exact h
+    | true => rfl
   have stayed:=same_without (b:=fun t=>x (a+t) z) (2*j+2) black step
   have held (t : Nat) (ht : t≤2*j+2) : viewed x a z t 1=true := by
     change x (a+t) (z+1-1)=true
@@ -117,7 +117,7 @@ theorem white_black_alternative (x : Orbit) (law : Law x) (a j : Nat) (z : Int)
   have no:=yes
   have step (t : Nat) (lt : t<2*j+2) (p : x (a+t) z=false) : x (a+(t+1)) z=false := by
     cases h : x (a+t+1) z with
-    | false => exact h
+    | false => rfl
     | true => exact False.elim (no ⟨t,lt,p,h⟩)
   have stayed:=same_without (b:=fun t=>x (a+t) z) (2*j+2) white step
   have held (t : Nat) (ht : t≤2*j+2) : viewed x a z t 1=false := by
@@ -126,7 +126,8 @@ theorem white_black_alternative (x : Orbit) (law : Law x) (a j : Nat) (z : Int)
     exact stayed t ht
   have q:=white_pairs (viewed_back law a z) held (viewed_monotone law stayed) j 0 (by omega)
   have h:=q.2
-  change x a (z+1-((2*j+3:Nat):Int))=rise (x (a+2*j) (z+1)) (x (a+(2*j+1)) (z+1)) at h
+  change x a (z+1-((2*j+3:Nat):Int))=rise (x (a+2*j) (z+1-0)) (x (a+(2*j+1)) (z+1-0)) at h
+  simp only [Int.sub_zero] at h
   rw [show z+1-((2*j+3:Nat):Int)=z-((2*j+2:Nat):Int) by omega,black] at h
   obtain ⟨after,before⟩ : x (a+(2*j+1)) (z+1)=true ∧ x (a+2*j) (z+1)=false := by
     simpa [rise] using h.symm

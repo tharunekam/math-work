@@ -62,7 +62,7 @@ theorem check_sound (n : Nat) (s t : Rank) (l c : Bool) (u v : Nat) (x : Stream)
     by_cases done : closed s t=true
     · exact terminal_sound x (emitted l c x) (by simpa [check,done] using h)
     · have both := h
-      simp only [check,done,↓reduceIte,Bool.and_eq_true] at both
+      simp [check,done] at both
       rw [read_take t,read_take s]
       change u+(t.take (tick l c (x 0))).read (emitted c (x 0) (tail x)) ≤
         v+(s.take (x 0)).read (tail x)
@@ -95,17 +95,18 @@ theorem local_budget (r : Rank) (cost price depth : Nat)
   rw [read_take r (transform b x),read_take r x,read_take (r.take (x 0)) (tail x)]
   exact h
 
-def cells (x : Orbit) (t : Nat) (z : Int) : Stream := fun j => x t (z+1+Int.ofNat j)
+def cells (x : Orbit) (t : Nat) (z : Int) : Stream := fun j => x t (z+1+(j:Int))
 
 private theorem next_row (x : Orbit) (law : Law x) (t : Nat) (z : Int) :
     cells x (t+1) z = transform (x t z) (cells x t z) := by
+  have fw (i : Int) : x (t+1) i=tick (x t (i-1)) (x t i) (x t (i+1)) := law t i
   funext i
   cases i with
   | zero =>
-    simp only [cells,transform,law]
+    simp only [cells,transform,fw]
     congr 2 <;> omega
   | succ i =>
-    simp only [cells,transform,law]
+    simp only [cells,transform,fw]
     congr 2 <;> omega
 
 def Rank.maxValue : Rank → Nat
@@ -130,8 +131,8 @@ theorem population (r : Rank) (cost price depth cap : Nat) (bound : r.maxValue �
   have step (t : Nat) : cost*bit (x t (z+2))+f (t+1) ≤ price*bit (x t z)+f t := by
     have h := local_budget r cost price depth cert (x t z) (cells x t z)
     rw [←next_row x law t z] at h
-    change cost*bit (x t (z+1+Int.ofNat 1))+f (t+1) ≤ price*bit (x t z)+f t at h
-    simpa only [show z+1+Int.ofNat 1=z+2 by omega] using h
+    change cost*bit (x t (z+1+(1:Int)))+f (t+1) ≤ price*bit (x t z)+f t at h
+    simpa only [show z+1+(1:Int)=z+2 by omega] using h
   have terms (i : Nat) :
       cost*total (fun j=>bit (x (a+j) (z+2))) i + f (a+i) ≤
       price*total (fun j=>bit (x (a+j) z)) i + f a := by
