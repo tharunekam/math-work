@@ -4,6 +4,11 @@ on:
     branches: [research/math-fleet/w48]
     paths:
       - .github/workflows/w48-physical-moment-parent.yml
+      - research/lefttosolve/Erdos41.erdos_41/SelfChartKernel.lean
+      - research/lefttosolve/Erdos41.erdos_41/checks/verify_self_chart_directions.js
+      - research/lefttosolve/Erdos41.erdos_41/checks/verify_self_chart_radix_rigidity.js
+      - research/lefttosolve/Erdos41.erdos_41/checks/verify_rainbow_rank_cut_carries.js
+      - research/lefttosolve/Erdos41.erdos_41/checks/verify_rainbow_cut_lattice.js
       - research/lefttosolve/Erdos41.erdos_41/PhysicalParentGaps.lean
       - research/lefttosolve/Erdos41.erdos_41/PhysicalMomentSecantLine.lean
       - research/lefttosolve/Erdos41.erdos_41/verify_physical_moment_window.js
@@ -40,12 +45,16 @@ jobs:
         run: |
           node verify_physical_moment_window.js
           node verify_random_tagged_moment_parents.js
+          node checks/verify_self_chart_directions.js
+          node checks/verify_self_chart_radix_rigidity.js
+          node checks/verify_rainbow_rank_cut_carries.js
+          node checks/verify_rainbow_cut_lattice.js
       - name: Check the physical gap and field secant theorems
         env:
           PYTHONPATH: research/lefttosolve/Erdos41.erdos_41
         run: |
           python - <<'PY'
           from check_quartic_closure import main
-          main(('PhysicalParentGaps', 'PhysicalMomentSecantLine'),
+          main(('PhysicalParentGaps', 'PhysicalMomentSecantLine', 'SelfChartKernel'),
                receipt_prefix='physical-moment-parent', title='physical moment parent certificate')
           PY
