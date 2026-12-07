@@ -22,10 +22,12 @@ private theorem up (P : Triangle) (n s : Nat) : P.c n s ≤ P.c (n+1) s := by
 
 theorem order_mono (P : Triangle) {n m : Nat} (hnm : n ≤ m) (s : Nat) :
     P.c n s ≤ P.c m s := by
-  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hnm
-  induction j with
-  | zero => exact Nat.le_refl _
-  | succ j ih => exact Nat.le_trans (ih (by omega)) (up P (n+j) s)
+  cases Nat.exists_eq_add_of_le hnm with
+  | intro j eq =>
+    subst m
+    induction j with
+    | zero => exact Nat.le_refl _
+    | succ j ih => exact Nat.le_trans (ih (by omega)) (up P (n+j) s)
 
 theorem two_blocks (P : Triangle) (n r m s : Nat) :
     P.c n r * P.c m s ≤ P.c (n+m) (r+s) := by
@@ -73,7 +75,6 @@ starting order fail the unmodified first-moment alteration criterion. -/
 theorem strict_alteration_failure (P : Triangle) (m r budget : Nat)
     (positive : 0 < P.c m (r+1)) (slope : budget ≤ 2*P.c m r)
     (n : Nat) (hn : m ≤ n) : (n-m)*budget < 2*P.c n (r+1) := by
-  obtain ⟨j,rfl⟩ := Nat.exists_eq_add_of_le hn
   have h : ∀ j, j*budget < 2*P.c (m+j) (r+1) := by
     intro j
     induction j with
@@ -83,7 +84,10 @@ theorem strict_alteration_failure (P : Triangle) (m r budget : Nat)
       change (j+1)*budget < 2*P.c ((m+j)+1) (r+1)
       rw [Nat.succ_mul, P.step, Nat.mul_add]
       omega
-  simpa only [Nat.add_sub_cancel_left] using h j
+  cases Nat.exists_eq_add_of_le hn with
+  | intro j eq =>
+    subst n
+    simpa only [Nat.add_sub_cancel_left] using h j
 
 end Erdos77Pascal
 

@@ -1,5 +1,5 @@
 module
-public import RamseySpencerChoose
+public import RamseySpencerExactCriterion
 public import ProbMethodCombinatorics.LocalLemma
 public import RamseyBounds
 
@@ -32,30 +32,24 @@ theorem donor_le_diagonal (k : ℕ) :
     | false => rfl
     | true => exact (off ⟨ne,h⟩).elim
 
-/-- Spencer's 1977 local-lemma bound, with an explicit even-order cutoff.
-The candidate order is exactly where ordinary first-moment alteration fails. -/
-theorem even_diagonal_above_alteration_boundary (t : ℕ) (large : 123≤t) :
-    (2*t+2)*2^t < SimpleGraph.diagonalRamsey (2*t+2) := by
-  let k := 2*t+2
-  let n := k*2^t
-  let E := k.choose 2
-  let c := n.choose (k-2)
-  have h := Erdos77RamseyEntropy.spencer_binomial_budget t large
-  have sub : k-2=2*t := by dsimp [k]; omega
-  have numeric : 3*(2*(E*c)+2)≤2^E := by
-    change 3*(2*(k.choose 2 * (n.choose (k-2)))+2)≤2^(k.choose 2)
-    rw [sub]
-    dsimp only [n,k]
-    omega
-  have real_bound : (3:ℝ)*(2*((E*c : ℕ):ℝ)+2)≤2^E := by exact_mod_cast numeric
-  have positive : (0:ℝ)≤2*((E*c : ℕ):ℝ)+2 := by positivity
-  have admissible : Real.exp 1*(2*((E*c : ℕ):ℝ)+2)≤2^E :=
-    (mul_le_mul_of_nonneg_right Real.exp_one_lt_three.le positive).trans real_bound
-  have prior := ProbMethodCombinatorics.lt_ramseyNumber_of_local_lemma n k (by dsimp [k]; omega) admissible
-  exact prior.trans_le (donor_le_diagonal k)
+/-- Spencer 1977 on the actual pinned diagonal Ramsey definition. -/
+theorem scaled_diagonal_spencer (k t : ℕ) (large : 248≤k) (scale : 2*t+2≤k) :
+    k*2^t < SimpleGraph.diagonalRamsey k := by
+  have cert := (spencer_condition_iff k t large).mpr scale
+  have donor := ProbMethodCombinatorics.lt_ramseyNumber_of_local_lemma (k*2^t) k (by omega) cert
+  exact donor.trans_le (donor_le_diagonal k)
+
+/-- The finite table and the all-order tail give a canonical Ramsey witness
+at every admissible dyadic index, including the small nonuniform cases. -/
+theorem scaled_diagonal_spencer_exact (k t : ℕ) (hk : 2≤k) (ht : t<Erdos77RamseyEntropy.spencerFirstBad k) :
+    k*2^t < SimpleGraph.diagonalRamsey k := by
+  have cert := (exact_spencer_criterion k t hk).mpr ht
+  exact (ProbMethodCombinatorics.lt_ramseyNumber_of_local_lemma (k*2^t) k hk cert).trans_le (donor_le_diagonal k)
 
 end Erdos77Spencer
 
 #print axioms ProbMethodCombinatorics.lt_ramseyNumber_of_local_lemma
 #print axioms Erdos77Spencer.donor_le_diagonal
-#print axioms Erdos77Spencer.even_diagonal_above_alteration_boundary
+#print axioms Erdos77Spencer.scaled_diagonal_spencer
+
+#print axioms Erdos77Spencer.scaled_diagonal_spencer_exact
