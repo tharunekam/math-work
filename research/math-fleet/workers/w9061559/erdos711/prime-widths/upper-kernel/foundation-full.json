@@ -1,0 +1,31 @@
+{
+  "version": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "command": "LEAN_PATH=$PWD lean -j1 -o NAME.olean NAME.lean",
+  "modules": [
+    {
+      "module": "HallReflection",
+      "source_sha256": "4c55076701e9f619a70c4cb44ab9e83939efe6f5bc0b0564045e692a8d526fd2",
+      "input_sha256": "49a09d3e2abb9836dc4ef30919e88b9ae3284eef5f72e22e8d5627deb4ac5da8",
+      "output_olean_sha256": "661d9dfa657812f913f6897ad1b91d71fd084c274b1277a84d022766d5128301",
+      "exit_code": 0,
+      "stdout": "'PrimeWidth.Hall.passes_sound' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "HallDag",
+      "source_sha256": "affb07cb3bbf86418697eb4f87859b0222cff7065cfdc8f5a8a032a87556430e",
+      "input_sha256": "affb07cb3bbf86418697eb4f87859b0222cff7065cfdc8f5a8a032a87556430e",
+      "output_olean_sha256": "52d78d1d5478e4451b1682929a5dacb58b674f5fab855ac10975801780425ae2",
+      "exit_code": 0,
+      "stdout": "'PrimeWidth.Hall.verifyLayers_implies_passes' depends on axioms: [propext, Quot.sound]\n'PrimeWidth.Hall.verified_hall' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "module": "PrimeBitSlots",
+      "source_sha256": "4a65ea2a77a0cd62d046e9f04f2e0262922666c7785df17cb92ab7aef770fff0",
+      "input_sha256": "f5b2af6ebf819d88a2b2221b92a8bac297d384e8d786cfe4755e373bb10aeab8",
+      "output_olean_sha256": "3792776407356cc9216338cbd589d96a49ceacf564344a20395315d958a16d46",
+      "exit_code": 0,
+      "stdout": "PrimeBitSlots.lean:18:6: warning: This simp argument is unused:\n  beq_iff_eq\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [encode, Nat.testBit_or, Nat.testBit_two_pow, Bool.or_eq_true_iff, decide_eq_true_eq, ih,\n    List.mem_cons]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'PrimeWidth.BitSlots.uniform_hall' depends on axioms: [propext, Quot.sound]\n'PrimeWidth.BitSlots.slots_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimeWidth.BitSlots.neighbor_spec' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "scope": "Generic Hall/DAG soundness and concrete interval bitmask semantics; finite target arithmetic tracked separately."
+}
