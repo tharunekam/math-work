@@ -1,3 +1,7 @@
+## December 7, 15:01 UTC — Every tested prime-square center has an adjacent-interval prime witness
+
+For every prime root from 23 through 2,000,000, Lean verified an exact Fibonacci representation of the center m²+2 whose odd prime summand lies strictly between (m−1)² and m². All 148,925 roots and 288,788 primality nodes are covered. Lean 4.33.1 accepted the aggregate and all 1,065 modules. The final compiler exit status was 0, with zero warnings and only Classical.choice, Quot.sound and propext. The unconditional assertion for every natural number above 450 remains open. [Sources and full receipts](https://github.com/tharunekam/math-work/tree/4697442928c430cd9a4e0be2f3ae2edfb419c548/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/pointwise-square-plus-two/adjacent-window/kernel/full).
+
 ## December 7, 08:07 UTC — Prime-square exceptions and upstream records
 
 The live catalogue still lists the A154258 tail above 450 as open. The new reduction has passed the catalogue linter. [Intel checker run](https://github.com/tharunekam/math-work/actions/runs/47776206523) tracks verification of the exact file. Publication requires an accepted stock verdict and a fresh check for another submission of the same file.
