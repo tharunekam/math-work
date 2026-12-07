@@ -1,0 +1,2 @@
+import Equivalence
+#print axioms W9061577.LocalEquivalence.integral_prime_powers_iff
