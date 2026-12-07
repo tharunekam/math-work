@@ -66,10 +66,10 @@ for repo, original, module, worker in inputs:
         if dep: axes[dep[1]]=[v.strip() for v in dep[2].split(",")]
     required = re.findall(r"^#print axioms ([\w.]+)",data.decode(),re.M)
     obj = out / (module+".olean")
-    clean = proc.returncode==0 and not bad and not proc.stderr and obj.exists()
+    clean = proc.returncode==0 and not bad and not proc.stderr and obj.exists() and obj.stat().st_size>0
     if worker:
         clean = clean and bool(required) and len(required)==len(axes) and all(any(a==r or a.endswith("."+r) for a in axes) for r in required) and all(set(v)<={"propext","Classical.choice","Quot.sound"} for v in axes.values())
-    record=dict(module=module,source_sha256=sha(data),source_blob=blob,command=cmd,stdout_sha256=sha(proc.stdout),stderr_sha256=sha(proc.stderr),exit=proc.returncode,diagnostics=bad,axioms=axes,olean_sha256=sha(obj.read_bytes()) if obj.exists() else None,passed=clean)
+    record=dict(module=module,source_sha256=sha(data),source_blob=blob,command=cmd,stdout_sha256=sha(proc.stdout),stderr_sha256=sha(proc.stderr),exit=proc.returncode,diagnostics=bad,axioms=axes,olean_bytes=obj.stat().st_size if obj.exists() else 0,olean_sha256=sha(obj.read_bytes()) if obj.exists() else None,passed=clean)
     records.append(record)
     print(module, proc.returncode, clean, bad, flush=True)
     (out/"checker.json").write_text(json.dumps(dict(source=os.environ["GITHUB_SHA"],sponsor=manifest["sponsor"],lean=version,release=manifest["archive_sha256"],records=records),indent=2)+"\n",encoding="utf-8")
