@@ -1,0 +1,9 @@
+# The sixteen-window checksum for the genuine singleton
+
+Take any start age T, and enumerate each black adjacent pair in the following 16 moving-coordinate rows. For a column j, make a 16-bit word of these pair indicators and apply the cyclic Green mask at offset h+j. XOR the answers over the complete spatial light cone. The output word has only eight independent phases, for every T and every spatial offset h. Its first and second halves agree identically. The width 2(T+16)+3 includes two zero boundary cells on both sides at every included time.
+
+More explicitly, compare the moving-coordinate row at T with the one at T+16. For each changed position j, add its coefficient at residue h+j mod 16. The equal classes ±b have chronological eighth-period output bytes 255, 162, 12, 168, 240, 32, 192, 128 for b=0,...,7 respectively. The opposite class 8 gives zero. The resulting byte is exactly the sum of all true adjacent-pair contributions. Each byte is attainable as an abstract parity vector since the eight column bytes are linearly independent. This rank statement alone makes no assertion that every byte arises from a true singleton row.
+
+The arbitrary-window source decomposition holds even when no spatial prefix has returned. The single exceptional transition from the last back to the first sampled time gives one impulse for each changed moving cell. Spatial flux telescoping leaves the two endpoint fluxes and these impulses. The endpoints of the entire singleton light cone are white. The exact impulse table then gives the equality above for unbounded start ages.
+
+For any fixed offset the full-window sum can also be written as the XOR of the same eight-phase measurement made directly at ages T and T+16. Consequently the summed result across any number of contiguous 16-row windows uses only the two outer physical rows. This is a cyclic spatial measurement over the full light cone. The asymptotic discrepancy at the stationary origin remains open.
