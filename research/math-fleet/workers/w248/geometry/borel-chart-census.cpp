@@ -61,7 +61,7 @@ public:
   left=ball(a);
  }
  int line(int x,int y)const{return row[small(x)*n+small(y)];}
- std::array<std::uint64_t,4> counts(const Mat& L,std::vector<int>* masses=nullptr,std::vector<int>* signedPure=nullptr)const {
+ std::array<std::uint64_t,4> counts(const Mat& L,std::vector<int>* masses=nullptr,std::vector<int>* signedPure=nullptr,std::vector<std::uint8_t>* complete=nullptr)const {
   std::vector<std::uint8_t> out(units*n,std::uint8_t(cut+1));std::uint64_t pairs=0;
   const int id0=row[1],u0=scale[1],n2=n*n;const auto [la,lb,lc,ld]=L;
   for(const Point& z:left){const auto [x,y,w,t]=z.g;
@@ -94,6 +94,7 @@ public:
     for(int i=0;i<n;i++)if(out[i]+offset<=cut)(*signedPure)[out[i]+offset]++;
    }
   }
+  if(complete)*complete=std::move(out);
   return {pairs,2*exact,2*deep,pure};
  }
 };
