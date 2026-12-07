@@ -18,7 +18,7 @@ jobs:
       PYTHONIOENCODING: utf-8
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      CANONICAL: 0cfacbd48fc0d90d3236ffe53f4e83323110389d
+      CANONICAL: 52009956837f8ded82f9617c63135d1970e70f92
       WORKER: research/math-fleet/workers/w852
     steps:
       - name: Preserve repository source bytes
@@ -81,8 +81,8 @@ jobs:
       - name: Verify core combinatorics, independent requests and cardinal selection
         run: |
           status=0
-          python -I -u evidence/"$WORKER"/verify.py core || status=1
-          python -I -u evidence/"$WORKER"/verify.py reservoir || status=1
+          python -X utf8 -I -u evidence/"$WORKER"/verify.py core || status=1
+          python -X utf8 -I -u evidence/"$WORKER"/verify.py reservoir || status=1
           exit "$status"
       - name: Build the actual registered statement and run the remaining ordinal proofs
         if: ${{ !cancelled() }}
@@ -94,8 +94,9 @@ jobs:
           cp stage/CanonicalFiniteOrientation.lean formal/CanonicalFiniteOrientation.lean
           (cd formal && lake env lean -DwarningAsError=true -o ../stage/CanonicalFiniteOrientation.olean CanonicalFiniteOrientation.lean) >result/finite-orientation.log 2>&1 || { cat result/finite-orientation.log; exit 1; }
           status=0
+          python -X utf8 -I -u evidence/"$WORKER"/clean/verify_initial_sums.py FiniteInitialOrdinalSums RaylessInitialSums || status=1
           for group in square finite ordinal blocks; do
-            python -I -u evidence/"$WORKER"/verify.py "$group" || status=1
+            python -X utf8 -I -u evidence/"$WORKER"/verify.py "$group" || status=1
           done
           exit "$status"
       - name: Preserve exact sources, compiler transcripts and reusable kernel objects

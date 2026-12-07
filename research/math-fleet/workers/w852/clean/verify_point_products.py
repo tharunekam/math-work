@@ -68,7 +68,7 @@ for name, spec in modules.items():
         assert set(axioms) <= {"propext", "Classical.choice", "Quot.sound"}
         row["audits"][decl] = axioms
     row["object_sha256"] = digest(obj)
-    check = [str(exe.with_name("leanchecker")), "-v", name]
+    check = [str(exe.with_name("leanchecker" + exe.suffix)), "-v", name]
     replay = subprocess.run(check, cwd=stage, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     row.update(replay_command=check, replay_exit=replay.returncode)
     (log / (name + ".kernel.log")).write_bytes(replay.stdout)
