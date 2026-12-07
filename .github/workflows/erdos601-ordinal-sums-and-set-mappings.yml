@@ -34,7 +34,7 @@ jobs:
       - name: Check out the frozen local proof prerequisites
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a6144694912a5c3fefe740f615b3048aeb5e680c
+          ref: 12e4992bdd671bbcabd7e56ae7d11708edd78d48
           path: dependencies
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -63,7 +63,7 @@ jobs:
           set -euo pipefail
           mkdir -p result stage
           test "$(git -C evidence rev-parse HEAD)" = "$PROOF_SHA"
-          test "$(git -C dependencies rev-parse HEAD)" = "a6144694912a5c3fefe740f615b3048aeb5e680c"
+          test "$(git -C dependencies rev-parse HEAD)" = "12e4992bdd671bbcabd7e56ae7d11708edd78d48"
           test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
