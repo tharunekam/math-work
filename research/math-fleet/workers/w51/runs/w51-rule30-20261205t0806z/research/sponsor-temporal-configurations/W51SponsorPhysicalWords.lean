@@ -2,7 +2,7 @@ import W51SponsorTemporalConfigurations
 
 /-! Two forbidden masked observations give a smaller codebook for returning
 Rule 30 configurations. The restrictions hold for every physical row,
-independently of its temporal behavior. -/
+independently of its temporal behavior. The rational rate 58/23 for eastern-realizable pair histories already appears in the sponsor's Rule30EasternRealizability (PR 456). Here the masked ternary history is an injective code for returning whole-line rows. -/
 namespace W51.SponsorPhysicalWords
 
 open Ruliology.CellularAutomata
@@ -154,28 +154,28 @@ theorem compressed_determines_row {x y : Int → Bool} {T p : Nat} (positive : 0
   simpa only [Nat.zero_add] using Option.some.inj e
 
 /-- A positive integer potential for the three-state word counter. -/
-def weight (n : Nat) := 122*(counts n).1+80*(counts n).2.1+32*(counts n).2.2
+def weight (n : Nat) := 184*(counts n).1+121*(counts n).2.1+48*(counts n).2.2
 
-theorem weight_step (n : Nat) : 40*weight (n+1)≤101*weight n := by
+theorem weight_step (n : Nat) : 23*weight (n+1)≤58*weight n := by
   obtain ⟨a,b,c,tuple⟩ : ∃ a b c, counts n=(a,b,c) := ⟨_,_,_,rfl⟩
   simp only [weight,counts,tuple]
   omega
 
-theorem weight_bound (n : Nat) : 40^n*weight n≤101^n*234 := by
+theorem weight_bound (n : Nat) : 23^n*weight n≤58^n*353 := by
   induction n with
   | zero => decide
   | succ n ih =>
     calc
-      40^(n+1)*weight (n+1)=40^n*(40*weight (n+1)) := by rw [Nat.pow_succ,Nat.mul_assoc]
-      _≤40^n*(101*weight n) := Nat.mul_le_mul_left _ (weight_step n)
-      _=101*(40^n*weight n) := Nat.mul_left_comm _ _ _
-      _≤101*(101^n*234) := Nat.mul_le_mul_left _ ih
-      _=101^(n+1)*234 := by rw [Nat.pow_succ,Nat.mul_comm (101^n) 101,Nat.mul_assoc]
+      23^(n+1)*weight (n+1)=23^n*(23*weight (n+1)) := by rw [Nat.pow_succ,Nat.mul_assoc]
+      _≤23^n*(58*weight n) := Nat.mul_le_mul_left _ (weight_step n)
+      _=58*(23^n*weight n) := Nat.mul_left_comm _ _ _
+      _≤58*(58^n*353) := Nat.mul_le_mul_left _ ih
+      _=58^(n+1)*353 := by rw [Nat.pow_succ,Nat.mul_comm (58^n) 58,Nat.mul_assoc]
 
 /-- The number of codes needed for n observations grows at most as a
-constant times (101/40)^n. The constant remains explicit over Nat. -/
-theorem capacity_bound (n : Nat) : 40^n*(122*capacity n .free)≤101^n*234 := by
-  apply Nat.le_trans (Nat.mul_le_mul_left (40^n) ?_) (weight_bound n)
+constant times (58/23)^n. The constant remains explicit over Nat. -/
+theorem capacity_bound (n : Nat) : 23^n*(184*capacity n .free)≤58^n*353 := by
+  apply Nat.le_trans (Nat.mul_le_mul_left (23^n) ?_) (weight_bound n)
   unfold weight capacity
   omega
 
