@@ -61,7 +61,9 @@ theorem eliminate_embedding {A : Finset Plane} {n : Nat} {x : Nat → Plane} {R 
   have value (i k : Fin n) (lt : i<k) : dist (g i) (g k)=R (π (colour (k:=4) (word n j) i k)).val := by
     have h := number (e.site i) (e.site k) (e.site.injective.ne lt.ne)
     rw [e.edges i k lt.ne] at h
-    simpa only [g,π,Equiv.ofBijective_apply,decoded listed lt,label,min_eq_left lt.le,max_eq_right lt.le] using h
+    rw [decoded listed lt]
+    change dist (x (e.site i).val) (x (e.site k).val)=R (e.colour (packed n (codes j) i k)).val
+    simpa only [label,min_eq_left lt.le,max_eq_right lt.le] using h
   have safe : avoids (Finset.univ.map g) (R 4) := by
     intro u hu v hv uv
     obtain ⟨i,_,rfl⟩ := Finset.mem_map.mp hu
