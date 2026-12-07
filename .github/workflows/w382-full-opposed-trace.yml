@@ -1,0 +1,33 @@
+name: Audit the complete physical 21+20 pair trace and its difference covers
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-full-opposed-trace.yml'
+      - 'research/math-fleet/workers/w382/census/opposed20/difference-trace/**'
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/opposed20/difference-trace
+            research/math-fleet/workers/w382/census/opposed20/joint
+            research/math-fleet/workers/w382/census/population21
+      - name: Reconstruct the physical pairs and verify the smallest difference families
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I research/math-fleet/workers/w382/census/opposed20/difference-trace/run.py receipt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-opposed-pair-trace-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: warn
