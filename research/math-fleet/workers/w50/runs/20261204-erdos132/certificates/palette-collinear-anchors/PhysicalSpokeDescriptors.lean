@@ -20,7 +20,7 @@ def offsets [CommRing F] (hue : κ → F) (e : Descriptor ι κ) : F × F :=
 def locate [Field F] (d : ι → ι → F) (hue : κ → F) (e : Descriptor ι κ) : F × F :=
   weights d e.pins (offsets hue e).1 (offsets hue e).2
 
-private theorem physical_contacts {A B : Finset Plane} {p : Plane} (sub : B⊆A)
+theorem physical_contacts {A B : Finset Plane} {p : Plane} (sub : B⊆A)
     (size : B.card=10) (total : (lengths A).card≤7)
     (colours : (lengths B).card=5 ∨ (lengths B).card=6) (out : p∈A \ B) :
     ∃ a∈B, ∃ b∈B, ∃ c∈B, det a b c≠0 ∧
@@ -88,3 +88,5 @@ theorem descriptor {A B : Finset Plane} {p : Plane} (sub : B⊆A)
 
 end Erdos132.BarycentricExtensions
 #print axioms Erdos132.BarycentricExtensions.descriptor
+
+#print axioms Erdos132.BarycentricExtensions.physical_contacts

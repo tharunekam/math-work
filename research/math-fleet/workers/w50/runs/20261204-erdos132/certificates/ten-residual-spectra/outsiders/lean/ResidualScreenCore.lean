@@ -40,7 +40,7 @@ def frame (g : Geometry) (c : Carrier) (t : Triple) : Frame :=
 def oldTriples (v : List Nat) : List (Option Triple) :=
   none :: (v.flatMap (fun r => v.flatMap (fun s => v.map (fun t => some (r,s,t)))))
 
-def matches (c : Carrier) (F : Frame) (input : Option Triple) (site : Nat) : Bool :=
+def samePins (c : Carrier) (F : Frame) (input : Option Triple) (site : Nat) : Bool :=
   let x:=c.hue site F.i
   let y:=c.hue site F.j
   let z:=c.hue site F.h
@@ -81,7 +81,7 @@ def wide (g : Geometry) (c : Carrier) (F : Frame) (w : Computed) : Bool :=
 
 def passes (g : Geometry) (c : Carrier) (F : Frame) (v : Option Triple) : Bool :=
   let w:=compute g F v
-  violatesPin g F w v || (List.range c.sites).any (matches c F v) || wide g c F w
+  violatesPin g F w v || (List.range c.sites).any (samePins c F v) || wide g c F w
 
 def screenedTriangle (g : Geometry) (c : Carrier) (i j h : Nat) : Bool :=
   let f:=frame g c (i,j,h)
@@ -100,7 +100,7 @@ theorem alternatives {g : Geometry} {c : Carrier} {i j h : Nat}
     {v : Option Triple} (mem : v∈oldTriples g.old) :
     let f:=frame g c (i,j,h)
     let w:=compute g f v
-    violatesPin g f w v=true ∨ (∃ z<c.sites, matches c f v z=true) ∨ wide g c f w=true := by
+    violatesPin g f w v=true ∨ (∃ z<c.sites, samePins c f v z=true) ∨ wide g c f w=true := by
   have hj:=List.all_eq_true.mp ok j (List.mem_range.mpr (by omega))
   have hh:=List.all_eq_true.mp hj h (List.mem_range.mpr lt)
   have hc : screenedTriangle g c i j h=true := by simpa only [if_pos ⟨ij,jh⟩] using hh
