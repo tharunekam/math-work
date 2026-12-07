@@ -1,0 +1,19 @@
+# Sparse halves in 3,197 full-dimensional neighborhoods of the physical Vega graph
+
+Use the original 16-site adjacency and the 13-site support 24543. The union of the 238 registered signed cones has 4,125 distinct midpoints of pairs of balanced-pentagon corners that lie in one of the same cones. This count includes repeated-corner pairs. Exact fixed-mass box minimization gives a strict unordered half cost below 1/50 at 3,197 distinct centers. At least one such midpoint occurs in 218 of the 238 cones. Every strict midpoint yields a ball on the entire 16-site simplex, including capacities on all three sites missing from the original support.
+
+For a normalized capacity w with a feasible half of energy e below 1/50, put D=1/50−e. Every normalized capacity w' with
+
+    ||w−w'||₁ ≤ (2/3) (1−sqrt(1−12D))
+
+has a half of unordered energy at most 1/50. This neighborhood result holds in every finite simple triangle-free graph. To see it, clip the given half coordinatewise to w'. Let δ be the removed mass. Since both capacity vectors have sum one, δ ≤ ||w−w'||₁/2. The unused capacity of w' has mass 1/2+δ, so choose any refill of mass δ inside it. The surviving half and refill contribute at most (1/2−δ)δ across the two vectors. The unordered energy inside the refill is at most δ²/4. Indeed, on vectors of fixed mass choose an energy maximizer of minimum support. Two nonadjacent positive coordinates can be merged to one along a line on which energy is affine, without reducing the maximum. Thus the minimizing-support maximizer is supported on a clique, which contains at most two sites, and their product is at most δ²/4. Clipping only removes nonnegative edge energy. Consequently the total cost increases by at most δ/2−3δ²/4. This bound increases for δ≤1/3. Substitution of the displayed radius leaves total energy at most 1/50. All radii used here are smaller than 2/3.
+
+For the midpoint giving the largest certified radius, the nonzero coordinates are on original sites (1,3,4,6,7,8,9) with integer masses (2,2,1,2,1,1,1), divided by ten. An attaining half fills sites 4,6,7,8. Its exact energy is 1/100, giving radius (10−2 sqrt(22))/15. This is the largest radius from the stated transfer bound among the enumerated midpoints. No optimality assertion about its surrounding ball is needed.
+
+The numerical replay reads the registered six balanced-hull packets and reconstructs each midpoint in primitive integer coordinates. For each one it enumerates all extreme points of its feasible half box. An extreme half fills a subset of coordinates and has at most one partially filled coordinate. A minimum occurs at such an extreme point because transferring mass between two partially filled coordinates gives a concave quadratic function of the amount moved. Choosing the better extreme of this transfer removes one partial coordinate without increasing cost. Every strict center is stored with the coordinates of a minimizing doubled half and its reduced exact energy. Both the box and the original edge count are checked directly in the final pass. Run `node balanced-pair-neighborhoods.mjs balanced-strict-centers.json` to reproduce the numerical summary and the 3,197 rows.
+
+The two previously certified interpolants also give a continuous radius throughout every balanced-pentagon hull. For a root containing primitive corners v_i of masses S_i, use its two integer halves y_i⁰,y_i¹. Put
+
+    G_ij = 8 S_i S_j − 25 [(y_i⁰)ᵀ A y_j⁰ + (y_i¹)ᵀ A y_j¹].
+
+At normalized convex weights λ, the average energy of the two interpolated halves is exactly 1/50−D(λ), where D(λ)=Σ_ij λ_i λ_j G_ij/(400 S_i S_j). Thus the same full-graph radius applies with D(λ). There are 2,776 strictly positive pair controls across 127 cones, giving 1,371 distinct midpoints already by these fixed interpolants. The best such midpoint has 4D=3/100. The larger set of neighborhoods described above uses direct minimization of the physical halves.
