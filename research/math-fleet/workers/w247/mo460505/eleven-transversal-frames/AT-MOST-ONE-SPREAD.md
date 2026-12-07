@@ -1,0 +1,15 @@
+# At most one invariant spread for a semiregular order-eleven action
+
+**A 2-(66,6,1) design with an order-eleven group acting by translations on six point orbits has at most one invariant parallel class of size eleven.** Equivalently at most one of its thirteen base-block orbits is fully transversal. No coordinate completion exists in any of the 95 hitherto remaining two-transversal matrix classes.
+
+The [previous bound](THREE-TRANSVERSALS.md) excludes three or more transversal orbits. Its final parity argument shows that if two transversal orbits occur, every point layer must have the one-triple profile. Removing the two specified transversals gives the 78,060 labelled numerical matrices and 112 layer-permutation classes described in TWO-TRANSVERSAL-PROGRESS.md. Seventeen classes already have a third transversal. All 95 remaining matrices are in two-matrices.json.
+
+For each remaining matrix the selected anchor pair maximizes the sum of squared rectangle areas. Normalize the two transversal coordinates on the first layer to zero and on the second to 0,1 using the affine action of F11, origins of the two representative blocks, and origins of point layers. Exhaust both 20-state internal layer choices satisfying the pair-difference masks. Every further layer is assigned its two transversal coordinates and its internal profile, then all compatible positions of its occupied cells. The relative shifts in each pairwise difference tiling must agree with the absolute origins already known on the occupied rows. A first occurrence in a row can be translated to origin zero independently of the other rows. The final check, if reached, develops all thirteen base representatives and checks all 2,145 labelled point pairs.
+
+| Matrices | Compatible anchors checked | Attempted new-layer choices | Consistent partial coordinate assignments | Failed new-layer choices | Completed designs | Cutoffs |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 95 | 10,784 | 261,039,924 | 4,246,992 | 260,042,738 | 0 | 0 |
+
+The archived eight two-cover JSON files contain a row for every anchor, with its label, attempts, partial coordinate assignments and failures. The alternative assembler in coordinates-fast.mjs uses the same independent-pair tilings as the original coordinates.mjs, but shares immutable tiles across anchors of one fixed matrix and merges them with the known origins lazily. Run `node two-fast.mjs MATRIX 0 400 cover` to regenerate a whole matrix. The original `two-transversals.mjs` remains available for the same search. Verify the eight stored shards with `node two-cover-receipt.mjs`.
+
+An invariant parallel class consists of eleven blocks. No individual six-block is stabilized by this order-eleven action. Hence an invariant parallel class must be one full block orbit, and its representative has one point in each of the six point orbits. Conversely each such fully transversal block orbit is a parallel class. The statement allows arbitrary other block orbits. The remaining cases with zero or one invariant spread stay open at this checkpoint.
