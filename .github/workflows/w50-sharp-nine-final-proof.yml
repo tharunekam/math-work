@@ -1,0 +1,102 @@
+name: Grade the sharp nine-site proof from source and two representative double-matching roots
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/emit_closed_matching.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/NineThreeRare.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/NineThreeRareSharp.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction/grade_sharp_nine.py'
+      - '.github/workflows/w50-sharp-nine-final-proof.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  proof:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: NineClosedMatching4,NineClosedMatching5
+            name: matching-roots
+            platform: ubuntu-24.04
+          - target: NineThreeRareSharp
+            name: full-proof
+            platform: ubuntu-24.04-arm
+    timeout-minutes: 360
+    steps:
+      - name: Read the authenticated four-colour geometry release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: pinned
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the branch containing the complete local certificate sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/rare-deletions
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine
+      - name: Check out the verified distance-class orientation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9b0f4082b749eab8e2b59e29ab0cdb2521a74843
+          path: edge-orientation
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ScarceColourCover.lean
+      - name: Read the exact physical witness source accepted by Lean
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f3acb80091a33f066e2d5a6c50def25cf5cea686
+          path: witness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Load the pinned Mathlib project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install stock Lean and the exact imported Mathlib objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=pinned/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check all imported finite certificates and the physical endpoint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/red-mask-reduction"
+          packet="$GITHUB_WORKSPACE/pinned/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          python "$src/grade_sharp_nine.py" "$packet" "$RUNNER_TEMP/sharp-nine-proof" "$GITHUB_WORKSPACE/receipt" "$GITHUB_WORKSPACE/edge-orientation/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ScarceColourCover.lean" "$GITHUB_WORKSPACE/witness/research/math-fleet/workers/w50/runs/20261204-erdos132/finite" "${{ matrix.target }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sharp-nine-kernel-${{ matrix.name }}
+          path: receipt
+          if-no-files-found: error
+          retention-days: 45
