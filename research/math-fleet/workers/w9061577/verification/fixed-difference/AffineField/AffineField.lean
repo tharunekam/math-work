@@ -95,7 +95,7 @@ theorem line_field_iff (n u v A B : K) (hs : u≠0 ∨ v≠0)
       · have h' : v+u≠0 ∨ B+A≠0 := by simpa only [add_comm v u, add_comm B A] using hbad
         obtain ⟨z,t,ht⟩ := line_first n v u B A hv h2 h3 h'
         exact ⟨z,t,by linear_combination ht⟩
-    · push_neg at hbad
+    · push Not at hbad
       obtain ⟨hU,hA⟩ := hbad
       obtain ⟨z,hz⟩ : ∃ z : K,f z=n := by simpa [hU,hA] using h
       have hb : B=-A := by linear_combination hA
