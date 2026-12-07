@@ -18,10 +18,10 @@ For a degree r dividing E, any k,l divisible by r give 1+m·2^k·3^l=1+z^r with 
 
 For a tile k=a+Tu, l=b+Tv, let q^j be the remaining order of an ordinary affine character after division by gcd(n,T). The checker handles j=1 and j=2. A character of order q yields a line in (u,v) modulo q. An active character of order q² projects to a line in the same plane. Above every point of its projection, exactly one q-th of the q² lifts satisfy it. This follows from the residual primitive linear equation in the next two q-adic digits: at least one coefficient is a unit modulo q. If A is the cardinality of the exact union of the ordinary q-lines and B is the union size after also including the projected q²-lines, the conditional density protected by this field is at least (q*A+B−A)/q³. A projected point already in A needs no further factor. All primary coordinates and the exterior q are independent after the coarse tile is fixed. The remaining arithmetic and upward rounding are as in the companion whole-plane replay.
 
-Run `node stripe_720_power_centers.mjs 2520` for the largest numerical interval certificate. Use `node stripe_720_power_centers.mjs 2520 --ordinary` to replay the 87.1842% bound for the original unshifted construction. To replay the CRT roots from the full authenticated 7,735 ordinary rows, export them from the existing stripe verifier with the following commands in this directory. Each run of the Python exporter also verifies its original CRT and stripe receipts.
+Run `node stripe_720_power_centers.mjs 2520` for the largest numerical interval certificate. Use `node stripe_720_power_centers.mjs 2520 --ordinary` to replay the 87.1842% bound for the original unshifted construction. To replay the CRT roots from the full authenticated 7,735 ordinary rows, export them from the existing stripe verifier with the following commands in this directory. The phase exporter reconstructs the independently authenticated prefix and subsequent six phase files, verifies the sorted roster SHA256, and writes the exact ordinary rows.
 
 ```sh
-python -c 'import json; from stripe_720_cross_cell_54 import main; json.dump(main()[1],open("/tmp/w9061574-7735-ordinary.json","w"))'
+python stripe_720_power_centers_export.py /tmp/w9061574-7735-ordinary.json
 node stripe_720_power_centers.mjs --roots /tmp/w9061574-7735-ordinary.json
 ```
 
