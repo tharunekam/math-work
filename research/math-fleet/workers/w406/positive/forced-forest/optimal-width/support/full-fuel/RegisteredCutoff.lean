@@ -73,6 +73,15 @@ private theorem priced_of_loss {p : ℕ} {ps : List ℕ}
     apply lost
     exact edgeAt edges (Finset.mem_powerset.mpr sub) positive three power value lower above prime outside
 
+/-- Interpret a lost arithmetic edge as an upper bound on every valid
+cutoff at the same original priced state. -/
+theorem priced_at_derivation_loss {p : ℕ} {ps : List ℕ}
+    (admissible : 1 ≤ twos (p+1) ∧ 2^(twos (p+1)) ≤ p+1 ∧
+      p ∉ ({23,137,547} : Finset ℕ))
+    (loss : EdgeLoss (fun s => Derives s.remaining s.floor s.threes s.scale s.support) p ps) :
+    PricedCut p ps :=
+  priced_of_loss admissible loss
+
 private theorem mapWithin {A B : ℕ → List ℕ → Prop} :
     ∀ {xs : List ℕ}, Within A xs →
       (∀ p ∈ xs, ∀ tail, A p tail → B p tail) → Within B xs
