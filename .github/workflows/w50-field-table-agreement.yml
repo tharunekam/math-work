@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenCatalogueClosure.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenClassifiedWords.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenThirteenResiduals.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenTwoRare.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenSixResiduals.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/exceptional-lean/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldExceptional*.lean
@@ -302,7 +303,7 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Prove the conditional eleven-site theorem for arbitrary plane configurations
+      - name: Prove the two rare distances theorem for arbitrary eleven-point planar sets
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -330,5 +331,5 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-eleven-thirteen-residuals
+          name: w50-eleven-two-rare
           path: receipt/

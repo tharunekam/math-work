@@ -140,15 +140,18 @@ def main():
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*targets],cwd=local,env=env,check=True)
     from order_proof_modules import DIRECTORIES, order
     compiled = {path.stem for folder in [fields,compact,*imports,local] for path in folder.glob("*.olean")}
-    paths = order(packet, ["ElevenSixResiduals"], compiled, (*DIRECTORIES,"certificates/eleven-core/exceptional-lean"))
+    paths = order(packet, ["ElevenTwoRare"], compiled, (*DIRECTORIES,"certificates/eleven-core/exceptional-lean"))
     for source in paths:
         shutil.copyfile(source, local/source.name)
     subprocess.run([sys.executable,str(packet/"checks/grade-eleven-fields.py"),*[p.stem for p in paths]],
                    cwd=local,env=env,check=True)
-    for name in [*targets,"ElevenSixResiduals"]:
+    for name in [*targets,"ElevenSixResiduals","ElevenTwoRare"]:
         shutil.copyfile(local/(name+".lean"), receipt/(name+".lean"))
         shutil.copyfile(local/(name+".olean"), receipt/(name+".olean"))
-    print("Verified the reduction to eleven exact exceptional six-site words.", flush=True)
+    final = json.loads((receipt/"ElevenTwoRare.json").read_text())
+    if not final["clean"] or final["exit_status"] or final["axiom_reports"] != 1:
+        raise ValueError("missing complete axiom report for the eleven-point theorem")
+    print("Verified Erdos132.ElevenPoints.two_rare for arbitrary eleven-point planar sets.", flush=True)
 
 if __name__ == "__main__":
     main()
