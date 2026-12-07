@@ -1,1 +1,0 @@
-The active signed angular residual lies entirely inside scalar intervals closed by the original finite assignment graph. Every word in this prefix therefore passes the energy-36 inequality. Node run.js --full-inputs reruns the pinned numerical engines.

@@ -1,1 +1,0 @@
-The disjoint subtree inventory exhausts the entire indicated prefix on every listed original scalar cell. Each terminal uses the stock graph, with its own original angular and supporting-plane inputs. The complement in variance is checked separately in the parent signed comparison.
