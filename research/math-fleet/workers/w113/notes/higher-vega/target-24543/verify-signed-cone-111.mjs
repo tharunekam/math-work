@@ -8,6 +8,7 @@ import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
 import {physicalAdj} from '../capacity-price-cones/generate-price-forest.mjs';
 import {pentagonParts} from './weighted-pentagon-menu.mjs';
 import {verifyExclusions} from './verify-physical-equality-contact.mjs';
+import {boundaryChecks} from './physical-support-and-contact.mjs';
 import {diagonalEquality,schurEqualityDirections} from './signed-contact-contraction.mjs';
 
 const get=p=>JSON.parse(readFileSync(new URL(p,import.meta.url)));
@@ -52,3 +53,8 @@ const signed=charts.filter(c=>c.signed||c.schur);assert.equal(signed.length,2);
 assert.deepEqual(signed[0].vertices.map(v=>v.join(',')).sort(),signed[1].vertices.map(v=>v.join(',')).sort());
 assert.ok(signed.every(c=>c.nonbalanced.length===0&&c.vertices.length===17));
 console.log(JSON.stringify({node:process.version,upper:verdict,equality:totals,signed_facets:signed.map(c=>c.size)}));
+
+const fold=boundaryChecks(),physicalNeighborhood=P.sites.map(i=>P.sites.reduce((m,j,k)=>m|((A[i]>>j&1)<<k),0)),proved=fold.supportCensus(physicalNeighborhood);
+assert.deepEqual(caseFile.summary.filter(c=>c.boundary).map(c=>c.chart),[6,11]);
+const full=[6,11].map(i=>fold.checkContact(charts[i],proved.known,physicalNeighborhood));
+console.log(JSON.stringify({original:111,full_equality:full}));
