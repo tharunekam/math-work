@@ -1,0 +1,54 @@
+name: W402 packed symmetric graph roots and cutoff headers
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths: ['.github/workflows/w402-symmetric-root-kernel.yml']
+permissions:
+  contents: read
+jobs:
+  root:
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      PYTHONUTF8: '1'
+    steps:
+      - name: Check out the fixed 21-vertex certificate and original copy checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d3b632da883fd9dcbf80978d4d7686b12eff58cc
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/rows
+            research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/root
+      - name: Compare all directed matrix entries from the two actual Lean files
+        run: |
+          mkdir -p result
+          node evidence/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/rows/check-layout.mjs | tee result/physical.json
+      - name: Verify and unpack the original native Lean release
+        run: |
+          set -euo pipefail
+          brew install zstd
+          mkdir -p replay/receipts
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c | tee replay/receipts/toolchain-archive.log
+          mkdir -p "$RUNNER_TEMP/w402-pinned-lean"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP/w402-pinned-lean"
+          lean_bin="$RUNNER_TEMP/w402-pinned-lean/lean-4.33.1-darwin_aarch64/bin"
+          test -x "$lean_bin/lean"
+          printf 'W402_LEAN_BIN=%s\n' "$lean_bin" >> "$GITHUB_ENV"
+          printf '%s\n' "$lean_bin" >> "$GITHUB_PATH"
+          rm "$archive"
+      - name: Check structural proofs and compare every original root and header
+        run: python3 -I evidence/research/math-fleet/workers/w402/unseeded-pair/memo/positive-subgraphs/matrix-relabel/rows/check.py
+      - name: Preserve the original per-declaration kernel evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-root-transport-d3b632da
+          retention-days: 30
+          path: |
+            result
+            replay/receipts/toolchain-archive.log
