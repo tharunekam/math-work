@@ -1,4 +1,4 @@
-# The sharp upper limit for the error in the weighted upper-half estimate
+# The asymptotic size of the optimal error in the weighted upper-half estimate
 
 For an integer \(r\ge3\), let \(C^*(r)\) be the least nonnegative integer \(C\) such that the following holds for all integers \(m\ge0\). Put \(N=(r+1)m\). Suppose \(A\subseteq\{1,\ldots,N\}\) and no \(a\in A\) divides a sum of \(r\) strictly larger members of \(A\), with repetitions allowed. Then
 \[
@@ -7,7 +7,7 @@ For an integer \(r\ge3\), let \(C^*(r)\) be the least nonnegative integer \(C\) 
 Let \(p_i\) be the \(i\)-th prime, \(P_0=1\), \(P_k=\prod_{i=1}^k p_i\), and \(\kappa(x)=\max\{k:P_k\le x\}\). Then
 \[
  C^*(r)\le (r+1)(\kappa(r)+102),\qquad
- \limsup_{r\to\infty}\frac{C^*(r)\log\log r}{r\log r}=1.
+ \lim_{r\to\infty}\frac{C^*(r)\log\log r}{r\log r}=1.
 \]
 The upper inequality applies at every arity allowed by the registered H1 statement. The limit concerns the unrestricted sequence of arities. This note gives a mathematical proof. The independent Lean replay on the worker branch establishes H1 with its earlier quadratic error.
 
@@ -42,12 +42,27 @@ This prime cannot be selected a second time. All subsequent surviving elements h
 
 After \(j\) deletions the running modulus is at least the product of the \(j\) different selected primes, hence at least \(P_j\). If there are \(j\ge1\) deletions, immediately before the last one \(P_{j-1}\le L<(r+2)/2\le r\), so \(j\le\kappa(r)+1\). Each restored point raises \(W\) by at most \(r+1\). Adding the terminal bound \(101(r+1)\) proves the claimed upper inequality.
 
-## A matching sequence of arities
+## A matching lower bound at every sufficiently large arity
 
-For each \(k\), set \(L=P_k\) and choose by the Chinese remainder theorem an integer \(r_k\) in \((2L,3L]\) satisfying \(r_k\equiv-P_{i-1}\pmod{p_i}\) for each \(1\le i\le k\). Write \(r=r_k\), take \(m=1\), and take
+Fix an arbitrary sufficiently large integer \(r\), and let
 \[
- a_i=r-L+P_{i-1},\qquad A=\{a_1,\ldots,a_k\}.
+ k=\left\lfloor\frac{\log(r/3)}{\log(4\log r)}\right\rfloor.
 \]
-These are distinct, increasing integers in \(((r+1)/2,r]\), with zero terminal count. The prime \(p_i\) divides \(a_i\), but every larger \(a_j\) is congruent to \(r\) modulo \(p_i\). A sum of \(r\) such terms is congruent to \(r^2\not\equiv0\pmod{p_i}\); \(p_i\nmid r\) follows from the defining congruence. Therefore \(A\) is admissible and \(C^*(r_k)\ge(r_k+1)k-r_k\). For all large \(k\), the next prime exceeds 3, giving \(P_k\le r_k<P_{k+1}\) and \(\kappa(r_k)=k\).
+By the prime number theorem the interval \([\log r,4\log r]\) contains \((3+o(1))\log r/\log\log r\) primes. At most \(\log r/\log\log r\) of these divide \(r\), since their product divides \(r\) and each is at least \(\log r\). Choose \(k\) distinct remaining primes \(q_1,\ldots,q_k\). Their product \(P\le(4\log r)^k\le r/3\).
 
-The upper bound and this sequence give \(\limsup C^*(r)/((r+1)\kappa(r))=1\). Finally \(\log P_k\sim k\log k\) by the prime number theorem, so \(\kappa(r)\sim\log r/\log\log r\). This proves the stated upper limit. [Primorials](https://mathworld.wolfram.com/Primorial.html) · [Prime number theorem](https://mathworld.wolfram.com/PrimeNumberTheorem.html)
+Take \(m=1\). For each \(i\), the Chinese remainder theorem supplies a class modulo \(P\) that is zero modulo \(q_i\) and one modulo every other \(q_j\). The integer interval \(((r+1)/2,r]\) contains at least \(P\) consecutive integers. Choose \(x_i\) there in the prescribed class. Their residue profiles make the \(x_i\) distinct. For the divisor \(x_i\), every strictly larger member of \(A=\{x_1,\ldots,x_k\}\) is \(1\bmod q_i\). Every sum of \(r\) such terms, with repetitions allowed, is \(r\not\equiv0\bmod q_i\). As \(q_i\mid x_i\), the set is admissible. All \(k\) points are in the upper half and none is above \(r\). Consequently
+\[
+ C^*(r)\ge(r+1)k-r,\qquad k\sim\frac{\log r}{\log\log r}.
+\]
+
+The prime number theorem also gives \(\log P_j\sim j\log j\) for the products of the first \(j\) primes, hence \(\kappa(r)\sim\log r/\log\log r\). The lower bound and the preceding upper bound now give the full limit \(1\). In fact the maximum excess with **\(m=1\) alone** is asymptotic to \(C^*(r)\). [Primorials](https://mathworld.wolfram.com/Primorial.html) · [Prime number theorem](https://mathworld.wolfram.com/PrimeNumberTheorem.html)
+
+## An exact extremum on an infinite sequence
+
+For \(m=1\), write \(n=|A\cap((r+1)/2,r+1]|\). Whenever at least three points remain, the minimum \(a\le r\) and its stabilizer index \(q\le a\le r\). Thus the one-class deletion and its distinct-prime argument apply. Run the deletion until two points remain. Their positive difference is a multiple of the accumulated modulus and is at most \(\lfloor r/2\rfloor\). For \(n\ge2\), this proves \(P_{n-2}\le\lfloor r/2\rfloor\), or \(n\le\kappa(\lfloor r/2\rfloor)+2\).
+
+This upper bound is attained with zero points in the terminal block on the following sequence. Set \(L=P_k\), \(k\ge1\). Choose \(r\) by the Chinese remainder theorem in \((4L,5L]\), with \(r\equiv-P_{i-1}\pmod{p_i}\) for \(1\le i\le k\). Take the points
+\[
+ r-2L+P_0,\quad r-2L+P_1,\quad\ldots,\quad r-2L+P_{k-1},\quad r-L,\quad r .
+\]
+They increase and lie strictly above \((r+1)/2\). For the \(i\)-th of the first \(k\) points, \(p_i\) divides it and every larger point is \(r\bmod p_i\), blocking every sum of \(r\) larger terms since \(r^2\not\equiv0\bmod p_i\). The only larger point for \(r-L\) is \(r\); \(r-L>1\) and \(\gcd(r-L,r)=\gcd(L,r)=1\), so \(r-L\) cannot divide \(r^2\). The largest point has no larger member. Finally \(P_k\le\lfloor r/2\rfloor<P_{k+1}\) because \(p_{k+1}\ge3\). The exact maximum weighted excess at these pairs \((r,m=1)\) is therefore \((k+2)(r+1)-r\).
