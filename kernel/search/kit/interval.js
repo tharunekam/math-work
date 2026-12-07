@@ -1,1 +1,0 @@
-module.exports=function interval(raw,low,high){if(!Number.isSafeInteger(low)||!Number.isSafeInteger(high)||low<0||high<low||high>711643)throw Error('variance interval');return {...raw,cuts:raw.cuts.filter(r=>r[1]>=low&&r[0]<=high).map(r=>[Math.max(low,r[0]),Math.min(high,r[1]),...r.slice(2)])};};
