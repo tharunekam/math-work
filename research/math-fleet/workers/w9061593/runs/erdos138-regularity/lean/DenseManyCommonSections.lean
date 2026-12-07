@@ -35,10 +35,11 @@ theorem dense_many_common_sections {X Y : Type*} [Fintype X] [Fintype Y]
   rw [sum_add_distrib,← sum_mul,hb] at tot
   simp only [sum_const,card_univ,nsmul_eq_mul] at tot
   have popular : β/2*nx ≤ H.card := by
-    apply (le_of_mul_le_mul_right _ yp)
+    by_contra! smaller
+    have contradiction := mul_lt_mul_of_pos_right smaller yp
     change β*nx*ny ≤ ∑ x:X, ((N x).card:ℝ) at mass
     change (∑ x:X, ((N x).card:ℝ)) ≤ nx*(β/2*ny)+(H.card:ℝ)*ny at tot
-    linarith only [mass,tot]
+    linarith only [mass,tot,contradiction]
   obtain ⟨T,U,num,_,lower,all⟩ := many_distinct_common_sections H N s cap
     (fun x hx => (mem_filter.mp hx).2) r hr
   have lower' : (H.card:ℝ)*(s.descFactorial r:ℝ) ≤ U.card*((Fintype.card Y).descFactorial r:ℝ) :=
