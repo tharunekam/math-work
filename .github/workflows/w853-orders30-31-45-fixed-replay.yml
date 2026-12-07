@@ -1,0 +1,44 @@
+name: W853 order 30, 31 and 45 certificate replay
+on:
+  push:
+    branches: [research/math-fleet/w853]
+    paths: ['.github/workflows/w853-orders30-31-45-fixed-replay.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: order30, directory: arithmetic/column-block-capacity/order30/fitted-energy-duals, command: verify.cjs}
+          - {name: order31, directory: arithmetic/order31/explicit-pairs-through-2-8, command: run.js}
+          - {name: order45-full, directory: arithmetic/order45/cases-through-18-and-from-88, command: run.js}
+          - {name: order45-E12, directory: arithmetic/order45/cases-through-18-and-from-88, command: run.js, shard: '12'}
+          - {name: order45-high, directory: arithmetic/order45/cases-through-18-and-from-88, command: run.js, shard: high}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w853/${{ matrix.directory }}
+      - name: Replay the original numerical certificates
+        env:
+          CERTIFICATE: research/math-fleet/workers/w853/${{ matrix.directory }}
+          CHECKER: ${{ matrix.command }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd "$CERTIFICATE"
+          node --version
+          args=("$CHECKER")
+          if [[ "$SHARD" == 12 ]]; then args+=(--shard 12 --full-inputs); fi
+          if [[ "$SHARD" == high ]]; then args+=(--shard high); fi
+          node "${args[@]}" | tee "$RUNNER_TEMP/certificate.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w853-${{ matrix.name }}
+          path: ${{ runner.temp }}/certificate.log
