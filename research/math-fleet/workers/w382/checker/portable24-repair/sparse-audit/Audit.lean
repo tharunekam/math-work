@@ -1,0 +1,9 @@
+import SparseListed
+import BalancedCrossing
+#print axioms OMA.Erdos142Dense24.SparseEnumeration.merge_supported
+#print axioms OMA.Erdos142Dense24.SparseEnumeration.pairs_supported
+#print axioms OMA.Erdos142Dense24.SparseEnumeration.collect_supported
+#print axioms OMA.Erdos142Dense24.SparseEnumeration.mem_of_sparse
+#print axioms Erdos142Interval90.BalancedCrossing.impossible
+#print axioms Erdos142Interval90.BalancedCrossing.forced_omission
+#print axioms Erdos142Interval90.BalancedCrossing.rejects

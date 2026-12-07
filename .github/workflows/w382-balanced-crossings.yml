@@ -1,0 +1,80 @@
+name: Verify disjoint progressions and every single deletion on the balanced interval census
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-balanced-crossings.yml'
+      - 'research/math-fleet/workers/w382/census/balanced21/check_erasure_kernel.py'
+      - 'research/math-fleet/workers/w382/census/balanced21/deletion-crossings.tsv'
+      - 'research/math-fleet/workers/w382/census/balanced21/CrossingData.lean'
+      - 'research/math-fleet/workers/w382/census/balanced21/CrossingErasure.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/census/balanced21
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Restore stock Lean and check both source heads
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = ea256c557a19175ef7970286c71faa34f7479641
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "LEAN=$PWD/lean-4.33.1-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Recheck domain identity and the arithmetic-progressions model
+        run: |
+          set -euo pipefail
+          package="$PWD/current/research/math-fleet/workers/w382/census/balanced21"
+          mkdir kernel
+          cp prior/research/math-fleet/workers/w128/IntervalSearch.lean "$package/CrossingData.lean" "$package/CrossingErasure.lean" kernel/
+          cd kernel
+          export LEAN_PATH="$PWD"
+          "$LEAN" --version | tee lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 lean-version.txt
+          for module in IntervalSearch CrossingData CrossingErasure; do
+            printf '%s\n' "$LEAN -DwarningAsError=true -j1 --json -o $module.olean $module.lean" > "$module.command"
+            "$LEAN" -DwarningAsError=true -j1 --json -o "$module.olean" "$module.lean" >"$module.jsonl" 2>"$module.stderr"
+            test ! -s "$module.stderr"
+            jq -se 'all(.[]; .severity == "information")' "$module.jsonl"
+          done
+          grep -F "CrossingData.exclusion" CrossingErasure.jsonl
+          echo "$GITHUB_SHA" >worker-commit.txt
+          python3 "$package/verify_erasure.py"
+      - name: Verify all seventy kernel modules and join their conclusions
+        run: |
+          set -euo pipefail
+          package="$PWD/current/research/math-fleet/workers/w382/census/balanced21"
+          python3 "$package/check_erasure_kernel.py" kernel "$LEAN" checked
+          test -s checked/BalancedErasureCatalogue.olean
+          python3 - <<'PY'
+          import json,pathlib
+          out=pathlib.Path('checked')
+          pages=[json.loads(p.read_bytes()) for p in sorted(out.glob('CrossingPage*.json'))]
+          domain=[n for p in pages for n in range(*p['extra'])]
+          assert domain==list(range(4433)) and all(p['exit_status']==0 for p in pages)
+          final=json.loads((out/'BalancedErasureCatalogue.json').read_bytes())
+          assert final['exit_status']==0 and any(k.endswith('.after_one_deletion') for k in final['axioms'])
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-balanced-crossings-${{ github.sha }}
+          path: |
+            checked/
+            kernel/
+          if-no-files-found: error
+          retention-days: 30
