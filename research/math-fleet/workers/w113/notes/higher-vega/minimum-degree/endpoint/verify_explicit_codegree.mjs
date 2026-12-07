@@ -6,7 +6,7 @@ function replay(maxOrder = 7) {
   for (let n=2; n<=maxOrder; n++) {
     const all = (1<<n)-1;
     const out = {n, labelled_triangle_free:0, maximal:0, weighted_graphs:0, shattered_sets:0,
-      weighted_shattered_systems:0, distinct_neighbourhood_pairs:0, low_codegree_triples:0};
+      weighted_shattered_systems:0, distinct_neighbourhood_pairs:0, low_codegree_triples:0,covered_neighbourhoods:0};
     const examine = rows => {
       out.labelled_triangle_free++;
       for (let i=0;i<n;i++) for (let j=0;j<i;j++) {
@@ -40,6 +40,9 @@ function replay(maxOrder = 7) {
             const reassignTimes3=sum(core.map(x=>Math.max(0,W-3*mass[x])));
             const degreeLoss=Math.max(0,W-3*minDeg);
             require(reassignTimes3<=3*degreeLoss+3*a,'equitable reassignment');
+            const omitted=W-mass[core[0]|core[1]|core[2]];
+            require(omitted<=degreeLoss+a,'three independent sets cover all but the codegree and degree deficits');
+            out.covered_neighbourhoods++;
             out.low_codegree_triples++;
           }
         }
@@ -74,16 +77,20 @@ function replay(maxOrder = 7) {
     };
     visit([],0);byOrder.push(out);
   }
-  for(let h=1n;h<=882n;h++) require((1n<<(14n*h))>24n*h,'packing start');
-  const cDen=10n**265n, small=10n**270n;
-  require(3n*(small/cDen+1n)<small/10n**264n,'small codegree to equitable');
-  require((2n*cDen-1n).toString(2).length===882,'ceiling log2');
-  require(32n*882n*cDen<3n*10n**269n,'decimal shortcut');
-  require(2n*10n**227n+1n<10n**228n,'total cyclic deletion');
-  require(4n*10n**227n+3n<10n**228n,'cyclic mean shortfall');
+  for(let h=1n;h<=431n;h++) require((1n<<(14n*h))>24n*h,'packing start');
+  const cDen=2n**430n, small=10n**270n;
+  require((2n*cDen-1n).toString(2).length===431,'ceiling log2');
+  require(10n**130n<4n*cDen&&cDen<3n*10n**129n,'binary to decimal brackets');
+  require(2n**100n<10n**31n,'decimal log2');
+  require(24n*431n*3n*10n**129n*31n<100n*10n**133n,'decimal shortcut');
+  require(64n*(4n*cDen+small)*10n**129n<27n*cDen*small,'tripartite cube root');
+  require((3n*cDen+small)*10n**128n<cDen*small,'uncovered');
+  require(450n*10n**83n+1n<451n*10n**83n,'pointwise cyclic deletion');
+  require(451n*10n**225n+1n<452n*10n**225n,'total cyclic deletion');
+  require(904n*10n**225n+1n<1000n*10n**225n,'cyclic mean shortfall');
   return {format:1, independent_data:'all labelled simple triangle-free graphs by independent-neighborhood vertex extension',by_order:byOrder,
-    packing_comparison:'2^(14h)>24h for every 1<=h<=882; also follows for every h>=1 by induction',
-    c:'10^-265',u:'10^265',h:882,M:'2^(16*u*h)',D_M:'ceil((M+1)^((M+1)/2))',g:'min(10^-270,1/(12000000*D_M))',kappa:'g^2/16',single_decimal_floor:'10^(-10^(10^269))'};
+    packing_comparison:'2^(14h)>24h for every 1<=h<=431; also follows for every h>=1 by induction',
+    c:'2^-430',u:'2^430',h:431,M:'2^(16*u*h)',D_M:'ceil((M+1)^((M+1)/2))',g:'min(10^-270,1/(12000000*D_M))',kappa:'g^2/16',single_decimal_floor:'10^(-10^(10^133))'};
 }
 
 console.log(JSON.stringify(replay(), null, 2));
