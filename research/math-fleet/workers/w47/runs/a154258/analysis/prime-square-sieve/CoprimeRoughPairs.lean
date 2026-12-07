@@ -87,20 +87,20 @@ theorem many_coprime_pairs (B K : ℕ) :
       ∀ (k : ℕ), k < K → CoprimePairWitness B m ((k + 1) * L + 2) t := by
   let H := max B 2
   let Q := H.factorial
-  haveI : NeZero Q := ⟨Nat.factorial_ne_zero _⟩
+  have : NeZero Q := ⟨Nat.factorial_ne_zero _⟩
   obtain ⟨T,hT,yMod⟩ := one_progression Q
   let t := 1 * T + 2
   have ti : 2 < t := by dsimp [t]; omega
   have hy : 1 < Nat.fib t := by simpa using (Nat.fib_lt_fib (m := 2) (by decide)).2 ti
   let D := Nat.fib t ^ 2 - 1
-  have hD : 0 < D := by dsimp [D]; nlinarith
-  haveI : NeZero D := ⟨Nat.ne_of_gt hD⟩
+  have hD : 0 < D := Nat.sub_pos_of_lt (show 1 < Nat.fib t ^ 2 by nlinarith)
+  have : NeZero D := ⟨Nat.ne_of_gt hD⟩
   obtain ⟨L,hL,xMod⟩ := one_progression D
   refine ⟨t,L,Nat.fib (K * L + 2) + Nat.fib t ^ 2,ti,hL,?_⟩
   intro m hm hmSize k hk
   let i := (k + 1) * L + 2
   have pos := Nat.mul_pos (Nat.succ_pos k) hL
-  have ti' : 2 < i := by dsimp [i]; omega
+  have ti' : 2 < i := Nat.add_lt_add_right pos 2
   have hx : 1 < Nat.fib i := by simpa using (Nat.fib_lt_fib (m := 2) (by decide)).2 ti'
   have si := Nat.fib_mono (Nat.add_le_add_right (Nat.mul_le_mul_right L (Nat.succ_le_of_lt hk)) 2)
   have siz : Nat.fib i + Nat.fib t ^ 2 ≤ m := (Nat.add_le_add_right si _).trans hmSize

@@ -44,16 +44,18 @@ theorem square_of_lucas_divisor {p u : ℕ} [Fact p.Prime] (pLarge : 4 < p)
   rcases Nat.even_or_odd u with he | ho
   · simp only [pow_succ (-1 : ZMod p) u, he.neg_one_pow, one_mul]
     rw [he.neg_one_pow,mul_one] at norm
-    field_simp [unitF] <;> linear_combination - norm
+    field_simp [unitF]
+    linear_combination - norm
   · simp only [pow_succ (-1 : ZMod p) u, ho.neg_one_pow, neg_mul_neg, one_mul]
     rw [ho.neg_one_pow,mul_neg_one] at norm
-    field_simp [unitF] <;> linear_combination norm
+    field_simp [unitF]
+    linear_combination norm
 
 /-- A single quadratic nonresidue test excludes every center return in the allowed height range. -/
 theorem quadratic_condition {p s a : ℕ} (hp : p.Prime) (pLarge : 4 < p) (pos : 0 < a)
     (height : Nat.fib (2 * a) < p) (same : Nat.fib (s + 4 * a) ≡ Nat.fib s [MOD p]) :
     ∃ w : ZMod p, w ^ 2 = (-1 : ZMod p) ^ (s + 1) * 5 := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨w,hw⟩ := square_of_lucas_divisor pLarge (lucas_of_return hp pos height same)
   refine ⟨w,?_⟩
   rw [show s + 2 * a + 1 = s + 1 + 2 * a by omega,pow_add,(even_two_mul a).neg_one_pow,mul_one] at hw
