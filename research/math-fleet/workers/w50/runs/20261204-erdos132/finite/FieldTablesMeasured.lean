@@ -7,6 +7,23 @@ open Erdos132.FieldSpoke (Model)
 open Erdos132.FieldSpoke.PlaneFrame
 open Erdos132.FieldQuota (Root)
 
+theorem word_injective_from_certificate (sites : Finset Plane) {m : Model} {x : Nat → Plane}
+    {s t D : ℝ} (pos : 0<s) (chart : Chart m s t x) (four : m.palette.length=4)
+    (site : ∀ p∈sites, Exterior m s t D x p) (core : 0<m.n)
+    {special : Option (Nat × Nat)} (cover : FieldSpoke.AnchorCover.check m special=true)
+    (bind : FieldSpoke.AnchorCover.binding m special=true) :
+    Set.InjOn (physicalWord m s t x) (sites : Set Plane) := by
+  have mode : special=none ∨ (special=some (2,3) ∧ FieldSpoke.AnchorCover.SpecialShape m) :=
+    of_decide_eq_true bind
+  have ordinary : FieldSpoke.AnchorCover.marked special 0 0=false := by
+    rcases mode with e|⟨e,_⟩ <;> simp [FieldSpoke.AnchorCover.marked,e]
+  obtain ⟨i,j,k,_,ij,jk,kn,_,_,_,_,_,_,nz⟩ :=
+    FieldSpoke.AnchorCover.select cover core core ordinary
+  have jn : j<m.n := by omega
+  have ineq : i<m.n := by omega
+  exact injective_physical_word sites pos four site ineq jn kn
+    (noncol_of_field chart ineq jn kn nz)
+
 theorem exclude_measured_extension (sites : Finset Plane) (outside : List Nat)
     (nonempty : sites.Nonempty) (m : Model) (q : Root) (x : Nat → Plane)
     {s t D : ℝ} (positive : 0<s) (fieldOK : m.check=true) (quotaOK : q.check=true)
@@ -30,19 +47,10 @@ theorem exclude_measured_extension (sites : Finset Plane) (outside : List Nat)
   obtain ⟨p,hp⟩ := nonempty
   obtain ⟨i,hin,_⟩ := (site p hp).hit
   have core : 0<m.n := by omega
-  have mode : special=none ∨ (special=some (2,3) ∧ FieldSpoke.AnchorCover.SpecialShape m) :=
-    of_decide_eq_true bind
-  have ordinary : FieldSpoke.AnchorCover.marked special 0 0=false := by
-    rcases mode with e|⟨e,_⟩ <;> simp [FieldSpoke.AnchorCover.marked,e]
-  obtain ⟨i,j,k,_,ij,jk,kn,_,_,_,_,_,_,nz⟩ :=
-    FieldSpoke.AnchorCover.select cover core core ordinary
-  have jn : j<m.n := by omega
-  have ineq : i<m.n := by omega
   have coeff := FieldSpoke.AnchorCover.coefficients cover
   let chart : Chart m s t x := ⟨positive.ne',root,irreducible,realizes,coeff.1,
     fun g hg => (coeff.2 g hg).1,fieldOK⟩
-  have inject := injective_physical_word sites positive four site ineq jn kn
-    (noncol_of_field chart ineq jn kn nz)
+  have inject := word_injective_from_certificate sites positive chart four site core cover bind
   rcases e : q.anchor with ⟨a,b,c⟩
   rw [e] at bounds
   obtain ⟨an,bn,cn⟩ := bounds
@@ -54,3 +62,5 @@ theorem exclude_measured_extension (sites : Finset Plane) (outside : List Nat)
 
 end Erdos132.FieldTables
 #print axioms Erdos132.FieldTables.exclude_measured_extension
+
+#print axioms Erdos132.FieldTables.word_injective_from_certificate
