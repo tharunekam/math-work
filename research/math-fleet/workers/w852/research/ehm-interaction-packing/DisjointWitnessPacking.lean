@@ -22,7 +22,7 @@ theorem pack_witnesses {V : Type*} (J : Set V) (large witness : Set V → Prop)
     exact (allowable hD).1 B hB)
   refine ⟨M,good.1,good.2,?_⟩
   intro remains
-  obtain ⟨B,sub,⟨x,hx⟩,w⟩ := find _ (fun _ h => h.1) remains
+  obtain ⟨B,sub,⟨x,hx⟩,w⟩ := find (J \ ⋃₀ M) (fun _ h => h.1) remains
   have disj (D : Set V) (hD : D ∈ M) : Disjoint B D :=
     Set.disjoint_left.mpr (fun _ hy hd => (sub hy).2 (mem_sUnion.mpr ⟨D,hD,hd⟩))
   have bigger : ok (insert B M) := by
