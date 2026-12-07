@@ -1,0 +1,58 @@
+name: W117 positive-stencil certificate and signed original AP decoder
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-masked-positive-edge.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8c5fa25cf98c24a387675d3511c4f43495fa2982
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/compile_module.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/shift-paint/
+      - name: Verify the 306 finite mask facts and matched source-bound singleton fast path
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          test "$(git -C source rev-parse HEAD)" = "8c5fa25cf98c24a387675d3511c4f43495fa2982"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          lean --version
+          export GITHUB_SHA=8c5fa25cf98c24a387675d3511c4f43495fa2982
+          inputs="$root/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/small-original-kernels/combined-1942/exterior-three/early-tail/shift-paint/"
+          mkdir "$root/checked"
+          cp "$inputs/"*.lean "$root/checked/"
+          cd "$root/checked"
+          python3 "$root/source/research/math-fleet/workers/w117/ap-only-eight/compile_module.py" CheckedStencil ShiftPaint FastOriginal FastSigned MaskedOriginal MaskedCase0 MaskedCase1 MaskedCase2
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          controls=[]
+          for i,words in enumerate([866,1989,4157]):
+              pair={}
+              for prefix in ["MaskedCase"]:
+                  m=prefix+str(i);r=json.loads(Path(m+".json").read_bytes())
+                  assert r["exit"]==0 and r["object_sha256"] and "'W117"+m+".rejected' depends on axioms:" in r["stdout"]
+                  pair[prefix]=r
+              controls.append({"source_ordinal_words":words,"paired_receipts":pair})
+          Path("masked-canonical-receipts.json").write_text(json.dumps(controls,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-positive-stencils-original-ordinary
+          path: checked/
