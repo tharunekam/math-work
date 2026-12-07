@@ -1,0 +1,65 @@
+name: W48 original positive-count endpoints and modern frequency equivalence
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - .github/workflows/w48-original-endpoint-frequency.yml
+      - research/lefttosolve/Erdos41.erdos_41/upstream/replay_modern_endpoints.py
+      - research/lefttosolve/Erdos41.erdos_41/upstream/LastCountThresholdUpstream.lean
+      - research/lefttosolve/Erdos41.erdos_41/upstream/DirectCubicFrequencyUpstream.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/LastCountThreshold.lean
+      - research/lefttosolve/Erdos41.erdos_41/finite-packing/OriginalCountingArithmetic.lean
+permissions:
+  contents: read
+concurrency:
+  group: w48-original-endpoint-frequency
+  cancel-in-progress: false
+jobs:
+  endpoints:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          fetch-depth: 2
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - name: Prepare pinned Lean and Mathlib
+        run: |
+          set -eu
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«41»'
+      - name: Check the dependency closure and individual theorem axioms
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          python "$GITHUB_WORKSPACE/work/research/lefttosolve/Erdos41.erdos_41/upstream/replay_modern_endpoints.py" \
+            "$GITHUB_WORKSPACE/work" "$GITHUB_WORKSPACE/formal" "$RUNNER_TEMP/w48-endpoint-stage" \
+            "$RUNNER_TEMP/w48-endpoint-receipt.json" "$(elan which lean)"
+      - name: Preserve checker receipts including dependency failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-endpoint-frequency-${{ github.sha }}
+          path: ${{ runner.temp }}/w48-endpoint-receipt.json
+          if-no-files-found: error
+          retention-days: 7
