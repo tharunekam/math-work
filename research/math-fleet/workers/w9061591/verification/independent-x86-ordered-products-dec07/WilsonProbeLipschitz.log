@@ -1,0 +1,29 @@
+WilsonProbeLipschitz.lean:34:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  WilsonFamily.smear ?C ?N ?p ?v ?a - WilsonFamily.smear ?C ?N ?p ?v ?b
+in the target expression
+  ‖C.smear N p v ↑(representative f) - C.smear N p v ↑(representative h)‖ ≤ (2 * ↑j.1 + 1) ^ 8 * dist f h
+
+g : GaugeGroup
+hg : g.IsSimple
+s : ℝ
+hs : 0 ≤ s
+haar : Measure ↥g.image
+hp : IsProbabilityMeasure haar
+hh : haar.IsHaarMeasure
+N p : ℕ
+j : Label
+f h : Block j.1
+C : WilsonFamily g := family g s haar hp hh
+v : Fin 2 → LocalObservable g := fun a => standardizedTrace g s haar (↑(j.2 a)).1 (↑(j.2 a)).2
+⊢ ‖C.smear N p v ↑(representative f) - C.smear N p v ↑(representative h)‖ ≤ (2 * ↑j.1 + 1) ^ 8 * dist f h
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    Fin 2 → LocalObservable g
+  but is expected to have type
+    Fin 2 → C.Token
+  in the application
+    C.smear N p v

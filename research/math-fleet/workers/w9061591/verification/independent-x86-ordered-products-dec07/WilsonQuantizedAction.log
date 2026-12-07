@@ -1,0 +1,18 @@
+WilsonQuantizedAction.lean:36:12: error: Type mismatch: After simplification, term
+  h j i
+ has type
+  @LE.le ℝ Real.instLE ‖↑↑a j i - ↑↑b j i‖ δ
+but is expected to have type
+  @LE.le ℝ Real.instPreorder.toLE ‖X j i‖ δ
+WilsonQuantizedAction.lean:47:4: error: Type mismatch: After simplification, term
+  trace_change a (c⁻¹ * d⁻¹) b c (entries_close hM bc)
+ has type
+  ‖tr (a * (b * (c⁻¹ * d⁻¹))) - tr (a * d⁻¹)‖ ≤ (↑g.n + 1) ^ 2 * (2 / ↑M)
+but is expected to have type
+  ‖tr (a * (b * (c⁻¹ * d⁻¹))) - tr (a * d⁻¹)‖ ≤ D ^ 2 * (2 / ↑M)
+WilsonQuantizedAction.lean:49:4: error: Type mismatch: After simplification, term
+  trace_change 1 d⁻¹ a d (entries_close hM ad)
+ has type
+  ‖tr (a * d⁻¹) - tr 1‖ ≤ (↑g.n + 1) ^ 2 * (2 / ↑M)
+but is expected to have type
+  ‖tr (a * d⁻¹) - tr 1‖ ≤ D ^ 2 * (2 / ↑M)

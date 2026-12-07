@@ -1,0 +1,4 @@
+import WilsonPatchWeakLimit
+#print axioms W9061591.WilsonFreeEnergy.weak_dirac_of_concentration
+#print axioms W9061591.WilsonFreeEnergy.patch_law_weak_limit
+#print axioms W9061591.WilsonFreeEnergy.continuous_patch_expectation
