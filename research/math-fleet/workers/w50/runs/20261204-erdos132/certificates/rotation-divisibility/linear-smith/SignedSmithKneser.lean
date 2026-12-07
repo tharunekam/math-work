@@ -30,7 +30,7 @@ theorem difference_eq_univ (S : Finset G) (zero_mem : (0 : G) ∈ S)
     (spans : AddSubgroup.closure (S : Set G) = ⊤)
     (cap : ∀ H : AddSubgroup G,
       let B := S.image (QuotientAddGroup.mk' H)
-      2 ≤ B.card → (B-B).card + 3 ≤ 2*B.card) :
+      2 ≤ B.card → (B-B).card + 2 ≤ 2*B.card) :
     S-S = univ := by
   classical
   let D := S-S
@@ -48,7 +48,7 @@ theorem difference_eq_univ (S : Finset G) (zero_mem : (0 : G) ∈ S)
     simpa [ap, two_mul, sub_eq_add_neg] using (Finset.add_kneser B (-B))
   have small : B.card ≤ 1 := by
     by_contra large
-    have hc : (B-B).card+3 ≤ 2*B.card := cap H (by omega : 2 ≤ B.card)
+    have hc : (B-B).card+2 ≤ 2*B.card := cap H (by omega : 2 ≤ B.card)
     omega
   have bz : (0 : G ⧸ H) ∈ B := mem_image.mpr ⟨0,zero_mem,map_zero f⟩
   have contained : (S : Set G) ⊆ H := by
