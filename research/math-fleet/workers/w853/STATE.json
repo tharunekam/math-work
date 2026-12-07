@@ -9,7 +9,7 @@
   "phase": "work",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T04:58:35.817259+00:00",
+  "updated_at": "2026-12-07T05:06:11.261551+00:00",
   "statement": {
     "path": "statements/oeis-a085807.lean",
     "git_blob": "f34e2e9077185fd65147c0ae9cf469920699e411",
@@ -443,9 +443,26 @@
         "declaration": "MathFleet.W853.signed_injection_expansion",
         "universe_count": 0
       },
-      "status": "candidate_awaiting_kernel",
+      "status": "queued",
       "official_root_verdict": null,
-      "independent_small_replay": "lean/research/signed-injection/replay.json"
+      "independent_small_replay": "lean/research/signed-injection/replay.json",
+      "run": 47751658283
+    },
+    "centered_permanent_coefficient": {
+      "request": {
+        "mode": "lemma",
+        "target": "oeis-a085807",
+        "source": "CenteredPermanentCoefficient.lean",
+        "sha256": "a8d4926de149e0b647bcd4d08cc5dbb9070ac9da32606406a35565293c742bcf",
+        "goal": "CenteredPermanentCoefficientExpected.lean",
+        "goal_sha256": "b01459e6323fc9dd9aa19e27da6329ce5955958e07e421ef1806f5fdd27a972a",
+        "declaration": "MathFleet.W853.centered_permanent_coefficient",
+        "universe_count": 0
+      },
+      "status": "candidate_awaiting_kernel",
+      "independent_fraction_replay": "lean/research/permanent-coefficients/root-coefficient-replay.json",
+      "scope": "Exact coefficient of the actual matrix permanent as a signed graph contraction; every k<=n including n=0",
+      "official_root_verdict": null
     }
   },
   "outer_five": {
@@ -1669,6 +1686,13 @@
         "individually_replayed": 23,
         "root_verdict": null
       }
+    },
+    "first_4": {
+      "evidence": "arithmetic/column-block-capacity/order30/hybrid-first-4.json",
+      "covered": "304888344611713860501504000000",
+      "prefixes": 54,
+      "verification": "Every prefix has a complete generated arithmetic replay bound to its bytes. The archive separately verifies disjointness, full factorial mass and hashes.",
+      "root_verdict": null
     }
   },
   "corner_minor_reuse": {
@@ -1840,6 +1864,13 @@
       "evidence": "arithmetic/column-block-capacity/order27/hybrid-first-4.json",
       "covered": "15511210043330985984000000",
       "prefixes": 25,
+      "root_verdict": null
+    },
+    "first_3": {
+      "evidence": "arithmetic/column-block-capacity/order27/hybrid-first-3.json",
+      "covered": "15511210043330985984000000",
+      "prefixes": 25,
+      "verification": "Every prefix has a complete generated arithmetic replay bound to its bytes. The archive separately verifies disjointness, full factorial mass and hashes.",
       "root_verdict": null
     }
   },
@@ -2111,5 +2142,14 @@
     "receipt": "research-notes/asymptotic/reflected-first-cofactors/orders61-64.jsonl",
     "small_subset_comparisons": 819,
     "scope": "natural matrix and first cofactors"
+  },
+  "tagged_gibbs_planes": {
+    "source": "arithmetic/column-block-capacity/tagged-gibbs/tagged.cpp",
+    "proof": "arithmetic/column-block-capacity/tagged-gibbs/proof.md",
+    "independent_small_replay": "arithmetic/column-block-capacity/tagged-gibbs/root-small-replay.json",
+    "tested_reference_matrices": 27,
+    "independent_deletion_minors": 1152,
+    "scope": "Exact band cofactor sums and Gibbs supporting planes for changes in the first six distance bands",
+    "root_verdict": null
   }
 }
