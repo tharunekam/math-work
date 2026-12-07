@@ -100,7 +100,7 @@ def check (catalogue : Catalogue) (g : Graph) (packed : Nat) : Bool := Id.run do
     let c := list[4]!
     let d := list[5]!
     let scope := [a,b,c,d]
-    return list.all (fun x => decide (x<n)) && i!=j && !(edge i j) &&
+    return list.all (fun x => decide (x<n)) && i != j && !(edge i j) &&
       crossTest [i,j] scope (fun x y => x != y) && crossTest [i,j] scope missing &&
       edge a b && edge c d && !(edge a c && edge b d) && !(edge a d && edge b c)
   | 5 =>
