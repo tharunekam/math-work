@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Eliminate exceptional shifts for unrestricted divisors, or obtain a certified stronger structural necessary condition on their Hall witnesses.",
+  "next_mathematical_goal": "Prove any fixed polynomial saving for the pure-prime uniform matching width h(n), which now suffices for a global polynomial saving via the high-order CRT capacity theorem. Alternatively attack unrestricted arbitrary-phase modular expansion or finish finite native certificate replays using the existing kernel receipts.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -1317,5 +1317,134 @@
       "primary_checker_replayed_byte_exact": true
     },
     "limitations": "No local Lean toolchain, no fresh stock verdict, comparison request timed out. Canonical target still absent; raw mergeability unknown, not evidence of conflict. No duplicate or dependent PR filed. Prior CRT-window and short-cycle local archives not recovered in this commit."
+  },
+  "high_order_crt_capacity": {
+    "status": "WRITTEN_PROOF_WITH_EXACT_JS_REPLAY_NOT_LEAN",
+    "immutable_commit": "c1168e9312c5db09f6f7af00bb5faa2d164cb14b",
+    "proof": "erdos711/unrestricted-upper/LargePrimeLabelCRTCapacity.md",
+    "checker": "erdos711/unrestricted-upper/check_large_prime_label_crt.js",
+    "receipt": "erdos711/unrestricted-upper/large-prime-label-crt-receipt.json",
+    "blobs": {
+      "proof": "877f1f01f59271425ffeee6d64b1f1a379c51c39",
+      "checker": "e1d36f8fe66bae4bbdbf7b6081c54599a13421b0",
+      "receipt": "b2f763cc05436c56c51edf346359d7b69aec7190"
+    },
+    "theorem": "For marked prime powers q~X^beta in a dyadic band, B<=X^gamma phases per modulus, high-order CRT capacity with multiplicity T=1+XL/P^t and density-adaptive label group matching gives sufficient exponents Theta_t=max((1-beta)/3,1/3-1/t+2(beta+gamma)/3,t(1-beta+2gamma)/(3(t-1))) for t>=3, and Theta_2=max((1-beta)/3,4(beta+gamma)/9,1/2-beta/3+2gamma/3). No strict-product cutoff is needed.",
+    "covered_family": "For 0<a<=1/14, medium divisor in [d^a,d^(10/37)] or prime power in [d^(10/37),d^(18/37)] admits width O_epsilon(n^(1+max(1/3-a/6,12/37)+epsilon)) for genuine multiples. At a=1/14 exponent 49/37+epsilon, saving <1/111. All other d>1 factor r*p or r*p*q, r<d^a, large primes>d^(18/37); in the two-prime case both <d^(19/37), r<d^(1/37).",
+    "conditional_transfer": "If uniform prime matching width h(N)=O(N^(4/3-delta)), 0<delta<=1/12, then unrestricted F(n)=O_epsilon(n^(4/3-delta/24+epsilon)). Any strictly smaller prime polynomial exponent therefore suffices for a smaller global exponent; the prime input is OPEN. Proof uses whole-window eligibility (not truncated residue-class extension), balanced two-prime label groups, and small cofactor decomposition.",
+    "dependencies": "Earlier written UniformFourThirds local sparse midpoint bound and MediumCompositeDivisorLabels; the last conclusion also conditional on the unknown prime improvement. Finite arithmetic audit not verification of these analytic inputs.",
+    "audit": {
+      "seed": "0x71174ad",
+      "families": 360,
+      "rows": 7380,
+      "phaseLabels": 4299,
+      "incidences": 94533,
+      "siteMoments": 153889,
+      "eligibleTupleTests": 84,
+      "distinctTupleChecks": 84,
+      "strictSpanCases": 783,
+      "windowGroups": 4236,
+      "windowStarts": 687669,
+      "windowIncidenceChecks": 1379666,
+      "windowIdentityChecks": 7097,
+      "scaledRows": 7097,
+      "hugeOffsetFamilies": 72,
+      "negativeControls": 2,
+      "failures": 0,
+      "primePowerFamilies": 24,
+      "primePowerTupleChecks": 1344,
+      "positiveMomentsByOrder": {
+        "2": 360,
+        "3": 480,
+        "4": 360,
+        "5": 144
+      },
+      "groupSizeBinChecks": 3000,
+      "groupBalanceChecks": 3000,
+      "residualChecks": 6505,
+      "residualCovered": 5633,
+      "residualUncovered": 872,
+      "uncoveredLargePrimeCounts": {
+        "0": 0,
+        "1": 828,
+        "2": 44
+      },
+      "nonStrictFamilies": 64,
+      "nonStrictMoments": 128,
+      "nonStrictTupleChecks": 576,
+      "repeatedTuples": 256,
+      "maxTupleMultiplicity": 3,
+      "primeWindowFamilies": 60,
+      "primeWindowStarts": 131177,
+      "primeWindowChecks": 296354,
+      "primeWindowIdentityChecks": 236,
+      "refinedExponentChecks": 4,
+      "exponentMarginChecks": 3,
+      "scope": "Exact BigInt CRT, group scaling and window identities, finite arithmetic only; no native Lean or asymptotic verification."
+    },
+    "immutable_replay": "Exact refetched JS executed, stdout byte-identical to archived receipt.",
+    "root_proved": false
+  },
+  "latest_high_order_crt_publication": {
+    "date_utc": "2026-12-07",
+    "canonical_snapshot": "c2a18ba91b0b5a5b4b354488920730b9a2978a91",
+    "canonical_parent": 404,
+    "canonical_H1": 404,
+    "canonical_mo489584": 404,
+    "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727",
+    "parent_pr": {
+      "number": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "head_blob": "0a637cc3ddc6cbcbec3bee2b0c1ee1640ffd1738",
+      "changed_files": 1,
+      "additions": 115,
+      "reviews": 0,
+      "comments": 0,
+      "mergeability": "connector alternated true/false; actual conflict not established"
+    },
+    "other_open_prs": [
+      177886,
+      193210,
+      206831
+    ],
+    "mo489584": {
+      "head": "bd332363295700b0587aa050c96aaf824f571b6c",
+      "blob": "1ad430a61003a48b67b7895773546f6cc3b422c2",
+      "head_commit_message": "Polish MO489584 proof after zero-warning stock checker acceptance (47731475590)",
+      "workflow": 47731475590,
+      "job": 146341617451,
+      "job_status": "completed success",
+      "artifact": 16083345178,
+      "raw_verdict": "not inspected in this turn; no claim of independent byte binding between the artifact and updated head"
+    },
+    "outstanding_jobs": [
+      47803094931,
+      47804704735,
+      47810698646,
+      47902974949
+    ],
+    "outstanding_status": "all queued; no artifacts",
+    "registry_blobs": {
+      "operations": "b8f51fa91a4a5b2f2a36b3c4380e20b31ab3007e",
+      "legacy": "dc5aaa2767f7e41ea322520ac005380ab502a030"
+    },
+    "leases": "No matching active Erdős711 registry entry found; W116 reconciliation remains blocked and unmodified.",
+    "priority": "signed priority not established; official read-only check queued; no H1 or duplicate parent submission.",
+    "local_archives": {
+      "crt_window": {
+        "sha256": "5cf7c256bea17f01175cd8cd53e2cf89e406b5eb58a27e8c6eb5242db88ffbfe",
+        "blob": "8469cd56ada90a5aa42317ce309f60987da3ca96",
+        "replay": "manifest and byte-identical receipt passed locally; upload outstanding"
+      },
+      "short_cycle": {
+        "sha256": "49720f1e31b73be695d8413b52928e58847d75c96f3f1b84a31f25de890b072d",
+        "blob": "33125a00fe5bc0d8d7a990f9950db4988b6719c4",
+        "replay": "manifest and byte-identical receipt passed locally; upload outstanding"
+      }
+    },
+    "native_local": "Lean/lake not installed; no new native result",
+    "root_proved": false
   }
 }
