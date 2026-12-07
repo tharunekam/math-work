@@ -1,0 +1,31 @@
+# Signed residues force almost three sites per prime digit
+
+Suppose an n-site planar set, n≥5, has a unique rare length (multiplicity at most n), and a nonconstant additive-label model over a vector space in odd characteristic p in which each original length has one difference up to sign. Write a for the number of abundant lengths inside the zero-difference fibers. Then
+
+- if a=1, n ≥ 3p−1;
+- if a≥2, n ≥ 3p+2a−11, in particular n ≥ 3p−7;
+- more generally the palette bounds below hold simultaneously for each threshold r≤a.
+
+The previous signed-kernel reduction gives all p occupied digits, with the original diameter D internal and every nonzero signed difference class supporting at least two abundant lengths. We can suppose n≥2p+2 by prime-residue-population.md. In particular a≥1: otherwise the internal fibers are equidistant of size at most three, a triple would prohibit every diameter edge disjoint from it, and with no triple there are at most 2p sites. The restriction on disjoint diameter edges follows by strict crossing and parity of intersections with the boundary of a triangle. Every unordered pair has exactly one original length. If there are k abundant lengths then k(n+1)+1 ≤ n(n−1)/2, so 2k ≤ n−2. We count lengths separately in each signed difference class; the compatibility hypothesis is essential for this addition.
+
+## One abundant internal length
+
+Let this length be d. The internal d-edge count is at least n+1, so some fiber of size s has more than s edges of length d. Such a two-distance fiber with shorter length d contains two equilateral triangles glued along an edge, with their tips the two points at distance D=√3 d. Here is an elementary proof, also independent of the five-point two-distance classification. First there is a d-equilateral triangle. If s≥6, the elementary R(3,3)=6 argument gives a monochromatic triangle, and a D-triangle forces all three edges between any three outside points to have length d by diameter crossing. If s≤5, any triangle-free unit graph with maximum degree at most 2 has at most s edges. A degree-4 vertex on at most five sites gives a star. For degree 3 the three neighbors are independent, and a sixth edge on five vertices requires the one remaining site to be a second common neighbor of all three, impossible for two different unit circles. The same count on at most four sites is immediate.
+
+Consider an exterior site relative to the d-triangle. Three d-spokes or three D-spokes would place it at the circumcenter, whose distance to the vertices is d/√3. Two d-spokes give the desired diamond. The other case is one d-spoke and two D-spokes. The point lies on the median through the single vertex at distance d from it. The inward choice gives distance d√(2−√3)<d to the other vertices; the outward choice gives D=d√(2+√3)<2d. Two distinct outward choices would be (1+√3)d apart, exceeding D. Hence without a diamond there is at most one outside point and at most s short edges. This proves the assertion.
+
+With d=1 the diamond has pins (±√3/2,0),(0,±1/2). The four squared distances of an observer (x,y), after subtracting x²+y², are 3/4±√3 x and 1/4±y. If x and y are both nonzero, both pairs have two distinct values and their unequal sums preclude equality of their two-element value sets. Direct substitution on the axes leaves exactly three outside positions: (0,0) and (±1/(2√3),0); the other two solutions are pins. Fix the diamond fiber i. Every signed class {±δ} with only two lengths uses all sites in two distinct, nonempty fibers i−δ,i+δ as observers of that diamond. Different signed classes use disjoint fibers. There are at most three observer positions available, hence at most one two-length class, and all the others have at least three. Thus k ≥ 1+3(p−1)/2−1, giving n≥3p−1.
+
+## At least two abundant internal lengths
+
+The number I of internal unordered pairs is at least a(n+1)+1. If every fiber had at most 2a+1 points, each fiber of size s would supply at most a s pairs, giving I≤an. Thus there is a fiber of size at least 2a+2. For a≥2, fix any six of its sites. Each observer seeing these six sites at at most two distances is the center of at least TWO distinct pin triples. This is the pigeonhole count: for a partition into two shells, even 3+3 gives two triples, and every other split gives more. Three distinct points on a circle are noncollinear, and their center is unique. Thus the twenty pin triples can witness at most ten distinct observers. As above, each signed class with only two lengths uses at least two distinct observers, giving at most five such classes. Then k ≥ a+3(p−1)/2−5, which proves the bound.
+
+## Higher thresholds
+
+Fix s≥2a+2 actual sites in the chosen large fiber, or any smaller selection for which the following denominator is positive. For an integer r≥1 and s=qr+u with 0≤u<r, define
+  T(s,r)=(r−u) binom(q,3)+u binom(q+1,3).
+This is the least sum of binom(m,3) over all allocations of s pins to r shells; moving one pin from a larger class to a class of size at least two less never increases the sum. If T>0, put B(s,r)=floor(binom(s,3)/T). There are at most B(s,r) outside sites seeing at most r distances. Therefore at most floor(B(s,r)/2) of the (p−1)/2 signed classes can have at most r lengths. There is a second independent restriction: any two distinct observers with at most r radii each have at most 2r² common possible sites, by intersecting their circles pairwise. Thus if s>2r² there are zero such signed classes. For r=2 and s=6,7,8, or ≥9 the respective bounds on the number of classes are 5,3,3,0. The overlap of shell radii across different observers is not needed for these bounds. Using the common palette inside a signed class can sharpen them further.
+
+Let C=(p−1)/2 and h_r be any of these valid upper bounds on the number of classes with at most r colors, capped at C. Counting successive levels in the palette gives, for every R≥2 with the quantities defined,
+  k ≥ a+2C+Σ_{r=2}^R(C−h_r).
+In particular, as a rises it forces more colors on almost all nonzero difference classes. These estimates apply to every signed comparison matrix and every ramified shape prime in the earlier notes. They are conventional proofs. Native verification of the unrestricted Erdős theorem is outstanding.
