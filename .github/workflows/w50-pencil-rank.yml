@@ -1,4 +1,4 @@
-name: Check sublinear-spectrum rarity and frequent values at exposed sites
+name: Check convex-deletion rarity and frequent values at exposed sites
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -6,6 +6,7 @@ on:
       - .github/workflows/w50-pencil-rank.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-rank/**
       - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-shallow/*.lean
 permissions:
   contents: read
 concurrency:
@@ -108,10 +109,14 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilSublinearSpectrum.lean .
           cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilPinnedObstruction.lean .
           cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-followup/PencilExposedSites.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/RobustPencilIncidence.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/RobustPencilEdges.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-deletion/ExposedPeelVertex.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-shallow/PencilShallowExposure.lean .
           cat > check-linear.sh <<'BASH'
           set -euo pipefail
           export LEAN_PATH="$PWD:$LEAN_PATH"
-          for name in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 OMAReductions/R_erdos_132_R3 OMAReductions/R_erdos_132_R3_H2_R1 Ranking PencilResearchSupport PencilLinear PencilLongBudget PencilRankBudget PencilLongObstruction PencilSublinearSpectrum PencilPinnedObstruction PencilExposedSites; do
+          for name in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 OMAReductions/R_erdos_132_R3 OMAReductions/R_erdos_132_R3_H2_R1 Ranking PencilResearchSupport PencilLinear PencilLongBudget PencilRankBudget PencilLongObstruction PencilSublinearSpectrum PencilPinnedObstruction PencilExposedSites RobustPencilIncidence RobustPencilEdges ExposedPeelVertex PencilShallowExposure; do
             sha256sum "$name.lean"
             echo "lean -o $name.olean $name.lean"
             lean -o "$name.olean" "$name.lean" | tee -a pencil-linear.log
