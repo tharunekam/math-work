@@ -18,13 +18,17 @@ def children(row, cap, relaxed):
     triples = mask
     for _ in range(2):
         mask = reduce(or_, (mask >> a for a in row), 0)
-    for x in range(row[-1] + 1, cap + 1):
-        if (mask >> x) & 1:
-            continue
-        # With x>max(row), the only remaining new/old collision is 2x+a in 3A.
-        if not relaxed and any((triples >> (2*x+a)) & 1 for a in row):
-            continue
-        yield x
+    if cap <= row[-1]:
+        return
+    available = ((1 << (cap + 1)) - (1 << (row[-1] + 1))) & ~mask
+    # A candidate x survives the second exclusion precisely when 2x is outside 3A-A.
+    twice = 0 if relaxed else reduce(or_, (triples >> a for a in row), 0)
+    while available:
+        first = available & -available
+        available -= first
+        x = first.bit_length() - 1
+        if not ((twice >> (2*x)) & 1):
+            yield x
 
 
 def check_witness(row):
@@ -33,11 +37,11 @@ def check_witness(row):
     return max(Fraction(x, i**3) for i, x in enumerate(row, 1))
 
 
-def search(bound, strict, relaxed, emit_book):
+def search(bound, strict, relaxed, emit_book, *, through=19):
     rows = [PREFIX]
     counts = [len(rows)]
     book = []
-    for depth in range(15, 20):
+    for depth in range(15, through + 1):
         cap = (bound.numerator * depth**3 - int(strict)) // bound.denominator
         choices = [list(children(row, cap, relaxed)) for row in rows]
         book.append(choices)
@@ -51,9 +55,26 @@ def search(bound, strict, relaxed, emit_book):
 if __name__ == '__main__':
     p = ArgumentParser()
     p.add_argument('--book', action='store_true')
+    p.add_argument('--rank', type=int, choices=(20, 21),
+                   help='replay the strict optimum and its witness for this longer horizon')
     args = p.parse_args()
+    if args.rank is not None and args.book:
+        p.error('--book supplies the existing relaxed rank-19 certificate')
     if args.book:
         print(json.dumps(search(Fraction(1), False, True, True), separators=(',', ':')))
+    elif args.rank is not None:
+        suffix, expected, frontier = {
+            20: ((2704,4347,4979,6088,7330,8483), Fraction(7330,6859),
+                 [1,110,591,586,124,7,0]),
+            21: ((3141,4501,5133,6589,7921,8993,10704), Fraction(3568,3087),
+                 [1,256,2878,8706,6806,1835,117,0])
+        }[args.rank]
+        optimum = check_witness(PREFIX + suffix)
+        assert optimum == expected
+        counts = search(optimum, True, False, False, through=args.rank)
+        assert counts == frontier
+        print('rank=', args.rank, 'optimum=', optimum, 'strict frontier=', counts,
+              'witness suffix=', list(suffix))
     else:
         for relaxed in [False, True]:
             print('budget=1, relaxed=', relaxed, 'counts=', search(Fraction(1), False, relaxed, False))
