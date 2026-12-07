@@ -1,0 +1,6 @@
+import CyclicHyperplaneMoment
+#print axioms CyclicHyperplaneMoment.size_identity
+#print axioms CyclicHyperplaneMoment.size_limits
+#print axioms CyclicHyperplaneMoment.required_moment
+#print axioms CyclicHyperplaneMoment.pointwise_upper
+#print axioms CyclicHyperplaneMoment.scarce_high_sets
