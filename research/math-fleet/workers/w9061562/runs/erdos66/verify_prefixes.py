@@ -46,3 +46,16 @@ for certificate in read('prefix-feasible.json')['witnesses']:
         lo, hi = band(n)
         assert lo <= value <= hi, (horizon, n, value, lo, hi)
     print(f'{len(members)} elements satisfy every ordered-count constraint through {horizon}.')
+
+    certified = certificate['global_upper_prefix']
+    cutoff = certified['cutoff']
+    prefix = [a for a in members if a <= cutoff]
+    assert len(prefix) == certified['member_count']
+    all_old = counts(prefix, 2*cutoff)
+    assert all(old <= band(n)[1] for n, old in enumerate(all_old))
+    next_member = next(a for a in members if a > cutoff)
+    assert next_member == certified['next_member']
+    n = certified['overflow_sum']
+    new_count = counts(prefix + [next_member], n)[n]
+    assert new_count == certified['overflow_count'] > band(n)[1] == certified['bound']
+    print(f'The prefix through {cutoff} obeys every future upper cap; including {next_member} forces {new_count} at {n}.')
