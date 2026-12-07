@@ -15,7 +15,7 @@ from runpy import run_path
 
 
 HERE = Path(__file__).resolve().parent
-ORIGINAL = HERE.parent / "global-two-square-prefix" / "inputs.py"
+ORIGINAL = HERE / "portable_census.py"
 VERIFY = run_path(str(HERE / "verify_inventories.py"))["check_board"]
 
 
@@ -108,7 +108,7 @@ def main():
     args = parser.parse_args()
     if args.max_fixed is not None and args.max_fixed < 2:
         parser.error("--max-fixed must be at least 2")
-    known, _ = run_path(str(ORIGINAL))["read_square_masks"]()
+    known = run_path(str(ORIGINAL))["read_masks"]()
     assert len(known) == 1452589
     additions = set()
     for path in args.files:

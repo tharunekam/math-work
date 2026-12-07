@@ -1,7 +1,7 @@
 """Check physical oblong squares and solve their prefix-complement exact covers.
 
-Use --catalogue in a W101 checkout containing the original Git blobs to
-repeat the full comparison. Without it only integer geometry is checked.
+Use --catalogue in a W101 checkout to repeat the full comparison from the two
+tracked catalogue files. Without it only integer geometry is checked.
 """
 import argparse
 import json
@@ -13,7 +13,7 @@ from runpy import run_path
 
 
 HERE = Path(__file__).resolve().parent
-CATALOGUE = HERE.parent / "global-two-square-prefix" / "inputs.py"
+CATALOGUE = HERE / "portable_census.py"
 MAX_LABEL = 160
 
 
@@ -85,7 +85,7 @@ def find_covers(anchor, options, limit):
 
 
 def compare(boards, limit):
-    known, _ = run_path(str(CATALOGUE))["read_square_masks"]()
+    known = run_path(str(CATALOGUE))["read_masks"]()
     assert len(known) == 1452589
     novel = {m: side for m, side in boards.items() if m not in known}
     reachable = {m for m in known | novel.keys() if m.bit_length() <= limit}
