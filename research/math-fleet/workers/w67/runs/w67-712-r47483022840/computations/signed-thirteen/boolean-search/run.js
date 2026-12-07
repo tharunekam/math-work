@@ -5,7 +5,8 @@ const { runControls } = require("./controls.js");
 const { runExtendedControls } = require("./controls-extended.js");
 const { deadlineControl } = require("./deadline-control.js");
 const { createBudgetedEngine } = require("./budget-engine.js");
-const profiles = require("./profiles.json");
+const { checkExactRows } = require("./controls-exact-rows.js");
+const profiles = require("./profiles.json").concat(require("./e127-b-profiles.json"));
 const engineSource = fs.readFileSync(path.join(__dirname, "vendor/minisat.js"), "utf8");
 
 const selected = process.argv[2] || "controls";
@@ -18,6 +19,7 @@ let result;
 try {
   if (selected === "controls") {
     result = runExtendedControls(api, createMiniSat, runControls);
+    result.exactRowControls = checkExactRows(api, createMiniSat, result.base.cyclic);
     result.deadlineControl = deadlineControl(createBudgetedEngine, engineSource);
   } else {
     const profile = profiles.find(entry => entry.id === selected);

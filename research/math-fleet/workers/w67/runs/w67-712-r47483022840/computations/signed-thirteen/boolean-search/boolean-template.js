@@ -41,6 +41,14 @@ function buildTemplate(profile) {
         row.length !== n || row.some(value => typeof value !== "boolean")))) {
     throw Error("Invalid pinned arc matrix");
   }
+  if (profile.exactOutgoingDegrees &&
+      (profile.exactOutgoingDegrees.length !== n ||
+       profile.exactOutgoingDegrees.some(d => !Number.isInteger(d) || d < 0 || d >= n))) {
+    throw Error("Invalid exact outgoing-degree vector");
+  }
+  if (profile.maximumSignedCodegree !== undefined && !Number.isInteger(profile.maximumSignedCodegree)) {
+    throw Error("Invalid signed-codegree bound");
+  }
   const clauses = [];
   let variables = 0;
   const fresh = () => ++variables;
@@ -155,7 +163,19 @@ function buildTemplate(profile) {
     const target = (n - 1) * (n - 2) / 2
       - profile.signedDegrees[v] - 2 * holeDegrees[v];
     expectedForkDegrees.push(target);
-    exactCount(incidentForks[v], target);
+    if (profile.exactOutgoingDegrees) {
+      const incoming = [];
+      for (let u = 0; u < n; u++) {
+        if (u === v) continue;
+        for (let repeated = 0; repeated < profile.exactOutgoingDegrees[u] - 1; repeated++) {
+          incoming.push(arcs[u][v]);
+        }
+      }
+      const degree = profile.exactOutgoingDegrees[v];
+      exactCount(incoming, target - degree * (degree - 1) / 2);
+    } else {
+      exactCount(incidentForks[v], target);
+    }
   }
 
   let uncoveredFourSets = 0;
@@ -166,7 +186,12 @@ function buildTemplate(profile) {
           const four = [a, b, c, d];
           const masks = four.map(omitted =>
             four.reduce((mask, v) => v === omitted ? mask : mask | (1 << v), 0));
-          if (masks.some(mask => holes.has(mask))) continue;
+          if (masks.some(mask => holes.has(mask))) {
+            if (profile.noBlankFourSets) {
+              add(...four.flatMap(u => four.filter(v => v !== u).map(v => arcs[u][v])));
+            }
+            continue;
+          }
           add(...masks.map(mask => forkByMask.get(mask)));
           uncoveredFourSets++;
         }
@@ -178,8 +203,31 @@ function buildTemplate(profile) {
   for (let v = 0; v < n; v++) {
     const counts = totalizer(arcs[v].filter(Boolean));
     outgoingCounts.push(counts);
+    if (profile.exactOutgoingDegrees) {
+      const degree = profile.exactOutgoingDegrees[v];
+      if (degree > 0) add(counts[degree - 1]);
+      if (degree < counts.length) add(-counts[degree]);
+    }
     if (profile.maximumRow !== undefined && profile.maximumRow < counts.length) {
       add(-counts[profile.maximumRow]);
+    }
+  }
+
+  if (profile.maximumSignedCodegree !== undefined) {
+    for (let u = 0; u < n; u++) {
+      for (let v = u + 1; v < n; v++) {
+        const commonHoles = profile.holes.filter(mask =>
+          (mask & (1 << u)) && (mask & (1 << v))).length;
+        const minimumForks = n - 2 - profile.maximumSignedCodegree - 2 * commonHoles;
+        const pairForks = triples.filter(triple =>
+          triple.vertices.includes(u) && triple.vertices.includes(v)).map(triple => triple.fork);
+        if (minimumForks > pairForks.length) {
+          clauses.push([]);
+        } else if (minimumForks > 0) {
+          const counts = totalizer(pairForks);
+          add(counts[minimumForks - 1]);
+        }
+      }
     }
   }
 
@@ -189,7 +237,8 @@ function buildTemplate(profile) {
       for (let v = 0; v < n; v++) if (mask & (1 << v)) vertices.push(v);
       for (const u of vertices) {
         const mates = vertices.filter(v => v !== u);
-        add(outgoingCounts[u][1], arcs[mates[0]][u], arcs[mates[1]][u]);
+        const threshold = profile.hereditaryStarThreshold || 2;
+        add(outgoingCounts[u][threshold - 1], arcs[mates[0]][u], arcs[mates[1]][u]);
       }
     }
     for (let u = 0; u < n; u++) {
@@ -205,7 +254,8 @@ function buildTemplate(profile) {
         if (mates.length === 0) continue;
         const holeCounts = totalizer(mates.map(w => arcs[u][w]));
         for (let t = 1; t <= holeCounts.length; t++) {
-          const maximumDegree = Math.floor((11 * t - 1) / 5);
+          const coefficient = profile.tiltCoefficient || 5;
+          const maximumDegree = Math.floor(((2 * coefficient + 1) * t - 1) / coefficient);
           const clause = [-holeCounts[t - 1], arcs[v][u]];
           if (maximumDegree < outgoingCounts[u].length) {
             clause.push(outgoingCounts[u][maximumDegree]);
@@ -320,6 +370,31 @@ function inspectWitness(profile, arcs) {
     throw Error("Signed degree mismatch");
   }
   const rows = arcs.map(row => row.filter(Boolean).length);
+  if (profile.exactOutgoingDegrees &&
+      profile.exactOutgoingDegrees.some((degree, v) => rows[v] !== degree)) {
+    throw Error("Exact outgoing degree mismatch");
+  }
+  if (profile.maximumSignedCodegree !== undefined) {
+    for (let u = 0; u < n; u++) {
+      for (let v = u + 1; v < n; v++) {
+        let signedCodegree = 0;
+        for (let w = 0; w < n; w++) {
+          if (w === u || w === v) continue;
+          const mask = (1 << u) | (1 << v) | (1 << w);
+          signedCodegree += ordinary.has(mask) ? 1 : holes.has(mask) ? -1 : 0;
+        }
+        if (signedCodegree > profile.maximumSignedCodegree) throw Error("Signed codegree exceeds its bound");
+      }
+    }
+  }
+  if (profile.noBlankFourSets) {
+    for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) {
+      for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) {
+        const four = [a, b, c, d];
+        if (four.every(u => four.every(v => !arcs[u][v]))) throw Error("Blank four-set in witness");
+      }
+    }
+  }
   if (profile.maximumRow !== undefined && rows.some(d => d > profile.maximumRow)) {
     throw Error("Outgoing row exceeds the asserted bound");
   }
