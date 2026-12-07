@@ -147,6 +147,7 @@ theorem expression_mass_lt_choose {h : ℕ → ℕ → ℕ} (B : BaseAxioms h) (
         rw [show a+1+(b+1)=(a+b+1)+1 by omega,Nat.choose_succ_succ]
         rw [show a+(b+1)=a+b+1 by omega] at left
         rw [show a+1+b=a+b+1 by omega] at right
+        change m < (a+b+1).choose a + (a+b+1).choose (a+1)
         omega
       · have mz : m=0 := by omega
         rw [mz]
