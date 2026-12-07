@@ -50,12 +50,14 @@ jobs:
         run: |
           set -euo pipefail
           dir=../worker/research/math-fleet/workers/w9061570/research
-          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor DecimalTail PowerObstruction SquareTail TrailingSingletonCount; do
+          for mod in FactorWitness ThreeSeventh PrimePower ProgressionDivisor DecimalTail PowerObstruction SquareTail TrailingSingletonCount ConcatenationBound SquareWidthObstruction; do
             cp "$dir/$mod.lean" "$mod.lean"
             git hash-object "$mod.lean" > "../result/$mod.source-git"
             case "$mod" in
               FactorWitness) decls='factorList_from_certificate exists_of_factor_certificate' ;;
               ThreeSeventh) decls='three_seventh_encoding fixed_point_of_three_seventh_prime' ;;
+              ConcatenationBound) decls='fold_code_lt_width_product factor_block_lt_width repeated_exponent_width exponent_le_twice_power factor_exponent_replacement' ;;
+              SquareWidthObstruction) decls='exponent_width_after_six terminal_exponent_at_most_five square_ne_odd_tens_four cube_full_maximum_prime_bound' ;;
               TrailingSingletonCount) decls='singleton_count_of_trailing_width' ;;
               SquareTail) decls='terminal_square_discriminant terminal_square_four_mod_eight terminal_square_zero_mod_eight' ;;
               PowerObstruction) decls='square_ne_decimal_two not_power_of_terminal_two' ;;
