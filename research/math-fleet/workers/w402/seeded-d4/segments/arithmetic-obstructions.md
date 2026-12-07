@@ -1,0 +1,9 @@
+# Finite comparisons on the registered marked seed
+
+The original 803-node certificate uses diagram 2139 and the excluded diagram 2467. The separate pinned ground and stock runs still check those source bytes. The new comparison reads the 803 boards from the original independent replay and retains the original child order.
+
+For a deficient named vertex, pruning the current graph gives an upper bound on the usable named neighbors. The remaining degree target gives a lower bound on its fresh neighbors. Two such vertices cannot share a fresh neighbor if the current graph contains a simple path of length 2, 6 or 14 between them. A shared fresh neighbor would close a 4-, 8- or 16-cycle. A pairwise incompatible family can therefore be rejected if the sum of its deficits exceeds the number of unused labels. Using all three path lengths saves 42 of the original 803 tree positions. The largest closed subtree has four positions.
+
+A second trial pads each board to 21 labels and keeps unused labels isolated until an edge activates them. It iterates degree constraints, saturation and cycle checks. If a deficient active vertex has exactly enough possible neighbors, every one is required in any completion. Missing viable neighbors and an original negative diagram close a branch. With all three cycle lengths the resulting experiment saves 74 tree positions; the largest closed subtree has three. The reductions in tree size have to be weighed against the extra per-board computation and the formal requirement to relate padded labels to vertices. The registered source retains the existing checker.
+
+A separate complete numerical traversal of the 14-vertex positive diagram 1836 in the distance-five partition took 2,448 positions with the least-branching pivot rule. No visited board contained a shorter marked path. The stored tape fingerprint pins that traversal. Its count depends on this pivot rule and supplies no lower bound for a different search order.

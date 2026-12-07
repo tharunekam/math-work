@@ -1,0 +1,132 @@
+{
+  "source_commit": "04947ded4f262cc0cc6d95751228f71bab43cc4e",
+  "run": 47762341111,
+  "job": 146439495491,
+  "runner": [
+    "ubuntu-slim"
+  ],
+  "commands": [
+    "python3 research/math-fleet/workers/w402/unseeded-pair/memo/stage.py stage",
+    "python3 stage/local-balls/verify_modules.py \"$(command -v lean)\" graph-receipts"
+  ],
+  "lean": "4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "checker_messages": [
+    {
+      "name": "EndpointProgram",
+      "exit": 0,
+      "axiom_reports": 1,
+      "source_sha256": "7ad115b5657dca71de72146e454075ac72baf50b17da6f56efd2382959eee577",
+      "exports": [
+        "W402.GrowthProgram.check_sound"
+      ]
+    },
+    {
+      "name": "EndpointPlacement",
+      "exit": 0,
+      "axiom_reports": 3,
+      "source_sha256": "87f352b7a0b9743d19a3fa3f7bd94f44a0a56839b69dd8482b84e78ff20697a8",
+      "exports": [
+        "W402.GrowthProgram.adjacent_add",
+        "W402.GrowthProgram.Placement.named",
+        "W402.GrowthProgram.Placement.fresh"
+      ]
+    },
+    {
+      "name": "MarkedCopy",
+      "exit": 0,
+      "axiom_reports": 2,
+      "source_sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
+      "exports": [
+        "W402.GrowthProgram.Placement.ofCopy",
+        "W402.GrowthProgram.impossible_of_copy"
+      ]
+    },
+    {
+      "name": "MemoProof",
+      "exit": 0,
+      "axiom_reports": 3,
+      "source_sha256": "933cb93901c2335f3b85e2f7e8464c0803fd1b49911910b429fd6182439b3be8",
+      "exports": [
+        "W402.MemoProof.Cache.get_safe",
+        "W402.MemoProof.Cache.put_safe",
+        "W402.MemoProof.Program.visit_sound"
+      ]
+    },
+    {
+      "name": "MemoGraph",
+      "exit": 0,
+      "axiom_reports": 1,
+      "source_sha256": "7c9b8926a09ae5a3dc6487543e0f45a9809c900da626fcb6fdf595bd77e56667",
+      "exports": [
+        "W402.MemoGraph.impossible"
+      ]
+    },
+    {
+      "name": "FirstCopy",
+      "exit": 0,
+      "axiom_reports": 2,
+      "source_sha256": "7f161d680d291ba2d4875e487a40b5bb2b716ee4a7e7ea09aecebc6f0018a5e0",
+      "exports": [
+        "W402.MemoGraph.FirstCopy.verified",
+        "W402.MemoGraph.FirstCopy.transfer"
+      ]
+    },
+    {
+      "name": "MemoInvariant",
+      "exit": 0,
+      "axiom_reports": 1,
+      "source_sha256": "dda1496247ef749ff99d0ff00d73150e24b332f0959d5ac0aa69247b696ddfbd",
+      "exports": [
+        "W402.MemoProof.Program.visit_sound_on"
+      ]
+    },
+    {
+      "name": "MemoGraphInvariant",
+      "exit": 0,
+      "axiom_reports": 1,
+      "source_sha256": "fc082ddfee7cfd43d1e6854b97a5e8a7e508ca7ca6e37d2c293696dd755e4af0",
+      "exports": [
+        "W402.MemoGraph.impossible_on"
+      ]
+    },
+    {
+      "name": "MemoResult",
+      "exit": 0,
+      "axiom_reports": 1,
+      "source_sha256": "b71d0109c339e2f1218cd899467127ebac0a6bf3c199c22ca019a11c5020434d",
+      "exports": [
+        "W402.MemoProof.Program.check_sound_on"
+      ]
+    },
+    {
+      "name": "PackedMemo",
+      "exit": 0,
+      "axiom_reports": 3,
+      "source_sha256": "11e9e50cc2a169ffc3a26ce8411e303c202f53e46369b402947f30c9ce86c4f4",
+      "exports": [
+        "W402.PackedMemo.varint_example",
+        "W402.PackedMemo.permutation_example",
+        "W402.PackedMemo.cursor_example"
+      ]
+    },
+    {
+      "name": "GraphMemoData",
+      "exit": 0,
+      "axiom_reports": 0,
+      "source_sha256": "82996bff5be5f18b9a61f51df86877d7ed5fcec8bd9cbcf314ea44c524479b2b",
+      "exports": []
+    }
+  ],
+  "axiom_reports": 18,
+  "raw_job_log_sha256": "0ca71d70bc14ee944a15f244347d469635a8099a04437a56ce4e731889beb829",
+  "original_artifact": [
+    {
+      "id": 16045581567,
+      "name": "w402-marked-memo-04947ded4f262cc0cc6d95751228f71bab43cc4e",
+      "bytes": 1028358,
+      "github_archive_digest": "sha256:248c5e6ea207d8107353d5129f91ec775935ca017aeac935a1796994922c36f6"
+    }
+  ],
+  "scope": "The eleven stock Lean invocations compile the invariant and concrete data. A separate run checks the original complete graph decision and its registered theorem."
+}
