@@ -2,7 +2,7 @@
 
 In the regular ternary ambient model for MO-460505, fix a short of weight twelve. The sum of the squares of the remaining short weights is **at most 286**. This holds for every possible block system and every projective realization. The existence question for the model and the registered conjecture remain open.
 
-The earlier [pivot packing bound](../../../../PIVOT-MARK-PAIRS.md) gives at most 288. Its [weight-class calculation](../../../../marked-weight-class-duals.json) leaves exactly one equality histogram: 32 nonpivot marks, each of weight three. The sum of the other weights is 96, so the sum of their squares is even. Consequently it suffices to exclude this histogram. The incidence assumptions below are precisely those of the equality reduction.
+The earlier [pivot packing bound](../../PIVOT-MARK-PAIRS.md) gives at most 288. Its [weight-class calculation](../../marked-weight-class-duals.json) leaves exactly one equality histogram: 32 nonpivot marks, each of weight three. The sum of the other weights is 96, so the sum of their squares is even. Consequently it suffices to exclude this histogram. The incidence assumptions below are precisely those of the equality reduction.
 
 ## Counting charts
 
