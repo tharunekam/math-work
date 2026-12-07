@@ -1,0 +1,160 @@
+name: Verify Sidon power endpoint density
+on:
+  push:
+    branches: [research/math-fleet/w9061565]
+    paths:
+      - .github/workflows/w9061565-power.yml
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointScales.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointDensity.lean
+      - research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointCase.lean
+permissions:
+  contents: read
+concurrency:
+  group: w9061565-power
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_DIR: research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE_FILES: >-
+        SidonBlockCounting.lean
+        DifferenceDensityBudget.lean
+        ConcreteSidonBlocks.lean
+        RankDensityTransfer.lean
+        RankPrefixStabilization.lean
+        CappedSidonDifferences.lean
+        dependencies/W69Density.lean
+        SparseDifferenceCase.lean
+        EarlyDifferenceDensity.lean
+        EarlyDifferenceCase.lean
+        PowerEndpointScales.lean
+        PowerEndpointDensity.lean
+        PowerEndpointCase.lean
+      DECLARATIONS: >-
+        PowerEndpointScales.scale_bounds
+        PowerEndpointScales.width_ratio
+        PowerEndpointDensity.powerCount_mono
+        PowerEndpointDensity.truncate
+        PowerEndpointDensity.power_at_all_large_widths
+        PowerEndpointCase.liminf_zero_of_sparse_power_differences
+    steps:
+      - name: Check out the sources and their dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/SidonBlockCounting.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/DifferenceDensityBudget.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/ConcreteSidonBlocks.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankDensityTransfer.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/RankPrefixStabilization.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/CappedSidonDifferences.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/dependencies/W69Density.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/SparseDifferenceCase.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/EarlyDifferenceDensity.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/EarlyDifferenceCase.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointScales.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointDensity.lean
+            /research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/PowerEndpointCase.lean
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned compiler and Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          trap 'echo "$?" > ../results/setup.exit' EXIT
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          export PATH="$bin:$PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while read -r name revision; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Compile the modules and audit the power endpoint theorems
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p PowerObjects "$out/sources"
+          exec > >(tee "$out/check.log") 2>&1
+          trap 'echo "$?" > "$out/check.exit"' EXIT
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          printf 'Source %s\nFormal Conjectures %s\nMathlib %s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" | tee "$out/revisions.txt"
+          for relative in $SOURCE_FILES; do
+            source="$SOURCE_DIR/$relative"
+            file="${relative##*/}"
+            cp "../evidence/$source" "$out/sources/$file"
+            cp "$out/sources/$file" "$file"
+            expected=$(git -C ../evidence rev-parse "HEAD:$source")
+            test "$(git hash-object "$file")" = "$expected"
+            printf '%s  %s\n' "$expected" "$file" >> "$out/git-blobs.txt"
+            sha256sum "$file" >> "$out/sources.sha256"
+          done
+          run_lean() {
+            lake env bash -c 'export LEAN_PATH="$PWD/PowerObjects${LEAN_PATH:+:$LEAN_PATH}"; exec lean "$@"' check "$@"
+          }
+          set -x
+          test "$(git hash-object W69Density.lean)" = 34a34839b43c963a9bd5837c237a874d02e28e61
+          lake build FormalConjecturesForMathlib.Combinatorics.Basic FormalConjectures.ErdosProblems.1191
+          for relative in $SOURCE_FILES; do
+            file="${relative##*/}"
+            module="${file%.lean}"
+            rc=0
+            run_lean -DwarningAsError=true -o "PowerObjects/$module.olean" "$module.lean" > "$out/$module.log" 2>&1 || rc=$?
+            cat "$out/$module.log"
+            printf '%s\n' "$rc" > "$out/$module.exit"
+            if [[ $rc != 0 ]]; then exit "$rc"; fi
+          done
+          set +x
+          printf '%s\n' 'import PowerEndpointCase' 'set_option pp.width 10000' > Audit.lean
+          for decl in $DECLARATIONS; do
+            printf '#print axioms %s\n' "$decl" >> Audit.lean
+          done
+          cp Audit.lean "$out/Audit.lean"
+          run_lean Audit.lean | tee "$out/axioms.txt"
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          expected = set(os.environ['DECLARATIONS'].split())
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          reports = {}
+          for line in Path('../results/axioms.txt').read_text().splitlines():
+              match = re.fullmatch(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", line.strip())
+              if match:
+                  reports[match[1]] = {a.strip() for a in (match[2] or '').split(',') if a.strip()}
+          if set(reports) != expected or any(axioms - allowed for axioms in reports.values()):
+              raise SystemExit(f'Unexpected axiom audit: {reports}, expected {expected}')
+          PY
+      - name: Save sources, compiler output and kernel axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: power-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn

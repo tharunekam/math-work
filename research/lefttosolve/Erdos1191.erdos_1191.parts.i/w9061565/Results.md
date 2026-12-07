@@ -1,6 +1,8 @@
 # Erdős 1191(i) research results
 
-The universal zero-liminf assertion remains open. This branch proves the original counting conclusion when the positive differences **represented before their own squares** have lower density zero. For a gap d=b−a this means that the unique larger endpoint satisfies b<d². The result includes some perfect difference sets. It was kernel-checked in Lean 4.36.0 with the three standard axioms. See the [theorem](EarlyDifferenceCase.lean), its [proof of positive coverage under rank caps](EarlyDifferenceDensity.lean), and the [examples](EarlyDifferences.md).
+The universal zero-liminf assertion remains open. For an infinite Sidon set, each represented gap $d>0$ has a unique upper endpoint $b_d$. If, for any $\varepsilon>0$, the differences satisfying $b_d<d^{1+\varepsilon}$ have lower asymptotic density zero, the original Erdős counting-function conclusion holds. In Lean the exact integer test is $b_d^m<d^{m+1}$ for $m\ge1$. Given an arbitrary $\varepsilon>0$, choose $m$ with $1/m\le\varepsilon$ and use inclusion. All six new declarations passed the Lean 4.36.0 compatibility check with zero warnings and the three standard axioms. [Lean theorem](PowerEndpointCase.lean) · [Proof and quantitative bound](PowerEndpoints.md) · [Compiler and source hashes](verification/power-web.json)
+
+The [perfect difference set in the threshold example](EndpointThreshold.md) represents every positive integer. Its early gaps have positive lower density for the square cutoff and zero lower density for every smaller power strictly above one. The power theorem therefore applies to an example beyond the square case.
 
 The finite constructions below bound the dyadic rank optimization problem. The [proof indices and reproduction notes](#the-sparse-difference-case-of-erdős-1191i) give the distinction between compatibility checks, pinned jobs and paper results.
 
