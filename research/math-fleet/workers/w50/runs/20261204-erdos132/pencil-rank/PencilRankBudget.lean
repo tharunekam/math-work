@@ -7,7 +7,7 @@ open Finset
 open scoped Classical
 open OMA.S_erdos_132 (rareDistances pairMultiplicity)
 
-private theorem endpoint_of_noncentral {K : ℕ} {A : Finset Plane} {o b v u : Plane} {T : Finset ℝ}
+theorem endpoint_of_noncentral {K : ℕ} {A : Finset Plane} {o b v u : Plane} {T : Finset ℝ}
     (lens : ∀ x ∈ A, dist b x ≤ dist o b) (hu : u ∈ A) (hv : v ∈ A)
     (huc : u ≠ o) (hr : dist o u ∈ T)
     (hvc : v ≠ o) (rank : dist v u ∈ top K (lengths A)) :
@@ -41,12 +41,12 @@ private theorem endpoint_of_noncentral {K : ℕ} {A : Finset Plane} {o b v u : P
     right realises rank
 
 
-private noncomputable def row (A : Finset Plane) (d : ℝ) : Finset (Plane×Plane) :=
+noncomputable def row (A : Finset Plane) (d : ℝ) : Finset (Plane×Plane) :=
   A.offDiag.filter fun p=>dist p.1 p.2=d
 
 /-- An upper-rank bound survives restriction to a subset, even when the
 particular length does not occur there. Count ordered pairs throughout. -/
-private theorem row_on_subset {A B : Finset Plane} {K : ℕ} {d : ℝ}
+theorem row_on_subset {A B : Finset Plane} {K : ℕ} {d : ℝ}
     (sub : B⊆A) (rank : d∈top K (lengths A)) :
     (row B d).card ≤ 2*(4*(K-1)+1)*B.card := by
   classical
