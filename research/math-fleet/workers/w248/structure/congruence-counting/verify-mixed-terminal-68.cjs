@@ -114,4 +114,4 @@ function verify(){
  return {bottom,cusps,parts,transfers};
 }
 if(require.main===module)console.log(JSON.stringify(verify()));
-module.exports={verify,halfwordBounds,cuspDistances68,adjacentSplitTransfer};
+module.exports={verify,mixedParts,halfwordBounds,cuspDistances68,adjacentSplitTransfer};
