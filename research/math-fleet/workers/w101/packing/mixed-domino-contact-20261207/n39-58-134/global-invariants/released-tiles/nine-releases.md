@@ -1,0 +1,7 @@
+# Nine simultaneous changes still leave an obstruction
+
+Every completion of the given 24-tile 134-square seed must move at least ten of its original tiles. The conclusion also holds for rectangles allowed arbitrary disconnected sets of rows and columns of the prescribed sizes.
+
+As in the eight-release verifier, let M be the matrix of cells still to cover and let m count the released labels together with the missing label. A completion gives M = RCᵀ over the field with two elements, where each column of R or C is an indicator for one label's row or column set. The rank of M cannot exceed m. If rank(M)=m, both factors have full column rank, so their column spaces equal the column spaces of M and its transpose respectively. Any equal rows or columns of M therefore force equal membership across those positions. Enumerating the binary spans of the band-compressed M and its transpose lists every possible support of every freed tile. For each label, at least one pair of appropriately sized supports must have their entire Cartesian product contained in the free region.
+
+Of all 1,307,504 nine-label choices, 44,624 pass the first rank bound and 6,849 pass the single-section span constraints. The rank-tight product test leaves 644. Trying all eligible orientations and propagating the exact row/column cell incidences and multiplicities excludes all 644. The released coordinates, original inventory and positive controls are in the previous verifier. Run `node nine-releases.mjs` to reproduce the stronger bound.
