@@ -33,6 +33,7 @@ theorem thirdImage (F : Finset (Finset V)) (u : F.IsUniform 3) (a b : V) (ab : a
       rw [←eq,insert_erase hba,insert_erase ha]
     exact mem_image.mpr ⟨x,mem_filter.mpr ⟨mem_univ _,XA,XB,name.symm ▸ hf⟩,name⟩
 
+omit [Fintype V] in
 private theorem starSize (a b : V) (S : Finset V) (away : ∀ x∈S,x≠a ∧ x≠b) : (star a b S).card=S.card := by
   apply card_image_of_injOn
   intro x hx y _ eq
@@ -139,7 +140,8 @@ theorem markedSum {n : Nat} (F : Finset (Finset (Fin (n+1)))) (a b : Fin (n+1)) 
   have eq := sum_deletions F u
   change (∑ v,N v)=F.card*(n+1-3) at eq
   rw [←union,Finset.sum_union disj,Finset.sum_union sep] at eq
-  omega
+  rw [←eq]
+  exact Nat.add_le_add (Nat.add_le_add sP sS) sQ
 
 #print axioms thirdImage
 #print axioms thirdCard

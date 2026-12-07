@@ -1,0 +1,15 @@
+# At most one nine-row at 574 ordinary triples
+
+Consider 19 vertices with 574 tetrahedron-free ordinary triples. In a system of compatible directed rows, the vertices in each outgoing row form an independent set in that centre's ordinary link, and opposite arcs cannot both occur. Then at most one row has nine destinations. The proof uses no arc-count or hole-count hypothesis. The earlier ordinary mark-ten bound F(19,10)≤572 excludes larger rows.
+
+Write p_i for ordinary degree. All p_i≥90 by the maximum-deletion bound at 574. The sum of (p_i−90) over all vertices is 12. For a nine-row at c, let O be its nine destinations and R the nine other vertices. Deleting any r∈R retains all nine destinations, so F(18,9)≤483 gives p_r≥91. If o∈O, replacing o by a clone of c preserves eight marked destinations and gives 574−p_o+p_c−c_co+8≤574. Its ordinary codegree c_co is at most nine because the third vertex must be in R. Thus p_o≥p_c−1. Summing the degree bounds gives p_c≤91.
+
+If two nine-row centres both have degree 90, each must target the other, since every outsider to a nine-row has degree at least 91. Compatibility excludes that case.
+
+It remains to consider a nine-row centre c with p_c=91. Put T=Σ_O(p_o−90) and U=Σ_R(p_r−91), so T+U=2. There are at least 9−T vertices of degree 90 in O and at least 9−U vertices of degree 91 in R. For each o in O the clone inequality gives c_co≥9−(p_o−90). Hence at most T of the 81 pairs in O×R fail to span an ordinary triple with c. For any degree-91 r∈R, its deletion leaves 483 ordinary triples and the marked nine-set at c. The certified 18-point inequality 2E+p≤1046 forces remaining centre degree at most 80. Thus c_cr≥11, and removing both c and r leaves at least 574−91−91+11=403 triples.
+
+Let y be a second nine-row centre. If y targets c, compatibility puts y in R. Its row must also contain every degree-90 vertex of O. All those ordinary triples (c,y,o) are forbidden by the row at y. This yields at least 9−T missing O×R pairs although at most T can be missing, and T≤2. If y does not target c, it must target every degree-91 r in R except itself. Otherwise it retains all nine destinations after deleting c and r in a 17-point family of size at least 403, contradicting F(17,9)≤402. It must also target all degree-90 vertices of O except itself. These two sets are disjoint, so the row has size at least (9−T)+(9−U)−1=15.
+
+For the E574/A125 endpoint, the fork tangent gives Σ_i (d_i−6)(d_i−7)/2≤6 and Σ_i(d_i−6)=11. Including the mark-ten bound, the only histogram with two nine-rows allowed by these scalar restrictions consists of twelve six-rows, five seven-rows and two nine-rows. The theorem removes it. Run `node check.js` to replay the small cardinality and histogram arithmetic.
+
+The ordinary centre-degree certificate is in efde4148d5ac10361da44e8e653c443adc606bd8. The hereditary marked-nine receipt is identified by manifest 54d6983a155ccbdc72c91591a3326bf2e37b8666 and the rank-19 envelope is 3af5f2334db22bdc698ee3563ecb1cbb816ea913.

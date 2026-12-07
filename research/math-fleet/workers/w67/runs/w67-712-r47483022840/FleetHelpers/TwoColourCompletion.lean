@@ -16,23 +16,47 @@ def pairs : Finset (Finset V) := (univ : Finset V).powersetCard 2
 def completion (F : Finset (Finset V)) (red : Finset V → Bool) :=
   (F.image old∪pairs.image (fun P => one (red P) P))∪(univ : Finset V).image two
 
+omit [Fintype V] [DecidableEq V] in
 @[simp] theorem oldMem (v : V) (S : Finset V) : (oldVertex v∈old S) ↔ v∈S := by
-  simp [old,oldVertex]
+  constructor
+  · intro h
+    obtain ⟨x,hx,eq⟩ := mem_map.mp h
+    exact oldVertex.injective eq ▸ hx
+  · exact fun h => mem_map.mpr ⟨v,h,rfl⟩
+
+omit [Fintype V] [DecidableEq V] in
 @[simp] theorem pointAbsent (b : Bool) (S : Finset V) : point b∉old S := by
-  simp [old,oldVertex,point]
+  intro h
+  obtain ⟨_,_,eq⟩ := mem_map.mp h
+  cases eq
+
+omit [Fintype V] [DecidableEq V] in
+@[simp] theorem oldNePoint (x : V) (d : Bool) : oldVertex x≠point d := by
+  intro h
+  cases h
+
 @[simp] theorem partsOld (T : Finset V) : oldPart (old T)=T := by
   ext x
   change x∈univ.filter (fun v => oldVertex v∈old T) ↔ x∈T
-  simp
+  simp only [mem_filter,mem_univ,true_and,oldMem]
+
 @[simp] theorem partsOne (d : Bool) (P : Finset V) : oldPart (one d P)=P := by
   ext x
   change x∈univ.filter (fun v => oldVertex v∈one d P) ↔ x∈P
-  simp [one,point,oldVertex,old]
+  simp only [mem_filter,mem_univ,true_and,one,mem_insert,oldNePoint,false_or,oldMem]
+
 @[simp] theorem partsTwo (v : V) : oldPart (two v)={v} := by
   ext x
-  simp [oldPart,two,point,oldVertex]
+  change x∈univ.filter (fun y => oldVertex y∈two v) ↔ x∈{v}
+  have inject : oldVertex x=oldVertex v ↔ x=v := oldVertex.injective.eq_iff
+  simp only [mem_filter,mem_univ,true_and,two,mem_insert,mem_singleton,oldNePoint,false_or,inject]
+
+omit [Fintype V] in
 @[simp] theorem pointInOne (b d : Bool) (P : Finset V) : point b∈one d P ↔ b=d := by
-  simp [one,point]
+  simp only [one,mem_insert,pointAbsent,or_false]
+  exact ⟨fun h => Sum.inl.inj h,fun h => congrArg point h⟩
+
+omit [Fintype V] in
 @[simp] theorem pointInTwo (b : Bool) (v : V) : point b∈two v := by
   cases b <;> simp [two]
 private theorem oldInj : Function.Injective (old (V:=V)) := fun _ _ eq => by
@@ -139,11 +163,17 @@ theorem oldCard (Q : Finset (Enlarged V)) :
     rcases x with b|v
     · cases b <;> simp [point]
     · change (oldVertex v∈insert (point false) (insert (point true) (old (oldPart Q)))) ↔
-        oldVertex v∈insert (point false) (insert (point true) Q))
-      simp [oldPart,old,oldVertex,point]
+          (oldVertex v∈insert (point false) (insert (point true) Q))
+      have hv : v∈oldPart Q ↔ oldVertex v∈Q := by
+        change v∈univ.filter (fun z => oldVertex z∈Q) ↔ oldVertex v∈Q
+        simp only [mem_filter,mem_univ,true_and]
+      simp only [mem_insert,oldNePoint,false_or,oldMem,hv]
+  have neq : (point false : Enlarged V)≠point true := by intro h; cases h
+  have cOld : (old (oldPart Q)).card=(oldPart Q).card := card_map _
+  have num := congrArg Finset.card all
+  simp only [card_insert_eq_ite,mem_insert,neq,false_or,pointAbsent,ite_false,cOld] at num
   by_cases a : point false∈Q <;> by_cases b : point true∈Q <;>
-    have num := congrArg Finset.card all <;>
-    simp [offRoots,a,b,old,pointAbsent,point,oldVertex] at num ⊢ <;> omega
+    simp [offRoots,a,b] at num ⊢ <;> omega
 
 theorem oldSub {Q : Finset (Enlarged V)} {P : Finset V} (p : P⊆oldPart Q) : old P⊆Q := by
   intro x hx

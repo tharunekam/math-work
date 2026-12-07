@@ -18,7 +18,7 @@ theorem faceDeletionIdentity {n r : Nat} (F : Finset (Finset (Fin (n+1))))
   have uniform : (containing F S).IsUniform r := fun _ h => u _ (mem_filter.mp h).1
   have each (v : Fin (n+1)) : containing (without F v) S=(containing F S).filter (fun T => v∉T) := by
     ext T
-    simp [containing,without,and_assoc,and_left_comm,and_comm]
+    simp [containing,without,and_left_comm,and_comm]
   simp_rw [each,←card_eraseVertex _ _ uniform]
   exact sum_deletions (containing F S) uniform
 
@@ -28,7 +28,7 @@ theorem coedgeDeletionIdentity {n r : Nat} (F : Finset (Finset (Fin (n+1))))
   classical
   have pair (G : Finset (Finset (Fin (n+1)))) : containing G {a,b}=coedges G a b := by
     ext T
-    simp [containing,coedges]
+    simp [containing,coedges,Finset.insert_subset_iff]
   simpa only [pair] using faceDeletionIdentity F u {a,b}
 
 /-- Extremal number with prescribed codegree at the designated pair. -/
@@ -41,16 +41,18 @@ theorem witnessBound {n : Nat} (F : Finset (Finset (Fin n))) (u : F.IsUniform 3)
     F.card≤prescribedAt a b (coedges F a b).card := by
   classical
   unfold prescribedAt Hypergraph.extremalNumber
-  apply le_sup (f:=Finset.card)
-  exact mem_filter.mpr ⟨mem_powerset.mpr (fun _ h => mem_powersetCard.mpr
-    ⟨subset_univ _,u _ h⟩),safe,rfl⟩
+  apply Finset.le_sup (f:=Finset.card)
+  simp only [Finset.mem_filter]
+  exact ⟨mem_powerset.mpr (fun _ h => mem_powersetCard.mpr
+    ⟨subset_univ _,u _ h⟩),safe,by trivial⟩
 
 theorem ordinaryBound {n : Nat} (F : Finset (Finset (Fin n))) (u : F.IsUniform 3)
     (safe : ¬F.ContainsCompleteHypergraph 3 4) : F.card≤Hypergraph.cliqueExtremalNumber n 3 4 := by
   classical
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
-  apply le_sup (f:=Finset.card)
-  exact mem_filter.mpr ⟨mem_powerset.mpr (fun _ h => mem_powersetCard.mpr
+  apply Finset.le_sup (f:=Finset.card)
+  simp only [Finset.mem_filter]
+  exact ⟨mem_powerset.mpr (fun _ h => mem_powersetCard.mpr
     ⟨subset_univ _,u _ h⟩),safe⟩
 
 /-- Transfer the complete marked-pair curve from order n to order n+1. -/
@@ -62,9 +64,10 @@ theorem envelope {n : Nat} (a b : Fin (n+1)) (ab : a≠b) (c : Nat) (M : Nat →
   by_cases pos : 0<n+1-3
   · apply (Nat.le_div_iff_mul_le pos).mp
     unfold prescribedAt Hypergraph.extremalNumber
-    apply sup_le
+    apply Finset.sup_le
     intro F hF
-    obtain ⟨sub,safe,count⟩ := mem_filter.mp hF
+    simp only [Finset.mem_filter] at hF
+    obtain ⟨sub,safe,count⟩ := hF
     have u : F.IsUniform 3 := fun _ h => (mem_powersetCard.mp (mem_powerset.mp sub h)).2
     apply (Nat.le_div_iff_mul_le pos).mpr
     exact markedSum F a b ab u safe c (Hypergraph.cliqueExtremalNumber n 3 4) M count

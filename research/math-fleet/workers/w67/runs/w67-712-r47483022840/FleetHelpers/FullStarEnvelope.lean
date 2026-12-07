@@ -10,6 +10,7 @@ def single (F : Finset (Finset V)) (a b : V) := F.filter (fun T =>
   (a∈T ∧ b∉T) ∨ (a∉T ∧ b∈T))
 def trim (a b : V) (T : Finset V) := (T.erase a).erase b
 
+omit [Fintype V] in
 theorem cardParts (F : Finset (Finset V)) (a b : V) :
     F.card=(core F a b).card+(single F a b).card+(coedges F a b).card := by
   classical
@@ -151,7 +152,8 @@ theorem extremalFull {n : Nat} (a b : Fin (n+2)) (ab : a≠b) :
   unfold FleetHelpers.MarkedExtremalEnvelope.prescribedAt Hypergraph.extremalNumber
   apply Finset.sup_le
   intro F hF
-  obtain ⟨sub,safe,count⟩ := mem_filter.mp hF
+  simp only [Finset.mem_filter] at hF
+  obtain ⟨sub,safe,count⟩ := hF
   have u : F.IsUniform 3 := fun _ ht => (mem_powersetCard.mp (mem_powerset.mp sub ht)).2
   have one := fullUpper F u safe a b ab (count.trans outer.symm)
   rw [outer] at one
