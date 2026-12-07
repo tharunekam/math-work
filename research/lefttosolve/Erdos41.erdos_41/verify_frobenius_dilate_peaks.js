@@ -24,7 +24,7 @@ function testSums(values,h,modulus=0){
   }
   visit(h,0,0);return seen.size;
 }
-function model(p,degree,h){
+function model(p,degree,h,artin=false){
   const q=p**degree,V=q**h-1,R=V/(q-1);
   if(degree!==1&&degree!==2)throw Error('base degree outside finite regression');
   let delta=2;
@@ -36,7 +36,8 @@ function model(p,degree,h){
     add[x][y]=(a+c)%p + p*((b+d)%p);
     mul[x][y]=(a*c+delta*b*d)%p+p*((a*d+b*c)%p);
   }
-  const a=generator(q-1,(u,v)=>mul[u][v]);
+  const a=artin?1:generator(q-1,(u,v)=>mul[u][v]);
+  if(artin&&(p!==h||degree%p===0))throw Error("Artin trace condition");
   function multiply(X,Y){
     const U=Array(h),Z=Array(h).fill(0);
     for(let i=0;i<h;++i){U[i]=X%q;X=Math.floor(X/q);}
@@ -45,7 +46,10 @@ function model(p,degree,h){
       if(v)for(let i=0;i<h;++i){
         const d=i+j,k=d%h;
         let c=mul[v][U[i]];
-        if(d>=h)c=mul[c][a];
+        if(d>=h){
+          if(artin)Z[k+1]=add[Z[k+1]][c];
+          c=mul[c][a];
+        }
         Z[k]=add[Z[k]][c];
       }
     }
@@ -56,7 +60,7 @@ function model(p,degree,h){
   for(let j=0;j<V;++j){if(logs[current]!==-1)throw Error('short exponent cycle');logs[current]=j;current=multiply(current,g);}
   if(current!==1)throw Error('open exponent cycle');
   const inv=power(a,q-2,(u,v)=>mul[u][v]);
-  const exponents=Array.from({length:q},(_,t)=>logs[1+mul[t][inv]*q**(h-1)]);
+  const exponents=Array.from({length:q},(_,t)=>logs[artin?q+t:1+mul[t][inv]*q**(h-1)]);
   const full=testSums(exponents,h,V);
   const projective=testSums(exponents.map(v=>v%R),h-1,R);
   const chart=new Set(exponents), T=(h-1)*q+h+1,B=(h-1)*T+h*q+h+1;
@@ -65,15 +69,15 @@ function model(p,degree,h){
   for(const x of exponents){
     const y=p*x%V;
     if(!chart.has(y))throw Error('missing Frobenius successor');
-    if(!x)continue;
+    if(!x&&!artin)continue;
     const c=Math.floor(p*(x%R)/R),d=Math.floor(p*x/V);
     const label=(B*R-1)*c+(q-1)*d+(p-1)*T;
     if(p*enc(x)-enc(y)!==label)throw Error('radix carry mismatch');
     palette.add(label);++pairs[c*p+d];
   }
-  const extensions=[0,1,...exponents.filter(x=>x!==0).map(enc)];
+  const extensions=[0,1,...exponents.filter(x=>artin||x!==0).map(enc)];
   const extension=testSums(extensions,h);
-  return {p,degree,q,h,V,R,baseGenerator:a,fieldGenerator:g,full,projective,extension,matched:q-1,distinctCarryPairs:palette.size,pairHistogram:pairs};
+  return {p,degree,q,h,V,R,mode:artin?"Artin-Schreier":"Kummer",polynomialConstant:a,fieldGenerator:g,full,projective,extension,matched:artin?q:q-1,distinctCarryPairs:palette.size,pairHistogram:pairs};
 }
-function verify(){return {command:'node verify_frobenius_dilate_peaks.js',cases:[[3,1,2],[3,2,2],[7,1,3],[7,2,3],[13,1,3],[5,1,4],[5,2,4]].map(a=>model(...a))};}
+function verify(){return {command:'node verify_frobenius_dilate_peaks.js',cases:[[3,1,2],[3,2,2],[7,1,3],[7,2,3],[13,1,3],[5,1,4],[5,2,4],[3,1,3,true],[3,2,3,true],[5,1,5,true]].map(a=>model(...a))};}
 if(typeof module!=='undefined'&&require.main===module)process.stdout.write(JSON.stringify(verify(),null,2)+'\n');
