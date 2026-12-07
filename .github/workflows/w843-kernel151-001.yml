@@ -1,0 +1,54 @@
+name: Kernel-check the first complete 151-cutoff coarse residue phase
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths: ['.github/workflows/w843-kernel151-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/finite151/
+            /research/math-fleet/workers/w843/finite149/kernel/export-*.mjs
+            /research/math-fleet/workers/w843/finite149/check-piece.mjs
+            /research/math-fleet/workers/w843/finite-next/WeightedCover.lean
+            /research/math-fleet/workers/w843/finite-next/Transport.lean
+            /research/math-fleet/workers/w843/finite-next/check.py
+      - name: Restore the pinned original Linux Lean binary
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum --check
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Recompute the integer proofs and check all ordinary Lean modules
+        run: |
+          set -euo pipefail
+          family=research/math-fleet/workers/w843/finite151
+          checker=research/math-fleet/workers/w843/finite-next/check.py
+          echo "735198188f67c119b36cedec7a2321c580705872a22716bf00e26afa2c31dec0  $checker" | sha256sum -c -
+          mkdir result
+          lean --version | tee result/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' result/lean-version.txt
+          node "$family/kernel/export-all.mjs" generated 0-0-1
+          python3 -I "$family/kernel/check-pilot.py" "$family" generated
+          cp generated/assembly.json result/
+          python3 -I "$checker" generated objects result generated/declarations.json
+          cp generated/declarations.json result/
+          tar -czf result/objects.tgz -C objects .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w843-cutoff151-001-${{ github.sha }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
