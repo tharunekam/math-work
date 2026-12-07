@@ -1,0 +1,101 @@
+{
+  "modules": [
+    {
+      "name": "RelativeDistanceBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeDistanceBudget.lean",
+      "imports": [],
+      "blob": "0db9b1a6be7561faaecea6d569fa700b94e168b5"
+    },
+    {
+      "name": "DiamondPhysical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
+      "imports": [],
+      "blob": "d3a51ba7bbf00127498e2d7122a7e98ce7830abd"
+    },
+    {
+      "name": "CircleFieldStep",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CircleFieldStep.lean",
+      "imports": [
+        "DiamondPhysical"
+      ],
+      "blob": "612d149c559854beee884a02b78f74c7017af32b"
+    },
+    {
+      "name": "CircleFieldTower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CircleFieldTower.lean",
+      "imports": [
+        "CircleFieldStep"
+      ],
+      "blob": "ed89c7f8422c3cebbf0dd84ffa4b97d5851a935a"
+    },
+    {
+      "name": "ArbitraryFieldSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ArbitraryFieldSpokes.lean",
+      "imports": [
+        "CircleFieldStep"
+      ],
+      "blob": "abc90c7de21d30aa25e18959bc0ff791716a99f6"
+    },
+    {
+      "name": "ArbitraryFieldRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ArbitraryFieldRows.lean",
+      "imports": [
+        "ArbitraryFieldSpokes"
+      ],
+      "blob": "33e2e78bd36f349f919d7b84b1b7970caf305654"
+    },
+    {
+      "name": "ConstructibleRows",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ConstructibleRows.lean",
+      "imports": [
+        "ArbitraryFieldRows"
+      ],
+      "blob": "0ebc7542277dc18ca861fe90c921e935089e255f"
+    },
+    {
+      "name": "ConstructibleTower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ConstructibleTower.lean",
+      "imports": [
+        "ConstructibleRows",
+        "CircleFieldTower",
+        "RelativeDistanceBudget"
+      ],
+      "blob": "14f53fddcf77007d6cee13b1fb452c290fcb98be"
+    }
+  ],
+  "targets": [
+    "Erdos132.DiamondPhysical.square",
+    "Erdos132.DiamondPhysical.equality_iff",
+    "Erdos132.DiamondPhysical.ordered_bound",
+    "Erdos132.DiamondPhysical.old_trace",
+    "Erdos132.DiamondPhysical.shifted",
+    "Erdos132.CircleFieldStep.three",
+    "Erdos132.CircleFieldStep.repeated",
+    "Erdos132.CircleFieldStep.old_sites",
+    "Erdos132.CircleFieldStep.row_two",
+    "Erdos132.CircleFieldStep.cost",
+    "Erdos132.CircleFieldStep.one_generator",
+    "Erdos132.CircleFieldTower.weighted",
+    "Erdos132.CircleFieldTower.actual_card",
+    "Erdos132.ArbitraryFieldSpokes.two_old",
+    "Erdos132.ArbitraryFieldSpokes.bisector",
+    "Erdos132.ArbitraryFieldSpokes.old_and_repeated",
+    "Erdos132.RelativeDistanceBudget.square_budget",
+    "Erdos132.RelativeDistanceBudget.floor_budget",
+    "Erdos132.ArbitraryFieldRows.row_two",
+    "Erdos132.ArbitraryFieldRows.old_one",
+    "Erdos132.ArbitraryFieldRows.old_injective",
+    "Erdos132.ArbitraryFieldRows.old_generator",
+    "Erdos132.ConstructibleRows.cost",
+    "Erdos132.ConstructibleRows.one_generator",
+    "Erdos132.ConstructibleTower.relative"
+  ]
+}
