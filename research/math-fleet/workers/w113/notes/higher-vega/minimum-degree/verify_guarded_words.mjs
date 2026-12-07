@@ -74,7 +74,7 @@ for(let caseId=0;caseId<320;caseId++){
 }
 let fulls=0;const lengthHistogram=Array(8).fill(0);
 for(let x=0;x<=15;x++)for(let y=0;y<=15;y++)for(let z=0;z<=15;z++){
-  const m=[x,y,z],end=[...m],start=m.map(a=>-a);if(!sum(m))continue;
+  const m=[x,y,z],end=[...m],start=m.map(a=>0-a);if(!sum(m))continue;
   const one=(a,i,d)=>{assert(legal(a,[0,0,0],i));a[i]+=d;};
   const path=[];function go(a,i,h,save){if(h!==a[i]){const d=h-a[i];one(a,i,d);save.push([i,d]);}}
   let cur=[...start],M=Math.max(...cur),lo=Math.min(...end),j=cur.indexOf(M);
