@@ -12,6 +12,12 @@ The strengthened capacity counts the intersection of the two admissible cell reg
 
 A sliding-window maximum also checks that the largest remaining rectangle has some placement above the current skyline. If the globally largest label is still pending, this check includes its canonical orientation and center bounds. Every completion supplies such a placement. A failed placement domain therefore excludes the state.
 
+For a prefix of the original inventory, let M be the sum of k+1 over its small labels, and let T be the next label. If M<T, every small tile has distance at least T from all four sides of the square. The calculation always uses the original inventory.
+
+To prove the bottom margin, suppose a bottom cell belongs to a small tile. Follow its column through the initial chain of small tiles. This chain has height c with 0<c≤M<T. A first large tile must occur because the square contains a large tile and has height at least T. That first large tile starts at height c and has width at least T. Every bottom tile below its width must be small, since a large bottom tile would reach above c and overlap it. The widths of all small tiles sum to at most M<T, so they cannot cover that interval. Hence every bottom tile is large. Those bottom tiles fill the entire bottom band of height T. The other three margins follow by reflections and transposition. The implementation takes the strongest qualifying prefix margin for each label.
+
+The margin check applies to fresh placements, previously cached choices, and the largest-remaining-tile placement domain. When resuming an earlier frontier, the implementation discards descendants starting at the first already placed tile that violates a margin. It retains the preceding frame and its already advanced cursor. Cached choices advance their cursor before an invalid choice is skipped. These operations preserve every unexplored completion compatible with the proven margins.
+
 The largest label has distinct side lengths. A transpose fixes its orientation, and reflections place its center in the lower-left quarter. These square symmetries preserve existence. The controls recover each of the eleven known complete squares with this symmetry reduction enabled and disabled.
 
 Every accepted candidate is replayed cell by cell. The current frontiers are ongoing finite searches. A saved running frontier carries no impossibility conclusion. The twenty-two complete-square controls and three impossible-square controls all passed.
@@ -19,7 +25,7 @@ Every accepted candidate is replayed cell by cell. The current frontiers are ong
 To continue each saved frontier for a fixed number of additional nodes, run the following command from this directory.
 
 ```sh
-node resume-skyline.mjs skyline-frontiers-0539.json skyline-frontiers-next.json 100000
+node resume-skyline.mjs skyline-frontiers-v3-5520000.json skyline-frontiers-next.json 100000
 ```
 
 The original control and search execution used the same factory and replay functions in the available JavaScript runtime. The command-line wrapper awaits execution after the local executor reconnects.

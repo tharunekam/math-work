@@ -1,4 +1,19 @@
 export const skylineFactory = () => {
+  function boundaryMargins(labels) {
+    const ordered = [...labels].sort((a, b) => a - b);
+    const margins = new Map(ordered.map(label => [label, 0]));
+    let totalMaximumSide = 0;
+    for (let position = 0; position + 1 < ordered.length; position++) {
+      totalMaximumSide += ordered[position] + 1;
+      const threshold = ordered[position + 1];
+      if (totalMaximumSide >= threshold) continue;
+      for (let small = 0; small <= position; small++) {
+        margins.set(ordered[small], threshold);
+      }
+    }
+    return margins;
+  }
+
   function start(labels, side, hints = [], symmetry = false) {
     const ordered = [...labels].sort((a, b) => a - b);
     if (!ordered.length || ordered.length > 32 || new Set(ordered).size !== ordered.length ||
@@ -7,7 +22,8 @@ export const skylineFactory = () => {
       throw Error("Invalid square inventory");
     }
     return { side, labels: ordered, hints, symmetry, nodes: 0,
-      metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, domain: 0, emptyChoices: 0 },
+      metrics: { subsetLength: 0, capacity: 0, jointCapacity: 0, domain: 0,
+        boundaryChoice: 0, boundaryPrefix: 0, emptyChoices: 0 },
       frames: [{ skyline: Array(side).fill(0),
         remaining: ordered.length === 32 ? 0xffffffff : 2 ** ordered.length - 1,
         entered: false, placed: null }],
@@ -18,12 +34,30 @@ export const skylineFactory = () => {
     if (state.status !== "running") return state;
     state.metrics.jointCapacity ??= 0;
     state.metrics.domain ??= 0;
+    state.metrics.boundaryChoice ??= 0;
+    state.metrics.boundaryPrefix ??= 0;
     const side = state.side;
     const allLabels = state.labels;
+    const margins = boundaryMargins(allLabels);
     const hints = new Map(state.hints.map(tile => [tile[0], tile]));
     const reachableCache = new Map();
     const cutoff = (1n << BigInt(side + 1)) - 1n;
     const stop = state.nodes + budget;
+
+    function obeysBoundary(tile) {
+      const [label, left, bottom, width, height] = tile;
+      const margin = margins.get(label);
+      return left >= margin && bottom >= margin &&
+        left + width <= side - margin && bottom + height <= side - margin;
+    }
+
+    // A legacy parent has already advanced its cursor past the invalid child.
+    for (let depth = 1; depth < state.frames.length; depth++) {
+      if (obeysBoundary(state.frames[depth].placed)) continue;
+      state.frames.length = depth;
+      state.metrics.boundaryPrefix++;
+      break;
+    }
 
     function members(mask) {
       const result = [];
@@ -36,22 +70,27 @@ export const skylineFactory = () => {
     function hasLargestPlacement(skyline, indices) {
       const index = indices[indices.length - 1];
       const label = allLabels[index];
+      const margin = margins.get(label);
       const constrained = state.symmetry && index === allLabels.length - 1;
       for (const rotated of constrained ? [0] : [0, 1]) {
         const width = label + rotated;
         const height = label + 1 - rotated;
-        const maximumStart = constrained ? Math.floor((side - width) / 2) : side - width;
-        const maximumBottom = constrained ? Math.floor((side - height) / 2) : side - height;
-        if (maximumStart < 0 || maximumBottom < 0) continue;
+        const maximumStart = constrained ?
+          Math.min(side - width - margin, Math.floor((side - width) / 2)) :
+          side - width - margin;
+        const maximumBottom = constrained ?
+          Math.min(side - height - margin, Math.floor((side - height) / 2)) :
+          side - height - margin;
+        if (maximumStart < margin || maximumBottom < margin) continue;
         const deque = [];
         let front = 0;
-        for (let column = 0; column < maximumStart + width; column++) {
+        for (let column = margin; column < maximumStart + width; column++) {
           while (deque.length > front && skyline[deque[deque.length - 1]] <= skyline[column]) {
             deque.pop();
           }
           deque.push(column);
           if (deque[front] <= column - width) front++;
-          if (column + 1 >= width && skyline[deque[front]] <= maximumBottom) return true;
+          if (column + 1 >= margin + width && skyline[deque[front]] <= maximumBottom) return true;
         }
       }
       return false;
@@ -125,10 +164,15 @@ export const skylineFactory = () => {
           if (width > gap || bottom + height > side) continue;
           if (state.symmetry && index === allLabels.length - 1 &&
               (rotated || 2 * left + width > side || 2 * bottom + height > side)) continue;
+          const tile = [label, left, bottom, width, height];
+          if (!obeysBoundary(tile)) {
+            state.metrics.boundaryChoice++;
+            continue;
+          }
           const hint = hints.get(label);
           const cost = hint ? Math.abs(left - hint[1]) + Math.abs(bottom - hint[2]) +
             Math.abs(width - hint[3]) : side;
-          result.push({ index, tile: [label, left, bottom, width, height], cost });
+          result.push({ index, tile, cost });
         }
       }
       result.sort((a, b) => a.cost - b.cost || b.index - a.index || a.tile[3] - b.tile[3]);
@@ -166,6 +210,10 @@ export const skylineFactory = () => {
         continue;
       }
       const choice = frame.choices[frame.cursor++];
+      if (!obeysBoundary(choice.tile)) {
+        state.metrics.boundaryChoice++;
+        continue;
+      }
       const [, left, bottom, width, height] = choice.tile;
       const skyline = frame.skyline.slice();
       for (let column = left; column < left + width; column++) {
@@ -195,5 +243,5 @@ export const skylineFactory = () => {
     }
     return result;
   }
-  return { start, resume, normalize };
+  return { start, resume, normalize, boundaryMargins };
 };
