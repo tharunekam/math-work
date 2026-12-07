@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/workspace/scratch/2f6b73a5d39c/toolchain/lean-4.33.1-linux/bin/lean",
+    "-DwarningAsError=true",
+    "-j1",
+    "-o",
+    "PackedPhysicalCatalogue.pending.olean",
+    "PackedPhysicalCatalogue.lean"
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "1bfcd011fa328459310b5eb4af342e261f743f62b93c6d149311963f098b9bed",
+  "exit_status": 1,
+  "stdout": "PackedPhysicalCatalogue.lean:16:27: error: Application type mismatch: The argument\n  member\nhas type\n  (entry.left, entry.upper) \u2208 bounds rows\nbut is expected to have type\n  entry \u2208 rows\nin the application\n  @rows_sound rows checked entry member\nPackedPhysicalCatalogue.lean:30:70: error: Application type mismatch: The argument\n  member\nhas type\n  entry.left \u2208 List.map Entry.left rows\nbut is expected to have type\n  entry \u2208 rows\nin the application\n  List.all_eq_true.mp headers entry member\nPackedPhysicalCatalogue.lean:32:33: error: Application type mismatch: The argument\n  member\nhas type\n  entry.left \u2208 List.map Entry.left rows\nbut is expected to have type\n  entry \u2208 rows\nin the application\n  And.intro member\n'Erdos142Interval90.PhysicalDecision.Packed.checked_rows' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n'Erdos142Interval90.PhysicalDecision.Packed.through_catalogue' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n Quot.sound]\n",
+  "seconds": 143.06756875400242,
+  "accepted": false,
+  "rejection_reasons": [
+    "Lean exited with status 1",
+    "compiled object is absent or incomplete",
+    "unapproved axioms for Erdos142Interval90.PhysicalDecision.Packed.checked_rows",
+    "unapproved axioms for Erdos142Interval90.PhysicalDecision.Packed.through_catalogue",
+    "checker emitted a diagnostic"
+  ],
+  "axiom_audits": [
+    {
+      "declaration": "Erdos142Interval90.PhysicalDecision.Packed.checked_rows",
+      "axioms": "propext,\n sorryAx,\n Classical.choice,\n Quot.sound"
+    },
+    {
+      "declaration": "Erdos142Interval90.PhysicalDecision.Packed.through_catalogue",
+      "axioms": "propext,\n sorryAx,\n Classical.choice,\n Quot.sound"
+    }
+  ]
+}
