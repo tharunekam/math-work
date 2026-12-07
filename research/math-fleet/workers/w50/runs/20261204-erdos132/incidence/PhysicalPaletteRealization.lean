@@ -22,8 +22,10 @@ theorem exists_comparison {ι : Type*} {K : Subfield ℝ} {x : ℝ} (M : Model �
   have sqrtpos : 0<Real.sqrt M.unit := Real.sqrt_pos.mpr M.unit_pos
   have cancel : r^2*M.unit=1 := by
     dsimp only [r]
-    rw [←Real.sq_sqrt M.unit_pos.le,inv_pow]
-    exact inv_mul_cancel₀ (pow_ne_zero 2 sqrtpos.ne')
+    calc
+      _ = (Real.sqrt M.unit)⁻¹^2 * (Real.sqrt M.unit)^2 :=
+        congrArg (fun t : ℝ => (Real.sqrt M.unit)⁻¹^2*t) (Real.sq_sqrt M.unit_pos.le).symm
+      _ = 1 := by rw [inv_pow]; exact inv_mul_cancel₀ (pow_ne_zero 2 sqrtpos.ne')
   let f := fun i : ι => (!₂[r*(coords i).1,r*(coords i).2] : Plane)
   have physical (i j : ι) : sqDist (f i) (f j)=r^2*profile M y i j := by
     rw [←row i j,sqDist_coords]
