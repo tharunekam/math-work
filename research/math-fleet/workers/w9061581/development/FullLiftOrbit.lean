@@ -21,8 +21,7 @@ private theorem full_oddPowers_pos {n : ℕ} [NeZero n] (hn : 1 < n) (u : (ZMod 
   letI : Nonempty (oddPowers u) :=
     ⟨⟨1,(Subgroup.zpowers u⁻¹).one_mem,by
       change (1 : ZMod n).val % 2 = 1
-      rw [ZMod.val_one'' (by omega)]
-      decide⟩⟩
+      rw [ZMod.val_one'' (by omega : n ≠ 1)] <;> decide⟩⟩
   exact Nat.card_pos
 
 theorem full_lift_orbit_impossible (R m c x : ℕ) (hR : 2 < R) (hRo : Odd R)

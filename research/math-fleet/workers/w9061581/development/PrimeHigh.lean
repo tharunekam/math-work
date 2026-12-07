@@ -18,7 +18,7 @@ theorem prime_high_impossible (p e c x : ℕ) [Fact p.Prime] (ho : Odd p)
     obtain ⟨k, hk⟩ := ho
     omega
   have hpower : p^(e-s)*p^s = p^e := by
-    rw [← pow_add, Nat.sub_add_cancel (by omega)]
+    rw [← pow_add, Nat.sub_add_cancel (by omega : s ≤ e)]
   have hR : 2 < p^s := by
     have hb : p^1 ≤ p^s := Nat.pow_le_pow_right (by omega) (by omega)
     rw [pow_one] at hb
@@ -32,7 +32,7 @@ theorem prime_high_impossible (p e c x : ℕ) [Fact p.Prime] (ho : Odd p)
       p^(e-s)*orderOf (2 : ZMod (p^s)) := by
     rw [hpower, order_two_prime_power p e ho (by omega), hordR]
     exact Nat.mul_comm _ _
-  apply full_lift_orbit_impossible (p^s) (p^(e-s)) c x hR (ho.pow _) (ho.pow _)
+  apply full_lift_orbit_impossible (p^s) (p^(e-s)) c x hR ho.pow ho.pow
     hmR (Support.prime_power_support p s (e-s) hs) hord hc hx
   · simpa only [hpower] using hr
   · simpa only [hpower] using hm
