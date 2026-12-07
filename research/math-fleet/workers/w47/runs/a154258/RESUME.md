@@ -586,3 +586,8 @@ For all 18,587 prime roots from 1,732,051 to 2,000,000, every eligible shift in 
 ## First complete square interval and its two extremal companions
 
 Stock Lean 4.33.1 accepted the registered witness conclusion for every original index pair at root 1,732,051, covering 423 distinct eligible offsets with a menu of 42 primes. The same archive gives both the upper bound and its attaining prime at the two exceptional inputs. All 331 transitive modules have clean receipts. The finite census of 8,007,072 inputs has independent computational certificates; the full-range Lean replay is in progress. [Proof archive and receipts](https://github.com/tharunekam/math-work/commit/78c95946d286a302f340736dc4bb524e710deb2d). The registered parent submission is [upstream PR 220573](https://github.com/lefttosolve2/open-math-agents/pull/220573).
+
+
+## 2026-12-07 — exact projected fibers and asymmetric split capacity
+
+Even `(11,13,17,19,23,31)` at 24 supports now certified (120/120 orientations, minimum `51795433/5856622429814`). Local 24/25 frontier 23/28 and 19/28; uniform 23/24 unchanged. 19 strict triple caps, 8 exact triple incidence primes, 53 extra pair records, and asymmetric phase endpoint bounds. See `six-spoke-shearer/exact-projected-split-24-25/receipt.json` and README. Root OPEN. No new Lean root verdict or upstream filing.
