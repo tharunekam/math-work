@@ -57,7 +57,7 @@ theorem cubic_step {k P M : ℕ} (hk : k=4 ∨ k=5) (χ : ℕ → Fin 2)
     (Real.rpow_le_rpow (by positivity) pM (by positivity)).trans large
   have length : X ≤ (L:ℝ)^(1/(4*(2:ℝ)^64)) := cubic_window_scale hk4 M1 largeM
   have quarter : X ≤ (L:ℝ)^(1/4:ℝ) := length.trans (Real.rpow_le_rpow_of_exponent_le L1 (by
-    have h : (1:ℝ) ≤ 2^64 := one_le_pow₀ (by norm_num) _
+    have h : (1:ℝ) ≤ 2^64 := one_le_pow₀ (by norm_num)
     exact one_div_le_one_div_of_le (by norm_num) (by linarith)))
   have spare : 48 ≤ η*(L:ℝ)^(1/4:ℝ) := by linarith [mul_le_mul_of_nonneg_left quarter hη.le]
   let W := Nat.sqrt L

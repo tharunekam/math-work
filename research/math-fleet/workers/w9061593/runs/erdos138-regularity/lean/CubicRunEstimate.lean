@@ -45,6 +45,7 @@ theorem bounded_quadratic_run {M N : ℕ} (χ : ℕ → Fin 2) {θ X ε : ℝ}
     simpa only [eval] using e
   have estimate := bound_frozen_piece f z N ((N:ℝ)^powerBudget 2) (4*θ) ε
     (by positivity) (fun t _ => balanced_one_bound χ M _) frozen cap
-  convert estimate using 1 <;> ring
+  convert estimate using 1
+  ring
 
 end E138Regularity.Cubic

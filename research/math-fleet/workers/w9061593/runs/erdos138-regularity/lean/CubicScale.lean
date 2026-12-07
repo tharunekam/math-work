@@ -12,7 +12,7 @@ private theorem cube_gain_pos (k : ℕ) : 0 < stepGain k := by
 private theorem cube_gain_le_one {k : ℕ} (hk : 4 ≤ k) : stepGain k ≤ 1 := by
   apply (gain_le_cubic_length_exponent hk).trans
   apply (div_le_iff₀ (pow_pos (by norm_num : (0:ℝ)<2) 346)).mpr
-  simpa only [one_mul] using (one_le_pow₀ (by norm_num : (1:ℝ) ≤ 2) 346)
+  simpa only [one_mul] using (show (1:ℝ) ≤ 2^346 from one_le_pow₀ (by norm_num))
 
 /-- The registered one-step reserve already supplies the size hypothesis of
 the cubic inverse and its phase-freezing window, before any iteration. -/
