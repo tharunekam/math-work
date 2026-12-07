@@ -10,7 +10,9 @@ theorem product_insert {y : ℕ} {vs xs : List ℕ} {U : Finset ℕ}
     (seteq : (y :: vs).toFinset = insert y (xs.toFinset \ U)) :
     (∏ f∈insert y (xs.toFinset \ U),f) = (y :: vs).prod := by
   rw [← seteq]
-  simpa only [List.map_id] using (List.prod_toFinset (id : ℕ → ℕ) hn)
+  have prodList (zs : List ℕ) (nodup : zs.Nodup) :
+      (∏ f ∈ zs.toFinset, f) = zs.prod := by simp [List.prod_toFinset _ nodup]
+  exact prodList (y :: vs) hn
 
 end MathFleet.W406.Threshold
 #print axioms MathFleet.W406.Threshold.product_insert

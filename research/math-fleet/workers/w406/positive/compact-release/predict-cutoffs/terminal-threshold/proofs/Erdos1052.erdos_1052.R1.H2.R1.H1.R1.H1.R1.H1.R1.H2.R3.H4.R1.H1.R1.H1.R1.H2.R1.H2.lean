@@ -1801,7 +1801,9 @@ theorem derive_of_valid {l b D : ℕ} {xs : List ℕ} (hn : xs.Nodup)
               le_rfl (Finset.mem_powerset.mp hU) fresh (by simpa using factor)).2 test'
             have pr : (∏ f∈insert y (xs.toFinset \ U), f) = (y::vs').prod := by
               rw [←seteq]
-              simpa only [List.map_id] using (List.prod_toFinset (id : ℕ → ℕ) hnodup)
+              have prodList (zs : List ℕ) (hn : zs.Nodup) :
+                  (∏ f ∈ zs.toFinset, f) = zs.prod := by simp [List.prod_toFinset _ hn]
+              exact prodList (y :: vs') hnodup
             simpa [pr,←Nat.mul_assoc] using child
 
 

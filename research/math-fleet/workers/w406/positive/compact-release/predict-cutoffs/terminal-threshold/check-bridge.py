@@ -12,8 +12,8 @@ workspace = Path(sys.argv[1]).resolve()
 source_dir = workspace / "work/research/math-fleet/workers/w406/positive/compact-release/predict-cutoffs/terminal-threshold"
 registered, = (source_dir / "proofs").glob("*.lean")
 source = registered.read_bytes()
-digest = "9d6d13f0be169acddc9a13aa922c1354948053d1cba91ac34c2969b5f57b02f9"
-if hashlib.sha256(source).hexdigest() != digest or len(source) != 522144:
+digest = "b4dbb55a8d0d37dd2af07287f512ee0da9d5b454876f7decd80af4b6e7a48504"
+if hashlib.sha256(source).hexdigest() != digest or len(source) != 522253:
     raise ValueError("unexpected registered candidate")
 stop = b"/- Reconstruct local integer charges from a cutoff and the factors at a state."
 if source.count(stop) != 1:
