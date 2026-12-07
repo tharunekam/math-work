@@ -1,0 +1,3 @@
+# Eight complete order-31 second-label cylinders
+
+For each first label 1 or 2 and each second label 9, 10, 11 or 12, the tabulated figures were obtained by enumeration and original tangent replay. Run `node run.js` to reconstruct every numerical witness directly using the stock integer implementation and verify all 1,051 terminal conditions. The join advances the previously confirmed 848 whole second-label cylinders to 856 out of 870. Fourteen second-label cylinders remain outside this join, including the identity-containing cylinder. The summed low-energy inventory for these eight is 461981633847532 assignments out of the former outstanding 112716541965796030. The energy comparison above the recorded cutoff uses the prior reflection-scale theorem.
