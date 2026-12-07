@@ -1,0 +1,166 @@
+name: Certify all twelve fourteen-site even prefixes and the unique physical extremizer
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-even14-complete.yml'
+      - 'research/math-fleet/workers/w382/native/forty-with-fourteen-even/remaining/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        key: [6003255, 6003259, 7033703, 7220461, 7452855, 7461431, 7562603, 7744743, 7744749, 7744967, 7769799]
+    timeout-minutes: 300
+    runs-on: windows-2025
+    env:
+      PYTHONUTF8: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/native/forty-with-fourteen-even
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          ref: 429e54a0228236ca0bcfc22307f8d4835c1adb6b
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/near45
+            research/math-fleet/workers/w382/native/forty-with-fourteen-even
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/halves
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the original inputs and pinned Lean archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'recovery head mismatch' }
+          if ((git -C original rev-parse HEAD).Trim() -ne '429e54a0228236ca0bcfc22307f8d4835c1adb6b') { throw 'original head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - name: Construct and independently replay the complete physical certificate
+        run: node current/research/math-fleet/workers/w382/native/forty-with-fourteen-even/seed7576119/certificate.mjs generate "seed${{ matrix.key }}.json" original/research/math-fleet/workers/w382/native/forty-with-fourteen-even/census.json ${{ matrix.key }}
+      - name: Verify the entire seed and audit its axiom dependencies
+        shell: pwsh
+        run: |
+          python -I current/research/math-fleet/workers/w382/native/forty-with-fourteen-even/remaining/check.py ${{ matrix.key }} original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" build receipt "seed${{ matrix.key }}.json"
+          if ($LASTEXITCODE -ne 0) { throw 'Physical population proof failed' }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: even14-part-${{ matrix.key }}-${{ github.sha }}
+          path: |
+            receipt/
+            build/Seed${{ matrix.key }}*
+            build/AuditSeed${{ matrix.key }}*
+          retention-days: 30
+          if-no-files-found: warn
+  join:
+    needs: verify
+    timeout-minutes: 300
+    runs-on: windows-2025
+    env:
+      PYTHONUTF8: '1'
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/native/forty-with-fourteen-even
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          ref: 429e54a0228236ca0bcfc22307f8d4835c1adb6b
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/boundary
+            research/math-fleet/workers/w382/near45
+            research/math-fleet/workers/w382/native/forty-with-fourteen-even
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/affine
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/halves
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the original inputs and pinned Lean archive
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C current rev-parse HEAD).Trim() -ne $env:GITHUB_SHA) { throw 'recovery head mismatch' }
+          if ((git -C original rev-parse HEAD).Trim() -ne '429e54a0228236ca0bcfc22307f8d4835c1adb6b') { throw 'original head mismatch' }
+          if ((git -C prior rev-parse HEAD).Trim() -ne 'ea256c557a19175ef7970286c71faa34f7479641') { throw 'prior head mismatch' }
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          & $compiler --version
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: even14-part-*
+          path: partials
+      - name: Verify the complete maximum and the characterization of equality
+        shell: pwsh
+        run: |
+          python -I current/research/math-fleet/workers/w382/native/forty-with-fourteen-even/remaining/join.py original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" build receipt partials
+          if ($LASTEXITCODE -ne 0) { throw 'Fourteen-prefix join failed' }
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: even14-joined-${{ github.sha }}
+          path: |
+            receipt/
+            build/Fourteen*
+            build/InitialEven14*
+            build/AuditFourteenComplete*
+          retention-days: 30
