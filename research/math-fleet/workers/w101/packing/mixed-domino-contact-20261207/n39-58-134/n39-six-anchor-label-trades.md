@@ -1,0 +1,9 @@
+# Reassigning oblong labels between the 58-square and the 134-square
+
+Six different 14-oblong inventories have cell-verified placements on the 58-square. Each leaves 25 oblongs to fill the 134-square. This search fixes the two coordinate orders of the independently found 135-square placement and changes its labels and rotations. The first board stays exactly tiled throughout.
+
+The first test retains the original slot of every label common to both residual inventories. It tries every bijection for the remaining labels and all relevant orientations through exact longest-path bounds. All 41,287 bijections failed within those two fixed orders.
+
+The second test lets every slot change label within an integer radius. The minimum possible radius is the largest difference after sorting the two inventories. Every pair of slots imposes horizontal or vertical precedence from the two orders. In a full tiling, compacting to the longest-path coordinates preserves the precedence and cannot increase either extent. For every prefix of the first order, the rectangle from the origin to the upper right of each placed oblong must already be covered: all later rectangles lie either wholly to its right or wholly above it. The search checks that area equality, the four boundary sums, and the span of every exposed edge. The same test can start at the opposite corner by reversing both orders. Twelve positive control replays recovered the six known 58-squares in both directions.
+
+Four of the six minimum-radius searches finished, including all 1,102,811 retained nodes at radius four for inventory `4402e7f8` and all 127,066 at radius six for `5fb178`. The other two reached the stated node cap, and their outcomes remain open. This search imposes a specific pair of coordinate orders. An unrestricted native 25-oblong search remains attached to the original N39 case.
