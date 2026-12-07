@@ -4,6 +4,8 @@
 // There are nine possible prefixes, each defining one closed interval.
 // Prefix search also determines the absolute minimum and maximum D(T(n))
 // over the entire layer, without assuming the output itself is triangular.
+// The high-output band D >= 999 * 10^21 forces initial digits 9090.
+// Its ten five-digit prefixes split the search into adjacent closed intervals.
 
 "use strict";
 
@@ -117,62 +119,82 @@ function makeTables() {
   return { internal, firstDigit, squares };
 }
 
-function scanBand(suffixDigits, tables) {
-  check(suffixDigits >= 1 && suffixDigits <= 20, "unsupported suffix width");
+function scanInterval(start, stop, tables) {
   const { internal, firstDigit, squares } = tables;
-  const prefixUnit = (10n ** BigInt(25 - suffixDigits) - 1n) / 9n;
   const baseResidue = BASE % MODULUS;
+  const hits = [];
+  const first = Number(start);
+  const initial = triangle(start);
+  const fixed = initial / BigInt(BASE) / BigInt(BASE);
+  check(fixed > 0n && triangle(stop) / BigInt(BASE) / BigInt(BASE) === fixed, "fixed leading digits");
+  const leading = Number(fixed % 10n);
+  const topDifferences = Number(digitDifference(fixed));
+  check(fixed < 100000n && Number.isSafeInteger(Number(stop)), "input exceeds 25 digits");
+  const last = Number(stop);
+  let low = Number(initial % BigInt(BASE));
+  let high = Number(initial / BigInt(BASE) % BigInt(BASE));
+  let tests = 0;
+  for (let n = first; n <= last; n++) {
+    const w1 = Math.floor(high / BLOCK);
+    const w2 = high % BLOCK;
+    const w3 = Math.floor(low / BLOCK);
+    const w4 = low % BLOCK;
+    const d1 = 10000 * Math.abs(leading - firstDigit[w1]) + internal[w1];
+    const d2 = 10000 * Math.abs(w1 % 10 - firstDigit[w2]) + internal[w2];
+    const d3 = 10000 * Math.abs(w2 % 10 - firstDigit[w3]) + internal[w3];
+    const d4 = 10000 * Math.abs(w3 % 10 - firstDigit[w4]) + internal[w4];
+    const upperDifferences = topDifferences * BASE + d1 * BLOCK + d2;
+    const lowerDifferences = d3 * BLOCK + d4;
+    const fromLow = 8 * lowerDifferences + 1;
+    const zHigh = 8 * upperDifferences + Math.floor(fromLow / BASE);
+    const zLow = fromLow % BASE;
+    if (squares[(zHigh % MODULUS * baseResidue + zLow) % MODULUS]) {
+      tests++;
+      let root = Math.floor(Math.sqrt(zHigh * BASE + zLow));
+      // The floating approximation only seeds the exact bracket.
+      while (compareSquare(root, zHigh, zLow) > 0) root--;
+      while (compareSquare(root + 1, zHigh, zLow) <= 0) root++;
+      if (compareSquare(root, zHigh, zLow) === 0) {
+        const m = triangle(BigInt(n));
+        const d = digitDifference(m);
+        check(d === BigInt(upperDifferences) * BigInt(BASE) + BigInt(lowerDifferences), "word");
+        check(BigInt(root) ** 2n === 8n * d + 1n, "square");
+        hits.push([String(n), String(m), String((BigInt(root) - 1n) / 2n), String(d)]);
+      }
+    }
+    // The leading digits stay fixed on this interval. Retain the last twenty.
+    const next = low + n + 1;
+    low = next % BASE;
+    high = (high + Math.floor(next / BASE)) % BASE;
+  }
+  return {first, last, size: last - first + 1, exactSquareTests: tests, hits};
+}
+
+function scanPrefixes(prefixes, suffixDigits, tables) {
   const rows = [];
   const hits = [];
   let candidates = 0;
   let exactSquareTests = 0;
-  for (let leading = 1; leading <= 9; leading++) {
-    const [start, stop] = indexInterval(BigInt(leading) * prefixUnit, suffixDigits);
-    const first = Number(start);
-    const last = Number(stop);
-    const initial = triangle(start);
-    let low = Number(initial % BigInt(BASE));
-    let high = Number(initial / BigInt(BASE) % BigInt(BASE));
-    let tests = 0;
-    for (let n = first; n <= last; n++) {
-      const w1 = Math.floor(high / BLOCK);
-      const w2 = high % BLOCK;
-      const w3 = Math.floor(low / BLOCK);
-      const w4 = low % BLOCK;
-      const d1 = 10000 * Math.abs(leading - firstDigit[w1]) + internal[w1];
-      const d2 = 10000 * Math.abs(w1 % 10 - firstDigit[w2]) + internal[w2];
-      const d3 = 10000 * Math.abs(w2 % 10 - firstDigit[w3]) + internal[w3];
-      const d4 = 10000 * Math.abs(w3 % 10 - firstDigit[w4]) + internal[w4];
-      const upperDifferences = d1 * BLOCK + d2;
-      const lowerDifferences = d3 * BLOCK + d4;
-      const fromLow = 8 * lowerDifferences + 1;
-      const zHigh = 8 * upperDifferences + Math.floor(fromLow / BASE);
-      const zLow = fromLow % BASE;
-      if (squares[(zHigh % MODULUS * baseResidue + zLow) % MODULUS]) {
-        tests++;
-        let root = Math.floor(Math.sqrt(zHigh * BASE + zLow));
-        // The floating approximation only seeds the exact bracket.
-        while (compareSquare(root, zHigh, zLow) > 0) root--;
-        while (compareSquare(root + 1, zHigh, zLow) <= 0) root++;
-        if (compareSquare(root, zHigh, zLow) === 0) {
-          const m = triangle(BigInt(n));
-          const d = digitDifference(m);
-          check(d === BigInt(upperDifferences) * BigInt(BASE) + BigInt(lowerDifferences), "word");
-          check(BigInt(root) ** 2n === 8n * d + 1n, "square");
-          hits.push([String(n), String(m), String((BigInt(root) - 1n) / 2n), String(d)]);
-        }
-      }
-      // T(n+1) = T(n) + n+1. Only the last twenty digits are needed.
-      const next = low + n + 1;
-      low = next % BASE;
-      high = (high + Math.floor(next / BASE)) % BASE;
-    }
-    const size = Math.max(0, last - first + 1);
-    rows.push({ digit: leading, first, last, size, exactSquareTests: tests });
-    candidates += size;
-    exactSquareTests += tests;
+  for (const prefix of prefixes) {
+    const [start, stop] = indexInterval(prefix, suffixDigits);
+    const result = start <= stop ? scanInterval(start, stop, tables) :
+      {first: Number(start), last: Number(stop), size: 0, exactSquareTests: 0, hits: []};
+    const {hits: matches, ...row} = result;
+    hits.push(...matches);
+    rows.push({prefix: String(prefix), ...row});
+    candidates += row.size;
+    exactSquareTests += row.exactSquareTests;
   }
-  return { suffixDigits, candidates, exactSquareTests, hits, rows };
+  return {suffixDigits, candidates, exactSquareTests, hits, rows};
+}
+
+function scanBand(suffixDigits, tables) {
+  check(suffixDigits >= 1 && suffixDigits <= 20, "unsupported suffix width");
+  const unit = (10n ** BigInt(25 - suffixDigits) - 1n) / 9n;
+  const prefixes = Array.from({length: 9}, (_, i) => BigInt(i + 1) * unit);
+  const band = scanPrefixes(prefixes, suffixDigits, tables);
+  band.rows = band.rows.map(({prefix, ...row}) => ({digit: Number(prefix[0]), ...row}));
+  return band;
 }
 
 const tables = makeTables();
@@ -180,7 +202,7 @@ const prior = 831777551199378280428828n;
 check(triangle(1289788782087n) === prior, "24-digit input control");
 check(digitDifference(prior) === triangle(324346124011n), "24-digit output control");
 for (let i = 0; i < 20000; i++) {
-  const root = BigInt(i) * 1414059n;
+  const root = BigInt(i) * 141420091n;
   for (const step of [-1n, 0n, 1n, 10000000001n]) {
     const value = root * root + step;
     if (value < 0n) continue;
@@ -188,5 +210,10 @@ for (let i = 0; i < 20000; i++) {
     check(sign === (step < 0n ? 1 : step > 0n ? -1 : 0), "square boundary");
   }
 }
-const report = { minimum: extremum(false), maximum: extremum(true), band: scanBand(20, tables) };
+const witnessIndex = 1289788782087n;
+const control = scanInterval(witnessIndex - 10n, witnessIndex + 10n, tables);
+check(control.hits.some(([n, m, j, d]) => BigInt(n) === witnessIndex && BigInt(m) === prior &&
+  BigInt(j) === 324346124011n && BigInt(d) === digitDifference(prior)), "complete detector control");
+const upperPrefixes = Array.from({length: 10}, (_, i) => 90900n + BigInt(i));
+const report = { minimum: extremum(false), maximum: extremum(true), band: scanBand(20, tables), highBand: scanPrefixes(upperPrefixes, 20, tables) };
 console.log(JSON.stringify(report, null, 2));
