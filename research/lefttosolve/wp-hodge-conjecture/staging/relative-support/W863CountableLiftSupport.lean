@@ -107,4 +107,53 @@ theorem smallSupport_of_countable_projector_charts_w863 {n k : ℕ}
       rw [hpoint, hp]
       first | exact he | exact he.symm
 
+
+/-- Coordinate restriction from k to d variables is surjective, including
+the zero-dimensional case, and differentiable over the reals. -/
+theorem chart_restriction_w863 {d k : ℕ} (h : d ≤ k) :
+    ∃ π : HChartSpace k → HChartSpace d,
+      Function.Surjective π ∧ Differentiable ℝ π := by
+  let π : HChartSpace k → HChartSpace d := fun x i => x (Fin.castLE h i)
+  refine ⟨π, ?_, ?_⟩
+  · intro u
+    let v : HChartSpace k := fun j => if hj : j.val < d then u ⟨j.val, hj⟩ else 0
+    refine ⟨v, ?_⟩
+    funext i
+    change (if hj : (Fin.castLE h i).val < d then
+      u ⟨(Fin.castLE h i).val, hj⟩ else 0) = u i
+    rw [dif_pos (show (Fin.castLE h i).val < d from i.isLt)]
+    congr 1
+  · apply differentiable_pi.mpr
+    intro i
+    exact differentiable_apply (Fin.castLE h i)
+
+/-- Varying-dimensional chart covers suffice: pad each chart independently
+by the inverse image under coordinate restriction. No zero-padding of the
+domain (which would fail to be open) is used. -/
+theorem smallSupport_of_countable_mixed_projector_charts_w863 {n k : ℕ}
+    {ι : Type*} [Countable ι] {Y : Set (HSpace n)} (hAlg : ProjAlg n Y)
+    (d : ι → ℕ) (hd : ∀ a, d a ≤ k)
+    (U : (a : ι) → Set (HChartSpace (d a)))
+    (F : (a : ι) → HChartSpace (d a) → HSpace n)
+    (hU : ∀ a, IsOpen (U a))
+    (hF : ∀ a, DifferentiableOn ℝ (F a) (U a))
+    (hcover : ∀ y ∈ Y, ∃ a u, u ∈ U a ∧ F a u = y) :
+    SmallSupport n k Y := by
+  classical
+  choose π hsurj hdiff using fun a => chart_restriction_w863 (hd a)
+  refine smallSupport_of_countable_projector_charts_w863 hAlg
+    (fun a => π a ⁻¹' U a) (fun a x => F a (π a x)) ?_ ?_ ?_
+  · intro a
+    exact (hU a).preimage (hdiff a).continuous
+  · intro a
+    exact (hF a).comp (hdiff a).differentiableOn (fun x hx => hx)
+  · intro y hy
+    obtain ⟨a, u, hu, he⟩ := hcover y hy
+    obtain ⟨x, hx⟩ := hsurj a u
+    refine ⟨a, x, ?_, ?_⟩
+    · change π a x ∈ U a
+      rwa [hx]
+    · change F a (π a x) = y
+      rwa [hx]
+
 end OMA.R_wp_hodge_conjecture_R2
