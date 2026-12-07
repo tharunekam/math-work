@@ -3,6 +3,8 @@ on:
   push:
     branches: [research/math-fleet/w50]
     paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenAxial*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenNontriangularDeck.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ElevenAxial*.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TwelveAxialMetric.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/TwelveElevenFiveTypes.lean
@@ -75,6 +77,7 @@ jobs:
           node "$packet/certificates/twelve-triangular/eleven.mjs" > receipt/eleven-enumeration.json
           cmp receipt/eleven-enumeration.json "$packet/certificates/twelve-triangular/eleven.json"
           python3 "$packet/certificates/twelve-triangular/reflect_words.py" --check "$packet/certificates/twelve-triangular/reflect-words.json"
+          python3 "$packet/certificates/twelve-triangular/check_ten_deletion.py" | tee receipt/ten-deletion-replay.log
           git -C evidence rev-parse HEAD > receipt/source.txt
           git -C upstream rev-parse HEAD > receipt/upstream.txt
           git -C formal rev-parse HEAD > receipt/formal-project.txt
