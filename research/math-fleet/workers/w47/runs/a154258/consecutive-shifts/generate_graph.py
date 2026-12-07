@@ -1,7 +1,9 @@
 """Generate the complete stock-Lean proof that every binary input reaches a classified endpoint."""
 from pathlib import Path
 import sys
-from generate_certificate import CHUNK, graph
+from generate_certificate import graph
+
+CHUNK = 8
 
 NS = "SunA154258.ConsecutiveShifts.Graph"
 DATA_GROUP = 512
@@ -61,6 +63,11 @@ def tested (i : Nat) : Bool :=
   let r := row i
   checkRow r.1 (row (r.2.1 % size)).1 (row (r.2.2 % size)).1
 
+theorem tested_of_row (i x a b u v : Nat) (h : row i = (x,a,b))
+    (hu : (row (a % size)).1 = u) (hv : (row (b % size)).1 = v)
+    (valid : checkRow x u v = true) : tested i = true := by
+  simpa only [tested,h,hu,hv] using valid
+
 def segment (lo : Nat) : Nat → Bool
   | 0 => true
   | n+1 => segment lo n && tested (lo+n)
@@ -70,10 +77,9 @@ theorem segment_at (lo n i : Nat) (hi : lo ≤ i ∧ i < lo+n)
   induction n with
   | zero => omega
   | succ n ih =>
-    obtain ⟨prefix,last⟩ := Bool.and_eq_true_iff.mp h
-    by_cases hlast : i = lo+n
-    · simpa [hlast] using last
-    · exact ih (by omega) prefix
+    obtain ⟨priorSegment,last⟩ := Bool.and_eq_true_iff.mp h
+    exact if hlast : i = lo+n then by simpa [hlast] using last
+      else ih (by omega) priorSegment
 
 theorem concatenate (lo n m : Nat) (ha : segment lo n = true) (hb : segment (lo+n) m = true) :
     segment lo (n+m) = true := by
@@ -90,8 +96,20 @@ theorem concatenate (lo n m : Nat) (ha : segment lo n = true) (hb : segment (lo+
         block = lo // CHUNK
         name = f"ShiftCert{block:03d}"
         length = min(CHUNK, size - lo)
-        statement = (f"theorem certified{block:03d} : segment {lo} {length} = true := "
-                     + f"by decide +kernel\n#print axioms certified{block:03d}\n")
+        parts = []
+        joined = "(show segment " + str(lo) + " 0 = true from rfl)"
+        for j in range(length):
+            i = lo + j
+            a, b = refs[i]
+            # Evaluate the arithmetic on numeral arguments. Definitional lookup
+            # of the three table rows runs once, independently of the state computation.
+            parts.append(f"private theorem literal{i} : checkRow {keys[i]} {keys[a]} {keys[b]} = true := by decide +kernel")
+            parts.append(f"private theorem atRow{i} : tested {i} = true := by\n"
+                         + f"  apply tested_of_row {i} {keys[i]} {a} {b} {keys[a]} {keys[b]}\n"
+                         + f"  · rfl\n  · rfl\n  · rfl\n  · exact literal{i}")
+            joined = f"(Bool.and_eq_true_iff.mpr ⟨{joined}, atRow{i}⟩)"
+        parts.append(f"theorem certified{block:03d} : segment {lo} {length} = true := {joined}\n#print axioms certified{block:03d}")
+        statement = "\n\n".join(parts) 
         write(out, name, ["ShiftTable"], statement)
         modules.append((name, f"certified{block:03d}", lo, length))
     build = [*data, "ShiftTable", *(rec[0] for rec in modules)]
