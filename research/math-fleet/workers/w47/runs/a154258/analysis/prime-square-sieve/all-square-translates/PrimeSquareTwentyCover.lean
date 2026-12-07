@@ -1,5 +1,5 @@
 import PrimeSquareEightOffsets
-import Mathlib
+import Mathlib.Data.Nat.ModEq
 
 namespace SunA154258.RadiusTwenty
 

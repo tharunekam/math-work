@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.Data.Nat.Prime.Basic
+import Mathlib.Tactic
 
 namespace SunA154258.CoprimeSquareRows
 

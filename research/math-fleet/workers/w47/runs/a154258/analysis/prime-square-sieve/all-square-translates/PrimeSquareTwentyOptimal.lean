@@ -1,5 +1,8 @@
 import PrimeSquareTwentyCover
-import Mathlib
+import Mathlib.Data.Finset.Sort
+import Mathlib.Data.Matrix.Notation
+import Mathlib.Data.Nat.Squarefree
+import Mathlib.NumberTheory.LSeries.PrimesInAP
 
 namespace SunA154258.RadiusTwenty
 
