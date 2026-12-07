@@ -1,0 +1,42 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "research_target": "Arithmetic test of the monochromatic-progression alternative for Erdos138.erdos_138.variants.upper.R2.H2",
+  "target_parent_blob": "f6d591ff53fe0549f56226298e4c16884b015b44",
+  "sources": {
+    "MonoAPBudget.lean": {
+      "git_blob": "6a8190ecdbb2903a2b503a384ae8410b5f78b61b",
+      "sha256": "85a03f6be319408c45a9f67e5d7f28fa4b02a6b43fa3222feebfdba25fd8e286"
+    },
+    "Audit.lean": {
+      "git_blob": "5d12b32e65e6457d6c8b4ac3450a831e1a6c8918",
+      "sha256": "154f8e5231afc5cf5384800323369f7bca390eca843e49c33c39660cc52da5b6"
+    }
+  },
+  "proof_command": {
+    "command": [
+      "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "--root=.",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-o",
+      "MonoAPBudget.olean",
+      "MonoAPBudget.lean"
+    ],
+    "exit_code": 0,
+    "stdout_and_stderr": ""
+  },
+  "axiom_report": {
+    "command": [
+      "/workspace/scratch/533a41506929/checker-restored/toolchain/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "--root=.",
+      "-DwarningAsError=true",
+      "Audit.lean"
+    ],
+    "exit_code": 0,
+    "stdout_and_stderr": "'Erdos138.MonoAPBudget.four_level_cutoff_exceeds_host' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos138.MonoAPBudget.gowers_cutoff_exceeds_host' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "software": "Pinned Lean 4.33.1 core. Both arithmetic theorems import only Init.",
+  "verified_utc": "2026-12-07T16:21:57.004359+00:00"
+}
