@@ -9,6 +9,12 @@ so is the product. A $K_4$ would give six adjacency sets whose intersection
 belongs to $D$, and any coordinate in that intersection would contain a
 $K_4$.
 
+## Finite factors and countable completeness
+
+Let $U$ be an ultrafilter and suppose the sizes of its finite nonempty factors are bounded on a member of $U$. There are finitely many possible isomorphism types within that bound. The ultrafilter chooses one type $H$ on a large set. Choose isomorphisms to $H$ there. Every tuple then takes, on a $U$-large set, one fixed value of the finite vertex set of $H$. Sending its class to that value gives an isomorphism from the ultraproduct to $H$, since equality and adjacency are checked on intersections of finitely many large sets.
+
+If $U$ is countably complete, the sets on which the factor has each prescribed finite size form a countable partition. One belongs to $U$, since otherwise all their complements would belong to $U$ and have empty intersection. The ultraproduct is therefore finite. Any ultraproduct of finite factors that witnesses Erdős 595 must have unbounded factor sizes modulo $U$. The sets on which the factor size exceeds $n$, for $n\in\mathbb N$, then exhibit the countable incompleteness of $U$.
+
 ## An external countable colouring
 
 Suppose some countable set $J$ of coordinates meets every member of $D$.
@@ -102,8 +108,9 @@ One can specify $B_n$ without making choices among constructions. Enumerate
 finite labelled simple graphs by increasing order and then by adjacency
 bit string. Choose the first graph which arrows a triangle in $n$ edge
 colours and whose induced subgraphs on at most $\max(4,n)$ vertices are
-three-colourable. Both tests are finite, and the preceding theorem proves
-termination.
+three-colourable and chordal. Both tests are finite. Forests of triangles
+are chordal because each new triangle is attached along a clique. Their
+induced subgraphs are chordal, so the preceding theorem proves termination.
 
 Let $S$ be a finite set of $m$ reduced-product vertices. Choose one
 representative for each. For each edge of the graph induced on $S$, the
@@ -139,12 +146,13 @@ of distinct product vertices, intersect the large coordinate sets for the
 equalities, inequalities, adjacencies and nonadjacencies in its finite
 diagram, together with the large size bound. At such a coordinate, the
 entire induced graph on the list occurs as an induced subgraph of the
-factor. It is therefore a partial forest of triangles. A forest of
-triangles is chordal and has a tree decomposition into bags of size three:
-attach the new triangle bag to an old bag containing the intersection
-clique, or start a new component if there is no intersection. Upon
-restriction, every finite induced subgraph of the ultraproduct is chordal
-and has treewidth at most two. Hence the ultraproduct has no induced cycle
-of length at least four and no $K_4$ minor. Any $K_4$ minor could be
-witnessed using finitely many joining edges and finitely many paths in its
-four branch sets.
+factor. The strengthened finite selection test makes it chordal and
+three-colourable. Its clique number is at most three, and a clique-tree
+decomposition therefore gives treewidth at most two. Hence the
+ultraproduct has no induced cycle of length at least four and no $K_4$
+minor. Any $K_4$ minor could be witnessed using finitely many joining edges
+and finitely many paths in its four branch sets.
+
+## The published internal-colouring transfer
+
+Bartošová, Džamonja, Patel and Scow's transfer theorem concerns internal finite colourings of copies of finite structures in ultraproducts, under CH or the stated generalized hypotheses. Section 3.2 defines these colourings using a family of colourings on the finite factors. Extending the theorem to an arbitrary colouring of the quotient edge set by natural numbers would require a theorem converting the external colouring to that internal form while preserving the relevant triangles. The two-colouring constructed above shows this conversion already fails for some finite Folkman families and a fixed finite palette. [Bartošová–Džamonja–Patel–Scow, *Big Ramsey degrees in ultraproducts of finite structures*, §§3.2 and 4, APAL 175 (2024), 103439](https://doi.org/10.1016/j.apal.2024.103439)
