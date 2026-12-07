@@ -72,3 +72,10 @@ Its decimal representation has $K+1$ twos followed by $K+1$ ones, and this expre
 The second command checks 240 complete inverse-path sets against direct digit-by-digit enumeration, 2,946 literal radicands, 1,299 exact polynomial-square comparisons against independently reduced fractions, and 100 explicitly constructed triangular inputs. It also checks 84 finite index-polynomial instances of degrees one, two and four.
 
 The third command decides each of the 3,000 cubics whose constant, linear and quadratic coefficients belong to $\{0,\ldots,9\}$ and whose leading coefficient belongs to $\{4,8,12\}$. It exhausts 108,160 inverse paths. For each cubic there are only finitely many triangular preimages over **all** exponents. The decision makes no assertion that an individual cubic has zero finite examples. [Census receipt](cubic-3000-decisions.json)
+
+A second, disjoint census covers all degrees $1\le d\le8$, both leading coefficients 1 and 2, and every choice of lower coefficients in $\{0,1,2\}$. All 19,680 decisions returned finite after 15,938,997 inverse paths. Together the two censuses prove finiteness over all exponents for each of **22,680 distinct index polynomials**. An independent count propagating multiplicities across the ten possible decimal digits reproduced every per-degree and cubic-box total and maximum. [Degree-by-degree decisions](small-coefficient-decisions.json) · [Independent path counter](verify-census-path-counts.js)
+
+```sh
+node census-polynomial-indices.js 1-8 2 1,2
+node verify-census-path-counts.js
+```
