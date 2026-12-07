@@ -3,20 +3,23 @@
   "scope": "gluing, fitting-rank and approximate-error research",
   "repository": "tharunekam/math-work",
   "pr": 494,
-  "clean_head": "a5e0bb649be3234131978bf84a50a4c29a3d3ef4",
-  "worker_source": "e5efdc87e410139a02c142653dee194f0b32f4d0",
+  "clean_head": "2386d47eb67efdd4a55f36c69c8b0803e74998cb",
+  "worker_source": "95c6b698134d693463d915ac26e8bef3925d569a",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "lean": "4.33.1",
   "workflow": ".github/workflows/w852-near-critical-ramsey.yml",
   "files": {
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/CycleRigidity.lean": "1c01e0e02a73bace80cf9953518c32e9de5dd028",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/DisjointErrors.lean": "fad37e310226645144e61177786383f40be45e62",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/FittingDeficit.lean": "94c3ea793cf3c6ecd4923dcd04a5f45cf5de6427",
-    "research/math-fleet/workers/w852/research/near-critical-ramsey/README.md": "34329b6dfc4fa8d2245672a9b30e5758ffefad99",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/README.md": "ac8563650e26ac47cdb98bb676e534663775cf57",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/RamseyGluing.lean": "fe2818438523f0f7c3a9a3b54e774f8047e1b3c1",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/RamseyHollowRank.lean": "320a3172c54f1ff9d8e9bda1171e9599962be19d",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/Support.lean": "10a78b356b751e3ea398f287eb83b948cfc42569",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/cycle-rigidity.mjs": "b1a28c776147b754287c12db9d9217d18cb8ce5f",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/errors.mjs": "d79037cb7fafb4f806acfc71d414acbc395a8df7",
+    "research/math-fleet/workers/w852/research/near-critical-ramsey/five-cycle.md": "180b8b69a9a5503221b02130830c25d2c21b3470",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/matching.mjs": "fa4db9fc0b280c35edb313d7ec680876a47db5f3",
     "research/math-fleet/workers/w852/research/near-critical-ramsey/verify.mjs": "0be92e81f83cd65cfaf44250e951dc2664cac15f"
   },
@@ -28,9 +31,66 @@
     "rankOneOrderedBinaryFiveCycle": 961,
     "rankZeroFiveCycle": 1,
     "directedRelations": 4096,
-    "maximalGreedyExecutions": 30721
+    "maximalGreedyExecutions": 30721,
+    "fiveCycle": {
+      "minima": [
+        5,
+        4,
+        2,
+        0
+      ],
+      "minorCertificateCounts": [
+        386,
+        176,
+        51
+      ],
+      "maskTableEntries": 3072,
+      "exactDiagonals": 113048,
+      "rankOneMatrices": 2470087,
+      "rankTwoFields": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "zeroErrorFields": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "receipt": "research/math-fleet/workers/w852/research/near-critical-ramsey/five-cycle-computational-receipt.json"
+    }
   },
-  "native_run": 47917960765,
-  "native_trigger": "c5df27b56be4d2baba06de2d31d09a0b63ceb243",
-  "previous_four_module_run": 47915360951
+  "previous_four_module_run": 47915360951,
+  "native_runs": [
+    {
+      "id": 47917960765,
+      "trigger": "c5df27b56be4d2baba06de2d31d09a0b63ceb243",
+      "modules": [
+        "Support",
+        "RamseyHollowRank",
+        "RamseyGluing",
+        "FittingDeficit",
+        "DisjointErrors"
+      ],
+      "declarations": 9,
+      "state": "queued"
+    },
+    {
+      "id": 47923600717,
+      "job": 146992933599,
+      "trigger": "53fe1ab50da1736eb45e6142c5707265ce71f3bb",
+      "modules": [
+        "CycleRigidity"
+      ],
+      "declarations": 6,
+      "state": "queued"
+    }
+  ]
 }
