@@ -81,11 +81,36 @@ def run():
         n=x['module'];data=(PROOF/x['path']).read_bytes()
         assert h(data)==x['sha256'] and names(data)==x['theorems'] and sorted(imports(data))==x['imports']
         source[n]=data;deps.update(imports(data))
+    predecessor = PLAN['predecessor']
+    job = json.loads(get('/actions/jobs/' + str(predecessor['job'])))
+    assert job['run_id'] == predecessor['run'] and job['conclusion'] == 'failure'
+    previous_packet = packet(predecessor)
+    accepted = {}
+    reused = {}
+    with valid(previous_packet) as z:
+        previous = json.loads(z.read('sources.json'))
+        assert previous['source'] == predecessor['source_commit']
+        assert set(previous['accepted']) == {'TubeEveryCycle', 'HomObstructionCore'}
+        assert set(previous['errors']) == {'HomSupportKernel', 'HomSupportOriginal', 'HomOriginalObstructions', 'HomAllSupports'}
+        failed = z.read('HomSupportKernel.lean')
+        needle = b'def verifies (r : Record) : Bool :='
+        assert h(failed) == '8bb36a96e28695cc96d17b50cce3aff738cad7db64150f1f843d9ae6ec291c82'
+        assert failed.count(needle) == 1 and source['HomSupportKernel'] == failed.replace(needle, b'noncomputable ' + needle)
+        assert 'lean.dependsOnNoncomputable' in z.read('HomSupportKernel.log').decode()
+        for n, value in previous['accepted'].items():
+            assert z.read(n + '.lean') == source[n]
+            reused[n] = restore(port, z, n, value, deps)
+            accepted[n] = value
+    previous_packet.unlink()
+    record('reused-native-index.json', {'predecessor': predecessor, 'modules': reused})
     cache=load('original_mathlib',PROOF/'notes/vega-uniform/check_registered_ray.py')
     cache.complete_mathlib(env,deps)
-    accepted={};errors={}
+    errors={}
     for row in modules:
-        n=row['module'];blocked=sorted(imports(source[n])&errors.keys())
+        n = row['module']
+        if n in reused:
+            continue
+        blocked=sorted(imports(source[n])&errors.keys())
         if blocked:errors[n]={'blocked':blocked}
         else:
             (FORMAL/(n+'.lean')).write_bytes(source[n]);(OUT/(n+'.lean')).write_bytes(source[n])
