@@ -33,11 +33,24 @@ function renderCells(rows, cells, smallTemplate, budget=4096){
 }
 const read=n=>readFileSync(new URL(n,import.meta.url),"utf8");
 const rows=JSON.parse(read("../search/witnesses.json"));
-const fixed=process.argv.slice(2).includes("--fixed");
+const args=process.argv.slice(2);
+if(args.length>1 || (args.length===1 && !["--fixed","--short"].includes(args[0])))
+  throw Error("usage: node generate-cells.mjs [--fixed|--short]");
+const short=args[0]==="--short";
+const fixed=short || args[0]==="--fixed";
 const dataPath=fixed?"../verification/fixed-child-counts.json":"../verification/fused-child-counts.json";
 const cells=JSON.parse(read(dataPath)).map(r=>({...r,data:r.cells.map(([j,value,n])=>({j,value,steps:2*n+1}))}));
 let proof=renderCells(rows,cells,read("Solution.lean")).source;
 if(fixed)proof=proof.replace("import CellRank","import FixedRank")
   .replaceAll("Machine.checkedChild cellPi","Machine.checkedFixedChild fixedCellPi")
   .replaceAll("rank_from_cells","rank_from_fixed_cells");
+if(short){
+  proof=proof.replace("import FixedRank","import ShortRank")
+    .replace("open OMA.S_oeis_a257926","open OMA.S_oeis_a257926 ShortPi CommonPrimeTest")
+    .replaceAll("fixedCellPi","inclusive")
+    .replace(/rank_from_fixed_cells (d\d+) (\d+) (\d+) (\d+) \(by decide \+kernel\)/g,
+      "rank_from_short_cells $1 $2 $3 $4 (certify $3 (by decide +kernel))");
+  const options="set_option maxRecDepth 32768\nset_option maxHeartbeats 0\n\n";
+  proof=proof.replace(options,"").replace(/^private def d\d+ \(j : ℕ\) : ℕ :=/m, header=>options+header);
+}
 process.stdout.write(proof);
