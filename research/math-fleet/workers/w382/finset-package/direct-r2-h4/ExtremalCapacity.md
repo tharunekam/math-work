@@ -1,0 +1,7 @@
+# One-file extremal half-capacity for the alternative four-case reduction
+
+For a four-term-progression-free subset of the interval from 1 to 90, suppose that the larger of its two 45-site halves contains at least 24 points. The proposed theorem gives exactly 24 points in the larger half and at most 16 in the smaller one. It is the fourth hypothesis of the four-case reduction introduced at `37df063f8ab28642165ba14fb6dc863a113db92d`.
+
+The existing classification of the two 24-point half patterns extends to every half with at least 24 points using the same four parity cases and the same original enumeration certificates. In each of the two patterns, inserting any of the 21 missing sites completes a nonconstant four-term progression. The accompanying record supplies a starting point and a difference for each of the 42 insertions. This forces the half to equal the classified pattern. Its already-computed two continuation certificates give the bound of 16 on the opposite half. Reflection covers both orientations.
+
+The old extremal source had one rejected auxiliary lemma at line 559. The replacement uses the pinned standard library theorem `List.countP_eq_length` and the actual omitted site directly. The source has 444,131 UTF-8 bytes. The research workflow stages the exact alternative parent, checks its dependency identities, and runs the stock upstream checker on the new child. Kernel acceptance and canonical delivery require their own receipts.
