@@ -7418,6 +7418,14 @@ open scoped ContDiff Topology
 open OMA.S_arxiv_2609_07551 (Space ConnectionTensor)
 open EuclideanMidpointRigidity (Cubic cubicNormedAddCommGroup cubicNormedSpace)
 namespace MidpointCatalogJets
+private abbrev JetCLM (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] := V →L[ℝ] W
+
+private abbrev NativeJetMap (d : ℕ) :=
+  @JetCLM (EuclideanMidpointRigidity.Cubic d) (OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
+    (EuclideanMidpointRigidity.cubicNormedSpace d) inferInstance inferInstance
+
 private def boundedReadout {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] (read : F → G)
     (add : ∀ x y, read (x+y) = read x + read y)
@@ -7429,7 +7437,7 @@ private def boundedReadout {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
     simpa only [one_mul] using bound x)
 
 
-private def tensorMap (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
+private def tensorMap (d : ℕ) : MidpointCatalogJets.NativeJetMap d :=
   @boundedReadout (Cubic d) (ConnectionTensor d) (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _
     (fun c ↦ c.val) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ le_rfl)
 
@@ -7648,23 +7656,16 @@ private theorem transportCheckedNodes {D A B U V W : Type*}
   exact (congrArg (fun z ↦ k z u v) (hn i)).trans
     ((he (s i) u v).symm.trans (congrArg (fun z ↦ b z u v) (hc i).symm))
 
-set_option maxRecDepth 16384 in
-set_option maxHeartbeats 6400000 in
-private theorem checkedCatalogJet_mapPoint
-    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
-    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p)
-    (ds : List (Space d)) :
-    MidpointCatalogJets.symmetricJet (L ∘ F) p ds =
-      L (MidpointCatalogJets.symmetricJet F p ds) :=
+private abbrev checkedCatalogJet_mapPoint (d : ℕ) :=
   @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
-    (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
+    (OMA.S_arxiv_2609_07551.ConnectionTensor d) inferInstance inferInstance
     (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
-    (EuclideanMidpointRigidity.cubicNormedSpace d) _ _ L F p smooth ds
+    (EuclideanMidpointRigidity.cubicNormedSpace d) inferInstance inferInstance
 
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 6400000 in
 private theorem checkedNativeNode_map
-    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (L : MidpointCatalogJets.NativeJetMap d)
     (evaluate : ∀ c u v, L c u v = K c u v)
     (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
     checkedNativeNode F p = checkedCatalogNode (L ∘ F) p :=
@@ -7673,7 +7674,7 @@ private theorem checkedNativeNode_map
     (listForm (fieldDerivatives F p)) (MidpointCatalogJets.symmetricJet F p)
     (MidpointCatalogJets.symmetricJet (L ∘ F) p) (fun z ↦ L z)
     (fun z u v ↦ K z u v) (fun z u v ↦ z u v)
-    (listForm_eq_symmetricJet F p) (checkedCatalogJet_mapPoint L F p smooth) evaluate
+    (listForm_eq_symmetricJet F p) (@checkedCatalogJet_mapPoint d L F p smooth) evaluate
 
 private theorem checkedNativeEndpoint (F : Space d → Cubic d) (p h : Space d) :
     value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
@@ -7697,7 +7698,7 @@ section
 
 set_option maxHeartbeats 1600000 in
 theorem sixth_value_as_catalog_tensor
-    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (L : MidpointCatalogJets.NativeJetMap d)
     (evaluate : ∀ c u v, L c u v = K c u v)
     (F : Space d → Cubic d) (p h : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
     value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
