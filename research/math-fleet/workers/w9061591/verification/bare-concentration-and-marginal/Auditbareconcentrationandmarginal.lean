@@ -1,0 +1,14 @@
+import WilsonOneLinkTranslation
+import WilsonBareConcentration
+import WilsonPlaquetteMarginal
+import WilsonBareHolonomy
+#print axioms W9061591.WilsonLocalEnergy.prior_translate
+#print axioms W9061591.WilsonLocalEnergy.law_translate_comparison
+#print axioms W9061591.WilsonFreeEnergy.averageAction_nonneg
+#print axioms W9061591.WilsonFreeEnergy.mean_action_bound
+#print axioms W9061591.WilsonFreeEnergy.eventually_small_average
+#print axioms W9061591.WilsonFreeEnergy.mean_action_tendsTo_zero
+#print axioms W9061591.WilsonLocalEnergy.plaquette_translate
+#print axioms W9061591.WilsonLocalEnergy.plaquette_marginal_bounds
+#print axioms W9061591.WilsonFreeEnergy.plaquette_action_bound
+#print axioms W9061591.WilsonFreeEnergy.eventually_flat_plaquette
