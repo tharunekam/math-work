@@ -1,0 +1,14 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {extensionsWithFour} from '../extend-four.mjs';
+const read=p=>readFileSync(new URL(p,import.meta.url),'utf8');
+const a=extensionsWithFour(JSON.parse(read('../rank-17.json')).words);
+const b=extensionsWithFour(JSON.parse(read('../../midpoint-three/lean/catalogues.json')).suffix18);
+assert.deepEqual(a.cores,b.cores);
+const table=read('capacities.tsv').trimEnd().split('\n').slice(1).map(l=>l.split('\t').map(Number));
+assert.deepEqual(table,a.cores.map((p,i)=>[p,b.supportCount[i]?22:a.supportCount[i]?21:20,a.supportCount[i],b.supportCount[i]]));
+const cap20=table.filter(x=>x[1]===20).map(x=>x[0]);
+assert.deepEqual(cap20,[3140,3208,3588,3712]);
+const frequencies=[20,21,22].map(k=>table.filter(x=>x[1]===k).length);
+assert.deepEqual(frequencies,[4,348,125]);
+console.log(JSON.stringify({counts:frequencies,rank21:a.extensions.length,rank22:b.extensions.length}));
