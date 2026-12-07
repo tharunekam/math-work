@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import * as arithmetic from './powers-arithmetic.mjs';
 import {certifyEllipticPrime} from './AtkinMorain.mjs';
 import {checkJointCore} from './eleven-core.mjs';
+import {residueHashBound} from './ResidueHash.mjs';
 const read = f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
 
 function twoPrimeGroup(q,m,a,k,r,proven){
@@ -60,6 +61,17 @@ function assemble(q,raw,core,hints,cert,proveSmall,api,strong,supplement=[]) {
      const populations=smallPeriodColumn(Number(p),Number(d));
      assert.deepEqual(populations,[790,640]);
      combine(key,r.charge.map((x,side)=>String(BigInt(x)-generic+up(D*BigInt(populations[side]),16n*d*d))));
+    } else if(verifiedCaps[r.T]) {
+     const group=verifiedCaps[r.T],d=group.d, unit=1n<<80n;
+     assert.equal(r.unknown.length,0);
+     assert.equal(d,Number(r.T)/(r.k?6:2));
+     assert.deepEqual(r.explicit,group.rows.map(z=>z[0]));
+     const charge=[0n,0n],population=16n*BigInt(d)*BigInt(d);
+     for(const [p,e,o] of group.rows){
+      const v=residueHashBound(p,d,21);assert.deepEqual(v,[e,o]);
+      for(const side of [0,1])charge[side]+=(unit*BigInt(v[side])+population-1n)/population;
+     }
+     combine(key,charge);
     } else combine(key,r.charge);
    }
   }
@@ -112,8 +124,15 @@ assert.equal(supplemental.length,4);
 let F0=0n,F1=1n;
 for(let j=0;j<1000;j++)[F0,F1]=[F1,F0+F1];
 assert(2n*F1-F0<2n**695n);
+const sharp=process.argv.includes('--sharp');
+const verifiedCaps=sharp?read('eleven-residue-caps.json'):{};
 const result=assemble(11,raw,core,input.hints,prime,prime,arithmetic,twoPrimeGroup,supplemental);
-assert.deepEqual(result,read('eleven-results.json'));
-assert(1000000n*BigInt(result.fractions[0].num)>866n*BigInt(result.fractions[0].den));
-assert(100000n*BigInt(result.fractions[1].num)>4306n*BigInt(result.fractions[1].den));
-console.log('q=11',JSON.stringify(result.fractions));
+assert.deepEqual(result,read(sharp?'eleven-sharp-results.json':'eleven-results.json'));
+if(sharp){
+ assert(10000n*BigInt(result.fractions[0].num)>165n*BigInt(result.fractions[0].den));
+ assert(10000n*BigInt(result.fractions[1].num)>587n*BigInt(result.fractions[1].den));
+}else{
+ assert(1000000n*BigInt(result.fractions[0].num)>866n*BigInt(result.fractions[0].den));
+ assert(100000n*BigInt(result.fractions[1].num)>4306n*BigInt(result.fractions[1].den));
+}
+console.log('q=11'+(sharp?' sharp':''),JSON.stringify(result.fractions));

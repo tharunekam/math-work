@@ -1,0 +1,7 @@
+# Sharper escape fractions at q = 11
+
+For every normalized conductor dividing $2\cdot11^A3^J$, with arbitrary nonnegative $A,J$, the surviving proportions on the sixteen compatible phase grids are at least **1.6541337968% for even inputs** and **5.8773817586% for odd inputs**. The previous estimates for $q\ge13$ now give a **uniform strict lower bound of 0.65% for every prime $q\ge11$** on both input parities. These lower bounds apply to arbitrary choices of one residue per prime, as in `EXTEND-11.md`.
+
+The numerators of the sharper fractions are 72530032259906384522166133132154653725511742690293853454336 and 257709920060900378309811641456055490989312026175209698492416, respectively, over the common denominator 4384774218245998506830196999592441181071184493033204970684416. They use the three entirely recognized primitive groups of true pair periods 2,178, 3,564 and 4,356. Their normalized periods are 363, 594 and 726, and their numbers of distinct prime characteristics are 3, 2 and 4. The `--sharp` replay independently checks that these groups have no unresolved primitive cofactors. The 21-bit bucket procedure described in `SEVEN-CUBIC.md` then computes a uniform upper bound for every residue population in each such field. `eleven-residue-caps.json` lists the full prime values and both population bounds, including primes longer than one hundred digits.
+
+Run `node check-11.mjs --sharp` for the sharpened fractions and `node check-11.mjs` for the prior bounds.
