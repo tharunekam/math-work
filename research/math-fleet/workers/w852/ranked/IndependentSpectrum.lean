@@ -61,6 +61,18 @@ theorem Iio_subset_independentSpectrum_of_cofinal {V : Type} [LinearOrder V] [We
   obtain ⟨γ, le, upper, good⟩ := cofinal β hβ
   exact independentSpectrum_lower G le (positive_mem_independentSpectrum G rayless (upper.trans bound) good)
 
+/-- Below the EHM boundary one can move to a strictly larger limit ordinal
+by adding ω and still remain below the boundary. -/
+theorem add_omega_lt_ehm_boundary {β : Ordinal.{0}} (small : β < (ω_ 1) ^ (ω + 2)) :
+    β + ω < (ω_ 1) ^ (ω + 2) := by
+  have base : Ordinal.IsPrincipal (· + ·) (ω_ 1 : Ordinal.{0}) := by
+    simpa using Ordinal.isPrincipal_add_ord (Cardinal.aleph0_le_aleph (1 : Ordinal.{0}))
+  have exp : (1 : Ordinal.{0}) ≤ ω + 2 := Ordinal.one_lt_omega0.le.trans le_self_add
+  have big : (ω : Ordinal.{0}) < (ω_ 1) ^ (ω + 2) := by
+    exact Ordinal.omega0_lt_omega_one.trans_le (by
+      simpa using Ordinal.opow_le_opow_right (Ordinal.omega_pos 1) exp)
+  exact (Ordinal.isPrincipal_add_opow_of_isPrincipal_add base (ω + 2)) small big
+
 /-- Every rayless graph on or beyond the EHM boundary realizes *every*
 smaller order type, including the nontrivial successors. -/
 theorem below_ehm_boundary_subset_independentSpectrum {V : Type} [LinearOrder V] [WellFoundedLT V]
@@ -69,13 +81,7 @@ theorem below_ehm_boundary_subset_independentSpectrum {V : Type} [LinearOrder V]
     Set.Iio ((ω_ 1) ^ (ω + 2)) ⊆ independentSpectrum G := by
   apply Iio_subset_independentSpectrum_of_cofinal G rayless bound
   intro β small
-  have base : Ordinal.IsPrincipal (· + ·) (ω_ 1 : Ordinal.{0}) := by
-    simpa using Ordinal.isPrincipal_add_ord (Cardinal.aleph0_le_aleph (1 : Ordinal.{0}))
-  have exp : (1 : Ordinal.{0}) ≤ ω + 2 := Ordinal.one_lt_omega0.le.trans le_self_add
-  have big : (ω : Ordinal.{0}) < (ω_ 1) ^ (ω + 2) := by
-    exact Ordinal.omega0_lt_omega_one.trans_le (by
-      simpa using Ordinal.opow_le_opow_right (Ordinal.omega_pos 1) exp)
-  have room := (Ordinal.isPrincipal_add_opow_of_isPrincipal_add base (ω + 2)) small big
+  have room := add_omega_lt_ehm_boundary small
   exact ⟨β + ω, le_self_add, room.le,
     OMA.Erdos601EHM.erdos_hajnal_milner_1970_proof _ (Ordinal.isSuccLimit_add_iff.mpr
       (Or.inl Ordinal.isSuccLimit_omega0)) room⟩
@@ -98,6 +104,48 @@ theorem independentSpectrum_ehm_boundary {V : Type} [LinearOrder V] [WellFounded
     change β < (ω_ 1) ^ (ω + 2)
     exact lt_of_le_of_ne (show β ≤ (ω_ 1) ^ (ω + 2) from upper mem) (fun eq => top (eq ▸ mem))
 
+/-- At the EHM boundary a negative partition instance is equivalent to a
+rayless graph whose independent subsets realize exactly the proper types. -/
+theorem not_ehm_iff_exists_open_spectrum :
+    ¬ HasPathOrIndepSetOfType.{0} ((ω_ 1) ^ (ω + 2)) ↔
+    ∃ G : SimpleGraph (((ω_ 1 : Ordinal.{0}) ^ (ω + 2)).ToType),
+      ¬ HasRay G ∧ independentSpectrum G = Set.Iio ((ω_ 1) ^ (ω + 2)) := by
+  classical
+  constructor
+  · intro bad
+    by_contra none
+    apply bad
+    intro G
+    by_cases ray : HasRay G
+    · exact Or.inl ray
+    · right
+      rcases independentSpectrum_ehm_boundary G ray (Ordinal.type_toType _) with full | missing
+      · change (ω_ 1) ^ (ω + 2) ∈ independentSpectrum G
+        rw [full]
+        exact Set.mem_Iic.mpr le_rfl
+      · exact (none ⟨G, ray, missing⟩).elim
+  · rintro ⟨G, rayless, missing⟩ good
+    rcases good G with ray | full
+    · exact rayless ray
+    · change (ω_ 1) ^ (ω + 2) ∈ independentSpectrum G at full
+      rw [missing] at full
+      exact (lt_irrefl _ (Set.mem_Iio.mp full))
+
+/-- Every rayless graph on the boundary has the boundary as the least
+upper bound of its independent order types, whether or not it is attained. -/
+theorem isLUB_independentSpectrum_ehm {V : Type} [LinearOrder V] [WellFoundedLT V]
+    (G : SimpleGraph V) (rayless : ¬ HasRay G) (size : typeLT V = (ω_ 1) ^ (ω + 2)) :
+    IsLUB (independentSpectrum G) ((ω_ 1) ^ (ω + 2)) := by
+  constructor
+  · rintro β ⟨S, _, rfl⟩
+    exact (Ordinal.type_set_le S).trans_eq size
+  · intro β upper
+    apply le_of_not_gt
+    intro small
+    have mem : β + ω ∈ independentSpectrum G :=
+      below_ehm_boundary_subset_independentSpectrum G rayless size.ge (add_omega_lt_ehm_boundary small)
+    exact (lt_add_of_pos_right β Ordinal.omega0_pos).not_ge (upper mem)
+
 end OrdinalRay
 
 #print axioms OrdinalRay.independentSpectrum
@@ -107,3 +155,7 @@ end OrdinalRay
 #print axioms OrdinalRay.Iio_subset_independentSpectrum_of_cofinal
 #print axioms OrdinalRay.below_ehm_boundary_subset_independentSpectrum
 #print axioms OrdinalRay.independentSpectrum_ehm_boundary
+
+#print axioms OrdinalRay.add_omega_lt_ehm_boundary
+#print axioms OrdinalRay.not_ehm_iff_exists_open_spectrum
+#print axioms OrdinalRay.isLUB_independentSpectrum_ehm
