@@ -21,222 +21,6 @@
     ],
     "path": "physical-replay/EndpointPlacement.lean"
   },
-  "TwinExchange": {
-    "sha256": "20e4991fc3ac604d3c5fc163c10bed002137301d945ceeb08bf4cf2c5655283d",
-    "exports": [
-      "W402.RankedAdvice.transpose_edges",
-      "W402.RankedAdvice.Placement.exchange",
-      "W402.RankedAdvice.Placement.exchange_representative"
-    ],
-    "imports": [
-      "Init"
-    ],
-    "path": "ranked-advice/TwinExchange.lean"
-  },
-  "MarkedTwins": {
-    "sha256": "d1a5c6ef4a9966815a35e7e219a96ead2d3992188143dbb2af99acb37ace5c20",
-    "exports": [
-      "W402.GrowthProgram.Placement.swapTwins"
-    ],
-    "imports": [
-      "EndpointPlacement",
-      "TwinExchange"
-    ],
-    "path": "physical-replay/MarkedTwins.lean"
-  },
-  "PreorderGraph": {
-    "sha256": "4505cf430f830e2bab713bf577bf84a43aaf0cb9332a0b63f886b6a605dd7af5",
-    "exports": [
-      "W402.PreorderGraph.member_checked",
-      "W402.PreorderGraph.check_sound",
-      "W402.PreorderGraph.readPivot_member"
-    ],
-    "imports": [
-      "Init"
-    ],
-    "path": "physical-replay/PreorderGraph.lean"
-  },
-  "RankedRuntime": {
-    "sha256": "9eed2775378892b7f877286255e9ab5dd592513b0e541362fc2e5e548b4617c8",
-    "exports": [],
-    "imports": [
-      "EndpointProgram",
-      "PreorderGraph"
-    ],
-    "path": "physical-replay/RankedRuntime.lean"
-  },
-  "RootBalls": {
-    "path": "local-balls/RootBalls.lean",
-    "sha256": "935fcd65fe24a38a77a8cd4e3a0969fd4b06fe9ffc45fd219e2614920a111ac7",
-    "exports": [
-      "W402.RootBalls.mem_vertices",
-      "W402.RootBalls.separated",
-      "W402.RootBalls.packing",
-      "W402.RootBalls.dist_le_eight",
-      "W402.RootBalls.dist_le_seven",
-      "W402.RootBalls.neighbor_inside",
-      "W402.RootBalls.interior_neighbors",
-      "W402.RootBalls.ordinary_interior",
-      "W402.RootBalls.degree_two_first_ball"
-    ],
-    "imports": [
-      "Mathlib.Combinatorics.SimpleGraph.Metric",
-      "Mathlib.Data.Fintype.Card",
-      "Mathlib.Combinatorics.SimpleGraph.Finite"
-    ]
-  },
-  "MaskTable": {
-    "path": "unseeded-pair/MaskTable.lean",
-    "sha256": "e432ec91edb75b0a014c4e9753c3ea94dd089d1696fc2e27dbb1f52b00368348",
-    "exports": [
-      "W402.MaskTable.singletonIndex_pow",
-      "W402.MaskTable.nibbleWeight_valid",
-      "W402.MaskTable.lowest_of_split"
-    ],
-    "imports": [
-      "Init"
-    ]
-  },
-  "NineteenExample": {
-    "path": "unseeded-pair/NineteenExample.lean",
-    "sha256": "df354f94381dd54f550a7154352bd5ecd66f499d9d16a7ef1183afcbb605a56f",
-    "exports": [
-      "W402.NineteenExample.detects",
-      "W402.NineteenExample.degrees_and_symmetry",
-      "W402.NineteenExample.forbidden_small",
-      "W402.NineteenExample.no_four_ring",
-      "W402.NineteenExample.no_eight_ring",
-      "W402.NineteenExample.exhibits_sixteen"
-    ],
-    "imports": [
-      "Init"
-    ]
-  },
-  "NineteenGraph": {
-    "path": "unseeded-pair/NineteenGraph.lean",
-    "sha256": "28599d22cc33b6b484c397bc31156fac1bdfb904cc1271e3ca4c49066df8eb31",
-    "exports": [
-      "W402.NineteenExample.no_square",
-      "W402.NineteenExample.no_octagon",
-      "W402.NineteenExample.sixteen_cycle",
-      "W402.NineteenExample.graph_degrees"
-    ],
-    "imports": [
-      "NineteenExample",
-      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
-      "Mathlib.Combinatorics.SimpleGraph.Copy",
-      "Mathlib.Combinatorics.SimpleGraph.Finite"
-    ]
-  },
-  "TwinPrefix": {
-    "path": "unseeded-pair/TwinPrefix.lean",
-    "sha256": "5a8d88735701e2645c7264c2f3554d3333728911d8fd4af6293b159179bcbc0b",
-    "exports": [
-      "W402.RankedAdvice.Shuffles.widen",
-      "W402.RankedAdvice.Shuffles.fixed",
-      "W402.RankedAdvice.prefix_covers"
-    ],
-    "imports": [
-      "TwinExchange"
-    ]
-  },
-  "MarkedPrefix": {
-    "path": "unseeded-pair/MarkedPrefix.lean",
-    "sha256": "40330a87f772f9e01d7101a6add76e913bd862a4f0d6d98a47f9bf301f61a632",
-    "exports": [
-      "W402.GrowthProgram.Placement.of_shuffles",
-      "W402.GrowthProgram.Placement.realize_prefix"
-    ],
-    "imports": [
-      "MarkedTwins",
-      "TwinPrefix"
-    ]
-  },
-  "UnseededRuntime": {
-    "path": "unseeded-pair/UnseededRuntime.lean",
-    "sha256": "20ad8df76fe0d7531f4800ca2217f5e8aacce66e48afb7400c7493d7816c09ab",
-    "exports": [
-      "W402.RankedRuntime.Unseeded.forced_first_bundle"
-    ],
-    "imports": [
-      "RankedRuntime"
-    ]
-  },
-  "NeighborBundles": {
-    "path": "physical-replay/NeighborBundles.lean",
-    "sha256": "9d79266b0fffe915cf2ab3012975d73bd2843b804e0beb2757d9020f82139695",
-    "exports": [
-      "W402.GrowthProgram.NeighborBundles.Choice.mem",
-      "W402.GrowthProgram.NeighborBundles.covers",
-      "W402.GrowthProgram.NeighborBundles.place_named"
-    ],
-    "imports": [
-      "EndpointPlacement"
-    ]
-  },
-  "PlacedBundle": {
-    "path": "physical-replay/PlacedBundle.lean",
-    "sha256": "89e5758ed1faa8f2601cdb6078d322aadedfdd9a7cfff6614e4da68ac0159d41",
-    "exports": [
-      "W402.GrowthProgram.NeighborBundles.addNamed_size",
-      "W402.GrowthProgram.NeighborBundles.place_fresh_list",
-      "W402.GrowthProgram.NeighborBundles.place_bundle"
-    ],
-    "imports": [
-      "NeighborBundles"
-    ]
-  },
-  "MarkedClasses": {
-    "path": "unseeded-pair/MarkedClasses.lean",
-    "sha256": "a14b2592da4d82581f32e0d70a9fb484e0bed977e46f31d741230f63870fb153",
-    "exports": [
-      "W402.RankedAdvice.Shuffles.bounded",
-      "W402.GrowthProgram.Placement.prefix_with_image",
-      "W402.GrowthProgram.Placement.realize_classes"
-    ],
-    "imports": [
-      "MarkedPrefix"
-    ]
-  },
-  "CanonicalBundle": {
-    "path": "unseeded-pair/CanonicalBundle.lean",
-    "sha256": "057e2a6da7d916f29d9d7947f18a79a9700b4c6ea8622fe1e6b2c340fc6e3bef",
-    "exports": [
-      "W402.GrowthProgram.prefix_choice",
-      "W402.GrowthProgram.selected_mem",
-      "W402.GrowthProgram.Placement.canonical_bundle"
-    ],
-    "imports": [
-      "MarkedClasses",
-      "PlacedBundle"
-    ]
-  },
-  "SelectedChildren": {
-    "path": "unseeded-pair/SelectedChildren.lean",
-    "sha256": "4eab06cc7f97c7aa758fe641b514aedd94c103cb4c5f2f15ccf406232079f692",
-    "exports": [
-      "W402.GrowthProgram.selected_count",
-      "W402.GrowthProgram.selected_classes_shape",
-      "W402.GrowthProgram.Placement.canonical_children_cover"
-    ],
-    "imports": [
-      "CanonicalBundle"
-    ]
-  },
-  "RowClasses": {
-    "path": "unseeded-pair/RowClasses.lean",
-    "sha256": "a4c10587952cc33e0f5a6805a983f4db5777cb57d3dd12c6aaecc4379e64829f",
-    "exports": [
-      "W402.RowClasses.cluster_perm",
-      "W402.RowClasses.cluster_keys",
-      "W402.RowClasses.rowKey_bit",
-      "W402.RowClasses.groups_nodup",
-      "W402.RowClasses.groups_rows"
-    ],
-    "imports": [
-      "EndpointProgram"
-    ]
-  },
   "EndpointMasks": {
     "path": "physical-replay/EndpointMasks.lean",
     "sha256": "9bbfdc2e67decb789adbc975fdd2f579f8b73c9838d992b22f1484c0909cae34",
@@ -331,6 +115,114 @@
       "Mathlib.Data.Fintype.Card"
     ]
   },
+  "TwinExchange": {
+    "sha256": "20e4991fc3ac604d3c5fc163c10bed002137301d945ceeb08bf4cf2c5655283d",
+    "exports": [
+      "W402.RankedAdvice.transpose_edges",
+      "W402.RankedAdvice.Placement.exchange",
+      "W402.RankedAdvice.Placement.exchange_representative"
+    ],
+    "imports": [
+      "Init"
+    ],
+    "path": "ranked-advice/TwinExchange.lean"
+  },
+  "MarkedTwins": {
+    "sha256": "d1a5c6ef4a9966815a35e7e219a96ead2d3992188143dbb2af99acb37ace5c20",
+    "exports": [
+      "W402.GrowthProgram.Placement.swapTwins"
+    ],
+    "imports": [
+      "EndpointPlacement",
+      "TwinExchange"
+    ],
+    "path": "physical-replay/MarkedTwins.lean"
+  },
+  "TwinPrefix": {
+    "path": "unseeded-pair/TwinPrefix.lean",
+    "sha256": "5a8d88735701e2645c7264c2f3554d3333728911d8fd4af6293b159179bcbc0b",
+    "exports": [
+      "W402.RankedAdvice.Shuffles.widen",
+      "W402.RankedAdvice.Shuffles.fixed",
+      "W402.RankedAdvice.prefix_covers"
+    ],
+    "imports": [
+      "TwinExchange"
+    ]
+  },
+  "MarkedPrefix": {
+    "path": "unseeded-pair/MarkedPrefix.lean",
+    "sha256": "40330a87f772f9e01d7101a6add76e913bd862a4f0d6d98a47f9bf301f61a632",
+    "exports": [
+      "W402.GrowthProgram.Placement.of_shuffles",
+      "W402.GrowthProgram.Placement.realize_prefix"
+    ],
+    "imports": [
+      "MarkedTwins",
+      "TwinPrefix"
+    ]
+  },
+  "MarkedClasses": {
+    "path": "unseeded-pair/MarkedClasses.lean",
+    "sha256": "a14b2592da4d82581f32e0d70a9fb484e0bed977e46f31d741230f63870fb153",
+    "exports": [
+      "W402.RankedAdvice.Shuffles.bounded",
+      "W402.GrowthProgram.Placement.prefix_with_image",
+      "W402.GrowthProgram.Placement.realize_classes"
+    ],
+    "imports": [
+      "MarkedPrefix"
+    ]
+  },
+  "NeighborBundles": {
+    "path": "physical-replay/NeighborBundles.lean",
+    "sha256": "9d79266b0fffe915cf2ab3012975d73bd2843b804e0beb2757d9020f82139695",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.Choice.mem",
+      "W402.GrowthProgram.NeighborBundles.covers",
+      "W402.GrowthProgram.NeighborBundles.place_named"
+    ],
+    "imports": [
+      "EndpointPlacement"
+    ]
+  },
+  "PlacedBundle": {
+    "path": "physical-replay/PlacedBundle.lean",
+    "sha256": "89e5758ed1faa8f2601cdb6078d322aadedfdd9a7cfff6614e4da68ac0159d41",
+    "exports": [
+      "W402.GrowthProgram.NeighborBundles.addNamed_size",
+      "W402.GrowthProgram.NeighborBundles.place_fresh_list",
+      "W402.GrowthProgram.NeighborBundles.place_bundle"
+    ],
+    "imports": [
+      "NeighborBundles"
+    ]
+  },
+  "CanonicalBundle": {
+    "path": "unseeded-pair/CanonicalBundle.lean",
+    "sha256": "057e2a6da7d916f29d9d7947f18a79a9700b4c6ea8622fe1e6b2c340fc6e3bef",
+    "exports": [
+      "W402.GrowthProgram.prefix_choice",
+      "W402.GrowthProgram.selected_mem",
+      "W402.GrowthProgram.Placement.canonical_bundle"
+    ],
+    "imports": [
+      "MarkedClasses",
+      "PlacedBundle"
+    ]
+  },
+  "SelectedChildren": {
+    "path": "unseeded-pair/SelectedChildren.lean",
+    "sha256": "4eab06cc7f97c7aa758fe641b514aedd94c103cb4c5f2f15ccf406232079f692",
+    "exports": [
+      "W402.GrowthProgram.selected_count",
+      "W402.GrowthProgram.selected_classes_shape",
+      "W402.GrowthProgram.Placement.canonical_children_cover"
+    ],
+    "imports": [
+      "CanonicalBundle"
+    ]
+  },
   "PhysicalBundle": {
     "path": "unseeded-pair/PhysicalBundle.lean",
     "sha256": "5244b0160f9c73ad51d647abc628cedcc06af6771d68247df9ae8959f71f8351",
@@ -345,6 +237,20 @@
       "SelectedChildren"
     ]
   },
+  "RowClasses": {
+    "path": "unseeded-pair/RowClasses.lean",
+    "sha256": "a4c10587952cc33e0f5a6805a983f4db5777cb57d3dd12c6aaecc4379e64829f",
+    "exports": [
+      "W402.RowClasses.cluster_perm",
+      "W402.RowClasses.cluster_keys",
+      "W402.RowClasses.rowKey_bit",
+      "W402.RowClasses.groups_nodup",
+      "W402.RowClasses.groups_rows"
+    ],
+    "imports": [
+      "EndpointProgram"
+    ]
+  },
   "BundleInvariant": {
     "path": "unseeded-pair/BundleInvariant.lean",
     "sha256": "d844530af4a8cf50219079027309f822e582632726912b702e996e4b4e583edf",
@@ -356,17 +262,6 @@
       "W402.GrowthProgram.addFresh_size",
       "W402.GrowthProgram.bundles_members",
       "W402.GrowthProgram.bundles_preserve"
-    ]
-  },
-  "BundleBounds": {
-    "path": "unseeded-pair/memo/BundleBounds.lean",
-    "sha256": "099e4634f13f358bd01ed62e661381936c8fc56b386ac181e05805dc1f2c96a8",
-    "imports": [
-      "BundleInvariant"
-    ],
-    "exports": [
-      "W402.GrowthProgram.addEdge_bounded",
-      "W402.GrowthProgram.Placement.restrict"
     ]
   },
   "WorldBundles": {
@@ -399,8 +294,8 @@
     ]
   },
   "PrunedBundles": {
-    "path": "unseeded-pair/memo/PrunedBundles.lean",
-    "sha256": "5e3e263f50320f2cf1694c42dd8f1e3aed68e2bd910f50d95b9f25750124176e",
+    "path": "unseeded-pair/memo/restricted/PrunedBundles.lean",
+    "sha256": "5b714a131e79e0ecc3ca32ebf9228148a62b466ee63b7c5c397bac071d392130",
     "imports": [
       "WorldBundles",
       "TargetPruning"
@@ -409,12 +304,24 @@
       "W402.GrowthProgram.Placement.prune_actual",
       "W402.GrowthProgram.Placement.unsaturated_unknown",
       "W402.GrowthProgram.Placement.ordinary_neighbor_of_marked",
-      "W402.GrowthProgram.Placement.pruned_bundles"
+      "W402.GrowthProgram.Placement.pruned_bundles",
+      "W402.GrowthProgram.Placement.prune_using"
+    ]
+  },
+  "BundleBounds": {
+    "path": "unseeded-pair/memo/BundleBounds.lean",
+    "sha256": "099e4634f13f358bd01ed62e661381936c8fc56b386ac181e05805dc1f2c96a8",
+    "imports": [
+      "BundleInvariant"
+    ],
+    "exports": [
+      "W402.GrowthProgram.addEdge_bounded",
+      "W402.GrowthProgram.Placement.restrict"
     ]
   },
   "GuardedBundles": {
-    "path": "unseeded-pair/memo/GuardedBundles.lean",
-    "sha256": "91f82af29e2241332d54da62f2d41f96f0b88ca2076a8c69832bea903cf05d85",
+    "path": "unseeded-pair/memo/restricted/GuardedBundles.lean",
+    "sha256": "5e33e7117220bd2e088e7b6a44f1e876583d3a2046f1fcb46cbf5b49fe6027fc",
     "imports": [
       "PrunedBundles",
       "BundleBounds"
@@ -422,30 +329,8 @@
     "exports": [
       "W402.GrowthProgram.guardNamed_of_real",
       "W402.GrowthProgram.Placement.guarded_children",
-      "W402.GrowthProgram.guardedChildren_preserve"
-    ]
-  },
-  "BoardRings": {
-    "path": "unseeded-pair/BoardRings.lean",
-    "sha256": "55cd8d854301fdbbca84b63904ed62678ab4f52f2bf7d338dfbfcfd8ed7af1d5",
-    "imports": [
-      "EndpointCycles",
-      "EndpointPlacement"
-    ],
-    "exports": [
-      "W402.GrowthProgram.Placement.cycle_of_labels",
-      "W402.GrowthProgram.Placement.ringCheck_sound"
-    ]
-  },
-  "MarkedCopy": {
-    "path": "physical-replay/MarkedCopy.lean",
-    "sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
-    "exports": [
-      "W402.GrowthProgram.Placement.ofCopy",
-      "W402.GrowthProgram.impossible_of_copy"
-    ],
-    "imports": [
-      "EndpointPlacement"
+      "W402.GrowthProgram.guardedChildren_preserve",
+      "W402.GrowthProgram.pastNeighbors_subset"
     ]
   },
   "MemoProof": {
@@ -458,6 +343,17 @@
     ],
     "imports": [
       "Init"
+    ]
+  },
+  "MarkedCopy": {
+    "path": "physical-replay/MarkedCopy.lean",
+    "sha256": "44588d7274ab92d978d71e263a026f9df9ad8656deb4e44e032b68e3f8aea31b",
+    "exports": [
+      "W402.GrowthProgram.Placement.ofCopy",
+      "W402.GrowthProgram.impossible_of_copy"
+    ],
+    "imports": [
+      "EndpointPlacement"
     ]
   },
   "MemoGraph": {
@@ -503,14 +399,6 @@
       "W402.PackedMemo.cursor_example"
     ]
   },
-  "GraphMemoData": {
-    "path": "unseeded-pair/memo/data/GraphMemoData.lean",
-    "sha256": "82996bff5be5f18b9a61f51df86877d7ed5fcec8bd9cbcf314ea44c524479b2b",
-    "imports": [
-      "Init"
-    ],
-    "exports": []
-  },
   "ConcreteMemo": {
     "path": "unseeded-pair/memo/ConcreteMemo.lean",
     "sha256": "18b8d947b2d709404a7e370ec4ed75a45cf6a9d849388a6b6e76bf66801e3ffb",
@@ -526,6 +414,28 @@
       "W402.ConcreteMemo.decode_covered",
       "W402.ConcreteMemo.check_impossible"
     ]
+  },
+  "GraphMemoData": {
+    "path": "unseeded-pair/memo/data/GraphMemoData.lean",
+    "sha256": "82996bff5be5f18b9a61f51df86877d7ed5fcec8bd9cbcf314ea44c524479b2b",
+    "imports": [
+      "Init"
+    ],
+    "exports": []
+  },
+  "FullMemoCheck": {
+    "path": "unseeded-pair/memo/FullMemoCheck.lean",
+    "sha256": "5f3f666023546f4cf2c416613f36d0e8bdd418c55cdcd0bcdbb04e61c8eb56c7",
+    "imports": [
+      "ConcreteMemo",
+      "GraphMemoData"
+    ],
+    "exports": [
+      "W402.ConcreteMemo.initial_stable",
+      "W402.ConcreteMemo.full_checked",
+      "W402.ConcreteMemo.bounded_unrealizable"
+    ],
+    "timeout_seconds": 1800
   },
   "MinimalDegreeReduction": {
     "path": "unseeded-pair/memo/MinimalDegreeReduction.lean",
@@ -557,20 +467,6 @@
       "exists_tight_spanning",
       "independent_high_vertices"
     ]
-  },
-  "FullMemoCheck": {
-    "path": "unseeded-pair/memo/FullMemoCheck.lean",
-    "sha256": "5f3f666023546f4cf2c416613f36d0e8bdd418c55cdcd0bcdbb04e61c8eb56c7",
-    "imports": [
-      "ConcreteMemo",
-      "GraphMemoData"
-    ],
-    "exports": [
-      "W402.ConcreteMemo.initial_stable",
-      "W402.ConcreteMemo.full_checked",
-      "W402.ConcreteMemo.bounded_unrealizable"
-    ],
-    "timeout_seconds": 1800
   },
   "CompactFinal": {
     "path": "unseeded-pair/memo/CompactFinal.lean",
