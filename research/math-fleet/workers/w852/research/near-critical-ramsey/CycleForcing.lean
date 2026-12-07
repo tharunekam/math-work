@@ -112,9 +112,36 @@ theorem rank_add_seeds (M : Matrix ι ι F) (seed : ι → Prop) [DecidablePred 
   rw [← equality]
   exact Nat.add_le_add_left bound _
 
+
+/-- Every changed upper column costs at most one new seed. Entries below that
+diagonal in discovery order are unrestricted. -/
+theorem mark_upper_columns (M N : Matrix ι ι F) (seed : ι → Prop)
+    (bad : ι → ι → Prop) (cert : OrderedPivots M seed)
+    (agree : ∀ i k, i < k → ¬ bad i k → N i k = M i k) :
+    OrderedPivots N (fun k => seed k ∨ ∃ i, i < k ∧ bad i k) := by
+  intro j hj
+  obtain ⟨i, hij, hp, hz⟩ := cert j (fun h => hj (Or.inl h))
+  have keep (k : ι) (hik : i < k) (hk : ¬ ∃ u, u < k ∧ bad u k) :
+      N i k = M i k :=
+    agree i k hik (fun h => hk ⟨i, hik, h⟩)
+  refine ⟨i, hij, (keep j hij (fun h => hj (Or.inr h))).trans hp, ?_⟩
+  intro k hjk hk
+  exact (keep k (lt_trans hij hjk) (fun h => hk (Or.inr h))).trans
+    (hz k hjk (fun h => hk (Or.inl h)))
+
+theorem rank_with_upper_changes (M N : Matrix ι ι F) (seed : ι → Prop)
+    (bad : ι → ι → Prop) (cert : OrderedPivots M seed)
+    (agree : ∀ i k, i < k → ¬ bad i k → N i k = M i k) :
+    Fintype.card ι ≤ N.rank + Nat.card {k : ι // seed k ∨ ∃ i, i < k ∧ bad i k} := by
+  classical
+  simpa only [Nat.card_eq_fintype_card] using
+    rank_add_seeds N _ (mark_upper_columns M N seed bad cert agree)
+
 end CycleForcing
 
 #print axioms CycleForcing.add_error
 #print axioms CycleForcing.kernel_zero
 #print axioms CycleForcing.seed_restriction_injective
 #print axioms CycleForcing.rank_add_seeds
+#print axioms CycleForcing.mark_upper_columns
+#print axioms CycleForcing.rank_with_upper_changes
