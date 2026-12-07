@@ -1,0 +1,24 @@
+name: Replay 194936 signed characteristic-zero polygon identities
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths: ['research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/genuine-characteristic-zero/**','.github/workflows/w50-signed-fourth-spokes.yml']
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        orders: ['4 5 6 7 8 9 10 11 12','14 16 18','24','30']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/genuine-characteristic-zero
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/fourth-site-resultants
+      - run: |
+          for m in ${{ matrix.orders }}; do node research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/genuine-characteristic-zero/replay.mjs "$m" || exit 1; done
