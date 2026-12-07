@@ -1,0 +1,64 @@
+name: Seek and replay an LRAT certificate for the 21-by-20 half case
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-crossing-lrat.yml'
+      - 'research/math-fleet/workers/w382/census/opposed20/capacity/solver/**'
+      - 'research/math-fleet/workers/w382/census/opposed20/capacity/crossing_window.mjs'
+concurrency:
+  group: w382-crossing-lrat
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/opposed20/capacity
+            research/math-fleet/workers/w382/checker
+      - name: Verify the exact native Lean compiler
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Generate every physical clause and repeat its independent regressions
+        run: node current/research/math-fleet/workers/w382/census/opposed20/capacity/crossing_window.mjs crossing.cnf
+      - name: Search with the pinned solver and check any completed refutation with Lean
+        run: python3 current/research/math-fleet/workers/w382/census/opposed20/capacity/solver/run.py "$W382_LEAN" crossing.cnf result
+      - name: Retain diagnostic outputs and exact formula
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crossing-window-results-${{ github.sha }}
+          path: |
+            result/*.log
+            result/*.json
+            crossing.cnf
+      - name: Retain a completed UNSAT certificate
+        if: always() && hashFiles('result/solver.json') != ''
+        shell: bash
+        run: |
+          if python3 -c 'import json; assert json.load(open("result/solver.json"))["solver_verdict"]=="UNSAT"'; then
+            zstd -T2 -3 result/crossing.lrat -o result/crossing.lrat.zst
+          fi
+      - name: Upload the compressed certificate
+        if: always() && hashFiles('result/crossing.lrat.zst') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crossing-window-lrat-${{ github.sha }}
+          compression-level: 0
+          path: result/crossing.lrat.zst
