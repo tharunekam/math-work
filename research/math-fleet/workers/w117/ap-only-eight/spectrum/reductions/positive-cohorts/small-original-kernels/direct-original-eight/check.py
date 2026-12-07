@@ -20,6 +20,9 @@ for name in ['EightDirect','CanonicalEight','ProjectedOriginal']:shutil.copyfile
 shutil.copyfile(source_projection,build/'Core237.lean')
 assert sha((build/'Core237.lean').read_bytes())=='7db51b1b80dbe845d346cc96bb3fe5aba8e346e0bd8e02c20a56fe20863b6ba4'
 assert sha((build/'EightDirect.lean').read_bytes())==json.loads((root/'source-map.json').read_text())['typed_source_sha256']
+data=json.loads((root/'source-map.json').read_text())
+assert sha((build/'CanonicalEight.lean').read_bytes())==data['canonical_source_sha256']
+assert data['removed_assumptions']==177
 def rev(cwd):return subprocess.check_output(['git','rev-parse','HEAD'],cwd=cwd,text=True).strip()
 fc=rev(formal);ml=rev(formal/'.lake/packages/mathlib')
 assert fc=='9097e2f90e66d2f6244209cb1c07f7120d17ec53' and ml=='0df444a360eaa60ab8c11dca51a86af692955474'
@@ -27,7 +30,7 @@ env=dict(os.environ,LEAN_PATH=str(build)+':'+subprocess.check_output(['lake','en
 lean=subprocess.check_output(['lean','--version'],env=env,text=True).strip()
 assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in lean
 ids=[552,758,761,951,1171,1535,1846,1964]
-expected={'Core237':['W117Projected2071.refute'],'EightDirect':['W117Case'+str(i)+'.historical' for i in ids],'CanonicalEight':['W117DirectOriginal.model_of_original']+['W117DirectOriginal.canonical'+str(i) for i in ids],'ProjectedOriginal':['W117DirectOriginal.projected_of_original']}
+expected={'Core237':['W117Projected2071.refute'],'EightDirect':['W117Case'+str(i)+'.historical' for i in ids],'CanonicalEight':['W117DirectOriginal.model_of_original']+['W117DirectOriginal.canonical'+str(i) for i in ids]+['W117DirectOriginal.strong'+str(i) for i in ids],'ProjectedOriginal':['W117DirectOriginal.projected_of_original']}
 steps=[]
 for name in ['Core237','EightDirect','KernelBridge','ResidualCases','CaseTree','HistoricalRUPBase','CanonicalEight','ProjectedOriginal']:
     t=time.monotonic();cmd=['lean','-j1','-M','5300','-s','65536','-o',name+'.olean',name+'.lean']
@@ -47,5 +50,5 @@ for name in ['Core237','EightDirect','KernelBridge','ResidualCases','CaseTree','
 with tarfile.open(out/'sources-objects.tar.gz','w:gz') as archive:
     for f in sorted(build.iterdir()):
         if f.suffix in ('.lean','.olean'):archive.add(f,arcname=f.name)
-proof={'original_cases':ids,'whole_H4':False,'relative_root_open_guards':120,'lean':lean,'input_head':rev(repo),'formal':fc,'mathlib':ml,'steps':steps,'archive_sha256':sha((out/'sources-objects.tar.gz').read_bytes())}
+proof={'strictly_stronger_original_exclusions':ids,'removed_original_signed_antecedents':177,'original_cases':ids,'whole_H4':False,'relative_root_open_guards':120,'lean':lean,'input_head':rev(repo),'formal':fc,'mathlib':ml,'steps':steps,'archive_sha256':sha((out/'sources-objects.tar.gz').read_bytes())}
 (out/'verified.json').write_text(json.dumps(proof,indent=2)+'\n')
