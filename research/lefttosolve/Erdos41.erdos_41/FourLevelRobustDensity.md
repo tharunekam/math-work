@@ -1,0 +1,17 @@
+# Uniform lower growth, positive cubic upper density and half-overlap rigidity together
+
+Every finite B₃ prefix extends to a single B₃ row A with A(X) ≳ X^(4/29) at all sufficiently large X, limsup A(X)/X^(1/3)≥c₀ for an absolute c₀>0, and the following rigidity. Every B₃ X' with liminf_N |X'∩{a₁,…,a_N}|/N>1/2 satisfies X'⊆A.
+
+## A four-dimensional field reset
+
+Suppose the present rank N and height V obey V≤C N⁵. After a preliminary finite extension assume V is large. Choose a prime V^(1/4)≤P≤2V^(1/4), P>3, and let q=P⁴. Use a basis 1,β,γ,βγ of F_q, with 1,β a basis of F_(P²) over F_P and 1,γ a basis over that middle field. Each t has four digits t₀,…,t₃ in [0,P); use the same numbering for its powers. Put B=12P, D=B⁴. Let C(t³) be the ordinary radix-B encoding of its four coefficients (constant first). Let H(t) be the radix-B number with these eight digits from low to high:
+```
+(t²)₀, t₀, (t²)₁, t₁, (t²)₂, (t²)₃, t₂, t₃ .
+```
+Append all q new sites 3D+C(t³)+12D H(t) in physical order, beyond the old height. For a triple with k new sites, the lowest residue modulo 12D lies in [3kD,(3k+3)D): each remaining contribution is an old site <D or a third-moment word <D. Thus equality fixes k and all high coefficient sums without base-B carries. In F_q the first and second moments fix the fresh multiset for k≤2 by Newton identities; for k=3 there are no old sites and the low word also supplies the third power sum, with no coefficient carries. The remaining old multisets agree by old B₃. This gives ordinary integer B₃, allowing repetitions.
+
+List input parameters by the index t₀+Pt₁+P²t₂+P³t₃. For the first i≤P inputs, t and t² lie in F_P, hence H(t)≤C iP. For P<i≤P² both lie in F_(P²); the digit at position 3 is t₁<i/P+1, giving H(t)≤C iP². For i>P² one has H(t)≤C iP⁴. Indeed when i≤P³, t₃=0 and t₂<i/P²+1 in position 6. For i>P³ use t₃<i/P³+1 in position 7. All quantities for preceding digits have the same or lower bound. The first i input parameters give i physical sites below C iP⁵, C iP⁶ and C iP⁸ in the respective ranges, without assuming their internal order. For k=N+i the first estimate is O(k^(29/4)) by P=O(N^(5/4)); the second is O(k⁷) since i>P; the third is O(k⁵) since i>P². The endpoint has at least q vertices below C P¹²=Cq³, giving the absolute upper density peak. The prime-field version of the low marker construction was also communicated by the discrete worker.
+
+## Repeat the reset after forcing a missing site
+
+Use the parameter scan in [GreedyHalfOverlapAllOrders.md](GreedyHalfOverlapAllOrders.md) with h=3 at every endpoint. From the preceding cubic peak of rank N' and height V' choose a missing target n≤V' on a schedule hitting all eventual omissions infinitely often, then add at least (N')² pairs n+2u,n+3u. Every physical rank k in the batch has height at most 2V'+Ck⁵=O(k⁵), and its ending rank is again normalized at exponent five, with a uniform constant. All the starting and ending constants are independent of iteration because the reset always gives an absolute cubic-height endpoint. Every B₃ set containing n loses at least half this dominant batch. An arbitrary prescribed initial prefix can reach the first normalized entry by scanning a sufficiently long initial forcing batch to absorb its initial height. The uniform lower growth and rigidity hold alongside the arbitrarily late cubic density peaks. The all-height exponent is a guaranteed lower bound.
