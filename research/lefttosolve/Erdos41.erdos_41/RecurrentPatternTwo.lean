@@ -33,7 +33,8 @@ theorem two {P S : Nat → Prop} (B : Unique P) {t t' n W : Nat}
     rcases Nat.lt_or_ge i (n-1) with lt|back
     · exact Nat.le_of_lt (strict i (n-1) lt)
     · have same : i=n-1 := by omega
-      rw [same]) labels (by
+      rw [same]
+      exact Nat.le_refl _) labels (by
     intro i j _ _ eq
     rcases Nat.lt_trichotomy i j with lt|same|gt
     · have z := strict i j lt
