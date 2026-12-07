@@ -1,0 +1,3 @@
+function replayCenter(){let row=1n,first=Array(256).fill(null),c=[],seen=0n,cut={};for(let t=0;t<=101071;t++){if([71645,71646,101070,101071].includes(t))cut[t]=seen.toString(16).padStart(64,"0");const two=Number((row>>BigInt(t))&3n);if(t>=7){let w=0;for(let j=0;j<7;j++)w+=c[t-7+j]*2**j;const tag=2*w+(two>>1);if(first[tag]===null)first[tag]=t;seen|=1n<<BigInt(tag)}c.push(two&1);row=(row<<2n)^((row<<1n)|row)}return{first_occurrence_by_tag:first,missing:first.flatMap((v,i)=>v===null?[i]:[]),tracked_masks:cut,largest:first.flatMap((v,i)=>v===null?[]:[{tag:i,age:v}]).sort((a,b)=>b.age-a.age).slice(0,4)}}
+
+console.log(JSON.stringify(replayCenter(),null,2));

@@ -1,0 +1,68 @@
+name: W51 complete seven-bit center coverage
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - .github/workflows/w51-rule30-center-coverage.yml
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage
+      - name: Read the pinned original physical interpretation diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15949076940/zip > "$RUNNER_TEMP/original.zip"
+          python3 research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage/coverage_preflight.py "$RUNNER_TEMP/original.zip"
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      FOLDER: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: ${{ env.FOLDER }}
+      - name: Rebuild complete singleton scan checkpoints and both deadlines
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p center-results
+          python3 "$FOLDER/center-coverage/check_chain.py" --verify "$FOLDER/center-coverage" | tee center-results/center-coverage.json
+      - name: Install the pinned Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check the selected target and all prerequisites
+        run: python3 "$FOLDER/center-coverage/check.py" "$GITHUB_WORKSPACE/center-results"
+      - name: Preserve sources, compiler diagnostics, and receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-center-coverage-${{ github.sha }}-${{ github.run_attempt }}
+          path: center-results/
+          if-no-files-found: error
+          retention-days: 30

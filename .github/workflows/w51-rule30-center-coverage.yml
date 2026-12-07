@@ -5,27 +5,13 @@ name: W51 complete seven-bit center coverage
     paths:
       - .github/workflows/w51-rule30-center-coverage.yml
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage/**
+concurrency:
+  group: w51-center-coverage-stock-linux
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read
 jobs:
-  diagnose:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage
-      - name: Read the pinned original physical interpretation diagnostics
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh api repos/tharunekam/math-work/actions/artifacts/15949076940/zip > "$RUNNER_TEMP/original.zip"
-          python3 research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage/coverage_preflight.py "$RUNNER_TEMP/original.zip"
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w51'
     runs-on: ubuntu-24.04
@@ -38,7 +24,9 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 2
-          sparse-checkout: ${{ env.FOLDER }}
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination
       - name: Rebuild complete singleton scan checkpoints and both deadlines
         shell: bash
         run: |
@@ -56,8 +44,32 @@ jobs:
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
           rm "$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
-      - name: Kernel-check the selected target and all prerequisites
+      - name: Kernel-check both physical singleton-center deadlines and all prerequisites
         run: python3 "$FOLDER/center-coverage/check.py" "$GITHUB_WORKSPACE/center-results"
+      - name: Replay the immutable original planner transactions
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/replay_exact.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/planner-replays-20261207.json center-results/original-planner
+      - name: Check out the original arithmetic sources
+        if: always()
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6161e08281d69455ee444af7943d47c07e6f0da5
+          path: original-arithmetic-source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/center-coverage
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+      - name: Audit the original 35 kernel modules and all 153 exports
+        if: always()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15961301876/zip > "$RUNNER_TEMP/original-arithmetic.zip"
+          python3 -I "$FOLDER/center-coverage/audit_original_arithmetic.py" "$RUNNER_TEMP/original-arithmetic.zip" original-arithmetic-source center-results/original-arithmetic/verified.json
       - name: Preserve sources, compiler diagnostics, and receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
