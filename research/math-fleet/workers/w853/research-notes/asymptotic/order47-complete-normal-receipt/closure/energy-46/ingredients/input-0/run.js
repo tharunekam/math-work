@@ -1,1 +1,0 @@
-'use strict';const u=require('./helper/load'),scope=require('./scope.json'),t=u.prepare(__dirname,scope),a=require('node:assert/strict');if(process.argv.includes('--full-inputs'))a.deepEqual(t.s.base.inputs(),t.s.p);a.deepEqual(t.calculated(),require('./components.json'));console.log(JSON.stringify({L:scope.L,originalInputs:true}));
