@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "description": "Ordinary imports for the exact ten-edge mixed width-two obstruction theorem.",
+  "verification_status": "PREPARED_PENDING_PINNED_RUN",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "mathlib": {
+    "repository_url": "https://github.com/leanprover-community/mathlib4",
+    "revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lakefile_sha256": "9618b4491ba2a0ce2edde2cd29a6ff12974ccec5b331773ad0ae679cbebbc857",
+    "lake_manifest_sha256": "1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03",
+    "packages": [
+      {
+        "name": "plausible",
+        "url": "https://github.com/leanprover-community/plausible",
+        "revision": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb"
+      },
+      {
+        "name": "LeanSearchClient",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "revision": "5f4d51b81cbd3f6b32b156bfad9056621a040404"
+      },
+      {
+        "name": "importGraph",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "revision": "16f02aa7642864af59f1ff0e384a015994db9118"
+      },
+      {
+        "name": "proofwidgets",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "revision": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957"
+      },
+      {
+        "name": "aesop",
+        "url": "https://github.com/leanprover-community/aesop",
+        "revision": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+      },
+      {
+        "name": "Qq",
+        "url": "https://github.com/leanprover-community/quote4",
+        "revision": "92c15be17b7caf78c2ad767ec40f89052d908d81"
+      },
+      {
+        "name": "batteries",
+        "url": "https://github.com/leanprover-community/batteries",
+        "revision": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d"
+      },
+      {
+        "name": "Cli",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "revision": "6130a47896ce867c6a4a55373441e59e565bad0f"
+      }
+    ],
+    "cache_roots": [
+      "Mathlib.Combinatorics.SimpleGraph.Clique",
+      "Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex",
+      "Mathlib.Combinatorics.SimpleGraph.DegreeSum",
+      "Mathlib.Data.Fin.Embedding",
+      "Mathlib.Data.Finset.Powerset",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Fintype.EquivFin",
+      "Mathlib.SetTheory.Cardinal.Finite"
+    ]
+  },
+  "target_modules": [
+    "W868Draft.WidthTwoMinimum"
+  ],
+  "provenance": {
+    "canonical_base": "43b93376863504b013d32a228979b5b85199cabd",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "sources": "47f9a2a5647f7b8af8338b6ac3f49104bc546b6c"
+  },
+  "theorem_scope": "IsLeast obstructionSizes 10. Every finite template with at most nine possible edges realizes all of its possible triangles in K3. A mixed binary template on K5 selected by seven coordinates witnesses failure at ten. Erdős 595 remains open.",
+  "modules": [
+    {
+      "module": "W868Draft.CriticalRemainder",
+      "repository_path": "research/math-fleet/workers/w868/experiments/CriticalRemainder.lean",
+      "sha256": "805a95ec544bbe9216b6478c347aa7f8f090b9c11f5a154465d5dfd86051edbe",
+      "source_commit": "47f9a2a5647f7b8af8338b6ac3f49104bc546b6c",
+      "expected_declarations": [
+        "W868.CriticalRemainder.exists_critical_remainder_succ",
+        "W868.CriticalRemainder.exists_critical_remainder"
+      ]
+    },
+    {
+      "module": "W868Draft.NineEdgeColour",
+      "repository_path": "research/math-fleet/workers/w868/experiments/NineEdgeColour.lean",
+      "sha256": "75372fdf5d27685deaad82f26d1568c066dfc35360dd0943bd4681674ac2e946",
+      "source_commit": "47f9a2a5647f7b8af8338b6ac3f49104bc546b6c",
+      "expected_declarations": [
+        "W868.NineEdgeColour.four_colour_of_nine_edges",
+        "W868.NineEdgeColour.difference_symm",
+        "W868.NineEdgeColour.difference_triangle",
+        "W868.NineEdgeColour.folds_all_triangles"
+      ]
+    },
+    {
+      "module": "W868Draft.TriangleRealization",
+      "repository_path": "research/math-fleet/workers/w868/experiments/TriangleRealization.lean",
+      "sha256": "365ac22fb21e15fe9f11821cf59e95c117ba5eaee0a670364ada0155088c8574",
+      "source_commit": "47f9a2a5647f7b8af8338b6ac3f49104bc546b6c",
+      "expected_declarations": [
+        "W868.TriangleRealization.four_edges_force_clique",
+        "W868.TriangleRealization.k5_triangles_force_k4"
+      ]
+    },
+    {
+      "module": "W868Draft.WidthTwoFiveTemplate",
+      "repository_path": "research/math-fleet/workers/w868/experiments/WidthTwoFiveTemplate.lean",
+      "sha256": "4013c8ce5fd936f7230d9403846d0ca9ed7599c38e052c86f5a5d6fac6768b5a",
+      "source_commit": "47f9a2a5647f7b8af8338b6ac3f49104bc546b6c",
+      "expected_declarations": [
+        "W868.WidthTwoFive.label_symm",
+        "W868.WidthTwoFive.roles_in_order",
+        "W868.WidthTwoFive.all_triangles",
+        "W868.WidthTwoFive.quartet_clash",
+        "W868.WidthTwoFive.clash_excludes",
+        "W868.WidthTwoFive.no_four"
+      ]
+    },
+    {
+      "module": "W868Draft.WidthTwoMinimum",
+      "repository_path": "research/math-fleet/workers/w868/experiments/WidthTwoMinimum.lean",
+      "sha256": "7c47ae7d762aeb20bde02449472eb471bb694423ab255944d57a03c3885dad06",
+      "source_commit": "47f9a2a5647f7b8af8338b6ac3f49104bc546b6c",
+      "expected_declarations": [
+        "W868.WidthTwoMinimum.nine_edges_realizable",
+        "W868.WidthTwoMinimum.five_obstructs",
+        "W868.WidthTwoMinimum.least_obstruction"
+      ]
+    }
+  ]
+}
