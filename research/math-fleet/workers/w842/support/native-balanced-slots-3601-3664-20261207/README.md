@@ -1,0 +1,3 @@
+# Independent bounded native occupancy replay
+
+The original `balanced-slots-512.mjs` is unchanged from worker commit `9774c87a05b1dda36b491f89a84f861afc1aa2d3`. The wrapper imports the original functions and compares both exact integer recurrences at S=3601–3664 inclusive; it also executes the original tail assertions. Node v22.16.0, 64 cases, 128 evaluations, exit 0, 23.29354260599999 seconds. The maximum rounded bound is one millionth. See `receipt.json` for digests and `stdout.json` for actual output. This is a computational support checkpoint, not a native Lean verdict or a new theorem. Original construction and attribution remain with the worker and cited prior authors Stacey–Weidl and Ranđelović.
