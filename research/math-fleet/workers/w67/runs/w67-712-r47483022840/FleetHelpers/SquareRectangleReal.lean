@@ -54,7 +54,13 @@ theorem nonnegative (t a b c d : ℝ) (ha : 0≤a) (hb : 0≤b) (hc : 0≤c) (hd
       unfold gap
       fun_prop
     have cvall := (cv t ht).prodMk ((cv a ha).prodMk ((cv b hb).prodMk ((cv c hc).prodMk (cv d hd))))
-    apply ge_of_tendsto (cc.continuousAt.tendsto.comp cvall)
+    have cvall' : Tendsto (fun u : ℝ => (y t u, y a u, y b u, y c u, y d u))
+        atTop (𝓝 (t, a, b, c, d)) := by
+      simpa only [nhds_prod_eq] using cvall
+    have cg : Tendsto (fun u : ℝ => gap (y t u) (y a u) (y b u) (y c u) (y d u))
+        atTop (𝓝 (gap t a b c d)) :=
+      (cc.continuousAt (x := (t, a, b, c, d))).tendsto.comp cvall'
+    apply ge_of_tendsto cg
     filter_upwards [eventually_gt_atTop (0 : ℝ)] with u hu
     change 0≤gap (y t u) (y a u) (y b u) (y c u) (y d u)
     simp only [y, div_eq_inv_mul]
