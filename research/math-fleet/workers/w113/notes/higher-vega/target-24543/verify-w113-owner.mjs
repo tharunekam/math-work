@@ -22,6 +22,8 @@ const checked=indices.map(index=>{
 const totals={};
 for(const k of ['representatives','physicalCones','leaves','splits','rays','controls','terms','pulls','pyramids'])
   totals[k]=checked.reduce((s,r)=>s+(r[k]||0),0);
+const bisections=checked.reduce((total,r)=>total+(r.edgeBisections||0),0);
+if(bisections)totals.edgeBisections=bisections;
 totals.largest=Math.max(...checked.map(r=>r.largest));
 assert.deepEqual(totals,summary.totals);
 console.log(JSON.stringify({owner:id,indices,totals}));
