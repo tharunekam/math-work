@@ -1,12 +1,12 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="ae1ee3cac545ef168a2434212ec8e630c2c8b6f4"
+BASE="a731ba418622e8d6890e644be2bda0b1fe2f6837"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261206t1940z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261207t0034z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261207t0034z-unfixed-exact-carry"
+RUN="mo316208-cap-auto-20261207t1148z-projection-closure"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -77,7 +77,7 @@ def guard(ops,legacy,now,claim):
         if any(w["status"]!="completed" for w in runs):raise RuntimeError("Overlapping queued W09 continuation")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=14 or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=15 or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -167,22 +167,26 @@ with tempfile.TemporaryDirectory() as work:
                 for rec in records:
                     if isinstance(rec,dict):assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
     print("FROZEN_INPUTS="+str(len(deps)),flush=True)
-    # The previous run really solved all eight fixed-row residual models.
-    failed=root/"cap-search/successor-20261206t1940z"
+    # Reconcile the four actual unfixed solver receipts and exact model bytes.
+    failed=root/"cap-search/successor-20261207t0034z"
     previous_results=json.loads((failed/"results.json").read_text())
-    assert len(previous_results)==8
+    assert len(previous_results)==4
     for r in previous_results:
-        m=r["mask"]
-        assert m>0 and r["status"]=="INFEASIBLE" and r["model_sha256_matches_previous"]
-        assert json.loads((failed/f"carry-mask{m}.receipt.json").read_text())==r
-        assert sha((failed/f"carry-mask{m}.pb").read_bytes())==r["model_sha256"]
+        assert r["mask"]==0 and r["status"]=="UNKNOWN"
+        stem=failed/f'unfixed-C{r["C"]}-core{r["core_id"]}'
+        assert json.loads(stem.with_suffix(".receipt.json").read_text())==r
+        assert sha(stem.with_suffix(".pb").read_bytes())==r["model_sha256"]
+        assert sha(stem.with_suffix(".model.json").read_bytes())==r["model_description_sha256"]
+        assert sha(stem.with_suffix(".pruning.json").read_bytes())==r["pruning_sha256"]
+        assert sha((failed/"guarded-runner.py").read_bytes())==r["source_sha256"]
+        assert not r["exact_upper_verified"] and not r["cap_full_replay"]
     binary=tmp/"row_dlx"
     subprocess.run([sys.executable,"-c","import numpy, scipy; print(numpy.__version__,scipy.__version__)"],check=True,env=env)
     subprocess.run([sys.executable,"-m","pip","install","ortools==9.15.6755"],check=True,env=env,timeout=150)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261207t0034z"
+        out=root/"cap-search"/"successor-20261207t1148z"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -286,10 +290,103 @@ with tempfile.TemporaryDirectory() as work:
                     if not gone:break
                 kept.extend((a,b) for a,b in es if abs(b-a) in spans)
             return sorted(kept),removed
-        chosen=[dict(C=106,shift=20,sink=30,core_id=k) for k in (5,4,0)]
+        # Every pole has disjoint unordered pairs indexed by positive span.
+        # Each pair permits no edge or one available orientation; choosing both
+        # would be a directed 2-cycle. For modulus m|LCM, compute exact
+        # reachable residues for prefixes and suffixes of these choices.
+        # If a directed arc has no completion even in this relaxed projection,
+        # it cannot belong to any exact zero row. Recompute LCM after deletions.
+        # This is not a finite neutral-row catalogue or a fixed-row search.
+        def rotate(bits,r,m):
+            r%=m
+            return ((bits<<r)|(bits>>(m-r)))&((1<<m)-1)
+        def reachable(bits,rs,m):
+            q=0
+            for r in rs:q|=rotate(bits,r,m)
+            return q
+        def supported(groups,m):
+            # groups: lists of (unique arc ID, signed exact weight).
+            choices=[{0}|{w%m for _,w in group} for group in groups]
+            pref=[1]
+            for rs in choices:pref.append(reachable(pref[-1],rs,m))
+            suff=[0]*(len(groups)+1);suff[-1]=1
+            for j in range(len(groups)-1,-1,-1):
+                suff[j]=reachable(suff[j+1],choices[j],m)
+            keep=set()
+            for j,group in enumerate(groups):
+                neg=sum(1<<((-i)%m) for i in range(m) if (suff[j+1]>>i)&1)
+                for e,w in group:
+                    if pref[j]&rotate(neg,-w,m):keep.add(e)
+            return keep
+        # Independent explicit product enumeration checks orientation-level
+        # support, including one-sided pairs and negative integer weights.
+        checks=0
+        for t in range(300):
+            m=rng.randint(2,51);gs=[];idx=0
+            for j in range(rng.randint(1,7)):
+                w=rng.randint(1,200)
+                g=[]
+                for sign in ((1,-1) if rng.randrange(3)==0 else (rng.choice((-1,1)),)):
+                    g.append((idx,sign*w));idx+=1
+                gs.append(g)
+            brute=set()
+            for choice in itertools.product(*[[(None,0)]+g for g in gs]):
+                if sum(w for _,w in choice)%m==0:
+                    brute.update(e for e,w in choice if e is not None)
+                checks+=1
+            assert supported(gs,m)==brute
+        def prime_powers(spans):
+            powers={}
+            for d in spans:
+                n=d;p=2
+                while p*p<=n:
+                    v=1
+                    while n%p==0:n//=p;v*=p
+                    if v>1:powers[p]=max(v,powers.get(p,1))
+                    p+=1
+                if n>1:powers[n]=max(n,powers.get(n,1))
+            return sorted(powers.values())
+        def moduli(spans):
+            pp=prime_powers(spans)
+            return sorted(set(pp)|{a*b for a,b in itertools.combinations(pp,2) if a*b<=256})
+        def modular_prune(arcs):
+            groups=collections.defaultdict(list)
+            for a,b in arcs:groups[a+b].append((a,b))
+            kept=[];removed=[]
+            for j,(S,es) in enumerate(sorted(groups.items())):
+                if j%10==0:renew_if_due()
+                while es:
+                    by=collections.defaultdict(list)
+                    L=math.lcm(*(abs(b-a) for a,b in es))
+                    for a,b in es:by[abs(b-a)].append(((a,b),L//(b-a)))
+                    changed=False
+                    for m in moduli(by):
+                        assert L%m==0
+                        support=supported(list(by.values()),m)
+                        bad=sorted(set(es)-support)
+                        if bad:
+                            removed.append(dict(S=S,modulus=m,lcm=str(L),removed=bad,domain_size=len(es)))
+                            es=[e for e in es if e in support]
+                            changed=True;break
+                    if not changed:break
+                kept.extend(es)
+            return sorted(kept),removed
+        # Twelve reviewed universal closures (six even and six odd).
+        # For all 120 physical wirings W, some V makes V o W a 5-cycle.
+        # This does not restrict the physical map, unlike requiring one V.
+        V_even=[(0,1,2,3,4),(0,1,3,4,2),(0,2,1,4,3),
+                (1,0,3,2,4),(1,2,4,0,3),(2,4,0,3,1)]
+        V_family=V_even+[(v[1],v[0],*v[2:]) for v in V_even]
+        def single_cycle(W,V):
+            q=0;seen=set()
+            while q not in seen:seen.add(q);q=V[W[q]]
+            return q==0 and len(seen)==5
+        cov=[sum(single_cycle(W,V) for V in V_family) for W in itertools.permutations(range(5))]
+        assert min(cov)>0
+        (out/"projection-controls.json").write_text(json.dumps(dict(exact_product_assignments=checks,closure_family=V_family,coverage_histogram=dict(collections.Counter(cov))),indent=2)+"\n")
+        chosen=[dict(C=106,shift=20,sink=30,core_id=k) for k in (5,1)]
         chosen.append(dict(C=110,shift=20,sink=30,core_id=5))
-        assert all(r["mask"]>0 for r in previous_results)
-        (out/"domains.json").write_text(json.dumps(dict(excluded_prior_fixed_masks=[r["mask"] for r in previous_results],chosen=chosen,unfixed=True),indent=2)+"\n")
+        (out/"domains.json").write_text(json.dumps(dict(prior_unfixed=[{k:r[k] for k in ("C","shift","sink","core_id","model_sha256","status")} for r in previous_results],chosen=chosen,unfixed=True,new_constraints="modular support + direct small exact pole rows + bounded congruences + 12 universal closures"),indent=2)+"\n")
         results=[];begin=monotonic()
         for x in chosen:
             renew_if_due()
@@ -298,7 +395,7 @@ with tempfile.TemporaryDirectory() as work:
             if monotonic()-begin>850:break
             C,s,z,core=(x[k] for k in ("C","shift","sink","core_id"))
             mask=0;dest=out/f"unfixed-C{C}-core{core}"
-            info=dict(**x,mask=mask,solver="CP-SAT exact signed base-16 carry / five-path circuit / unfixed all-arcs",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
+            info=dict(**x,mask=mask,solver="CP-SAT exact integer/carry rows with modular support, congruences and universal closure cuts",base=base_digit,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,full_problem_solved=False,formal_exclusion=False)
             t0=monotonic();stage="build"
             try:
                 comp,nc,starts,ends,outs,ins=native.phys.free_chains(C,s,z,core)
@@ -308,10 +405,11 @@ with tempfile.TemporaryDirectory() as work:
                 rt=sorted(outs);rh=sorted(ins)
                 raw_arcs=[(a,b) for a in rt for b in rh if a!=b and contracted[a]!=contracted[b]]
                 arcs,removed=prune(raw_arcs)
+                arcs,modular_removed=modular_prune(arcs)
                 assert len(arcs)==len(set(arcs)) and set(arcs)<=set(raw_arcs)
                 pruning=dest.with_suffix(".pruning.json")
-                pruning.write_text(json.dumps(dict(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminations=removed),separators=(",",":"))+"\n")
-                info.update(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminated_spans=len(removed),pruning_sha256=sha(pruning.read_bytes()))
+                pruning.write_text(json.dumps(dict(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminations=removed,modular_eliminations=modular_removed),separators=(",",":"))+"\n")
+                info.update(initial_arcs=len(raw_arcs),retained_arcs=len(arcs),eliminated_spans=len(removed),modular_eliminated_arcs=sum(len(r["removed"]) for r in modular_removed),pruning_sha256=sha(pruning.read_bytes()))
                 model=cp.CpModel()
                 vs=[model.new_bool_var(f"e{i}") for i in range(len(arcs))]
                 outgoing=collections.defaultdict(list);incoming=collections.defaultdict(list);poles=collections.defaultdict(list)
@@ -325,19 +423,36 @@ with tempfile.TemporaryDirectory() as work:
                 # Every pole has exact integer weights, regardless of LCM size.
                 # Each row has coefficients in [-16,16]; no big-integer value
                 # ever enters the solver's machine-integer coefficient fields.
-                pole_desc=[];carry_count=0
+                pole_desc=[];carry_count=0;direct_count=0;congruence_count=0
                 for S,ix in sorted(poles.items()):
                     L=math.lcm(*(abs(arcs[i][1]-arcs[i][0]) for i in ix))
                     w=[L//(arcs[i][1]-arcs[i][0]) for i in ix]
                     k=n_digits(w);ds=[digits(q,k) for q in w]
                     assert all(sum(v*base_digit**j for j,v in enumerate(d))==q for q,d in zip(w,ds))
-                    # A tighter bound is the number of residual selected arcs;
-                    # every digit prefix carry has absolute value <= that number.
-                    carry=[0]+[model.new_int_var(-len(rt),len(rt),f"c{S}_{j}") for j in range(1,k)]+[0]
-                    carry_count+=k-1
-                    for j in range(k):
-                        model.add(sum(ds[h][j]*vs[i] for h,i in enumerate(ix))+carry[j]==base_digit*carry[j+1])
-                    pole_desc.append(dict(S=S,indices=ix,lcm=str(L),weights=list(map(str,w)),digits=k))
+                    # Use direct exact integer equalities whenever aggregate
+                    # coefficient magnitude is safely below the int64 limit.
+                    direct=sum(map(abs,w))<=2**50
+                    if direct:
+                        model.add(sum(vs[i]*q for i,q in zip(ix,w))==0)
+                        direct_count+=1
+                    else:
+                        carry=[0]+[model.new_int_var(-len(rt),len(rt),f"c{S}_{j}") for j in range(1,k)]+[0]
+                        carry_count+=k-1
+                        for j in range(k):
+                            model.add(sum(ds[h][j]*vs[i] for h,i in enumerate(ix))+carry[j]==base_digit*carry[j+1])
+                    # Redundant exact modular rows expose prime-power
+                    # constraints to propagation without waiting for carries.
+                    cuts=[]
+                    for m in moduli({abs(arcs[i][1]-arcs[i][0]) for i in ix}):
+                        assert L%m==0
+                        rr=[(q+m//2)%m-m//2 for q in w]
+                        assert all((q-r)%m==0 for q,r in zip(w,rr))
+                        if not any(rr):continue
+                        lo=sum(min(0,r) for r in rr);hi=sum(max(0,r) for r in rr)
+                        z=model.new_int_var(-((-lo)//m),hi//m,f"q{S}_{m}")
+                        model.add(sum(vs[i]*r for i,r in zip(ix,rr) if r)==m*z)
+                        cuts.append(m);congruence_count+=1
+                    pole_desc.append(dict(S=S,indices=ix,lcm=str(L),weights=list(map(str,w)),digits=k,direct=direct,moduli=cuts))
                 # Contract the fixed neutral forest. A single circuit using
                 # exactly five end-to-start virtual arcs forbids isolated
                 # physical cycles, and is possible for any five disjoint paths
@@ -360,14 +475,22 @@ with tempfile.TemporaryDirectory() as work:
                     off=model.new_bool_var("off");model.add(off==0)
                     for q in sorted(missing):circuit.append((q,(q+1)%len(unique),off))
                 model.add_circuit(circuit)
+                # Select one of the universal closures, rejecting permutations
+                # with impossible self-closures in an already contracted path.
+                admissible=[V for V in V_family if all(end[j]!=start[V[j]] for j in range(5))]
+                selectors=[model.new_bool_var(f"universal_closure{j}") for j in range(len(admissible))]
+                model.add(sum(selectors)==1)
+                for a,b,v in closure:
+                    model.add(v==sum(sel for V,sel in zip(admissible,selectors) if start[V[end.index(a)]]==b))
+                renew_if_due()
                 assert not model.validate(),model.validate()
                 pb=dest.with_suffix(".pb")
                 assert model.export_to_file(str(pb))
-                info.update(fixed_slots=2*len(flat),residual_arcs=len(arcs),residual_slots=2*len(rt),poles=len(pole_desc),carry_variables=carry_count,contracted_components=len(unique),model_sha256=sha(pb.read_bytes()),model_variables=len(model.proto.variables),model_constraints=len(model.proto.constraints))
+                info.update(fixed_slots=2*len(flat),residual_arcs=len(arcs),residual_slots=2*len(rt),poles=len(pole_desc),carry_variables=carry_count,direct_poles=direct_count,congruence_rows=congruence_count,closure_family_size=len(admissible),contracted_components=len(unique),model_sha256=sha(pb.read_bytes()),model_variables=len(model.proto.variables),model_constraints=len(model.proto.constraints))
                 stage="serialize_model"
                 assert all(type(k) in (int,tuple) and type(v) is int for k,v in contracted.items())
                 component_records=[[list(k) if type(k) is tuple else k,v] for k,v in sorted(contracted.items(),key=lambda kv:(type(kv[0]).__name__,repr(kv[0])))]
-                desc=dict(fixed=fixed,arcs=arcs,poles=pole_desc,residual_tails=rt,residual_heads=rh,components=component_records,starts=start,ends=end)
+                desc=dict(fixed=fixed,arcs=arcs,poles=pole_desc,residual_tails=rt,residual_heads=rh,components=component_records,starts=start,ends=end,closure_family=admissible)
                 model_text=json.dumps(desc,separators=(",",":"))+"\n"
                 restored={tuple(k) if type(k) is list else k:v for k,v in json.loads(model_text)["components"]}
                 assert restored==contracted and len(restored)==len(component_records), "component-label roundtrip failed"
@@ -420,11 +543,11 @@ with tempfile.TemporaryDirectory() as work:
             print("RESULT="+json.dumps(info),flush=True)
             if info.get("raw_selected_sha256"):break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_exact_carry_results"]="cap-search/successor-20261207t0034z/results.json"
+        state["latest_modular_projection_results"]="cap-search/successor-20261207t1148z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="Inspect exact unfixed-model results. A physical cap must pass independent 48-path replay and the unchanged official original checker. UNKNOWN is not an exclusion; scoped INFEASIBLE does not disprove the original. No publication without a complete proof."
+        state["next"]="Review actual modular-support and universal-closure receipts. For a physical cap, independently replay the 48 paths and Q orbit predicates, obtain the stock original checker and independent review. If no cap, use a different construction; no formal exclusion follows from UNKNOWN or diagnostic INFEASIBLE."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="# Unfixed exact signed-digit cap search\n\nPinned predecessor "+BASE+" actually solved all eight fixed-mask domains as INFEASIBLE. This successor removes every imposed neutral row and all Hall/catalogue filtering, varies core and width, admits every directed high-high arc compatible with the contracted fixed motif, and prunes only uniquely maximal positive p-adic spans using the exact modular LCM obstruction (opposite orientations cannot coexist in an acyclic forest). The exact signed carry equations enforce pole neutrality with no coefficient truncation. Solver results are scoped, not original proofs.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Modular projection support and universal physical closures\n\nPinned predecessor "+BASE+" contains four actual UNKNOWN unfixed all-arc models. Reconciled individual receipt, model, description, pruning and source hashes. The successor retains all potentially usable arcs: group opposite orientations by span, compute exact reachable residue sets modulo prime powers and small pairwise products of coprime prime powers, and discard an orientation only if its prefix/suffix supports cannot give zero. Exact integer equality is retained (direct when safe, signed carries otherwise); redundant congruences expose additional propagation. The twelve reviewed virtual closure permutations preserve every physical wiring, confirmed on all 120 possibilities. Independent small exhaustive controls compare the modular support against explicit orientation products. This is a distinct strengthened candidate model, not a proof of nonexistence.\n\n"+json.dumps(dict(chosen=chosen,results=results),indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -446,7 +569,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search unfixed all-arc caps with exact carries and p-adic pruning")
+        git(research,"commit","-q","-m","Strengthen unfixed cap search with exact modular support and universal closures")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
