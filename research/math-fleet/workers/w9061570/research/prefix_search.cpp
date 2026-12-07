@@ -19,12 +19,12 @@ struct Prefix {
     unsigned largest;
 };
 
-Prefix encode(unsigned f, const std::vector<unsigned>& spf) {
+Prefix encode(unsigned f, const std::vector<std::uint16_t>& spf) {
     unsigned rest = f;
     U64 value = 0;
     unsigned largest = 0;
     while (rest > 1) {
-        unsigned p = spf[rest] ? spf[rest] : rest;
+        unsigned p = spf[rest / 2] ? spf[rest / 2] : rest;
         unsigned e = 0;
         do {
             rest /= p;
@@ -40,13 +40,13 @@ Prefix encode(unsigned f, const std::vector<unsigned>& spf) {
 }
 
 int main(int argc, char** argv) {
-    if (argc != 3) { std::cerr << "usage: prefix_search MAX_F MAX_DIGITS\n"; return 2; }
+    if (argc != 3 && argc != 4) { std::cerr << "usage: prefix_search MAX_F MAX_DIGITS\n"; return 2; }
     unsigned limit = std::stoul(argv[1]), lengths = std::stoul(argv[2]);
     if (limit < 11 || limit > 100000000 || lengths == 0 || lengths > 200000) return 2;
-    std::vector<unsigned> spf(limit+1);
-    for (unsigned p=2; U64(p)*p<=limit; ++p) {
-        if (spf[p]) continue;
-        for (unsigned j=p*p; j<=limit; j+=p) if (!spf[j]) spf[j]=p;
+    std::vector<std::uint16_t> spf(limit/2+1);
+    for (unsigned p=3; U64(p)*p<=limit; p+=2) {
+        if (spf[p/2]) continue;
+        for (unsigned j=p*p; j<=limit; j+=2*p) if (!spf[j/2]) spf[j/2]=p;
     }
     U64 prefixes=0, integral=0, ordered=0, probable=0;
     for (unsigned f=11; f<=limit; f+=2) {
@@ -66,7 +66,24 @@ int main(int argc, char** argv) {
             mpz_divexact_ui(q.get_mpz_t(),numerator.get_mpz_t(),d);
             if (q <= a.largest || q >= pow10 || 10*q < pow10) continue;
             ++ordered;
-            if (mpz_probab_prime_p(q.get_mpz_t(),35)==0) continue;
+            if (mpz_probab_prime_p(q.get_mpz_t(),35)==0) {
+                if (argc==4) {
+                    unsigned factor=0, witness=0;
+                    for (unsigned k=2; k<=50000; ++k) {
+                        if (mpz_divisible_ui_p(q.get_mpz_t(),k)) { factor=k; break; }
+                    }
+                    if (!factor) {
+                        mpz_class qm=q-1,v;
+                        for (unsigned k=2; k<=256; ++k) {
+                            mpz_class b=k;
+                            mpz_powm(v.get_mpz_t(),b.get_mpz_t(),qm.get_mpz_t(),q.get_mpz_t());
+                            if (v!=1) {witness=k;break;}
+                        }
+                    }
+                    std::cout<<"COMPOSITE F="<<f<<" C="<<c<<" L="<<l<<" divisor="<<factor<<" fermat_base="<<witness<<"\n";
+                }
+                continue;
+            }
             ++probable;
             mpz_class n=f*q;
             if (n != numerator + 10*q) throw std::logic_error("encoding mismatch");
