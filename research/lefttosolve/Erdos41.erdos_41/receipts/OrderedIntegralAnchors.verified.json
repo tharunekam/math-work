@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "5064028b3d2e228ab10d1333e438051abedb4cf41f3a90cddb0899443183edae",
+  "gitBlob": "048362b9a257e28ee43ac89b9baeea244df68a0c",
+  "oleanSHA256": "3dda010ef2ac8bbc56d99b1e96d9c8e1279fd6d985c993f350d5c59f92259f83",
+  "objectBytes": 139912,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "OrderedIntegralAnchors.olean",
+      "OrderedIntegralAnchors.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "'Erdos41.OrderedIntegralAnchors.choose_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.OrderedIntegralAnchors.distinct_masks' does not depend on any axioms\n",
+    "stderr": "",
+    "seconds": 3.06
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "OrderedAnchorAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "@Erdos41.OrderedIntegralAnchors.choose_anchors : \u2200 {G : Type u_1} [inst : Zero G] [inst_1 : Add G] [inst_2 : Sub G]\n  (sites : List G),\n  \u2203 a,\n    a.Sublist sites \u2227\n      Erdos41.OrderedIntegralAnchors.Independent a \u2227 \u2200 (x : G), x \u2208 sites \u2192 Erdos41.OrderedIntegralAnchors.Span a x\n@Erdos41.OrderedIntegralAnchors.distinct_masks : \u2200 {G : Type u_1} [inst : Zero G] [inst_1 : Add G] [inst_2 : Sub G],\n  (\u2200 (a b c : G), a + b = a + c \u2192 b = c) \u2192\n    (\u2200 (a b : G), a + b - b = a) \u2192\n      \u2200 {s : List G},\n        Erdos41.OrderedIntegralAnchors.Independent s \u2192\n          \u2200 {u v : List Bool} {b c : G},\n            Erdos41.OrderedIntegralAnchors.MaskedSum s u b \u2192\n              Erdos41.OrderedIntegralAnchors.MaskedSum s v c \u2192 b = c \u2192 u = v\n'Erdos41.OrderedIntegralAnchors.choose_anchors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.OrderedIntegralAnchors.distinct_masks' does not depend on any axioms\n",
+    "stderr": "",
+    "seconds": 1.38
+  }
+}
