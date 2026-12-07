@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: be6056c9391c1151960fb0c9d963a8bd5b9969f8
+          ref: d90812a5fa6d10ecb968a95a6b311b97f5c43818
           persist-credentials: false
       - name: Install exact Lean
         run: |
@@ -32,8 +32,11 @@ jobs:
           out="$RUNNER_TEMP/prefix-check"
           mkdir -p "$out"
           python3 "$sub/check_prefix_maximum.py" > "$out/finite-maxima.json"
-          for budget in 4 5 6; do python3 "$sub/finite_prime_packing.py" "$budget" > "$out/packing-$budget.jsonl"; done
-          python3 "$sub/verify_prefix.py" --source "$root" --source-commit be6056c9391c1151960fb0c9d963a8bd5b9969f8 --out "$out" --jobs 2
+          for entry in "4 55" "5 86" "6 106"; do
+            read -r budget width <<< "$entry"
+            python3 "$sub/finite_prime_packing.py" "$budget" "$width" > "$out/packing-$budget.jsonl"
+          done
+          python3 "$sub/verify_prefix.py" --source "$root" --source-commit d90812a5fa6d10ecb968a95a6b311b97f5c43818 --out "$out" --jobs 2
       - name: Capture exact logs and partial or complete receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
