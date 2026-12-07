@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   search:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'mo-460505: advance original-incidence D41=104')
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && startsWith(github.event.head_commit.message, 'mo-460505: advance original-incidence D41=104')
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -31,7 +32,8 @@ jobs:
           test "${#paths[@]}" = 1
           python3 "$AREA/advance-physical-native.py" "${paths[0]}" "$RUNNER_TEMP/physical-s323"
   kernel:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && contains(github.event.head_commit.message, '[two-proof-kernel]')
+    if: >-
+      github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102' && contains(github.event.head_commit.message, '[two-proof-kernel]')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
