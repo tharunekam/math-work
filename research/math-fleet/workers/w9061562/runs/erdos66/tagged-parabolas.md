@@ -2,6 +2,8 @@
 
 For a subset A of an abelian group let r_A(g) count ordered pairs (a,b) from A² with a+b=g, including a=b. Write log for the natural logarithm.
 
+The finite-field graphs, their discriminant, and the use of quadratic characters at fixed sums of denominators adapt the method of Javier Cilleruelo, Imre Z. Ruzsa and Carlos Vinuesa, *Generalized Sidon sets*, Lemma 3.2 and Theorems 3.1 and 4.1. The separate note finite-construction-precedents.md details the attribution and the additional estimates used here. https://arxiv.org/abs/0909.5024
+
 **Theorem.** For every sufficiently large odd prime p, put K=floor(log₂(p)/4) and G=(Z/KZ) × (F_p,+)². There exists A ⊂ G of size Kp such that
 
     max_{g∈G} |r_A(g)−K| ≤ 2 + 4 sqrt(K log(8K)).

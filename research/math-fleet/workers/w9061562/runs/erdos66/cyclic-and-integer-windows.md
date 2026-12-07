@@ -1,6 +1,6 @@
 # Cyclic smoothing and ordinary integer windows
 
-Use the notation of tagged-parabolas.md. The natural logarithm is denoted by log and ordered representations include diagonal pairs. This extends the finite-plane construction to genuinely cyclic groups and to consecutive windows of ordinary integers. No priority claim is made.
+Use the notation of tagged-parabolas.md and the attribution in finite-construction-precedents.md. The natural logarithm is denoted by log and ordered representations include diagonal pairs. This extends the finite-plane construction to genuinely cyclic groups and to consecutive windows of ordinary integers. No priority claim is made.
 
 ## Arbitrary mixed widths in the cyclic group
 
@@ -65,5 +65,9 @@ uniformly for Q≤q≤TQ. For details, write h=q/Q≥1. On [0,h] the integrand g
 This proves the finite-window assertion.
 
 For the single set, proceed inductively. Freeze a finite prefix [0,Y] containing all previous windows. Choose the next prime so large that Y/log p→0 along the induction (for instance Y/log p<1/j), with its new window wholly above Y, and the uniform approximation error below 1/j in the displayed ratio. Up to its upper endpoint, copy B_p outside the frozen prefix. Relative to B_p this changes at most Y+1 elements below every target of this new window. Each changed element occurs in at most two ordered pairs at a prescribed sum, so the count differs by at most 2(Y+1). Freeze the prefix through the new endpoint and continue. For each fixed target later changes have no effect, since all summands are nonnegative. Taking the union of the stabilized prefixes produces A. The definitions of Q,T,M give the stated multiplicative window size.
+
+The same proof permits any fixed leading constant c>0. Replace W by floor(λ (log p)^(1/4)) with λ=sqrt(2c/π). The main term scales by λ² and all the uniform relative errors still tend to zero.
+
+A longer window follows without changing the integral or either carry estimate. Set L=log p, h=(log L)^4, Q=K=floor(h^(1/4)), W=floor(λ sqrt(L/(KQ))), δ=Q^(−1/2), and T=floor(L/h). Then K=o(log p), KQW²∼λ²L, and the smallest real-valued width is asymptotic to λ sqrt(h/(KQ)), which tends to infinity. Also Qδ→∞ and log(TQM)=2L+O(log L). Each error term bounded above therefore tends to zero uniformly. With X=QM this gives T∼(log X)/(2(log log X)^4). More generally the same argument works for h=h(L)→∞ with h=o(L), choosing Q=K=floor(h^(1/4)) as above.
 
 The construction leaves the all-integers question open. The vertical interval averaging controls the field-digit carry, and the monotone variation of widths controls the outer block carry. Compatibility between adjacent prime scales remains unproved.
