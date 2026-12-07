@@ -30,7 +30,7 @@ function prepareFast(ctx){
   const primary=ctx.rules.filter(r=>r[4]===1||(r[4]===0&&(r[2]&(r[2]-1))!==0));
   return ctx.compiled={singles:compile(ctx.singles,false),core:compile(primary,true),secondary:ctx.rules.filter(r=>r[4]>=2)};
 }
-function speedWord(word,goal,ctx,stats,inspect){
+function speedWord(word,goal,ctx,stats,inspect,onLive){
   const low=word%(1<<22),high=Math.floor(word/(1<<22)),cap=ctx.capacity;
   const compiled=prepareFast(ctx),a=word%32768,b=Math.floor(word/32768)%32768,c=Math.floor(word/1073741824);
   let available=(1<<22)-1;
@@ -78,7 +78,10 @@ function speedWord(word,goal,ctx,stats,inspect){
       for(let v=selected;v;v&=v-1)if(!verify(mask^(v&-v),depth+1))return false;
       return true;
     }
-    if(!verify(far,0))throw Error('live state '+[word,near,far,need]);
+    if(!verify(far,0)){
+      if(!onLive)throw Error('live state '+[word,near,far,need]);
+      onLive(word,near,far,need);
+    }
   }
   // Each free completion chooses a free subset of the remaining near and far masks.
   function descend(near,future,far,used){

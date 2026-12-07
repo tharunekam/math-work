@@ -1,6 +1,6 @@
 'use strict';
 
-function independentTails(ctx){
+function independentTails(ctx,onBoard){
   const width=23,full=(1<<width)-1,zeta=new Uint8Array(full+1);
   const groups=Array.from({length:width+1},()=>[]),cache=new Map();
   const ending=Array.from({length:width},(_,i)=>{
@@ -43,7 +43,7 @@ function independentTails(ctx){
         const board=base|(BigInt(words[j])<<67n);result.physicalBoards++;
         let progression=false;
         for(let d=1;3*d<90;d++){const s=BigInt(d);if(board&(board>>s)&(board>>(2n*s))&(board>>(3n*s))){progression=true;break;}}
-        if(!progression){result.positiveBoards++;throw Error('physical counterexample '+board);}
+        if(!progression){result.positiveBoards++;if(!onBoard)throw Error('physical counterexample '+board);onBoard(board);}
       }
     }
   }
