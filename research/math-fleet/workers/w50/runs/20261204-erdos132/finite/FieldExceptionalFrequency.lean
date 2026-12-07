@@ -34,7 +34,8 @@ theorem indexed_lower {n : Nat} [Nonempty (Fin n)] {A : Finset Plane} {D : ℝ}
     obtain ⟨u,hu,ue⟩ := mem_image.mp he
     exact outside u hu a.1 (congrArg Prod.fst (ue.trans eq.symm))
   have sizeE : E.card=K.card+O.card := by
-    rw [show E=(_∪_) from rfl,Finset.card_union_of_disjoint dis,
+    dsimp only [E]
+    rw [Finset.card_union_of_disjoint dis,
       Finset.card_image_of_injective _ minj,Finset.card_image_of_injective _ einj]
   have casesE {z : Plane × Plane} (hz : z∈E) :
       (∃ a∈K,mark a=z) ∨ (∃ u∈O,ext u=z) := by

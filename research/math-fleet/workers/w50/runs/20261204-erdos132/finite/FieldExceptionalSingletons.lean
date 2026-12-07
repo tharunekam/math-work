@@ -3,6 +3,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 namespace Erdos132.FieldTables.Exceptional
 open Finset
+open scoped Classical
 open Erdos132.PlanarGram (Plane)
 open OMA.S_erdos_132 (pairMultiplicity)
 open Erdos132.FieldTables

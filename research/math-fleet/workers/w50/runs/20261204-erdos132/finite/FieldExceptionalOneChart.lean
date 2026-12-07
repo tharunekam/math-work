@@ -83,8 +83,7 @@ theorem one_actual {A : Finset Plane} {n : Nat} {x : Nat → Plane} {R : Nat →
     by_cases hj : j.val<n
     · have eq : d.edge i.val j.val=old w (⟨i.val,hi⟩ : Fin n) ⟨j.val,hj⟩ := by
         simp only [d,one,Diagram.edge,smallEdge,Leaves.digit,slot,old,
-          min_eq_left v.le,max_eq_right v.le,hj,if_true]
-        rfl
+          min_eq_left v.le,max_eq_right v.le,hj,if_true] <;> rfl
       rw [eq]
       simpa [atSite,hi,hj] using base ⟨i.val,hi⟩ ⟨j.val,hj⟩ (fun h => v.ne (congrArg Fin.val h))
     · have endj : j.val=n := by have := lim j; omega

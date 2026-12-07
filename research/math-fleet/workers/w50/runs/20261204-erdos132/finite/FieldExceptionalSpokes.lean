@@ -5,6 +5,7 @@ import Mathlib.Data.Finset.Card
 
 namespace Erdos132.FieldTables.Exceptional
 open Finset
+open scoped Classical
 open Erdos132.PlanarGram (Plane sqDist)
 open Erdos132.FieldTables
 open Erdos132.FieldTables.Exceptional.Signature
