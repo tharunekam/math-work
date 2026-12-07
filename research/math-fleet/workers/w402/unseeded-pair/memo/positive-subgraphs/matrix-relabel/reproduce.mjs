@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {packWords} from './pack.mjs';
 import {originalImages} from '../packed-images/original-images.mjs';
 import {encodeFast} from '../packed-images/encode.mjs';
 import {replayFast} from '../packed-images/reader.mjs';
@@ -61,3 +62,12 @@ const canonical=JSON.stringify(words)+'\n';
 const digest=createHash('sha256').update(canonical).digest('hex');
 if(digest!==expected.word_sha256)throw Error('transposition words changed');
 console.log(JSON.stringify({checked:fixed,word_sha256:digest}));
+
+const layout=packWords(words.map((steps,id)=>({steps,uses:groups.get(id).uses})));
+const scheme=JSON.parse(read('./encoding.json')).encoding;
+const encoded=(bytes)=>Buffer.from(bytes).toString('hex')+'\n';
+for(const[name,values,sha] of [['word-headers',layout.entries,scheme.header_hex_sha256],['word-pool',layout.book,scheme.book_hex_sha256]]){
+ const text=encoded(values);
+ if(text!==read('./'+name+'.hex')||createHash('sha256').update(text).digest('hex')!==sha)throw Error('packed swaps differ '+name);
+}
+if(layout.width!==scheme.header_bits_per_map||layout.high!==scheme.triangular_high_hex)throw Error('packed swap decoder');
