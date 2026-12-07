@@ -64,7 +64,7 @@ theorem unchanged_plaquette {g : GaugeGroup} {l : ℕ+} (e : Site l × Axis)
   have f := agree (y,d.val.2) (fun he => outside (he ▸ corner0b y d))
   simp only [plaquette,a,b,c,f]
 
-private def term {g : GaugeGroup} {l : ℕ+} (U : Configuration g l) (p : Site l × Directions) : ℝ :=
+private noncomputable def term {g : GaugeGroup} {l : ℕ+} (U : Configuration g l) (p : Site l × Directions) : ℝ :=
   1 - (plaquette U p.1 p.2.val.1 p.2.val.2).val.val.trace.re / ((g.n+1 : ℕ) : ℝ)
 
 theorem energy_oscillation {g : GaugeGroup} {l : ℕ+} (e : Site l × Axis)
@@ -102,7 +102,8 @@ theorem boltzmann_local_comparison {g : GaugeGroup} {l : ℕ+} (β : ℝ) (e : S
     calc
       _ ≤ |β * (wilsonEnergy V - wilsonEnergy U)| := le_abs_self _
       _ = |β| * |wilsonEnergy U - wilsonEnergy V| := by rw [abs_mul,abs_sub_comm]
-      _ ≤ _ := by simpa only [mul_comm 12] using mul_le_mul_of_nonneg_left h (abs_nonneg β)
+      _ ≤ |β| * 12 := mul_le_mul_of_nonneg_left h (abs_nonneg β)
+      _ = 12 * |β| := mul_comm _ _
   linarith only [show β * (wilsonEnergy V - wilsonEnergy U) =
     β * wilsonEnergy V - β * wilsonEnergy U by ring, h']
 
