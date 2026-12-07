@@ -75,7 +75,8 @@ private theorem eight_shell_groups (b : ℕ) (positive : 0 < b) :
         Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right b (by omega))
       have high : (2 : ℕ)^((8+t)*b) ≤ 2^(((8+t)+1)*b) :=
         Nat.pow_le_pow_right (by decide) (Nat.mul_le_mul_right b (by omega))
-      rw [show (8+(t+1))*b=((8+t)+1)*b by omega,
+      rw [show (8+(t+1))*b=((8+t)+1)*b from
+          congrArg (fun u : ℕ => u*b) (Nat.add_assoc 8 t 1).symm,
         interval_mass_add low high, sum_range_succ]
       exact add_le_add ih (group (8+t) (by omega))
   have exact_sum := total 8

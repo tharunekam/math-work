@@ -6,7 +6,7 @@ namespace Fleet687.Bonferroni
 
 open Finset Nat
 
-def fullPrimeDensity (n : ℕ) : ℝ := ∏ p ∈ primesLE n, (1-(p : ℝ)⁻¹)
+noncomputable def fullPrimeDensity (n : ℕ) : ℝ := ∏ p ∈ primesLE n, (1-(p : ℝ)⁻¹)
 
 theorem full_density_nonneg (n : ℕ) : 0 ≤ fullPrimeDensity n := by
   unfold fullPrimeDensity
@@ -62,7 +62,8 @@ private theorem full_density_decreases (n : ℕ) :
 private theorem odd_factor_square {a : ℝ} (ha : 0 < a) :
     a-2 ≤ a*(1-a⁻¹)^2 := by
   have identity : a*(1-a⁻¹)^2 = a-2+a⁻¹ := by
-    field_simp [ha.ne'] <;> ring
+    field_simp [ha.ne']
+    ring
   rw [identity]
   linarith only [inv_nonneg.mpr ha.le]
 
@@ -87,12 +88,16 @@ private theorem density_at_even_endpoint (m : ℕ) :
     have after : fullPrimeDensity (a+1) = fullPrimeDensity a := by
       rw [full_density_step, if_neg even_comp, mul_one]
     have step : fullPrimeDensity n * (1-(a : ℝ)⁻¹) ≤ fullPrimeDensity a := by
-      have pred : a=n+1 := by dsimp [a,n]; omega
-      rw [pred, full_density_step]
-      split
-      · exact le_rfl
-      · have nn := (reciprocal_unit_interval (n+1)).1
-        exact mul_le_mul_of_nonneg_left (by linarith) (full_density_nonneg n)
+      change fullPrimeDensity n * (1 - ((n+1 : ℕ) : ℝ)⁻¹) ≤ fullPrimeDensity (n+1)
+      calc
+        _ ≤ fullPrimeDensity n *
+            (if (n+1).Prime then 1 - ((n+1 : ℕ) : ℝ)⁻¹ else 1) := by
+          apply mul_le_mul_of_nonneg_left _ (full_density_nonneg n)
+          split
+          · exact le_rfl
+          · have nonnegative := (reciprocal_unit_interval (n+1)).1
+            linarith
+        _ = fullPrimeDensity (n+1) := (full_density_step n).symm
     have numerator : ((2*m+1 : ℕ) : ℝ) = (a : ℝ)-2 := by
       dsimp [a]
       push_cast

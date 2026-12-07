@@ -1,4 +1,4 @@
-name: W843 check the fully quantified registered exponent range on all actual prime bands
+name: W843 check corrected degree-ten sources and the registered five-halves exponent range
 on:
   push:
     branches: [research/math-fleet/w843]
@@ -61,7 +61,7 @@ jobs:
       - name: Read the existing signed W241, W141, W402 and W843 submissions
         shell: pwsh
         run: python -X utf8 -I evidence/research/math-fleet/workers/w843/research/tenth-power/signed-replay.py
-      - name: Check all canonical endpoint, density and Jacobsthal declarations
+      - name: Check the four original repairs, degree-ten endpoint and five-halves exponent range
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

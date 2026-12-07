@@ -22,7 +22,9 @@ theorem large_shell_constant (a : ℕ) (large : 128 ≤ a) :
     apply (div_le_div_iff₀ ap (by norm_num : (0:ℝ)<128)).mpr
     linarith
   have lfour : Real.log 4 = 2 * Real.log 2 := by
-    simpa using (Real.log_pow (2:ℝ) 2)
+    calc
+      Real.log 4 = Real.log ((2 : ℝ)^2) := congrArg Real.log (by norm_num)
+      _ = 2 * Real.log 2 := by simpa only [Nat.cast_ofNat] using (Real.log_pow (2 : ℝ) 2)
   rw [lfour, Real.log_pow]
   have rewrite : 2 * Real.log 2 * (Real.log 2 + 1 / ((a:ℝ) * Real.log 2)) =
       2 * (Real.log 2)^2 + 2/(a:ℝ) := by field_simp [lpos.ne', ap.ne'] <;> ring

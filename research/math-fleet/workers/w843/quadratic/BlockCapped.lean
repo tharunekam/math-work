@@ -47,7 +47,7 @@ theorem capped_order_moduli (x m a : ℕ) (hx : 2 ≤ x) (hm : 0 < m)
     have atZero : (cap 0)^(2*(a+0)+1) = x^(2*a+1) := by simp [cap]
     rw [atZero, Nat.mul_comm _ (x^(2*a+1))]
     exact Nat.mul_le_mul_left _ tail
-  have base (j : ℕ) (_hj : j<m) : 1 ≤ cap j := by
+  have base (j : ℕ) (_hj : j < m) : 1 ≤ cap j := by
     dsimp only [cap]
     split
     · omega

@@ -113,6 +113,9 @@ def retrieve_archive(run, family, source, fixed=None):
         aid,size,digest=item["id"],item["size_in_bytes"],item["digest"].split(":")[1]
     else:
         aid,size,digest=fixed
+    pinned=pin.get("original_artifacts", {}).get(str(run))
+    if pinned and (aid,size,digest)!=(pinned["id"],pinned["size"],pinned["sha256"]):
+        raise ValueError("source-pinned original archive id, byte count or digest differs")
     item=json.loads(api(f"actions/artifacts/{aid}"))
     if (item["workflow_run"]["id"]!=run or item["digest"]!="sha256:"+digest
             or item["size_in_bytes"]!=size):
