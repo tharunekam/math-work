@@ -1,0 +1,38 @@
+name: Verify the minimum common-difference families for the 4433 residual boards
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-residual-step-covers.yml'
+      - 'research/math-fleet/workers/w382/boundary/mutual21/step-covers/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/boundary/mutual21/step-covers/
+            /research/math-fleet/workers/w382/boundary/crossing-residuals21.tsv
+      - name: Verify the pinned compiler and input revision
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Replay both finite searches and check the six theorems
+        run: python3 -I research/math-fleet/workers/w382/boundary/mutual21/step-covers/check.py receipt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: residual-step-covers-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: warn
