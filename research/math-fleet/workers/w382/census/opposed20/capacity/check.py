@@ -15,11 +15,12 @@ sys.path.insert(0, str(worker / "census"))
 from native_project import configure
 
 stock, version, _ = configure(build, prior, executable)
+requested = sys.argv[4] if len(sys.argv) > 4 else "OpposedCapacityCNF"
 records = []
 sources = {}
 checked = set()
 visiting = set()
-stage_folders = [here.parent, worker / "census", worker / "lean"]
+stage_folders = [here.parent, worker / "census", worker / "lean", worker / "boundary", worker / "census" / "witnesses"]
 exports = {
     "OpposedCNF": ["embed_eval", "point_value", "clause_sound", "eval_permutation",
                   "incompatible_of_unsat"],
@@ -31,6 +32,12 @@ namespaces = {
     "CapacityClause": "CatalogueCNF",
     "OpposedCapacityCNF": "OpposedCapacityCNF",
 }
+
+if requested == "SharpWitnesses":
+    exports = {"SharpWitnesses": ["examples"]}
+    namespaces = {"SharpWitnesses": "SharpWitnesses"}
+elif requested != "OpposedCapacityCNF":
+    raise ValueError("Unknown audit target "+requested)
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -90,15 +97,15 @@ def compile_module(name):
     checked.add(name)
     visiting.remove(name)
 
-compile_module("OpposedCapacityCNF")
+compile_module(requested)
 targets = [(name,"Erdos142Interval90."+namespaces[name]+"."+decl)
            for name, declarations in exports.items() for decl in declarations]
-axioms = stock.audit(build, "AuditOpposedCapacityCNF", targets)
-assert len(axioms) == 9
+axioms = stock.audit(build, "Audit"+requested, targets)
+assert set(axioms) == {name for _,name in targets}
 receipt = {
     "source_commit":os.environ["GITHUB_SHA"], "run_id":os.environ["GITHUB_RUN_ID"],
     "compiler":version, "modules":sources, "processes":records, "axioms":axioms,
     "exit_status":0, "full_formula_refuted":False, "global_upper_40_accepted":False,
 }
-(build/"capacity-complete.json").write_text(json.dumps(receipt,indent=2)+"\n", encoding="utf-8")
+(build/(requested+"-complete.json")).write_text(json.dumps(receipt,indent=2)+"\n", encoding="utf-8")
 print("W382_CAPACITY_COMPLETE "+json.dumps({"axioms":axioms,"exit_status":0}), flush=True)
