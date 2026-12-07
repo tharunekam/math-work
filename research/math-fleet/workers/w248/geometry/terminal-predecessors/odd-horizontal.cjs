@@ -37,13 +37,13 @@ function level(n) {
   for(const fs of at.values())check(fs.length===2,'two faces');
   const dual=faces.map(()=>new Set());
   for(const [a,b] of at.values()){dual[a].add(b);dual[b].add(a)}
-  const out={n,order:G.h.size,components:0,horizontal_empty_charge_pairs:0,three_rank_tests:0,
+  const out={n,order:G.h.size,components:0,horizontal_empty_charge_pairs:0,two_rank_tests:0,
     horizontal_signed:G.horizontal.reduce((a,b)=>a+b,0),horizontal_projective:Q.horizontal.reduce((a,b)=>a+b,0),
     tested_component_vertices:0};
   for(let j=1;j<Q.layers.length;j++){
-    const B=Q.horizontal.slice(j,j+3).reduce((a,b)=>a+b,0);
-    const Bs=G.horizontal.slice(j,j+3).reduce((a,b)=>a+b,0);
-    check(B<=Bs+18,'signed split edge transfer');
+    const B=Q.horizontal.slice(j+1,j+3).reduce((a,b)=>a+b,0);
+    const Bs=G.horizontal.slice(j+1,j+3).reduce((a,b)=>a+b,0);
+    check(B<=Bs+12,'signed split edge transfer');
     const remain=new Set(Q.layers.slice(j).flat());
     while(remain.size){
       const x=remain.values().next().value;remain.delete(x);
@@ -99,7 +99,7 @@ function level(n) {
       check(contact+B>=pairs&&pairs>=2*A0-F.size,'mixed count with equal-height translations');
       out.components++;out.tested_component_vertices+=q.length;out.horizontal_empty_charge_pairs+=empty;
     }
-    out.three_rank_tests++;
+    out.two_rank_tests++;
   }
   return out;
 }

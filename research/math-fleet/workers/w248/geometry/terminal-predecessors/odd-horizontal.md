@@ -1,12 +1,12 @@
-# A three-rank equal-height obstruction at odd as well as even principal levels
+# A two-rank equal-height obstruction at odd as well as even principal levels
 
-Let h_r be the projective sphere sizes and U=Σ_(r≥j) h_r. Let B be the number of undirected **right** projective edges whose endpoints both belong to the same rank r, for the three values r=j,j+1,j+2. Let H_s count the actual signed right edges by the same rule in the registered four-mark graph. Distinct rotations at a signed matrix are separate neighbors when n≥4; each undirected physical edge is counted once. For all sufficiently large n, of either parity, put
+Let h_r be the projective sphere sizes and U=Σ_(r≥j) h_r. Let B be the number of undirected **right** projective edges whose endpoints both belong to the same rank r, for the two values r=j+1,j+2. Let H_s count the actual signed right edges by the same rule in the registered four-mark graph. Distinct rotations at a signed matrix are separate neighbors when n≥4; each undirected physical edge is counted once. For all sufficiently large n, of either parity, put
 
     Q = 1 + Σ_C τ(C) + (h_j−h_(j+1))_+ + B.
 
 Here C ranges over the induced projective upper components after completing their native faces. Then **U≤100,000 Q**. In particular, for n≥2^(10^9), an actual signed nondecrease at a nonempty upper set with V_j≤n^(10^−6) requires
 
-    H_s ≥ 2.45·10^−6 V_j − 24.
+    H_s ≥ 2.45·10^−6 V_j − 18.
 
 Thus a fixed fraction of the actual population in marked equal-height edges in these three ranks is necessary for a rebound in a growing odd upper tail of this size. The fraction and additive tolerance are conservative. The unconditional even theorem remains stronger because its topology has no horizontal edges.
 
@@ -37,7 +37,7 @@ For each face let q be its count of normal shared sides. Of the Σ binom(q,2) di
 
 ## The retained regular chains and the original marked images
 
-Discard the faces with q≠2, with an exceptional or zero-charge side, with an unshared high instead of an unshared shallow, or with a horizontal edge. After removing the first three defects, the only possible heights on any face are j,j+1,j+2, so at most 2B remaining faces meet horizontal edges. These four exclusions total at most (15+23+8+10+2)Q=58Q faces.
+Discard the faces with q≠2, with an exceptional or zero-charge side, with an unshared high instead of an unshared shallow, or with a horizontal edge. After removing the first three defects, a face has exactly one shallow vertex and therefore cannot contain a horizontal edge at j. Its remaining equal-height possibilities are only j+1 and j+2; at most 2B remaining faces meet such an edge. These four exclusions total at most (15+23+8+10+2)Q=58Q faces.
 
 As in six-mark-contraction.md the exterior translation of an unshared middle must go to an uncovered shallow leaf except on O(Q) further incidences. A high exterior neighbor is not a normal shared endpoint (its translations are covered), costing ≤30Q incidences. An uncovered shallow of degree two costs ≤9Q. A middle neighbor along this exterior translation is horizontal, costing ≤2B≤2Q. The unshared shallow has a predecessor outside the upper set and no other edge to the rest of the collar. Thus at most 99Q faces in total were discarded.
 
@@ -49,12 +49,12 @@ Covered middle sites can occur two to one zero-charge rotation pair, giving at m
 
     U≤5t+113Q<100,000Q.
 
-This establishes the finite inequality without importing a parity assumption at any step.
+This establishes the finite inequality, without using any horizontal edge at rank j and without importing a parity assumption at any step.
 
 ## Returning to the signed graph
 
-In any modulus a projective site with unequal signed heights must have a pure translation as the shorter sign, since flipping any rotation in a shortest word gives the other sign at the same length. The shortest lower sign is T^k of length |k|_n and the gap is at most two. Consequently at most two projective sites per rank split. Except for edges incident to these sites, a horizontal projective edge lifts to a genuine signed horizontal edge at the same rank. Their total across three ranks satisfies B≤H_s+18. Also 0≤V_j−2U≤4, hence |g_j−2h_j|≤4. At an actual signed nondecrease the projective difference satisfies (h_j−h_(j+1))_+≤4. The dual-graph homology/girth estimate in README.md uses the integral tree of native faces and holds at odd levels as well. At the displayed large n and V_j≤n^(10^−6) it gives Στ/U<5.1·10^−6. The finite inequality yields
+In any modulus a projective site with unequal signed heights must have a pure translation as the shorter sign, since flipping any rotation in a shortest word gives the other sign at the same length. The shortest lower sign is T^k of length |k|_n and the gap is at most two. Consequently at most two projective sites per rank split. Except for edges incident to these sites, a horizontal projective edge lifts to a genuine signed horizontal edge at the same rank. Their total across the two ranks satisfies B≤H_s+12. Also 0≤V_j−2U≤4, hence |g_j−2h_j|≤4. At an actual signed nondecrease the projective difference satisfies (h_j−h_(j+1))_+≤4. The dual-graph homology/girth estimate in README.md uses the integral tree of native faces and holds at odd levels as well. At the displayed large n and V_j≤n^(10^−6) it gives Στ/U<5.1·10^−6. The finite inequality yields
 
-    H_s ≥ (10^−5−5.1·10^−6)U−23 ≥ 2.45·10^−6 V_j−24.
+    H_s ≥ (10^−5−5.1·10^−6)U−17 ≥ 2.45·10^−6 V_j−18.
 
-The independent literal checker odd-horizontal.cjs reconstructs all signed and projective distances, native faces, every component, all horizontal edges, charge excesses, and mixed continuations at every odd n=5,…,29. It tests the Euler equality on 3,198 actual components across 208 three-rank horizons and 643,620 component-vertex incidences. It found 2,162 zero-charge covered rotation pairs, so this exception is genuinely exercised. The actual groups comprise 96,288 signed matrices, with 20,296 signed and 7,692 projective horizontal edges. Raw results are in odd-horizontal.json.
+The independent literal checker odd-horizontal.cjs reconstructs all signed and projective distances, native faces, every component, all horizontal edges, charge excesses, and mixed continuations at every odd n=5,…,29. It tests the Euler equality on 3,198 actual components across 208 two-rank horizons and 643,620 component-vertex incidences. It found 2,162 zero-charge covered rotation pairs, so this exception is genuinely exercised. The actual groups comprise 96,288 signed matrices, with 20,296 signed and 7,692 projective horizontal edges. Raw results are in odd-horizontal.json.
