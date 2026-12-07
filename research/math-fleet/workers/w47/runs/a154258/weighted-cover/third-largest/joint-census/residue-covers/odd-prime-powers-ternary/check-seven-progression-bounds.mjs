@@ -22,7 +22,7 @@ function checkDirectPrime(n){
   for(let k=2;k*k<=n;k++)assert(n%k!==0);
 }
 const verifiedInputs=new Map();
-function recount(row,explicit,R,m,a,k){
+function recount(row,explicit,R,m,a,k,provenPrime=()=>false){
   if(!verifiedInputs.has(row.T)){
     verifiedInputs.set(row.T,{explicit:[...explicit],R,m,a,k});
   }
@@ -34,7 +34,7 @@ function recount(row,explicit,R,m,a,k){
   const small=[...explicit];
   for(const value of row.new_primes??[]){
     const p=BigInt(value);
-    checkDirectPrime(Number(p));
+    if(!provenPrime(p))checkDirectPrime(Number(p));
     assert.equal(R%p,0n);assert(!small.includes(String(p)));
     while(R%p===0n)R/=p;
     small.push(String(p));
