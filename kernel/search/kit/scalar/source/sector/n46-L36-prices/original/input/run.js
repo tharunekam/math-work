@@ -1,1 +1,0 @@
-'use strict';const a=require('node:assert/strict'),h=require('./high/run'),b=require('./high/order46').open(h.originals()),p=require('./inputs.json');function inputs(){return {raw:h.originals(),b,p};}if(require.main===module){a.deepEqual(b.inputs(),p);console.log(JSON.stringify({n:46,originalInputs:true}));}module.exports={inputs};

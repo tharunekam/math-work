@@ -1,1 +1,0 @@
-'use strict';const a=require('node:assert/strict'),s=require('./source/run').original(),p=s.ingredients(36,require('./options.json'));a.deepEqual(p,require('./physical.json'));const M=s.model(36,p),z=require('./rows.json');for(const x of z)a.deepEqual(s.record(M,M.entries[x.i].cuts[x.j]),x.r);console.log(JSON.stringify(z));
