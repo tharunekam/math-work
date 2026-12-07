@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos13_erdos_13_variants_general_R2_H4_R1
 
+/-! Elementary consequences of admissibility and the strict truncated-dilate hypothesis. -/
+
 namespace Erdos13LowerHalf
 open Finset
 open scoped Classical
@@ -38,7 +40,7 @@ theorem nonmultiples {r m d t : ℕ} {A : Finset ℕ} (hs : A ⊆ Icc 1 ((r+1)*m
         x ≤ (r+1)*m := (mem_Icc.mp (hs hx)).2
         _ ≤ (r+1)*(d*t) := Nat.mul_le_mul_left _ hcover
         _ = d*((r+1)*t) := by ring
-      simp [hx, hb]
+      simp only [mem_filter, hx, true_and, hb, and_true]
     · simp [hx]
   simpa only [heq] using h d t hd ht
 
