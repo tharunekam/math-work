@@ -30,7 +30,12 @@ function generateSources(rows) {
  const lit=F=>F.length?'({'+F.join(', ')+'} : Finset (Fin 5))':'(∅ : Finset (Fin 5))';
  for(let p=0;p<5;p++){
    const table=rows.filter(t=>t.p===p);
-   const s=['import WeightedFiveDefs','','open scoped BigOperators','namespace VegaWeightedFive','noncomputable section','set_option maxRecDepth 16000','','-- Each row is a real polynomial identity or a strict linear infeasibility.',''];
+   const s=['import WeightedFiveDefs','','open scoped BigOperators','namespace VegaWeightedFive','noncomputable section','set_option maxRecDepth 16000','','private theorem canonicalIndex0 (h : 0 < 5) : (⟨0, h⟩ : Fin 5) = (0 : Fin 5) := rfl',
+     'private theorem canonicalIndex1 (h : 1 < 5) : (⟨1, h⟩ : Fin 5) = (1 : Fin 5) := rfl',
+     'private theorem canonicalIndex2 (h : 2 < 5) : (⟨2, h⟩ : Fin 5) = (2 : Fin 5) := rfl',
+     'private theorem canonicalIndex3 (h : 3 < 5) : (⟨3, h⟩ : Fin 5) = (3 : Fin 5) := rfl',
+     'private theorem canonicalIndex4 (h : 4 < 5) : (⟨4, h⟩ : Fin 5) = (4 : Fin 5) := rfl',
+     '','-- Each row is a real polynomial identity or a strict linear infeasibility.',''];
    for(const t of table){
     const full=lit(t.full),pol='VegaBox.policy (capacity d) (total d) ('+p+' : Fin 5) '+full;
     const rem='total d - ∑ j ∈ '+full+', capacity d j';
@@ -43,6 +48,7 @@ function generateSources(rows) {
     if(t.kind==='infeasible'){
       s.push('  exfalso',
        '  norm_num [total, capacity, hop, Finset.sum_insert, Fin.ext_iff] at lo hi <;>',
+       '    simp only [canonicalIndex0, canonicalIndex1, canonicalIndex2, canonicalIndex3, canonicalIndex4] at lo hi <;>',
        '    linarith only [lo, hi, h0, h1, h2, h3, h4]','');
       continue;
     }
@@ -51,7 +57,8 @@ function generateSources(rows) {
     s.push('  have bound : K ≤ '+product+' := (below '+t.i+').'+(t.i===t.j?'1':'2'));
     s.push('  have identity : energy ('+pol+') =',
       '      '+product+(terms?' + ('+terms+')':'')+' := by',
-      '    norm_num [energy, VegaBox.policy, total, capacity, hop, Finset.sum_insert, Fin.ext_iff] <;> ring',
+      '    norm_num [energy, VegaBox.policy, total, capacity, hop, Finset.sum_insert, Fin.ext_iff] <;>',
+      '      simp only [canonicalIndex0, canonicalIndex1, canonicalIndex2, canonicalIndex3, canonicalIndex4] <;> ring',
       '  rw [identity]');
     if(terms)s.push('  have nn : 0 ≤ '+terms+' := by positivity','  exact bound.trans (le_add_of_nonneg_right nn)','');
     else s.push('  exact bound','');
