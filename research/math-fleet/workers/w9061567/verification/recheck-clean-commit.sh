@@ -6,7 +6,7 @@ w="$worker/research/math-fleet/workers/w9061567"
 prior="$worker/verification-result"
 base=${1:?Upstream base commit required}
 candidate=${2:?Clean fork commit required}
-warm=${3:?Pinned stock build directory required}
+warm=$(realpath -e -- "${3:?Pinned stock build directory required}")
 [[ "$base" =~ ^[0-9a-f]{40}$ && "$candidate" =~ ^[0-9a-f]{40}$ ]]
 claim="$w/CLAIM.json"
 target=$(jq -er .target "$claim")
@@ -19,9 +19,14 @@ test "$(cat "$prior/checker.exit")" = 0
 jq -e --arg t "$target" '.verdict == "accepted" and .file == $t' "$prior/verdict.json" >/dev/null
 test "$(git -C "$warm/formal" rev-parse HEAD)" = "$fc"
 test "$(git -C "$warm/formal/.lake/packages/mathlib" rev-parse HEAD)" = "$mathlib"
-export PATH="$warm/lean-4.33.1-linux/bin:$PATH"
-out="$prior/fresh-$base"
-mkdir -p "$out"
+toolbin="$warm/lean-4.33.1-linux/bin"
+test -x "$toolbin/lean"
+test -x "$toolbin/lake"
+export PATH="$toolbin:$PATH"
+test "$(command -v lean)" = "$toolbin/lean"
+test "$(command -v lake)" = "$toolbin/lake"
+out=$(mktemp -d "$prior/fresh-$base-$candidate.XXXXXXXX")
+printf '%s\n' "$out" | tee "$prior/current-clean-attempt.txt"
 temp=$(mktemp -d)
 git init -q "$temp/review"
 cd "$temp/review"
@@ -65,6 +70,7 @@ export OMA_FC="$temp/formal"
 git -C "$OMA_FC" rev-parse HEAD > "$out/formal-conjectures.txt"
 git -C "$OMA_FC/.lake/packages/mathlib" rev-parse HEAD > "$out/mathlib.txt"
 lean --version | tee "$out/lean-version.txt"
+grep -F "version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6" "$out/lean-version.txt"
 date -u +%FT%TZ > "$out/started-at.txt"
 echo "bash tools/check.sh $target $out/verdict.json" | tee "$out/command.txt"
 rc=0
@@ -75,3 +81,4 @@ date -u +%FT%TZ > "$out/finished-at.txt"
 cat "$out/verdict.json"
 test "$rc" = 0
 jq -e --arg t "$target" '.verdict == "accepted" and .file == $t' "$out/verdict.json"
+printf '%s\n' "$out" > "$prior/current-accepted-clean.txt"
