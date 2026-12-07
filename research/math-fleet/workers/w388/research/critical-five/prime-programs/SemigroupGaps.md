@@ -1,0 +1,8 @@
+# Empty intervals in the positive semigroup avoiding the two nonsquare prime classes
+
+Let B consist of positive integers having no prime divisor congruent to 2 or 3 modulo 5. For X≥1 let G(X) be the largest number of consecutive positive integers at most X outside B. The seven-program bound implies
+$$\liminf_{X\to\infty}G(X)/\log X\ \ge\ 4507549698960/4779670193041=0.9430670981\ldots.$$
+
+Indeed, choose $x=(2-\delta)\log X$ for a fixed small $\delta>0$. Let $Q=\prod_{p\le x,\ p\equiv2,3\pmod5}p$. The prime number theorem in fixed progressions gives $\log Q=(1/2+o(1))x$. CRT realizes the selected rows on an interval with positive initial point in $[Q,2Q]$. Its last point is at most $2Q+O(x)<X$ for large X. Every integer there has a divisor in the forbidden pair of classes, and its length is at least $(2253774849480/4779670193041-o(1))x$. Let $\delta$ decrease to zero. Any finite interval is contained between neighboring elements of B if enlarged suitably, since all powers of 5 belong to B.
+
+Earlier work of Ian Richards and of Dietmann and Elsholtz constructs gaps among integers represented by binary quadratic forms. For that more restrictive obstruction an inert prime must occur to odd valuation. In the present semigroup any positive valuation suffices. The finite switches can rely on small divisors with even valuation, so their direct CRT consequence concerns B. A comparison of constants for quadratic-form norm gaps would also have to account for the extra local prime powers used to force valuations. No norm-gap or historical priority claim is made here. [Richards](https://doi.org/10.1016/0001-8708(82)90051-2) · [Dietmann and Elsholtz](https://arxiv.org/abs/1810.03203)
