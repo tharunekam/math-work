@@ -49,7 +49,7 @@ private theorem moving (x : Int → Bool) (e : Int) (black : x e=true)
     (before : ∀ q, q<e → x q=false) (t : Nat) :
     evol x t (e-t)=true ∧ ∀ q, q<e-t → evol x t q=false := by
   induction t with
-  | zero => exact ⟨by simpa using black,fun q h => before q (by simpa using h)⟩
+  | zero => exact ⟨by simpa [evol] using black,fun q h => before q (by simpa using h)⟩
   | succ t ih =>
     constructor
     · change rule (evol x t (e-↑(t+1)-1)) (evol x t (e-↑(t+1))) (evol x t (e-↑(t+1)+1))=true
@@ -86,7 +86,7 @@ theorem masked_gap (x : Int → Bool) (d T p : Nat) (positive : 0<p) (black : x 
   let y : Int → Bool := fun q => if -(d:Int)≤q then x q else false
   obtain ⟨m,small,atEdge,off⟩ := westernmost x black d
   have edge : y (-(m:Int))=true := by simp [y,show -(d:Int)≤-(m:Int) by omega,atEdge]
-  have before (q : Int) (west : q<-(m:Int)) : y q=false := by
+  have before (q : Int) (west : q < -(m:Int)) : y q=false := by
     by_cases keep : -(d:Int)≤q
     · have eq : q=-(↑((-q).toNat):Int) := by omega
       rw [show y q=x q from if_pos keep,eq]

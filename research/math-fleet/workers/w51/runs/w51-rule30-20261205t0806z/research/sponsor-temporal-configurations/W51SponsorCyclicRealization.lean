@@ -80,7 +80,7 @@ theorem realize_chain {T p : Nat} (positive : 0<p) (g : Int → Word (T+p))
       change rule (evol x n (i-1)) (evol x n i) (evol x n (i+1))=_
       rw [ih earlier,ih earlier,ih earlier]
       have eq := physical i (⟨n,earlier⟩ : Fin (T+p))
-      simpa only [nextTime,dif_pos hn] using eq
+      simpa only [nextTime,dite_eq_left hn] using eq
   have returned : Returns x T p := by
     funext i
     let n := T+p-1
@@ -90,7 +90,7 @@ theorem realize_chain {T p : Nat} (positive : 0<p) (g : Int → Word (T+p))
     change rule (evol x n (i-1)) (evol x n i) (evol x n (i+1))=_
     rw [row n early,row n early,row n early,row T (by omega)]
     have eq := physical i (⟨n,early⟩ : Fin (T+p))
-    simpa only [nextTime,dif_neg (show ¬ n+1<T+p by omega)] using eq
+    simpa only [nextTime,dite_eq_right (show ¬ n+1<T+p by omega)] using eq
   refine ⟨x,returned,fun i => ?_⟩
   funext t
   change symbol (evol x t.val i) (evol x t.val (i+1))=g i t

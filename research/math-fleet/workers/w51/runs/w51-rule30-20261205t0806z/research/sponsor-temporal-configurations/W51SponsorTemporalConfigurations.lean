@@ -100,7 +100,7 @@ theorem code_injective {n : Nat} (v w : Word n) (eq : code v=code w) : v=w := by
   funext i
   apply Fin.ext
   have d := pack_eq (digit_bound v) (digit_bound w) n eq i.val i.isLt
-  simpa only [digitAt,dif_pos i.isLt] using d
+  simpa only [digitAt,dite_eq_left i.isLt] using d
 
 theorem bounded_spatial_period {x : Int → Bool} {T p : Nat} (positive : 0<p) (back : Returns x T p) :
     ∃ k : Nat, 0<k ∧ k≤3^(T+p) ∧ ∀ i : Int, x (i+k)=x i := by

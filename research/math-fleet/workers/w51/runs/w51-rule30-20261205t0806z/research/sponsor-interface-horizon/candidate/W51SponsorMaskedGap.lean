@@ -1,4 +1,4 @@
-import W51SponsorTwoSidedPopulation
+import Ruliology.CellularAutomata.Rule30Realization
 
 /-! Two observed columns determine the western tip of their time triangle.
 This is the masked reconstruction argument from @Hee-San's upstream
@@ -11,7 +11,14 @@ namespace W51.SponsorMaskedGap
 open Ruliology.CellularAutomata
 open Rule30Jen (rule)
 open Rule30Realization (evol)
-open W51.SponsorTwoSidedPopulation (cone)
+private theorem west_local (x y : Int → Bool) (t : Nat) (i : Int)
+    (same : ∀ q, i-t≤q → x q=y q) : evol x t i=evol y t i := by
+  induction t generalizing i with
+  | zero => exact same i (by omega)
+  | succ t ih =>
+    simp only [evol]
+    rw [ih (i-1) (fun q lo => same q (by omega)),ih i (fun q lo => same q (by omega)),
+      ih (i+1) (fun q lo => same q (by omega))]
 
 def mask (x : Int → Bool) (t : Nat) (i : Int) := evol x t i || evol x t (i+1)
 
@@ -42,7 +49,7 @@ private theorem moving (x : Int → Bool) (e : Int) (black : x e=true)
     (before : ∀ q, q<e → x q=false) (t : Nat) :
     evol x t (e-t)=true ∧ ∀ q, q<e-t → evol x t q=false := by
   induction t with
-  | zero => exact ⟨by simpa using black,fun q h => before q (by simpa using h)⟩
+  | zero => exact ⟨by simpa [evol] using black,fun q h => before q (by simpa using h)⟩
   | succ t ih =>
     constructor
     · change rule (evol x t (e-↑(t+1)-1)) (evol x t (e-↑(t+1))) (evol x t (e-↑(t+1)+1))=true
@@ -79,7 +86,7 @@ theorem masked_gap (x : Int → Bool) (d T p : Nat) (positive : 0<p) (black : x 
   let y : Int → Bool := fun q => if -(d:Int)≤q then x q else false
   obtain ⟨m,small,atEdge,off⟩ := westernmost x black d
   have edge : y (-(m:Int))=true := by simp [y,show -(d:Int)≤-(m:Int) by omega,atEdge]
-  have before (q : Int) (west : q<-(m:Int)) : y q=false := by
+  have before (q : Int) (west : q < -(m:Int)) : y q=false := by
     by_cases keep : -(d:Int)≤q
     · have eq : q=-(↑((-q).toNat):Int) := by omega
       rw [show y q=x q from if_pos keep,eq]
@@ -95,7 +102,7 @@ theorem masked_gap (x : Int → Bool) (d T p : Nat) (positive : 0<p) (black : x 
         exact False.elim (absent ⟨(-q).toNat,by omega,by omega,by
           rwa [show -(↑((-q).toNat):Int)=q by omega]⟩)
   have copy (t : Nat) (inside : t≤d+2*(T+p)) (i : Int) (nonneg : 0≤i) :
-      evol y t i=evol x t i := cone y x t i (fun q lo _ => agreement q (by omega))
+      evol y t i=evol x t i := west_local y x t i (fun q lo => agreement q (by omega))
   have mcopy (t : Nat) (inside : t≤d+2*(T+p)) : mask y t 0=mask x t 0 := by
     unfold mask
     rw [copy t inside 0 (by decide),copy t inside (0+1) (by decide)]
