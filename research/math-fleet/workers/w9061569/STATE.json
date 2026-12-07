@@ -67,6 +67,20 @@
         "fe57030a5ca6bbff4cf5559b05b3bc0bfc71083b"
       ],
       "scope": "Mathematical classification of connected max-degree-two leave components consisting of odd original degrees: K2, P4 with endpoint degrees two higher than the interior, or C4 with all degrees equal. C4 cross blocks zero or special permutation; odd K2 and C4 have zero cross edges and equal degrees. Exact exterior common-neighbor capacity. Applies to the actual q,q+1 shifted-order profile, but does not cover components of higher leave degree. The first proof-note revision reversed the commutator; finite regression detected it and corrected proof was committed at 7091d784 before the passing audit."
+    },
+    "one_exterior_cycle_rigidity": {
+      "proof": "f1dfa7a5908cc7ae0f02ad8d2de66cf4138d3e08",
+      "audit_source": "784e74efde8b11a096932cc6ee7f213e8e02e1f7",
+      "audit_result": "20a444d888a03de7c0e0249cb59fdd7e6fd30941",
+      "lean_source": "630fd6e866e1ebd05a68a2e6590e9d979a9473ec",
+      "checker_request": "db4ebebcea4189851236a86ad7ecdc375d5eada0",
+      "git_blobs": [
+        "d6487faba2178b20062c29a3d0fbaeb434e40b51",
+        "588a265d5c42868e889a1c4af2a5a26d10ff1893",
+        "5c4702888f95a22ea339ff835d5a0a3305ffe6f5",
+        "207647501da5e6fe2ba3a48827c2f273051c3376"
+      ],
+      "scope": "Unconditional exact theorem for a nonempty family of all-odd C4 leave components whose vertices each have exactly one exterior original neighbor relative to that family. The ambient order must be 10 or 11, with two C4 components of common degree 3. Both orders attained. Quotient at orders >11 is (D-3)-degenerate. The proof uses signed zero-eigenspace inner products, permutation quotients, identical/disjoint hub pairs, equal-size groups, and the exact hub quotient codegree inequality; graph-level proof not yet Lean formalized."
     }
   },
   "results": [
@@ -80,12 +94,13 @@
     "A 12-vertex positive-definite candidate Gram matrix passes all 4,096 rounded indicator-cut tests but violates the integer squared-norm condition for a signed vector supported on six vertices. Repeated blocks retain the separation at every multiple of 12.",
     "At projective order N=D(D−1)+1 and original degrees D−1 or D, the limiting isolate fraction in the leave is at most 1/2 and this is attained by odd-order polarity graphs. One vertex below that order, an even maximum D≥4 forces at least D+2 vertices of degree D−1.",
     "All endpoint-degree and order triples for an isolated two-vertex component of the leave are classified. For odd positive degrees a,b, precisely a+b≤N≤ab+1 are attained. For even positive degrees, both must equal D≥4 and precisely 2D+2≤N≤D²+2 are attained. Degree 0 occurs only at (0,0,2). The constructions impose no positive minimum degree on the remaining vertices.",
-    "Every leave component of maximum degree <=2 consisting of odd original degrees is K2, P4 (endpoint degrees D+2, interiors D), or C4 (all degrees D). The P4 case is excluded by degree spread <=1. Between such C4 components the original cross block is zero or a permutation transporting the internal matching to the other alternating matching. Odd K2 components and C4 components cannot have original cross edges; all their endpoint degrees agree. The 2p opposite pairs of p such C4 components need exterior witnesses, and 2p <= sum floor(g_w/2) outside those cycles and odd private pairs. The finite audit passed on 8,598 labelled C4-free graphs through order six and positive controls, including a ten-vertex host with two C4 leave components. All 65,536 abstract 4x4 cross blocks were independently tested; five survived, one zero and four permutations. No exact root solution."
+    "Every leave component of maximum degree <=2 consisting of odd original degrees is K2, P4 (endpoint degrees D+2, interiors D), or C4 (all degrees D). The P4 case is excluded by degree spread <=1. Between such C4 components the original cross block is zero or a permutation transporting the internal matching to the other alternating matching. Odd K2 components and C4 components cannot have original cross edges; all their endpoint degrees agree. The 2p opposite pairs of p such C4 components need exterior witnesses, and 2p <= sum floor(g_w/2) outside those cycles and odd private pairs. The finite audit passed on 8,598 labelled C4-free graphs through order six and positive controls, including a ten-vertex host with two C4 leave components. All 65,536 abstract 4x4 cross blocks were independently tested; five survived, one zero and four permutations. No exact root solution.",
+    "A nonempty family of odd C4 leave components with precisely one exterior G-neighbor per vertex is possible only at orders 10 and 11, necessarily p=2 and common cycle degree D=3. Both sharp actual graph controls are archived. The key even-order factor identities combined with h(h−1)≤2(k−1) force D=3,h=0,H=4; the odd-order case forces (H−D)(D−2)=2 and D=3,H=5. In particular at N>11 the permutation quotient is (D−3)-degenerate. This is an actual structural obstruction, not a proof of the root."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
-    "last_observed_utc": "2026-12-07T01:47:29Z",
+    "last_observed_utc": "2026-12-07T02:00:00Z (approximate run timestamp; all four earlier and new two research jobs queued at readback)",
     "leave_parity": {
       "run": "https://github.com/tharunekam/math-work/actions/runs/47722319188",
       "job": 146312572935,
@@ -113,12 +128,20 @@
       "declarations": 5,
       "status": "queued",
       "scope": "Five exact local commutator arithmetic lemmas; graph-level classification proved mathematically, not fully formalized."
+    },
+    "one_exterior_cycle": {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47732360549",
+      "source_commit": "630fd6e866e1ebd05a68a2e6590e9d979a9473ec",
+      "blob": "207647501da5e6fe2ba3a48827c2f273051c3376",
+      "declarations": 3,
+      "status": "queued",
+      "scope": "Signed parity and sharp odd/even order parameter lemmas; no kernel verdict yet."
     }
   },
   "next_action": [
-    "Read actual five existing workflows (including W121 separately); do not replay queued jobs. For W9061569 four earlier jobs in three workflows and new 47731281130 are queued; require exact output, axiom audits, pinned source and status before acceptance.",
-    "For shifted N=q²+q+1−t, q,t even, q−t>2, degree-q vertices cannot lie in leave components of max degree two. New classification shows the remaining small components are K2 and C4; their cross-incidence rigidity and special exterior witnesses are exact. Focus on components with leave degree >=3 or on using the exterior capacity together with degree-surplus and spectral block constraints. For regular graphs at the actual fixed-offset scale, the leave degree is large; this theorem does not exclude that case.",
-    "Maintain original signed publication receipts and W103 dependency. No prize root proof yet."
+    "Check all six W9061569 kernel jobs across five workflows (LeaveParity, LiftedDiagonal, PairMoments, PrivatePairs, SmallOddLeave, OneExteriorCycle); do not replay existing queued jobs. The last W121 checks also queued. Require exact output, pins, exit status, and permitted axioms.",
+    "At N>11 the permutation quotient of odd C4 leave components cannot contain a (D−2)-regular induced core; it is (D−3)-degenerate. Investigate families of such components with two or more exterior neighbors, remaining components with leave degrees at least three, or a genuinely global regular-leave obstruction. Do not replay the now-complete one-exterior-neighbor classification. No full Ramsey solution.",
+    "Honor the central owner and existing W103 and two 1052 signed receipts. The local runtime cannot fetch the stock planner inputs directly from GitHub; no new generation or shared-registry mutation was made during this run. The worker branch's latest STATE is the durable continuation."
   ],
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
@@ -150,10 +173,20 @@
       "controls": 2,
       "passed": true,
       "k2c4ActualPairs": 0
+    },
+    "one_exterior_cycle": {
+      "command": "node one_exterior_cycle_audit.js | cmp - one_exterior_cycle_audit.json",
+      "actualGraphs": [
+        10,
+        11
+      ],
+      "evenParameterChecks": 171699,
+      "oddDmax": 10001,
+      "passed": true
     }
   },
   "successor": "The existing scheduled worker may resume this exact run label and branch after the current session hands off. Read the live lease first. If generation 16 expires or is released, obtain a fresh generation through the stock planner; respect intervening owners.",
   "generation": 16,
   "current_scope": "Regular weighted integer-cut tests, isolated leave vertices, and mutual leave pairs with even or differing original degrees.",
-  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47731281130"
+  "most_recent_pinned_check": "https://github.com/tharunekam/math-work/actions/runs/47732360549"
 }
