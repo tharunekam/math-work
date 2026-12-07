@@ -1,0 +1,13 @@
+# Smaller exact copositivity tests from positive-support cliques
+
+Let Q be a real symmetric matrix. A negative diagonal gives an immediate negative direction. A zero diagonal with a negative neighbor does as well, by using a large positive coordinate at the zero diagonal and a fixed positive coordinate at its neighbor. Other zero diagonals can be discarded. The connected components of strictly negative off-diagonal entries can be tested separately, since the remaining mixed contributions are nonnegative.
+
+On one such component all diagonal entries are strictly positive. Normalize the orthant by ∑ᵢ√Qᵢᵢ xᵢ=1. If Q ever has negative energy it has a negative minimum on this compact simplex. Choose a minimizer of smallest support and write zᵢ=√Qᵢᵢ xᵢ. Keeping zᵢ+zⱼ fixed gives a one-variable quadratic with second derivative
+
+    4 (1 − Qᵢⱼ / √(Qᵢᵢ Qⱼⱼ)).
+
+If Qᵢⱼ ≥ √(Qᵢᵢ Qⱼⱼ), this restriction is affine or concave. One endpoint has energy no larger, contradicting support minimality. The minimizing support must therefore be a clique in the graph with edge condition Qᵢⱼ < √(Qᵢᵢ Qⱼⱼ). For integers the comparison is exact by sign and squaring. It suffices to check every maximal clique. Each small clique can use the ordinary principal-system criterion: a negative simplex minimum in a minimal support gives Q_S x = −1 with x>0 after positive rescaling. If Q_S is singular, move along its kernel until one coordinate vanishes while keeping Q_S x = −1. Thus a nonsingular smaller support suffices, and the test uses integer arithmetic.
+
+In original mask 22526, flag 34, pulling path /53/54/47/49/56, this reduced a genuine 16-row negative component with 29 adverse entries to four cliques of size 12 and twelve of size 11. The physical lottery has ten tables on 32 original rays. Independent Python rebuilt all 528 coefficients and considered 14,975 distinct principal supports. A nonnegative-row test excluded 9,141 of them. All 5,834 remaining systems were nonsingular and excluded strictly positive solutions. The original source-to-region verifier accepts this packet inside its actual branch: the expanded /53/54 frontier has 330 certified leaves, 47 open and 1,367,215 polarized checks. The two reflected pulling branches use the original physical automorphism.
+
+Run `python verify_principal_cliques.py` for the independent integer replay. The JavaScript module `principal-clique-reduction.mjs` accepts any symmetric BigInt matrix, reports the graph and a checked orthant witness on a negative result, and explicitly reports any clique too large for its bounded enumeration. An unknown result cannot authenticate a positive certificate.

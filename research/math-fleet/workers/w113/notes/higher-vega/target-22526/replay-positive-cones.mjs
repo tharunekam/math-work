@@ -1,3 +1,4 @@
+import {reducePrincipalCliques} from './principal-clique-reduction.mjs';
 import {negativeDirectionByComponents} from './negative-direction.mjs';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
@@ -23,12 +24,14 @@ const policies=[];let total=0n;for(const q of rec.terms){const z=BigInt(q.weight
 else if(q.kind==='physical'){if(q.endpoint.length!==V.length)throw Error('missing endpoint');concrete++;for(let i=0;i<V.length;i++){const code=q.endpoint[i],M=Math.floor(code/13),k=code%13,v=V[i],y=v.map((t,j)=>2*t*(M>>j&1));if(!Number.isInteger(code)||M<0||M>=(1<<n)||k<0||k>n||(M>>k&1))throw Error('endpoint code');if(k<n)y[k]=S[i]-y.reduce((a,b)=>a+b);Y.push(y);}}else throw Error('policy kind');
 for(let i=0;i<V.length;i++){const y=Y[i];if(y.some((t,j)=>!Number.isSafeInteger(t)||t<0||t>2*V[i][j])||y.reduce((a,b)=>a+b)!==S[i])throw Error('physical half box or mass');}
 const D=Y.map(y=>B.nb.map(m=>sub(y,m)));policies.push({Y,D,z});nt++;}
-if(!total)throw Error('empty portfolio');const dd=rec.method==='diagonal-dominance';if(rec.method==='principal-copositivity'){
+if(!total)throw Error('empty portfolio');const dd=rec.method==='diagonal-dominance';if(rec.method==='principal-copositivity' || rec.method==='principal-cliques'){
   const Q=V.map((_,i)=>V.map((_,j)=>{
     let energy=0n;for(const {Y,D,z} of policies)energy+=z*BigInt(subdot(Y[i],D[j]));
     return 4n*BigInt(S[i])*BigInt(S[j])*total-25n*energy;
   }));
-  if(negativeDirectionByComponents(Q)!==null)throw Error('negative physical slack on this region');
+  if(rec.method==='principal-cliques'){
+    if(!reducePrincipalCliques(Q).copositive)throw Error('clique principal check failed');
+  } else if(negativeDirectionByComponents(Q)!==null)throw Error('negative physical slack on this region');
   const neg=Q.reduce((s,row,i)=>s+row.slice(0,i).filter(v=>v<0n).length,0);
   numNeg+=neg;numCop++;checks+=V.length*(V.length+1)/2;count++;tests+=V.length;sizes.push(V.length);continue;
 }
