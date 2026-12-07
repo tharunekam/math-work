@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync} from 'node:fs';
+import {left22} from './enumerate.mjs';
+import {encode,decode} from './decision-diagram.mjs';
+import {pack,unpack} from './pack.mjs';
+const read=p=>JSON.parse(readFileSync(new URL(p,import.meta.url),'utf8'));
+const caps=read('../../../checker/forward-capacities-45.json').capacities;
+const words=[];for(let k=0;k<1024;k++)for(const w of left22(caps,k).words)words.push(w);
+words.sort((a,b)=>a-b);
+const order=Array.from({length:45},(_,i)=>i), expected=read('diagram.json');
+const graph=encode(words,order,true),binary=pack(graph);
+assert.equal(binary.length,expected.bytes);
+assert.equal(createHash('sha256').update(binary).digest('hex'),expected.sha256);
+assert.deepEqual(decode(unpack(binary)),words);
+console.log(JSON.stringify({nodes:graph.layers.reduce((n,l)=>n+l.length,0),words:words.length,bytes:binary.length}));
