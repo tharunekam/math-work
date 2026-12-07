@@ -1,0 +1,17 @@
+# Exact single-square residual checks
+
+An oblong with label k is an axis-aligned k by k+1 rectangle. These certificates concern the indicated fixed anchor inventories and one square left to fill. For each residual, all label positions and both orientations are free.
+
+Run `node replay.mjs` in this directory to regenerate the boundary margins, replay both numerical implementations, verify every fixed square cell and check its complete prefix decomposition. The independent implementation uses at most 31 labels. To test another square, pass its distinct sorted labels and side to `findBoundaryMargin(labels, side)`. Then call `solveProjection({width:side, height:side, labels, margin}, [150,1500,12000,90000,400000])`. A positive projection provides an interval schedule that still requires a transverse placement. An incomplete result retains its pending boundary ordinals.
+
+## Boundary margins
+
+A wall of an exact integer tiling is a partition into full tile edges. For a trial threshold T, consider a maximal nonempty run of boundary tiles with short labels below T. A board wall or a neighboring boundary rectangle at least T deep confines the run on either side up to depth T. Every tile that enters this strip below depth T must have its horizontal extent within the run. The code considers every order and both orientations of boundary labels still eligible at that threshold. It tests available area and then fills the corridor to height T, permitting a tile to protrude beyond the open end. It permits all remaining labels that fit the width, including previously excluded boundary labels. A cutoff in this local filler counts as a possible corridor. Only exhausting every run permits raising the margin.
+
+Once all boundary tiles have short label at least m, their normal dimensions are at least m. Across each side every tile origin is zero or at least m, and each tile endpoint is the side or has clearance at least m. Rotation of the square gives the same result on all four walls.
+
+## Projection and replay
+
+The occupied heights of intervals crossing any integer column add to the square side. Whenever some intervals end, distinct unused labels must start with exactly the released total height. The search lists all oriented initial subsets. A search limit retains its initial pattern. Reflection shows that the opposite boundary of any genuine tiling must occur in the same list of retained initial patterns. A refinement may discard a root when no allowed terminal boundary is possible, and a final bank with no two compatible opposite patterns certifies failure. Tile identities cannot occur on both walls unless their length spans the square.
+
+The independent checker uses number masks, a different subset enumeration, and an uncapped replay of every reported elimination. Each original physical anchor has full integer coordinates in `controls.json`. All six panel-splice candidates are from 3619fde5b9a69533a6d1bb0886a5342d4b735c53, and their physical witnesses are from 3e476e7b9827893e4fc02cd798975d1c024033a7. The original two side-156 candidates are from 57080076b694672f653dcbc8e76ea59e2a7b415f with witnesses at 745175adce20efbfde584d82f5997a078b6fa3a4. Their initial primary solver and results remain available at 8590fc9853accb1f4cdff4244e20f7044707a889. The independent checker is adapted from the original W101 31-label verifier, Git blob c9e85749a31458ddb0bdb05594e679f1359be292.
