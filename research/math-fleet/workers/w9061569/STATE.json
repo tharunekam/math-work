@@ -41,13 +41,15 @@
     "parity_plane_completion": "e6249f029762c1a82e872d54f5ee7ee88da8347f",
     "cubic_census_and_parity_exceptions": "bc77076dccd00003b23a0e367240118c4e7288ed",
     "formal_sources": "760605334ea446e078bb170f3b274933fbfa12c8",
-    "private_pair_bound_and_spectrum": "373e6e801275143be20e9a02773879743688aec2"
+    "private_pair_bound_and_spectrum": "373e6e801275143be20e9a02773879743688aec2",
+    "full_cubic_mod4_census": "7baadbf18a6a028f5900bc2aa236fdd6fd575b3d"
   },
   "results": [
     "An infinite family of prescribed quartic leaves has rational square roots with the necessary row sum and zero trace, but an odd finite-field eigenspace excludes an adjacency square root.",
-    "All seven connected cubic leaves at order 16 surviving the specified determinant, rational-trace, and odd-prime sieve fail the symmetric mod-four lift test.",
+    "No connected cubic leave on 16 vertices has a symmetric square root of 3I+J−L modulo four with even diagonal. All 4,060 cases were checked, with recorded contradictions for the two final binary roots, and the disconnected leave of a real host passed the positive control.",
     "For a graph of minimum degree d at N=d²+(2c+1)d+O(1), the number p of mutually private pairs with odd-degree endpoints is at most (1/2+o(1))d^(3/2). At N=q²+q+1−t the explicit pair inequality excludes the first degree histogram in an infinite parameter range without a leave-parity assumption.",
-    "For p≥2 private pairs of common odd degree D>3 the adjacency characteristic polynomial contains (x²−D)^p(x²−D+2)^(p−1). All these multiplicities are sharp in the archived 22-vertex example."
+    "For p≥2 private pairs of common odd degree D>3 the adjacency characteristic polynomial contains (x²−D)^p(x²−D+2)^(p−1). All these multiplicities are sharp in the archived 22-vertex example.",
+    "At arbitrary degree profiles in the fixed-offset Ramsey range, many mutually private pairs force the mean degree surplus close to a discrete value. Away from this value the number of such pairs is O(d), with explicit finite inequalities in paired_leave_mean.py."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -71,5 +73,17 @@
     "Read the most recent state and the two actual check runs. Preserve the compiler exit, source hash and printed axiom list on success. Repair the actual error on a failure.",
     "The remaining Ramsey step must exclude every C4-free witness of the required minimum degree for infinitely many orders at each c. A graph with no mutual private pairs passes the pair bound. Regular witnesses and other irregular degree profiles are still available.",
     "Use the all-degree commutator and surplus/leave counts to bound exceptional degree profiles or derive a necessary condition for complementary cases. Preserve existing signed submissions and post only a complete canonical solution upstream."
-  ]
+  ],
+  "replay": {
+    "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
+    "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
+    "cubic_mod4_report_sha256": "86de8aea0e912aca0dff14f92c4ca31dfd5145092b78abbb36a1432f72b46f28",
+    "cubic_mod4_command": "From regular/: python cubic16_full_mod4.py connected-cubic16.g6 | cmp - cubic16_full_mod4.json",
+    "paired_graph_commands": [
+      "python paired_leave_bound.py",
+      "python paired_leave_spectrum.py",
+      "python paired_leave_mean.py"
+    ]
+  },
+  "successor": "The scheduled research worker is authorized to resume this branch after the generation-15 checkpoint handoff. Read the live registry for any new owner, acquire a fresh generation with the stock planner, and keep the binding to this exact target. Submit only when the exact canonical theorem has passed the pinned checker."
 }
