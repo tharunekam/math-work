@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory() as work:
     if args.full:
         subprocess.run([sys.executable, "-I", root / "make-singleton-certificate.py", generated],
                        check=True)
+        subprocess.run([sys.executable, "-I", root / "checker-pulse" / "make-gap-potentials.py",
+                        generated], check=True)
     env = os.environ.copy()
     env["LEAN_PATH"] = os.pathsep.join(filter(None, [str(cache), env.get("LEAN_PATH")]))
     for record in modules:

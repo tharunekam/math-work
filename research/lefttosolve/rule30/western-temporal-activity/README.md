@@ -50,3 +50,25 @@ node checker-pulse/check-isolated-pulse-templates.mjs
 node checker-pulse/check-pulse-fringe.mjs
 node checker-pulse/check-pulse-records.mjs
 ```
+
+## Spatial periods of the autonomous checkerboard pulse
+
+Start Rule 30 on the full integer line with the alternating checkerboard, black on odd sites, and flip the single even site at zero. At lag i behind the light front, let T(j,i) be the discrepancy from the undisturbed checkerboard at site j and time j+i. For **every** positive spatial shift P there is a single fixed lag i for which T(j+P,i) differs from T(j,i) at arbitrarily large j. For P=16+4m one can choose i≤9+3m. In the other direction the first i+1 diagonals have explicit dyadic periods. Each individual diagonal is periodic.
+
+The seven modules from `PulseFringe` through `PulseSingleDefect` and `PulseRecordCounts` check the 128 edge cases, propagate the leading-bit invariant to all reconstructed blocks, and identify the recurrent differences in the actual single-defect orbit. Their 32 axiom audits passed under the pinned compiler. The written counting argument gives at least (23/40) N log₂N − O(N) changed spacetime cells through time N. The remaining counting deductions are described in `checker-pulse/DAMAGE-TWENTY-THREE-FORTIETHS.md`. The 29 computed record lags and the complete modular recurrence are in `checker-pulse/DEEP-RECORDS.md`.
+
+## Exact finite influence of short gaps
+
+For any finite time window of a genuine Rule 30 orbit, let B count black observations at a center and A those two sites east. If E_j counts consecutive black-center observations at most j ticks apart, then
+
+```
+2B − min(3E_8,4E_7) − 5 ≤ A ≤ 2B + 6E_17 + 12.
+```
+
+All three inequalities hold on arbitrary initial data. Finite-support examples attain the additive constants with E_j=0. The additional 21 modules include the clock semantics, all 71,680 finite transitions, full-orbit transfer, and the three sharp examples. `check.py --full` regenerates the exact certificate modules and checks every SHA-256 and axiom receipt. The two Python replays below independently evaluate the truth table on all transitions and the explicit finite witnesses.
+
+```sh
+python3 checker-pulse/verify-gap-potentials.py
+python3 checker-pulse/verify-gap-seeds.py
+node checker-pulse/check-record-neighbors.mjs
+```
