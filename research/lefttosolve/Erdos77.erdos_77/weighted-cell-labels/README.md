@@ -1,16 +1,16 @@
 # Weighted cell and edge bounds for Ramsey grid constructions
 
-Let (G,H) be red–blue colorings on (N) vertices in which neither color contains a (k)-clique. On the product of the vertex sets, use the old colors along rows and columns. A Boolean table assigns the color of a crossing edge from its two seed colors. Allow the resulting product coloring to change on any set of unordered edges.
+Let $G,H$ be red–blue colorings on $N$ vertices in which neither color contains a $k$-clique. On the product of the vertex sets, use the old colors along rows and columns. A Boolean table assigns the color of a crossing edge from its two seed colors. Allow the resulting product coloring to change on any set of unordered edges.
 
-For (k ≥ 2^{26}) and (N ≥ 2^{⌊(k-6)/2⌋}), let (D) be any simple graph containing all changed edges. If the product coloring avoids a monochromatic clique of order (2k), then
+For $k\ge 2^{26}$ and $N\ge 2^{\lfloor(k-6)/2\rfloor}$, let $D$ be any simple graph containing all changed edges. If the product coloring avoids a monochromatic clique of order $2k$, then
 
 $$
-2^{\lfloor k/191\rfloor} N^2 < 2|E(D)| + N^2 .
+2^{\lfloor k/191\rfloor} N^2 < 2|E$D$| + N^2 .
 $$
 
-Thus the required average number of incident edits on the product grid exceeds (2^{⌊k/191⌋}-1). The argument applies to every one of the 16 Boolean tables. The exact declaration is `Erdos77WeightedCells.disagreement_edges_lower_bound` in [RamseyWeightedEdgeCost.lean](lean/RamseyWeightedEdgeCost.lean).
+Thus the required average number of incident edits on the product grid exceeds $2^{\lfloor k/191\rfloor}-1$. The argument applies to every one of the 16 Boolean tables. The exact declaration is `Erdos77WeightedCells.disagreement_edges_lower_bound` in [RamseyWeightedEdgeCost.lean](lean/RamseyWeightedEdgeCost.lean).
 
-The weighted counting argument first proves that a single cell-label class of density at least (2^{-⌊k/191⌋}), on which all edges obey the prescribed rule, contains a monochromatic (2k)-clique. Edges outside the class may be arbitrary. Applying this to a maximum independent set of (D) and using the finite independence-number bound gives the displayed inequality. The module [RamseyWeightedNoise.lean](lean/RamseyWeightedNoise.lean) also proves that more than (2^{⌊k/191⌋}) labels must actually occur for its stated (k ≥ 2^{40}) version. The construction obstruction leaves Erdős problem 77 open.
+The weighted counting argument first proves that a single cell-label class of density at least $2^{-\lfloor k/191\rfloor}$, on which all edges obey the prescribed rule, contains a monochromatic $2k$-clique. Edges outside the class may be arbitrary. Applying this to a maximum independent set of $D$ and using the finite independence-number bound gives the displayed inequality. The module [RamseyWeightedNoise.lean](lean/RamseyWeightedNoise.lean) also proves that more than $2^{\lfloor k/191\rfloor}$ labels must actually occur for its stated $k\ge 2^{40}$ version. The construction obstruction leaves Erdős problem 77 open.
 
 ## Verification
 
