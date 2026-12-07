@@ -71,10 +71,12 @@ theorem main : H1 → H2 → OMA.R_Erdos711_erdos_711_parts_i_R3.H2 := by
     have hv' := (Finset.mem_filter.mp hv).2
     have hne : u.val ≠ v.val := fun h => huv (Fin.ext h)
     rcases Nat.lt_or_gt_of_ne hne with h | h
-    · have hmul := Nat.mul_le_mul_left w (Nat.succ_le_of_lt h)
-      omega
-    · have hmul := Nat.mul_le_mul_left w (Nat.succ_le_of_lt h)
-      omega
+    · have edge : m+w*(u.val+1) ≤ m+w*v.val :=
+        Nat.add_le_add_left (Nat.mul_le_mul_left w (Nat.succ_le_of_lt h)) m
+      exact Nat.not_lt_of_ge (Nat.le_trans hu'.2 edge) hv'.1
+    · have edge : m+w*(v.val+1) ≤ m+w*u.val :=
+        Nat.add_le_add_left (Nat.mul_le_mul_left w (Nat.succ_le_of_lt h)) m
+      exact Nat.not_lt_of_ge (Nat.le_trans hv'.2 edge) hu'.1
   have mass : ∀ D : Finset (Fin n), ∀ v : Fin b,
       D.card ≤ b * ((D.biUnion row) ∩ block v).card := by
     intro D v
@@ -93,8 +95,10 @@ theorem main : H1 → H2 → OMA.R_Erdos711_erdos_711_parts_i_R3.H2 := by
       have top : m+w*v.val+n*k = m+w*(v.val+1) := by
         simp [w, Nat.mul_add, Nat.add_assoc]
       rw [top] at upper
-      have endBound := Nat.mul_le_mul_left w (Nat.succ_le_of_lt v.isLt)
-      have below : a+t*(i.val+1) ∈ slots := Finset.mem_range.mpr (by omega)
+      have endBound : m+w*(v.val+1) ≤ m+w*b :=
+        Nat.add_le_add_left (Nat.mul_le_mul_left w (Nat.succ_le_of_lt v.isLt)) m
+      have below : a+t*(i.val+1) ∈ slots :=
+        Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.le_trans upper endBound))
       apply Finset.mem_image.mpr
       refine ⟨a+t*(i.val+1), Finset.mem_inter.mpr ⟨?_, ?_⟩, rfl⟩
       · exact Finset.mem_biUnion.mpr ⟨i, hi, Finset.mem_filter.mpr ⟨below, by omega, divides⟩⟩
