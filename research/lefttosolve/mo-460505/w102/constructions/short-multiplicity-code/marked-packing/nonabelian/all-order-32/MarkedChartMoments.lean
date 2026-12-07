@@ -42,6 +42,7 @@ theorem defect (h : Histogram) (a : Admissible h) :
     _ = 6 * (56 * h.x8 + 84 * h.x9 + 120 * h.x10 + 165 * h.x11 + 220 * h.x12 + 286 * h.x13 + 364 * h.x14 + 455 * h.x15 + 560 * h.x16 + 680 * h.x17 + 816 * h.x18 + 27 * h.ell) - 64 * (28 * h.x8 + 36 * h.x9 + 45 * h.x10 + 55 * h.x11 + 66 * h.x12 + 78 * h.x13 + 91 * h.x14 + 105 * h.x15 + 120 * h.x16 + 136 * h.x17 + 153 * h.x18) + 364 * (8 * h.x8 + 9 * h.x9 + 10 * h.x10 + 11 * h.x11 + 12 * h.x12 + 13 * h.x13 + 14 * h.x14 + 15 * h.x15 + 16 * h.x16 + 17 * h.x17 + 18 * h.x18) - 1456 * (1 * h.x8 + 1 * h.x9 + 1 * h.x10 + 1 * h.x11 + 1 * h.x12 + 1 * h.x13 + 1 * h.x14 + 1 * h.x15 + 1 * h.x16 + 1 * h.x17 + 1 * h.x18) := by omega
     _ = 1296 := by rw [a.m3, a.m2, a.m1, a.m0]; decide
 
+set_option maxHeartbeats 2000000 in
 theorem at_most_seven (h : Histogram) (a : Admissible h) : h.ell ≤ 7 := by
   have D := defect h a
   have p9 := a.nonneg9
@@ -67,6 +68,8 @@ theorem at_most_seven (h : Histogram) (a : Admissible h) : h.ell ≤ 7 := by
     have m0 := a.m0
     have m1 := a.m1
     have m2 := a.m2
+    simp [z9, z10, z11, z12, z15, z16, z17, z18] at m0 m1 m2
+    clear D p9 p10 p11 p12 p15 p16 p17 p18 z9 z10 z11 z12 z15 z16 z17 z18
     have first : 5 * h.x13 + 6 * h.x14 = 1944 := by omega
     have second : 50 * h.x13 + 63 * h.x14 = 19764 := by omega
     have fourteen : h.x14 = 108 := by omega
