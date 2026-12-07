@@ -84,6 +84,20 @@ private theorem length_le (base : Nat) (hb : 0<base) (u v : List Nat)
       omega
     · simpa only [List.length_cons] using (show ds.length+1≤v.length by omega)
 
+theorem length_of_lt_power (base J : Nat) (hb : 0<base) (w : List Nat)
+    (can : CanonicalPrefix w) (lt : value base w<base^J) : w.length≤J := by
+  cases w with
+  | nil => exact Nat.zero_le _
+  | cons d ds =>
+    change 0<d at can
+    change value base ds+d*base^ds.length<base^J at lt
+    have min := Nat.mul_le_mul_right (base^ds.length) (Nat.succ_le_of_lt can)
+    rw [Nat.one_mul] at min
+    by_cases late : J≤ds.length
+    · have growth := Nat.pow_le_pow_right hb late
+      omega
+    · simpa only [List.length_cons] using (show ds.length+1≤J by omega)
+
 theorem eq_of_canonical (base : Nat) (hb : 0<base) (u v : List Nat)
     (cu : CanonicalPrefix u) (cv : CanonicalPrefix v) (gu : Digits base u) (gv : Digits base v)
     (eq : value base u=value base v) : u=v :=
@@ -135,6 +149,7 @@ theorem count {P : Nat → Prop} {g : Nat} (bound : GapMultiplicity P g)
 end Erdos41.CanonicalDigitContexts
 #print axioms Erdos41.CanonicalDigitContexts.append_value
 #print axioms Erdos41.CanonicalDigitContexts.eq_of_fixed_length
+#print axioms Erdos41.CanonicalDigitContexts.length_of_lt_power
 #print axioms Erdos41.CanonicalDigitContexts.eq_of_canonical
 #print axioms Erdos41.CanonicalDigitContexts.insert_value
 #print axioms Erdos41.CanonicalDigitContexts.count
