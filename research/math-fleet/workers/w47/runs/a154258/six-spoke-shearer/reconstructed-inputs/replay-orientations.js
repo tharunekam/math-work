@@ -190,19 +190,22 @@ function solveFree(data,C,p,U,free,k,build,minimum) {
   }
   return {parity:p,U,free,k,count:all.rows.length,covered,minimum:[low.survive,low.N],rows:keys.map(key=>({loss:key?key.split(",").map(Number):[],...table[key]})),uncovered:which};
 }
-const fs=require("node:fs"),path=require("node:path");
-const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,name),"utf8"));
-const {data,orientation}=readModel(read);
-const args=process.argv.slice(2);
-if(args.length===0) {
-  const c=buildProblem(data,1,[7,11,13,19,23,29],[11,13,19,29],[0],1);
-  const result=minimumSurvivors(c,25);
-  if(result.N!==1577669124710||result.survive!==-4381858161||result.endpoints!==32768)throw Error("Reference regression failed");
-  console.log(JSON.stringify(result));
-} else {
-  if(args.length!==4)throw Error("Usage: node replay-orientations.js parity comma-separated-six-spokes comma-separated-free-spokes higher-budget");
-  const [p,U,free,k]=[Number(args[0]),args[1].split(",").map(Number),args[2]?args[2].split(",").map(Number):[],Number(args[3])];
-  const V=[7,11,13,17,19,23,29,31];
-  if(![0,1].includes(p)||U.length!==6||U.some((q,i)=>!V.includes(q)||(i&&U[i-1]>=q))||free.some(q=>!U.includes(q))||new Set(free).size!==free.length||!Number.isInteger(k)||k<0||k>42)throw Error("Unsupported instance");
-  console.log(JSON.stringify(solveFree(data,orientation,p,U,free,k,buildProblem,minimumSurvivors)));
+module.exports = {readModel, buildProblem, minimumSurvivors, fullOrientationScenarios, allowedLosses, solveFree};
+if (require.main === module) {
+  const fs=require("node:fs"),path=require("node:path");
+  const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,name),"utf8"));
+  const {data,orientation}=readModel(read);
+  const args=process.argv.slice(2);
+  if(args.length===0) {
+    const c=buildProblem(data,1,[7,11,13,19,23,29],[11,13,19,29],[0],1);
+    const result=minimumSurvivors(c,25);
+    if(result.N!==1577669124710||result.survive!==-4381858161||result.endpoints!==32768)throw Error("Reference regression failed");
+    console.log(JSON.stringify(result));
+  } else {
+    if(args.length!==4)throw Error("Usage: node replay-orientations.js parity comma-separated-six-spokes comma-separated-free-spokes higher-budget");
+    const [p,U,free,k]=[Number(args[0]),args[1].split(",").map(Number),args[2]?args[2].split(",").map(Number):[],Number(args[3])];
+    const V=[7,11,13,17,19,23,29,31];
+    if(![0,1].includes(p)||U.length!==6||U.some((q,i)=>!V.includes(q)||(i&&U[i-1]>=q))||free.some(q=>!U.includes(q))||new Set(free).size!==free.length||!Number.isInteger(k)||k<0||k>42)throw Error("Unsupported instance");
+    console.log(JSON.stringify(solveFree(data,orientation,p,U,free,k,buildProblem,minimumSurvivors)));
+  }
 }
