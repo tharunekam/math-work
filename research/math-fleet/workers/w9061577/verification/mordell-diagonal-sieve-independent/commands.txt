@@ -1,0 +1,5 @@
+gp -fq diagonal-with-stack.gp </dev/null
+node tangent-family.mjs >family.json; cmp family.json tangent-family.json
+node other-torsion.mjs
+node diagonal-sieve.mjs >result.json; cmp result.json diagonal-sieve.json
+python3 check-diagonal-sieve.py result.json
