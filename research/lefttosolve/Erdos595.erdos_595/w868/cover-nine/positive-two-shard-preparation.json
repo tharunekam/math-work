@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "PREPARED_UNVERIFIED",
+  "evidence_parent": "abdd390f4042b8f35e0049374eeec4a836202982",
+  "files": [
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
+      "sha256": "3ac29ac086d80a25740c1825a35ac8c9e89242389bb2a16b4995b1e5ccabc614",
+      "utf8_bytes": 25762
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_word_plan.py",
+      "sha256": "a16acfa3e25fe1cb9e42a5c16546d51448d6e542cb10650e0a2802f62270de85",
+      "utf8_bytes": 4685
+    },
+    {
+      "path": "research/math-fleet/workers/w868/experiments/nine_word_shards.py",
+      "sha256": "2c1b5943a81b77e63f8d5c87b286a83317793062c197cb6bfbdc8d151dd091dc",
+      "utf8_bytes": 34640
+    },
+    {
+      "path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/positive-two-shard-plan.json",
+      "sha256": "988db07e54f772ef27517e108f1f06b1b3c177c2092f4fff8b8a643d11b59206",
+      "utf8_bytes": 82928
+    },
+    {
+      "path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/TwoShardNumericVerification.md",
+      "sha256": "91db583b98961d8f99f235b3ab207930bb8c2bdc897606e5594db40435d8af79",
+      "utf8_bytes": 5536
+    },
+    {
+      "path": "research/lefttosolve/Erdos595.erdos_595/w868/cover-nine/word-campaign-driver-manifest.json",
+      "sha256": "2a938d91ba5c7d65d47d507fcf0705722a1e42ed4eb18fd1f80789d7baf56941",
+      "utf8_bytes": 7092
+    }
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "canary": {
+    "left": [
+      64,
+      65
+    ],
+    "right": [
+      65,
+      66
+    ],
+    "theorem": "W868.NineMasks.JoinCanary.checked_64_66",
+    "range_hypotheses_retained": true
+  },
+  "production": {
+    "left": [
+      0,
+      6875
+    ],
+    "right": [
+      6875,
+      14664
+    ],
+    "module": "W868Draft.NinePositiveVerified",
+    "theorem": "W868.NineMasks.all_cores",
+    "batches": 573,
+    "requires_both_strict_shard_roots": true
+  },
+  "release_gates": [
+    "Run bounded canary including producer-bound bundle hashes, common-object equality, typed join and a second legacy ordinary import.",
+    "Compare measured largest-core and 32-core runs with the provisional model.",
+    "Run both complete shards and the unconditional numeric join at the same immutable source commit and compiler.",
+    "Verify complete catalogue coverage and the separate Mathlib graph entrypoint before claiming the 29-edge theorem."
+  ],
+  "kernel_status": {
+    "canary": "NOT_RUN",
+    "production_shards": "NOT_RUN",
+    "all_cores": "NOT_RUN",
+    "finite_graph_theorem": "NOT_VERIFIED",
+    "original": "OPEN"
+  },
+  "authorization_scope": "Code, fixed plan and preparation metadata only; no added workflow, job launch, STATE change or completion claim."
+}

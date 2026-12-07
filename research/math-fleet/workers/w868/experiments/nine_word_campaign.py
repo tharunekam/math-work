@@ -169,6 +169,8 @@ def main() -> int:
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=1,
                         help="Maximum independent Lean modules checked concurrently")
     parser.add_argument("--generate-only", action="store_true")
+    parser.add_argument("--interval-plan", type=Path,
+                        help="Optional complete contiguous schedule; this range must follow its boundaries")
     parser.add_argument("--catalogue-manifest", type=Path,
                         help="Optional complete core-only coverage manifest; requires all 14664 cores")
     args = parser.parse_args()
@@ -280,8 +282,34 @@ def main() -> int:
             if digest(script.read_bytes()) != GENERATORS[filename]:
                 raise ValueError("Generator changed during invocation: " + filename)
 
-        for lo in range(args.start, args.start + args.count, args.batch_size):
-            hi = min(lo + args.batch_size, args.start + args.count)
+        if args.interval_plan is None:
+            intervals = [(lo, min(lo + args.batch_size, args.start + args.count))
+                         for lo in range(args.start, args.start + args.count, args.batch_size)]
+        else:
+            plan_path = args.interval_plan.resolve()
+            plan_data = plan_path.read_bytes()
+            plan = json.loads(plan_data)
+            if (plan.get("data_sha256") != ARCHIVES["positive-nine-packet.tar.gz"]["member_sha256"]
+                    or plan.get("table_sha256") != ARCHIVES["cover-nine-packet.tar.gz"]["member_sha256"]):
+                raise ValueError("Interval plan selects different frozen data")
+            intervals = []
+            boundary = 0
+            for entry in plan["intervals"]:
+                lo, hi = entry["start"], entry["stop"]
+                if (type(lo) is not int or type(hi) is not int or lo != boundary
+                        or not lo < hi <= TOTAL or entry["count"] != hi - lo
+                        or hi - lo > 32):
+                    raise ValueError("Invalid complete interval plan")
+                boundary = hi
+                if hi > args.start and lo < args.start + args.count:
+                    if lo < args.start or hi > args.start + args.count or hi - lo > args.batch_size:
+                        raise ValueError("Requested range cuts a scheduled batch or exceeds the batch-size cap")
+                    intervals.append((lo, hi))
+            if (boundary != TOTAL or not intervals or intervals[0][0] != args.start
+                    or intervals[-1][1] != args.start + args.count):
+                raise ValueError("Interval plan is incomplete for the requested range")
+            report["interval_plan"] = {"path": str(plan_path), "sha256": digest(plan_data)}
+        for lo, hi in intervals:
             path = source_root / f"NineWordBatch{lo}To{hi}.lean"
             generate("nine_word_batch.py",
                      [str(certificate), str(cores), str(table), str(path),

@@ -3,12 +3,12 @@
   "status": "PREPARED_UNVERIFIED",
   "component": "Portable indexed numerical certificate campaign",
   "source_file": "research/math-fleet/workers/w868/experiments/nine_word_campaign.py",
-  "source_sha256": "b5c421f90719948cb55b3b9cb98474a48cd8a6b20b90a88948139b1902c8bf2c",
-  "source_utf8_bytes": 23939,
-  "evidence_parent_commit": "6a9dd85b5ebbbd7b4e71d404bd1a3cff008a43f3",
+  "source_sha256": "3ac29ac086d80a25740c1825a35ac8c9e89242389bb2a16b4995b1e5ccabc614",
+  "source_utf8_bytes": 25762,
+  "evidence_parent_commit": "abdd390f4042b8f35e0049374eeec4a836202982",
   "checker": {
     "repository_path": "research/math-fleet/workers/w868/ci/hosted_modules.py",
-    "sha256": "9961679743c405c7f0a894531c139de845e53a80e70037439b4b397773dd9b61",
+    "sha256": "ccfee6e7c9ccfed2c37da20487c1228dd72d0dd37d0e7c9d02fe648d3c0efa06",
     "schema_version": 1,
     "required_exponentiation_threshold": 1024,
     "jobs_option": "--jobs",
@@ -157,7 +157,7 @@
     "commit": "6edb2e75045f54a1b26b88a2108b1af74866547c",
     "sha256": "92546df296a6cf6a52e600400c7ff4806f79c94f7237a9ad9268211383a0910f"
   },
-  "change": "Expose --jobs 1..4 and pass it explicitly to the committed hosted checker.",
+  "change": "Add optional complete contiguous --interval-plan. The existing fixed batch-size path and frozen Lean generator are unchanged.",
   "production_constructor_smoke": [
     {
       "kind": "constant",
@@ -165,7 +165,7 @@
       "core": 17045626528,
       "count": 1,
       "batch_size": 1,
-      "status": "PREPARED_PENDING_INDEXED_PRODUCTION_CHECK",
+      "status": "PRIOR_DRIVER_EXACT_PINNED_PASS_AT_9fcc95a8",
       "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
     },
     {
@@ -174,7 +174,7 @@
       "core": 12799764998,
       "count": 1,
       "batch_size": 1,
-      "status": "PREPARED_PENDING_INDEXED_PRODUCTION_CHECK",
+      "status": "PRIOR_DRIVER_EXACT_PINNED_PASS_AT_9fcc95a8",
       "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
     },
     {
@@ -183,8 +183,18 @@
       "core": 49308035104,
       "count": 1,
       "batch_size": 1,
-      "status": "PREPARED_PENDING_INDEXED_PRODUCTION_CHECK",
+      "status": "PRIOR_DRIVER_EXACT_PINNED_PASS_AT_9fcc95a8",
       "table_module_sha256": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c"
     }
-  ]
+  ],
+  "previous_verified_production_constructors": {
+    "evidence_commit": "9fcc95a8263d1d3f78fd0879bdd9494f1234cc67",
+    "driver_sha256": "b5c421f90719948cb55b3b9cb98474a48cd8a6b20b90a88948139b1902c8bf2c",
+    "indices": [
+      349,
+      1241,
+      8056
+    ],
+    "scope": "The prior driver/frozen generator and individual index proofs passed. The new optional scheduling path was not used in that run."
+  }
 }
