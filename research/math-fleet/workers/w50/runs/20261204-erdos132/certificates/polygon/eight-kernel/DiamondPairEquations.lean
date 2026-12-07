@@ -30,7 +30,7 @@ theorem two_seconds (S : Finset (ℂ×ℂ)) (a b c e h : ℂ) (en : e≠0)
   have inject : (↑T : Set (ℂ×ℂ)).InjOn f := by
     intro p hp q hq same
     exact Prod.ext ((mem_filter.mp hp).2.trans (mem_filter.mp hq).2.symm) same
-  have cap := degree_two (a+b*x+c/x) e h (T.image f) (by
+  have cap := degree_two (a+b*x+c/x) e h en (T.image f) (by
     intro y hy
     obtain ⟨p,hp,rfl⟩ := mem_image.mp hy
     obtain ⟨inside,first⟩ := mem_filter.mp hp
@@ -66,7 +66,7 @@ theorem relations (a b c e h A B C E H x y : ℂ) (en : e≠0) (hn : h≠0) (xn 
     calc
       _=x*(a+b*x+c/x) := by field_simp [xn] <;> ring
       _= -x*(e*y+h/y) := by linear_combination x*first
-  · field_simp [yn]
+  · field_simp [yn] <;> ring
   · simp only [num,eval_add,eval_mul,eval_C,eval_pow,eval_X]
     calc
       _=x^2*(A+B*x^2+C/x^2) := by field_simp [xn] <;> ring
