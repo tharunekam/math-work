@@ -1,0 +1,11 @@
+"use strict";
+const fs=require("node:fs"),assert=require("node:assert/strict"),zlib=require("node:zlib");
+const parent="./prior",b=parent+"/prior/prior/prior";
+const {subtract}=require(parent+"/prior/prior/residual"),{lowCounter}=require(b+"/core/low-counter"),spec=require(b+"/manifest.json"),old=require(b+"/original-frontier.json").factorialFrontier,ends=require(b+"/endpoints37/rescues.json");
+const older=require(parent+"/prior/prior/stock-rows.json"),cheap=require(parent+"/prior/prior/directed-budget.json"),middle=require(parent+"/prior/rows.json"),midReceipt=require(parent+"/prior/receipt.json"),recent=require(parent+"/packets.json"),original=require(parent+"/receipt.json");
+function inventory(){let raw=old.missing.slice();for(const name of ["123","213"]){const data=fs.readFileSync(__dirname+"/"+b+"/endpoints37/base-"+name+".b64","utf8");raw.push(...JSON.parse(zlib.gunzipSync(Buffer.from(data,"base64"))).p.open);}
+ for(const p of [[6,1],[1,3],[3,1],...spec.rows.map(x=>x.prefix),...ends.map(x=>x.prefix),...spec.cylinders,...older.map(x=>x[0]),...cheap.accepted.map(x=>x.p)])raw=subtract(32,raw,p);
+ const oldStarted=new Set(middle.map(r=>r.prefix.join()));let after=raw.filter(p=>!oldStarted.has(p.join())).concat(midReceipt.unresolvedFragments);const flat=new Map(after.map(x=>[x.join(),x]));assert.equal(flat.size,after.length);for(const r of recent)assert(flat.delete(r.prefix.join()));
+ const L=lowCounter(32,184),rows=[];for(const p of flat.values()){const positive=L.prefix(p,184)-L.prefix(p,4);if(positive){assert.equal(p.length,2);assert.equal(L.prefix(p,4),0n);rows.push([p,String(positive)]);}}
+ rows.sort((a,b)=>BigInt(a[1])>BigInt(b[1])?-1:1);const target=require("./inventory.json");assert.deepEqual(rows,target.outer);assert.equal(target.prior,"18b5d286048dc6c60fb9398af4f3b4803b4150e9");assert.equal(rows.reduce((s,r)=>s+BigInt(r[1]),0n),BigInt(original.lowOpen));return rows;}
+module.exports={inventory};if(require.main===module)console.log(JSON.stringify(inventory()));
