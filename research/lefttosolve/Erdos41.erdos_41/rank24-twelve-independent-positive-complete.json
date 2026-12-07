@@ -106,7 +106,10 @@
     "file": "rank24-3411-x1810-independent.json",
     "nodes": 6225871
   },
-  "command": "for i in 0 1 2 3; do node rank24_twelve_positive_replay.mjs \"$i\" 4; done; node rank23_positive_replay.mjs (see separate fixed-1810 receipt)",
   "primaryStrict": "rank24-prescribed-twelve-complete.json",
-  "inclusiveUnique": "rank24-rooted-unique-summary.json"
+  "inclusiveUnique": "rank24-rooted-unique-summary.json",
+  "commands": [
+    "for i in 0 1 2 3; do node rank24_twelve_positive_replay.mjs \"$i\" 4; done",
+    "node --input-type=module -e 'import {readFileSync} from \"node:fs\"; import {verify} from \"./rank23_positive_replay.mjs\"; const r=JSON.parse(readFileSync(\"rank24-3411-x1810-independent.json\",\"utf8\")); console.log(JSON.stringify(verify(r.witness,13,r.prefix)))'"
+  ]
 }
