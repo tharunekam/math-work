@@ -16,6 +16,7 @@ jobs:
         shell: bash
     env:
       PYTHONUTF8: '1'
+      SOURCE_PACKAGE_COMMIT: b5147b430ffe13b764a34a168cb1aa21e3aa152d
       PROBLEM: arxiv-2609.07551
       PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
     steps:
@@ -28,7 +29,7 @@ jobs:
       - name: Read the exact midpoint sources and immutable verification manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: b5147b430ffe13b764a34a168cb1aa21e3aa152d
+          ref: ${{ env.SOURCE_PACKAGE_COMMIT }}
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -64,7 +65,7 @@ jobs:
           set -euo pipefail
           mkdir -p results canonical/{proofs,reductions}
           for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
-          test "$(cat results/work.sha)" = 2108124574edc98c8c2230e9bbf92ba4687f4d7f
+          test "$(cat results/work.sha)" = "$SOURCE_PACKAGE_COMMIT"
           python3 -X utf8 -I - <<'PY'
           import hashlib, json, os, pathlib, subprocess, sys
           source = pathlib.Path("work") / os.environ["PACK"]
