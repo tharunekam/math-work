@@ -1,0 +1,59 @@
+name: Stock Lean check for Euclidean similarity from projective distance matrices
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-projective-shape-similarity.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/congruence/ProjectiveSimilarity.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-projective-shape-similarity
+  cancel-in-progress: true
+jobs:
+  apple:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the direct source and kernel audit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the stock toolchain and the required Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-projective-shape-similarity.py" cache
+      - name: Verify global similarities and coefficient specialization
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-projective-shape-similarity.py" check
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-projective-shape-similarity
+          path: regular-results/
