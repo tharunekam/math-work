@@ -20,7 +20,7 @@ theorem translated_mass {G : Type*} [AddGroup G] [Fintype G] (f : G → ℝ)
     (L : ℕ) (offset : ℕ → G) :
     (∑ a : G, ∑ j ∈ range L, f (a + offset j)) = (L:ℝ) * ∑ a : G, f a := by
   classical
-  have h (v : G) : (∑ a, f (a+v)) = ∑ a, f a := (Equiv.addRight v).sum_comp f
+  have h (v : G) : (∑ a, f (a+v)) = ∑ a, f a := Equiv.sum_comp (Equiv.addRight v) f
   rw [sum_comm]
   simp only [h, sum_const, card_range, nsmul_eq_mul]
 
