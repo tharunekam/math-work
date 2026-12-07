@@ -12,8 +12,8 @@ workspace = Path(sys.argv[1]).resolve()
 source_dir = workspace / "work/research/math-fleet/workers/w406/positive/compact-release/predict-cutoffs/terminal-threshold"
 registered, = (source_dir / "proofs").glob("*.lean")
 source = registered.read_bytes()
-digest = "43d25dc40512784b5f990dc18a794d13f4ee84d768dc499b7015a2e5dfab2310"
-if hashlib.sha256(source).hexdigest() != digest or len(source) != 522101:
+digest = "9d6d13f0be169acddc9a13aa922c1354948053d1cba91ac34c2969b5f57b02f9"
+if hashlib.sha256(source).hexdigest() != digest or len(source) != 522144:
     raise ValueError("unexpected registered candidate")
 stop = b"/- Reconstruct local integer charges from a cutoff and the factors at a state."
 if source.count(stop) != 1:
@@ -37,7 +37,7 @@ stderr = compiled.stderr.decode("utf-8")
 receipt = {
     "verification_time":datetime.now(timezone.utc).isoformat(),
     "target":"The complete source prefix through the ordered zero-price chunk soundness theorem",
-    "candidate_source_commit":"e3d8dde6addb4e0d7e5d03aeba0820e7278fe89b", "candidate_sha256":digest,
+    "candidate_source_commit":subprocess.check_output(["git","-C",str(workspace / "work"),"rev-parse","HEAD"],text=True).strip(), "candidate_sha256":digest,
     "prefix_sha256":hashlib.sha256(prefix).hexdigest(), "prefix_bytes":len(prefix),
     "actual_file_sha256":hashlib.sha256(target.read_bytes()).hexdigest(),
     "canonical_base":os.environ["BASE"], "formal_conjectures":os.environ["FCPIN"],

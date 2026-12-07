@@ -27,6 +27,6 @@ const change=(source,lemmas,head,shortProof) => {
   return source.replaceAll("successorList b D xs r.cutoff","successorList l b D xs r.cutoff");
 };
 const result=change(source,read("arithmetic.lean.inc"),read("lower.lean.inc"),read("elided.lean.inc").trimEnd());
-if(Buffer.byteLength(result)!==522101||sha(result)!=="43d25dc40512784b5f990dc18a794d13f4ee84d768dc499b7015a2e5dfab2310")
+if(Buffer.byteLength(result)!==522144||sha(result)!=="9d6d13f0be169acddc9a13aa922c1354948053d1cba91ac34c2969b5f57b02f9")
   throw Error("terminal-pruned source differs from its pinned candidate");
 fs.writeFileSync(output,result);
