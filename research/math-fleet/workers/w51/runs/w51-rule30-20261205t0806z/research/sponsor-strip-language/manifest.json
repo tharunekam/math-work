@@ -4,16 +4,18 @@
   "archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
   "roots": [
     "W51StripAutomaton",
-    "W51SponsorStripComparison",
-    "W51SponsorStripLanguage"
+    "W51SponsorStripLanguage",
+    "W51SponsorStripSeparation",
+    "W51SponsorStripComparison"
   ],
   "source_sha256": {
     "W51StripAutomaton": "c9c1a8725e84ae07ee6ce6bb6f81b963adfc304d5b1ec3a0c71df6973110171c",
     "W51SponsorStripLanguage": "e914122ac168a9b8c45320403b4faaf45cb36487106897e69812b9a728703eaa",
-    "W51SponsorStripComparison": "461af9a8e6a89d1256d1ee70d0124d319a6899d212a9f38d8ae8fbbf0d1c3b15"
+    "W51SponsorStripComparison": "461af9a8e6a89d1256d1ee70d0124d319a6899d212a9f38d8ae8fbbf0d1c3b15",
+    "W51SponsorStripSeparation": "a37b8e568588b417c379f1299a5814e41ef21aa7f94706267b17f2d6537746f3"
   },
-  "scope": "At least (3/2)^n / 4 pairwise distinct words of length n+9, each excluded as an eventual repeating word at the singleton center. The unrestricted singleton center conjecture remains open.",
-  "status": "CORRECTED_NATIVE_CHECK_PENDING",
+  "scope": "At least (3/2)^n / 4 pairwise distinct words of length n+9, each excluded as an eventual repeating word at the singleton center. The unrestricted singleton center conjecture remains open. The new uniform factor lemma would exclude arbitrarily concatenated published width-five blocks and give at least (3/2)^n/4 separated words at length n+24.",
+  "status": "KERNEL_REPLAY_PENDING",
   "verified_modules": {
     "W51StripAutomaton": {
       "commit": "2af5c3ee24f3877b577451bf2b7609ad1bea24a4",
@@ -25,5 +27,11 @@
     "Rename the reserved Lean keyword prefix in the physical language source.",
     "Reflect the finite product-transition obligation through a Boolean equality so the matcher has a computable Decidable instance.",
     "Raise the recursion limit for the explicit strict witness."
+  ],
+  "separation_exports": [
+    "barrier_outside_five",
+    "loop_preserves_six",
+    "marked_outside_five",
+    "many_separated"
   ]
 }
