@@ -28,6 +28,14 @@ Let $u<v$ be the two vertices on the smaller side. No vertex $w$ on the other si
 
 At $n=97$ and $W=200$ this leaves only 67, 71, 73, 79, 83, 89, 97. The only gap appearing in at least three pairs is 6, and its three pairs are $(67,73),(73,79),(83,89)$. The repeated 73 prevents them from being disjoint. Hence no six-row witness exists at width 200. The same exclusion applies already at width 194.
 
+## Classifying minimal seven-row obstructions with two hits per row
+
+Suppose seven distinct odd row moduli each have exactly two hits in the interval. Associate to each modulus its edge between those hits. Edges are simple and distinct, since their lengths are the row moduli, and the parity of the slots gives a bipartition. The family is minimally deficient if and only if this graph is $K_{3,3}$ with two disjoint edges removed, after omitting unused vertices.
+
+In fact, a minimal obstruction has exactly six occupied slots: at most five would permit at most six distinct edges in a bipartite graph. A bipartition of six occupied slots supporting seven edges has types $2+4$ or $3+3$. A $2+4$ graph with seven edges contains a complete $2+3$ graph and hence a deficient six-row subfamily. In a $3+3$ graph exactly two of the nine possible edges are absent. If they meet, the other two vertices in their common part are adjacent to all three vertices in the opposite part, again giving a six-row obstruction. If the missing edges are disjoint, each part has just one full-degree vertex; no complete $2+3$ subgraph exists. Five or fewer edges cannot be deficient by the bipartite edge bound proved above. This proves the converse as well.
+
+The seven rows at 97 have exactly this shape. The companion file `seven-row-omissions.json` gives all seven distinct six-row matchings in the displayed 200-slot interval, one for each possible omitted prime. The offsets are zero-based. Divisibility, range, and pairwise distinctness have been checked for all 42 retained assignments.
+
 ## Universal upper bounds and earlier cutoffs
 
 The union-mask dynamic program checked **every** prime row selection and phase assignment at width 183 for cutoff 89 and at width 201 for cutoff 97. It expanded 463,855 and 571,090 states, with peak frontiers of 45,237 and 58,374 masks respectively. As described in [the original finite proof](../PrimeWidths.md), for the same mask and remaining rows the highest row count dominates all smaller counts. Every actual translate induces one of the phase choices considered.
