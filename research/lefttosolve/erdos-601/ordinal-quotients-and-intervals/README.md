@@ -133,3 +133,13 @@ For rows of positive finite sizes, every rayless graph has infinitely many pairw
 ## Full-cardinality independent families of finite rows
 
 Every uncountable prescribed set of finite rows in a rayless graph has a subfamily of the same cardinality whose rows are pairwise noninteracting. This holds for singular cardinals of countable cofinality as well. The proof orients crossings with finite outgoing lists. Above ℵ₁ it uses Hajnal’s free-set theorem. At ℵ₁ it applies a countable proper coloring and regularity. For arbitrary positive finite widths, all rayless graphs admit a full-cardinality independent row family exactly when there is at most one row or some fixed size occurs infinitely often. See `FullFiniteRowIndependence.lean`.
+
+## Infinitely many independent rows of arbitrary sizes
+
+For an arbitrary family of row types, every rayless graph contains an infinite subfamily of pairwise noninteracting whole rows exactly when at least one of the following occurs.
+
+- Infinitely many rows are empty.
+- Some positive finite size occurs infinitely often.
+- Some infinite cardinal μ occurs as the size of more than μ⁺ rows.
+
+When the three conditions fail, one rayless graph makes every nonempty row cross every other nonempty row. Its independent families contain at most one nonempty row. For any prescribed family of more than μ⁺ rows of size at most μ, the positive theorem produces a subfamily of the full prescribed cardinality. See `InfiniteIndependentRowProfiles.lean`.
