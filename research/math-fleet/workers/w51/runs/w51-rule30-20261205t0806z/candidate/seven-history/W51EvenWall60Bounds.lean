@@ -51,7 +51,7 @@ theorem surviving_code (all : Chunks 0 4096) {X} (e : Evolves (fun _ => false) X
     Nat.lt_of_lt_of_le (by decide : 15<2^4) (Nat.pow_le_pow_right Nat.zero_lt_two (by omega))
   have bad := present.2
   rw [Nat.testBit_lt_two_pow outside] at bad
-  contradiction
+  exact Bool.noConfusion bad
 
 /-- Upper bound in the sponsor's indexing: index zero here is physical
 depth one, and K=115 includes the entire even observation at 114. -/
@@ -70,7 +70,7 @@ theorem deadline (all : Chunks 0 4096) {X} (e : Evolves (fun _ => false) X)
     of_decide_eq_true h
   have impossible := positive e 115 (by decide) finite black
   rw [empty,Nat.zero_testBit] at impossible
-  contradiction
+  exact Bool.noConfusion impossible
 
 #print axioms surviving_code
 #print axioms deadline

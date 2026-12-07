@@ -1,5 +1,6 @@
 name: W51 complete 60-cell zero-wall certificate
 'on':
+  workflow_dispatch:
   push:
     branches: [research/math-fleet/w51]
     paths:
@@ -7,13 +8,9 @@ name: W51 complete 60-cell zero-wall certificate
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWall60Calibration.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWallSound.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWallCover.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWall60Bounds.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWall60Blocks.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWall60Exact.lean
-      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history/W51EvenWall60Result.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/materialize_even_wall.py
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half/even-wall60-source-bank.json
-      - .github/workflows/w51-even-wall-complete.yml
 permissions:
   contents: read
 concurrency:
