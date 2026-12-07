@@ -18,7 +18,21 @@ Here is a short proof of the value-set formula. The off-diagonal coincidences f(
 
 At p=3 choose r=0. Both N and j³−j are divisible by 3; the integral polynomial f(z)−c has the simple root z≡0 mod 3. At p=2 take r=0 when j is odd and r=1 when j is even. In each case c−6jr²=8v for an integer v. Substitution z=1+4u yields f(z)=8(u+6u²+8u³). The polynomial u+6u²+8u³−v has the simple root u≡v (mod 2), so the required lifts have z≡1 (mod 4). Arbitrarily many finite prime-power conditions combine via the Chinese remainder theorem in r and z; include 2 in the modulus to retain the parity conditions.
 
-The accompanying Lean module proves the explicit polynomial iteration underlying the lifts. If F(z)−t=qpe and 1−aF'(z)=pb for F=Az³+Bz²+Cz, then z′=z−qpae satisfies F(z′)−t=q p²[e b+(3Az+B)q(ae)²−A p q²(ae)³]. The recurrence preserves z modulo p at each step and the choice at stage k is unchanged modulo p^(k+1). The module also proves both small-prime chart identities, the critical-root alternate preimage, and necessity at every divisor. The module also encodes every positive residue test through 320 and the count 94. The field-value count and the full criterion are proved above.
+The accompanying Lean module proves the explicit polynomial iteration underlying the lifts. If F(z)−t=qpe and 1−aF'(z)=pb for F=Az³+Bz²+Cz, then z′=z−qpae satisfies F(z′)−t=q p²[e b+(3Az+B)q(ae)²−A p q²(ae)³]. The recurrence preserves z modulo p at each step and the choice at stage k is unchanged modulo p^(k+1). The module proves both small-prime chart identities, the critical-root alternate preimage and necessity at every divisor. It verifies every positive residue test through 320 and the count 94.
+
+## Lean theorems and verification
+
+The core classification is kernel-checked with Lean 4.33.1. The five modules build in the following order. The exact source, commands, compiler outputs and axiom reports are archived with the worker.
+
+| Module | Checked statement | Immutable verification |
+|---|---|---|
+| `LocalCriterion` | Explicit integral polynomial lifting, both small-prime charts, the finite residue list and its cardinality | `abe2c3c8dbc91cc83932021231172f5716ae906d` under `verification/universal-local-criterion` |
+| `FiniteField` | `cubic_square_exists` over every finite field of characteristic different from three. The Lean proof bounds collisions using an explicit conic parametrization and counts fibers by 4k≤k²+4. | `ff1450b9d2d3b574922cd9ae1e5a966083f0af7b` under `verification/all-finite-fields-cubic` |
+| `Equivalence` | `integral_prime_powers_iff` for every n,j,p, with the prescribed parity at 2 | `b5f9cba5a6fd46e609f9c905f6c4f34f182b14d8` |
+| `AllModuli` | `single_modulus_iff` equates one cubic root test modulo nonzero j to solvability at every positive modulus in the original integer-valued pyramidal coordinates | `2d2fa3bf3c3da5c080ab57be4ded0c5c893bc53e` |
+| `Window` | `signed_320` classifies both signs by the 94-element list, and `zero_excluded` treats j=0 | `7ce667f31a25b9df4cbbe15e144f50cb6e519e9f` |
+
+The final three receipts reside in `verification/unbounded-local-criteria/<module>`. The real-place existence, exact classical cubic image cardinality and Chebotarev density argument are given in the written proof. The 641 global exclusions use the separate arithmetic descent ledger under `research/fixed-sum-descent/frontier320`.
 
 ## Density and the 8782 audit
 
