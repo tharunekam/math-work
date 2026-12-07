@@ -1,0 +1,9 @@
+# Three-leaf light-star cubic residue obstruction
+
+For a center a and leaves b,c,d, if the spoke squared lengths coincide at t, write u=D(b,c), v=D(b,d), w=D(c,d). The doubled anchored Gram determinant equals 2[t(2uv+2uw+2vw-u²-v²-w²)-uvw]. It vanishes in the real plane. Cancel two before reduction and descend via the injective label-ring embedding, so the cubic identity survives every ring map, including characteristic two. If the three spokes lie in one coarse class of at most N edges, fewer than two exact rare labels would force them equal. A violation of the cubic in any residue ring proves two rare labels. If the reduced radius OR discriminant is zero but every chord is nonzero in a residue field, the cubic is nonzero.
+
+Conditional only; no guarantee of a witness, no canonical filing, no claim of independent asymptotic solution. Replay enumerates all 5-, 6-, 7-subsets of a 4×4 grid with six coarse moduli and five residue primes. Extra counts compare the same coarse map with elementary light-class counting, not all previous geometric criteria. No kernel result yet.
+
+Replay: {"configurations":23816,"stars":2169440,"physicalDetChecks":2169440,"factorChecks":2169440,"equalSpokeChecks":19072,"lightStars":223480,"residueViolations":407412,"zeroRadiusOrDeltaViolations":66313,"certificates":21998,"extraOverLightCount":72,"failures":0}
+
+Ownership: STATE updated 15:38:24Z and operations blob b5e10f42793b81efaf7cdeac243a656e7af2eb81; generation 2 foreground expires 16:46:02Z. Legacy blob dc5aaa2767f7e41ea322520ac005380ab502a030. No lease mutations. Native 47846085369, 47834546403, 47835213821, 47848586985, 47854742694 queued; first three log requests returned BlobNotFound. PRs 198111 and 206831 open; W116 five exact fork blobs match manifest by immutable compare. W116 hold stays. Signed pages and pending endpoint inaccessible. No filing.
