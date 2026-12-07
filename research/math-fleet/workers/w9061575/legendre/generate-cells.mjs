@@ -44,14 +44,13 @@ let proof=renderCells(rows,cells,read("Solution.lean")).source;
 if(fixed)proof=proof.replace("import CellRank","import FixedRank")
   .replaceAll("Machine.checkedChild cellPi","Machine.checkedFixedChild fixedCellPi")
   .replaceAll("rank_from_cells","rank_from_fixed_cells");
-if(fixed && !short)
+if(fixed)
   proof=proof.replace(/(rank_from_fixed_cells d\d+ \d+ \d+ \d+ )\(by decide \+kernel\)/g, "$1(by norm_num1)");
 if(short){
   proof=proof.replace("import FixedRank","import ShortRank")
-    .replace("open OMA.S_oeis_a257926","open OMA.S_oeis_a257926 ShortPi CommonPrimeTest")
+    .replace("open OMA.S_oeis_a257926","open OMA.S_oeis_a257926 ShortPi")
     .replaceAll("fixedCellPi","inclusive")
-    .replace(/rank_from_fixed_cells (d\d+) (\d+) (\d+) (\d+) \(by decide \+kernel\)/g,
-      "rank_from_short_cells $1 $2 $3 $4 (certify $3 (by decide +kernel))");
+    .replaceAll("rank_from_fixed_cells","rank_from_short_cells");
   const options="set_option maxRecDepth 32768\nset_option maxHeartbeats 0\n\n";
   proof=proof.replace(options,"").replace(/^private def d\d+ \(j : ℕ\) : ℕ :=/m, header=>options+header);
 }

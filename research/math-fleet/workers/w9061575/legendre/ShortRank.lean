@@ -1,6 +1,5 @@
 import FixedRank
 import ShortPi
-import CommonPrimeTest
 
 namespace A257926Finite.Legendre
 
