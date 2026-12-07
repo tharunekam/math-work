@@ -1,0 +1,42 @@
+{
+  "problem": "oeis-a117547",
+  "upstream_pr": 121408,
+  "merged_main": "0c5d6b10cedd60298d3a6c73a1fca36a449b61eb",
+  "formal_statement_blob": "0cceed1128815d6c07c197dd8e87c888cdde35ef",
+  "original_proof_blob": "457ab28600f8b8555ff48af966885ffbe0261775",
+  "rechecked_main": "ebe92f25d4dfa0bcc7c365c3b9db0f980e670b95",
+  "rechecked_proof_blob": "457ab28600f8b8555ff48af966885ffbe0261775",
+  "oeis_text_commit": "071d4fe45d9e0b64ea357e451e5d228e0c70315e",
+  "oeis_text_blob": "258eb64a79b9144975b8f97907f85e456dcc7e61",
+  "oeis_url": "https://github.com/oeis/oeisdata/blob/071d4fe45d9e0b64ea357e451e5d228e0c70315e/seq/A117/A117547.seq",
+  "checks": {
+    "termCount": 24,
+    "recurrenceIndices": [
+      6,
+      24
+    ],
+    "seriesIndices": [
+      0,
+      24
+    ],
+    "directRange": [
+      0,
+      100000
+    ],
+    "direct": [
+      0,
+      2,
+      11,
+      12,
+      70,
+      408,
+      2378,
+      13860,
+      80782
+    ]
+  },
+  "indexing": "The OEIS offset is one. The Lean definition Nat.nth isTerm (n-1) therefore has a(1)=0. At every recurrence index n>5, both natural indices n-1 and n-2 are positive. The subtraction of sequence values is in the integers.",
+  "series": "The denominator 1-6X+X^2 has constant coefficient one and is a unit in Z[[X]]. The cross-multiplied Lean identity therefore expresses the specified rational generating function. The explicit zero coefficient at index zero gives the same offset as the OEIS formula.",
+  "credit": "The original PR was refreshed and merged. Left to Solve records the earlier mathematical closure through a reduction by @shunendo181-boop with @deronekokitakami-sudo. Its statement-review status is separate from this reproducible arithmetic check.",
+  "scope": "Formal target and finite cross-check of the source. No assertion of novelty, priority or independent community confirmation."
+}
