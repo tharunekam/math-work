@@ -1,0 +1,273 @@
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Data.Nat.Nth
+import Mathlib.Data.Set.Finite.Lattice
+import Mathlib.Data.Prod.Lex
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+
+
+namespace OrdinalRay
+
+universe u
+
+def HasRay {V : Type u} (G : SimpleGraph V) : Prop :=
+  ∃ f : ℕ → V, Function.Injective f ∧ ∀ n, G.Adj (f n) (f (n + 1))
+
+end OrdinalRay
+
+#print axioms OrdinalRay.HasRay
+
+
+namespace OrdinalRay
+
+open SimpleGraph
+
+/-- A chain of finite simple path segments on mutually disjoint vertex
+sets can be concatenated to a ray. Every segment includes its endpoints;
+a segment containing just one vertex is allowed. -/
+theorem hasRay_of_path_segments {V : Type} (G : SimpleGraph V)
+    (last : ℕ → ℕ) (point : ℕ → ℕ → V)
+    (unique : ∀ i j a b, a ≤ last i → b ≤ last j →
+      point i a = point j b → i = j ∧ a = b)
+    (inside : ∀ n k, k < last n → G.Adj (point n k) (point n (k+1)))
+    (cross : ∀ n, G.Adj (point n (last n)) (point (n+1) 0)) : HasRay G := by
+  let step (p : ℕ × ℕ) := if p.2 < last p.1 then (p.1,p.2+1) else (p.1+1,0)
+  let loc : ℕ → ℕ × ℕ := Nat.rec (0,0) (fun _ p => step p)
+  have next (n : ℕ) : loc (n+1) = step (loc n) := rfl
+  have bound (n : ℕ) : (loc n).2 ≤ last (loc n).1 := by
+    induction n with
+    | zero => exact Nat.zero_le _
+    | succ n _ =>
+      rw [next]
+      unfold step
+      split
+      · exact Nat.succ_le_of_lt ‹_›
+      · exact Nat.zero_le _
+  have increasing : StrictMono (fun n => toLex (loc n)) := by
+    apply strictMono_nat_of_lt_succ
+    intro n
+    change Prod.Lex (· < ·) (· < ·) (loc n) (loc (n+1))
+    rw [next]
+    generalize loc n = p
+    obtain ⟨a,b⟩ := p
+    dsimp [step]
+    split
+    · exact Prod.Lex.right _ (Nat.lt_succ_self _)
+    · exact Prod.Lex.left _ _ (Nat.lt_succ_self _)
+  refine ⟨fun n => point (loc n).1 (loc n).2,?_,?_⟩
+  · intro i j eq
+    obtain ⟨h,k⟩ := unique _ _ _ _ (bound i) (bound j) eq
+    exact increasing.injective (congrArg toLex (Prod.ext h k))
+  · intro n
+    change G.Adj (point (loc n).1 (loc n).2) (point (loc (n+1)).1 (loc (n+1)).2)
+    rw [next]
+    generalize h : loc n = p
+    obtain ⟨a,b⟩ := p
+    have hb : b ≤ last a := by simpa [h] using bound n
+    dsimp [step]
+    split
+    · exact inside a b ‹_›
+    · have : b = last a := by omega
+      simpa only [this] using cross a
+
+end OrdinalRay
+
+#print axioms OrdinalRay.hasRay_of_path_segments
+
+
+namespace OrdinalRay
+
+open SimpleGraph
+
+/-- Lifting a ray of distinct rows only requires a within-row connection
+between its incoming and outgoing endpoints. The connecting finite paths
+may have unbounded lengths. -/
+theorem hasRay_of_linked_rows {I V : Type} (G : SimpleGraph (I ×ₗ V))
+    (row : ℕ → I) (inj : Function.Injective row) (enter leave : ℕ → V)
+    (connected : ∀ n, (G.comap (fun x : V => toLex (row n,x))).Reachable (enter n) (leave n))
+    (cross : ∀ n, G.Adj (toLex (row n,leave n)) (toLex (row (n+1),enter (n+1)))) :
+    HasRay G := by
+  classical
+  let P (n : ℕ) := (connected n).some.toPath
+  let w (n : ℕ) : (G.comap (fun x : V => toLex (row n,x))).Walk (enter n) (leave n) := (P n).val
+  apply hasRay_of_path_segments G (fun n => (w n).length)
+    (fun n k => toLex (row n,(w n).getVert k))
+  · intro i j a b ha hb eq
+    have ij : i = j := inj (congrArg (fun v : I ×ₗ V => (ofLex v).1) eq)
+    subst j
+    exact ⟨rfl,(P i).property.getVert_injOn ha hb
+      (congrArg (fun v : I ×ₗ V => (ofLex v).2) eq)⟩
+  · intro n k hk
+    exact (w n).adj_getVert_succ hk
+  · intro n
+    simpa only [Walk.getVert_length,Walk.getVert_zero] using cross n
+
+end OrdinalRay
+
+#print axioms OrdinalRay.hasRay_of_linked_rows
+
+
+namespace OrdinalRay
+
+universe u
+
+/-- One cell of a finite colouring of an infinite subset of the natural numbers is infinite. -/
+theorem infinite_colour_cell {C : Type u} [Finite C] (S : Set ℕ) (large : S.Infinite)
+    (colour : ℕ → C) : ∃ c : C, {n : ℕ | n ∈ S ∧ colour n = c}.Infinite := by
+  classical
+  by_contra h
+  have small (c : C) : {n : ℕ | n ∈ S ∧ colour n = c}.Finite := by
+    by_contra hc
+    exact h ⟨c, hc⟩
+  apply large
+  apply (Set.finite_iUnion small).subset
+  intro n hn
+  exact Set.mem_iUnion.mpr ⟨colour n, hn, rfl⟩
+
+/-- Infinite Ramsey for pairs with an arbitrary finite palette. The entries of each pair
+are read in subsequence order, so no symmetry assumption on the array is needed. -/
+theorem homogeneous_pairs {C : Type u} [Finite C] (colour : ℕ → ℕ → C) :
+    ∃ (f : ℕ → ℕ) (c : C), Function.Injective f ∧
+      ∀ i j, i < j → colour (f i) (f j) = c := by
+  classical
+  let Reservoir := {S : Set ℕ // S.Infinite}
+  let point (S : Reservoir) := S.property.nonempty.choose
+  have mem (S : Reservoir) : point S ∈ S.val := S.property.nonempty.choose_spec
+  let tail (S : Reservoir) := S.val \ {point S}
+  have large (S : Reservoir) : (tail S).Infinite :=
+    S.property.sdiff (Set.finite_singleton _)
+  let key (S : Reservoir) := (infinite_colour_cell (tail S) (large S) (colour (point S))).choose
+  let next (S : Reservoir) : Reservoir :=
+    ⟨{n | n ∈ tail S ∧ colour (point S) n = key S},
+      (infinite_colour_cell (tail S) (large S) (colour (point S))).choose_spec⟩
+  let seq : ℕ → Reservoir := Nat.rec ⟨Set.univ, Set.infinite_univ⟩ (fun _ S => next S)
+  have nested : Antitone (fun i => (seq i).val) := by
+    apply antitone_nat_of_succ_le
+    intro i n hn
+    change n ∈ (next (seq i)).val at hn
+    exact hn.1.1
+  have later (i j : ℕ) (ij : i < j) : point (seq j) ∈ (next (seq i)).val :=
+    nested (Nat.succ_le_of_lt ij) (mem (seq j))
+  have apart (i j : ℕ) (ij : i < j) : point (seq i) ≠ point (seq j) := by
+    intro eq
+    exact (later i j ij).1.2 (Set.mem_singleton_iff.mpr eq.symm)
+  obtain ⟨c, hc⟩ := infinite_colour_cell Set.univ Set.infinite_univ (fun i => key (seq i))
+  let inds := Nat.nth (fun i => i ∈ (Set.univ : Set ℕ) ∧ key (seq i) = c)
+  have inc : StrictMono inds := Nat.nth_strictMono hc
+  have same (i : ℕ) : key (seq (inds i)) = c := (Nat.nth_mem_of_infinite hc i).2
+  refine ⟨fun i => point (seq (inds i)), c, ?_, ?_⟩
+  · intro i j eq
+    rcases lt_trichotomy i j with h | h | h
+    · exact (apart _ _ (inc h) eq).elim
+    · exact h
+    · exact (apart _ _ (inc h) eq.symm).elim
+  · intro i j h
+    exact (later _ _ (inc h)).2.trans (same i)
+
+end OrdinalRay
+
+#print axioms OrdinalRay.infinite_colour_cell
+#print axioms OrdinalRay.homogeneous_pairs
+
+
+namespace OrdinalRay
+
+open Set Ordinal SimpleGraph
+
+/-- Two distinct rows interact when an edge of the original graph runs
+between them. The vertices witnessing different interactions may differ. -/
+def rowInteraction {I V : Type} (G : SimpleGraph (I ×ₗ V)) : SimpleGraph I where
+  Adj i j := i ≠ j ∧ ∃ x y : V, G.Adj (toLex (i,x)) (toLex (j,y))
+  symm := ⟨fun _ _ ⟨ne, x, y, edge⟩ => ⟨ne.symm, y, x, edge.symm⟩⟩
+  loopless := ⟨fun _ h => h.1 rfl⟩
+
+end OrdinalRay
+#print axioms OrdinalRay.rowInteraction
+
+
+namespace OrdinalRay
+
+open SimpleGraph Set
+
+/-- An endpoint of an edge to a different row. -/
+def RowEndpoint {I V : Type} (G : SimpleGraph (I ×ₗ V)) (i : I) (x : V) : Prop :=
+  ∃ j : I, j ≠ i ∧ ∃ y : V, G.Adj (toLex (i,x)) (toLex (j,y))
+
+/-- The external endpoints of the row are covered by at most k+1 connected
+components. Labels on other vertices have no bearing on the condition. -/
+def PortClasses {I V : Type} (G : SimpleGraph (I ×ₗ V)) (i : I) (k : ℕ) : Prop :=
+  ∃ color : V → Fin (k+1), ∀ x y, RowEndpoint G i x → RowEndpoint G i y →
+    color x = color y → (G.comap (fun z : V => toLex (i,z))).Reachable x y
+
+/-- A clique of interacting rows with a uniform finite bound on the number
+of components needed for the external endpoints forces an actual ray.
+Color the two ends of each crossing and pass to a homogeneous subsequence.
+Alternate low and high indices so both endpoints used within an intermediate
+row have the same color, even if the two colors on a crossing are different. -/
+theorem hasRay_of_finitely_many_port_classes {I V : Type} (G : SimpleGraph (I ×ₗ V))
+    (r : ℕ → I) (inj : Function.Injective r)
+    (clique : ∀ i j, i < j → (rowInteraction G).Adj (r i) (r j))
+    (k : ℕ) (classes : ∀ n, PortClasses G (r n) k) : HasRay G := by
+  classical
+  choose color connect using classes
+  have edge (i j : ℕ) (ne : i ≠ j) :
+      ∃ x y : V, G.Adj (toLex (r i,x)) (toLex (r j,y)) := by
+    rcases lt_or_gt_of_ne ne with h | h
+    · exact (clique i j h).2
+    · exact ((clique j i h).symm).2
+  let defaultPoint := (edge 0 1 (by decide)).choose
+  have choosePair (i j : ℕ) : ∃ x y : V, i ≠ j → G.Adj (toLex (r i,x)) (toLex (r j,y)) := by
+    by_cases ne : i ≠ j
+    · obtain ⟨x,y,h⟩ := edge i j ne
+      exact ⟨x,y,fun _ => h⟩
+    · exact ⟨defaultPoint,defaultPoint,fun h => (ne h).elim⟩
+  choose first last crossed using choosePair
+  obtain ⟨f,c,distinct,mono⟩ := homogeneous_pairs
+    (fun i j => (color i (first i j),color j (last i j)))
+  let row (a : ℕ) := r (f a)
+  let port (a b : ℕ) := if a < b then first (f a) (f b) else last (f b) (f a)
+  have increasing_edge (a b : ℕ) (h : a < b) :
+      G.Adj (toLex (row a,port a b)) (toLex (row b,port b a)) := by
+    simpa [row,port,h,not_lt.mpr h.le] using crossed (f a) (f b) (distinct.ne h.ne)
+  have linked (a b : ℕ) (ne : a ≠ b) : G.Adj (toLex (row a,port a b)) (toLex (row b,port b a)) := by
+    rcases lt_or_gt_of_ne ne with h | h
+    · exact increasing_edge a b h
+    · exact (increasing_edge b a h).symm
+  have external (a b : ℕ) (ne : a ≠ b) : RowEndpoint G (row a) (port a b) :=
+    ⟨row b,(inj.comp distinct).ne ne.symm,port b a,linked a b ne⟩
+  have tag (a b : ℕ) (ne : a ≠ b) : color (f a) (port a b) = if a < b then c.1 else c.2 := by
+    rcases lt_or_gt_of_ne ne with h | h
+    · simpa [port,h] using congrArg Prod.fst (mono a b h)
+    · simpa [port,not_lt.mpr h.le] using congrArg Prod.snd (mono b a h)
+  let z (n : ℕ) := if n % 2 = 0 then n else n+2
+  have zi : Function.Injective z := by
+    intro a b h
+    dsimp only [z] at h
+    split_ifs at h <;> omega
+  have sameSide (n : ℕ) : z (n+1) < z n ↔ z (n+1) < z (n+2) := by
+    dsimp only [z]
+    split_ifs <;> omega
+  let enter (n : ℕ) : V := Nat.casesOn n (port (z 0) (z 1)) (fun t => port (z (t+1)) (z t))
+  let leave (n : ℕ) := port (z n) (z (n+1))
+  apply hasRay_of_linked_rows G (fun n => row (z n)) ((inj.comp distinct).comp zi) enter leave
+  · intro n
+    cases n with
+    | zero => exact SimpleGraph.Reachable.refl _
+    | succ n =>
+      have back : z (n+1) ≠ z n := zi.ne (by omega)
+      have front : z (n+1) ≠ z (n+2) := zi.ne (by omega)
+      apply connect (f (z (n+1))) _ _ (external _ _ back) (external _ _ front)
+      rw [tag _ _ back,tag _ _ front]
+      by_cases lt : z (n+1) < z n
+      · simp [lt,(sameSide n).mp lt]
+      · have other : ¬ z (n+1) < z (n+2) := fun h => lt ((sameSide n).mpr h)
+        simp [lt,other]
+  · intro n
+    exact linked _ _ (zi.ne (by omega))
+
+end OrdinalRay
+
+#print axioms OrdinalRay.RowEndpoint
+#print axioms OrdinalRay.PortClasses
+#print axioms OrdinalRay.hasRay_of_finitely_many_port_classes
+
+#eval Lean.versionString
