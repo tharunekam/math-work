@@ -9,7 +9,7 @@
   "phase": "research",
   "official_checked": false,
   "merged": false,
-  "updated_at": "2026-12-07T00:56:24.945491+00:00",
+  "updated_at": "2026-12-07T01:23:14.448651+00:00",
   "statement": "∃ k : ℕ, 0 < k ∧ ¬ (k ^ 4 + 1).Prime ∧ 3 ^ (k ^ 4) ≡ 1 [MOD k ^ 4 + 1]",
   "scope": "Resolve the full existence assertion (or its exact negation) for a composite k⁴+1 that is a base-3 Fermat pseudoprime.",
   "next_action": "Apply the prime-order restrictions beyond 700 and continue the unrestricted witness search.",
@@ -624,6 +624,32 @@
     "expected_sha256": "233cbedbcf25dab7aed6837c278cd58e962bf1db1ccbdf5c513956061e45c2ac",
     "source": "ProperOrderDivisorObstruction.lean",
     "goal": "ProperOrderDivisorObstructionExpected.lean",
+    "original_root_verdict": null
+  },
+  "dyadic_prime_multiplier": {
+    "multipliers": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "parameter": "every odd prime ell",
+    "composite_modulus": "ell coprime to phi(N); the full Fermat test for any base is equivalent to exponent u^4",
+    "eight_fold": "N divides 3^4096-1 in full",
+    "remaining_eight_fold_orders": [
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "unrestricted_divisors_checked_at_256": 4096,
+    "unrestricted_passing_parameters_all_prime": [
+      1,
+      2,
+      4
+    ],
+    "math": "arithmetic/dyadic-prime-multiplier/theorem.md",
+    "receipt": "arithmetic/dyadic-prime-multiplier/replay.json",
     "original_root_verdict": null
   }
 }
