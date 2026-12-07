@@ -45,11 +45,21 @@ def main(source,certs,packet):
             if memo[f]:adj.add(v)
         edges[u]=adj
     rows=json.loads(gzip.decompress(packet.read_bytes()))
+    if any('extra' in r for r in rows):
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('local_conditional',certs/'verify-pole-298-local-conditional.py')
+        local=importlib.util.module_from_spec(spec);spec.loader.exec_module(local)
+    qtable=np.memmap(source/'rows.u16',dtype='<u2',mode='r',shape=(n,len(original['mixture']),16))
+    jm={r['ray']:r for r in joint['cases']}
+    conditional=0; conditional_positions=0
     total=0; mixed=0; inherited=0; size=[]
     for row in rows:
-        i=row['ray'];ids=row['generators']; proof=row['proof']
+        i=row['ray'];ids=row['generators']; proof=row.get('proof',{})
         assert i in remaining and ids==sorted(edges[i]|{i})
-        if 'hull' in proof:
+        if 'extra' in row:
+            conditional_positions+=local.conditional_corner(ids,row['extra'],V,G,original,qtable,ref,base,jm)
+            conditional+=1
+        elif 'hull' in proof:
             assert set(ids)<=hulls[proof['hull']];inherited+=1
         else:
             mass=W[ids].astype(object);w=V[ids]
@@ -63,10 +73,12 @@ def main(source,certs,packet):
         size.append(len(ids));remaining.remove(i)
         for j in edges[i]&remaining:
             edges[j].update(edges[i]-{j});edges[j].remove(i)
-    return dict(original=len(V),strict_full_dimensional_generators=len(hull),
+    out=dict(original=len(V),strict_full_dimensional_generators=len(hull),
                 initial_omitted=n-len(hull),successive_corner_sectors=len(rows),
                 inherited_sectors=inherited,physical_tickets=total,
                 physical_polarizations=mixed,largest_sector=max(size),remaining=len(remaining))
+    if conditional:out.update(conditional_sectors=conditional,conditional_pairs_and_diagonals=conditional_positions)
+    return out
 
 
 if __name__=='__main__':
