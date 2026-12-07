@@ -65,7 +65,8 @@ private theorem prefix_exact {T : Finset ℕ} {n d last sp : ℕ} {ts : List ℕ
     (allowed : Allowed T) (fixed : T.filter (·≤1531) = Base) (hi : SharpCheck.Inv T n d ts last sp)
     (lo : 1531 ≤ last) (hl : last ∈ ts) (ratio : (n:ℚ)/d = TernarySupport.weight (insert last Base)) :
     Exact T last := by
-  symm
+  change T.filter (·≤last) = insert last Base
+  apply Eq.symm
   apply weight_subset_eq
   · refine Finset.insert_subset (Finset.mem_filter.mpr ⟨member hi hl,le_rfl⟩) ?_
     intro x hx
