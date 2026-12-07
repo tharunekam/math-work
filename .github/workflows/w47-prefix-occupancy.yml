@@ -1,0 +1,46 @@
+name: W47 exact Fibonacci prefix occupancy
+on:
+  push:
+    branches: [verification/w47-proth-rectangles]
+    paths: ['.github/workflows/w47-prefix-occupancy.yml']
+permissions:
+  contents: read
+concurrency:
+  group: w47-prefix-occupancy
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: be6056c9391c1151960fb0c9d963a8bd5b9969f8
+          persist-credentials: false
+      - name: Install exact Lean
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y elan; fi
+          elan toolchain install leanprover/lean4:v4.33.1
+      - name: Check the original finite bounds and every generated proof
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/research/math-fleet/workers/w47/runs/a154258"
+          sub="$root/consecutive-shifts/prefix-maximum"
+          out="$RUNNER_TEMP/prefix-check"
+          mkdir -p "$out"
+          python3 "$sub/check_prefix_maximum.py" > "$out/finite-maxima.json"
+          for budget in 4 5 6; do python3 "$sub/finite_prime_packing.py" "$budget" > "$out/packing-$budget.jsonl"; done
+          python3 "$sub/verify_prefix.py" --source "$root" --source-commit be6056c9391c1151960fb0c9d963a8bd5b9969f8 --out "$out" --jobs 2
+      - name: Capture exact logs and partial or complete receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-prefix-occupancy-stock
+          path: |
+            ${{ runner.temp }}/prefix-check/*.json
+            ${{ runner.temp }}/prefix-check/*.jsonl
+            ${{ runner.temp }}/prefix-check/*.log
+          if-no-files-found: warn
