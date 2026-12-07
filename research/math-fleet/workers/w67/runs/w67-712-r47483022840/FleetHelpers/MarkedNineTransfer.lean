@@ -697,6 +697,17 @@ private theorem allOfMember {α : Type} {p : α → Bool} {items : List α} {x :
     · simpa [same] using yes.1
     · exact ih yes.2 rest
 
+theorem classifiedLinkRecord (parent : Nat) (within : parent < 3)
+    (x : Nat → Nat) (total : totalLinks x = 17)
+    (bounded : ∀ i, i < 27 → x i ≤ 1)
+    (legal : ∀ t ∈ faces parent, faceCosts x t ≤ 2) : ∃ (r : Nat × List Nat × Nat × List Nat),
+    r ∈ eightToNine ∧ r.1 = parent ∧ newLink x = r.2.1 := by
+  have splitCases : parent = 0 ∨ parent = 1 ∨ parent = 2 := by omega
+  rcases splitCases with rfl | rfl | rfl
+  · exact branch1 x total bounded legal
+  · exact branch2 x total bounded legal
+  · exact branch3 x total bounded legal
+
 theorem classifiedLift (parent : Nat) (within : parent < 3)
     (x : Nat → Nat) (total : totalLinks x = 17)
     (bounded : ∀ i, i < 27 → x i ≤ 1)
@@ -726,5 +737,6 @@ theorem classifiedLift (parent : Nat) (within : parent < 3)
       simpa [second, po, pn, eqLink] using checked
 
 #print axioms allOldTriangleConstraints
+#print axioms classifiedLinkRecord
 #print axioms classifiedLift
 end FleetHelpers.MarkedNineTransfer
