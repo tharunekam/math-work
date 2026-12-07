@@ -30,7 +30,7 @@ function direct(N) {
     earlier_prefix_comparisons:N*(N+1)/2,first_boundary_comparisons:N};
 }
 const result={direct:direct(1500),screens:[]};
-for(const [K,logP] of [[23,18],[26,21],[27,23]]){
+for(const [K,logP] of [[23,18],[26,21],[27,23],[30,25]]){
   const a=census(K,2**logP),b=packed(K,logP);
   assert.deepEqual(a,b);
   result.screens.push(a);
