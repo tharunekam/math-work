@@ -1,0 +1,203 @@
+name: Stock Erdős 107 geometry verification on macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-erdos107-two-macos.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    name: Stock checker on ${{ matrix.worker }} clean commit
+    runs-on: macos-15
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - worker: "w874"
+            number: 2
+            source: "a88d967e91acff70640ff0501e5ba18cafbf6219"
+            base: "c0ed9200316ba1e5d59b4ce03192a1894ddf8a02"
+            head: "e0f252c71868f3de42b44441a2f2c5d1bed46cb1"
+            tree: "d07a34aa445096345f89167553320cf8d4c2fdbf"
+            blob: "6674c8aee27b0a9c9e9ec54b75d38c6aa31ff3b6"
+            digest: "e0f7eff406e3123efa579dc7e203e1aff2e96a4fe8abb3eee97cfb07facdecc5"
+            date: "2026-12-06T22:03:00Z"
+            message: "Prove Erdos 107 sixteen-point case H2"
+          - worker: "w875"
+            number: 3
+            source: "1b97a415c46afb573d07794ad42009c043cdd85f"
+            base: "c0ed9200316ba1e5d59b4ce03192a1894ddf8a02"
+            head: "8e27f1a4730f6741add68d0499982b2f88078de7"
+            tree: "c1a2e481139111167498c6e25f5a3221b78ff3ef"
+            blob: "190c7e52101271ec1ff15f4e9aa55e2f92e9cf3f"
+            digest: "4bbdb2297975479883cc49ccd6a5d6fd26f73d852c1927157f62256ffc96aa2a"
+            date: "2026-12-06T22:03:00Z"
+            message: "Prove Erdos 107 sixteen-point case H3"
+    env:
+      PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H2.R1.H1.R1.H${{ matrix.number }}
+      SOURCE_DIR: research/math-fleet/workers/${{ matrix.worker }}
+      EXPECTED_BLOB: ${{ matrix.blob }}
+      EXPECTED_SHA256: ${{ matrix.digest }}
+      EXPECTED_HEAD: ${{ matrix.head }}
+      EXPECTED_TREE: ${{ matrix.tree }}
+      CLEAN_DATE: ${{ matrix.date }}
+      CLEAN_MESSAGE: ${{ matrix.message }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ matrix.source }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: ${{ env.SOURCE_DIR }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ matrix.base }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prepare GNU command-line tools for the unchanged stock scripts
+        run: |
+          set -euo pipefail
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew install coreutils gnu-tar zstd bash
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix gnu-tar)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "$(brew --prefix bash)/bin" >> "$GITHUB_PATH"
+      - name: Prepare exactly one file above canonical main
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          mkdir -p ../results proofs
+          git rev-parse HEAD > ../results/upstream-base
+          git -C ../evidence rev-parse HEAD > ../results/worker-head
+          target="proofs/$PROBLEM.lean"
+          test "$(git ls-tree HEAD -- "$target" | wc -l)" -eq 0
+          cp "../evidence/$SOURCE_DIR/$target" "$target"
+          sha256sum "$target" | tee ../results/proof-sha256
+          test "$(git hash-object "$target")" = "$EXPECTED_BLOB"
+          echo "$EXPECTED_SHA256  $target" | sha256sum --check --strict
+          parent="reductions/${PROBLEM%.*}.lean"
+          test "$(git rev-parse "HEAD:$parent")" = 74967d26e32a29e4d27f9740ee49e2b831827184
+          git add --sparse -- "$target"
+          export GIT_AUTHOR_DATE="$CLEAN_DATE"
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          git -c user.name="Math fleet verifier" -c user.email="math-fleet@users.noreply.github.com" commit -m "$CLEAN_MESSAGE"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          git rev-parse HEAD > ../results/tested-commit
+          git diff-tree --no-commit-id --name-status -r HEAD > ../results/diff
+          test "$(cat ../results/diff)" = "$(printf 'A\t%s' "$target")"
+          python3 -I tools/proof_checkout.py "$target"
+          python3 -I tools/lint.py "$target" data/catalog.json | tee ../results/lint.json
+          test "$(git -C ../formal rev-parse HEAD)" = "$(python3 -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')"
+      - name: Install the release required by the pinned catalog
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          case "$(uname -m)" in
+            arm64)  distribution=lean-4.33.1-darwin_aarch64
+                    digest=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;
+            x86_64) distribution=lean-4.33.1-darwin
+                    digest=93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf ;;
+            *) exit 1 ;;
+          esac
+          tarball="$RUNNER_TEMP/$distribution.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$distribution.tar.zst"
+          echo "$digest  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/$distribution/bin:$PATH"
+          echo "$RUNNER_TEMP/$distribution/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Archive original clean inputs and lint before starting the kernel
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pinned-${{ matrix.worker }}-macos-stock-inputs
+          path: |
+            results/upstream-base
+            results/worker-head
+            results/proof-sha256
+            results/tested-commit
+            results/diff
+            results/lint.json
+            results/lean-version
+          if-no-files-found: error
+      - name: Run upstream compiler, signature guard and axiom audit
+        working-directory: checker
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+          OMA_FC: ${{ github.workspace }}/formal
+        run: |
+          set -euo pipefail
+          target="proofs/$PROBLEM.lean"
+          echo "bash tools/check.sh $target ../results/verdict.json" > ../results/command
+          rc=0
+          set +e
+          bash tools/check.sh "$target" ../results/verdict.json 2>&1 | tee ../results/check.stdout
+          rc=${PIPESTATUS[0]}
+          set -e
+          if test "$rc" -eq 2 && python3 - <<'PYRETRY'
+          import json
+          from pathlib import Path
+          result = Path("../results/verdict.json")
+          if not result.is_file():
+              raise SystemExit(1)
+          verdict = json.loads(result.read_text())
+          raise SystemExit(0 if verdict.get("verdict") == "fault"
+                           and verdict.get("reason", "").startswith("could not build imported module ") else 1)
+          PYRETRY
+          then
+            cp ../results/verdict.json ../results/initial-verdict.json
+            cp ../results/check.stdout ../results/initial-check.stdout
+            echo "$rc" > ../results/initial-check.exit
+            module=$(python3 -c 'import json; print(json.load(open("../results/lint.json"))["imports"])')
+            echo "lake build $module" > ../results/ancestor-command
+            build_rc=0
+            (cd ../formal && timeout 3600 lake build "$module") > ../results/ancestor.stdout 2>&1 || build_rc=$?
+            echo "$build_rc" > ../results/ancestor.exit
+            if test "$build_rc" -eq 0; then
+              rc=0
+              set +e
+          bash tools/check.sh "$target" ../results/verdict.json 2>&1 | tee ../results/check.stdout
+          rc=${PIPESTATUS[0]}
+          set -e
+            fi
+          fi
+          cat ../results/check.stdout
+          echo "$rc" > ../results/check.exit
+          cat ../results/verdict.json
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          import json, os
+          v=json.load(open("../results/verdict.json"))
+          expected="OMA.R_" + os.environ["PROBLEM"].rsplit(".",1)[0].replace(".","_") + "." + os.environ["PROBLEM"].rsplit(".",1)[1]
+          assert v["ok"] and v["verdict"]=="accepted" and v["polarity"]=="proof"
+          assert v["target"]==expected and v["file"]=="proofs/"+os.environ["PROBLEM"]+".lean"
+          PY
+      - name: Record the observed checker job result
+        if: always()
+        env:
+          CHECK_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p results
+          echo "$CHECK_STATUS" > results/job-outcome
+      - name: Archive results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-${{ matrix.worker }}-macos-stock-receipt
+          path: results/
+          if-no-files-found: warn
