@@ -1,0 +1,33 @@
+name: W102 conditional native host selections
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native/requests/*.json'
+permissions:
+  contents: write
+concurrency:
+  group: w102-specimen323-conditional-native-36
+  cancel-in-progress: false
+jobs:
+  solve:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102 323 native compatibility]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/constructions
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323
+      - name: Rebuild signed incidence masks and continue native selections
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SCOPE: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/bare-after-39/ambient-mining/signed-pencil-41/conditional-membership/translated-work/deeper-equations/native
+        run: |
+          set -eu
+          mapfile -t requests < <(git diff-tree --no-commit-id --diff-filter=A --name-only -r HEAD -- "$SCOPE/requests/*.json")
+          test "${#requests[@]}" -eq 1
+          python3 "$SCOPE/advance-conditional-rosters.py" "${requests[0]}" "$RUNNER_TEMP/w102-323-conditioned-native"
