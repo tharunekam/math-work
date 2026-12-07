@@ -1,1 +1,0 @@
-"use strict";const fs=require('node:fs'),path=require('node:path'),read=k=>fs.readFileSync(path.join(__dirname,k),'utf8'),L=Number(process.argv[2]);if(!Number.isSafeInteger(L)||L<2||L%2)throw Error('even positive energy required');console.log(JSON.stringify(require('./direct').direct(read,L)));
