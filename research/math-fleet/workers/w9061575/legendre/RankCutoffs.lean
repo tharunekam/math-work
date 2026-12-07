@@ -171,6 +171,9 @@ private theorem counts (a : ℕ) (ha : a < 1868) :
   exact ⟨(primePrefix_correct (n:=cutoff a) (by omega)).trans hl,
     (primePrefix_correct (n:=cutoff a+1) (by omega)).trans hr⟩
 
+theorem cutoff_rank (a : ℕ) (ha : a < 1868) : (cutoff a).primeCounting = a+5 :=
+  (counts a ha).2
+
 theorem cutoff_next (a : ℕ) (ha : a < 1867) : Next (cutoff a) (cutoff (a+1)) := by
   obtain ⟨hl₀, hl₁⟩ := counts a (by omega)
   obtain ⟨hr₀, hr₁⟩ := counts (a+1) (by omega)
