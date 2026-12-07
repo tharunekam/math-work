@@ -250,4 +250,57 @@ theorem stepGain_le_chapmanGain {k d : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k) :
   have hpos : 0 < stepGain k := by unfold stepGain; positivity
   linarith [four_stepGain_le_chapmanGain hk hd]
 
+
+/-- Removing the first term of a progression supplied by the interval inverse
+theorem pays both the density loss and the length needed for the next stage. -/
+theorem chapman_step_trimmed {k d i M m : ℕ} (hk : 3 ≤ k) (hd : d+2 ≤ k)
+    (hi : i < lastStage k) (hM : lengthAt (stageLevel k i) ≤ M)
+    (hlen : chapmanGain k d * (M:ℝ) ^ chapmanGain k d ≤ (m:ℝ)) :
+    1 < m ∧ stepGain k * (M:ℝ) ^ stepGain k ≤ ((m-1 : ℕ):ℝ) ∧
+      1 ≤ stepGain k * ((m-1 : ℕ):ℝ) := by
+  let θ := stepGain k
+  let η := chapmanGain k d
+  let A := θ * (M:ℝ)^θ
+  have hθ : 0 < θ := by dsimp [θ, stepGain]; positivity
+  have hgap : 4*θ ≤ η := four_stepGain_le_chapmanGain hk hd
+  have hθle : θ ≤ η := by linarith
+  have hMnat : 1 ≤ M := (show 1 ≤ lengthAt (stageLevel k i) by
+    unfold lengthAt
+    exact Nat.one_le_pow _ _ (by omega)).trans hM
+  have hMreal : (1:ℝ) ≤ M := by exact_mod_cast hMnat
+  have reserve : θ⁻¹ ≤ A := stage_reciprocal_reserve hk hi hM
+  have reciprocal : 1 ≤ θ⁻¹ := by
+    change 1 ≤ (((2:ℝ)^lossExponent k)⁻¹)⁻¹
+    rw [inv_inv]
+    exact one_le_pow₀ (by norm_num)
+  have hA : 1 ≤ A := reciprocal.trans reserve
+  have stretch : 4 * A ≤ (m:ℝ) := calc
+    4 * A = (4*θ)*(M:ℝ)^θ := by dsimp [A]; ring
+    _ ≤ η * (M:ℝ)^η := mul_le_mul hgap
+      (Real.rpow_le_rpow_of_exponent_le hMreal hθle)
+      (Real.rpow_nonneg (Nat.cast_nonneg _) _) (hθ.le.trans hθle)
+    _ ≤ _ := hlen
+  have hm2 : (2:ℝ) ≤ m := by linarith
+  have hm : 2 ≤ m := by exact_mod_cast hm2
+  have castm : (m:ℝ) = ((m-1 : ℕ):ℝ) + 1 := by
+    exact_mod_cast (show m = m-1+1 by omega)
+  have after : A ≤ ((m-1 : ℕ):ℝ) := by linarith
+  refine ⟨by omega, after, ?_⟩
+  calc
+    1 = θ*θ⁻¹ := (mul_inv_cancel₀ hθ.ne').symm
+    _ ≤ θ*((m-1 : ℕ):ℝ) := mul_le_mul_of_nonneg_left (reserve.trans after) hθ.le
+
+theorem intervalTolerance_pos (k : ℕ) : 0 < intervalTolerance k := by
+  unfold intervalTolerance
+  positivity
+
+theorem intervalTolerance_le_half (k : ℕ) : intervalTolerance k ≤ 1/2 := by
+  have hk1 : (1:ℝ) ≤ ((k+1:ℕ):ℝ) := by exact_mod_cast (show 1 ≤ k+1 by omega)
+  have hk3 : (1:ℝ) ≤ ((k+1:ℕ):ℝ)^3 := one_le_pow₀ hk1
+  have hk2 : (1:ℝ) ≤ 2^k := one_le_pow₀ (by norm_num)
+  unfold intervalTolerance
+  apply one_div_le_one_div_of_le (by norm_num)
+  have hmul := mul_le_mul hk3 hk2 (by norm_num : (0:ℝ) ≤ 1) (by positivity)
+  nlinarith
+
 end OMA.E138Regularity
