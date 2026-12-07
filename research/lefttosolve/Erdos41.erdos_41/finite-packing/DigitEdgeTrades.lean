@@ -46,7 +46,9 @@ private theorem down (k : Nat) (E : Edge → Prop) (higher : MarginsUnique (k+1)
 
 private theorem smaller (h k : Nat) (E : Edge → Prop) (le : k≤h) :
     MarginsUnique h E → MarginsUnique k E := by
-  obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le le
+  have split : ∃d : Nat, h = k + d := ⟨h-k, by omega⟩
+  obtain ⟨d,rfl⟩ := split
+  clear le
   induction d with
   | zero => exact fun x => x
   | succ d ih => exact fun higher => ih (down _ E higher)
@@ -80,7 +82,7 @@ private theorem from_trade (h : Nat) (E : Edge → Prop) (free : NoShortTrade h 
         | nil => exact List.Perm.refl _
         | cons a as => simp at zero
       | cons a as =>
-        exact False.elim (free _ _ eu ev (Nat.zero_lt_succ _) (lu.le.trans bounded)
+        exact False.elim (free _ _ eu ev (Nat.zero_lt_succ _) (by omega)
           (lu.trans lv.symm) (fun e he hf => disjoint ⟨e,he,hf⟩) lx ly)
 
 theorem margins_iff_no_short_trade (h : Nat) (E : Edge → Prop) :

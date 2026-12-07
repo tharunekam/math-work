@@ -63,7 +63,8 @@ theorem sites_iff_margins (h M K : Nat) (positive : 0<h) (separate : K*h<M) (E :
     (low : ∀e, E e → e.1≤K) (left : ∀e, E e → X e.1) (right : ∀e, E e → Y e.2) :
     OrderUnique h (sites M E) ↔ MarginsUnique h E := by
   let _ : DecidablePred (sites M E) := fun _ => Classical.propDecidable _
-  have single : K<M := Nat.lt_of_le_of_lt (Nat.le_mul_of_pos_right K positive) separate
+  have scaled := Nat.mul_le_mul_left K (show 1≤h from positive)
+  have single : K<M := Nat.lt_of_le_of_lt (by simpa only [Nat.mul_one] using scaled) separate
   have injective (p q : Edge) (ep : E p) (eq : E q) : code M p=code M q → p=q :=
     code_injective M p q (Nat.lt_of_le_of_lt (low p ep) single) (Nat.lt_of_le_of_lt (low q eq) single)
   let decode (x : Nat) : Edge := if existsEdge : sites M E x then existsEdge.choose else (0,0)
