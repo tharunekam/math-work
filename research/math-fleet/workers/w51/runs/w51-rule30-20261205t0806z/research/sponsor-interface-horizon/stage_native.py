@@ -21,7 +21,7 @@ def digest(data):
 
 assert git(".", "rev-parse", "HEAD") == source
 assert git(sponsor, "rev-parse", "HEAD") == "86e18fa1a764f0b208cb6de174422dfcc345dfdd"
-folders = [candidate, study, worker / "research/sponsor-ether-population/candidate",
+folders = [candidate, study, worker / "research/sponsor-clock-population", worker / "research/sponsor-ether-population/candidate",
            worker / "research/sponsor-two-sided", worker / "research/sponsor-ge2",
            worker / "research/sponsor-sparse-ge2", worker / "candidate/seven-history"]
 receipt.mkdir(exist_ok=True)
@@ -58,6 +58,7 @@ assert set(manifest["candidate_sources"]) <= {name + ".lean" for name in order}
 (receipt / "sponsor-modules.json").write_text(json.dumps(sorted(sponsor_modules)) + "\n", encoding="utf-8")
 for script, expected, result in [
     ("check_interfaces.mjs", worker / "verification/interface-horizon/sharp-numerical.json", "interfaces-numerical.json"),
+    ("check_masked_gap.mjs", worker / "verification/interface-horizon/masked-gap-numerical.json", "masked-gap-numerical.json"),
     ("check_temporal_spatial.mjs", worker / "verification/interface-horizon/ternary-numerical.json", "ternary-numerical.json"),
 ]:
     run = subprocess.run(["node", str(study / script)], check=True, capture_output=True)

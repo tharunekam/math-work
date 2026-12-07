@@ -47,6 +47,7 @@ theorem finite_edge {x : Int → Bool} (finite : FinConfig x) : FinConfig (edge 
   obtain ⟨_,here,east⟩ := far w p out
   unfold edge
   rw [dark _ here,dark _ east]
+  rfl
 
 theorem finite_next_of_finite_edge {x : Int → Bool} (finite : FinConfig (edge x)) :
     FinConfig (evol x 1) := by
