@@ -1,0 +1,80 @@
+{
+  "status": "research-only integrated candidate; pending normal Lean, official lint, and stock benchmark",
+  "parent_research_commit": "22419c53c67c3a4cc26b3dee863bc65ea94f8f72",
+  "base_candidate": "verification/stock-fallback-floor-gcd/solution.lean",
+  "arithmetic_source": "verification/memory-engineering/Complement24.lean",
+  "original_lean_base": "2c78561c8fc4cace3431fa2c16e789a477807766",
+  "canonical_target": "proofs/Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H4.R1.H1.R1.H3.R1.H1.lean",
+  "bytes": 254938,
+  "archived_modules": {
+    "two_budget": "search/two-budget/{TwoData,TwoBudget}.lean",
+    "am_gm": "search/mean-bound/{MeanBound,PrefixMeanSound}.lean",
+    "replay": "verification/memory-engineering/replay-complement.mjs"
+  },
+  "checks": {
+    "same_canonical_import": true,
+    "unchanged_canonical_entry": true,
+    "cuts": 121,
+    "root_cases": 42,
+    "numerical_replay": {
+      "baseline": {
+        "full": {
+          "nodes": 94624,
+          "crtNodes": 24343,
+          "tailChecks": 11502,
+          "smallPrimeVisits": 69878,
+          "hit": 0,
+          "trials": 29401,
+          "blockGcd": 41309,
+          "mean": 1469
+        },
+        "parts": {
+          "nodes": 94624,
+          "crtNodes": 24343,
+          "tailChecks": 11502,
+          "smallPrimeVisits": 69878,
+          "hit": 121,
+          "trials": 29401,
+          "blockGcd": 41309,
+          "mean": 1469
+        },
+        "marked": 121,
+        "max": 2016
+      },
+      "reciprocity": {
+        "full": {
+          "nodes": 94624,
+          "crtNodes": 24343,
+          "tailChecks": 11487,
+          "smallPrimeVisits": 40834,
+          "hit": 0,
+          "trials": 29401,
+          "blockGcd": 23354,
+          "sym": 4361,
+          "mean": 939
+        },
+        "parts": {
+          "nodes": 94624,
+          "crtNodes": 24343,
+          "tailChecks": 11487,
+          "smallPrimeVisits": 40834,
+          "hit": 121,
+          "trials": 29401,
+          "sym": 4361,
+          "blockGcd": 23354,
+          "mean": 939
+        },
+        "marked": 121,
+        "max": 2016
+      }
+    },
+    "full_checker_pass": false,
+    "measured_peak_rss_kib": null
+  },
+  "changes": [
+    "Each omitted prime-power antitail is detected by a proved factor-of-two budget and, where applicable, geometric mean bounds.",
+    "Every genuinely admissible sorted prime-power tail with least prime at least five satisfies (r*z)%24=z%24; the new guard checks it against the actual cofactor.",
+    "The 121 compact cut certificates were regenerated from the precise arithmetic search. Every cut forest and all 42 exponent roots give identical counts in the independent replay.",
+    "The accepted release factorial block and canonical theorem entry are copied unchanged from the E fallback. The original verified result and its release state remain separate."
+  ]
+}
