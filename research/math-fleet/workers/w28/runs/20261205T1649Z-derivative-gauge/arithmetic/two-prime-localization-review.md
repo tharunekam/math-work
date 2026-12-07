@@ -1,0 +1,11 @@
+# Review of branching and common-divisor estimates at Erdős 50
+
+The two-prime identity follows by multiplying the exact positive successor recurrences: with q=1+xT_B, u=r−q and v=p−Q_(Br), we have rp−q(r+p−1)=uv and u(r+p−1)=r(r−1)+uv. The reduced slope rp/(r+p−1) determines its squarefree prime support by Euler-ratio injectivity. Its denominator has cancelled factor r precisely for p congruent to 1 modulo r.
+
+For 0<v≤K in that congruence class, the dyadic count for a'=r/(uv) is linear in K. In a denominator subinterval [2^i T,2^(i+1)T), the allowed positions occupy length at most 2^(−i)/T² while distinct fractions are at distance at least 2^(−2i−2)/T². Summing O(2^i) up to 4K gives O(K). Denominators below T contribute at most one by the one-sided gap bound. This linear estimate matters when K is chosen as η^(−1/2) or M^(1/2).
+
+The terminal denominator d_m and numerator c_m give e_m=g_m(c_m−xd_m). The actual defect includes g_B, and in the congruence class it includes r g_B. The product test bounds the ordinary numerator displacement on the exceptional set by (D/η)log(2d_m)/d_m. The previously established dispersion lemma then bounds the number of eligible terminals per dyad. The complementary terminal weights use the O(K) maximum estimate above and the large-offset progression tail. The proof takes each K, D and η fixed before the horizon limit.
+
+For the shifted common divisor bound, apply the interval Brun–Titchmarsh count to the actual distinct-prime product modulus for each tuple. The ordered factorial weighting controls products of small shared primes, while a separate sum over large single factors handles the rest. The cutoff W(A) makes the growing factorial dominate the logarithmic factor. These arguments still leave generic, moderately small offsets and unrestricted parent families outside their denominator criteria.
+
+Three independent executions of the archived checking programs reproduced the complete expected JSON records. They check integer identities, orderings, divisibility, sample progression counts and dyadic packing. Continuous estimates use the stated cylinder, moment-equivalence, dispersion and interval prime estimates. Each assertion here concerns a restricted input sector of the original problem.
