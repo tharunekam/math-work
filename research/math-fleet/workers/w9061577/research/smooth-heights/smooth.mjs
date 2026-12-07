@@ -39,7 +39,7 @@ function primeCubic(p,n24) {
 }
 function smoothBand(n,smallest,largest,primes,ratioLo,ratioHi){
  const N=24n*BigInt(n),Smin=BigInt(smallest),Smax=BigInt(largest),loN=Number(ratioLo),hiN=Number(ratioHi);
- if(Smin<1n||Smax<Smin||!Number.isSafeInteger(loN)||!Number.isSafeInteger(hiN)||loN<0||hiN<loN||hiN>1000000)throw Error("invalid smooth band");
+ if(!Number.isSafeInteger(n)||n<0||n>100000000||Smin<1n||Smax<Smin||!Number.isSafeInteger(loN)||!Number.isSafeInteger(hiN)||loN<0||hiN<loN||hiN>1000000)throw Error("invalid smooth band");
  const mod=(a,p)=>(a%p+p)%p,modn=(a,p)=>(a%p+p)%p;
  function inverse(a,m){let x=mod(a,m),y=m,u=1n,v=0n;while(y){const k=x/y;[x,y]=[y,x-k*y];[u,v]=[v,u-k*v];}if(x!==1n)throw Error("not coprime");return mod(u,m);}
  function isqrt(x){if(x<2n)return x;let d=1n<<BigInt((x.toString(2).length+1)>>1);for(;;){const e=(d+x/d)>>1n;if(e>=d)return d;d=e;}}
@@ -111,9 +111,13 @@ function smoothBand(n,smallest,largest,primes,ratioLo,ratioHi){
 const args=process.argv.slice(2);
 if(args[0]==="--receipt"){
   const controls=[smoothBand(13527,1318702068n,1318702068n,[2,3,19,131,14717],7,16),smoothBand(7872,137541878n,137541878n,[2,131,524969],7,64)];
-  if(controls.some(c=>c.found.length!==1))throw Error("known witness missing");
-  const search=smoothBand(8782,10n**12n,10n**17n,[2,3,19,29,43,67,131],7,64);
-  console.log(JSON.stringify({controls,search},null,2));
+  const expected=[[["-5918869029","-5558772470","7237571096"]],[["-9350736697","3288122773","9213194818"]]];
+  if(controls.some((c,i)=>JSON.stringify(c.found)!==JSON.stringify(expected[i])))throw Error("known original tuple missing");
+  const searches=[
+    smoothBand(8782,10n**12n,10n**17n,[2,3,19,29,43,67,131],7,64),
+    smoothBand(8782,10n**17n+1n,10n**22n,[2,3,19,43,67,103,107],7,64)
+  ];
+  console.log(JSON.stringify({controls,searches},null,2));
 }else{
   if(args.length!==6)throw Error("node smooth.mjs n minS maxS p1,p2,... minRatio maxRatio");
   console.log(JSON.stringify(smoothBand(Number(args[0]),BigInt(args[1]),BigInt(args[2]),args[3].split(",").map(Number),Number(args[4]),Number(args[5])),null,2));
