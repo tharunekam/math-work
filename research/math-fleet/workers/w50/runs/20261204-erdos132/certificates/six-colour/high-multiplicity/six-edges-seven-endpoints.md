@@ -1,0 +1,7 @@
+# Six equal edges on seven incident vertices
+
+All 20 unlabelled graph types were examined. For each one the search compares its maximal independent-set restrictions with the five-colour catalogue after identifying the same five remaining vertices and aligning the palettes. The search used 3,103 compatible (graph,core) choices and explored 52,128,419 nodes; 134 complete assignments survived. They give 83 complete six-hue matrices up to permutations of the twelve vertices and six hues. Every matrix is excluded by an integer combination of mixed 3-by-3 Gram determinants. The 83 identities involve 768 determinant terms in total.
+
+The independent replay uses direct numeric determinants on the 4^6 integer inputs to each of the 83 cubic identities. Its 339,968 evaluations agreed exactly. The largest intermediate numerical magnitude was 66,744. Agreement on the interpolation grid proves the formal polynomial identity over the rationals because its individual degrees are at most three. The per-case results are in the JSON receipt.
+
+Run `node seven-endpoints.mjs 6` for the graph search. To replay only the certificates, run `node replay-seven-endpoints.mjs 6`. A four-edge threshold and the five-edge seven-endpoint case were previously exhausted. Together with the previous six-edge at-most-six-endpoint search, this leaves only patterns with at least eight endpoints for a hypothetical six-edge minimum. These are implications conditional on coverage by the lower-colour physical models. The arbitrary twelve-site statement is still unresolved.
