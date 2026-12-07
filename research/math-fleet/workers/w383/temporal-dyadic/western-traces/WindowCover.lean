@@ -23,8 +23,10 @@ theorem forward (P E : Nat → Bool) (n m k : Nat)
       ∃ j, j<2*m ∧ doubled E j=true ∧ i≤j ∧ j<i+2*k := by
     obtain ⟨par,mark⟩ : i%2=0 ∧ P (i/2)=true := by simpa [doubled] using p
     obtain ⟨s,hm,ev,lo,up⟩:=cover (i/2) (by omega) mark
-    exact ⟨2*s,by omega,by simpa [doubled,show 2*s%2=0 by omega,
-      show 2*s/2=s by omega] using ev,by omega,by omega⟩
+    have parS : 2*s%2=0 := by omega
+    have half : 2*s/2=s := by omega
+    have ex : doubled E (2*s)=true := by simpa [doubled,parS,half] using ev
+    exact ⟨2*s,by omega,ex,by omega,by omega⟩
   have sep (i : Nat) (_ : i+1<2*n) (p : doubled P i=true) : doubled P (i+1)=false := by
     obtain ⟨par,_⟩ : i%2=0 ∧ P (i/2)=true := by simpa [doubled] using p
     simp [doubled,show (i+1)%2=1 by omega]
