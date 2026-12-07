@@ -15,3 +15,5 @@ For the band assignment f permuting 1 through 49 let L=sum_d(f(d)-d)^2. All seve
 |64|1832|0|0|–|
 
 The minimum in the table is over the final supporting-plane checks. At 64 the scalar and graph tests exhaust the shell before the final stage. See cellwise-KL-proof.md for the stronger marginal divergence estimate, used only on feasible conditionals. Default node output reports each completed energy before the final summary.
+
+Each energy starts with fresh kernel and graph contexts because specializing the medium range updates nested input fields in the local runtime.

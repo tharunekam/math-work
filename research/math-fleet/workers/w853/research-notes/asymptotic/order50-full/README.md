@@ -1,0 +1,5 @@
+# Order 50 of A085807
+
+Let D have entries |i−j|, indexed by 1≤i,j≤50. For each permutation f of the positive band labels, take f(0)=0, A_ij=f(|i−j|), and L=Σ_{d=1}^{49}(f(d)−d)². The preceding finite comparison bounds establish log(per A/per D) ≥ L/640000. Equality at f=id follows by substitution, and L>0 for every other assignment. L is even because the sum of the displacements is zero. Thus the positive L≤134 consist of 67 disjoint even energies. The continuum comparison starts at L/2500≥.054 and in particular covers every L≥136.
+
+The low (2…50) and high (66…134) packets are linked under earlier. Its phase.json is the historical progress record before the remaining seven closed. last-seven/run.js is the unified verifier for those seven; execute it with its own directory as working directory. The actual 15 compact ordered-word chunks for energy 50 are additionally linked in energy-50-ordered-words. Continuum calibration and its own receipt are physically linked here, and full original inputs/parameter provenance remain reachable from both earlier and last-seven. This packet addresses the stated matrix size only.

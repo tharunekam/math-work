@@ -14,7 +14,7 @@ function verify(read,opts={}){
  }
  const idx=json('shells/index.json'),results=[];
  for(const L of (opts.energies||idx)){
-  if(!idx.includes(L))throw Error('unsupported energy '+L);const dir='shells/'+L+'/',saved=json(dir+'scalar.json'),q=compiledCondition.run(core,read,L).one,loc=q.T.priced(L,true,true,core.p.gram),coarse=loc.failures.length?q.M.thresholds(L,loc):[];
+  if(!idx.includes(L))throw Error('unsupported energy '+L);const shellGraph=moduleOf(read('stronger-graph.js')).open(read),freshN=shellGraph.N,shellCore=freshN.core;const dir='shells/'+L+'/',saved=json(dir+'scalar.json'),q=compiledCondition.run(shellCore,read,L).one,loc=q.T.priced(L,true,true,core.p.gram),coarse=loc.failures.length?q.M.thresholds(L,loc):[];
   same(L+' local prices',loc,saved.local);let cuts=coarse;
   if(L>=62){
    let actual;if(L===62)actual=q.M.direct(L,0,true);else{
@@ -26,10 +26,10 @@ function verify(read,opts={}){
    cuts=[];for(const cr of coarse)if(!cr[6])for(const [l,h] of intervals){const a=Math.max(l,cr[0]),b=Math.min(h,cr[1]);if(a<b)cuts.push([a,b,...cr.slice(2)]);}
   }else if(saved.coarse)cuts=coarse.filter(x=>!x[6]);
   if(saved.coarse)same(L+' original scalar bins',coarse,saved.coarse);same(L+' restricted scalar bins',cuts,saved.cuts);
-  const a=N.enumerate(L,{local:loc,cuts},[...N.staged,...part28,...part44]),gr=json(dir+'graph.json');same(L+' enumeration counts',a.statistics,gr.statistics);if(a.words.length!==gr.count)throw Error('graph words '+L);
+  const a=freshN.enumerate(L,{local:loc,cuts},[...freshN.staged,...part28,...part44]),gr=json(dir+'graph.json');same(L+' enumeration counts',a.statistics,gr.statistics);if(a.words.length!==gr.count)throw Error('graph words '+L);
   for(let j=0;j<gr.trees.length;j++){const words=a.words.slice(4000*j,4000*(j+1)).map(f=>f.flatMap((v,i)=>v===i?[]:[i,v]));same(L+' ordered words '+j,words,json(dir+'words/'+j+'/words-'+4000*j+'.json'));}
   if(gr.trees.length!==Math.ceil(a.words.length/4000))throw Error('word pagination');
-  const result=graphCore.close(L,a.words);same(L+' all six-block tangent elevations',result,json(dir+'cover.json'));if(!result.success||result.leaves!==a.words.length)throw Error('unclosed energy');
+  const result=shellGraph.close(L,a.words);same(L+' all six-block tangent elevations',result,json(dir+'cover.json'));if(!result.success||result.leaves!==a.words.length)throw Error('unclosed energy');
   if(result.leaves&&BigInt(result.minimumBillionths)*640000n<=1000000000n*BigInt(L))throw Error('target strictness');
   const out={L,states:a.statistics.reduce((t,r)=>t+r.visits,0),leaves:result.leaves,planes:result.planes.length,minimumBillionths:result.minimumBillionths};if(opts.onEnergy)opts.onEnergy(out);results.push(out);
  }
