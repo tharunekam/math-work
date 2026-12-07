@@ -1,0 +1,120 @@
+{
+  "scope": "Finite arithmetic and group-counting ingredients. The matching-to-Kakeya theorem and the canonical OMA reduction are outside these five kernel receipts.",
+  "toolchain": {
+    "version": "leanprover/lean4:v4.33.1",
+    "build": "x86_64-unknown-linux-gnu Release",
+    "git_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_executable_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "libleanshared_so_sha256": "23d636cac1cadcba37beac30eff9b9b20d66cee726cf5defb4ae39f1284a3e5a"
+  },
+  "replay": {
+    "directory": "The directory containing the .lean source files",
+    "order": [
+      "TranslationAverage",
+      "ExactSlotAverage",
+      "SharpAffineAverage",
+      "FullPrimeAlignment",
+      "GroupIncidenceCore"
+    ],
+    "command_for_each_name": "LEAN_PATH=\"$out\" lean -j1 -M550 -o \"$out/$name.olean\" \"$name.lean\"",
+    "output_directory": "out is an empty writable directory. The pinned Lean standard library is required. The module imports listed below are direct imports."
+  },
+  "kernel_checks": [
+    {
+      "file": "TranslationAverage.lean",
+      "sha256": "dd04a251cf81786225ad298bc4fa9142d04a19106cc1eb72281b7981e1674abf",
+      "explicit_imports": [
+        "Init.Data.Nat.Div.Basic",
+        "Init.Omega"
+      ],
+      "implicit_Init": false,
+      "local_dependencies": [],
+      "checkout_log": "translation-average.log",
+      "log_sha256": "fae129b6f6b376dbdbbf0dd3596ff9955c66da0c81db9879c6551d19cb550a55",
+      "exit_status": 0,
+      "kernel_output": [
+        "'Kakeya711.Translation.favorable' depends on axioms: [propext, Quot.sound]",
+        "'Kakeya711.Translation.weightedBound' depends on axioms: [propext, Quot.sound]",
+        "'Kakeya711.Translation.affineWeightedBound' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "file": "ExactSlotAverage.lean",
+      "sha256": "88c00bbf04425dc7ffaccf96236b48919372c8263f5d812df5ba49cc8401c0a4",
+      "explicit_imports": [
+        "TranslationAverage"
+      ],
+      "implicit_Init": true,
+      "local_dependencies": [
+        "TranslationAverage.lean"
+      ],
+      "checkout_log": "exact-slot-average.log",
+      "log_sha256": "c26778001fe27a8a291e79216fd43f1f89e8de8592495967a8ebdc932985c54f",
+      "exit_status": 0,
+      "kernel_output": [
+        "'Kakeya711.ExactSlot.exactSlotCapacity' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "file": "SharpAffineAverage.lean",
+      "sha256": "66b18e532d91cee4173c3e46f05e739583b8bb3901234a3a6dd282d6d3f76fdc",
+      "explicit_imports": [
+        "ExactSlotAverage"
+      ],
+      "implicit_Init": true,
+      "local_dependencies": [
+        "ExactSlotAverage.lean"
+      ],
+      "checkout_log": "sharp-affine-average.log",
+      "log_sha256": "949dd16a380dcd308e574c3990933b5ca0e9cb42302f357095865a7f3223ca9b",
+      "exit_status": 0,
+      "kernel_output": [
+        "'Kakeya711.Sharp.deterministicAffineCount' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "file": "FullPrimeAlignment.lean",
+      "sha256": "6f5e8f867c66e607809f3d0ebd134b9b1ce1268a1f17caa626cd57d58bf7fd6c",
+      "explicit_imports": [
+        "Init.Data.Nat.Div.Basic",
+        "Init.Omega"
+      ],
+      "implicit_Init": false,
+      "local_dependencies": [],
+      "checkout_log": "full-prime-alignment.log",
+      "log_sha256": "88e607eb4a97d4bd0223d5871d26ef55c8910bebdc43943cc67b5fcad278979a",
+      "exit_status": 0,
+      "kernel_output": [
+        "'Kakeya711.fullPrimeAlignment' depends on axioms: [propext, Quot.sound]"
+      ]
+    },
+    {
+      "file": "GroupIncidenceCore.lean",
+      "sha256": "195974122e176118cd22076144fd4f7e2b253807b939b1fe13c36d81ab9891da",
+      "explicit_imports": [
+        "Init.Data.List.Pairwise"
+      ],
+      "implicit_Init": false,
+      "local_dependencies": [],
+      "checkout_log": "group-incidence-core.log",
+      "log_sha256": "e2e93b16237eb0453e76fead9ddfaefb43737a25a0dd7fb01c1b64e3b6503c31",
+      "exit_status": 0,
+      "kernel_output": [
+        "'Kakeya711.groupMultiplierList' depends on axioms: [propext, Quot.sound]"
+      ]
+    }
+  ],
+  "arithmetic_audit": {
+    "type": "proof reconstruction and finite tests",
+    "files": {
+      "GrowingLengthIncidence.md": "ba3e9b67ddfc561a2cf14cefbb0779dd882726261690fc45b71f31202b7d6cbe",
+      "GrowingLengthIncidenceAudit.md": "aa8b6c76b4b6cca1fbcb42bba0681b9c4c033c987bf9ab3e88d46f0188d83c34",
+      "audit_growing_incidence.js": "c7486ac5c2e4c73a255c0c4fea21d2397619ed5b4854b67dbf7bf588d3561f54",
+      "growing-incidence-cases.json": "6ac15fcb055804daf87e0bd68b02655b478a04768faa5bfd3ba8e1e6ba728733"
+    },
+    "command": "node audit_growing_incidence.js",
+    "expected_stdout": "growing-incidence-cases.json",
+    "reported_cases": 420,
+    "reconstructed_paths": 60528
+  }
+}
