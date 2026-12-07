@@ -1,6 +1,6 @@
 # The short multiplicity code
 
-For a regular 2,187-point ternary translation geometry, the 112 short projective directions form a cap \(S\) in \(PG(6,3)\). The 109 vector hosts are projective planes. Each contains four shorts and nine nonshorts. Every nonshort is in one host, and two distinct hosts meet in at most one point. Write \(r_s=1+3w_s\) for the number of hosts through \(s\), with \(w_s\ge0\). Earlier incidence counting gives \(\sum w_s=108\) and \(W_H=\sum_{s\in H}w_s=24+3A_H\), where \(A_H\) counts the vector hosts contained in a hyperplane \(H\). These hypotheses apply throughout. [Original section proof](../CAP-SECTIONS.md)
+For a regular 2,187-point ternary translation geometry, the 112 short projective directions form a cap \(S\) in \(PG(6,3)\). The 109 vector hosts are projective planes. Each contains four shorts and nine nonshorts. Every nonshort is in one host, and two distinct hosts meet in at most one point. Write \(r_s=1+3w_s\) for the number of hosts through \(s\), with \(w_s\ge0\). Earlier incidence counting gives \(\sum w_s=108\) and \(W_H=\sum_{s\in H}w_s=24+3A_H\), where \(A_H\) counts the vector hosts contained in a hyperplane \(H\). These hypotheses apply throughout. The earlier [weighted cap sections](../WEIGHTED-CAP-SECTIONS.md) already established the 17-host bound, generalized distance bounds, and self-orthogonality. The moment identities and dual enumerator counts below extend that analysis. [Original incidence setup](../CAP-SECTIONS.md)
 
 ## At most 17 hosts in a hyperplane
 
