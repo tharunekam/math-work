@@ -1,4 +1,4 @@
-import WilsonRectangleBoundary
+import WilsonOrderedProduct
 import WilsonLoopTransport
 
 noncomputable section
