@@ -238,6 +238,33 @@ theorem center_window_count {L A W : Int} (hL : 0 ≤ L) (centers : List Int)
     have total := count_keys key inj centers distinct _ covers
     simpa only [List.length_map, List.length_range] using total
 
+/-- For a fixed first center and fixed ordered shifts, this is the finite
+bound for the number of second centers that actually support a collision. -/
+theorem fixed_center_collision_count {L k h h' B : Int} (hL : 0 ≤ L)
+    (centers : List Int) (distinct : centers.Nodup)
+    (occurs : ∀ k' ∈ centers, L ≤ k' ∧ ∃ v v' : Int,
+      0 ≤ v ∧ 0 ≤ v' ∧ v ≤ B ∧ v' ≤ B ∧
+      k ^ 2 - v ^ 2 + h = k' ^ 2 - v' ^ 2 + h') :
+    centers.length ≤ (2 * B ^ 2 / (2 * L + 1)).toNat + 1 := by
+  apply center_window_count (A := k ^ 2 + h - h' - B ^ 2) hL centers distinct
+  intro k' mem
+  obtain ⟨lower, v, v', hv, hv', hb, hb', coll⟩ := occurs k' mem
+  have w := collision_center_window hv hv' hb hb' coll
+  exact ⟨lower, w.1, by omega⟩
+
+/-- The divisor count in each ordinary fiber only needs arguments of absolute
+value at most `B²`. -/
+theorem collision_error_bounds {k k' v v' h h' B : Int}
+    (hv : 0 ≤ v) (hv' : 0 ≤ v') (hb : v ≤ B) (hb' : v' ≤ B)
+    (coll : k ^ 2 - v ^ 2 + h = k' ^ 2 - v' ^ 2 + h') :
+    -(B ^ 2) ≤ k' ^ 2 - k ^ 2 + h' - h ∧
+      k' ^ 2 - k ^ 2 + h' - h ≤ B ^ 2 := by
+  have first := square_bounds hv hb
+  have second := square_bounds hv' hb'
+  constructor <;> omega
+
+#print axioms fixed_center_collision_count
+#print axioms collision_error_bounds
 #print axioms center_window_count
 #print axioms collision_center_window
 #print axioms nonzero_collision_count
