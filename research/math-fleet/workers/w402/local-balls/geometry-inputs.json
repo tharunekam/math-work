@@ -1,0 +1,103 @@
+{
+  "UnitResolution": {
+    "path": "local-balls/sat/UnitResolution.lean",
+    "sha256": "55c3afe9dba54d55132521b55b8b06c8544b1ec07615842bc721461f2dda7e82",
+    "exports": [
+      "W402.UnitResolution.inference_sound",
+      "W402.UnitResolution.database_sound"
+    ],
+    "imports": [
+      "Init"
+    ]
+  },
+  "BallModel": {
+    "path": "local-balls/sat/BallModel.lean",
+    "sha256": "d1467d3d4fe78eba55e54069295a59111f4dbf5d0b35925e95f2643f3c8b8abd",
+    "exports": [
+      "W402.BallModel.rule_sound"
+    ],
+    "imports": [
+      "UnitResolution"
+    ]
+  },
+  "RootBalls": {
+    "path": "local-balls/RootBalls.lean",
+    "sha256": "935fcd65fe24a38a77a8cd4e3a0969fd4b06fe9ffc45fd219e2614920a111ac7",
+    "exports": [
+      "W402.RootBalls.mem_vertices",
+      "W402.RootBalls.separated",
+      "W402.RootBalls.packing",
+      "W402.RootBalls.dist_le_eight",
+      "W402.RootBalls.dist_le_seven",
+      "W402.RootBalls.neighbor_inside",
+      "W402.RootBalls.interior_neighbors",
+      "W402.RootBalls.ordinary_interior",
+      "W402.RootBalls.degree_two_first_ball"
+    ],
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Metric",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Combinatorics.SimpleGraph.Finite"
+    ]
+  },
+  "BallStem": {
+    "path": "local-balls/BallStem.lean",
+    "sha256": "eb3df602a8db784cfaf2e345daef23c84c8f60690b114d968820a3c3df8a52aa",
+    "exports": [
+      "W402.BallStem.extend_pair",
+      "W402.BallStem.extend_one",
+      "W402.BallStem.classify"
+    ],
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.Finset.Card"
+    ]
+  },
+  "BallNames": {
+    "path": "local-balls/BallNames.lean",
+    "sha256": "f394a4a31b4b964dcfc441f8de5aa9612abfdcb863dd880e8c1bc8600c7dafa7",
+    "exports": [
+      "W402.BallNames.mem_complete",
+      "W402.BallNames.nodup_complete",
+      "W402.BallNames.length_complete",
+      "W402.BallNames.indexed_iff",
+      "W402.BallNames.indexed_bounds",
+      "W402.BallNames.indexed_real",
+      "W402.BallNames.indexed_symmetric"
+    ],
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.List.Nodup"
+    ]
+  },
+  "BallLift": {
+    "path": "local-balls/BallLift.lean",
+    "sha256": "4af4f506c97542b0e56d1fc2b4b1072b88ede851fb2a894d08b49d95e30fd20c",
+    "exports": [
+      "W402.BallLift.ring_sources",
+      "W402.BallLift.zipped_chain",
+      "W402.BallLift.lift_ring"
+    ],
+    "imports": [
+      "BallNames",
+      "BallModel",
+      "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+      "Mathlib.Combinatorics.SimpleGraph.Copy",
+      "Mathlib.Data.List.Chain"
+    ]
+  },
+  "BallDegrees": {
+    "path": "local-balls/BallDegrees.lean",
+    "sha256": "8e6b8ffc726e93cc17c24304ea9768e880750fa64f770e1bae589d7d1d76594b",
+    "exports": [
+      "W402.BallDegrees.choose_slot",
+      "W402.BallDegrees.interior_covered"
+    ],
+    "imports": [
+      "BallNames",
+      "BallModel",
+      "RootBalls"
+    ]
+  }
+}
