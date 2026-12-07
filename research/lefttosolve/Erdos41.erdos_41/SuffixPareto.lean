@@ -2,6 +2,7 @@ module
 prelude
 public import PrefixTransplant
 public import Init.Data.List.Pairwise
+public import Init.ByCases
 
 @[expose] public section
 namespace Erdos41.SuffixPareto
@@ -64,13 +65,13 @@ theorem minimal_child_iff {base s : List Nat} (h : Minimal base s) (x : Nat) :
 the largest displayed extra site bounds every minimal (k+1)-site suffix. -/
 theorem successor_ceiling {base : List Nat} (faces : List (List Nat)) (next : List Nat → Nat)
     (k M : Nat) (cover : ∀ s,Valid base s → s.length=k → ∃ p∈faces,Below p s)
-    (extends : ∀ p∈faces,Valid base (next p::p)) (bound : ∀ p∈faces,next p≤M)
+    (extendFace : ∀ p∈faces,Valid base (next p::p)) (bound : ∀ p∈faces,next p≤M)
     (s : List Nat) (n : s.length=k) (x : Nat) (m : Minimal base (x::s)) : x≤M := by
   obtain ⟨p,hp,ps⟩ := cover s (tail m.1) n
   have hM := bound p hp
   by_cases small : x≤M
   · exact small
-  · have eq := m.2 (next p::p) (extends p hp)
+  · have eq := m.2 (next p::p) (extendFace p hp)
         (show Below (next p::p) (x::s) from ⟨by omega,ps⟩)
     have same := (List.cons.inj eq).1
     omega
