@@ -1,0 +1,17 @@
+# The \(3/4+\delta\) circle threshold
+
+For every fixed \(C_0,\delta>0\), an \(n\)-point set with \(D\le C_0 n\) and a circle containing \(h\ge n^{3/4+\delta}\) sites lies on \(O_{C_0,\delta}(1)\) positive concentric circles and possibly their center. One of those circles has \(\Omega_{C_0}(n)\) sites. In particular the absolute-density rarity conclusions also follow in this range. For a sufficiently large \(n\) depending on \(C_0,\delta\), the positive density recovered in the proof is independent of \(\delta\).
+
+Use the framework and the notation of [the \(5/6\) argument](FIVE_SIXTHS_CIRCLE.md). Replace only its unequal-radius energy estimate. In their Lemma 4.2, Sheffer, Zahl and de Zeeuw exhibit at most \(h^2\) distinct planar points and \(n^2\) distinct algebraic curves of degree at most four. The curves belong to an algebraic family of dimension four, no two have a one-dimensional component in common, and each incidence accounts for at most four equal-spoke quadruples from distinct observer radii. Scaling and a preliminary rotation of the marked circle is allowed, with the center counted separately. [Sheffer–Zahl–de Zeeuw, Lemma 4.2](https://arxiv.org/pdf/1308.5620)
+
+Uniform bounded complexity of the family can alternatively be seen in explicit planar coordinates. Apply stereographic parametrizations \(u(x)=((1-x^2)/(1+x^2),2x/(1+x^2))\) to the two marked circle endpoints, moving the omitted point away from all selected sites. For an ordered pair \(p,q\) of noncentral observers with different radii, the equation for an equal spoke is \(p\cdot u(x)-q\cdot u(y)=(\|p\|^2-\|q\|^2)/2\). After clearing denominators its polynomial lies in the span of five fixed degree-four polynomials, a projective linear space of dimension at most four and degree one. The five are linearly independent, since independent variation of the two unit directions distinguishes the four coordinate functions and the constant. Away from the denominator poles the parametrization is injective into the complex conic, so the finite common-intersection conclusion of Sheffer–Zahl–de Zeeuw Lemma 4.1 transfers. A denominator line \(x=\pm i\) is not a component: at such an \(x\) the equation reduces to \(2(p_1\pm i p_2)(1+y^2)=0\), where \(p\) is a nonzero real vector. Similarly \(y=\pm i\) is not a component since \(q\ne0\). Thus the whole family satisfies the incidence hypotheses without any generic-projection dependence.
+
+Apply the Sharir–Zahl incidence theorem for an \(s\)-dimensional family at \(s=4\) and tolerance \(\gamma>0\). It gives
+\[
+ Q_2\ll_\gamma h n^{7/4+2\gamma}+h^{4/3}n^{4/3}+h^2+n^2.
+\]
+Indeed the first term is \((h^2)^{1/2}(n^2)^{7/8+\gamma}\). Choosing \(2\gamma<\delta\) makes each term \(o(h^2n)\). [M. Sharir and J. Zahl, *Cutting algebraic curves into pseudo-segments and applications*, Theorem 1.3](https://arxiv.org/abs/1604.07877)
+
+For \(t=n^{3/4+\delta/2}\), the localized observer inequality now gives \(N\ll_{C_0}nt/h+\sqrt{nQ_2}/h=o(n)\). The expected palette-overlap loss among the thick rings is \(O_{C_0}(n^2t^{-4/3}+n^2t^{-2})=o(n)\). All subsequent arguments in FIVE_SIXTHS_CIRCLE.md are unchanged. This proves the stated inverse conclusion for \(D\le C_0 n\). Under \(R\le n\) take \(C_0=3/2\) and apply the existing absolute-density circle theorem.
+
+This deduction uses the published real-algebraic incidence theorem. It is not a kernel verification of that theorem or an upstream solution of Erdős 132.

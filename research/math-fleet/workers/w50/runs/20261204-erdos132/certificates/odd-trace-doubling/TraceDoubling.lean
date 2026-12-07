@@ -10,6 +10,7 @@ variable {F : Type*} [Field F] [CharZero F]
 
 def doubled (σ : F →+* F) (u : F) : Prop := σ u=u^2-2
 
+omit [CharZero F] in
 private theorem quadratic_zero {a b c x y z : F} (xy : x≠y) (xz : x≠z) (yz : y≠z)
     (hx : a*x^2+b*x+c=0) (hy : a*y^2+b*y+c=0) (hz : a*z^2+b*z+c=0) :
     a=0 ∧ b=0 ∧ c=0 := by
@@ -60,8 +61,10 @@ theorem equation_nonzero (σ : F→+*F) {a b c : F} (ha : a≠0) (hb : b≠0) :
   intro zero
   have cubic := congrArg (fun p : F[X] => p.coeff 3) zero
   have nz : (2:F)*a*b≠0 := mul_ne_zero (mul_ne_zero (by norm_num) ha) hb
-  apply nz
-  simpa [equation,Polynomial.coeff_add,Polynomial.coeff_C_mul_X_pow,Polynomial.coeff_C_mul] using cubic
+  have coefficient : (equation σ a b c).coeff 3 = 2*a*b := by
+    simp only [equation, coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_C]
+    norm_num
+  exact nz (coefficient.symm.trans (cubic.trans (coeff_zero 3)))
 
 theorem equation_root (σ : F→+*F) {a b c x : F} (xn : x≠0)
     (square : σ x=x^2) (hit : doubled σ (spoke a b c x)) : (equation σ a b c).IsRoot x := by
@@ -70,9 +73,9 @@ theorem equation_root (σ : F→+*F) {a b c x : F} (xn : x≠0)
   change Polynomial.eval x (equation σ a b c)=0
   simp only [equation,eval_add,eval_mul,eval_pow,eval_X,eval_C]
   have left : x^2*(σ a+σ b*x^2+σ c/(x^2))=σ a*x^2+σ b*x^4+σ c := by
-    field_simp [xn] <;> ring
+    field_simp [xn]
   have right : x^2*((a+b*x+c/x)^2-2)=(a*x+b*x^2+c)^2-2*x^2 := by
-    field_simp [xn] <;> ring
+    field_simp [xn]
   have cleared : σ a*x^2+σ b*x^4+σ c=(a*x+b*x^2+c)^2-2*x^2 := by
     rw [←left,←right,hit]
   linear_combination -cleared
@@ -89,6 +92,7 @@ theorem at_most_four (σ : F→+*F) (S : Finset F) {a b c : F} (ha : a≠0) (hb 
     compute_degree
   exact count.trans degree
 
+omit [CharZero F] in
 theorem sharp_pair {X Y : F} (third : X^2+X*Y+Y^2=3) :
     1-(X+Y)^2+(X+Y)*X=X^2-2 ∧ 1-(X+Y)^2+(X+Y)*Y=Y^2-2 := by
   constructor <;> linear_combination -third
