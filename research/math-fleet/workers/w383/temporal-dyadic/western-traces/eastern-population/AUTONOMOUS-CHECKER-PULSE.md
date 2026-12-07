@@ -17,4 +17,4 @@ Primary references:
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC7304752/
 - https://files.wolframcdn.com/pub/www.wolframscience.com/nks/nks-ch11.pdf#page=65
 
-Verification at this checkpoint: the unbounded and quantitative deductions are written mathematics. The finite westward table and first 38 front diagonals have executable checks. PulseFringe.lean, PulseAutonomous.lean and PulseRecordCounts.lean are candidate kernel components awaiting strict independent replay. The earlier finite-state reset and isolated response have their own accepted Lean 4.33.1 receipts.
+The Lean 4.33.1 proof now verifies the quadratic local update, the autonomous single perturbation, its dyadic period upper bounds and the absence of any eventual common period. The exact single-defect conclusion is `Rule30SingleDefect.no_eventual_common_period`. Each positive shift fails at arbitrarily large sites on a fixed lag. The paper damage coefficient is strengthened to 23/40 in DAMAGE-TWENTY-THREE-FORTIETHS.md.
