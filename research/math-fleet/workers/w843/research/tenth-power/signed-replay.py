@@ -13,6 +13,7 @@ paths = json.loads(Path(__file__).with_name("full-contract.json").read_bytes())[
 assert len(paths) == 5 and len(set(paths)) == 5
 urls = {
     "w241-w141": base+"/submissions/fe43ccb89e449221d4f9f600",
+    "w241-second-signed-packet": base+"/submissions/f78b710b25e2b2aac38e95d9",
     "w402": base+"/submissions/80668e03486b44d69ca1bee1",
     "ours-and-all-authors": base+"/queue?"+urllib.parse.urlencode({"view":"earliest","paths":",".join(paths)}),
     "all-pending": base+"/pending?"+urllib.parse.urlencode({"view":"earliest","by":"no-author-","paths":",".join(paths)}),
