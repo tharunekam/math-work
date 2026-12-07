@@ -67,3 +67,37 @@ If 1<=t<1600, the original adjacent-pair estimate gives |union|>=K*sqrt(t)>=t fo
 The same displacement identity and collision bound can be used as finite necessary conditions on a,b,c without any floating-point arithmetic. For example, take the smallest possible number u0=max(0,t-3*max(ab-t,bc-t)) of single rows. If u0>ac, or if u0^2 > b*u0 + b*min(a,c)*(ac-u0) with u0>=b/2, the triple is impossible. For u0<b/2 use only the first condition. The latter polynomial is increasing in u on u>=b/2, after moving all terms to the left.
 
 The companion exact integer audit independently constructs row hits, compares the centered-sum identity after multiplying by b, counts the actual unordered collisions by both sum and difference, checks the full inequalities, and exercises random signed starts and independent phases. The asymptotic proof above is deductive; finite tests do not certify it in Lean. No prize or upstream proof submission is claimed.
+
+## 6. Sharper four-block estimate by choosing the better outer product
+
+The following strengthens the coefficient in the theorem above to 801/800 and reduces the lower cutoff on K to 12. It avoids demanding that all three occupancies in a particular triple be near-square.
+
+For t>=144, suppose four consecutive block occupancies, divided by sqrt(t), are a,b,c,d with a+b+c+d<=4+1/200. Their adjacent products are all at least 1. In particular a+b and c+d are each at least 2, and at most 2+1/200. All four coordinates are <43/40: a coordinate x>=43/40 has its paired neighbor >=1/x and x+1/x>=43/40+40/43>2+1/200.
+
+Write e1=a+b-2 and e2=c+d-2. Then e1,e2>=0 and e1+e2<=1/200. Because a>=1/b and d>=1/c,
+
+    (b-1)^2/b <= e1,     (c-1)^2/c <= e2.
+
+Thus (b-1)^2+(c-1)^2<=43/8000, and Cauchy-Schwarz yields b+c<=2+sqrt(43/4000)<2+13/125. In particular bc <= (263/250)^2 <1107/1000. The outer adjacent products ab and cd are each at most (401/400)^2<1107/1000 as well.
+
+On the other hand, (ac)(bd)=(ab)(cd), and
+
+    min(ac,bd) <= sqrt(ab*cd)
+               <= (a+b)(c+d)/4
+               <= ((a+b+c+d)/4)^2
+               <= (801/800)^2 <1003/1000.
+
+Choose the triple of blocks (1,2,3) or (2,3,4) with the smaller outer product. Return now to its unnormalized cardinalities A,B,C (so A=a_i sqrt(t), etc.). Both cut defects are at most (107/1000)t; the displacement lemma gives u >= (679/1000)t. The outer product AC is at most (1003/1000)t. Also B*min(A,C)<= (1107/1000)t and B< (43/40)sqrt(t). Inserting into (*) would give
+
+    (461041/1000000)t^2
+       <= (43/40)t^(3/2)+(358668/1000000)t^2.
+
+But for t>=144, (43/40)/sqrt(t) <=43/480 <102373/1000000. This contradicts the displayed inequality.
+
+Therefore every four-block group has total occupancy >(4+1/200)sqrt(t). Partition K>=12 blocks, K divisible by four, into groups of four. For t>=144 this proves |union| >= (801/800) K sqrt(t), while t<144 is covered by the adjacent-pair bound because K>=12. Apply to every subfamily and Hall's theorem as before. The resulting stronger uniform guarantee is
+
+    floor((801/800)^2 K^2)
+
+distinct periods in K*n slots. One may take the maximum of this and the earlier K^2+K/2 bound for even K; the new term strictly improves the leading quadratic coefficient, not necessarily the finite bound for every small K. No unrestricted exponent or prize conclusion follows.
+
+The companion audit now distinguishes actual finite triple replays from separate exact rational constant checks. In particular it does not represent a constant check as a large actual row family.
