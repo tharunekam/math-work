@@ -1,0 +1,144 @@
+import CasesThrough35000000
+import ProgressFixedRank
+
+namespace A257926Finite.Legendre.CaseProgress
+
+open OMA.S_oeis_a257926
+open A257926Finite.Legendre.CheckedProgress
+
+private theorem at_small (rank p : ℕ) (h : p < 200000 ∧ 0 < rank ∧
+    primePrefix p = rank-1 ∧ primePrefix (p+1) = rank) : prime rank = p := by
+  obtain ⟨hb, hr, h0, h1⟩ := h
+  have c0 := (primePrefix_correct (n:=p) (by omega)).trans h0
+  have c1 := (primePrefix_correct (n:=p+1) (by omega)).trans h1
+  have hp : p.Prime := (Nat.count_succ_eq_succ_count_iff (p:=Nat.Prime) (n:=p)).mp (by omega)
+  exact prime_at_of_count hp c0
+
+set_option maxRecDepth 32768
+set_option maxHeartbeats 0
+
+theorem ranked_179 : prime 41 = 179 := at_small 41 179 (by decide +kernel)
+
+
+theorem ranked_331 : prime 67 = 331 := at_small 67 331 (by decide +kernel)
+
+
+theorem ranked_4337 : prime 592 = 4337 := at_small 592 4337 (by decide +kernel)
+
+
+theorem ranked_5101 : prime 682 = 5101 := at_small 682 5101 (by decide +kernel)
+
+
+theorem ranked_8971 : prime 1116 = 8971 := at_small 1116 8971 (by decide +kernel)
+
+
+theorem ranked_11717 : prime 1406 = 11717 := at_small 1406 11717 (by decide +kernel)
+
+
+theorem ranked_125683 : prime 11792 = 125683 := at_small 11792 125683 (by decide +kernel)
+
+
+theorem ranked_126011 : prime 11820 = 126011 := at_small 11820 126011 (by decide +kernel)
+
+
+private def d266177 (j : ℕ) : ℕ :=
+  (0xa000010a012000024702000004bc0380000aac06000018880a000036f010000076c01800011000200002a10000000000000000000000000000000000000000000000000 >>> (39*j)) % 549755813888
+private def c266177 := Machine.checkedFixedChild fixedCellPi d266177 266177
+
+private theorem h266177_0 : allOK c266177 92 0 = true := by decide +kernel
+
+theorem ranked_266177 : prime 23329 = 266177 :=
+  rank_from_fixed_cells d266177 92 266177 23329 (by norm_num1) (by decide +kernel)
+    h266177_0 (by decide +kernel)
+
+
+private def d35409089 (j : ℕ) : ℕ :=
+  (0x4e00013c989a0002927130000535c258000a7d84a00015420a00002c8113c0005c48270000ba444d00017aa898000308712c00061fc250000c8f44900019d0090000350711c0006ed2230000e07c450001cee8880003b3010c0007806210000f58849000209d89000045a411c0008da423000123044500025010880004ec010c000a06c2100014e74410002bb60920005a41120000bd102380018cbc4600032ae09e0006dcc138000e0e8268001db144c0003de08960008cc115400127322a00026014530004fd88a4000a4b31440015b082e0002fdec6800067fb8b4000dd61134001e5c6208003f4e43600088268580012fe008c0027eea0d8005a8e014000d09901c001d2c2024003eb4c028008ed740200160588000000000000000000000000000000000000000000000000 >>> (39*j)) % 549755813888
+private def c35409089 := Machine.checkedFixedChild fixedCellPi d35409089 35409089
+
+private theorem h35409089_0 : allOK c35409089 333 0 = true := by decide +kernel
+private theorem h35409089_1 : allOK c35409089 442 333 = true := by decide +kernel
+
+theorem ranked_35409089 : prime 2170320 = 35409089 :=
+  rank_from_fixed_cells d35409089 775 35409089 2170320 (by norm_num1) (by decide +kernel)
+    (joinOK 333 442 0 h35409089_0 h35409089_1) (by decide +kernel)
+
+
+private def d41601071 (j : ℕ) : ℕ :=
+  (0x15c00057b02b0000b4605500016f28a80002fd914c0006106290000c3885100018cb0a0000340b13c0006be0270000d9dc4d0001bb489800038d512c00072e2250000ebb0490001e450900003e3713c000822c27000107c84d00021fd898000458712c0008d0c25000120f4490002669090000520c11c000a6ee278001570c4e0002b9d89a0005cd4130000bd1c2580018a304a000337f0a60006a60148000dec0288001d380500003bbc09e000815013800108d22680022f805700048df0c4000a5c11840015b5a300002cb545f0005df08bc000c1bc1a8001980e3480038440680007a3a0b400104251340023aae208004a5e0360009fea85800164f208c002ee6a0d8006a60414000f508820002245302c0049ac202800a7d10020019df70000000000000000000000000000000000000000000000000 >>> (39*j)) % 549755813888
+private def c41601071 := Machine.checkedFixedChild fixedCellPi d41601071 41601071
+
+private theorem h41601071_0 : allOK c41601071 61 0 = true := by decide +kernel
+private theorem h41601071_1 : allOK c41601071 512 61 = true := by decide +kernel
+private theorem h41601071_2 : allOK c41601071 259 573 = true := by decide +kernel
+
+theorem ranked_41601071 : prime 2524962 = 41601071 :=
+  rank_from_fixed_cells d41601071 832 41601071 2524962 (by norm_num1) (by decide +kernel)
+    (joinOK 61 771 0 h41601071_0 (joinOK 512 259 61 h41601071_1 h41601071_2)) (by decide +kernel)
+
+
+private def d45761069 (j : ℕ) : ℕ :=
+  (0x2d0000b96c5900017928b00002fa315c0005fd62b0000c54055000191c8a8000346214c0006a48290000d650510001b2f0a0000391913c0007672270000ef404d0001e698a80003e5514c0007e1429000103005100021450a0000447413c0008f5e270001227c4d00025710980004c9c12c0009b5e2500013e14520002a508a20005a70140000b7e627800179e04e000300c0ae0006644158000d0582a8001b2705400038bc0a60007539148000f59828800202f85000041cd0b40008e8a16400123e42c0002687c5700050468c4000b6761840017e7a36800313906c000676d0d6000d5421a8001c10c348003deb86800086720b40011e2013400273a02080051c8436000afe1058001888d08c00339640d80075000160010d860200025b1e02c00510aa02800b899402001c75c8000000000000000000000000000000000000000000000000 >>> (39*j)) % 549755813888
+private def c45761069 := Machine.checkedFixedChild fixedCellPi d45761069 45761069
+
+private theorem h45761069_0 : allOK c45761069 59 0 = true := by decide +kernel
+private theorem h45761069_1 : allOK c45761069 512 59 = true := by decide +kernel
+private theorem h45761069_2 : allOK c45761069 295 571 = true := by decide +kernel
+
+theorem ranked_45761069 : prime 2761542 = 45761069 :=
+  rank_from_fixed_cells d45761069 866 45761069 2761542 (by norm_num1) (by decide +kernel)
+    (joinOK 59 807 0 h45761069_0 (joinOK 512 295 59 h45761069_1 h45761069_2)) (by decide +kernel)
+
+
+private def d47645681 (j : ℕ) : ℕ :=
+  (0x16c0005e582d0000c0885900018710b0000317b15c00063922b0000ccf8550001a148a8000367b14c0006e96290000df04510001c4c0a00003b5815c0007b1a2b0000f89c550001fa50a800040e214c00083582900010db05100022a78a0000475313c00095462700012e8c4d00026fc8980004fd112c000a1f22980014b94520002c168a20005e2a140000bf8a27800189c45800032190ae0006a87158000d9042a8001c4bc540003b238a60007a26148000ffb828800218a05b00044948b40009481164001301e2c0002822463000539c0de000be0f1b80018e7a36800334886c0006bb08d6000de0f1a8001d3a63b800407c0680008c000b400129eb1340028d74208005525836000b72005800198b908c0035b580d80079d2416001189d02400273f402c005461402800c033802001da1e0000000000000000000000000000000000000000000000000 >>> (39*j)) % 549755813888
+private def c47645681 := Machine.checkedFixedChild fixedCellPi d47645681 47645681
+
+private theorem h47645681_0 : allOK c47645681 58 0 = true := by decide +kernel
+private theorem h47645681_1 : allOK c47645681 512 58 = true := by decide +kernel
+private theorem h47645681_2 : allOK c47645681 312 570 = true := by decide +kernel
+
+theorem ranked_47645681 : prime 2868155 = 47645681 :=
+  rank_from_fixed_cells d47645681 882 47645681 2868155 (by norm_num1) (by decide +kernel)
+    (joinOK 58 824 0 h47645681_0 (joinOK 512 312 58 h47645681_1 h47645681_2)) (by decide +kernel)
+
+
+private def d50816627 (j : ℕ) : ℕ :=
+  (0xb8000314516c000641a2d0000cc705900019f78b0000348615c00069c02b0000d9cc550001bc38a800039f414c0007598290000ed4c510001e198b00003f2b15c00083382b000109405500021bf0a8000454d14c0008c1e2900011fec5100024fa8a00004c1413c0009f682b800142f856000299e8aa000552c150000acce29800161e4520002f0f0b60006495168000cc942c8001a4745800035780ae00071c5158000e7cc2a8001e378540003f1d0a6000826417400111282e00023d245b00049398b40009e8a194001448e320002ad6863000593d0de000cae31b8001a91c3680036b746c00072ee8d6000eced1e0001f2ee3b80044c946800095580b40013db5134002b8ec208005ad0436000c346058001b3de08c00394560d80081eb0180012b488240029dc602c0059fe402800ccfd802001f9af8000000000000000000000000000000000000000000000000 >>> (39*j)) % 549755813888
+private def c50816627 := Machine.checkedFixedChild fixedCellPi d50816627 50816627
+
+private theorem h50816627_0 : allOK c50816627 56 0 = true := by decide +kernel
+private theorem h50816627_1 : allOK c50816627 512 56 = true := by decide +kernel
+private theorem h50816627_2 : allOK c50816627 340 568 = true := by decide +kernel
+
+theorem ranked_50816627 : prime 3047172 = 50816627 :=
+  rank_from_fixed_cells d50816627 908 50816627 3047172 (by norm_num1) (by decide +kernel)
+    (joinOK 56 852 0 h50816627_0 (joinOK 512 340 56 h50816627_1 h50816627_2)) (by decide +kernel)
+
+
+theorem completed_41 : ∃ k i j : ℕ, 1 ≤ k ∧ 0 < i ∧ i < j ∧ prime (k*41) + 2 = prime (i*41) * prime (j*41) := by
+  refine ⟨69955, 1, 569, by decide, by decide, by decide, ?_⟩
+  change prime 2868155 + 2 = prime 41 * prime 23329
+  rw [ranked_47645681, ranked_179, ranked_266177]
+
+theorem completed_60 : ∃ k i j : ℕ, 1 ≤ k ∧ 0 < i ∧ i < j ∧ prime (k*60) + 2 = prime (i*60) * prime (j*60) := by
+  refine ⟨36172, 1, 197, by decide, by decide, by decide, ?_⟩
+  change prime 2170320 + 2 = prime 60 * prime 11820
+  rw [ranked_35409089, ranked_281, ranked_126011]
+
+theorem completed_62 : ∃ k i j : ℕ, 1 ≤ k ∧ 0 < i ∧ i < j ∧ prime (k*62) + 2 = prime (i*62) * prime (j*62) := by
+  refine ⟨44541, 11, 18, by decide, by decide, by decide, ?_⟩
+  change prime 2761542 + 2 = prime 682 * prime 1116
+  rw [ranked_45761069, ranked_5101, ranked_8971]
+
+theorem completed_67 : ∃ k i j : ℕ, 1 ≤ k ∧ 0 < i ∧ i < j ∧ prime (k*67) + 2 = prime (i*67) * prime (j*67) := by
+  refine ⟨37686, 1, 176, by decide, by decide, by decide, ?_⟩
+  change prime 2524962 + 2 = prime 67 * prime 11792
+  rw [ranked_41601071, ranked_331, ranked_125683]
+
+theorem completed_74 : ∃ k i j : ℕ, 1 ≤ k ∧ 0 < i ∧ i < j ∧ prime (k*74) + 2 = prime (i*74) * prime (j*74) := by
+  refine ⟨41178, 8, 19, by decide, by decide, by decide, ?_⟩
+  change prime 3047172 + 2 = prime 592 * prime 1406
+  rw [ranked_50816627, ranked_4337, ranked_11717]
+
+end A257926Finite.Legendre.CaseProgress
