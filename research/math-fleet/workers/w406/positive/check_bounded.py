@@ -75,6 +75,11 @@ def selected_sources(workspace, mode):
         return [(workspace / "cohort-source", "compact-release/cohorts", "proofs/" + ROOT_ID + ".lean")]
     if mode == "compact":
         return [(workspace / "candidate", "compact-release", "proofs/" + ROOT_ID + ".lean")]
+    if mode == "finite47-hints":
+        return [
+            (workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
+            (workspace / "work", "compact-release/isolated-ranked/complete-divisors/divisor-hints", "proofs/" + FIRST + ".H1.lean"),
+        ]
     if mode == "finite47":
         return [
             (workspace / "work", "fallback", "reductions/" + FIRST + ".lean"),
@@ -125,7 +130,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -170,7 +175,7 @@ def stage(workspace):
     git(canonical, "config", "user.name", "math-fleet Lean checker")
     git(canonical, "config", "user.email", "github-actions[bot]@users.noreply.github.com")
     generated = results / "reproduced-prime61.lean"
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper"}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "ranked-divisors", "finite47", "finite47-hints", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "outer61-proper"}:
         generator = workspace / "work" / SOURCE_ROOT / "prime61"
         config = json.loads((generator / "render-input.json").read_text(encoding="utf-8"))
         receipt = json.loads((generator / "small-horizon/row-and-successor-checks.json").read_text(encoding="utf-8"))
@@ -278,6 +283,12 @@ def stage(workspace):
                 "48d7cf017ed058f4b64a4d7bbc3fd4c6b4a76db1", "a774dcadad04c252cca47880f8f76ac0af09998f98ca3f32e80b4a4fd97107fe", 13050,
             ):
                 raise ValueError("The isolated twelve-row prime103 witness differs from its pinned source")
+        if mode == "finite47-hints" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != (
+                "e41046acc43383deff7186a1ad755a504e1c9846",
+                "c193721bd174234bfecfcbd82ca4facab0f5573c19f204324e6caa0e1d4229fd", 520125,
+            ):
+                raise ValueError("The direct registered forty-seven witness or its checked divisor hints changed")
         if mode == "finite47" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != (
                 "753f1d4c1769da80f90be679dff6c87f8c133cd5",

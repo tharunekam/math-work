@@ -1518,15 +1518,15 @@ jobs:
     permissions:
       actions: write
       contents: write
-    if: contains(github.event.head_commit.message, '[bounded]') && contains(github.event.head_commit.message, '[finite47-direct]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    if: contains(github.event.head_commit.message, '[bounded]') && (contains(github.event.head_commit.message, '[finite47-direct]') || contains(github.event.head_commit.message, '[finite47-hints]')) && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
       group: math-fleet-w406-bounded-finite47
       cancel-in-progress: false
-    runs-on: ubuntu-26.04
+    runs-on: ${{ contains(github.event.head_commit.message, '[finite47-hints]') && 'ubuntu-24.04' || 'ubuntu-26.04' }}
     timeout-minutes: 90
     env:
-      MODE: finite47
-      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      MODE: ${{ contains(github.event.head_commit.message, '[finite47-hints]') && 'finite47-hints' || 'finite47' }}
+      BASE: ${{ contains(github.event.head_commit.message, '[finite47-hints]') && 'f214650ff54ec3381ae5051c35b1ad2fdf6460cc' || 'ec29fba61b5d836a4e258fa08e5c201d185081fa' }}
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.lean
