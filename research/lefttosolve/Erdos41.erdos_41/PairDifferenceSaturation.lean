@@ -27,8 +27,7 @@ theorem fresh_gap {P : Nat → Prop} (B : PrefixTransplant.B3 P)
     n ≤ v-u := by
   rcases Nat.lt_or_ge (v-u) n with short | enough
   · have hb := congrArg (fun s : Nat => s.testBit (v-u)) maskFull
-    simp only [Nat.testBit_mod_two_pow, Nat.testBit_two_pow_sub_one, short,
-      decide_true, Bool.true_and] at hb
+    simp [short] at hb
     obtain ⟨a,ha,b,hb',c,hc,e,he,eq⟩ := witness row (v-u) hb
     have supported (x y z : Nat) (hx : P x) (hy : P y) (hz : P z) :
         PrefixTransplant.Supported P [x,y,z] := by

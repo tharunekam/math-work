@@ -13,6 +13,8 @@ from depth16_global_optimize import push_file
 TARGETS = (
     'TwoSiteSevenUniversal', 'SingleCosetExtension', 'TripleResidueCapacity',
     'CrossPairWindowPrice', 'AntipodalTen', 'FifteenCellCliques', 'LongCubicWitnesses',
+    'SingerTriangleCancellation', 'SingerGap23', 'SingerGap61', 'CubicMomentPlane',
+    'PrimitiveGapExclusion', 'SaturatedGapRigidity', 'UnitTwentyTripleCoverage',
 )
 
 
