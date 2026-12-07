@@ -1,0 +1,189 @@
+{
+  "modules": [
+    {
+      "name": "RelativeDistanceBudget",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/RelativeDistanceBudget.lean",
+      "imports": [],
+      "blob": "0db9b1a6be7561faaecea6d569fa700b94e168b5"
+    },
+    {
+      "name": "DiamondPhysical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/DiamondPhysical.lean",
+      "imports": [],
+      "blob": "d3a51ba7bbf00127498e2d7122a7e98ce7830abd"
+    },
+    {
+      "name": "PhysicalSharpEight",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/heptagon/PhysicalSharpEight.lean",
+      "imports": [],
+      "blob": "6e9f2bdcf8ac83160321347f98dfc69be5c012b9"
+    },
+    {
+      "name": "CircleFieldStep",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CircleFieldStep.lean",
+      "imports": [
+        "DiamondPhysical"
+      ],
+      "blob": "612d149c559854beee884a02b78f74c7017af32b"
+    },
+    {
+      "name": "CircleFieldTower",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/CircleFieldTower.lean",
+      "imports": [
+        "CircleFieldStep"
+      ],
+      "blob": "ed89c7f8422c3cebbf0dd84ffa4b97d5851a935a"
+    },
+    {
+      "name": "ArbitraryFieldSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/circle-coordinate-fields/ArbitraryFieldSpokes.lean",
+      "imports": [
+        "CircleFieldStep"
+      ],
+      "blob": "abc90c7de21d30aa25e18959bc0ff791716a99f6"
+    },
+    {
+      "name": "DiamondBranch",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondBranch.lean",
+      "imports": [],
+      "blob": "b59285d5e7d24970e6a9b73fe93fb753a99227dc"
+    },
+    {
+      "name": "DiamondPairEquations",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondPairEquations.lean",
+      "imports": [
+        "DiamondPhysical",
+        "DiamondBranch"
+      ],
+      "blob": "4dbb35bbe1369babcfa2e778e0167d1208aec069"
+    },
+    {
+      "name": "DiamondIndependent",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/radius-banks/DiamondIndependent.lean",
+      "imports": [
+        "DiamondPairEquations"
+      ],
+      "blob": "51d8553a70e10c324e60b2e15a485f6246fd5c45"
+    },
+    {
+      "name": "DiamondField",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/radius-banks/DiamondField.lean",
+      "imports": [
+        "DiamondIndependent"
+      ],
+      "blob": "606403e2abaf9e529932d5a78edde90c7d7bce02"
+    },
+    {
+      "name": "TraceGalois",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/odd-kernel/TraceGalois.lean",
+      "imports": [],
+      "blob": "965ec1a11782f503365d3f1eee1a93021d5678b5"
+    },
+    {
+      "name": "DiamondSemilinear",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondSemilinear.lean",
+      "imports": [
+        "TraceGalois",
+        "DiamondPhysical"
+      ],
+      "blob": "eff9169f53117ec7420136a508350a17994bc7cf"
+    },
+    {
+      "name": "DiamondEight",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/eight-kernel/DiamondEight.lean",
+      "imports": [
+        "DiamondPairEquations",
+        "DiamondSemilinear"
+      ],
+      "blob": "5595e567f02bb55f9f16bf1c323e5d66857c5ed7"
+    },
+    {
+      "name": "DiamondBalanced",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/radius-banks/DiamondBalanced.lean",
+      "imports": [
+        "DiamondEight"
+      ],
+      "blob": "d9f84099a4f6bc9ae094e0ed4d4a36aad6e4df9f"
+    },
+    {
+      "name": "DiamondBalancedFour",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/radius-banks/DiamondBalancedFour.lean",
+      "imports": [
+        "DiamondIndependent",
+        "DiamondBalanced"
+      ],
+      "blob": "8c2a7833dd8d62df2d254135d7d2338d4f2b870e"
+    },
+    {
+      "name": "OddRadiusBanks",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/radius-banks/OddRadiusBanks.lean",
+      "imports": [
+        "DiamondBalanced"
+      ],
+      "blob": "772d40d1ada26aaad5729dc4c80f9e5d54118f2f"
+    }
+  ],
+  "targets": [
+    "Erdos132.DiamondPhysical.square",
+    "Erdos132.DiamondPhysical.equality_iff",
+    "Erdos132.DiamondPhysical.ordered_bound",
+    "Erdos132.DiamondPhysical.old_trace",
+    "Erdos132.DiamondPhysical.shifted",
+    "Erdos132.SharpHeptagon.observers",
+    "Erdos132.SharpHeptagon.sites_card",
+    "Erdos132.SharpHeptagon.hits",
+    "Erdos132.CircleFieldStep.three",
+    "Erdos132.CircleFieldStep.repeated",
+    "Erdos132.CircleFieldStep.old_sites",
+    "Erdos132.CircleFieldStep.row_two",
+    "Erdos132.CircleFieldStep.cost",
+    "Erdos132.CircleFieldStep.one_generator",
+    "Erdos132.CircleFieldTower.weighted",
+    "Erdos132.CircleFieldTower.actual_card",
+    "Erdos132.ArbitraryFieldSpokes.two_old",
+    "Erdos132.ArbitraryFieldSpokes.bisector",
+    "Erdos132.ArbitraryFieldSpokes.old_and_repeated",
+    "Erdos132.DiamondBranch.simple",
+    "Erdos132.DiamondBranch.difference_ne",
+    "Erdos132.DiamondBranch.charge",
+    "Erdos132.DiamondElimination.two_seconds",
+    "Erdos132.DiamondElimination.relations",
+    "Erdos132.DiamondIndependent.four",
+    "Erdos132.DiamondIndependent.four_any",
+    "Erdos132.DiamondField.normalized",
+    "Erdos132.DiamondField.observers",
+    "Erdos132.TraceGalois.exists_power",
+    "Erdos132.TraceGalois.trace_doubles",
+    "Erdos132.TraceGalois.three_values",
+    "Erdos132.TraceGalois.slope_descends",
+    "Erdos132.DiamondSemilinear.lift",
+    "Erdos132.DiamondSemilinear.powered",
+    "Erdos132.DiamondElimination.eight",
+    "Erdos132.DiamondElimination.odd_grid",
+    "Erdos132.DiamondElimination.physical_eight",
+    "Erdos132.DiamondBalanced.square_injective",
+    "Erdos132.DiamondBalanced.new_diamond",
+    "Erdos132.DiamondBalanced.eight",
+    "Erdos132.DiamondBalanced.four",
+    "Erdos132.OddRadiusBanks.recover",
+    "Erdos132.OddRadiusBanks.physical",
+    "Erdos132.RelativeDistanceBudget.square_budget",
+    "Erdos132.RelativeDistanceBudget.floor_budget"
+  ]
+}
