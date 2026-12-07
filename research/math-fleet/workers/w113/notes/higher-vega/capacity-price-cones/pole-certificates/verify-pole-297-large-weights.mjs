@@ -46,7 +46,8 @@ if(packet.selectors){
   const orders=poleOrderList(adjacency),opts=adaptiveCatalog(adjacency,orders);
   const buffers=packet.original_ids.map(i=>physicalTable(V[i],adjacency,orders,opts).bytes);
   packet.tables=packet.selectors.map(([key,m])=>{
-    if(!Number.isSafeInteger(key)||key<0||!Number.isSafeInteger(m)||m<1)throw Error('invalid selection');
+    const validMultiplicity=typeof m==='string'?/^[1-9][0-9]*$/.test(m):Number.isSafeInteger(m)&&m>0;
+    if(!Number.isSafeInteger(key)||key<0||!validMultiplicity)throw Error('invalid selection');
     return {multiplicity:String(m),doubled_halves:buffers.map(b=>Array.from(b.subarray(key*16,key*16+16)))};
   });
 }
