@@ -1,0 +1,6 @@
+import QuadraticChartBound
+#print axioms QuadraticChartBound.profile_count
+#print axioms QuadraticChartBound.filtered_profiles
+#print axioms QuadraticChartBound.forced_counts
+#print axioms QuadraticChartBound.layer_at_least
+#print axioms QuadraticChartBound.no_compatible_chart_histogram
