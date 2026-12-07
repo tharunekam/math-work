@@ -1,5 +1,5 @@
 'use strict';
-const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79];
+const primes=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
 function pop(mask){let n=0;while(mask){mask&=(mask-1n);n++;}return n;}
 function check(P,W){
   let nodes=0,subsets=0;
@@ -47,4 +47,13 @@ function solve(cutoffs) {
   return out;
 }
 
-console.log(JSON.stringify(solve([61,67,71,73,79]),null,2));
+if (process.argv.length === 2) {
+  console.log(JSON.stringify(solve([61,67,71,73,79]),null,2));
+} else {
+  const [flag, cutoff, width] = process.argv.slice(2);
+  const n = Number(cutoff), w = Number(width);
+  if (flag !== "--check-width" || process.argv.length !== 5 ||
+      !Number.isInteger(n) || n < 2 || n > 97 || !Number.isInteger(w) || w < 1)
+    throw Error("Usage: node phase_search_extended.js --check-width CUTOFF WIDTH (2 <= CUTOFF <= 97)");
+  console.log(JSON.stringify(check(primes.filter(p=>p<=n),w)));
+}

@@ -42,3 +42,5 @@ cmp /tmp/prime97-replay.json seven-row-receipt.json
 ```
 
 The upper verification here uses exhaustive finite computation. The minimum-witness theorem uses the graph argument above.
+
+The independent row-family depth-first search also returned success at both upper endpoints. At 89 it inspected 122,925 families and 4,303,167 phase states. At 97 it inspected 203,843 families and 6,833,025 phase states. Reproduce these checks with `node phase_search_extended.js --check-width 89 183` and `node phase_search_extended.js --check-width 97 201`. The pinned kernel separately accepted `SevenAt97.lean`, which directly rules out distinct offsets at the displayed 200-slot interval. Its command and full axiom output are in `seven-at-97-kernel.json`.
