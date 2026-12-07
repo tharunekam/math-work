@@ -3,7 +3,7 @@ import {cap23} from '../mixed.mjs';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 function shifted(m,_high,p){return p>=32||p<=-32?0:p<0?m<<-p:m>>>p;}
-export function negativeContexts(positive,cap){
+export function negativeContexts(positive,cap,includeUnary=false){
  const N=1<<22,up=new Uint8Array(N),full=(1<<23)-1;
  for(const [m] of positive)up[m]=1;
  for(let b=1;b<N;b*=2)for(let lo=0;lo<N;lo+=2*b)for(let n=0;n<b;n++)up[lo+b+n]|=up[lo+n];
@@ -12,7 +12,7 @@ export function negativeContexts(positive,cap){
    const k=population32(m);if(k<6){low++;continue;}if(cap[m]!==k){internallyBlocked++;continue;}
    let holes=0;for(let d=1;d<=14;d++)holes|=shifted(m,0,22-d)&shifted(m,0,22-2*d)&shifted(m,0,22-3*d);
    const av=full&~holes,need=20-k;bySize[k][0]++;
-   if(cap[av]<need){bySize[k][1]++;continue;}bySize[k][2]++;rows.push([m,av,need]);
+   if(cap[av]<need){bySize[k][1]++;if(!includeUnary)continue;}else bySize[k][2]++;rows.push([m,av,need]);
  }
  return {rows,bySize,low,internallyBlocked,reached};
 }
