@@ -65,7 +65,7 @@ function optimize(data,table,od,os,refined=null,origin=false){
   if(!(residual(lo)<0n&&residual(hi)>0n))throw Error('root bracket');
   return {edge_origin:edgeOrigin,pair_origin:pairOrigin,disjoint_sign:od,stationarity_sign:os,numerators:x.map(String),denominator:String(den),lower:String(lo),upper:String(hi),scale:String(scale),constraint_count:rows.length,rounds:v.rounds,active:v.active.map(r=>({...r,b:String(r.b)})),dual:dual.map(String),dual_denominator:String(duald),objective:[String(q),String(Q)]};
 }
-module.exports={coarse,optimize,search};
+module.exports={coarse,optimize,search,solve};
 if(require.main===module){
   const fs=require('node:fs'),path=require('node:path'),read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n)));
   const table=coarse(read('envelope-3.json'),Array.from({length:8},(_,i)=>read('dense-'+(i+16)+'.json')));
