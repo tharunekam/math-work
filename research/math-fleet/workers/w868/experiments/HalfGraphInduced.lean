@@ -13,7 +13,7 @@ private theorem select_tail (P : ℕ → ℕ → Prop)
   have next (s : Finset A) : ∃ t : A, ∀ q ∈ s, q.val < t.val ∧ P q.val t.val := by
     have h : ∀ᶠ j in L, ∀ q ∈ s, q.val < j ∧ P q.val j :=
       (Filter.eventually_all_finset s).2 fun q _ =>
-        (tail (eventually_gt_atTop q.val)).and q.property
+        (show ∀ᶠ j in L, q.val < j from tail (eventually_gt_atTop q.val)).and q.property
     obtain ⟨j,hj,hs⟩ := (good.and h).exists
     exact ⟨⟨j,hj⟩,hs⟩
   choose pick spec using next
@@ -46,7 +46,7 @@ private theorem no_infinite_clique (free : G.CliqueFree 4) (v : ℕ → V)
     rcases lt_or_gt_of_ne ne with lt | gt
     · exact h _ _ lt
     · exact (h _ _ gt).symm
-  refine SimpleGraph.IsContained.not_cliqueFree (n := 4) (G := G) ?_ free
+  apply (SimpleGraph.not_cliqueFree_iff_top_isContained 4).mpr _ free
   exact ⟨⟨⟨fun i => v i.val,fun {i j} hij => pair i j hij⟩,
     fun i j eq => by
       by_contra ne
@@ -61,7 +61,7 @@ theorem thin_independent (free : G.CliqueFree 4) (v : ℕ → V) :
     intro i j edge
     rcases lt_trichotomy i j with lt | rfl | gt
     · exact no _ _ lt edge
-    · exact G.irrefl edge
+    · exact edge.ne rfl
     · exact no _ _ gt edge.symm
 
 /-- Two disjoint independent panels, with every cross adjacency specified. -/
