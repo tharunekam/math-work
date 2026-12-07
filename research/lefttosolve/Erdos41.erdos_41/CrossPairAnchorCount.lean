@@ -177,13 +177,13 @@ theorem cubic {P : Nat → Prop} (B : Unique P) (D : Nat) (f : Nat → Nat)
   have last := Nat.mul_le_mul_left D (Nat.pow_le_pow_left rankHi 3)
   have all : V*m^3≤V*(343*D*V^2) := calc
     V*m^3 ≤ D*n^3*m^3 := first
-    _ = D*(n*m)^3 := by rw [Nat.mul_pow]; ac_rfl
+    _ = D*(n*m)^3 := by rw [Nat.mul_pow]; simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
     _ ≤ D*(7*V)^3 := last
     _ = V*(343*D*V^2) := by
       rw [Nat.mul_pow]
       change D*(343*V^3)=V*(343*D*V^2)
       rw [show V^3=V^2*V from Nat.pow_succ V 2]
-      ac_rfl
+      simp only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm]
   exact Nat.le_of_mul_le_mul_left all vpos
 
 end Erdos41.CrossPairAnchorCount
