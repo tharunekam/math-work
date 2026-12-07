@@ -1,0 +1,13 @@
+# Both part masses cannot be at most thirteen fifths
+
+Write A≥B for the part masses in a finite positive support-minimal stationary counterexample to the normalized coefficient-eight square-cover inequality. Then A>13/5 for arbitrary support sizes.
+
+UNRESTRICTED_FIVE_HALVES.md gives A>5/2. Assume A≤13/5, so (A−1)(B−1)>1/2 gives B>21/16. Apply the all-size degree interaction term from DISTANCE_INTERACTION.md, tangent at y=9/20: for v=V_i/(AB), 4v²≥8yv−4y². In each of the two row inequalities this replaces 2V_i by
+
+    [2−18/(5AB)]V_i + 81/100.
+
+The square slopes from the residual covariance charges are unchanged. Its outgoing price is a=6(λ−δ). For each positive-residual source resource of available linear cost c, apply the capped price from CAPPED_EXCESS_PRICE.md at R=1. Its variance allowance multiplier is zero for c≥a, a−c for a/2≤c≤a, and a²/(4c) below a/2. Multiply it by the appropriate opposite mass minus one, as in the previous Young allowance. Costs entering this test are positive certified lower bounds. The capped multiplier decreases with c across its continuous joins, so this gives an upper bound on the actual allowance. The separately reserved costs for residual-zero sources and the excess-pair estimates stay valid.
+
+Three of the fourteen slabs use R=min(5/6, 3/8+4 Z_opp/3). The stationary marginal gives every contributing residual at most sqrt(2Z_opp), with Z_opp≤1/3. Both rational bounds follow by squaring or the tangent to the square root at r=3/4. The capped allowance is nondecreasing as R grows because it is a maximum on nested feasible regions. Raw old-price receipts use R=1. All other steps follow UNRESTRICTED_FIVE_HALVES.md, including exact clipping on the two moment quadratic intervals, weighted lower span for both row excess terms and sign-aware product bounds. In the reader's rational replay a box must either be empty or have a strictly negative signed upper bound for one of fifteen parameter choices: w=1/4,3/8,1/2,5/8,3/4 and (λ,δ)=(1,1/2),(3/4,1/2),(1,3/8). The 14 triangular mass slabs cover [5/2,13/5]×[21/16,13/5] restricted to B≤A. Every other coordinate retains its full permitted range.
+
+Run `node verify_unrestricted_thirteen_fifths.mjs` beside unrestricted_thirteen_fifths_part_0.json, unrestricted_thirteen_fifths_part_4.json, unrestricted_thirteen_fifths_part_8.json and unrestricted_thirteen_fifths_part_11.json and compare its complete output with unrestricted_thirteen_fifths_receipt.json. The fourteen exact forest replays contain 7,729,986 nodes and 3,865,000 leaves, 92,854 empty, with maximum depth 64. The finite arithmetic is a conditional stationary obstruction, not a proof of the registered extremal conjecture.

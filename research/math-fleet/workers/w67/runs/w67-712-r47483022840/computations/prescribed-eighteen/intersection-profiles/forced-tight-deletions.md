@@ -1,0 +1,13 @@
+# Many saturated sixteen-vertex restrictions are forced
+
+Consider a putative order-18, size-481 family at pair codegree 14, with ordinary sixteen-vertex core size q. The previous proofs force q∈{332,333,334}. Write ε_i for the excess of an old vertex above degree 79 (common) or 82 (outsider). These minima follow by deleting that point and using P(17,13)=402 and P(17,14)=399. The sum of the two root degrees is 481−q+14. Hence Σ_old ε_i=S=q−322, and at least 14−S common vertices have ε_i=0.
+
+Write c_ij for the full codegree of two old vertices. Removing two common vertices leaves a pair of codegree 12 at order sixteen. Its edge count is 323+c_ij−ε_i−ε_j and its cap is P(16,12)=332. Removing a common vertex and an outsider similarly leaves at most P(16,13)=329, so the signed codegrees c_ij−ε_i−ε_j are at most 9 in both categories. Call a common–common pair tight if its signed codegree is nine. Its deletion attains 332 with pair codegree 12. It is ordinarily saturated: adding one triple would either exceed P(16,12) or raise the pair codegree to 13, whose cap is 329.
+
+For a regular common i, let μ_i be its degree in the sixteen-vertex core. The sum of full codegrees on its fifteen old neighbours is μ_i+78: an ordinary triple through i contributes twice, and the single triple using both roots contributes zero. Subtracting their signed-degree excesses leaves μ_i+78−S. Every common point has at most eighteen incident triples using a root (one double-root, thirteen within-W single-colour pairs, four outsider spokes). Therefore μ_i≥61 at a regular i. If t_i of its thirteen common neighbours are tight, the total signed degree sum on the fifteen old neighbours is at most 13·8+t_i+2·9. Thus t_i≥17−S.
+
+Choose precisely R=14−S regular vertices. Summing their t_i double-counts at most C(R,2) old pairs. There are at least R(17−S)−C(R,2) distinct tight deletions. For q=332,333,334 the respective lower bounds are **22, 15 and 9**. At q=332 or 333 at least two of the tight pairs are disjoint: otherwise the two endpoints of any tight pair meet all such pairs, but there is a chosen regular vertex outside those endpoints with degree more than two.
+
+For any common i define δ_i as the number of incident unused within-W rooted pairs plus the number of missing outsider spoke colours at i. Then μ_i=61+ε_i+δ_i. A tight pair ij has old pair degree 9+ε_i+ε_j−b_ij, where b_ij∈{0,1} is the number of roots using ij. Its ordinary fourteen-point core has exactly q−113−δ_i−δ_j−b_ij triples. This identity localizes the equality problem further. The companion Lean file contains the integer steps and is separately queued for kernel verification.
+
+The argument adapts the signed pair-deletion counting used in the order-18 codegree-13 lane.

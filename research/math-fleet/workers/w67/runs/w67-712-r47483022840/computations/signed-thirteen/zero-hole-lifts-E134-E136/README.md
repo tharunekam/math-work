@@ -1,0 +1,6 @@
+# Two maximum-parent cases at signed score 159
+On thirteen points a signed score of 159 would require E169/A59/H10 or E171/A58/H12. The E134/H10 and E136/H12 parent cases, respectively, preserve the full hole count. There are 96 directions over the 48 E134 parents and 111 over the four E136 parents. For E136 the source regenerates all 111 row assignments from the ordinary words. The maximum row size there is four, and its required 72 forks enforce twelve four-rows. The positive roster certificate at 4ea5076054f7683b46979046739b3243ad1a83d0 provides an independent count.
+
+For every disjoint incoming and outgoing pair of masks at the added vertex, the arc and ordinary counts are determined before checking tetrahedra. With no new holes, every old ordinary triple must contain two new outgoing targets, or an incoming source that points to one of the other vertices of that triple. All 2,534,400 choices on the 134-family and 2,417,580 on the 136-family fail that test. Hence an E169/H10 candidate has maximum twelve-point deletion at most 133 (E135/H≤10 and E136/H≤10 are already impossible) and E171/H12 has maximum at most135. No degree hypotheses beyond the stated arc and hole counts are needed.
+
+Run `node replay.cjs`.
