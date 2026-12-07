@@ -19,6 +19,12 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/OrdinaryTerminalCongruences.lean
           sparse-checkout-cone-mode: false
+      - name: Materialize the exact Git blob for checksum and compilation
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_path='research/math-fleet/workers/w403/adjacent-moments/arbitrary-remote-supports/OrdinaryTerminalCongruences.lean'
+          git cat-file blob "HEAD:$source_path" > "$source_path"
       - name: Verify source and pinned official Lean compiler
         shell: pwsh
         run: |
