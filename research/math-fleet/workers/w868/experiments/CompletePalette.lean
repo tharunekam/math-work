@@ -17,8 +17,9 @@ noncomputable def pivot (y : V) : V → Prop :=
 
 theorem pivot_iff (x y : V) :
     pivot c y x ↔ x < y ∧ ∀ z, z < x → pivot c y z → c z x = c z y := by
-  change wellFounded_lt.fix _ x ↔ _
-  rw [WellFounded.fix_eq]
+  exact Iff.of_eq (WellFounded.fix_eq (C := fun _ : V => Prop) wellFounded_lt
+    (fun (t : V) (past : ∀ z, z < t → Prop) =>
+      t < y ∧ ∀ z (hz : z < t), past z hz → c z t = c z y) x)
 
 def diagram (y : V) (n m : ℕ) : Prop :=
   ∃ i j : V, pivot c y i ∧ pivot c y j ∧ c i y = n ∧ c j y = m ∧ i ≤ j
@@ -56,38 +57,39 @@ include noTri in
 theorem agree_below {x y : V} (eqd : ∀ a b, diagram c x a b ↔ diagram c y a b)
     (s : V) : s < x → s < y →
     (pivot c x s ↔ pivot c y s) ∧ (pivot c x s → c s x = c s y) := by
-  induction s using wellFounded_lt.induction with
-  | h s ih =>
-    intro sx sy
-    have earlier (z : V) (zs : z < s) := ih z zs (zs.trans sx) (zs.trans sy)
-    have co : pivot c x s ↔ pivot c y s := by
-      rw [pivot_iff c s x, pivot_iff c s y]
-      constructor
-      · rintro ⟨_,acc⟩
-        refine ⟨sy, ?_⟩
-        intro z zs zy
-        have zx := (earlier z zs).1.mpr zy
-        exact (acc z zs zx).trans ((earlier z zs).2 zx)
-      · rintro ⟨_,acc⟩
-        refine ⟨sx, ?_⟩
-        intro z zs zx
-        exact (acc z zs ((earlier z zs).1.mp zx)).trans ((earlier z zs).2 zx).symm
-    refine ⟨co, ?_⟩
-    intro px
-    have py := co.mp px
-    obtain ⟨u,pu,eu⟩ := match_label c eqd px
-    obtain ⟨v,pv,ev⟩ := match_label c (fun a b => (eqd a b).symm) py
-    have su : s ≤ u := le_of_not_gt (by
-      intro us
-      have ux := (earlier u us).1.mpr pu
-      exact us.ne (pivot_label_inj c noTri ux px (((earlier u us).2 ux).trans eu)))
-    have sv : s ≤ v := le_of_not_gt (by
-      intro vs
-      have vy := (earlier v vs).1.mp pv
-      exact vs.ne (pivot_label_inj c noTri vy py (((earlier v vs).2 pv).symm.trans ev)))
-    have us := preserve_order c noTri eqd px pv pu py eu.symm ev sv
-    have e : u = s := le_antisymm us su
-    simpa only [e] using eu.symm
+  refine (wellFounded_lt : WellFounded ((· < ·) : V → V → Prop)).induction
+    (C := fun t => t < x → t < y →
+      (pivot c x t ↔ pivot c y t) ∧ (pivot c x t → c t x = c t y)) s ?_
+  intro s ih sx sy
+  have earlier (z : V) (zs : z < s) := ih z zs (zs.trans sx) (zs.trans sy)
+  have co : pivot c x s ↔ pivot c y s := by
+    rw [pivot_iff c s x, pivot_iff c s y]
+    constructor
+    · rintro ⟨_,acc⟩
+      refine ⟨sy, ?_⟩
+      intro z zs zy
+      have zx := (earlier z zs).1.mpr zy
+      exact (acc z zs zx).trans ((earlier z zs).2 zx)
+    · rintro ⟨_,acc⟩
+      refine ⟨sx, ?_⟩
+      intro z zs zx
+      exact (acc z zs ((earlier z zs).1.mp zx)).trans ((earlier z zs).2 zx).symm
+  refine ⟨co, ?_⟩
+  intro px
+  have py := co.mp px
+  obtain ⟨u,pu,eu⟩ := match_label c eqd px
+  obtain ⟨v,pv,ev⟩ := match_label c (fun a b => (eqd a b).symm) py
+  have su : s ≤ u := le_of_not_gt (by
+    intro us
+    have ux := (earlier u us).1.mpr pu
+    exact us.ne (pivot_label_inj c noTri ux px (((earlier u us).2 ux).trans eu)))
+  have sv : s ≤ v := le_of_not_gt (by
+    intro vs
+    have vy := (earlier v vs).1.mp pv
+    exact vs.ne (pivot_label_inj c noTri vy py (((earlier v vs).2 pv).symm.trans ev)))
+  have us := preserve_order c noTri eqd px pv pu py eu.symm ev sv
+  have e : u = s := le_antisymm us su
+  simpa only [e] using eu.symm
 
 include noTri in
 theorem lower_diagram_diff {x y : V} (xy : x < y) :
@@ -124,8 +126,10 @@ theorem complete_covered_iff {V : Type*} :
   classical
   constructor
   · rintro ⟨c,hc⟩
-    letI : LinearOrder V := linearOrderOfSTO WellOrderingRel
-    letI : WellFoundedLT V := ⟨WellOrderingRel.isWellOrder.wf⟩
+    let : LinearOrder V := linearOrderOfSTO WellOrderingRel
+    let : WellFoundedLT V := by
+      have wf : WellFounded ((· < ·) : V → V → Prop) := WellOrderingRel.isWellOrder.wf
+      exact ⟨by solve_by_elim [wf.apply]⟩
     apply encode c
     intro a b d ab bd first second
     exact hc.noTri a b d (c a d) (by simpa using ab.ne) (by simpa using (ab.trans bd).ne)
