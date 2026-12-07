@@ -72,7 +72,7 @@ theorem mixed_strip (n d : ℕ) :
     exact (Erdos77Certificate.classicalRamsey_one_le _).trans
       ((show 1 ≤ n+1 by omega).trans (le_diagonalRamsey (n+1)))
   · intro x _ y _
-    exact pascal (by omega) (by omega)
+    exact pascal (i:=x+1) (j:=n+1+y) (Nat.succ_pos x) (by omega)
 
 /-- A two-scale comparison between actual diagonal Ramsey numbers. The
 binomial factor depends on the distance between the two scales. -/
@@ -82,7 +82,7 @@ theorem diagonal_binomial_modulus (n d : ℕ) :
     (classicalRamsey (n+1) (n+1+d))
     (fun x hx => by simp only [Nat.add_zero]; rw [ramsey_transpose]; exact ramsey_mono le_rfl (by omega))
     (fun y hy => by simp only [Nat.add_zero]; exact ramsey_mono le_rfl (by omega))
-    (fun x _ y _ => pascal (by omega) (by omega))
+    (fun x _ y _ => pascal (i:=n+1+x) (j:=n+1+y) (by omega) (by omega))
   exact h.trans (Nat.mul_le_mul_left _ (mixed_strip n d))
 
 /-- One summand of the natural-number binomial expansion. The tilt t is

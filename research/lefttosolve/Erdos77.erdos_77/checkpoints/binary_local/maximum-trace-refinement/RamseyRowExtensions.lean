@@ -19,7 +19,7 @@ theorem delay_clip_surplus (E : ℕ → ℕ → ℕ) (den s T : ℕ) (pas : Surp
   · rw [Nat.min_eq_left (by omega : a+1≤s),Nat.min_eq_left (by omega : a≤s)]
     by_cases later : T≤b
     · rw [show b+1-T=b-T+1 by omega]
-      exact (pas a (b-T)).trans
+      exact Nat.le_trans (pas a (b-T))
         (Nat.add_le_add_left (Nat.mul_le_mul_left den (Nat.mul_le_mul_left a (Nat.sub_le b T))) _)
     · rw [show b+1-T=0 by omega,edge]
       exact Nat.zero_le _
@@ -32,7 +32,7 @@ theorem dim_surplus (E : ℕ → ℕ → ℕ) (p q : ℕ) (small : p≤q)
   intro a b
   have h := Nat.mul_le_mul_left p (pas a b)
   simp only [Nat.one_mul,Nat.mul_add] at h
-  exact h.trans (Nat.add_le_add_left (Nat.mul_le_mul_right (a*b) small) _)
+  exact Nat.le_trans h (Nat.add_le_add_left (Nat.mul_le_mul_right (a*b) small) _)
 
 /-- Finite maxima preserve the surplus inequality used to combine exact
 rows, delayed rows and the oscillating kernel. -/
@@ -41,9 +41,9 @@ theorem max_surplus (den : ℕ) (E F : ℕ → ℕ → ℕ)
     SurplusPascal den (fun a b => max (E a b) (F a b)) := by
   intro a b
   apply max_le
-  · exact (left a b).trans (Nat.add_le_add_right
+  · exact Nat.le_trans (left a b) (Nat.add_le_add_right
       (Nat.add_le_add (le_max_left _ _) (le_max_left _ _)) _)
-  · exact (right a b).trans (Nat.add_le_add_right
+  · exact Nat.le_trans (right a b) (Nat.add_le_add_right
       (Nat.add_le_add (le_max_right _ _) (le_max_right _ _)) _)
 
 end Erdos77PascalModel
