@@ -1,0 +1,42 @@
+name: Check the conditioned graph maps and endpoint rotations against concrete physical witnesses
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-numeric-witnesses.yml'
+      - 'research/math-fleet/workers/w402/longest-path/complete/stream/numeric/kernel.json'
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: macos-15
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402
+      - name: Install the pinned native Darwin release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          source="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 3 --output "$source" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$source" | shasum -a 256 -c -
+          tar --use-compress-program=unzstd -xf "$source" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" --version | tee result/version.txt
+      - name: Rebuild the 19 streams and compare decoded paths and maps in Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I research/math-fleet/workers/w402/longest-path/complete/stream/numeric/check-fixtures.py stage
+          python3 -I stage/local-balls/verify_modules.py "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean" result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-conditioned-witnesses-${{ github.run_id }}
+          path: |
+            result
+            stage/original-physical.json
+          retention-days: 30
