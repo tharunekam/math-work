@@ -141,4 +141,4 @@ if(result.search.solutions!==0)throw Error('a physical witness requires inspecti
 if(a===44&&b===4430&&args.length<4){const assert=require('assert/strict');assert.equal(result.geometry.framed,2902152);assert.equal(result.search.postUnion,165356);assert.equal(result.search.nodes,287204);assert.equal(result.search.physicalLeaves,3980)}
 console.log(JSON.stringify(result));
 }
-module.exports = {count,vertices,subgraph,maps,table,inputs,catalogData,prepare,variance,checkRows,runCase};
+module.exports = {count,vertices,subgraph,maps,table,inputs,catalogData,prepare,variance,physical,checkRows,runCase};

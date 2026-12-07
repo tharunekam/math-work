@@ -60,4 +60,4 @@ if(require.main===module){
  if(r.search.solutions!==0)throw Error('Physical witness found');
  console.log(JSON.stringify(r));
 }
-module.exports={runTwo,sideIndex};
+module.exports={runTwo,sideIndex,frameSearchTwo};
