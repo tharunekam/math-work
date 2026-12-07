@@ -9,4 +9,10 @@ For the exact fractional weight of the registered H2, choose a=1/sqrt(π log 2) 
 
 The verifier uses the series log((1+z)/(1−z))=2Σ z^(2j+1)/(2j+1) after binary range reduction, where 0≤z≤1/3. After the term z^29 the remaining absolute error is at most (9/4)3^(−31). It encloses π using Machin's identity and alternating arctangent remainders. Exact integer square roots then enclose p_i. Floating-point initial choices in the preceding search are irrelevant to this verification. Run `node verify_balanced_prefix.js` from this directory.
 
+For the actual centered residual e_i=1_A(i)−p_i, the same set also satisfies the following finite pointwise estimate, independently of the raw band:
+
+    |(e*e)(n)| ≤ 3.478756√(1+floor(log₂(n+1)))     (0≤n≤32767).
+
+Over the entire horizon, the minimum lies in [−12.845157,−12.845156] and the maximum in [13.184956,13.184957]. The extremal witnesses for the interval bounds are n=29725 and n=16594. This calculation directly measures the nonlinear error in H2. The verifier first encloses every p_i to integer precision. It then packs shifted nonnegative residual coefficients into fixed-width hexadecimal digits and squares the resulting integer. The digit base exceeds (N+1) times the maximum shifted coefficient squared, so there is no carry between polynomial coefficients. Removing the constant shift recovers the exact signed approximate convolution. The absolute uncertainty at target n is bounded by twice the sum of the first n+1 input interval widths in unscaled units, since every residual has magnitude at most one. Rechecking by ordinary integer dot products supplies an independent test of the packing convention.
+
 The search used one selected index per interval between consecutive integer crossings of cumulative fractional mass; swaps within those intervals preserved the small prefix discrepancy. The separate 65,634 example in [wider-band-prefix.md](wider-band-prefix.md) certifies the larger raw count horizon. Here the certified prefix bound concerns the *same set* as the raw count bound. Neither finite calculation implies the pointwise asymptotic or establishes all-horizon H2.

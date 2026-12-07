@@ -48,6 +48,48 @@ function sqrtFloor(x) {
   }
 }
 
+// Square the signed residual polynomial using fixed-width nonnegative digits.
+// Each true coefficient of the shifted polynomial is less than the digit base.
+function quadraticCertificate(scaledError, widths) {
+  const size=scaledError.length, unit=scale*scale;
+  const digits=(4n*BigInt(size)*unit).toString(16).length;
+  const shifted=scaledError.map(e=>e+scale);
+  const packed=BigInt("0x"+shifted.map(x=>x.toString(16).padStart(digits,"0")).reverse().join(""));
+  const product=(packed*packed).toString(16).padStart((2*size-1)*digits,"0");
+  let prefix=0n,uncertainty=0n,highest=null,lowest=null,highestAt=-1,lowestAt=-1;
+  let maxUpper=-(BigInt(size)+1n)*unit,minLower=(BigInt(size)+1n)*unit;
+  let largestSquare=0n,largestLevel=1n,squareWitness=0;
+  for(let n=0;n<size;n++){
+    prefix+=shifted[n]; uncertainty+=2n*scale*widths[n];
+    const end=product.length-n*digits;
+    const center=BigInt("0x"+product.slice(end-digits,end))-2n*scale*prefix+BigInt(n+1)*unit;
+    // Each true and approximating residual has magnitude at most scale.
+    // The two factors in each product cost at most one input width apiece.
+    const lo=center-uncertainty,hi=center+uncertainty;
+    const level=BigInt((n+1).toString(2).length);
+    const abs=hi>-lo?hi:-lo;
+    const sq=abs*abs;
+    if(sq*largestLevel>largestSquare*level){largestSquare=sq;largestLevel=level;squareWitness=n;}
+    if(hi>maxUpper) maxUpper=hi;
+    if(lo<minLower) minLower=lo;
+    if(highest===null||lo>highest){highest=lo;highestAt=n;}
+    if(lowest===null||hi<lowest){lowest=hi;lowestAt=n;}
+    if(n<32||n===size-1||n%509===0){
+      let direct=0n;
+      for(let j=0;j<=n;j++) direct+=scaledError[j]*scaledError[n-j];
+      if(direct!==center) throw new Error("Packed convolution mismatch at "+n);
+    }
+  }
+  const million=1000000n;
+  const squareUnits=ceilDiv(largestSquare*million*million,largestLevel*unit*unit);
+  const k=sqrtFloor(squareUnits);
+  const safeK=k+(k*k<squareUnits?1n:0n);
+  return {maxAbsPerSqrtDyadicLevelAtMost:Number(safeK)/Number(million),dyadicUpperWitness:squareWitness,
+    denominator:unit.toString(),minimumNumeratorEnclosure:[minLower.toString(),lowest.toString()],
+    maximumNumeratorEnclosure:[highest.toString(),maxUpper.toString()],
+    minimumWitness:lowestAt,maximumWitness:highestAt};
+}
+
 function verify(data) {
   const H=data.horizon,A=data.summands;
   if(!Number.isSafeInteger(H)||H<0||H>1000000||
@@ -56,6 +98,7 @@ function verify(data) {
   const count=new Int32Array(H+1),set=new Set(A);
   for(const a of A) for(const b of A) {if(a+b>H) break;count[a+b]++;}
   let massLo=0n,massHi=0n,size=0n,worst=0n,minCount=Infinity;
+  const scaledError=[],widths=[];
   let lowerTight=0,upperTight=0;
   for(let n=0;n<=H;n++){
     const m=BigInt(n+1),t=m.toString(2).length-1;
@@ -68,8 +111,12 @@ function verify(data) {
     if(lower>0) minCount=Math.min(minCount,count[n]);
     const [ll,lh]=logInteger(m);
     // p^2=(1+log(m))/(m*pi*log(2)). Outward integer square roots enclose scale*p.
-    massLo+=sqrtFloor(scale*scale*(scale+ll)/(m*denominator[1]));
-    massHi+=1n+sqrtFloor(scale*scale*(scale+lh)/(m*denominator[0]));
+    const low=sqrtFloor(scale*scale*(scale+ll)/(m*denominator[1]));
+    const high=1n+sqrtFloor(scale*scale*(scale+lh)/(m*denominator[0]));
+    if(low<0n||high>scale) throw new Error("Invalid probability enclosure");
+    massLo+=low; massHi+=high;
+    scaledError.push((set.has(n)?scale:0n)-low);
+    widths.push(high-low);
     if(set.has(n)) size++;
     const upperPositive=size*scale-massLo,upperNegative=massHi-size*scale;
     if(upperPositive>worst) worst=upperPositive;
@@ -77,6 +124,7 @@ function verify(data) {
   }
   if(worst>2n*scale) throw new Error("Prefix discrepancy exceeds two");
   return {horizon:H,summands:A.length,checkedTargets:H+1,lowerTight,upperTight,
+    pointwiseQuadratic:quadraticCertificate(scaledError,widths),
     minCountWhereLowerPositive:minCount,maxAbsPrefixDiscrepancyAtMost:
       (Number(ceilDiv(1000000n*worst,scale))/1000000).toFixed(6),
     exactScaledBound:worst.toString()+"/"+scale.toString()};
