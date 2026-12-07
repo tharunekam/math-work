@@ -1,0 +1,96 @@
+import WilsonTokenSelection
+import WilsonNormalization
+import WilsonContinuumOrder
+import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+
+/-!
+# An obstruction for the unrestricted token family
+
+A zero-stencil insertion is allowed to depend on the mesh and the marked
+site. In the unrestricted family one such insertion cancels precisely the
+four-dimensional mesh prefactor at the origin. Its one-point smear on a
+test equal to one there is the divergent sequence of natural numbers.
+-/
+
+namespace W9061591.WilsonConstruction
+
+open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
+open MeasureTheory Set Filter
+open scoped Topology BigOperators
+
+noncomputable def originProbe (g : GaugeGroup) : LocalObservable g where
+  value N _ x _ := if x=0 then (N : ℂ) * (((scale N).val : ℂ)^4) else 0
+  continuous _ _ _ := continuous_const
+  invariant _ _ _ _ _ := rfl
+  localSupport := ⟨∅,fun _ _ _ _ _ _ => rfl⟩
+
+theorem separating_test : ∃ t : WilsonFamily.SeparatedTest 1, t 0 = 1 := by
+  let b : ContDiffBump (0 : Points 1) := ⟨1,2,by norm_num,by norm_num⟩
+  let r : _root_.TestFunction (WilsonFamily.separated 1) ℝ ⊤ :=
+    ⟨b,b.contDiff,b.hasCompactSupport,fun _ _ => fun i j _ => Subsingleton.elim i j⟩
+  refine ⟨_root_.TestFunction.postcompCLM Complex.ofRealCLM r,?_⟩
+  change ((b 0 : ℝ) : ℂ) = 1
+  rw [b.one_of_mem_closedBall (Metric.mem_closedBall_self b.rIn_pos.le)]
+  rfl
+
+theorem origin_smear (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
+    (prob : IsProbabilityMeasure μ) (haar : μ.IsHaarMeasure) (N p : ℕ)
+    (t : WilsonFamily.SeparatedTest 1) (ht : t 0 = 1) :
+    (family g s μ prob haar).smear N p (fun _ : Fin 1 => originProbe g) t = (N : ℂ) := by
+  classical
+  have := prob
+  let C := family g s μ prob haar
+  let o : Fin 1 → Site (latticeSize N p) := 0
+  have hm (x : Fin 1 → Site (latticeSize N p)) :
+      C.finiteMoment N p (fun _ => originProbe g) x =
+        if x 0 = 0 then (N : ℂ)*((scale N).val : ℂ)^4 else 0 := by
+    have := WilsonNormalization.law_probability (l := latticeSize N p) (C.beta N p) μ
+    unfold WilsonFamily.finiteMoment
+    rw [Fin.prod_univ_one]
+    change (∫ _U : Configuration g (latticeSize N p),
+      (if x 0=0 then (N : ℂ)*((scale N).val : ℂ)^4 else 0) ∂wilsonLaw g _ (C.beta N p) μ) = _
+    simp
+  have place0 : C.place N p (0 : Site (latticeSize N p)) = 0 := by
+    ext a
+    simp [WilsonFamily.place]
+  have pts0 : (WithLp.toLp 2 fun i : Fin 1 => C.place N p (o i)) = (0 : Points 1) := by
+    ext i
+    change C.place N p 0 = 0
+    exact place0
+  change C.smear N p (fun _ => originProbe g) t = _
+  unfold WilsonFamily.smear
+  rw [Finset.sum_eq_single o]
+  · rw [hm,pts0,ht,one_mul,if_pos (by rfl)]
+    have nz : ((scale N).val : ℂ) ≠ 0 := by exact_mod_cast (scale N).property.ne'
+    change ((↑((((scale N).val : ℝ))⁻¹) : ℂ) ^ (4*1) *
+      ((N : ℂ)*((scale N).val : ℂ)^4) = N
+    push_cast
+    field_simp
+  · intro y _ h
+    have ny : y 0 ≠ 0 := by
+      intro he
+      apply h
+      funext i
+      have : i = 0 := Subsingleton.elim _ _
+      simpa only [this] using he
+    simp only [hm,if_neg ny,mul_zero]
+  · simp
+
+theorem unrestricted_not_converges (g : GaugeGroup) (s : ℝ) (μ : Measure g.image)
+    (prob : IsProbabilityMeasure μ) (haar : μ.IsHaarMeasure) (order : ℕ → ℕ)
+    (F : {n : ℕ} → (Fin n → (family g s μ prob haar).Token) → Points n → ℂ) :
+    ¬ (family g s μ prob haar).Converges order F := by
+  intro converges
+  obtain ⟨t,ht⟩ := separating_test
+  obtain ⟨fits,row,inner,_⟩ := converges 1 (fun _ => originProbe g) t
+  obtain ⟨k,hk⟩ := fits.exists
+  have limit := inner (order k) hk
+  simp only [origin_smear g s μ prob haar _ _ t ht] at limit
+  have hr : Tendsto (fun N : ℕ => (N : ℝ)) atTop (𝓝 (row (order k)).re) := by
+    simpa only [Function.comp_def,Complex.natCast_re] using Complex.continuous_re.continuousAt.tendsto.comp limit
+  have lo := hr.eventually (Iio_mem_nhds (lt_add_one (row (order k)).re))
+  have hi := (tendsto_natCast_atTop_atTop (R := ℝ)).eventually (eventually_ge_atTop ((row (order k)).re+1))
+  obtain ⟨n,hn⟩ := (lo.and hi).exists
+  exact (not_lt_of_ge hn.2) hn.1
+
+end W9061591.WilsonConstruction
