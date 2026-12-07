@@ -1,0 +1,85 @@
+name: Verify the three dense population bounds and isolate the remaining 21-point case
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-joint-dense.yml'
+      - 'research/math-fleet/workers/w382/joins/check_dense_joint.py'
+      - 'research/math-fleet/workers/w382/joins/OnlyPopulation21.lean'
+      - 'research/math-fleet/workers/w382/joins/DensePair23And24.lean'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/joins
+            research/math-fleet/workers/w382/forest
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/census
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: prior
+          ref: ea256c557a19175ef7970286c71faa34f7479641
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Verify the pinned native compiler and both source heads
+        run: |
+          set -euo pipefail
+          test "$(git -C current rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = "ea256c557a19175ef7970286c71faa34f7479641"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst --output lean.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 lean.tar.zst | sha256sum -c -
+          mkdir lean-native
+          tar --zstd -xf lean.tar.zst -C lean-native
+          rm lean.tar.zst
+          compiler="$PWD/lean-native/lean-4.33.1-linux/bin/lean"
+          "$compiler" --version
+          printf 'W382_LEAN=%s\n' "$compiler" >> "$GITHUB_ENV"
+      - name: Recover the two original dense catalogues and prove the common 23-or-more theorem
+        run: |
+          python3 current/research/math-fleet/workers/w382/joins/check_dense_joint.py dense pair pair prior/research/math-fleet/workers/w128 "$W382_LEAN"
+      - name: Preserve the first accepted density implication
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: dense-pair-${{ github.sha }}
+          path: |
+            pair/DensePair23And24.*
+            pair/AuditDenseJointDense.*
+            pair/dense-joint-dense.json
+            pair/*.log
+      - name: Reserve space for the original native objects
+        if: ${{ hashFiles('current/research/math-fleet/workers/w382/checker/thinning42-original-inputs.json') != '' }}
+        run: bash current/research/math-fleet/workers/w382/joins/kernel_volume.sh checked
+      - name: Check every membership range, geometric range, and the global theorem
+        run: |
+          python3 current/research/math-fleet/workers/w382/joins/check_thinning42.py checked prior/research/math-fleet/workers/w128 "$W382_LEAN"
+      - name: Join the accepted 22-point theorem and audit every implication
+        run: |
+          python3 current/research/math-fleet/workers/w382/joins/check_dense_joint.py complete checked/build pair prior/research/math-fleet/workers/w128 "$W382_LEAN"
+      - name: Preserve the exact new declarations, commands and kernel receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: remaining-21-${{ github.sha }}
+          path: |
+            checked/build/OnlyPopulation21.*
+            checked/build/AuditDenseJointComplete.*
+            checked/build/dense-joint-complete.json
+            checked/build/thinning-upper42.json
+            checked/build/*.log

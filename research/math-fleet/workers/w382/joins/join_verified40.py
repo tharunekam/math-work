@@ -74,6 +74,54 @@ def dense(group, population, build):
         install(z, by_name, build)
 
 
+def recovered23(build):
+    """Load the accepted aggregate and its exact 128 accepted pairs of page declarations."""
+    receipt = json.loads((WORKER / "checker/dense23-original-recovery/receipt.json").read_bytes())
+    plan = json.loads((WORKER / "census/dense23-recovery/plan.json").read_bytes())
+    asset = receipt["original_artifact"]
+    group = {"run": receipt["run"], "worker": receipt["worker"]}
+    raw = origin(group, asset["name"], asset)
+    assert len(raw) == asset["size_in_bytes"]
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    with ZipFile(BytesIO(raw)) as outer:
+        assert outer.testzip() is None
+        files = [n for n in outer.namelist() if not n.endswith("/")]
+        entries = {PurePosixPath(n).name: n for n in files}
+        assert len(entries) == len(files)
+        report = json.loads(outer.read(entries["dense23-upper-receipt.json"]))
+        assert report["source_commit"] == group["worker"] and int(report["run_id"]) == group["run"]
+        assert report["theorem"] == "Erdos142Interval90.DensePopulation.P23.upperRecovered"
+        assert report["original_artifact"] == plan["artifact"] and report["original_run"] == plan["run"]
+        assert report["exit_status"] == 0 and len(report["axioms"]) == 259
+        assert all(set(axioms) <= allowed for axioms in report["axioms"].values())
+        assert all(command["exit_status"] == 0 for command in report["commands"])
+        aggregate = "DensePhysical23Upper"
+        for suffix, key in [(".lean", "source_sha256"), (".olean", "object_sha256")]:
+            digest = sha256(outer.read(entries[aggregate + suffix])).hexdigest()
+            assert digest == report[key] == receipt["stock_output"][key]
+        original = outer.read(entries["original-dense23.zip"])
+        assert len(original) == plan["bytes"]
+        assert sha256(original).hexdigest() == plan["sha256"] == report["original_archive_sha256"]
+        with ZipFile(BytesIO(original)) as inner:
+            assert inner.testzip() is None
+            members = [n for n in inner.namelist() if not n.endswith("/")]
+            assert len(members) == len(set(members)) == plan["members"]
+            modules = ["DensePhysical23Data", *(f"DensePhysical23Page{i:03}" for i in range(128))]
+            assert set(report["original_objects"]) == set(modules)
+            selected = {}
+            for mod in modules:
+                record = report["original_objects"][mod]
+                for suffix, key in [(".lean", "source_sha256"), (".olean", "object_sha256"),
+                                    (".log", "stdout_sha256")]:
+                    name = mod + suffix
+                    assert sha256(inner.read(name)).hexdigest() == record[key]
+                    if suffix != ".log":
+                        selected[name] = name
+            assert (build / "DensePopulation.lean").read_bytes() == inner.read("DensePopulation.lean")
+            install(inner, selected, build)
+        install(outer, {aggregate + s: entries[aggregate + s] for s in (".lean", ".olean")}, build)
+    return report["theorem"]
+
 def install_density(stock, build, prior, pin):
     """Restore the exact 2,232-module closure already accepted in the canonical 44-point audit."""
     name = "canonical-interval90-le44-" + pin["worker"]
@@ -130,12 +178,19 @@ def finish(stock, version, build, prior, gate):
           kind="joined", root="Fibre21Universal", parts=96, words=total)
     root = "Exact90Composition"
     if "dense" in gate:
-        for population in (23, 24):
-            dense(gate["dense"], population, build)
+        dense(gate["dense"], 24, build)
+        if gate.get("recovered23"):
+            theorem = recovered23(build)
+            ensure(stock, build, prior, "DensePair23And24")
+            ensure(stock, build, prior, "OnlyPopulation21")
+            composition = HERE / "Exact90Recovered.lean"
+            additional = [("DensePhysical23Upper", theorem)]
+        else:
+            dense(gate["dense"], 23, build)
+            composition = HERE / "Exact90Composition.lean"
+            additional = [("DensePhysical23Complete", "Erdos142Interval90.DensePopulation.P23.upper")]
+        additional.append(("DensePhysical24Complete", "Erdos142Interval90.DensePopulation.P24.upper"))
         ensure(stock, build, prior, "DenseCaseFinish")
-        composition = HERE / "Exact90Composition.lean"
-        additional = [(f"DensePhysical{p}Complete", f"Erdos142Interval90.DensePopulation.P{p}.upper")
-                      for p in (23, 24)]
         counts = {"21": total, "22": 265779, "23": 2892, "24": 2}
     else:
         additional = install_density(stock, build, prior, gate["density"])
