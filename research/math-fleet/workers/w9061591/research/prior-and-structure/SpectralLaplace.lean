@@ -19,21 +19,21 @@ open scoped Topology
 noncomputable def positiveLaplace (μ : Measure Spacetime) (t : ℝ) : ℝ :=
   ∫ p in positive, Real.exp (-t * time p) ∂μ
 
-private theorem kernel_integrable (μ : Measure Spacetime) [IsFiniteMeasure μ]
+theorem positiveLaplace_integrable (μ : Measure Spacetime) [IsFiniteMeasure μ]
     {t : ℝ} (ht : 0 ≤ t) :
     IntegrableOn (fun p : Spacetime => Real.exp (-t * time p)) positive μ := by
   apply Integrable.of_mem_Icc 0 1
   · have hm : Measurable time := by unfold time; fun_prop
-    exact (Real.measurable_exp.comp (measurable_const.mul hm)).aemeasurable
+    exact (Real.continuous_exp.measurable.comp (measurable_const.mul hm)).aemeasurable
   · filter_upwards [ae_restrict_mem (μ := μ) measurable_positive] with p hp
     have he : 0 < time p := hp
-    exact ⟨(Real.exp_pos _).le, Real.exp_le_one_iff.mpr (by nlinarith)⟩
+    exact ⟨(Real.exp_pos _).le, (by rw [← Real.exp_zero]; exact Real.exp_le_exp.mpr (by nlinarith))⟩
 
 theorem band_lower_laplace (μ : Measure Spacetime) [IsFiniteMeasure μ]
     (b : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     Real.exp (-t*b) * μ.real (band b) ≤ positiveLaplace μ t := by
   have sub : band b ⊆ positive := fun _ h => h.1
-  have hi := kernel_integrable μ ht
+  have hi := positiveLaplace_integrable μ ht
   calc
     _ ≤ ∫ p in band b, Real.exp (-t * time p) ∂μ := by
       apply setIntegral_ge_of_const_le_real (measurable_band b) (measure_ne_top _ _)
@@ -41,7 +41,7 @@ theorem band_lower_laplace (μ : Measure Spacetime) [IsFiniteMeasure μ]
         exact Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hp.2.le (neg_nonpos.mpr ht))
       · exact hi.mono_set sub
     _ ≤ _ := setIntegral_mono_set hi
-      (Eventually.of_forall fun p => (Real.exp_pos _).le) (Eventually.of_forall sub)
+      (Eventually.of_forall fun p => (Real.exp_pos _).le) (Eventually.of_forall fun _ hp => sub hp)
 
 private theorem band_zero_of_decay_lt (μ : Measure Spacetime) [IsFiniteMeasure μ]
     {b d C : ℝ} (hbd : b < d)
