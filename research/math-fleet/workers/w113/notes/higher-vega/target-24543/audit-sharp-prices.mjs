@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
 import {physicalAdj,blocks} from '../capacity-price-cones/generate-price-forest.mjs';
 import {weightPoly} from '../minimal-capacity-triangles/capacity_geometry.mjs';
 
@@ -43,7 +44,7 @@ const popcount = n => n.toString(2).replace(/0/g,'').length;
 const gcd = (a,b) => b ? gcd(b,a%b) : a;
 const dot = (x,y) => x.reduce((s,v,j) => s+v*y[j],0);
 
-function sharpData(mask,neighbors) {
+export function sharpData(mask,neighbors) {
   const w = neighbors.map((_,i) => (mask>>i)&1);
   const e = endpointMinimum(w,neighbors);
   assert.deepEqual([e.best,e.den,e.minimizers.length],[2,100,10]);
@@ -276,5 +277,7 @@ function run(poly,neighbors) {
   }
   return {mask:24543,base_vertices:512,sharp_corners:62,sharp_pair_permutations:283,corner_minima:histogram,owners:result};
 }
-const A=physicalAdj(),P=weightPoly(A,24543);
-console.log(JSON.stringify(run(P,Array.from(blocks(P,A).nb)),null,2));
+if(fileURLToPath(import.meta.url)===process.argv[1]) {
+  const A=physicalAdj(),P=weightPoly(A,24543);
+  console.log(JSON.stringify(run(P,Array.from(blocks(P,A).nb)),null,2));
+}
