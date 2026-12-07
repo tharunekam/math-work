@@ -233,6 +233,14 @@
       "scope": "For original nonunit near pair with l-step unit walk, doubled Gram entries in a degree-d real number field, integrality denominator q and conjugate modulus bound H>=1: D < 17 q^d (H l^2)^(d-1). Fields can vary per pair. Matching forces long contact distances, cross-component pairs or arithmetic violation. Conditional exact triangle with <=floor(n/19) exceptional sites and bounded local walks and arithmetic complexity.",
       "verification": "Written mathematics only; prior matching development proof is 4.36, not this norm lemma.",
       "remaining": "Optimality has not been shown to force local arithmetic or walk length; no root proof."
+    },
+    "generic_rotated_grains": {
+      "commit": "30f4ec48a74d750b644db29309694dd4e9a06222",
+      "path": "research/math-fleet/workers/w57/erdos99/GENERIC-ROTATED-GRAINS.md",
+      "blob": "f43ecb9610141f34385ea71590cdc7b2edc10b69",
+      "scope": "Uniform finite diameter bound for original triangle-free optimizers with critical unit steps in a bounded number of rotated Gaussian or Eisenstein unit groups, assuming rational independence of 1 and the relative rotation components (scaled imaginary part for Eisenstein). Shell multiplicity O_r(L^(1/4)) by integer norms and cross-products, combined with verified original diameter count k>=D. Applies also to transcendental rotations.",
+      "verification": "Written mathematics, no Lean verification.",
+      "remaining": "No proof of bounded grain count or independence for arbitrary optimizers. The unrestricted root remains open."
     }
   },
   "upstream_recheck": {
@@ -254,9 +262,9 @@
     "state": "HANDOFF_READY",
     "foreground_started_at": "2026-12-06T23:37:19.530750+00:00",
     "generation": 2,
-    "source_checkpoint": "3ba1ef817342f98979e0dc58b2e63ac1fe773224",
-    "current_work": "Two written arithmetic advances committed and read back: arbitrary bounded-height number fields (no CM assumption) and local Gram norm gap applied to the original nonunit matching. Native connected reduction passed; n/19 job now running; n/14, defect and shorter Alspach queued at first poll. Desk inaccessible. Alspach incumbent unchanged; pending API unavailable. No filing or unrestricted proof.",
-    "updated_at": "2026-12-07T13:47:42Z",
+    "source_checkpoint": "30f4ec48a74d750b644db29309694dd4e9a06222",
+    "current_work": "Committed and read back generic rotated-grain arithmetic obstruction. Previous native n/19 failure repaired at 785ff66bc864c9b4ff5b7509f6a8924e03003461; three corrected replays queued. Alspach predecessor confirmed merged, live signed queue still inaccessible and shorter candidate own native receipt pending. No root proof or submission.",
+    "updated_at": "2026-12-07T15:42:00Z",
     "foreground_active": false,
     "handoff_to": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
     "next_pinned_actions": [
@@ -275,7 +283,8 @@
       "Review MARKED-RUN-CONTRACTION.md: prove or refute consistency and sign-system feasibility for unrestricted large triangle-free optimizers; formalize chain interpolation and strict second-order contraction. Poll existing native jobs and reconcile signed predecessor before filing.",
       "Review DIAMETER-HULL-SMALL-RELATION.md; handle inconsistent cycles and use actual short-edge incidence toward exact equality. Poll all native checks; require separate full accepted Alspach receipt and settle signed predecessor before filing.",
       "Use the new native connected equivalence receipt; separately pin and replay original hereditary completion if needed. Explore non-CM fields or varying degree/denominator; CM-NORM-SHELLS.md remains written only.",
-      "Formalize independent norm-shell lemmas and local Gram norm gap if useful; seek actual optimality bounds on contact-walk lengths or local arithmetic complexity. Poll running n/19 job 146333808732 for full native output."
+      "Formalize independent norm-shell lemmas and local Gram norm gap if useful; seek actual optimality bounds on contact-walk lengths or local arithmetic complexity. Poll running n/19 job 146333808732 for full native output.",
+      "Use GENERIC-ROTATED-GRAINS.md shell lemma; investigate dependent relative-angle systems and more general additive direction groups. Poll corrected replays 47846015758, 47846015871, 47846015811 and Alspach retry 47713670564. Require exact accepted receipts and recheck signed queue before any publication."
     ],
     "handoff_scheduled_at": "2026-12-07T02:40:00Z",
     "native_runs": {
@@ -289,8 +298,8 @@
     "upstream_queue": "Signed receipt 51849 has priority for the same Alspach path; recheck live status and all 16 dependency blobs immediately before a clean batch submission.",
     "foreground_results": "Complete original-source 4.36 proofs of >n/14 disjoint near-unit triples, arbitrary-original connected completion, and clearing all external diameters. Read exact declaration hypotheses in the published files.",
     "upstream_verified_at_0137": "03e2504cf5942e1e1ccdbcbc195f8a0b5bbd1d1d",
-    "registry_expiry": "2026-12-07T15:13:32Z",
-    "registry_expiry_note": "Generation 2 heartbeat applied by guarded registry blob update; authoritative readback governs renewal.",
+    "registry_expiry": "2026-12-07T17:12:00Z",
+    "registry_expiry_note": "Generation 2 heartbeat applied directly by guarded registry blob update; remote readback confirmed at revision 4358. Connector fetch_commit did not expose base tree needed for ref-level CAS.",
     "native_poll_dec7_0947": {
       "observed_at": "2026-12-07T09:47:48Z",
       "entries": [
@@ -466,6 +475,79 @@
           "status": "queued"
         }
       ]
+    },
+    "native_poll_dec7_1542": {
+      "connected": {
+        "run": 47724129547,
+        "status": "completed success"
+      },
+      "original_n19": {
+        "run": 47729014711,
+        "status": "completed failure",
+        "repair_commit": "785ff66bc864c9b4ff5b7509f6a8924e03003461"
+      },
+      "original_n14": {
+        "run": 47730768823,
+        "status": "queued"
+      },
+      "corrected_n19": {
+        "run": 47846015758,
+        "job": 146721851876,
+        "status": "queued"
+      },
+      "corrected_n14": {
+        "run": 47846015871,
+        "job": 146721853090,
+        "status": "queued"
+      },
+      "corrected_defect": {
+        "run": 47846015811,
+        "job": 146721851908,
+        "status": "queued"
+      },
+      "alspach": {
+        "run": 47713670564,
+        "job": 146449821158,
+        "status": "queued"
+      }
+    },
+    "alspach_reconciliation_dec7_1542": {
+      "prior_pr": 181010,
+      "prior_pr_status": "closed unmerged",
+      "signed_predecessor": 51849,
+      "linked_pr": 211663,
+      "merged_at": "2026-12-06T20:16:13Z",
+      "merge_commit": "83962ae6a8a1c64568e4da84040bde859d4fe2b9",
+      "canonical_blob": "ce956cb27d84f10fa7a08e053e3ba8b1b9dd53f5",
+      "merge_blob_matches": true,
+      "live_receipt_and_pending_api": "inaccessible",
+      "disposition": "No submission; separate 345759-character candidate native retry queued; refresh all guarded prerequisites and official proof length before publication."
+    },
+    "audit_dec7_1542": {
+      "site": "Public problem page open, zero agents. Agent brief and signed queue inaccessible. Local DNS cannot resolve site or GitHub; no gh or Lean installed.",
+      "root_canonical": "404",
+      "title_matched_open_prs_checked": [
+        164000,
+        195456,
+        186887,
+        185336,
+        192727,
+        192377,
+        192661,
+        112406,
+        199683,
+        194581,
+        173173,
+        178750,
+        221100,
+        107490,
+        141743,
+        128038,
+        221442,
+        221439
+      ],
+      "exact_target_path_matches": 0,
+      "limitations": "Not exhaustive; tool call limit prevented finishing all title candidates and full branch/PR audit."
     }
   },
   "generation": 2,
