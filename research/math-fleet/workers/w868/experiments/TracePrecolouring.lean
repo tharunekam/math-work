@@ -33,7 +33,7 @@ theorem covered_of_layers (G : SimpleGraph V) (L : ℕ → SimpleGraph V)
   let c x y := firstLayer fun n => (L n).Adj x y
   refine ⟨c, ⟨?_, ?_⟩⟩
   · intro x y
-    exact congrArg firstLayer (funext fun n => propext (L n).adj_comm)
+    exact congrArg firstLayer (funext fun n => propext ((L n).adj_comm x y))
   · intro x y z n xy xz yz ax bx cx
     have h₁ : (L (c x y)).Adj x y := firstLayer_spec (cover x y xy)
     have h₂ : (L (c x z)).Adj x z := firstLayer_spec (cover x z xz)
@@ -69,13 +69,13 @@ theorem extend (G M : SimpleGraph V) (side : V → Bool) (bip : Sides M side)
     else if M.Adj x y then d x y else 0
   have csym (x y : V) : c x y = c y x := by
     by_cases s : side x = side y
-    · simp only [c, if_pos s, if_pos s.symm, limit, ho.sym x y, max_comm (height x y)]
+    · simp only [c, ite_eq_left s, ite_eq_left s.symm, limit, ho.sym x y, max_comm (height x y)]
     · by_cases e : M.Adj x y
-      · simp only [c, if_neg s, if_neg (Ne.symm s), if_pos e, if_pos e.symm, dsym x y]
+      · simp only [c, ite_eq_right s, ite_eq_right (Ne.symm s), ite_eq_left e, ite_eq_left e.symm, dsym x y]
       · have f : ¬ M.Adj y x := fun h => e h.symm
-        simp only [c, if_neg s, if_neg (Ne.symm s), if_neg e, if_neg f]
+        simp only [c, ite_eq_right s, ite_eq_right (Ne.symm s), ite_eq_right e, ite_eq_right f]
   have mark (x y : V) (e : M.Adj x y) : c x y = d x y := by
-    simp only [c, if_neg (bip x y e), if_pos e]
+    simp only [c, ite_eq_right (bip x y e), ite_eq_left e]
   have mixed (x y z : V) (n : ℕ) (xy : G.Adj x y)
       (s : side x = side y) (u : side x ≠ side z)
       (a : c x y = n) (b : c x z = n) (f : c y z = n) : False := by
@@ -83,17 +83,17 @@ theorem extend (G M : SimpleGraph V) (side : V → Bool) (bip : Sides M side)
     have pos : 0 < n := by rw [← a]; simp [c,s]
     have mx : M.Adj x z := by
       by_contra h
-      have : 0 = n := by simpa only [c, if_neg u, if_neg h] using b
+      have : 0 = n := by simpa only [c, ite_eq_right u, ite_eq_right h] using b
       omega
     have my : M.Adj y z := by
       by_contra h
-      have : 0 = n := by simpa only [c, if_neg v, if_neg h] using f
+      have : 0 = n := by simpa only [c, ite_eq_right v, ite_eq_right h] using f
       omega
     have value : d x z = n := (mark x z mx).symm.trans b
     have small := hheight x y z xy.ne mx my
     have middle : height x y ≤ limit x y := le_max_left _ _
     have large := Nat.right_le_pair (o x y) (limit x y)
-    have encoded : Nat.pair (o x y) (limit x y) + 1 = n := by simpa only [c,if_pos s] using a
+    have encoded : Nat.pair (o x y) (limit x y) + 1 = n := by simpa only [c,ite_eq_left s] using a
     omega
   refine ⟨c, ⟨csym, ?_⟩, mark⟩
   intro x y z n xy xz yz a b f
@@ -114,6 +114,7 @@ theorem extend (G M : SimpleGraph V) (side : V → Bool) (bip : Sides M side)
 
 private theorem triangleFree_of_sides (M : SimpleGraph V) (side : V → Bool)
     (bip : Sides M side) : M.CliqueFree 3 := by
+  classical
   intro t ht
   obtain ⟨x,y,z,xy,xz,yz,_⟩ := is3Clique_iff.mp ht
   have a := bip x y xy
@@ -146,7 +147,7 @@ theorem universal_iff (M : SimpleGraph V) (side : V → Bool) (bip : Sides M sid
     have ha := (left n).ne.symm
     have hb := (right n).ne.symm
     have no : ¬ (w n = a ∨ w n = b) := fun q => q.elim ha hb
-    simpa only [lab, if_neg no] using Function.leftInverse_invFun inject n
+    simpa only [lab, ite_eq_right no] using Function.leftInverse_invFun inject n
   let d (x y : V) := lab x + lab y
   let G := M ⊔ edge a b
   have bound : M ≤ G := le_sup_left
@@ -158,11 +159,11 @@ theorem universal_iff (M : SimpleGraph V) (side : V → Bool) (bip : Sides M sid
     apply covered_of_layers G L
     · intro n
       by_cases h : n = 0
-      · simpa only [L,if_pos h] using free
-      · simpa only [L,if_neg h] using e3
+      · simpa only [L,ite_eq_left h] using free
+      · simpa only [L,ite_eq_right h] using e3
     · intro x y h
       rcases h with m | e
-      · exact ⟨0, by simpa only [L,if_pos rfl] using m⟩
+      · exact ⟨0, by simpa only [L,ite_eq_left rfl] using m⟩
       · exact ⟨1, by simpa [L] using e⟩
   obtain ⟨c,hc,kept⟩ := extAll G bound (free.sup_edge a b) cov d (fun x y => Nat.add_comm _ _)
   let n := c a b
