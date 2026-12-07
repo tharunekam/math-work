@@ -17,7 +17,7 @@ theorem riesz_on_test_image {T H : Type*} [AddCommGroup T] [Module ℂ T]
   have hb (x : J.range) : ‖f x‖ ≤ B*‖x‖ := by
     have ids : J (e.symm x) = x.val := congrArg Subtype.val (e.apply_symm_apply x)
     change ‖L (e.symm x)‖ ≤ _
-    simpa only [ids] using bound (e.symm x)
+    simpa only [ids, Submodule.norm_coe] using bound (e.symm x)
   let F := f.mkContinuous B hb
   obtain ⟨G,hG,_⟩ := exists_extension_norm_eq J.range F
   refine ⟨(InnerProductSpace.toDual ℂ H).symm G,fun t => ?_⟩
@@ -40,7 +40,6 @@ theorem L2_product_estimate {X : Type*} [MeasurableSpace X] {μ : Measure X}
     filter_upwards [ha.norm.coeFn_toLp,hb.norm.coeFn_toLp] with x hx hy
     change ‖a x‖*‖b x‖ = inner ℝ (A x) (B x)
     rw [show A x = ‖a x‖ from hx,show B x = ‖b x‖ from hy,Real.inner_apply]
-    ring
   rw [eq,← ea,← eb]
   exact real_inner_le_norm _ _
 
