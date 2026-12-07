@@ -3,8 +3,10 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
+import shlex
 import zipfile
 
 
@@ -28,6 +30,8 @@ def main():
     pins = json.loads((directory / "official-checks.json").read_bytes())
     pin = pins[args.check]
     role = pin["role"]
+    runner = pin.get("runner", "ubuntu-24.04")
+    require(runner in ("ubuntu-24.04", "macos-15-intel"), "Unknown execution runner")
     require(role in ("initial", "fork"), "Unknown checker role")
     manifest = json.loads((directory / pin["manifest"]).read_bytes())
     source = (directory / pin["source"]).read_bytes()
@@ -70,11 +74,60 @@ def main():
 
     require(files["lint.exit"].strip() == b"0", "Syntax checker did not exit zero")
     require(files["checker.exit"].strip() == b"0", "Original kernel checker did not exit zero")
-    require(
-        files["command.txt"].decode().split()
-        == ["bash", "/repo/tools/check.sh", manifest["path"], "/out/verdict.json"],
-        "Unexpected checker command",
-    )
+    execution = None
+    if runner == "macos-15-intel":
+        require(role == "fork", "Unexpected native checker role")
+        require(manifest["verification_runner"] == runner, "Manifest runner mismatch")
+        require(inputs["execution_platform"] == runner, "Recorded runner mismatch")
+        require(inputs["formal_commit"] == pin["formal"], "Formal Conjectures pin mismatch")
+        require(inputs["mathlib_commit"] == pin["mathlib"], "Mathlib pin mismatch")
+        require(inputs["lean_commit"] == pin["lean"], "Native compiler pin mismatch")
+        canonical = Path(inputs["canonical_directory"])
+        output = Path(inputs["result_directory"])
+        require(canonical.is_absolute() and output.is_absolute(), "Nonabsolute checker directories")
+        command = [
+            "bash", str(canonical / "tools/check.sh"),
+            manifest["path"], str(output / "verdict.json"),
+        ]
+        require(json.loads(files["command.json"]) == command, "Native command array mismatch")
+        execution = json.loads(files["execution.json"])
+        expected_execution = {
+            "platform_system": "Darwin",
+            "machine": "x86_64",
+            "command": command,
+            "cwd": str(canonical),
+            "exit_status": 0,
+            "outer_timeout_seconds": 6800,
+            "outer_timeout_reached": False,
+            "original_build_timeout_seconds": 1200,
+            "original_lean_timeout_seconds": 1800,
+            "enforced_memory_limit_bytes": None,
+            "checker_worktree_blob_after": manifest["original_checker_blob"],
+            "source_worktree_blob_after": source_git,
+            "formal_commit_after": pin["formal"],
+            "mathlib_commit_after": pin["mathlib"],
+        }
+        require(
+            all(key in execution and execution[key] == value for key, value in expected_execution.items()),
+            "Native execution or after-check source bindings differ",
+        )
+        require(
+            manifest["original_checker_blob"] == "6098833f653126b3398d5827a352e3c171291b22",
+            "Native checker is not the original canonical script",
+        )
+        elapsed = execution["wall_seconds"]
+        require(
+            isinstance(elapsed, (int, float)) and math.isfinite(elapsed) and elapsed >= 0,
+            "Invalid native elapsed time",
+        )
+        require(
+            isinstance(execution["rusage_children_maxrss_raw"], int)
+            and execution["rusage_children_maxrss_raw"] >= 0,
+            "Invalid native resource observation",
+        )
+    else:
+        command = ["bash", "/repo/tools/check.sh", manifest["path"], "/out/verdict.json"]
+    require(shlex.split(files["command.txt"].decode()) == command, "Unexpected checker command")
     version = files["lean-version.txt"].decode().strip()
     require(
         "version 4.33.1," in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version,
@@ -115,8 +168,13 @@ def main():
         "lean-version.txt", "checker.exit", "input.json", "SHA256SUMS",
     ):
         (args.output / name).write_bytes(files[name])
+    if execution is not None:
+        for name in ("command.json", "execution.json"):
+            (args.output / name).write_bytes(files[name])
     receipt = {
         **expected,
+        "execution_runner": runner,
+        "execution": execution,
         "worker_commit": pin["worker"],
         "base": pin["base"],
         "fork": manifest["head"] if role == "fork" else None,
