@@ -1,0 +1,36 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sourceSHA256": "d85f4b8e405a903950f1de3d8121c1fe90b9d2b03d4095c5a9e12a5c9281ec4c",
+  "gitBlob": "b6a89b6f5f9e09a75a69445c5cbc6652c4eae534",
+  "oleanSHA256": "851dddc25ab9add67e9b9d48f800094208c50aac4183737741b6d00bd4799720",
+  "objectBytes": 17640,
+  "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel:/workspace/scratch/2f9ad24c3535/w48-formal-dec7/grid-objects:/dev/shm/w16-lean-core-4331",
+  "compile": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "-o",
+      "TwoClockTransport.olean",
+      "TwoClockTransport.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.83
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M430",
+      "-DwarningAsError=true",
+      "TwoClockTransportAudit.lean"
+    ],
+    "exitCode": 0,
+    "stdout": "Erdos41.TwoClockTransport.square : \u2200 (f : Nat \u2192 Nat \u2192 Nat) (s t n : Nat),\n  Erdos41.RankBalancedQuartets.block\n        (fun j => Erdos41.RankBalancedQuartets.block (Erdos41.TwoClockTransport.up (f j)) t n) s n +\n      Erdos41.RankBalancedQuartets.block (fun j => f j t) s n =\n    Erdos41.RankBalancedQuartets.block\n        (fun j => Erdos41.RankBalancedQuartets.block (Erdos41.TwoClockTransport.down (f j)) t n) s n +\n      Erdos41.RankBalancedQuartets.block (fun j => f j (t + n)) s n\n@Erdos41.TwoClockTransport.both_signs : \u2200 {plus minus left right cost flux : Nat},\n  plus + left = minus + right \u2192 left \u2264 flux \u2192 right \u2264 flux \u2192 2 * cost + flux \u2264 plus + minus \u2192 cost \u2264 plus \u2227 cost \u2264 minus\n'Erdos41.TwoClockTransport.line' depends on axioms: [propext, Quot.sound]\n'Erdos41.TwoClockTransport.square' depends on axioms: [propext, Quot.sound]\n'Erdos41.TwoClockTransport.both_signs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 0.28
+  }
+}
