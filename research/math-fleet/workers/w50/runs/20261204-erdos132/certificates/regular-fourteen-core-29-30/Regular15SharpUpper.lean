@@ -59,8 +59,8 @@ theorem population {A : Finset ℂ} {s : ℂ} (hs : s∈grid 15) (core : (grid 1
       (nonunit hs core cap base b inA out (by omega)) inA out 4 true
       (Or.inl ⟨rfl,rfl⟩) four (fun _ => cen)
   have output {x : ℂ} (xa : x∈A) (xn : x≠0) (xo : x∉G) : x∈X := by
-    have rec := (Finset.mem_union.mp ((Finset.mem_insert.mp (cover xa)).resolve_left xn)).resolve_left xo
-    obtain ⟨u,hu,e⟩ := Finset.mem_image.mp rec
+    have groupMem := (Finset.mem_union.mp ((Finset.mem_insert.mp (cover xa)).resolve_left xn)).resolve_left xo
+    obtain ⟨u,hu,e⟩ := Finset.mem_image.mp groupMem
     have off : x∉V := fun h => (Finset.mem_insert.mp h).elim xn xo
     exact Finset.mem_image.mpr ⟨u,Finset.mem_filter.mpr ⟨hu,e.symm ▸ xa,e.symm ▸ off⟩,e⟩
   have xc : X.card≤B.card := Finset.card_image_le

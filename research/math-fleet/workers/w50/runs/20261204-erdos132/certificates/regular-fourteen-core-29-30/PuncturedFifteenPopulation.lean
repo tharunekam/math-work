@@ -84,7 +84,7 @@ theorem sparse_directions {ζ : ℂ} (hz : IsPrimitiveRoot ζ 15) {A B : Finset 
   have valid : ∀t∈traces 15, Trace K φ t := valid_traces (by decide : 0<15) K φ
     (fun x hx => root_mem hz ((mem_grid (by decide : 0<15)).mp hx)) rule
   have ro : (R∩O).card≤2 :=
-    (cut_inter (Finset.Subset.refl R) (Finset.erase_subset _ _)).trans (old_overlap K φ valid bn bo)
+    (cut_inter (show R⊆R from fun _ h => h) (Finset.erase_subset _ _)).trans (old_overlap K φ valid bn bo)
   have rs' : (R∩scaled 15 b).card≤2 := by
     apply banks_overlap K φ (traces 15) valid (neg_ne_zero.mpr nz) (neg_ne_zero.mpr (pow_ne_zero _ nz))
     rintro ⟨_,eq⟩
@@ -92,7 +92,7 @@ theorem sparse_directions {ζ : ℂ} (hz : IsPrimitiveRoot ζ 15) {A B : Finset 
     have e := sub_eq_zero.mp ((mul_eq_zero.mp factor).resolve_left nz)
     apply bo
     exact_mod_cast e
-  have rq : (R∩Q).card≤2 := (cut_inter (Finset.Subset.refl R) (Finset.erase_subset _ _)).trans rs'
+  have rq : (R∩Q).card≤2 := (cut_inter (show R⊆R from fun _ h => h) (Finset.erase_subset _ _)).trans rs'
   have so : (scaled 15 b∩chordBank 15).card≤2 := by
     apply banks_overlap K φ (traces 15) valid (neg_ne_zero.mpr (pow_ne_zero _ nz)) (by norm_num)
     rintro ⟨_,eq⟩

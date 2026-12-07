@@ -31,12 +31,12 @@ theorem six {ζ z : ℂ} (hz : IsPrimitiveRoot ζ 14) (nz : z≠0) (nu : ‖z‖
     have up := (mem_grid (by decide : 0<14)).mp ug
     have vp := (mem_grid (by decide : 0<14)).mp vg
     refine ⟨u/v,by rw [div_pow,up,vp,div_one],?_⟩
-    have dist := congrArg (fun d : ℝ => ((d^2:ℝ):ℂ)) eq
-    change (((dist u v)^2:ℝ):ℂ)=(((dist z x)^2:ℝ):ℂ) at dist
+    have equality := congrArg (fun d : ℝ => ((d^2:ℝ):ℂ)) eq
+    change (((dist u v)^2:ℝ):ℂ)=(((dist z x)^2:ℝ):ℂ) at equality
     rw [old_squared (unit_of_root (by decide : 14≠0) up) (unit_of_root (by decide : 14≠0) vp),
-      squared z x (unit_of_root (by decide : 14≠0) (site hx))] at dist
+      squared z x (unit_of_root (by decide : 14≠0) (site hx))] at equality
     dsimp only [a,b,spoke]
-    linear_combination dist
+    linear_combination equality
   by_cases few : S.card≤2
   · change S.card≤6
     omega

@@ -15,7 +15,7 @@ noncomputable def model (c : Quartic) : Finset ℂ :=
 private def key (c : Quartic) : Bool :=
   let table := RegularFifteenCoreCounts.palette c 36 false
   old.all (fun w => table.contains w) &&
-  traces.all (fun w => table.contains (sub (add (constant 1) (sq c)) (mul c w))) &&
+  RegularFifteenCoreCounts.traces.all (fun w => table.contains (sub (add (constant 1) (sq c)) (mul c w))) &&
   (oldOffsets 36).all (fun w => table.contains (mul (sq c) w)) &&
   decide (c.norm≠0 ∧ (sub c (constant 1)).norm≠0 ∧ (add c (constant 1)).norm≠0)
 
