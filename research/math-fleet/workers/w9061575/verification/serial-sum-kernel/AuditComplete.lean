@@ -1,0 +1,3 @@
+import SerialComplete
+example : _root_.OMA.R_oeis_a257926_R1.H1 := _root_.OMA.solution
+#print axioms _root_.OMA.solution
