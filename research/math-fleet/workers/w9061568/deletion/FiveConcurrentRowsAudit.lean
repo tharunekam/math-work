@@ -1,0 +1,3 @@
+import FiveConcurrentRows
+#print axioms FourPointLines.ProjectiveChart.incident_of_same_projective_point
+#print axioms FourPointLines.ProjectiveChart.five_rows_concurrent

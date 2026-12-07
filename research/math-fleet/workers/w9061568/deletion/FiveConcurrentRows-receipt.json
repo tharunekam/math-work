@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-07T01:46:19.537402+00:00",
+  "upstream_snapshot": "def3976f019e278b2142b7f9f83e6916f1589aff",
+  "source": "FiveConcurrentRows.lean",
+  "source_git_blob": "6655839a724f0f3246d3bec2b57557933fb3a02d",
+  "source_sha256": "80b60dbe07d256dd3415da169cdd4a73b139a72f67d44dae459701955ab4a969",
+  "dependency_ProjectiveChart_source_git_blob": "598294dd4df92c0b19207f8d843e754141354e2b",
+  "dependency_ProjectiveChart_object_sha256": "788c8ff3f0a929e122274ca99c652f0f76ad8dc58eefda4afb8baf64b6d652d2",
+  "kernel_object_sha256": "bae36ec0687393f9583f4dcd107b2241935b08f089fc3015c3f9ded835c504d3",
+  "working_directory": "/tmp",
+  "environment": {
+    "LEAN_NUM_THREADS": "1",
+    "LEAN_PATH": "/tmp/419f-projective-chart-a_mikge2:/tmp"
+  },
+  "version": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "native_check": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/tmp/FiveConcurrentRows.olean",
+      "FiveConcurrentRows.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "driver": "import FiveConcurrentRows\n#print axioms FourPointLines.ProjectiveChart.incident_of_same_projective_point\n#print axioms FourPointLines.ProjectiveChart.five_rows_concurrent\n",
+  "axiom_audit": {
+    "command": [
+      "/workspace/scratch/6f9bb6004939/tooling/lean/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "/tmp/FiveConcurrentRowsAudit.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "'FourPointLines.ProjectiveChart.incident_of_same_projective_point' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'FourPointLines.ProjectiveChart.five_rows_concurrent' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "scope": "Proportional homogeneous point representatives preserve incidence. Consecutive vanishing determinants produce a single nonzero point on five projective row covectors."
+}
