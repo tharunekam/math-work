@@ -465,16 +465,30 @@ def check(workspace, results=None, work_name="target"):
         raise ValueError("checker worktree is not the exact candidate parent")
     env = dict(os.environ, WS=str(canonical), BC=str(batch),
                OMA_FC=str(workspace / "formal"), CHECK_MEM="6G")
-    if os.environ.get("W406_SOLO_AFTER") == "47705939754":
-        retry_blob = ("cff60c00c3e4c6f94f6e4c1741d335b64cdfb88a",
-                      "c3f61436a3ccef33beff9a6a3e9195c126e1bd7571fee827875a1f6042edc3ae", 514243)
-        source_receipt = json.loads((results / "source-blobs.json").read_text())
-        if len(source_receipt) != 1 or prepared["mode"] != "ranked-cuts":
-            raise ValueError("solo retry must contain exactly the original direct proof")
-        literal = source_receipt[0]
-        if (literal["git_blob"], literal["sha256"], literal["bytes"]) != retry_blob:
+    solo_after = os.environ.get("W406_SOLO_AFTER")
+    if solo_after:
+        prior_inputs = {
+            ("47705939754", "ranked-cuts"): ("cff60c00c3e4c6f94f6e4c1741d335b64cdfb88a",
+                "c3f61436a3ccef33beff9a6a3e9195c126e1bd7571fee827875a1f6042edc3ae", 514243),
+            ("47678350275", "prime61-h1"): ("2b844722af6310adfc12e9bbd9c28647f8cae1ac",
+                "83d948240ef5c371fe9710f2b918ff46ea882dc4c1a836f312200a1287dcc33f", 332108),
+            ("47678350275", "prime61-h3"): ("a41096beb0039065e6c9b933557a5834ea8c64d3",
+                "f09a79d87d8a9ed98057047eda41de4ffece664033e335efb1015bc7b13200c4", 329320),
+        }
+        expected = prior_inputs.get((solo_after, prepared["mode"]))
+        if expected is None:
+            raise ValueError("No original cgroup OOM receipt for this solo input")
+        receipts = json.loads((results / "source-blobs.json").read_text())
+        expected_parents = [] if solo_after == "47705939754" else [
+            "a85f570615805b4f734d39b1c2969d3d8f81d114", "1ce2e027d15076584ddcfa6f388426afd6daffd3",
+            "d7c48970484c78e99cf8bd3caf66fddbaaeb9721",
+        ]
+        if [entry["git_blob"] for entry in receipts[:-1]] != expected_parents:
+            raise ValueError("the exact prerequisite chain differs from the original private stock check")
+        literal = receipts[-1]
+        if (literal["git_blob"], literal["sha256"], literal["bytes"]) != expected:
             raise ValueError("solo retry differs from the original 6G candidate")
-        if prepared["candidate_parent"] != "df67a5ede02453833c47bb740cfa87bceea0b407":
+        if prepared["canonical_base"] != "df67a5ede02453833c47bb740cfa87bceea0b407":
             raise ValueError("solo retry is not on the pinned canonical resource-policy commit")
         if git(canonical, "rev-parse", "HEAD:tools/batch_lib.sh") != "6cd2851e87fed70256c34d3c87d81e4dba11c6c6":
             raise ValueError("unexpected solo retry policy")
@@ -485,10 +499,10 @@ def check(workspace, results=None, work_name="target"):
         if solo_cap != "13G":
             raise ValueError("canonical solo retry returned unexpected cap: " + solo_cap)
         write_json(results / "official-solo-policy.json", {
-            "original_run": 47705939754, "original_cap": env["CHECK_MEM"],
-            "prior_systemd_result": "oom-kill", "canonical_commit": prepared["candidate_parent"],
+            "original_run": int(solo_after), "original_cap": env["CHECK_MEM"],
+            "prior_systemd_result": "oom-kill", "canonical_commit": prepared["canonical_base"],
             "policy_command": command_cap, "solo_cap": solo_cap,
-            "candidate_source": literal,
+            "candidate_source": literal, "input_prerequisites": receipts[:-1],
         })
         env["CHECK_MEM"] = solo_cap
     command = [

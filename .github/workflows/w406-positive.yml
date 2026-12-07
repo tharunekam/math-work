@@ -3087,3 +3087,154 @@ jobs:
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: '6G'
     steps: *w406_bounded_steps
+  two_original_positive_arms_solo:
+    if: contains(github.event.head_commit.message, '[two-arms-solo]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-prime61-two-original-direct-arms-solo
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    permissions:
+      contents: write
+      actions: read
+    env:
+      MODE: prime61-h3
+      W406_SOLO_AFTER: '47678350275'
+      BASE: df67a5ede02453833c47bb740cfa87bceea0b407
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      ELAN_HOME: ${{ github.workspace }}/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      WS: ${{ github.workspace }}/canonical
+      BC: ${{ github.workspace }}/batch
+      CHECK_MEM: '6G'
+    steps:
+      - name: Read the claimed checker and exact private continuation sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/
+            /research/math-fleet/workers/w406/zero/direct/verify_847.cjs
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the unchanged complete candidate from its original commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          ref: f8aa34975f03fffdb9411f5b91f659a4d8f4f58e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w406/positive/compact-release/proofs/
+      - name: Read the exact canonical checker and original prerequisite chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+      - name: Read the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Read the original W114 numerical codec and arithmetic
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: stream-source
+          ref: 65636a5254d440b7e5af90fe02a3531c0cb5b653
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+      - name: Reconstruct the registered prime61 arm and replay its exact packet cursor
+        shell: bash
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w406/positive
+          numerical=stream-source/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+          arm="work/$worker/prime61"
+          output="$RUNNER_TEMP/w406-registered-stream-arms"
+          mkdir -p "$output" results
+          cp "$arm/stream-arm-cursors.json" "$output/"
+          original=(candidate/"$worker"/compact-release/proofs/*.lean)
+          reduction=("$arm"/reductions/*.lean)
+          test "${#original[@]}" = 1 && test "${#reduction[@]}" = 1
+          node "$arm/render-stream-arms.mjs" "${original[0]}" "$arm/stream-arm-cursors.json" "${reduction[0]}" "$output"
+          stem="$(basename "${reduction[0]}" .lean)"
+          for leaf in H3 H1; do
+          PROOF="proofs/$stem.$leaf.lean"
+          cmp "$output/$PROOF" "$arm/$PROOF"
+          python3 - "$output/$PROOF" "$arm/reflected/$PROOF" <<'PY'
+          import pathlib
+          import sys
+          original, repaired = (pathlib.Path(x).read_bytes() for x in sys.argv[1:])
+          if original.count(b"0<m") != 1 or original.replace(b"0<m", b"0 < m") != repaired:
+              raise ValueError("The scalar positivity change differs from its original proof")
+          PY
+          done
+          node "$arm/verify-stream-arms.cjs" "$numerical" "$output" "$stem" results/stream-arm-replay.json
+          cmp results/stream-arm-replay.json "$arm/stream-arm-replay.json"
+      - name: Reuse the canonical bubblewrap setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v bwrap > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap > /dev/null; }
+          sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          bwrap --unshare-all --die-with-parent --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib \
+            --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true
+          mkdir -p "$BC"
+          free -m > results/memory-before.txt
+          df -h > results/disk-before.txt
+      - name: Install the exact Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          if [[ "$MODE" == tail103-split ]]; then
+            probe="$GITHUB_WORKSPACE/work/research/math-fleet/workers/w406/positive/prime47/isolated/per-exponent/FiniteAssembly.lean"
+            timeout -k 10 180 lean -DwarningAsError=true "$probe" | tee ../results/finite-case-assembly.log
+          fi
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+          timeout 1200 lake build 'FormalConjectures.ErdosProblems.«1052»' > ../results/formal-template-build.log 2>&1 || { tail -80 ../results/formal-template-build.log; exit 1; }
+          test -s .lake/build/lib/lean/FormalConjectures/ErdosProblems/1052.olean
+      - name: Run the two original full arm checks sequentially with their actual upstream solo caps
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w406/positive/check_two_solo.py "$GITHUB_WORKSPACE"
+      - name: Archive both uncropped stock decisions and the common immutable environment
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-direct-103-and-127-solo-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            retained/
+            results/
+          if-no-files-found: warn
