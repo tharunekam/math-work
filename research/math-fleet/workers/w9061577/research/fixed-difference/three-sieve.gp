@@ -18,7 +18,30 @@ w77Thirds(E,p) = {
     for(i=1,#ys,mapput(S,w77PointKey(ellmul(E,[x0,ys[i]],3),p),1)));
   S;
 }
-w77DiffSieve(n,r,pmax=137,effort=0) = {
+w77ClassImages(n,r,p,E) = {
+  my(A=Mod(6*r^2-2,p),N=Mod(24*n,p));
+  for(k=0,p-1,for(l=0,p-1,
+    my(j=Mod(k,p),z=Mod(l,p),v=3*z^2-1);
+    if(2*j^3+z^3+A*j-z-N!=0 || v==0,next);
+    my(t=-(6*j^2+A)/v,q=6*j+3*z*t^2);
+    if(q==0,next);
+    my(h=6*z*t,h2=3*z,a=h2^2-4*v,b=2*h*h2-12*t*v);
+    my(c=h^2+2*q*h2-12*t^2*v,d=2*q*h-4*(t^3+2)*v);
+    my(B=d*b-4*q^2*a,C=q^2*b^2+a*d^2-4*q^2*a*c);
+    my(X=d^2/(4*q^2)-c,Y=(-d*X-2*q^2*b)/(2*q));
+    my(Ec=ellinit([0,c,0,B,C]),out=List());
+    if(!ellisoncurve(Ec,[X,Y]),error("quartic tangent image off curve"));
+    my(shortX=X+Ec.b2/12);
+    for(i=1,p-1,my(u=Mod(i,p));
+      if(u^4*Ec.c4==E.c4 && u^6*Ec.c6==E.c6,
+        my(xx=u^2*shortX-E.b2/12,yy=u^3*Y-(E.a1*xx+E.a3)/2);
+        if(!ellisoncurve(E,[xx,yy]),error("bad model isomorphism"));
+        listput(out,[xx,yy])));
+    if(#out==0,error("Jacobian models are not isomorphic at good prime"));
+    return(Vec(out))));
+  [];
+}
+w77DiffSieve(n,r,pmax=137,effort=0,fine=0) = {
   my(A=6*r^2-2,N=24*n,F=2*x^3+y^3+A*x-y-N);
   my(E0=ellinit(ellfromeqn(F)),E=ellminimalmodel(E0),R=ellrank(E,effort),G=R[4]);
   if(R[2]!=#G,print(["rank-open",n,r,E[1..5],R[1],R[2],#G]);return());
@@ -34,10 +57,13 @@ w77DiffSieve(n,r,pmax=137,effort=0) = {
     my(flex=w77FlexMod(n,r,p),Ep=ellinit(E[1..5],p),before=left);
     if(ellcard(Ep)%3,
       if(!flex,error("good cubic must have a flex when tripling is bijective"));next);
-    my(S=w77Thirds(Ep,p));
+    my(S=w77Thirds(Ep,p),classes=[]);
+    if(fine && !flex && ellcard(Ep)==9*#S,classes=w77ClassImages(n,r,p,Ep));
     for(k=1,size,if(keep[k],
       my(Q=w77Reduce(points[k],p),in3=mapisdefined(S,w77PointKey(Q,p)));
-      if(in3!=flex,keep[k]=0;left--)));
+      my(ok=(in3==flex));
+      if(ok && #classes,ok=0;for(h=1,#classes,if(mapisdefined(S,w77PointKey(ellsub(Ep,Q,classes[h]),p)),ok=1;break)));
+      if(!ok,keep[k]=0;left--)));
     if(left<before,listput(trace,[p,flex,left]));
     if(!left,break));
   print(["difference",n,r,E[1..5],R[2],#T,size,left,Vec(trace)]);
