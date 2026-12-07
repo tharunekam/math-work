@@ -1,0 +1,9 @@
+# Driven Rule 30 columns with arbitrary periodic inputs
+
+Given two boundary signals with common period `b·2^r`, any `k<2^r` allows the next `2k+1` columns to be included at common period `b·2^(r+k+1)`. The odd part of the input period can be arbitrarily large. Observing a fixed residue modulo `b` changes one time-difference into the XOR of `b` translates of the one-tick forcing. Each translate has the same bounded phase degree, so their XOR preserves this bound. The ordinary Boolean product rule and antiderivative then give the quantified width induction.
+
+For Galindo’s published seven-spaced strip, all 512 possible nine-lane suffixes return after 448 ticks. The separately supplied Lean statement proves the clock is exact over all suffixes, with zero suffix realizing the full 16-step stroboscopic order and a primitive 28-tick feed. For every suffix and starting time, a width `w` strip returns after `7·2^n` ticks provided `w+2 ≤ 2n−1−s`, `6≤n≤C(s)`, where `C(0)=6` and `C(s+1)=C(s)+2^C(s)`. Both original local tests repeat upon adding `2^n` spikes. At width 44, exponent 24 suffices. At width 59, exponent 32 suffices.
+
+The other independent computations include 511,600 strip ticks checked against 2,751,600 sitewise transitions; and all 8,388,607 initial suffixes at widths zero through 22, iterated to the first stroboscopic return. Full class counts and realizing seeds are in `feed-census.json`. The original 4.35.0 checker will decide the Lean declarations. The registered fixed-center nonperiodicity conjecture remains open.
+
+Sponsor sources are `Rule30MassCounterexamples` and `Rule30Certificates.SevenSpikeCutoffs` at commit `46066f978db53af2857705061b9e08fad91203bb`. [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit/tree/46066f978db53af2857705061b9e08fad91203bb)

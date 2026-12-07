@@ -125,6 +125,49 @@ theorem quantitative (X : Nat → Signal) (ev : Evolves X) (r k n : Nat)
   have div := Nat.div_mul_le_self (n-r) (k+1)
   exact later stride (blocks stride X ev r k small initial ((n-r)/(k+1)) j hj) (by omega)
 
+/-- Exponent reached after s expansions from the base exponent r. -/
+def capacity (r : Nat) : Nat → Nat
+  | 0 => r
+  | s+1 => capacity r s + 2^(capacity r s)
+
+private theorem capacity_ge (r : Nat) : ∀ s, r+s≤capacity r s
+  | 0 => Nat.le_refl _
+  | s+1 => by
+    have old := capacity_ge r s
+    have pos : 0<2^(capacity r s) := Nat.two_pow_pos _
+    rw [capacity]
+    omega
+
+/-- Every block costs one site relative to two sites per additional clock
+exponent. The number of blocks grows on an iterated-exponential scale. -/
+theorem adaptive (X : Nat → Signal) (ev : Evolves X) (r width : Nat)
+    (two : 2≤width) (base : Common stride X width r) (s n : Nat)
+    (lo : r≤n) (hi : n≤capacity r s) :
+    Common stride X (width+2*(n-r)-s) n := by
+  induction s generalizing n with
+  | zero =>
+    have eq : n=r := by change n≤r at hi; omega
+    subst n
+    simpa only [Nat.sub_self,Nat.mul_zero,Nat.add_zero,Nat.sub_zero] using base
+  | succ s ih =>
+    by_cases earlier : n≤capacity r s
+    · intro j hj
+      exact ih n lo earlier j (by omega)
+    · let a := capacity r s
+      let k := n-a-1
+      let w := width+2*(a-r)-s
+      have big : r+s≤a := capacity_ge r s
+      have grow : a<n := by dsimp [a]; omega
+      have limit : n≤a+2^a := hi
+      have valid : k<2^a := by dsimp [k]; omega
+      have enough : 2≤w := by dsimp [w]; omega
+      have previous : Common stride X w a := ih a (by omega) (Nat.le_refl _)
+      have more := extend_block stride X ev w a k enough valid previous
+      have clock : a+(k+1)=n := by dsimp [k]; omega
+      have span : w+(2*k+1)=width+2*(n-r)-(s+1) := by dsimp [w,k]; omega
+      simpa only [clock,span] using more
+
+#print axioms adaptive
 #print axioms local_block
 #print axioms extend_block
 #print axioms blocks

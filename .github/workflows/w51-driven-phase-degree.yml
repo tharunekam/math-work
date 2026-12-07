@@ -1,0 +1,64 @@
+name: W51 arbitrary-drive rate and seven-phase physical clocks
+'on':
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/*.lean'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/*.mjs'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/check.py'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/manifest.json'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/sample.json'
+      - '.github/workflows/w51-driven-phase-degree.yml'
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/rightful-dyadic-return
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: WolframInstitute/Rule30PrizeKit
+          ref: 46066f978db53af2857705061b9e08fad91203bb
+          path: sponsor
+          sparse-checkout: lean/Ruliology/CellularAutomata
+          persist-credentials: false
+      - name: Verify the original native compiler release
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            arm64) asset=lean-4.35.0-darwin_aarch64; digest=c0c6f34f35ba1dcc5c4a5fd106fefab9eb5e8469712624dd2c868d51b63177c2 ;;
+            x86_64) asset=lean-4.35.0-darwin; digest=0b43be5c7ecfb36016566a41005ab62bdb04743e6bfd5837e45f796ef4750b4e ;;
+            *) exit 1 ;;
+          esac
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.35.0/$asset.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "$digest  $RUNNER_TEMP/lean.tar.zst" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dc "$RUNNER_TEMP/lean.tar.zst" | tar -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/$asset/bin" >> "$GITHUB_PATH"
+      - name: Replay 55 arbitrary-drive parameters and all 8,388,607 sponsor suffixes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/audit.mjs > receipt/sample.json
+          cmp receipt/sample.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/sample.json
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/feed-census.mjs > receipt/feed-census.json
+          cmp receipt/feed-census.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/feed-census.json
+      - name: Check the phase-wise degree, sharp 448-tick anchor, and both original wall tests
+        run: python3 -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/driven-phase-degree/ sponsor receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w51-driven-phase-degree-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          retention-days: 30
+          if-no-files-found: error
