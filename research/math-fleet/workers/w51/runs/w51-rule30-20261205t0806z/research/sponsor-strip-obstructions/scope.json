@@ -1,0 +1,147 @@
+{
+  "verification": "New Lean sources awaiting a stock 4.35.0 run. Independent scalar results below.",
+  "torus": {
+    "columns": [
+      1,
+      5,
+      6,
+      4,
+      4,
+      6,
+      3,
+      2,
+      2,
+      3,
+      5,
+      1
+    ],
+    "period": 3,
+    "spatial_period": 12,
+    "updates": 36,
+    "phases": [
+      {
+        "q": 1,
+        "word": "100",
+        "starts": [
+          0,
+          11
+        ],
+        "white_phase": 2,
+        "right_values": [
+          1,
+          0
+        ]
+      },
+      {
+        "q": 2,
+        "word": "010",
+        "starts": [
+          7,
+          8
+        ],
+        "white_phase": 0,
+        "right_values": [
+          0,
+          1
+        ]
+      },
+      {
+        "q": 3,
+        "word": "110",
+        "starts": [
+          6,
+          9
+        ],
+        "white_phase": 2,
+        "right_values": [
+          0,
+          1
+        ]
+      },
+      {
+        "q": 4,
+        "word": "001",
+        "starts": [
+          3,
+          4
+        ],
+        "white_phase": 1,
+        "right_values": [
+          0,
+          1
+        ]
+      },
+      {
+        "q": 5,
+        "word": "101",
+        "starts": [
+          1,
+          10
+        ],
+        "white_phase": 1,
+        "right_values": [
+          1,
+          0
+        ]
+      },
+      {
+        "q": 6,
+        "word": "011",
+        "starts": [
+          2,
+          5
+        ],
+        "white_phase": 0,
+        "right_values": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "pairs_checked": 5592404,
+  "cyclic_pairs_checked": 1640,
+  "semantics": "A torus of temporal period 3 and horizontal period 12 gives opposite right bits at a shared white phase for every nonconstant three-letter wall. The cyclic strip method therefore fails at every positive width, including every positive power and every warmup count. This is an obstruction to this checker only. Other sponsor methods for period three are outside this diagnosis.",
+  "upstream": "WolframInstitute/Rule30PrizeKit",
+  "upstream_base": "86e18fa1a764f0b208cb6de174422dfcc345dfdd",
+  "original_components": [
+    "Rule30StripCertificates.stripCert",
+    "Rule30StripCertificates.not_eventually_word_strip",
+    "Rule30RunEnvelopes.word_full",
+    "Rule30LongRunTails.tailOK",
+    "Rule30FiniteStrips.orCol_exact_period_of_word_strip"
+  ],
+  "math_sources": {
+    "W51SponsorStripTorus": "7ba70d344653721b714a890746d97effe78a8bbef70c8a69987a5c6e238419b1",
+    "W51SponsorStripThreeWall": "89d8cdd9f6c5bafe923358eb659f3810e8ba95903ec576e3ab4f66f86ed4cffd",
+    "W51SponsorStripRigidity": "cd4a921cd34d627156169945a57157928f40365ebf1876f21919b959c596b146",
+    "W51SponsorStripWidth": "92a2934dc4593065d1bb1a67aea9cc6f090fc151af35720d7d4450aff2d3d1bc",
+    "W51SponsorStripSeedTest": "e86c7af1763710051f8e7e232dd0b06cef4b7003b77dfab41a285d88e955a766",
+    "W51SponsorStripCycleSensitivity": "642c107aae90b3d95a7ff76e9609c39c8ee4ee7f3503bd38578124ab7d37e7e1",
+    "W51SponsorStripThreeClassification": "c6189f7b954e8c58da274fe4cd8e358d95fd4fe7d402800cba0e583ecfeff152"
+  },
+  "prior_evidence": "The sponsor established both the cyclic certificate soundness for the singleton and its extension to left-finite configurations. The arbitrary periodic right backgrounds here have no left-finiteness assumption. The 3×12 torus is an explicit witness. No literature priority claimed.",
+  "scope": "No proof or submission of the open singleton-center aperiodicity claim.",
+  "full_three_letter_classification": "Only 111 passes the sponsor cyclic strip checker among the eight three-letter wall words, for every positive width, every warmup count and every positive period multiplier. Uniformly white input has two fixed backgrounds. Black input fixes the observed mask by definition. The six other cases share one 3x12 torus.",
+  "additional_finite_crosschecks": {
+    "widths": [
+      1,
+      9
+    ],
+    "period_multipliers": [
+      1,
+      5
+    ],
+    "warmup_counts": [
+      0,
+      8
+    ],
+    "wall_codes": 8,
+    "exact_full_powerset_checks": 3240,
+    "containments": 3240,
+    "observed_rejections": 2835,
+    "observed_acceptances": 405
+  },
+  "original_kernel": "Pending. Every new source uses ordinary kernel proofs and requests explicit axiom reports.",
+  "spatial_period": "Every time-periodic right half-plane has an exact positive spatial period starting at column zero. The finite predecessor-pair proof uses no explicit upper bound on that spatial period."
+}

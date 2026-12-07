@@ -116,15 +116,20 @@ private theorem response_iff (w : List Bool) {K A : Nat} {f : Nat → Nat}
       exact ⟨(gate_iff a m).mpr (fun s hs => (List.cons.inj (all s hs)).1),
         more.mpr (fun s hs => (List.cons.inj (all s hs)).2)⟩
 
+/-- The warmup may be any input word. Its length and the observed tail length
+together determine how much of the initial strip can affect a sampled bit. -/
+theorem word_horizon_iff (K : Nat) (v w : List Bool) (room : v.length+w.length ≤ K) :
+    tailOK K (applyWord K v (fullSet K)) w = true ↔ ∀ s, s < 2^K →
+      response K w (evolve K v s) = response K w (evolve K v 0) :=
+  response_iff w (by omega) (word_model v room (full_model _ K))
+
 /-- Above the horizon, universal agreement of deterministic masked output words
 is equivalent to the published checker with independent exterior bits. -/
 theorem horizon_iff (K r : Nat) (w : List Bool) (room : r+w.length ≤ K) :
     tailOK K (longSet K r) w = true ↔ ∀ s, s < 2^K →
       response K w (evolve K (List.replicate r true) s) =
       response K w (evolve K (List.replicate r true) 0) := by
-  have enough : (List.replicate r true).length+w.length ≤ K := by simpa using room
-  exact response_iff w (by omega)
-    (word_model (List.replicate r true) enough (full_model _ K))
+  exact word_horizon_iff K (List.replicate r true) w (by simpa using room)
 
 /-- A Boolean test of all positive widths using only independent single-strip
 trajectories at one finite width and a fixed reference trajectory. -/
@@ -162,6 +167,7 @@ theorem all_width_obstruction (r : Nat) (w : List Bool) :
   · rintro ⟨s,hs,distinct⟩ K hK yes
     exact distinct (eq.mp ⟨K,hK,yes⟩ s hs)
 
+#print axioms word_horizon_iff
 #print axioms horizon_iff
 #print axioms some_width_iff_seedTest
 #print axioms all_width_obstruction
