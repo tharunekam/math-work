@@ -1,0 +1,6 @@
+The matching worker research/ambient-points/ambient.cpp and controls.py at 68b80a8419ea5ae7a103f72589176538761520d1 were built against the worker search/band.cpp. Commands from the worker directory:
+g++ -O3 -std=c++17 -Wall -Wextra research/ambient-points/ambient.cpp -lgmpxx -lgmp -o /tmp/ambient
+python3 research/ambient-points/controls.py /tmp/ambient
+/tmp/ambient 8782 10000000
+lean -j1 IntegralSeed.lean
+The native search exhausts the box whose three absolute coordinates are at most ten million. The Lean file proves the newly found point's equation and parity. It does not certify the complete native enumeration.
