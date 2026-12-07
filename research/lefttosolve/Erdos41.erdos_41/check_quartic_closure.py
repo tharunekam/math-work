@@ -14,12 +14,12 @@ from depth15_hosted import PROBLEM, RECEIPTS
 
 TARGETS = ('EndpointTripleMomentNumerics', 'PairKernelSeries', 'UnitCubicSeparation',
            'FiniteUnitCubicHorizon', 'QuarterCubicPrice', 'RmsCubicPrice',
-           'FifteenFourteenthsPrice', 'AdditiveGrid2048')
+           'FifteenFourteenthsPrice', 'AdditiveGrid2048', 'AdditiveGrid1000')
 IMPORT = re.compile(r'^\s*(?:(?:public|meta)\s+)*import\s+([A-Za-z0-9_.]+)', re.M)
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
-def dependencies():
+def dependencies(targets=TARGETS):
     """Resolve only core and the research branch's own explicit sources."""
     result = OrderedDict()
     visiting = set()
@@ -41,21 +41,21 @@ def dependencies():
         visiting.remove(module)
         result[module] = (source, names)
 
-    for module in TARGETS:
+    for module in targets:
         add(module)
     return result
 
 
-def main():
+def main(targets=TARGETS, receipt_prefix='primitive-quartic-hosted', title='finite quartic'):
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
     version = subprocess.check_output(['lean', '--version'], text=True).strip()
     if '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' not in version:
         raise RuntimeError(f'unexpected Lean kernel: {version}')
-    modules = dependencies()
+    modules = dependencies(targets)
     run_id = os.environ['GITHUB_RUN_ID']
     receipt = {'source_commit': revision, 'lean_version': version,
                'workflow': f'https://github.com/{os.environ["GITHUB_REPOSITORY"]}/actions/runs/{run_id}',
-               'targets': list(TARGETS), 'lean_path': '.', 'modules': []}
+               'targets': list(targets), 'lean_path': '.', 'modules': []}
     passed = set()
     with tempfile.TemporaryDirectory(prefix='w48-quartic-kernel-') as tmp:
         build = Path(tmp)
@@ -93,8 +93,8 @@ def main():
             if good:
                 passed.add(module)
     receipt['all_passed'] = len(passed) == len(modules)
-    path = RECEIPTS / f'primitive-quartic-hosted-{revision[:12]}.json'
-    push_file(path, receipt, f'Erdos41: record finite quartic kernel audits at {revision[:12]} [root sorry: 1]')
+    path = RECEIPTS / f'{receipt_prefix}-{revision[:12]}.json'
+    push_file(path, receipt, f'Erdos41: record {title} kernel audits at {revision[:12]} [root sorry: 1]')
     if not receipt['all_passed']:
         raise SystemExit(1)
 
