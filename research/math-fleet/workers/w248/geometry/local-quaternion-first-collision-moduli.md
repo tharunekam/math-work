@@ -1,0 +1,33 @@
+# Near-earliest principal collisions in prescribed progressions and an actual quaternion subgroup
+
+Fix any integer q≥1 and C∈SL₂(ℤ/q). In every sufficiently large [N,2N], the same exp(Θ(h log((log N)/h))) count of near-earliest principal levels from near-earliest-systole-moduli.md holds after requiring
+
+    n≡tr(CCᵀ) modulo q.
+
+Here h→∞, h=o(log N) and the upper and lower trace/systole threshold is 2 log_α n+h. Constants may depend on the fixed q. All lower-bound levels in this prescribed progression have an integral X≡C modulo q with n=tr(XXᵀ). The actual original finite group contains Q₈=⟨S,g⟩, g=XXᵀ modulo n. The four distinct matrices g,gS,−g,−gS form a physical marked S-cycle at true signed heights log_α n+O(h), each with ≥n^(log 2/(4log α)−o(1)) distinct shortest literal signed spellings. On even n its two antipodal pairs have alternating heights differing by exactly one. The other four elements of this subgroup are ±I and ±S. Prescribing C modulo q is an assertion on the integral lift; when q|n it also prescribes the finite witness in the divisor-level quotient.
+
+## The local constraint and trace tuning
+
+Take the binomial family of matrices W used in near-earliest-systole-moduli.md. Restrict to one common residue r∈SL₂(ℤ/q) containing at least a constant fraction of the family. On the right multiply by one fixed positive integral matrix D of determinant one with rD≡C modulo q. This is possible since the elementary unipotents R,L generate SL₂(ℤ/q); to see surjectivity, for a unimodular column (a,c), CRT permits a+tc to be a unit by avoiding one residue at every prime dividing q where c is a unit. Elementary row operations then eliminate the lower entry; the remaining unit diagonal matrices are elementary products as well. Negative exponents in the finite group can be replaced by positive powers. A fixed positive identity word in that finite group can be appended to guarantee nonnegative entries with positive columns. The length and norms of the adjustment depend only on q. Put V=(WD)(WD)ᵀ; its entry ratios still obey the positive row cone bounds since W starts with B or TB.
+
+Require t to be a multiple of twice the order of B modulo q, and a to be a multiple of q. Choose t largest among these multiples with F_t(12q)≤N, where F_t(a)=tr(BᵗTᵃV(Tᵃ)ᵀ). The ratio to the next allowed F_t(12q) is bounded by a constant depending only on q. The quadratic bounds of the parent proof therefore give a bounded multiple a of q with F_t(a)≥N. Taking the first such multiple gives F_t(a)<2N because the ratio F_t(a+q)/F_t(a)≤((a+q)/a)²<2 for a≥12q. With X=B^(t/2)TᵃWD, cyclic invariance of trace gives n=F_t(a)=tr(XXᵀ), and X≡C mod q. In the counting proof t has O_q(h+1) possibilities and a has O_q(1) possibilities. After fixing the common residue and (t,a), the same pair-of-traces argument bounds collisions by two: WD determines W and WD(WD)ᵀ determines WD up to an integral orthogonal matrix, with positivity excluding the nonidentity rotations. The fixed additive offset in the choice of J may be enlarged in terms of q for the dominance of uₜ over tr(TᵃV(Tᵃ)ᵀ).
+
+The matrix P=XXᵀ is now symmetric and has exactly the trace n. Its marked length is ≤8(t+2J)+2b+O_q(1) in the previous notation, and both true systoles are at most 2 log_α n+4b+O_q(1). The upper counting bound applies in every progression automatically. For example q=2 and C=I or T provide respectively even and odd lower-bound families. In fact the former have n≡2 mod 4 and the latter n≡3 mod 4, since the parity pattern of an invertible two-by-two matrix fixes its number of odd entries at two or three.
+
+## The four distant marked vertices
+
+Cayley–Hamilton gives g²=−I in the true level. Symmetry and determinant one give SgS⁻¹=g⁻¹=−g. Thus S²=g² and Sg=−gS. The generators give eight distinct matrices: g is outside {±I,±S} by the entry bound below and n>2. These are the standard quaternion relations. Also PS=X S X⁻¹ holds integrally, so one of the distant vertices already has an explicit conjugate-order-four lift.
+
+As t/2≥1 for large N, the symmetric P=B^(t/2) Tᵃ V (Tᵃ)ᵀ B^(t/2) lies in the positive row cone of B. Write P=[[x,y],[y,z]]. Both y/x and z/y are between 3/10 and 1/3. Thus n=x+z and n/4<y≤n/3. Every integral lift of any of ±g,±gS consequently has a coordinate of absolute value ≥n/4. The integral norm bound gives true height ≥log_α n−O(1); the explicit lift gives the preceding upper bound ≤log_α n+O_q(h+1). None of these vertices lies on a short pure translation or pure rotation (for pure translations an off-diagonal can be large, but absolute exponent is ≤the marked diameter and the entry y≫log n; the same conclusion follows from the two positive diagonal scales). Hence each central pair has equal marked height by rotation sign flipping. Right multiplication by S gives the stated four-cycle; even n forces alternating parity.
+
+Any shortest spelling for one of these vertices produces an integral lift with norm ≥n/4, so its norm loss relative to α^{d+1} is exp(O_q(h+1)). For an individual translation block of raw length k its norm is at most λₖ=(k+√(k²+4))/2. Among nonnegative integers, log λₖ/(k+1) attains its strict maximum log α only at k=3, and the other values have a uniform gap (the ratio tends to zero). Split the literal spelling at every rotation, including empty translation blocks. The sum of (k+1) over blocks with k≠3 is O_q(h+1); hence if it has r rotation letters, 4(r+1)=d+O_q(h+1). Every even subset of those letters may be sign-flipped without changing its signed endpoint. This gives ≥2^{r−1}=n^(log 2/(4log α)−o(1)) actual shortest strings.
+
+## The unrestricted arithmetic trace values
+
+For any integral X=[[a,b],[c,d]] of determinant one and n=||X||_F²,
+
+    n+2=(a+d)²+(b−c)²,     n−2=(a−d)²+(b+c)².
+
+Conversely suppose both n±2 are sums of two integral squares. Choose representations n+2=u²+v², n−2=x²+y² with u≡x and v≡y mod 2. This alignment is always possible because the two totals agree modulo four: odd totals each have one odd coordinate, totals 0 modulo four have only even coordinates, and totals 2 modulo four have two odd coordinates. Then a=(u+x)/2, d=(u−x)/2, b=(v+y)/2 and c=(y−v)/2 have ad−bc=1 and squared norm n. This characterizes the trace set without a cost restriction. The binomial construction imposes the stronger word-length and locality conclusions.
+
+The exact integer verifier tests 420 localized inputs at q=2,3,5, explicitly constructs all eight quaternion matrices, checks the entry lower bound, and verifies the simultaneous squared-norm representations and trace multiplicity. In the four tested classes its 105 positive defect strings always gave 105 distinct physical levels.
