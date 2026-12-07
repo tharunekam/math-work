@@ -1,0 +1,3 @@
+The pinned Lean 4.33.1 compiler built eight modules in a fresh directory with warnings treated as errors. The checker completed twenty declaration audits. The generalized coloring works for any type of outgoing edge labels. The countable coloring follows by specializing the label type to the natural numbers. The final transport theorem returns the selected disjoint rows to their original vertex set.
+
+`receipt.json` records each source digest, command, result, and stdout digest. The archived logs are the literal compiler output. The source commit was assigned after the local run. The recorded source digests bind the check to these files. The cardinal arithmetic needed to derive the full ordinal classification remains separate.
