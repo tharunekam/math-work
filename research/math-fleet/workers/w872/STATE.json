@@ -178,8 +178,35 @@
         31,
         43,
         61
-      ]
+      ],
+      "four_sum_result": {
+        "argument": "analysis/BoseFourSumRigidity.md",
+        "conditions": "m^3/N tends to lambda>0, all nonprincipal cyclic Fourier coefficients are o(m), integer B3 including repetitions",
+        "robust_rank": "n-2 for n retained marks after up to lambda*m/2000 deletions, using only disjoint four-subsets with equal sum",
+        "limiting_unordered_gram_gap_over_m_to_four": "151*lambda/51840",
+        "exact_spectral_verifier": "turnpike/verify_seed_spectral_gap.py",
+        "certified_dyadic_gap_numerators": {
+          "denominator": 1048576,
+          "19": [
+            710,
+            711
+          ],
+          "31": [
+            1385,
+            1386
+          ],
+          "43": [
+            2029,
+            2030
+          ]
+        },
+        "finite_lean_source": "lean/W872FiniteFourRigidity.lean",
+        "finite_lean_theorem": "W872FiniteFourRigidity.affine_of_preserves_simple_four",
+        "finite_lean_source_sha256": "94238049d6dfd2b866b383e02600570b68f30336a98dd37225ee8fb2208e7391",
+        "exact_source_validation": "turnpike/generate_finite_four_rigidity.py",
+        "lean_status": "source certificate checked by integer arithmetic; pinned compiler receipt pending"
+      }
     }
   },
-  "next_action": "The general coefficient-one upper bound remains open. Test whether supercritical integer B3 sets force a sparse progression of three triple-sum gaps, or admit an inverse theorem connecting them to a rounded model. Check the pending Lean development run for any genuine compiler result."
+  "next_action": "Collect the real compiler result for the 42-module development request and repair any failure. On the general coefficient-one upper goal, test whether a supercritical extremizer must either have a large Fourier coefficient or admit a nonaffine map preserving its four-sum equalities. Fourier-uniform families of positive cubic density already have sharp four-sum rigidity."
 }
