@@ -1,6 +1,7 @@
 import HeronFrameAlgebra
 import Mathlib.Algebra.Ring.GrindInstances
 import Mathlib.Algebra.Field.Subfield.Basic
+import Mathlib.Data.Nat.Cast.Basic
 
 namespace Erdos132.HeronFrameTransport
 open HeronFrameAlgebra
@@ -23,10 +24,10 @@ theorem map_iff (f : K →+* L) (s : α → α → K) (o b c x y : α) :
   constructor
   · intro h
     apply f.injective
-    simpa [heron,along,transverse] using h
+    simpa [heron,along,transverse,map_ofNat f 2,map_ofNat f 4] using h
   · intro h
     have eq := congrArg f h
-    simpa [heron,along,transverse] using eq
+    simpa [heron,along,transverse,map_ofNat f 2,map_ofNat f 4] using eq
 
 /-- Translating the chosen origin to zero realizes the polynomial on every
 two-coordinate metric in every field. -/

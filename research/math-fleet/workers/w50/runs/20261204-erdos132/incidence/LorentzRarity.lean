@@ -38,6 +38,8 @@ theorem right_unique {o a b : Plane} (ho : o∈A) (ha : a∈A) (hb : b∈A)
   · exact M.left_injective ha hb same
   · exact False.elim ((rise hb ha ob ba).ne bad.symm)
 
+include M
+
 /-- Orient every edge toward larger first null coordinate. At most one edge
 of a fixed actual distance leaves any site, and none leaves the maximum. -/
 theorem multiplicity_le_pred (d : ℝ) : pairMultiplicity A d≤A.card-1 := by
@@ -60,11 +62,13 @@ theorem multiplicity_le_pred (d : ℝ) : pairMultiplicity A d≤A.card-1 := by
       obtain ⟨ha,hb,ne,length⟩ := facts edge
       by_cases forward : M.left a<M.left b
       · have missing : a≠m := by rintro rfl; exact (not_lt_of_ge (hmax b hb)) forward
-        simpa [T,code,forward] using (And.intro ha missing)
+        have mapped : (a,true)∈T := mem_product.mpr ⟨mem_erase.mpr ⟨missing,ha⟩,mem_univ _⟩
+        simpa only [code,if_pos forward] using mapped
       · have missing : b≠m := by
           rintro rfl
           exact forward (lt_of_le_of_ne (hmax a ha) ne)
-        simpa [T,code,forward] using (And.intro hb missing)
+        have mapped : (b,false)∈T := mem_product.mpr ⟨mem_erase.mpr ⟨missing,hb⟩,mem_univ _⟩
+        simpa only [code,if_neg forward] using mapped
     · rintro ⟨a,b⟩ edge ⟨u,v⟩ edge' same
       obtain ⟨ha,hb,ne,len⟩ := facts edge
       obtain ⟨hu,hv,ne',len'⟩ := facts edge'
