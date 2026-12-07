@@ -124,34 +124,51 @@ def main():
                 merge_compiled(bundle,summary,reports,current,work,built)
         sources[str(i)] = {"original_job":job_id,"artifact":meta["id"],"sha256":pin["sha256"],"summary":summary}
         path.unlink()
-    # The first-red 82 plan is fully determined, including all 364 module names and the original tree SHA.
-    # The preceding Linux progress archive contains source and receipts for 358 modules of that plan.
-    p82 = output / "first-red82"
-    p82src = output / "first-red82-work"
-    subprocess.run([sys.executable, str(here / "check.py"), p82src, p82, "13"],check=True)
-    s82=json.loads((p82/"summary.json").read_bytes())
-    current={p.stem:p.read_bytes() for p in (p82/"source").glob("*.lean")}
-    reports={n:json.loads((p82/(n+".json")).read_bytes()) for n in current}
-    need(s82["status"]=="PASSED" and s82["source_git_blob"]==SOURCE and s82["trace_nodes"]==163697 and
-         s82["theorem"]=="OMA.GreenP110Replay.FirstRed82_seed", "First-red 82 endpoint")
-    with tarfile.open(p82/"compiled-modules.tar.gz","r:gz") as bundle:
-        merge_compiled(bundle,s82,reports,current,work,built)
-    sources["13"]=s82
-    for filename, expected in BASELINES.items():
-        package=store/filename
-        need(file_sha(package)==expected, "Original baseline source archive")
-        with tarfile.open(package) as bundle:
-            baseline=json.load(bundle.extractfile("manifest.json"))
-            for name, item in baseline["modules"].items():
-                need(NAME.fullmatch(name), "Invalid baseline name")
-                data=bundle.extractfile(name+".lean").read()
-                need(sha(data)==item["source_sha256"],"Baseline source mismatch")
-                checked_write(work/(name+".lean"),data)
-            sources[str(baseline["first_red_profile"])]={"sha256":expected,"theorem":baseline["theorem"],
-                                                        "modules":baseline["checked_module_count"]}
-    join=(here/(ROOT+".lean")).read_bytes()
-    need(sha(join)=="6f100f5361e78e8ebdb56a8cd1b292e8850489a428f27d3b34dad0a84c11b99d","Composed theorem changed")
-    checked_write(work/(ROOT+".lean"),join)
+    root, theorem = ROOT, THEOREM
+    join_sha = "6f100f5361e78e8ebdb56a8cd1b292e8850489a428f27d3b34dad0a84c11b99d"
+    if len(sys.argv) == 5:
+        original = Path(sys.argv[4]).read_bytes()
+        need(sha(original) == "c83bb34355cf7b695322f14025677319ef513ff5c494c27a427d1f4d090fabfa",
+             "Original three-profile concrete proof source")
+        isolated = original.replace(b"OMA.", b"OMT.")
+        need(len(isolated) == 511868 and sha(isolated) ==
+             "ac143c2935556c73c383cb6c992d2657c0c0146fe5ba3a8f9ba130223289a2bb",
+             "Only the 54 module namespace references may change")
+        checked_write(work / "GreenTerminalIsolated.lean", isolated)
+        sources["12,13,14"] = {"original_sha256": sha(original), "isolated_sha256": sha(isolated),
+                               "source_bytes": len(original), "independently_replayed_windows": 277614}
+        root, theorem = "H3TerminalJoin", "OMA.GreenP110Replay.H3_from_terminal_profiles"
+        join_sha = "392c24346e73e5f960f89d5e3be6a52558a4b7962cf8ada564902bdcc6c8329d"
+    else:
+        need(len(sys.argv) == 4, "Expected three arguments and an optional original terminal proof")
+        # The first-red 82 plan is fully determined, including all 364 module names and the original tree SHA.
+        # The preceding Linux progress archive contains source and receipts for 358 modules of that plan.
+        p82 = output / "first-red82"
+        p82src = output / "first-red82-work"
+        subprocess.run([sys.executable, str(here / "check.py"), p82src, p82, "13"],check=True)
+        s82=json.loads((p82/"summary.json").read_bytes())
+        current={p.stem:p.read_bytes() for p in (p82/"source").glob("*.lean")}
+        reports={n:json.loads((p82/(n+".json")).read_bytes()) for n in current}
+        need(s82["status"]=="PASSED" and s82["source_git_blob"]==SOURCE and s82["trace_nodes"]==163697 and
+             s82["theorem"]=="OMA.GreenP110Replay.FirstRed82_seed", "First-red 82 endpoint")
+        with tarfile.open(p82/"compiled-modules.tar.gz","r:gz") as bundle:
+            merge_compiled(bundle,s82,reports,current,work,built)
+        sources["13"]=s82
+        for filename, expected in BASELINES.items():
+            package=store/filename
+            need(file_sha(package)==expected, "Original baseline source archive")
+            with tarfile.open(package) as bundle:
+                baseline=json.load(bundle.extractfile("manifest.json"))
+                for name, item in baseline["modules"].items():
+                    need(NAME.fullmatch(name), "Invalid baseline name")
+                    data=bundle.extractfile(name+".lean").read()
+                    need(sha(data)==item["source_sha256"],"Baseline source mismatch")
+                    checked_write(work/(name+".lean"),data)
+                sources[str(baseline["first_red_profile"])]={"sha256":expected,"theorem":baseline["theorem"],
+                                                            "modules":baseline["checked_module_count"]}
+    join=(here/(root+".lean")).read_bytes()
+    need(sha(join)==join_sha,"Composed theorem changed")
+    checked_write(work/(root+".lean"),join)
     modules={p.stem:p for p in work.glob("*.lean")}
     dependencies={n:import_probe(p) for n,p in modules.items()}
     need(all(deps <= modules.keys() for deps in dependencies.values()),"Incomplete imported source closure")
@@ -173,8 +190,8 @@ def main():
         need(not re.sub(pattern,"",p.stdout).strip() and len(matches)==count,"Incomplete clean audit "+n)
         axioms={m[1]:[x.strip() for x in (m[2] or "").split(",") if x.strip()] for m in matches}
         need(len(axioms)==len(matches) and all(set(xs)<=ALLOWED for xs in axioms.values()),"Unapproved axiom "+n)
-        if n==ROOT:
-            need(THEOREM in axioms,"Missing exact composed H3 declaration")
+        if n==root:
+            need(theorem in axioms,"Missing exact composed H3 declaration")
         result.update(axioms=axioms,olean_sha256=file_sha(work/(n+".olean")))
         (logdir/(n+".json")).write_text(json.dumps(result,indent=2)+"\n")
     tasks={}
@@ -190,8 +207,8 @@ def main():
             for t in done:
                 t.result()
                 built.add(tasks.pop(t))
-    result={"status":"PASSED","target":THEOREM,"role":"H3","source_git":SOURCE,"compiler":version,
-            "original_profiles":sources,"modules":len(modules),"final":json.loads((logdir/(ROOT+".json")).read_bytes())}
+    result={"status":"PASSED","target":theorem,"role":"H3","source_git":SOURCE,"compiler":version,
+            "original_profiles":sources,"modules":len(modules),"final":json.loads((logdir/(root+".json")).read_bytes())}
     (output/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result["final"]),flush=True)
 
