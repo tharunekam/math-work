@@ -1,6 +1,6 @@
 # A uniform bound on the normalized quartic terminal root
 
-Every compatible positive constant \(r\) of the normalized centered input quartic exceeds \(94{,}000{,}000\), in all three residual phases of the cubic-output problem. Thus for every integer cubic \(S\) of positive leading coefficient with \(S(0)\le14{,}862{,}704\), only finitely many triangular inputs \(m\) satisfy \(D(m)=T_{S(10^k)}\) with nonnegative index. In magnitude 400 the normalized cubic leading coefficient also has magnitude at least \(920\), with all lower coefficients unrestricted. [Plateau presentation and the previous leading bound](QUARTIC_PHASE_400_BOUNDS.md) · [Ten-million terminal-index exclusion](CUBIC_TERMINAL_BOUND.md)
+Every compatible positive constant \(r\) of the normalized centered input quartic exceeds \(94{,}000{,}000\), in all three residual phases of the cubic-output problem. Thus for every integer cubic \(S\) of positive leading coefficient with \(S(0)\le14{,}862{,}704\), only finitely many triangular inputs \(m\) satisfy \(D(m)=T_{S(10^k)}\) with nonnegative index. In magnitude 400 the normalized cubic leading coefficient also has magnitude at least \(920\), with all lower coefficients unrestricted. A [separate leading-word argument](QUARTIC_8000_LEADING_BOUND.md) uses the same root bound to prove \(s_3\ge15{,}200\) in magnitude 8000. [Plateau presentation and the previous leading bound](QUARTIC_PHASE_400_BOUNDS.md) · [Ten-million terminal-index exclusion](CUBIC_TERMINAL_BOUND.md)
 
 ## Complete terminal-root census
 
