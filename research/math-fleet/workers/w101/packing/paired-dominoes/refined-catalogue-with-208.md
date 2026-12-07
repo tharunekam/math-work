@@ -1,0 +1,7 @@
+# Recursive replacements with the 208-square held fixed
+
+Allow every square in the 1,452,589-inventory physical census to replace any of its oblongs recursively, using all 190,615 catalogued dissection rules. Hold the 24-tile square of side 208 fixed. None of the prefixes 60 through 160 can be completed by any number of the resulting squares.
+
+Take all labels up to 160 outside the 208-square as the possible final labels. Every replacement strictly decreases the largest parent label; this and exact oblong area were checked for every rule. In increasing parent order, start with the singleton choice for an available raw label, then form all disjoint unions of terminal choices for each rule's children. This gives 546 distinct choices on 200 possible parent labels. Filtering the physical census by this condition and the total area bound leaves 2,144 ancestors. Of these, 901 can be fully expanded with globally distinct final labels. After removing equal final masks there are 1,024 possible additional squares, including all 859 previously available unmodified inventories.
+
+For each prefix, exact cover branches on every board that contains the least-supported outstanding label and is disjoint from previously assigned boards. All 101 prefixes exhausted after 395 recursive states in total. With exactly one further catalogued square and one unrestricted square there are 30 admissible fixed-pair cases. The shortest residual inventories still have 27 and 28 oblongs. Run `python3 refine-catalogue-with-208.py` to rebuild the terminal sets and exact-cover search.
