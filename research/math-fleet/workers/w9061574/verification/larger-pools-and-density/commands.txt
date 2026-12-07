@@ -1,0 +1,6 @@
+For each period T=10810800 and T=7207200, extract the p field from each pool entry in fd3598e431cbf19803f2c08f829740a19ac2215b to a JSON integer array. On the independent native runner execute:
+74ee9cec946bb9a25e1f4b33971cf3b3b217540d: python phase48.py --period T --limit 100 --primes full-array.json --full-gcd
+9fd29f6481c621b13b865b76b54ddb8758ff966d: python four_fifths.py --replay-baseline
+608ad43402eeb0f6973b2c9bee875cbf901238ce: lean -o DirichletClass.olean DirichletClass.lean
+lean DirichletAudit.lean
+All four commands exited zero. The phase and four-fifths receipts are exact-arithmetic computations. The Dirichlet result was checked by the pinned Lean kernel.
