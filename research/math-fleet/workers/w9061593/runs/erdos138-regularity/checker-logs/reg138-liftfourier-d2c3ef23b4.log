@@ -1,0 +1,69 @@
+OrderTwo 0 
+OrderTwoWindow 0 
+ThreeRegularity 1 ThreeRegularity.lean:29:5: error: unsolved goals
+χ : ℕ → Fin 2
+T : ℕ
+lengths : ℕ → ℕ
+hstart : 2 * lengths 0 ≤ 2 ^ 2 ^ 2 ^ 2 ^ 2 ^ (3 + 9)
+hend : 1 < ↑T * stepGain 3
+hfloor : ∀ i ≤ T, max (2 ^ 500) (1024 * 3 * 2 ^ 3) ≤ lengths i
+hnext : ∀ i < T, ∀ (M L : ℕ), lengths i ≤ M → stepGain 3 * ↑M ^ stepGain 3 ≤ ↑L → lengths (i + 1) ≤ L
+i : ℕ
+hi : i < T
+M : ℕ
+hM : lengths i ≤ M
+ψ : ℕ → Fin 2
+floorN : 2 ^ 500 ≤ M
+floorR : 2 ^ 500 ≤ ↑M
+⊢ 661055968790248598951915308032771039828404682964281219284648795274405791236311345825189210439715284847591212025023358304256 ≤
+    2 ^ 500
+ThreeRegularity.lean:32:42: error: unsolved goals
+χ : ℕ → Fin 2
+T : ℕ
+lengths : ℕ → ℕ
+hstart : 2 * lengths 0 ≤ 2 ^ 2 ^ 2 ^ 2 ^ 2 ^ (3 + 9)
+hend : 1 < ↑T * stepGain 3
+hfloor : ∀ i ≤ T, max (2 ^ 500) (1024 * 3 * 2 ^ 3) ≤ lengths i
+hnext : ∀ i < T, ∀ (M L : ℕ), lengths i ≤ M → stepGain 3 * ↑M ^ stepGain 3 ≤ ↑L → lengths (i + 1) ≤ L
+i : ℕ
+hi : i < T
+M : ℕ
+hM : lengths i ≤ M
+ψ : ℕ → Fin 2
+floorN : 2 ^ 500 ≤ M
+floorR : 2 ^ 500 ≤ ↑M
+hscale : (64 / (1 / 2 ^ 45)) ^ 8 ≤ ↑M
+V : Window M
+hlen : ↑M ^ (1 / 2 ^ 45) ≤ ↑V.len
+hdens : density ψ M + 1 / 2 ^ 45 ≤ density (V.colour ψ) V.len
+⊢ 1 ≤ 2 ^ 500
+ThreeRegularity.lean:35:58: error: exponent 4096 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+ThreeRegularity.lean:35:58: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+ThreeRegularity.lean:39:6: error: Application type mismatch: The argument
+  LE.le.trans (add_le_add_left dyadic_gain_le ?m.455) ?m.461
+has type
+  stepGain 3 + ?m.455 ≤ ?m.460
+but is expected to have type
+  density ψ M + stepGain 3 ≤ density (V.colour ψ) V.len
+in the application
+  ⟨hnext i hi M V.len hM hθlen, LE.le.trans (add_le_add_left dyadic_gain_le ?m.455) ?m.461⟩
+
+GoodThree 1 GoodThree.lean:1:0: error: unknown module prefix 'ThreeRegularity'
+
+No directory 'ThreeRegularity' or file 'ThreeRegularity.olean' in the search path entries:
+/tmp/oma-w9061582.GZQa9Lf9/reg138-stock
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/Cli/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/batteries/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/Qq/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/aesop/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/proofwidgets/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/importGraph/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/plausible/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal/.lake/packages/mathlib/.lake/build/lib/lean
+/tmp/oma-w9061582.GZQa9Lf9/formal-clean-bsd/.lake/build/lib/lean
+/home/codespace/.cache/w9061567-verification/tmp.KvSoyB7QAy/lean-4.33.1-linux/lib/lean
+/home/codespace/.cache/w9061567-verification/tmp.KvSoyB7QAy/lean-4.33.1-linux/lib/lean
+
