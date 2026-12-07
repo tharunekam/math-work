@@ -150,7 +150,7 @@ theorem fixed_radical_bound {n : Nat} (hn : 2 ≤ n) (fixed : OeisA67599.a n = n
   have hcost := places_le xs positive
   have hs : blockExcess xs < 7*xs.length := by omega
   have hp : placeProduct xs ≤ 6^xs.length := by
-    apply (Nat.pow_le_pow_iff_left (by decide : 0<9)).mp
+    apply (Nat.pow_le_pow_iff_left (by decide : (9 : Nat) ≠ 0)).mp
     calc
       (placeProduct xs)^9 ≤ 10^blockExcess xs := hcost
       _ ≤ 10^(7*xs.length) := Nat.pow_le_pow_right (by decide) hs.le
