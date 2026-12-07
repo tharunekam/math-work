@@ -1,9 +1,10 @@
-name: W51 Rule30 western population at every periodic phase
+name: W51 exact period-three zero-wall escape and physical factor population
 'on':
   push:
     branches: [research/math-fleet/w51]
     paths:
       - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/**'
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/W51TripleEscape.lean'
       - '.github/workflows/w51-forced-population-window.yml'
 permissions:
   contents: read
@@ -20,6 +21,8 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window
             research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/seven-history
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/population-original-47795324941
       - name: Install the exact stock compiler
         shell: bash
         run: |
@@ -44,8 +47,18 @@ jobs:
         run: |
           node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/audit.mjs > "$RUNNER_TEMP/finite.json"
           cmp "$RUNNER_TEMP/finite.json" research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/finite.json
-      - name: Replay both kernel modules and audit the seven physical declarations
+      - name: Replay both independent kernel roots and fourteen physical and period-three declarations
         run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window/replay.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-population-window . donors result
+      - name: Reconstruct the complete zero-wall response census through sixty bits
+        if: ${{ !cancelled() }}
+        run: |
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/audit.mjs > "$RUNNER_TEMP/triple-physical.json"
+          cmp "$RUNNER_TEMP/triple-physical.json" research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/period-three-zero-cut/physical.json
+      - name: Inspect both original population verdicts and retain the complete checker outputs
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/population-original-47795324941/recover.py research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/population-original-47795324941/manifest.json result/original-population
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

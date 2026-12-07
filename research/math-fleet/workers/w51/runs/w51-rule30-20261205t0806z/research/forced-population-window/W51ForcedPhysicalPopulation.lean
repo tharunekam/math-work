@@ -234,8 +234,8 @@ private theorem agreement {w v : Nat → Bool} {X Y : Nat → Nat → Bool}
 private theorem factor_read {w : Nat → Bool} {p N : Nat} (pos : 0 < p)
     (per : ∀ j, j+p ≤ N → w (j+p) = w j) (t : Nat) (bound : t ≤ N) :
     w t = w (t%p) := by
-  induction t using Nat.strong_induction_on with
-  | h t ih =>
+  induction t using Nat.strongRecOn with
+  | ind t ih =>
     by_cases small : t < p
     · rw [Nat.mod_eq_of_lt small]
     · have sum : t-p+p=t := by omega
@@ -276,7 +276,7 @@ theorem density_of_189_bit_factor (s : Nat → Int → Bool) (step : W51.SevenHi
   apply Classical.byContradiction
   intro absent
   have few : (positions (driven v (west s A c 0) 0) 0 188).length ≤ 3 := by
-    change (positions (fun j : Nat => s (A+0) (c-1-j)) 0 188).length ≤ 3
+    change (positions (fun j : Nat => s A (c-1-j)) 0 188).length ≤ 3
     omega
   obtain ⟨t, _, age, active, hit⟩ := sparse_window pos small repeats active
     (drives v (west s A c 0)) 0 few

@@ -23,6 +23,7 @@ def commit_source(path, expected_blob, expected_digest):
     return data
 
 objects = {}
+source_digests = {}
 donor_receipts = []
 for donor in pins["donors"]:
     path = archive_dir / (donor["name"]+".zip")
@@ -40,6 +41,9 @@ for donor in pins["donors"]:
             assert set(result["exports"])==set(result["axioms"])
             assert all(set(axes)<={"propext","Classical.choice","Quot.sound"} for axes in result["axioms"].values())
             source = archive.read(module+".source.lean")
+            if module in source_digests:
+                assert source_digests[module] == sha(source)
+            source_digests[module] = sha(source)
             object_name = "compiled/"+module+".olean"
             assert sha(source)==result["source_sha256"] and sha(archive.read(object_name))==result["olean_sha256"]
             for name in members:
@@ -62,6 +66,12 @@ sources = {
     "W51ForcedPhysicalPopulation":commit_source(study/"W51ForcedPhysicalPopulation.lean",
                                                pins["source_git_blob"],pins["source_sha256"])
 }
+study_triple = pins["triple_escape"]
+for dependency, binding in pins["triple_dependencies"].items():
+    original = commit_source(checkout/binding["path"], binding["git"], binding["sha256"])
+    if dependency != "W51SevenHistory":
+        assert source_digests[dependency] == sha(original), dependency
+sources["W51TripleEscape"] = commit_source(checkout/study_triple["path"], study_triple["git"], study_triple["sha256"])
 records = []
 for module, data in sources.items():
     assert not re.search(rb"\b(sorry|admit|axiom|sorryAx|native_decide)\b", data)
@@ -69,6 +79,9 @@ for module, data in sources.items():
     source.write_bytes(data)
     required = re.findall(r"^#print axioms ([\w.]+)", data.decode(), re.M)
     cmd = ["lean","-j1","--json","-o",module+".olean",source.name]
+    obj = output/(module+".olean")
+    if obj.exists():
+        obj.unlink()
     run = subprocess.run(cmd, cwd=output, env={**os.environ,"LEAN_PATH":str(output)}, capture_output=True)
     (output/(module+".stdout")).write_bytes(run.stdout)
     (output/(module+".stderr")).write_bytes(run.stderr)
@@ -88,12 +101,18 @@ for module, data in sources.items():
               and all(set(values)<={"propext","Classical.choice","Quot.sound"} for values in axes.values()))
     if module=="W51ForcedPhysicalPopulation":
         passed = passed and axes==pins["expected_axioms"]
+    if module == "W51TripleEscape":
+        passed = passed and set(axes) == set(study_triple["exports"])
     records.append({"module":module,"source_sha256":sha(data),"command":cmd,"exit":run.returncode,
                     "diagnostics":diagnostics,"axioms":axes,"stderr_sha256":sha(run.stderr),
                     "stdout_sha256":sha(run.stdout),"olean_sha256":sha(obj.read_bytes()) if obj.exists() else None,
                     "olean_bytes":obj.stat().st_size if obj.exists() else 0,"passed":bool(passed)})
-    print(module,run.returncode,passed,diagnostics,flush=True)
+    print("W51_ORIGINAL_RECORD",json.dumps(records[-1],sort_keys=True),flush=True)
+    print("W51_ORIGINAL_STDOUT",module,run.stdout.hex(),flush=True)
+    print("W51_ORIGINAL_STDERR",module,run.stderr.hex(),flush=True)
     result={"commit":subprocess.check_output(["git","rev-parse","HEAD"],cwd=checkout,text=True).strip(),
             "version":version,"dependency_archives":donor_receipts,"records":records}
     (output/"clean-receipt.json").write_text(json.dumps(result,indent=2)+"\n")
-    if not passed: raise SystemExit(1)
+    if module == "W51SevenHistory" and not passed:
+        raise SystemExit(1)
+raise SystemExit(0 if all(item["passed"] for item in records) else 1)
