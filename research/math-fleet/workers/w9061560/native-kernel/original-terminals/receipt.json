@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-07 06:03:21 UTC",
+  "problem": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4",
+  "status": "ORDINARY_SOURCE_REPLAY_COMPLETE_LEAN_PROBE_PENDING",
+  "source": {
+    "repository": "tharunekam/open-math-agents",
+    "commit": "6a859606b064819efe9b5243739e120a7cd291bd",
+    "path": "proofs/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H3.lean",
+    "git_blob": "3fad193facd5772089fb5b3c594311c0370a845c",
+    "sha256": "1855f7c00472d77d7a35d50c0d4084220e86abbcd7cc5b5d817ecc10031018fe",
+    "bytes": 478867,
+    "case": "closed4",
+    "first_red": 80
+  },
+  "execution": {
+    "engine": "functions.exec V8 BigInt",
+    "entry_point": "replayProfile",
+    "comparison": "Standalone replayer output matched all 2235 rows of the separately executed in-memory scalar replay."
+  },
+  "result": {
+    "source_binary_nodes": 4469,
+    "source_leaves": 2235,
+    "checked_leaves": 2235,
+    "remaining_open": 0,
+    "phase_histogram": {
+      "0": 127,
+      "1": 143,
+      "2": 264,
+      "3": 373,
+      "4": 406,
+      "5": 411,
+      "6": 511
+    },
+    "closing_before_final_stage": 1724,
+    "original_rounds": [
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      7
+    ]
+  },
+  "files": {
+    "replay.cjs": {
+      "bytes": 7168,
+      "sha256": "4f8a0ea5ae50840d6e6152e99cf1e99b57d9ae33b9e98cbfe92d3a6bff40c19a"
+    },
+    "replay.json": {
+      "bytes": 132646,
+      "sha256": "fed8ee74c1a7f5d7fb04e4153c9561ec05dc6fa70b2b677df329765c5ab2d020"
+    },
+    "PacketTerminalCap1FirstSplit.lean": {
+      "bytes": 670,
+      "sha256": "778636382a7a46927f60335ede57a5b9635ff475239dea9de4e3471fe530898a"
+    }
+  },
+  "command": "node replay.cjs /path/to/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.H3.lean > replay.json",
+  "probe": {
+    "module": "PacketTerminalCap1FirstSplit",
+    "theorem": "terminal_cap1_first_split",
+    "cap": 1,
+    "leaves": 1,
+    "height": 0,
+    "code": "0x0",
+    "code_bits": 1,
+    "g": 0,
+    "rounds": [
+      4,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "path": [
+      100,
+      71,
+      57,
+      46,
+      98,
+      132,
+      87
+    ],
+    "red": "0x1000005014008100800200400000000000",
+    "blue": "0x2000000000000000000000000002082000055555500000000000000",
+    "source_blob": "3fad193facd5772089fb5b3c594311c0370a845c",
+    "status": "SOURCE_BOUND_AWAITING_KERNEL",
+    "ordinary_scope": "Both first-split scalar lanes clash after their two propagation rounds. The complete Lean equality awaits the pinned compiler."
+  },
+  "scope": "The replay validates the original source tree by exact integer propagation and records an optimization candidate. The Lean probe awaits the restored pinned compiler. Original and clean-fork stock checks remain the publication gates."
+}
