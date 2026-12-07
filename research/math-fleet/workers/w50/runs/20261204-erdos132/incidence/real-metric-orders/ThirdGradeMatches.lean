@@ -6,8 +6,8 @@ open Erdos132.PlanarGram Erdos132.ThirdGradeKernel
 private theorem abs_cast (n : ℤ) : ((n.natAbs:ℤ):ℝ)=|(n:ℝ)| := by
   rw [Int.natCast_natAbs,Int.cast_abs]
 
-private theorem abs_signed (t : ℝ) : |t*|t||=t^2 := by
-  calc |t*|t|| = |t|^2 := by rw [abs_mul,abs_abs,pow_two]
+private theorem abs_signed (t : ℝ) : abs (t*|t|)=t^2 := by
+  calc abs (t*|t|) = |t|^2 := by rw [abs_mul,abs_abs,pow_two]
        _ = t^2 := sq_abs t
 
 private theorem sign_pos (t : ℝ) : 0<t ↔ 0<t*|t| := by
@@ -27,8 +27,6 @@ theorem actual_match {a b x y : Plane} {m d : Nat} {p q : Pin}
     (hm : sqDist a b=m) (hd : sqDist x y=d)
     (hp : Encodes p (horizontal a b x) (vertical a b x))
     (hq : Encodes q (horizontal a b y) (vertical a b y)) : matches m d p q=true := by
-  let X := horizontal a b x
-  let U := horizontal a b y
   let Y := vertical a b x
   let V := vertical a b y
   have prod : (p.radical:ℝ)*(q.radical:ℝ)=(Y*V)*|Y*V| := by
