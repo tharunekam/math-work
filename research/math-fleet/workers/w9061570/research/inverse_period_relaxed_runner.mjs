@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import engine from "./inverse_period_relaxed.mjs";
 import lucas from "./inverse_period_lucas.mjs";
+import { ellipticPrimality, checkEllipticPrime } from "./inverse_period_elliptic.mjs";
 
 const [periodText, output] = process.argv.slice(2);
 const period = Number(periodText);
@@ -18,13 +19,26 @@ const certificateBytes = readFileSync(certificatesPath);
 const factors = JSON.parse(factorizationBytes).factorizations[String(period)];
 lucas.certificates = JSON.parse(certificateBytes);
 lucas.verified = new Set(["2"]);
-for (const prime of Object.keys(factors)) lucas.verify(BigInt(prime));
+const curveBytes = readFileSync(join(directory, "inverse-period97-elliptic.json"));
+const curve = JSON.parse(curveBytes);
+for (const prime of Object.keys(factors)) {
+  if (prime !== curve.certificate.n) {
+    lucas.verify(BigInt(prime));
+    continue;
+  }
+  const affine = ellipticPrimality.verify(curve.certificate, q => lucas.verify(q));
+  if (JSON.stringify(affine) !== JSON.stringify(curve.verification)) throw Error("Affine certificate disagrees");
+  checkEllipticPrime(prime, curve.certificate.q, curve.certificate.b,
+    ...affine.Q, q => lucas.verify(q));
+}
 
 const hash = value => createHash("sha256").update(value).digest("hex");
 const identity = {
   engine_sha256: hash(readFileSync(join(directory, "inverse_period_relaxed.mjs"))),
   factorization_sha256: hash(factorizationBytes),
-  certificate_sha256: hash(certificateBytes)
+  certificate_sha256: hash(certificateBytes),
+  elliptic_verifier_sha256: hash(readFileSync(join(directory, "inverse_period_elliptic.mjs"))),
+  elliptic_certificate_sha256: hash(curveBytes)
 };
 let state = null;
 if (existsSync(output)) {
