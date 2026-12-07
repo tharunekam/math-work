@@ -54,6 +54,8 @@ jobs:
           set -euo pipefail
           python verify_prefixes.py
           node verify_row_cuts.js
+          node verify_shifted_seed.js > "$RUNNER_TEMP/shifted-seed-replay.json"
+          diff -u shifted-seed-replay.json "$RUNNER_TEMP/shifted-seed-replay.json"
           python - <<'PY'
           import json
           import subprocess
