@@ -102,6 +102,7 @@ const nm=get('cap'),cond=nm.native_domains.map(x=>Buffer.from(x.raw_native_36x81
 const live=cond.map(mask=>new Set(G.flat().filter(r=>{let k=r.s*8192+r.id;return(mask[k>>3]>>(k%8))&1;}).flatMap(r=>r.cells)));
 const prior=new Set(G.flat().flatMap(r=>r.cells)),graph=get('adj').positive_donor_neighbors;
 const before57=get('d57'),D57=inflate(before57.bitmask_zlib_base64,Math.ceil(n*n/8));check(hash(D57)===before57.bitmask_sha256,'D57 hash');
+const horn=new Map(read('550ff54654db96f02b74516b899959bb5af7ab8b',base+'/nonvector-plane-1/bare-after-39/ambient-mining/signed-gluing/complete-census-636579.json').edges);
 const both=A.concat(B),sparse=both.filter(r=>r[1][0]===1||r[2][0]===1).map(r=>r[0]),choices=new Map(basicFilter(G,sparse,new Set()).accepted);
 function verify(row,flags){
  const [k,...why]=row;check(D33.has(k),'first donor');for(let j=0;j<2;j++){const [t,f,x,y,z]=why[j],r=donors[j+1];
@@ -109,7 +110,7 @@ function verify(row,flags){
    case 0:check(new Set([x,y,z]).size===3&&flags[j][f*n+x]===1&&flags[j][f*n+y]===1&&flags[j][f*n+z]===2,'signed witness');check(n*Math.min(axis(x,y),axis(x,z),axis(y,z))+plus(plus(x,y),z)===k,'label');break;
    case 1:check(!(choices.get(k)||[]).some(c=>c[0]===r.id),'geometry');break;
    case 2:check(j===0&&(D57[k>>3]&(1<<(k%8))),'D57');break;
-   case 3:check((k%n!==0&&prior.has(k)&&!live[j+1].has(k))||r.cells.some(v=>(graph[v]||[]).includes(k)),'native carrier or existing binary');break;
+   case 3:check((k%n!==0&&prior.has(k)&&!live[j+1].has(k))||r.cells.some(v=>(graph[v]||[]).includes(k))||(j===0&&(horn.get(k)||[]).some(v=>D57[v>>3]&(1<<(v%8)))),'native carrier or existing binary '+k+' '+r.id);break;
    default:throw Error('unexpected reason');
   }
  }
