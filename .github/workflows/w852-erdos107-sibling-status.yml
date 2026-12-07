@@ -1,0 +1,51 @@
+name: Verify the live Erdős 107 sibling desk and all numbered reduction branches
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-erdos107-sibling-status.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: public-desk-and-priority
+            script: check-public-priorities.py
+            blob: 66f5a0a9bcb83cdccf40c65b25e09b596b61fd3c
+          - scope: complete-fork-and-canonical-trees
+            script: check-fork-reductions.py
+            blob: 9cca1d1aa0c199efdc0f2839caf131c20a06011d
+    steps:
+      - name: Fetch the frozen read-only probes
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1e87bff2d5251b2a37256eadff6156ad84d1cd09
+          sparse-checkout: research/math-fleet/workers/w852/publication/erdos107-finite16
+          persist-credentials: false
+      - name: Check the public sources and record the actual results
+        shell: bash
+        env:
+          CHECK_SCRIPT: ${{ matrix.script }}
+          CHECK_BLOB: ${{ matrix.blob }}
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          test "$(git rev-parse HEAD)" = '1e87bff2d5251b2a37256eadff6156ad84d1cd09'
+          probe='research/math-fleet/workers/w852/publication/erdos107-finite16/'"$CHECK_SCRIPT"
+          test "$(git hash-object "$probe")" = "$CHECK_BLOB"
+          git rev-parse HEAD > receipts/probe-commit.txt
+          git hash-object "$probe" > receipts/probe-blob.txt
+          python3 -m py_compile "$probe"
+          python3 "$probe" receipts
+      - name: Save the public receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-${{ matrix.scope }}
+          path: receipts
+          if-no-files-found: error
