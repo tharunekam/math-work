@@ -1786,6 +1786,19 @@
       ],
       "status": "native generation and independent replay requested",
       "original_root_verdict": null
+    },
+    "inner_six_compute": {
+      "first": [
+        1,
+        2
+      ],
+      "second": [
+        3,
+        4,
+        5
+      ],
+      "workflow": ".github/workflows/w853-order30-inner-six.yml",
+      "purpose": "Generate exact fixed-prefix certificates for these six uncovered disjoint sets through the normal checker."
     }
   },
   "corner_minor_reuse": {
@@ -2516,13 +2529,14 @@
     "proof_blob": "3f8df46dfd3faf55eb51aedab0d1b191af3de3ab",
     "scope": "All sufficiently large orders, all band permutations; finite equality and exceptional orders still require the remaining verifications",
     "stochastic_comparison": "O(q/n + sqrt(q)/n^(3/2)) uniformly at 0 < q <= 32",
-    "status": "Separate effective cofactor comparison for every order from 3000. Finite cases remain. Auxiliary ledgers and mathematical arguments have no official original-target verdict.",
-    "explicit_join_index": 3000,
+    "status": "Analytically reviewed quantitative comparison from n=400 via the stored predecessor estimates and the cofactor bound from 3000. The interval 100–399 requires a separate analytic audit. Original theorem open.",
+    "explicit_join_index": 400,
     "original_root_verdict": null,
     "independent_review": "research/math-fleet/workers/w853/research-notes/asymptotic/bounded-displacement-independent-review.md",
     "sharp_submacroscopic_extension": "research/math-fleet/workers/w853/research-notes/asymptotic/submacroscopic-first-variation.md",
     "effective_proof": "research/math-fleet/workers/w853/research-notes/asymptotic/effective-join-3000/REVIEW.md",
-    "signed_complex_audit": "research/math-fleet/workers/w853/research-notes/asymptotic/signed-complex-and-angular-audit"
+    "signed_complex_audit": "research/math-fleet/workers/w853/research-notes/asymptotic/signed-complex-and-angular-audit",
+    "effective_middle_comparison": "research/math-fleet/workers/w853/research-notes/asymptotic/effective-middle/400-onward.md"
   },
   "partial_order50": {
     "path": "research/math-fleet/workers/w853/research-notes/asymptotic/finite-energy-50-checkpoints/",
@@ -2543,7 +2557,8 @@
     "original_root_verdict": null,
     "graph_replay": "research/math-fleet/workers/w853/research-notes/asymptotic/order50-graph-replay",
     "complete": false,
-    "pending": "46/48/66 pending archived replay, energy levels 50–64 require further proof"
+    "pending": "Order-50 even energies 50–64 require further proof; see the marked scalar and graph receipts.",
+    "verified_new_energy_replays": {}
   },
   "queued_dimension_check_runs": {
     "repaired_51_52_58_to_60": 47768024535,
