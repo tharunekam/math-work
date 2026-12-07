@@ -123,7 +123,7 @@ jobs:
           (cd formal && lake env lean -DwarningAsError=true -o ../stage/CanonicalFiniteOrientation.olean CanonicalFiniteOrientation.lean) >result/finite-orientation.log 2>&1 || { cat result/finite-orientation.log; exit 1; }
           cp canonical/proofs/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.lean stage/CanonicalEHM.lean
           echo "e8deff443595e3d23dc152b2392bfc0adcd11ea39ecbf42e931457ce908c3865  stage/CanonicalEHM.lean" | sha256sum --check
-          python3 -I -u evidence/"$WORKER"/clean/verify_initial_sums.py AtCofinalOrdinalSum FiniteInitialOrdinalSums RaylessInitialSums MixedOrdinalSum RaylessOrdinalProducts ShortOrdinalTail FullSizeOrderCopyCriterion NatLexSumOrderType PredecessorMapSharpness FiniteSimultaneousRectangles IndependentColumnAssembly CountableTailClosure LexSumSubsetType RayMapEmbedding
+          python3 -I -u evidence/"$WORKER"/clean/verify_initial_sums.py AtCofinalOrdinalSum FiniteInitialOrdinalSums RaylessInitialSums MixedOrdinalSum RaylessOrdinalProducts ShortOrdinalTail FullSizeOrderCopyCriterion NatLexSumOrderType PredecessorMapSharpness FiniteSimultaneousRectangles IndependentColumnAssembly OrdinalClassificationReduction PrincipalIntervalReflection
       - name: Preserve all diagnostics and successful checker outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
