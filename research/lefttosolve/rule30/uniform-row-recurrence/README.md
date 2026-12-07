@@ -19,3 +19,13 @@ The first arrivals in an initial white gap can lie at distance h from an endpoin
 ## Verification
 
 Run `python3 check.py` with the pinned Lean 4.33.1 binary on PATH. The checker includes all 41 project modules, compares their exact SHA-256 source digests, compiles in an empty object directory with warnings treated as errors, and verifies every axiom report. The 16 sources in this directory contribute 32 axiom audits.
+
+## Finite waiting times at a fixed cell
+
+Let the center be white. If the nearest black on its right is at distance d, **FiniteWhiteFiber.lean** computes its next black observation directly from the current row. Read the row westward, including the center at depth zero. The predicted bit is white up to depth d−1, black at depth d, and thereafter black exactly at the odd depths. The first disagreement at depth h is equivalent to a first black observation at time h. The proof uses the finite necessity in WhiteProfile, which credits David Condrey’s zero-trace fiber, and proves the finite converse by propagating the template.
+
+**MeetingFronts.lean** treats a white center with its two nearest black sites equally far away. At distance d+1 the first colliding fronts leave a white center with a black eastern neighbor. One tick later its bit equals the old bit one site beyond the western front, toggled d times.
+
+## Recurrence in clipped intervals
+
+For the same horizon threshold, **LocalEight.lean** gives sF ≤ 60M + 8s across an interval of any width in any orbit. Near both ends up to eight unpaid first arrivals suffice, independently of the horizon. **RightFrontIsolation.lean** proves that an arbitrary prescribed finite terminal profile at the right-moving front has a finite initial preimage. In particular a terminal fresh black can be isolated across an arbitrarily long window, so a local endpoint allowance is necessary.
