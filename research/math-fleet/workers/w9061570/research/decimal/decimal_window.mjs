@@ -1,9 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 
-export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8) {
-  if(D<2||D>20||threshold<0)throw Error("bad decimal range");
+export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8, firstExponentLow=1, firstExponentHigh=199) {
+  if(D<2||D>21||threshold<0)throw Error("bad decimal range");
   const pow10=Array.from({length:D+2},(_,i)=>10n**BigInt(i));
   const limit=pow10[D]-1n;
   const numDigits=x=>String(x).length;
@@ -25,6 +25,7 @@ export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8) {
     for(let p=BigInt(primes.at(-1)??1)+1n;p*p<=n;p++)if(n%p===0n)return false;return true;}
   const out={digits:D,firstLow,firstHigh,threshold,nodes:0,windows_empty:0,windows_short:0,integer_cofactors:0,
     prefix_prunes:0,terminal_tests:0,exact_integer_roots:0,fixed:[]};
+  if(D===21)Object.assign(out,{firstExponentLow,firstExponentHigh});
   function parse(s,at,left,previous,blocks){
     if(at===s.length)return left===1n?blocks:null;
     if(s[at]==="0"||left<=1n)return null;
@@ -98,6 +99,7 @@ export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8) {
       for(let e=1;;e++){
         newF*=x;const ed=numDigits(e),ww=w+dw+ed;
         if(ww+numDigits(p+1)+1>D||newF*(x+1n)>upper)break;
+        if(!depth&&(e<firstExponentLow||e>firstExponentHigh))continue;
         const nextRequired=(newF%2n===0n?2:1)*(newF%5n===0n?5:1);
         if(nextRequired>1&&newF*(x+1n)**BigInt(nextRequired)>upper)break;
         const newC=pref*pow10[ed]+BigInt(e);
@@ -138,23 +140,58 @@ export function fixedDigits(D, firstLow=2, firstHigh=100000000, threshold=8) {
       }
     }
   }
+
+  if(D===21){
+    out.large_middle_primes=0;out.large_middle_integer_roots=0;
+    const odd=new Uint8Array(50000000);
+    for(let v=3;v*v<100000000;v+=2)if(!odd[v>>1])
+      for(let j=v*v;j<100000000;j+=2*v)odd[j>>1]=1;
+    for(let p0=3;p0<100;p0+=2){
+      if(p0===5||odd[p0>>1]||p0<firstLow||p0>firstHigh)continue;
+      for(let e=firstExponentLow;e<=Math.min(99,firstExponentHigh);e++){
+        const C=BigInt(String(p0)+String(e)),w=String(C).length;
+        if(w>3)continue;
+        const P=BigInt(p0)**BigInt(e);
+        if(P<=100n*C||P>=10000n*(C+1n))continue;
+        const x=100000000n,y=w===2?1000000000n:100000000n;
+        const A=100n*y,B=100n*C*x*y+10n*y+1n;
+        if(P*y<=A)continue;
+        let low=(B+10n*y)/(P*y-A)+1n;
+        if(low<x/10n)low=x/10n;if(!(low&1n))low++;
+        for(let v=Number(low);v<100000000;v+=2){
+          if(odd[v>>1])continue;
+          const p=BigInt(v),den=P*p-10n,num=A*p+B;
+          if(p*den>=num||num<den*(y/10n))break;
+          out.large_middle_primes++;
+          if(num%den)continue;
+          const q=num/den;
+          if(!(q>p&&q<y&&q>=y/10n))throw Error("eight-digit window");
+          out.large_middle_integer_roots++;
+          if(prime(q))record(P*p*q);
+        }
+      }
+    }
+  }
   return out;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args=process.argv.slice(2);
   const digits=args[0]==="--digits"?Number(args.splice(0,2)[1]):19;
-  assert(digits===19||digits===20);
-  const record=JSON.parse(readFileSync(new URL("./exact-"+digits+".json",import.meta.url)));
-  const low=args[0]===undefined?null:Number(args[0]);
-  const high=args[1]===undefined?null:Number(args[1]);
-  assert(args.length<=2);
-  const parts=(record.parts??record.rows).filter(x=>
-    (low===null||x.firstLow===low)&&(high===null||x.firstHigh===high));
-  assert(parts.length>0);
-  for(const row of parts){
-    const got=fixedDigits(digits,row.firstLow,row.firstHigh,row.threshold);
-    assert.deepEqual(got,row);
+  assert([19,20,21].includes(digits));
+  const read=name=>JSON.parse(readFileSync(new URL(name,import.meta.url)));
+  const resultName="./exact-"+digits+".json";
+  const completed=existsSync(new URL(resultName,import.meta.url))?read(resultName):null;
+  assert(completed||digits===21);
+  const rows=completed?(completed.parts??completed.rows):read("./exact-21-shards.json");
+  assert(args.length<=(digits===21?4:2));
+  const selectors=["firstLow","firstHigh","firstExponentLow","firstExponentHigh"];
+  const selected=rows.filter(row=>args.every((arg,i)=>row[selectors[i]]===Number(arg)));
+  assert(selected.length>0);
+  for(const row of selected){
+    const got=fixedDigits(digits,row.firstLow,row.firstHigh,row.threshold,
+      row.firstExponentLow??1,row.firstExponentHigh??199);
+    if(completed)assert.deepEqual(got,row);
     console.log(JSON.stringify(got));
   }
 }
