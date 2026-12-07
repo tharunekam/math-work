@@ -96,6 +96,9 @@ def selected_sources(workspace, mode):
         child = "H" + mode[-1]
         return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME103 + ".lean"),
                 (workspace / "work", "prime61/prime103-children", "proofs/" + PRIME103 + "." + child + ".lean")]
+    if mode == "prime257-isolated":
+        return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME127 + ".lean"),
+                (workspace / "work", "prime61/prime127-children/isolated", "proofs/" + PRIME127 + ".H3.lean")]
     if mode in {"prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
         child = "H" + mode[-1]
         return [*chain, (workspace / "work", "prime61/next-frontiers", "reductions/" + PRIME127 + ".lean"),
@@ -117,7 +120,7 @@ def stage(workspace):
     canonical = workspace / "canonical"
     results = workspace / "results"
     results.mkdir(exist_ok=True)
-    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
+    if mode not in {"compact", "compact-cuts", "ranked-cuts", "ranked-lifted", "finite47", "prime61", "prime383", "tail103", "tail103-split", "tail103-divisors", "outer61-deferred", "outer61-rows", "outer61-paged", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated", "prime103-h3", "prime103-h4", *ARM_BLOBS, *TWO_POSITIVE_MODES}:
         raise ValueError("unknown bounded check mode")
     if git(canonical, "rev-parse", "HEAD") != os.environ["BASE"]:
         raise ValueError("canonical base mismatch")
@@ -171,7 +174,7 @@ def stage(workspace):
             "node", str(generator / "render.mjs"),
             str(prices), str(generated)
         ], check=True)
-    if mode in TWO_POSITIVE_MODES or mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4"}:
+    if mode in TWO_POSITIVE_MODES or mode in ARM_BLOBS or mode in {"prime103-h3", "prime103-h4", "prime383", "prime127-h1", "prime127-h2", "prime127-h3", "prime127-h4", "prime257-isolated"}:
         parent_receipt = generator / "verification/original-47654748999" / (THIRD + ".json")
         original_verdict = parent_receipt.read_bytes()
         if hashlib.sha256(original_verdict).hexdigest() != "bcbfffb758b304dcebc3d719fce68cd52d818d733c2e8e350816f0edb4f8f04c":
@@ -229,6 +232,9 @@ def stage(workspace):
         if mode == "prime127-h2" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("128d9c1216f821f2cffe34e4a4124153b85a4c43", "6ee70b09d7c3bcbc12c4b8f9810a0ffe137c103bd779f9ef58f31cc0d312d684", 281582):
                 raise ValueError("The 30627-state witness for the registered prime191 child differs")
+        if mode == "prime257-isolated" and name.startswith("proofs/"):
+            if (blob, digest, len(data)) != ("7763750253da0cb704521403e71e114c8b74fc1e", "8ad5768976fa2ed123dd0e6cf7bc50d80488adcaa1528ca5bd054fbe722e927a", 513190):
+                raise ValueError("The 1886 isolated checks differ from the exact prime257 certificate")
         if mode == "prime127-h3" and name.startswith("proofs/"):
             if (blob, digest, len(data)) != ("a5fb63d175a5f481671d64f29d08222b4b64a612", "0b05b79a1aa88c25b68529b42299788d8807ee8f8fd381e9bda7dd6a5ce1fca3", 509476):
                 raise ValueError("The 8023-state witness for the registered prime257 child differs")
