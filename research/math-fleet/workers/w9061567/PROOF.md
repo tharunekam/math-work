@@ -19,7 +19,7 @@ Each of the sixteen one-vertex deletions admits a coloring satisfying the surviv
 
 ## Reproducible research sources
 
-The following files contain the generator and two independent checks. Copy each fenced block to its named file, then follow the reproduction commands. The Git branch keeps this combined copy for reproducibility.
+The following files contain the generator and two independent checks. Copy each fenced block to its named file, then follow the reproduction commands. The additional W93 mode regenerates the smaller canonical certificate. Run `node h3-exact-sat.mjs --w93 --passes 21 --lrat > h3-w93.lrat` to emit it. The expected SHA-256 is `89838b10cd05729541e25bb1a9dfad50e302f7da21939c9117aa780b595dbe4d`. The module also supports `--w93 --dimacs` to export its canonical input.
 
 ### h3-exact-sat.mjs
 
@@ -347,31 +347,63 @@ function validateHints(n, rows) {
   return true;
 }
 
-const formula = makeFormula();
+function buildCanonical() {
+  const points = Array.from({length:16}, (_,i)=>i);
+  const vars = new Map();
+  function v(...args) {
+    const key = args.join('_');
+    if (!vars.has(key)) vars.set(key,vars.size+1);
+    return vars.get(key);
+  }
+  const C = [], ends = [];
+  for (const t of combinations(points,3)) v(...t);
+  const aux = (kind,a,b) => v('aux',kind,a,b);
+  for (const kind of [1,2,3,4]) for (const [a,b] of combinations(points,2)) aux(kind,a,b);
+  for (const four of combinations(points,4)) {
+    const colors = combinations(four,3).map(s=>v(...s));
+    for (const [x,y,z] of combinations(colors,3)) C.push([x,-y,z],[-x,y,-z]);
+  }
+  for (const [a,b,c,d,e] of combinations(points,5)) C.push([-v(a,b,c),-v(b,c,d),-v(c,d,e)]);
+  for (const [a,b,c,d,e,f] of combinations(points,6)) C.push([v(a,b,c),v(b,c,d),v(c,d,e),v(d,e,f)]);
+  for (const [a,b] of combinations(points,2)) {
+    const mid = points.filter(x=>a<x&&x<b);
+    ends.push([C.length,a,b,44],[C.length+1,a,b,53]);
+    C.push([-aux(3,a,b),-aux(2,a,b)],[-aux(1,a,b),-aux(4,a,b)]);
+    for (const x of mid) C.push([-v(a,x,b),aux(1,a,b)]);
+    for (const [x,y] of combinations(mid,2)) C.push([-v(a,x,y),-v(x,y,b),aux(3,a,b)],[v(a,x,y),v(x,y,b),aux(2,a,b)]);
+    for (const [x,y,z] of combinations(mid,3)) C.push([v(a,x,y),v(x,y,z),v(y,z,b),aux(4,a,b)]);
+  }
+  for (const [a,b,c,t] of [[6,7,8,1],[7,8,9,1],[5,6,7,-1],[8,9,10,-1],[2,3,4,-1],[11,12,13,1],[7,8,10,-1],[4,5,6,1]]) C.push([t*v(a,b,c)]);
+  return {n:vars.size,C,ends};
+}
 
-if (process.argv.includes("--dimacs")) {
-  process.stdout.write(`p cnf ${formula.variableCount} ${formula.clauses.length}\n`);
-  process.stdout.write(formula.clauses.map(c => c.join(" ") + " 0").join("\n") + "\n");
+const useW93 = process.argv.includes('--w93');
+const spanMode = process.argv.includes('--sharp-spans');
+if (spanMode && !useW93) throw Error('--sharp-spans requires --w93');
+const passArg = process.argv.indexOf('--passes');
+const passes = passArg < 0 ? 0 : Number(process.argv[passArg+1]);
+if (!Number.isSafeInteger(passes) || passes < 0) throw Error('invalid pass count');
+const raw = useW93 ? buildCanonical() : makeFormula();
+const n = useW93 ? raw.n : raw.variableCount, C = useW93 ? raw.C : raw.clauses;
+const excluded = new Set(spanMode ? raw.ends.filter(([,a,b])=>b-a<5||b-a>12).map(r=>r[0]) : []);
+if (process.argv.includes('--dimacs')) {
+  process.stdout.write('p cnf '+n+' '+C.length+'\n');
+  for (let i=0; i<C.length; i++) process.stdout.write((excluded.has(i)?[1,-1]:C[i]).join(' ')+' 0\n');
 } else {
-  const {conflicts, proof} = derive(formula.variableCount, formula.clauses);
-  const {keep, hints} = certify(formula.variableCount, formula.clauses, proof);
-  const base = formula.clauses.length;
-  const rows = keep.map(i => i < base ? [i, formula.clauses[i], null] : [i, proof[i - base], hints[i - base]]);
-  validateHints(formula.variableCount, rows);
-
-  if (process.argv.includes("--lrat")) {
-    // LRAT file refers to the unchanged DIMACS order. All references are 1-based.
-    for (const [id, lits, hint] of rows) {
-      if (hint !== null) process.stdout.write([id+1, ...lits, 0, ...hint.map(x=>x+1), 0].join(" ") + "\n");
-    }
+  let core=C.map((_,i)=>i).filter(i=>!excluded.has(i)), rows, conflicts;
+  for (let pass=0; pass<=passes; pass++) {
+    const subset=core.map(i=>C[i]);
+    const result=derive(n,subset), audit=certify(n,subset,result.proof);
+    const map=i=>i<subset.length?core[i]:C.length+i-subset.length;
+    rows=audit.keep.map(i=>i<subset.length?[map(i),subset[i],null]:[map(i),result.proof[i-subset.length],audit.hints[i-subset.length].map(map)]);
+    validateHints(n,rows);
+    core=rows.filter(r=>r[2]===null).map(r=>r[0]);
+    conflicts=result.conflicts;
+  }
+  if (process.argv.includes('--lrat')) {
+    for (const [i,c,h] of rows) if (h!==null) process.stdout.write([i+1,...c,0,...h.map(x=>x+1),0].join(' ')+'\n');
   } else {
-    console.log(JSON.stringify({
-      variables: formula.variableCount, clauses: base, counts: formula.counts,
-      conflicts, learned: proof.length,
-      inputUsed: keep.filter(i => i < base).length,
-      learnedUsed: keep.filter(i => i >= base).length,
-      validated: true
-    }, null, 2));
+    console.log(JSON.stringify({variables:n,clauses:C.length,counts:raw.counts,conflicts,learned:conflicts,inputUsed:core.length,learnedUsed:rows.length-core.length,validated:true},null,2));
   }
 }
 ````
