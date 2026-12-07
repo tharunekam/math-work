@@ -1,0 +1,64 @@
+{
+  "time_utc": "2026-12-07T16:58:02.427305+00:00",
+  "source_commit": "ee83e95b69be1de1d97cc8953485613450c5fd0c",
+  "source_git_blob": "cd211bbcbeb209d563dad0af4f9de9cc2bcafd91",
+  "source_sha256": "df589babbcf9a1e47304cb1dddba5a185dd207b2731f20cf200ebca7fa60106a",
+  "source_bytes": 19727,
+  "upstream_commit": "f3ef25234d4abf30eef59ddb3a3efb852939707d",
+  "registered_parent": "4a63048e368422a9af0701e96280c39e579e769d",
+  "stock_inputs": {
+    "reductions/Erdos1052.erdos_1052.R1.lean": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.lean": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean": "6976abc847d992b868eb04c6ec08f8b6918b1959843fa3ba1c9fd1a548ed23ef",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean": "bf25d5c712ed8dee7115eb570e46a89879e9d7288b8ba4aeea1e76425bb392e6",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean": "39fa14c262ea48d2ab7e52b28eed252c77dbfb40037d4b140a1631b91eddd847",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean": "080072bb553096324ffb086160728b4ce687525f605d333e2f083eb34302902a",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.lean": "ba4573dc66ceaa0fd044859d05ff26000f43325bd7ee26c598f2d41079be8dc0",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.lean": "cc3b32eba812a3a15fbf05b8bf147357e66cae7c642d9aefd19a25096a5cf292",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.lean": "256e6bed9405847f334e87fae7dc03172e834c9eb0fb3e1b39cdd938259b23ed",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.lean": "ec2751335c7bbbc643a01370d2d9bda0b367c76dc5fa1b3210b60457a1b819c9",
+    "tools/lint.py": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+    "data/catalog.json": "c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015"
+  },
+  "official_lint": {
+    "command": [
+      "python",
+      "-I",
+      "tools/lint.py",
+      "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+      "data/catalog.json"
+    ],
+    "exit": 0,
+    "stdout": {
+      "file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean",
+      "type": "reduction",
+      "problem": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1",
+      "hypotheses": [
+        "\u2203 A : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192 \u00ac Squarefree (n / 2 ^ padicValNat 2 n) \u2192\n    \u2200 S : Finset \u2115, (\u2200 p, p \u2208 S \u2194 p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n) \u2192\n    (\u2200 z \u2208 S, 5815 \u2264 z \u2227 S.card + 3 \u2264 z) \u2192\n    \u220f z \u2208 S, (((z : \u211a) + 1) / ((z : \u211a) - 2 - (S.card : \u211a))) \u2264 2101 / 2097 \u2192\n    3 \u2223 n \u2192 5 \u2223 n \u2192 7 \u2223 n \u2192 19 \u2223 n \u2192 31 \u2223 n \u2192 223 \u2223 n \u2192 607 \u2223 n \u2192\n    (\u2200 N : Finset \u2115, S \u2286 N \u2192 (\u2200 z \u2208 N, z.Prime \u2227 128 \u2264 z \u2227 N.card + 3 \u2264 z) \u2192\n      \u220f z \u2208 N, (((z : \u211a) + 1) / ((z : \u211a) - 2 - (N.card : \u211a))) \u2264 2101 / 2097 \u2192\n      (\u2203 z \u2208 N, z \u2223 2 ^ padicValNat 2 n + 1 \u2227 z % 3 = 2) \u2227\n      \u2200 z \u2208 N, z % 3 = 2 \u2192 Even (n.factorization z)) \u2192\n    (\u2200 q : \u2115, q.Prime \u2192 q \u2223 n \u2192 q < 2223 \u2192 q \u2208 ({2, 3, 5, 7, 19, 31, 223, 607} : Finset \u2115)) \u2192\n    (\u2200 U : Finset \u2115, U \u2286 n.primeFactors \u2192\n      (\u2200 q \u2208 U, q \u2209 ({2, 3, 5, 7, 19, 31, 223, 607} : Finset \u2115)) \u2192\n      (\u2200 q \u2208 U, n.factorization q = 1) \u2192\n      4194304 * \u220f q \u2208 U, (1 + q) < 4196191 * \u220f q \u2208 U, q) \u2192\n    5001 / 5000 < \u220f z \u2208 S, (1 + 5 / (z : \u211a)) \u2192\n    4 \u2264 S.card \u2192 S.card \u2264 16 \u2192\n    ({13313, 39937, 1238926361552897} : Finset \u2115) \u2286 S \u2192\n    (\u2203 r \u2208 S, r \u2209 ({13313, 39937, 1238926361552897} : Finset \u2115) \u2227\n      r % 3 = 2 \u2227 Even (n.factorization r) \u2227 r \u2223 2 ^ padicValNat 2 n + 1) \u2192\n    13313 \u2223 2 ^ padicValNat 2 n + 1 \u2192\n    padicValNat 2 n % 512 = 256 \u2192 13 \u2223 padicValNat 2 n \u2192\n    (n.factorization 1238926361552897 % 16 = 8 \u2228 64 \u2223 n.factorization 1238926361552897) \u2192\n    n.factorization 13313 % 128 = 64 \u2192\n    n.factorization 39937 % 128 = 64 \u2192\n    \u2200 p q r s : \u2115, [p,q,r,s].Nodup \u2192\n    p \u2223 ((13313 ^ 64 + 1) / 2 : \u2115) \u2192 q \u2223 ((13313 ^ 64 + 1) / 2 : \u2115) \u2192 r \u2223 ((39937 ^ 64 + 1) / 2 : \u2115) \u2192 s \u2223 ((39937 ^ 64 + 1) / 2 : \u2115) \u2192\n    (\u2200 x \u2208 [p,q,r,s], x.Prime \u2227 x \u2223 n \u2227 524289 < x \u2227 x % 128 = 1 \u2227 \u00acx \u2223 (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : \u2115)) \u2192\n    (\u2200 x \u2208 [p,q,r,s], n.factorization x = 1 \u2227 x+1 \u2223 2*n) \u2192\n    padicValNat 2 n \u2264 A",
+        "\u2203 A : \u2115, \u2200 n : \u2115, Erdos1052.IsUnitaryPerfect n \u2192 \u00ac Squarefree (n / 2 ^ padicValNat 2 n) \u2192\n    \u2200 S : Finset \u2115, (\u2200 p, p \u2208 S \u2194 p.Prime \u2227 p \u2260 2 \u2227 p ^ 2 \u2223 n) \u2192\n    (\u2200 z \u2208 S, 5815 \u2264 z \u2227 S.card + 3 \u2264 z) \u2192\n    \u220f z \u2208 S, (((z : \u211a) + 1) / ((z : \u211a) - 2 - (S.card : \u211a))) \u2264 2101 / 2097 \u2192\n    3 \u2223 n \u2192 5 \u2223 n \u2192 7 \u2223 n \u2192 19 \u2223 n \u2192 31 \u2223 n \u2192 223 \u2223 n \u2192 607 \u2223 n \u2192\n    (\u2200 N : Finset \u2115, S \u2286 N \u2192 (\u2200 z \u2208 N, z.Prime \u2227 128 \u2264 z \u2227 N.card + 3 \u2264 z) \u2192\n      \u220f z \u2208 N, (((z : \u211a) + 1) / ((z : \u211a) - 2 - (N.card : \u211a))) \u2264 2101 / 2097 \u2192\n      (\u2203 z \u2208 N, z \u2223 2 ^ padicValNat 2 n + 1 \u2227 z % 3 = 2) \u2227\n      \u2200 z \u2208 N, z % 3 = 2 \u2192 Even (n.factorization z)) \u2192\n    (\u2200 q : \u2115, q.Prime \u2192 q \u2223 n \u2192 q < 2223 \u2192 q \u2208 ({2, 3, 5, 7, 19, 31, 223, 607} : Finset \u2115)) \u2192\n    (\u2200 U : Finset \u2115, U \u2286 n.primeFactors \u2192\n      (\u2200 q \u2208 U, q \u2209 ({2, 3, 5, 7, 19, 31, 223, 607} : Finset \u2115)) \u2192\n      (\u2200 q \u2208 U, n.factorization q = 1) \u2192\n      4194304 * \u220f q \u2208 U, (1 + q) < 4196191 * \u220f q \u2208 U, q) \u2192\n    5001 / 5000 < \u220f z \u2208 S, (1 + 5 / (z : \u211a)) \u2192\n    4 \u2264 S.card \u2192 S.card \u2264 16 \u2192\n    ({13313, 39937, 1238926361552897} : Finset \u2115) \u2286 S \u2192\n    (\u2203 r \u2208 S, r \u2209 ({13313, 39937, 1238926361552897} : Finset \u2115) \u2227\n      r % 3 = 2 \u2227 Even (n.factorization r) \u2227 r \u2223 2 ^ padicValNat 2 n + 1) \u2192\n    13313 \u2223 2 ^ padicValNat 2 n + 1 \u2192\n    padicValNat 2 n % 512 = 256 \u2192 13 \u2223 padicValNat 2 n \u2192\n    (n.factorization 1238926361552897 % 16 = 8 \u2228 64 \u2223 n.factorization 1238926361552897) \u2192\n    n.factorization 13313 % 128 = 64 \u2192\n    n.factorization 39937 % 128 = 64 \u2192\n    \u2200 p q r s : \u2115, [p,q,r,s].Nodup \u2192\n    p \u2223 ((13313 ^ 64 + 1) / 2 : \u2115) \u2192 q \u2223 ((13313 ^ 64 + 1) / 2 : \u2115) \u2192 r \u2223 ((39937 ^ 64 + 1) / 2 : \u2115) \u2192 s \u2223 ((39937 ^ 64 + 1) / 2 : \u2115) \u2192\n    (\u2200 x \u2208 [p,q,r,s], x.Prime \u2227 x \u2223 n \u2227 524289 < x \u2227 x % 128 = 1 \u2227 \u00acx \u2223 (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : \u2115)) \u2192\n    (\u2203 x \u2208 [p,q,r,s], x \u2208 S) \u2192\n    padicValNat 2 n \u2264 A"
+      ],
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1.main",
+      "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.H1",
+      "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.lean",
+      "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1"
+    },
+    "stderr": ""
+  },
+  "kernel": {
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47872710367",
+    "state_at_dispatch": "queued",
+    "verification_branch": "verification/w9061598-cyclotomic-four-primes-stock-20261207",
+    "workflow_commit": "176f27243e9d8bde91a8f7038cca3574e4011d42",
+    "workflow_git_blob": "b7b32786ef8567022486fcaca046c531e7cc548f",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+  },
+  "mathematical_status": "Conditional reduction to the all-simple and repeated-prime cases. Both conclusions about the unbounded power of 2 remain open."
+}
