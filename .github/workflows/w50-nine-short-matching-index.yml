@@ -1,0 +1,53 @@
+name: Stock short-matching obstruction audit on all 635 published nine-site words
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - '.github/workflows/w50-nine-short-matching-index.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-matching-index-grade/grade.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w50-nine-short-matching-index
+  cancel-in-progress: false
+jobs:
+  catalogue:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 30
+    steps:
+      - name: Check out the grader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: grade
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-matching-index-grade
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the signed input modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 20fefdaed8fe03a3c0e8a3e08af5c1098213e5b8
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=grade/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1" >> "$GITHUB_ENV"
+      - name: Check 966 colour obstructions over the 635 published rows
+        run: python3 grade/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-matching-index-grade/grade.py
+      - name: Archive all signed objects and exact compiler logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nine-short-matching-index
+          path: index-check/
+          retention-days: 60
