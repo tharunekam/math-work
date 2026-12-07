@@ -36,7 +36,7 @@ theorem extensions_card (e : Finset W) (c : ↥e → Fin t) :
       t ^ (Fintype.card W - e.card) := by
   classical
   let B := (univ : Finset (W → Fin t)).filter (fun f => ∀ w : ↥e, f w.val = c w)
-  let C := (univ : Finset W) \\ e
+  let C := (univ : Finset W) \ e
   let ext : ↥B ≃ (↥C → Fin t) :=
     { toFun := fun f w => f.val w.val
       invFun := fun u => ⟨fun w => if h : w ∈ e then c ⟨w,h⟩
