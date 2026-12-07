@@ -11,6 +11,7 @@ on:
       - 'research/math-fleet/workers/w9061562/runs/erdos66/verification/verify_draft_identities.js'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/verification/draft-identities-replay.json'
       - 'research/math-fleet/workers/w9061562/runs/erdos66/prefix-*.json'
+      - 'research/math-fleet/workers/w9061562/runs/erdos66/wider-band-*.json'
       - '.github/workflows/w9061562-erdos66-core.yml'
 permissions:
   contents: read
@@ -66,6 +67,8 @@ jobs:
         run: |
           set -euo pipefail
           python verify_prefixes.py
+          python verify_wider_band.py
+          node verify_harmonic_profile.js
           node verify_row_cuts.js
           node verification/verify_draft_identities.js > "$RUNNER_TEMP/draft-identities-replay.json"
           diff -u verification/draft-identities-replay.json "$RUNNER_TEMP/draft-identities-replay.json"
