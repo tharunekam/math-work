@@ -316,7 +316,7 @@ expect(small.smallPositiveDivisors===161593 && !small.solutions.length,'unfilter
 expect(filtered.smallPositiveDivisors===35059 && filtered.localSurvivors===4477,'filtered direct enumeration');
 const positive=audit(15,31,0,false,true);
 expect(positive.solutions.length===6 && positive.solutions.includes('0,1,3'),'positive controls');
-const bands=[[0,5000001,false,false],[5000001,15000001,false,false],[15000001,35000001,false,false],[35000001,65000001,false,false],[65000001,105000001,true,false],[105000001,205000001,true,true]];
+const bands=[[0,5000001,false,false],[5000001,15000001,false,false],[15000001,35000001,false,false],[35000001,65000001,false,false],[65000001,105000001,true,false],[105000001,205000001,true,true],[205000001,300000001,true,true]];
 const totals={oddTotals:0,smallPositiveDivisors:0,discriminants:0,squareDiscriminants:0};
 for (const [lo,hi,signBound,residueFilter] of bands) {
   const r=audit(8782,hi,lo,signBound,residueFilter);
