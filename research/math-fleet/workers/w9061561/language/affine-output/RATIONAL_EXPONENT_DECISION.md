@@ -55,6 +55,26 @@ For \(m=121\), the identity occurs once and the remaining 121 matrices are idemp
 
 The denominator-three triangular-output period two occurs for \(S(X)=(X-7)/3\). Its target is \(Q(X)=(X^2-11X+28)/18\), with \(w=2\). Direct evaluation through \(k=12\) followed by the table's periodicity proves that, for nonnegative index, exactly \(k=1\) and the even \(k\ge2\) admit an arbitrary integer preimage. If only \(Q(10^k)\) is tested, \(k=0\) also succeeds because \(S(1)=-2\) and \(T(-2)=1\). The denominator-eleven example below attains period 22.
 
+## Denominator 33 distinguishes binomial from quadratic indices
+
+For \(S(X)=(aX^e+b)/33\) with \(e\ge1\), the exponent period divides 22. First use the parameter \(Y=10^n\), where eventually \(n=ek\). If \(11\mid a\), integral indices require \(11\mid b\), reducing the index denominator to three. Otherwise only classes with \(aY+b\equiv0\bmod11\) need consideration. They have \(11\nmid b\), and integrality itself is unchanged by \(n\mapsto n+22\), since \(10^{22}\equiv1\bmod33\).
+
+The integer numerator \(P\) of \(T((aY+b)/33)\) at denominator 2178 has high coefficients \(a^2\) and \(a(2b+33)\). Just before the two long padding runs its unborrowed prefixes are \(H_1=a^2\) and \(H_0=a^2Y+a(2b+33)\). The actual prefix integer before run \(i\) is \(H_i-\beta_i\), where \(\beta_i\) is the borrow out of its width-\(n\) block. When \(\beta_i=1\) the padding digit is nine, so the relevant remainder coordinate is \(r+1\). When \(\beta_i=0\) the padding digit is zero and the coordinate is \(r\). In both cases the effective incoming coordinate is \(H_i\bmod2178\). After one padding digit and cancellation of the terminating denominator factor two, the numerator of the recurrent fraction modulo 1089 is \(5H_i\bmod1089\). On an integral-index class, \(H_0\equiv ab\bmod11\), so neither recurrent numerator is divisible by eleven.
+
+Among the 990 length-22 repetends of \(h/1089\) with \(11\nmid h\), 901 have index one and 89 have index two. All have period one. This restricted histogram is computed by the enumerator with arguments **--denominator 1089 --coprime-to 11**. It follows that \(T((a10^n+b)/33)\) has unrestricted-preimage exponent period 22 from \(n\ge w+45\). Substituting \(n=ek\) gives a period of \(22/\gcd(22,e)\). The restrictions to nonnegative indices, or to coefficients which make the polynomial constant, are settled directly by eventual sign and integrality.
+
+The bound 44 for general quadratic indices is attained even when the reduced leading denominator is 33. Take
+\[
+ S(X)=\frac{7X^2-73X+66}{33}.
+\]
+Its numerator \(2178T(S(X))\), in ascending powers, has coefficients \(6534,-12045,6484,-1022,49\), so \(w\le5\). Direct ten-digit enumeration through the cutoff and one period gives exactly
+\[
+ k=2,4 \quad\text{or}\quad k\equiv0,12,20,28,32,36 \pmod{44}.
+\]
+The general exponent classifier independently returned isolated exponents \(0,2,4\) and six progressions of step 44 with first terms \(12,20,28,32,36,44\). The shifted residues by 4 or 22 differ, excluding every proper divisor of 44 as an eventual period. The index polynomial has a nonnegative integral value at each displayed exponent. Run the classifier with arguments **33 66 -73 7**.
+
+For a second example, \(S(X)=(6X^2-5X+32)/33\) has common coefficient denominator 33 and reduced leading denominator 11. Its unrestricted exponents are the isolated additions \(0,4\) together with \(k\equiv 2,6,12,24,34\bmod44\). The same two independent checks give this result, and the classifier arguments are **33 32 -5 6**.
+
 ## Complete denominator-eleven example
 
 For $S(X)=(2X-2)/11$ an unrestricted integer input with $D(m)=T(S(10^k))$ exists exactly when
