@@ -23,3 +23,7 @@ Run `node verify-planar-profiles.mjs planar-profiles.json`. The independent veri
 | 12 | (5, 3) | (0, 12) |
 
 The separate [abstract classification](SHARP-SPANS.md) covers all fifteen span/type alternatives for packet colorings.
+
+Lean verifies the integer determinants, the eight signs, and the endpoint exclusions in [PlanarSharpness.lean](PlanarSharpness.lean). [CanonicalPlanarSharpness.lean](CanonicalPlanarSharpness.lean) gives the same fifteen necessary choices for the finite-set predicates in the registered H3 statement, restricted to integer plane configurations. Both checks used Lean 4.36.0. The universal submission has its own pinned Lean 4.33.1 checker.
+
+[Coordinate verification receipt](planar-sharpness-receipt.json) · [Canonical verification receipt](canonical-planar-sharpness-receipt.json) · [Independent exhaustive subset counts](verify-planar-fifteen.json)
