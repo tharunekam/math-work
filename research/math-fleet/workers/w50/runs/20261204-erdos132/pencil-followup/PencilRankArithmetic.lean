@@ -1,6 +1,7 @@
 module
 prelude
 public import Init.Data.Nat.Lemmas
+public import Init.Omega
 public section
 
 namespace Erdos132.PencilRankArithmetic
@@ -21,7 +22,7 @@ theorem two_rows {n c total central restricted : Nat}
 /-- Replacing colour rank with the support and coefficient bounds. -/
 theorem three_support {n k K c s : Nat} (charge : n+3≤3*(c*s))
     (support : s≤4*k*K) : n+3≤12*c*k*K := by
-  have bound := charge.trans (Nat.mul_le_mul_left 3 (Nat.mul_le_mul_left c support))
+  have bound := Nat.le_trans charge (Nat.mul_le_mul_left 3 (Nat.mul_le_mul_left c support))
   simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm,show (12:Nat)=3*4 from rfl] using bound
 
 /-- At fixed upper bound on rarity, the discrete spectral product forbids a
