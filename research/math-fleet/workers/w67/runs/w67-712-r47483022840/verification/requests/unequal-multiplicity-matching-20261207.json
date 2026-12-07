@@ -1,0 +1,108 @@
+{
+  "id": "w67-unequal-multiplicity-matching-20261207",
+  "status": "REQUESTED_NOT_DISPATCHED",
+  "worker": "w67",
+  "run": "w67-712-r47483022840",
+  "source_commit": "8cb0981a7440ac1c5a7f2aac1b92e5d25fca98a6",
+  "toolchain": {
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "dependency_closure": [
+    {
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
+      "imports_in_run": [],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.MultiplicityLink",
+      "git_blob": "ec826fe87bfda5a08b91ebf610fdfac65a2b6941",
+      "imports_in_run": [
+        "FleetHelpers.Blowup"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalMultiplicityLink",
+      "git_blob": "fe547523c00874e88f1a8378776f2985c0f589c8",
+      "imports_in_run": [
+        "FleetHelpers.MultiplicityLink"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalPairCount",
+      "git_blob": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalMultiplicityLink",
+        "FleetHelpers.BlowupCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalFibrePatterns",
+      "git_blob": "f2e17fd7252b9cb6a11f22f4da74ea215b64de9e",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalPairCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalTypePatternCount",
+      "git_blob": "1b838a162f991cbb36ce6ead1d9e9ea0a0386143",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalFibrePatterns"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalSingletonCount",
+      "git_blob": "dacef052c7b936446b5163882b0182d087a73966",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalTypePatternCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalPoolUncrossing",
+      "git_blob": "8cf9b8be67f43041361dff357cb322a643e146c4",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalSingletonCount"
+      ],
+      "placeholder_token": false
+    },
+    {
+      "module": "FleetHelpers.PhysicalCompanionMatching",
+      "git_blob": "21f46eb7b03ac6f402a3ec590b775696556c04d2",
+      "imports_in_run": [
+        "FleetHelpers.PhysicalPoolUncrossing"
+      ],
+      "placeholder_token": false
+    }
+  ],
+  "new_audits": [
+    "FleetHelpers.PhysicalMultiplicityLink.companion_pair_matching",
+    "FleetHelpers.PhysicalMultiplicityLink.companion_of_pair_matching",
+    "FleetHelpers.PhysicalMultiplicityLink.companion_pair_card"
+  ],
+  "math_note": "8cb0981a7440ac1c5a7f2aac1b92e5d25fca98a6",
+  "regression_source": "4dfa19aabe6c539556618ec8fbf837d4323f0e05",
+  "regression_receipt": "4dfa19aabe6c539556618ec8fbf837d4323f0e05",
+  "scope": "Candidate pair-image matching bridge, not full weighted matching count or root proof",
+  "core_manifest": "e761526f17b62a2bb163f9acbf0aeed9fc879e9a"
+}
