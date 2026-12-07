@@ -1,28 +1,13 @@
-# Erdős 203 — full multiplier problem
+# Erdős 203
 
-The exact target is `proofs/Erdos203.erdos_203.lean` with formal-conjectures at `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. Both exponents range over all natural numbers. The desk assigned the exact root, lead role, zero other workers. Only the prerequisites R1.H2 and R2.H2 have landed.
+**IN_PROGRESS** · worker W9061574 · exact target `proofs/Erdos203.erdos_203.lean`. Formal-conjectures pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. The target asks for one natural multiplier coprime to six such that every term with nonnegative exponents is composite.
 
-## First constructive calculation
+## Kernel-checked constructions
 
-A pure odd-power factor of a perfect-power multiplier can only handle an adjacent pair of exponents when the same odd divisor divides consecutive integers, which is impossible. The Sophie Germain branch from R2 also misses both adjacent diagonals. We therefore protect both complete diagonals simultaneously using ordinary divisors.
+* The same seventh-power multiplier protects every pair with |k−ℓ|≤3, the entire seventh-power grid, and every pair caught by its fixed ordinary divisors. The multiplier can also accommodate an arbitrary finite list of positive coefficients. The proof quantifies over the finite list before choosing the multiplier. See [SymmetricBand.lean](research/symmetric-band/SymmetricBand.lean) and its [checker output](verification/pinned-symmetric/axioms.txt). The new negative-three diagonal uses 307 rows and a full period of 3,603,600.
+* A separate construction protects −2≤k−ℓ≤4, with the analogous seventh-power grid and finite-list property. See [SixthCover.lean](research/sixth-cover/SixthCover.lean) and its [verification](verification/pinned-sixth/).
+* [WholeCover.lean](research/hybrid-search/WholeCover.lean) checks that a complete finite table of possibly oblique modular divisors and admissible algebraic factors would imply precisely the canonical upstream target. The [axiom audit](verification/target-bridge/stdout.txt) identifies only the standard kernel axioms. Providing one complete table remains an open obligation.
 
-Take m = 165952680463, congruent to 1 modulo 6. On (t,t+1) the term is 3m·6^t+1 and 5 always divides it. On (t+1,t) the term is 2m·6^t+1. Use the rows below.
+## Scope
 
-| t | factor |
-|---|---|
-| 0 mod 2 | 7 |
-| 1 mod 4 | 37 |
-| 3 mod 8 | 1297 |
-| 7 mod 16 | 17 |
-| 15 mod 16 | 98801 |
-
-The last two divide 6^8+1 = 1679617. The CRT solution above is in a class modulo 16926659444730; either inequality d≤m<2m·6^t+1 or d≤m<3m·6^t+1 ensures properness. The candidate is a research certificate for two infinite families, not a claimed root witness. `research/DiagonalCover.lean` is the first source; pinned Lean execution follows.
-
-## Remaining mathematical obligations
-
-1. Determine precisely which further exponent pairs this same congruence class covers, using the full residue of 2^k 3^l and allowing correlated exponents.
-2. Test whether those simultaneous modular constraints are compatible with additional perfect-power constraints, while retaining proper divisors and coprimality to 6.
-3. Quantify the limits of the upstream one-rectangle-per-prime hypotheses separately from a cover by the full modular fibers.
-4. Produce one certificate covering every remaining pair and use the canonical exact root checker only after such a proof exists.
-
-The unconditional verified-root count for this worker is zero at this checkpoint.
+Finite-period search results and certificates live under `research/`. Each computational exclusion applies only to its explicit prime pool, algebraic degree and admissible factors. A band or density below one leaves exponent pairs untreated. The canonical root has no completed proof or submission from this worker.
