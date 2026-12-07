@@ -1,0 +1,100 @@
+{
+  "upstream_main": "be4ef374f6da275865b4a2be6a02c1842e18fad8",
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/220573",
+  "pr_state": "OPEN",
+  "pr_author": "tharunekam",
+  "pr_head": "86e9f04e5a0c3f641c21a162e0dff4abc65cd71d",
+  "checked_original_base": "a4406c49e751a9e0d29d8fea5bebf2e25e935b46",
+  "upstream_landing": {
+    "pr": 222681,
+    "submitter": "PhantasticUniverse",
+    "opened_at": "2026-12-07T15:37:43Z",
+    "merged_at": "2026-12-07T22:35:09Z",
+    "merge": "280d00857c4e505cd7299893d7d0aace3dbd428f",
+    "source_commit": "21edccdfbd680587a5a45ee87bd2fe43f341ddd0",
+    "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+    "blob": "063e48924a3f241d5891c1a92fdded2b2efef077",
+    "sha256": "0678300fd5aacc69d80b94c9b2dd7c2d233a52765de6b8a111d90e6212a88306",
+    "normalized_codepoints": 31581
+  },
+  "existing_own_submission": {
+    "opened_at": "2026-12-07T09:35:10Z",
+    "proof": {
+      "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.H2.lean",
+      "blob": "986a25b34bac686eb721ba8d58cfa74c86b5d770",
+      "sha256": "e6e7cf3ec19e17d0bd5e21f6afac1ceb34bf8cc45fbf163fe4443aa91d866918",
+      "normalized_codepoints": 12613,
+      "saved": 18968,
+      "rule_blob": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264",
+      "result": "qualifies as shorter proof",
+      "source": {
+        "worker": "w9061582",
+        "sha": "d0235e668c568d26c167f82ffd718e1c3c93be46",
+        "dir": "research/math-fleet/workers/w9061582/runs/bsd-quartic/verification/batch-fork-86e9f04e5a0c3f"
+      },
+      "credited_sources": [
+        "theopavlove (board notes 632660, 632670, 632685 and 632712; adjacent canonical proof cb7c4478)",
+        "ANaka (change-of-variable group law in #143719 and canonical reduction 69da7aac)",
+        "hafidh561 (registered reduction)"
+      ]
+    },
+    "reduction": {
+      "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+      "blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+      "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884",
+      "canonical_content_status": 404,
+      "source": {
+        "worker": "w47",
+        "sha": "0b00bd5249df680657f524eb29669b6fcb5aa004",
+        "dir": "research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/verification/batch-fork-86e9f04e5a0c3f"
+      }
+    }
+  },
+  "canonical_protocol": {
+    "path": "tools/batch_pr.sh",
+    "reduction_then_proof": [
+      442,
+      491
+    ],
+    "independent_landing": [
+      533,
+      572
+    ],
+    "checker": "tools/batch_check.sh",
+    "shorter_test": [
+      111,
+      130
+    ],
+    "length_routine": "tools/prooflen.py",
+    "length_note": "The current function was replayed on both full UTF-8 texts with nested comments, strings and Python Unicode whitespace rules."
+  },
+  "inputs": [
+    {
+      "path": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R3.H2.R2.H2.R2.lean",
+      "original": "435790825047c77a99d4b1b522365f95e9d72a14",
+      "current": "435790825047c77a99d4b1b522365f95e9d72a14"
+    },
+    {
+      "path": "reductions/oeis-a154258.R1.H2.R1.lean",
+      "original": "58daf040185775983d8819a83e361e19bf17a72e",
+      "current": "58daf040185775983d8819a83e361e19bf17a72e"
+    },
+    {
+      "path": "tools/check.sh",
+      "original": "e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e",
+      "current": "811104a5e4640936c6756b6af84cebb84c13f9bc"
+    },
+    {
+      "path": "tools/lint.py",
+      "original": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "current": "1de1860775096b64aa201a05483e73a5b8309d61"
+    },
+    {
+      "path": "tools/prooflen.py",
+      "original": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264",
+      "current": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264"
+    }
+  ],
+  "upstream_checker_delta": "tools/check.sh adds only the OMA_NO_LOCAL_CHECKS runner prohibition. The remaining source was retained. The original accepted reports and current exact source comparison are separate from the upstream's next batch verdict.",
+  "disposition": "Keep both original files in #220573. The new incumbent is a different credited proof. This earlier PR still proposes a shorter proof and an independent new reduction. The standard batch checker handles both existing source blobs independently."
+}
