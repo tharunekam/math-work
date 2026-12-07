@@ -1,0 +1,31 @@
+# The weight-twelve pivot lies outside the span of the twelve Golay points
+
+Consider a regular ternary model with a weight-twelve pivot \(z\) and nonpivot weight histogram \((9,0,25,3)\). There are nine points of weight one, 25 of weight three, and three of weight four. Write \(S\) for the twelve points of weights one and four, and \(H=\langle S\rangle\) for their ambient projective hyperplane. Then **\(z\notin H\)**. The complete argument uses the parameters of the previously proved self-dual ternary \([12,6,6]\) evaluation code of \(S\).
+
+## All 220 possible internal pivot positions fail
+
+At a weight-twelve pivot, each positive nonpivot point of weight \(w\) lies on \(3w\) nonpivot hosts. Every host contains a quadrangle of four short points. Any two different hosts have at most one common point, and an ordinary point has exactly one host. A weight-four point \(a\) consequently meets 36 distinct positive neighbors on its twelve nonpivot hosts. There are exactly 37 positive points here, so \(a\) meets every other positive point. Independently, each of the 111 nonpivot short points lies on a host through \(z\).
+
+Every five columns of the generator of the evaluation code are independent. A linear dependency of smaller support would give a word of weight at most five in its dual. In the 364-point space \(H=\operatorname{PG}(5,3)\), the twelve marked points and the two additional points on each of their 66 secants occupy 144 distinct positions. The short cap condition excludes all of them as choices for \(z\).
+
+Each triple of marked points determines four further projective points by summing nonzero signed lifts of its three columns and identifying global sign. The 880 resulting representations all lie in the remaining 220 positions. Representations of the same point on two different triples use disjoint supports, since overlap would give a dependency on at most five columns. Different sign patterns on one triple also give different points. Each position admits at most four such disjoint triples. Equality of the two counts forces every position to have precisely four representations, partitioning all twelve labels.
+
+Suppose \(z\) occupied one of those positions. Choose a triple in its partition containing a weight-four point \(a\), and call its other points \(b,c\). The four short points \(z,a,b,c\) form a plane quadrangle. The opposite secants \(ab\) and \(zc\) meet at an ordinary point. The former line is contained in a nonpivot host through \(a,b\), and the latter in a pivot host through \(z,c\). This would give the common ordinary point two distinct hosts. Hence the pivot is exterior to \(H\).
+
+## A single marked coordinate model suffices
+
+Choose any six independent columns of the 12-column generator and normalize the first block to the identity. Self-duality gives \(A A^T=-I\) for the remaining block \(A\). Its rows each have five nonzero entries by the weight distribution and minimum distance. Its columns do likewise because \(A^TA=-I\); the complementary systematic basis gives the same distance argument. Permute the second set of columns to place the six zeros on the diagonal. Row and column scalings make the first row and first column positive away from their common zero. Each of the lower five rows now has exactly two positive and two negative entries outside its diagonal in the lower square. The six possibilities in each row give 7,776 candidate matrices. The ordinary dot product of any two distinct complete rows is zero, since it is zero in the field and is a sum of four signs. Exactly twelve labeled lower squares survive. All are symmetric five-cycle adjacency patterns and conjugate under simultaneous permutations of the last five indices. This supplies the coordinate model without presuming a named classification theorem.
+
+Four explicit projectivities of this model generate a transitive action on its 220 three-point subsets. Accordingly the first three standard projective basis points may be taken for the three maxima. The finite check computes the actual matrices and their permutations of the twelve columns, and checks that the orbit contains every possible triple. Relative to the maxima the four-triple partitions of the 220 points have incidence patterns \((3,0,0,0)\), \((2,1,0,0)\), \((1,1,1,0)\) with counts 4, 108, and 108 respectively. The 132 dependent six-subsets form the Steiner system in which every five-subset has a unique extension to six.
+
+## Bounds on the remaining rank-six section
+
+Suppose \(t\) of the 25 weight-three points lie in \(H\). The weight in \(H\) is \(21+3t\), so the hyperplane weight identity gives exactly \(p=t-1\) internal hosts. All are nonpivot. Write \(r_a\) for the number of these hosts through maximum \(a\). Each external host through \(a\) meets \(H\) in a line that can carry at most one other short. The \(11+t\) positive neighbors of \(a\) in \(H\) therefore give \(r_a\ge\lceil(t-1)/2\rceil\). The sum of the three \(r_a\) is at most \(p+3\), since a host with \(k\) maxima contributes \(k-1\le\binom{k}{2}\) excess incidences and a pair of maxima can share at most one host. Combining the inequalities leaves
+
+\[
+ t\in\{1,2,3,4,5,7\}.
+\]
+
+For \(t=1\), none of the four-triple representations of the sole added point may contain two maxima. If one did, the two diagonals linking different maxima to the other two quadrangle points would force an internal host, contrary to \(p=0\). Its possible position is among the 108 points of type \((1,1,1,0)\). For \(t=2\), the single internal host contains all three maxima and one of their four possible signed sums. For \(t=4\) or \(7\), equality holds in the total incidence bound. Every internal host contains a maximum and each of the three maximum pairs has its own distinct internal host. For \(t=4\) these three hosts are the entire internal host set. For \(t=7\) the remaining three each contain one maximum.
+
+`golay_12.py` checks the signed coordinates, conference classification, code weight distribution, cap, triple partitions and hexads with Python's standard library. `marked_orbit.py` uses NumPy to generate four explicit coordinate projectivities; their matrices and permutations are included in `three-maxima-orbit.json`.
