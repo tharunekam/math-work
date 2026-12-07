@@ -1,0 +1,5 @@
+# The first pair beyond both silent strips
+
+The two boundary sums in math-work [PR 384](https://github.com/tharunekam/math-work/pull/384) vanish on the unbounded Rule 30 singleton. Adding the first omitted pair on each side changes their XOR. The enlarged left strip (53,452 pairs) has 16-phase word `0xd2d2`. The enlarged right strip (four pairs) has phase word `0xeeee`. Their XOR is `0x3c3c`, equal to one exactly for phases 2 through 5 modulo 8. This gives an explicit half-frequency defect in this boundary observable. The remaining strict interior contribution to center density can cancel it.
+
+The two known left boundary words are 52512 and 27638. The first following word is 17855, obtained either from the 16 samples of the already certified returned prefix or by solving its cyclic Rule 30 recurrence. The right pair uses the certified words 52428 and 46260. All four words use absolute time phase. The two-bit products enter at mask indices 53452 and 5, respectively. The candidate Lean source adds each pair to the corresponding exact zero theorem and checks the 16 mask evaluations. Its strict native replay is pending.
