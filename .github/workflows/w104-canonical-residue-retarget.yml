@@ -97,13 +97,13 @@ jobs:
           import re
           s=Path("../results/fresh.log").read_text()
           names=("lower1","lower2","lower3","h1_of_upper","h2_of_upper","h3_of_upper")
+          assert "sorryAx" not in s
           for n in names:
-              lines=[x for x in s.splitlines() if "CanonicalResidues."+n+"'" in x]
-              assert len(lines)==1, (n,lines)
-              line=lines[0]
-              assert "sorryAx" not in line and "depends on axioms:" in line, line
-              ax=set(re.search(r"\[(.*?)\]",line).group(1).replace(" ","").split(","))
-              assert ax <= {"propext","Classical.choice","Quot.sound"}, line
+              pat=r"'MathFleet\.W104\.CanonicalResidues\."+n+r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+              rows=re.findall(pat,s)
+              assert len(rows)==1, (n,s)
+              ax={a.strip() for a in rows[0].split(",") if a.strip()}
+              assert ax <= {"propext","Classical.choice","Quot.sound"}, (n,ax)
           PY
           cp Fresh.lean MathFleetW104/ResidueLowerBounds.lean MathFleetW104/ResidueLowerBounds.olean ../results/
           cp OMAStatements/S_oeis_a401119.lean OMAReductions/R_oeis_a401119_R1.lean ../results/
