@@ -29,17 +29,16 @@ theorem wellFounded_pair_coloring {V : Type u} {C : Type v} {D : Type w}
     exact avoid ((unfold_first x).symm.trans (congrArg Prod.fst same))
   | inr h => exact h (congrArg Prod.snd same)
 
-/-- A palette that can avoid each countably indexed list supplies a color for
-each earlier-neighbor set admitting an enumeration with an explicit default value. -/
-theorem available_of_enumeration {V : Type u} {C : Type v} (base : C)
-    (avoid : ∀ f : Nat → C, ∃ c : C, ∀ n, c ≠ f n)
+/-- A palette escaping every J-indexed family supplies a color at each earlier-neighbor set. -/
+theorem available_of_indexed_enumeration {V : Type u} {C : Type v} {J : Type w} (base : C)
+    (avoid : ∀ f : J → C, ∃ c : C, ∀ n, c ≠ f n)
     (rel : V → V → Prop) (edge : V → V → Prop)
-    (enumerate : ∀ x, Nat → Option { y : V // rel y x ∧ edge x y })
+    (enumerate : ∀ x, J → Option { y : V // rel y x ∧ edge x y })
     (covers : ∀ x y (hy : rel y x) (e : edge x y), ∃ n, enumerate x n = some ⟨y, hy, e⟩) :
     ∀ x (prev : ∀ y, rel y x → C), ∃ c : C,
       ∀ y (hy : rel y x), edge x y → c ≠ prev y hy := by
   intro x prev
-  let colors (n : Nat) : C := match enumerate x n with
+  let colors (n : J) : C := match enumerate x n with
     | none => base
     | some z => prev z.val z.property.left
   cases avoid colors with
@@ -53,7 +52,18 @@ theorem available_of_enumeration {V : Type u} {C : Type v} (base : C)
         rw [hn]
       exact fun same => hc n (same.trans eq.symm)
 
+/-- Countably indexed successor lists give the corresponding availability principle. -/
+theorem available_of_enumeration {V : Type u} {C : Type v} (base : C)
+    (avoid : ∀ f : Nat → C, ∃ c : C, ∀ n, c ≠ f n)
+    (rel : V → V → Prop) (edge : V → V → Prop)
+    (enumerate : ∀ x, Nat → Option { y : V // rel y x ∧ edge x y })
+    (covers : ∀ x y (hy : rel y x) (e : edge x y), ∃ n, enumerate x n = some ⟨y, hy, e⟩) :
+    ∀ x (prev : ∀ y, rel y x → C), ∃ c : C,
+      ∀ y (hy : rel y x), edge x y → c ≠ prev y hy :=
+  available_of_indexed_enumeration base avoid rel edge enumerate covers
+
 end OrdinalRay
 
 #print axioms OrdinalRay.wellFounded_pair_coloring
+#print axioms OrdinalRay.available_of_indexed_enumeration
 #print axioms OrdinalRay.available_of_enumeration

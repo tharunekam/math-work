@@ -1,4 +1,4 @@
-name: Verify countable set mappings and independent product selections
+name: Verify indexed set mappings and singular row selections
 on:
   pull_request:
     paths:
@@ -31,7 +31,7 @@ jobs:
           bash "$installer" -y --no-modify-path --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Rebuild the six sources and check every named declaration
+      - name: Rebuild the nine sources and check every named declaration
         working-directory: research/lefttosolve/erdos-601/countable-set-maps
         run: python3 -I -u check.py --output "$RUNNER_TEMP/ordinal-coloring-check"
       - name: Preserve raw compiler transcripts
