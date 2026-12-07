@@ -27,7 +27,10 @@ theorem single_fixed_point_dvd {G X : Type*} [Group G] [MulAction G X] [Finite X
       intro h
       exact smul_eq_self_of_mem_zpowers h.property hg
   have h := hp.card_modEq_card_fixedPoints X
-  rw [hs, Nat.card_unique] at h
+  have hfixedCard : Nat.card (MulAction.fixedPoints H X) = 1 := by
+    rw [hs]
+    exact Nat.card_unique
+  rw [hfixedCard] at h
   exact h.symm.dvd'
 
 /-- A vanishing prime-length geometric sum in a finite ring forces a divisibility
@@ -87,5 +90,37 @@ theorem mapped_coordinate_divisor {A S : Type*} [CommRing A] [CommRing S] [Finit
     rw [Nat.card_congr coordinates, Nat.card_eq_fintype_card]
     simp
   simpa only [card] using geometric_sum_card_dvd (f b) invertible mapped
+
+/-- A polynomial divisibility over Z/N is a certificate for every prime divisor
+of N. Its verification uses just polynomial arithmetic before reduction. -/
+theorem monic_quotient_prime_divisor {N p q : ℕ} [hp : Fact p.Prime] [hq : Fact q.Prime]
+    (divides : p ∣ N) (away : ¬ q ∣ N) (f b : Polynomial (ZMod N)) (monic : f.Monic)
+    (certificate : f ∣ ∑ i ∈ Finset.range q, b ^ i) :
+    q ∣ p ^ f.natDegree - 1 := by
+  classical
+  let red : ZMod N →+* ZMod p := ZMod.castHom divides (ZMod p)
+  let g := f.map red
+  have mg : g.Monic := monic.map red
+  let coord : AdjoinRoot g ≃ (Fin g.natDegree → ZMod p) :=
+    (AdjoinRoot.powerBasisAux' mg).equivFun.toEquiv
+  letI : Finite (AdjoinRoot g) :=
+    Finite.of_equiv (Fin g.natDegree → ZMod p) coord.symm
+  let fwd : AdjoinRoot f →+* AdjoinRoot g := AdjoinRoot.map red f g (dvd_refl _)
+  have not_dvd : ¬ p ∣ q := by
+    intro h
+    rcases hq.out.eq_one_or_self_of_dvd p h with bad | same
+    · exact hp.out.ne_one bad
+    · exact away (same ▸ divides)
+  have qunit : IsUnit (q : ZMod p) :=
+    isUnit_iff_ne_zero.mpr (fun h => not_dvd ((ZMod.natCast_eq_zero_iff q p).mp h))
+  have qunit' : IsUnit (q : AdjoinRoot g) := by
+    simpa using qunit.map (algebraMap (ZMod p) (AdjoinRoot g))
+  have kernel : AdjoinRoot.mk f (∑ i ∈ Finset.range q, b ^ i) = 0 := by
+    simpa only [AdjoinRoot.mk_eq_zero] using certificate
+  have vanished : ∑ i ∈ Finset.range q, (AdjoinRoot.mk f b) ^ i = 0 := by
+    simpa using kernel
+  have result := mapped_coordinate_divisor fwd coord (AdjoinRoot.mk f b) qunit' vanished
+  have deg : g.natDegree = f.natDegree := monic.natDegree_map red
+  simpa only [deg] using result
 
 end A154258.CyclotomicDivisors
