@@ -1,4 +1,4 @@
-name: Check the complete distance-four seed 2139 against its exact registered theorem
+name: Check explicit positive cycle witnesses for the registered distance-four graph theorem
 on:
   push:
     branches: [research/math-fleet/w402]
@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: d4fc454bd198a2580e10aab0a7a1ed8d6bfe8633
+          ref: f5f84e5892a14d50dd2dbd8642bcd26e688536a8
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
-          ref: f7fd9c6441d19f2286dde4631a0e65250207f7ce
+          ref: 4dd9bd90f6bb6914157a7a586204b73b69c4f9e9
           repository: lefttosolve2/open-math-agents
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -80,6 +80,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python -X utf8 -I evidence/research/math-fleet/workers/w402/protected/replay-heartbeat.py evidence/research/math-fleet/workers/w402/claims/20261207T065532Z.json original-planner/tools/agent_claims.py heartbeat-receipt
+      - name: Reproduce the explicit cycles and all original preorder instructions
+        run: node evidence/research/math-fleet/workers/w402/seeded-d4/witness/reproduce.mjs
       - name: Reconstruct the four exact prerequisites and registered leaf and verify every locked dependency
         id: prepare
         run: python -X utf8 -I harness/research/math-fleet/workers/w402/checker/seeded-d4-win/prepare.py
@@ -100,7 +102,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w402-seeded-2139-stock-msys-${{ github.run_id }}
+          name: w402-seeded-2139-explicit-stock-msys-${{ github.run_id }}
           path: |
             result/
             heartbeat-receipt/

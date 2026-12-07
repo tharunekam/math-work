@@ -32,6 +32,16 @@ for member in Leaf; do
     cat "$output"
     python3 -I -c 'import base64,hashlib,json,sys; p=sys.argv[1]; raw=open(p,"rb").read(); print("W402_SEEDED_STOCK "+json.dumps({"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode()}))' "$output"
   fi
+  if test "$rc" -ne 0 && test -d "$formal/.lake/build"; then
+    diag="$formal/W402SeededLeafDiagnostic.lean"
+    cp "$canonical/$rel" "$diag"
+    printf '\n#print axioms OMA.solution\n' >> "$diag"
+    rawrc=0
+    (cd "$formal" && timeout -k 20 900 lake env lean -j1 W402SeededLeafDiagnostic.lean) > "$here/$member-diagnostic.stdout" 2> "$here/$member-diagnostic.stderr" || rawrc=$?
+    printf '%d\n' "$rawrc" > "$here/$member-diagnostic.exit"
+    head -c 12000 "$here/$member-diagnostic.stdout" || true
+    head -c 12000 "$here/$member-diagnostic.stderr" || true
+  fi
   if test "$rc" -ne 0 || ! python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["verdict"]=="accepted" and d["file"]==sys.argv[2]' "$output" "$rel"; then
     failed=1
   fi
