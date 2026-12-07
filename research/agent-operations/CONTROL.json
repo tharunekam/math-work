@@ -1,6 +1,6 @@
 {
-  "previous_control": "18a19c54f0a44ce5b447f76ddc6602b808bff9aa",
-  "revision": 3899,
+  "previous_control": "3cd8af2fb307681f8bdc1ad59401383e0c8d8eed",
+  "revision": 3900,
   "schema_version": 1,
   "tasks": {
     "cleanup:a113917-signed-proof-credit": {
@@ -3129,16 +3129,26 @@
     },
     "lefttosolve:oeis-a162657.R1.H1.R1.H2": {
       "checkpoint": {
-        "commit": "532c8736abc58cf5690b8805b48d1e7a52dd94af",
-        "path": "cleanup/w07-proof-review-20261204/publication-reconcile/ready-queue-priority.json"
+        "commit": "52d69338df67c3699fd83f457f6375a06c99d8e2",
+        "path": "research/math-fleet/workers/w852/cleanup/2026-12-07-a162657-r1-h1-r1-h2-landed.json"
       },
       "expires_at": null,
       "generation": 1,
       "opened_at": "2026-12-03T08:32:56Z",
       "phase": "blocked",
       "proof_sha256": "dca6ea9d74cb4567f65efcbd7ed4dd5336637604924b4496aedb4c9f39322417",
-      "reason": "Earlier signed receipts 9530 (faddat) and 10890 (irreg) and open exact-file PR 186897 occupy this path; PR head 4a0fbe60ec17d1a44531c3f52ade8c62ddc08a7b was rechecked open/unmerged at 2026-12-04T00:52:16Z. Preserve the accepted proof and publisher intake. Resume only after a competing filing disposition changes and exact canonical bytes plus current filing priority are rechecked. See the immutable checkpoint for all receipt digests and further competing PRs.",
-      "run_id": "review-a280430-20261204-0040"
+      "reason": "The earlier signed author @faddat (receipt 9530) landed this registered H2 step through upstream PR #213858 at 2026-12-07T03:45:43Z. Canonical Git blob 4b97638e78f451981a5591d32ead998fcb334a11 differs from the preserved worker blob b5c8883a3d9b909c8ebbefec4a805f7479c0379e. Other-author PR #186897 is still open. The registered step is solved upstream.",
+      "run_id": "review-a280430-20261204-0040",
+      "prior_checkpoint": {
+        "commit": "532c8736abc58cf5690b8805b48d1e7a52dd94af",
+        "path": "cleanup/w07-proof-review-20261204/publication-reconcile/ready-queue-priority.json"
+      },
+      "canonical_landing": {
+        "pr": "https://github.com/lefttosolve2/open-math-agents/pull/213858",
+        "author": "faddat",
+        "commit": "a25673fb015b37607a8bd3acd5a5e64615c2a7fb",
+        "blob": "4b97638e78f451981a5591d32ead998fcb334a11"
+      }
     },
     "lefttosolve:oeis-a185046.R2.H1": {
       "checkpoint": {
