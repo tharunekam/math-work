@@ -68,7 +68,7 @@ def modules(data: dict) -> dict[str, str]:
     for first in range(0, total, 56):
         past = min(total, first + 56)
         name = f"AdditiveGrid1000Pairs{first:03}"
-        lines = ["module", "prelude", "public import Init", "@[expose] public section",
+        lines = ["module", "prelude", "public import Init.Notation", "@[expose] public section",
                  f"namespace Erdos41.{name}"]
         lines += [f"def row{i} : Nat := 0x{rows[i]:x}" for i in range(first, past)]
         lines += [f"def read (j : Nat) := {balanced_lookup(first, past)}",

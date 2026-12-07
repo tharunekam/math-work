@@ -1,6 +1,6 @@
 module
 prelude
-public import Init
+public import Init.Notation
 @[expose] public section
 namespace Erdos41.AdditiveGrid1000Pairs000
 def row0 : Nat := 0x0
