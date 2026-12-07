@@ -33,8 +33,8 @@ theorem affine_double :
   decide
 
 theorem point_over_zero (y : K) (hy : y^2 = 0) : y = 0 := by
-  have h : y * y = 0 := by simpa only [pow_two] using hy
-  exact (mul_eq_zero.mp h).elim id id
+  have h0 : ∀ z : K, z ^ 2 = 0 → z = 0 := by decide
+  exact h0 y hy
 
 theorem residue_of_model :
     (-36*(67 : K)^2 = -1) ∧
