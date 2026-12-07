@@ -1,0 +1,198 @@
+{
+  "source": "a407d104586a4f2d82d4e9f6a8253a721510b122",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "targets": {
+    "OriginalCountingArithmetic": [
+      "Erdos41.OriginalCountingArithmetic.preceding",
+      "Erdos41.OriginalCountingArithmetic.counts",
+      "Erdos41.OriginalCountingArithmetic.cofinal_rank",
+      "Erdos41.OriginalCountingArithmetic.shifted_upper",
+      "Erdos41.OriginalCountingArithmetic.physical_width",
+      "Erdos41.OriginalCountingArithmetic.subset_fraction"
+    ],
+    "IncreasingCount": [
+      "Erdos41.LastCountThreshold.fromSites_lt",
+      "Erdos41.LastCountThreshold.inverse_fromSites"
+    ],
+    "LastCountThreshold": [
+      "Erdos41.LastCountThreshold.exists_iff",
+      "Erdos41.LastCountThreshold.window_iff",
+      "Erdos41.LastCountThreshold.eventual_iff"
+    ]
+  },
+  "cwd": "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/modern-smoke-objects",
+  "modules": {
+    "OriginalCountingArithmetic": {
+      "path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/OriginalCountingArithmetic.lean",
+      "sha256": "fed0587b0b4bf1367ae4e85cbd1d04f97500511d2e3ab0fc66a7f490d4abc2f9",
+      "gitBlob": "4a2b6ccd4d691902443002859537b86540ec5851",
+      "pass": true,
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-Dexponentiation.threshold=262144",
+        "-o",
+        "OriginalCountingArithmetic.olean",
+        "OriginalCountingArithmetic.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Erdos41.OriginalCountingArithmetic.preceding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.OriginalCountingArithmetic.counts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.OriginalCountingArithmetic.cofinal_rank' depends on axioms: [propext, Quot.sound]\n'Erdos41.OriginalCountingArithmetic.shifted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.OriginalCountingArithmetic.physical_width' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.OriginalCountingArithmetic.subset_fraction' depends on axioms: [propext, Quot.sound]\n",
+      "objectBytes": 21744,
+      "seconds": 8.15,
+      "objectSHA256": "16a2ac99d9c6ba450ee2484d4edb1dd51ff0ffec8b91eebd3e25acc0ae0e1d39",
+      "signatureCommand": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SignatureOriginalCountingArithmetic.lean"
+      ],
+      "signatureExit": 0,
+      "elaboratedTypesAndAxioms": "Erdos41.OriginalCountingArithmetic.preceding : ∀ (j q p x c : Nat),\n  0 < p → q ≤ j → p * (j + 1) ^ 3 < q * x → c ≤ j → p * c ^ 3 < q * (x - 1)\n'Erdos41.OriginalCountingArithmetic.preceding' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.OriginalCountingArithmetic.counts : ∀ (f count : Nat → Nat) (p q : Nat),\n  0 < p →\n    (∀ (j : Nat), j ≤ f j) →\n      (∀ (j : Nat), 0 < f j → count (f j - 1) ≤ j) →\n        (∀ (k : Nat), ∃ j, k < j ∧ p * (j + 1) ^ 3 < q * f j) → ∀ (k : Nat), ∃ N, k ≤ N ∧ p * count N ^ 3 < q * N\n'Erdos41.OriginalCountingArithmetic.counts' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.OriginalCountingArithmetic.cofinal_rank : ∀ (a : Nat → Nat),\n  (∀ (i j : Nat), i < j → a i < a j) →\n    (∀ (D : Nat), ∃ j, D * (j + 1) ^ 3 < a j) → ∀ (p n : Nat), ∃ j, n < j ∧ p * (j + 1) ^ 3 < a j\n'Erdos41.OriginalCountingArithmetic.cofinal_rank' depends on axioms: [propext, Quot.sound]\nErdos41.OriginalCountingArithmetic.shifted_upper : ∀ (D j x : Nat),\n  0 < j → x ≤ D * (j + 2) ^ 3 → x ≤ (3 * (D + 1) * j) ^ 3\n'Erdos41.OriginalCountingArithmetic.shifted_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.OriginalCountingArithmetic.physical_width : ∀ (j m : Nat),\n  m ≤ j → 8 * (j + m / 2) ^ 3 + 37 * m ^ 3 ≤ 8 * (j + m) ^ 3\n'Erdos41.OriginalCountingArithmetic.physical_width' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.OriginalCountingArithmetic.subset_fraction : ∀ (j m c s : Nat),\n  j + m ≤ 3993 * m → c < j → 7985 ^ 3 * (j + m) ^ 3 ≤ 7986 ^ 3 * s → (7985 * c) ^ 3 < 7984 ^ 3 * s\n'Erdos41.OriginalCountingArithmetic.subset_fraction' depends on axioms: [propext, Quot.sound]\n",
+      "declarations": {
+        "Erdos41.OriginalCountingArithmetic.preceding": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "Erdos41.OriginalCountingArithmetic.counts": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "Erdos41.OriginalCountingArithmetic.cofinal_rank": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "Erdos41.OriginalCountingArithmetic.shifted_upper": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "Erdos41.OriginalCountingArithmetic.physical_width": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "Erdos41.OriginalCountingArithmetic.subset_fraction": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    "LastCountThreshold": {
+      "path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/LastCountThreshold.lean",
+      "sha256": "13198204ba2c1fa4d4a15f3ec161fd926263ceb7c184d58c3b91e3e033b6e099",
+      "gitBlob": "3be4fd2df35f7e0a248191b3f95935254e45a17f",
+      "pass": true,
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-Dexponentiation.threshold=262144",
+        "-o",
+        "LastCountThreshold.olean",
+        "LastCountThreshold.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Erdos41.LastCountThreshold.exists_iff' does not depend on any axioms\n'Erdos41.LastCountThreshold.window_iff' depends on axioms: [propext]\n'Erdos41.LastCountThreshold.eventual_iff' depends on axioms: [propext, Quot.sound]\n",
+      "objectBytes": 24680,
+      "seconds": 0.988,
+      "objectSHA256": "a662183be721e6a728cbdcd0409e7a634dcabf1607171f77010c836a0b00d6cc",
+      "signatureCommand": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SignatureLastCountThreshold.lean"
+      ],
+      "signatureExit": 0,
+      "elaboratedTypesAndAxioms": "@Erdos41.LastCountThreshold.exists_iff : ∀ {count last : Nat → Nat},\n  Erdos41.LastCountThreshold.Inverse count last →\n    ∀ (P : Nat → Nat → Prop),\n      (∀ (i x y : Nat), x ≤ y → P i x → P i y) →\n        ∀ (L : Nat), (∃ N, L ≤ N ∧ P (count N) N) ↔ ∃ i, L ≤ last i ∧ P i (last i)\n'Erdos41.LastCountThreshold.exists_iff' does not depend on any axioms\n@Erdos41.LastCountThreshold.window_iff : ∀ {count last : Nat → Nat},\n  Erdos41.LastCountThreshold.Inverse count last →\n    ∀ (P : Nat → Nat → Prop),\n      (∀ (i x y : Nat), x ≤ y → P i x → P i y) →\n        (∀ (i j x : Nat), i ≤ j → P j x → P i x) →\n          ∀ (L U : Nat), (∃ N, L ≤ N ∧ N ≤ U ∧ P (count N) N) ↔ ∃ i, L ≤ min U (last i) ∧ P i (min U (last i))\n'Erdos41.LastCountThreshold.window_iff' depends on axioms: [propext]\n@Erdos41.LastCountThreshold.eventual_iff : ∀ {count last : Nat → Nat},\n  Erdos41.LastCountThreshold.Inverse count last →\n    ∀ (P : Nat → Nat → Prop),\n      (∀ (i x y : Nat), 0 < x → x ≤ y → P i y → P i x) →\n        ((∃ N, ∀ (x : Nat), N ≤ x → P (count x) x) ↔ ∃ j, ∀ (i : Nat), j ≤ i → P i (last i))\n'Erdos41.LastCountThreshold.eventual_iff' depends on axioms: [propext, Quot.sound]\n",
+      "declarations": {
+        "Erdos41.LastCountThreshold.exists_iff": {
+          "printed": true,
+          "axioms": []
+        },
+        "Erdos41.LastCountThreshold.window_iff": {
+          "printed": true,
+          "axioms": [
+            "propext"
+          ]
+        },
+        "Erdos41.LastCountThreshold.eventual_iff": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    "IncreasingCount": {
+      "path": "research/lefttosolve/Erdos41.erdos_41/finite-packing/IncreasingCount.lean",
+      "sha256": "9a5ad67fe4f608a708687a0eeb4a73ca3892322930e48e5789c2de39955b04ef",
+      "gitBlob": "1df8d9cee233705b24b476252ff73bc77d1c6e5c",
+      "pass": true,
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-Dexponentiation.threshold=262144",
+        "-o",
+        "IncreasingCount.olean",
+        "IncreasingCount.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Erdos41.LastCountThreshold.fromSites_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.LastCountThreshold.inverse_fromSites' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "objectBytes": 36536,
+      "seconds": 2.128,
+      "objectSHA256": "c75809b00e02b833ac75e72725259cc0e4bfad5e36d379d5d39e3b73ea6b8c8c",
+      "signatureCommand": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SignatureIncreasingCount.lean"
+      ],
+      "signatureExit": 0,
+      "elaboratedTypesAndAxioms": "Erdos41.LastCountThreshold.fromSites_lt : ∀ (g : Nat → Nat),\n  (∀ (i j : Nat), i < j → g i < g j) → ∀ (N j : Nat), j < Erdos41.LastCountThreshold.fromSites g N ↔ g j < N\n'Erdos41.LastCountThreshold.fromSites_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\nErdos41.LastCountThreshold.inverse_fromSites : ∀ (g : Nat → Nat),\n  (∀ (i j : Nat), i < j → g i < g j) → Erdos41.LastCountThreshold.Inverse (Erdos41.LastCountThreshold.fromSites g) g\n'Erdos41.LastCountThreshold.inverse_fromSites' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "declarations": {
+        "Erdos41.LastCountThreshold.fromSites_lt": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "Erdos41.LastCountThreshold.inverse_fromSites": {
+          "printed": true,
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Explicit local pure-core self-check of the dedicated hosted runner on 3 pinned modules and 11 declarations. The actual original Mathlib targets are assigned to Actions run 47811167388."
+}
