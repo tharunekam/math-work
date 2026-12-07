@@ -1,0 +1,24 @@
+name: Reconcile verified Erdős 13 H1 merge
+on:
+  push:
+    branches: ['research/math-fleet/w9061563']
+    paths:
+      - '.github/workflows/w9061563-merge-receipt.yml'
+      - 'research/math-fleet/workers/w9061563/verification/reconcile_merge.py'
+permissions:
+  contents: write
+concurrency:
+  group: reconcile-erdos13-upper-half-w9061563
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Check the upstream proof and record a confirmed merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w9061563/verification/reconcile_merge.py
