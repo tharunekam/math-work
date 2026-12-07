@@ -1,0 +1,144 @@
+{
+  "modules": [
+    {
+      "name": "CrossOnlyRarity",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CrossOnlyRarity.lean",
+      "imports": [],
+      "blob": "acef0862eddb03b7bcee71ed87621da81088a065"
+    },
+    {
+      "name": "DihedralSpokes",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/DihedralSpokes.lean",
+      "imports": [],
+      "blob": "54fab376daed9657ddb1fd43af7118dfb7985647"
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "checkout": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "CollinearRare",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean",
+      "blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "FrequencyBudget",
+      "checkout": "fleet",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean",
+      "blob": "f058e82d8c5601ea009ea224acd46926295739e0",
+      "imports": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "CircleFourMeasurementCount",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-measurements/CircleFourMeasurementCount.lean",
+      "imports": [],
+      "blob": "ef1ccce334c7c347f87c989af885f03c2a3380c9"
+    },
+    {
+      "name": "CircleFourMeasurementFibre",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-measurements/CircleFourMeasurementFibre.lean",
+      "imports": [],
+      "blob": "a5bf5288a7887266e514db622b9828d6eed29155"
+    },
+    {
+      "name": "CircleRankCuts",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleRankCuts.lean",
+      "imports": [],
+      "blob": "0389a80d4a3f232458c2662895d569eb7d1cfeef"
+    },
+    {
+      "name": "CircleFourRankGeometry",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleFourRankGeometry.lean",
+      "imports": [
+        "CircleFourMeasurementFibre",
+        "CircleRankCuts"
+      ],
+      "blob": "68e61379d68727f8a974808cc2198865606f601a"
+    },
+    {
+      "name": "CircleFourCycle",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleFourCycle.lean",
+      "imports": [
+        "CircleFourRankGeometry"
+      ],
+      "blob": "5ba9ff74effd17218da37f71106e44c47441bd84"
+    },
+    {
+      "name": "CircleFourPack",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleFourPack.lean",
+      "imports": [
+        "CircleRankCuts",
+        "CircleFourMeasurementCount"
+      ],
+      "blob": "361c953453058babb3e4107c8e29bb6c18821bf0"
+    },
+    {
+      "name": "CircleFourPhysical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleFourPhysical.lean",
+      "imports": [
+        "CircleFourCycle",
+        "CircleFourPack"
+      ],
+      "blob": "b21cb68ab2e0b0a7f353cf491ccb2366175db561"
+    },
+    {
+      "name": "CircleFourPlane",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleFourPlane.lean",
+      "imports": [
+        "CircleFourPhysical"
+      ],
+      "blob": "cb037612f098982f2cc2d0330dd88550db9ac348"
+    },
+    {
+      "name": "CircleFourCanonical",
+      "checkout": "evidence",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/circle-four-physical/CircleFourCanonical.lean",
+      "imports": [
+        "CircleFourPlane",
+        "FrequencyBudget"
+      ],
+      "blob": "77a0f5b518e026e90e7719da4cc85d143146cbe9"
+    }
+  ],
+  "targets": [
+    "Erdos132.CrossOnlyRarity.ordered_relation",
+    "Erdos132.CrossOnlyRarity.distance",
+    "Erdos132.CircleFourMeasurements.mixed_count",
+    "Erdos132.CircleFourMeasurements.joint_short",
+    "Erdos132.CircleFourMeasurements.canonical_count",
+    "Erdos132.CircleFourMeasurements.eight_choices",
+    "Erdos132.CircleFourMeasurements.two_ranges",
+    "Erdos132.CircleFourMeasurements.normalized_fibre",
+    "Erdos132.CircleFourMeasurements.variation_of_cuts",
+    "Erdos132.CircleFourMeasurements.crossed_intervals",
+    "Erdos132.CircleFourMeasurements.circle_rank_variation",
+    "Erdos132.CircleFourMeasurements.full_cycle",
+    "Erdos132.CircleFourMeasurements.pack_ranks",
+    "Erdos132.CircleFourMeasurements.mixed_spectrum",
+    "Erdos132.CircleFourMeasurements.plane_spectrum",
+    "Erdos132.CircleFourMeasurements.ambient",
+    "Erdos132.CircleFourMeasurements.canonical_rare",
+    "Erdos132.CircleFourMeasurements.canonical_uniform",
+    "Erdos132.DihedralSpokes.two_centres",
+    "Erdos132.DihedralSpokes.same_radius"
+  ]
+}
