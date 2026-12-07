@@ -6,8 +6,9 @@ on:
       - .github/workflows/w101-two282-stock.yml
 permissions:
   contents: read
+  actions: write
 concurrency:
-  group: w101-two282-canonical-stock
+  group: w101-two282-lemma-only-stock
   cancel-in-progress: false
 jobs:
   official_two282:
@@ -17,13 +18,28 @@ jobs:
       BASE: b10fc742a331659b20d2ea250fd9f7ac866733b7
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
-      SOURCE_COMMIT: c67dbe0a435bb063669bd87653f50ee2524cddb4
+      SOURCE_COMMIT: 28e44bfa516ad5361bf2dd2ed341dc05caa4e816
       ELAN_HOME: ${{ github.workspace }}/elan
       OMA_FC: ${{ github.workspace }}/formal
       WS: ${{ github.workspace }}/canonical
       BC: ${{ github.workspace }}/batch
       CHECK_MEM: 6G
     steps:
+      - name: Retire the superseded private check if it is still queued
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          mkdir -p results
+          previous=47867680111
+          expected=391aabdaff912e1f6839b7d6dcae2f9e4f2a21e6
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$previous"
+          for check in 1 2; do
+            gh api "$endpoint" > "results/superseded-$check.json"
+            jq -e --arg head "$expected" '(.head_sha == $head) and (.status == "queued") and (.path == ".github/workflows/w101-two282-stock.yml")' "results/superseded-$check.json" > /dev/null || exit 0
+          done
+          gh api --method POST "$endpoint/cancel"
       - name: Read the exact two claimed source files and checker driver
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
