@@ -1,0 +1,9 @@
+function makeTape(n,offsets,expected,verbose=false){const table=[0,0,0,3,0,3,0,3,0,0,1,2,1,3,1,3,0,0,3,1,2,2,2,3,0,1,2,3],masks=[278,17333,9765,32125,321,17251,9814,32213,277];const w=60,cellMask=((1n<<60n)-1n)<<2n,S=14336,K=128,D=1+7*n,A=D-16,Q=offsets.reduce((s,i)=>s+(1n<<BigInt(i)),0n);let x=(Q<<2n)+BigInt(table[0]),p=0,ends=[x];for(let t=1;t<=A;t++){p=p===27?0:p+1;x=((x^((x<<1n)|(x<<2n)))&cellMask)|BigInt(table[p]);if(t%S===0)ends.push(x);}let stem=0n;for(let i=0;i<16;i++)if(masks[A===0?0:1+(A-1)%8]>>(i<8?i:8+(i-8)%7)&1)stem+=1n<<BigInt(i);let row=stem|((x>>2n)<<16n),z=row,b=[];for(let t=0;t<76;t++){b.push(Number(z&1n));z=(z>>1n)^(z|(z<<1n));}let hit=-1;for(let i=0;i<60;i++)if(!(D+i&1 ? b[16+i] : b[16+i]|b[14+i])){hit=i;break;}if(hit!==expected)throw Error("Physical cutoff mismatch "+hit);const blocks=[];for(let k=0;k+1<ends.length;k+=K){let len=Math.min(K,ends.length-k-1),data=0n;for(let i=len;i>=0;i--)data=(data<<64n)+ends[k+i];blocks.push({t:k*S,count:len,stride:S,start:ends[k].toString(),end:ends[k+len].toString(),packed:"0x"+data.toString(16)});}return {n,offsets,Q:Q.toString(),first:D+hit,excess:D+hit-7*(n+2+offsets.length),cut:D,A,w,expected,S,K,row:row.toString(),stem:Number(stem),atEnd:x.toString(),remaining:A%S,lastTime:Math.floor(A/S)*S,lastState:ends.at(-1).toString(),blocks};}
+const z=makeTape(7782043,[9,27],58);
+const fs=await import("node:fs");
+for(let i=0;i<z.blocks.length;i++){
+  const filename="W51TwoSegment"+String(i).padStart(2,"0")+".lean";
+  const source=fs.readFileSync(new URL(filename,import.meta.url),"utf8");
+  if(!source.includes(z.blocks[i].packed+"⟩"))throw Error("Wrong packed state in "+filename);
+}
+process.stdout.write(JSON.stringify({ticks:z.A,first_failed_test:z.first,excess:z.excess,sample:z.row,width:z.w,blocks:z.blocks.length},null,2)+"\n");
