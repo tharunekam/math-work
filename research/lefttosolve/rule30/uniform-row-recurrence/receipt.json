@@ -1,15 +1,21 @@
 {
   "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "dependency_base": "743110e335cbf67d7b79ff7827a3717f1b7a2f30",
+  "dependency_base": "9387cac280c15947880d1910f5d784807e7b97ce",
   "goal": "Finite-seed spatial recurrence research toward Rule30.centerColumn_frequency_half",
   "new_modules": [
-    "InPlaceGaps",
-    "BlankInterval",
-    "LocalExtrema",
-    "LocalEight",
-    "RightFrontIsolation",
-    "MeetingFronts",
-    "FiniteWhiteFiber"
+    "GapShapes",
+    "EarlySeparation",
+    "PaidNear",
+    "SpareFar",
+    "InteriorNineteen",
+    "NineteenRows",
+    "SingletonNineteen",
+    "LocalNineteen",
+    "GapWaiting",
+    "DoubleBoundary",
+    "FrontTail",
+    "VisibleGap",
+    "PaidVisibleGap"
   ],
   "modules": [
     {
@@ -347,6 +353,97 @@
       "source_sha256": "3bb07d6931e25dc0b918995f2e05e31fee8c1631ffedd51478b41d800afb8f2b",
       "stdout": "'Rule30WhiteFiber.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteFiber.white_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30WhiteFiber.first_black_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "audits": 3
+    },
+    {
+      "name": "GapShapes",
+      "path": "uniform-row-recurrence/GapShapes.lean",
+      "source_sha256": "ebc89e5b27fbe07943e3124a0d759a843058ea7d8893213bc34cc184a412c81c",
+      "stdout": "'Rule30GapBudget.shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30GapBudget.at_most_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 3
+    },
+    {
+      "name": "EarlySeparation",
+      "path": "uniform-row-recurrence/EarlySeparation.lean",
+      "source_sha256": "557f8022a5b83f764047408ddb6b3e7acd5bc9e8493f01860dceb16fa61d4133",
+      "stdout": "'Rule30ArrivalSeparation.marker' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30ArrivalSeparation.spaced' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "PaidNear",
+      "path": "uniform-row-recurrence/PaidNear.lean",
+      "source_sha256": "0d8c329a23192584cd9c9cec4470d1eb067348e94627d9f0e488c58e36cea64e",
+      "stdout": "'Rule30DisjointCharges.partition' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30DisjointCharges.near' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "SpareFar",
+      "path": "uniform-row-recurrence/SpareFar.lean",
+      "source_sha256": "adefa385ca99fe619e946a412ae774132e450e040f3d8da1d55b54181c0eae43",
+      "stdout": "'Rule30DisjointCharges.unreserved' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30DisjointCharges.long_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "InteriorNineteen",
+      "path": "uniform-row-recurrence/InteriorNineteen.lean",
+      "source_sha256": "3174d25a04ead9a89cb5ec182cf0a9f16bbbf77ceddba93878c7d7869d00ae9a",
+      "stdout": "'Rule30DisjointCharges.interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "NineteenRows",
+      "path": "uniform-row-recurrence/NineteenRows.lean",
+      "source_sha256": "23190f276d26c701e38ba1e5c50974fdede866b155842ea3b164320e8404dcee",
+      "stdout": "'Rule30DisjointCharges.finite_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "SingletonNineteen",
+      "path": "uniform-row-recurrence/SingletonNineteen.lean",
+      "source_sha256": "39e4d60e6b2b5fa808ab6237c1ba726a048d4058aba1127be430767e46f6989b",
+      "stdout": "'Rule30DisjointCharges.singleton_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "LocalNineteen",
+      "path": "uniform-row-recurrence/LocalNineteen.lean",
+      "source_sha256": "3ef7a5b1afe9e68c2b0ab00a11c6312951f7602a0de6d8841d9c67a56bb0be9e",
+      "stdout": "'Rule30DisjointCharges.clipped_nineteen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule30DisjointCharges.six_exceptions' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "GapWaiting",
+      "path": "uniform-row-recurrence/GapWaiting.lean",
+      "source_sha256": "9f98b406345bc4adf5fc9fe3adddcb5f4f1f6ef9b88b4c1bea1d69099ef66f40",
+      "stdout": "'Rule30GapWaiting.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "DoubleBoundary",
+      "path": "uniform-row-recurrence/DoubleBoundary.lean",
+      "source_sha256": "77425eaa5106a299cb04d005c166af52c28e6030293b57dea44125dc2b0782d7",
+      "stdout": "'Rule30DoubleBoundary.sharp_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "FrontTail",
+      "path": "uniform-row-recurrence/FrontTail.lean",
+      "source_sha256": "97993ffcb06c045f470b2eedc4651dc1fc7f6b191ed3f47f06f4d5072bceef78",
+      "stdout": "'Rule30Leading.tail_transfer' depends on axioms: [propext, Quot.sound]\n'Rule30Leading.tail_census' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 2
+    },
+    {
+      "name": "VisibleGap",
+      "path": "uniform-row-recurrence/VisibleGap.lean",
+      "source_sha256": "451a502f5485d2d50f2000bc67fe747b87d9b3eaf1c060b9ab599b7629df5154",
+      "stdout": "'Rule30DisjointCharges.visible_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
+    },
+    {
+      "name": "PaidVisibleGap",
+      "path": "uniform-row-recurrence/PaidVisibleGap.lean",
+      "source_sha256": "d1fba61bbc1d65c1cc07927ed9f80a071ff8c57cebc6b2eeadcd1d80e25c7d19",
+      "stdout": "'Rule30DisjointCharges.paid_visible' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "audits": 1
     }
   ]
 }
