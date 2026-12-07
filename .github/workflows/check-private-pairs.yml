@@ -1,0 +1,18 @@
+name: Check Erdős 552 private-pair grid and parity
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061569
+    paths:
+      - research/math-fleet/workers/w9061569/regular/PrivatePairs.lean
+      - .github/workflows/check-private-pairs.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/check-leave.yml
+    with:
+      module: PrivatePairs
