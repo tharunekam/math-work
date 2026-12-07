@@ -140,11 +140,8 @@ theorem old_in {A : Finset ℂ} (core : grid 14⊆A) : O⊆(palette A).image Com
   rw [e]
   push_cast <;> ring
 
-theorem angular_in {A : Finset ℂ} (core : grid 14⊆A) (v : Bool) (k : ℕ) (b : ℝ)
-    (site : direction v k*(b:ℂ)∈A) (out : direction v k*(b:ℂ)∉grid 14) :
-    P v b⊆(palette A).image Complex.re := by
-  intro d hd
-  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hd
+theorem angular_value (v : Bool) (k : ℕ) (b : ℝ) (i : Index v) :
+    ∃x∈grid 14,sqd (direction v k*(b:ℂ)) x=(spokeLength v b i.val:ℂ) := by
   let r := direction v k
   let t := direction v i.val
   have ur := unit_of_root (by decide : 28≠0) ((mem_grid (by decide : 0<28)).mp (dir_root v k))
@@ -153,7 +150,7 @@ theorem angular_in {A : Finset ℂ} (core : grid 14⊆A) (v : Bool) (k : ℕ) (b
     change omega28^(2*k+bit v)*omega28^(2*i.val+bit v)∈grid 14
     rw [←pow_add,show (2*k+bit v)+(2*i.val+bit v)=2*(k+i.val+bit v) by omega]
     exact even_root _
-  apply projected_mem site (core rt) (fun e => out (e.symm ▸ rt))
+  refine ⟨r*t,rt,?_⟩
   have iso : dist (r*(b:ℂ)) (r*t)=dist (b:ℂ) t := by
     rw [dist_eq_norm,←mul_sub,norm_mul,ur,one_mul,dist_eq_norm]
   change (((dist (r*(b:ℂ)) (r*t))^2:ℝ):ℂ)=(spokeLength v b i.val:ℂ)
@@ -167,10 +164,28 @@ theorem angular_in {A : Finset ℂ} (core : grid 14⊆A) (v : Bool) (k : ℕ) (b
   push_cast at e
   linear_combination -(b:ℂ)*e
 
+theorem angular_in {A : Finset ℂ} (core : grid 14⊆A) (v : Bool) (k : ℕ) (b : ℝ)
+    (site : direction v k*(b:ℂ)∈A) (out : direction v k*(b:ℂ)∉grid 14) :
+    P v b⊆(palette A).image Complex.re := by
+  intro d hd
+  obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hd
+  obtain ⟨x,hx,e⟩ := angular_value v k b i
+  exact projected_mem site (core hx) (fun h => out (h.symm ▸ hx)) e
+
+theorem old_witness {d : ℝ} (hd : d∈O) : ∃u∈grid 14,∃v∈grid 14,u≠v ∧ (dist u v)^2=d := by
+  have h := old_in (A:=grid 14) (fun _ h => h) hd
+  obtain ⟨q,hq,e⟩ := Finset.mem_image.mp h
+  obtain ⟨⟨u,v⟩,off,rfl⟩ := Finset.mem_image.mp hq
+  obtain ⟨ug,vg,ne⟩ := Finset.mem_offDiag.mp off
+  exact ⟨u,ug,v,vg,ne,e⟩
+
+
 #print axioms prim14
 #print axioms trace_code
 #print axioms grid_indices
 #print axioms old_in
+#print axioms angular_value
 #print axioms angular_in
+#print axioms old_witness
 
 end Erdos132.RegularFourteenPhysicalRows
