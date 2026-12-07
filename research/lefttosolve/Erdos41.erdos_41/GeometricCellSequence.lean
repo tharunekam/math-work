@@ -1,5 +1,6 @@
 module
 prelude
+public import Init.Data.Int.OfNat
 public import FirstCellTelescope
 public import SignedCellSequence
 
