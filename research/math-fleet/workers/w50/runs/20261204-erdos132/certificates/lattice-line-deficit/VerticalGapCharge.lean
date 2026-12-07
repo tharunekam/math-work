@@ -35,8 +35,8 @@ private theorem charge_unique {t v q : ℝ} (positive : 0<v) {e f : Edge}
   have side := congrArg Prod.snd same
   change (if e.1.2≤t then e.1 else e.2)=(if f.1.2≤t then f.1 else f.2) at site
   change decide (0≤dx e)=decide (0≤dx f) at side
-  have shift : e.2.1-e.1.1=f.2.1-f.1.1 :=
-    shift_unique (by linarith only [es,fs]) side
+  have equalSq : (dx e)^2=(dx f)^2 := add_right_cancel (es.trans fs.symm)
+  have shift : e.2.1-e.1.1=f.2.1-f.1.1 := shift_unique equalSq side
   by_cases x : e.1.2≤t <;> by_cases y : f.1.2≤t
   · rw [if_pos x,if_pos y] at site
     have sx : e.1.1=f.1.1 := congrArg Prod.fst site
