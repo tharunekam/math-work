@@ -16,7 +16,7 @@ def GapMultiplicity (P : Nat → Prop) (g : Nat) : Prop :=
 theorem gap_one {P : Nat → Prop} (B : Unique P) : GapMultiplicity P 1 := by
   intro d positive starts clean supported
   cases starts with
-  | nil => decide
+  | nil => exact Nat.zero_le _
   | cons a tail =>
     cases tail with
     | nil => decide
@@ -27,7 +27,7 @@ theorem gap_one {P : Nat → Prop} (B : Unique P) : GapMultiplicity P 1 := by
         (by simpa only [Nat.add_zero] using ha.1) ha.2
         (by simpa only [Nat.add_zero] using hb.1) hb.2
       have eq : a=b := by omega
-      have repeated : a∈b::more := eq.symm ▸ List.Mem.head more
+      have repeated : a∈b::more := by rw [eq]; exact .head _
       exact False.elim ((List.nodup_cons.mp clean).1 repeated)
 
 abbrev Exterior := Nat × Nat

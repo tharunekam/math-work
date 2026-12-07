@@ -29,7 +29,7 @@ theorem append_value (base : Nat) (u v : List Nat) :
 
 theorem bounded (base : Nat) (w : List Nat) (good : Digits base w) : value base w<base^w.length := by
   induction w with
-  | nil => decide
+  | nil => simp [value]
   | cons d ds ih =>
     have digit := good d (.head _)
     have tail := ih (fun x hx => good x (.tail _ hx))

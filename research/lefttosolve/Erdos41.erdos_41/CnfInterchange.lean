@@ -20,7 +20,7 @@ inductive Derives {ν : Type} (G : Grammar ν) : ν → List Nat → Prop where
 
 theorem nonempty {ν : Type} {G : Grammar ν} {x w} (d : Derives G x w) : 0<w.length := by
   induction d with
-  | leaf => decide
+  | leaf => exact Nat.zero_lt_succ _
   | join _ _ _ ih _ =>
     simp only [List.length_append]
     omega
