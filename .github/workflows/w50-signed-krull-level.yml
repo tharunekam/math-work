@@ -4,7 +4,7 @@ on:
     branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
     paths:
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.lean'
-      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/QuadraticSign*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Quadratic*.lean'
       - '.github/workflows/w50-signed-krull-level.yml'
   workflow_dispatch:
 permissions:
@@ -59,8 +59,8 @@ jobs:
           export LEAN_PATH="$PWD:$LEAN_PATH"
           lean --version | tee version.txt
           git rev-parse HEAD > source-commit.txt
-          sha256sum SignedValuationLevel.lean SignedKrullLevel.lean SignedColorCapacity.lean SignedValuationDomination.lean SignedActualGrades.lean SignedEquilateral.lean SignedTripleCapacity.lean SignedParentCounts.lean SignedBankLabels.lean SignedRichParent.lean QuadraticSignDenominator.lean QuadraticSignMap.lean QuadraticSignRational.lean QuadraticSignPhysical.lean QuadraticSignMetric.lean QuadraticSignSimilarity.lean > source-sha256.txt
-          for name in SignedValuationLevel SignedKrullLevel SignedColorCapacity SignedValuationDomination SignedActualGrades SignedEquilateral SignedTripleCapacity SignedParentCounts SignedBankLabels SignedRichParent QuadraticSignDenominator QuadraticSignMap QuadraticSignRational QuadraticSignPhysical QuadraticSignMetric QuadraticSignSimilarity; do
+          sha256sum SignedValuationLevel.lean SignedKrullLevel.lean SignedColorCapacity.lean SignedValuationDomination.lean SignedActualGrades.lean SignedEquilateral.lean SignedTripleCapacity.lean SignedParentCounts.lean SignedBankLabels.lean SignedRichParent.lean QuadraticSignDenominator.lean QuadraticSignMap.lean QuadraticSignRational.lean QuadraticSignPhysical.lean QuadraticSignMetric.lean QuadraticSignSimilarity.lean QuadraticInertiaSign.lean > source-sha256.txt
+          for name in SignedValuationLevel SignedKrullLevel SignedColorCapacity SignedValuationDomination SignedActualGrades SignedEquilateral SignedTripleCapacity SignedParentCounts SignedBankLabels SignedRichParent QuadraticSignDenominator QuadraticSignMap QuadraticSignRational QuadraticSignPhysical QuadraticSignMetric QuadraticSignSimilarity QuadraticInertiaSign; do
             lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; exit 1; }
             cat "$name.log"
             if grep -E 'sorryAx|warning:|error:' "$name.log"; then exit 1; fi
@@ -81,13 +81,14 @@ jobs:
           grep -F 'Erdos132.QuadraticSignPhysical.from_sites' QuadraticSignPhysical.log
           grep -F 'Erdos132.QuadraticSignMetric.normalized_signed' QuadraticSignMetric.log
           grep -F 'Erdos132.QuadraticSignSimilarity.signed' QuadraticSignSimilarity.log
-          sha256sum Signed*.olean QuadraticSign*.olean > object-sha256.txt
+          grep -F 'Erdos132.QuadraticInertiaSign.signed' QuadraticInertiaSign.log
+          sha256sum Signed*.olean Quadratic*.olean > object-sha256.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: signed-krull-level
           path: |
-            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/QuadraticSign*
+            evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Quadratic*
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.lean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.olean
             evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/Signed*.log
