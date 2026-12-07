@@ -70,5 +70,12 @@ function auditThreeTest(){
  return{widths:[1,9],period_multipliers:[1,5],warmup_counts:[0,8],wall_codes:8,exact_full_powerset_checks:checks,containments:containment,observed_rejections:ambiguous,observed_acceptances:checks-ambiguous};
 }
 
-const result={torus:auditTorus(),temporal_pairs:auditWhiteRigidity(11),three_cycle_powers:auditThreeTest()};
+const {readFileSync}=await import("node:fs");
+const {createHash}=await import("node:crypto");
+const pinned=readFileSync(process.argv[2],"utf8");
+if(createHash("sha256").update(pinned).digest("hex")!=="d49ed8342f9810711266d0be6ba75ccfde1d85e8eda7ecdabea1c4dabdc3b1de")throw Error("unexpected sponsor ether source");
+const rows=JSON.parse(pinned.split("def ether3Table : List (List Bool) :=")[1].split("/--")[0].trim());
+const witness=auditTorus();
+for(let x=0;x<12;x++)for(let t=0;t<3;t++)if(rows[(x+9)%12][t]!==!!(witness.columns[x]>>t&1))throw Error("sponsor ether alignment mismatch");
+const result={torus:witness,temporal_pairs:auditWhiteRigidity(11),three_cycle_powers:auditThreeTest()};
 console.log(JSON.stringify(result,null,2));

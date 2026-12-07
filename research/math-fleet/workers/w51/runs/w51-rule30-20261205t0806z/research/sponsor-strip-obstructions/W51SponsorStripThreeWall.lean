@@ -1,50 +1,31 @@
 import W51SponsorStripTorus
+import Ruliology.CellularAutomata.Rule30EtherThree
 
-/-! A three-time, twelve-space Rule 30 torus supplies two incompatible
-right neighbors for every nonconstant three-letter wall word. -/
+/-! The sponsor's period-three ether supplies two incompatible right neighbors
+for every nonconstant three-letter wall word. The independent enumeration
+was translated nine spatial cells, giving exactly ether3 (x+9) t. The
+published rule, period, and alignment theorem are used directly below. -/
 namespace W51.SponsorStripThreeWall
 
 open Ruliology.CellularAutomata
-open Rule30Jen Rule30StripCertificates
+open Rule30Jen Rule30StripCertificates Rule30EtherThree
 open W51.SponsorStripTorus
-
-private def col : Nat → Nat
-  | 0 => 1 | 1 => 5 | 2 => 6 | 3 => 4 | 4 => 4 | 5 => 6
-  | 6 => 3 | 7 => 2 | 8 => 2 | 9 => 3 | 10 => 5 | 11 => 1
-  | _ => 0
-
-private def torus (t x : Nat) := (col (x%12)).testBit (t%3)
-
-private theorem table :
-    ∀ t : Fin 3, ∀ x : Fin 12,
-      torus (t.val+1) (x.val+1) =
-        rule (torus t.val x.val) (torus t.val (x.val+1)) (torus t.val (x.val+2)) :=
-  by decide +kernel
-
-private theorem torus_step (t x : Nat) :
-    torus (t+1) (x+1) = rule (torus t x) (torus t (x+1)) (torus t (x+2)) := by
-  have law := table ⟨t%3,by omega⟩ ⟨x%12,by omega⟩
-  change torus (t%3+1) (x%12+1) =
-    rule (torus (t%3) (x%12)) (torus (t%3) (x%12+1)) (torus (t%3) (x%12+2)) at law
-  simpa only [torus,Nat.mod_mod,show (t%3+1)%3=(t+1)%3 by omega,
-    show (x%12+1)%12=(x+1)%12 by omega,show (x%12+2)%12=(x+2)%12 by omega] using law
 
 /-- The three successive wall letters, from low to high bits. -/
 def word (q : Nat) : List Bool := [q.testBit 0,q.testBit 1,q.testBit 2]
 
-private def background (x q : Nat) (matching : col (x%12) = q) : Background (word q) where
-  bit t i := torus t (x+i)
+private def background (x q : Nat) (matching : aligned3 (word q) (x+9) 0 = true) :
+    Background (word q) where
+  bit t i := ether3 ((x+9)+i) t
   step t i := by
-    simpa only [Nat.add_assoc] using torus_step t (x+i)
-  period t i := by
-    change torus (t+3) (x+i) = torus t (x+i)
-    unfold torus
-    rw [show (t+3)%3=t%3 by omega]
+    have orbit := ether3_rule ((x+9)+(i+1)) t
+    have left : ether3 (((x+9)+(i+1))+11) t = ether3 ((x+9)+i) t := ether3_congr (by omega) rfl
+    rw [left] at orbit
+    exact orbit
+  period t i := ether3_period ((x+9)+i) t
   wall t ht := by
-    change t<3 at ht
-    change (col (x%12)).testBit (t%3) = (word q).getD t false
-    rw [matching]
-    rcases (show t=0 ∨ t=1 ∨ t=2 by omega) with h|h|h <;> subst t <;> rfl
+    change ether3 (x+9) t = (word q).getD t false
+    simpa only [Nat.add_zero,wordAt3,Nat.mod_eq_of_lt (show t<3 from ht)] using aligned3_spec matching t
 
 private def first : Nat → Nat
   | 1 => 0 | 2 => 7 | 3 => 6 | 4 => 3 | 5 => 1 | 6 => 2 | _ => 0
@@ -57,9 +38,10 @@ private def phase : Nat → Nat
 
 private theorem collisions :
     ∀ v : Fin 8, 0<v.val → v.val<7 →
-      col (first v.val % 12) = v.val ∧ col (second v.val % 12) = v.val ∧
+      aligned3 (word v.val) (first v.val+9) 0 = true ∧
+      aligned3 (word v.val) (second v.val+9) 0 = true ∧
       phase v.val < 3 ∧ (word v.val).getD (phase v.val) false = false ∧
-      torus (phase v.val) (first v.val + 1) ≠ torus (phase v.val) (second v.val + 1) :=
+      ether3 ((first v.val+9)+1) (phase v.val) ≠ ether3 ((second v.val+9)+1) (phase v.val) :=
   by decide +kernel
 
 theorem no_certificate_at_code (q : Nat) (nonzero : 0<q) (notSeven : q<7)

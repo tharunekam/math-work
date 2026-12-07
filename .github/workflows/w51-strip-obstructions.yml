@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: w51-cyclic-strip-obstructions
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   kernel:
     runs-on: ubuntu-24.04
@@ -44,7 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/audit.mjs | tee obstruction-receipt/temporal-pairs.json
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/audit.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30EtherThree.lean | tee obstruction-receipt/temporal-pairs.json
           node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-seeds/symbolic-census.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30LongRunTails.lean | tee obstruction-receipt/cones.json
       - name: Check the original Lean sources, raw diagnostics, and declared axioms
         run: python3 -X utf8 -I research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/check.py . research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions sponsor obstruction-receipt
