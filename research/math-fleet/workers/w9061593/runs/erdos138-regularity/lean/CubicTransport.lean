@@ -45,6 +45,6 @@ theorem registered_cube_three (P : ℕ) (f : ZMod (P+1) → ℝ) :
   apply sum_congr rfl
   intro c _
   simp only [booleanCube_succ,booleanCube_zero]
-  simp [mul_assoc,mul_comm,mul_left_comm]
+  simp [mul_comm,mul_left_comm]
 
 end E138Regularity.Cubic
