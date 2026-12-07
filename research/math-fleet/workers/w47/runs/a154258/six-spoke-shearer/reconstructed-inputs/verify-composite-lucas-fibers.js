@@ -82,4 +82,4 @@ function checkPartition(C,S,phase,free,block,dual){
 }
 
 module.exports={makePairRing,evenOrdinaryTest,auditOrdinaryTest,cliqueMax,checkPartition};
-if(require.main===module){const fs=require("node:fs"),path=require("node:path"),read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8")),summary=read("composite-2139-source.json"),C=BigInt(summary.residual);for(const n of process.argv.slice(2)){const z=read(n);for(const dual of [false,true]){const r=checkPartition(C,z.support,z.phase,z.free,z.block,dual);if(JSON.stringify(r)!==JSON.stringify(z))throw Error("replay mismatch "+n);}console.log(n,z.cap,z.new_factors);}}
+if(require.main===module){const fs=require("node:fs"),path=require("node:path"),read=f=>JSON.parse(fs.readFileSync(path.join(__dirname,f),"utf8")),summary=read("composite-2139-source.json"),C=BigInt(summary.residual);for(const n of process.argv.slice(2)){const z=read(n);for(const dual of [false,true]){const r=checkPartition(C,z.support,z.phase,z.free,z.block,dual);const {methods,modulus,...expected}=z;if(modulus!==String(C)||JSON.stringify(r)!==JSON.stringify(expected))throw Error("replay mismatch "+n);}console.log(n,z.cap,z.new_factors);}}
