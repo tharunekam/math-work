@@ -7,7 +7,6 @@ open Erdos132.FieldTables.CatalogueWord (GlobalRootExcluded word)
 open Signature Signature.Data Leaves
 set_option maxHeartbeats 0
 set_option maxRecDepth 300000
-set_option maxMemory 5500
 
 private def mask5469 (a b : Fin pool5469.length) : Nat :=
   [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0].getD (a.val*6+b.val) 0

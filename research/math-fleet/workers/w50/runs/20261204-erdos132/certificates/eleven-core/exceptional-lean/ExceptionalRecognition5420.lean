@@ -3,7 +3,6 @@ namespace Erdos132.FieldTables.Exceptional.Signature.Data
 open Erdos132.FieldTables.Exceptional.Signature
 set_option maxRecDepth 500000
 set_option maxHeartbeats 0
-set_option maxMemory 5500
 
 theorem checked_5420_0 : within scores6 word5420 (0 : Fin 6) (accepted5420 0) 0 1024=true := by decide +kernel
 #print axioms checked_5420_0
