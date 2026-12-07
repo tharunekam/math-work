@@ -1,0 +1,129 @@
+name: Prove the exact 40-site maximum for the full 53/59 exterior class
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/wide/width84/sharp-53-59/**'
+      - '.github/workflows/w382-sharp-exterior5359.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/sparse-midpoint
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/wide/width84
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/wide/width84/physical-53-59/setup
+      - run: node current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/write-sources.mjs sharp-generated
+      - run: node current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/incidence.mjs
+      - run: python3 current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/kernel.py core 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sharp5359-core-${{ github.sha }}
+          path: sharp-core-0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: failed-sharp5359-core-${{ github.sha }}
+          path: |
+            build/*.log
+            build/*.command
+            build/AuditSharp5359*.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
+  proof:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/sparse-midpoint
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/wide/width84
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/wide/width84/physical-53-59/setup
+      - run: node current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/write-sources.mjs sharp-generated
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sharp5359-core-${{ github.sha }}
+          path: common
+      - run: cp common/*.olean build/
+      - run: python3 current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/kernel.py part ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sharp5359-part-${{ matrix.lane }}-${{ github.sha }}
+          path: sharp-part-${{ matrix.lane }}
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: failed-sharp5359-part-${{ matrix.lane }}-${{ github.sha }}
+          path: |
+            build/*.log
+            build/*.command
+            build/AuditSharp5359*.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
+  join:
+    needs: proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w382/census/sparse-midpoint
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/wide/width84
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/wide/width84/physical-53-59/setup
+      - run: node current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/write-sources.mjs sharp-generated
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: sharp5359-core-${{ github.sha }}
+          path: common
+      - run: cp common/*.olean build/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: sharp5359-part-*-${{ github.sha }}
+          path: parts
+      - run: find parts -name '*.olean' -exec cp '{}' build/ \;
+      - run: python3 current/research/math-fleet/workers/w382/wide/width84/sharp-53-59/kernel.py join 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sharp5359-exact-upper-and-attainment-${{ github.sha }}
+          path: sharp-join-0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: failed-sharp5359-join-${{ github.sha }}
+          path: |
+            build/*.log
+            build/*.command
+            build/AuditSharp5359*.jsonl
+          if-no-files-found: ignore
+          retention-days: 14
