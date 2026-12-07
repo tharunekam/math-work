@@ -1,0 +1,19 @@
+function envelope(k,w,extended=true){
+const n=14,all=16383,pop=k.count,degree=new Uint8Array(16),mu=Array.from(degree,()=>new Int8Array(16)),ordinary=[];
+for(let p=0;p<w.length;p++)if(w[p]){const[a,b,c]=k.points[p];for(const i of [a,b,c])degree[i]++;for(const [i,j] of [[a,b],[a,c],[b,c]]){mu[i][j]++;mu[j][i]++;}if(a>=2)ordinary.push([a-2,b-2,c-2]);}
+const common=Array.from({length:14},(_,i)=>Boolean(w[k.index[3|(1<<(i+2))]]));if(common.filter(x=>x).length!==11)throw Error('input codegree');
+const quota=common.map(x=>x?80:82),rootCap=common.map(x=>x?2:4),eps=new Int8Array(14),counts={profiles:0,initial:0,rows:0,total:0,triangles:0,feasible:0},flag={};
+for(let ey=0;ey<=3;ey++){const groups=[];for(let q=0;q<=all;q++)if(pop[q]===9+ey||pop[q]===10+ey)groups.push(q);
+function visit(){counts.profiles++;const pos=new Uint16Array(n),two=new Uint16Array(n);for(let i=0;i<n;i++)for(let j=0;j<i;j++){const c=(common[i]||common[j]?10:9)+eps[i]+eps[j]-mu[i+2][j+2];if(c<0)return false;if(c>0){pos[i]|=1<<j;pos[j]|=1<<i;}if(c>1){two[i]|=1<<j;two[j]|=1<<i;}}
+const need=new Int8Array(n);let forced=0;for(let i=0;i<n;i++){need[i]=quota[i]+eps[i]-degree[i+2]-rootCap[i]-pop[pos[i]];if(need[i]>pop[two[i]]){if(need[i]>pop[two[i]]+1)return false;forced|=1<<i;}}counts.initial++;
+for(const q of groups){if((q&forced)!==forced)continue;const complement=all^q,qr=10+ey-pop[q];let ok=true;for(let h=q;h;h&=h-1){const i=31-Math.clz32(h&-h);if(pop[two[i]&complement]<need[i]-1){ok=false;break;}}if(!ok)continue;counts.rows++;
+let rowSum=0,rootsMax=0,rootsMin=0,card=0;const slack=new Int8Array(n),cap=Array.from(slack,()=>new Int8Array(n));for(let i=0;i<n;i++){const qi=q>>i&1,wanted=quota[i]+eps[i]-degree[i+2]-qi,rc=rootCap[i]-(qi&&qr&&!common[i]?1:0),available=pop[pos[i]]+pop[two[i]&(qi?complement:all)];rootsMax+=rc;rootsMin+=Math.max(0,wanted-available);card+=available;rowSum+=wanted;slack[i]=available+rc-wanted;if(slack[i]<0){ok=false;break;}}if(!ok)continue;
+const rootEdges=276-2*ey-rowSum,lost=(card>>1)-(rowSum-138+ey);if(rootEdges>rootsMax||rootEdges<Math.max(rootsMin,156-degree[0]-degree[1]-qr)||lost<0)continue;counts.total++;
+for(let i=0;i<n;i++)for(let j=0;j<i;j++)cap[i][j]=cap[j][i]=(pos[i]>>j&1)+(((q>>i)&(q>>j)&1)?0:two[i]>>j&1);const used=new Uint8Array(196),endLoss=new Uint8Array(n);let loss=0;
+for(const[a,b,c] of ordinary){const u=cap[a][b],v=cap[b][c],z=cap[a][c],d=u+v+z-4;if(d<=0)continue;const x=Math.min(u,slack[a],slack[b]),y=Math.min(v,slack[b],slack[c]),h=Math.min(z,slack[a],slack[c]);if(x+y+h<d){ok=false;break;}
+for(const[i,j,lb] of [[a,b,d-(extended?Math.min(y+h,slack[c]):y+h)],[b,c,d-(extended?Math.min(x+h,slack[a]):x+h)],[a,c,d-(extended?Math.min(x+y,slack[b]):x+y)]]){let prev=used[i*n+j];if(lb>prev){const diff=lb-prev;used[i*n+j]=lb;endLoss[i]+=diff;endLoss[j]+=diff;loss+=diff;if(endLoss[i]>slack[i]||endLoss[j]>slack[j]||loss>lost){ok=false;break;}}}if(!ok)break;}if(!ok)continue;counts.triangles++;
+if(extended){const remaining=ordinary.map(([a,b,c])=>{const ids=[a*n+b,a*n+c,b*n+c];return [ids,cap[a][b]+cap[a][c]+cap[b][c]-4-ids.reduce((s,e)=>s+used[e],0)];}).filter(([_,x])=>x>0);const covered=new Uint8Array(n*n);let lower=loss;for(let jj=2;jj>=1;jj--)for(const[ids,d]of remaining)if(d===jj){const eligible=ids.filter(e=>{const i=Math.floor(e/n),j=e%n;return cap[i][j]>used[e]&&endLoss[i]<slack[i]&&endLoss[j]<slack[j];});if(!eligible.length){ok=false;break;}if(!eligible.some(e=>covered[e])){lower+=d;for(const e of eligible)covered[e]=1;}}if(!ok||lower>lost)continue;}
+counts.feasible++;flag.ey=ey;flag.eps=Array.from(eps);flag.q=q;return true;}return false;}
+function assign(i,budget){if(i===14)return visit();for(let v=0;v<=budget;v++){eps[i]=v;if(assign(i+1,budget-v))return true;}return false;}
+if(assign(0,3-ey))return {counts,flag};}return {counts,flag:null};}
+module.exports={envelope};
