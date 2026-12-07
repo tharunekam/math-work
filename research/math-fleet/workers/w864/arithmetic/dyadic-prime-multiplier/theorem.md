@@ -33,3 +33,7 @@ To reproduce from this directory run `python3 check.py`. Determining which divis
 ## Extension through order 1024
 
 A further complete prime-certificate and divisor calculation excludes every positive multiple of eight whose fourth power plus one divides 3¹⁰²⁴ − 1. Its 2,097,152 eligible odd divisors include 255 congruent to 1 and 258 congruent to 4097 modulo 65536. None is a positive multiple of eight raised to the fourth power plus one. A Fermat pass of order 512 or 1024 needs 8 ∣ k, so this rules out these two orders for every k. For k = 8ℓ with ℓ an odd prime the only remaining possible orders are precisely the candidates 2048 and 4096. [Independent replay](cunningham-1024/replay.py) · [Receipt](cunningham-1024/receipt.json)
+
+## A witness yields a factor of a specific composite integer
+
+A positive multiple of eight with k⁴ + 1 dividing 3⁴⁰⁹⁶ − 1 must split one of the explicitly identified 466- and 963-digit composite cofactors by taking its gcd with the modulus. In the order-2048 case the 466-digit cofactor alone must split. The exhaustive paired-residue verification keeps each cofactor whole or omits it, accounts for 268,435,456 block products, and tests all 65,536 surviving fourth-power candidates. The partially factored layers leave proper subfactors open. [Proof and cofactors](cunningham-4096/README.md) · [Exact receipt](cunningham-4096/receipt.json)
