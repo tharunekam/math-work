@@ -1,0 +1,5 @@
+export function validateLimbReads(encoded){const bins=encoded.bytes;function compile(bytes){const limbs=[];for(let i=0;i<bytes.length;i+=1024){const chunk=bytes.slice(i,i+1024);let s='';for(let j=chunk.length-1;j>=0;j--)s+=chunk[j].toString(16).padStart(2,'0');limbs.push(BigInt('0x'+s));}return limbs;}
+ function get(a,p,w){let r=0n;for(let j=0;j<w;j++){if((a[(p+j)>>3]??0)&(1<<((p+j)&7)))r|=1n<<BigInt(j);}return r;}
+ function check(name,num,width){const ar=bins[name],limbs=compile(ar);let crossings=0,tested=0;for(let x=0;x<num;x++){let p=width*x,j=Math.floor(p/8192),off=p%8192,low=(limbs[j]??0n)>>BigInt(off);let val=off+width<=8192?low:low|((limbs[j+1]??0n)<<BigInt(8192-off));val&=(1n<<BigInt(width))-1n;if(get(ar,p,width)!==val)throw Error('word boundary '+name+' '+x);if(off+width>8192)crossings++;tested++;}return {name,width,tested,crossings};}
+ return [check('tags',encoded.nodes,5),check('entries',encoded.masks,30),...['first','middle','last'].map((n,i)=>check(n,encoded.fields[i].cardinality,encoded.fields[i].width))];
+}

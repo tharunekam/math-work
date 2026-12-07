@@ -1,0 +1,82 @@
+{
+  "scope": "Cryptographic verification of immutable signed manifests. Queue states and sequence numbers are separate fields in the retrieved production responses.",
+  "raw_source_commit": "c4a15b77dfdc77ed4e3078a04c11c80855c7edde",
+  "raw_paths": [
+    "research/math-fleet/workers/w843/publication/recovery-47759615804/w241-w141.raw",
+    "research/math-fleet/workers/w843/publication/recovery-47759615804/w402.raw"
+  ],
+  "source_receipt_run": 47759615804,
+  "source_receipt_job": 146430796621,
+  "assertions": {
+    "modular_exponentiation": "Exact RSA public operation followed by strict 2048-bit PKCS#1 v1.5 SHA-512 DigestInfo byte comparison",
+    "message_binding": "SSHSIG || SSH strings namespace, reserved, hash algorithm, and SHA-512(manifest)",
+    "sha512_positive_vectors": [
+      "empty",
+      "abc"
+    ],
+    "altered_manifest": "Rejected for each original packet",
+    "signer_key": "Fingerprint identifies the embedded public key. The independent public service retained the submission handles and receipt sequence assignments."
+  },
+  "results": [
+    {
+      "id": "fe43ccb89e449221d4f9f600",
+      "handle": "tharunekam",
+      "namespace": "lefttosolve-submit",
+      "key_type": "ssh-rsa",
+      "signature_algorithm": "rsa-sha2-512",
+      "modulus_bits": 2048,
+      "public_exponent": "65537",
+      "public_key_sha256": "04f679b52843a8c5bd2ef2d6cf4216f39d4a6f4a2fde339d53c24587912df8c7",
+      "manifest_sha256": "8f839a0dbba89739663258d6df9242b35716d64581088871cfe9902e808305c0",
+      "armored_sha256": "83cfc035dce6ca94649146d7c09eaf0c4e8b7d258988f4a40bc5040e18e0bcb9",
+      "signature_blob_sha256": "886b67dcefad9821a21894309969ee34de88ccf833407f98893bc29b8a6f1e75",
+      "receipt_sigDigest": "886b67dcefad9821a21894309969ee34de88ccf833407f98893bc29b8a6f1e75",
+      "files": 6,
+      "receipts": [
+        43098,
+        43099,
+        43100,
+        43101,
+        43102,
+        43103
+      ],
+      "signature_valid": true,
+      "all_path_and_object_identities_match": true,
+      "receipt_signature_digests_checked": 6,
+      "adjacent_raw_chain_links": 5,
+      "signed_manifest_contains_sequence_numbers": false
+    },
+    {
+      "id": "80668e03486b44d69ca1bee1",
+      "handle": "tharunekam",
+      "namespace": "lefttosolve-submit",
+      "key_type": "ssh-rsa",
+      "signature_algorithm": "rsa-sha2-512",
+      "modulus_bits": 2048,
+      "public_exponent": "65537",
+      "public_key_sha256": "04f679b52843a8c5bd2ef2d6cf4216f39d4a6f4a2fde339d53c24587912df8c7",
+      "manifest_sha256": "4fc4f0c9d9ae071b8fa64cac5e162fa826988f36c2fceeb12993040bcf5a2dfb",
+      "armored_sha256": "d40ddbec98cdffe033baabd6117a147455825b102c7f64c04e991a309c222a55",
+      "signature_blob_sha256": "1eeb2aa8bae5f6d7a59d3408df859a008bb49f368552ff3b8eef12c77914cddd",
+      "receipt_sigDigest": "1eeb2aa8bae5f6d7a59d3408df859a008bb49f368552ff3b8eef12c77914cddd",
+      "files": 6,
+      "receipts": [
+        52016,
+        52017,
+        52018,
+        52019,
+        52020,
+        52021
+      ],
+      "signature_valid": true,
+      "all_path_and_object_identities_match": true,
+      "receipt_signature_digests_checked": 6,
+      "adjacent_raw_chain_links": 5,
+      "signed_manifest_contains_sequence_numbers": false
+    }
+  ],
+  "openssh_cross_check": {
+    "script": "publication/signature-replay/verify-signed-packet.py",
+    "execution": "Awaiting accessible ssh-keygen; native shell was offline during this arithmetic verification."
+  }
+}
