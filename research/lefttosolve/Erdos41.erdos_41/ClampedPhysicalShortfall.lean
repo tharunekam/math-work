@@ -10,24 +10,24 @@ private theorem bracket (x : Nat) (pos : 0<x) (w : Nat) (top : x≤(16*w)^3) :
   induction w with
   | zero => simp at top; omega
   | succ w ih =>
-    cases Nat.le_or_lt x ((16*w)^3) with
-    | inl h => exact ih h
-    | inr h => exact ⟨w+1,Nat.zero_lt_succ _,by simpa using h,top⟩
+    cases Nat.lt_or_ge ((16*w)^3) x with
+    | inl h => exact ⟨w+1,Nat.zero_lt_succ _,by simpa using h,top⟩
+    | inr h => exact ih h
 
 private theorem physical_cap (d j x : Nat) (large : 4096≤d)
     (before : (16*(d-1))^3<x) (hi : j≤2000*d) :
     51*j^3≤(50*2000000)*x := by
   have lin : (16*4095)*j≤(2000*4096)*(16*(d-1)) := by omega
   have cubed := Nat.pow_le_pow_left lin 3
-  rw [Nat.mul_pow,Nat.mul_pow] at cubed
+  rw [Nat.mul_pow (16*4095) j,Nat.mul_pow (2000*4096) (16*(d-1))] at cubed
   have guard : 51*(2000*4096)^3≤(50*2000000)*(16*4095)^3 := by decide
   apply Nat.le_of_mul_le_mul_left (c:=(16*4095)^3) _ (by decide)
-  calc (16*4095)^3*(51*j^3) = 51*((16*4095)^3*j^3) := by ac_rfl
+  calc (16*4095)^3*(51*j^3) = 51*((16*4095)^3*j^3) := by omega
        _ ≤ 51*((2000*4096)^3*(16*(d-1))^3) := Nat.mul_le_mul_left _ cubed
-       _ = (51*(2000*4096)^3)*(16*(d-1))^3 := by ac_rfl
+       _ = (51*(2000*4096)^3)*(16*(d-1))^3 := by omega
        _ ≤ ((50*2000000)*(16*4095)^3)*(16*(d-1))^3 := Nat.mul_le_mul_right _ guard
        _ ≤ ((50*2000000)*(16*4095)^3)*x := Nat.mul_le_mul_left _ (Nat.le_of_lt before)
-       _ = (16*4095)^3*((50*2000000)*x) := by ac_rfl
+       _ = (16*4095)^3*((50*2000000)*x) := by omega
 
 /-- Convert the coefficient 51/50 shell at every large dilation into
 consecutive shortfalls for the counting function on physical integers. -/
@@ -41,9 +41,9 @@ theorem counting_band (a count : Nat → Nat)
     Nat.le_trans (by omega : x≤16*(x+1)) (Nat.le_pow (by decide))
   obtain ⟨d,dp,before,after⟩ := bracket x (by omega) (x+1) witness
   have big : 4096≤d := by
-    cases Nat.le_or_lt 4096 d with
-    | inl h => exact h
-    | inr h =>
+    cases Nat.lt_or_ge d 4096 with
+    | inr h => exact h
+    | inl h =>
       have lo := Nat.pow_le_pow_left (by omega : 16*d≤16*4095) 3
       have c : (16*4095)^3<(2:Nat)^48 := by decide
       omega

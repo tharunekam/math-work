@@ -27,7 +27,7 @@ theorem interval (a : Nat → Nat) (mono : ∀u v,u≤v → a u≤a v)
          _ ≤ q*((b+1)^3*j^3) := Nat.mul_le_mul_left _ cubed
          _ = (q*(b+1)^3)*j^3 := (Nat.mul_assoc _ _ _).symm
          _ ≤ (p*b^3)*j^3 := Nat.mul_le_mul_right _ ratio
-         _ = (p*j^3)*b^3 := by ac_rfl
+         _ = (p*j^3)*b^3 := by simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
          _ < (q*a j)*b^3 := Nat.mul_lt_mul_of_pos_right spike (Nat.pow_pos bpos)
   cases Nat.lt_or_ge (i^3) (a i) with
   | inl good => exact good
