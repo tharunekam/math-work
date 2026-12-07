@@ -113,13 +113,17 @@ private def assignment (h : Coloring) (u : Flags) (i : Nat) : Bool :=
   | some (.flag a d) => u a d
   | _ => false
 
+set_option maxRecDepth 10000 in
 private theorem read_turn (h : Coloring) (u : Flags) {a b c : Point}
     (hab : a < b) (hbc : b < c) : assignment h u (turnId a b c) = h a b c := by
-  simp [assignment, turn_lookup a b c hab hbc]
+  unfold assignment
+  rw [turn_lookup a b c hab hbc]
 
+set_option maxRecDepth 10000 in
 private theorem read_flag (h : Coloring) (u : Flags) {a d : Point}
     (had : a.val + 3 ≤ d.val) : assignment h u (flagId a d) = u a d := by
-  simp [assignment, flag_lookup a d had]
+  unfold assignment
+  rw [flag_lookup a d had]
 
 private def literal (i : Nat) (s : Bool) : Clause :=
   if s then ⟨2^i, 0⟩ else ⟨0, 2^i⟩
@@ -177,10 +181,14 @@ private theorem quad_rows_hold {h : Coloring} {u : Flags} (H : Constraints h u)
     {cl : Clause} (hc : cl ∈ quadRows a b c d) : cl.Holds (assignment h u) := by
   obtain ⟨p₁, p₂, p₃, p₄, f₁, f₂⟩ := H.quad hab hbc hcd
   have abc := read_turn h u hab hbc
-  have abd := read_turn h u hab (show b < d by omega)
-  have acd := read_turn h u (show a < c by omega) hcd
+  have abd := read_turn h u hab (lt_trans hbc hcd)
+  have acd := read_turn h u (lt_trans hab hbc) hcd
   have bcd := read_turn h u hbc hcd
-  have flag := read_flag h u (a := a) (d := d) (by omega)
+  have flag := read_flag h u (a := a) (d := d) (by
+    change a.val < b.val at hab
+    change b.val < c.val at hbc
+    change c.val < d.val at hcd
+    omega)
   simp only [quadRows, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     apply three_holds <;> simp only [abc, abd, acd, bcd, flag] <;>

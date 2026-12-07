@@ -25,7 +25,7 @@ def Clause.cut (a b : Clause) (p : Nat) : Clause :=
 theorem Clause.holds_cut {a b : Clause} {v} (p : Nat) (ha : a.Holds v) (hb : b.Holds v) :
     (a.cut b p).Holds v := by
   have bnext (i : Nat) (hi : i ≠ p) : (2 ^ p : Nat).testBit i = false := by
-    simp [Nat.testBit_two_pow, hi, Ne.symm hi]
+    exact Nat.testBit_two_pow_of_ne (Ne.symm hi)
   cases hp : v p with
   | false =>
     obtain ⟨i, hi | hi⟩ := ha
@@ -50,10 +50,9 @@ def Clause.resolve (a b : Clause) : Clause :=
 
 theorem Clause.holds_resolve {a b : Clause} {v} (ha : a.Holds v) (hb : b.Holds v) :
     (a.resolve b).Holds v := by
-  unfold resolve
-  split
-  · exact holds_cut _ hb ha
-  · exact holds_cut _ ha hb
+  by_cases zero : a.pos &&& b.neg = 0
+  · simpa only [resolve, zero, if_true] using holds_cut (pivotIndex (b.pos &&& a.neg)) hb ha
+  · simpa only [resolve, zero, if_false] using holds_cut (pivotIndex (a.pos &&& b.neg)) ha hb
 
 def taut : Clause := ⟨1, 1⟩
 

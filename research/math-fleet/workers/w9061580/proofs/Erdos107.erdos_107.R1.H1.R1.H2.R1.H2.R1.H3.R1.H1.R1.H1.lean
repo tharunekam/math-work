@@ -175,7 +175,7 @@ def Clause.cut (a b : Clause) (p : Nat) : Clause :=
 theorem Clause.holds_cut {a b : Clause} {v} (p : Nat) (ha : a.Holds v) (hb : b.Holds v) :
     (a.cut b p).Holds v := by
   have bnext (i : Nat) (hi : i ≠ p) : (2 ^ p : Nat).testBit i = false := by
-    simp [Nat.testBit_two_pow, hi, Ne.symm hi]
+    exact Nat.testBit_two_pow_of_ne (Ne.symm hi)
   cases hp : v p with
   | false =>
     obtain ⟨i, hi | hi⟩ := ha
@@ -200,10 +200,9 @@ def Clause.resolve (a b : Clause) : Clause :=
 
 theorem Clause.holds_resolve {a b : Clause} {v} (ha : a.Holds v) (hb : b.Holds v) :
     (a.resolve b).Holds v := by
-  unfold resolve
-  split
-  · exact holds_cut _ hb ha
-  · exact holds_cut _ ha hb
+  by_cases zero : a.pos &&& b.neg = 0
+  · simpa only [resolve, zero, if_true] using holds_cut (pivotIndex (b.pos &&& a.neg)) hb ha
+  · simpa only [resolve, zero, if_false] using holds_cut (pivotIndex (a.pos &&& b.neg)) ha hb
 
 def taut : Clause := ⟨1, 1⟩
 
@@ -337,13 +336,17 @@ private def assignment (h : Coloring) (u : Flags) (i : Nat) : Bool :=
   | some (.flag a d) => u a d
   | _ => false
 
+set_option maxRecDepth 10000 in
 private theorem read_turn (h : Coloring) (u : Flags) {a b c : Point}
     (hab : a < b) (hbc : b < c) : assignment h u (turnId a b c) = h a b c := by
-  simp [assignment, turn_lookup a b c hab hbc]
+  unfold assignment
+  rw [turn_lookup a b c hab hbc]
 
+set_option maxRecDepth 10000 in
 private theorem read_flag (h : Coloring) (u : Flags) {a d : Point}
     (had : a.val + 3 ≤ d.val) : assignment h u (flagId a d) = u a d := by
-  simp [assignment, flag_lookup a d had]
+  unfold assignment
+  rw [flag_lookup a d had]
 
 private def literal (i : Nat) (s : Bool) : Clause :=
   if s then ⟨2^i, 0⟩ else ⟨0, 2^i⟩
@@ -401,10 +404,14 @@ private theorem quad_rows_hold {h : Coloring} {u : Flags} (H : Constraints h u)
     {cl : Clause} (hc : cl ∈ quadRows a b c d) : cl.Holds (assignment h u) := by
   obtain ⟨p₁, p₂, p₃, p₄, f₁, f₂⟩ := H.quad hab hbc hcd
   have abc := read_turn h u hab hbc
-  have abd := read_turn h u hab (show b < d by omega)
-  have acd := read_turn h u (show a < c by omega) hcd
+  have abd := read_turn h u hab (lt_trans hbc hcd)
+  have acd := read_turn h u (lt_trans hab hbc) hcd
   have bcd := read_turn h u hbc hcd
-  have flag := read_flag h u (a := a) (d := d) (by omega)
+  have flag := read_flag h u (a := a) (d := d) (by
+    change a.val < b.val at hab
+    change b.val < c.val at hbc
+    change c.val < d.val at hcd
+    omega)
   simp only [quadRows, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     apply three_holds <;> simp only [abc, abd, acd, bcd, flag] <;>
@@ -549,7 +556,7 @@ theorem treeBuild_valid {v : Nat → Bool} (n : Nat) (cs : List Clause) (hc : Cl
     cases cs with
     | nil => exact ⟨holds_taut v, hc⟩
     | cons c cs =>
-      exact ⟨hc c (by simp), fun x hx => hc x (by simp [hx])⟩
+      exact ⟨hc c (List.Mem.head _), fun x hx => hc x (List.Mem.tail _ (show x ∈ cs from hx))⟩
   | succ n ih =>
     have hl := ih cs hc
     have hr := ih (treeBuild n cs).2 hl.2
@@ -625,10 +632,12 @@ theorem unsat_of_tree {v : Nat → Bool} (dict : Array Nat) (blocks : List (List
   intro hd
   have hcs : ClausesHold v db.toList := by
     intro c hc
-    exact hd c (by simpa using hc)
+    exact hd c (Array.mem_def.mpr hc)
   have hinit := (treeBuild_valid 15 db.toList hcs).1
   have hdone := treeBlocks_valid dict blocks ((treeBuild 15 db.toList).1, db.size) hinit
-  exact no_empty (h ▸ treeRead_holds _ hdone id)
+  have hold : (treeResult dict blocks db id).Holds v := treeRead_holds _ hdone id
+  rw [h] at hold
+  exact no_empty hold
 
 end Fleet107
 
