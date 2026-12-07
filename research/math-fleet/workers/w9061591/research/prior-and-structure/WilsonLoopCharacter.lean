@@ -11,10 +11,11 @@ open scoped Topology
 
 theorem forward_continuous {g : GaugeGroup} {l : ℕ+} (x : Site l) (d : Axis) (k : ℕ) :
     Continuous (@forward g l x d k) :=
-  prefix_continuous _ (fun _ => continuous_apply _) _
+  prefix_continuous (fun (U : Configuration g l) (j : ℕ) => U (stripSite x d j,d)) (fun j => continuous_apply (stripSite x d j,d)) k
 
 theorem rectangle_continuous {g : GaugeGroup} {l : ℕ+} (x : Site l) (d : Directions) (w h : ℕ) :
     Continuous (@rectangle g l x d w h) := by
+  change Continuous (fun U : Configuration g l => rectangle x d w h U)
   simp_rw [rectangle_sides]
   exact (((forward_continuous x d.val.1 w).mul (forward_continuous _ d.val.2 h)).mul
     (forward_continuous _ d.val.1 w).inv).mul (forward_continuous x d.val.2 h).inv
