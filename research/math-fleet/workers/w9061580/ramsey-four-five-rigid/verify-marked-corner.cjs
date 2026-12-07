@@ -63,6 +63,54 @@ function cornerPropagate(P,F,rows,cols,index,visit) {
   }
   return retained;
 }
+function cornerDomain(P,F,rows,cols,index) {
+  const choices=cornerLookup(P,F,index);
+  if(choices===false)return false;
+  if(choices===null)return {rows,cols,gate:null};
+  const I=vertices(P.A[F.z]&~(1<<F.u));
+  const J=vertices(F.xz&F.S);
+  const width=J.length, mask=(1<<width)-1;
+  const rowCodes=Array(I.length).fill(0), colCodes=Array(J.length).fill(0);
+  const retainedRows=Array(I.length).fill(0), retainedCols=Array(J.length).fill(0);
+  const patterns=[];
+  function encode(word,sites) {
+    let result=0;
+    for(let k=0;k<sites.length;k++) result|=((word>>sites[k])&1)<<k;
+    return result;
+  }
+  for(let i=0;i<I.length;i++){
+    for(const row of rows[I[i]]) rowCodes[i]|=1<<encode(row,J);
+  }
+  for(let j=0;j<J.length;j++){
+    for(const column of cols[J[j]]) colCodes[j]|=1<<encode(column,I);
+  }
+  for(const pattern of choices) {
+    const localRows=[], localCols=[];
+    let supported=true;
+    for(let i=0;i<I.length;i++){
+      const part=(pattern>>(i*width))&mask;
+      if(!(rowCodes[i]>>part&1)){supported=false;break}
+      localRows.push(part);
+    }
+    if(!supported)continue;
+    for(let j=0;j<J.length;j++){
+      let part=0;
+      for(let i=0;i<I.length;i++) part|=((pattern>>(i*width+j))&1)<<i;
+      if(!(colCodes[j]>>part&1)){supported=false;break}
+      localCols.push(part);
+    }
+    if(!supported)continue;
+    patterns.push(pattern);
+    for(let i=0;i<I.length;i++)retainedRows[i]|=1<<localRows[i];
+    for(let j=0;j<J.length;j++)retainedCols[j]|=1<<localCols[j];
+  }
+  if(!patterns.length)return false;
+  const nextRows=rows.slice(), nextCols=cols.slice();
+  for(let i=0;i<I.length;i++) nextRows[I[i]]=nextRows[I[i]].filter(word=>retainedRows[i]>>encode(word,J)&1);
+  for(let j=0;j<J.length;j++) nextCols[J[j]]=nextCols[J[j]].filter(word=>retainedCols[j]>>encode(word,I)&1);
+  return {rows:nextRows,cols:nextCols,gate:{I,J,patterns,encode,width,mask}};
+}
+
 if(require.main===module){
   const [A]=inputs(),full=cornerIndex(A),high=cornerIndex(A.filter(g=>variance(g)>=6));
   function stats(ix){return [ix.size,[...ix.values()].reduce((s,x)=>s+x.size,0)]}
@@ -70,4 +118,4 @@ if(require.main===module){
   if(JSON.stringify(results)!==JSON.stringify([[8784,29376],[6102,14256]]))throw Error('Unexpected corner counts');
   console.log(JSON.stringify(results));
 }
-module.exports={cornerIndex,cornerLookup,cornerPropagate};
+module.exports={cornerIndex,cornerLookup,cornerPropagate,cornerDomain};
