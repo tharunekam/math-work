@@ -73,7 +73,7 @@ Indeed both sides vanish when a neighbor occurs. When no neighbor occurs, divide
 
     mb(1−b) ≥ b² Σ_{v,w} [(1−r)^(−t(v,w))−1].
 
-The mean value of t(v,w) over all ordered blue pairs is D²/m, by counting ordered pairs of red neighbors of a vertex on the red side. Convexity gives the necessary condition
+The mean value of t(v,w) over all ordered blue pairs is D²/m, by counting ordered pairs of blue neighbors of a vertex on the red side. Convexity gives the necessary condition
 
     m b [(1−r)^(−D²/m)−1] ≤ 1−b.                                 (2)
 
@@ -95,6 +95,68 @@ For i=2000,…,2599 take p∈[i/4000,(i+1)/4000]. Substitute the lower bounds r�
 
 Taken together, the actual red/blue atomic marginals lie outside the full Shearer region at every odd parameter k≥5 of the stated profile orders, for every uniform red edge bias. Under Shearer's sharpness theorem, another event family with the same specified dependency graph and marginals can have zero probability of avoiding all its events. The original random graph can still admit a coloring that avoids every event.
 
+## A lower bound on variation for unequal edge probabilities
+
+Allow each of the E=C(n,2) edges to have its own independent red probability p_e∈(0,1). Write r_S=∏_{e⊂S}p_e and b_T=∏_{e⊂T}(1−p_e) for the atomic marginals. Define V to be the average, over all edges, of −log(4p_e(1−p_e)). A necessary condition for the Shearer region is
+
+    V > (2/K) log(D/2^K).                                         (3)
+
+In the extremal law, standardize each event indicator to have variance one. Red indicators are pairwise uncorrelated, as are blue indicators. The cross covariance on an edge S∼T equals the negative of
+
+    M_ST = sqrt[(r_S/(1−r_S))(b_T/(1−b_T))].
+
+The other cross covariances vanish. The sum of the red standardized indicators divided by sqrt(m) has variance one, as does its blue counterpart. Cauchy–Schwarz gives (1/m)Σ_{S∼T} M_ST≤1. AM–GM over the mD summands then gives
+
+    1 ≥ D [∏_S r_S/(1−r_S) · ∏_T b_T/(1−b_T)]^(1/(2m))
+      > D [∏_e p_e(1−p_e)]^(K/(2E)) = D·2^(−K) exp(−K V/2).
+
+Here each k-set occurs D times on its own side, and each underlying edge belongs to the fraction K/E of the k-sets. Taking logarithms proves (3).
+
+At our odd orders the factorial estimate gives D/2^K≥[K/(2eh)](3e/8)^h. Consequently any sequence of feasible heterogeneous biases has
+
+    liminf_{k odd→∞} k V ≥ 4 log(3e/8).
+
+If max_e |p_e−1/2|→0, the uniform expansion −log(1−4δ²)=4δ²(1+o(1)) for δ=p_e−1/2 gives
+
+    liminf_{k odd→∞} k · average_e (p_e−1/2)² ≥ log(3e/8).
+
+In particular, bounds |p_e−1/2|≤c/sqrt(k) cannot work for all sufficiently large odd k when c<sqrt(log(3e/8)). The constant is approximately 0.13846. This conclusion also holds along subsequences of odd k tending to infinity.
+
+At the other extreme, permitting unrestricted individual probabilities makes feasibility equivalent to actual existence of a coloring avoiding the cliques. Given such a coloring, assign each edge its prescribed color with probability 1−δ, where 0<δ<1/[e(D+1)]. Every candidate monochromatic event needs at least one wrong edge, so its marginal is at most δ. The symmetric lopsided local lemma then applies. Conversely, feasibility of that criterion or membership in the Shearer region gives positive avoidance for the actual product measure.
+
+## How many strongly biased edges are necessary
+
+Fix c≥0 with L=log(3e/8)−c²>0. Let ε_k be the fraction of the E edges for which |p_e−1/2|>c/sqrt(k). Even if these exceptional edges have probabilities arbitrarily near zero or one, feasibility implies
+
+    liminf_{k odd→∞} k ε_k ≥ x_L,
+    where 1+(1−x_L)log(1−x_L)/x_L = L and 0<x_L<1.
+
+For c=0, x_L is approximately 0.037854586. Thus even using arbitrarily strong biases requires order n²/k exceptional edges. Both ingredients of this argument are finite.
+
+First let F be the family of clean k-sets, those with no exceptional edge, and f=|F|/m. Restrict the normalized covariance test to the red and blue copies of F. For every S∈F,
+
+    sqrt(r_S b_S) ≥ t := 2^(−K)(1−4c²/k)^(K/2)
+
+once k>4c². In the oriented clean conflict pairs P, each S has the same red and blue incidence degree by symmetry. Thus AM–GM yields (1/|F|)Σ_{(S,T)∈P}M_ST > t |P|/|F| whenever F is nonempty; each S conflicts with its opposite copy. For each underlying edge e let z_e count the members of F that contain e. Then
+
+    K |P| ≥ Σ_e z_e² ≥ (K|F|)²/E.
+
+The first inequality counts the common edges of a pair in P, at most K, and the second is Cauchy–Schwarz. The normalized covariance bound and mK/E=C(n−2,k−2) give
+
+    f C(n−2,k−2) t < 1.
+
+When F is empty this holds directly. The factorial estimate for C(n−k,h), and hence for the larger C(n−2,h), shows limsup log(f)/k ≤ −L, with log(0)=−∞.
+
+For the opposite inequality, take the graph whose edges are the nonexceptional pairs and let u=1/n+(1−1/n)ε_k. Write c_j for its number of j-cliques. The classical Moon–Moser clique ratio gives, whenever the right side is positive,
+
+    (j+1)c_(j+1)/c_j ≥ n(1−j u).
+
+For completeness, the common-neighbor counts d(Q) of the (j−1)-cliques satisfy Σ_Q d(Q)=j c_j. For a j-clique R, the sum of d(Q) over its j faces Q is at most n+(j−1)d(R): a vertex adjacent to all of R contributes j, and any other contributes at most one. Summing over R and using Cauchy–Schwarz gives j²c_j²/c_(j−1)≤n c_j+(j−1)(j+1)c_(j+1). Starting at 2c_2/c_1=n(1−u) proves the displayed inequality by induction. If (k−1)u<1 it implies
+
+    f = c_k/C(n,k) ≥ k! c_k/n^k ≥ ∏_{j=1}^{k−1}(1−ju).
+
+On a subsequence for which k ε_k tends to x<1, k u tends to the same x since n grows exponentially. The logarithm of the last product divided by k tends to ∫₀¹ log(1−x t)dt=−[1+(1−x)log(1−x)/x], interpreted continuously at x=0. Combining with the covariance upper bound and using the strict increase of −∫₀¹ log(1−x t)dt proves the stated necessary condition. The factor from the Moon–Moser step is attained in the with-replacement normalization by balanced complete multipartite graphs; the overall necessary bound need not be sharp.
+
 ## Verification and prior work
 
 The accompanying dependency-free JavaScript computes the exact conflict degree by subtraction and cross-checks its exactly-two-overlap lower bound. It uses integer comparisons throughout. The independent Python verifier reconstructs degrees by summing the positive intersection terms. Both programs check the rational bias intervals. The algebraic, probabilistic and calculus arguments in this note are mathematical proofs. A pinned Lean acceptance for the complete optimization and star argument has not been obtained.
@@ -102,3 +164,7 @@ The accompanying dependency-free JavaScript computes the exact conflict degree b
 - Lopsided lemma statement and its product criterion: Yufei Zhao, MIT 18.226, section 6.5, https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec10-14.pdf
 - Dependency-graph and independence-polynomial formulation: Alexander Scott and Alan Sokal, https://people.maths.ox.ac.uk/~scott/Papers/lovasz.pdf
 - Classical Ramsey local-lemma lower bound of Joel Spencer (1977): Yufei Zhao, section 1.1, https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec01-02.pdf
+
+- Classical Moon–Moser clique ratio: J. W. Moon and L. Moser, *On a problem of Turán*, Publ. Math. Inst. Hung. Acad. Sci. 7 (1962), 283–286; for the precise ratio and proof, see also https://kostochk.web.illinois.edu/math581/581Lec39-F23.pdf .
+
+The four named declarations in RamseyOddAtomicBoxes.lean isolate the 600 integer box predicates, the implication for each index, and the terminal integer star inequality. Its workflow runs stock Lean 4.33.1 and records exact axiom messages separately from the analytic argument.
