@@ -11,7 +11,7 @@ import time
 
 worker, result = map(Path, sys.argv[1:])
 family = os.environ.get("W843_BRUN_FAMILY", "fractional-brun")
-source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths"}
+source_directories = {"fractional-brun": "eleven-thirds", "twenty-nine-eighths": "twenty-nine-eighths", "rosser-five-halves": "rosser-five-halves"}
 root = worker / "research" / source_directories[family]
 out = result / family
 src, objects, logs = (out/name for name in ("sources", "objects", "logs"))
