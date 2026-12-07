@@ -32,7 +32,8 @@ theorem chord_only_inverse {g j : Angle} (eq : chord g = chord j) : g=j ∨ g = 
     simp only [Complex.normSq_sub,xs,ys,map_one,mul_one] at squares
     linarith
   rw [Complex.normSq_apply] at xs ys
-  have fact : (x.im-y.im)*(x.im+y.im)=0 := by nlinarith only [xs,ys,real]
+  rw [real] at xs
+  have fact : (x.im-y.im)*(x.im+y.im)=0 := by nlinarith only [xs,ys]
   rcases mul_eq_zero.mp fact with same|opposite
   · left
     apply Additive.toMul.injective
