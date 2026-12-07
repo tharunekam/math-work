@@ -27,6 +27,8 @@ function certifyThree(codes,high12,ordinary13,ordinary14High,ordinary14Near){
     caps:{13:170,14:215,15:269},remaining15at269:{endpointDegree:[51,52],ordinaryParentEdges:[218,217]},
     order13Witness:witness,order14Witness:actual,complete170:d170.types};
 }
+module.exports={noIndependentFour,makeParent};
+if(require.main===module){
 const fs=require("node:fs"),path=require("node:path"),zlib=require("node:zlib"),assert=require("node:assert/strict");
 const wd=path.resolve(__dirname,"../../../..");const textFile=p=>fs.readFileSync(p,"utf8").trim().split(/\s+/);
 const gzFile=p=>zlib.gunzipSync(fs.readFileSync(p)).toString("utf8");
@@ -37,3 +39,4 @@ const a=certifyThree(codes,h12,textFile(path.join(proot,"ordinary174.txt")),text
   gzFile(path.join(wd,"sixteen/ordinary273-generation/ordinary219.txt.gz")).trim().split(/\s+/));
 assert.deepEqual(a,JSON.parse(fs.readFileSync(path.join(__dirname,"independence-three.json"),"utf8")));
 console.log(JSON.stringify({...a,complete170:a.complete170.length}));
+}
