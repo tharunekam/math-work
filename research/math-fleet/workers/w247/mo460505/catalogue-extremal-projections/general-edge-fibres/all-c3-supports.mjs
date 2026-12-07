@@ -69,3 +69,13 @@ let binaryWords=0,planes=0;for(const model of models.values()){
  const restore=y=>m.basis.reduce((v,h,i)=>y>>BigInt(i)&1n?v^h:v,0n);for(const y of ys){liftBlocks(s,restore(x),restore(y));planes++;}}
 }
 console.log(JSON.stringify({markedRepresentatives,shapeTotal,completed,coordinateNodes,unlabelled:models.size,binaryWords,complementPairs:planes}));
+
+assert.equal(binaryWords,0);assert.equal(planes,0);
+const publishedModel=binarySpace(skeleton(published().blocks)),pent=publishedModel.rows.filter(r=>r.f>=0).map(r=>({f:r.f-60,e:r.edges})),actual=new Set(publishedModel.rows.filter(r=>r.f<0).map(r=>r.edges.slice().sort((a,b)=>a-b).join(',')));
+const present={...O,orbits:O.orbits.filter(o=>o.rows.every(r=>actual.has(r.join(','))))};
+const z=profileShapes(E,g,O,pent),shapes=present.orbits.filter(o=>o.rows.length===3).map(o=>z.layers.map(L=>L.filter(e=>o.rows[0].includes(e)).length).join('')).sort().join('/');
+const fixed=present.orbits.filter(o=>o.rows.length===1).map(o=>o.m).sort((a,b)=>a-b).join('/');
+const known=z.matrices.find(m=>m.short.slice().sort((a,b)=>a-b).join('/')===fixed&&m.rows.map(r=>r.join('')).sort().join('/')===shapes);
+assert(known);assert.equal(z.matrices.length,47);assert.equal(realizeProfile(present,pent,known,z.layers).solutions.length,1);
+const x=0x59ef09b65ad36452n,y=0x36b65ba5b6d417e6bn,dual=bothDirections(publishedModel);assert.equal(dual.d,66);
+assert(dual.forms.every(([a,b])=>((dot(a,x)&dot(b,y))^(dot(a,y)&dot(b,x)))===1));
