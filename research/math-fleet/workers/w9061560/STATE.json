@@ -313,6 +313,7 @@
     "utc": "2026-12-07T01:19:14.632946+00:00"
   },
   "first_red_80": {
+    "complete_kernel_theorem": "OMA.GreenP110Replay.FirstRed80_seed",
     "ordinary_replay_receipt": "native-kernel/first-red-80-receipt.json",
     "original_variant_nodes": 140337,
     "proof_checker_modules": [
@@ -321,7 +322,7 @@
       "WindowWalk",
       "WindowProof"
     ],
-    "remaining": "Full-profile Lean numerical replay and original/clean stock checks.",
+    "remaining": "Original and clean-fork stock checks.",
     "verified_independently": 56964
   },
   "hosted_stock_jobs": {
@@ -425,6 +426,19 @@
       1361719
     ],
     "stock_lint": true
+  },
+  "latest_all_author_supplement": {
+    "archive": "publication/clearance-0312/cohort-280.tar.gz",
+    "archive_sha256": "be4857abed86d50b894e8fe1bac1c2ca83d997d80445fa0f1e6cc08decedfb86",
+    "cutoff": "2026-12-07T03:12:00Z",
+    "distinct_pr_head_pairs": 280,
+    "exact_final_head_patches": 28,
+    "from": "2026-12-07T02:36:00Z",
+    "guarded_matches": 0,
+    "native_snapshots": 252,
+    "result": "publication/clearance-0312/green-complete.json.gz",
+    "result_sha256": "cf7357ddf18ea9e2c799393516d061efdcbe0048167e55b6576ed6e3cfc31419",
+    "unresolved": 0
   },
   "latest_complete_all_author_audit": {
     "checked": 3508,
@@ -559,11 +573,26 @@
       "first_red_80_nodes": 57227,
       "first_red_80_primary": 56964
     },
+    "complete_profile12": {
+      "archive_sha256": "606a2cbd14fc95dcffd248dff9a7e0088b3170c9d978ebf09a804331dc506b8f",
+      "checked_modules": 283,
+      "manifest": "native-kernel/window-profiles/first-red80-kernel.json",
+      "profile": 12,
+      "scope": "The complete actual H3 red4/blue4 case has passed the pinned Lean kernel.",
+      "search_positions": 56964,
+      "source_receipt_archive": "native-kernel/window-profiles/first-red80-kernel.tar.gz",
+      "standard_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "theorem": "OMA.GreenP110Replay.FirstRed80_seed"
+    },
     "complete_profile14": {
       "archive_sha256": "9e74e98b3eb011c67db97203b863879eed16c3328f4cc1a7ba6e62b2f982ae51",
       "checked_modules": 208,
       "profile": 14,
-      "scope": "The full actual H3 red6/blue6 case is kernel proved. The other fourteen full profiles and the official original/clean stock release gates remain separate.",
+      "scope": "The complete actual H3 red6/blue6 case has passed the pinned Lean kernel.",
       "search_positions": 56953,
       "source_receipt_archive": "native-kernel/window-profiles/all-initial-evens-blue-kernel.tar.gz",
       "standard_axioms": [
@@ -573,6 +602,11 @@
       ],
       "theorem": "OMA.GreenP110Replay.AllInitialEvensBlue_seed"
     },
+    "completed_full_profiles": [
+      12,
+      14
+    ],
+    "completion_scope": "Profiles 12 and 14 are complete kernel proofs tied to the exact source masks. The remaining thirteen full profiles require complete kernel coverage. The original and clean-fork stock release gates remain pending.",
     "fast_window": {
       "archive_sha256": "d4584633812a30a48dbbe5e0b49b63e95d3e6c146ef704cbfc0a75e2cb9ba896",
       "complete_H2_geometric_subcase": {
@@ -600,8 +634,8 @@
       "first_red_80_unconditional_kernel_progress": {
         "positions": 56964,
         "required_modules": 271,
-        "scope": "Individual branch results. The full profile remains open until its final theorem passes.",
-        "verified_complete_prefix": 4
+        "scope": "Every numerical module and the source-exact final seed adapter passed.",
+        "verified_complete_prefix": 271
       },
       "members": 38,
       "modules": [
@@ -631,7 +665,7 @@
       "original_clauses_used": 1422,
       "positive_RUP_rows": 1565,
       "positive_hints": 17273,
-      "scope": "Third checked proof of the same bounded H2 residual. All 15 registered seed cases still need complete kernel coverage.",
+      "scope": "Third complete checked proof of the bounded H2 residual. Full-profile completion is recorded separately.",
       "source_archive_sha256": "3e14f865e56beae384badb39a0a6b81e5c884f3ada8ff6b987a0386178c38afe",
       "source_manifest_sha256": "2bb4e131d3ce10ecb2d9a130b1972d1986253172e602970ecc49faecf9ccdced",
       "stock_axioms": [
@@ -789,6 +823,21 @@
       "target": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4",
       "verified_at": "2026-12-07T02:57:16.453418+00:00"
     },
+    "remaining_full_profiles": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+    ],
     "sparse_window_replay": {
       "checker_source_sha256": "3069cdda3c8fdd5df0bb757262bc7e0e2ee70df3303d4787a8ae6fd93d98a35b",
       "profile": 12,
@@ -1030,7 +1079,7 @@
     "problem": "Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4"
   },
   "timestamp": "2026-12-06T22:59:59Z",
-  "updated_at": "2026-12-07T03:28:30.488730+00:00",
+  "updated_at": "2026-12-07T03:56:52.192975+00:00",
   "upstream": {
     "canonical": "eb5087d11701505e9f505648947bec3ac412dfe2",
     "hypothesis": "H4",
