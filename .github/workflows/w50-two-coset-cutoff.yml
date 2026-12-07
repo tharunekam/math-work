@@ -1,0 +1,98 @@
+name: Check the finite list of all exceptional polygon orders and exact algebraic exclusions
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-coset-cutoff/**'
+      - .github/workflows/w50-two-coset-cutoff.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-two-coset-cutoff
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: windows-2022
+    timeout-minutes: 220
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: paper
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-coset-cutoff
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - name: Install stock Lean 4.33.1
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-native-4.33.1.zip'
+          curl.exe --fail --location --retry 3 --silent --show-error 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip' -o $archive
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') {throw 'incorrect Lean zip'}
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 5
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          (Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows\bin') | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Fetch the pinned precompiled Mathlib import graph
+        working-directory: formal
+        shell: pwsh
+        run: |
+          if ((Get-Content lean-toolchain).Trim() -ne 'leanprover/lean4:v4.33.1') { throw 'wrong toolchain' }
+          lake.exe exe cache get Mathlib
+          if ($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') {throw 'wrong Mathlib revision'}
+      - name: Check the coprime-multiplier bound and the fourteen retained orders
+        working-directory: formal
+        shell: pwsh
+        run: |
+          lake.exe env python ../paper/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-coset-cutoff/grade.py (Join-Path $env:RUNNER_TEMP 'w50-two-coset-cutoff')
+          exit $LASTEXITCODE
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: two-coset-cutoff-stock-kernel
+          path: ${{ runner.temp }}/w50-two-coset-cutoff/receipt.json
+          retention-days: 90
+          if-no-files-found: warn
+
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [small, medium, large, twentyfour, thirty]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-coset-cutoff
+          persist-credentials: false
+      - name: Reconstruct every cyclotomic polynomial and eliminate all declared anchor labels
+        shell: bash
+        run: |
+          set -eu
+          case "${{ matrix.part }}" in
+            small) orders="4 5 6 7 8 9 10 11" ;;
+            medium) orders="12 14 16" ;;
+            large) orders="18" ;;
+            twentyfour) orders="24" ;;
+            thirty) orders="30" ;;
+          esac
+          for m in $orders; do
+            node research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/two-coset-cutoff/replay.mjs "$m" "$RUNNER_TEMP/exact-two-cosets"
+          done
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-two-cosets-${{ matrix.part }}
+          path: ${{ runner.temp }}/exact-two-cosets/
+          retention-days: 90
