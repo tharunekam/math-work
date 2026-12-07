@@ -53,7 +53,7 @@ theorem fixed_frame {a b c i j : ι} (triangle : Triangle M.colour false a b c)
     (fun t => by simp [profile,rbc]) (fun t => by simp [profile,marked]) u v uv
     (equation M hu a b c i j) (equation M hv a b c i j) (equation M hz a b c i j)
 
-private theorem swapped (positive : 0<x) {t : ℝ} (tp : 0<t) (h : Realizes M t) :
+theorem swapped (positive : 0<x) {t : ℝ} (tp : 0<t) (h : Realizes M t) :
     Realizes (M.swap positive) t⁻¹ := by
   obtain ⟨k,hk,f,row⟩ := h
   refine ⟨t⁻¹*k,mul_pos (inv_pos.mpr tp) hk,f,?_⟩

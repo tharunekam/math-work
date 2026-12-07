@@ -12,7 +12,7 @@ def Comparison (A : Finset Plane) (M : Finset ℝ) (h : ℝ) : Prop :=
   ∃f : Plane→Plane, ∀e∈A.offDiag,sqDist (f e.1) (f e.2)=
     if dist e.1 e.2∈M then h*sqDist e.1 e.2 else sqDist e.1 e.2
 
-private theorem to_model (A : Finset Plane) (M : Finset ℝ) {K : Subfield ℝ} {x : ℝ}
+theorem to_model (A : Finset Plane) (M : Finset ℝ) {K : Subfield ℝ} {x : ℝ}
     (P : Model A K x) (site : P.site=Subtype.val)
     (colour : ∀i j,P.colour i j=decide (dist i.val j.val∈M)) (h : ℝ)
     (comp : Comparison A M h) : Realizes P (h*x) := by
