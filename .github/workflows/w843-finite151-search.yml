@@ -1,0 +1,63 @@
+name: W843 cutoff 151 residue obstructions
+on:
+  push:
+    branches: [research/math-fleet/w843]
+    paths:
+      - .github/workflows/w843-finite151-search.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 250
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w843/finite151
+            research/math-fleet/workers/w843/publication/clean-five-fork/47782693474
+      - name: Verify the original clean-fork artifact bytes and five accepted JSON files
+        id: evidence
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w843/publication/clean-five-fork/47782693474/recover.py
+      - name: Reconstruct affine inclusions and validate every fixed-prime pullback
+        working-directory: research/math-fleet/workers/w843/finite151
+        run: python3 profile_plan.py . --verify
+      - name: Install the numerical witness finder
+        run: |
+          python3 -m venv "$RUNNER_TEMP/w843-151"
+          "$RUNNER_TEMP/w843-151/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: numpy==2.1.3 scipy==1.14.1
+      - name: Search all 189 source classes and verify every integer separation
+        working-directory: research/math-fleet/workers/w843/finite151
+        run: |
+          mkdir -p "$RUNNER_TEMP/cutoff151"
+          cp seed/*.json "$RUNNER_TEMP/cutoff151/"
+          "$RUNNER_TEMP/w843-151/bin/python" search.py plan-eleven.json "$RUNNER_TEMP/cutoff151" --parallel 3
+          python3 -I search.py plan-eleven.json "$RUNNER_TEMP/cutoff151" --check-only
+      - name: Generate the concrete Lean leaf and disjunction sources
+        working-directory: research/math-fleet/workers/w843/finite151
+        run: |
+          python3 export_lean.py "$RUNNER_TEMP/cutoff151" "$RUNNER_TEMP/w843-lean151"
+          cp "$RUNNER_TEMP/w843-lean151/contract.json" "$RUNNER_TEMP/cutoff151/lean-source-contract.json"
+      - name: Preserve all completed integer certificates
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w843-cutoff151-integer-obstructions
+          path: ${{ runner.temp }}/cutoff151/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Require the independent original artifact comparison
+        if: always()
+        run: test "${{ steps.evidence.outcome }}" = success
