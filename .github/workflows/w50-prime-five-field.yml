@@ -1,0 +1,75 @@
+name: W50 prime five physical-graph certificates
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-prime-five-field.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/PrimeFiveCertificates.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grade:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+      - name: Check physical graph source against the original finite rows
+        working-directory: evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders
+        run: |
+          set -euo pipefail
+          node -e 'const x=require("./five-residue-patterns.json"); if(x.fourLabelPatterns!==14 || x.threeEdgeMatchings!==0) process.exit(1)'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile the four-point Euclidean and graph certificates
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../receipts
+          installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          git -C ../evidence rev-parse HEAD | tee ../receipts/source-commit.txt
+          git rev-parse HEAD | tee ../receipts/project-commit.txt
+          lean --version | tee ../receipts/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          for mod in PrimeFiveCertificates; do
+            cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/$mod.lean" "$mod.lean"
+            sha256sum "$mod.lean" | tee -a ../receipts/sources.txt
+            echo "lake env lean -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
+            lake env lean -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.stdout"
+            echo "$mod exit 0" | tee -a ../receipts/exits.txt
+          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for mod, expected in [('PrimeFiveCertificates',6)]:
+              assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',Path(mod+'.lean').read_text())
+              rows=[l for l in Path('../receipts',mod+'.stdout').read_text().splitlines() if 'axioms' in l]
+              assert len(rows)==expected,rows
+              for l in rows:
+                  if 'does not depend on any axioms' in l:
+                      continue
+                  m=re.fullmatch(r'.*depends on axioms: \[([^\]]*)\]',l)
+                  assert m and set(m[1].split(', '))<={'propext','Quot.sound','Classical.choice'},l
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-prime-five-field
+          path: receipts
