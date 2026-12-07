@@ -14,7 +14,7 @@
   "executor_state": "ACTIVE",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 2,
-  "updated_at": "2026-12-07T06:30:47Z",
+  "updated_at": "2026-12-07T07:04:40Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -39,7 +39,7 @@
   },
   "upstream_pr": null,
   "continuation": "Scheduled W50 research may resume under the same guarded logical ownership. Confirm branch head and registry before writing.",
-  "next_research": "Verify the eleven-site field-to-plane transfer and exhaustive geometry, build the irredundant-distance and conjugate-plane arguments in Lean, and monitor the signed seven-site delivery.",
+  "next_research": "Verify the complete eleven-site lower bound and exact minimum, repair diagnostics, and extend the finite and structural methods beyond eleven sites. Monitor the signed seven-site delivery.",
   "continuation_schedule": "hourly",
   "latest_partial_check": {
     "worker_commit": "a54b632825d30cf66fa4dcc399e1e1416caeb75d",
@@ -508,8 +508,8 @@
       "job": 146094524207
     }
   },
-  "claim_expires_at": "2026-12-07T07:56:10Z",
-  "claim_checkpoint_commit": "9bdaf1e8aa467a59d1e053a3e2839065c4e361df",
+  "claim_expires_at": "2026-12-07T08:27:22Z",
+  "claim_checkpoint_commit": "837229cd33b3263e35e7d64580527f57dd885026",
   "number_field_research": "KERNEL_VERIFIED: n ≤ 2^R for rational planar coordinates, rational functions in algebraically independent real parameters, and coordinates in any common field with embeddings into the reals and ℚ₂ (up to a nonzero scale).",
   "four_colour_kernel": {
     "status": "5070_KERNEL_VERIFIED",
@@ -2155,10 +2155,10 @@
     "comparison": "The previously established incommensurate-lattice upper bound on n was 2^R."
   },
   "worker_lease": {
-    "expires_at": "2026-12-07T07:56:10Z",
-    "checkpoint": "9bdaf1e8aa467a59d1e053a3e2839065c4e361df",
+    "expires_at": "2026-12-07T08:27:22Z",
+    "checkpoint": "837229cd33b3263e35e7d64580527f57dd885026",
     "generation": 2,
-    "control_commit": "d4683f7ca4eb6876a0a7102f582355c447b4db7a"
+    "control_commit": "3ec5543f0de9ca9d4df5de8639ea808ef7d132a6"
   },
   "verified_rare_distance_results": {
     "physical_10099": {
@@ -2489,7 +2489,7 @@
       "closed_by_six": 53,
       "full_replay": "4db2d406fe56d82e1a29808863ddaa708a22d6b4",
       "small_weighted": "7db7abff7d203f4ae2fcf13e5f51ba067cb325ed",
-      "status": "independent exact replay with full geometric kernel transfer pending",
+      "status": "UNCONDITIONAL_LOWER_SOURCE_ASSEMBLED_NATIVE_PENDING",
       "terminals": "8abfe303af100ac8b3edef0c6b069a16f2c6303b",
       "compact_four_colour_amalgamation": "87aec252ff82f065523e2550d8e32238be68fcf2",
       "compact_cases": 5948,
@@ -2507,7 +2507,14 @@
         ],
         "source": "8508a05e69b7880b16a7222bb08014ce5f47145c",
         "status": "physical and finite stock closure pending"
-      }
+      },
+      "endpoint": "908a476f36d48350707fe3ad00f3609901f9da15",
+      "endpoint_gate": 47766279274,
+      "independent_audit": "b9f12647e6063a34d33504f14004c44dd38a3fb0",
+      "w50_sources": "18ba64837182b2cc7f712c038896724bb33d2ba8",
+      "independent_completed_leaves": 1601,
+      "canonical_rows": 37633,
+      "balanced_terminal_triangles": 1928
     },
     "thirteen_weighted": {
       "source": "169337a0250ef4998fe90fb58dfc6676fdadf091",
@@ -2575,8 +2582,8 @@
       "scope": "Identical Lean sources on both machines; canonical affine incommensurate lattice half-cardinality branch only."
     },
     "canonical_recheck": {
-      "as_of": "2026-12-07T06:30:47Z",
-      "head": "f3926bbf3a4bad7761ca6d4936e9ce6864039705",
+      "as_of": "2026-12-07T06:50:00Z",
+      "head": "b9bcc91ae5fd823fa51c556de2cdbf2349180bda",
       "comparisons": [
         {
           "base": "796401117ecdb02887565b8f025326dd2c0b6270",
@@ -2742,6 +2749,36 @@
           "behind": 0,
           "files": 157,
           "matched": []
+        },
+        {
+          "base": "f3926bbf3a4bad7761ca6d4936e9ce6864039705",
+          "head": "38fcf1ae3d2a11eb4618820d2753bb3cee8abfa7",
+          "status": "ahead",
+          "ahead": 82,
+          "behind": 0,
+          "total": 82,
+          "files": 80,
+          "matched": []
+        },
+        {
+          "base": "38fcf1ae3d2a11eb4618820d2753bb3cee8abfa7",
+          "head": "9794e26915243bfa9f9746a0c62de85d42cfbe9d",
+          "status": "ahead",
+          "ahead": 179,
+          "behind": 0,
+          "total": 179,
+          "files": 187,
+          "matched": []
+        },
+        {
+          "base": "9794e26915243bfa9f9746a0c62de85d42cfbe9d",
+          "head": "b9bcc91ae5fd823fa51c556de2cdbf2349180bda",
+          "status": "ahead",
+          "ahead": 185,
+          "behind": 0,
+          "total": 185,
+          "files": 90,
+          "matched": []
         }
       ],
       "proofs": 11,
@@ -2895,7 +2932,7 @@
         }
       ],
       "open_pr_search": {
-        "as_of": "2026-12-07T06:28:12Z",
+        "as_of": "2026-12-07T06:50:00Z",
         "upstream_open": 17,
         "upstream_merged_matches": 24,
         "fork_open": 0,
@@ -3160,7 +3197,7 @@
         47759106943
       ],
       "stock_diagnostic": "In the earlier source the separate derived BEq for four integer coefficients lacked LawfulBEq. Real job 146363547676 reported failure at FieldSpoke.lean:65. Fix 580fd71f0590cac7efc48c3933aefddee7351659 defines Boolean equality by the decidable equality and proves both laws. Replays pending.",
-      "open": "Verify all mixed-Gram, primitive, physical and frequency stages and finish the 13 exceptional roots in Lean. General n and the asymptotic theorem remain open.",
+      "open": "Native verification of all physical stages and full eleven-site statement. The unrestricted finite and asymptotic statements remain open.",
       "full_physical_sources": {
         "homogeneous_to_real": "4e93fbd9aad155d5585bd4971b7fcd6093327a96",
         "original_checked_systems": "b0801a9965eddbfbc440c8ecb61f2bfcbdcef897",
@@ -3214,7 +3251,7 @@
         "independent_classification_source": "14a24c49eefa164f6833a5071ae68c088e5a58fc",
         "independent_classification_gate": 47760159031,
         "sharded_native_sources": "9bdaf1e8aa467a59d1e053a3e2839065c4e361df",
-        "remaining": "All newly assembled physical and integer providers require stock Lean receipts. Thirteen exceptional words require a positive geometric proof for globally maximum diameter-avoiding cores. The six-/seven-/eight-/nine-site atlas, including radius permutations, is independently under native verification. The eleven-site unconditional implication and both root assertions remain open."
+        "remaining": "All thirteen exceptional proof bodies now exist. The ordinary four-shard field grades, compact physical census and entire unconditional eleven-site theorem await native verification."
       }
     },
     "reflection_partition": {
@@ -3228,7 +3265,12 @@
         "minor_replays": 48322,
         "terminal_graphs": 52,
         "grade": 47763223440,
-        "restriction": "The foreign dyadic square class assumption is substantive; noncollinear integer grids of arbitrarily large size are a concrete obstruction to this approach for unrestricted sets."
+        "restriction": "The foreign dyadic square class assumption is substantive; noncollinear integer grids of arbitrarily large size are a concrete obstruction to this approach for unrestricted sets.",
+        "dyadic_statement": "a6569e2baa9637a199a96ba7c80f09f3467ff824",
+        "intrinsic_statement": "a90c6dc01bdb756fdfca9210c9ee139acbb9f4a1",
+        "shared_residue_statement": "ce07bc1fa410c43c3eac5be1d6f0ec3a2b135828",
+        "broadest_native_status": "pending",
+        "dyadic_grade": 47767633863
       }
     },
     "native_linux_palette_eight": {
@@ -3256,7 +3298,66 @@
       "cubic": 86,
       "quartic": 10,
       "additional_pattern": 2792,
-      "status": "integer identities independently replayed; stock Lean and physical terminal transfer open"
+      "status": "UNCONDITIONAL_ELEVEN_SOURCE_ASSEMBLED_NATIVE_PENDING",
+      "thirteen_exact_exports": "d728eb5d4854a771a89d96223de7fac68608a63e",
+      "export_gate": 47767931976,
+      "assembly": "837229cd33b3263e35e7d64580527f57dd885026",
+      "exact_minimum": "c000182ebc333d85b6b30f408b43a6570c898689",
+      "exact_minimum_gate": 47768693171,
+      "latest_physical_fixes": "e2fb43a04710b7ea704e0385dcf2076d68f8001c",
+      "statement": "Erdos132.ElevenPoints.two_rare : ∀ A : Finset Plane, A.card=11 → 2≤(rareDistances A).card. Erdos132.ElevenPoints.minimum : minRareCount 11=2.",
+      "exact_independent_replays": [
+        "7e7e24f94e1c3b52d3fba00507d1f0fef820d80b",
+        "9c0d2412a743f184a04d4e68bfd6d3f7672015a3"
+      ],
+      "original_leaf_words": 448,
+      "original_leaf_upper_edges": 4534,
+      "full_source_local_modules": 104,
+      "local_axiom_queries": 1165,
+      "replacement_words": 124928,
+      "admitted": 126,
+      "distinct_singletons": 36,
+      "triple_label_choices": 12250,
+      "compatible": 10,
+      "groups": {
+        "6,18,6,0,6": {
+          "copies": 1,
+          "nine_site_diameter": 6,
+          "eleven_site_diameter_minimum": 8,
+          "required_unordered_pairs": 62,
+          "available": 55
+        },
+        "16,9,7,0,4": {
+          "copies": 6,
+          "nine_site_diameter": 4,
+          "eleven_site_diameter_minimum": 6,
+          "required_unordered_pairs": 58,
+          "available": 55
+        },
+        "15,9,6,0,6": {
+          "copies": 2,
+          "nine_site_diameter": 6,
+          "eleven_site_diameter_minimum": 8,
+          "required_unordered_pairs": 59,
+          "available": 55
+        },
+        "6,6,9,9,6": {
+          "copies": 1,
+          "nine_site_diameter": 6,
+          "eleven_site_diameter_minimum": 8,
+          "required_unordered_pairs": 56,
+          "available": 55
+        }
+      },
+      "scope": "The lower bound and minimum await completed stock Lean receipts. The concrete eleven-site upper bound is kernel-verified. Both unrestricted statements remain open."
+    },
+    "cross_ring_gcd": {
+      "source": "6446b14696f509e8376d558b61de40215fb867bb",
+      "run": 47716925194,
+      "job": 146295279605,
+      "status": "KERNEL_VERIFIED",
+      "scope": "Phase fibers and cross-ring multiplicities; generic rotation bound. The arbitrary pair of regular polygons remains a separate grade.",
+      "raw": "receipts/rings/stock-146295279605.log"
     }
   }
 }
