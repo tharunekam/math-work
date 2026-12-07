@@ -1,6 +1,6 @@
 prelude
 import Init.Classical
-import Init.Data.Nat.Lemmas
+import Init.Data.Nat.Basic
 
 set_option autoImplicit false
 
