@@ -8,7 +8,7 @@ Double counting gives \(4\cdot109=112+3\sum w_s\), hence \(\sum w_s=108\). Each 
 
 For each support size \(30\le m\le108\), extend a descending sequence of \(m\) positive integers of total 108. If \(l\) slots remain under the current maximum \(v\), assign one to each slot and concentrate the remaining excess into as many slots of weight \(v\) as possible, then one partial slot. Convexity of the square gives the largest possible remaining square total. Branches below 432 can be discarded. All packing inequalities applied to a chosen prefix already hold independently of subsequent entries. The exact enumeration visits 22,869 partial states. Eighty-five completed sequences meet its first tests; the full star and neighbor inequalities leave the same nine profiles at or above 432 as in the [earlier receipt](block-packing-receipt.json). [Independent packing-only checker](verify-abstract-packing.mjs)
 
-For each discarded profile choose integral coefficients \(c_i\) for the degree classes \(w=i\), and nonnegative integral penalties \(z_{ij}\) on unordered pairs of classes. The [frozen certificates](packing-class-duals.json) verify on **every possible four-member block** \(B\) that
+The [earlier geometric support theorem](../support31/SUPPORT-31.md) previously used class-composition integer separators for histograms at support 30. We apply that method to the eight global extremal moment profiles listed here. For each discarded profile choose integral coefficients \(c_i\) for the degree classes \(w=i\), and nonnegative integral penalties \(z_{ij}\) on unordered pairs of classes. The [frozen certificates](packing-class-duals.json) verify on **every possible four-member block** \(B\) that
 \[
   \sum_{s\in B}c_{w_s}\le \sum_{\{s,t\}\subseteq B} z_{w_s,w_t}.
 \]
