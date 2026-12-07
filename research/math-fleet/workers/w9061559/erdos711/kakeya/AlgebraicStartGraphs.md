@@ -1,5 +1,7 @@
 # Algebraic start graphs: a conditional modular expansion and obstruction
 
+The [two-position grid proof](TwoPositionGrid.md) removes the restriction on curve degree and gives the stronger bound $|E_Q|\le r|A|$ for every $k\ge2$.
+
 This note is a written elementary argument for the open modular progression child. It does not claim a stock checker verdict or solve the unrestricted child.
 
 Let q>n be prime, let 1<=k<=q, let D be a set of distinct directions in [1,n], and let A be a set in F_q. Choose a start x_d for each d in D with
