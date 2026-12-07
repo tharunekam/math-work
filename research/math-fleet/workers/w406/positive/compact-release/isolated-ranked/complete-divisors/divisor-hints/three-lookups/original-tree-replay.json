@@ -1,0 +1,252 @@
+{
+  "time": "2026-12-07 09:36:47 UTC",
+  "aggregate_by_original_weighted_corpus": [
+    {
+      "scope": "complete finite43, both positive and zero arms",
+      "gcd_calls": 6212750,
+      "previous_gcd_calls": 8569150,
+      "hint_lookups": 31146120
+    },
+    {
+      "scope": "registered prime-47 only, mixed original stream",
+      "gcd_calls": 2154693,
+      "previous_gcd_calls": 4020031,
+      "hint_lookups": 25448522
+    }
+  ],
+  "replay": {
+    "mixed": {
+      "nodes": 369516,
+      "priced": 278368,
+      "positive": 3267,
+      "terminal": 91148,
+      "edges": 369515,
+      "calls": 76251816,
+      "congruences": 4450526,
+      "price_inequalities": 17596647,
+      "subsets_visited": 15007124,
+      "tally": [
+        [
+          58239288,
+          3059727,
+          10504198,
+          5,
+          4448598,
+          6183827,
+          31033200
+        ],
+        [
+          58239288,
+          3720300,
+          12666597,
+          5,
+          1625626,
+          2154693,
+          25448522
+        ]
+      ]
+    },
+    "position": [
+      727682,
+      46351,
+      278368,
+      -1
+    ],
+    "outer": {
+      "prime61": {
+        "groups": 171,
+        "nodes": 3063,
+        "priced": 2351,
+        "terminal": 712,
+        "edges": 3059,
+        "links": 167,
+        "largest": 24
+      },
+      "small_forest": {
+        "rows": 29,
+        "edges": 33
+      },
+      "calls": 267861,
+      "arithmetic": {
+        "states": 0,
+        "priced": 0,
+        "terminal": 0,
+        "successor_edges": 0,
+        "unique_composite_queries": 0,
+        "congruences": 38936,
+        "price_inequalities": 136853,
+        "subsets_visited": 115593,
+        "excluded_factors": 0,
+        "slow_tests": 0
+      }
+    },
+    "outer_classifications": {
+      "calls": 267861,
+      "tally": [
+        [
+          207519,
+          6868,
+          33017,
+          null,
+          20457,
+          28923,
+          112920
+        ]
+      ]
+    }
+  },
+  "benchmarks": {
+    "platform": "V8 big-integer classifier only; four wall-time samples on 180000 deterministic weighted queries. Native Lean compilation and cgroup resource use are distinct.",
+    "parent": [
+      {
+        "moduli": [
+          1277
+        ],
+        "elapsed_ms": [
+          249,
+          253,
+          251,
+          249
+        ],
+        "remaining_gcds": 8569150,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          661,
+          617
+        ],
+        "elapsed_ms": [
+          260,
+          221,
+          218,
+          217
+        ],
+        "remaining_gcds": 6691515,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          811,
+          311,
+          157
+        ],
+        "elapsed_ms": [
+          216,
+          213,
+          212,
+          210
+        ],
+        "remaining_gcds": 6212750,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          617,
+          311,
+          191,
+          149
+        ],
+        "elapsed_ms": [
+          215,
+          222,
+          213,
+          220
+        ],
+        "remaining_gcds": 5870251,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      }
+    ],
+    "child": [
+      {
+        "moduli": [
+          6133
+        ],
+        "elapsed_ms": [
+          144,
+          147,
+          145,
+          156
+        ],
+        "remaining_gcds": 4040544,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          4093,
+          2003
+        ],
+        "elapsed_ms": [
+          123,
+          109,
+          113,
+          118
+        ],
+        "remaining_gcds": 2571731,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          2503,
+          2003,
+          1607
+        ],
+        "elapsed_ms": [
+          106,
+          102,
+          106,
+          107
+        ],
+        "remaining_gcds": 2170831,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          2801,
+          1601,
+          967,
+          743
+        ],
+        "elapsed_ms": [
+          106,
+          103,
+          116,
+          116
+        ],
+        "remaining_gcds": 1992418,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      },
+      {
+        "moduli": [
+          673,
+          383,
+          223
+        ],
+        "elapsed_ms": [
+          230,
+          240,
+          236,
+          234
+        ],
+        "remaining_gcds": 6164115,
+        "sample_size": 180000,
+        "verified_unique_queries": 62951
+      }
+    ]
+  },
+  "soundness": "Each hint can only retain an integer, pass control to the previous proven classifier, or prove a strict proper divisor by checking its exact remainder. Each positive outcome implies nonprimality for arbitrary q. The immutable complete single-file inputs were numerically replayed from the original encoded forests. The new helper was independently reviewed by kernel_results. Awaiting actual canonical proof compilation; no submission or new verification allocation.",
+  "current_exclusive_active_stock": {
+    "complete_parent_solo_old_source": 47785219623,
+    "isolated_parent": 47729308228,
+    "prime47_previous_hint_source": 47781397594,
+    "prime61": 47774460724
+  }
+}
