@@ -132,23 +132,30 @@ function fourthCompanion(z,tables,lookup,allowed) {
   return {expanded:expanded.size,remaining};
 }
 
-const planeTypes=models.map((m,type)=>markedPlaneTables(m).map(A=>({
-  type, t:A.t, mark:A.mark<0 && A.t[4][5]===6?3:A.mark
-})));
-const geometry=sixtyFive('triangle');
-const options=planeTypes.map((_,i)=>localOptions(geometry,planeTypes,i));
-const all=options[0].map((r,i)=>[...r,...options[1][i]]);
-const id=flipPerm([],0);
-const lookup=all.map(ts=>new Map(ts.map((t,i)=>[tableKey(t,id),i])));
-assert.ok(lookup.every(idx=>idx.size===640));
-const domains=canonicalDomains(geometry,all,lookup);
-assert.deepEqual(domains.map(s=>s.length),[80,160,320]);
-const witnesses=JSON.parse(readFileSync(join(__dirname,'pentahedron-triangle-equality-traces.json'),'utf8'));
-assert.equal(witnesses.length,534);
-const allowed=filterTriples(geometry,all,domains,witnesses);
-assert.equal(allowed.length,474);
-const fourth=fourthCompanion(geometry,all,lookup,allowed);
-assert.equal(fourth.expanded,30336);
-assert.equal(fourth.remaining[3],0);
-console.log(JSON.stringify({traceCount:witnesses.length,tripleChoices:80*160*320,
-  normalizedTripleRemainder:allowed.length,...fourth},null,2));
+function tripleCatalogue() {
+  const planeTypes=models.map((m,type)=>markedPlaneTables(m).map(A=>({
+    type, t:A.t, mark:A.mark<0 && A.t[4][5]===6?3:A.mark
+  })));
+  const geometry=sixtyFive('triangle');
+  const options=planeTypes.map((_,i)=>localOptions(geometry,planeTypes,i));
+  const all=options[0].map((r,i)=>[...r,...options[1][i]]);
+  const id=flipPerm([],0);
+  const lookup=all.map(ts=>new Map(ts.map((t,i)=>[tableKey(t,id),i])));
+  assert.ok(lookup.every(idx=>idx.size===640));
+  const domains=canonicalDomains(geometry,all,lookup);
+  assert.deepEqual(domains.map(s=>s.length),[80,160,320]);
+  const witnesses=JSON.parse(readFileSync(join(__dirname,'pentahedron-triangle-equality-traces.json'),'utf8'));
+  assert.equal(witnesses.length,534);
+  const allowed=filterTriples(geometry,all,domains,witnesses);
+  assert.equal(allowed.length,474);
+  return {geometry,all,lookup,allowed,witnesses};
+}
+if(require.main===module){
+  const {geometry,all,lookup,allowed,witnesses}=tripleCatalogue();
+  const fourth=fourthCompanion(geometry,all,lookup,allowed);
+  assert.equal(fourth.expanded,30336);
+  assert.equal(fourth.remaining[3],0);
+  console.log(JSON.stringify({traceCount:witnesses.length,tripleChoices:80*160*320,
+    normalizedTripleRemainder:allowed.length,...fourth},null,2));
+}
+module.exports={tripleCatalogue, tableKey, points, flips, flipPerm};
