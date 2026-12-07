@@ -1,0 +1,104 @@
+name: W122 native cyclic reciprocal obstruction
+on:
+  push:
+    branches: [verify/w122-reciprocal-cyclic-20261207]
+    paths:
+      - 'research/math-fleet/workers/w122/mo-511399/common-pell-triples/huff-progressions/prime-support/ReciprocalCyclic.lean'
+      - '.github/workflows/w122-reciprocal-cyclic-kernel.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Preserve the exact Lean source
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w122/mo-511399/common-pell-triples/huff-progressions/prime-support/ReciprocalCyclic.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage exact source and record its digest
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C work rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          cp work/research/math-fleet/workers/w122/mo-511399/common-pell-triples/huff-progressions/prime-support/ReciprocalCyclic.lean formal/ReciprocalCyclic.lean
+          cp formal/ReciprocalCyclic.lean results/
+          sha256sum formal/ReciprocalCyclic.lean | tee results/source.sha256
+          if grep -En '\b(sorry|admit|axiom|unsafe|native_decide)\b' formal/ReciprocalCyclic.lean; then exit 1; fi
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the arithmetic obstruction and reimport its constants
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p .lake/build/lib/lean
+          lake env lean -o .lake/build/lib/lean/ReciprocalCyclic.olean ReciprocalCyclic.lean 2>&1 | tee ../results/kernel.log
+          printf '%s\n' 'import ReciprocalCyclic' > Audit.lean
+          for theorem in invert_first invert_second same_first no_ordered_cross no_ordered_slopes; do
+            echo "#print axioms W122.ReciprocalCyclic.$theorem" >> Audit.lean
+          done
+          lake env lean Audit.lean 2>&1 | tee ../results/axioms.log
+          python -X utf8 -I - <<'PY'
+          import json, pathlib, re
+          txt=pathlib.Path("../results/axioms.log").read_text(encoding="utf-8")
+          names=["invert_first","invert_second","same_first","no_ordered_cross","no_ordered_slopes"]
+          for name in names:
+              full="W122.ReciprocalCyclic."+name
+              match=re.search(r"'"+re.escape(full)+r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", txt)
+              assert match, full
+              deps={x.strip() for x in (match.group(1) or "").split(",") if x.strip()}
+              assert deps <= {"propext","Classical.choice","Quot.sound"},deps
+          print(json.dumps({"theorems":names,"kernel_exit":0,"axiom_audit":"passed"}))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reciprocal-cyclic-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
