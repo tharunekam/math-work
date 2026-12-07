@@ -50,7 +50,7 @@ theorem transfer_role_copy {A : Type u} {C : Type v} [LinearOrder A] [LinearOrde
 private noncomputable def startingRow {A : Type u} [LinearOrder A] [NoMaxOrder A]
     (t : ℕ) (a : A) : FiniteRow t A := by
   classical
-  let f (i : ℕ) := Nat.rec a (fun _ y => (exists_gt y).choose) i
+  let f (i : ℕ) : A := Nat.rec (motive := fun _ => A) a (fun _ y => (exists_gt y).choose) i
   have rising : StrictMono f := strictMono_nat_of_lt_succ (fun i => (exists_gt (f i)).choose_spec)
   exact ⟨fun i => f i.val, fun _ _ lt => rising lt⟩
 
@@ -61,10 +61,13 @@ theorem finiteRow_cardinal {A : Type u} [LinearOrder A] [NoMaxOrder A] (t : ℕ)
   · have upper : Cardinal.mk (FiniteRow t A) ≤ Cardinal.mk (Fin (t+1) → A) :=
       Cardinal.mk_le_of_injective (f := Subtype.val) Subtype.val_injective
     refine upper.trans ?_
-    simpa [Cardinal.mk_arrow] using (Cardinal.power_nat_le (n := t+1) inf)
+    simpa only [Cardinal.mk_arrow, Cardinal.lift_uzero, Cardinal.lift_mk_fin,
+      Cardinal.power_natCast] using (Cardinal.power_nat_le (n := t+1) inf)
   · apply Cardinal.mk_le_of_injective (f := startingRow (A := A) t)
     intro x y eq
-    exact congrArg (fun z : FiniteRow t A => z.val 0) eq
+    have atZero := congrArg (fun z : FiniteRow t A => z.val 0) eq
+    change x = y at atZero
+    exact atZero
 
 /-- At every infinite cardinal, including singular cardinals, every smaller palette
 gives a monochromatic induced copy preserving all pair roles. -/
@@ -132,7 +135,7 @@ theorem exists_clique_preserving_vertex_ramsey {n : ℕ} (hn : 0 < n) (G : Simpl
       | zero => exact ⟨fun _ => ⟨0,hn⟩, fun i => Fin.elim0 i⟩
       | succ r =>
         cases r with
-        | zero => exact ⟨fun _ => ⟨0,hn⟩, fun i j h => (h (Subsingleton.elim i j)).elim⟩
+        | zero => exact ⟨fun _ => ⟨0,hn⟩, fun i j h => (h (Fin.ext (by have hi := i.isLt; have hj := j.isLt; omega))).elim⟩
         | succ r =>
           obtain ⟨g, _, hg⟩ := finite_graph_reflection G Fin.valEmbedding (by decide : 4 ≤ 4)
             upper long f hf
