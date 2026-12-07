@@ -1,0 +1,3 @@
+# Order 49 above the finite-energy interval
+
+Run `node run.js`. On each of eleven connected intervals spanning .058 ≤ L/49² ≤ .126, price the actual weighted displacement at the stated endpoints. The odd-order projection is checked against every possible omitted row pair, giving a normalized lower at least 1.1965367 throughout. Three capacity intervals then cover .126 through .180. The exact scale ladder covers L=432 onward, joining the unrestricted high-energy criterion. In particular every even L≥140 satisfies the objective. The separately linked inputs/run.js recalculates underlying calibration and scalar kernels before comparing them to their frozen 49-specific data.

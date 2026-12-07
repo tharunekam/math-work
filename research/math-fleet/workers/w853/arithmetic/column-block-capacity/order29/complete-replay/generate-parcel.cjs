@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const part=process.argv[2],dir=__dirname;
+const manifest=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json'))),meta=manifest.parcels.find(x=>x.name===part);
+if(!meta||meta.encoding!=='base64-gzip')throw Error('Pass a new ASCII-gzip parcel listed in manifest.json');
+const api=require('./pipeline.cjs').pipeline(require('./generator-runtime.json'),fs.readFileSync(path.join(dir,'four-block-common-denominator.js'),'utf8'));
+const groups=require('./partition.json')[part],rows=groups.map(p=>api.produce(p,part.startsWith('inner-'),50000));
+const result=api.parcel(rows),b=require('./generator-runtime.json'),gzip={exports:{}};
+Function('module',b.gzip)(gzip);const staged=gzip.exports.base64(gzip.exports.encode(JSON.stringify(result)+'\n'))+'\n';
+const bytes=Buffer.from(staged),sha=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');
+if(sha!==meta.sha||bytes.length!==meta.bytes)throw Error('regenerated blob differs '+sha);
+console.log(JSON.stringify({name:part,sha,receipt:result.receipt}));
