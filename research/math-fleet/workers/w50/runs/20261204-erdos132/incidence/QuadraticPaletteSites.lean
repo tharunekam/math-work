@@ -107,6 +107,20 @@ theorem fixed_flat (free : Independent K x) {u v : ι} (uv : u≠v) (varies : M.
   · have n := M.distinct_of_nonflat h
     exact finish ((M.fixed_triangle free n.1 h rbc (bu n.2.1) (cu n.2.2) v).2.2 uv)
 
+/-- Every monochromatic triangle in a genuine two-colour model is flat. -/
+theorem monochrome_flat (positive : 0<x) (free : Independent K x) (r : Bool)
+    {u v : ι} (uv : u≠v) (opposite : M.colour u v≠r)
+    {a b c : ι} (ab : M.colour a b=r) (ac : M.colour a c=r) (bc : M.colour b c=r) :
+    Flat (M.site a) (M.site b) (M.site c) := by
+  cases r with
+  | false =>
+    have blue : M.colour u v=true := by cases h : M.colour u v <;> simp_all
+    exact M.fixed_flat free uv blue ab ac bc
+  | true =>
+    have red : M.colour u v=false := by cases h : M.colour u v <;> simp_all
+    exact (M.swap positive).fixed_flat (reciprocal free positive.ne') uv
+      (by simp [swap,red]) (by simp [swap,ab]) (by simp [swap,ac]) (by simp [swap,bc])
+
 end Model
 end Erdos132.QuadraticPaletteSites
 
@@ -115,3 +129,5 @@ end Erdos132.QuadraticPaletteSites
 #print axioms Erdos132.QuadraticPaletteSites.Model.fixed_triangle
 
 #print axioms Erdos132.QuadraticPaletteSites.Model.fixed_flat
+
+#print axioms Erdos132.QuadraticPaletteSites.Model.monochrome_flat
