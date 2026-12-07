@@ -14,7 +14,7 @@ noncomputable def trivialGauge : GaugeGroup where
   generates X := by
     constructor
     · intro h t
-      have hX : X = 0 := Submodule.mem_bot.mp h
+      have hX : X = 0 := (Submodule.mem_bot ℝ).1 h
       subst X
       exact ⟨1, by simp⟩
     · intro h
@@ -23,10 +23,32 @@ noncomputable def trivialGauge : GaugeGroup where
         obtain ⟨u, hu⟩ := h t
         have hu1 : u = 1 := Subsingleton.elim _ _
         simpa [hu1] using hu.symm
-      have hder : HasDerivAt (fun t : ℝ => NormedSpace.exp (t • X)) X 0 := by
-        simpa using hasDerivAt_exp_smul_const X (0 : ℝ)
-      rw [hconst] at hder
-      exact Submodule.mem_bot.mpr (hder.unique (hasDerivAt_const _ _))
+      have hentry (t : ℝ) : NormedSpace.exp (t • X 0 0) = 1 := by
+        have hd : t • X = Matrix.diagonal (fun _ : Fin 1 => t • X 0 0) := by
+          apply Matrix.ext
+          intro i j
+          have hi : i = 0 := Subsingleton.elim _ _
+          have hj : j = 0 := Subsingleton.elim _ _
+          subst i
+          subst j
+          simp
+        have hx := congrFun hconst t
+        change NormedSpace.exp (t • X) = 1 at hx
+        rw [hd, Matrix.exp_diagonal] at hx
+        simpa using congrArg (fun M : Matrix (Fin 1) (Fin 1) ℂ => M 0 0) hx
+      have hd : HasDerivAt (fun t : ℝ => NormedSpace.exp (t • X 0 0)) (X 0 0) 0 := by
+        simpa using hasDerivAt_exp_smul_const (X 0 0) (0 : ℝ)
+      have hf : (fun t : ℝ => NormedSpace.exp (t • X 0 0)) = fun _ => 1 := funext hentry
+      rw [hf] at hd
+      have hzero : X 0 0 = 0 := hd.unique (hasDerivAt_const _ _)
+      apply (Submodule.mem_bot ℝ).2
+      apply Matrix.ext
+      intro i j
+      have hi : i = 0 := Subsingleton.elim _ _
+      have hj : j = 0 := Subsingleton.elim _ _
+      subst i
+      subst j
+      exact hzero
 
 noncomputable def trivialWilson : WilsonFamily trivialGauge := by
   letI : Unique trivialGauge.image := inferInstanceAs (Unique (⊥ : Subgroup (UnitaryRepresentation 0)))
