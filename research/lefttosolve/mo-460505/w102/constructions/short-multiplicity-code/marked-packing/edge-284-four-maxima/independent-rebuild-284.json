@@ -1,0 +1,94 @@
+{
+  "active_histogram": [
+    9,
+    1,
+    23,
+    4
+  ],
+  "stats": {
+    "all": 167616,
+    "retained": 48384,
+    "local_lift": 304
+  },
+  "section_orbits": 1008,
+  "sha256": {
+    "symmetry-284.json": "5658ebb619a079812c4d35e1f7768f2141b36ab2d179ad9e8eee08956abc8692",
+    "line-lift-284.json": "719a1aecf692ae6c31cf5af34f43c9c6ee7649dcddc15dd76153e896ab1de4e2",
+    "rank6-pivot-284.json": "2d3fc3c80a56e5d244df73dd126e576c7a4803bb3f0cedbb6c2405defa319613",
+    "rank6-canonical-284.json": "13f01a05050b4c7eac78dc125eb7bfbacf8f8b04ad75c421c4f371e231588319",
+    "surviving-isotropic-284.txt": "309935ee56457eb1e61b5d0698eba8a84c4df11f2a32b8358b69518831dd2f8c",
+    "max-isotropic-284.txt": "6a32250d0668c288d3302fdbea4ce77841805f9c9880a09afaf75d405840dd44",
+    "templates-284.txt": "3d0d31bca7a3f020e73c404963cc72ea80d6a76a02346917f7aab4c260345b03",
+    "templates-284.json": "f945124253ac3a59e6af9f9ac54cfb9b9b126293e644593c551b1d25e74bdb49"
+  },
+  "commands": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "layouts-284.py"
+      ],
+      "stdout": "16 150 Counter({1: 7, 0: 5, 2: 3, 3: 1})",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "prepare-isotropic-284.py"
+      ],
+      "stdout": "signed models to check 56",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "c++",
+        "-std=c++17",
+        "-O2",
+        "isotropic-284.cpp",
+        "-o",
+        "runner"
+      ],
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "./runner",
+        "max-isotropic-284.txt"
+      ],
+      "stdout": "form 3 0 1 spaces 4 systems 1\n15 0 13 ranks 6 counts 2 2 0 0 0\nform 5 1 2 spaces 40 systems 17\n10 0 14 ranks 6 counts 24 16 0 0 0\n10 30 14 ranks 6 counts 20 20 0 0 0\n15 1 13 ranks 5 counts 40 0 0 0 0\n15 2 13 ranks 5 counts 36 4 0 0 0\n15 3 13 ranks 5 counts 36 4 0 0 0\n15 4 13 ranks 5 counts 40 0 0 0 0\n15 8 13 ranks 5 counts 36 4 0 0 0\n15 10 13 ranks 5 counts 36 4 0 0 0\n15 12 13 ranks 5 counts 36 4 0 0 0\n15 16 13 ranks 5 counts 40 0 0 0 0\n15 26 13 ranks 5 counts 36 4 0 0 0\n15 32 13 ranks 5 counts 36 4 0 0 0\n15 35 13 ranks 5 counts 36 4 0 0 0\n15 39 13 ranks 5 counts 36 4 0 0 0\n15 48 13 ranks 5 counts 36 4 0 0 0\n15 60 13 ranks 5 counts 36 4 0 0 0\n15 61 13 ranks 5 counts 36 4 0 0 0\nform 7 0 3 spaces 1120 systems 10\n2 0 15 ranks 6 counts 816 304 0 0 0\n2 2 15 ranks 6 counts 736 384 0 0 0\n2 7 15 ranks 6 counts 736 384 0 0 0\n2 9 15 ranks 6 counts 736 384 0 0 0\n2 12 15 ranks 6 counts 736 384 0 0 0\n2 14 15 ranks 6 counts 816 304 0 0 0\n6 0 15 ranks 6 counts 616 504 0 0 0\n6 7 15 ranks 6 counts 544 576 0 0 0\n6 9 15 ranks 6 counts 584 536 0 0 0\n6 14 15 ranks 6 counts 584 536 0 0 0\nform 9 1 4 spaces 91840 systems 24\n0 0 16 ranks 6 counts 63792 28048 0 0 0\n0 1 16 ranks 6 counts 60208 31632 0 0 0\n0 2 16 ranks 6 counts 61616 30224 0 0 0\n0 3 16 ranks 6 counts 65120 26720 0 0 0\n0 4 16 ranks 6 counts 61616 30224 0 0 0\n0 5 16 ranks 6 counts 65120 26720 0 0 0\n0 6 16 ranks 6 counts 63792 28048 0 0 0\n0 7 16 ranks 6 counts 60208 31632 0 0 0\n1 0 16 ranks 6 counts 61280 30560 0 0 0\n1 1 16 ranks 6 counts 58560 33280 0 0 0\n1 6 16 ranks 6 counts 61280 30560 0 0 0\n1 7 16 ranks 6 counts 58560 33280 0 0 0\n3 0 16 ranks 6 counts 40224 50208 1408 0 0\n3 3 16 ranks 6 counts 40368 49808 1664 0 0\n3 5 16 ranks 6 counts 40368 49808 1664 0 0\n3 6 16 ranks 6 counts 40368 49808 1664 0 0\n4 0 16 ranks 6 counts 46112 42848 1088 1760 32\n4 1 16 ranks 6 counts 42880 44192 3488 1184 96\n4 2 16 ranks 6 counts 42880 44192 3488 1184 96\n4 3 16 ranks 6 counts 42880 44192 3488 1184 96\n4 4 16 ranks 6 counts 44528 43440 2336 1472 64\n4 5 16 ranks 6 counts 44528 43440 2336 1472 64\n4 6 16 ranks 6 counts 44528 43440 2336 1472 64\n4 7 16 ranks 6 counts 41152 45088 4768 704 128\nform 10 1 5 spaces 183680 systems 4\n1 2 16 ranks 6 counts 122912 60768 0 0 0\n1 3 16 ranks 6 counts 122912 60768 0 0 0\n1 4 16 ranks 6 counts 122912 60768 0 0 0\n1 5 16 ranks 6 counts 122912 60768 0 0 0\nall 1751118 1158846 29728 10432 640",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "canonical-284.py"
+      ],
+      "stdout": "unreduced {4: 640} dimensions {(4, 6): 640} normalized 320 Counter({4: 320})",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "pivot-284.py"
+      ],
+      "stdout": "{'configurations': 320, 'inside_pivot_possible': 0, 'inside_pivots': 0, 'outside_possible': 320, 'outside_pairs': 167616}",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "line-lift-284.py"
+      ],
+      "stdout": "Counter({'all': 167616, 'retained': 48384, 'local_lift': 304})",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "symmetry-284.py"
+      ],
+      "stdout": "configurations 48384 cores 7 K orbits 1008 multiplicities Counter({48: 1008})",
+      "stderr": ""
+    }
+  ]
+}
