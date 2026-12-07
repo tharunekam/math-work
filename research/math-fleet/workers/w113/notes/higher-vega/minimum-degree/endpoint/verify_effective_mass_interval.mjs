@@ -1,0 +1,62 @@
+function replay() {
+  function gcd(a,b) {return b?gcd(b,a%b):a<0n?-a:a;}
+  const Q=(a,b=1n)=>{a=BigInt(a);b=BigInt(b); if(!b)throw Error('zero denominator');const d=gcd(a,b)*(b<0n?-1n:1n);return [a/d,b/d];};
+  const plus=(x,y)=>Q(x[0]*y[1]+y[0]*x[1],x[1]*y[1]);
+  const mul=(x,y)=>Q(x[0]*y[0],x[1]*y[1]);
+  const minus=(x,y)=>plus(x,Q(-y[0],y[1]));
+  const div=(x,y)=>mul(x,Q(y[1],y[0]));
+  const scale=(n,x)=>mul(Q(n),x);
+  const square=x=>mul(x,x);
+  const rows=[];
+  const lt=(name,x,y)=>{if(x[0]*y[1]>=y[0]*x[1])throw Error(name);rows.push({name,left:x.join('/'),right:y.join('/')});};
+  const sum=(...a)=>a.reduce(plus,Q(0));
+  const ten=n=>Q(1,10n**BigInt(n));
+  const half=Q(1,50),T=Q(995,10n**8n),P=Q(996,10n**8n),b=Q(99,10n**7n);
+  const xi=ten(42),sigma=ten(18),tau=ten(24),delta=ten(270),bad=scale(3,ten(15));
+  const R=u=>minus(Q(2,5),div(u,Q(15)));
+  function I(u) {
+    const arg=minus(scale(16,u),Q(1));
+    const pos=arg[0]>0n?div(arg,Q(15)):Q(0);
+    return div(plus(square(R(u)),div(square(pos),Q(3))),Q(8));
+  }
+  lt('global strict branch threshold',sum(b,xi,sigma,scale(5,tau)),T);
+  lt('degree from mean plus light deletion and symmetrisation',Q(3,10),minus(Q(1,3),sum(xi,scale(2,sigma),scale(10,tau))));
+  lt('local column transport budget',plus(T,scale(10,tau)),P);
+  lt('heavy column contradicts lower bound',Q(399,20000),minus(half,P));
+  lt('u>=1/3, first explicit selector',div(plus(Q(7,30),scale(7,P)),Q(12)),minus(half,P));
+  lt('u>=1/3, second explicit selector',div(square(Q(7,12)),Q(24)),minus(half,P));
+  lt('lambda upper throughout repaired interior interval',div(minus(Q(1,3),Q(49,200)),minus(Q(4,3),Q(49,200))),Q(1,10));
+  lt('mixture degree and density coefficient',scale(7,plus(Q(1,30),Q(1,200))),Q(27,100));
+  lt('mixture excludes large pair',mul(Q(127,100),P),Q(1,70000));
+  lt('monotone midpoint derivative on [0.3,0.5]',div(sum(Q(49,200),Q(1,3),scale(2,tau),Q(-3,10)),Q(12)),Q(3,40));
+  lt('density coordinate used for perturbation',sum(Q(2,5),scale(7,T),tau),Q(1,2));
+  lt('central left endpoint',I(Q(1,16)),minus(half,Q(2,100000)));
+  lt('central right endpoint',I(Q(49,200)),minus(half,Q(2,100000)));
+  const marg=plus(mul(Q(15,8),T),scale(3,tau));
+  lt('central exclusion with original shortfall errors',marg,Q(2,100000));
+  lt('small interval loss coefficient',Q(1,152),minus(Q(1,150),Q(1,16*1800)));
+  lt('all terminal full-column masses',scale(152,marg),Q(3,1000));
+  lt('positive-part vanishes at rho=.39',sum(Q(3,1000),Q(1,3),scale(2,tau)),Q(39,100));
+  lt('rho=.39 contradicts half lower bound',div(square(Q(39,100)),Q(8)),minus(half,T));
+  lt('sqrt lower chord',square(minus(Q(2,5),scale(11,T))),minus(Q(4,25),scale(8,T)));
+  lt('full mass prefactor',div(Q(18),minus(Q(1,15),tau)),Q(271));
+  const full=scale(271,T),omega=sum(xi,sigma,scale(5,tau),div(square(full),Q(36)));
+  lt('total full mass',full,Q(27,10000));
+  lt('all original forbidden edges',omega,mul(Q(203),ten(9)));
+  lt('exceptional original point masses',sum(scale(1000,xi),scale(2000,sigma)),bad);
+  lt('retained Andrasfai minimum degree',Q(8,25),minus(Q(1,3),sum(Q(2,1000),full,bad)));
+  lt('retained physical minimum near extremal',sum(b,omega,div(bad,Q(2))),Q(1,80000));
+  lt('one-sided cyclic conclusion',plus(omega,bad),mul(Q(22),ten(8)));
+  lt('all proved branches within finite interval edit tolerance',mul(Q(22),ten(8)),ten(6));
+  lt('bounded polytope top face meets closed inverse tolerance',sum(b,div(delta,Q(2)),Q(1,80000000)),ten(5));
+  lt('bounded polytope physical edit',plus(delta,Q(1,40000000)),ten(6));
+  lt('true homomorphism half deficit',plus(b,ten(6)),Q(1,80000));
+  lt('true homomorphism degree',plus(Q(3,10),scale(206,plus(b,ten(6)))),Q(31,100));
+  const d=Q(1,12500);
+  const left=minus(mul(b,square(minus(Q(1),scale(2,d)))),sum(mul(Q(3,25),d),mul(Q(2,25),square(d))));
+  const right=minus(mul(b,minus(Q(1),scale(11,d))),sum(mul(Q(3,25),d),div(square(d),Q(2))));
+  lt('non-near half left transport margin',Q(1,4000000),left);
+  lt('non-near half right transport margin',Q(1,4000000),right);
+  return {format:1, mass_range:['6249/12500','6251/12500'],near_half_deficit:b.join('/'),upper:'(5q-2)/25',explicit_common_window:'10^(-10^(10^133))',exact_rational_inequalities:rows};
+}
+console.log(JSON.stringify(replay(),null,2));
