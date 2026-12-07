@@ -252,14 +252,15 @@ function verifyFamily(parent, expected) {
 
 function noIndependentTriple(link){for(let i=0;i<link.length;i++)for(let j=0;j<i;j++)if(!(link[i]>>j&1))for(let k=0;k<j;k++)if(!(link[i]>>k&1)&&!(link[j]>>k&1))return false;return true;}
 
-function seedApex(codes,target){const good=codes.filter(g=>2*(28-popcount(g))+36>=target).filter(g=>noIndependentTriple(adjacency(8,g).map((r,i)=>~r&255&~(1<<i))));const pos=enumerateNear(good,target);const entries=pos.solutions.flatMap(([code,cores])=>cores.map(core=>({code,core})));const types=classifyFixedLinkCores(entries).map(x=>({n:8,core:x.core,link:adjacency(8,x.code).map((row,i)=>(~row)&255&~(1<<i))}));return {codes:good.length,nodes:pos.nodes,raw:entries.length,types};}
+function seedApex(codes,target,allowed=noIndependentTriple){const good=codes.filter(g=>2*(28-popcount(g))+36>=target).filter(g=>allowed(adjacency(8,g).map((r,i)=>~r&255&~(1<<i))));const pos=enumerateNear(good,target);const entries=pos.solutions.flatMap(([code,cores])=>cores.map(core=>({code,core})));const types=classifyFixedLinkCores(entries).map(x=>({n:8,core:x.core,link:adjacency(8,x.code).map((row,i)=>(~row)&255&~(1<<i))}));return {codes:good.length,nodes:pos.nodes,raw:entries.length,types};}
 
-function growApex(parents,target,oldCap,ordCap){const types=new Map;let raw=0,nodes=0;for(const p of parents){const r=extendMarkedTwins(p,target,oldCap,ordCap);nodes+=r.stats.nodes;for(const f of r.found)if(noIndependentTriple(f.link)){raw++;verifyFamily(f,target);const {key,...g}=canonicalTwinParent(f);types.set(key,g);}}return {parents:parents.length,nodes,raw,types:[...types.values()]};}
+function growApex(parents,target,oldCap,ordCap,allowed=noIndependentTriple){const types=new Map;let raw=0,nodes=0;for(const p of parents){const r=extendMarkedTwins(p,target,oldCap,ordCap);nodes+=r.stats.nodes;for(const f of r.found)if(allowed(f.link)){raw++;verifyFamily(f,target);const {key,...g}=canonicalTwinParent(f);types.set(key,g);}}return {parents:parents.length,nodes,raw,types:[...types.values()]};}
 function activeLink(words,n,d){const t=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)for(let k=j+1;k<n;k++)t.push([i,j,k]);const hist={};let count=0,bad=[];for(const [id,w] of words.entries()){const links=Array.from({length:n},()=>Array(n).fill(0));for(let i=0;i<t.length;i++)if(w[i]==="1"){const e=t[i];for(const x of e){const [y,z]=e.filter(v=>v!==x);links[x][y]|=1<<z;links[x][z]|=1<<y;}}for(let x=0;x<n;x++){const a=links[x];let deg=0;for(let j=0;j<n;j++)for(let i=0;i<j;i++)deg+=a[i]>>j&1;if(deg!==d)continue;count++;let ind=0;for(let j=0;j<n;j++)for(let i=0;i<j;i++)if(i!==x&&j!==x&&!(a[i]>>j&1))for(let k=j+1;k<n;k++)if(k!==x&&!(a[i]>>k&1)&&!(a[j]>>k&1))ind++;hist[ind]=(hist[ind]||0)+1;if(ind===0)bad.push([id,x]);}}return {count,hist,bad};}
 function findPairMin(words,n){
  const out=[],hist={},t=[];for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)t.push([a,b,c]);
  for(const [id,w] of words.entries()){const cnt=Array.from({length:n},()=>Array(n).fill(0));let e=0;for(let i=0;i<t.length;i++)if(w[i]==="1"){const [a,b,c]=t[i];cnt[a][b]++;cnt[a][c]++;cnt[b][c]++;e++;}let min=n,pair=[];for(let b=1;b<n;b++)for(let a=0;a<b;a++){if(cnt[a][b]<min){min=cnt[a][b];pair=[a,b]}}hist[min]=(hist[min]||0)+1;out.push({id,e,min,pair});}return {hist,out};
 }
+
 function sharpUpper(codes,all12,words13,words335){
   const a72=seedApex(codes,72),a71=seedApex(codes,71);
   const b99=growApex(a72.types,99,72,75);
@@ -279,6 +280,8 @@ function sharpUpper(codes,all12,words13,words335){
     extremal16MinimumCodegrees:r335.hist,restrictedCaps:{11:98,12:130,13:169,14:215,15:269,16:331},
     unconditionalMarked16:{lower:330,upper:331}};
 }
+module.exports={seedApex,growApex,canonicalTwinParent,verifyFamily,activeLink,findPairMin};
+if(require.main === module){
 const fs=require("node:fs"),path=require("node:path"),zlib=require("node:zlib"),assert=require("node:assert/strict");
 const wd=path.resolve(__dirname,"../../../..");
 const codes=fs.readFileSync(path.resolve(__dirname,"../records.tsv"),"utf8").trim().split("\n").map(line=>Number(line.split("\t")[0]));
@@ -290,3 +293,4 @@ const words335=Array.from({length:958},(_,i)=>Array.from({length:560},(_,j)=>Str
 const actual=sharpUpper(codes,all12,words13,words335);
 assert.deepEqual(actual,JSON.parse(fs.readFileSync(path.join(__dirname,"sharp-upper.json"),"utf8")));
 console.log(JSON.stringify(actual));
+}
