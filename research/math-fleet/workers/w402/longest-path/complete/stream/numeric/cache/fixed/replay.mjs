@@ -1,0 +1,62 @@
+import {readFileSync} from 'node:fs';
+import {verifyDirect} from '../../../../direct/verify.mjs';
+import {unpackWire} from '../../../../direct/packed/wire.mjs';
+import {expandBank} from '../../../../direct/packed/permutations.mjs';
+// Independent fixed-stride board interpreter. The reference checker supplies
+// the forward event order and its original row labels; the stack and every
+// child below are reconstructed only from packed adjacency/mark integers.
+export function verifyPacked(order,wire,bank,walk) {
+ const full=Array.from({length:22},(_,k)=>(1<<k)-1);
+ const covers=full.map((row,n)=>{let m=0n;for(let j=0;j<n;j++)m|=BigInt(row)<<BigInt(22*j);return m;});
+ const addr=(u,v)=>1n<<BigInt(22*u+v);
+ const add=(bits,u,v)=>bits|addr(u,v)|addr(v,u);
+ const pop=x=>{let k=0;while(x){k++;x&=x-1;}return k;};
+ let start=0n;for(let i=1;i<order;i++)start=add(start,i-1,i);
+ const todo=[{n:order,edges:start,marks:0}],score={order,nodes:0,oldEdges:0,freshEdges:0,marks:0,copies:0,stack:1,scans:0};
+ function expect(rows,marked) {
+   const b=todo.pop();if(!b || b.n!==rows.length || b.marks!==marked)throw Error('board labels or marks differ');
+   let reconstructed=0n;for(let i=0;i<b.n;i++)reconstructed|=BigInt(rows[i])<<BigInt(22*i);
+   if(b.edges!==reconstructed || (b.edges&covers[b.n])!==b.edges)throw Error('fixed-stride adjacency differs');
+   score.nodes++;return b;
+ }
+ function reuse(i,j,old,sm,current,marks,image){expect(current,marks);score.copies++;}
+ function pivot(i,u,current,marked,paths){
+   const b=expect(current,marked),n=b.n;
+   const rows=Array.from({length:n},(_,j)=>Number((b.edges>>BigInt(22*j)) & 4194303n));
+   const deg=rows.map(pop);let high=0,touch=0,nearHigh=0;
+   for(let j=0;j<n;j++){if(deg[j]>=4){high|=1<<j;nearHigh|=rows[j];}if(marked&(1<<j))touch|=rows[j];}
+   let ends=0;for(const p of paths)ends|=(1<<p[0])|(1<<p[order-1]);
+   const eligible=((1<<n)-1)&~(rows[u]|(1<<u));
+   let active=eligible;
+   for(let v=0;v<n;v++){
+     if(((marked&(1<<v))&&deg[v]>=2)||(deg[v]>=3&&((touch|nearHigh)&(1<<v))))active&=~(1<<v);
+     if((u>=order&&(ends&(1<<v))) || (v>=order&&(ends&(1<<u))))active&=~(1<<v);
+   }
+   function sweep(left,v,used,live){
+     if(!left)return live&~(1<<v);
+     if((live&used)===live)return live;
+     for(let x=rows[v]&~used;x&&live;x&=x-1){const bit=x&-x;live=sweep(left-1,31-Math.clz32(bit),used|bit,live);}
+     return live;
+   }
+   score.scans+=pop(active);for(const d of [3,7,15])if(d<n)active=sweep(d,u,1<<u,active);
+   const kids=[];
+   if(deg[u]===2 && pop(marked)<2 && !(rows[u]&(marked|high))){kids.push({...b,marks:marked|(1<<u)});score.marks++;}
+   for(let x=active;x;x&=x-1){kids.push({...b,edges:add(b.edges,u,31-Math.clz32(x&-x))});score.oldEdges++;}
+   if(n<21&&!(ends&(1<<u))){
+      kids.push({n:n+1,edges:add(b.edges&covers[n],u,n),marks:b.marks&full[n]});score.freshEdges++;}
+   for(let j=kids.length-1;j>=0;j--)todo.push(kids[j]);
+   score.stack=Math.max(score.stack,todo.length);
+ }
+ const original=walk(order,wire,bank,{reuse,pivot});
+ if(todo.length || original.nodes!==score.nodes || original.embeddings!==score.copies || original.cycle_queries!==score.scans ||
+   score.nodes!==1+score.marks+score.oldEdges+score.freshEdges)throw Error('packed forest traversal mismatch');
+ return score;
+}
+
+const orders=[];for(let n=3;n<=21;n++){
+ const p=JSON.parse(readFileSync(new URL('../../../../direct/packed/order'+String(n).padStart(2,'0')+'.json',import.meta.url)));
+ const original=verifyPacked(n,unpackWire(Buffer.from(p.wire,'base64')),expandBank(n,Buffer.from(p.bank,'base64')),verifyDirect);
+ orders.push(original);
+}
+const expected=JSON.parse(readFileSync(new URL('./replay.json',import.meta.url)));if(JSON.stringify(orders)!==JSON.stringify(expected.orders))throw Error('frozen original order profiles differ');
+console.log(JSON.stringify(orders,null,2));

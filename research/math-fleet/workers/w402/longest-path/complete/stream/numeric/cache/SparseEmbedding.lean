@@ -67,8 +67,8 @@ theorem Diagram.embedding_of_sparse (s t : Diagram) (image : Nat → Nat)
   apply decide_eq_true
   refine ⟨inj i hi j hj, ?_⟩
   intro edge
-  have member : j ∈ s.neighbors i := by
-    simp [Diagram.neighbors, List.mem_range.mp hi, List.mem_range.mp hj, edge]
+  have member : j ∈ s.neighbors i :=
+    Diagram.mem_neighbors.mpr ⟨List.mem_range.mp hi, List.mem_range.mp hj, edge⟩
   exact List.all_eq_true.mp vertex.2 j member
 
 end W402.LongestPath
