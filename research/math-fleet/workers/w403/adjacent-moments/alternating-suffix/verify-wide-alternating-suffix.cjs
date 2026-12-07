@@ -8,29 +8,43 @@ function cubes(a){return bits(a).reduce((v,i)=>v+(1n<<BigInt(3*i)),0n);}
 function modularMoment(d,exps,mod){const any=[1n,0n,0n,0n];for(const e of exps){for(let k=3;k>0;k--)any[k]=(any[k]+(any[k-1]<<BigInt(e)))&(mod-1n);}return (any[0]+BigInt(d)*any[1]+BigInt(d*(d+1))*any[2]+BigInt(d*(d+1)*(d+2))*any[3])&(mod-1n);}
 function cubicCase(h,A,m,R){
  const B=1n<<BigInt(h),P=3n*A-B,W=h+2*m,n=m+bits(A).length,M=1n<<BigInt(R),Q=M*M,mask=Q-1n,full=Q*Q;
- if(P<=0n||W<R||R<=h+1)return null;
+ if(P===0n||W<R||R<=h+1)return null;
  const inv3=oddInverse(3n,Q),inv15=oddInverse(15n,Q),inv945=oddInverse(945n,Q);
- const dNum=15n*sig(P)-5n*P**2n-90n*sig(A)+6n*B*B;
- const eNum=35n*P**3n+1890n*P*sig(A)+945n*P*sig(P)-126n*P*B*B+18900n*cubes(A)-1890n*cubes(P)-300n*B**3n;
+ const a=P<0n?-P-1n:0n,loMask=P<0n?M+P:P;
+ const dSigma=P>0n?15n*sig(P):-20n-15n*sig(a);
+ const dNum=dSigma-5n*P**2n-90n*sig(A)+6n*B*B;
+ const eSigma=P>0n?945n*P*sig(P):-315n*P-945n*P*sig(a);
+ const eK=P>0n?-1890n*cubes(P):270n+1890n*cubes(a);
+ const eNum=35n*P**3n+1890n*P*sig(A)+eSigma-126n*P*B*B+18900n*cubes(A)+eK-300n*B**3n;
+ if(eNum%3n===0n||eNum%7n===0n||(eNum-7n*B**3n)%9n||(eNum-(P>0n?1n:5n))%7n)throw Error('cubic denominator and character');
  const Y=(dNum*inv15+M*eNum*inv945+(1n<<BigInt(W-R))-(2n*P*inv3<<BigInt(W)))&mask;
- const X=A+B*((1n<<BigInt(2*m))-1n)/3n,ex=bits(X).map(i=>R+i),low=bits(P).map(e=>R+e),
+ const X=A+B*((1n<<BigInt(2*m))-1n)/3n,ex=bits(X).map(i=>R+i),low=bits(loMask).map(e=>R+e),
       high=bits(Y).map(e=>2*R+e),val=modularMoment(3,ex,full);
  if(modularMoment(1,low.concat(high),full)!==val)throw Error('full wide cubic');
  const lo=bits(Y&(M-1n)).length,up=bits(Y>>BigInt(R)).length;
- if(36*lo<27*R-54*h-405||36*up<14*R-84*h-1456)throw Error('cubic word density');
+ if(36*lo<(P>0n?27*R-54*h-405:9*R-18*h-135)||36*up<14*R-84*h-1456)throw Error('cubic word density');
+ const denom945=(P*M-3n)%5n!==0n,eta36=P>0n?(denom945?18:14):(denom945?15:18);
+ if(36*up<eta36*(R-2*(3*h+17)-70))throw Error('character density');
+ const dResid=(dNum*oddInverse(15n,M))&(M-1n),upperNum=eNum+63n*((dNum-15n*dResid)/M);
+ if((upperNum%5n!==0n)!==denom945)throw Error('fifth conductor');
  const strongest=(41*R-138*h-1861>=36*(n+2))&&(BigInt(R)*BigInt(96*R-360*h-5178)>=36n*(BigInt(n)*BigInt(R+h)+BigInt(m)**2n));
  const clean=R>=Math.ceil(9*n/10)+10*h+200;
  if(clean&&!strongest)throw Error('clean inequality');
- if(strongest&&(lo+up<n+2||sum(high)<sum(ex)))throw Error('cubic leading domination');
- return {R,h,m,n,lo,up,strongest,clean,wide:R<W-1,coreMax:Math.max(...ex)};
+ const forced=P>0n?high:high.concat(Array.from({length:R-h},(_,j)=>R+h+j));
+ const negativeClean=P<0n&&R>=Math.ceil(3*n/4)+10*h+200;
+ const negStrong=P<0n&&59*R-138*h-1591>=36*(n+2)&&
+  R*(96*R-324*h-4638)+18*(R-h)*(R+h-1)>=36*(n*(R+h)+m*m);
+ if(negativeClean&&!negStrong)throw Error('clean negative estimate');
+ if((strongest||negStrong)&&(forced.length<n+2||sum(forced)<sum(ex)))throw Error('cubic leading domination');
+ return {R,h,m,n,lo,up,denominator:denom945?945:189,eta36,positive:P>0n,strongest,clean,negStrong,negativeClean,wide:R<W-1,coreMax:Math.max(...ex)};
 }
 function cubicTests(){
- let rows=0,wide=0,eligible=0,sharp=0,small=0;
+ let rows=0,wide=0,eligible=0,sharp=0,small=0,negativeRows=0,negativeSharp=0,negativeClean=0;
  const large=[],remote=[];
  for(let h=1;h<=6;h++)for(let i=1;i<2**h;i+=2)for(const m of [4,11,24,49,93,177]){
   const W=h+2*m,n=m+bits(BigInt(i)).length;
   for(const R of new Set([Math.max(h+2,Math.floor(W/2)-1),Math.max(h+2,Math.floor(W/2)),Math.max(h+2,Math.floor(W/2)+1),Math.ceil(9*n/10)+10*h+200,W-1,W,W+1])){
-    const q=cubicCase(h,BigInt(i),m,R);if(q){rows++;if(q.wide)wide++;if(q.strongest)sharp++;if(q.clean)eligible++;small++;}
+    const q=cubicCase(h,BigInt(i),m,R);if(q){rows++;if(!q.positive)negativeRows++;if(q.negStrong)negativeSharp++;if(q.negativeClean)negativeClean++;if(q.wide)wide++;if(q.strongest)sharp++;if(q.clean)eligible++;small++;}
   }
  }
  for(const m of [256,511,1024,2048,4096]){
@@ -47,7 +61,19 @@ function cubicTests(){
  }
  const cycles={};for(const [b,k] of [[189,18],[945,36]]){const gcd=(a,b)=>b?gcd(b,a%b):a;const a=[];for(let i=1;i<b;i++)if(gcd(i,b)===1)a.push(bits(BigInt(i)*((1n<<BigInt(k))-1n)/BigInt(b)).length);cycles[b]={numerators:a.length,period:k,minimum:Math.min(...a)};}
  if(cycles[189].minimum!==7||cycles[945].minimum!==15)throw Error('upper cycle');
- return {rows,wide,sharp,eligible,small,cycles,large,remote};
+ const characters={};for(const positive of [true,false])for(const [b,k] of [[189,18],[945,36]]){
+  const gcd=(a,b)=>b?gcd(b,a%b):a,weights=[];
+  for(let j=1;j<b;j++)if(gcd(j,b)===1){let allowed=false;
+   for(let r=0;r<6;r++)for(const e of [-1,1]){const z=j*(945/b)*2**r;if((z+7*e)%9===0&&(z+(positive?1:5))%7===0)allowed=true;}
+   if(allowed)weights.push(bits(BigInt(j)*((1n<<BigInt(k))-1n)/BigInt(b)).length);
+  }
+  const z={total:weights.length,min:Math.min(...weights),max:Math.max(...weights)};characters[(positive?'positive':'negative')+b]=z;
+  if(z.min!==(positive?(b===189?7:18):(b===189?9:15)))throw Error('character cycle');
+ }
+ for(const m of [511,1024,2048,4096]){const h=4,A=3n,n=m+2;for(const R of [Math.ceil(3*n/4)+10*h+200,m]){
+   const q=cubicCase(h,A,m,R);if(q){large.push(q);rows++;negativeRows++;if(q.wide)wide++;if(q.strongest)sharp++;if(q.clean)eligible++;if(q.negStrong)negativeSharp++;if(q.negativeClean)negativeClean++;}
+ }}
+ return {rows,wide,sharp,eligible,small,negativeRows,negativeSharp,negativeClean,cycles,characters,large,remote};
 }
 function test(){
  let actualRows=0,positive=0,negative=0,wide=0,inside=0,equalTop=0,eligible=0,eligibleWide=0,eligibleNarrow=0,addedCarry=0;

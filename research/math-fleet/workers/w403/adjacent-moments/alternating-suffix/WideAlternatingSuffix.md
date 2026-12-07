@@ -8,13 +8,13 @@ Let \(W_d(S)=\sum_{I\subseteq S}(d)_{|I|}\,2^{\sum I}\), where \(S\) contains di
 Put \(n=\operatorname{popcount}(A)+m\), \(B=2^h\), \(W=h+2m\), \(L=\min(R,W)\), and \(P=3A-B\ne0\). The largest exceptional exponent is \(R+W-2\). A finite ordinary support \(S\) can have any cardinality, parity, or maximum.
 
 * **All seeds.** If \(L\ge 2h+8+4\lceil(n+5)/3\rceil\), then \(W_1(S)\ne W_3(T_0)\). At fixed seed and long tail this admits genuinely wide exceptional supports with maxima approaching \(5R/2\).
-* **Positive \(P\), wider still.** Suppose \(h+1<R\le W\). The same exclusion holds if
+* **All seeds, wider still.** Suppose \(h+1<R\le W\). The same exclusion holds if
 \[
  41R-138h-1861\ge36(n+2),\qquad
  R(96R-360h-5178)\ge36\{n(R+h)+m^2\}.                              \tag{1}
 \]
-In particular it suffices that \(R\ge\lceil9n/10\rceil+10h+200\). For fixed positive seed this allows the maximum to approach \(29R/9>3R\) as \(m\) grows.
-* **Arbitrary additional tail.** In the positive-\(P\) case, put \(F=(41R-138h-1861)/36\) and \(D=R(96R-360h-5178)/36\). Add any disjoint finite set \(H\) of exponents at least \(4R\), provided
+In particular it suffices that \(R\ge\lceil9n/10\rceil+10h+200\). For any fixed seed this allows the maximum to approach \(29R/9>3R\) as \(m\) grows.
+* **Arbitrary additional tail.** For either sign of \(P\), put \(F=(41R-138h-1861)/36\) and \(D=R(96R-360h-5178)/36\). Add any disjoint finite set \(H\) of exponents at least \(4R\), provided
 \[
  |H|+n+2\le F,\qquad \sum_{e\in H} e+n(R+h)+m^2\le D.                \tag{2}
 \]
@@ -77,10 +77,59 @@ For the transient estimate, \(|d_0|<10B^2\) and the seven displayed summands of 
 \[
  36 f_{\rm hi}\ge14(R-2(3h+17)-70)=14R-84h-1456 .
 \]
-Consequently the guaranteed count and exponent sum are at least the \(F,D\) above. The two inequalities in (1) give the leading contradiction. To verify the simpler threshold, note that \(R\ge.9n+10h+200\) gives the count inequality directly. It also gives \((96R-360h-5178)/36\ge (5/3)R+.9n\). Since \(h\le R/10\) and \(R\ge.9n\), \((5/3)R^2-.2nR\ge1.17n^2\ge m^2\), proving the desired exponent sum comparison.
+Consequently the guaranteed count and exponent sum are at least the \(F,D\) above. The two inequalities in (1) give the leading contradiction for positive \(P\). To verify the simpler threshold, note that \(R\ge.9n+10h+200\) gives the count inequality directly. It also gives \((96R-360h-5178)/36\ge (5/3)R+.9n\). Since \(h\le R/10\) and \(R\ge.9n\), \((5/3)R^2-.2nR\ge1.17n^2\ge m^2\), proving the desired exponent sum comparison.
 
 Finally every additional exponent at least \(4R\) is invisible modulo \(M^4\). Thus (5) and the same \(F,D\) are unchanged after adding \(H\); condition (2) is exactly the sufficient terminal count and exponent budget with the enlarged support. For \(A=3,h=3,R=m\), \(F=(41m-2275)/36\) and \(D=m(96m-6258)/36\). At \(m\ge1024\), direct substitution gives \(F\ge m+2+m/32+2\) and \(D\ge (m+2)(m+3)+m^2+5m^2/32\), proving the advertised family.
 
+## Negative initial remainder: the same wide and remote theorems
+
+The negative case needs different coefficients because the truncated lower ordinary word contains a long one-run. Put \(a=-P>0\), \(b=M+P=M-a\). Since the low \(R\) bits of \(b\) are the complement of \(a-1\),
+\[
+ \sigma(b)=M^2/3+s,\quad s=-1/3-\sigma(a-1),\qquad
+ \kappa(b)=M^3/7+k,\quad k=-1/7-\kappa(a-1).
+\]
+Set \(d_-=s-1-P^2/3-6\sigma(A)+2B^2/5\). With \(e_-\) equal to the earlier \(e_0\) display after substituting \(s,k\) for \(\sigma(P),\kappa(P)\), the true upper word is
+\[
+ Y\equiv d_-+M e_-+2^{W-R}-(2P/3)2^W\pmod{M^2}.                    \tag{6}
+\]
+Indeed in (4) use \(b\), not \(P\), throughout. The quotient \((3X-b)/M\) is \(2^{W-R}-1\); the quadratic \(-b^2\) contributes an extra \(-2MP\). When the bracket \(-2bG\) is expanded, the \(-1\) in \(d_-\) contributes \(+2P\), cancelling the extra \(-2P\) at the cubic level. The complement formulas give (6) with no interpretation of power sums on negative integers.
+
+Here \(15d_-\equiv B^2-5\pmod{15}\), of reduced denominator 15. The repeating lower four-bit segment now has **one** occupied bit, since the negative residues of \(B^2-5\) are 1 or 4 and shifts preserve their orbit. Its longest run is one, hence \(36 f_{\rm lo}\ge9R-18h-135\) with the same \(2h+8\) transient. The cubic state still has the unique full \(3\)-valuation \(-3\). Its potential terms of negative 7-valuation combine to \((18-20B^3)/63\), which retains that valuation because \(B^3\equiv1\pmod7\). All its state-size estimates remain valid (\(|P|<B,\ |s|\le B^2+1/3,\ |k|\le B^3+1/7\)). Thus the same \(36 f_{\rm hi}\ge14R-84h-1456\) holds.
+
+In addition, all \(R-h\) ordinary low exponents \(R+h,\ldots,2R-1\) are forced. With each valued only at \(R\), the total forced count is at least \((59R-138h-1591)/36\), and its total exponent sum at least \(R(96R-324h-4638)/36\). Both dominate the positive-case \(F,D\). This proves that (1) and the remote budget (2) apply to **every** seed. Using the actual exponent sum of these low marks additionally gains \((R-h)(R+h-1)/2\). Therefore for \(P<0\) it already suffices that
+\[
+ R\ge\lceil3n/4\rceil+10h+200,\qquad h+1<R\le W.
+\]
+Indeed the improved area is at least \((19/6)R^2-(10h+200)R\), hence at least \((13/6)R^2+.75nR\). Since \(h\le(R-.75n)/10\) and \(R\ge.75n\), subtracting \(n(R+h)+n^2\) leaves at least \((13/6)R^2-.35nR-.925n^2>0\). The count inequality follows immediately from \(59R-138h-1591\ge36(n+2)\). At fixed negative seed this admits a maximum approaching \(11R/3\).
+
+## A residue criterion for the upper-period density
+
+There is further information beyond the unrestricted minima of the two cycle populations. In both signs the integer \(945e_\pm\) is congruent to \(7B^3\pmod9\). This follows by reducing the displayed coefficients: \(35P^3-126PB^2-300B^3\equiv7B^3\) since \(P^3\equiv-B^3\bmod9\); the negative complement terms \(-315P+270\) vanish modulo 9. Modulo 7 this scaled numerator is \(1\) for \(P>0\) and \(5\) for \(P<0\), since \(B^3\equiv1\bmod7\). All initial or boundary additions to the upper state have denominators dividing 15. Their products with 945 vanish modulo 63. An emission followed by a binary shift therefore only multiplies these residue classes by an inverse power of two.
+
+Write \(b\in\{189,945\}\) for the upper reduced denominator. For any settled negative numerator \(-j\), some integer \(a\in[0,5]\) satisfies
+\[
+ (945/b)j2^a\equiv-7(-1)^h\pmod9,\qquad
+ (945/b)j2^a\equiv\begin{cases}-1&(P>0),\\-5&(P<0)\end{cases}\pmod7 .
+\]
+The period six suffices for both moduli. Enumerating all \(1\le j<b\) prime to \(b\), and allowing either parity of \(h\), gives these exact restricted minima:
+
+| Sign of \(P\) | Denominator | Allowed unit numerators | Minimum ones per period |
+|---|---:|---:|---:|
+| positive | 189 | 18 | 7 of 18 |
+| positive | 945 | 72 | 18 of 36 |
+| negative | 189 | 18 | 9 of 18 |
+| negative | 945 | 72 | 15 of 36 |
+
+The choice of denominator is explicit:
+\[
+ b=945\quad\Longleftrightarrow\quad P\,2^R\not\equiv3\pmod5.
+\]
+The scaled numerator of \(e_\pm\) is \(-PB^2\bmod5\); the shifted fraction \(d_\pm\) contributes \(3B^2\,2^{-R}\bmod5\). All upper boundaries have denominator dividing 3, so cannot change presence of a five in the reduced denominator. Thus \(f_{\rm hi}\ge\eta(R-2(3h+17)-70)\) using the corresponding density \(\eta\) from the table. For \(P>0\) and \(P\,2^R\not\equiv3\bmod5\) one may use \(\eta=1/2\). It suffices then that
+\[
+ R\ge \lceil4n/5\rceil+12h+200,\qquad h+1<R\le W .
+\]
+The forced count is at least \(5R/4-9h/2-253/4\); the exponent sum is at least \(R(3R-12h-357/2)\), hence at least \(R(2R+.8n)\) by the threshold. From \(h\le R/12\) and \(R\ge.8n\) we have \(2R^2-(.2+1/12)nR>n^2\), giving the leading comparison. In particular this sharpened positive case admits a maximum approaching \(7R/2\); when \(5\mid P\) the condition holds for every translation.
+
 ## Replay
 
-The [standalone integer verifier](verify-wide-alternating-suffix.cjs) reconstructs 2,995 quadratic prefixes and 1,198 independent complete cubic comparison rows from ordinary and exceptional elementary moments, including 929 and 694 genuinely wide rows, respectively. It checks the finite denominator cycles and the long range in which the cubic correction crosses one of the word endpoints. At \(h=3,m=R=4096\) the actual two upper words contain 3,070 and 2,161 marks, against an exceptional core of 4,098. Seven explicit quadratic-tail and three cubic-tail examples additionally test full modular invariance under boundary admissions. The [receipt](wide-alternating-suffix-check.json) contains the counts and actual large prefixes. The descent agent independently checked the quadratic and cubic wide corrections, their signs, and the leading area comparisons. This is a research proof, not a formal acceptance of the complete registered H1.
+The [standalone integer verifier](verify-wide-alternating-suffix.cjs) reconstructs 2,995 quadratic prefixes and 1,800 independent complete cubic comparison rows from ordinary and exceptional elementary moments, including 929 and 1,044 genuinely wide rows, respectively. Of the cubic rows, 602 have negative initial remainder, including 197 instances passing the sharper negative count/area inequalities. It checks the finite denominator cycles, all restricted residue classes, the predicted conductor on every row, and the long range in which the cubic correction crosses one of the word endpoints. At \(h=3,m=R=4096\) the actual two upper words contain 3,070 and 2,161 marks, against an exceptional core of 4,098. Seven explicit quadratic-tail and three cubic-tail examples additionally test full modular invariance under boundary admissions. The [receipt](wide-alternating-suffix-check.json) contains the counts and actual large prefixes. The descent agent independently checked the quadratic and cubic wide corrections for both signs and the leading area comparisons. This is a research proof, not a formal acceptance of the complete registered H1.
