@@ -25,18 +25,18 @@ theorem rectangle_action_mean {g : GaugeGroup} (haar : Measure g.image) [IsProba
   let μ := wilsonLaw g l β haar
   have : IsProbabilityMeasure μ := WilsonNormalization.law_probability β haar
   let base := fun j => stripSite x d.val.2 j
-  have cb (j k : ℕ) : Continuous fun U : Configuration g l => prefix (stripBottom (base j) d U) k :=
+  have cb (j k : ℕ) : Continuous fun U : Configuration g l => «prefix» (stripBottom (base j) d U) k :=
     prefix_continuous _ (fun _ => continuous_apply _) _
-  have ct (j k : ℕ) : Continuous fun U : Configuration g l => prefix (stripTop (base j) d U) k :=
+  have ct (j k : ℕ) : Continuous fun U : Configuration g l => «prefix» (stripTop (base j) d U) k :=
     prefix_continuous _ (fun _ => continuous_apply _) _
   have cside (j k : ℕ) : Continuous fun U : Configuration g l => stripSide (base j) d U k := continuous_apply _
   have cs (j : ℕ) : Continuous fun U : Configuration g l => stripBoundary (base j) d w U :=
     (((cb j w).mul (cside j w)).mul (ct j w).inv).mul (cside j 0).inv
   have istrip (j : Fin h) : Integrable (fun U => action (stripBoundary (base j.val) d w U)) μ :=
     ((action_continuous g).comp (cs j.val)).integrable_of_hasCompactSupport isClosed_closure.isCompact
-  have right : Continuous (fun U : Configuration g l => prefix (fun j => stripSide (base j) d U w) h) :=
+  have right : Continuous (fun U : Configuration g l => «prefix» (fun j => stripSide (base j) d U w) h) :=
     prefix_continuous _ (fun j => cside j w) _
-  have left : Continuous (fun U : Configuration g l => prefix (fun j => stripSide (base j) d U 0) h) :=
+  have left : Continuous (fun U : Configuration g l => «prefix» (fun j => stripSide (base j) d U 0) h) :=
     prefix_continuous _ (fun j => cside j 0) _
   have cr : Continuous (rectangle x d w h) := (((cb 0 w).mul right).mul (cb h w).inv).mul left.inv
   have ir : Integrable (fun U => action (rectangle x d w h U)) μ :=

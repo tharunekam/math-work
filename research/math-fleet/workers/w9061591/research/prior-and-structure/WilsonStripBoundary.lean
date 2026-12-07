@@ -12,7 +12,7 @@ theorem strip_boundary_action {g : GaugeGroup} (haar : Measure g.image) [IsProba
     (∫ U, action (stripBoundary x d m U) ∂wilsonLaw g l β haar) ≤
       6*(m:ℝ)^2*averageAction l β haar := by
   let path := fun i : Fin m => fun U : Configuration g l => stripTransport (stripTop x d U) (stripSide x d U) i.val
-  have top_c (k : ℕ) : Continuous (fun U : Configuration g l => prefix (stripTop x d U) k) := by
+  have top_c (k : ℕ) : Continuous (fun U : Configuration g l => «prefix» (stripTop x d U) k) := by
     induction k with
     | zero => exact continuous_const
     | succ k h => exact h.mul (continuous_apply _)

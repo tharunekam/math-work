@@ -27,7 +27,7 @@ private theorem first_link_separate {l : ℕ+} (x : Site l) (i : Axis) (k : ℕ)
   exact (not_le_of_gt small) (Nat.le_of_dvd hk ((ZMod.natCast_eq_zero_iff k l.val).mp z))
 
 private theorem prefix_agree {G : Type*} [Monoid G] (f v : ℕ → G) (m : ℕ)
-    (agree : ∀ k < m, f k = v k) : prefix f m = prefix v m := by
+    (agree : ∀ k < m, f k = v k) : «prefix» f m = «prefix» v m := by
   rw [← word_prefix f m, ← word_prefix v m]
   apply congrArg (word m)
   funext i
@@ -35,7 +35,7 @@ private theorem prefix_agree {G : Type*} [Monoid G] (f v : ℕ → G) (m : ℕ)
 
 private theorem prefix_one_translation {G : Type*} [Monoid G] (a : G) (f v : ℕ → G)
     (m : ℕ) (pos : 0 < m) (first : f 0 = a * v 0)
-    (rest : ∀ k, 0 < k → k < m → f k = v k) : prefix f m = a * prefix v m := by
+    (rest : ∀ k, 0 < k → k < m → f k = v k) : «prefix» f m = a * «prefix» v m := by
   cases m with
   | zero => omega
   | succ k =>

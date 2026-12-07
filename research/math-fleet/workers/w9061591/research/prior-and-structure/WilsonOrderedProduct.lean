@@ -1,6 +1,7 @@
 import WilsonBareHolonomy
 import WilsonFrobeniusIsometry
 import WilsonWord
+import WilsonGaugeCovariance
 
 noncomputable section
 namespace W9061591.WilsonOrdered

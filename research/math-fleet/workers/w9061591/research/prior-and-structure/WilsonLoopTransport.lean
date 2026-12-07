@@ -7,14 +7,14 @@ open OMA.S_wpc_yang_mills_existence_and_mass_gap.YangMills
 
 def forward {g : GaugeGroup} {l : ℕ+} (x : Site l) (i : Axis) (k : ℕ)
     (U : Configuration g l) : g.image :=
-  prefix (fun n => U (stripSite x i n,i)) k
+  «prefix» (fun n => U (stripSite x i n,i)) k
 
 theorem forward_transform {g : GaugeGroup} {l : ℕ+} (t : Site l → g.image)
     (U : Configuration g l) (x : Site l) (i : Axis) (k : ℕ) :
     forward x i k (WilsonGauge.transform t U) =
       t x * forward x i k U * (t (stripSite x i k))⁻¹ := by
   induction k with
-  | zero => simp [forward,prefix,stripSite]
+  | zero => simp [forward,«prefix»,stripSite]
   | succ k h =>
     change forward x i k (WilsonGauge.transform t U) *
       (t (stripSite x i k) * U (stripSite x i k,i) * (t (stripSite x i (k+1)))⁻¹) =
@@ -41,7 +41,7 @@ theorem rectangle_sides {g : GaugeGroup} {l : ℕ+} (U : Configuration g l)
     funext k
     change U (stripSite (stripSite x d.val.2 k) d.val.1 w,d.val.2) = _
     rw [stripSite_commute]
-  exact congrArg (fun f => forward x d.val.1 w U * prefix f h *
+  exact congrArg (fun f => forward x d.val.1 w U * «prefix» f h *
     (forward (stripSite x d.val.2 h) d.val.1 w U)⁻¹ * (forward x d.val.2 h U)⁻¹) seam
 
 /-- The four endpoint factors cancel at all sites except the chosen base point. -/
