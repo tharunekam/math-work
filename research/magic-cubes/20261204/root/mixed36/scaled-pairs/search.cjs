@@ -82,13 +82,14 @@ function literatureGroups(){
  }return classes;
 }
 
-function alignPools(pools,shard=0,shards=1){
+function alignPools(pools,shard=0,shards=1,crossOnly=false){
  const pr=[1000003,1000033];const modInv=(a,p)=>{let b=p,x=1,y=0;while(b){let q=Math.floor(a/b);[a,b]=[b,a-q*b];[x,y]=[y,x-q*y];}return (x%p+p)%p;};
  function unit(x,p){const P=BigInt(p);while(x%P===0n)x/=P;return Number(x%P);}
  function sig(x,q){return pr.map(p=>unit(x,p)*modInv(unit(q,p),p)%p);}
  const frac=(x,q)=>{const g=gcdBig(x,q);return [x/g,q/g];},key=(x,q)=>frac(x,q).join("/");
  function less(a,b){let l=a[0]*b[2],r=b[0]*a[2];return l<r?-1:l>r?1:0;}
  const stats={pools:pools.length,entries:0,ratio_presentations:0,modular_matches:0,exact_ratio_matches:0,distinct_aligned_pool_pairs:0,alignments_with_three:0,alignments_with_four:0,distinct_positive_witnesses:0,minimal_strip_control:false,max_matches:0,witnesses:[]};
+ if(crossOnly){delete stats.ratio_presentations;stats.index_ratios=0;stats.query_ratios=0;}
  const compare=new Map(),all=new Set(),head=[],lst=[];for(let i=0;i<pools.length;i++){let pool=pools[i];if(pool.sigs){stats.entries+=pool.pts.length;continue;}pool.pts.sort(less);pool.xs=new Map(pool.pts.map((p,j)=>[key(p[0],p[2]),j]));pool.sigs=pool.pts.map(p=>sig(p[0],p[2]));pool.invs=pool.sigs.map(v=>v.map((h,j)=>modInv(h,pr[j])));stats.entries+=pool.pts.length;}
  function comparePairs(i,a,b,I,A,B){
   const l=pools[i],r=pools[I],u=l.pts[a],v=l.pts[b],U=r.pts[A],V=r.pts[B];stats.modular_matches++;
@@ -108,8 +109,10 @@ function alignPools(pools,shard=0,shards=1){
   }
  }
  for(let i=0;i<pools.length;i++){const L=pools[i];for(let a=0;a<L.pts.length;a++)for(let b=a+1;b<L.pts.length;b++){
-  const lo=L.sigs[a],hi=L.invs[b];const k=(lo[0]*hi[0]%pr[0])*pr[1]+lo[1]*hi[1]%pr[1];if(k%shards!==shard)continue;let prior=compare.get(k);for(let j=prior;j!==undefined&&j!==-1;j=head[j]){const R=lst[j];comparePairs(i,a,b,...R);}
-  const j=lst.length;lst.push([i,a,b]);head.push(prior??-1);compare.set(k,j);stats.ratio_presentations++;
+  const lo=L.sigs[a],hi=L.invs[b];const k=(lo[0]*hi[0]%pr[0])*pr[1]+lo[1]*hi[1]%pr[1];if(k%shards!==shard)continue;let prior=compare.get(k);
+  if(!crossOnly||!L.indexed)for(let j=prior;j!==undefined&&j!==-1;j=head[j])comparePairs(i,a,b,...lst[j]);
+  if(!crossOnly||L.indexed){const j=lst.length;lst.push([i,a,b]);head.push(prior??-1);compare.set(k,j);}
+  if(!crossOnly)stats.ratio_presentations++;else if(L.indexed)stats.index_ratios++;else stats.query_ratios++;
  }}return stats;
 }
 
@@ -126,6 +129,8 @@ function directControl(){
  return {groups:sample.length,filtered,brute:acc};
 }
 
+module.exports={buildPools,buildGroups,specialGroups,literatureGroups,dihedralStrips,alignPools};
+if(require.main===module){
 const [mode]=process.argv.slice(2);
 let result;
 if(mode==="control")result=directControl();
@@ -139,3 +144,4 @@ else if(mode==="small150"||mode==="small250"){
  const receipts=[];for(let j=0;j<S;j++)receipts.push(alignPools(pools,j,S));result={stats,receipts};
 }else throw Error("Choose control, small150, small250, special, or published.");
 console.log(JSON.stringify(result,null,2));
+}
