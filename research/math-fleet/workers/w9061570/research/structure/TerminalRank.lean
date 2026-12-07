@@ -73,4 +73,36 @@ theorem terminal_rank_large_prime (t : Nat) :
     (11*100^(4+t))*(5+t) ≤ 273^(4+t) :=
   terminal_rank_tail 273 4 5 (by decide) (by decide) (by decide +kernel) t
 
+/-- The half-arity exponential dominates the decimal width of the critical exponent. -/
+theorem half_arity_width (s : Nat) (hs : 10 ≤ s) : 15 * (s + 1) ≤ 2 ^ s := by
+  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hs
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    rw [show 10 + (j + 1) = (10 + j) + 1 by omega, Nat.pow_succ]
+    omega
+
+/-- The original decimal budget above half-arity limits the largest prime to 19,999.
+Here `width` is the decimal width of the first violating terminal exponent. -/
+theorem terminal_half_arity_prime_cutoff {q k s width : Nat}
+    (hs : 10 ≤ s) (hk : k ≤ 2 * s + 1) (hw : width ≤ 10 * (s + 1))
+    (budget : 200 * q ^ s < 3 * width * 100 ^ k) : q < 20000 := by
+  apply Nat.lt_of_not_ge
+  intro hq
+  have bound : 3 * width * 100 ^ k ≤ 200 * q ^ s := calc
+    3 * width * 100 ^ k ≤ 3 * (10 * (s + 1)) * (100 ^ (2*s) * 100) := by
+      rw [← Nat.pow_succ]
+      exact Nat.mul_le_mul (Nat.mul_le_mul_left 3 hw)
+        (Nat.pow_le_pow_right (by decide : 0 < 100) hk)
+    _ = (3 * 10 * 100) * ((s + 1) * 100 ^ (2*s)) := by simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+    _ = 200 * ((15 * (s + 1)) * 100 ^ (2*s)) := by
+      rw [show (3 * 10 * 100 : Nat) = 200 * 15 by decide]
+      simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+    _ ≤ 200 * (2 ^ s * 100 ^ (2*s)) :=
+      Nat.mul_le_mul_left 200 (Nat.mul_le_mul_right _ (half_arity_width s hs))
+    _ = 200 * 20000 ^ s := by
+      rw [Nat.pow_mul, ← Nat.mul_pow]
+    _ ≤ 200 * q ^ s := Nat.mul_le_mul_left 200 (Nat.pow_le_pow_left hq s)
+  exact (Nat.not_lt_of_ge bound) budget
+
 end OeisA67599Research

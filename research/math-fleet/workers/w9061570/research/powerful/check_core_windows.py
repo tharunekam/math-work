@@ -17,7 +17,7 @@ MODULES = {
     "TerminalRank": ("structure/TerminalRank.lean", [
         "leading_block_eleven", "middle_singleton_division", "middle_singleton_divides",
         "terminal_power_gap", "terminal_rank_tail", "terminal_rank_thirtyone",
-        "terminal_rank_large_prime",
+        "terminal_rank_large_prime", "half_arity_width", "terminal_half_arity_prime_cutoff",
     ]),
     "SingletonGain": ("structure/SingletonGain.lean", [
         "singleton_gain_cutoff", "singleton_gain_tail", "exponent_le_of_singleton_gain",
