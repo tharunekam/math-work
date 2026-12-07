@@ -1,0 +1,7 @@
+# The order-32 initial three-cycle
+
+Use the band weights b(1)=2, b(2)=3, b(3)=1 and b(d)=d thereafter. Give each perfect matching of the positive off-diagonal matrix probability proportional to its product of b-weights. If N_d counts the chosen edges of distance d, its expectation multiplied by the permanent is W_d, the band sum of the exact deletion minors multiplied by b(d).
+
+For a competitor f, the ratio per(f)/per(b) is the expectation of the product of (f(d)/b(d)) raised to N_d. Jensen's inequality gives the lower logarithmic score obtained by averaging those logarithms with weights W_d/per(b). When the first twelve labels, in order, occupy distances 3,1,2,4,5,6,7,8,9,10,11,12, the residual labels are 13 through 31. The certified integers W_d strictly decrease over these residual distances. The rearrangement inequality therefore minimizes their weighted logarithmic sum when f(d)=d, giving per(f) at least per(b).
+
+The exact permanent of b is 36679139637251063904607762904392640057291873021283558278674858219852, exceeding the natural permanent 36246422752472556607508327621511845870780840422410747573367243538432. The entire cylinder of 19! completions is strict. The ordinary sparse recurrence independently recomputed the reference permanent and five listed deletion minors. The full reference bank records 256 representatives. The optional tail-minor replay recomputes exactly the on-tail inputs needed for this cylinder.
