@@ -21,7 +21,7 @@ theorem derivative_delta_bounds (k : ℕ) : 0 < derivativeDelta k ∧ derivative
 energy threshold that is still large enough for the prime size reserve. -/
 theorem derivative_fits_failure {k s : ℕ} (hs : s ≤ k) :
     2*(derivativeDelta k)^8 ≤ (tolerance k)^(2^s) := by
-  have kpow : k+1 ≤ (2:ℕ)^k := Nat.lt_two_pow_self k
+  have kpow : k+1 ≤ (2:ℕ)^k := Nat.lt_two_pow_self
   have pos := derivative_delta_bounds k
   have exponent : (12+4*k)*2^s ≤ deltaExponent k := by
     have cap : 12+4*k ≤ 256*2^k := by have := Nat.one_le_pow k 2 (by decide); omega
@@ -75,6 +75,7 @@ theorem registered_prime_pays {k : ℕ} {M p : ℝ} (hM : 1 ≤ M) (hp : M ≤ p
     have twoE : e+2 ≤ (2:ℕ)^(2*k+10) := by
       change 2^(2*k+8)+2 ≤ 2^(2*k+10)
       rw [show 2*k+10=(2*k+8)+2 by omega,pow_add]
+      rw [show (2:ℕ)^2=4 by decide]
       have := Nat.one_le_pow (2*k+8) 2 (by decide)
       omega
     exact_mod_cast twoE
@@ -85,14 +86,16 @@ theorem registered_prime_pays {k : ℕ} {M p : ℝ} (hM : 1 ≤ M) (hp : M ≤ p
   have pay : 2*(2:ℝ)^(24*k+340) ≤ (lossExponent k:ℝ) := by
     have bound : 24*k+341 ≤ 3*2^(k+7) := by
       rw [pow_add]
-      have a := Nat.lt_two_pow_self k
+      have a : k < (2:ℕ)^k := Nat.lt_two_pow_self
       have b := Nat.one_le_pow k 2 (by decide)
-      norm_num at *
+      rw [show (2:ℕ)^7=128 by decide]
       omega
     have pc := (Nat.pow_le_pow_right (by decide : 0 < 2) bound)
     unfold lossExponent
     have eq : 2*(2:ℝ)^(24*k+340) = 2^(24*k+341) := by
-      rw [show 24*k+341=(24*k+340)+1 by omega,pow_succ,mul_comm]
+      calc 2*(2:ℝ)^(24*k+340) = (2:ℝ)^(24*k+340)*2 := mul_comm _ _
+           _ = (2:ℝ)^((24*k+340)+1) := (pow_succ _ _).symm
+           _ = _ := by rfl
     rw [eq]
     exact_mod_cast pc
   have θ : stepGain k ≤ 1 := inv_le_one_of_one_le₀ (one_le_pow₀ (by norm_num))
@@ -106,7 +109,8 @@ theorem registered_prime_pays {k : ℕ} {M p : ℝ} (hM : 1 ≤ M) (hp : M ≤ p
   rw [Real.log_pow] at loglo
   have hlog : 1/2 ≤ Real.log 2 := by linarith [Real.log_two_gt_d9]
   have Epos : 0 ≤ (lossExponent k:ℝ) := Nat.cast_nonneg _
-  exact cost.trans ((by nlinarith [mul_nonneg Epos (sub_nonneg.mpr hlog)] :
-    (2:ℝ)^(24*k+340) ≤ (lossExponent k:ℝ)*Real.log 2).trans loglo)
+  have compare {c e l : ℝ} (pay' : 2*c ≤ e) (ep : 0 ≤ e) (hl : 1/2 ≤ l) : c ≤ e*l := by
+    nlinarith [mul_nonneg ep (sub_nonneg.mpr hl)]
+  exact cost.trans ((compare pay Epos hlog).trans loglo)
 
 end E138Regularity.Higher

@@ -36,7 +36,7 @@ private lemma cube_head_tail {G : Type*} [AddCommMonoid G] {n : ℕ}
   simp only [F, Fin.sum_univ_succ, Fin.cons_zero, Fin.cons_succ, if_true, if_false,
     Bool.false_eq_true, zero_add, add_assoc]
 
-/-- Splitting off two directions expresses any real cube average as an average of
+/-- The product of all cube translates along a tuple of directions. -/
 
 noncomputable def multiDerivative {G : Type*} [AddCommMonoid G] {n : ℕ}
     (f : G → ℝ) (t : Fin n → G) (x : G) : ℝ :=
