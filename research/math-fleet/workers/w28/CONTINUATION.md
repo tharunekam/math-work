@@ -323,3 +323,10 @@ See [the current results](CURRENT_RESULTS.md) for the five exact values of m, fi
 ## December 5 analytic reduction and ordinary three-prime classification
 
 The live generation-seven claim was verified at a87e5e4fd9bfcb483ea5e4d2f43019b0330a26dd. Read CURRENT_RESULTS.md for the two half-window tests and the 36 exact ordinary supports. The root remains open. The publisher retains the MO259626 hold for upstream PR 193436. Its file remained absent at upstream cecfaa30a3a051bed13c56bb1654a58f893f4778.
+
+
+## December 7 original proofs and current derivative frontier
+
+MO-503885 landed in [upstream PR 179759](https://github.com/lefttosolve2/open-math-agents/pull/179759). MO-489584 passed the stock checker in [run 47731475590](https://github.com/tharunekam/math-work/actions/runs/47731475590) and remains in its existing [upstream PR 193210](https://github.com/lefttosolve2/open-math-agents/pull/193210). The canonical checker refresh is [run 47894556883](https://github.com/tharunekam/math-work/actions/runs/47894556883). Record the canonical proof and merge SHA after landing. MO-259626 was superseded by another solver's upstream proof.
+
+Erdős 50 remains under the W28 generation-seven lease. The [slope spectrum](runs/20261205T1649Z-derivative-gauge/arithmetic/full-dimension-totient-slopes/common-radius-sharp-spectrum.md) now reaches every dimension in [0,1]. The [common-window result](runs/20261205T1649Z-derivative-gauge/arithmetic/full-dimension-totient-slopes/common-window-profile.md) and the [large-intersection proof](runs/20261205T1649Z-derivative-gauge/arithmetic/full-dimension-totient-slopes/large-intersection/localized-falconer-large-intersection-and-common-prime-octaves.md) finish those exceptional-set questions. The outstanding original question is whether one finite positive derivative exists anywhere. Continue from the [pointwise conditioning and spatial two-copy restrictions](runs/20261205T1649Z-derivative-gauge/arithmetic/pointwise-conditioned-primes/two-copy-spatial). Current worker assignments and certificate trees are in STATE.json.
