@@ -1,0 +1,61 @@
+name: Read signed priority for eight registered shorter proofs
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: [".github/workflows/w388-eight-archived-proof-receipts.yml"]
+permissions: {}
+jobs:
+  read-public-queue:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 8
+    steps:
+      - name: Read exact public queue and receipt records
+        shell: python
+        run: |
+          from concurrent.futures import ThreadPoolExecutor
+          import json
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          
+          sites = ["proofs/Erdos1052.erdos_1052.R2.H1.R3.H2.R2.H1.R1.H2.R3.H1.lean","proofs/Erdos1135.erdos_1135.R2.H1.R1.H2.R1.H1.R1.H3.lean","proofs/oeis-a154285.R1.H1.lean","proofs/oeis-a275656.R1.H1.lean","proofs/oeis-a290342.R1.H1.lean","proofs/oeis-a352632.R1.H1.lean","proofs/oeis-a390799.R1.H1.lean","proofs/oeis-a261176.R1.H2.R1.H2.lean"]
+          origin = "https://lefttosolve.com"
+          def read(route):
+              try:
+                  req = Request(origin + route, headers={"Accept": "application/json", "User-Agent": "math-work-W388-public-receipt-audit"})
+                  with urlopen(req, timeout=30) as response:
+                      return {"url": response.geturl(), "status": response.status, "json": json.loads(response.read())}
+              except Exception as exc:
+                  return {"route": route, "error": repr(exc)}
+          
+          group = ",".join(sites)
+          routes = ["/api/queue?" + urlencode({"view": "earliest", "paths": group}),
+                    "/api/pending?" + urlencode({"view": "earliest", "by": "tharunekam", "paths": group}),
+                    "/r/15117"]
+          with ThreadPoolExecutor(max_workers=5) as executor:
+              queue, pending, old = list(executor.map(read, routes))
+              earliest = queue.get("json", {}).get("earliest")
+              sequences = sorted({row["seq"] for row in (earliest or {}).values()
+                                  if isinstance(row, dict) and type(row.get("seq")) is int})
+              items = list(executor.map(read, ("/r/" + str(n) for n in sequences)))
+              ids = set()
+              for entry in items + [old]:
+                  body = entry.get("json", {})
+                  if isinstance(body, dict):
+                      for key in ("submission", "submissionId", "batch", "batchId"):
+                          value = body.get(key)
+                          if isinstance(value, str) and len(value) == 24 and all(c in "0123456789abcdef" for c in value):
+                              ids.add(value)
+              envelopes = list(executor.map(read, ("/api/submissions/" + value for value in sorted(ids))))
+          report = {"paths": sites, "earliest": queue, "pending": pending, "historical_15117": old,
+                    "individual": items, "public_submissions": envelopes}
+          Path("official-priority.json").write_text(json.dumps(report, ensure_ascii=True, indent=2) + "\n")
+          print(json.dumps({"earliest": queue, "pending": pending, "receipt_15117": old}, ensure_ascii=True))
+          assert queue.get("status") == 200 and queue["json"].get("live") is True
+          assert isinstance(earliest, dict) and not set(earliest).difference(sites)
+          assert pending.get("status") == 200 and isinstance(pending["json"].get("earliest"), dict)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eight-registered-shorter-proof-priority
+          path: official-priority.json
