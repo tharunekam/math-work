@@ -47,6 +47,20 @@ function transitionsForRelation(relation) {
   return transitions;
 }
 
+function powerSignature(relation) {
+  const transitions = transitionsForRelation(relation);
+  const exponents = new Map([[identity, 0]]);
+  let power = identity;
+  for (let n = 1; ; n++) {
+    power = append(power, transitions);
+    if (exponents.has(power)) {
+      const index = exponents.get(power);
+      return [index, n - index];
+    }
+    exponents.set(power, n);
+  }
+}
+
 function countsByPower() {
   const discovered = new Uint8Array(1 << 25);
   const queue = [identity];
@@ -65,23 +79,12 @@ function countsByPower() {
       }
     }
 
-    const transitions = transitionsForRelation(relation);
-    const exponents = new Map([[identity, 0]]);
-    let power = identity;
-    for (let n = 1; ; n++) {
-      power = append(power, transitions);
-      if (exponents.has(power)) {
-        const index = exponents.get(power);
-        const period = n - index;
-        const key = [index, period].join(",");
-        histogram[key] = (histogram[key] ?? 0) + 1;
-        periods[period] = (periods[period] ?? 0) + 1;
-        maxIndex = Math.max(maxIndex, index);
-        if (index > 11 || 6 % period !== 0) throw Error("power identity failed");
-        break;
-      }
-      exponents.set(power, n);
-    }
+    const [index, period] = powerSignature(relation);
+    const key = [index, period].join(",");
+    histogram[key] = (histogram[key] ?? 0) + 1;
+    periods[period] = (periods[period] ?? 0) + 1;
+    maxIndex = Math.max(maxIndex, index);
+    if (index > 11 || 6 % period !== 0) throw Error("power identity failed");
   }
   return {matrixCount:queue.length, maxIndex, periods, histogram};
 }
@@ -98,4 +101,44 @@ const witnesses = [["8","2","8"], ["8","7242","9"], ["8","566262","9"]].map(
     first18: Array.from({length:18}, (_, k) => accepts(prefix + repeated.repeat(k) + suffix))
   })
 );
-console.log(JSON.stringify({...countsByPower(), witnesses}, null, 2));
+function denominatorProfile(m) {
+  if (!Number.isSafeInteger(10*m) || m < 1 || m % 2 === 0 || m % 5 === 0) {
+    throw Error("expected a positive denominator prime to ten, with 10m exactly representable");
+  }
+  let order = 1, power = 10 % m;
+  if (m !== 1) {
+    while (power !== 1) {
+      power = 10*power % m;
+      order++;
+    }
+  }
+
+  let maxIndex = 0, multiplier = 1;
+  const histogram = {};
+  for (let numerator = 0; numerator <= m; numerator++) {
+    let remainder = numerator, relation = identity;
+    for (let i = 0; i < order; i++) {
+      // The endpoint 1 represents the all-nine stream.
+      const digit = remainder === m ? 9 : Math.floor(10*remainder / m);
+      if (remainder !== m) remainder = 10*remainder % m;
+      relation = append(relation, gapTransitions[digit]);
+    }
+    const [index, period] = powerSignature(relation);
+    const key = [index, period].join(",");
+    histogram[key] = (histogram[key] ?? 0) + 1;
+    maxIndex = Math.max(maxIndex, index);
+    let a = multiplier, b = period;
+    while (b) [a,b] = [b,a%b];
+    multiplier = multiplier / a * period;
+  }
+  return {m, order, maxIndex, multiplier, histogram};
+}
+
+const args = process.argv.slice(2);
+if (args[0] === "--denominator" && args.length >= 2) {
+  console.log(JSON.stringify(args.slice(1).map(n => denominatorProfile(Number(n))), null, 2));
+} else if (args.length === 0) {
+  console.log(JSON.stringify({...countsByPower(), witnesses}, null, 2));
+} else {
+  throw Error("usage: node decimal-gap-monoid.mjs [--denominator m ...]");
+}
