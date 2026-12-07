@@ -23,6 +23,16 @@ def removed (p : ℕ) : Finset ℕ := (p+1).primeFactors.filter (fun r => 3 < r)
 
 def predecessor (Y : Finset ℕ) (p : ℕ) : Finset ℕ := Y.erase p ∪ removed p
 
+/-- Simplifying natural subtraction in the registered candidate is justified
+by the strict lower edge guard, which makes the successor positive. -/
+theorem of_registered {b p k j : ℕ} {X U : Finset ℕ}
+    (factors : ∀ r ∈ X, Nat.Prime r ∧ 3 < r) (bounded : ∀ r ∈ X, r ≤ b)
+    (sub : U ∈ X.powerset) (above : b < p)
+    (candidate : 2^k * 3^j * (∏ r ∈ U, r) - 1 = p) :
+    Edge X p (insert p (X \ U)) := by
+  refine ⟨factors, fun r hr => lt_of_le_of_lt (bounded r hr) above, ?_⟩
+  exact ⟨k, j, U, Finset.mem_powerset.mp sub, by omega, rfl⟩
+
 theorem removed_eq {p k j : ℕ} {U : Finset ℕ}
     (factors : ∀ r ∈ U, Nat.Prime r ∧ 3 < r)
     (value : 2^k * 3^j * (∏ r ∈ U, r) = p+1) : removed p = U := by
@@ -111,8 +121,18 @@ theorem history_unique {R Y : Finset ℕ} {ps qs : List ℕ} {m : ℕ}
       obtain ⟨rfl, rfl⟩ := edge.unique edge'
       exact congrArg (List.cons _) (ih other)
 
+theorem finite43_history_unique {Y : Finset ℕ} {ps qs : List ℕ}
+    (left : History {13,19,31,43} Y ps) (right : History {13,19,31,43} Y qs) :
+    ps = qs := by
+  apply history_unique (m := 43) (by decide : 43 ∈ ({13,19,31,43} : Finset ℕ)) _ left right
+  intro s hs
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hs
+  omega
+
+#print axioms of_registered
 #print axioms removed_eq
 #print axioms Edge.recover
 #print axioms history_unique
+#print axioms finite43_history_unique
 
 end MathFleet.W406.PredecessorSupport
