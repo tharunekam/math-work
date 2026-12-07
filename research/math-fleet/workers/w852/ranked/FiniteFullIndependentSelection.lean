@@ -52,13 +52,15 @@ theorem full_independent_subset {V : Type} (G : SimpleGraph V) (nr : ¬ HasRay G
     ∃ B : Set V, #A ≤ #B ∧ B ⊆ A ∧ G.IsIndepSet B := by
   classical
   let κ := #A
-  have card : #κ.ord.ToType = #A := by simp [κ]
+  have card : #(κ.ord.ToType) = #A := by simp [κ]
   let e : κ.ord.ToType ≃ A := (Cardinal.eq.mp card).some
   let put : κ.ord.ToType ↪ V := e.toEmbedding.trans (Function.Embedding.subtype (· ∈ A))
   obtain ⟨f, apart⟩ := independent_order_copy_on_injection κ.ord (at_initial_ordinal κ inf) G nr put
   let sel (x : κ.ord.ToType) : V := put (f x)
   have inj : Function.Injective sel := put.injective.comp f.injective
-  have size : #(Set.range sel) = #A := (Cardinal.mk_range_eq_of_injective inj).trans card
+  have size : #(Set.range sel) = #A := calc
+    #(Set.range sel) = #κ.ord.ToType := Cardinal.mk_range_eq _ inj
+    _ = #A := card
   refine ⟨Set.range sel, size.ge, ?_, (isIndepSet_iff G).2 ?_⟩
   · rintro _ ⟨x, rfl⟩
     exact (e (f x)).property
