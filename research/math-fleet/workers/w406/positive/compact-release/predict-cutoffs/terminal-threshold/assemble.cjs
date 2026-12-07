@@ -6,7 +6,14 @@ const crypto = require("node:crypto");
 const [input,output]=process.argv.slice(2);
 const source=fs.readFileSync(input,"utf8");
 const sha=s=>crypto.createHash("sha256").update(s).digest("hex");
-if(sha(source)!=="e0cd8ed24b8d89ee91226847d30bf059c89cceaa27309f23dcfa2ac56641ea33") throw Error("unexpected full parent source");
+const outputs = new Map([
+  ["e0cd8ed24b8d89ee91226847d30bf059c89cceaa27309f23dcfa2ac56641ea33",
+    [522253, "b4dbb55a8d0d37dd2af07287f512ee0da9d5b454876f7decd80af4b6e7a48504"]],
+  ["5f3dc0034212049690fc77bd1260ac30e35c9ddeb4c794a9bb46e3964567e05f",
+    [506080, "6c6b773f36b275e31791ea7756a2b4df94e3e41f1844330905eb9e1360c9010f"]],
+]);
+const expected = outputs.get(sha(source));
+if (!expected) throw Error("Unexpected full parent source");
 const read=name=>fs.readFileSync(path.join(__dirname,name),"utf8");
 const change=(source,lemmas,head,shortProof) => {
   function replace(a,b) {
@@ -27,6 +34,6 @@ const change=(source,lemmas,head,shortProof) => {
   return source.replaceAll("successorList b D xs r.cutoff","successorList l b D xs r.cutoff");
 };
 const result=change(source,read("arithmetic.lean.inc"),read("lower.lean.inc"),read("elided.lean.inc").trimEnd());
-if(Buffer.byteLength(result)!==522253||sha(result)!=="b4dbb55a8d0d37dd2af07287f512ee0da9d5b454876f7decd80af4b6e7a48504")
+if(Buffer.byteLength(result)!==expected[0]||sha(result)!==expected[1])
   throw Error("terminal-pruned source differs from its pinned candidate");
 fs.writeFileSync(output,result);
