@@ -53,27 +53,32 @@ function reverse45(value) {
   for(let i=0;i<45;i++) {flipped=(flipped<<1n)|(w&1n);w>>=1n}
   return flipped;
 }
-const rank17 = read("./rank-17.json").words;
-const rank18 = read("../midpoint-three/lean/catalogues.json").suffix18;
-const rank19 = enumerateRank(33,19).words;
-assert.equal(rank19.length,6);
-assert.equal(enumerateRank(33,20).words.length,0);
-const families=[rank17,rank18,rank19].map(extensionsWithFour);
-const groups=new Map(families[0].cores.map(c=>[c,[]]));
-for(const [i,family] of families.entries()) for(const w of family.extensions) {
-  groups.get(w%4096).push([String(w),21+i,reverse45(w)]);
-}
-let verified=0;
-for(let start=0;start<477;start+=80){
-  const path="../midpoint-four-five/pop4-"+String(start).padStart(3,"0")+".json";
-  for(const prior of read(path).records){
-    const group=groups.get(prior.pattern).sort((a,b)=>a[2]<b[2]?-1:1).map(a=>a.slice(0,2));
-    assert.equal(group.length,prior.selector_count);
-    const digest=createHash("sha256").update(JSON.stringify(group)).digest("hex");
-    assert.equal(digest,prior.selector_sha256);
-    verified++;
+
+export {extensionsWithFour};
+import {fileURLToPath} from 'node:url';
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const rank17 = read("./rank-17.json").words;
+  const rank18 = read("../midpoint-three/lean/catalogues.json").suffix18;
+  const rank19 = enumerateRank(33,19).words;
+  assert.equal(rank19.length,6);
+  assert.equal(enumerateRank(33,20).words.length,0);
+  const families=[rank17,rank18,rank19].map(extensionsWithFour);
+  const groups=new Map(families[0].cores.map(c=>[c,[]]));
+  for(const [i,family] of families.entries()) for(const w of family.extensions) {
+    groups.get(w%4096).push([String(w),21+i,reverse45(w)]);
   }
+  let verified=0;
+  for(let start=0;start<477;start+=80){
+    const path="../midpoint-four-five/pop4-"+String(start).padStart(3,"0")+".json";
+    for(const prior of read(path).records){
+      const group=groups.get(prior.pattern).sort((a,b)=>a[2]<b[2]?-1:1).map(a=>a.slice(0,2));
+      assert.equal(group.length,prior.selector_count);
+      const digest=createHash("sha256").update(JSON.stringify(group)).digest("hex");
+      assert.equal(digest,prior.selector_sha256);
+      verified++;
+    }
+  }
+  assert.equal(verified,477);
+  assert.deepEqual(families.map(f=>f.extensions.length),[61914,286,0]);
+  console.log(JSON.stringify({per_rank:families.map(f=>f.extensions.length),verified_prefix_hashes:verified}));
 }
-assert.equal(verified,477);
-assert.deepEqual(families.map(f=>f.extensions.length),[61914,286,0]);
-console.log(JSON.stringify({per_rank:families.map(f=>f.extensions.length),verified_prefix_hashes:verified}));

@@ -103,6 +103,11 @@ function lowMidpointClasses(k,start,stop,provided) {
  }
  return {initial_population:k,start,stop:Math.min(stop,patterns.length),patterns:patterns.length,records}
 }
-const p=JSON.parse(readFileSync(process.argv[2],'utf8'));
-assert.deepEqual(lowMidpointClasses(p.initial_population,p.start,p.stop),p);
-console.log(JSON.stringify({k:p.initial_population,start:p.start,stop:p.stop,patterns:p.records.length}));
+
+export {prepareRight, maskedTwenty, reverse45};
+import {fileURLToPath} from 'node:url';
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+  const p=JSON.parse(readFileSync(process.argv[2],'utf8'));
+  assert.deepEqual(lowMidpointClasses(p.initial_population,p.start,p.stop),p);
+  console.log(JSON.stringify({k:p.initial_population,start:p.start,stop:p.stop,patterns:p.records.length}));
+}
