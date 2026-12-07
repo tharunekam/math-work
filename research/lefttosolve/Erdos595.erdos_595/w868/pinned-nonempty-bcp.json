@@ -1,7 +1,7 @@
 {
   "registry_commit": "57e6498604623018287e58d89b04ad0cab22a831",
   "upstream_base": "1a2df0ad7cafa9b1c04c903310e3f1a9ddf0e6c1",
-  "verified": 3,
+  "verified": 4,
   "expected": 11,
   "records": [
     {
@@ -131,6 +131,52 @@
         "--namespace",
         "W868.BCP09",
         "--clausewise"
+      ],
+      "matched_rebuild": true,
+      "reconstructed_dimacs_hash_matches": true,
+      "checked_rup_steps": 1
+    },
+    {
+      "module": "W868Draft.BCP28Segmented",
+      "source": "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/critical-sat/reflect-sources/BCP28Segmented.lean",
+      "slug": "critical-bcp-28-segmented",
+      "command": [
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/withlean",
+        "lean",
+        "-j1",
+        "-DautoImplicit=false",
+        "-DwarningAsError=true",
+        "-o",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/formal-build/W868Draft/BCP28Segmented.olean",
+        "/home/agent/.codex/skills/remote-skills/.tmp-w868-kernel.0b6fwCwK/certificate-src/W868Draft/BCP28Segmented.lean"
+      ],
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "sha256": "905e6097a2a1eac72e0a9f024fe47fafff05894801805347398e2ac05aacee75",
+      "source_identical": true,
+      "elapsed_seconds": 150.7,
+      "lean_exit": 0,
+      "axioms": {
+        "W868.BCP28.formula_unsat": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "passed": true,
+      "input_case": "n12-1x1-1x1-3x1-6x1",
+      "input_sha256": "56c605da82957dc3c7e2ec3afca89f8da49a4735ffa42666dce75097ba4c452f",
+      "input_clauses": 1275,
+      "input_variables": 551,
+      "raw_lrat_sha256": "d96881a1e1f808f2a8b4d0a563c8f388d06344c7ad1819f8a2456815656619f2",
+      "source_path": "research/math-fleet/workers/w868/experiments/BCP28Segmented.lean",
+      "stdout": "'W868.BCP28.formula_unsat' depends on axioms: [propext, Quot.sound]\n",
+      "generator_flags": [
+        "--namespace",
+        "W868.BCP28",
+        "--clausewise",
+        "--split-bcp",
+        "--segmented"
       ],
       "matched_rebuild": true,
       "reconstructed_dimacs_hash_matches": true,
