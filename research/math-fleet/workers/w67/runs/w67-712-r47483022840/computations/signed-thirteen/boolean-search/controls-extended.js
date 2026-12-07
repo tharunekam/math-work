@@ -4,6 +4,7 @@ function runExtendedControls(api, createMiniSat, runBaseControls) {
   const parts = [0,0,0,0,0,1,1,1,1,2,2,2,2];
   const profile = {
     id: "cyclic-pair-control", vertices: 13, holes: [],
+    useMaximalityCuts: true, useMaximalArcRepresentative: true,
     signedDegrees: cyclic.directVerification.signedDegrees,
     pinnedArcs: cyclic.arcMatrix, maximumRow: 7, useSourceSetBound: true,
     pairCounts: [], fixedOrdinary: [(1 << 0) | (1 << 1) | (1 << 5)],

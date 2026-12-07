@@ -183,6 +183,46 @@ function buildTemplate(profile) {
     }
   }
 
+  if (profile.useMaximalityCuts) {
+    for (const mask of profile.holes) {
+      const vertices = [];
+      for (let v = 0; v < n; v++) if (mask & (1 << v)) vertices.push(v);
+      for (const u of vertices) {
+        const mates = vertices.filter(v => v !== u);
+        add(outgoingCounts[u][1], arcs[mates[0]][u], arcs[mates[1]][u]);
+      }
+    }
+    for (let u = 0; u < n; u++) {
+      for (let v = 0; v < n; v++) {
+        if (u === v) continue;
+        const mates = profile.holes.filter(mask =>
+          (mask & (1 << u)) && (mask & (1 << v))).map(mask => {
+            for (let w = 0; w < n; w++) {
+              if (w !== u && w !== v && (mask & (1 << w))) return w;
+            }
+            throw Error("Invalid hole incidence");
+          });
+        if (mates.length === 0) continue;
+        const holeCounts = totalizer(mates.map(w => arcs[u][w]));
+        for (let t = 1; t <= holeCounts.length; t++) {
+          const maximumDegree = Math.floor((11 * t - 1) / 5);
+          const clause = [-holeCounts[t - 1], arcs[v][u]];
+          if (maximumDegree < outgoingCounts[u].length) {
+            clause.push(outgoingCounts[u][maximumDegree]);
+          }
+          clauses.push(clause);
+        }
+      }
+    }
+  }
+  if (profile.useMaximalArcRepresentative) {
+    for (let u = 0; u < n; u++) {
+      for (let v = 0; v < n; v++) {
+        if (u !== v) add(outgoingCounts[u][0], arcs[v][u]);
+      }
+    }
+  }
+
   if (profile.useSourceSetBound) {
     const allowed = new Uint8Array(1 << n);
     let maximumLowSet = 0;
@@ -194,6 +234,9 @@ function buildTemplate(profile) {
         valid = vertices.some(omitted => holes.has(mask ^ (1 << omitted)));
       } else if (vertices.length > 4) {
         valid = vertices.every(v => allowed[mask ^ (1 << v)]);
+      }
+      if (profile.useMaximalityCuts) {
+        valid = vertices.length <= 3 && !holes.has(mask);
       }
       allowed[mask] = Number(valid);
       if (valid) maximumLowSet = Math.max(maximumLowSet, vertices.length);
