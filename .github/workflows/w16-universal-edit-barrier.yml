@@ -52,6 +52,8 @@ jobs:
         run: |
           node edit_barrier_guards.js > "$RUNNER_TEMP/edit-guard-results.json"
           diff --strip-trailing-cr -u edit-barrier-guards.json "$RUNNER_TEMP/edit-guard-results.json"
+          node hereditary_guards.js > "$RUNNER_TEMP/hereditary-guards.json"
+          diff --strip-trailing-cr -u hereditary-guards.json "$RUNNER_TEMP/hereditary-guards.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
@@ -76,13 +78,14 @@ jobs:
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
-      - name: Check seven Hamming-budget and integral-rank declarations
+      - name: Check eleven Hamming, cut and integral-rank declarations
         working-directory: formal
         run: |
           set -euo pipefail
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/universal-edit-barrier/RamseyEditBudget.lean > ../staged/RamseyEditBudget.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/universal-edit-barrier/RamseyIntegralBlock.lean > ../staged/RamseyIntegralBlock.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/universal-edit-barrier/RamseyEditFootprints.lean > ../staged/RamseyEditFootprints.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/universal-edit-barrier/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
