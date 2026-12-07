@@ -1,0 +1,3 @@
+# The sixteenth dyadic record over all inputs
+
+The minimum first discrepancy at lag 65,536 over all normalized moving-edge initial rows is 31. The exact censused program begins by visiting all 67,108,864 states of width 26. At width j it retains all cycles of length at least 131072/2^(31−j). An omitted cycle cannot reach the target by width 31, because a one-bit lift can at most double the period. At width 30 all 714 retained cycles have order 65,536. At width 31 exactly 132 cycles have order 131,072. The program verifies an explicit first witness, with free input word 67,108,955 and fixed edge bit one. This extends the previously archived finite calculation through r=15. No Lean enumeration receipt or limiting claim is attached to these numerical counts.
