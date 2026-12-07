@@ -90,3 +90,35 @@ end Erdos66FractionalRoot
 
 #print axioms Erdos66FractionalRoot.exists_unique_fractional_square_root
 #print axioms Erdos66FractionalRoot.logarithmicProfile_square_root
+
+namespace Erdos66FractionalRoot
+
+def harmonicProfile (c : ℝ) (n : ℕ) : ℝ :=
+  ∑ i ∈ Finset.range (n+1), c / (c + (i : ℝ))
+
+theorem harmonicProfile_increment (c : ℝ) (n : ℕ) :
+    increment (harmonicProfile c) n = c / (c + (n : ℝ)) := by
+  cases n with
+  | zero => simp [increment, harmonicProfile]
+  | succ n =>
+    simp only [increment, harmonicProfile, Finset.sum_range_succ]
+    ring
+
+theorem harmonicProfile_square_root (c : ℝ) (hc : 0 < c) :
+    ∃! w : ℕ → ℝ, Antitone w ∧ (∀ n, 0 ≤ w n ∧ w n ≤ 1) ∧
+      ∀ n, convolution w w n = harmonicProfile c n := by
+  apply exists_unique_fractional_square_root (harmonicProfile c)
+  · simp [harmonicProfile, ne_of_gt hc]
+  · intro n
+    rw [harmonicProfile_increment]
+    positivity
+  · apply antitone_nat_of_succ_le
+    intro n
+    rw [harmonicProfile_increment, harmonicProfile_increment]
+    apply (div_le_div_iff₀ (by positivity) (by positivity)).2
+    push_cast
+    nlinarith
+
+end Erdos66FractionalRoot
+
+#print axioms Erdos66FractionalRoot.harmonicProfile_square_root
