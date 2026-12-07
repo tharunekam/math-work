@@ -71,7 +71,7 @@ theorem realizes_of_packed_measurements {m : Model} {s t : ℝ} (spos : 0<s)
     refine ⟨closed _ mem,?_⟩
     unfold length
     rw [measure i j ij jn,scale k small]
-    field_simp [spos.ne']
+    field_simp [spos.ne'] <;> ring
   intro i hi j hj
   rcases lt_trichotomy i j with lt|eq|gt
   · exact ordered i j lt hj
