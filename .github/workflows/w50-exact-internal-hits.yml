@@ -75,7 +75,11 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: exact-internal-hits-${{ matrix.module }}
-          path: ${{ runner.temp }}/w50-exact-internal-hits/receipt.json
+          path: |
+            ${{ runner.temp }}/w50-exact-internal-hits/receipt.json
+            ${{ runner.temp }}/w50-exact-internal-hits/*.olean*
+            ${{ runner.temp }}/w50-exact-internal-hits/*.ir
+            ${{ runner.temp }}/w50-exact-internal-hits/*.lean
           retention-days: 90
           if-no-files-found: warn
 
