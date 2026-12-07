@@ -1,0 +1,10 @@
+import FourthCover
+import Rectangles
+import LucasCounterexample
+#print axioms Erdos203Work.FourthCover.finite_plus_four_diagonals_and_power_grid
+#print axioms Erdos203Work.finite_extension
+#print axioms Erdos203Work.PeriodicDiagonal.covered_protected
+#print axioms Erdos203Work.seventh_grid
+#print axioms Erdos203Work.LucasCertificate.first_multiplier_fails
+#print axioms Erdos203Rectangles.order_dvd_period
+#print axioms Erdos203Rectangles.hybrid_survival
