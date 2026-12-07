@@ -13,7 +13,7 @@ open scoped Pointwise
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [FiniteDimensional K V]
 
-private theorem extend_isotropic (B : BilinForm K V) (alt : B.IsAlt)
+private theorem extend_isotropic (B : LinearMap.BilinForm K V) (alt : B.IsAlt)
     (W : Submodule K V) (iso : W ≤ B.orthogonal W) (x : V) (hx : x∈B.orthogonal W) :
     W ⊔ K ∙ x ≤ B.orthogonal (W ⊔ K ∙ x) := by
   intro z hz y hy
@@ -29,7 +29,7 @@ private theorem extend_isotropic (B : BilinForm K V) (alt : B.IsAlt)
 
 /-- A finite-dimensional alternating form, including a degenerate one, has a
 self-orthogonal subspace of codimension exactly half the rank of the form. -/
-theorem exists_half_rank_quotient (B : BilinForm K V) (alt : B.IsAlt) :
+theorem exists_half_rank_quotient (B : LinearMap.BilinForm K V) (alt : B.IsAlt) :
     ∃ W : Submodule K V, B.orthogonal W=W ∧
       2*finrank K (V ⧸ W)=finrank K (LinearMap.range B) := by
   classical
