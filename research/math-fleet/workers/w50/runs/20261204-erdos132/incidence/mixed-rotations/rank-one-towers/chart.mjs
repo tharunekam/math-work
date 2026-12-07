@@ -66,7 +66,7 @@ export function fastInverse(K) {
     div: (a, b) => K.mul(a, inv(b))
   }
 }
-export function runTower(model, phase, cyclotomic, report) {
+export function runTower(model, phase, cyclotomic, report, useLensSieve = false) {
   const M = model.m,
     lookup = new Map();
   for (const [t, j, n] of phase.rows) {
@@ -103,11 +103,32 @@ export function runTower(model, phase, cyclotomic, report) {
       if (n.v.slice(1).some(v => v !== 0n)) throw Error('norm');
       return n
     }
+    // At a physical site, both |1-b| and |1-b/c| are strictly smaller
+    // than |1-c| at every embedding. Disjoint rigorous intervals can
+    // eliminate a pair before assembling its two reciprocal field elements.
+    const cosines = useLensSieve ? certifyRealOrder(M, K, true) : [];
+    const precision = 10n ** 60n, coarse = 1000000000n;
+    function enclosure(x) {
+      if (!useLensSieve) return null;
+      let error = 0n;
+      for (const a of x.v) error += (a < 0n ? -a : a) * 8192n;
+      const den = x.d * precision;
+      return K.U.map(k => {
+        let sum = 0n;
+        for (let j = 0; j < x.v.length; j++) {
+          if (x.v[j]) sum += x.v[j] * cosines[(k*j) % M];
+        }
+        const lo = Number((sum-error)*coarse/den - 1n);
+        const hi = Number((sum+error)*coarse/den + 1n);
+        if (!Number.isSafeInteger(lo) || !Number.isSafeInteger(hi)) throw Error('interval range');
+        return [lo,hi];
+      });
+    }
     const gates = new Map();
     for (let c = 1; c < M; c++) {
       const dc = sub(one, K.z(c));
       const n = norm(dc);
-      gates.set(c, [dc, n.v[0], K.inv(dc)])
+      gates.set(c, [dc, n.v[0], K.inv(dc), enclosure(K.z(c))])
     }
     const max = Math.max(...powers),
       gp = [one];
@@ -128,6 +149,7 @@ export function runTower(model, phase, cyclotomic, report) {
         byPhase.set(t + ',' + j, {
           b,
           inv: K.inv(delta),
+          intervals: enclosure(b),
           num: n.v[0]
         })
       }
@@ -145,6 +167,8 @@ export function runTower(model, phase, cyclotomic, report) {
           if (!y) continue;
           const [dc, nn] = gates.get(c);
           if (nn % x.num !== 0n || nn % y.num !== 0n) continue;
+          if (useLensSieve && gates.get(c)[3].some(([lo], k) =>
+              x.intervals[k][1] <= lo || y.intervals[k][1] <= lo)) continue;
           const u = mul(dc, x.inv),
             v = mul(mul(K.neg(dc), K.z(-c)), y.inv);
           if (u.d !== 1n || v.d !== 1n) continue;
@@ -177,7 +201,7 @@ export function runTower(model, phase, cyclotomic, report) {
     }
   }
 
-  function certifyRealOrder(M, K) {
+  function certifyRealOrder(M, K, allCosines = false) {
     const scale = 10n ** 60n;
 
     function at(k) {
@@ -216,6 +240,7 @@ export function runTower(model, phase, cyclotomic, report) {
       }
       return pos ? v : -v
     }
+    if (allCosines) return Array.from({length: M}, (_, j) => cosine(j));
     const c = Array.from({
       length: K.D
     }, (_, i) => cosine(i));
@@ -509,7 +534,7 @@ export function runTower(model, phase, cyclotomic, report) {
       exponent_bound: exponents.directMax,
       admissible_exponents: exponents.feasible,
       spoke_parameters: nonreal.potential,
-      integral_nonreal_pairs: nonreal.sites.length,
+      ...(useLensSieve ? {integral_nonreal_after_lens_sieve: nonreal.sites.length} : {integral_nonreal_pairs: nonreal.sites.length}),
       physical_nonreal: physical.sites.length,
       physical_valuations: valuationCount,
       max_real_recovery_norm: physical.maximum_real_recovery_norm,
