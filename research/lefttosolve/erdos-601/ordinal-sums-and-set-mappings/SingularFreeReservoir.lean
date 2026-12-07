@@ -32,7 +32,7 @@ have cardinal strictly below an uncountable target, without regularity. -/
 theorem countable_row_deletion_small {V X : Type} (κ : Cardinal.{0}) (unc : ℵ₀ < κ)
     (short : #X < κ) (f : X → V) (F : V → Set V) (small : ∀ x, (F x).Countable) :
     #(⋃ x, insert (f x) (F (f x))) < κ := by
-  have bound : (⨆ x, #(insert (f x) (F (f x)))) ≤ ℵ₀ :=
+  have bound : (⨆ x, #(insert (f x) (F (f x)) : Set V)) ≤ ℵ₀ :=
     ciSup_le' (fun x => ((small (f x)).insert (f x)).le_aleph0)
   exact (Cardinal.mk_iUnion_le (fun x => insert (f x) (F (f x)))).trans_lt
     (Cardinal.mul_lt_of_lt unc.le short (bound.trans_lt unc))
