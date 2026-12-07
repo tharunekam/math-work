@@ -27,7 +27,12 @@
       "byte_equal": 19,
       "decoded_equal": 20,
       "additional_frozen_run": 47675498107,
-      "additional_run_status": "queued as of 18:38 UTC; covers 24 original transactions"
+      "additional_run_status": "COMPLETED_SUCCESS",
+      "additional_run_job": 146164220492,
+      "additional_byte_equal": 23,
+      "additional_decoded_equal": 24,
+      "additional_total": 24,
+      "additional_receipt": "operations/original-replay-47675498107.json"
     },
     "last_official_heartbeat": {
       "run": 47561225063,
@@ -472,10 +477,18 @@
       "expanded_source_bytes": 42326791,
       "expanded_sha256": "4c5d47f73d18390c8155e3b2ef6760fb4d7f89dbfcd68cf1465540aca42c9ef9",
       "sharply_uncoverable_length": 414,
-      "kernel": "PENDING",
-      "run": 47650744205,
-      "job": 146085966641,
-      "receipt": "finite139/receipts/complete-expanded-139.json"
+      "kernel": "KERNEL_ACCEPTED",
+      "run": 47679144072,
+      "receipt": "verification/cutoff139-complete-47679144072/verified.json",
+      "previous_attempt": {
+        "run": 47650744205,
+        "job": 146085966641,
+        "receipt": "finite139/receipts/complete-expanded-139.json"
+      },
+      "modules": 1500,
+      "axiom_reports": 118,
+      "artifact": 16019622895,
+      "original_zip_sha256": "a2ad252b9fa43b8e0c20abcf9060ce34c76ca610c362484b27e222d93d88d004"
     }
   ],
   "admissible_tuple_bounds": {
@@ -860,7 +873,51 @@
       "integer_checkpoint": "0063e5c9f6ad24366abc2935e8d43afabe3f13df",
       "source_commit": "367f2d95e1a9e0ed6bbd64ad08484ec6eb57e7d1",
       "original_kernel_run": 47688179059,
-      "lean_status": "PENDING"
+      "lean_status": "SEVEN_TABLE_WITNESSES_KERNEL_ACCEPTED_THREE_SECTION_WITNESSES_REPLAY_PENDING",
+      "table": {
+        "job": 146204394455,
+        "modules": 8,
+        "axiom_reports": 29,
+        "witnesses": [
+          [
+            313,
+            1133
+          ],
+          [
+            317,
+            1159
+          ],
+          [
+            331,
+            1191
+          ],
+          [
+            337,
+            1215
+          ],
+          [
+            347,
+            1247
+          ],
+          [
+            349,
+            1273
+          ],
+          [
+            353,
+            1297
+          ]
+        ],
+        "original_artifact": 16013263976,
+        "sha256": "9a3272b5651b5a99a1e3d8bf7881458d7bbbb1ba5777bf076e94e9cd46a5c4c5",
+        "receipt": "verification/weeks-47688179059/original.json"
+      },
+      "section": {
+        "old_job": 146204394149,
+        "original_status": "setup failed before Lean invocation",
+        "fresh_run": 47769158276,
+        "worker": "699c3e3096171cfa41533446e61e6941cd30eb67"
+      }
     },
     "prime_count_transfer": {
       "source": "prime-increments/PrimeIncrements.lean",
@@ -869,7 +926,10 @@
       "two_primes": "Every two fresh primes enlarge any cover by six for lower cutoff at least 3; the cumulative increase is 6 floor(k/2)+2(k mod 2).",
       "integer": "prime-increments/six-site-audit.json",
       "original_single_run": 47689786981,
-      "native_verdict": "PENDING"
+      "native_verdict": "ORIGINAL_ASSOCIATIVITY_ERROR_REPAIRED_SOURCE_PENDING",
+      "source_blob": "7d2d4461f51ba7ab4772df69e32385f4ce815e64",
+      "original_receipt": "verification/prime-increment-47689786981/diagnostic.json",
+      "fresh_run": 47769158276
     }
   },
   "uniform_transfer": {
@@ -1222,10 +1282,11 @@
     },
     "continuous_coverage": {
       "first": 61,
-      "last": 138,
-      "as_of": "2026-12-06T22:00:17Z",
-      "latest_kernel": 47685294675,
-      "scope": "Consecutive finite cutoff interval. The registered eventual near-linear bound remains open."
+      "last": 148,
+      "as_of": "2026-12-07T07:37:00Z",
+      "latest_kernel": 47679144072,
+      "scope": "Consecutive finite cutoff interval. The registered eventual near-linear bound remains open.",
+      "receipt": "verification/cutoff139-complete-47679144072/verified.json"
     },
     "137_to_138": {
       "candidate_value": 387,
@@ -1653,6 +1714,19 @@
       "job_contract": "quadratic/windows/nineteen-pin.json",
       "module_count": 31,
       "expected_axiom_reports": 98
+    },
+    "degree_16_15": {
+      "scope": "PAPER_DERIVATION_AND_EXACT_RATIONAL_TESTS_COMPLETE_FORMAL_COMPOSITION_PENDING",
+      "statements": [
+        "Y x ≤ 2^14*x^16",
+        "Y x ≤ 2^15*x^15"
+      ],
+      "for": "2 ≤ x",
+      "arithmetic_commit": "1ed4de7b6c9131254460ad1e8b7ff35373cf57f2",
+      "arithmetic": "research/single-extra/verified-arithmetic.json",
+      "derivation": "research/single-extra/derivation.md",
+      "single_extra_source": "b8a1976a48789ae498906ea244dc276dbfcd7dbf",
+      "original_kernel_verdict": null
     }
   }
 }

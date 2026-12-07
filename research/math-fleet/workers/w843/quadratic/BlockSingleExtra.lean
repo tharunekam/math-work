@@ -25,7 +25,7 @@ theorem accumulated_one_extra (p x : ℕ) (Q : ℕ → Finset ℕ) (k cap : ℕ 
       · simpa [empty] using hp
       · simp [whole]
     · intro T member
-      simpa [accumulated, SieveState.seed] using member
+      simp [accumulated, SieveState.seed] at member
   | succ n ih =>
     let s := accumulated p Q k n
     let A := (Q n).powerset.filter (fun T => T.card ≤ 2*k n)

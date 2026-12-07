@@ -29,8 +29,8 @@ theorem Y_lt_of_block_density {x H D : ℕ} (C : ℕ) (hC : 0 < C) (p m : ℕ)
     · exact valid.2.1 T hi
   have density := accumulated_fraction p Q k v reciprocal_unit_interval m separate positive (1/(C : ℝ)) (by positivity) budget
   have mean : (1/(C : ℝ))*(∏ i ∈ primesLE x, (1-(i : ℝ)⁻¹)) ≤ familySum F v := by
-    change _ ≤ familySum ((accumulated p Q k m).core ∪ (accumulated p Q k m).extra) v
-    simpa only [s, v, carrier] using density
+    rw [← carrier]
+    exact density
   apply Y_lt_of_signed_support F (fun T => (-1 : ℝ)^T.card) inside (fun T _ => by simp) moduli
   · intro a n _hn
     let w := fun p => if p ∈ hitSet x a n then (1 : ℝ) else 0
