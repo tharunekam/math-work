@@ -25,7 +25,7 @@ Choose the sign of $R$ so that $r_0$ is positive and odd. Write $r_1=4u,r_2=4v,r
 
 Each $E_i$ is a decimal sum of signed digits whose absolute digits give $B_i$. Hence $10^h\mid E_i$ if and only if $10^h\mid B_i$. After stripping such a common suffix of zeros the two quotients agree up to sign modulo 20. To see this, choose the sign of their units digit. Changes of sign in higher places contribute even multiples of ten, and do not affect this congruence.
 
-The primitive possibilities for $|r_4|$ are $4,8,20,40,80,200,400,800,2000,4000,8000$. The elementary normalized phase exclusions remove $4,20,40,80,200,800,2000,4000$. Their proofs cover both signs and are recorded in the [low-digit exclusions](quartic-normalized-low-digits.md) and the [terminal exclusions](QUARTIC_PHASES_80_2000.md). We prove that every surviving phase requires $\nu_2(s_3)\ge \nu_5(s_3)+2$.
+The primitive possibilities for $|r_4|$ are $4,8,20,40,80,200,400,800,2000,4000,8000$. The elementary normalized phase exclusions remove $4,20,40,80,200,800,2000,4000$. Their proofs cover both signs and are recorded in the [low-digit exclusions](https://github.com/tharunekam/math-work/blob/0431381b1117bc4e51f89f58ae9723e976fc1454/research/math-fleet/workers/w9061561/language/affine-output/quartic-normalized-low-digits.md) and the [terminal exclusions](https://github.com/tharunekam/math-work/blob/7afd6b55453b82118aa6469ac60ffc08db17c6d4/research/math-fleet/workers/w9061561/language/affine-output/QUARTIC_PHASES_80_2000.md). We prove that every surviving phase requires $\nu_2(s_3)\ge \nu_5(s_3)+2$.
 
 ### Leading magnitude eight
 
