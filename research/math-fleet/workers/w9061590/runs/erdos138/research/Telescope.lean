@@ -69,4 +69,73 @@ theorem ordinary_telescope {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) :
   unfold colourCount
   linarith only [hr, hb]
 
+/-- At the omitted coordinate the sum of the two uncentered colours is one. -/
+def hole {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) (m j : Fin k) : ℝ :=
+  if j < m then (1 - δ) - F j else if j = m then 1 else -(δ + F j)
+
+private theorem odd_first_telescope {k : ℕ} (hk : Odd k) (δ : ℝ) (F : Fin k → ℝ) :
+    colourCount δ F = ∑ m, ∏ j, hole δ F m j := by
+  have hneg : (∏ j, -(δ + F j)) = -(∏ j, δ + F j) := by
+    calc
+      (∏ j, -(δ + F j)) = ∏ j, (-1 : ℝ) * (δ + F j) := by simp
+      _ = -(∏ j, δ + F j) := by rw [prod_mul_distrib]; simp [hk.neg_one_pow]
+  calc
+    colourCount δ F = (∏ j, (1 - δ) - F j) - (∏ j, -(δ + F j)) := by
+      rw [hneg]; unfold colourCount; ring
+    _ = _ := by
+      rw [product_difference]
+      refine sum_congr rfl fun m _ => prod_congr rfl fun j _ => ?_
+      unfold hole
+      split_ifs <;> ring
+
+/-- The residual factor at a third coordinate in the second telescope. -/
+def oddFactor {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) (m i j : Fin k) : ℝ :=
+  if j < i then hole δ F m j else hole δ (fun _ => 0) m j
+
+private theorem hole_difference {k : ℕ} (δ : ℝ) (F : Fin k → ℝ) (m : Fin k) :
+    (∏ j, hole δ F m j) - (∏ j, hole δ (fun _ => 0) m j) =
+      ∑ i ∈ univ.erase m, (-F i) * ∏ j ∈ (univ.erase i).erase m, oddFactor δ F m i j := by
+  rw [product_difference_pivot]
+  let t (i : Fin k) := (hole δ F m i - hole δ (fun _ => 0) m i) *
+    ∏ j ∈ univ.erase i, oddFactor δ F m i j
+  change (∑ i, t i) = _
+  have htm : t m = 0 := by simp [t, hole]
+  rw [← Finset.sum_erase univ htm]
+  refine sum_congr rfl fun i hi => ?_
+  have him : i ≠ m := (mem_erase.mp hi).1
+  have hiF : hole δ F m i - hole δ (fun _ => 0) m i = -F i := by
+    unfold hole
+    split_ifs <;> first | contradiction | ring
+  have hm : oddFactor δ F m i m = 1 := by simp [oddFactor, hole]
+  change (hole δ F m i - hole δ (fun _ => 0) m i) * _ = _
+  rw [hiF, Finset.prod_erase (univ.erase i) hm]
+
+/-- For odd length, one coordinate is absent and a distinct coordinate carries `-F`.
+There are `k * (k-1)` ordered pairs, with `k-2` other factors in each term. -/
+theorem odd_telescope {k : ℕ} (hk : Odd k) (δ : ℝ) (F : Fin k → ℝ) :
+    colourCount δ F - (δ ^ k + (1 - δ) ^ k) =
+      ∑ m, ∑ i ∈ univ.erase m, (-F i) *
+        ∏ j ∈ (univ.erase i).erase m, oddFactor δ F m i j := by
+  have hz : colourCount δ (fun _ : Fin k => 0) = δ ^ k + (1 - δ) ^ k := by
+    simp [colourCount]
+  rw [← hz, odd_first_telescope hk, odd_first_telescope hk, ← sum_sub_distrib]
+  exact sum_congr rfl fun m _ => hole_difference δ F m
+
+/-- Bounded red and blue densities yield bounded correlation factors. -/
+theorem oddFactor_abs_le_one {k : ℕ} (δ : ℝ) (F : Fin k → ℝ)
+    (hδ : 0 ≤ δ ∧ δ ≤ 1) (hF : ∀ j, 0 ≤ δ + F j ∧ δ + F j ≤ 1) (m i j : Fin k) :
+    |oddFactor δ F m i j| ≤ 1 := by
+  unfold oddFactor hole
+  split_ifs <;> rw [abs_le] <;> constructor <;> linarith [(hF j).1, (hF j).2, hδ.1, hδ.2]
+
+theorem odd_term_count (k : ℕ) :
+    ∑ m : Fin k, (univ.erase m).card = k * (k - 1) := by
+  simp [Finset.card_erase_of_mem]
+
+theorem odd_remaining_count {k : ℕ} {m i : Fin k} (hi : i ≠ m) :
+    ((univ.erase i).erase m).card = k - 2 := by
+  have hm : m ∈ univ.erase i := mem_erase.mpr ⟨hi.symm, mem_univ m⟩
+  rw [card_erase_of_mem hm, card_erase_of_mem (mem_univ i), card_univ, Fintype.card_fin]
+  omega
+
 end Erdos138TwoColour

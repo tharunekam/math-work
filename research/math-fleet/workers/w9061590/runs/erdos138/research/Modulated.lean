@@ -347,4 +347,114 @@ theorem test_bound [Fact p.Prime] {s : ℕ} (hs : 1 ≤ s)
   by_contra! h
   exact (not_lt_of_ge (pow_le_pow_left₀ hε h.le (2 ^ (n + 1)))) (hr.trans_lt hu)
 
+private lemma meanC_re (f : ZMod p → ZMod p → ℂ) :
+    (meanC f).re = meanR (fun y r => (f y r).re) := by
+  simp [meanC, meanR, Complex.mul_re, Complex.re_sum]
+
+private lemma meanC_im (f : ZMod p → ZMod p → ℂ) :
+    (meanC f).im = meanR (fun y r => (f y r).im) := by
+  simp [meanC, meanR, Complex.mul_im, Complex.im_sum]
+
+private lemma meanR_add (f g : ZMod p → ZMod p → ℝ) :
+    meanR (fun y r => f y r + g y r) = meanR f + meanR g := by
+  simp [meanR, Finset.sum_add_distrib, mul_add]
+
+private lemma meanR_sub (f g : ZMod p → ZMod p → ℝ) :
+    meanR (fun y r => f y r - g y r) = meanR f - meanR g := by
+  simp [meanR, Finset.sum_sub_distrib, mul_sub]
+
+private lemma with_two_tests {s : ℕ} (c : Fin s → ZMod p) (u : ZMod p → ℝ)
+    (g : Fin s → ZMod p → ℝ) (hg : ∀ i z, |g i z| ≤ 1)
+    (i j : Fin s) (v w : ZMod p → ℝ) (hv : ∀ z, |v z| ≤ 1) (hw : ∀ z, |w z| ≤ 1)
+    {ε : ℝ} (test : ∀ h : Fin s → ZMod p → ℝ, (∀ t z, |h t z| ≤ 1) →
+      |meanR (profile c u h)| ≤ ε) :
+    |meanR (fun y r => profile c u g y r * v (y + c i * r) * w (y + c j * r))| ≤ ε := by
+  classical
+  let h (t : Fin s) (z : ZMod p) : ℝ :=
+    g t z * (if t = i then v z else 1) * (if t = j then w z else 1)
+  have hh : ∀ t z, |h t z| ≤ 1 := by
+    intro t z
+    have hv' : |if t = i then v z else (1 : ℝ)| ≤ 1 := by split_ifs <;> simp_all
+    have hw' : |if t = j then w z else (1 : ℝ)| ≤ 1 := by split_ifs <;> simp_all
+    simp only [h, abs_mul]
+    calc
+      _ ≤ (1 * 1 : ℝ) * 1 :=
+        mul_le_mul (mul_le_mul (hg t z) hv' (abs_nonneg _) zero_le_one)
+          hw' (abs_nonneg _) (by norm_num)
+      _ = 1 := by norm_num
+  have heq : profile c u h = fun y r =>
+      profile c u g y r * v (y + c i * r) * w (y + c j * r) := by
+    funext y r
+    simp [profile, h, Finset.prod_mul_distrib, mul_assoc]
+  rw [← heq]
+  exact test h hh
+
+/-- A character in the start and step factors through two nonparallel coordinates. -/
+theorem split_phase [Fact p.Prime] (a b c d : ZMod p) (hcd : c ≠ d) :
+    ∃ α β : ZMod p, ∀ y r : ZMod p,
+      ZMod.stdAddChar (a*y+b*r) =
+        ZMod.stdAddChar (α*(y+c*r)) * ZMod.stdAddChar (β*(y+d*r)) := by
+  let α := (b - a*d)/(c-d)
+  let β := a-α
+  have he : α * (c - d) = b - a*d := div_mul_cancel₀ _ (sub_ne_zero.mpr hcd)
+  have he' : α*c+β*d = b := by
+    dsimp [β]
+    linear_combination he
+  refine ⟨α, β, fun y r => ?_⟩
+  rw [← AddChar.map_add_eq_mul]
+  congr 1
+  calc
+    a*y+b*r = a*y+(α*c+β*d)*r := by rw [he']
+    _ = α*(y+c*r)+β*(y+d*r) := by dsimp [β]; ring
+
+/-- A single Fourier mode on the start and step costs at most four real tests.
+The distinguished coordinate carrying the balanced function remains untouched. -/
+theorem modulated_bound [Fact p.Prime] {s : ℕ} (hs : 1 ≤ s)
+    (c : Fin s → ZMod p) (hc : ∀ i, c i ≠ 0) (u : ZMod p → ℝ)
+    {ε : ℝ} (hε : 0 ≤ ε) (hu : cube s u < ε ^ (2 ^ s))
+    (g : Fin s → ZMod p → ℝ) (hg : ∀ i z, |g i z| ≤ 1)
+    (i j : Fin s) (hij : c i ≠ c j) (a b : ZMod p) :
+    ‖meanC (fun y r => ZMod.stdAddChar (a*y+b*r) * (profile c u g y r : ℂ))‖ ≤ 4*ε := by
+  classical
+  obtain ⟨α, β, hab⟩ := split_phase a b (c i) (c j) hij
+  let χ (f z : ZMod p) := ZMod.stdAddChar (f*z)
+  let R (f z : ZMod p) := (χ f z).re
+  let I (f z : ZMod p) := (χ f z).im
+  have hn (f z : ZMod p) : ‖χ f z‖ = 1 := by
+    dsimp [χ]
+    exact (ZMod.stdAddChar (N := p)).norm_apply _
+  have hR (f z : ZMod p) : |R f z| ≤ 1 := (Complex.abs_re_le_norm _).trans (hn f z).le
+  have hI (f z : ZMod p) : |I f z| ≤ 1 := (Complex.abs_im_le_norm _).trans (hn f z).le
+  let K (v w : ZMod p → ℝ) (y r : ZMod p) :=
+    profile c u g y r * v (y+c i*r) * w (y+c j*r)
+  have hK (v w : ZMod p → ℝ) (hv : ∀ z, |v z| ≤ 1) (hw : ∀ z, |w z| ≤ 1) :
+      |meanR (K v w)| ≤ ε :=
+    with_two_tests c u g hg i j v w hv hw (test_bound hs c hc u hε hu)
+  let Z (y r : ZMod p) : ℂ := ZMod.stdAddChar (a*y+b*r) * (profile c u g y r : ℂ)
+  have er : (fun y r => (Z y r).re) =
+      fun y r => K (R α) (R β) y r - K (I α) (I β) y r := by
+    funext y r
+    simp only [Z, hab, K, R, I, χ, Complex.mul_re, Complex.ofReal_re,
+      Complex.ofReal_im, mul_zero, sub_zero]
+    ring
+  have ei : (fun y r => (Z y r).im) =
+      fun y r => K (R α) (I β) y r + K (I α) (R β) y r := by
+    funext y r
+    simp only [Z, hab, K, R, I, χ, Complex.mul_im, Complex.ofReal_re,
+      Complex.ofReal_im, mul_zero, zero_add]
+    ring
+  have br : |(meanC Z).re| ≤ 2*ε := by
+    rw [meanC_re, er, meanR_sub]
+    calc
+      _ ≤ |meanR (K (R α) (R β))| + |meanR (K (I α) (I β))| := by
+        simpa only [sub_eq_add_neg, abs_neg] using
+          abs_add_le (meanR (K (R α) (R β))) (-meanR (K (I α) (I β)))
+      _ ≤ 2*ε := by linarith [hK (R α) (R β) (hR α) (hR β), hK (I α) (I β) (hI α) (hI β)]
+  have bi : |(meanC Z).im| ≤ 2*ε := by
+    rw [meanC_im, ei, meanR_add]
+    calc
+      _ ≤ |meanR (K (R α) (I β))| + |meanR (K (I α) (R β))| := abs_add_le _ _
+      _ ≤ 2*ε := by linarith [hK (R α) (I β) (hR α) (hI β), hK (I α) (R β) (hI α) (hR β)]
+  exact (Complex.norm_le_abs_re_add_abs_im (meanC Z)).trans (by linarith)
+
 end E138.Modulated
