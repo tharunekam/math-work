@@ -1,0 +1,74 @@
+name: W47 twenty explicit least-index witnesses
+on:
+  push:
+    branches: [verification/w47-proth-rectangles]
+    paths: ['.github/workflows/w47-twenty-witnesses.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e40d555314a4d9b2d40840675ec14297547008a7
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned toolchain and exact Mathlib imports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan
+          fi
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.NumberTheory.Fermat Mathlib.Data.Nat.Fib.Basic
+      - name: Verify all 59,332 earlier ordered pairs and twenty exact heights
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/hard-rectangle-proth"
+          src="$root/height-quartets"
+          out="$RUNNER_TEMP/explicit_quartets"
+          mkdir -p "$out"
+          cp "$root/lean"/{RectangleArithmetic,RectangleProof}.lean "$out/"
+          python3 "$src/verify.py"
+          python3 "$src/build-concrete.py"
+          python3 "$src/assemble-concrete.py"
+          git -C "$GITHUB_WORKSPACE/evidence" diff --exit-code -- "$src/concrete"
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          export LEAN_PATH="$out:$(lake env printenv LEAN_PATH | tr ':' '\n' | while IFS= read -r x; do realpath -m "$x"; done | paste -sd: -)"
+          cd "$out"
+          check() {
+            m="$1"
+            echo "BEGIN $m"
+            lean -j1 --root=. -DautoImplicit=false -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
+            test -s "$m.olean"
+            if grep -Eq 'warning:|error:|sorryAx' "$m.log"; then return 12; fi
+            sha256sum "$m.lean" "$m.olean" >> checked-sha256.txt
+          }
+          echo 'source=e40d555314a4d9b2d40840675ec14297547008a7'
+          check RectangleArithmetic
+          for k in 13 25 26 49 73; do
+            cp "$src/concrete/Q${k}Prime.lean" .
+            cp "$src/concrete/CompleteQ${k}.lean" .
+            check "Q${k}Prime"
+            for j in 0 1 2 3; do
+              python3 "$src/split-concrete.py" "$src/concrete/Q${k}Offset$j.lean" "$out" > next-modules
+              while IFS= read -r m; do check "$m"; done < next-modules
+            done
+            echo "KERNEL_FINITE_BOXES $k"
+          done
+          check RectangleProof
+          for k in 13 25 26 49 73; do check "CompleteQ$k"; done
+          cat checked-sha256.txt
+          echo checker_exit=0
