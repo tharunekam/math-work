@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: w852-w253-final-stock
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     if: github.repository == 'tharunekam/math-work'
@@ -19,7 +19,7 @@ jobs:
         with:
           path: evidence
           fetch-depth: 2
-          ref: 9e30c0acbdb8bc3bc7c5b3ae603f99a1350f1414
+          ref: 4dedaaf52c3d2ced9faf526b79651cfad5ef7667
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w253
@@ -64,7 +64,7 @@ jobs:
           exec > >(tee results/setup.log) 2>&1
           trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
           for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
-          test "$(git -C evidence rev-parse HEAD)" = 9e30c0acbdb8bc3bc7c5b3ae603f99a1350f1414
+          test "$(git -C evidence rev-parse HEAD)" = 4dedaaf52c3d2ced9faf526b79651cfad5ef7667
           test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
           installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
@@ -91,8 +91,8 @@ jobs:
           cp "evidence/$worker/tight/$proof" "canonical/$proof"
           test "$(git -C evidence rev-parse "HEAD:$worker/tight/$proof")" = "$(git -C canonical hash-object "$proof")"
           (cd canonical && sha256sum "$proof") | tee results/proof.sha256
-          test "$(git -C canonical hash-object "$proof")" = 1c1b948b060abb6e4e6396b7cb0161a2d95e5b78
-          test "$(sha256sum "canonical/$proof" | cut -d' ' -f1)" = e7e7f511fc73e546722436d7e3df43b85fd67511006ccb732090777fecb4862c
+          test "$(git -C canonical hash-object "$proof")" = b4f2222bcd79dd7f70eb6a0fdf79a7772434ea39
+          test "$(sha256sum "canonical/$proof" | cut -d' ' -f1)" = 715ece0144aeab7bda0f5b57dad59ce1b80809d5f48e5070b035731f66c6c977
           test "$(git -C canonical rev-parse HEAD:statements/opg-exact-colorings-of-graphs.lean)" = 9eaebb11215b51e094fb28ad5d06538766b06780
           test "$(git -C canonical rev-parse HEAD:reductions/opg-exact-colorings-of-graphs.R2.lean)" = 1bf66b78285f78b885bfdd463d060cb6af5470ea
           test "$(git -C canonical rev-parse HEAD:reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)" = 32cb1c706f3a56bff32507b37aed4762defc0199
