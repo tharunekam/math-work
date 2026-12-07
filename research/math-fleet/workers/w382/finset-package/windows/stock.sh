@@ -40,9 +40,30 @@ git -C worker rev-parse HEAD > "$output/producer.txt"
 git -C "$canonical" status --porcelain --untracked-files=all > "$output/staged-files.txt"
 (cd "$canonical" && python3 -I tools/lint.py "$file" data/catalog.json) > "$output/lint.json"
 printf 'OMA_FC=%q timeout -k 20 3900 bash %q %q %q\n' "$formal" "$canonical/tools/check.sh" "$file" "$output/verdict.json" > "$output/command.txt"
-rc=0
-(cd "$canonical" && OMA_FC="$formal" timeout -k 20 3900 bash "$canonical/tools/check.sh" "$file" "$output/verdict.json") > "$output/checker.stdout" 2> "$output/checker.stderr" || rc=$?
-printf '%d\n' "$rc" > "$output/checker.exit"
+run_checker() {
+  local rc=0
+  (cd "$canonical" && OMA_FC="$formal" timeout -k 20 3900 bash "$canonical/tools/check.sh" "$file" "$output/verdict.json") > "$output/checker.stdout" 2> "$output/checker.stderr" || rc=$?
+  printf '%d\n' "$rc" > "$output/checker.exit"
+}
+run_checker
+if python3 -I - "$output" <<'PY'
+import json,pathlib,re,sys
+out=pathlib.Path(sys.argv[1])
+if not (out/'verdict.json').is_file():
+    sys.exit(1)
+verdict=json.loads((out/'verdict.json').read_bytes())
+timing=re.search(r'\bbuild=([0-9.]+)',(out/'checker.stderr').read_text())
+retry=(out/'checker.exit').read_text().strip()=='2' and verdict.get('verdict')=='fault' and verdict.get('reason','').startswith('could not build imported module ') and timing is not None and float(timing.group(1))>=1190
+sys.exit(0 if retry else 1)
+PY
+then
+  mkdir -p "$output/first-attempt"
+  for name in checker.stdout checker.stderr checker.exit verdict.json command.txt; do
+    cp "$output/$name" "$output/first-attempt/$name"
+  done
+  run_checker
+fi
+rc="$(cat "$output/checker.exit")"
 cat "$output/checker.stdout"
 cat "$output/checker.stderr" >&2
 test "$rc" = 0
