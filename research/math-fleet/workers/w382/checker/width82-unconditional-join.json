@@ -1,0 +1,55 @@
+{
+  "scope": "For every n ≤ 82, every four-term progression-free subset of [0,n) has at most 40 occupied positions.",
+  "source": "cba70fc4c41e377a6e5949a6e60ab12877d32a58",
+  "run": 47639928505,
+  "job": 146300151740,
+  "conclusion": "success",
+  "joined_on": "2026-12-07T08:09:16Z",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "original_command": "HALF=41 python3 current/research/math-fleet/workers/w382/wide/check_wide.py join build",
+  "exit_status": 0,
+  "join_step": {
+    "name": "Join every classification branch and audit the unconditional interval bound",
+    "status": "completed",
+    "conclusion": "success",
+    "number": 7,
+    "started_at": "2026-12-07T08:08:37Z",
+    "completed_at": "2026-12-07T08:09:12Z"
+  },
+  "inputs": {
+    "lanes": 40,
+    "profiles": 19193,
+    "frontiers": 2358,
+    "phys_sha256": "7b8d7968ed009be1fca29dc87188a4ed0ae6800f99b596a0cde38ae7fbd15861",
+    "checker": "e357a4c97acd0f2d550c79cf898163646b8df67e",
+    "generator": "cc783c93b151afa18ff88d7c9a4bf3e1b7e4a770",
+    "pack": "987b47efd8a7018911d90f65b2c9b66674a256fb",
+    "axiom_auditor": "9f1aae66a2389be13a9e41b80562a4b7b448aac3"
+  },
+  "theorems": [
+    "Erdos142Interval90.Wide.upper82",
+    "Erdos142Interval90.Wide.through82"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "original_archive": {
+    "id": 16040849243,
+    "bytes": 2425122,
+    "sha256": "38957b70ff28cb13e3ca2741b50c3e69d89988545b8ea1bbd0375b447938a01f",
+    "required_members": [
+      "wide-receipt.json",
+      "AuditWideEnd.jsonl",
+      "Wide82Complete.lean",
+      "Wide82Complete.olean"
+    ]
+  },
+  "readback": {
+    "source_policy": "The pinned generator builds both public declarations. The original checker compares every printed axiom against the allowlist and requires both declaration names.",
+    "provider_log_sha256": "a6c46a7c759d0623bfb7865006e626773ac97924e15092004d60a2cf7d6d90c3",
+    "raw_artifact_contents_read_in_this_session": false,
+    "component_receipt": "checker/width82-stock-lanes.json"
+  }
+}
