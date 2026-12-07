@@ -31,7 +31,7 @@ With arbitrary finitely many coefficients and \(\sum|c_i|^2=1\), the best unifor
  \|fP\|_2^2=\|bc+Mc\|_2^2+\|M^*c\|_2^2
    +\sum_{i\ne j}(1-c_i^2-c_j^2)|M_{ij}|^2 .
 \]
-Each contraction of \(M\) has norm at most \(\|M\|_{\rm HS}\); the right-hand side is bounded by \(|b|^2+2|b|\|M\|_{\rm HS}+3\|M\|_{\rm HS}^2\), whose maximum normalized quotient is \(2+\sqrt2\). For sharpness take \(m\) sites with \(c_i=m^{-1/2}\) and let \(M\) be a scalar multiple \(t\) of the constant off-diagonal matrix of Hilbert–Schmidt norm one. Both contractions approach \(tc\) in norm for fixed real \(t\), and the last sum approaches \(t^2\). Optimizing \(b,t\ge0\) in the limit realizes the upper constant. Arbitrarily large finite \(B_3\) rows exist. The lower universal constant for arbitrarily many directions is left open here; the two-site formula determines the exact answer for two directions.
+Each contraction of \(M\) has norm at most \(\|M\|_{\rm HS}\); the right-hand side is bounded by \(|b|^2+2|b|\|M\|_{\rm HS}+3\|M\|_{\rm HS}^2\), whose maximum normalized quotient is \(2+\sqrt2\). For sharpness take \(m\) sites with \(c_i=m^{-1/2}\) and let \(M\) be a scalar multiple \(t\) of the constant off-diagonal matrix of Hilbert–Schmidt norm one. Both contractions approach \(tc\) in norm for fixed real \(t\), and the last sum approaches \(t^2\). Optimizing \(b,t\ge0\) in the limit realizes the upper constant. Arbitrarily large finite \(B_3\) rows exist. The general lower endpoint at order three is proved sharp in the final section.
 
 The native checker enumerates all outside slices, adjacency steps, and central principal embeddings on ordinary examples of orders three, five and seven. The path formula and the universal extremal constant are proved on paper.
 
@@ -68,3 +68,26 @@ Fix any bipartition \(E=I\sqcup J\) in the independent model, and rotate every p
  \ \ge (1-\gamma)(|f_J|^2+|f_I|^2)\int_{\mathbb T}|P_t|^2dt .
 \]
 Here \(|f_J|,|f_I|\) are unchanged by the rotation. Integration over the original independent phases therefore gives the same inequality with right side \((1-\gamma)\mathbb E[(|f_J|^2+|f_I|^2)|P|^2]\). Choose the bipartition by fair independent coin flips on the sites. At fixed phases its expected \(|f_J|^2+|f_I|^2\) is \((|f|^2+1)/2\), since off-diagonal pairs have probability \(1/2\) of remaining together. Rearrangement yields the stated estimate, including the explicit constant.
+
+## Sharp universal lower endpoint for ordinary \(B_3\)
+
+For \(s=1\), all finite complex coefficient vectors satisfy the sharp universal interval
+\[
+ (1-1/\sqrt2)\|c\|^2\|P\|^2 \le \|fP\|^2
+ \le (2+\sqrt2)\|c\|^2\|P\|^2 .
+\]
+Use the exact order-three formula above, with \(c_i\ge0\) and \(\sum c_i^2=1\). Write \(r=1/\sqrt2\). Split \(M\) into its complex transpose-symmetric and transpose-skew parts. The sum \(\|Mc\|^2+\|M^*c\|^2\) splits as twice the respective squared norms of the two parts applied to \(c\), since \(c\) is real. Weighted squared entry sums split too, by exchanging \(i,j\). Only the symmetric part appears in \(c^T M c\). It suffices to use the following inequality on each part:
+\[
+ D=\sum_{ij}(c_i^2+c_j^2)|M_{ij}|^2
+ \le r\|M\|_{\rm HS}^2+2(1-r)\|Mc\|^2 . \tag{4}
+\]
+Indeed subtract \((1-r)(|b|^2+\|M\|_{\rm HS}^2)\) from the exact formula and minimize the \(b\) quadratic. On the symmetric part the remaining expression is bounded below by \(r\|M\|_{\rm HS}^2-D+(2-1/r)\|Mc\|^2\), using \(|c^TMc|\le\|Mc\|\). The skew part has the same estimate without the subtracted square. Since \(2-1/r=2(1-r)\), (4) proves the lower bound.
+
+For either transpose parity, \(D\le\|M\|_{\rm HS}^2\), since \(i\ne j\) on the support. We also have \(3D/2\le\|M\|_{\rm HS}^2+\|Mc\|^2\). To verify this, expand the difference of the two sides. The diagonal-in-\(c\) terms reduce to \(\sum_{j\notin\{i,k\}}|M_{ik}|^2 c_j^2\), since \(|M_{ij}|=|M_{ji}|\). Group the remaining terms by unordered triples \(i,j,k\). Each group is at least
+\[
+ 2(|x|^2+|y|^2+|z|^2-|xy|-|xz|-|yz|)\ge0,\qquad
+ (x,y,z)=(M_{ij}c_k,M_{ik}c_j,M_{jk}c_i).
+\]
+Indeed the three cross terms are twice real parts of three pairwise products, with signs determined by the transpose parity. The two bounds on \(D\) give (4): writing \(u=\|Mc\|^2/\|M\|_{\rm HS}^2\) for nonzero \(M\), the affine function \(r+2(1-r)u\) dominates \(\min(1,\frac23(1+u))\) on both sides of \(u=1/2\), since \(r\ge2/3\). The lower endpoint is attained by the previously described normalized two-site form and the central path sine extremizer.
+
+The separate exact integer check expands all 23,100 triangle contributions from 630 complex symmetric and skew test matrices, with real coefficient vectors of both signs, including zero components.
