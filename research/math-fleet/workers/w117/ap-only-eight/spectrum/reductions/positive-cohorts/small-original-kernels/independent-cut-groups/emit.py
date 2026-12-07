@@ -88,7 +88,7 @@ def run():
             num.append(f"def s{i} : State := ⟨{seq(red)},{hex(blue)}⟩")
         num.append("def inputs : List State := "+seq("s"+str(i) for i in enters))
         num.append("def outputs : List State := "+seq("s"+str(i) for i in leaves))
-        num.append("theorem solve {f : Nat → Bool} (hn : NoTriple f) (hp : HasEdges f) (input : AllBad f inputs) : AllBad f outputs := by")
+        num.append("theorem solve {f : Nat → Bool} (hn : NoTriple f) (hp : HasEdges f) ("+("input" if enters else "_input")+" : AllBad f inputs) : AllBad f outputs := by")
         if enters:
             num.append("  rcases input with ⟨"+", ".join(["p"+str(i) for i in enters]+["_"])+"⟩")
         for i in range(lo,hi):
