@@ -34,7 +34,7 @@ theorem list_alternatives {V : Type u} (E : V→V→Prop)
     have ds := distinct
     simp at ds
     let S : List V := [a,b,c,d]
-    have cap : S.length≤4 := by decide
+    have cap : S.length ≤ 4 := by change 4 ≤ 4; exact Nat.le_refl 4
     have endpoint (x y : V) (edge : E x y) : x∈S := by
       apply Classical.byContradiction
       intro outside
@@ -107,7 +107,7 @@ theorem list_alternatives {V : Type u} (E : V→V→Prop)
         have m₃ := meet edge at'
         simp only [S,List.mem_cons,List.not_mem_nil,or_false]
         grind
-      have hs : S.length≤4 := by decide
+      have hs : S.length ≤ 4 := by change 3 ≤ 4; decide
       exact ⟨S,hs,fun i j edge => ⟨one i j edge,one j i (sym i j edge)⟩⟩
     · exact ⟨[],by simp,fun i j edge => (any ⟨i,j,edge⟩).elim⟩
 
