@@ -51,6 +51,7 @@ theorem pair_marked {E : V→V→Bool} {n k : Nat} {g : Graph} {u : List Nat}
 theorem pair_frozen {E : V→V→Bool} {n k : Nat} {g : Graph} {u : List Nat}
     (L : Labelling E n g) (P : Pick n k u) (h : pairTest u (fun i j => !(adjacent g i j))=true)
     {i j : Fin k} (ne : i≠j) : E (atPoint L P i) (atPoint L P j)=false := by
+  change E (L.point (P.idx i)) (L.point (P.idx j))=false
   rw [←L.edge _ (P.bound i) _ (P.bound j)]
   simpa using pair_true h (P.mem i) (P.mem j) (P.one.ne ne)
 
@@ -63,6 +64,7 @@ theorem cross_frozen {E : V→V→Bool} {n k t : Nat} {g : Graph} {u v : List Na
     (L : Labelling E n g) (P : Pick n k u) (Q : Pick n t v)
     (h : crossTest u v (fun i j => !(adjacent g i j))=true)
     (i : Fin k) (j : Fin t) : E (atPoint L P i) (atPoint L Q j)=false := by
+  change E (L.point (P.idx i)) (L.point (Q.idx j))=false
   rw [←L.edge _ (P.bound i) _ (Q.bound j)]
   simpa using cross_true h (P.mem i) (Q.mem j)
 

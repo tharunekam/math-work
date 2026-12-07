@@ -1,0 +1,126 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+github run 47775329185 job 146481118471
+source a161eedd1139dfbfaff72799f6d932e8b9afd876
+
+b80185d98e15e78669ff7e46ce5285374ffabcd19714d150fe3ea3e95ef16525  PhysicalSeedParameters.lean
++ lean -j1 -o PhysicalSeedParameters.olean PhysicalSeedParameters.lean
+'Erdos132.PhysicalSeedParameters.seed_bit' depends on axioms: [propext, Quot.sound]
+
+Lean exit 0
+Axiom audit passed for PhysicalSeedParameters.lean
+
+2057c1289a7e2612c05726cbbbabc3275bb888265c56e946a17402bb2fc7b62f  PhysicalMinorCertificate.lean
++ lean -j1 -o PhysicalMinorCertificate.olean PhysicalMinorCertificate.lean
+
+Lean exit 0
+Axiom audit passed for PhysicalMinorCertificate.lean
+
+88f2bbc4e181774ac5db4e11baaaef6a3a3af81e820151599dac38cce45dfdff  PhysicalGraphBits.lean
++ lean -j1 -o PhysicalGraphBits.olean PhysicalGraphBits.lean
+'Erdos132.PhysicalGraphBits.pack_lt' depends on axioms: [propext, Quot.sound]
+'Erdos132.PhysicalGraphBits.pack_bit' depends on axioms: [propext, Quot.sound]
+'Erdos132.PhysicalGraphBits.old_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos132.PhysicalGraphBits.old_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos132.PhysicalGraphBits.new_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit 0
+Axiom audit passed for PhysicalGraphBits.lean
+
+e00ec29ed4c655aba0d5d4cb47d890a25c7f27a1b226ad8d704e3cb00392a680  PhysicalGraphSeeds.lean
++ lean -j1 -o PhysicalGraphSeeds.olean PhysicalGraphSeeds.lean
+'Erdos132.PhysicalGraphSeeds.optional_correct' depends on axioms: [propext, Quot.sound]
+'Erdos132.PhysicalGraphSeeds.exact_seed' depends on axioms: [propext, Quot.sound]
+
+Lean exit 0
+Axiom audit passed for PhysicalGraphSeeds.lean
+
+26722e08a0d3a7bfaa6d8482ce60bb5ff040fa4fb8b77c5bd70003811324dd59  PhysicalMinorCatalogue.lean
++ lean -j1 -o PhysicalMinorCatalogue.olean PhysicalMinorCatalogue.lean
+'Erdos132.PhysicalMinorCertificate.terminal_test' depends on axioms: [propext]
+
+Lean exit 0
+Axiom audit passed for PhysicalMinorCatalogue.lean
+
+e0041db496cb26588aafab47222e99861c6b189212be6471573fea71435de5ee  PhysicalMinorWitness.lean
++ lean -j1 -o PhysicalMinorWitness.olean PhysicalMinorWitness.lean
+'Erdos132.PhysicalMinorCertificate.segment_witness' depends on axioms: [propext, Quot.sound]
+
+Lean exit 0
+Axiom audit passed for PhysicalMinorWitness.lean
+
+359d465965f42ffd4a8b74366e409e24dd252be1c6ea7a4b1b792bf924181cd8  PhysicalCensusSchema.lean
++ lean -j1 -o PhysicalCensusSchema.olean PhysicalCensusSchema.lean
+
+Lean exit 0
+Axiom audit passed for PhysicalCensusSchema.lean
+
+d481815142893e131afd0e985bac477f53b6106cc41172acd55cbf81f2f22c43  PhysicalGraphOccurrence.lean
++ lean -j1 -o PhysicalGraphOccurrence.olean PhysicalGraphOccurrence.lean
+'Erdos132.PhysicalGraphOccurrence.extendable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos132.PhysicalGraphOccurrence.nodup_of_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos132.PhysicalGraphOccurrence.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean exit 0
+Axiom audit passed for PhysicalGraphOccurrence.lean
+
+8570f25993f529d2801def59edc822fe4a09781ebd27bbe6a66ceb2514cd5f37  PhysicalCensusSelections.lean
++ lean -j1 -o PhysicalCensusSelections.olean PhysicalCensusSelections.lean
+PhysicalCensusSelections.lean:54:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E (L.point (P.idx i)) (L.point (P.idx j))
+in the target expression
+  E (atPoint L P i) (atPoint L P j) = false
+
+E : V → V → Bool
+n k : Nat
+g : Graph
+u : List Nat
+L : Labelling E n g
+P : Pick n k u
+h : (pairTest u fun i j => !adjacent g i j) = true
+i j : Fin k
+ne : i ≠ j
+⊢ E (atPoint L P i) (atPoint L P j) = false
+PhysicalCensusSelections.lean:66:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E (L.point (P.idx i)) (L.point (Q.idx j))
+in the target expression
+  E (atPoint L P i) (atPoint L Q j) = false
+
+E : V → V → Bool
+n k t : Nat
+g : Graph
+u v : List Nat
+L : Labelling E n g
+P : Pick n k u
+Q : Pick n t v
+h : (crossTest u v fun i j => !adjacent g i j) = true
+i : Fin k
+j : Fin t
+⊢ E (atPoint L P i) (atPoint L Q j) = false
+'Erdos132.PhysicalCensusSelections.no_clique' depends on axioms: [propext, Quot.sound]
+'Erdos132.PhysicalCensusSelections.no_two' depends on axioms: [propext, sorryAx, Quot.sound]
+'Erdos132.PhysicalCensusSelections.no_triangle' depends on axioms: [propext, sorryAx, Quot.sound]
+
+Lean exit 1
+PhysicalCensusSelections.lean: proof hole reported by Lean
+
+c8c5e1482f219163f1db83ddf5698c85f57889f1307aad3d005444f97fe6a9ce  PhysicalKernelTags.lean
++ lean -j1 -o PhysicalKernelTags.olean PhysicalKernelTags.lean
+'Erdos132.PhysicalMinorCertificate.kernel_tag_0' depends on axioms: [propext]
+'Erdos132.PhysicalMinorCertificate.kernel_tag_1' depends on axioms: [propext]
+'Erdos132.PhysicalMinorCertificate.kernel_tag_2' depends on axioms: [propext]
+'Erdos132.PhysicalMinorCertificate.kernel_tag_3' depends on axioms: [propext]
+'Erdos132.PhysicalMinorCertificate.kernel_tag_4' depends on axioms: [propext]
+'Erdos132.PhysicalMinorCertificate.kernel_tag_5' depends on axioms: [propext]
+
+Lean exit 0
+Axiom audit passed for PhysicalKernelTags.lean
+
+4dee93bd3051d2f4ef5a4977fd4d9b2e0a15b13a8fad7e4fd9a0b21b2edaaabb  PhysicalDirect_seedPath_0.lean
++ lean -j1 -o PhysicalDirect_seedPath_0.olean PhysicalDirect_seedPath_0.lean
+'Erdos132.PhysicalMinorCertificate.covered_seedPath_0_0' depends on axioms: [propext, Quot.sound]
+
+Lean exit 0
+Axiom audit passed for PhysicalDirect_seedPath_0.lean
+
+Blocked PhysicalCensusReadout on PhysicalCensusSelections
+Blocked PhysicalCertificateDecode on PhysicalCensusReadout
