@@ -6,17 +6,24 @@ For an increasing finite Sidon ruler whose first mark has index zero, let `d(H)`
 
 | H | Marks | Previous worker upper bound | New upper bound | Binding index k | Distinct unordered sums, including doubles |
 |---|---:|---:|---:|---:|---:|
-| 11 | 2,049 | 352937/294912 | 149/128 | 3 | 2,100,225 |
+| 11 | 2,049 | 352937/294912 | 16663/14336 | 6 | 2,100,225 |
 | 12 | 4,097 | 45055/28672 | 2042241/1310720 | 9 | 8,394,753 |
 
 The files in [finite](finite) include both integer lists, their reconstruction parameters, two independent enumeration methods, and collision certificates. These commands independently check the stated bounds and every unordered sum from this directory.
 
 ```sh
+node verify-sums.cjs finite/h11-x202-marks.txt 16663 14336 11
 node verify-sums.cjs finite/h11.txt 149 128 11
 node verify-sums.cjs finite/h12.txt 2042241 1310720 12
 ```
 
-## Which gap changes can improve the first ruler?
+## Rebuilding the horizon-eleven ruler
+
+The first horizon-eleven example on this branch achieved 149/128. Its successor replaces 1,638 original coordinates while retaining 407 of the 2,000 marks in the repair described below. It contains 202 and has ninth mark 190. Its single binding scale is k=6, where mark 64 is 33,326. The last mark is 58,484,583. Reconstruct it with `python finite/h11-x202-replay.py finite/h11-x202-parameters.json`. The complete coordinate list, the all-pairs check, and the modular check agree.
+
+[Rebuilt ruler](finite/h11-x202-marks.txt) · [Reconstruction parameters](finite/h11-x202-parameters.json) · [Independent checks](finite/h11-x202-receipt.json)
+
+## Which gap changes can improve the 149/128 ruler?
 
 Only scale three attains 149/128, at mark 8 with value 298. A positive shortening of one gap can reduce this mark in 290 order-preserving ways. Every one gives different unordered pairs with equal sums. The theorem `H11Obstruction.ordered_improvement_has_collision` verifies the claim for the embedded ruler.
 
@@ -24,7 +31,7 @@ There are exactly 16,979,676,983 order-preserving choices that shorten two disti
 
 ## How many original marks must change to lower mark 8?
 
-The exact minimum is **50** when later coordinates can be freely replaced and the set retains its original size. A lower ninth mark requires a new natural number `x < 298`. There are 290 candidates outside the original ruler. For each candidate the certificate supplies 50 equations involving `x` whose original summands are pairwise disjoint across the equations. Every Sidon repair must delete an original summand from each equation. This argument also allows other marks to be inserted simultaneously.
+For the 149/128 ruler, the exact minimum is **50** when later coordinates can be freely replaced and the set retains its original size. A lower ninth mark requires a new natural number `x < 298`. There are 290 candidates outside the original ruler. For each candidate the certificate supplies 50 equations involving `x` whose original summands are pairwise disjoint across the equations. Every Sidon repair must delete an original summand from each equation. This argument also allows other marks to be inserted simultaneously. `H11InsertionLower.lower_bound` verifies the 14,500 witness equations in the Lean kernel. The stock Sidon predicate was reproduced verbatim for the Lean 4.36 web check. The proof uses `propext`, `Classical.choice` and `Quot.sound`.
 
 Sharpness is witnessed at `x = 202`. The 50 listed deletions preserve all eight earlier marks. Adding 202 yields a 2,000-mark Sidon ruler with ninth mark 202. The independent verifier checks all 2,001,000 unordered sums of the edited ruler. To restore cardinality, append 49 marks, each greater than twice the previous maximum and greater than all original marks. Each such step preserves the Sidon property. The construction only optimizes the ninth mark. With these particular retained marks, all 1,475 possible additions needed to repair the old rank-16 cap at 1,490 already cause a collision.
 
@@ -37,6 +44,10 @@ python h11-repair-saturation.py
 ```
 
 [Disjoint collision rows](finite/h11-insertion-packing.csv) · [Deletion witness](finite/h11-insertion-delete.txt) · [Numerical verification](finite/h11-insertion-receipt.json) · [Rank-16 obstruction](finite/h11-repair-saturation-receipt.json)
+
+## Verifying the modular construction
+
+Undo the affine transformation modulo p(p−1). On the Ruzsa core, an index j has field coordinate g^j. A fixed positive integer difference has exponent difference d and field difference v, so its lower field coordinate u satisfies u(g^d−1)=v. For a nonzero core step the coefficient is invertible, and retaining one mark per exponent makes the ordered core pair unique. The general statement and affine decoder are in [RuzsaDecoder.lean](finite/RuzsaDecoder.lean). The independent [modular verifier](finite/ruzsa-check.py) checks the exceptional pairs for each concrete ruler and recovers every possible conflicting core pair via the formula. For the rebuilt horizon-eleven ruler it checks 103,173 exceptional differences. For horizon twelve it checks 448,551. The numerical checks and the general Lean theorem have separate receipts.
 
 ## Which prefixes extend indefinitely?
 
