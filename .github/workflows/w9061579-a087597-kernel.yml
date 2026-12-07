@@ -1,0 +1,103 @@
+name: Check A087597 supporting lemmas
+
+on:
+  push:
+    branches: [research/math-fleet/w9061579]
+    paths:
+      - .github/workflows/w9061579-a087597-kernel.yml
+      - research/math-fleet/workers/w9061579/*.lean
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      ARCHIVE_SHA: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      PROOF_DIR: research/math-fleet/workers/w9061579
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061579
+      - name: Install the upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$ARCHIVE_SHA  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          mkdir -p evidence
+          "$native/lean" --version | tee evidence/lean-version.txt
+          "$native/lean" --githash | tee evidence/lean-commit.txt
+          test "$(cat evidence/lean-commit.txt)" = "$LEAN_REV"
+          grep -Fq "4.33.1" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Check each source and save its complete axiom report
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import time
+
+          required = {
+              "SharpThree.lean": [
+                  "A087597.sharp_three_digit_bound", "A087597.three_digit_bound",
+                  "A087597.first_exception", "A087597.second_exception",
+              ],
+              "Prefix.lean": ["A087597.Prefix.exact_gap"],
+              "Consecutive.lean": ["A087597.Consecutive.table_exact", "A087597.Consecutive.term_table_exact"],
+          }
+          allowed = {"propext", "Quot.sound", "Classical.choice"}
+          proof_dir = Path(os.environ["PROOF_DIR"])
+          version = Path("evidence/lean-version.txt").read_text().strip()
+          failed = False
+          for name, theorems in required.items():
+              src = proof_dir / name
+              command = ["lean", "-j1", "-DwarningAsError=true", str(src)]
+              started = time.monotonic()
+              proc = subprocess.run(["timeout", "30m", *command], capture_output=True)
+              out = proc.stdout.decode(errors="replace")
+              err = proc.stderr.decode(errors="replace")
+              audit = {}
+              for thm in theorems:
+                  target = re.escape(thm)
+                  plain = re.search(r"'" + target + r"' does not depend on any axioms", out)
+                  deps = re.search(r"'" + target + r"' depends on axioms:\s*\[([^\]]*)\]", out)
+                  if plain:
+                      audit[thm] = []
+                  elif deps:
+                      audit[thm] = [s.strip() for s in deps[1].split(",") if s.strip()]
+              ok = proc.returncode == 0 and set(audit) == set(theorems) and all(
+                  set(axioms) <= allowed for axioms in audit.values()
+              )
+              receipt = dict(
+                  path=str(src), source_sha256=hashlib.sha256(src.read_bytes()).hexdigest(),
+                  commit=os.environ["GITHUB_SHA"], lean=version, command=command,
+                  exit_status=proc.returncode, stdout=out, stderr=err, axioms=audit,
+                  elapsed_seconds=round(time.monotonic() - started, 3), accepted=ok,
+              )
+              payload = json.dumps(receipt, indent=2, ensure_ascii=False) + "\n"
+              (Path("evidence") / (src.stem + ".json")).write_text(payload)
+              print(payload, flush=True)
+              failed |= not ok
+          sys.exit(int(failed))
+          PY
+      - name: Archive verifier receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a087597-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: evidence/
+          if-no-files-found: error
