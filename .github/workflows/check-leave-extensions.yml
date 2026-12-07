@@ -1,0 +1,23 @@
+name: Check Erdős 552 square lifts and incidence moments
+
+on:
+  push:
+    branches:
+      - research/math-fleet/w9061569
+    paths:
+      - research/math-fleet/workers/w9061569/regular/LiftedDiagonal.lean
+      - research/math-fleet/workers/w9061569/regular/PairMoments.lean
+      - .github/workflows/check-leave-extensions.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [LiftedDiagonal, PairMoments]
+    uses: ./.github/workflows/check-leave.yml
+    with:
+      module: ${{ matrix.module }}

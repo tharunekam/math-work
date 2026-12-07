@@ -1,4 +1,4 @@
-name: Verify the W9061569 invariant-subspace parity lemmas
+name: Verify the W9061569 Lean lemmas
 
 on:
   push:
@@ -6,13 +6,17 @@ on:
       - research/math-fleet/w9061569
     paths:
       - research/math-fleet/workers/w9061569/regular/LeaveParity.lean
-      - .github/workflows/check-leave.yml
+  workflow_call:
+    inputs:
+      module:
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: w9061569-leave-parity-${{ github.ref }}
+  group: w9061569-${{ inputs.module || 'LeaveParity' }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -21,7 +25,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
-      SOURCE: research/math-fleet/workers/w9061569/regular/LeaveParity.lean
+      MODULE_NAME: ${{ inputs.module || 'LeaveParity' }}
+      SOURCE: research/math-fleet/workers/w9061569/regular/${{ inputs.module || 'LeaveParity' }}.lean
       FORMAL_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB_REV: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
@@ -44,12 +49,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          case "$MODULE_NAME" in
+            LeaveParity|LiftedDiagonal|PairMoments) ;;
+            *) exit 2 ;;
+          esac
           mkdir -p results
           test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL_REV"
-          git -C source show "HEAD:$SOURCE" > results/LeaveParity.lean
+          git -C source show "HEAD:$SOURCE" > "results/$MODULE_NAME.lean"
           git -C source rev-parse "HEAD:$SOURCE" > results/source-blob.txt
-          sha256sum results/LeaveParity.lean > results/source.sha256
+          sha256sum "results/$MODULE_NAME.lean" > results/source.sha256
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
@@ -78,26 +87,38 @@ jobs:
           workspace = Path(os.environ["GITHUB_WORKSPACE"])
           results = workspace / "results"
           formal = workspace / "formal"
-          source = (results / "LeaveParity.lean").read_bytes()
+          module_name = os.environ["MODULE_NAME"]
+          source = (results / f"{module_name}.lean").read_bytes()
           text = source.decode("utf-8")
-          names = [
-              "Erdos552.even_finrank_of_comp_self_eq_nonsquare_smul_id",
-              "Erdos552.even_finrank_invariant_of_sq_eq_nonsquare_smul",
-          ]
+          declarations = {
+              "LeaveParity": (
+                  "even_finrank_of_comp_self_eq_nonsquare_smul_id",
+                  "even_finrank_invariant_of_sq_eq_nonsquare_smul",
+              ),
+              "LiftedDiagonal": (
+                  "four_dvd_diag_square_sub_row_squares",
+                  "no_symmetric_square_lifting_binary_of_bad_diagonal",
+              ),
+              "PairMoments": (
+                  "private_pair_cap_of_incidence_moments",
+                  "shifted_profile_bound_of_private_pair_cap",
+              ),
+          }
+          names = [f"Erdos552.{name}" for name in declarations[module_name]]
           if re.search(r"\b(sorry|admit|sorryAx)\b", text):
               raise ValueError("The proof contains a placeholder")
           if re.findall(r"^#print axioms (\S+)\s*$", text, re.M) != names:
               raise ValueError("The exact two declaration audits are required")
-          module = formal / "LeaveParity.lean"
+          module = formal / f"{module_name}.lean"
           if module.exists():
               raise FileExistsError(module)
           module.write_bytes(source)
-          cmd = ["lake", "env", "lean", "-o", "LeaveParity.olean", "LeaveParity.lean"]
+          cmd = ["lake", "env", "lean", "-o", f"{module_name}.olean", module.name]
           proc = subprocess.run(cmd, cwd=formal, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
           (results / "compiler.log").write_bytes(proc.stdout)
           output = proc.stdout.decode("utf-8", errors="replace")
           print(output, flush=True)
-          if proc.returncode != 0 or not (formal / "LeaveParity.olean").is_file():
+          if proc.returncode != 0 or not (formal / f"{module_name}.olean").is_file():
               raise RuntimeError(f"Lean compilation failed with status {proc.returncode}")
           if "sorryAx" in output or "declaration uses `sorry`" in output:
               raise ValueError("The compiled source uses sorry")
@@ -134,7 +155,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: leave-parity-${{ github.sha }}-${{ github.run_attempt }}
+          name: ${{ env.MODULE_NAME }}-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30
