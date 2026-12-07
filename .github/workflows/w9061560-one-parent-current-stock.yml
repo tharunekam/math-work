@@ -1,0 +1,182 @@
+name: Verify the exact single-file Green parent with the current stock checker
+on:
+  push:
+    branches: [research/math-fleet/w9061560]
+    paths:
+      - 'research/math-fleet/workers/w9061560/publication/parent-only/verification.json'
+permissions:
+  contents: read
+env:
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  ITEM: reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.H4.R1.lean
+  EXPECTED: OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H1_R1_H2_R1.H4
+  THEOREM: OMA.R_Green14_W_3_15_R1_H2_R1_H3_R1_H1_R1_H2_R1_H4_R1.main
+  KIND: reduction
+jobs:
+  verify:
+    name: Current stock checker on the pristine one-file parent fork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    steps:
+      - name: Read hashed release input and approved original installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061560/publication/parent-only/verification.json
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check out the one-file fork and its original parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: d98147a01bec96460c90256c7c6606a130b6e163
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Green14.W_3_15*.lean
+      - name: Bind every release input and inspect the single native changed path
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          cp "evidence/research/math-fleet/workers/w9061560/publication/parent-only/verification.json" result/input.json
+          test "$(git hash-object result/input.json)" = ceaf06cd155d7139f34c1dd19913fe59b0f1e06e
+          test "$(git -C canonical rev-parse HEAD)" = d98147a01bec96460c90256c7c6606a130b6e163
+          test "$(git -C canonical rev-parse HEAD^)" = af027e9a8148d178a99f23eaf8e86b4453b211f3
+          test "$(git -C canonical rev-parse HEAD^{tree})" = 1671e2ef529afad241b30a65260fdb3036a690b0
+          test "$(git -C canonical rev-parse HEAD^:tools/check.sh)" = e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e
+          test "$(git -C canonical hash-object tools/check.sh)" = e3cc4141ebb9e7fa868aff1ba8fd2e33f6c2a26e
+          test "$(git -C canonical hash-object tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical hash-object data/catalog.json)" = 9c9b1d20803851094031450fef9edfa7c1ff393a
+          test "$(git -C canonical hash-object 'reductions/Green14.W_3_15.R1.H2.R1.H3.R1.H1.R1.H2.R1.lean')" = 1be1db069576aac9bbe0311415f2637c0dafa47b
+          test "$(git -C canonical hash-object "$ITEM")" = f38f52e2d00fa28e8c22e147411c0f9253682de4
+          if git -C canonical cat-file -e "HEAD^:$ITEM" 2>/dev/null; then exit 1; fi
+          git -C canonical diff --name-status HEAD^ HEAD >result/exact-changed-files.tsv
+          printf 'A\t%s\n' "$ITEM" | cmp - result/exact-changed-files.tsv
+          test -z "$(git -C canonical status --porcelain)"
+          jq -e --arg formal "$FORMAL" '.meta.upstreamCommit == $formal' canonical/data/catalog.json >/dev/null
+          printf '%s  %s\n' 30e73f503d747c696d60e013b7826cc84886ccba4b4a4b940f4d7fac66eabc9d "canonical/$ITEM" | sha256sum -c -
+      - name: Run the original syntax checker on the registered target
+        run: |
+          set -euo pipefail
+          code=0
+          (cd canonical && python3 -I tools/lint.py "$ITEM" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
+          printf '%s\n' "$code" >result/lint.exit
+          cat result/lint.json
+          test "$code" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" '.ok and .errors == [] and .file == $file and .target == $target and .type == $kind and .theorem == $theorem' result/lint.json >/dev/null
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Run unmodified official kernel checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          rootfs="$RUNNER_TEMP/w9061560-rootfs"
+          out="$RUNNER_TEMP/w9061560-out"
+          mkdir -p "$rootfs"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$rootfs/$item"; done
+          tar -C "$rootfs" -cf - . | docker import - w9061560-blue-endpoint:local >/dev/null
+          cmd=(bash /repo/tools/check.sh "$ITEM" /out/verdict.json)
+          printf '%s ' "${cmd[@]}" >result/command.txt
+          printf '\n' >>result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --memory=6g --memory-swap=6g --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w9061560-blue-endpoint:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          printf '%s\n' "$rc" >result/checker.exit
+          if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
+          cat result/checker.stdout
+          cat result/checker.stderr >&2
+          if test -f result/verdict.json; then cat result/verdict.json; fi
+          test "$rc" = 0
+          jq -e --arg file "$ITEM" --arg target "$EXPECTED" --arg kind "$KIND" --arg theorem "$THEOREM" \
+            '.verdict == "accepted" and .ok and .errors == [] and .file == $file and  .type == $kind and .theorem == $theorem and .target == $target' \
+            result/verdict.json >/dev/null
+
+      - name: Require a complete warning-free Lean diagnostic log
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import json, pathlib, re
+          verdict = json.loads(pathlib.Path("result/verdict.json").read_bytes())
+          log = verdict["log"]
+          # tools/check.sh retains at most the final 6000 characters of the
+          # compile diagnostics. A full log at the cap cannot certify cleanliness.
+          if len(log) >= 6000:
+              raise SystemExit("The official Lean diagnostic log reached its truncation limit")
+          if re.search(r"(?m)^.*:\d+:\d+: (?:warning|error):", log):
+              raise SystemExit("The accepted proof has compiler warnings or errors; see verdict.json")
+          import hashlib
+          pins = json.loads(pathlib.Path("result/input.json").read_bytes())
+          hyps = verdict.get("hypotheses", [])
+          serialized = json.dumps(hyps, ensure_ascii=False, separators=(",",":")).encode("utf-8")
+          if len(hyps) != 4 or hashlib.sha256(serialized).hexdigest() != pins["expected_hypotheses_sha256"]:
+              raise SystemExit("The actual four case statements changed")
+          if verdict.get("prerequisite") != pins["prerequisite"]:
+              raise SystemExit("Actual canonical prerequisite changed")
+          name = verdict["theorem"]
+          pattern = r"(?m)^'" + re.escape(name) + r"' depends on axioms: \[([^\]\n]*)\]$"
+          found = re.findall(pattern, log)
+          if len(found) != 1:
+              raise SystemExit("Missing or ambiguous original #print axioms line")
+          axioms = [item.strip() for item in found[0].split(",") if item.strip()]
+          if sorted(axioms) != ["Quot.sound", "propext"]:
+              raise SystemExit("Accepted reduction's exact axiom set changed")
+          print("Complete Lean diagnostic log has zero warnings and zero errors")
+          PYTHON
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061560-one-parent-current-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
