@@ -6,6 +6,7 @@ on:
       - .github/workflows/w9061559-711-integer-expansion.yml
       - research/math-fleet/workers/w9061559/erdos711/submission/stock_integer_expansion.py
       - research/math-fleet/workers/w9061559/erdos711/kakeya/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.lean
+      - research/math-fleet/workers/w9061559/erdos711/kakeya/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.H2.lean
 permissions:
   contents: read
 jobs:
@@ -45,6 +46,7 @@ jobs:
             /reductions/Erdos711.erdos_711.parts.i.R3.lean
             /reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.lean
             /reductions/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.lean
+            /proofs/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.H2.lean
       - name: Read pinned formal-conjectures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -90,7 +92,10 @@ jobs:
       - name: Check integer expansion against the exact staged modular target
         shell: bash
         run: python3 "$WORKER_DIR/submission/stock_integer_expansion.py" child
-      - name: Preserve both input hashes and all produced verdicts
+      - name: Check the finite simultaneous lifting proof against the staged reduction
+        shell: bash
+        run: python3 "$WORKER_DIR/submission/stock_integer_expansion.py" lift
+      - name: Preserve all input hashes and produced verdicts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
