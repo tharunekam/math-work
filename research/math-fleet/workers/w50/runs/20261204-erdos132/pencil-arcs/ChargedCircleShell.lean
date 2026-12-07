@@ -38,17 +38,42 @@ private theorem power (o v x : Point) :
   dsimp [vec,sq,dot]
   ring
 
+/-- Includes the zero distance exactly when the centre belongs to A. -/
+noncomputable abbrev pinnedSpectrum (A : Finset Point) (v : Point) : Finset ℝ :=
+  A.image (fun x=>dist x v)
+
+/-- Each selected radius has fewer than K larger distinct values from
+its own centre to the target set. The two finite sets may be unrelated. -/
+def LocalUpper (A W : Finset Point) (P : Point→Finset ℝ) (K : ℕ) : Prop :=
+  ∀v∈W,∀s∈P v,((pinnedSpectrum A v).filter (s<·)).card<K
+
+theorem local_of_global (A W : Finset Point) (wa : W⊆A) (P : Finset ℝ) (K : ℕ)
+    (topA : P⊆top K (lengthSpectrum A)) : LocalUpper A W (fun _=>P) K := by
+  classical
+  intro v vW s sp
+  obtain ⟨realized,upper⟩ := mem_top.mp (topA sp)
+  have spos : 0≤s := by
+    obtain ⟨p,_,rfl⟩ := mem_image.mp realized
+    exact dist_nonneg
+  have incl : (pinnedSpectrum A v).filter (s<·)⊆(lengthSpectrum A).filter (s<·) := by
+    intro d hd
+    obtain ⟨witnessed,large⟩ := mem_filter.mp hd
+    obtain ⟨x,xa,rfl⟩ := mem_image.mp witnessed
+    exact mem_filter.mpr ⟨mem_image.mpr
+      ⟨(x,v),mem_offDiag.mpr ⟨xa,wa vW,dist_pos.mp (spos.trans_lt large)⟩,rfl⟩,large⟩
+  exact lt_of_le_of_lt (card_le_card incl) upper
+
 /-- At a fixed centre v, each longer value excludes at most two sites from
 one prescribed circle around a different centre o. -/
-private theorem missing_card (A : Finset Point) {o v : Point} (different : o≠v) (vA : v∈A)
-    (r s : ℝ) (s₀ : 0≤s) :
-    (A.filter (fun x=>dist x o=r ∧ s<dist x v)).card≤2*((lengthSpectrum A).filter (s<·)).card := by
+private theorem missing_card (A : Finset Point) {o v : Point} (different : o≠v)
+    (r s : ℝ) :
+    (A.filter (fun x=>dist x o=r ∧ s<dist x v)).card≤2*((pinnedSpectrum A v).filter (s<·)).card := by
   classical
   let E := A.filter (fun x=>dist x o=r ∧ s<dist x v)
-  have into (x : Point) (hx : x∈E) : dist x v∈(lengthSpectrum A).filter (s<·) := by
+  have into (x : Point) (hx : x∈E) : dist x v∈(pinnedSpectrum A v).filter (s<·) := by
     obtain ⟨xA,_,lt⟩ := mem_filter.mp hx
-    exact mem_filter.mpr ⟨mem_image.mpr ⟨(x,v),mem_offDiag.mpr ⟨xA,vA,dist_pos.mp (s₀.trans_lt lt)⟩,rfl⟩,lt⟩
-  have fibre (d : ℝ) (_ : d∈(lengthSpectrum A).filter (s<·)) :
+    exact mem_filter.mpr ⟨mem_image_of_mem _ xA,lt⟩
+  have fibre (d : ℝ) (_ : d∈(pinnedSpectrum A v).filter (s<·)) :
       (E.filter (fun x=>dist x v=d)).card≤2 := by
     by_contra! big
     obtain ⟨a,b,z,ha,hb,hz,ab,az,bz⟩ := two_lt_card_iff.mp big
@@ -65,17 +90,17 @@ private theorem missing_card (A : Finset Point) {o v : Point} (different : o≠v
 
 /-- A charged site on the r-shell of o has some other selected centre
 closer or equally far, whose distance is in the upper-ranked palette. -/
-noncomputable def charged (A W : Finset Point) (P : Finset ℝ) (o : Point) (r : ℝ) :=
-  A.filter (fun y=>dist y o=r ∧ ∃v∈W,v≠o ∧ dist y v∈P ∧ dist y v≤r)
+noncomputable def localCharge (A W : Finset Point) (P : Point→Finset ℝ) (o : Point) (r : ℝ) :=
+  A.filter (fun y=>dist y o=r ∧ ∃v∈W,v≠o ∧ dist y v∈P v ∧ dist y v≤r)
 
 /-- Uniformly few sites can be charged to a fixed centre and radius. This
 uses ordinary circle intersections and the upper rank, with no sampling. -/
-theorem charged_card (A W : Finset Point) (wa : W⊆A) (P : Finset ℝ) (K : ℕ)
-    (upper : P⊆top K (lengthSpectrum A)) (o : Point) (r : ℝ) :
-    (charged A W P o r).card≤2*(2*(K-1)+1) := by
+theorem local_charge_card (A W : Finset Point) (P : Point→Finset ℝ) (K : ℕ)
+    (upper : LocalUpper A W P K) (o : Point) (r : ℝ) :
+    (localCharge A W P o r).card≤2*(2*(K-1)+1) := by
   classical
   let E := A.filter (fun x=>dist x o=r)
-  let Y := charged A W P o r
+  let Y := localCharge A W P o r
   let V := (vec o)
   let X := E.image V
   have sub : Y.image V⊆X := by
@@ -118,14 +143,24 @@ theorem charged_card (A W : Finset Point) (wa : W⊆A) (P : Finset ℝ) (K : ℕ
         change dot (vec o v) (vec o x)<(r^2+(dist v o)^2-s^2)/2 at lt
         nlinarith only [lt,id,less]
       exact mem_image.mpr ⟨x,mem_filter.mpr ⟨xA,xr,more⟩,rfl⟩
-    have small := missing_card A (Ne.symm ne) (wa vW) r s dist_nonneg
-    have level := (mem_top.mp (upper pr)).2
-    change ((lengthSpectrum A).filter (s<·)).card<K at level
-    have cap : ((lengthSpectrum A).filter (s<·)).card≤K-1 := by omega
+    have small := missing_card A (Ne.symm ne) r s
+    have level := upper v vW s pr
+    change ((pinnedSpectrum A v).filter (s<·)).card<K at level
+    have cap : ((pinnedSpectrum A v).filter (s<·)).card≤K-1 := by omega
     exact ((card_le_card outside).trans card_image_le).trans
       (small.trans (Nat.mul_le_mul_left 2 cap))
   have result := circle_tight_card X (Y.image V) sub (r^2) onCircle (2*(K-1)) cost
   rwa [card_image_of_injective _ (vec_inj o)] at result
 
+/-- The common Euclidean palette is retained for the canonical rank consumers. -/
+noncomputable abbrev charged (A W : Finset Point) (P : Finset ℝ) (o : Point) (r : ℝ) :=
+  localCharge A W (fun _=>P) o r
+
+theorem charged_card (A W : Finset Point) (wa : W⊆A) (P : Finset ℝ) (K : ℕ)
+    (upper : P⊆top K (lengthSpectrum A)) (o : Point) (r : ℝ) :
+    (charged A W P o r).card≤2*(2*(K-1)+1) :=
+  local_charge_card A W (fun _=>P) K (local_of_global A W wa P K upper) o r
+
 end PinnedPencils.ArcIncidence
 #print axioms PinnedPencils.ArcIncidence.charged_card
+#print axioms PinnedPencils.ArcIncidence.local_charge_card
