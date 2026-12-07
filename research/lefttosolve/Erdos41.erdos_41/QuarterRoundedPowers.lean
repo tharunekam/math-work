@@ -41,7 +41,7 @@ theorem sound (x : Nat) (hx : x≤8100) :
   rw [← Nat.pow_mul, ← Nat.pow_mul] at h
   calc approx x*512^x = (P (x/32)*512^(32*(x/32)))*(Q (x%32)*512^(x%32)) := by
           have hpow : (512:Nat)^x=512^(32*(x/32))*512^(x%32) := by rw [← Nat.pow_add,ex]
-          rw [hpow]
+          rw [hpow,approx]
           ac_rfl
        _ ≤ _ := h
        _ = D^2*511^x := by
