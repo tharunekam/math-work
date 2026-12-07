@@ -1,0 +1,1 @@
+"use strict";const fs=require("node:fs"),path=require("node:path"),O=require("./order50").open(p=>fs.readFileSync(path.join(__dirname,p),"utf8"));console.log(JSON.stringify(O.inputs(process.argv[2]||"full")));
