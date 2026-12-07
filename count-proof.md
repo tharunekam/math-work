@@ -1,0 +1,3 @@
+# Counting the exact displacement energies
+
+For a permutation f of 1 through m, write P(k)=∑_{i≤k}f(i)−k(k+1)/2. Every P(k) is nonnegative because its first sum contains k distinct positive labels. Summing over k gives ∑ P(k)=∑ i²−∑ i f(i), which is half of ∑(i−f(i))² because ∑ f(i)²=∑ i². At each successive position the algorithm extends the set of labels by each unused j, with the prefix value fixed by the sum of the new set. It adds this value to the current area index and drops paths above the requested area. The nonnegativity makes this truncation exact. The final set has every label, so the area coefficients count complete permutations. The normal entry computes every coefficient through energy 110 and compares it to the independent published transfer.
