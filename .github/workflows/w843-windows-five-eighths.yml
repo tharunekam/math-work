@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: f5ede38cdd9fe93a5ad272c2fe881d7465bee478
+          ref: ${{ github.sha }}
           sparse-checkout: |
             research/math-fleet/workers/w843/research/exponent-pairs
             research/math-fleet/workers/w843/research/critical-line
@@ -73,5 +73,7 @@ jobs:
             results/*.txt
             results/sources/
             results/adapted-provider/
+            results/objects/
+            results/sidecar/
           if-no-files-found: error
           retention-days: 30

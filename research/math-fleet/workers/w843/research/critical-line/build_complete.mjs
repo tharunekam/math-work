@@ -108,6 +108,12 @@ function globalCritical(base) {
 function densityTail(base) {
  const aliasRegion=base.slice(0,base.indexOf('\nsection\nnamespace Ä'));
  const opens=aliasRegion.split('\n').filter(l=>l.startsWith('open ')).join('\n');
+ const dyadicStart=base.indexOf('lemma ᾙ {τ:ℝ}');
+ const dyadicEnd=base.indexOf('lemma ai0 (a:ℕ → ℝ)',dyadicStart);
+ if(dyadicStart<0 || dyadicEnd<=dyadicStart) throw Error('canonical dyadic estimate not found');
+ const dyadic=base.slice(dyadicStart,dyadicEnd);
+ if(hash(dyadic)!=='3a87660967e4762cd7cfcdd055644410fae78bb51533db818f430fab1948ec23') throw Error('canonical dyadic estimate has changed');
+ const dyadicSection='section\nnamespace É\nopen Complex Finset Filter Topology\nopen scoped Real\n'+dyadic+'end É\nend\n\n';
  const wa=base.indexOf('def W843Density'),we=base.indexOf('\nend È\nend\nsection',wa);
  const ta=base.indexOf('namespace É\nopen Complex MeasureTheory Set Metric\nopen scoped Real\nlemma aci');
  if(wa<0||we<wa||ta<we)throw Error('scope split failed');
@@ -122,7 +128,7 @@ function densityTail(base) {
   middle=middle.replaceAll(lhs,(m,i,s)=>{if((i>0&&/[0-9]/.test(s[i-1]))||(i+m.length<s.length&&/[0-9]/.test(s[i+m.length])))return m;counts[lhs]=(counts[lhs]??0)+1;return rhs});
  }
  body=body.slice(0,ca)+middle+body.slice(end);
- return 'import CriticalLine\n\n'+opens+'\n\nsection\nnamespace È\nopen Complex Real Filter Finset\n\n'+base.slice(wa,we)+'\nend È\nend\n\nsection\n'+body+'\n#print axioms É.w843_density_exact\n#print axioms È.w843_window\n#print axioms Ì.ao5\n#print axioms Â.ar6\n';
+ return 'import CriticalLine\n\n'+opens+'\n\n'+dyadicSection+'section\nnamespace È\nopen Complex Real Filter Finset\n\n'+base.slice(wa,we)+'\nend È\nend\n\nsection\n'+body+'\n#print axioms É.w843_density_exact\n#print axioms È.w843_window\n#print axioms Ì.ao5\n#print axioms Â.ar6\n';
 }
 
 const [original, outputDirectory] = process.argv.slice(2);
@@ -139,7 +145,7 @@ const critical = criticalAssembler(source).replace('\nend É\nend\n',
   '\n'+globalCritical(source)+'\n\n#print axioms w843_dyadic_exists\n#print axioms w843_dirichlet\n#print axioms w843_truncated_zeta\n#print axioms w843_zeta_log_bound\n#print axioms w843_critical_33_200\n\nend É\nend\n');
 const tail = densityTail(baseline);
 const expected = {'CriticalLine.lean':'45f59da4032eb2c4fc8786f7d39d75b64aa8d46295a2bbcedbc5f6f669030ecd',
-                  'DensityTail.lean':'4c2f3c26e60d8d37ca2e2111fde28a0c686d3687b0db3d0ec34b1bb9205e4a6f'};
+                  'DensityTail.lean':'d92e00c4eecd6f1b981525db1b72a70c48cda8d664f78fb43aff59578b36aeb0'};
 for (const [name, contents] of Object.entries({'CriticalLine.lean':critical,'DensityTail.lean':tail})) {
   if (hash(contents) !== expected[name]) throw Error('source digest mismatch '+name);
   writeFileSync(join(outputDirectory,name),contents);

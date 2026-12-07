@@ -16,7 +16,7 @@ canonical = root / "canonical"
 evidence = root / "evidence"
 worker = evidence / "research/math-fleet/workers/w843/research/exponent-pairs"
 critical = evidence / "research/math-fleet/workers/w843/research/critical-line"
-version = "f5ede38cdd9fe93a5ad272c2fe881d7465bee478"
+version = os.environ["GITHUB_SHA"]
 pins = {provider:"b6152785cc500eb1cb893d6799883d1f5aaff41b", formal:"9097e2f90e66d2f6244209cb1c07f7120d17ec53", canonical:"61e934b0741523526a9391dd513c9c6f645735f1",
         evidence:version, root/"native-loader":"4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf"}
 head = lambda where: subprocess.check_output(["git","-C",str(where),"rev-parse","HEAD"],text=True).strip()
@@ -50,7 +50,7 @@ for package in manifest["packages"]:
 assert head(formal/".lake/packages/mathlib")=="0df444a360eaa60ab8c11dca51a86af692955474"
 run([lake,"build","FormalConjectures/ErdosProblems/687.lean"],"import-build")
 original = (critical/"check_full.py").read_bytes()
-assert sha256(original).hexdigest() == "2dff89b06de1cb1b1b1e6d1871ace459961803a2cee8f846b364850ca19fcdef"
+assert sha256(original).hexdigest() == "5c8a52e8cf827bbb84b0eba3c9429e426057e915707d7540e3b7e8db3430dbaa"
 old = b'[sys.executable, "-I", str(critical / "build_phases.py")'
 new = b'[sys.executable, "-X", "utf8", "-I", str(critical / "build_phases.py")'
 assert original.count(old) == 1
@@ -58,9 +58,32 @@ driver = results/"windows_driver.py"
 driver.write_bytes(original.replace(old,new))
 provenance = {"asset":module.ASSET,"kernel":actual,"worker":version,"workflow_head":os.environ["GITHUB_SHA"],
               "original_driver_sha256":sha256(original).hexdigest(),"effective_driver_sha256":sha256(driver.read_bytes()).hexdigest(),
-              "driver_changes":["Seven analytical source adaptations and two deprecated lemma renames in the immutable source closure.","Explicit UTF-8 for the nested generator on Windows."],
+              "driver_changes":["Thirteen provider modules have pinned implementation-preserving source adaptations; the density join restores the original canonical dyadic estimate.","Explicit UTF-8 for the nested generator on Windows."],
               "source_digests":json.loads((critical/"plan.json").read_bytes())["modules"]}
 (results/"windows-provenance.json").write_text(json.dumps(provenance,indent=2)+"\n",encoding="utf-8")
+# The graph lane's proof has a separately recorded verdict. Its result does not gate the analytic check.
+sidecar = Path(__file__).resolve().parent / "sidecar/QuotaBundle.lean"
+assert sha256(sidecar.read_bytes()).hexdigest() == "4013c6455185878918e09dccc71e40070a44d6b07643bf88acfab8c434bd31d9"
+side_result = results / "sidecar"
+side_result.mkdir()
+side_obj = side_result / "QuotaBundle.olean"
+side_cmd = list(map(str, [lake,"env",lean,"-j1","-DwarningAsError=true","--root="+str(sidecar.parent),"-o",side_obj,sidecar]))
+try:
+    side_run = subprocess.run(side_cmd,cwd=formal,env=env,capture_output=True,timeout=300)
+    out,err = side_run.stdout,side_run.stderr
+    report = {"command":side_cmd,"source_sha256":sha256(sidecar.read_bytes()).hexdigest(),"exit":side_run.returncode}
+    if side_run.returncode == 0 and not err and side_obj.is_file():
+        report["object_sha256"]=sha256(side_obj.read_bytes()).hexdigest()
+        try:
+            report["axioms"]=module.axioms(out.decode("utf-8"),"W402.QuotaBundle.choose")
+        except ValueError as exc:
+            report["audit_error"]=str(exc)
+except subprocess.TimeoutExpired as exc:
+    out,err = exc.stdout or b"",exc.stderr or b""
+    report={"command":side_cmd,"timeout_seconds":300,"exit":None}
+(side_result/"raw.stdout").write_bytes(out)
+(side_result/"raw.stderr").write_bytes(err)
+(side_result/"receipt.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
 command = [lake,"env",sys.executable,"-X","utf8","-I",driver,provider,worker,results,canonical,critical]
 print(actual,"\n",command,flush=True)
 process = subprocess.Popen(list(map(str,command)),cwd=formal,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
