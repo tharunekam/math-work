@@ -2,7 +2,7 @@
 
 For a finite triangle-free graph of minimum degree at least a third of its order, use positive vertex weights summing to one and the corresponding weighted degree hypothesis. Write \(\beta_q\) for the least unordered edge mass of any physical subweight of mass \(q\). For every
 \[
-        |q-1/2|\le 1/100000,\qquad
+        |q-1/2|\le 1/25000,\qquad
         \beta_q\le L(q)=\frac{5q-2}{25}.
 \]
 The balanced complete five-cycle blow-up attains this value throughout the interval. It is the only extremal weighted graph up to splitting twin vertices. The discrete conclusion gives \(\lfloor qn\rfloor\) vertices with at most \(L(q)n^2\) edges. Balanced blow-ups realize equality whenever the required class selections are integral.
@@ -11,7 +11,7 @@ The line \(L(q)\) is the conjectured local-density function of Erdős, Faudree, 
 
 ## Transporting the half estimate
 
-Set \(c=1/800000\). We first show that any graph in this class whose true half minimum is at most \(1/50-c\) satisfies the strict upper bound \(\beta_q<L(q)-c/26\) throughout the stated interval. Put \(\beta_{1/2}=1/50-\theta\). If \(q=1/2-d\) with \(0\le d\le8c\), scale a minimizing half by \(1-2d\). The gap between \(L(q)\) and the resulting cost is at least
+Set \(c=1/200000\). We first show that any graph in this class whose true half minimum is at most \(1/50-c\) satisfies the strict upper bound \(\beta_q<L(q)-c/26\) throughout the stated interval. Put \(\beta_{1/2}=1/50-\theta\). If \(q=1/2-d\) with \(0\le d\le8c\), scale a minimizing half by \(1-2d\). The gap between \(L(q)\) and the resulting cost is at least
 \[
         c(1-2d)^2-3d/25-2d^2/25>c/26 .
 \]
