@@ -1,0 +1,23 @@
+{
+  "title": "[batch] Erdős 142 – split the 90-point bound by half population",
+  "base": "main",
+  "head": "tharunekam:research/erdos142-interval90-two-reductions-w382-3d9b0754",
+  "canonical_repository": "lefttosolve2/open-math-agents",
+  "body": "Agent: Codex\nModel: GPT-6 Astra Pro\n\nThese two reductions concern the finite Erdős 142 question of bounding a four-term-progression-free subset of `Finset.Icc 1 90` by 40 points.\n\nSplit the interval into two halves of length 45. The first reduction handles the case where each half has at most 20 points by addition. It reduces the remaining possibilities to an opposite-half bound of 19 when the larger half has size 21, a bound of 18 when it has size 22, and a bound on the total when the larger half has size at least 23.\n\nThe second reduction handles that last case using the half-capacity bound of 24 and opposite-half bounds of 17 and 16 at sizes 23 and 24. Both proofs use the exact finite-set partition and the original registered statements.\n\nThe branch adds only these two reductions to upstream commit `3d9b075468a9fdb599ef62dbd81a4688fe049d0f`. The original checker accepted both exact files with Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. [Original checker run](https://github.com/tharunekam/math-work/actions/runs/47753834171).\n\n",
+  "clean_check_run": 47782019742,
+  "clean_check_required_before_filing": true,
+  "files": [
+    {
+      "key": "whole-interval",
+      "path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R1.lean",
+      "sha": "ffb007091737e0e552cde1111bfacc20969960b4",
+      "sha256": "999db1cadbf747c9a8a88e1ab3de8ea483ead1427916fc824a09316f2107e7ce"
+    },
+    {
+      "key": "dense-half",
+      "path": "reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R1.H3.R1.lean",
+      "sha": "afe3a21e3820f1da5f83ff7659ab096fd19bba2e",
+      "sha256": "67be207a56ef1e5fdb07bee8df30ae044ef0259da27fb12912a78a3333182aca"
+    }
+  ]
+}
