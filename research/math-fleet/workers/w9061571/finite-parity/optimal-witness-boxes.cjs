@@ -55,7 +55,7 @@ function tracker(sentinel) {
   };
 }
 
-function scanByY(phi) {
+function scanByY(phi, maxX = 31) {
   const track = tracker(maxZ + 1);
   const frontier = [];
   const counted = new Uint8Array(limit + 1);
@@ -64,7 +64,7 @@ function scanByY(phi) {
   let total = 0;
   for (let y = 1; y <= maxY; y++) {
     const weight = y * phi[y];
-    for (let x = 0; x ** 4 + weight < limit; x++) {
+    for (let x = 0; x <= maxX && x ** 4 + weight < limit; x++) {
       const base = x ** 4 + weight;
       for (let z = 1, n = base + 1; n <= limit; n += ++z) {
         total++;
@@ -87,7 +87,7 @@ function scanByY(phi) {
   return { total, frontier, missingPairs, lackingDistinctZ };
 }
 
-function scanByZ(phi) {
+function scanByZ(phi, maxX = 31) {
   const track = tracker(maxY + 1);
   const lastGroup = new Uint16Array(limit + 1);
   const touched = new Uint32Array(limit + 1);
@@ -99,7 +99,7 @@ function scanByZ(phi) {
     let used = 0;
     for (let y = 1; y <= maxY; y++) {
       const weight = y * phi[y] + triangle;
-      for (let x = 0; weight + x ** 4 <= limit; x++) {
+      for (let x = 0; x <= maxX && weight + x ** 4 <= limit; x++) {
         total++;
         const n = weight + x ** 4;
         // Ascending y makes the first hit minimal for this particular z and n.
@@ -153,4 +153,4 @@ function main() {
   return { limit, maxY, maxZ, byY, byZ, witnesses, special };
 }
 if (require.main === module) process.stdout.write(JSON.stringify(main(),null,2)+"\n");
-module.exports = main;
+module.exports = Object.assign(main, { totients, scanByY, scanByZ });
