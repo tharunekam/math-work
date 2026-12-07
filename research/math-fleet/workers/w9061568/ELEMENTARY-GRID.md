@@ -1,0 +1,23 @@
+# A five-by-five line grid forces a fivefold concurrence
+
+Take five distinct row lines R₀,…,R₄ and five distinct column lines C₀,…,C₄ in the real projective plane, with all 25 intersections Pⱼᵢ=Rⱼ∩Cᵢ distinct. Assume that each length-three diagonal in the rectangular array, in either diagonal direction, is collinear. Then the five row lines concur. Applying the same statement to the transpose shows that the five columns also concur. In particular such a grid cannot occur in a straight-line arrangement in which each vertex belongs to at most four lines.
+
+## Nonconcurrent rows would give an impossible fourth row
+
+It suffices to consider any three consecutive rows and an adjoining fourth row. Reverse row order if needed. Denote the rows U,A,J,B in this order. Suppose A,J,B are not concurrent. Choose projective coordinates sending J to the line at infinity, A to the x-axis and B to the y-axis. Their three pairwise intersections form a projective frame triangle, which permits this normalization. Write Aᵢ=(aᵢ,0) and Bᵢ=(0,bᵢ). These points are finite, since Cᵢ meets J at its separate mark Jᵢ. Neither intercept is zero, since the respective intersections of Cᵢ with A and B are distinct. The column Cᵢ is the line joining these intercepts; Jᵢ is its direction.
+
+At central index j=1,2,3 the two lines Aⱼ₋₁Bⱼ₊₁ and Aⱼ₊₁Bⱼ₋₁ both have direction Jⱼ, by the prescribed diagonals. Comparing their slopes with Cⱼ gives
+
+    bⱼ₊₁/aⱼ₋₁ = bⱼ/aⱼ = bⱼ₋₁/aⱼ₊₁.
+
+Write rᵢ=aᵢ₊₁/aᵢ and sᵢ=bᵢ₊₁/bᵢ for i=0,1,2,3. Then sⱼ=1/rⱼ₋₁ and sⱼ₋₁=1/rⱼ. In particular r₀=r₂ and r₁=r₃. For q=r₀r₁ we have aᵢ₊₂=q aᵢ and bᵢ₊₂=bᵢ/q for i=0,1,2. Thus the affine linear map T(x,y)=(qx,y/q) maps Cᵢ to Cᵢ₊₂, Aᵢ to Aᵢ₊₂, and the direction of Cᵢ to that of Cᵢ₊₂.
+
+The point U₀ is the intersection of C₀ with the line through A₁ parallel to C₂. These lines differ because A₁ is distinct from A₀. Applying T gives the intersection of C₂ with the line through A₃ parallel to C₄, which is U₂. Also U₂ is the intersection of C₂ with the line through A₁ parallel to C₀. Applying T to this second description gives U₄. The three distinct points U₀,U₂,U₄ are finite since each has a different mark from its column's point at infinity. Neither coordinate of U₀ vanishes: a zero would identify it with A₀ or B₀. Consequently the three distinct points lie on the affine hyperbola xy=U₀.x·U₀.y≠0, as T preserves the product. A vertical line meets that hyperbola at most once. Substitution of any other line into its equation gives a nonzero polynomial of degree at most two, so that line meets the hyperbola in at most two points. This contradicts the collinearity of U₀,U₂,U₄ on the fourth row.
+
+Each consecutive triple among R₀,…,R₄ has an adjoining fourth row. Hence every such triple is concurrent. The concurrency points of adjacent triples coincide because the triples share two distinct lines. This proves the assertion. This argument is independent of Green–Tao's cubic lemma, and does not need a general theorem on intersections of algebraic curves.
+
+## Application to four-point lines
+
+The local chamber development and the boundary-area count in the companion notes only require an impossible finite pattern in the square tiling with both diagonal families. The 5×5 array above is such a pattern. Center its 4-by-4 square at a square corner of the infinite tiling. In each triangle containing the center of the metric disk, one of the two model square corners is within 1/√2 of that center. (Equivalently, the nearest square-lattice vertex in the plane is within 1/√2.) All selected marks lie within 2√2 of that corner, and all connecting marked segments stay in the same convex rectangle. Their distance from the disk center is at most 5/√2<4, leaving positive room for the germs at each mark. The longest straight selected segment has four consecutive model edges (a two-step diagonal has four). Distinct marks on the same row or column stay distinct for n≥400 by the nonwrapping argument. For marks on different rows and columns, a potential coincidence would give two intersections of one row and a distinct column unless that shared point equals the marks in the corresponding cross positions, which is impossible by distinct marks on either line.
+
+Thus one may replace the radius 30 in MELCHIOR-EXPLICIT.md by 4 in the intrinsic-distance estimate, subject to the same metric and chamber hypotheses. With B≤43D+24t₃, the area calculation gives F≤(4(4+16π)+1/3)B. Using π<22/7 gives F≤9360(D+3t₃) (a conservative integer upper bound). Combining the doubled pair identity with 3t₄≤F gives a uniform saving below 1/14 of at least 6/(196·9360+84)>1/306000. These are mathematical deductions. The registered little-o theorem for arbitrary positive density remains open.
