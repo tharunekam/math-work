@@ -26,6 +26,7 @@ theorem geometry {m : ℕ} (large : 8≤m) {ζ : ℂ} (hz : IsPrimitiveRoot ζ (
     (fun t ht => root_mem hz ((mem_grid pos).mp ht)) rule sub center cap
   exact ⟨⟨b,cover⟩,population hz A b cover⟩
 
+#print axioms Erdos132.CyclotomicPowerWitness.root_mem
 #print axioms double_spokes
 #print axioms geometry
 

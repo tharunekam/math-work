@@ -150,8 +150,10 @@ grade.MODULES = grade.MODULES[:3] + [
   [
     "CyclotomicPowerWitness",
     [
-      "root_mem",
-      "physical_double"
+      "power_automorphism",
+      "physical_power",
+      "physical_double",
+      "root_lift"
     ]
   ],
   [
@@ -164,6 +166,7 @@ grade.MODULES = grade.MODULES[:3] + [
   [
     "OddPrimaryGeometry",
     [
+      "root_mem",
       "double_spokes",
       "geometry"
     ]
