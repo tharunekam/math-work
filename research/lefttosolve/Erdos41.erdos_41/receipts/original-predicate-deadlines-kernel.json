@@ -1,0 +1,86 @@
+{
+  "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "groundTruth": {
+    "upstreamModule": "FormalConjectures.ErdosProblems.\u00ab41\u00bb",
+    "upstreamObjectSHA256": "9e85ad0a4dc13b1d87f064ad231c6f4fe800c626d89c957fdedd10e65c4613cd",
+    "originalTypeReadOnly": "Erdos41.erdos_41",
+    "originalDefinitionReplayed": "Erdos41.NtupleCondition",
+    "workerSourceSHA256": "57c3a32b72c9898ded788ec1e3d3da1ae363629c8f44bead8baa18f855f3409e",
+    "workerObjectSHA256": "c4c9efe19d1f4dc1f1ddd1c43fe27c8eea2c573975399935744ab9df9ee16e5a",
+    "nativeDriverSourceSHA256": "075cb7e34a45e6ebb1ac1f3f15fb145e9e094089531fc4021987ab37444170fc",
+    "ordinaryWrapperSourceSHA256": "cd57c89ed6ef61a92ec49ec9a17987ae9a7c4422474be2af7396450fe5432a77"
+  },
+  "method": "Stock Lean.readModuleDataParts extracts the verbatim predicate (.defnInfo) and the B3 binder from the authentic public FormalConjectures object. Stock Lean.importModules imports the compiled proof and all its actual dependencies. The kernel checks the extracted definition and a new theorem whose proof is exactly the previously audited constant and whose hypothesis is the original named expression. Both insertions use Environment.addDeclCore with doCheck := true. The original conjecture constant is never included as proof or imported in this environment. The companion direct-import Lean file states the equivalent source theorem; its ordinary full-umbrella frontend run is separate.",
+  "auditedProofAxioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "baseProofAudit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M1150",
+      "-DwarningAsError=true",
+      "--setup=UnfoldedCubicDeadline.setup.json",
+      "-o",
+      "UnfoldedCubicDeadline.olean",
+      "UnfoldedCubicDeadline.lean"
+    ],
+    "exit": 0,
+    "seconds": 4.023,
+    "peakRSSKiB": 641348,
+    "sourceSHA256": "57c3a32b72c9898ded788ec1e3d3da1ae363629c8f44bead8baa18f855f3409e",
+    "sha256Object": "c4c9efe19d1f4dc1f1ddd1c43fe27c8eea2c573975399935744ab9df9ee16e5a",
+    "objectBytes": 17288,
+    "stdout": "'Erdos41.UnfoldedCubicDeadline.indexed_unique' depends on axioms: [propext, Quot.sound]\n'Erdos41.UnfoldedCubicDeadline.labelled_88' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.UnfoldedCubicDeadline.labelled_45' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "workerBase": "4b34b357313def565bd9a53149c24d725164e4e3",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "sourceClosure": {
+      "allImports": 2086,
+      "externalModules": 566,
+      "unresolved": 0
+    },
+    "scope": "Exact expanded upstream multiset hypothesis at order three. Separate named FormalConjectures wrapper verification is tracked independently."
+  },
+  "nativeChecks": [
+    {
+      "command": [
+        "./replay-original",
+        "unfolded-checked-base.setup.json",
+        "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+        "Erdos41.erdos_41",
+        "UnfoldedCubicDeadline",
+        "Erdos41.UnfoldedCubicDeadline.labelled_45",
+        "Erdos41.KernelSignature.labelled_45"
+      ],
+      "exit": 0,
+      "seconds": 21.08,
+      "peakRSSKiB": 508140,
+      "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.KernelSignature.labelled_45\nPROOF CONSTANT Erdos41.UnfoldedCubicDeadline.labelled_45\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (forall (v : (Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45)))) -> Nat), (Function.Injective.{1, 1} (Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45)))) Nat v) -> (forall (i : Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45)))), Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A (v i)) -> (Exists.{1} (Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45)))) (fun (i : Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45)))) => And (LT.lt.{0} Nat instLTNat (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45))) i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (LT.lt.{0} Nat instLTNat (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 45 (instOfNatNat 45))) i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (OfNat.ofNat.{0} Nat 17769884893 (instOfNatNat 17769884893))) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) (v i)))))\nORIGINAL MODULE CONSTANT COUNT 3\n"
+    },
+    {
+      "command": [
+        "./replay-original",
+        "unfolded-checked-base.setup.json",
+        "/workspace/scratch/2f9ad24c3535/w48-formal-dec7/fc-replay/build/lib/lean/FormalConjectures/ErdosProblems/41.olean",
+        "Erdos41.erdos_41",
+        "UnfoldedCubicDeadline",
+        "Erdos41.UnfoldedCubicDeadline.labelled_88",
+        "Erdos41.KernelSignature.labelled_88"
+      ],
+      "exit": 0,
+      "seconds": 7.01,
+      "peakRSSKiB": 532656,
+      "stdout": "REPLAYED ORIGINAL DEFINITION Erdos41.NtupleCondition\nKERNEL PASS Erdos41.KernelSignature.labelled_88\nPROOF CONSTANT Erdos41.UnfoldedCubicDeadline.labelled_88\nORIGINAL HYPOTHESIS Erdos41.NtupleCondition Nat Nat.instAddCommMonoid #0 (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))\nCHECKED TYPE forall (A : Set.{0} Nat), (Erdos41.NtupleCondition Nat Nat.instAddCommMonoid A (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) -> (forall (v : (Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88)))) -> Nat), (Function.Injective.{1, 1} (Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88)))) Nat v) -> (forall (i : Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88)))), Membership.mem.{0, 0} Nat (Set.{0} Nat) (Set.instMembership.{0} Nat) A (v i)) -> (Exists.{1} (Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88)))) (fun (i : Fin (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88)))) => And (LT.lt.{0} Nat instLTNat (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 69 (instOfNatNat 69))) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88))) i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1)))) (LT.lt.{0} Nat instLTNat (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (HAdd.hAdd.{0, 0, 0} Nat Nat Nat (instHAdd.{0} Nat instAddNat) (Fin.val (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) (OfNat.ofNat.{0} Nat 88 (instOfNatNat 88))) i) (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3))) (v i)))))\nORIGINAL MODULE CONSTANT COUNT 3\n"
+    }
+  ],
+  "build": {
+    "driver": "lean -DwarningAsError=true --setup=OriginalPredicateReplay.setup.json -c OriginalPredicateReplay.c -o OriginalPredicateReplay.olean OriginalPredicateReplay.lean",
+    "executable": "cc -O1 -I$LEAN_SYSROOT/include OriginalPredicateReplay.c -L$LEAN_SYSROOT/lib/lean -Wl,-rpath,$LEAN_SYSROOT/lib/lean -lleanshared -o replay-original",
+    "runtimeSetup": "The normal ModuleSetup.importArts for the successfully built UnfoldedCubicDeadline, plus its own .olean entry and its IR when available."
+  }
+}
