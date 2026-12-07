@@ -1,0 +1,87 @@
+name: Check sharp hereditary edge and diameter incidence excess
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-diameter-excess.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-diameter/*.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-diameter-excess
+  cancel-in-progress: true
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read the exact metric and algebraic sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Read the pinned theorem-proving project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Read the exact official statement and reduction chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b9bcc91ae5fd823fa51c556de2cdbf2349180bda
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R2.lean
+          persist-credentials: false
+      - name: Install the pinned stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$RUNNER_TEMP/lean-version.txt"
+      - name: Restore the exact source import closures
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Verify the hereditary graph and the actual Euclidean diameter
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p OMAStatements OMAReductions
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          cp ../upstream/reductions/erdos-132.R2.lean OMAReductions/R_erdos_132_R2.lean
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/pencil-diameter/*.lean .
+          git -C ../evidence rev-parse HEAD
+          cat > check-diameter.sh <<'BASH'
+          set -euo pipefail
+          export LEAN_PATH="$PWD:$LEAN_PATH"
+          for f in HereditaryEdgeBudget OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 DiameterExcess; do
+            sha256sum "$f.lean"
+            echo "lean -o $f.olean $f.lean"
+            lean -o "$f.olean" "$f.lean" 2>&1 | tee -a diameter.log
+            echo "PASS $f"
+          done
+          if grep -Eq 'sorryAx|error:' diameter.log; then exit 1; fi
+          BASH
+          lake env bash check-diameter.sh
