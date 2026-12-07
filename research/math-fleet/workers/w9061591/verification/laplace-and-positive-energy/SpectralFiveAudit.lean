@@ -1,0 +1,23 @@
+import SpectralLaplace
+import SpectralLaplaceConverse
+import SpectralExcitation
+import CenteredExcitation
+import TraceTestScope
+#print axioms MathFleet.YangMillsSpectral.positiveLaplace_integrable
+#print axioms MathFleet.YangMillsSpectral.band_lower_laplace
+#print axioms MathFleet.YangMillsSpectral.band_zero_of_laplace_decay
+#print axioms MathFleet.YangMillsSpectral.projection_band_zero_of_laplace_decay
+#print axioms MathFleet.YangMillsSpectral.positiveFiniteMassGap_of_laplace_decay
+#print axioms MathFleet.YangMillsSpectral.laplace_at_zero
+#print axioms MathFleet.YangMillsSpectral.laplace_upper_of_projection_band_zero
+#print axioms MathFleet.YangMillsSpectral.positiveFiniteMassGap_iff_laplace
+#print axioms MathFleet.YangMillsSpectral.concentrated_at_origin_of_no_positive
+#print axioms MathFleet.YangMillsSpectral.fixed_of_no_positive
+#print axioms MathFleet.YangMillsSpectral.excitation_of_moving_state
+#print axioms MathFleet.YangMillsSpectral.excitation_of_not_vacuum_line
+#print axioms MathFleet.YangMillsSpectral.outside_vacuum_of_centered_operator
+#print axioms MathFleet.YangMillsSpectral.excitation_of_centeredTrace_ne_zero
+#print axioms MathFleet.YangMillsSpectral.zeroTraceModel_field
+#print axioms MathFleet.YangMillsSpectral.zeroTraceModel_profile
+#print axioms MathFleet.YangMillsSpectral.zeroTraceModel_test
+#print axioms MathFleet.YangMillsSpectral.zero_centeredTrace_consistent_relative_to_test
