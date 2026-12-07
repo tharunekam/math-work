@@ -90,6 +90,20 @@ function quadraticCertificate(scaledError, widths) {
     minimumWitness:lowestAt,maximumWitness:highestAt};
 }
 
+function frozenObstruction(A,H,claim) {
+  if(!claim) return null;
+  const {through,target}=claim;
+  if(!Number.isInteger(through)||through<0||through>H||target!==H+1)
+    throw new Error("Invalid frozen-prefix obstruction");
+  const frozen=new Set(A.filter(x=>x<=through));
+  let count=0;
+  for(const x of frozen) if(frozen.has(target-x)) count++;
+  const t=BigInt(target+1).toString(2).length-1,k=4n*BigInt(t),sf=sqrtFloor(k);
+  const upper=t+Number(sf+(sf*sf<k?1n:0n))+4;
+  if(count<=upper) throw new Error("Frozen pairs do not exceed the upper bound");
+  return {through,target,frozenOrderedPairs:count,upper};
+}
+
 function verify(data) {
   const H=data.horizon,A=data.summands;
   if(!Number.isSafeInteger(H)||H<0||H>1000000||
@@ -124,6 +138,7 @@ function verify(data) {
   }
   if(worst>2n*scale) throw new Error("Prefix discrepancy exceeds two");
   return {horizon:H,summands:A.length,checkedTargets:H+1,lowerTight,upperTight,
+    frozenObstruction:frozenObstruction(A,H,data.frozenObstruction),
     pointwiseQuadratic:quadraticCertificate(scaledError,widths),
     minCountWhereLowerPositive:minCount,maxAbsPrefixDiscrepancyAtMost:
       (Number(ceilDiv(1000000n*worst,scale))/1000000).toFixed(6),
