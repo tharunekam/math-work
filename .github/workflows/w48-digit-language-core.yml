@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9ebe0adc753cf181e611c0b62556ede5f4a8f298
+          ref: becdaa66eb583c63e325d869f432e60176a068f3
           persist-credentials: false
           sparse-checkout: |
             cleanup/issue84-divisor-density-proof-review/checker
@@ -38,7 +38,7 @@ jobs:
           from pathlib import Path
           root = Path(os.environ["GITHUB_WORKSPACE"])
           folder = root / "research/lefttosolve/Erdos41.erdos_41"
-          fixed = "9ebe0adc753cf181e611c0b62556ede5f4a8f298"
+          fixed = "becdaa66eb583c63e325d869f432e60176a068f3"
           assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == fixed
           temp = Path(os.environ["RUNNER_TEMP"])
           stage = temp / "w48-digit-language-stage"
@@ -49,12 +49,14 @@ jobs:
               ("ListTripleBridge.lean", "67203b0cac0d25040b8fadd6714bfbd9127b6810"),
               ("DigitProjectionRecovery.lean", "c628b3a81b3f6e8445bf44c97fc7548268430e6c"),
               ("DigitExteriorPacking.lean", "a2b2a10265d79b99ed5ac91c4c6984839cf3dfbc"),
+              ("DigitFivePointSwitch.lean", "bb8233df30f01e243eae6cdda8bd00f95e09fcad"),
+              ("CanonicalDigitContexts.lean", "15eceebd80da70ea29edf80469a351722e0eafa2"),
           ]
           receipt = {"sourceCommit":fixed,"workflowCommit":os.environ["GITHUB_SHA"],
                      "lean":(temp/"w48-digit-language-version").read_text().strip(),"modules":[]}
           dest = temp / "w48-exact-digit-language-kernel.json"
           allow = {"propext", "Classical.choice", "Quot.sound"}
-          required = {"ListTripleBridge.lean":["Erdos41.ListTripleBridge.rectangle","Erdos41.ListTripleBridge.quotient_iff","Erdos41.ListTripleBridge.permutation_quotient_iff","Erdos41.ListTripleBridge.list_iff_multiset_quotient"],"DigitProjectionRecovery.lean":["Erdos41.DigitProjectionRecovery.recover","Erdos41.DigitProjectionRecovery.digit_separating","Erdos41.DigitProjectionRecovery.parameters"],"DigitExteriorPacking.lean":["Erdos41.DigitExteriorPacking.gap_one","Erdos41.DigitExteriorPacking.transmitted","Erdos41.DigitExteriorPacking.exterior_injective","Erdos41.DigitExteriorPacking.exterior_budget","Erdos41.DigitExteriorPacking.B3_exteriors"]}
+          required = {"ListTripleBridge.lean":["Erdos41.ListTripleBridge.rectangle","Erdos41.ListTripleBridge.quotient_iff","Erdos41.ListTripleBridge.permutation_quotient_iff","Erdos41.ListTripleBridge.list_iff_multiset_quotient"],"DigitProjectionRecovery.lean":["Erdos41.DigitProjectionRecovery.recover","Erdos41.DigitProjectionRecovery.digit_separating","Erdos41.DigitProjectionRecovery.parameters"],"DigitExteriorPacking.lean":["Erdos41.DigitExteriorPacking.gap_one","Erdos41.DigitExteriorPacking.transmitted","Erdos41.DigitExteriorPacking.exterior_injective","Erdos41.DigitExteriorPacking.exterior_budget","Erdos41.DigitExteriorPacking.B3_exteriors"],"DigitFivePointSwitch.lean":["Erdos41.DigitFivePointSwitch.evaluation","Erdos41.DigitFivePointSwitch.coefficient_tables","Erdos41.DigitFivePointSwitch.four_views","Erdos41.DigitFivePointSwitch.different","Erdos41.DigitFivePointSwitch.lengths"],"CanonicalDigitContexts.lean":["Erdos41.CanonicalDigitContexts.append_value","Erdos41.CanonicalDigitContexts.eq_of_fixed_length","Erdos41.CanonicalDigitContexts.eq_of_canonical","Erdos41.CanonicalDigitContexts.insert_value","Erdos41.CanonicalDigitContexts.count"]}
           for rel, blob in files:
               original = folder / rel
               assert subprocess.check_output(["git","hash-object",str(original)], cwd=root, text=True).strip() == blob
@@ -89,7 +91,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w48-exact-digit-language-9ebe0adc
+          name: w48-exact-digit-language-becdaa66
           path: ${{ runner.temp }}/w48-exact-digit-language-kernel.json
           if-no-files-found: error
           retention-days: 7
