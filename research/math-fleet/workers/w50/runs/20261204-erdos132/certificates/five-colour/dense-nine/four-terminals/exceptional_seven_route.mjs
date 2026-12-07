@@ -220,3 +220,5 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href) {
   fs.writeFileSync(destination,payload);
   console.log(sha(payload),destination);
 }
+
+export { E,S7,index,normalized,tag,allSix,obstruction };
