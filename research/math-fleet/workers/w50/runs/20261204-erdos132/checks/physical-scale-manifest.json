@@ -1,8 +1,8 @@
 {
   "problem": "erdos-132",
   "status": "Awaiting pinned source and axiom audit",
-  "target": "Erdos132.FiniteScaleSeparation.exactly_two and Erdos132.FiveScaleInterval.exact_interval",
-  "exact_commit": "005a46d67e06beba407115fe852d8f27f93417e2",
+  "target": "Erdos132.UniversalScaleSeparation.physical, Erdos132.FiniteScaleSeparation.exactly_two, Erdos132.FiveScaleInterval.exact_interval",
+  "exact_commit": "d044d90a60577bbdbda8df07e14b0ec2e9148f9e",
   "lean": "4.33.1",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
@@ -243,8 +243,8 @@
     {
       "module": "PhysicalScaleSeparation",
       "checkout": "evidence",
-      "commit": "e9d778734787511f702990f525f2b009e8d745b9",
-      "blob": "2d6f328ed0e73ba4c3c8e6657bc697fe3d12d8c3",
+      "commit": "5cea6c8438a5da561bb344c67381f88732d6f289",
+      "blob": "078443d05b463808a7a0c97d6b220d6398f77c52",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/PhysicalScaleSeparation.lean",
       "internal_prerequisites": [
         "AnchorScaleSeparation",
@@ -264,14 +264,35 @@
     {
       "module": "FiniteScaleSeparation",
       "checkout": "evidence",
-      "commit": "4946180fd30ea9134902b86fef717bac9cb117c9",
-      "blob": "92a86e489207d9f30508451cae2800870ba16a30",
+      "commit": "5cea6c8438a5da561bb344c67381f88732d6f289",
+      "blob": "7dedea86ebe3a6edc4a763c03e688eb656a05a52",
       "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FiniteScaleSeparation.lean",
       "internal_prerequisites": [
         "PhysicalScaleSeparation",
         "FiniteForeignPalette"
       ]
+    },
+    {
+      "module": "FlatScaleComparison",
+      "checkout": "evidence",
+      "commit": "5cea6c8438a5da561bb344c67381f88732d6f289",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FlatScaleComparison.lean",
+      "blob": "c292e96b392adaef878533193f43580fece69436",
+      "internal_prerequisites": [
+        "PhysicalScaleSeparation"
+      ]
+    },
+    {
+      "module": "UniversalScaleSeparation",
+      "checkout": "evidence",
+      "commit": "d044d90a60577bbdbda8df07e14b0ec2e9148f9e",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/UniversalScaleSeparation.lean",
+      "blob": "f38534c7b69acf45f8635bc5c4b420e65d9236e9",
+      "internal_prerequisites": [
+        "FlatScaleComparison",
+        "FiniteScaleSeparation"
+      ]
     }
   ],
-  "scope": "Actual scale parameters preserving all unmarked edges and proportionally changing marked squared lengths. Includes all six-site foreign configurations and the exact sharp five-site continuum."
+  "scope": "For arbitrary planar sites at least six, each proper nonempty class of measured lengths has at most one nontrivial positive common squared rescaling. For a foreign multiplicative class it is realized at the positive conjugate ratio. A fixed five-site example admits the full interval [3−√8,3+√8]."
 }
