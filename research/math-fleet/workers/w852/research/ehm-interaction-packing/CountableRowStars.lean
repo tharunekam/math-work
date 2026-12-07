@@ -1,7 +1,5 @@
 import Ray
-import Mathlib.Data.Prod.Lex
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Data.Countable.Basic
+import Mathlib
 
 namespace OrdinalRay
 
