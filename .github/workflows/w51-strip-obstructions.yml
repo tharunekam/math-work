@@ -13,14 +13,18 @@ concurrency:
   cancel-in-progress: true
 jobs:
   kernel:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 360
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
+          sparse-checkout: |
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-seeds
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-language
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-temporal-configurations
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: WolframInstitute/Rule30PrizeKit
@@ -32,6 +36,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          if ! command -v zstd >/dev/null; then
+            if [ "$(id -u)" = 0 ]; then apt-get update -qq && apt-get install -y -qq zstd; else sudo apt-get update -qq && sudo apt-get install -y -qq zstd; fi
+          fi
           mkdir -p obstruction-receipt
           archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
           curl --fail --location --silent --show-error --retry 3 https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o "$archive"
@@ -44,6 +51,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/compare-witnesses.mjs | tee obstruction-receipt/finite-witnesses.json
+          cmp obstruction-receipt/finite-witnesses.json research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/finite-witnesses.json
           node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-obstructions/audit.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30EtherThree.lean | tee obstruction-receipt/temporal-pairs.json
           node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/sponsor-strip-seeds/symbolic-census.mjs sponsor/lean/Ruliology/CellularAutomata/Rule30LongRunTails.lean | tee obstruction-receipt/cones.json
       - name: Check the original Lean sources, raw diagnostics, and declared axioms

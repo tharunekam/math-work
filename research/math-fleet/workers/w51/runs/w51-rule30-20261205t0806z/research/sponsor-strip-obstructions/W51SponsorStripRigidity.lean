@@ -1,233 +1,170 @@
 import W51SponsorStripTorus
+import W51SponsorPhysicalWords
+import W51SponsorCyclicRealization
 
-/-! Temporally periodic right backgrounds form a finite set of spatial
-cycles. In particular one right neighbor on the white wall phases determines
-the whole right background. This gives a necessary uniqueness condition
-for *every* positive-width cyclic strip certificate. -/
+/-! Extend a right-half-line Rule 30 history through the left boundary.
+Left permutivity gives one extension for all future times. For a periodic
+wall this transfers the previously verified whole-line temporal classification
+and the physical-history spatial bound to right backgrounds. -/
 namespace W51.SponsorStripRigidity
 
 open Ruliology.CellularAutomata
-open Rule30Jen Rule30StripCertificates
+open Rule30Jen (rule)
+open Rule30Realization (evol)
+open Rule30StripCertificates (stripCert)
 open W51.SponsorStripTorus
+open W51.SponsorTemporalConfigurations (Returns signature symbol code code_determines_row)
+open W51.SponsorPhysicalWords (capacity compressed_spatial_period)
 
-private theorem repeated_value (N : Nat) (f : Nat → Nat) (bounded : ∀ i, f i < N) :
-    ∃ i j, i<j ∧ f i=f j := by
-  classical
-  induction N generalizing f with
-  | zero => exact False.elim (Nat.not_lt_zero _ (bounded 0))
-  | succ n ih =>
-    by_cases low : ∀ i, f i<n
-    · exact ih f low
-    · have hit : ∃ i, f i=n := by
-        by_contra none
-        apply low
-        intro i
-        have hi := bounded i
-        by_contra big
-        exact none ⟨i,by omega⟩
-      obtain ⟨i,hi⟩ := hit
-      by_cases twice : ∃ j, i<j ∧ f j=n
-      · obtain ⟨j,order,hj⟩ := twice
-        exact ⟨i,j,order,hi.trans hj.symm⟩
-      · have tail : ∀ t, f (i+1+t)<n := by
-          intro t
-          have bound := bounded (i+1+t)
-          by_contra big
-          exact twice ⟨i+1+t,by omega,by omega⟩
-        obtain ⟨a,b,lt,eq⟩ := ih (fun t => f (i+1+t)) tail
-        exact ⟨i+1+a,i+1+b,by omega,eq⟩
+/-- Columns zero and one, followed by successive reconstructions to the west.
+The second component is the eastern neighbor of the first. -/
+private def west {w : List Bool} (g : Background w) : Nat → Nat → Bool × Bool
+  | 0, t => (g.bit t 0,g.bit t 1)
+  | n+1, t =>
+    let s := west g n t
+    (xor (west g n (t+1)).1 (s.1 || s.2),s.1)
 
-private def back {α : Type} (F : α → α) : Nat → α → α
-  | 0, a => a
-  | n+1, a => back F n (F a)
+/-- Integer-indexed space-time extension of a right background. -/
+def full {w : List Bool} (g : Background w) (t : Nat) : Int → Bool
+  | .ofNat j => g.bit t j
+  | .negSucc j => (west g (j+1) t).1
 
-private theorem back_add {α : Type} (F : α → α) (u v : Nat) (x : α) :
-    back F (u+v) x = back F u (back F v x) := by
-  induction v generalizing x with
+private theorem west_at {w : List Bool} (g : Background w) (n t : Nat) :
+    full g t (-(n:Int))=(west g n t).1 := by
+  cases n <;> rfl
+
+private theorem east_at {w : List Bool} (g : Background w) (n t : Nat) :
+    full g t (-(n:Int)+1)=(west g n t).2 := by
+  cases n with
   | zero => rfl
-  | succ v ih => exact ih (F x)
+  | succ n =>
+    change full g t (-((n+1:Nat):Int)+1)=(west g n t).1
+    rw [show -((n+1:Nat):Int)+1= -(n:Int) by omega,west_at]
 
-private theorem pull {α : Type} (F : α → α) (x : Nat → α)
-    (edge : ∀ i, F (x (i+1))=x i) (n i : Nat) :
-    back F n (x (i+n)) = x i := by
-  induction n with
+private theorem invert (b c d : Bool) : rule (xor d (b||c)) b c=d := by
+  cases b <;> cases c <;> cases d <;> rfl
+
+private theorem west_step {w : List Bool} (g : Background w) (n t : Nat) :
+    full g (t+1) (-(n:Int)) =
+      rule (full g t (-(n:Int)-1)) (full g t (-(n:Int))) (full g t (-(n:Int)+1)) := by
+  rw [show -(n:Int)-1 = -((n+1:Nat):Int) by omega,west_at,west_at,west_at,east_at]
+  exact (invert _ _ _).symm
+
+private theorem full_step {w : List Bool} (g : Background w) (t : Nat) (i : Int) :
+    full g (t+1) i = rule (full g t (i-1)) (full g t i) (full g t (i+1)) := by
+  cases i with
+  | negSucc n => exact west_step g (n+1) t
+  | ofNat n =>
+    cases n with
+    | zero => exact west_step g 0 t
+    | succ n =>
+      rw [show ((n+1:Nat):Int)-1=(n:Int) by omega,
+        show ((n+1:Nat):Int)+1=((n+2:Nat):Int) by omega]
+      exact g.step t n
+
+theorem evol_full {w : List Bool} (g : Background w) (t : Nat) (i : Int) :
+    evol (full g 0) t i=full g t i := by
+  induction t generalizing i with
   | zero => rfl
-  | succ n ih =>
-    change back F n (F (x ((i+n)+1)))=x i
-    rw [edge,ih]
+  | succ t ih =>
+    change rule (evol (full g 0) t (i-1)) (evol (full g 0) t i) (evol (full g 0) t (i+1))=_
+    rw [ih,ih,ih]
+    exact (full_step g t i).symm
 
-/-- A deterministic predecessor is injective on two jointly recurrent full
-right paths. The witness is a spatial repeat, at arbitrary distance. -/
-private theorem back_injective {α : Type} (F : α → α) (x y : Nat → α)
-    (xe : ∀ i, F (x (i+1))=x i) (ye : ∀ i, F (y (i+1))=y i)
-    (repeats : ∃ i j, i<j ∧ x i=x j ∧ y i=y j)
-    (meet : F (x 0)=F (y 0)) : x 0=y 0 := by
-  obtain ⟨i,j,order,xr,yr⟩ := repeats
-  let d := j-i
-  have pos : 0<d := by dsimp [d]; omega
-  have total : i+d=j := by dsimp [d]; omega
-  have periodic (z : Nat → α) (edge : ∀ n,F (z (n+1))=z n) (rep : z i=z j) :
-      back F d (z 0)=z 0 := by
-    have now : back F i (z i)=z 0 := by simpa using pull F z edge i 0
-    have thenAt := pull F z edge d i
-    rw [total,←rep] at thenAt
-    calc
-      back F d (z 0) = back F d (back F i (z i)) := congrArg (back F d) now.symm
-      _ = back F (d+i) (z i) := (back_add F d i _).symm
-      _ = back F (i+d) (z i) := by rw [Nat.add_comm d i]
-      _ = back F i (back F d (z i)) := back_add F i d _
-      _ = z 0 := by rw [thenAt,now]
-  have h : back F d (x 0)=back F d (y 0) := by
-    obtain ⟨k,hk⟩ : ∃ k, d=k+1 := ⟨d-1,by omega⟩
-    rw [hk]
-    exact congrArg (back F k) meet
-  exact (periodic x xe xr).symm.trans (h.trans (periodic y ye yr))
+private theorem full_period {w : List Bool} (g : Background w) (t : Nat) (i : Int) :
+    full g (t+w.length) i = full g t i := by
+  have prior (n s : Nat) : west g n (s+w.length) = west g n s := by
+    induction n generalizing s with
+    | zero => exact Prod.ext (g.period s 0) (g.period s 1)
+    | succ n ih =>
+      simp only [west,show s+w.length+1=s+1+w.length by omega,ih]
+  cases i with
+  | ofNat j => exact g.period t j
+  | negSucc j => exact congrArg Prod.fst (prior (j+1) t)
 
-private abbrev Pair (p : Nat) := (Fin p → Bool) × (Fin p → Bool)
+theorem full_returns {w : List Bool} (g : Background w) : Returns (full g 0) 0 w.length := by
+  funext i
+  change evol (full g 0) (0+w.length) i=full g 0 i
+  rw [Nat.zero_add,evol_full]
+  simpa only [Nat.zero_add] using full_period g 0 i
 
-private def atPair {w : List Bool} (g : Background w) (j : Nat) : Pair w.length :=
-  (fun t => g.bit t.val j, fun t => g.bit t.val (j+1))
+private theorem left_injective {a b c d : Bool} (h : rule a c d = rule b c d) : a=b := by
+  cases a <;> cases b <;> cases c <;> cases d <;> first | rfl | cases h
 
-private def previous (p : Nat) (positive : 0<p) (s : Pair p) : Pair p :=
-  (fun t => (s.1 ⟨(t.val+1)%p,Nat.mod_lt _ positive⟩) != (s.1 t || s.2 t), s.1)
+/-- The complete future on one right half-line determines the initial
+whole-line configuration, even for a temporally aperiodic configuration. -/
+theorem right_determines_row {x y : Int → Bool}
+    (same : ∀ t (j : Nat), evol x t j=evol y t j) : x=y := by
+  have westward (n t : Nat) (i : Int) (lower : -(n:Int)≤i) : evol x t i=evol y t i := by
+    induction n generalizing t i with
+    | zero =>
+      have nonneg : 0≤i := by omega
+      simpa only [Int.toNat_of_nonneg nonneg] using same t i.toNat
+    | succ n ih =>
+      by_cases inside : -(n:Int)≤i
+      · exact ih t i inside
+      · have neighbors := ih (t+1) (i+1) (by omega)
+        change rule (evol x t (i+1-1)) (evol x t (i+1)) (evol x t (i+1+1)) =
+          rule (evol y t (i+1-1)) (evol y t (i+1)) (evol y t (i+1+1)) at neighbors
+        rw [show i+1-1=i by omega,ih t (i+1) (by omega),ih t (i+1+1) (by omega)] at neighbors
+        exact left_injective neighbors
+  funext i
+  cases i with
+  | ofNat j => exact same 0 j
+  | negSucc j => exact westward (j+1) 0 (.negSucc j) (by omega)
 
-private theorem wrap {w : List Bool} (g : Background w) (t : Fin w.length) (j : Nat) :
-    g.bit ((t.val+1)%w.length) j = g.bit (t.val+1) j := by
-  by_cases inside : t.val+1 < w.length
-  · rw [Nat.mod_eq_of_lt inside]
-  · have e : t.val+1=w.length := by have := t.isLt; omega
-    rw [e,Nat.mod_self]
-    simpa only [Nat.zero_add] using (g.period 0 j).symm
+/-- Arbitrary periodic right backgrounds have a unique physical whole-line
+extension. The uniqueness hypothesis on a competing row only asks for its
+space-time values on the original half-line. -/
+theorem unique_extension {w : List Bool} (g : Background w) :
+    ∃ x : Int → Bool, Returns x 0 w.length ∧
+      (∀ t (j : Nat), evol x t j=g.bit t j) ∧
+      ∀ y : Int → Bool, (∀ t (j : Nat), evol y t j=g.bit t j) → y=x := by
+  have agrees (t j : Nat) : evol (full g 0) t j=g.bit t j := evol_full g t j
+  exact ⟨full g 0,full_returns g,agrees,fun _ e => right_determines_row (fun t j => (e t j).trans (agrees t j).symm)⟩
 
-private theorem predecessor {w : List Bool} (g : Background w) (positive : 0<w.length) (j : Nat) :
-    previous w.length positive (atPair g (j+1)) = atPair g j := by
-  apply Prod.ext
-  · funext t
-    change (g.bit ((t.val+1)%w.length) (j+1) !=
-      (g.bit t.val (j+1) || g.bit t.val (j+2))) = g.bit t.val j
-    rw [wrap, g.step]
-    cases g.bit t.val j <;> cases g.bit t.val (j+1) <;> cases g.bit t.val (j+2) <;> rfl
-  · rfl
-
-private def sample {w : List Bool} (g h : Background w) (j n : Nat) : Bool :=
-  if n<w.length then g.bit n j
-  else if n<2*w.length then g.bit (n-w.length) (j+1)
-  else if n<3*w.length then h.bit (n-2*w.length) j
-  else h.bit (n-3*w.length) (j+1)
-
-private theorem decode {w : List Bool} (g h : Background w) {j k : Nat}
-    (same : pack (sample g h j) (4*w.length) = pack (sample g h k) (4*w.length)) :
-    atPair g j = atPair g k ∧ atPair h j = atPair h k := by
-  have bit (n : Nat) (small : n<4*w.length) : sample g h j n = sample g h k n := by
-    have eq := congrArg (fun x : Nat => x.testBit n) same
-    simpa only [pack_bit,decide_eq_true small,Bool.true_and] using eq
-  constructor
-  · apply Prod.ext
-    · funext t
-      have lt := t.isLt
-      simpa only [sample,if_pos lt] using bit t.val (by omega)
-    · funext t
-      have lt := t.isLt
-      have lo : ¬w.length+t.val<w.length := by omega
-      have hi : w.length+t.val<2*w.length := by omega
-      simpa only [sample,if_neg lo,if_pos hi,show w.length+t.val-w.length=t.val by omega]
-        using bit (w.length+t.val) (by omega)
-  · apply Prod.ext
-    · funext t
-      have lt := t.isLt
-      have lo : ¬2*w.length+t.val<w.length := by omega
-      have mid : ¬2*w.length+t.val<2*w.length := by omega
-      have hi : 2*w.length+t.val<3*w.length := by omega
-      simpa only [sample,if_neg lo,if_neg mid,if_pos hi,show 2*w.length+t.val-2*w.length=t.val by omega]
-        using bit (2*w.length+t.val) (by omega)
-    · funext t
-      have lt := t.isLt
-      have lo : ¬3*w.length+t.val<w.length := by omega
-      have mid : ¬3*w.length+t.val<2*w.length := by omega
-      have hi : ¬3*w.length+t.val<3*w.length := by omega
-      simpa only [sample,if_neg lo,if_neg mid,if_neg hi,show 3*w.length+t.val-3*w.length=t.val by omega]
-        using bit (3*w.length+t.val) (by omega)
-
-private theorem recurrent_inj {w : List Bool} (g h : Background w) (positive : 0<w.length) (j : Nat)
-    (meet : previous w.length positive (atPair g j) = previous w.length positive (atPair h j)) :
-    atPair g j = atPair h j := by
-  obtain ⟨i,k,lt,same⟩ := repeated_value (2^(4*w.length))
-    (fun n => pack (sample g h (j+n)) (4*w.length)) (fun _ => pack_lt _ _)
-  have recurrence := decode g h same
-  exact back_injective (previous w.length positive) (fun n => atPair g (j+n)) (fun n => atPair h (j+n))
-    (fun n => by simpa only [Nat.add_assoc] using predecessor g positive (j+n))
-    (fun n => by simpa only [Nat.add_assoc] using predecessor h positive (j+n))
-    ⟨i,k,lt,recurrence.1,recurrence.2⟩ meet
-
-private theorem periods {w : List Bool} (g : Background w) (n t i : Nat) :
-    g.bit (t+n*w.length) i = g.bit t i := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [Nat.succ_mul,←Nat.add_assoc,g.period,ih]
-
-private theorem reduced {w : List Bool} (g : Background w) (t i : Nat) :
-    g.bit t i = g.bit (t%w.length) i := by
-  have eq := periods g (t/w.length) (t%w.length) i
-  rwa [Nat.mul_comm (t/w.length) w.length,Nat.mod_add_div] at eq
-
-/-- The temporal values of the first right cell at the white wall phases
-determine a temporally periodic right half-plane at every space-time point. -/
+/-- The first eastern bit at the white phases determines the right background. -/
 theorem background_rigidity {w : List Bool} (positive : 0<w.length) (g h : Background w)
     (whites : ∀ i, i<w.length → w.getD i false=false → g.bit i 1 = h.bit i 1) :
-    ∀ t j, g.bit t j = h.bit t j := by
-  have wallEq (t : Fin w.length) : g.bit t.val 0 = h.bit t.val 0 :=
-    (g.wall t.val t.isLt).trans (h.wall t.val t.isLt).symm
-  have masked (t : Fin w.length) :
-      (g.bit t.val 0 || g.bit t.val 1) = (h.bit t.val 0 || h.bit t.val 1) := by
-    rw [g.wall t.val t.isLt,h.wall t.val t.isLt]
+    ∀ t j, g.bit t j=h.bit t j := by
+  obtain ⟨x,rx,ax,_⟩ := unique_extension g
+  obtain ⟨y,ry,ay,_⟩ := unique_extension h
+  have equal : signature x (0+w.length) 0=signature y (0+w.length) 0 := by
+    funext t
+    have hi : t.val<w.length := by have := t.isLt; omega
+    change symbol (evol x t.val 0) (evol x t.val 1)=symbol (evol y t.val 0) (evol y t.val 1)
+    rw [ax t.val 0,ax t.val 1,ay t.val 0,ay t.val 1,g.wall _ hi,h.wall _ hi]
     cases bit : w.getD t.val false with
-    | false => exact whites t.val t.isLt bit
+    | false => rw [whites t.val hi bit]
     | true => rfl
-  have meet : previous w.length positive (atPair g 0) = previous w.length positive (atPair h 0) := by
-    apply Prod.ext
-    · funext t
-      change (g.bit ((t.val+1)%w.length) 0 != (g.bit t.val 0 || g.bit t.val 1)) =
-        (h.bit ((t.val+1)%w.length) 0 != (h.bit t.val 0 || h.bit t.val 1))
-      rw [wallEq ⟨(t.val+1)%w.length, Nat.mod_lt _ positive⟩,masked]
-    · funext t
-      exact wallEq t
-  have all (j : Nat) : atPair g j = atPair h j := by
-    induction j with
-    | zero => exact recurrent_inj g h positive 0 meet
-    | succ j ih =>
-      apply recurrent_inj g h positive (j+1)
-      rw [predecessor g positive,predecessor h positive,ih]
+  have eq : x=y := code_determines_row positive rx ry (congrArg code equal)
   intro t j
-  rw [reduced g t j,reduced h t j]
-  exact congrFun (congrArg Prod.fst (all j)) ⟨t%w.length,Nat.mod_lt _ positive⟩
+  rw [←ax t j,←ay t j,eq]
 
+private theorem evol_shift {x : Int → Bool} {d : Nat} (period : ∀ i : Int, x (i+d)=x i)
+    (t : Nat) (i : Int) : evol x t (i+d)=evol x t i := by
+  induction t generalizing i with
+  | zero => exact period i
+  | succ t ih =>
+    change rule (evol x t (i+d-1)) (evol x t (i+d)) (evol x t (i+d+1)) =
+      rule (evol x t (i-1)) (evol x t i) (evol x t (i+1))
+    rw [show i+d-1=i-1+d by omega,show i+d+1=i+1+d by omega,ih,ih,ih]
 
-/-- Temporal periodicity throughout a right half-plane forces pure spatial
-periodicity all the way up to the wall. No removal of an initial spatial
-segment is needed. -/
+/-- Apply the whole-line physical-history count to an entire one-sided
+background. The bound applies starting at the wall and at every future time. -/
+theorem bounded_spatial_period_of_background {w : List Bool} (positive : 0<w.length) (g : Background w) :
+    ∃ d, 0<d ∧ d≤capacity w.length .free ∧ ∀ t j, g.bit t (j+d)=g.bit t j := by
+  obtain ⟨x,ret,agree,_⟩ := unique_extension g
+  obtain ⟨d,pos,bound,period⟩ := compressed_spatial_period positive ret
+  refine ⟨d,pos,by simpa only [Nat.zero_add] using bound,?_⟩
+  intro t j
+  rw [←agree t (j+d),←agree t j]
+  simpa only [Int.natCast_add] using evol_shift period t (j:Int)
+
 theorem spatial_period_of_background {w : List Bool} (positive : 0<w.length) (g : Background w) :
-    ∃ d, 0<d ∧ ∀ t j, g.bit t (j+d) = g.bit t j := by
-  obtain ⟨i,k,order,matchCode⟩ := repeated_value (2^(4*w.length))
-    (fun j => pack (sample g g j) (4*w.length)) (fun _ => pack_lt _ _)
-  have repeated := (decode g g matchCode).1
-  let d := k-i
-  have pos : 0<d := by dsimp [d]; omega
-  have endp : d+i=k := by dsimp [d]; omega
-  have shifted := pull (previous w.length positive) (atPair g) (predecessor g positive) i d
-  have origin := pull (previous w.length positive) (atPair g) (predecessor g positive) i 0
-  rw [endp,←repeated] at shifted
-  simp only [Nat.zero_add] at origin
-  have eqPair : atPair g d=atPair g 0 := shifted.symm.trans origin
-  let h : Background w := {
-    bit := fun t j => g.bit t (d+j)
-    step := fun t j => by simpa only [Nat.add_assoc] using g.step t (d+j)
-    period := fun t j => g.period t (d+j)
-    wall := fun t hi => (congrFun (congrArg Prod.fst eqPair) ⟨t,hi⟩).trans (g.wall t hi) }
-  have whites (t : Nat) (hi : t<w.length) (_ : w.getD t false=false) : h.bit t 1 = g.bit t 1 :=
-    congrFun (congrArg Prod.snd eqPair) ⟨t,hi⟩
-  have all := background_rigidity positive h g whites
-  refine ⟨d,pos,fun t j => ?_⟩
-  simpa only [h,Nat.add_comm d j] using all t j
+    ∃ d, 0<d ∧ ∀ t j, g.bit t (j+d)=g.bit t j := by
+  obtain ⟨d,pos,_,all⟩ := bounded_spatial_period_of_background positive g
+  exact ⟨d,pos,all⟩
 
 /-- Two distinct temporally periodic extensions of the same nonempty wall
 rule out every cyclic strip certificate, even on every positive power. -/
@@ -257,6 +194,100 @@ theorem unique_of_certificate {w : List Bool} (positive : 0<w.length) (n K m : N
   rw [accepted] at rejected
   contradiction
 
+/-- A compatible cyclic ternary observation has a bounded, directly
+checkable return time. The bound is over the finite ternary state space. -/
+def witness {w : List Bool} (positive : 0<w.length)
+    (s : W51.SponsorTemporalConfigurations.Word (0+w.length)) : Prop :=
+  (∀ t, W51.SponsorTemporalConfigurations.active (s t)=w.getD t.val false) ∧
+  ∃ k : Nat, 0<k ∧ k≤3^(0+w.length) ∧
+    W51.BilateralFiniteMap.iter (W51.SponsorTemporalConfigurations.turn 0 w.length positive) s k=s
+
+private theorem active_symbol (a b : Bool) :
+    W51.SponsorTemporalConfigurations.active (symbol a b)=a := by
+  cases a <;> cases b <;> rfl
+
+private theorem observe_witness {w : List Bool} (positive : 0<w.length) (g : Background w)
+    {x : Int → Bool} (ret : Returns x 0 w.length)
+    (agrees : ∀ t (j : Nat), evol x t j=g.bit t j) :
+    witness positive (signature x (0+w.length) 0) := by
+  constructor
+  · intro t
+    change W51.SponsorTemporalConfigurations.active (symbol (evol x t.val 0) (evol x t.val 1))=_
+    rw [active_symbol,agrees t.val 0]
+    exact g.wall _ (by have := t.isLt; omega)
+  · exact W51.BilateralFiniteMap.local_cycle
+      (W51.SponsorTemporalConfigurations.signature_chain positive ret) code _
+      W51.SponsorTemporalConfigurations.code_lt W51.SponsorTemporalConfigurations.code_injective 0
+
+private theorem realize_witness {w : List Bool} (positive : 0<w.length)
+    {s : W51.SponsorTemporalConfigurations.Word (0+w.length)} (valid : witness positive s) :
+    ∃ (g : Background w) (x : Int → Bool), signature x (0+w.length) 0=s ∧
+      ∀ t (j : Nat), g.bit t j=evol x t j := by
+  obtain ⟨visible,k,pk,_,loop⟩ := valid
+  obtain ⟨x,ret,obs⟩ := (W51.SponsorCyclicRealization.exists_iff_cyclic positive s).mpr ⟨k,pk,loop⟩
+  have period (t : Nat) : evol x (t+w.length)=evol x t := by
+    induction t with
+    | zero => exact ret
+    | succ t ih =>
+      rw [show t+1+w.length=t+w.length+1 by omega]
+      funext i
+      change rule (evol x (t+w.length) (i-1)) (evol x (t+w.length) i) (evol x (t+w.length) (i+1))=_
+      rw [ih] <;> rfl
+  let g : Background w := {
+    bit := fun t j => evol x t j
+    step := fun t j => by
+      change rule (evol x t (((j+1:Nat):Int)-1)) (evol x t ((j+1:Nat):Int))
+        (evol x t (((j+1:Nat):Int)+1))=_
+      rw [show ((j+1:Nat):Int)-1=(j:Int) by omega,show ((j+1:Nat):Int)+1=((j+2:Nat):Int) by omega]
+    period := fun t j => congrFun (period t) (j:Int)
+    wall := fun t hi => by
+      let i : Fin (0+w.length) := ⟨t,by omega⟩
+      have matching := visible i
+      rw [←obs] at matching
+      change W51.SponsorTemporalConfigurations.active (symbol (evol x t 0) (evol x t 1))=_ at matching
+      rw [active_symbol] at matching
+      exact matching }
+  exact ⟨g,x,obs,fun _ _ => rfl⟩
+
+/-- Exact finite test for a temporally periodic right background to the given
+wall. All data on the right range over a finite signature and a bounded
+positive return time. -/
+theorem background_iff_witness {w : List Bool} (positive : 0<w.length) :
+    Nonempty (Background w) ↔ ∃ s, witness positive s := by
+  constructor
+  · rintro ⟨g⟩
+    obtain ⟨x,ret,agrees,_⟩ := unique_extension g
+    exact ⟨_,observe_witness positive g ret agrees⟩
+  · rintro ⟨s,hs⟩
+    obtain ⟨g,_,_,_⟩ := realize_witness positive hs
+    exact ⟨g⟩
+
+/-- Distinct compatible cyclic signatures disprove the original cyclic
+strip criterion at any positive width, warmup, and positive multiple of
+the given word. -/
+theorem two_witnesses_obstruct {w : List Bool} (positive : 0<w.length)
+    {s u : W51.SponsorTemporalConfigurations.Word (0+w.length)}
+    (sv : witness positive s) (uv : witness positive u) (different : s≠u)
+    (n K m : Nat) (width : 0<K) : stripCert (repeatWord w (n+1)) K m=false := by
+  classical
+  obtain ⟨g,x,gx,ag⟩ := realize_witness positive sv
+  obtain ⟨h,y,hy,ah⟩ := realize_witness positive uv
+  apply nonunique_backgrounds_obstruct positive g h _ n K m width
+  by_contra absent
+  have eq : x=y := right_determines_row (fun t j => by
+    rw [←ag,←ah]
+    by_contra neq
+    exact absent ⟨t,j,neq⟩)
+  subst y
+  exact different (gx.symm.trans hy)
+
+#print axioms background_iff_witness
+#print axioms two_witnesses_obstruct
+#print axioms evol_full
+#print axioms full_returns
+#print axioms right_determines_row
+#print axioms unique_extension
+#print axioms bounded_spatial_period_of_background
 #print axioms spatial_period_of_background
 #print axioms unique_of_certificate
 #print axioms background_rigidity

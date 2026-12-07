@@ -1,0 +1,9 @@
+# Returning configurations with a prescribed right boundary
+
+A temporally periodic right-half-line solution on a fixed nonempty wall has a unique extension to an ordinary whole-line Rule 30 configuration. The candidate source reconstructs each successive western bit from the later center and its two current neighbors. Any two entire future right histories that agree determine the same original row, even if periodicity is absent. The full extension inherits the temporal period.
+
+Applying the previous verified whole-line results to this extension bounds its spatial period by the physical-history count `W51.SponsorPhysicalWords.capacity |w| .free`. This bound starts at the wall and controls every future time. Its source and the physical-history weights are attributed in the original module and its earlier receipts. The ternary observations use the existing whole-line realization theorem and the original Rule 30 sponsor definitions. Prior whole-line results were independently replayed at 47746304828.
+
+The compatible finite signatures characterize exactly the existence of a right background. Two distinct compatible cyclic signatures exclude every positive-width instance of the sponsor's cyclic strip certificate, including arbitrary warmups and positive powers of the wall. This is an obstruction to that certificate method. It does not establish that these wall words are excluded from the singleton center.
+
+The independent finite calculation compares the ternary predecessor graph with a binary pair predecessor graph. It checks the number of physical backgrounds for each of the 4094 complete wall words through period 11 and compares every cycle length in both constructions. See `finite-witnesses.json` and `compare-witnesses.mjs`. The proposed Lean source awaits its own checker result.
