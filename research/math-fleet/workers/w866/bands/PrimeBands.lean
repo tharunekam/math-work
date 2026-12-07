@@ -37,7 +37,7 @@ private theorem before_band {p : ℕ} (hp : 0 < p) :
   obtain ⟨t,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hp.ne'
   have sq : t^2 + (t+1) ≤ (t+1)^2 := by nlinarith
   have hd := Nat.div_le_self (t+1) 2
-  simp only [Nat.succ_sub_one]
+  change t^2 ≤ (t+1)^2-(t+1)/2
   omega
 
 theorem bands_disjoint {p q s : ℕ} (hs : 4 ≤ s) (hp : 0 < p) (hq : 0 < q) (hne : p ≠ q) :
@@ -110,7 +110,7 @@ theorem one_band_mass {h : ℕ → ℕ} (mono : Monotone h) {p s : ℕ}
         exact_mod_cast up
   calc
     1/(p : ℝ) ≤ (2*(s : ℝ))*(((p/s : ℕ) : ℝ)*(1/(p : ℝ)^2)) := by
-      field_simp <;> nlinarith
+      field_simp; nlinarith
     _ ≤ _ := mul_le_mul_of_nonneg_left sumLow (by positivity)
 
 /-- Physical interval lengths are counted once, even when many prime orders are used. -/
@@ -137,7 +137,7 @@ theorem not_summable_band_weight {h : ℕ → ℕ} (mono : Monotone h) (s : ℕ)
   intro summable
   let w := surplusWeight h (5/4-1/(s : ℝ))
   apply Nat.Primes.not_summable_one_div
-  apply Real.summable_of_sum_le (c := (s : ℝ) + 2*s * ∑' n, w n) (fun _ => by positivity)
+  apply summable_of_sum_le (c := (s : ℝ) + 2*s * ∑' n, w n) (fun _ => by positivity)
   intro P
   let small := P.filter (fun p : Nat.Primes => p.val < s)
   let large := P.filter (fun p : Nat.Primes => s ≤ p.val)

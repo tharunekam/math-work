@@ -30,8 +30,11 @@ private theorem step (F : ℕ → ℕ) {n : ℕ} (hn : 0 < n) :
       unfold normalizedSize
       push_cast
       field_simp [hn'] <;> ring
-    _ ≤ _ := add_le_add_right
-      (div_le_div_of_nonneg_right (le_max_right 0 _) (Nat.cast_nonneg n)) _
+    _ ≤ _ := by
+      unfold lossRate
+      exact add_le_add
+        (div_le_div_of_nonneg_right (le_max_right (0 : ℝ) _)
+          (show 0 ≤ (n : ℝ) by exact Nat.cast_nonneg n)) le_rfl
 
 /-- The losses on a finite doubling orbit pay for the fall in normalized size. -/
 theorem telescope (F : ℕ → ℕ) {m : ℕ} (hm : 0 < m) (k : ℕ) :
@@ -59,7 +62,7 @@ theorem orbit_at_scale {F : ℕ → ℕ}
   have hs : Real.sqrt (n : ℝ) ≤ (B : ℝ)/4 := by
     have hsq : (n : ℝ) ≤ ((B : ℝ)/4)^2 := by
       rw [hx]
-      nlinarith [mul_nonneg (Nat.cast_nonneg (R := ℝ) B) (sub_nonneg.mpr bp')]
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) B) (sub_nonneg.mpr bp')]
     calc
       _ ≤ Real.sqrt (((B : ℝ)/4)^2) := Real.sqrt_le_sqrt hsq
       _ = _ := Real.sqrt_sq (by positivity)
@@ -115,6 +118,7 @@ private theorem primeRay_injective : Function.Injective primeRay := by
 
 /-- Primes up to X already force their harmonic mass of losses at indices
 strictly below 16X². Distinct prime rays are charged only once. -/
+set_option maxHeartbeats 2000000 in
 theorem finite_prime_mass {F : ℕ → ℕ}
     (upper : ∀ n : ℕ, (F n : ℝ) ≤ n + Real.sqrt n + 1)
     (surplus : ∀ p : ℕ, p.Prime → p+1 ≤ F p)
