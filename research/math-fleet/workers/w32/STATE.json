@@ -4,8 +4,8 @@
   "branch": "research/math-fleet/w32",
   "target": "Erdos661.erdos_661",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-07T18:08:00Z",
-  "run_id": "lts-w32-20261207t175638z",
+  "updated_at": "2026-12-07T18:57:00Z",
+  "run_id": "lts-w32-20261207t184705z",
   "packet": "research/math-fleet/workers/w32/runs/20261204t184232z",
   "pr": null,
   "full_root_accepted": false,
@@ -15,11 +15,11 @@
   "candidate_helper": "496 research declarations (486 verified + 10 elementary extensions)",
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_toolchain": "leanprover/lean4:v4.33.1",
-  "next_step": "Investigate rank<=2 (rational/quadratic) exceptional multipliers with genuine small palettes or genuinely distinct coordinate families; avoid repeating generic CRT constructions. Recheck queued checker and recover older archives.",
+  "next_step": "Investigate rank-two rational-metric degeneration and high-column-count sparse masks beyond the parabola energy threshold; prioritize actual palette savings rather than additional CRT coverage. Reconcile 496 checker and outstanding archive transfers.",
   "submission_eligible": false,
   "helper_workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47706828475",
   "helper_source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
-  "previous_run_result": "MONOCHROMATIC_REPLICAS_RANK_THREE_AND_ARBITRARY_SPARSE_MASK_OBSTRUCTION",
+  "previous_run_result": "RANK_TWO_QUADRATIC_PARABOLA_ENERGY_AND_QUADRATIC_CRT",
   "pending_extensions": [
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t135533z/shared-endpoint-extension.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261206t144916z/closed-biclique-extension.lean",
@@ -40,7 +40,8 @@
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t125440z/ResidueMultiplicity.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t145112z/DispersionTriple.lean",
     "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t164810z/ShellRows.lean",
-    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t175638z/MonochromaticReplicas.lean"
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t175638z/MonochromaticReplicas.lean",
+    "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t184705z/QuadraticParabolas.lean"
   ],
   "helper_verified_commit": "a0e4b2b298481545e6a729a2ad53e4bbae106b14",
   "helper_verified_declarations": 486,
@@ -270,7 +271,11 @@
     "monochromatic_replica_generic": "ORDINARY_PROOF_EXACT_GENERIC_PALETTE_AND_DENOMINATOR_ONE_GAUSSIAN_CRT_ALL_MIXED_PAIRS",
     "replica_rank_three": "ORDINARY_PROOF_N_OVER_TWO_FULL_REPLICAS_N_OVER_FOUR_ARBITRARY_RATIONAL_MASKS_AT_TWO_OR_MORE_ROWS",
     "replica_exceptional_norm": "ORDINARY_PROOF_NECESSARY_RATIONAL_SUM_OF_TWO_SQUARES_FOR_DISTINCT_MATRIX_COLLISION_WITH_SHARP_TWO_FIBER",
-    "replica_compact_and_crt_audit": "EXACT_27576_BOUNDED_CONFIGURATIONS_8_PRIMITIVE_MULTIBLOCK_CONFIGURATIONS_AND_1920_SYMBOLIC_PALETTES"
+    "replica_compact_and_crt_audit": "EXACT_27576_BOUNDED_CONFIGURATIONS_8_PRIMITIVE_MULTIBLOCK_CONFIGURATIONS_AND_1920_SYMBOLIC_PALETTES",
+    "quadratic_replica_parabola_energy": "ORDINARY_PROOF_ACTUAL_PINNED_K_GE_N_SQUARED_OVER_C_N_PLUS_2_M_M_MINUS_ONE_UNIFORM_RANK_TWO",
+    "quadratic_replica_sparse_columns": "ORDINARY_PROOF_EXCLUDES_L_O_SQRT_N_LOG_N_QUARTER_UNLESS_RATIONAL_METRIC_DEGENERATION",
+    "quadratic_crt": "ORDINARY_PROOF_PRIMITIVE_IDEAL_COMPLETE_ALGEBRAIC_COEFFICIENT_COVER_WITH_FOUR_EXACT_DIRECT_RECOUNTS_NO_ASYMPTOTIC_GAIN",
+    "quadratic_parameter_scan": "18000_BOUNDED_CONFIGURATIONS_ALL_INDEPENDENTLY_REPRODUCED_5000_SPARSE_ENERGY_TESTS"
   },
   "last_rejected_run": "https://github.com/tharunekam/math-work/actions/runs/47669561595",
   "helper_verified_source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
@@ -285,7 +290,7 @@
   "helper_candidate_declarations": 496,
   "helper_candidate_main_theorem": "Fleet661.line_translation_gap",
   "pending_research_status": "QUEUED_ARTIFACT_FREE",
-  "ownership_generation": 59,
+  "ownership_generation": 60,
   "helper_candidate_sha256": "5e76e80b5c4ec35fb9ef4c6fc27e7223ccd8bfef8d330cb3bc0c922c2f07113b",
   "pending_research_source_sha256": "5e76e80b5c4ec35fb9ef4c6fc27e7223ccd8bfef8d330cb3bc0c922c2f07113b",
   "superseded_digest_check": "https://github.com/tharunekam/math-work/actions/runs/47497081544 (queued at observation; manifest retained prior digest; superseded by corrected source-bound check)",
@@ -293,9 +298,9 @@
   "pending_research_run": "https://github.com/tharunekam/math-work/actions/runs/47734324712",
   "pending_research_commit": "e3ac7f2b94a24a8d37685ac413f6bde186d8938b",
   "latest_research_checkpoint": {
-    "commit": "5a6a737f3b5f5fcd5831099b997198401d2f627f",
-    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t175638z/REVIEW.md",
-    "generation": 59
+    "commit": "f3b2f6c5fa48197d45abf520bdeb037df5eb907f",
+    "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t184705z/REVIEW.md",
+    "generation": 60
   },
   "latest_run_review": {
     "independent_human_review": false,
@@ -311,7 +316,8 @@
         "receipt_blob": "c4b7a79fc7857af4a0587156f1e0aa644db676c1",
         "artifact": 15903483359,
         "digest": "sha256:7d8ec4625036cf83985067c8b113a8fe8b50751015875db071ba6d5924fced12",
-        "expired": false
+        "expired": false,
+        "job": 145464643391
       },
       {
         "run": 47457039329,
@@ -323,7 +329,8 @@
         "receipt_blob": "1a69de7cde9a45dd439c9f6008725ac9b0a515ae",
         "artifact": 15906410567,
         "digest": "sha256:9196c54f1d11f70621c3d7cda13c06263823d2d2bf5215136c0e66f149e032d6",
-        "expired": false
+        "expired": false,
+        "job": 145472991187
       },
       {
         "run": 47706828475,
@@ -336,7 +343,8 @@
         "receipt_blob": "94b60ccb4a906dd25bde857d1aa325224c2a1e53",
         "artifact": 16017924352,
         "digest": "sha256:7240e79171b34837e0a0c18d27934fd0983c49e44a91a40555a77ac01f15eaeb",
-        "expired": false
+        "expired": false,
+        "job": 146263174395
       },
       {
         "run": 47734324712,
@@ -346,24 +354,26 @@
         "declarations": 496,
         "source_sha256": "5e76e80b5c4ec35fb9ef4c6fc27e7223ccd8bfef8d330cb3bc0c922c2f07113b",
         "source_blob": "4a87ce5f4d93402ac33824c97c6d1bdb54162dd0",
-        "artifact_count": 0
+        "artifact_count": 0,
+        "job": 146350707389
       }
     ],
-    "compact_scopes": 24,
-    "compact_configs": 27576,
-    "compact_independent_mixed_pair_evaluations": 19402656,
-    "crt_scopes": 8,
-    "crt_mixed_pairs": 1273,
-    "crt_pair_block_checks": 3414,
-    "crt_allocated_primes": 1612,
-    "max_strict_relative_height_power": 1035,
-    "symbolic_identities": 3,
-    "algebraic_label_evaluations": 114372,
-    "genuine_double_fibers": 126,
-    "arbitrary_sparse_masks": 640,
-    "arbitrary_complete_palettes": 1920,
-    "arbitrary_mixed_pair_evaluations": 2095104,
-    "pending_api": "unavailable via web and local DNS",
+    "compact_scopes": 10,
+    "compact_configurations": 18000,
+    "compact_label_evaluations": 3130200,
+    "independent_complete_mixed_pair_evaluations": 31219200,
+    "crt_scopes": 4,
+    "crt_mixed_pairs": 800,
+    "crt_allocated_prime_occurrences": 707,
+    "crt_pair_block_checks": 2544,
+    "crt_assigned_prime_pair_checks": 2628,
+    "max_strict_relative_height_power": 922,
+    "sparse_energy_scopes": 5000,
+    "sparse_pinned_points": 1975681,
+    "sparse_group_pair_checks": 1176789,
+    "max_identical_parabola_columns": 4,
+    "max_distinct_parabola_intersections": 2,
+    "pending_api": "unavailable",
     "site_agents_visible": 0
   },
   "standalone_uncompiled_extensions": [
@@ -520,6 +530,18 @@
         "Fleet661.replica_convex_det",
         "Fleet661.replica_same_sign_label"
       ]
+    },
+    {
+      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t184705z/QuadraticParabolas.lean",
+      "declarations": [
+        "Fleet661.quadratic_replica_expand",
+        "Fleet661.quadratic_replica_parabola",
+        "Fleet661.quadratic_replica_coeff_identity",
+        "Fleet661.quadratic_replica_same_parabola_xsq",
+        "Fleet661.quadratic_replica_same_parabola_xy",
+        "Fleet661.quadratic_replica_three_roots",
+        "Fleet661.quadratic_replica_crt_zero"
+      ]
     }
   ],
   "standalone_extensions_after_468": [
@@ -534,127 +556,133 @@
   ],
   "last_warning_receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/checks/run-47595528324/research-receipt.json",
   "latest_continuation": {
-    "run_id": "lts-w32-20261207t164810z",
-    "generation": 58,
+    "run_id": "lts-w32-20261207t184705z",
+    "generation": 60,
     "kind": "research_only",
     "target": "Erdos661.erdos_661",
     "root_accepted": false,
-    "acquire_commit": "0bad2e1ccc0b06e4090c018d05f572dc6ef7c935",
-    "heartbeat_commit": "1b5e6dc6b44dbf547ae2fd1f9fbc832f905946b1",
-    "last_confirmed_expiry": "2026-12-07T18:29:32Z",
-    "prior_head": "12368e39df61f141d1da21117d6f8a12a6370c10",
+    "acquire_commit": "e8dcb15a568b34f9eae58eb891b41d0de693203a",
+    "prior_head": "f282fc9f954f6c64ccb3835f9c93f3e7b30298f3",
     "commits": [
-      "e1ad463b44bd3832394ce1e82f56f0835ac25207",
-      "c08cdc9d0fa05b8c0d5c393a136b8c250677bc04",
-      "4055a79fc943609a24f644f4b92f22c79f6dee08"
+      "fe876af602933177221c38a04370794c8b9c0e6e",
+      "41273de3fadd5d5cb39c4f82d64d255fd15fc177",
+      "13680ee57a88cc2c0d4484c9432c035065820fed",
+      "ede8bc1a6dd864d880d4d80192097a7261d22c8d",
+      "681aad4dc238ae0eae669f10fe29dbe6feb88bd2",
+      "f3b2f6c5fa48197d45abf520bdeb037df5eb907f"
     ],
     "results": {
-      "denominator_obstruction": "ordinary proof Q^2 divides row square difference, actual fiber bound, genuine sharp example and odd prime-power refinement",
-      "direct_gaussian_crt": "ordinary proof of arbitrary many separated blocks, unbounded common-circle multiplicities, primitive balance, relative height O(q^k/sqrt(P)+r/P), actual central-target palette 1+m(r-2) for q>2(r-1)",
-      "scopes": 5,
-      "complete_mixed_pairs": 11486,
-      "pair_block_checks": 38814,
-      "allocated_prime_checks": 1114,
-      "pinned_same_row_pairs": 380,
-      "max_common_circle_multiplicity": 32,
-      "largest_strict_ratio_power": 892,
-      "independent_shell_groups": 4747,
-      "nonzero_row_labels": 486900,
-      "actual_collision_pairs": 10086,
-      "large_prime_power_unit_tests": 107122,
-      "cube_counterexample_denominators": 6,
-      "independent_python_json_blob": "53e75901a62ae9c439a5053d07202bea27da0f66",
-      "independent_python_source_expected_blob": "2989b3c501ba1debe6d84cde2abdfd63a2fb1804"
+      "compact_scopes": 10,
+      "compact_configurations": 18000,
+      "compact_label_evaluations": 3130200,
+      "independent_complete_mixed_pair_evaluations": 31219200,
+      "crt_scopes": 4,
+      "crt_mixed_pairs": 800,
+      "crt_allocated_prime_occurrences": 707,
+      "crt_pair_block_checks": 2544,
+      "crt_assigned_prime_pair_checks": 2628,
+      "max_strict_relative_height_power": 922,
+      "sparse_energy_scopes": 5000,
+      "sparse_pinned_points": 1975681,
+      "sparse_group_pair_checks": 1176789,
+      "max_identical_parabola_columns": 4,
+      "max_distinct_parabola_intersections": 2
+    },
+    "files": {
+      "QUADRATIC-PARABOLAS.md": "fae4a60efe06ad6aabb0600ce959a6935525f5d8",
+      "quadratic-scan.js": "63ea798fd5e741c7ed4de69bb52993266c83bf2d",
+      "quadratic-scan.json": "9302688bbb9c1df6d2b47522717a24a04694a02f",
+      "quadratic-crt.js": "f4f5ca091bee1e7db57ed839618ef48b829a7d14",
+      "quadratic-crt.json": "d5fb86160250543f9a32e639fcd151781ba41399",
+      "independent-audit.js": "d9e65f5636024d9c01f7a71291551eb76632dd3b",
+      "independent-audit.json": "03d7d52c37b1eda55c1967cb2e29bf3dc6073c32",
+      "QuadraticParabolas.lean": "8872ab50e6228bf47fdbd2328e0eae0359c215a9",
+      "REVIEW.md": "ec7849be5deffb323d06f5b23af176bf280e3c0a",
+      "energy-audit.js": "5786dbd3de06e6cac5d575de536baa0d5f6a5c4d",
+      "energy-audit.json": "498fc773268f3eae7e934bbf8ddbf1b5a7703ea5"
     },
     "checker_observations": [
       {
         "run": 47454568642,
-        "job": 145464643391,
         "status": "completed",
         "conclusion": "success",
-        "declarations": 361,
         "head": "d011f2663364b9e1d7e2d780eaaf12b655f57052",
+        "declarations": 361,
         "source_sha256": "953d3b00e4349cb3f0aa4263de059badac1b75666c11bd7a756e89cef3896029",
+        "receipt_blob": "c4b7a79fc7857af4a0587156f1e0aa644db676c1",
         "artifact": 15903483359,
         "digest": "sha256:7d8ec4625036cf83985067c8b113a8fe8b50751015875db071ba6d5924fced12",
-        "expired": false
+        "expired": false,
+        "job": 145464643391
       },
       {
         "run": 47457039329,
-        "job": 145472991187,
         "status": "completed",
         "conclusion": "success",
-        "declarations": 373,
         "head": "e3ba264d4658c98e034f034ea28789bb2c4ca6e6",
+        "declarations": 373,
         "source_sha256": "d296d28c558a7bdbec50e70008184ddca5b217098c583337ef2fa8052a3a2c05",
+        "receipt_blob": "1a69de7cde9a45dd439c9f6008725ac9b0a515ae",
         "artifact": 15906410567,
         "digest": "sha256:9196c54f1d11f70621c3d7cda13c06263823d2d2bf5215136c0e66f149e032d6",
-        "expired": false
+        "expired": false,
+        "job": 145472991187
       },
       {
         "run": 47706828475,
-        "job": 146263174395,
         "status": "completed",
         "conclusion": "success",
-        "declarations": 486,
         "head": "a0e4b2b298481545e6a729a2ad53e4bbae106b14",
+        "declarations": 486,
         "source_sha256": "8e2d8910e8662c06afb4a388ee3c1df0a2e17e11244aee0f24d5200f9015a28a",
         "source_blob": "917c39e5425292a56045a7ea0e3dc858b0b1edd4",
-        "manifest_blob": "62d58e71e0a70056c1760c27b0183112c552bf90",
         "receipt_blob": "94b60ccb4a906dd25bde857d1aa325224c2a1e53",
         "artifact": 16017924352,
         "digest": "sha256:7240e79171b34837e0a0c18d27934fd0983c49e44a91a40555a77ac01f15eaeb",
-        "expired": false
+        "expired": false,
+        "job": 146263174395
       },
       {
         "run": 47734324712,
-        "job": 146350707389,
         "status": "queued",
         "conclusion": null,
-        "declarations": 496,
         "head": "e3ac7f2b94a24a8d37685ac413f6bde186d8938b",
+        "declarations": 496,
         "source_sha256": "5e76e80b5c4ec35fb9ef4c6fc27e7223ccd8bfef8d330cb3bc0c922c2f07113b",
         "source_blob": "4a87ce5f4d93402ac33824c97c6d1bdb54162dd0",
-        "manifest_blob": "4a2fc65371effbea72a65c6a3c9f7f18251d5e50",
-        "artifact_count": 0
+        "artifact_count": 0,
+        "job": 146350707389
       }
     ],
-    "recovery_archives": [
-      {
-        "name": "w32-lts-20261207t094737z-recovery.zip",
-        "sha256": "51821fa3c7d33170ec2ef5b70d166c0318b2a6c7b59989c43f34123fe3e79d11",
-        "manifest_entries": 5,
-        "verified": true,
-        "transfer": "already committed generation 55"
-      },
-      {
-        "name": "w32-lts-20261207t125440z-recovery.zip",
-        "sha256": "d9b9440bf5af706b274fb15f0b9b6b0de08b8c39916c529fd884f591217406bc",
-        "manifest_entries": 9,
-        "verified": true,
-        "transfer": "pending exact archive bytes; primary research committed"
-      },
-      {
-        "name": "w32-lts-20261207t145112z-recovery.zip",
-        "sha256": "27e3bb75447f6aae68e626d0aeff68a64a611ca29e3af2b1c695e6b6ada53bef",
-        "manifest_entries": 8,
-        "verified": true,
-        "transfer": "pending exact archive bytes; primary research committed"
-      }
-    ],
+    "lean_pins": {
+      "lean": "leanprover/lean4:v4.33.1",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
     "standalone_lean": {
-      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t164810z/ShellRows.lean",
-      "declarations": 4,
+      "path": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261207t184705z/QuadraticParabolas.lean",
+      "declarations": [
+        "Fleet661.quadratic_replica_expand",
+        "Fleet661.quadratic_replica_parabola",
+        "Fleet661.quadratic_replica_coeff_identity",
+        "Fleet661.quadratic_replica_same_parabola_xsq",
+        "Fleet661.quadratic_replica_same_parabola_xy",
+        "Fleet661.quadratic_replica_three_roots",
+        "Fleet661.quadratic_replica_crt_zero"
+      ],
       "status": "uncompiled"
     },
-    "site": "Public target open, zero visible agents; pending earliest endpoint inaccessible via web, curl DNS fails. No site lease obtained.",
+    "site": "Public page open, zero displayed agents; pending API unavailable. Exact upstream root path 404. No live site lease or filing.",
     "root_filing": "none",
     "limitations": [
-      "No local Lean or lake; no official checker verdict. Existing 496 research checker queued and artifact-free.",
-      "Ordinary proof and same-worker independent exact implementation, no independent human review.",
-      "Previous two recovery ZIPs verified locally but exact bytes not yet transferred.",
-      "Exact root remains open; no publication or new assignment."
-    ]
+      "Research only: same-worker independent direct-coordinate enumeration and algebra review, not independent human review.",
+      "No local Lean/lake; 496 checker still queued with no artifacts, 486 baseline successful. Seven new Lean interfaces uncompiled.",
+      "Two older recovery archives have verified ZIP and manifest hashes (9+8 entries); exact transfer outstanding; primary research already committed.",
+      "Bounded choices of parameters, prime allocations, and seeded sparse masks selected by worker; not unrestricted real optimization. CRT distances lie in Z[sqrt(D)], not necessarily in Z.",
+      "Initial tree object was created but commit request used wrong argument key; corrected before any ref change.",
+      "No exact balanced root proof, site ownership or upstream filing."
+    ],
+    "next": "Investigate rank-two rational-metric degeneration and high-column-count sparse masks beyond the parabola energy threshold; prioritize actual palette savings rather than additional CRT coverage. Reconcile 496 checker and outstanding archive transfers."
   },
   "candidate_source_sha256": "5e76e80b5c4ec35fb9ef4c6fc27e7223ccd8bfef8d330cb3bc0c922c2f07113b",
   "candidate_helper_commit": "e3ac7f2b94a24a8d37685ac413f6bde186d8938b",
