@@ -1,0 +1,79 @@
+name: Verify sharp nine-site Euclidean spectrum and ternary Gram obstruction
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths: [.github/workflows/w50-nine-dyadic-sharp.yml]
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    timeout-minutes: 100
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd2114a9527b27e4a950710d2a00e04ae5a3691a
+          path: fleet
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the official compiler release digest and install stock Lean
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $archive = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $releaseHash = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($releaseHash -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release digest mismatch" }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $bin = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows/bin"
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Append
+          & (Join-Path $bin "lean.exe") --version
+      - name: Recompute the complete 36-edge Euclidean profiles at 128 outer radii
+        shell: pwsh
+        run: |
+          $packet = Join-Path $env:GITHUB_WORKSPACE "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          $actual = python (Join-Path $packet "checks/check_nine_dyadic_sharpness.py") --max-index 128
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $expected = Get-Content (Join-Path $packet "checks/nine-dyadic-sharpness-census.json")
+          if (Compare-Object $actual $expected) { throw "nine-site census mismatch" }
+      - name: Check the two original Init modules before loading geometry
+        shell: pwsh
+        run: |
+          $build = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP "nine-finite")
+          Set-Location $build
+          $env:NINE_PHASE = "finite"
+          python (Join-Path $env:GITHUB_WORKSPACE "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_nine_dyadic_kernel.py")
+          exit $LASTEXITCODE
+      - name: Restore the pinned Mathlib dependency closure
+        shell: pwsh
+        working-directory: formal
+        run: |
+          git config --global core.longpaths true
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.NumberTheory.Real.Irrational Mathlib.Algebra.Ring.Hom.Defs Mathlib.Data.Real.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $mathlib = git -C .lake/packages/mathlib rev-parse HEAD
+          if ($mathlib -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Mathlib checkout changed" }
+      - name: Check the complete geometric table, actual unordered pair counts and residue obstruction
+        shell: pwsh
+        working-directory: formal
+        run: |
+          $env:NINE_PHASE = "geometry"
+          lake env python (Join-Path $env:GITHUB_WORKSPACE "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_nine_dyadic_kernel.py")
+          exit $LASTEXITCODE
