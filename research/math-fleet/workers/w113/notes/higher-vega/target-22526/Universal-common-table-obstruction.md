@@ -1,6 +1,6 @@
 # A coefficient obstruction on thirteen original capacity generators
 
-On U2 no single probability distribution on affine physical-half choices can have every diagonal and mixed unordered coefficient at most 1/50, even on the ten sharp generators and the three additional actual generators **45, 219 and 269**. The choices may be arbitrary real fractional halves and may be correlated across all generators. The obstruction concerns the coefficient rule. It is compatible with sparse halves and with proofs by signed squares, further subdivision or other valid quadratic inequalities.
+On U2 no single probability distribution on affine physical-half choices can have every diagonal and mixed unordered coefficient at most 1/50, even on the ten sharp generators and the three additional actual generators **45, 219 and 269**. The choices may be arbitrary real fractional halves and may be correlated across all generators. The six required coefficients include only sharp–sharp, sharp–other and other diagonal terms. The companion finite minimax theorem shows that a single random affine witness on this whole hull fails even if its expected quadratic energy is checked directly. Region-dependent choices and sparse-half existence remain available.
 
 ## Reduction of arbitrary correlated real choices
 
