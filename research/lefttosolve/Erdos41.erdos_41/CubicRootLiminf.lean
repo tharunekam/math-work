@@ -36,7 +36,7 @@ theorem bound (count : Nat → Nat) (p q : Nat) (pp : 0 < p)
     obtain ⟨N, le, strict⟩ := low (n + 1)
     exact ⟨N, Nat.le_of_lt le,
       ratio _ N p q (Nat.lt_of_lt_of_le (Nat.zero_lt_succ n) le) pp strict.le⟩
-  · refine ⟨0, Filter.Eventually.of_forall (fun N => ?_)⟩
+  · refine ⟨0, Filter.eventually_map.mpr (Filter.Eventually.of_forall (fun N => ?_))⟩
     exact div_nonneg (Nat.cast_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)
 
 end Erdos41.CubicRootLiminf

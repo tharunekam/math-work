@@ -1,5 +1,6 @@
 module
 prelude
+public import Init.Data.List.Pairwise
 public import Init.Data.List.Perm
 public import Init.Data.List.Lemmas
 public import Init.Data.Int.Order
@@ -30,19 +31,10 @@ def EdgeTag {σ : Type} (rows : List (Record σ)) : Prop :=
 private theorem nodup_image {α β : Type} (f : α → β) (rows : List α)
     (distinct : rows.Nodup)
     (inj : ∀ r ∈ rows, ∀ s ∈ rows, f r = f s → r = s) : (rows.map f).Nodup := by
-  induction rows with
-  | nil => exact List.nodup_nil
-  | cons a l ih =>
-    obtain ⟨fresh, tail⟩ := List.nodup_cons.mp distinct
-    apply List.nodup_cons.mpr
-    constructor
-    · intro mem
-      obtain ⟨b, hb, eq⟩ := List.mem_map.mp mem
-      have same := inj b (List.mem_cons_of_mem _ hb) a List.mem_cons_self eq
-      exact fresh (same ▸ hb)
-    · apply ih tail
-      intro r hr s hs
-      exact inj r (List.mem_cons_of_mem _ hr) s (List.mem_cons_of_mem _ hs)
+  apply List.pairwise_map.mpr
+  apply List.Pairwise.imp_of_mem _ distinct
+  intro r s hr hs different equal
+  exact different (inj r hr s hs equal)
 
 private theorem card_image {α β : Type} (rows : List α) (palette : List β) (f : α → β)
     (distinct : rows.Nodup) (land : ∀ r ∈ rows, f r ∈ palette)
