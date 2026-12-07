@@ -10,13 +10,13 @@
   "remaining_root_goals": 1,
   "official_checked": false,
   "ready_for_publish": false,
-  "updated_at": "2026-12-06T23:15:16.668646+00:00",
+  "updated_at": "2026-12-07 00:24:04 UTC",
   "predecessor": {
     "worker": "w41",
     "worker_commit": "161cb79e71fd63fb864c3c93bf0600bb1512dfc4",
     "registry_checkpoint": "1f7bfb82a03dff3b7088fd9f03f7867f47ef61ff"
   },
-  "research_commit": "1ddbb4a70a5c066baf5f5c34fdb4a9c7c735af3c",
+  "research_commit": "3545d5e3a43f876c3230f4a919f95641e5a2dae5",
   "original_statement": "There are positive c and a constant C such that R(C4, K_n) ≤ C n^(2-c) for every n ≥ 1.",
   "hand_proofs": {
     "research/anticomplete-packing.md": "For independence number a and maximum anticomplete pentagon packing b, the order is at most 400b² + 4a(floor(sqrt(2a−1))+2).",
@@ -25,7 +25,11 @@
     "research/packing-obstruction.md": "Maximum independent sets of the intact projective-plane lift are indexed by independent subsets of C5. Arbitrary deletions of point vertices remove exactly the choices using hit layers.",
     "research/local-sharpness.md": "Connected triangle-free, C4-free examples attain the packed-position load b^(1/3)D^(2/3) up to absolute constants.",
     "research/fixed-deficit.md": "For triangle-free C4-free graphs with a packing of b pairwise anticomplete pentagons and any fixed D=a−2b≥2, the maximum order outside the packing is Θ_D(b^(1/3)). Examples realize all sufficiently large b, even with a maximum packing and connectedness. Exact outside maxima are 0 and 2 for D=0 and D=1, respectively.",
-    "research/balanced-packing.md": "For every rational r>2 and fixed ε>0, the uniform order problem with exponent s is equivalent, up to its constant, to the same problem on 2-connected graphs with a=rb and Δ≤εa. The construction embeds the input as an induced subgraph. At r=4 one can take α(H)=12a, b(H)=3a, and |H|=|G|+25a−b."
+    "research/balanced-packing.md": "For every rational r>2 and fixed ε>0, the uniform order problem with exponent s is equivalent, up to its constant, to the same problem on 2-connected graphs with a=rb and Δ≤εa. The construction embeds the input as an induced subgraph. At r=4 one can take α(H)=12a, b(H)=3a, and |H|=|G|+25a−b.",
+    "research/sqrt-minimum-degree.md": "A fixed subquadratic order bound at any rational ratio α/b>2, with 2-connectivity, minimum degree c√α and maximum degree εα, suffices for the original Ramsey bound. Individual low-degree peeling costs O(α^(3/2)/log(2α)).",
+    "research/high-connectivity.md": "The transfer allows any fixed vertex connectivity at square-root minimum degree, or log₂ α connectivity at minimum degree c√α/log α, with a polylogarithmic loss in the independence parameter in the latter case.",
+    "research/pentagon-count.md": "At n≥65536α^(3/2), the number of unoriented pentagons is at least 2^(−59)(n/α)^5 log₂(n/α)^4 log₂(n²/α³). A polynomial deficit from n^(5/2) pentagons supplies a fixed subquadratic order exponent. When η≥5/6 and C₅≤Kn^(5/2−η), n≤max{2²⁵,(2⁶⁷K)^(3/10)}·a^(3/2)/log₂(2a) for every a≥1.",
+    "research/affine-pentagons.md": "q² affine pentagons with h abscissas have α=2q²+3hq; there are five extremizers for h<q and eleven for h=q."
   },
   "finite_verification": {
     "command": "python3 -I verify_plane.py",
@@ -82,13 +86,76 @@
         "conclusion": null,
         "url": "https://github.com/tharunekam/math-work/actions/runs/47714022907",
         "created_at": "2026-12-06T23:05:11Z"
+      },
+      {
+        "run_id": 47715294645,
+        "job_id": 146290027660,
+        "kind": "receipt collector",
+        "status": "queued"
+      },
+      {
+        "run_id": 47718268470,
+        "job_id": 146299606079,
+        "kind": "pinned affine checker",
+        "status": "queued"
+      },
+      {
+        "run_id": 47720976280,
+        "job_id": 146308320029,
+        "kind": "pinned repaired packing checker",
+        "status": "queued",
+        "head_sha": "33b818e5154749bbec9cb22b510e5b534b674b55"
       }
     ],
     "combined_workflow_sha256": "3e58f68e20fb711b984ac931e945dc201b23d659ddedadc58b30d7bcf05db527",
     "public_worker_axiom_audits": 22,
-    "pinned_predecessor_modules": 19
+    "pinned_predecessor_modules": 19,
+    "affine_mathlib_run": "https://github.com/tharunekam/math-work/actions/runs/47718268470",
+    "compatibility": {
+      "compiler": "4.36.0",
+      "project": "mathlib-stable",
+      "modules": [
+        "PentagonCorona",
+        "PackingLemmas",
+        "PackingCount",
+        "AffineGadgetBound"
+      ],
+      "audited_declarations": 17,
+      "errors": 0,
+      "warnings": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "repaired_commit": "33b818e5154749bbec9cb22b510e5b534b674b55",
+      "scope": "Interactive combined-source test. Upstream-pinned Mathlib CI is pending.",
+      "additional_checked": [
+        {
+          "source": "lean/DegreeTrim.lean",
+          "closure_modules": 3,
+          "compiled_input_sha256": "3480ad99313d403224f26a6b0d33946c781172dcd9fd2a3f9f3888b5e3fa8b24",
+          "errors": 0,
+          "warnings": 0,
+          "target": "Erdos159Research.card_le_twice_low_degree_card"
+        },
+        {
+          "source": "lean/AnticompleteOrder.lean",
+          "closure_modules": 16,
+          "compiled_input_sha256": "2ff91aa11a0bb9a967fde08819c3d266aaa58d619ea3c73585c0eac01fa694c5",
+          "errors": 0,
+          "warnings": 0,
+          "target": "Erdos159Research.order_le_of_anticomplete_packing_bound",
+          "public_worker_commits": [
+            "161cb79e71fd63fb864c3c93bf0600bb1512dfc4",
+            "54443d642eea24be45899081172f18af89810cdb"
+          ]
+        }
+      ]
+    },
+    "run_status_observed_at": "2026-12-07T00:19:20Z"
   },
-  "next_obligation": "Prove the subquadratic order bound for 2-connected triangle-free C4-free graphs with a=4b. The exact ratio and arbitrarily small fixed degree fraction are equivalent to the unrestricted order problem through the hand proof in research/balanced-packing.md. A polynomial restriction on b or on D=a−2b alone cannot settle this case. Resolve any actual Lean diagnostics before promoting a worker result.",
+  "next_obligation": "On the triangle-free C4-free class with logarithmic connectivity, rational packing ratio (e.g. α=4b), large minimum degree, and near-maximal pentagon density, obtain a fixed exponent saving in order; the currently proved reductions and dense-core necessity do not supply that saving. Repair actual pinned Mathlib failures, if any, as their receipts arrive.",
   "prior_submission_cleanup": "Both December 6 upstream merges #179759 and #180582 were already reconciled in math-work main commit ef791dfd84f8dd144ca50fdada8c515cfacf2455.",
   "finite_replays": [
     {
@@ -115,6 +182,22 @@
       "cases": 74,
       "result": "pass",
       "coverage": "All 65 labeled C4-free inputs on 1–4 vertices, nine additional cases testing multiple rational ratios; checks single-vertex deletions, cycles, maximum packing, and exact independence by variable elimination."
+    },
+    {
+      "source": "research/affine_replay.py",
+      "source_commit": "54443d642eea24be45899081172f18af89810cdb",
+      "sha256": "c770c2820e1034d6acbfee53c2e8b08ad2bad9ff229a505569984eb9d66ef18f",
+      "command": "python3 affine_replay.py --assembly",
+      "cases": 8,
+      "exit_code": 0,
+      "output_sha256": "6073e3e61efad23075f26e1f796a50ca28254aea72ab074c1c0826797fa43545",
+      "stdout": "name\tr\tq\th\tactual_width\tn\ta\ttrim_steps\tdiscarded\ttrimmed_components\tsingle_core_has_cut\tb0\tpart_m\torder\tC3\tC4\tC5\tpacking\talpha\tmin_degree\tmax_degree\nisolated\t5\t5\t2\t2\t1\t1\t1\t1\t0\t0\t0\t45\t265\t0\t0\t25\t25\t125\t2\t6\ntwo_pentagons\t5\t5\t2\t2\t10\t4\t0\t0\t2\t0\t2\t51\t287\t0\t0\t27\t27\t135\t2\t6\ntwo_triangles_and_edge\t7/2\t7\t2\t2\t8\t3\t1\t2\t2\t0\t0\t59\t760\t4\t0\t98\t98\t343\t2\t8\nbowtie\t5\t5\t2\t2\t5\t2\t0\t0\t1\t1\t0\t43\t266\t2\t0\t25\t25\t125\t2\t6\nfive_isolates\t9\t5\t3\t31\t5\t5\t5\t5\t0\t0\t0\t130\t460\t0\t0\t25\t25\t225\t3\t6\ntwo_petersen_and_isolate\t11/2\t7\t3\t31\t21\t9\t1\t1\t2\t0\t2\t223\t1186\t0\t0\t146\t102\t561\t3\t8\npetersen_bridge\t11/2\t7\t3\t31\t20\t8\t0\t0\t1\t1\t2\t223\t1186\t0\t0\t146\t102\t561\t3\t8\npetersen_and_path\t4\t11\t3\t31\t13\t6\t2\t3\t1\t0\t1\t143\t1066\t0\t0\t133\t122\t488\t3\t12\n",
+      "default_replay": {
+        "command": "python3 affine_replay.py",
+        "cases": 6,
+        "exit_code": 0,
+        "output_sha256": "554e3af571e283629ab1586dbbcdbadecf60b1f7e1e14e245998c27c984df73b"
+      }
     }
   ],
   "cleanup_audit": {
@@ -124,9 +207,11 @@
     "paths_checked": 32,
     "clean_apply": true,
     "requested_changes": 0,
-    "failing_status": 0
+    "failing_status": 0,
+    "latest": "verification/upstream-pr-audit-2335.json",
+    "reconciled_intermediate": 23542
   },
-  "worker_activity": "Active on the minimum-degree restriction of the exact packing-ratio reduction.",
+  "worker_activity": "Proved on the same 75-vertex graph that α=36, girth=5 and the maximum anticomplete pentagon packing is nine. Verified the general anticomplete packing order bound interactively on Mathlib 4.36.0. The exact upstream-pinned CI remains queued.",
   "receipt_collection": {
     "workflow": ".github/workflows/w877-collect.yml",
     "collector": "tools/collect_receipts.py",
@@ -134,5 +219,49 @@
     "scope": "One collection attempt for the three exact run IDs. Results are checked for up to 40 minutes once the collector gets a GitHub runner. Compilations that remain queued are reported in the collector log.",
     "verdict": "pending"
   },
-  "resume_commit": "c6a62086c9279dcb8001454adbf774316e463d0c"
+  "resume_commit": "c6a62086c9279dcb8001454adbf774316e463d0c",
+  "native_core_verification": {
+    "mode": "public Lean language server, project lean-v4.33.1, GUI diagnostics; separate from the official root checker",
+    "source_commit": "091abaf57deabe92193a1643b11cedcdb878f9a8",
+    "files": {
+      "core/SpherePentagons.lean": {
+        "named_axiom_reports": 3,
+        "axioms": [],
+        "sha256": "22d3c70994cbd4d33667b57e5b1b5191c4efa910b39e1e61ec25317047664cd9"
+      },
+      "core/AffineIncidence.lean": {
+        "sha256": "117906ba7d1fb2a68573c5a18e9dbdaf46da2f4abb599b88e3825fde5e0d584c",
+        "named_axiom_reports": 7,
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "theorem": "Erdos159Affine75.independence_number_36",
+        "statement": "The 75-vertex affine graph has an independent set of 36 vertices, and every independent set has at most 36 vertices."
+      },
+      "core/AffineShortCycles.lean": {
+        "sha256": "49a64bfa2740defafd254398678e3a89f65a46ab6df98d4103aafa55661cc250",
+        "named_axiom_reports": 9,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "result": "The same 75-vertex graph has girth 5. Every pentagon is one of nine lines. The nine marked pentagons are pairwise anticomplete, and any vertex-disjoint packing has at most nine members."
+      }
+    },
+    "errors": 0,
+    "warnings": 0,
+    "distinct_named_axiom_reports": 19,
+    "receipt": "verification/core/sphere-pentagons.json"
+  },
+  "cleanup_reconciliation": {
+    "receipt": 23542,
+    "target": "oeis-a072341.R1.H1",
+    "status": "MERGED",
+    "reconciliation_commit": "dd4e6c0971c16ad1b6c2c250cdfc72ec5d0a8aa0",
+    "upstream_commit": "fc5f8d9ec904f4a85e16518c69d23bfb4e7f24f2",
+    "scope": "An intermediate statement from W01."
+  },
+  "background_recovery": "W877 is included in the existing hourly Solve and publish verified Lean problems task after exclusive handoff. The scheduler has separately assigned higher-priority work."
 }
