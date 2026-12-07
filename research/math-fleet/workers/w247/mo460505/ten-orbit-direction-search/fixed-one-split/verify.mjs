@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
 function c10PairTables(special){const sumB=special?4:3,internal=special?4:2,cap=special?3:2,V=[];for(let a=0;a<=cap;a++)for(let b=0;b<=cap;b++)V.push([a,b]);function enumerate(n,s){const out=[];function rec(k,lo,as,bs,ia,ib,dot,R){if(k===n){if(as===s&&bs===s)out.push({rows:R,ia,ib,dot});return;}for(let j=lo;j<V.length;j++){const [a,b]=V[j],x=ia+a*(a-1)/2,y=ib+b*(b-1)/2,z=dot+a*b;if(as+a>s||bs+b>s||x>internal||y>internal||z>8)continue;if(as+a+cap*(n-1-k)<s||bs+b+cap*(n-1-k)<s)continue;rec(k+1,j,as+a,bs+b,x,y,z,[...R,V[j]]);}}rec(0,0,0,0,0,0,0,[]);return out;}const pure=enumerate(8,8),mix=enumerate(4,sumB),tab=new Map;for(let r of mix){let k=r.ia+','+r.ib+','+r.dot,ls=tab.get(k);if(!ls)tab.set(k,ls=[]);ls.push(r);}const all=[],seen=new Set;for(let r of pure)for(let s of tab.get((internal-r.ia)+','+(internal-r.ib)+','+(8-r.dot))||[]){const full=[...r.rows,...s.rows],code=(p)=>[full.slice(0,8),full.slice(8)].map(rows=>rows.map(([a,b])=>p?''+b+a:''+a+b).sort().join('/')).join(';'),k=code(0)<code(1)?code(0):code(1);if(!seen.has(k)){seen.add(k);all.push(k.split(/[;/]/).map(s=>Array.from(s).map(Number)));}}return{pure:pure.length,mix:mix.length,all};}
@@ -29,6 +30,9 @@ function decorateC10(M,S,X,all=true){const P=[],K=[];const rows=M.map((q,r)=>q.f
 function quadrangles(D){const N=143,I=new Int16Array(N*N).fill(-1),sts=D.map(q=>new Set(q)),point=Array(66).fill(0),block=Array(N).fill(0);for(let i=0;i<N;i++)for(let j=0;j<i;j++){let x=D[i].find(x=>sts[j].has(x));if(x!==undefined)I[i*N+j]=x;}let n=0;for(let i=0;i<N;i++)for(let j=0;j<i;j++){let a=I[N*i+j];if(a<0)continue;for(let k=0;k<j;k++){let b=I[N*i+k],c=I[N*j+k];if(b<0||c<0||a===b)continue;for(let l=0;l<k;l++){let d=I[N*i+l],e=I[N*j+l],f=I[N*k+l];if(d<0||e<0||f<0||d===e||d===f||e===f||d===a||d===b||e===c)continue;n++;for(let x of [a,b,c,d,e,f])point[x]++;for(let x of [i,j,k,l])block[x]++;}}}return{n,point,block};}
 
 function iso(D,E,all=false){const Q=quadrangles,sig=D=>{const q=Q(D);return [...q.point.map(x=>'p'+x),...q.block.map(x=>'b'+x)];},edges=D=>{const a=Array.from({length:209},()=>[]);D.forEach((r,j)=>{for(const x of r){a[x].push(66+j);a[66+j].push(x);}});return a;};const adj=[edges(D),edges(E)],color=(c)=>{let m=new Map;return c.map(v=>v.map(x=>{if(!m.has(x))m.set(x,m.size);return m.get(x);}));};let init=color([sig(D),sig(E)]),nodes=0,solutions=[];function rec(C){nodes++;let old=-1,classes;while(true){const n=Math.max(...C.flat())+1;classes=C.map(q=>{let s=Array.from({length:n},()=>[]);for(let i=0;i<209;i++)s[q[i]].push(i);return s;});if(classes[0].some((r,i)=>r.length!==classes[1][i].length))return;if(n===old)break;old=n;C=color(C.map((q,k)=>q.map((v,i)=>[v,...adj[k][i].map(x=>q[x]).sort((a,b)=>a-b)].join(','))));}let best=-1;for(let i=0;i<classes[0].length;i++)if(classes[0][i].length>1&&(best<0||classes[0][best].length>classes[0][i].length))best=i;if(best<0){const p=Array.from({length:66},(_,i)=>classes[1][C[0][i]][0]),eset=new Set(E.map(r=>r.slice().sort((a,b)=>a-b).join(',')));if(!D.every(r=>eset.has(r.map(x=>p[x]).sort((a,b)=>a-b).join(','))))throw Error('isomorphism mismatch');solutions.push(p);return;}let a=classes[0][best][0];for(let b of classes[1][best]){let next=C.map(q=>q.slice());next[0][a]=next[1][b]=classes[0].length;rec(next);if(!all&&solutions.length)break;}}rec(init);return{nodes,solutions};}
+export {c10PairTables,c10SplitMatrices,splitShapeEach,parityConstraint,actual10Search,decorateC10,iso};
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const read = p => JSON.parse(fs.readFileSync(new URL(p,import.meta.url)));
 const arg=process.argv[2];
 if(arg==='matrices'||arg==='parity'){
@@ -51,4 +55,5 @@ if(arg==='matrices'||arg==='parity'){
   });assert(!w.cut);nodes+=w.stats.nodes;
  }
  const data=[P.length,nodes,regular,phys];assert.deepEqual(data,read('./matrix-receipt.json').calibration[g]);console.log(JSON.stringify({g,data,valid}));
+}
 }
