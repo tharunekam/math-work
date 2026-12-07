@@ -1,0 +1,35 @@
+name: Verify the W402 terminal sixteen-cycles and marked root
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - 'research/math-fleet/workers/w402/sixteen-at-leaves/verify_terminals.py'
+      - '.github/workflows/w402-terminal-cycles.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w402/sixteen-at-leaves
+            research/math-fleet/workers/w402/physical-replay
+          persist-credentials: false
+      - name: Check the immutable original graphs using the pinned Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl --fail --location --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum -c -
+          tar --use-compress-program=unzstd -xf "$archive" -C "$RUNNER_TEMP"
+          python3 research/math-fleet/workers/w402/sixteen-at-leaves/verify_terminals.py "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w402-terminal-cycles-${{ github.sha }}
+          path: cycle-kernel/
+          if-no-files-found: error
