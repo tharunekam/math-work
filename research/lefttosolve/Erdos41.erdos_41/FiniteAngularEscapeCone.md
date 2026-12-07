@@ -27,5 +27,21 @@ Let f be orthogonal to a finite orthonormal family spanning V. For any complex o
 
 The right hand side uses proper complex Gaussian independence between G(f) and G_V, and E|G_V* K G_V−tr K|²=tr(K*K). This holds for non-selfadjoint K and signed linear combinations on the diagonal. The principal term contains no trace subtraction: the bounded constant vanishes at the homogeneity of the escaping arc. Approximation extends the centered quadratic map and the displayed inequality to Hilbert–Schmidt K on f^⊥. This yields the full signed test in addition to inequalities derived from nonnegative coordinate link coefficients.
 
+## A sharp spherical example with genuine abstract escaped moments
+
+For each d≥2, let U be uniform on the complex unit sphere in C^d, and let X be an independent nonnegative variable equal to 0 with probability 1/(d+1) and to d+1 otherwise. For Z=√X U, the first two moments of X are d and d(d+1), exactly the first two moments of the squared norm of a standard complex Gaussian vector G. Its third moment is d(d+1)², compared with d(d+1)(d+2) for G. The radius-direction independence of G therefore gives the exact Gaussian second and fourth moments for Z and the positive cubic defect operator 6I/(d+2) on the symmetric cubic tensor. The residual defect has the actual nonnegative spherical angular representation.
+
+The spherical example attains the largest possible total trace defect. Every law with these first two radial moments obeys E[X³]≥(E[X²])²/E[X]=d(d+1)² by Cauchy–Schwarz. Equality requires X to be constant on its positive support, hence fixes precisely the two-point radial distribution above. Take f=e_d and the standard basis of f^⊥. The link matrix (c_ijd) on the other indices is (J+I)/(d+2), since a distinct pair has Gaussian mixed moment one and a repeated pair has moment two. Its largest eigenvalue d/(d+2) tends to one. Thus the normalized link bound of one remains sharp over abstract fields obeying the full finite-dimensional escaped-moment constraint. No integer B₃ realization is claimed.
+
+In fact these distributions are genuine weak limits of laws with *exact* Gaussian balanced moments through total degree six. Set m₁=d, m₂=d(d+1), m₃=d(d+1)(d+2). For M tending to infinity put
+
+    b=(M m₂−m₃)/(M m₁−m₂),
+    p_M=(m₂−b m₁)/(M(M−b)),     p_b=(M m₁−m₂)/(b(M−b)),
+    p_0=1−p_M−p_b.
+
+For all sufficiently large M these are nonnegative probabilities on {0,b,M}. Indeed 0<b<d+1<M, p_M>0, and p_0→1/(d+1). The first and second moments are m₁,m₂ by substitution; the third is (M+b)m₂−M b m₁=m₃ because x³=(M+b)x²−M b x on this three-point support. As M→∞, b→d+1 and p_b→d/(d+1). Taking the same independent spherical direction U proves the assertion. Rare large radii carry precisely the escaped mass, uniformly in direction.
+
+The link constant also survives a no-zero-atom scalar requirement. Take a small x₀>0 and put the radius-squared variable on {x₀,x₁}, with x₁=(m₂−m₁x₀)/(m₁−x₀) and upper probability (m₁−x₀)/(x₁−x₀). Its first two moments remain exact and its third tends to the preceding minimum as x₀↓0. For d≥2 the squared modulus of every nonzero scalar projection has an absolutely continuous distribution, since a fixed projection of U has squared modulus distributed as a scaled Beta(1,d−1). This gives the same limiting sharp constant within the positive-angular-cone class with continuous scalar intensities.
+
 These are necessary representation constraints, not a realization theorem for a complete nonlinear limiting field.
 
