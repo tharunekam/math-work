@@ -2713,6 +2713,7 @@ theorem freiman_restriction_vertical_bound (A : Finset G) (hA : A.Nonempty)
 
                                                                     
                                                                     
+omit [Fintype G] in
 theorem freiman_restriction_small_difference (A : Finset G) (hA : A.Nonempty)
     (φ : G → ZMod p) (k : ℕ) (hk : 1 ≤ k) (K : ℚ≥0)
     (hsmall : ((finiteGraph A φ - finiteGraph A φ).card : ℚ≥0) ≤
