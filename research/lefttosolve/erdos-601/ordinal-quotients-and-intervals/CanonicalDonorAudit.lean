@@ -9,3 +9,5 @@ import CanonicalEHM
 #print axioms OMA.Erdos601EHM.hasPathOrIndep_of_countable_limit
 #print axioms OMA.Erdos601EHM.erdos_hajnal_milner_1970_proof
 #print axioms OMA.Erdos601EHM.typeLT_univ
+#print axioms OMA.Erdos601EHM.exists_orderIso_toType
+#print axioms OMA.Erdos601EHM.countable_toType_of_lt_omega1
