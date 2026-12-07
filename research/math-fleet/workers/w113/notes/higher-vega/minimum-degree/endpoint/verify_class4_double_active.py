@@ -52,11 +52,12 @@ def main():
     for a,b in combinations(square,2):
         sa,sb=signs[a],signs[b]
         assert (not (a&b))==(sa[0]!=sb[0] and sa[1]!=sb[1])
-    cut=F(114,125)
+    cut=F(451,500)
     def bound(c):
         c=F(c)
-        return (2-c)/8+(1-c)/2
-    assert bound(cut)==F(9,50) and bound(1)==F(1,8)
+        return (10-7*c-c*c)/16
+    assert bound(cut)<F(9,50) and bound(1)==F(1,8)
+    assert (10-16*F(9,50))==F(178,25) and 49+4*F(178,25)==F(1937,25)
     print(json.dumps({'scaled_total_mass':3,'scaled_minimum_degree':1,'coordinate_rank':rank(A),
         'disjoint_pairs':[P,Q],'central_type':S,'corner_zero_cost_orientation':signs,
         'central_scaled_threshold':str(cut),'physical_threshold':str(cut/3),
