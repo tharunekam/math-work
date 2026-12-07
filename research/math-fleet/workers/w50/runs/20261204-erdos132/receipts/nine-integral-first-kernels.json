@@ -1,0 +1,46 @@
+{
+  "lean": "stock 4.33.1, x86_64-linux",
+  "source": "da58fd494635d5bddcbfe782e6386108ce4dfbd4",
+  "modules": {
+    "IntegralAnchor": {
+      "command": "lean -j1 -o IntegralAnchor.olean IntegralAnchor.lean",
+      "exit_code": 0,
+      "axioms": {
+        "covers_center": [
+          "propext",
+          "Quot.sound"
+        ],
+        "covers_generated": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "IntegralAnchorCover": {
+      "command": "lean -j1 -o IntegralAnchorCover.olean IntegralAnchorCover.lean",
+      "exit_code": 0,
+      "axioms": {
+        "rejects_false": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "profile_of_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "SingleChart": {
+      "command": "lean -j1 -o SingleChart.olean SingleChart.lean",
+      "exit_code": 0,
+      "scope": "Enumeration plus histograms for L9[1] only; the frame check runs independently.",
+      "axioms": {
+        "row1_checked": [
+          "propext"
+        ]
+      }
+    }
+  }
+}
