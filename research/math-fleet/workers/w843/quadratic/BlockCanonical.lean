@@ -24,7 +24,8 @@ theorem block_model_sum (F : Finset (Finset ℕ)) :
   intro T _hT
   calc
     _ = ∏ p ∈ T, (-1 : ℝ) * (p : ℝ)⁻¹ := by simp
-    _ = _ := by simp [prod_mul_distrib, subsetWeight]
+    _ = (∏ _p ∈ T, (-1 : ℝ)) * ∏ p ∈ T, (p : ℝ)⁻¹ := Finset.prod_mul_distrib
+    _ = _ := by rw [Finset.prod_const]
 
 theorem hit_indicator_product {x : ℕ} (a : ℕ → ℕ) (n : ℕ) :
     (∏ p ∈ primesLE x, (1 - (if p ∈ hitSet x a n then 1 else 0 : ℝ))) =
@@ -68,7 +69,9 @@ theorem Y_lt_of_block_fraction {x H D : ℕ} (C : ℕ) (hC : 0 < C) (hx : 1 ≤ 
     exact (two_euler_products x hx).1
   have mean : 1 / ((C : ℝ)*(x : ℝ)) ≤ familySum F v := by
     calc
-      _ = (1/(C : ℝ)) * (1/(x : ℝ)) := by simp only [one_div, mul_inv_rev] <;> ring
+      _ = (1/(C : ℝ)) * (1/(x : ℝ)) := by
+        simp only [one_div, mul_inv_rev]
+        ring
       _ ≤ (1/(C : ℝ)) * ∏ i ∈ s.carrier, (1-v i) := mul_le_mul_of_nonneg_left all (by positivity)
       _ ≤ _ := density
   apply Y_lt_of_signed_support F (fun T => (-1 : ℝ)^T.card) inside (fun T _ => by simp) moduli
@@ -105,9 +108,11 @@ theorem Y_lt_of_accumulated {x H D : ℕ} (hx : 1 ≤ x) (p m : ℕ)
         blockTrunc (Q j) v (2*k j) ≤ 1/2)
     (long : 2*x*D < H) : Erdos687.Y x < H := by
   apply Y_lt_of_block_fraction 2 (by decide) hx p m Q k separate carrier moduli positive _ long
-  convert budget using 1 <;> norm_num
+  convert budget using 1
+  norm_num
 
 end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.Y_lt_of_block_fraction
 #print axioms Fleet687.Bonferroni.Y_lt_of_accumulated
+

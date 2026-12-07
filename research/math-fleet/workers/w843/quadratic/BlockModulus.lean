@@ -62,12 +62,12 @@ theorem accumulated_modulus (p : ℕ) (Q : ℕ → Finset ℕ) (k D : ℕ → �
     · obtain ⟨⟨X,Y⟩, hxy, rfl⟩ := mem_image.mp good
       obtain ⟨hX,hY⟩ := mem_product.mp hxy
       have sizeY := mem_filter.mp hY
-      exact combine X Y (mem_union_left _ hX) (mem_powerset.mp sizeY.1) (by omega)
+      exact combine X Y (mem_union_left _ hX) (mem_powerset.mp sizeY.1) (sizeY.2.trans (Nat.le_succ _))
     · rcases mem_union.mp extra with priorExtra | lastExtra
       · obtain ⟨⟨X,Y⟩, hxy, rfl⟩ := mem_image.mp priorExtra
         obtain ⟨hX,hY⟩ := mem_product.mp hxy
         have sizeY := mem_filter.mp hY
-        exact combine X Y (mem_union_right _ hX) (mem_powerset.mp sizeY.1) (by omega)
+        exact combine X Y (mem_union_right _ hX) (mem_powerset.mp sizeY.1) (sizeY.2.trans (Nat.le_succ _))
       · obtain ⟨⟨X,Y⟩, hxy, rfl⟩ := mem_image.mp lastExtra
         obtain ⟨hX,hY⟩ := mem_product.mp hxy
         have sizeY := mem_powersetCard.mp hY
@@ -77,3 +77,4 @@ end Fleet687.Bonferroni
 
 #print axioms Fleet687.Bonferroni.accumulated_carrier
 #print axioms Fleet687.Bonferroni.accumulated_modulus
+
