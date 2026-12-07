@@ -1,0 +1,105 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "0a46a765cd7efbf8deedb55df313d6c2d0f71fd6",
+  "source_commit": "92c346c495615aae78f44fd0ea88fad1e4328197",
+  "run_id": "47681264360",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyTwinCompletion",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/TwinCompletion.lean",
+      "sha256": "f135603eae2f23ecf318677fee20a275c779445000f5751a9491d4f173b6cc32",
+      "bytes": 3451,
+      "axiom_audit": {
+        "Erdos165.TwinCompletion.completion_triangleFree": [],
+        "Erdos165.TwinCompletion.completion_cap_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.TwinCompletion.completion_order": [
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.TwinCompletion.private_rank_of_completion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseyPortRankFour",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/PortRankFour.lean",
+      "sha256": "b4bcc5f593499252e983577261971c13d34099b68e68a4c3dffd9432d821353d",
+      "bytes": 2678,
+      "axiom_audit": {
+        "Erdos165.PortRankFour.private_symm": [],
+        "Erdos165.PortRankFour.private_loopless": [],
+        "Erdos165.PortRankFour.private_triangleFree": [],
+        "Erdos165.PortRankFour.port_independent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortRankFour.private_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortRankFour.private_rank_attained": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortRankFour.hall_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.PortRankFour.joint_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyTwinCompletion.olean",
+        "RamseyTwinCompletion.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyPortRankFour.olean",
+        "RamseyPortRankFour.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "b51dd973e349374de243da4019dc0174171560c7b4eba69cb73ee139aa5b75fb"
+}

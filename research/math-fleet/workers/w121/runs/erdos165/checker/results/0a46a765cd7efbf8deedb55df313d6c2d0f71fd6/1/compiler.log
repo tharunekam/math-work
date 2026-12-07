@@ -1,0 +1,41 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (759ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (812ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (827ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.4s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyTwinCompletion.olean RamseyTwinCompletion.lean
+RamseyTwinCompletion.lean:29:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RamseyTwinCompletion.lean:29:6: warning: Unused tactic linter: `contradiction` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+RamseyTwinCompletion.lean:40:50: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+RamseyTwinCompletion.lean:73:40: warning: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Erdos165.TwinCompletion.completion_triangleFree' does not depend on any axioms
+'Erdos165.TwinCompletion.completion_cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.TwinCompletion.completion_order' depends on axioms: [propext, Quot.sound]
+'Erdos165.TwinCompletion.private_rank_of_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseyPortRankFour.olean RamseyPortRankFour.lean
+'Erdos165.PortRankFour.private_symm' does not depend on any axioms
+'Erdos165.PortRankFour.private_loopless' does not depend on any axioms
+'Erdos165.PortRankFour.private_triangleFree' does not depend on any axioms
+'Erdos165.PortRankFour.port_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortRankFour.private_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortRankFour.private_rank_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortRankFour.hall_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.PortRankFour.joint_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
