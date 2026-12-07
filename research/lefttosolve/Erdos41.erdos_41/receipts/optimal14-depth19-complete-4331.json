@@ -1,0 +1,531 @@
+{
+  "scope": "For this fixed fourteen-site prefix (not the global rank-19 problem), the exact optimal nineteen-site cubic price is 5090/4913. The lower impossibility and upper witness use the listed pinned Lean dependencies, all built from recorded source bytes. The first original leaf had a reserved identifier and was repaired with escaped syntax preserving the declaration name.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "fixedSourceCommit": "39fdc58c123f8e56a097488d0b6f687059e837ad",
+  "dependencySourceCommit": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+  "moduleCount": 18,
+  "signatureAudit": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-M720",
+      "-DwarningAsError=true",
+      "--setup=Rank19Audit.setup.json",
+      "Rank19Audit.lean"
+    ],
+    "exit": 0,
+    "stdout": "Erdos41.Optimal14Depth19.lower : \u2200 (xs : List Nat),\n  xs.length = 5 \u2192\n    List.Pairwise (fun x1 x2 => x1 < x2) (Erdos41.Optimal14Depth19.prefix ++ xs) \u2192\n      (Erdos41.PrefixTransplant.B3 fun x => x \u2208 Erdos41.Optimal14Depth19.prefix ++ xs) \u2192\n        \u2203 i, 5090 * (14 + \u2191i + 1) ^ 3 \u2264 4913 * xs[\u2191i]?.getD 0\nErdos41.Optimal14Depth19.attained : List.take 14 Erdos41.Optimal14Depth19Upper.row = Erdos41.Optimal14Depth19.prefix \u2227\n  List.Pairwise (fun x1 x2 => x1 < x2) Erdos41.Optimal14Depth19Upper.row \u2227\n    (Erdos41.PrefixTransplant.B3 fun x => x \u2208 Erdos41.Optimal14Depth19Upper.row) \u2227\n      Erdos41.Optimal14Depth19Upper.row.length = 19 \u2227\n        (\u2200 (i : Fin 19), 4913 * Erdos41.Optimal14Depth19Upper.row[\u2191i]?.getD 0 \u2264 5090 * (\u2191i + 1) ^ 3) \u2227\n          4913 * Erdos41.Optimal14Depth19Upper.row[16]?.getD 0 = 5090 * 17 ^ 3\n'Erdos41.Optimal14Depth19.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal14Depth19.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "elapsedSeconds": 20.301
+  },
+  "modules": [
+    {
+      "module": "PrefixTransplant",
+      "gitBlob": "d01b46d8f7eefce75d2c8aff00042b3d692c3ddf",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/PrefixTransplant.lean",
+      "sourceSHA256": "4fe97a6b1d75d460e05ec64b812683f1eba0820372bf4565f8ebd7f437ce2150",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=PrefixTransplant.setup.json",
+        "-o",
+        "PrefixTransplant.olean",
+        "PrefixTransplant.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.PrefixTransplant.unique_graft_decompositions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PrefixTransplant.graft_B3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 19968,
+      "elapsed": 14.02,
+      "passed": true,
+      "dependencies": []
+    },
+    {
+      "module": "FrontierBitset",
+      "gitBlob": "54374478145f510e658326e3b131570a9f2e8f91",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierBitset.lean",
+      "sourceSHA256": "408d3543723da4b857e0be1abdb496467a3bd5dae85e1d59da4d101dc9fecf8e",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierBitset.setup.json",
+        "-o",
+        "FrontierBitset.olean",
+        "FrontierBitset.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierBitset.blocked_witness' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierBitset.blocked_excludes' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 61552,
+      "elapsed": 4.745,
+      "passed": true,
+      "dependencies": [
+        "PrefixTransplant"
+      ]
+    },
+    {
+      "module": "FrontierCoefficients",
+      "gitBlob": "c0ba3ae27640c44753bf0ddb1fb4c994fe407ecb",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierCoefficients.lean",
+      "sourceSHA256": "cdf6e67e89ed377c8fdcb378b7bab961bc737546b51278c1797446a8d89ae650",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierCoefficients.setup.json",
+        "-o",
+        "FrontierCoefficients.olean",
+        "FrontierCoefficients.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierCoefficients.insertPair_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 43984,
+      "elapsed": 3.321,
+      "passed": true,
+      "dependencies": [
+        "FrontierBitset"
+      ]
+    },
+    {
+      "module": "FrontierSignedTable",
+      "gitBlob": "1970b5571293a2ad4c77b65274187a839f4820e8",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierSignedTable.lean",
+      "sourceSHA256": "00ea639c86fc8f26780787c464bef5871aff78e775f67893301c00b125341e52",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierSignedTable.setup.json",
+        "-o",
+        "FrontierSignedTable.olean",
+        "FrontierSignedTable.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierSignedTable.table_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierSignedTable.difference_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 44776,
+      "elapsed": 8.725,
+      "passed": true,
+      "dependencies": [
+        "FrontierCoefficients"
+      ]
+    },
+    {
+      "module": "FrontierCachedGrid",
+      "gitBlob": "0725d9fce80a5645b94f42f665661cde1c7ec83b",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierCachedGrid.lean",
+      "sourceSHA256": "e8cb1545dddf861db534d29583494ae9e5158910197cdcd7707462f6492605c0",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierCachedGrid.setup.json",
+        "-o",
+        "FrontierCachedGrid.olean",
+        "FrontierCachedGrid.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierCachedGrid.step_matches' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierCachedGrid.build_matches' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 93280,
+      "elapsed": 10.31,
+      "passed": true,
+      "dependencies": [
+        "FrontierSignedTable"
+      ]
+    },
+    {
+      "module": "CollisionFreeInsertion",
+      "gitBlob": "5a01bfb47dff84e3fc63addb171301eb3abe30c5",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/CollisionFreeInsertion.lean",
+      "sourceSHA256": "5beadc69629f10374e18d49d85d88b639e4e9cf8dc517a880b29489cfc123df1",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=CollisionFreeInsertion.setup.json",
+        "-o",
+        "CollisionFreeInsertion.olean",
+        "CollisionFreeInsertion.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.CollisionFreeInsertion.b3_insert' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 10544,
+      "elapsed": 7.644,
+      "passed": true,
+      "dependencies": [
+        "PrefixTransplant"
+      ]
+    },
+    {
+      "module": "FrontierExactBitset",
+      "gitBlob": "856c91a9b4db850733d576dc164e0d2ca5cb62b2",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierExactBitset.lean",
+      "sourceSHA256": "703ca5859f4c796447522f0c63d42308a167c6c0bc81ad580043c1f8009eb1ef",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierExactBitset.setup.json",
+        "-o",
+        "FrontierExactBitset.olean",
+        "FrontierExactBitset.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierExactBitset.twice_excludes' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierExactBitset.sparse_excludes' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 46392,
+      "elapsed": 3.603,
+      "passed": true,
+      "dependencies": [
+        "FrontierBitset"
+      ]
+    },
+    {
+      "module": "FrontierInsertionIff",
+      "gitBlob": "cf7945e3cda1c00eb398abe68f69d3a563742d66",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierInsertionIff.lean",
+      "sourceSHA256": "1b46f9d92d04d8fa595dd3efb806cda23aef300d6d64ad415e8278fd6597419f",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierInsertionIff.setup.json",
+        "-o",
+        "FrontierInsertionIff.olean",
+        "FrontierInsertionIff.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierInsertionIff.insert_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierInsertionIff.insert_any_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 19096,
+      "elapsed": 5.236,
+      "passed": true,
+      "dependencies": [
+        "CollisionFreeInsertion",
+        "FrontierExactBitset"
+      ]
+    },
+    {
+      "module": "FrontierCachedCollision",
+      "gitBlob": "0f5ba09a4d65e2a487ec229953068ea8d3f34d61",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierCachedCollision.lean",
+      "sourceSHA256": "ccbd8efa912eb468754de3219cba7211249fbff4e284bc22591c267d11022bbf",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierCachedCollision.setup.json",
+        "-o",
+        "FrontierCachedCollision.olean",
+        "FrontierCachedCollision.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierCachedCollision.one_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierCachedCollision.two_iff' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 11336,
+      "elapsed": 2.017,
+      "passed": true,
+      "dependencies": [
+        "FrontierCachedGrid",
+        "FrontierInsertionIff"
+      ]
+    },
+    {
+      "module": "RootedFrontier",
+      "gitBlob": "790ef53f658199c3553de6ba9f527bf2b69916cc",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/RootedFrontier.lean",
+      "sourceSHA256": "53bb7b15eee3d591c6bd7fd6e65ab5a971d7279ec40fd6326e545605044b9f90",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=RootedFrontier.setup.json",
+        "-o",
+        "RootedFrontier.olean",
+        "RootedFrontier.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.RootedFrontier.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 192272,
+      "elapsed": 2.067,
+      "passed": true,
+      "dependencies": [
+        "PrefixTransplant"
+      ]
+    },
+    {
+      "module": "FrontierSearch",
+      "gitBlob": "b0d625c37f145e9e8ade04429e1806bda19acbbd",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierSearch.lean",
+      "sourceSHA256": "7f2817edbdda6215b36a5f5b72497dedcf67f6485e8beda4bcbc0d36a495f135",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierSearch.setup.json",
+        "-o",
+        "FrontierSearch.olean",
+        "FrontierSearch.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierSearch.listed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierSearch.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 104840,
+      "elapsed": 3.852,
+      "passed": true,
+      "dependencies": [
+        "RootedFrontier"
+      ]
+    },
+    {
+      "module": "FrontierSplitting",
+      "gitBlob": "68a4371fca2e0acc8fe395dbca54eee67128f259",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierSplitting.lean",
+      "sourceSHA256": "41bdda50c9cbdfc9865651f2e547e68bd34302937238b22a1286f1f092b925d6",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierSplitting.setup.json",
+        "-o",
+        "FrontierSplitting.olean",
+        "FrontierSplitting.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierSplitting.children_empty' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 11808,
+      "elapsed": 2.208,
+      "passed": true,
+      "dependencies": [
+        "FrontierSearch"
+      ]
+    },
+    {
+      "module": "FrontierCandidates",
+      "gitBlob": "fcdb475189c1e35e60524c18eefcd7de276ead80",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierCandidates.lean",
+      "sourceSHA256": "560584fdd7d96eba71c6685f4af26eea3cbb8f08f37ecf3726ab8af1947c7c6e",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierCandidates.setup.json",
+        "-o",
+        "FrontierCandidates.olean",
+        "FrontierCandidates.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierCandidates.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierCandidates.children_empty' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 58952,
+      "elapsed": 3.533,
+      "passed": true,
+      "dependencies": [
+        "FrontierSplitting",
+        "FrontierExactBitset"
+      ]
+    },
+    {
+      "module": "FrontierCachedSearch",
+      "gitBlob": "adb057ea7ed8f6f36818945c7e7157a56153344c",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/FrontierCachedSearch.lean",
+      "sourceSHA256": "35457e2ef5d8ef8d95a03266406b5969e8d4dfd101107cf86e4fa6cd8fec3479",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=FrontierCachedSearch.setup.json",
+        "-o",
+        "FrontierCachedSearch.olean",
+        "FrontierCachedSearch.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.FrontierCachedSearch.run_eq' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 74552,
+      "elapsed": 3.835,
+      "passed": true,
+      "dependencies": [
+        "FrontierCachedCollision",
+        "FrontierCandidates"
+      ]
+    },
+    {
+      "module": "RootedCubicBridge",
+      "gitBlob": "f18ae9f7244945a530ee284ba5169e26a42d3378",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/RootedCubicBridge.lean",
+      "sourceSHA256": "891e27447e4bf984eeacb9db80796ca3741016bd6d80c4ce2fadd3096f213864",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=RootedCubicBridge.setup.json",
+        "-o",
+        "RootedCubicBridge.olean",
+        "RootedCubicBridge.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.RootedCubicBridge.exists_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 19840,
+      "elapsed": 3.335,
+      "passed": true,
+      "dependencies": [
+        "RootedFrontier"
+      ]
+    },
+    {
+      "module": "SortedTripleMask",
+      "gitBlob": "81ae2e226347f08865cc0e0a571577590343a90a",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/SortedTripleMask.lean",
+      "sourceSHA256": "30e199a23f817df51a33908f8955d89e5e2ec5c56359eea1398670887918d6b2",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=SortedTripleMask.setup.json",
+        "-o",
+        "SortedTripleMask.olean",
+        "SortedTripleMask.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.SortedTripleMask.b3_of_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.SortedTripleMask.b3_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "objectBytes": 54160,
+      "elapsed": 4.029,
+      "passed": true,
+      "dependencies": [
+        "PrefixTransplant"
+      ]
+    },
+    {
+      "module": "Optimal14Depth19Upper",
+      "gitBlob": "1ddfd399c052e24d456a8aef87bfcd5817a925a4",
+      "sourceGitRevision": "ec4e57f3d1a50f7ee1ec5a197914fdaabe82b0bb",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/Optimal14Depth19Upper.lean",
+      "sourceSHA256": "55b19215dc06d50b541534983071ec7d9cd7d812b3d55a1ef79f5bee30f9e696",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=Optimal14Depth19Upper.setup.json",
+        "-o",
+        "Optimal14Depth19Upper.olean",
+        "Optimal14Depth19Upper.lean"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "exit": 0,
+      "stdout": "'Erdos41.Optimal14Depth19Upper.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal14Depth19Upper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal14Depth19Upper.cubic_deadlines' depends on axioms: [propext]\n",
+      "stderr": "",
+      "objectBytes": 22576,
+      "elapsed": 12.921,
+      "passed": true,
+      "dependencies": [
+        "SortedTripleMask"
+      ]
+    },
+    {
+      "command": [
+        "/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-M720",
+        "-DwarningAsError=true",
+        "--setup=Optimal14Depth19.setup.json",
+        "-o",
+        "Optimal14Depth19.olean",
+        "Optimal14Depth19.lean"
+      ],
+      "exit": 0,
+      "stdout": "'Erdos41.Optimal14Depth19.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal14Depth19.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "elapsedSeconds": 19.88,
+      "module": "Optimal14Depth19",
+      "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "sourcePath": "research/lefttosolve/Erdos41.erdos_41/Optimal14Depth19.lean",
+      "dependencies": [
+        "FrontierCachedSearch",
+        "RootedCubicBridge",
+        "Optimal14Depth19Upper"
+      ],
+      "LEAN_PATH": "/workspace/scratch/2f9ad24c3535/w48-root-dec7-kernel/rank19:/workspace/scratch/2f9ad24c3535/w48-pinned-4331/lean-4.33.1-linux/lib/lean",
+      "sourceGitRevision": "39fdc58c123f8e56a097488d0b6f687059e837ad",
+      "gitBlob": "064682ad6d65d1c7841187a84c0ec0a6e21513b9",
+      "sourceSHA256": "659b568865d4145e1805e0f6a41e1066a6108104bb3f861a66d80fdda7b8aec6",
+      "passed": true,
+      "objectBytes": 22488
+    }
+  ]
+}
