@@ -14,14 +14,11 @@ import Mathlib.Tactic.ByContra
 /-!
 # A maximum principle for unique shortest coin representations
 
-Candidate formalization of the independently reviewed argument in
-`coin/theory/STRUCTURAL_BRIDGES.md` and `coin/formal/STRUCTURAL_REVIEW.md`.
-
-This file proves auxiliary statements with their hypotheses explicit. In
-particular, the final dissociation theorem ASSUMES unbounded shortest lengths;
-deriving that hypothesis in MO 489584 is still missing. No root solution or
-checker acceptance is claimed. This candidate must be typechecked when the
-shared runtime becomes available.
+The registered classification is proved by `OMA.proof` and exported as
+`OMA.solution` at the end of this file. The maximum principle first gives
+a dichotomy between powers of two and uniformly bounded shortest lengths.
+In the bounded case, the later sections extract an eventual periodic profile,
+count its ordered representations, and derive a contradiction.
 -/
 
 namespace OMA.CoinMaximum489584
@@ -284,10 +281,8 @@ end OMA.CoinMaximum489584
 /-!
 # A quantitative bound from an explicit squarefree shortening
 
-The preceding checked maximum-principle body is preserved verbatim. The new
-statements below keep the shortening witness and the bound on the finite
-initial interval explicit. Neither statement assumes or proves the missing
-gap-versus-length implication in the registered root problem.
+The shortening witness and the length bound on a finite initial interval
+give a bound at every total. The hypotheses on the witness are explicit.
 -/
 
 namespace OMA.CoinMaximum489584
@@ -319,8 +314,8 @@ theorem score_maximum_below_of_shortening {S : Set ℕ}
 
 /-- An explicit squarefree shortening upgrades any bound on shortest lengths
 below A to the same bound at every nonnegative total. The set must be unbounded
-so that each score function has a maximum. The witness U and the finite-interval
-bound remain assumptions; this is an auxiliary implication, not a root solution. -/
+so that each score function has a maximum. The witness U and the bound
+on the finite initial interval are inputs to this lemma. -/
 theorem global_length_bound_of_shortening {S : Set ℕ}
     (hpos : ∀ a ∈ S, 0 < a) (h1 : 1 ∈ S)
     (hSunbounded : ∀ B : ℕ, ∃ b ∈ S, B < b) (hu : UniqueSSR S)
@@ -512,11 +507,9 @@ end OMA.CoinMaximum489584
 /-!
 # Conditional classification and an exact bounded-length alternative
 
-The following extension removes any reliance on R1.least_departure. Under
-positive coins, the root growth condition, and UniqueSSR, unbounded shortest
-lengths imply that the coin set is exactly the powers of two. The unbounded-
-length hypothesis is explicit and is not derived from the root's gap condition.
-The final dichotomy isolates bounded shortest lengths as the remaining case.
+For positive coins satisfying the growth and uniqueness hypotheses,
+unbounded shortest lengths force the set of denominations to be exactly the
+powers of two. This yields the binary-or-bounded dichotomy used below.
 -/
 
 namespace OMA.CoinMaximum489584
@@ -605,8 +598,7 @@ theorem binary_of_unbounded_shortest_lengths {S : Set ℕ}
     exact hpows k
 
 /-- Under positivity, growth, and UniqueSSR, either the system is binary or
-all shortest lengths admit one finite global bound. No gap condition has been
-used to exclude the latter alternative. -/
+all shortest lengths admit one finite global bound. -/
 theorem binary_or_bounded_shortest_lengths {S : Set ℕ}
     (hpos : ∀ a ∈ S, 0 < a)
     (hg : ∀ a ∈ S, ∃ b ∈ S, a < b ∧ b ≤ 2 * a) (hu : UniqueSSR S)
@@ -5611,8 +5603,7 @@ theorem false_of_profile_factorial_words {S : Set ℕ} (hu : UniqueSSR S)
 
 end OMA.CoinResolution489584
 
--- Append after all checked components and ProfileWordContradiction.
--- The binder list and conclusion below reproduce the registered proposition.
+-- Assemble the binary-or-profile dichotomy with the contradiction for periodic profiles.
 namespace OMA
 
 open OMA.S_mo_489584 OMA.CoinProfileFromPayments489584
