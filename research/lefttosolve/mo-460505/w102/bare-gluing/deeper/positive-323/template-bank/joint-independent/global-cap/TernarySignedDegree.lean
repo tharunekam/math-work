@@ -50,17 +50,20 @@ def sym {ι : Type} (f : V ι → T) (x : V ι) : T := f x + f (neg x)
 def symFiber {ι : Type} (f : V ι → T) (x e : V ι) : T :=
   (sym f x + sym f (plus x e)) + sym f (minus x e)
 
-private theorem shuffle : ∀ a b c d : T, (a+b)+(c+d)=(a+c)+(b+d) := by decide
+local instance : Std.Associative (α:=T) (·+·) := ⟨by decide⟩
+local instance : Std.Commutative (α:=T) (·+·) := ⟨by decide⟩
+
+private theorem shuffle : ∀ a b c d : T, (a+b)+(c+d)=(a+c)+(b+d) := by intros; ac_rfl
 private theorem shuffleThree : ∀ a b c d e f : T,
-    ((a+b)+(c+d))+(e+f)=((a+c)+e)+((b+d)+f) := by decide
+    ((a+b)+(c+d))+(e+f)=((a+c)+e)+((b+d)+f) := by intros; ac_rfl
 private theorem linCancel : ∀ c u : T, c*u+c*(2*u)=0 := by decide
 private theorem cubicCancel : ∀ c u v w : T,
-    c*u*v*w+c*(2*u)*(2*v)*(2*w)=0 := by decide
+    c*u*v*w+c*(2*u)*(2*v)*(2*w)=0 := by intros; grind
 private theorem quadSym : ∀ c a b : T, c*a*b+c*(2*a)*(2*b)=(0+c*a*b)+(0+c*a*b) := by decide
 private theorem quadFiber : ∀ c a b u v : T,
     ((c*a*b+c*(2*a)*(2*b))+
        (c*(a+u)*(b+v)+c*(2*(a+u))*(2*(b+v))))+
-       (c*(a+2*u)*(b+2*v)+c*(2*(a+2*u))*(2*(b+2*v)))=c*u*v := by decide
+       (c*(a+2*u)*(b+2*v)+c*(2*(a+2*u))*(2*(b+2*v)))=c*u*v := by intros; grind
 private theorem constFiber : ∀ a : T, ((a+a)+(a+a))+(a+a)=0 := by decide
 private theorem constSym : ∀ a : T, a+a=(a+0)+(a+0) := by decide
 private theorem zeroRight : ∀ a : T, a+0=a := by decide
