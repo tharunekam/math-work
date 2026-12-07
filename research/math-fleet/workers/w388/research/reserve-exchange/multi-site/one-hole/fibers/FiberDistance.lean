@@ -58,8 +58,13 @@ theorem changed_rows_dominate (h m : Nat) (many : 2 ≤ h)
     have positive : 0 < h - 1 := by omega
     exact False.elim ((Nat.not_lt_of_ge capacity) (Nat.mul_lt_mul_of_pos_right lt positive))
 
+theorem hybrid_budget (s left right common either : Nat)
+    (left_size : left ≤ 2*s) (right_size : right ≤ 2*s)
+    (hybrid : s ≤ common) (identity : either+common = left+right) : either ≤ 3*s := by
+  omega
+
 theorem near_at_fixed_defect (k s h m c : Nat) (rows : k = h + m + c)
-    (range : 8*s + 3 ≤ k) (changes : h + 2*c ≤ 4*s + 1)
+    (range : 6*s + 3 ≤ k) (changes : h + c ≤ 3*s + 1)
     (capacity : m*(h-1) ≤ h*(h-1)) : h ≤ 1 := by
   cases Classical.em (h ≤ 1) with
   | inl few => exact few
@@ -70,6 +75,7 @@ theorem near_at_fixed_defect (k s h m c : Nat) (rows : k = h + m + c)
 #print axioms common_coordinate
 #print axioms two_fixed_slots
 #print axioms changed_rows_dominate
+#print axioms hybrid_budget
 #print axioms near_at_fixed_defect
 
 end W388FiberDistance
