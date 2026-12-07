@@ -9,12 +9,12 @@ def normSq (p : Point) : ℝ := dot p p
 def dSq (p q : Point) : ℝ := (p.1-q.1)^2+(p.2-q.2)^2
 
 private theorem polar (u p : Point) : 2*dot u p=normSq u+normSq p-dSq u p := by
-  unfold dSq normSq dot
+  simp only [dSq,normSq,dot]
   ring
 
 private theorem lagrange (u p : Point) :
     (dot u p)^2+(det u p)^2 = normSq u*normSq p := by
-  unfold dot det normSq
+  simp only [dot,det,normSq]
   ring
 
 def x (u p : Point) (s : ℝ) : ℝ := 2*dot u p/s
@@ -46,7 +46,7 @@ theorem height {u p : Point} {s a b : ℝ} (hs : s≠0) (base : normSq u=9*s)
 
 private theorem gram_difference (u p q : Point) :
     (dot u p-dot u q)^2+(det u p-det u q)^2=normSq u*dSq p q := by
-  unfold dot det normSq dSq
+  simp only [dot,det,normSq,dSq]
   ring
 
 theorem pair_distance {u : Point} (p q : Point) {s : ℝ}
@@ -80,17 +80,16 @@ theorem squared_numerator {u p q : Point} {s d : ℝ} (hs : s≠0) (base : normS
 
 theorem determined {u p q : Point} {s : ℝ} (hs : s≠0) (base : normSq u=9*s)
     (hx : x u p s=x u q s) (hy : y u p s=y u q s) : p=q := by
-  have h := pair_distance p q hs base
-  rw [hx,hy] at h
-  simp at h
+  have hz : 36*dSq p q/s=0 := by
+    simpa [hx,hy] using (pair_distance p q hs base).symm
   have dist : dSq p q=0 := by
-    field_simp [hs] at h
+    have hm := (div_eq_iff hs).mp hz
     linarith
   unfold dSq at dist
   have h₁ : (p.1-q.1)^2=0 := by nlinarith [sq_nonneg (p.1-q.1),sq_nonneg (p.2-q.2)]
   have h₂ : (p.2-q.2)^2=0 := by linarith
-  have h₃ : p.1-q.1=0 := pow_eq_zero h₁
-  have h₄ : p.2-q.2=0 := pow_eq_zero h₂
+  have h₃ : p.1-q.1=0 := by simpa using h₁
+  have h₄ : p.2-q.2=0 := by simpa using h₂
   exact Prod.ext (sub_eq_zero.mp h₃) (sub_eq_zero.mp h₄)
 
 end Erdos132.DiameterLensPlane
