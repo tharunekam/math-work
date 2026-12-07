@@ -1,0 +1,3 @@
+w77SmallIdeal(F,L,hs,doBnf=0)={my(a=pollead(F),C=L^4/a,Q=subst(F,'x,'x/L)*C,K=nfinit(Q),th=Mod('x,Q),J=idealhnf(K,L,th),all=ideallist(K,vecmax(hs),4),BK=if(doBnf,bnfinit(Q,1),0));if(poldegree(Q)!=4||pollead(Q)!=1||denominator(Q,1)!=1||idealnorm(K,J)!=abs(C),error("incorrect norm model"));for(k=1,#hs,my(h=hs[k],rows=all[h]);for(i=1,#rows,my(I=idealmul(K,J,rows[i]),A=matconcat([nfalgtobasis(K,L),-nfalgtobasis(K,th),-I]),M=mathnf(matkerint(A)[1..2,]));if(idealnorm(K,I)!=abs(C*h),error("norm product"));print(["small-ideal",h,i,C,L,M,if(doBnf,bnfisprincipal(BK,I,0),[])])))};
+w77SmallIdeal(9*x^4-17964*x^3-8280*x^2-1272*x-68,3,[9],1);
+w77SmallIdeal(-9335*x^4-232084*x^3+190896*x^2-137224*x-527636,9335,[9,169],1);
