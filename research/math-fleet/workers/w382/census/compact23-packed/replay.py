@@ -130,9 +130,63 @@ def checked_process(working, log, *arguments):
 stock.checked_process = checked_process
 restore("NumericPhysicalDecision")
 stock.kernel(build, "NumericPhysicalPartitions")
-for index in range(61):
-    stock.kernel(build, f"NumericPhysicalData{index:02}")
-    stock.kernel(build, f"NumericPhysicalPart{index:02}")
+mode = os.environ.get("W382_NUMERIC_STAGE", "all")
+sys.path.insert(0,str(HERE))
+from per_row import base, regroup
+base(build)
+stock.kernel(build, "NumericPhysicalCons")
+bank = json.loads(members["numeric.json"])
+programs = {int(w): (upper,int(code,16)) for w,upper,code in bank["rows"]}
+assert len(programs)==2894
+if mode == "pilot":
+    indices = [0]
+elif mode == "all":
+    indices = range(61)
+elif mode == "join":
+    indices = []
+else:
+    shard = int(mode)
+    assert 0 <= shard < 12
+    indices = range(shard or 12,61,12)
+objects = {}
+for index in indices:
+    tag = f"{index:02}"
+    data_name = "NumericPhysicalData"+tag
+    part_name = "NumericPhysicalPart"+tag
+    stock.kernel(build, data_name)
+    expected = regroup(build,index,members["lean/"+part_name+".lean"].decode("utf-8"),programs,bank["partitions"])
+    for module, names in expected.items():
+        stock.kernel(build,module)
+        actual = {r["declaration"] for r in runs[-1]["axiom_reports"]}
+        assert actual == set(names), (module,actual)
+    stock.kernel(build,part_name)
+    ns="Erdos142Interval90.PhysicalDecision.Numeric.Full."
+    assert {r["declaration"] for r in runs[-1]["axiom_reports"]} == {ns+"checked"+tag,ns+"headers"+tag}
+    for module in [data_name,*expected,part_name]:
+        obj = build/(module+".olean")
+        objects[obj.name] = hashlib.sha256(obj.read_bytes()).hexdigest()
+if mode not in {"all","join"}:
+    summary={"commit":os.environ["GITHUB_SHA"],"compiler":compiler,"shard":mode,"parts":list(indices),
+             "objects":objects,"exit_status":0}
+    (build/("row-shard-"+mode+".json")).write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
+    print("W382_ROW_SHARD "+json.dumps({k:v for k,v in summary.items() if k!="objects"}),flush=True)
+    sys.exit(0)
+if mode == "join":
+    previous=Path("verified-parts").resolve()
+    all_indices=[]
+    for shard in ["pilot",*range(12)]:
+        results=list(previous.glob("**/row-shard-"+str(shard)+".json"))
+        assert len(results)==1
+        row=json.loads(results[0].read_bytes())
+        assert (row["commit"],row["compiler"],row["exit_status"])==(os.environ["GITHUB_SHA"],compiler,0)
+        assert row["parts"]==([0] if shard=="pilot" else list(range(shard or 12,61,12)))
+        all_indices.extend(row["parts"])
+        for name,digest in row["objects"].items():
+            assert Path(name).name==name and name.startswith("NumericPhysical") and name.endswith(".olean")
+            raw=(results[0].parent/name).read_bytes()
+            assert hashlib.sha256(raw).hexdigest()==digest
+            (build/name).write_bytes(raw)
+    assert sorted(all_indices)==list(range(61))
 stock.kernel(build, "NumericPhysicalData")
 namespace = "Erdos142Interval90.PhysicalDecision.Numeric.Full"
 lines = ["import NumericPhysicalData"]
