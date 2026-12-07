@@ -2596,6 +2596,7 @@ noncomputable local instance assembled_AP4_FreimanSlice : DecidableEq (ZMod p) :
 
                                                                       
                                                                          
+omit [Fintype G] in
 theorem exists_large_freiman_slice (A : Finset G) (hA : A.Nonempty)
     (φ : G → ZMod p) (k M L : ℕ)
     (hbudget : M * (horizontalFiber
@@ -2780,6 +2781,7 @@ lemma graph_subset_eq_finiteGraph (A : Finset G) (φ : G → H) (B : Finset (G �
     simpa only [heq] using hab
 
 omit [DecidableEq H] in
+omit [AddCommGroup G] [AddCommGroup H] in
 lemma graph_subset_projection_card (A : Finset G) (φ : G → H) (B : Finset (G × H))
     (hB : B ⊆ finiteGraph A φ) : B.card = (B.image Prod.fst).card := by
   have h := congrArg Finset.card (graph_subset_eq_finiteGraph A φ B hB)
