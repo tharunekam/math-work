@@ -191,3 +191,5 @@ Let κ be any infinite cardinal. In a rayless graph, a family of nonempty finite
 ## Infinite chromatic number
 
 A rayless graph has infinite chromatic number exactly when it contains pairwise disjoint finite connected induced subgraphs F₀, F₁, … with no edge between different members, where Fₙ requires more than n colors. Deleting any finite vertex set still leaves a connected finite obstruction to each palette. The proof uses de Bruijn–Erdős compactness, takes a connected component of each finite obstruction, and applies the connected-set packing theorem. See `SeparatedChromaticObstructions.lean`.
+
+In fact Fₙ can be chosen to have chromatic number exactly n+1, with every proper induced subgraph n-colorable. This gives a disjoint, pairwise anticomplete family of vertex-critical graphs, one at every positive finite chromatic number. See `VertexCriticalObstructions.lean`.
