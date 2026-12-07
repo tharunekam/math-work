@@ -1,0 +1,98 @@
+name: Stock Lean certificates for the sharp 20- and 17-site Euclidean carrier sizes
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-euclidean-carrier-checks.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-euclidean-carrier-checks
+  cancel-in-progress: true
+jobs:
+  finite:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [CarrierScanA184P124, CarrierScanA184P116, CarrierScanA0P215, CarrierScanA152P215, CarrierJointExclusion, CarrierPositiveTables]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/congruence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-anchor-unrestricted/graded-local
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the official catalogue model definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: catalogue
+          ref: 625c6a15352abdd0e2e47898f37ca2dcdf3aef16
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install the pinned stock Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+      - name: Verify exact alignments, joint supports, and inclusions
+        run: python3 evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-euclidean-carriers.py ${{ matrix.part }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: carrier-${{ matrix.part }}
+          path: carrier-results/
+  continuous:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the direct source and kernel audit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the stock toolchain and the required Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-carrier-alignment.py" cache
+      - name: Verify the continuous complex similarity alignment
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check-carrier-alignment.py" check
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: carrier-complex-alignment
+          path: regular-results/
