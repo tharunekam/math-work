@@ -3,7 +3,7 @@ on:
   push:
     branches: [research/math-fleet/w48]
     paths:
-      - .github/workflows/w48-six-slot-ledger-core.yml
+      - .github/workflows/w48-six-slot-ledger.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
-          ref: d9f305d9ecdadc5c23fde3d0c3e09b19164f98a4
+          ref: 185e2ea23dba9c3fdd288ff5da8f95ebffca4a15
           persist-credentials: false
           sparse-checkout: |
             cleanup/issue84-divisor-density-proof-review/checker
@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake exe cache get Mathlib/Algebra/Order/BigOperators/Group/Finset.lean Mathlib/Data/Fintype/Prod.lean Mathlib/Data/Finset/Card.lean Mathlib/Algebra/BigOperators/Fin.lean Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean Mathlib/Algebra/BigOperators/Ring/Finset.lean Mathlib/Data/Fintype/BigOperators.lean Mathlib/Data/Fin/VecNotation.lean Mathlib/Tactic/FinCases.lean
+          lake exe cache get Mathlib/Algebra/Order/BigOperators/Group/Finset.lean Mathlib/Data/Fintype/Prod.lean Mathlib/Data/Finset/Card.lean Mathlib/Algebra/BigOperators/Fin.lean Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean Mathlib/Algebra/BigOperators/Ring/Finset.lean Mathlib/Data/Fintype/BigOperators.lean Mathlib/Data/Fin/VecNotation.lean Mathlib/Tactic/FinCases.lean Mathlib/Algebra/Order/Chebyshev.lean Mathlib/Tactic/Ring.lean
           lake env printenv LEAN_PATH > "$RUNNER_TEMP/w48-six-slot-mathlib-path"
       - name: Verify immutable source, compile and audit every listed declaration
         shell: python
@@ -54,7 +54,7 @@ jobs:
           from pathlib import Path
           root = Path(os.environ["GITHUB_WORKSPACE"]) / "work"
           folder = root / "research/lefttosolve/Erdos41.erdos_41"
-          fixed = "d9f305d9ecdadc5c23fde3d0c3e09b19164f98a4"
+          fixed = "185e2ea23dba9c3fdd288ff5da8f95ebffca4a15"
           assert subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip() == fixed
           temp = Path(os.environ["RUNNER_TEMP"])
           stage = temp / "w48-six-slot-ledger-stage"
@@ -67,14 +67,15 @@ jobs:
           files = [
               ("SixSlotLedger.lean", "cab90fe4b67224d6edfaaa14f213613c9b5e9dc5"),
               ("SixSlotContraction.lean", "b5db087777cf4926e5ffbd810d86fbf12c24ad51"),
-              ("ListTripleBridge.lean", "67203b0cac0d25040b8fadd6714bfbd9127b6810"),
               ("RankWindowFourGap.lean", "e2436bf391dfa4e6c5aa8aa060cae4c2d0ea8d26"),
+              ("ListTripleBridge.lean", "67203b0cac0d25040b8fadd6714bfbd9127b6810"),
+              ("SixSlotSupersaturation.lean", "68ca73a9e1c29fe41f48752a6feebb67ac39aa2f"),
           ]
           receipt = {"sourceCommit":fixed,"workflowCommit":os.environ["GITHUB_SHA"],
                      "lean":(temp/"w48-six-slot-ledger-version").read_text().strip(),"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","modules":[]}
           dest = temp / "w48-exact-six-slot-ledger-kernel.json"
           allow = {"propext", "Classical.choice", "Quot.sound"}
-          required = {"SixSlotLedger.lean":["Erdos41.SixSlotLedger.pair_count","Erdos41.SixSlotLedger.subtract","Erdos41.SixSlotLedger.fifteen"],"SixSlotContraction.lean":["Erdos41.SixSlotContraction.first_two","Erdos41.SixSlotContraction.contracted","Erdos41.SixSlotContraction.six_distinct"],"ListTripleBridge.lean":["Erdos41.ListTripleBridge.rectangle","Erdos41.ListTripleBridge.quotient_iff","Erdos41.ListTripleBridge.permutation_quotient_iff","Erdos41.ListTripleBridge.list_iff_multiset_quotient"],"RankWindowFourGap.lean":["Erdos41.RankWindowFourGap.shared_iff_equal","Erdos41.RankWindowMomentConic.equations"]}
+          required = {"SixSlotLedger.lean":["Erdos41.SixSlotLedger.pair_count","Erdos41.SixSlotLedger.subtract","Erdos41.SixSlotLedger.fifteen"],"SixSlotContraction.lean":["Erdos41.SixSlotContraction.first_two","Erdos41.SixSlotContraction.contracted","Erdos41.SixSlotContraction.six_distinct"],"RankWindowFourGap.lean":["Erdos41.RankWindowFourGap.shared_iff_equal","Erdos41.RankWindowMomentConic.equations"],"ListTripleBridge.lean":["Erdos41.ListTripleBridge.rectangle","Erdos41.ListTripleBridge.quotient_iff","Erdos41.ListTripleBridge.permutation_quotient_iff","Erdos41.ListTripleBridge.list_iff_multiset_quotient"],"SixSlotSupersaturation.lean":["Erdos41.SixSlotSupersaturation.bin_cauchy","Erdos41.SixSlotSupersaturation.ordered"]}
           for rel, blob in files:
               original = folder / rel
               assert subprocess.check_output(["git","hash-object",str(original)], cwd=root, text=True).strip() == blob
@@ -109,7 +110,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w48-exact-six-slot-ledger-d9f305d9
+          name: w48-exact-six-slot-ledger-185e2ea2
           path: ${{ runner.temp }}/w48-exact-six-slot-ledger-kernel.json
           if-no-files-found: error
           retention-days: 7
