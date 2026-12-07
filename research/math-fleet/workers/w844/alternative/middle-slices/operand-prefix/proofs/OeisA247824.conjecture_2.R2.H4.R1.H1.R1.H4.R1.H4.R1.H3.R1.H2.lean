@@ -2506,7 +2506,7 @@ private def shortRank (mask : ℕ) : ℕ → ℕ
 private theorem shortRank_eq (mask n : ℕ) : shortRank mask n = rank mask n := by
   induction n with
   | zero => simp [shortRank, rank]
-  | succ n ih => simp [shortRank, ih, rank, card_filter, sum_range_succ]
+  | succ n ih => simp only [shortRank, ih, rank, card_filter, sum_range_succ]
 
 private def slot (packed i : ℕ) := (packed >>> (12*i)) % 4096
 
@@ -2575,7 +2575,7 @@ theorem interval_cropped (mask cut a b : ℕ) :
   have sets : (Ico a b).filter (fun i => (cropped mask cut).testBit i) = R \ L := by
     ext i
     simp only [R, L, lo, mem_sdiff, mem_filter, mem_range, mem_Ico, bit_cropped]
-    omega
+    by_cases hit : mask.testBit i = true <;> simp [hit] <;> omega
   change ((Ico a b).filter (fun i => (cropped mask cut).testBit i)).card = R.card - L.card
   rw [sets, card_sdiff_of_subset sub]
 
@@ -2612,8 +2612,9 @@ private theorem planeSum_eq (z g depth : ℕ) : ∀ n,
   induction n with
   | zero => rfl
   | succ n ih =>
-    simp only [planeSum, H2Pop.classSum, ih, H2Pop.classPart,
-      Nat.shiftRight_and_distrib, shift_cancel]
+    change planeSum z (H2Seg.periodic g depth) n + ((z >>> n) &&& H2Seg.periodic g depth) =
+      H2Pop.classSum z g depth n + ((z &&& (H2Seg.periodic g depth <<< n)) >>> n)
+    rw [ih, Nat.shiftRight_and_distrib, shift_cancel]
 
 private theorem plane_rank (z n limit g depth modulus mask : ℕ)
     (hz : z < 2^n) (hl : n ≤ limit) (cap : limit ≤ 524286)
@@ -2703,7 +2704,8 @@ private noncomputable def planeChunk (mask width : ℕ) : ℕ :=
 private theorem planeChunk_eq : planeChunk = chunkExact := by
   funext mask width
   unfold planeChunk chunkExact
-  rw [planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width))]
+  exact congrArg (fun v : ℕ => Bool.rec (motive := fun _ => Nat) v 0 (Nat.beq width 0))
+    (planePop_eq (Nat.mod_lt mask (Nat.two_pow_pos width)))
 
 /-- Count the finite Möbius operand interval with the same certified planes used
 for the segment mask. Empty operands contribute zero at every permitted width. -/
@@ -2713,7 +2715,9 @@ private noncomputable def fastCut (B a b : ℕ) : ℕ :=
   if z = 0 ∧ n ≤ 524286 then 0 else planePop z n
 
 private theorem fastCut_eq (B a b : ℕ) : fastCut B a b = cutCountE B a b := by
-  unfold fastCut cutCountE
+  change (if ((B >>> a) % 2^(b-a)) = 0 ∧ b-a ≤ 524286 then 0
+      else planePop ((B >>> a) % 2^(b-a)) (b-a)) =
+    H1P2E.ecnt ((B >>> a) % 2^(b-a)) (b-a)
   split
   · rename_i h
     rw [h.1, H1P2E.ecnt_spec (N := b-a) (Nat.two_pow_pos (b-a)) h.2 le_rfl]
