@@ -111,22 +111,22 @@ class BasicLP {
 }
 
 function splitSolve(M,limits={rounds:40}) {
- const R=M.rows.length,D=M.D.length,n=R*2+2+D,need=M.need,empty=M.lo.findIndex((a,i)=>a>M.hi[i]);if(empty>=0)return {empty};
- const rhs=i=>i<R?M.hi[i]:i<2*R?-M.lo[i-R]:i===2*R?need:i===2*R+1?-need:1;
- function dot(i,x){if(i>=2*R+2)return x[i-2*R-2];if(i>=2*R){let z=0;for(let j=0;j<D;j++)z+=x[j];return i===2*R?z:-z;}
+ const R=M.rows.length,D=M.D.length,U=R*2+2+D,n=U+(M.extra?.length||0),need=M.need,empty=M.lo.findIndex((a,i)=>a>M.hi[i]);if(empty>=0)return {empty};
+ const rhs=i=>i>=U?M.extra[i-U].cap:i<R?M.hi[i]:i<2*R?-M.lo[i-R]:i===2*R?need:i===2*R+1?-need:1;
+ function dot(i,x){if(i>=U){let r=M.extra[i-U].values,s=0;for(let j=0;j<D;j++)if(r[j])s+=r[j]*x[j];return s;}if(i>=2*R+2)return x[i-2*R-2];if(i>=2*R){let z=0;for(let j=0;j<D;j++)z+=x[j];return i===2*R?z:-z;}
   let a=M.rows[i%R],v=0;for(let j=0;j<D;j++)if(a[j])v+=x[j];return i<R?v:-v;}
- function matrixRow(i){let a=new Float64Array(D+1);if(i>=2*R+2)a[i-2*R-2]=1;else if(i>=2*R)a.fill(i===2*R?1:-1,0,D);else{const sign=i<R?1:-1;let c=M.rows[i%R];for(let j=0;j<D;j++)a[j]=c[j]*sign;}a[D]=-1;return a;}
+ function matrixRow(i){let a=new Float64Array(D+1);if(i>=U)a.set(M.extra[i-U].values);else if(i>=2*R+2)a[i-2*R-2]=1;else if(i>=2*R)a.fill(i===2*R?1:-1,0,D);else{const sign=i<R?1:-1;let c=M.rows[i%R];for(let j=0;j<D;j++)a[j]=c[j]*sign;}a[D]=-1;return a;}
  function choose(x,seen,k){let arr=[];for(let i=0;i<n;i++){if(seen.has(i))continue;let diff=dot(i,x)-rhs(i);
   if(diff>1e-7)arr.push([i,diff]);}arr.sort((a,b)=>b[1]-a[1]||a[0]-b[0]);return arr.slice(0,k).map(r=>r[0]);}
  let active=[2*R,2*R+1],seen=new Set(active),primal=new Float64Array(D).fill(need/D),total=0;
  for(let r=0;r<limits.rounds;r++){
-  let added=choose(primal,seen,r===0?30:20);if(!added.length){if(!r)return {relaxationFeasible:true,round:r};return {relaxationFeasible:true,round:r,pivots:total};}
+  let added=choose(primal,seen,r===0?30:20);if(!added.length){if(!r)return {relaxationFeasible:true,...(limits.point?{point:[...primal]}:{}),round:r};return {relaxationFeasible:true,...(limits.point?{point:[...primal]}:{}),round:r,pivots:total};}
   for(let i of added){seen.add(i);active.push(i);}
   let A=active.map(matrixRow),c=new Float64Array(D+1);c[D]=-1;let lp=new BasicLP(A,active.map(rhs),c),v=lp.solve();total+=v.pivots;
   if(v.value< -1e-8){
    for(let scale of [100,1000,10000,100000,1000000,10000000,100000000]){
     let weights=Array.from(v.y,y=>Math.max(0,Math.round(y*scale))),cs=new Float64Array(D),right=0,cert=[];
-    for(let k=0;k<weights.length;k++)if(weights[k]){let t=weights[k];right+=t*rhs(active[k]);cert.push([active[k],t]);const a=A[k];for(let j=0;j<D;j++)cs[j]+=t*a[j];}
+    for(let k=0;k<weights.length;k++)if(weights[k]){let t=weights[k];right+=t*rhs(active[k]);cert.push([active[k]>=U?M.extra[active[k]-U].desc:active[k],t]);const a=A[k];for(let j=0;j<D;j++)cs[j]+=t*a[j];}
     const sum=[...cs].sort((a,b)=>a-b).slice(0,need).reduce((s,b)=>s+b,0);
     if(sum>right)return {rows:cert,rhs:right,selected_minimum:sum,round:r,pivots:total};
    }return {round:r,numericalOnly:v.value,pivots:total};
@@ -134,6 +134,8 @@ function splitSolve(M,limits={rounds:40}) {
   primal=v.x.subarray(0,D);
  }return {limited:true,pivots:total};
 }
+
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
 const start=Number(process.argv[2]||0),end=Number(process.argv[3]||domains.length);
 if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||start>=end||end>domains.length)throw Error('range');
 const G=geometry(7),hg=hyperGeometry(G);
@@ -144,3 +146,6 @@ for(let index=start;index<end;index++){
  try {v=splitSolve(B,{rounds:40});}catch(e){v={numericFailure:e.message};}
  console.log(JSON.stringify({index,source:domains[index][0],pivot:z,oldPool:D.length,newPool:filtered.pool.length,...v}));
 }
+
+}
+export {source,domains,geometry,denseQuads,smallSpan,denseReduce,hyperGeometry,hyperBounds,splitSolve};
