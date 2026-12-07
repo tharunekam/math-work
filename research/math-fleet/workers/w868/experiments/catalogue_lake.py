@@ -31,7 +31,10 @@ STATIC_HASHES = {
     "NineCatalogueData.lean": "7293cfe2d5eee26f7fa1d958097de5460f2c336dc2b02d4b30686699aae9192c",
     "NineCatalogueFilter.lean": "b3ed99683ae72247fb1157d4a3fdf879b952e7b49a66a9fb8496bdee4bbb1690",
     "NineCatalogueRanges.lean": "08bc30460d824f6ed3e072731d48f0411d3f09d4ee2501eb7042be33d8c00afd",
-    "NineCatalogueFilterBoolean.lean": "f961270228e45fb97866683ea6041bd23d0c79439e79f4090ce35dd7c1272181"
+    "NineCatalogueFilterBoolean.lean": "e13e5137a40a9e5ec426081d365a93eef15b238dbd985e8d16826e286f86b677"
+}
+STATIC_SOURCE_COMMITS = {
+    "NineCatalogueFilterBoolean.lean": "01a07e5db33b04ee64943de1df16e984f7146ac1",
 }
 GENERATOR_HASHES = {
     "nine_catalogue_lean.py": "4babd72213b44161d206fa4eade259ef75b13e444472b2ef020a82ea085e9fd7",
@@ -411,7 +414,8 @@ def generate_campaign(args):
         checked_read(evidence / relative, expected)
         modules.append(module_row(
             "W868Draft." + Path(filename).stem, evidence / relative,
-            commit, output, repository_path=relative,
+            STATIC_SOURCE_COMMITS.get(filename, commit), output,
+            repository_path=relative,
         ))
     data = generate_all_levels(certificate, generated)
     modules.append(module_row(
