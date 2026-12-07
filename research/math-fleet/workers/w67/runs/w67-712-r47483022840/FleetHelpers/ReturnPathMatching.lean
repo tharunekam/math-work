@@ -34,7 +34,7 @@ theorem directional_price {A B : Type*} [DecidableEq A] [DecidableEq B]
     obtain ⟨e, he, rfl⟩ := Finset.mem_map.mp hf
     change (e, third e) ∈ faces
     by_cases h : (e, Sum.inl (w e)) ∈ faces
-    · simpa [third, h] using h
+    · simp [third, h]
     · simpa [third, h] using (paid e he).resolve_left h
   apply FleetHelpers.ReturnPathPrice.charge_injective edges faces pick _ _ hmap
   · intro e _
