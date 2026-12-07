@@ -88,5 +88,119 @@ theorem described {ν : Type} {G : Grammar ν} {root w} (dw : Derives G root w) 
     | leaf rule => exact ⟨_,.terminal rule active plug⟩
     | join rule dl dr rl rr => exact ⟨_,.binary rule dl dr rl rr active plug⟩
 
+theorem same_word {ν : Type} {G : Grammar ν} {root : ν} {P : Nat → Prop} (B : Unique P)
+    {base J : Nat} (hb : 0<base) (sound : Sound G root P base J)
+    {w w' : List Nat} {k k' : Key ν} (a : Describes G root w k) (b : Describes G root w' k')
+    (equal : k=k') (cap : w.length≤J) (cap' : w'.length≤J) : w=w' := by
+  cases a with
+  | @initial w dw rigid =>
+    cases b with
+    | @initial w' dw' _ =>
+      exact (rigid w' dw' (Key.initial.inj equal).symm).symm
+    | terminal => cases equal
+    | binary => cases equal
+  | @terminal x d u v rule active plug =>
+    cases b with
+    | initial => cases equal
+    | binary => cases equal
+    | @terminal x' d' u' v' _ _ plug' =>
+      obtain ⟨key,len⟩ := Key.terminal.inj equal
+      have ex : x=x' := congrArg Prod.fst key
+      have ed : d=d' := congrArg Prod.snd key
+      subst x'
+      subst d'
+      obtain ⟨eu,ev⟩ := active_exteriors B hb sound [d] u v u' v' (.leaf rule) active
+        plug plug' len cap cap'
+      rw [eu,ev]
+  | @binary x y z u l r v rule dl dr rl rr active plug =>
+    cases b with
+    | initial => cases equal
+    | terminal => cases equal
+    | @binary x' y' z' u' l' r' v' _ dl' dr' _ _ _ plug' =>
+      obtain ⟨key,ll,lr,lv⟩ := Key.binary.inj equal
+      have ex : x=x' := congrArg Prod.fst key
+      have ey : y=y' := congrArg (fun p : ν × ν × ν => p.2.1) key
+      have ez : z=z' := congrArg (fun p : ν × ν × ν => p.2.2) key
+      subst x'
+      subst y'
+      subst z'
+      have el := rl l' dl' ll.symm
+      have er := rr r' dr' lr.symm
+      subst l'
+      subst r'
+      obtain ⟨eu,ev⟩ := active_exteriors B hb sound (l++r) u v u' v' (.join rule dl dr) active
+        plug plug' lv cap cap'
+      rw [eu,ev]
+
+def keyList {ν : Type} (G : Grammar ν) (J : Nat) : List (Key ν) :=
+  let sizes := List.range (J+1)
+  (sizes.map Key.initial ++ G.terminal.flatMap (fun p => sizes.map (Key.terminal p))) ++
+    G.binary.flatMap (fun p => sizes.flatMap (fun l => sizes.flatMap (fun r => sizes.map (Key.binary p l r))))
+
+private theorem uniform_length {α β : Type} (xs : List α) (f : α → List β) (n : Nat)
+    (each : ∀ x,(f x).length=n) : (xs.flatMap f).length=xs.length*n := by
+  induction xs with
+  | nil => simp
+  | cons a as ih =>
+    simp only [List.flatMap_cons,List.length_append,each,ih,List.length_cons,Nat.succ_mul]
+    omega
+
+theorem key_count {ν : Type} (G : Grammar ν) (J : Nat) : (keyList G J).length =
+    (J+1)+G.terminal.length*(J+1)+G.binary.length*((J+1)*((J+1)*(J+1))) := by
+  let sizes := List.range (J+1)
+  have len : sizes.length=J+1 := List.length_range
+  have term := uniform_length G.terminal (fun p => sizes.map (Key.terminal p)) (J+1)
+    (fun p => (List.length_map (f:=Key.terminal p)).trans len)
+  have inner (p : ν × ν × ν) (l : Nat) := uniform_length sizes
+    (fun r => sizes.map (Key.binary p l r)) (J+1)
+    (fun r => (List.length_map (f:=Key.binary p l r)).trans len)
+  have middle (p : ν × ν × ν) := uniform_length sizes
+    (fun l => sizes.flatMap (fun r => sizes.map (Key.binary p l r))) ((J+1)*(J+1))
+    (fun l => by rw [inner p l,len])
+  have binary := uniform_length G.binary
+    (fun p => sizes.flatMap (fun l => sizes.flatMap (fun r => sizes.map (Key.binary p l r))))
+    ((J+1)*((J+1)*(J+1))) (fun p => by rw [middle p,len])
+  change ((sizes.map Key.initial ++ G.terminal.flatMap (fun p => sizes.map (Key.terminal p))) ++
+    G.binary.flatMap (fun p => sizes.flatMap (fun l => sizes.flatMap (fun r => sizes.map (Key.binary p l r))))).length=_
+  rw [List.length_append,List.length_append,List.length_map,len,term,binary]
+
+private theorem in_keyList {ν : Type} {G : Grammar ν} {root w k} (ticket : Describes G root w k)
+    (J : Nat) (cap : w.length≤J) : k∈keyList G J := by
+  simp only [keyList,List.mem_append,List.mem_map,List.mem_flatMap,List.mem_range]
+  cases ticket with
+  | @initial w _ _ => exact Or.inl (Or.inl ⟨w.length,by omega,rfl⟩)
+  | @terminal x d u v rule _ _ =>
+    simp only [List.length_append,List.length_cons,List.length_nil] at cap
+    exact Or.inl (Or.inr ⟨(x,d),rule,v.length,by omega,rfl⟩)
+  | @binary x y z u l r v rule _ _ _ _ _ _ =>
+    simp only [List.length_append] at cap
+    exact Or.inr ⟨(x,y,z),rule,l.length,by omega,r.length,by omega,v.length,by omega,rfl⟩
+
+/-- Uniform finite bound for a real Chomsky-normal-form grammar through J digits.
+The three size indices are bounded independently to keep the arithmetic elementary. -/
+theorem word_count {ν : Type} {G : Grammar ν} {root : ν} {P : Nat → Prop} (B : Unique P)
+    {base J : Nat} (hb : 0<base) (sound : Sound G root P base J)
+    (words : List (List Nat)) (clean : words.Nodup)
+    (old : ∀ w∈words,Derives G root w ∧ w.length≤J) :
+    words.length≤(J+1)+G.terminal.length*(J+1)+G.binary.length*((J+1)*((J+1)*(J+1))) := by
+  classical
+  let label (w : List Nat) := if h : ∃ k,Describes G root w k then h.choose else Key.initial 0
+  have labeled (w : List Nat) (hw : w∈words) : Describes G root w (label w) := by
+    have h := described (old w hw).1
+    simpa only [label,dif_pos h] using h.choose_spec
+  have injective : (words.map label).Nodup := by
+    apply List.pairwise_map.mpr
+    apply List.Pairwise.imp_of_mem _ clean
+    intro a b ha hb' ne equal
+    exact ne (same_word B hb sound (labeled a ha) (labeled b hb') equal (old a ha).2 (old b hb').2)
+  have subset : words.map label ⊆ keyList G J := by
+    intro k hk
+    obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hk
+    exact in_keyList (labeled w hw) J (old w hw).2
+  simpa only [List.length_map,key_count] using injective.length_le_of_subset subset
+
 end Erdos41.CnfWordPacking
 #print axioms Erdos41.CnfWordPacking.described
+#print axioms Erdos41.CnfWordPacking.same_word
+#print axioms Erdos41.CnfWordPacking.key_count
+#print axioms Erdos41.CnfWordPacking.word_count
