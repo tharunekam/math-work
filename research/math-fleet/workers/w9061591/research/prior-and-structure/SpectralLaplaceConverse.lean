@@ -8,7 +8,7 @@ open scoped Topology
 
 theorem laplace_at_zero (μ : Measure Spacetime) :
     positiveLaplace μ 0 = μ.real positive := by
-  simp [positiveLaplace, setIntegral_const]
+  simp [positiveLaplace]
 
 /-- A genuine empty spectral band provides the optimal mass prefactor and
 the same rate at every nonnegative real time. -/
