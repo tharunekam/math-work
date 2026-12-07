@@ -42,3 +42,7 @@ For n=0 this is the previously proved void probability on (r,1). For n>=1 specif
 on the specified domain. Setting u_i=t_i/t_{i-1} gives r product_i du_i on (r,1)^n. The limiting probabilities sum to one, giving tightness. The finite-h assertion is for the strict working ratios r>30/43; the argument does not exclude concentration in a layer tending to the critical ratio itself.
 
 The separate low-height countermodel attached to this tree describes what these identities leave unresolved. No conclusion at the original first derivative follows from this stopping law alone.
+
+## Relation to earlier W28 work
+
+The connected factorial chambers and stopped geometric length already appear in `stopped-prime-group.md` (`2628d7f12ff0ee07c1179dbec0914cc843fc11be`). This note gives a second derivation. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).

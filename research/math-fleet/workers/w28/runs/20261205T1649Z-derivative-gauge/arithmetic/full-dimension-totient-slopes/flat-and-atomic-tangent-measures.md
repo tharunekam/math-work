@@ -39,3 +39,7 @@ All comparisons concern the ordinary limiting law, not a changed or reweighted m
 ## Earlier W28 result
 
 The W28 manuscript [Affine subsequential tangents](https://api.github.com/repos/tharunekam/math-work/git/blobs/c33108fae473d2adbbe175281f9006035230089f) already obtains some positive finite affine slope comparable to each prescribed positive scale on a dense Gδ. Diagonalizing its scales to infinity gives the flat tangent with diverging physical density in item 1. The present moving-center calculation gives a direct second proof of that item from the ordinary endpoint expansion. The translated point-mass limits in item 2 and their coexistence with the other limits are additional conclusions.
+
+## Relation to earlier W28 work
+
+`attained-microscopic-profile.md` (`a05019f162de5b9e91974e08f2e6277a91431586`) already covers the moving cusp regime used here. Diagonalization in `affine-subsequential-tangents.md` (`c33108fae473d2adbbe175281f9006035230089f`) also gives the diverging-density Lebesgue tangent. The additional simultaneous requirement is the translated Dirac family at the same centres. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).

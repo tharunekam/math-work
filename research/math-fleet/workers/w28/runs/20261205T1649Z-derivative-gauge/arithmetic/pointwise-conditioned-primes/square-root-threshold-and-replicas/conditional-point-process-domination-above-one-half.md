@@ -50,3 +50,7 @@ For the ordinary law the largest low mark has defective density (dt/t)exp[-log(c
 Two independent Q_h prefixes have no coincident prime in any compact exponent band above 1/2 with probability tending to one. In fact the probability of two cross-sample exponent locations at distance <=eta_h tends to zero for any eta_h tending to zero. In the limit the independent copies are dominated by two independent diffuse Poisson processes, which have no coincidences. Apply a fixed closed-neighborhood bound and send its width to zero, using a slightly enlarged compact to handle edges. This also holds after imposing any further pair event of probability bounded below.
 
 At a=0.6, (3) forces on a quantified positive-probability event the entire required first-power height through 1/h into primes below h^(-0.6). On two independent copies of that event, actual private height must also lie there by the two-mask determinant bound in tree f2937efe9f89da47e99cfbd652ff67f50b25d3fb. The post-gap, small-prime sector and the registered first-derivative problem remain open.
+
+## Relation to earlier W28 work
+
+The scalar void lower bound and the numerical threshold near 0.56398515 follow from `smaller-cutoff-sieve.md` (`ad62a39e4f10652a537abfebeaa8cd34c1b4e52f`). The additional measure inequality here applies to tests on the full high and low configurations. [Full source comparison](https://github.com/tharunekam/math-work/blob/aa6216f766976f8825c3874c35759e9608a28420/PRIORITY.md).
