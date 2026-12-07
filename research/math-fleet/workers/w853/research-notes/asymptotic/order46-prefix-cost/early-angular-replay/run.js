@@ -1,0 +1,1 @@
+'use strict';const a=require('node:assert/strict'),x=require('./source/run').original(),p=x.ingredients(36,{grids:[[950,1050],[965,1035],[975,1025]]}),M=x.model(36,p),o=require('./receipt.json');a.deepEqual(M.entries.map(q=>x.record(M,q.row)),o.rows);a.deepEqual(M.entries[1].cuts.map(c=>x.record(M,c)),o.fineSecondGroup);a.equal(M.max,o.domain);console.log(JSON.stringify(o));

@@ -1,0 +1,4 @@
+'use strict';
+module.exports=function monotoneEnumeration(n,L,prefix=[],retain=100000){const m=n-1;const available=Array.from({length:m},(_,i)=>i+1).filter(v=>!prefix.includes(v)),min=[0,...prefix,...available],low=min.reduce((v,x,i)=>v+(x-i)**2,0),budget=(L-low)/2;if(budget<0||!Number.isInteger(budget))return {minimum:low,count:"0",words:[]};const words=[],f=min.slice(),B=available.map((x,i)=>available.slice(0,i+1).reduce((s,y)=>s+y,0));let total=0n;
+ function dfs(i,rem,vals,sum){if(!vals.length){if(rem===0){total++;if(retain>0){if(words.length===retain)throw Error('enumeration cap');words.push(f.slice());}}return;}for(let j=0;j<vals.length;j++){const x=vals[j],next=sum+x,gap=next-B[i];if(gap>rem)break;f[prefix.length+i+1]=x;const r=vals.slice();r.splice(j,1);dfs(i+1,rem-gap,r,next);}}
+ dfs(0,budget,available,0);return {minimum:low,count:String(total),words};};
