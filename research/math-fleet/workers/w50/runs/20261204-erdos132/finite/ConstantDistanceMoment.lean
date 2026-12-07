@@ -24,10 +24,9 @@ private theorem expand (B : Finset Plane) (p : Plane) :
       ring
     _ = _ := by simp [sum_add_distrib,sum_sub_distrib,←mul_sum,nsmul_eq_mul]
 
-/-- Equal sums of squared distances to a finite nonempty set are exactly
-equal distances to its centroid. The points themselves can be anywhere. -/
-theorem moment_iff (B : Finset Plane) (nonempty : B.Nonempty) (a b : Plane) :
-    moment B a=moment B b ↔ dist a (center B)=dist b (center B) := by
+/-- The parallel-axis identity written as a difference of two squared-distance sums. -/
+theorem moment_sub (B : Finset Plane) (nonempty : B.Nonempty) (a b : Plane) :
+    moment B a-moment B b = (B.card:ℝ)*(sqDist a (center B)-sqDist b (center B)) := by
   let n : ℝ := B.card
   let X : ℝ := ∑ x∈B,x 0
   let Y : ℝ := ∑ x∈B,x 1
@@ -38,13 +37,20 @@ theorem moment_iff (B : Finset Plane) (nonempty : B.Nonempty) (a b : Plane) :
     change n*((p 0-X/n)^2+(p 1-Y/n)^2)=_
     field_simp [nz]
     ring
+  change moment B a-moment B b=n*(sqDist a (center B)-sqDist b (center B))
+  rw [mul_sub,radial,radial,expand,expand]
+  dsimp [n,X,Y]
+  ring
+
+/-- Equal sums of squared distances to a finite nonempty set are exactly
+equal distances to its centroid. The points themselves can be anywhere. -/
+theorem moment_iff (B : Finset Plane) (nonempty : B.Nonempty) (a b : Plane) :
+    moment B a=moment B b ↔ dist a (center B)=dist b (center B) := by
+  let n : ℝ := B.card
+  have nz : n≠0 := Nat.cast_ne_zero.mpr (card_pos.mpr nonempty).ne'
   rw [← (sq_eq_sq₀ dist_nonneg dist_nonneg)]
   change moment B a=moment B b ↔ sqDist a (center B)=sqDist b (center B)
-  have difference : moment B a-moment B b =
-      n*(sqDist a (center B)-sqDist b (center B)) := by
-    rw [mul_sub,radial,radial,expand,expand]
-    dsimp [n,X,Y]
-    ring
+  have difference := moment_sub B nonempty a b
   constructor
   · intro eq
     have zero : n*(sqDist a (center B)-sqDist b (center B))=0 := by rw [←difference,eq,sub_self]
@@ -91,3 +97,4 @@ end Erdos132.ConstantDistanceMoment
 #print axioms Erdos132.ConstantDistanceMoment.moment_iff
 #print axioms Erdos132.ConstantDistanceMoment.centered_of_few_radii
 #print axioms Erdos132.ConstantDistanceMoment.few_radii_of_equal_moments
+#print axioms Erdos132.ConstantDistanceMoment.moment_sub
