@@ -1,5 +1,7 @@
 # Inactive deletions force a large face-completion mass
 
+The zero-marginal case of the deletion at arbitrary positive vertex weight appears in SECOND_ORDER.md (d175b72458e8c03520419d8649e95470770b79a4). The following statements retain a positive missing marginal and quantify exactly how weighted completion and face losses alter the reduction.
+
 Let S=3∑p_v r_v²+8M=2Z<1 at a positive, support-minimal stationary violating representative, and δ=1−S. In the argument only the expression S=2Z requires stationarity. A face f can be completed by a set of fourth vertices into alternating directed squares. Write C_f for their total mass. Each selected face is a three-vertex directed path if the cover has been chosen inclusion-minimal, since any other triple covers no square. The local inequalities below even allow extraneous selected faces, with C_f=0 when appropriate.
 
 For a vertex v in A, let O=N⁺(v), I=N⁻(v), and remove v together with I, retaining all other A vertices and the B vertices in O. The induced cover still hits all its squares. Its retained mass is L'_v=A−p_v+U_v, where A is the mass of v's part. If U_v≥1 then L'_v≥1, and its score S'_v is at least one by minimal support. For any other v it satisfies S'_v≥1−(1−L'_v)_+³ by the same minimal support (and the small-mass inequality).

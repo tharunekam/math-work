@@ -1,0 +1,9 @@
+# Two clone pairs near the eighteen-point maximum
+
+Every ordinary tetrahedron-free eighteen-point family with 486 triples has maximum pair codegree 11. There are 823 isomorphism classes at E485. Their maxima are 11 on 559 classes and 12 on 264 classes. The latter have 812 pairs of codegree twelve. The complete input is recorded in the historical E485/486 enumeration, including the labelled-deletion ancestry.
+
+Fix a codegree-twelve pair a,b in an E485 class and let W be its 12 neighbours. Suppose x,x′ and y,y′ are two disjoint pairs among the four remaining vertices, with identical links outside each own pair and codegree six, and that both sets of six neighbours lie in W. Across all 823 representatives and all possible root pairs, there are 183 such choices. Their four cross-codegrees are simultaneously 6 in 135 choices, 7 in 16, 8 in 22, and 9 in ten. In particular there are no configurations with every cross-codegree ten.
+
+One replay checks all compatible pairs of twin transpositions and all 812 choices of marked pair. Another starts from the four vertices outside W and the two roots and directly tests all three matchings of those four. They agree on all 183 choices and the exclusion. Every E486 family has an E485 predecessor from removing an ordinary triple. The first replay tries all ordinary-addable triples on the full E485 roster and examines the resulting 516 labelled children. No twelve-pair occurs.
+
+Run `node verify.js`. The stored bit strings list unordered triples in lexicographic order. Their SHA-256 is b7c3b749cfc9122f0dce5d07bb1e743afb64feb496b299a3ffeee21a0462d970. The historical catalogue came from W67 computations/eighteen/ordinary-485-486/catalog485.gz. This marked bound is an ordinary combinatorial claim, independent of any oriented arcs or hole hypotheses.

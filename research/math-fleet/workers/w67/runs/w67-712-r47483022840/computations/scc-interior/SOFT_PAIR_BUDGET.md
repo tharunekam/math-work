@@ -1,5 +1,7 @@
 # Continuous pair budgets from uncovered weighted rectangles
 
+SECOND_ORDER.md (d175b72458e8c03520419d8649e95470770b79a4) establishes that a square avoiding both same-side endpoint faces must pay at its remaining two faces, and gives the resulting weighted residual rectangle charge. The bounds here allocate this charge to the actual endpoint marginals, subtract the other type, eliminate the unknown selected-middle mass by the Hessian, and derive individual forced labels.
+
 Use the notation of HEAVY_PAIR_COVER.md for A vertices a,b with exclusive opposite incidence classes I,J. Put X=mass(I), Y=mass(J), T=max(X,Y), F=F_ab for the full weight of selected opposite labels on the A pair, and m=min(p_a,p_b). No heaviness assumption is made. Remove from I,J every label k for which {a,b,k} is selected. Let the removed masses be u,v and the remaining masses L=X−u,R=Y−v. One has u+v≤F because the exclusive classes are disjoint.
 
 Each remaining (i,j) forces {a,i,j} or {b,i,j}; the other two faces have been removed as options. Distinct pairs contribute p_i p_j to distinct face costs at a or b. Write D_a=∑_{c≠a in A}p_c F_ac for the full AAB contribution to g_a, and similarly D_b. Thus
