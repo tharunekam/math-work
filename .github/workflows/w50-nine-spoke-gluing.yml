@@ -1,0 +1,40 @@
+name: Check the 198 marked gluings and 446 candidate completions
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/four-terminals/MarkedJoin*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/four-terminals/MarkedDistanceWord.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/four-terminals/grade_marked_joins.py'
+      - '.github/workflows/w50-nine-spoke-gluing.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-nine-spoke-gluing
+  cancel-in-progress: true
+jobs:
+  gluing:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/four-terminals/*
+            cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Pin the Lean compiler
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: python3 research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine/four-terminals/grade_marked_joins.py "$RUNNER_TEMP/marked-nine-joins" core
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: marked-nine-joins-kernel
+          path: ${{ runner.temp }}/marked-nine-joins/*.json
+          retention-days: 45

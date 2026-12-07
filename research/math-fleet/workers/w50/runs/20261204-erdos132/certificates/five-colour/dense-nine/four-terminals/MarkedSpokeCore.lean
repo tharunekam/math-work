@@ -1,26 +1,16 @@
 module
 prelude
 public import OrdinarySeedCore
+public import MarkedDistanceWord
 public section
 
 namespace Erdos132.DenseProjection.MarkedSpoke
 open OrdinarySeed AllSix
 
-/-- Digits 3 and 4 prescribe an exceptional spoke. Digit 5 selects the next
-ordinary ternary digit of the free input row. -/
-@[expose] def maskDigit (mask j : Nat) : Nat := mask / 8^j % 8
-
-@[expose] def freeBefore (mask j : Nat) : Nat :=
-  ((List.range j).filter fun i => decide (maskDigit mask i=5)).length
-
-@[expose] def spoke (mask row j : Nat) : Nat :=
-  let v := maskDigit mask j
-  if v=5 then row / 3^(freeBefore mask j) % 3 else v
-
 @[expose] def edge (root mask row i j : Nat) : Nat :=
   if i=7 then spoke mask row j
   else if j=7 then spoke mask row i
-  else extended 7 root 0 i j
+  else oldColour root i j
 
 @[expose] def face (root mask row chart : Nat) : List Nat :=
   edges6.map fun e => edge root mask row (atVertex chart e.1) (atVertex chart e.2)
