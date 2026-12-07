@@ -1,0 +1,31 @@
+# Many deep six-neighbour extrema on the actual signed translation circles
+
+Uniformly at every sufficiently large n, there are ≫n/log n distinct positive translation exponents k with |Tᵏ|≥floor(6.81658 log n) such that both original right and left rotation moves strictly decrease signed distance, and neither translation move increases it. The same exponents give negative signed maxima −Tᵏ at exactly the same heights. For n even **all six distinct neighbours** under the original left/right marks are strictly closer. On all but O(N^0.999993) moduli in each [N,2N], the cutoff rises to floor(6.94485 log n). One individual integer rank d above the applicable cutoff contains ≫n/(log n)² such exponents.
+
+Every individual one of these signed extrema and each of its four left/right rotation predecessors admits at least n^0.40528 distinct shortest literal original marked strings when n is sufficiently large. At the selected rank d and also at d−1, the j-th literal-geodesic moment is therefore ≫n^(1+0.40528j)/(log n)² for every fixed integer j≥0; the same d works for every j. The result counts physical signed vertices and literal four-mark strings. The preceding rank contains at least twice as many rotation predecessor vertices as the selected signed extrema, and for even n all predecessor types together give a factor at least three. This comparison applies to the specified extrema subset.
+
+## Reordering a shortest word on a mixed translation
+
+Write D=Dₙ for the original signed diameter. For n>2 and the least cyclic absolute exponent |k|ₙ>D, any shortest signed spelling of either ±Tᵏ has at least two rotation letters. No rotation gives an integral translation of absolute exponent at most D; precisely one rotation gives lower-left entry ±1, precluding the indicated reduction. Flipping one rotation between S and S⁻¹ changes only the central sign of the marked matrix, without changing word length. Hence both signed distances and the projective distance agree at such a k.
+
+Take an arbitrary shortest spelling w=v S^ε t where t is its trailing translation block (possibly empty). The product of t commutes with g=±Tᵏ, so the cyclically rotated spelling t v S^ε has the same endpoint and is geodesic. Flipping the terminal rotation and one other rotation at the same time preserves g because S⁻¹=−S. Thus both gS and gS⁻¹ have height |g|−1, by deletion of the terminal rotation and the metric triangle inequality. Moving a leading translation block to the end proves the corresponding assertion for Sg and S⁻¹g. These four matrices are distinct for k≠0 and n>2; the off-diagonal signs distinguish the signs and the diagonal entries distinguish right from left. The remaining neighbour types are just T^{k±1} with the same central sign.
+
+On either sign circle, for an integer-valued function taking values between 0 and D, strict ascent by a neighbouring cyclic step always terminates at a weak local maximum in at most D steps. A given maximum can receive at most 2D+1 initial exponents. The all-modulus result midpoint-cusp-fibres.md leaves n−o(n) exponents at or above the first stated cutoff. The stronger density-one result symmetric-line-midpoint-cusps.md leaves n−o(n) above the other cutoff on its good levels. Remove exponents with |k|ₙ≤2D+2; the diameter is O(log n) by volume-profile/circle-average-and-logarithmic-radius.md. Ascending from the other deep exponents stays at or above the cutoff and ends at |k′|ₙ>D+1, so both central signs and their adjacent exponents agree in distance and the four rotation conclusions apply. At even n the original graph is bipartite, so steps cannot be horizontal. Dividing by 2D+1 and then by D+1 gives the two population claims. This reasoning also covers odd n when the translation maximum belongs to a flat interval.
+
+Let K be the selected set of positive exponents at the common height d. There are 2|K| distinct signed extrema. Their rotation predecessors are exactly the four disjoint sets {TᵏS},{TᵏS⁻¹},{STᵏ},{S⁻¹Tᵏ}, k∈K. Disjointness between the left/right sets follows by comparing the two diagonal entries, since no k∈K vanishes modulo n. On an even level both translation neighbours are predecessors; the set {±T^{k+1}:k∈K} contributes another 2|K| distinct matrices, disjoint from all rotation predecessors.
+
+## A uniform supply of literal geodesics
+
+Let W be the integral product of *any* shortest spelling of ±Tᵏ at one of these large exponents. Its lower-left entry is nonzero, since an integral triangular determinant-one lift has the form ±Tᵇ with |b|≤D. The actual integral norm H of this lift satisfies
+
+    n² ≤ (2K₀+8)H+2,     K₀≤D+O(1),
+
+by the rational shear and bounded-continued-fraction argument in uniform-translation-circle-injectivity.md, with K₀ the largest positive-core run (allowing the central sign). Thus log H≥(2−o(1))log n.
+
+If the literal spelling has r rotation marks, write its translation blocks with lengths l₀,…,lᵣ, allowing zeros and taking absolute net translation exponent within a block. Since rotations are orthogonal and ||Tᵇ||=exp(asinh(|b|/2)), concavity and ∑l_i≤D−r give
+
+    log H ≤ (r+1) asinh((D−r)/(2(r+1))).
+
+Use D≤(18.446+o(1))log n, hence eventually ≤18.447 log n. For 0<s≤0.5847 the map s↦s asinh((18.447−s)/(2s)) is increasing: its derivative is asinh((18.447−s)/(2s))−18.447/√((18.447−s)²+4s²)>0 in that interval. The value at 0.5847 is strictly less than 2, as verified by the rational Taylor certificate. The added endpoint in r+1 has vanishing effect after division by log n (also when r=o(log n), by s log(1/s)→0). We conclude r≥0.5847 log n for all sufficiently large n.
+
+Flipping any even subset of the r rotation signs in the reordered geodesic gives 2^{r−1} distinct literal shortest strings with the original signed endpoint. If the last rotation is prescribed, there remain 2^{r−2} such strings with that last mark. Deleting it gives as many distinct shortest strings for the specified rotation predecessor. The left-edge case uses the analogous leading rotation. Since 0.5847 log 2>0.40528, the fixed factors do not affect the stated power for large n. The integer program verify-deep-parabolic-extrema.mjs checks the strict norm and multiplicity margins. These many extrema on the two genuine signed translation circles do not settle adjacent comparison over the whole group.
