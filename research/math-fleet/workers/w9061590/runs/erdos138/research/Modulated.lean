@@ -349,11 +349,13 @@ theorem test_bound [Fact p.Prime] {s : ℕ} (hs : 1 ≤ s)
 
 private lemma meanC_re (f : ZMod p → ZMod p → ℂ) :
     (meanC f).re = meanR (fun y r => (f y r).re) := by
-  simp [meanC, meanR, Complex.mul_re, Complex.re_sum]
+  simp only [meanC, meanR, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, sub_zero, Complex.re_sum]
 
 private lemma meanC_im (f : ZMod p → ZMod p → ℂ) :
     (meanC f).im = meanR (fun y r => (f y r).im) := by
-  simp [meanC, meanR, Complex.mul_im, Complex.im_sum]
+  simp only [meanC, meanR, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+    zero_mul, add_zero, Complex.im_sum]
 
 private lemma meanR_add (f g : ZMod p → ZMod p → ℝ) :
     meanR (fun y r => f y r + g y r) = meanR f + meanR g := by
@@ -385,7 +387,8 @@ private lemma with_two_tests {s : ℕ} (c : Fin s → ZMod p) (u : ZMod p → �
   have heq : profile c u h = fun y r =>
       profile c u g y r * v (y + c i * r) * w (y + c j * r) := by
     funext y r
-    simp [profile, h, Finset.prod_mul_distrib, mul_assoc]
+    simp only [profile, h, Finset.prod_mul_distrib, Finset.prod_ite_eq', Finset.mem_univ, if_true]
+    ring
   rw [← heq]
   exact test h hh
 
