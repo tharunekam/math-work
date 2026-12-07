@@ -1,0 +1,91 @@
+name: Canonical Erdős 28 H4 check
+on:
+  push:
+    branches: [research/math-fleet/w9061583]
+    paths:
+      - '.github/workflows/w9061583-canonical-h4.yml'
+      - 'research/math-fleet/workers/w9061583/candidate/proofs/Erdos28.erdos_28.R1.H1.R3.H1.R1.H4.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w9061583-canonical-h4
+  cancel-in-progress: false
+
+jobs:
+  canonical:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061583'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    env:
+      PROOF: proofs/Erdos28.erdos_28.R1.H1.R3.H1.R1.H4.lean
+      FC_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+    steps:
+      - name: Check out the worker candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061583/candidate
+      - name: Check out the official checker and reduction sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ee6634b1a0aa018f4f6d8cad4660462c5ce18e40
+          path: checker
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+            content/proposals
+          persist-credentials: false
+      - name: Check out the catalogue's FormalConjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Run the official lint
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = ee6634b1a0aa018f4f6d8cad4660462c5ce18e40
+          test "$(git -C ../formal rev-parse HEAD)" = "$FC_COMMIT"
+          test "$(python3 -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" = "$FC_COMMIT"
+          mkdir -p proofs "$RUNNER_TEMP/h4-canonical"
+          cp "../research/math-fleet/workers/w9061583/candidate/$PROOF" "$PROOF"
+          git -C .. rev-parse HEAD > "$RUNNER_TEMP/h4-canonical/worker-head.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/h4-canonical/checker-head.txt"
+          sha256sum "$PROOF" > "$RUNNER_TEMP/h4-canonical/proof-sha256.txt"
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee "$RUNNER_TEMP/h4-canonical/lint.json"
+      - name: Install pinned Lean and restore Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          curl --fail --show-error --location --retry 4 --retry-all-errors https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/h4-canonical/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$RUNNER_TEMP/h4-canonical/lean-version.txt"
+          lake exe cache get
+      - name: Run unmodified tools/check.sh on the exact H4 proof
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          tools/check.sh "$PROOF" verdict.json 2>&1 | tee "$RUNNER_TEMP/h4-canonical/check.log"
+          cat verdict.json
+          python3 -c 'import json; assert json.load(open("verdict.json"))["verdict"] == "accepted"'
+      - name: Archive the lint, verdict and checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061583-official-h4-verdict
+          path: |
+            ${{ runner.temp }}/h4-canonical
+            checker/verdict.json
+          if-no-files-found: warn
+          retention-days: 7
