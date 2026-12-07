@@ -1,0 +1,68 @@
+name: Stock kernel for 861 pointed singleton deletions
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - '.github/workflows/w50-twelve-singleton-kernel.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/*.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/*.mjs'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/grade-singleton.py'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/lean/*.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 180
+    env:
+      PYTHONUTF8: 1
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: df0f4e7828def32bc46b2cc6444ed570bd889cfe
+          path: primary
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors/reconstruction/sorted-deck-10-through-13.json
+      - name: Install the stock Linux Lean release
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify and install the stock Windows Lean release
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "lean-native-4.33.1.zip"
+          curl.exe --fail --location --retry 3 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip" -o $archive
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $actual = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLower()
+          if ($actual -ne "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d") { throw "Release SHA256 mismatch: $actual" }
+          7z x -y "-o$env:RUNNER_TEMP" $archive | Select-Object -Last 6
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $native = Join-Path $env:RUNNER_TEMP "lean-4.33.1-windows\bin"
+          $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: Reconstruct the input and kernel-check all 50 modules
+        run: python "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/six-colour/twelve-singleton/grade-singleton.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: twelve-singleton-kernel-${{ matrix.runner }}
+          path: singleton-receipt/
