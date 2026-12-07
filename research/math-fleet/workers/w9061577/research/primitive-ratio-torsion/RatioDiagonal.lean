@@ -14,7 +14,8 @@ theorem moment (u v k : ℚ) (hb : u+v ≠ 0)
     (u^3+v^3)/(u+v)^3 = (3*D*k/(u+v))^3/(27*D^2) := by
   rw [h]
   unfold D
-  field_simp [hb] <;> ring
+  field_simp [hb]
+  ring
 
 theorem finite_five :
     (∀ w : ZMod 5, w^3+3*w+3 ≠ 0) ∧
