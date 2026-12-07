@@ -11,7 +11,7 @@ abbrev Plane := EuclideanSpace ℝ (Fin 2)
 noncomputable def chart : ℂ ≃ₗᵢ[ℝ] Plane := Complex.orthonormalBasisOneI.repr
 noncomputable def planar (A:Finset ℂ) : Finset Plane := A.map chart.toLinearEquiv.toEquiv.toEmbedding
 
-private theorem labels (A:Finset ℂ) :
+theorem labels (A:Finset ℂ) :
     (planar A).offDiag.image (fun p => dist p.1 p.2)=
       A.offDiag.image (fun p => dist p.1 p.2) := by
   classical
