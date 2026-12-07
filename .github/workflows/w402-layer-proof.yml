@@ -1,0 +1,97 @@
+name: Verify the 803-node marked proof with depth-specific path masks
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-layer-proof.yml'
+      - 'research/math-fleet/workers/w402/seeded-d4/layers/manifest.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w402/local-balls
+            research/math-fleet/workers/w402/physical-replay
+            research/math-fleet/workers/w402/unseeded-pair
+            research/math-fleet/workers/w402/seeded-d4
+            research/math-fleet/workers/w402/uniform-minimal
+            research/math-fleet/workers/w402/ranked-advice
+            research/math-fleet/workers/w402/protected
+      - name: Regenerate every path mask and check the exact upstream file bytes
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w402
+          node "$worker/seeded-d4/layers/check-small-graphs.mjs"
+          node "$worker/seeded-d4/layers/replay.mjs"
+          node "$worker/seeded-d4/layers/assemble.mjs"
+          python3 "$worker/seeded-d4/forbidden-ground/stage.py" stage
+          node "$worker/seeded-d4/segments/reproduce.mjs" --stage stage
+          node "$worker/seeded-d4/layers/assemble.mjs" --stage stage
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        continue-on-error: true
+        with:
+          path: original-planner
+          ref: 3d1e725d8703ef834ec6d4227ad2b8053b488ead
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/agent_claims.py
+      - name: Replay the protected 11:33 checkpoint with the original Python planner
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w402
+          python3 "$worker/protected/replay-heartbeat.py" "$worker/protected/guarded-heartbeat-20261207T1133.json" original-planner/tools/agent_claims.py heartbeat-receipt
+      - name: Install the exact released Darwin ARM compiler
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          if ! command -v zstd >/dev/null; then HOMEBREW_NO_AUTO_UPDATE=1 brew install zstd; fi
+          tool=lean-4.33.1-darwin_aarch64
+          archive="$RUNNER_TEMP/$tool.tar.zst"
+          curl --fail --location --retry 2 --silent --show-error "https://github.com/leanprover/lean4/releases/download/v4.33.1/$tool.tar.zst" --output "$archive"
+          printf '%s  %s\n' 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d "$archive" | shasum -a 256 -c -
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          "$RUNNER_TEMP/$tool/bin/lean" --version | tee "$RUNNER_TEMP/w402-lean-version.txt"
+          grep -F '819816b2' "$RUNNER_TEMP/w402-lean-version.txt"
+          echo "$RUNNER_TEMP/$tool/bin" >> "$GITHUB_PATH"
+      - name: Check the universal path proof and every complete tree interval in Lean
+        run: |
+          set -euo pipefail
+          python3 stage/local-balls/verify_modules.py "$(command -v lean)" layer-receipts
+      - name: Preserve original compiler exits and axiom reports in the job log
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          for path in sorted(Path("layer-receipts").glob("*")):
+              if path.suffix not in {".json", ".stdout", ".stderr"}:
+                  continue
+              raw = path.read_bytes()
+              if len(raw) <= 131072:
+                  print("W402_LAYER_RECORD " + json.dumps({
+                      "file": path.name, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                      "base64": base64.b64encode(raw).decode("ascii")
+                  }), flush=True)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-layer-proof-${{ github.sha }}
+          path: |
+            layer-receipts/
+            heartbeat-receipt/
+            stage/layer-reproduction.json
+            stage/local-balls/kernel-inputs.json
+            stage/layers/
+            stage/segments/
+          if-no-files-found: warn

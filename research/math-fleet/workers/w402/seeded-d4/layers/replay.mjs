@@ -12,8 +12,8 @@ const excluded=Array.from(barred.match(/def edges[^\n]+/)[0].matchAll(/\((\d+), 
 const pivots=BigInt(seed.match(/then (0x[0-9a-f]+) else 0/)[1]);
 const longMask=BigInt(seed.match(/def includeLong[\s\S]*?\((0x[0-9a-f]+)\s*:\s*Nat\)/)[1]);
 
-function boundedWalkAudit(options,root,excluded,pivots,longMask) {
- const metrics={pathVisits:0, reverseBitVisits:0, interiorTests:0, calls:0, depthStops:0};
+function replayWithGuides(options,root,excluded,pivots,longMask) {
+ const metrics={pathVisits:0,calls:0,perNode:Array(803).fill(0)};
  const rows=[],tape=[];let cursor=0;
  function count(v){v-=v>>>1&0x55555555;v=(v&0x33333333)+(v>>>2&0x33333333);return (v+(v>>>4)&0xf0f0f0f)*0x1010101>>>24;}
  function edge(g,u,v){const b=g.slice();if(v===b.length)b.push(0);b[u]|=1<<v;b[v]|=1<<u;return b;}
@@ -24,9 +24,8 @@ function boundedWalkAudit(options,root,excluded,pivots,longMask) {
       const code=options.lookup(pos,phase,slot),layers=Array.from({length:width},(_,i)=>Number((code>>BigInt(21*i))&0x1fffffn));
       return {targets:layers[0],layers};
     }):(book[key]??(book[key]=[null,null,null].map(()=>({targets:0,vertices:0,edges:Array(g.length).fill(0),direct:Array(g.length).fill(0),layers:Array(16).fill(0)}))));
-    const original=targets;
-    const walk=(v,used,left,sequence,record,mode)=>{
-      metrics.pathVisits++;
+     const walk=(v,used,left,sequence,record,mode)=>{
+      metrics.pathVisits++; metrics.perNode[pos]++;
       let choices=g[v]&~used;if(v===u&&past!==null)choices&=past;
       if(mode==="vertices")choices&=record.vertices;
       if(mode==="edges")choices&=record.edges[v];if(mode==="direct"||mode==="combined")choices&=record.direct[v];if(mode==="layers"||mode==="combined")choices&=record.layers[left-1];
@@ -81,7 +80,7 @@ function packGuides(tables,nodeCount) {
  for(let pos=0;pos<nodeCount;pos++){
    half(starts,entries.length/7);
    const phases=Object.entries(tables).filter(([key])=>Number(key.split("/")[0])===pos)
-     .map(([key,r])=>{const mask=Number(key.split("/")[1]);return [mask?32-Math.clz32(mask):0,r];}).sort((a,b)=>a[0]-b[0]);
+     .map(([key,r])=>{const mask=Number(key.split("/")[1]);if(mask&&(mask&(mask-1)))throw Error("recorded more than one previously added neighbor");return [mask?32-Math.clz32(mask):0,r];}).sort((a,b)=>a[0]-b[0]);
    for(const [phase,record] of phases){
      const ids=sizes.map((width,k)=>{
        const r=record[k];if(r.targets!==r.layers[0])throw Error("endpoint mask differs from layer zero");
@@ -158,7 +157,7 @@ function readTables(source) {
  };
 }
 const tables={};
-const run=options=>boundedWalkAudit(options,root,excluded,pivots,longMask);
+const run=options=>replayWithGuides(options,root,excluded,pivots,longMask);
 const original=run({mode:"record",tables});
 const sameBoards=replay=>JSON.stringify(replay.rows)===JSON.stringify(verifiedBoards);
 if(!sameBoards(original)||original.metrics.pathVisits!==reference.original_physical_visits)throw Error("original physical search differs");
@@ -182,4 +181,15 @@ for(const mode of ["targets","vertices","edges","direct","layers","combined"]){
   if(!sameBoards(variant)||variant.cursor!==replay.cursor||variant.metrics.pathVisits!==reference.comparison[mode])
     throw Error("comparison differs for "+mode);
 }
+const boundaries=JSON.parse(read("./interval-costs.json"));
+const seedProof=read("./Seed2139.lean");
+const cases=Array.from(seedProof.matchAll(/theorem visit(\d+) :\s+segmentProgram\.visit (\d+) board(\d+) ⟨(\d+), (\d+), \.empty⟩ = some ⟨(\d+), (\d+), \.empty⟩ :=( by)?/g),m=>({
+  pos:+m[1],fuel:+m[2],board:+m[3],start:+m[4],head:+m[5],end:+m[6],tail:+m[7],leaf:!!m[8]
+}));
+for(const item of cases){
+  const end=item.leaf?item.end:item.pos+1;
+  item.baseline=original.metrics.perNode.slice(item.pos,end).reduce((a,b)=>a+b,0);
+  item.guided=replay.metrics.perNode.slice(item.pos,end).reduce((a,b)=>a+b,0);
+}
+if(JSON.stringify(cases)!==JSON.stringify(boundaries.cases))throw Error("per-declaration original and guided calculation counts differ");
 console.log(JSON.stringify(reference,null,2));
