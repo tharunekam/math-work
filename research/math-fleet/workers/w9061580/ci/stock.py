@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.request
 
 
 ROOT = Path.cwd()
@@ -63,6 +64,59 @@ def measured(label, command, cwd=None, env=None):
     if status:
         raise SystemExit(status)
     return output
+
+
+def bridge():
+    upstream = "f214650ff54ec3381ae5051c35b1ad2fdf6460cc"
+    url = f"https://raw.githubusercontent.com/lefttosolve2/open-math-agents/{upstream}/{PREREQUISITE}"
+    with urllib.request.urlopen(url, timeout=60) as source:
+        parent_bytes = source.read()
+    if hashlib.sha256(parent_bytes).hexdigest() != PARENT_SHA:
+        raise ValueError("The upstream parent does not match the recorded SHA-256")
+    parent = parent_bytes.decode()
+    start = parent.index("def H1 : Prop :=")
+    end = parent.index("\n\n", start)
+    declaration = parent[start:end]
+    namespace = "OMA.R_" + PARENT.replace(".", "_")
+    command = f"import OMAReductions.R_{PARENT.replace('.', '_')}"
+    bridge_text = (LEAN / "Bridge.lean").read_text()
+    base_text = (LEAN / "Base.lean").read_text()
+    resolution = (LEAN / "Resolution.lean").read_text()
+    if (not bridge_text.startswith(command + "\n") or
+            not base_text.startswith("import Bridge\nimport Resolution\n") or
+            not resolution.startswith("import Std\n")):
+        raise ValueError("Unexpected development module imports")
+    sandbox = EVIDENCE / "FiniteBridgeSmoke.lean"
+    sandbox.write_text(
+        f'import Std\nnamespace {namespace}\nlocal notation "ℕ" => Nat\n'
+        + declaration + f"\nend {namespace}\n"
+        + resolution.removeprefix("import Std\n")
+        + bridge_text.removeprefix(command + "\n")
+        + base_text.removeprefix("import Bridge\nimport Resolution\n")
+        + "\n#print axioms OMA.E107FiniteBridge.target_of_normalized_unsat\n"
+        + "#print axioms Fleet107.target_of_invalid_base\n"
+        + "#eval Fleet107.base.size\n"
+    )
+    output = measured("bridge", ["lean", "-j1", sandbox])
+    if "19658" not in {line.strip() for line in output.splitlines()}:
+        raise ValueError("The normalized clause array has an unexpected size")
+    axioms = {}
+    for name in ["OMA.E107FiniteBridge.target_of_normalized_unsat", "Fleet107.target_of_invalid_base"]:
+        matches = re.findall(
+            "'" + re.escape(name) + r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+            output,
+        )
+        if len(matches) != 1:
+            raise ValueError(f"Missing unique axiom audit for {name}")
+        used = {item.strip() for item in matches[0].split(",") if item.strip()}
+        if used - {"propext", "Classical.choice", "Quot.sound"}:
+            raise ValueError(f"Unexpected axiom dependency for {name}: {used}")
+        axioms[name] = sorted(used)
+    save("bridge-receipt.json", {
+        "worker": git(ROOT / "worker", "rev-parse", "HEAD"), "upstream": upstream,
+        "parent_sha256": PARENT_SHA, "sandbox_sha256": digest(sandbox), "clauses_including_sentinel": 19658,
+        "bridge_sha256": digest(LEAN / "Bridge.lean"), "base_sha256": digest(LEAN / "Base.lean"), "axioms": axioms,
+    })
 
 
 def prepare_replay():
@@ -159,4 +213,4 @@ if __name__ == "__main__":
     if action in {"eval", "kernel"}:
         replay(action)
     else:
-        {"prepare-replay": prepare_replay, "prepare-stock": prepare_stock, "stock": stock}[action]()
+        {"bridge": bridge, "prepare-replay": prepare_replay, "prepare-stock": prepare_stock, "stock": stock}[action]()

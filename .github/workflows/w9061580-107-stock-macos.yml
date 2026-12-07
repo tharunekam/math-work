@@ -54,6 +54,10 @@ jobs:
           persist-credentials: false
       - name: Install the verified upstream Lean release
         run: bash "$WORKER_DIR/ci/install-stock-lean.sh"
+      - name: Elaborate the exact finite target and clause bridge
+        id: bridge
+        continue-on-error: true
+        run: python3 "$WORKER_DIR/ci/stock.py" bridge
       - name: Rebuild the exact normalized DIMACS input
         run: python3 "$WORKER_DIR/ci/stock.py" prepare-replay
       - name: Evaluate the complete packed replay
@@ -76,6 +80,9 @@ jobs:
           path: evidence
           if-no-files-found: warn
           retention-days: 30
+      - name: Require the project-free semantic bridge
+        if: always() && steps.bridge.outcome == 'failure'
+        run: exit 1
   stock:
     name: Audit the final canonical proof with the upstream checker
     needs: inputs
