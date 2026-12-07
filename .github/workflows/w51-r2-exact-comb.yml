@@ -1,0 +1,46 @@
+name: W51 canonical R2 comb clock
+on:
+  push:
+    branches: [research/math-fleet/w51]
+    paths:
+      - 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/manifest.json'
+      - '.github/workflows/w51-r2-exact-comb.yml'
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Independently replay the 19-cell cycle and finite physical rows
+        working-directory: 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock'
+        run: |
+          node audit.mjs finite.json
+          node emit.mjs
+      - name: Install the original Lean 4.33.1 Linux compiler
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --location --silent --show-error --retry 3 --retry-all-errors --output w51-comb-lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  w51-comb-lean.tar.zst' | sha256sum --check --strict
+          tar --use-compress-program=zstd --exclude='*.a' --exclude='*.ilean' --exclude='*.c' --exclude='*.bc' -xf w51-comb-lean.tar.zst lean-4.33.1-linux/bin/lean lean-4.33.1-linux/lib
+          rm w51-comb-lean.tar.zst
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Verify all finite cases, moving-strip inductions and mathematical exports
+        run: python 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/verify.py' "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+      - name: Replay the previously recorded W51 registry transaction with the original Python planner
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD:'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/replay_exact.py')" = '9de15cfdeb875b2cd21767595717eace5a61a87f'
+          python 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/replay_exact.py' 'research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/forced-half-comb-clock/planner-replay.json' "$RUNNER_TEMP/w51-sharp-stock/official-planner"
+      - name: Preserve exact per-module commands, original logs, axioms and objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w51-r2-exact-comb-${{ github.run_id }}
+          path: '${{ runner.temp }}/w51-sharp-stock'
+          if-no-files-found: warn
+          retention-days: 30
