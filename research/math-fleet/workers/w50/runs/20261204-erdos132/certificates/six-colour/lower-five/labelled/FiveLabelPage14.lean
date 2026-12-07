@@ -1,0 +1,10 @@
+import FiveLabelledKeys
+
+namespace Erdos132.FiveLabelled
+open Erdos132.FiveSixSeed (Key)
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+def block14 : List Key := [(5,596219528),(5,478779016),(5,612996744),(4,441292424),(4,323851912),(4,458069640),(5,609064584),(4,325949064),(5,579704456),(5,344823432),(5,609326728),(6,630298248),(5,577377928),(5,342496904),(5,610932360),(5,445257352),(5,327816840),(6,581572232),(5,474879624),(5,577640072),(5,592582280),(5,475141768),(5,577902216),(5,343021192),(6,494016136),(4,426256008),(4,292300424),(4,174368392),(4,308586120),(4,457746056),(4,292071048),(4,308848264)]
+theorem accepted14 : block14.all allOrders=true := by decide +kernel
+end Erdos132.FiveLabelled
+#print axioms Erdos132.FiveLabelled.accepted14
