@@ -61,7 +61,7 @@ public:
   left=ball(a);
  }
  int line(int x,int y)const{return row[small(x)*n+small(y)];}
- std::array<std::uint64_t,4> counts(const Mat& L)const {
+ std::array<std::uint64_t,4> counts(const Mat& L,std::vector<int>* masses=nullptr,std::vector<int>* signedPure=nullptr)const {
   std::vector<std::uint8_t> out(units*n,std::uint8_t(cut+1));std::uint64_t pairs=0;
   const int id0=row[1],u0=scale[1],n2=n*n;const auto [la,lb,lc,ld]=L;
   for(const Point& z:left){const auto [x,y,w,t]=z.g;
@@ -83,9 +83,21 @@ public:
    const int distance=cut-int(la==0);
    for(int i=0;i<n;i++)pure+=out[i]==distance;
   }
+  if(masses){
+   masses->assign(cut+1,0);
+   for(int i=start;i<int(out.size());i++)if(out[i]<=cut)(*masses)[out[i]]++;
+  }
+  if(signedPure){
+   signedPure->assign(cut+1,0);
+   if(L==Mat{1,0,0,1}||L==Mat{0,-1,1,0}){
+    const int offset=int(la==0);
+    for(int i=0;i<n;i++)if(out[i]+offset<=cut)(*signedPure)[out[i]+offset]++;
+   }
+  }
   return {pairs,2*exact,2*deep,pure};
  }
 };
+#ifndef W248_BOREL_LIBRARY
 int main(int argc,char** argv){
  if(argc<4){std::cerr<<"usage: borel n diameter previous-mass [direction-radius|all]"<<std::endl;return 2;}
  const int n=std::stoi(argv[1]),D=std::stoi(argv[2]);
@@ -117,3 +129,5 @@ int main(int argc,char** argv){
  }
  std::cout<<"],\"sum\":"<<sum<<",\"pure\":"<<pure<<"}\n";return 0;
 }
+
+#endif

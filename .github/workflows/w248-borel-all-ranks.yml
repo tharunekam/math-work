@@ -1,0 +1,49 @@
+name: W248 original simultaneous full sphere-profile certificates
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - '.github/workflows/w248-borel-all-ranks.yml'
+      - 'research/math-fleet/workers/w248/geometry/full-borel-profile.cpp'
+      - 'research/math-fleet/workers/w248/geometry/collect-all-borel-ranks.mjs'
+permissions:
+  contents: read
+jobs:
+  original:
+    strategy:
+      fail-fast: false
+      matrix:
+        bucket: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248
+      - name: Build independent native histogram and validate it against the original marked Cayley enumeration
+        run: |
+          cd research/math-fleet/workers/w248/geometry
+          g++ -std=c++17 -O3 -o full full-borel-profile.cpp
+          node verify-complete-profile-small.mjs
+      - name: Verify every original signed rank comparison in the allocated 176-level shard
+        env:
+          BUCKET: ${{ matrix.bucket }}
+        run: |
+          mkdir -p receipt
+          git rev-parse HEAD > receipt/head.txt
+          cd research/math-fleet/workers/w248/geometry
+          node collect-all-borel-ranks.mjs --bucket="$BUCKET/8" --cpp="$PWD/full" --output="$GITHUB_WORKSPACE/receipt/bulk-$BUCKET.jsonl"
+      - name: Preserve all per-chart cutoffs and exact histogram contributions
+        if: always()
+        shell: bash
+        run: |
+          cd receipt
+          sha256sum *.jsonl > profiles.sha256
+          cat profiles.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-original-all-ranks-${{ matrix.bucket }}-${{ github.sha }}
+          path: receipt/
+          retention-days: 30
