@@ -7,7 +7,7 @@
   "R": "2*3*5*7*19*31*223*607*(2^3328+1)*A*B",
   "fixed_support_exponent": "R^1000",
   "extended_exponent": "R^1000 * product over primes ell<=1000000 of the largest power of ell at most 2^1000",
-  "algorithm": "Integer modular Lucas doubling. An independent quadratic-algebra exponentiation replays the base stage.",
+  "algorithm": "The Lucas pair recurrence and an independent quadratic-algebra exponentiation matched both full residues at every reported stage. All four gcds are one.",
   "cutoff": 1000000,
   "rows": [
     {
@@ -73,5 +73,9 @@
       ]
     }
   ],
-  "verification": "Exact modular arithmetic. The standalone Lean source treats the Frobenius and smooth-support steps; a kernel verdict for the concrete certificates remains pending."
+  "verification": "Exact modular arithmetic. The standalone Lean source treats the Frobenius and smooth-support steps; a kernel verdict for the concrete certificates remains pending.",
+  "independentVerification": {
+    "A": "all 78498 additional powers and prior exponent matched quadratic-algebra multiplication exactly",
+    "B": "all 78498 additional powers and prior exponent matched quadratic-algebra multiplication exactly"
+  }
 }
