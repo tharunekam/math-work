@@ -24,7 +24,7 @@ Consequently Erdős 595 is equivalent to existence of a K4-free, non-countably-c
 
 **Exact common-neighbour formula.** For the edge 0,r_ab in X, the common neighbours are -r_ab and, for each common neighbour c of a,b in G, the two roots r_ac and r_cb. The root difference identity proves both completeness and distinctness. Thus the common-neighbour set is in bijection with a singleton plus two copies of G.commonNeighbors(a,b). This is a set bijection, not just a finite counting formula. Translation gives the same description at every lifted edge.
 
-A subtle limitation: no nonempty exponent-three Cayley graph has a *translation-invariant* triangle-avoiding edge colouring, regardless of how many colours are allowed. The affine line {x,x+r,x-r} has all its undirected edges translates of one another. The bit in the preceding construction is therefore essential. Translation-invariant colourings cannot stand in for arbitrary ones on this class.
+A subtle limitation: no exponent-three Cayley graph with at least one edge has a *translation-invariant* triangle-avoiding edge colouring, regardless of how many colours are allowed. The affine line {x,x+r,x-r} has all its undirected edges translates of one another. The bit in the preceding construction is therefore essential. Translation-invariant colourings cannot stand in for arbitrary ones on this class.
 
 ## 2. Exact projective geometric obstruction
 

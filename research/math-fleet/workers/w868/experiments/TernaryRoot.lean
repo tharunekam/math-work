@@ -1,5 +1,7 @@
 import Mathlib
 
+open SimpleGraph
+
 namespace W868.TernaryRoot
 
 abbrev Group (V : Type*) := V →₀ ZMod 3
@@ -30,22 +32,18 @@ private theorem triple_mem_or_constant {V : Type*} (a b c d e f : V)
   by_cases hf : a = f
   · exact Or.inr (Or.inr (Or.inl hf))
   have k := DFunLike.congr_fun h a
-  simp only [Finsupp.add_apply, point, Finsupp.single_apply,
-    if_pos rfl, if_neg (Ne.symm hd), if_neg (Ne.symm he), if_neg (Ne.symm hf)] at k
+  simp only [Finsupp.add_apply, point, Finsupp.single_apply] at k
+  simp [Ne.symm hd, Ne.symm he, Ne.symm hf] at k
   by_cases hb : b = a <;> by_cases hc : c = a
   · exact Or.inr (Or.inr (Or.inr ⟨hb.symm,hc.symm⟩))
   · exfalso
-    simp only [if_pos hb, if_neg hc] at k
-    revert k
-    decide
+    simp [hb,hc] at k
+    exact (by decide : ¬ ((1 : ZMod 3) + 1 = 0)) k
   · exfalso
-    simp only [if_neg hb, if_pos hc] at k
-    revert k
-    decide
+    simp [hb,hc] at k
+    exact (by decide : ¬ ((1 : ZMod 3) + 1 = 0)) k
   · exfalso
-    simp only [if_neg hb, if_neg hc] at k
-    revert k
-    decide
+    simp [hb,hc] at k
 
 theorem point_injective {V : Type*} : Function.Injective (point (V := V)) := by
   classical
@@ -53,7 +51,6 @@ theorem point_injective {V : Type*} : Function.Injective (point (V := V)) := by
   by_contra ne
   have k := DFunLike.congr_fun eq x
   simp [point, Ne.symm ne] at k
-  exact (by decide : (1 : ZMod 3) ≠ 0) k
 
 theorem root_unique {V : Type*} {a b c d : V} (hab : a ≠ b) (hcd : c ≠ d)
     (eq : root a b = root c d) : a = c ∧ b = d := by
@@ -121,9 +118,33 @@ theorem binary_parallelogram {A : Type*} [AddCommGroup A]
   · simpa [add_comm] using (shift 0 v u).2 ov
   · simpa using (shift 0 u v).2 ou
 
+/-- Every triangle in a translation-invariant graph of exponent two lies in
+a four-clique. Consequently such a four-clique-free graph is triangle-free. -/
+theorem binary_triangle_free {A : Type*} [AddCommGroup A] (two : ∀ x : A, x+x=0)
+    (G : SimpleGraph A) (shift : ∀ x y z, G.Adj (x+z) (y+z) ↔ G.Adj x y)
+    (free : G.CliqueFree 4) : G.CliqueFree 3 := by
+  classical
+  intro s hs
+  obtain ⟨x,y,z,xy,xz,yz,_⟩ := SimpleGraph.is3Clique_iff.mp hs
+  let u := y-x
+  let v := z-x
+  have ou : G.Adj 0 u := (shift 0 u x).mp (by simpa [u] using xy)
+  have ov : G.Adj 0 v := (shift 0 v x).mp (by simpa [v] using xz)
+  have uv : G.Adj u v := (shift u v x).mp (by simpa [u,v] using yz)
+  obtain ⟨ow,uw,vw⟩ := binary_parallelogram two G.Adj shift ou ov uv
+  let f : Fin 4 → A := ![0,u,v,u+v]
+  have adjacent (i j : Fin 4) (h : i ≠ j) : G.Adj (f i) (f j) := by
+    fin_cases i <;> fin_cases j <;> simp_all [f,SimpleGraph.adj_comm]
+  let hom : SimpleGraph.completeGraph (Fin 4) →g G := ⟨f,fun h => adjacent _ _ h⟩
+  have inj : Function.Injective f := fun i j eq =>
+    Classical.byContradiction (fun ne => (adjacent i j ne).ne eq)
+  exact ((SimpleGraph.not_cliqueFree_iff_top_isContained 4).mpr ⟨hom.toCopy inj⟩) free
+
 end W868.TernaryRoot
 
 #print axioms W868.TernaryRoot.root_unique
 #print axioms W868.TernaryRoot.root_difference
 #print axioms W868.TernaryRoot.reverse_difference
 #print axioms W868.TernaryRoot.binary_parallelogram
+
+#print axioms W868.TernaryRoot.binary_triangle_free
