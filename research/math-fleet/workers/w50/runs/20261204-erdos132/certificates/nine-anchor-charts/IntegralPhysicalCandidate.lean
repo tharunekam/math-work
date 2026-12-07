@@ -99,7 +99,7 @@ theorem covered (d : Datum) {β unitScale : ℝ} (irr : Irrational β)
     exact Erdos132.IntegralChartLookup.at_chart irr shape regular anchors enumerated c mem i j k (X u)
       hi.symm hj.symm hk.symm
 
-private theorem pin_of_mem {d : Datum} (size : d.sites.length=9) {q : Point} (hq : q∈d.sites) :
+theorem pin_of_mem {d : Datum} (size : d.sites.length=9) {q : Point} (hq : q∈d.sites) :
     ∃ i : Fin 9,pin d i.val=q := by
   obtain ⟨j,hj⟩ := List.mem_iff_get.mp hq
   let i : Fin 9 := ⟨j.val,size ▸ j.isLt⟩

@@ -17,7 +17,7 @@ theorem count_filter (f : ℕ → Bool) :
   rw [←same]
   exact (List.toFinset_card_of_nodup (List.nodup_range.filter f)).symm
 
-private theorem increasing {T : Finset ℕ} (h : 2<T.card) :
+theorem increasing {T : Finset ℕ} (h : 2<T.card) :
     ∃ i∈T,∃ j∈T,∃ k∈T,i<j ∧ j<k := by
   obtain ⟨a,b,c,ha,hb,hc,ab,ac,bc⟩ := two_lt_card_iff.mp h
   have arrange (a b c : ℕ) (ha : a∈T) (hb : b∈T) (hc : c∈T)
