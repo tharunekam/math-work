@@ -70,6 +70,9 @@ jobs:
           if ((Get-FileHash original-base.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '3cebfd2e8454d2654fad02a8bb0d9a406061bbbea63857550ce8eae67d6d87cb') { throw 'original archive mismatch' }
       - name: Independently recount the physical search forest
         run: node current/research/math-fleet/workers/w382/census/fibre21-lane43/replay.mjs
+      - name: Independently test all 92919 physical continuations in the original range
+        if: inputs.stage == 'ground' && inputs.shard == 0
+        run: node current/research/math-fleet/workers/w382/census/fibre21-lane43/check_continuations.mjs
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: inputs.stage == 'join'
         with:

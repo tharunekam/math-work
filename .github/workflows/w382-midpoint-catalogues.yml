@@ -63,12 +63,10 @@ jobs:
           name: midpoint-exclusion-${{ matrix.core }}-${{ github.sha }}
           path: |
             build/*.lean
+            build/*.olean*
             build/*.command
             build/*.log
             build/*.jsonl
-            build/*.receipt.json
-            build/*Physical.olean
-            build/SharpFibre*.olean
-            build/PhysicalChoices.olean
-            build/EntireSharpFamily.olean
+            build/*-receipt.json
+          if-no-files-found: error
           retention-days: 30
