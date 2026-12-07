@@ -1,0 +1,3 @@
+function applyPhysical(old,table){const prev=old.medium;old.medium=function(s){let t=prev(s);const start='const cubeUpperBound=activeGlobal.reduce((u,a)=>min(u,q(a.s,1000000)),q(1,2));';if(t.split(start).length!==2)throw Error('cubic anchor');
+const body="const priorCube=activeGlobal.reduce((u,a)=>min(u,q(a.s,1000000)),q(1,2));const physicalMom=(globalThis.keepEven49?("+JSON.stringify(table)+")[L]||[]:[]).filter(w=>le(q(w.lo,1000),vmin)&&le(vmax,q(w.hi,1000)));for(const w of physicalMom)chosen.push({u:Array(7).fill(1000000000),g:[w.a2,w.a3,w.a4,w.a5,w.a6,w.a7,w.a8].map(x=>Math.ceil(x/1000))});const cubeUpperBound=physicalMom.reduce((z,w)=>min(z,q(w.s3,1000000)),priorCube);";
+return t.replace(start,body);};return old;}

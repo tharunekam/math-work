@@ -1,0 +1,3 @@
+'use strict';
+function direct(read,L){const mod=s=>{const x={exports:{}};new Function('module',s)(x);return x.exports;},infile=k=>read('graph/kernel/inputs/'+k),core=mod(read('graph/kernel/shell49.js')).open(infile),ang=mod(read('angular49.js')),curve=mod(read('curve.js')),cond=mod(read('graph/conditioned-direct.js')),degree=JSON.parse(read('angular/degree49.json'));
+const adapted=mod(read('moremarks.js')).bind(mod(read('tighten.js')).bind(curve.bind(ang.strengthen(core,degree)))),get=k=>k==='../../conditioned-sources.json'?read('graph/conditioned-sources.json'):k==='prior/solver.js'?curve.solver(infile(k)):infile(k);return cond.run(adapted,get,L).direct();}module.exports={direct};
