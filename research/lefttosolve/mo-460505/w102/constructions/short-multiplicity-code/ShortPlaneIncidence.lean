@@ -10,7 +10,7 @@ theorem fibre_capacity (f i s t : Nat)
     9 * f + i ≤ 27 + 4 * s := by omega
 
 theorem weight_at_six (f s : Nat) (capacity : 9 * f + 6 ≤ 27 + 4 * s)
-    (no_balanced_triple : f ≠ 3) : 2 * f ≤ 4 + s := by omega
+    (_no_balanced_triple : f ≠ 3) : 2 * f ≤ 4 + s := by omega
 
 theorem weight_above_six (f i s : Nat) (nine : 9 ≤ i)
     (capacity : 9 * f + i ≤ 27 + 4 * s) : 2 * f ≤ 4 + s := by omega
@@ -54,7 +54,7 @@ theorem rank_five_endpoint (a b c n t : Nat)
   omega
 
 theorem rank_five_positive_support (inside outside heavy : Nat)
-    (section : inside = 11) (sparseness : heavy ≤ 8)
+    (section_size : inside = 11) (sparseness : heavy ≤ 8)
     (weight : 57 ≤ 2*outside + heavy) : 36 ≤ inside + outside := by omega
 
 end ShortPlaneIncidence
