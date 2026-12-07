@@ -1,0 +1,3 @@
+import EveryDifference
+#print axioms W9061577.LocalDifferences.modular_indices
+#print axioms W9061577.LocalDifferences.every_difference_modulus
