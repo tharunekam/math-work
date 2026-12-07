@@ -39,10 +39,10 @@ theorem range_get (old : List ℝ) (D y : ℝ) (inside : y∈old ∨ y=D) :
         simpa [show y≠v from Ne.symm eq] using inside
       simpa [List.findIdx_cons,eq] using ih h
 
-theorem spoke_at_site {m : Model} {s t D : ℝ} {x : Nat → Plane} {p : Plane}
-    (positive : 0<s) (four : m.palette.length=4) (site : Exterior m s t D x p)
-    {i : Nat} (hi : i<m.n) :
-    sqDist p (x i)=s*measuredSpoke m t D (physicalWord m s t x p) i := by
+theorem physical_digit {m : Model} (s t : ℝ) (x : Nat → Plane) (p : Plane)
+    (four : m.palette.length=4) {i : Nat} (hi : i<m.n) :
+    FieldQuota.digit (physicalWord m s t x p) i =
+      (m.palette.map (fun v => eval v t)).findIdx (fun d => decide (d=length s p (x i))) := by
   classical
   let old := m.palette.map (fun v => eval v t)
   let label := fun j => old.findIdx (fun d => decide (d=length s p (x j)))
@@ -58,6 +58,15 @@ theorem spoke_at_site {m : Model} {s t D : ℝ} {x : Nat → Plane} {p : Plane}
     change FieldQuota.digit (encode cs) i=label i
     rw [digit_encode cs small ih]
     simp [cs,hi]
+  exact which
+
+theorem spoke_at_site {m : Model} {s t D : ℝ} {x : Nat → Plane} {p : Plane}
+    (positive : 0<s) (four : m.palette.length=4) (site : Exterior m s t D x p)
+    {i : Nat} (hi : i<m.n) :
+    sqDist p (x i)=s*measuredSpoke m t D (physicalWord m s t x p) i := by
+  classical
+  let old := m.palette.map (fun v => eval v t)
+  have which := physical_digit s t x p four hi
   have e : measuredSpoke m t D (physicalWord m s t x p) i=length s p (x i) := by
     unfold measuredSpoke
     rw [which]
