@@ -1,7 +1,7 @@
 from pathlib import Path
 import hashlib,zlib,base64,itertools,json,runpy
 p=Path(__file__).parent
-func=runpy.run_path(str(p/'check-global-native.py'))
+func=runpy.run_path(str(p/'verify-original-native-carriers.py'))
 def read(name):return json.loads((p/(name+'.json')).read_bytes())
 def bitdoc(d,field):return bytearray(zlib.decompress(base64.b64decode(d[field])))
 def sha(d):return hashlib.sha256(d).hexdigest()
