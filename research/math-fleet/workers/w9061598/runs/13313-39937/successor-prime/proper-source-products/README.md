@@ -1,0 +1,9 @@
+# Prime-source descendants of the three fixed layers
+
+For every prime factor q₀ of A=(13313^64+1)/2, B=(39937^64+1)/2 or C=(2^3328+1)/((2^256+1)·13313·39937), take an arbitrary finite chain of odd integers at least three in which each next term divides the previous term plus one with quotient at least two. At every depth, including depth zero, the terminal t satisfies v₂(t+1)≤424, ≤474 or ≤1507 in the respective source. The targets need not be prime. The same bounds hold when q₀ is any proper positive divisor at least three.
+
+The Fermat witnesses in `plan.json` prove that A, B and C are composite. For A and B the base is 2; for C it is 3. Thus a prime starting value q₀ is proper. The common divisor p=N/q₀ is greater than one. The coefficient calculation in `argument.md` shows that dyadic divisibility at a terminal would force one consecutive-window entry to share p with N. For the excluded exponents 425, 475 and 1508 the windows contain respectively 119,719,070, 323,245,263, and 271,055,599 integers. Each modular product has gcd one. The full residues are recorded separately for each layer.
+
+The independent small calculation covers all 698 odd composites from 9 through 2001, their 2,577 proper odd starting divisors, and every decreasing odd divisor chain below those starts. It validated the common-cofactor invariant on 11,563 generated path states and 104,067 state/exponent pairs. All 10,080 actual dyadic occurrences have their promised explicit nonunit entry. Every one of the 3,842 unit-gcd exclusions agreed with direct exhaustive enumeration.
+
+Run `node replay.cjs` for the inputs, compositeness witnesses, modular gcds, and complete toy calibration. Add `--full` to recompute the three large products. The generic Lean statements in `../ProperSourceWindow.lean` have their own pending native compilation. The numerical certificate is separate from the registered upstream E1052 stock replay.
