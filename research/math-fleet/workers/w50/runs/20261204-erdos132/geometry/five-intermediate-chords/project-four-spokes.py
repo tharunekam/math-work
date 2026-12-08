@@ -108,7 +108,9 @@ if __name__=="__main__":
         raise ValueError("ten unconditional observer records")
     supports=[{'phasePolynomial':list(f),'ids':sorted(set(ids+wild))}
               for f,ids in sorted(incidence.items()) if len(set(ids+wild))>=10]
-    print(json.dumps({'chart':int(sys.argv[1]),'words':words,'wild':wild,
+    extra={'merge':list(map(int,sys.argv[2:4]))} if len(sys.argv)==4 else {}
+    print(json.dumps({'chart':int(sys.argv[1]),**extra,'words':words,'wild':wild,
          'factors':len(incidence),'largest':max([len(x)+len(wild) for x in incidence.values()]+[len(wild)]),
          'supports':supports},separators=(',',':')))
+
 
