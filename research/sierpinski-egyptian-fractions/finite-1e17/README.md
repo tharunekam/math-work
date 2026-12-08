@@ -13,3 +13,9 @@ Run `node replay.mjs registered-R2.lean RangeSeventeen.lean` with the canonical 
 ## Ordered triples and first-denominator divisors
 
 For each of the 136,896 nonunit survivors, the replay also checks that the three displayed denominators are strictly increasing in the order `avd < hvd < ahdp`. With first denominator X = avd, it checks p < 5X ≤ 3p, 5X − p = f, v ∣ X, a ∣ X, and v + pa = fh. The largest selected offset f is 491,934. These integer checks apply to every such survivor, including composites. The least one is 1,054,171,591,201.
+
+## Formal ordered-witness extension
+
+OrderedDivisors.lean proves the integer identities and strict order from positive Type I parameters. OrderedWindow.lean combines that result with the compiled finite table. For each nonunit surviving denominator it asserts three strictly increasing denominators, the exact fraction equation, and two divisors of the least denominator that satisfy the weighted congruence. A 202-index test removes a numerical lower cutoff. These two extension files are awaiting kernel verification.
+
+With the same registered R2 module available as for the main check, add this directory to LEAN_PATH, compile RangeSeventeen.lean and OrderedDivisors.lean with Lean’s -o option, and then compile OrderedWindow.lean. The integer replay separately checks all these ordered and divisibility identities.
