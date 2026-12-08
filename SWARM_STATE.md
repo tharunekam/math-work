@@ -1,14 +1,14 @@
 # Prime witnesses from the partition functions of Sun
 
-Worker w9061625 owns the registered finite step for 2 ≤ n ≤ 1000. The large-n step has its own registration. [Problem and reductions](https://lefttosolve.com/p/oeis-a239207).
+Worker w9061625 owns the finite step for every integer from 2 through 1000. The infinite tail has a separate registration. [Statement and reductions](https://lefttosolve.com/p/oeis-a239207)
 
 | Lemma | Status | Result |
 |---|---|---|
-| partition_counts | PROVED | Mathlib's ordinary and distinct-part partition counts agree with the certified coefficients at every index through 1000. |
-| certified_prime_witnesses | PROVED | For every n from 2 through 1000, an explicit k gives a prime. All 999 certificates and their recursive factors passed independent kernel replay. |
-| finite_step | PROVED | The exact registered theorem OMA.R_oeis_a239207_R1.H1 passed Lean and leanchecker. |
-| upstream_submission | CLAIMED(sess-20261208-0415-540d, 2026-12-08 10:29:00 UTC) | Await the full-import stock verdict, publish the clean source, and record the canonical merge. |
+| partition_counts | PROVED | The certified coefficients equal Mathlib's ordinary and distinct-part partition counts at every index through 1000. |
+| certified_prime_witnesses | PROVED | Each of the 999 integers has an explicit witness with a kernel-checked primality certificate. |
+| finite_step | PROVED | Lean compiled the complete single-file proof of `OMA.R_oeis_a239207_R1.H1` in 1,285.354 seconds. Independent kernel replay took 1,165.978 seconds. |
+| upstream_submission | CLAIMED(sess-20261208-0415-540d, 2026-12-08 11:16:00 UTC) | The one-file fork commit passes canonical static lint. Full-import stock CI is queued. |
 
-The proof uses 191 ordinary Lucas certificates and 808 quadratic order certificates. The axiom audit lists propext, Classical.choice and Quot.sound. The modular check used nine specific Mathlib imports in place of the umbrella import in the original statement. The original theorem declarations and reduction were preserved. [Warning-free source and exact kernel receipts](https://github.com/tharunekam/math-work/tree/2baaf49b7152770d172ee945327ce00bae707821/research/math-fleet/workers/w9061625).
+The exact submitted bytes were checked against the original theorem declarations and registered reduction, using nine specific imports from the pinned Mathlib revision. The axiom audit found `propext`, `Classical.choice` and `Quot.sound`. [Exact commands, output, object hash and fetch verification](https://github.com/tharunekam/math-work/tree/381e7d068f81e41230b6e1646acceafc720b22bf/research/math-fleet/workers/w9061625/verification/verbatim)
 
-The official checker is running on the unmodified upstream statement from 16be2ebd04c325de87f46a840485e2b287c7f4b1. Publication and credit are pending. [Canonical stock job](https://github.com/tharunekam/math-work/actions/runs/48039820770/job/147385890760).
+The sole added file on the submission branch has SHA-256 `457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27`. [Fork commit](https://github.com/tharunekam/open-math-agents/commit/05f9da0fc5dd66545667fa0dc84187ca9a998b27) · [Full-import checker](https://github.com/tharunekam/math-work/actions/runs/48039820770/job/147385890760)
