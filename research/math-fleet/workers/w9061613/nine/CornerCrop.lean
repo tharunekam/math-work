@@ -46,6 +46,40 @@ theorem margin_contains {d : Nat} {t : Tile} {p : Point}
     (hp : covers t p) : p.1 < d+2 ∧ p.2 < d+2 := by
   rcases hp with ⟨hrow,_,hcol⟩ | ⟨hcol,_,hrow⟩ <;> omega
 
+/-- Every physical tile meeting the core occurs in the explicit list. -/
+theorem containing_tile {d : Nat} {t : Tile} {p : Point}
+    (ha : t.a ≤ 1) (hb : t.b ≤ 1) (hx : p.1 < d) (hy : p.2 < d)
+    (hit : covers t p) : t ∈ candidates d := by
+  have anchor : t.row < d ∧ t.col < d := by
+    rcases hit with ⟨hr,hc,_⟩ | ⟨hc,hr,_⟩ <;> omega
+  have arm := (touches_core_iff anchor.1 anchor.2).mp ⟨p,hx,hy,hit⟩
+  have bit (k : Nat) (hk : k ≤ 1) : k ∈ ([0,1] : List Nat) := by
+    simp
+    omega
+  apply List.mem_filter.mpr
+  constructor
+  · apply List.mem_flatMap.mpr
+    refine ⟨t.row,List.mem_range.mpr anchor.1,?_⟩
+    apply List.mem_flatMap.mpr
+    refine ⟨t.col,List.mem_range.mpr anchor.2,?_⟩
+    apply List.mem_flatMap.mpr
+    refine ⟨t.a,bit t.a ha,?_⟩
+    apply List.mem_map.mpr
+    exact ⟨t.b,bit t.b hb,by cases t; rfl⟩
+  · simpa using arm
+
+theorem restrict_cover {d : Nat} (selected : Tile → Prop) (hole : Point → Prop)
+    (orientations : ∀ t, selected t → t.a ≤ 1 ∧ t.b ≤ 1)
+    (cover : ∀ p : Point, p.1 < d → p.2 < d →
+      hole p ∨ ∃ t, selected t ∧ covers t p) :
+    ∀ p : Point, p.1 < d → p.2 < d →
+      hole p ∨ ∃ t ∈ candidates d, selected t ∧ covers t p := by
+  intro p hr hc
+  rcases cover p hr hc with h | ⟨t,hs,ht⟩
+  · exact Or.inl h
+  · obtain ⟨ha,hb⟩ := orientations t hs
+    exact Or.inr ⟨t, containing_tile ha hb hr hc ht, hs, ht⟩
+
 theorem nine_candidates : (candidates 9).length = 320 := by decide +kernel
 theorem fifteen_candidates : (candidates 15).length = 896 := by decide +kernel
 
@@ -53,3 +87,4 @@ end PentominoCornerCrop
 
 #print axioms PentominoCornerCrop.excluded_anchors
 #print axioms PentominoCornerCrop.fifteen_candidates
+#print axioms PentominoCornerCrop.restrict_cover
