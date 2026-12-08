@@ -1,0 +1,95 @@
+name: W9061561 complete census membership replay
+
+on:
+  push:
+    branches: [support/w9061561-census-four-shards-47718342437]
+    paths:
+      - .github/workflows/w9061561-census-membership.yml
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/support/w9061561-census-four-shards-47718342437'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PACKET: research/math-fleet/workers/w9061561
+      INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+    steps:
+      - name: Create output directory
+        run: |
+          mkdir results
+          echo "$GITHUB_SHA" > results/research-commit.txt
+          date -u +%FT%TZ > results/start-utc.txt
+
+      - name: Check out the triggering research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061561/
+
+      - name: Read the previously verified elan bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
+      - name: Check out the canonical catalogue's FormalConjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Bind the compiler and every dependency revision
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          sha256sum --check <<EOF
+          a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  runtime/$INSTALLER
+          c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json
+          EOF
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "runtime/$INSTALLER" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+
+      - name: Verify explicit membership and the unboundedness lemma against the canonical definitions
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/lefttosolve2/open-math-agents/437f7c22da6e52a18d7d81e4b544f642e32aafbd/statements/oeis-a087597.lean -o "$RUNNER_TEMP/statement.lean"
+          test "$(git hash-object "evidence/$PACKET/census_pair_kernel.py")" = e96f6af9f2434947fbcb58cf858e984968526728
+          test "$(git hash-object "evidence/$PACKET/TriangularPairs.lean")" = bd70a8bf671233a6f6c7cb6e169ad35ed2f884a4
+          test "$(git hash-object "evidence/$PACKET/SuffixTriangleLift.lean")" = 6e43d66c2081e9d9a16042f5d1244bfb0fe9f1db
+          python3 -I "evidence/$PACKET/census_pair_kernel.py" "$PWD/formal" "$PWD/results" "$RUNNER_TEMP/statement.lean" --census "evidence/$PACKET/checks/complete-24-digit-layer-input.json"
+
+      - name: Retain compiler output and run binding
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061561-pairs-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+
