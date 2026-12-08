@@ -32,8 +32,8 @@ function gradeOne(m,B,U,V0,ids){
  return {upper,...(upper>=17?{singular,possible:sites.map(s=>s.id)}:{})};
 }
 function grade(D){const m=D.model,B=records(m),z={first:D.h,model:m,pairs:0,badHost:0,closed:0,maximum:0,tails:[]};
- for(let i=0;i<D.firstRoots.length;i++)for(let j=0;j<D.seconds.length;j++){const q=D.seconds[j];if(q.roots.length!==q.powers.length||D.firstRoots.length!==D.firstPowers.length)throw Error('phase metadata count');
-  const U=phase(D.firstRoots[i]);for(let l=0;l<q.roots.length;l++)for(const s of [-1,1]){z.pairs++;if(!distinctHost(B,D.firstPowers[i],q.powers[l],s)){z.badHost++;continue;}
+ for(let i=0;i<D.firstRoots.length;i++)for(let j=0;j<D.seconds.length;j++){const q=D.seconds[j];if(q.powers&&(q.roots.length!==q.powers.length||D.firstRoots.length!==D.firstPowers.length))throw Error('phase metadata count');
+  const U=phase(D.firstRoots[i]);for(let l=0;l<q.roots.length;l++)for(const s of [-1,1]){z.pairs++;if(q.powers&&!distinctHost(B,D.firstPowers[i],q.powers[l],s)){z.badHost++;continue;}
    const v=phase(q.roots[l]),r=gradeOne(m,B,U,s<0?zbar(v):v,q.ids);if(r.upper<17){z.closed++;z.maximum=Math.max(z.maximum,r.upper);}else z.tails.push({i,j,l,s,...r});}}
  return z;}
 module.exports={grade,gradeOne,distinctHost,phase,moreThanEight};
