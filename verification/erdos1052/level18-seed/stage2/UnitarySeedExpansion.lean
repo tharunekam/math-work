@@ -28,11 +28,13 @@ def Expanded (n : ℕ) (seeds : List ℕ) : Prop :=
 variable {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53)
 
+include h in
 theorem target_dvd {p r : ℕ} (rp : r.Prime) (r2 : r ≠ 2)
     (edge : Supplies n p r) : r ∣ n :=
   odd_dvd ((Nat.coprime_primes rp Nat.prime_two).mpr r2)
     (edge.2.trans (single_dvd h edge.1))
 
+include h unique in
 theorem unique_supplier {p s r : ℕ} (ord : Ordinary n r)
     (left : Supplies n p r) (right : Supplies n s r) : p = s := by
   by_contra distinct
@@ -43,6 +45,7 @@ theorem unique_supplier {p s r : ℕ} (ord : Ordinary n r)
       (both.trans (pair_dvd h left.1 right.1 distinct))
   exact ord.2.2.1 ((unique r).mp ⟨ord.1, ord.2.1, squared⟩)
 
+include h unique in
 theorem expand (j : ℕ) (seeds : List ℕ) (distinct : seeds.Nodup)
     (info : ∀ q ∈ seeds, q.Prime ∧ q ≠ 2 ∧ q ≠ 53 ∧ q ∣ (53 ^ (2 ^ (j+4))) ^ 3 + 1)
     (source : ∀ q ∈ seeds, Supplies n 53 q) : Expanded n seeds := by
@@ -80,6 +83,7 @@ private theorem level18_cube :
     53^786432 + 1 = (53^(2^(14+4)))^3 + 1 := by
   rw [show (786432 : ℕ) = 2^(14+4)*3 by decide, Nat.pow_mul]
 
+include h unique in
 /-- At exact odd multiples of 3·2¹⁸ in the exponent of 53, every listed odd prime
 dividing the cubic seed sum has an ordinary child in n. The union doubles its size. -/
 theorem level18_expand (level : n.factorization 53 % (2*786432) = 786432)
