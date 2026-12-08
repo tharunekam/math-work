@@ -18,7 +18,7 @@ function requiredHues(C,T,neigh) {
     const sites=count[neigh[i]&C]+count[neigh[i]&T];
     const doubles=count[neigh[i]&T];
     if (count[neigh[i]&C]>3 || doubles>2 || sites>8) return 3;
-    if (doubles>1 || sites>2) minimum=2;
+    if (count[neigh[i]&C]>1 || doubles>1 || sites>2) minimum=2;
   }
   return minimum;
 }
@@ -30,14 +30,23 @@ for (const u of cosets[0]) for (const orbit of cosets) {
   assert.deepEqual(subfieldUnits.map(x=>values.filter(y=>y===x).length).sort(),[0,2,2]);
 }
 
+const siteCount=Number(process.argv[2] ?? 19);
+const tileSites=Number(process.argv[3] ?? siteCount);
+const endpoints={
+  '19,19': {minTwins:6, counts:[587760,960,960], orbits:[[2047,255,480],[7423,255,240],[8159,3851,240]]},
+  '20,19': {minTwins:9, counts:[0,0,0], orbits:[]},
+  '20,20': {minTwins:3, counts:[2128908,180,180], orbits:[[4095,255,120],[15615,15555,60]]}
+};
+const endpoint=endpoints[[siteCount,tileSites].join(',')];
+assert.ok(endpoint, 'expected a documented population and tile size');
 let enoughMass=0, observers=0;
 const seen=new Set(), reps=[];
 for (let C=1; C<65536; ++C) {
-  const t=19-count[C];
-  if (t<6 || t>9 || t>count[C]) continue;
+  const t=tileSites-count[C];
+  if (t<endpoint.minTwins || t>count[C]) continue;
   for (let T=C; ; T=(T-1)&C) {
     if (count[T]===t) {
-      const cap=edges.map(E=>Math.floor((2*E[C]+2*E[T]-E[C^T])/20));
+      const cap=edges.map(E=>Math.floor((2*E[C]+2*E[T]-E[C^T])/(siteCount+1)));
       if (cap.reduce((a,b)=>a+b,0)>=7) {
         ++enoughMass;
         const lower=neighbors.map(ns=>requiredHues(C,T,ns));
@@ -91,6 +100,6 @@ for (const r of reps) {
   r.assignments=subfieldUnits.map(v=>orientations(r.C,r.T,r.cap.indexOf(2),v));
   assert.deepEqual(r.assignments,[0,0,0]);
 }
-assert.deepEqual([enoughMass,observers,seen.size],[587760,960,960]);
-assert.deepEqual(reps.map(r=>[r.C,r.T,r.orbitSize]),[[2047,255,480],[7423,255,240],[8159,3851,240]]);
+assert.deepEqual([enoughMass,observers,seen.size],endpoint.counts);
+assert.deepEqual(reps.map(r=>[r.C,r.T,r.orbitSize]),endpoint.orbits);
 console.log(JSON.stringify({enoughMass,observers,reps},null,2));
