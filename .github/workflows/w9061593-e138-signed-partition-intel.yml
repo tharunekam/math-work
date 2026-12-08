@@ -1,0 +1,183 @@
+name: Stock-check the corrected E138 signed reduction and child on a native Intel host
+on:
+  push:
+    branches: [verification/w9061593-e138-corrected-signed-partition-stock-linux]
+    paths: ['.github/workflows/w9061593-e138-signed-partition-intel.yml']
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: w9061593-e138-corrected-signed-stock-intel
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 30b94e4e64988e718eadad408b4272aa7bdcaa25
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/observe-original-batch-head.py
+            /research/math-fleet/workers/w9061593/runs/erdos138-regularity/publication-options/after-four-file/signed-partition/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 7def0ab427ac865bd3b0d20ca2334b6d915de985
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos138.erdos_138.variants.upper.R2.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H4.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H1.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H3.lean
+            /reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean
+            /reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Observe real original pull head and exact batch file enumeration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: python3 -X utf8 -I evidence/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/observe-original-batch-head.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e138-original-pull-222000-hosted-readback
+          path: results/upstream-222000-observation.json
+          retention-days: 30
+      - name: Materialize the exact required four-file parent reduction and two child candidates
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs canonical/reductions
+          python3 -I - <<'PYTHON'
+          from pathlib import Path
+          import hashlib,json,subprocess
+          rows=[["reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.lean","67120f213b2d5527c7be6b11a5d8f6149a7ffe5c","publication-options/after-four-file/signed-partition"],["proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.H2.lean","119f2271a66792be23acd473a4844b06530ddbf2","publication-options/after-four-file/signed-partition"]]
+          def git(repo,*args):
+              return subprocess.check_output(['git','-C',repo,*args],text=True).strip()
+          assert git('canonical','rev-parse','HEAD')=='7def0ab427ac865bd3b0d20ca2334b6d915de985'
+          assert git('evidence','rev-parse','HEAD')=='30b94e4e64988e718eadad408b4272aa7bdcaa25'
+          assert git('formal','rev-parse','HEAD')=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          assert json.loads(Path('canonical/data/catalog.json').read_bytes())['meta']['upstreamCommit']=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          assert Path('formal/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1'
+          assert git('canonical','rev-parse','HEAD:reductions/Erdos138.erdos_138.variants.upper.R2.lean')=='f6d591ff53fe0549f56226298e4c16884b015b44'
+          assert git('canonical','rev-parse','HEAD^{tree}')=='a831b6e738c9a6c919e89599280ce75cb7fde356'
+          assert git('canonical','rev-parse','HEAD:reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean')=='8b86cfaada4250575c18bb502921ed79ab307858'
+          paths=[]
+          for name,blob,source in rows:
+              data=(Path('evidence')/'research/math-fleet/workers/w9061593/runs/erdos138-regularity/'/source/name).read_bytes()
+              dest=Path('canonical')/name
+              assert not dest.exists(), name+' already exists upstream'
+              dest.write_bytes(data)
+              assert git('canonical','hash-object',name)==blob
+              git('canonical','add','--sparse','--',name)
+              paths.append(name)
+          assert set(git('canonical','diff','--cached','--name-status','--no-renames','HEAD').splitlines())=={'A\t'+p for p in paths}
+          tree=git('canonical','write-tree')
+          assert git('canonical','rev-parse','HEAD:tools/check.sh')=='811104a5e4640936c6756b6af84cebb84c13f9bc'
+          print('Authenticated both corrected source blobs against the four-file parent',tree)
+          meta={'base':'7def0ab427ac865bd3b0d20ca2334b6d915de985','archive':'30b94e4e64988e718eadad408b4272aa7bdcaa25','formal':'9097e2f90e66d2f6244209cb1c07f7120d17ec53','tree':tree,'files':rows}
+          Path('results/manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
+          Path('results/paths.txt').write_text('\n'.join(paths)+'\n')
+          PYTHON
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >"results/$key.lint.json"
+          done < results/paths.txt
+          (cd canonical && shasum -a 256 tools/check.sh tools/lint.py data/catalog.json) >results/stock-checker.sha256
+          git -C canonical diff --cached --name-status HEAD >results/exact-diff.txt
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir -p results
+          if ! command -v gtimeout >/dev/null; then brew install coreutils; fi
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >>"$GITHUB_PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-darwin/bin" >>"$GITHUB_PATH"
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst -o "$archive"
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Check the two exact staged blobs with unchanged upstream checkers and warm genuine imports
+        run: |
+          set -euo pipefail
+          cwd="$PWD"
+          export OMA_CHECK_GIT_SOURCE=1 OMA_FC="$cwd/formal" PYTHONUTF8=1
+          timeout --version >results/timeout-version.txt
+          git -C canonical -c user.name='E138 native verification' -c user.email='e138@users.noreply.github.com' commit -m 'Exact two-file signed candidate for the native checker' >/dev/null
+          test "$(git -C canonical rev-parse HEAD^)" = 7def0ab427ac865bd3b0d20ca2334b6d915de985
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$(jq -r .tree results/manifest.json)"
+          git -C canonical rev-parse HEAD HEAD^ HEAD^{tree} >results/checked-git-objects.txt
+          test -z "$(git -C canonical status --porcelain)"
+          (cd formal && python3 -I - <<'PYTHON'
+          from pathlib import Path
+          lake = Path('lakefile.toml')
+          old = lake.read_text()
+          with lake.open('a') as fp:
+              for lib in ('OMAStatements','OMAReductions'):
+                  Path(lib).mkdir(exist_ok=True)
+                  if f'name = "{lib}"' not in old:
+                      fp.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\n')
+                      fp.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PYTHON
+          )
+          status=0
+          while IFS= read -r file; do
+            key="$(basename "$file" .lean)"
+            out="$cwd/results/$key"
+            mkdir -p "$out"
+            mod="$(sed -n '1s/^import //p' "$cwd/canonical/$file")"
+            test -n "$mod"
+            warm=0
+            (cd formal && lean --run "$cwd/canonical/tools/oma_stage.lean" "$cwd/canonical" "$mod" --git && timeout 4800 lake build "$mod") >"$out/prerequisite.log" 2>&1 || warm=$?
+            echo "$warm" >"$out/prerequisite-exit.txt"
+            printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$file" "$out/verdict.json" >"$out/command.txt"
+            rc=0
+            (cd canonical && bash tools/check.sh "$file" "$out/verdict.json") >"$out/checker.log" 2>&1 || rc=$?
+            echo "$rc" >"$out/exit.txt"
+            cat "$out/command.txt" "$out/checker.log"
+            if [ -s "$out/verdict.json" ]; then
+              jq -c '{file,verdict,errors,reason,statusMessage}' "$out/verdict.json"
+              jq -r '.log // "" | split("\n")[] | select(test("[.]lean:[0-9]+:[0-9]+: warning:"))' "$out/verdict.json" >"$out/style-warnings.txt"
+            fi
+            if [ "$rc" != 0 ] || [ -s "$out/style-warnings.txt" ] || ! jq -e --arg f "$file" '.file==$f and .verdict=="accepted" and ((.errors // [])|length==0)' "$out/verdict.json"; then
+              status=1
+              tail -45 "$out/prerequisite.log"
+              [ ! -s "$out/verdict.json" ] || jq -r '.log // empty' "$out/verdict.json" | tail -80
+            fi
+          done <results/paths.txt
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e138-signed-partition-official-native-intel
+          path: results/
+          retention-days: 30
