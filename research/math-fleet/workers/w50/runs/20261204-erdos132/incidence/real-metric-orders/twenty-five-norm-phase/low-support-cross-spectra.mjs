@@ -52,6 +52,17 @@ function classify(U,w,t,initialRare){
   const L=Math.min(a,b)>=2?Math.max(Math.ceil(Math.sqrt(Math.max(a,b))),a>=4&&b>=4?3:0):1;
   lo[h]=Math.max(lo[h],L);maxPair[h]+=biclique(a,b,two(b),two(a));Z[i][h].push(j);Z[j][h].push(i);
  }
+ if(w.includes(4)&&Math.max(...w)===4){
+  const E=w.reduce((v,m)=>v+two(m),0),short=w.reduce((v,m)=>v+[0,0,1,3,5][m],0);
+  if(E<2*(n+1)+1&&short===n+1){
+   // At zero slack all three-site digits are short equilateral triangles, and
+   // all four-site digits are the five-short-edge diameter rhombus.
+   for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(w[i]>=3&&w[j]>=3){
+    const h=norm(U[i],U[j]),needed=4+Number(w[i]===4)+Number(w[j]===4);
+    if(W[h]<(n+1)*needed)return true;
+   }
+  }
+ }
  for(let i=0;i<s;i++)for(let h=1;h<5;h++)if(Z[i][h].length){
   const ls=Z[i][h],m=ls.reduce((s,j)=>s+w[j],0);
   let opposite=0;for(let u=0;u<ls.length;u++)for(let v=0;v<u;v++)if(negAt(U[i],U[ls[u]])===U[ls[v]])opposite+=w[ls[u]]*w[ls[v]];
