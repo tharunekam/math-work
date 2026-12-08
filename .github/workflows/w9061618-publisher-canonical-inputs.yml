@@ -6,6 +6,7 @@ on:
       - .github/workflows/w9061618-publisher-canonical-inputs.yml
       - research/math-fleet/workers/w9061618/publication/registry-audit/physical-groups.json
       - research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-selection.py
+      - research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-priority.py
 permissions:
   contents: read
 jobs:
@@ -23,6 +24,7 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w9061618/publication/registry-audit/physical-groups.json
             /research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-selection.py
+            /research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-priority.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
@@ -56,6 +58,8 @@ jobs:
           $env:CHERE_INVOKING = '1'
           & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python git; /usr/bin/python3 -I evidence/research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-selection.py'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Read the three live filing views with the native Windows networking stack
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-priority.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

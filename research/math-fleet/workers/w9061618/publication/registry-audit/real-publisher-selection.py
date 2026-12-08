@@ -39,18 +39,10 @@ for name,group in cfg.items():
     data["groups"][name]={"base":group["base"],"checked_fork_head":group["head"],"exact_original_publisher_input_comparison":unchanged,"canonical_target_blobs":current_files}
     print("FORK_INPUTS",name,unchanged,len(current_files),flush=True)
 print("PUBLISHER_SELECTION",len(registry_rows),len(ordered),len(held),flush=True)
-paths=sorted(set.union(*(set(g["files"]) for g in cfg.values())))
-paths.extend(["reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.lean","proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H2.R1.H1.lean"])
-for name,endpoint,extra in [("signed","queue",{}),("public_other","pending",{"by":"tharunekam"}),("public_including_owner","pending",{"by":"longvvy"})]:
-    url="https://www.lefttosolve.com/api/"+endpoint+"?"+urllib.parse.urlencode({"view":"earliest","paths":",".join(paths),**extra})
-    with urllib.request.urlopen(url,timeout=60) as handle: raw=handle.read()
-    value=json.loads(raw)
-    assert isinstance(value["earliest"],dict)
-    (out/(name+".json")).write_bytes(raw)
-    data[name]={"observed":datetime.datetime.now(datetime.timezone.utc).isoformat(),"response":value,"sha256":hashlib.sha256(raw).hexdigest()}
-    print("FIRST_PARTY",name,json.dumps(value,separators=(",",":")),flush=True)
-(out/"canonical-release.json").write_text(json.dumps(data,indent=2)+"\n")
-print("CANONICAL_RELEASE",json.dumps(data,separators=(",",":")),flush=True)
 assert len(registry_rows) == len({row["path"] for row in registry_rows}) == 150
 assert not held, held
 assert set(ordered)==expected, (ordered,expected)
+
+assert all(g['exact_original_publisher_input_comparison'] and not g['canonical_target_blobs'] for g in data['groups'].values())
+(out/"canonical-release.json").write_text(json.dumps(data,indent=2)+"\n")
+print("CANONICAL_RELEASE",json.dumps(data,separators=(",",":")),flush=True)
