@@ -17,7 +17,7 @@ theorem binet_original_shift (s t : ℕ) :
   have sqfive : Real.sqrt 5 * Real.sqrt 5 = 5 := Real.mul_self_sqrt (by norm_num)
   have fib (j : ℕ) : Real.sqrt 5 * (Nat.fib j : ℝ) = φ^j - ψ^j := by
     rw [Real.coe_fib_eq]
-    field_simp
+    field_simp [root]
   have linear : 5 * (Nat.fib s : ℝ) = Real.sqrt 5 * (φ^s - ψ^s) := calc
     _ = Real.sqrt 5 * (Real.sqrt 5 * (Nat.fib s : ℝ)) := by rw [← mul_assoc, sqfive]
     _ = _ := by rw [fib]

@@ -5,7 +5,7 @@ open scoped goldenRatio
 namespace A154258.SevenProgression
 
 /-- Integral basis (1,φ); the same coefficients have a second real embedding at ψ. -/
-def value (x : ℤ × ℤ) (r : ℝ) : ℝ := (x.1 : ℝ) + (x.2 : ℝ) * r
+noncomputable def value (x : ℤ × ℤ) (r : ℝ) : ℝ := (x.1 : ℝ) + (x.2 : ℝ) * r
 
 def powerBasis : ℕ → ℤ × ℤ
   | 0 => (1,0)
@@ -22,7 +22,7 @@ theorem powerBasis_value (r : ℝ) (quadratic : r^2 = r + 1) (n : ℕ) :
     push_cast
     linear_combination -((powerBasis n).2 : ℝ) * quadratic
 
-def optionalPower (r : ℝ) : Option ℕ → ℝ
+noncomputable def optionalPower (r : ℝ) : Option ℕ → ℝ
   | none => 0
   | some n => r^n
 

@@ -122,7 +122,8 @@ theorem original_high_equal_on_band {n k m s t u v : ℕ} {d : ℝ}
   have originalBound : 5*|x| ≤ 30*d := by change |x| ≤ 6*d at observed; linarith only [observed]
   have normalized : 30*d + 11 ≤ 71*φ^n := by
     have h := mul_le_mul_of_nonneg_left Real.goldenRatio_lt_two.le (pow_pos Real.goldenRatio_pos n).le
-    have one : (1:ℝ) ≤ φ^n := one_le_pow₀ Real.one_lt_goldenRatio.le
+    have one : (1:ℝ) ≤ φ^n := by
+      simpa only [one_pow] using pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) Real.one_lt_goldenRatio.le n
     rw [pow_succ] at step
     linarith only [h,one,step]
   have errorSum := abs_add_le low err
