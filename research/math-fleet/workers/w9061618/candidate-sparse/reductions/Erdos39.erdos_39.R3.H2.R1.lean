@@ -150,7 +150,6 @@ theorem main : H1 → H2 → OMA.R_Erdos39_erdos_39_R3.H2 := by
     apply Set.ncard_le_ncard (s:=Set.Icc 1 a ∩ A) (t:=Set.Icc 1 b ∩ A)
     · intro x hx
       exact ⟨⟨hx.1.1,hx.1.2.trans le⟩,hx.2⟩
-    · exact (Set.finite_Icc _ _).subset Set.inter_subset_left
   have bounds := DenseSidon.Sparse.all_cutoffs_of_squares D mono (by
     intro k hk
     obtain ⟨J,large⟩ := grows k
