@@ -1,6 +1,6 @@
 {
   "problem": "Erdos138.erdos_138.variants.upper.R2.H2.R1",
-  "status": "IN_PROGRESS",
+  "status": "READY_FOR_PUBLISH",
   "candidate_worker_commit": "cf42d6cc016446e54fe725426bb55d0144ae4bde",
   "candidate_upstream_base": "b74143422fa42e4d8a016f838eea4a3f962b564c",
   "candidate_git_tree": "a831b6e738c9a6c919e89599280ce75cb7fde356",
@@ -42,11 +42,28 @@
     "head": "76c40e2c189dfd48da9b81f9b2faa219159814c2",
     "harness": "a57be3f3ff77fb11c462354938c7557bc147f075",
     "checker_blob": "811104a5e4640936c6756b6af84cebb84c13f9bc",
-    "status": "VERIFYING",
+    "status": "ACCEPTED",
     "independent_reconstruction": "https://github.com/tharunekam/math-work/actions/runs/48006085438",
-    "previousReceipt": "research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/native-four-47996593971.json"
+    "previousReceipt": "research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/native-four-47996593971.json",
+    "exact_commit": "7def0ab427ac865bd3b0d20ca2334b6d915de985",
+    "receipt": "research/math-fleet/workers/w9061593/runs/erdos138-regularity/receipts/native-four-file-fork-48006959269.json",
+    "result": {
+      "accepted": 4,
+      "warnings": 0,
+      "checker_exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
   },
-  "pending": "The previous commit received four official accepted verdicts and a single consecutive-intro warning on H4. The final candidate merges those consecutive introductions. Both immutable native runs check all four files on the same clean tree. #222000 remains at its existing three-file head until the clean verdict.",
+  "pending": "The exact fork candidate passed all four stock checker invocations without warnings. The existing fork PR branch has most recently been read at its old three-file head. Two guarded GitHub branch mutations returned internal GraphQL errors, and follow-up native publication is in progress.",
   "candidate_fork_commit": "7def0ab427ac865bd3b0d20ca2334b6d915de985",
   "candidate_fork_parents": [
     "60f98167a0bc2216d1c6981959ed42ec5aa8e752"
@@ -61,5 +78,20 @@
     "assembler_blob": "eb205eb7a50801591b332a31adbf348f56bf5b7e"
   },
   "previous_native": "https://github.com/tharunekam/math-work/actions/runs/47996593971/job/147241334018",
-  "staging_ref": "staging/w9061593-e138-four-file-native-final"
+  "staging_ref": "staging/w9061593-e138-four-file-native-final",
+  "verified_ancestry": [
+    {
+      "commit": "7def0ab427ac865bd3b0d20ca2334b6d915de985",
+      "parent": "60f98167a0bc2216d1c6981959ed42ec5aa8e752"
+    },
+    {
+      "commit": "60f98167a0bc2216d1c6981959ed42ec5aa8e752",
+      "parent": "2239174c818c4bfae9ca207d225eca447249908c"
+    },
+    {
+      "commit": "2239174c818c4bfae9ca207d225eca447249908c",
+      "parent": "47c3f745980bf7be7d63a69b752769ea69f7ff4b",
+      "parent_index": 2
+    }
+  ]
 }
