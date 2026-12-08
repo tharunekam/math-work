@@ -1,0 +1,42 @@
+{
+  "audit_source_sha256": "1a26c0887a9eb2789d07f03efb644c4794a310fcd3b49745446392fab621bb82",
+  "claim": "aa2cb14d4be3b99b92f57d774d350b569966e128",
+  "count": 1048,
+  "files": [
+    {
+      "first": 1001,
+      "generation_receipt": "partition-primes-1001-2048.json",
+      "generation_receipt_sha256": "966fea6af9b5220b908f8a50a0e37b1fbe4de6834cf99eb6d106185eda65088e",
+      "last": 2048,
+      "rows": 1048,
+      "table": "partition-primes-1001-2048.tsv",
+      "table_sha256": "4f0c192cc689ab7d378d03889c941606c6468a21092a203d27a389f0c9c0949f"
+    }
+  ],
+  "first": 1001,
+  "generation_source_sha256": "ed6fcb96178af1dba4f0117169a562e40a17990b68a136e97e25c340f5f8474d",
+  "independent_readback": "Validated every decimal entry via sigma and signed-sigma recurrences for the partition coefficients, every k bound, and exact reconstruction of its prime. Primality is proved by fmpz_is_prime in the listed source-bound generation receipts.",
+  "last": 2048,
+  "least_k_equals_one": 13,
+  "least_k_maximizers": [
+    2046
+  ],
+  "least_k_maximum": 895,
+  "primality_provenance": {
+    "algorithm": "The Python method calls fmpz_is_prime. FLINT 3.6.0 selects _fmpz_is_prime(n, 1), with classical primality-proving tests and an APRCL fallback.",
+    "binding": "https://github.com/flintlib/python-flint/blob/0.9.0/src/flint/types/fmpz.pyx",
+    "binding_git_blob": "2d6e3cf10d283e9e410d6b4970b5087302effa67",
+    "flint": "3.6.0",
+    "implementation": "https://github.com/flintlib/flint/blob/v3.6.0/src/fmpz/is_prime.c",
+    "implementation_git_blob": "9253a244d5bcc3d21c0991e9c5b5d272e3d88e53",
+    "python_flint": "0.9.0"
+  },
+  "prime_decimal_digits_max": 128,
+  "prime_decimal_digits_min": 86,
+  "registered_target": "OMA.R_oeis_a239207_R1.H2",
+  "replay": [
+    "python verify_partition_tail.py 1001 2048 --workers 4",
+    "python audit_partition_tail.py partition-primes-1001-2048.json --out partition-prime-audit-1001-2048.json"
+  ],
+  "sha256_all_data_rows_without_headers": "af275a03cb343025f0fe15e3f1442db48a9f1eaa51205253ce5aa4ada8698861"
+}
