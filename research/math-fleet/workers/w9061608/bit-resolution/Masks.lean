@@ -136,7 +136,9 @@ theorem block_at {db : Nat → Mask} {hints : Nat → List Step} {first count : 
     checkRow db i (hints i) = true := by
   have small : i-first < count := by omega
   have found := List.all_eq_true.mp checked (i-first) (List.mem_range.mpr small)
-  simpa only [Nat.add_sub_of_le lo] using found
+  have same : first + (i-first) = i := by omega
+  rw [same] at found
+  exact found
 
 theorem refutation (db : Nat → Mask) (steps : Nat → List Step) (base stop : Nat)
     (empty : db stop = ⟨0,0⟩) (rows : ∀ i, base ≤ i → i ≤ stop → checkRow db i (steps i) = true)
