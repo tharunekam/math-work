@@ -1,0 +1,85 @@
+name: Verify the clean named Sierpiński reduction
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths:
+      - '.github/workflows/w9061627-sierpinski-clean.yml'
+      - 'research/math-fleet/workers/w9061627/verification/clean-stock.py'
+      - 'research/math-fleet/workers/w9061627/verification/clean-priority.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26-intel
+    timeout-minutes: 155
+    env:
+      CLEAN: 811f3005193203161b65678a7b9f92c3e9bb2049
+      BASE: fa087e3efb418ccad9d1a9d4732a8a4abbf07218
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      WORKER: research/math-fleet/workers/w9061627
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061627/verification
+      - name: Read production signed and public priority for the prepared original reduction
+        continue-on-error: true
+        run: python3 "worker/$WORKER/verification/clean-priority.py"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CLEAN }}
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the immutable fork diff, source hashes, official lint and stock checker
+        run: python3 "worker/$WORKER/verification/clean-stock.py" verify
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-clean-reduction-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
