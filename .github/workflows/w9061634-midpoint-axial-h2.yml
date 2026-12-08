@@ -1,0 +1,203 @@
+name: Check the W100 axial H2 proof and retain complete Lean diagnostics
+on:
+  push:
+    branches: [research/math-fleet/w9061634]
+    paths:
+      - '.github/workflows/w9061634-midpoint-axial-h2.yml'
+      - 'research/math-fleet/workers/w9061634/midpoint-axial-h2/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean'
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-latest
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PROBLEM: arxiv-2609.07551
+      PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+      WORKER_SOURCE: research/math-fleet/workers/w9061634/midpoint-axial-h2/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean
+      LEAF: proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean
+    steps:
+      - name: Preserve exact source newlines
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Read the scoped repair at the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: repair
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061634/midpoint-axial-h2/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean
+      - name: Read the exact midpoint sources and immutable verification manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fd11a92d9388a55b54110bf1876f67a6f83ed84c
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
+
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 55f5d163be18107c4473a4d5dcba3cb6179c567a
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Reconstruct the original W100 source tree and load the exact worker candidate
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/{proofs,reductions}
+          for tree in canonical formal work repair; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          test "$(cat results/work.sha)" = fd11a92d9388a55b54110bf1876f67a6f83ed84c
+          test "$(cat results/canonical.sha)" = 55f5d163be18107c4473a4d5dcba3cb6179c567a
+          test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat results/repair.sha)" = "$GITHUB_SHA"
+          python3 -X utf8 -I - <<'PYTHON'
+          import hashlib, json, os, pathlib, shutil
+          source = pathlib.Path("work") / os.environ["PACK"]
+          manifest_file = source / "registered-proof-tree.json"
+          manifest = json.loads(manifest_file.read_bytes())
+          assert hashlib.sha256(manifest_file.read_bytes()).hexdigest() == "805db100f1807083e0a44ac0ee239ee3f387ab12230303946f0481f395eecd0d"
+          assert len(manifest["files"]) == 22
+          for entry in manifest["files"]:
+              path = pathlib.PurePosixPath(entry["path"])
+              assert len(path.parts) == 2 and path.parts[0] in {"proofs", "reductions"}
+              data = (source / path.name).read_bytes()
+              assert len(data) == entry["utf8_bytes"] <= 524288
+              assert hashlib.sha256(data).hexdigest() == entry["sha256"], path
+              assert hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest() == entry["git_blob"], path
+              pathlib.Path("canonical", *path.parts).write_bytes(data)
+          shutil.copyfile(manifest_file, "results/w100-source-manifest.json")
+          PYTHON
+          cp "repair/$WORKER_SOURCE" "canonical/$LEAF"
+          cd canonical
+          sha256sum tools/check.sh | tee ../results/checker.sha256
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          git diff --exit-code -- tools data statements
+          cp "$LEAF" "../results/${LEAF##*/}"
+          sha256sum "$LEAF" | tee ../results/proof.sha256
+          git hash-object "$LEAF" > ../results/proof.gitblob
+          python3 -X utf8 -I tools/lint.py "$LEAF" data/catalog.json | tee ../results/lint.json
+          python3 -X utf8 -I -c 'import json; assert json.load(open("../results/lint.json", encoding="utf-8"))["ok"]'
+      - name: Install the previously verified native Windows compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'compiler download failed' }
+          $digest = (Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'compiler archive mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'missing native compiler' }
+          $compilerDirectory = Split-Path $compiler
+          $compilerDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          $version = (& $compiler --version | Out-String)
+          if ($LASTEXITCODE -ne 0) { throw 'compiler launch failed' }
+          if (-not $version.Contains('819816b2e0a3bf405af45ae5c7af2491d8f5bee6')) { throw 'compiler version mismatch' }
+          $version | Set-Content results/lean-version.txt -Encoding utf8
+          $digest | Set-Content results/lean-archive.sha256 -Encoding utf8
+          Remove-Item lean.zip
+      - name: Install the catalog Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -X utf8 -I - <<'PY'
+          import json, pathlib, subprocess
+          pins = json.loads(pathlib.Path("lake-manifest.json").read_text(encoding="utf-8"))
+          for entry in pins["packages"]:
+              directory = pathlib.Path(".lake/packages") / entry["name"]
+              head = subprocess.check_output(["git", "-C", str(directory), "rev-parse", "HEAD"], text=True).strip()
+              assert head == entry["rev"], (entry["name"], head, entry["rev"])
+          PY
+      - name: Replay the single axial proof with the unchanged stock checker
+        run: |
+          set -euo pipefail
+          export PATH="/usr/bin:$PATH"
+          python3() { command python3 -X utf8 "$@"; }
+          pwd() { builtin pwd -W "$@"; }
+          export -f python3 pwd
+          export OMA_FC="$(pwd)/formal"
+          cd canonical
+          set +e
+          bash tools/check.sh "$LEAF" ../results/verdict.json > ../results/check.log 2>&1
+          rc=$?
+          set -e
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.log
+          test -f ../results/verdict.json
+          cat ../results/verdict.json
+          if [ "$rc" -ne 0 ]; then
+            export OMA_DIAGNOSTIC_INPUT="$(pwd)/$LEAF"
+            (
+              cd ../formal
+              set +e
+              lake env lean --json "$OMA_DIAGNOSTIC_INPUT" > ../results/lean-full.jsonl 2> ../results/lean-full.stderr
+              echo "$?" > ../results/lean-full.exit
+              python3 -X utf8 -I - <<'PY'
+          import json, pathlib
+          root = pathlib.Path("../results")
+          errors = []
+          for line in (root / "lean-full.jsonl").read_bytes().splitlines():
+              try:
+                  row = json.loads(line)
+              except (ValueError, UnicodeError):
+                  continue
+              if row.get("severity") == "error":
+                  errors.append(row)
+          (root / "lean-errors.json").write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          for row in errors:
+              print(row.get("pos"), row.get("data"))
+          PY
+            )
+          fi
+          test "$rc" -eq 0
+          python3 -I - <<'PYTHON'
+          import json, os, pathlib
+          v = json.loads(pathlib.Path("../results/verdict.json").read_bytes())
+          assert v["file"] == os.environ["LEAF"] and v["ok"] and v["verdict"] == "accepted", v
+          assert v["target"] == "OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2", v
+          assert v["errors"] == [] and v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v
+          PYTHON
+      - name: Preserve the exact proof, inputs and raw checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-axial-h2-full-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
