@@ -65,8 +65,11 @@ function boxedGrade(B, stride=10n**22n){
  choose([],0,D,base);
  return {i:B.i,pat:B.pat,isolatedTriples:good.length,stars:Z.length,nodes,cappedFormalLeaves:leaves,firstLeaves:full};
 }
+module.exports=boxedGrade;
+if(require.main===module){
 const fs=require('node:fs'),path=require('node:path');
 const input=JSON.parse(fs.readFileSync(path.join(__dirname,'seven-rigid-coordinate-boxes.json'),'utf8'));
 if(input.coordinateDenominator!=='10000000000'||input.radiusInCoordinateUnits!==3)throw Error('incorrect box units');
 const result=input.models.map(b=>boxedGrade(b));
 console.log(JSON.stringify(result,null,2));
+}
