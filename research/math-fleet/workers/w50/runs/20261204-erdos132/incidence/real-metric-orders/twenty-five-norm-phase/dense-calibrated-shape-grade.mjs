@@ -1,3 +1,4 @@
+import {paysCalibratedFive} from "./calibrated-five-weighted-cuts.mjs";
 // Input: node dense-calibrated-shape-grade.mjs t support comma-separated non-singleton weights.
 const [t,maxSupport]=process.argv.slice(2,4).map(Number);
 const shape=process.argv[4].split(",").map(Number);
@@ -117,7 +118,16 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
        }if(ok)can=true;
       }if(!can){good=false;break;}
      }if(good&&special&&W[special]>=6*L&&W[special]<7*L&&(reach[special]&R)){let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;cap+=(mask&(1<<i|1<<j))?1:wi*wj;}if(cap<L)good=false;}if(good&&special&&W[special]<6*L&&(reach[special]&marked)){let max49=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;if((marked>>i&1)&&(marked>>j&1))max49++;
-     else if(delta===0&&(((marked>>i&1)&&(T2>>j&1))||((marked>>j&1)&&(T2>>i&1))))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;}if(good)allowed|=1<<(5*sig+special);
+     else if(delta===0&&(((marked>>i&1)&&(T2>>j&1))||((marked>>j&1)&&(T2>>i&1))))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;
+     if(good){const pairs={};let free=0;
+      for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){
+       const ti=R>>i&1?"R":marked>>i&1?"T":null,tj=R>>j&1?"R":marked>>j&1?"T":null;
+       const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;
+       if(!ti&&!tj){free+=wi*wj;continue;}let key;
+       if(ti&&tj)key=ti===tj?ti+tj:"TR";else{const w=ti?wj:wi;key=(ti||tj)+(w===2&&delta===0?"2s":String(w));}
+       pairs[key]=(pairs[key]||0)+1;
+      }if(!paysCalibratedFive(pairs,free,L))good=false;
+     }}if(good)allowed|=1<<(5*sig+special);
     }if(!allowed)return false;
 for(let h=1;h<=4;h++)if(W[h]<7*L&&(reach[h]&R)){
  let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){
