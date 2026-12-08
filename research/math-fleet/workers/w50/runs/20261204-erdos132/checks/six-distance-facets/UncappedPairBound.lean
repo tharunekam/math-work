@@ -26,12 +26,15 @@ def tags (b : Bank) (c : Nat) := b.stars.map (fun s=>(s,(spokes s).count c))
 def checked (b : Bank) (i : Nat) : Bool :=
   (List.range 5).all fun c=>(tags b c).all (fun v=>(tags b c).all (cases b i c v))
 
+private theorem or_cases {a b : Bool} (given : (a || b)=true) : a=true ∨ b=true := by
+  cases a <;> cases b <;> simp_all
+
 theorem joined_count (b : Bank) (s t hue c : Nat) :
     (joined b s t hue).count c=b.base.count c+(spokes s).count c+(spokes t).count c+charge c hue := by
   rcases Decidable.em (hue=c) with hit|hit
   · subst hue
-    simp [joined,charge,List.count_append]
-  · simp [joined,charge,List.count_append,List.count_cons_of_ne hit,hit]
+    simp [joined,charge,List.count_append,Nat.add_assoc]
+  · simp [joined,charge,List.count_append,List.count_cons_of_ne hit,hit,Nat.add_assoc]
 
 /-- Every heavy eight-site extension with a fully five-hue deletion of site zero
 is the single exceptional pair. All other deletions need no hypothesis here. -/
@@ -52,11 +55,11 @@ theorem local_alternative (b : Bank) (i : Nat) (green : checked b i=true)
   · exact Or.inl (by omega)
   · have cut : (List.range 5).all (fun j=>decide (total+charge c j≤13) ||
         (special i s t j || (List.range 5).any (fun d=>!(deleteZero b s t j).contains d)))=true := by
-      simpa only [cases,order,if_pos,already,if_neg,total] using yes
+      simpa only [cases,if_pos order,if_neg already] using yes
     have row:=List.all_eq_true.mp cut hue (List.mem_range.mpr hueBound)
-    rcases Bool.or_eq_true_iff.mp row with light|other
+    rcases or_cases row with light|other
     · exact Or.inl (of_decide_eq_true light)
-    rcases Bool.or_eq_true_iff.mp other with fixed|missing
+    rcases or_cases other with fixed|missing
     · exact Or.inr fixed
     obtain ⟨d,hd,absent⟩:=List.any_eq_true.mp missing
     have occurs:=List.contains_iff_mem.mpr (live d (List.mem_range.mp hd))
