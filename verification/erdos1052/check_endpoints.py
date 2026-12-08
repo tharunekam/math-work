@@ -8,6 +8,8 @@ import sys
 
 MODULES = {
     "UnaryPathRecovery": ["eq_of_width_offsets", "eq_of_width_advance", "eq_of_advance"],
+    "MersennePathClassification": ["mersenne_dimensions", "decodeMersennePath", "decode_mersenne_advance",
+                                   "mersenne_path_unique", "exists_mersenne_path", "advance_decoded_mersenne"],
     "UnaryPathRange": ["offsets_range_iff", "endpoint_range_iff", "endpoint_deficit_iff"],
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}

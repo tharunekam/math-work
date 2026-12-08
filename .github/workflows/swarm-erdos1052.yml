@@ -7,6 +7,7 @@ on:
       - 'lemmas/UnarySupplierPath.lean'
       - 'lemmas/UnaryPathRecovery.lean'
       - 'lemmas/UnaryPathRange.lean'
+      - 'lemmas/MersennePathClassification.lean'
       - 'verification/erdos1052/check_endpoints.py'
       - 'research/math-fleet/workers/w154/valuation53/*.lean'
       - 'research/math-fleet/workers/w154/valuation53/check_supplier_arithmetic.py'
@@ -45,6 +46,7 @@ jobs:
           export LEAN_PATH="$RUNNER_TEMP/supplier-olean"
           mkdir -p "$LEAN_PATH"
           lean -j1 -DwarningAsError=true -o "$LEAN_PATH/UnarySupplierPath.olean" UnarySupplierPath.lean
+          lean -j1 -DwarningAsError=true -o "$LEAN_PATH/UnaryPathRecovery.olean" UnaryPathRecovery.lean
           python3 "$GITHUB_WORKSPACE/verification/erdos1052/check_endpoints.py" "$PWD" "$RUNNER_TEMP/supplier-results/endpoints"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
