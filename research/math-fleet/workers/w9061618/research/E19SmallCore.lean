@@ -17,7 +17,7 @@ private theorem color_from_image (G : SimpleGraph V) (f : V → V) (T : Finset V
   have faithful : Function.Injective label := by
     intro x y eq
     apply (Fintype.equivFin ↥T).injective
-    exact Fin.ext (congrArg Fin.val eq)
+    exact Fin.ext (congrArg (fun k : Fin 5 => k.val) eq)
   refine ⟨fun x => label ⟨f x,inside x⟩,?_⟩
   intro x y edge eq
   exact proper x y edge (congrArg Subtype.val (faithful eq))
@@ -144,9 +144,9 @@ theorem six_meeting_blocks (S : Finset (Finset (Fin 13)))
     intro a ha b hb ne
     exact (six_clique (conflict S) (by simpa using six) hG ⟨a,ha⟩ ⟨b,hb⟩
       (fun eq => ne (congrArg Subtype.val eq))).2
-  · obtain ⟨omit,clique⟩ := seven_contains_six (conflict S) (by simpa using seven) hG
-    refine ⟨S.erase omit.val,Finset.erase_subset _ _,?_,?_⟩
-    · rw [Finset.card_erase_of_mem omit.property,seven]
+  · obtain ⟨omitted,clique⟩ := seven_contains_six (conflict S) (by simpa using seven) hG
+    refine ⟨S.erase omitted.val,Finset.erase_subset _ _,?_,?_⟩
+    · rw [Finset.card_erase_of_mem omitted.property,seven]
     · intro a ha b hb ne
       obtain ⟨na,haS⟩ := Finset.mem_erase.mp ha
       obtain ⟨nb,hbS⟩ := Finset.mem_erase.mp hb
