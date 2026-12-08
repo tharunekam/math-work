@@ -1,0 +1,64 @@
+name: Replay Sun fixed-offset two-square converse
+on:
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - '.github/workflows/sun-pointwise-converse.yml'
+      - 'research/pointwise-representability/primitive-obstructions/hosted/check.py'
+      - 'research/pointwise-representability/primitive-obstructions/mathlib-candidate/SunPrimitiveObstructions.lean'
+permissions:
+  contents: read
+jobs:
+  converse:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Initialize the runner receipt
+        run: |
+          mkdir -p results
+          python3 -c 'import json, os; print(json.dumps({"status":"setup_incomplete","evidence_commit":os.environ["GITHUB_SHA"],"workflow_run":os.environ["GITHUB_RUN_ID"],"attempt":os.environ["GITHUB_RUN_ATTEMPT"]}))' > results/receipt.json
+      - name: Check out the candidate and replay tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/pointwise-representability/primitive-obstructions/mathlib-candidate/SunPrimitiveObstructions.lean
+            /research/pointwise-representability/primitive-obstructions/hosted/check.py
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - name: Check out the pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the verified stock Lean toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json' | sha256sum -c -
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none 2>&1 | tee results/elan-install.log
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1 2>&1 | tee results/toolchain-install.log
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the SumTwoSquares cache and check the single candidate
+        run: python3 -I evidence/research/pointwise-representability/primitive-obstructions/hosted/check.py
+      - name: Save source identity, exact exits, signatures and axiom report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-fixed-offset-converse-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
