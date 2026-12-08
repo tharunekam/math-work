@@ -1,0 +1,1 @@
+'use strict';const rows=require('./covariance/rows.json'),test=require('./source/gram'),a=require('./lower-thousandths.json');for(const [k,z] of a){if(!test(rows,k,31,z,1000).positive||test(rows,k,31,z+1,1000).positive)throw Error('failed Gram frontier');}console.log(JSON.stringify(a));
