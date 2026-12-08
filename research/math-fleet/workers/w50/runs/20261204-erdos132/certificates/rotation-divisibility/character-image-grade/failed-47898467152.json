@@ -1,0 +1,302 @@
+{
+  "failed_run": 47898467152,
+  "failed_job": 146907294069,
+  "source_at_failure": "37452c9cdc76ba9997ad9ba452d2897c9b048b00",
+  "conclusion": "failure",
+  "errors": [
+    "CharacterImage.lean:1:0: error: unknown module prefix 'UnitaryCharacterGap'",
+    "CharacterField.lean:1:0: error: unknown module prefix 'CharacterImage'"
+  ],
+  "cause": "The source manifest supplied all inputs but scheduled only the two terminal declarations. The first import had no built olean.",
+  "repair": "Read each original pinned Lean import recursively and compile the exact 41-module dependency closure in topological order before auditing the same seven endpoint declarations.",
+  "modules": [
+    {
+      "name": "SpecializedReciprocals",
+      "git_blob": "1b89025a5e92cd314dbcb22c5a25affa40664d42",
+      "dependencies": []
+    },
+    {
+      "name": "DiameterArc",
+      "git_blob": "c4a53abd9e68b6348167ecf2e15ceaf4063236a6",
+      "dependencies": []
+    },
+    {
+      "name": "HullDiameterIncidence",
+      "git_blob": "79430c83b5ddfa99f66e182ddc93a634c91c8334",
+      "dependencies": [
+        "DiameterArc"
+      ]
+    },
+    {
+      "name": "DiameterChart",
+      "git_blob": "fa909e7e66a8ea631a946b22ee99779b200127cc",
+      "dependencies": [
+        "HullDiameterIncidence"
+      ]
+    },
+    {
+      "name": "RefinedFiber",
+      "git_blob": "6e58921bf707d90ea3f96b89a552767fdedc8c90",
+      "dependencies": [
+        "DiameterChart"
+      ]
+    },
+    {
+      "name": "DiameterCountBase",
+      "git_blob": "b0364f509bf17384d85c8d795402afb8a41cf8e3",
+      "dependencies": [
+        "RefinedFiber"
+      ]
+    },
+    {
+      "name": "EndpointChart",
+      "git_blob": "33838a51f64c562cdcc08f2f24701ed0f05e8929",
+      "dependencies": [
+        "DiameterChart"
+      ]
+    },
+    {
+      "name": "DiameterCount",
+      "git_blob": "e4fc92b227274ee2975a5ae4bc1b2f0ad73b46fc",
+      "dependencies": [
+        "DiameterCountBase",
+        "EndpointChart"
+      ]
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "git_blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "dependencies": []
+    },
+    {
+      "name": "CollinearRare",
+      "git_blob": "3920f61b39b145931c9e76db3d8e2dde0219bb7c",
+      "dependencies": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "CongruenceDiameter",
+      "git_blob": "f388bf7b48ac44858a989e68e9b8f2db7ccc27c8",
+      "dependencies": [
+        "DiameterCount",
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "SpecializedDiameter",
+      "git_blob": "a589b1a9459e9079e86c786917f22f708f368e25",
+      "dependencies": [
+        "CongruenceDiameter"
+      ]
+    },
+    {
+      "name": "TraceDoubling",
+      "git_blob": "fdb9289efbe52edc5ea41a0b46cfd05bab89cb91",
+      "dependencies": []
+    },
+    {
+      "name": "TraceInterpolation",
+      "git_blob": "85e87d1d45e2dc9f16e9a704a26e10784e598c1d",
+      "dependencies": [
+        "TraceDoubling"
+      ]
+    },
+    {
+      "name": "AmbientTrace",
+      "git_blob": "7a2fe3cb48cf26361aec15475c24401e1a6b5ba2",
+      "dependencies": [
+        "TraceInterpolation"
+      ]
+    },
+    {
+      "name": "PhysicalOddSpokes",
+      "git_blob": "4b91dbc70189c864a09c5f988133f862f29fb629",
+      "dependencies": [
+        "AmbientTrace"
+      ]
+    },
+    {
+      "name": "OddGridAxis",
+      "git_blob": "4a78854952788e5763178b7d71679e78bd017274",
+      "dependencies": [
+        "PhysicalOddSpokes"
+      ]
+    },
+    {
+      "name": "OddGridSpectrum",
+      "git_blob": "5329947c44745f11654336ca0acf872529d2ab54",
+      "dependencies": [
+        "OddGridAxis"
+      ]
+    },
+    {
+      "name": "OddSignedOrbit",
+      "git_blob": "a61aef865064d414f239d407e2be40ff8f76d2e9",
+      "dependencies": [
+        "OddGridSpectrum"
+      ]
+    },
+    {
+      "name": "OddOrbitPure",
+      "git_blob": "228626f843d740e974ffbfb2999797e74ec30b08",
+      "dependencies": [
+        "OddSignedOrbit"
+      ]
+    },
+    {
+      "name": "OddOrbitRows",
+      "git_blob": "28b1491a3aef8cfafd3516bbeab7aee69d4c2c48",
+      "dependencies": [
+        "OddOrbitPure"
+      ]
+    },
+    {
+      "name": "CyclotomicPowerWitness",
+      "git_blob": "5d1b6edd8cff0bdb33bc13d620137f5606a50d4f",
+      "dependencies": []
+    },
+    {
+      "name": "OddPrimaryGeometry",
+      "git_blob": "1dba5c818009b2ae2a2c56bbd20ecffce30071a5",
+      "dependencies": [
+        "OddOrbitRows",
+        "CyclotomicPowerWitness"
+      ]
+    },
+    {
+      "name": "CrossOnlyRarity",
+      "git_blob": "acef0862eddb03b7bcee71ed87621da81088a065",
+      "dependencies": []
+    },
+    {
+      "name": "OddRealRarity",
+      "git_blob": "615f9c205be44eaebf9eb36e337f8e3553606fb1",
+      "dependencies": [
+        "OddPrimaryGeometry",
+        "CrossOnlyRarity"
+      ]
+    },
+    {
+      "name": "FrequencyBudget",
+      "git_blob": "f058e82d8c5601ea009ea224acd46926295739e0",
+      "dependencies": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "name": "SaturatedEven",
+      "git_blob": "719a490b92a2b1ae30d9d9197e46338e5e748e81",
+      "dependencies": [
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "name": "MarkedCoreTransfer",
+      "git_blob": "e5d3bd4089749f1fe0698369885c7531076a1553",
+      "dependencies": [
+        "SaturatedEven"
+      ]
+    },
+    {
+      "name": "OddOrbitCapacity",
+      "git_blob": "098221e3557632bcc041c4975e45735c0dc7e7f3",
+      "dependencies": [
+        "MarkedCoreTransfer"
+      ]
+    },
+    {
+      "name": "OddPlaneTransport",
+      "git_blob": "86e44b5ca74703b27ad6ad8d001eea2b4197373a",
+      "dependencies": [
+        "OddRealRarity",
+        "OddOrbitCapacity"
+      ]
+    },
+    {
+      "name": "SpecializedChart",
+      "git_blob": "ec7b63d8f68fe825918084af38349c9579de9f47",
+      "dependencies": [
+        "SpecializedReciprocals",
+        "SpecializedDiameter",
+        "OddPlaneTransport"
+      ]
+    },
+    {
+      "name": "RotationDivisibility",
+      "git_blob": "e2215d7958ea56eac78a699f8dc3105645ab5147",
+      "dependencies": [
+        "CongruenceDiameter",
+        "OddPlaneTransport"
+      ]
+    },
+    {
+      "name": "UnitaryCharacterGap",
+      "git_blob": "20c3ad450056a77e3da16ea55aed58334e37485f",
+      "dependencies": [
+        "SpecializedChart",
+        "RotationDivisibility"
+      ]
+    },
+    {
+      "name": "CircleShellBudget",
+      "git_blob": "cf18cb6298df481e387d5feaf1491d95757c0b8a",
+      "dependencies": []
+    },
+    {
+      "name": "BisectorGeometry",
+      "git_blob": "80c9711df905acd8e64dc9514c5c015a67278f01",
+      "dependencies": [
+        "RotationDivisibility",
+        "CircleShellBudget"
+      ]
+    },
+    {
+      "name": "UnitShellRarity",
+      "git_blob": "f4f6df1f805c34a48eadab3f67c8230283d5d5d7",
+      "dependencies": [
+        "OddRealRarity",
+        "CircleShellBudget"
+      ]
+    },
+    {
+      "name": "BisectorRarity",
+      "git_blob": "76882c1c9401f907258b7ad5f9aae77e38c2974f",
+      "dependencies": [
+        "BisectorGeometry",
+        "UnitShellRarity"
+      ]
+    },
+    {
+      "name": "CoarsenLengths",
+      "git_blob": "761ede55059deacbaf2dbc3499f8cfc041c0ab6f",
+      "dependencies": [
+        "CongruenceDiameter"
+      ]
+    },
+    {
+      "name": "BisectorModel",
+      "git_blob": "1683373de18ff2aa43b233e0845a2c9a8720acbe",
+      "dependencies": [
+        "BisectorRarity",
+        "CoarsenLengths"
+      ]
+    },
+    {
+      "name": "CharacterImage",
+      "git_blob": "f031df8b5e58983a3e37ebc09546cf9bceac02ad",
+      "dependencies": [
+        "UnitaryCharacterGap",
+        "BisectorModel"
+      ]
+    },
+    {
+      "name": "CharacterField",
+      "git_blob": "8865ee7ca0ef8ea5e8cf636a5bfeeb4d79433350",
+      "dependencies": [
+        "CharacterImage"
+      ]
+    }
+  ],
+  "verified_input": "All 41 source Git blob IDs match the corresponding current verified_local paths. This verifies input availability and ordering only; native status follows the new run."
+}
