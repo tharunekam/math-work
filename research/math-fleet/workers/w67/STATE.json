@@ -487,7 +487,7 @@
     "commits_in_fast_forward": 1,
     "checked_fast_forward": true
   },
-  "updated_at": "2026-12-08T22:47:00Z",
+  "updated_at": "2026-12-08T23:51:54Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -6128,9 +6128,9 @@
   },
   "independent_lease": {
     "generation": 7,
-    "expires_at": "2026-12-09T00:16:50Z",
-    "registry_commit": "aaad5a6cf0e2770065197cfe4fa72f82909f04df",
-    "revision": 5274,
+    "expires_at": "2026-12-09T01:16:50Z",
+    "registry_commit": "bb665de5aaa6582e46f62990619ff169836e4055",
+    "revision": 5307,
     "foreground_checkpoint": {
       "commit": "b9ce96e8c886f96542e75cea5cd9b7544a37d93b",
       "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/clique-boundary-residues/EVEN-RANK-PAIR-COVER.md"
@@ -7210,5 +7210,127 @@
       "total_audits": 624
     },
     "root_status": "IN_PROGRESS"
+  },
+  "independent_occupancy_simplex_seven_nine": {
+    "commit": "3b6fe6123e19b6466d65c9255d2f5ac9ab3d382b",
+    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-simplex-seven-nine.md",
+    "replay": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-simplex-seven-nine.js",
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-simplex-seven-nine-receipt.json",
+    "receipt_blob": "8983308a91c3bc4845b025f771fed06ba87461ac",
+    "bounds": {
+      "d(8,7)": "84419/117649",
+      "d(9,8)": "24455/32768",
+      "d(10,9)": "10757212/14348907"
+    },
+    "regression": [
+      {
+        "q": 7,
+        "r": 7,
+        "k": 8,
+        "seed_count": 99,
+        "missing_patterns": 693,
+        "occupancies": 3003,
+        "subpattern_tests": 12012,
+        "rank_patterns": 1716,
+        "ordered_word_mass": 823543,
+        "missing_word_mass": 232610,
+        "density": "84419/117649",
+        "coefficient": 33230
+      },
+      {
+        "q": 8,
+        "r": 8,
+        "k": 9,
+        "seed_count": 308,
+        "missing_patterns": 2426,
+        "occupancies": 11440,
+        "subpattern_tests": 51480,
+        "rank_patterns": 6435,
+        "ordered_word_mass": 16777216,
+        "missing_word_mass": 4256256,
+        "density": "24455/32768",
+        "coefficient": 532032
+      },
+      {
+        "q": 9,
+        "r": 9,
+        "k": 10,
+        "seed_count": 979,
+        "missing_patterns": 8793,
+        "occupancies": 43758,
+        "subpattern_tests": 218790,
+        "rank_patterns": 24310,
+        "ordered_word_mass": 387420489,
+        "missing_word_mass": 96975765,
+        "density": "10757212/14348907",
+        "coefficient": 10775085
+      }
+    ],
+    "scope": "Missing-density coefficients 33230 at rank seven for all q>=14 (capacities 7 through 11), 532032 at rank eight for all q>=24 (capacities 8 through 11), and 10775085 at rank nine for all q>=36 (capacities 9 through 11); stronger previously recorded coefficients retained where applicable. Exact finite constructions, no global optimality, literature priority or Lean verdict.",
+    "root_status": "IN_PROGRESS"
+  },
+  "independent_native_private_witness_repair": {
+    "commit": "53685ceee3292b091e50b1427ff5e7e4a6e4ff19",
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/receipts/hosted-48006543099-authenticated-partial.json",
+    "receipt_blob": "d049196fb8ad4492b001af0027054fd473956fd0",
+    "run": 48006543099,
+    "job": 147274039420,
+    "artifact": 16227658513,
+    "workflow_head": "a491c50e88f4f932fac99ed990ed120a9dfe3fc3",
+    "request_git_blob_recomputed": "6135c02a7fbdd871232233f61e168e4a5e573591",
+    "compiler": "Lean 4.33.1 aarch64-unknown-linux-gnu commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "zip_bytes": 289500,
+    "zip_sha256": "d83b2b3eedc0e5e26a74a06360d53d92f93f8a3ae18678bc4d9b5317537ea35e",
+    "zip_digest_matches_api_and_log": true,
+    "archive_sha256": "ca11e053cbdefba28ad1c3782b95525b728663e96852dac8a0f44031cf0a4837",
+    "archived_objects_rehashed": 4,
+    "build_exit": 0,
+    "compile_exits": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "audit_exit": 0,
+    "verified_exports": [
+      "FleetHelpers.CycleLemma.exists_unique_good",
+      "FleetHelpers.CyclicOccupancy.shift_sum",
+      "FleetHelpers.CyclicOccupancy.full_sum",
+      "FleetHelpers.CyclicOccupancy.exists_unique_admissible",
+      "FleetHelpers.NestedSelection.select",
+      "FleetHelpers.SidorenkoCover.freq_total",
+      "FleetHelpers.SidorenkoCover.colour_at_offset",
+      "FleetHelpers.SidorenkoCover.window_eq_card",
+      "FleetHelpers.SidorenkoCover.exists_missing",
+      "FleetHelpers.SidorenkoCover.edges_free"
+    ],
+    "unexpected_axioms": [],
+    "live_source_pins_match": 5,
+    "source_text_sha256_rehashed": false,
+    "failed_module": "FleetHelpers.SidorenkoPrivateWitness",
+    "diagnostics": [
+      "unknown tactic abel at line 16 and cascading unsolved goals",
+      "Expected type must not contain free variables at by decide line 68"
+    ],
+    "repair_blob": "301e1a2a5d5c8c31a477690cd366dfd4683e01ba",
+    "repair_request": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/requests/cyclic-private-witness-tactic-repair-20261208.json",
+    "repair_kernel_status": "pending",
+    "new_core_credit": 0,
+    "root_status": "IN_PROGRESS",
+    "dispatch_commit": "79f0c5822bd9e93d7f0374631dcb73f5762b1aa4",
+    "repair_run": 48190559482,
+    "repair_run_status": "queued",
+    "matching_repair_run": 48123518813,
+    "matching_repair_status": "queued",
+    "local": "lean and lake absent; raw bootstrap DNS curl exit 6",
+    "prior_core": {
+      "modules": 85,
+      "audits": 522,
+      "total_modules": 93,
+      "total_audits": 624
+    }
   }
 }
