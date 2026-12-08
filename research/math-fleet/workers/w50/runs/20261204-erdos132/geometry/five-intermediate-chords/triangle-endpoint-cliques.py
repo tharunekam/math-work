@@ -18,7 +18,7 @@ def rational_grade(chart, sign, poly):
     return fixed_grade(chart,u,sign=sign)
 
 
-def fixed_grade(chart, u, sign=None, v=None):
+def fixed_grade(chart, u, sign=None, v=None, count_rare=False):
     pins,old,vectors,axes,D=pin_data(u)
     if chart<20:
         i,j=divmod(chart,4)
@@ -80,8 +80,35 @@ def fixed_grade(chart, u, sign=None, v=None):
                 if len(more)<=1:
                     visit(chosen+[i],i+1,more)
         visit([],0,set())
+    frequencies={}
+    violations=[]
+    if count_rare:
+        # Pair multiplicity is order-dependent. Grade every admissible subset
+        # of order at least 17, including nonmaximal subsets.
+        allpts=marked+pts
+        initial=tuple(range(len(marked)))
+        pairs=[[dist(p,q) for q in allpts[:i]] for i,p in enumerate(allpts)]
+        from collections import Counter
+        base=Counter(pairs[i][j] for j,i in combinations(initial,2))
+        def grade_large(chosen,start,tally):
+            if len(chosen)>=17:
+                rare=sum(v<=len(chosen) for v in tally.values())
+                key=(len(chosen),rare)
+                frequencies[key]=frequencies.get(key,0)+1
+                if rare<2:
+                    violations.append(list(chosen))
+            for i in range(start,len(allpts)):
+                if len(chosen)+len(allpts)-i<17:
+                    break
+                nxt=tally.copy()
+                nxt.update(pairs[i][j] for j in chosen)
+                if len(nxt)<=8:
+                    grade_large(chosen+(i,),i+1,nxt)
+        grade_large(initial,len(marked),base)
+    details=({"large_subsets_by_order_and_rare_count":[[a,b,c] for (a,b),c in sorted(frequencies.items())],
+              "violations":violations} if count_rare else {})
     return dict(chart=chart,**({"sign":sign} if sign is not None else {"v":str(v)}),
-                u=str(u),positions=len(pts),maximum=6+len(best),
+                u=str(u),positions=len(pts),maximum=6+len(best),**details,
                 witnesses=[[str(x),str(y)] for i in best for x,y in [pts[i]]])
 
 
