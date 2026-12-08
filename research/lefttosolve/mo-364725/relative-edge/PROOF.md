@@ -1,0 +1,18 @@
+# Relative-acyclic pair contraction beyond the link condition
+
+Restricted mathematical smaller-ground reduction of the original MO-364725; not a solution or a complete registered step. Preserve the sharp rank-twelve arbitrary-restriction witness.
+
+Let X be an acyclic n-dimensional complex, n≥2, and u,v distinct vertices (not necessarily adjacent). On faces avoiding u,v, let C be the intersection of the two links and E the link of the pair (empty family if the pair is absent). Use augmented integral chains. Assume:
+
+1. C_*(C)/C_*(E) is exact in all degrees (including augmented degree −1);
+2. no two distinct n-faces not containing both u,v have the same image after identifying v with u. Equivalently C contains no size-n face.
+
+Then the quotient Q is acyclic, and any acyclic complete-skeleton n-dimensional completion of Q lifts to one of X. In a counterexample minimal by ground size, every pair fails at least one of these two conditions.
+
+Proof. Use orientation order u,v,then other vertices. The surjective chain map pi identifies v with u and annihilates faces containing both. Its kernel in degree p has the basis d_s=[v,s]−[u,s] for s in C of cardinality p and t_s=[u,v,s] for s in E of cardinality p−1. The signs give ∂d_s=−d_(∂s), ∂t_s=d_s+t_(∂s). The subcomplex of this kernel using only indices from E is contractible by h(d_s)=t_s, h(t_s)=0. The quotient by that subcomplex is exactly the degree-shifted relative augmented chains of (C,E), with negative differential. The kernel is therefore exact iff the relative complex is exact, by the long exact sequence (or direct lifting). The abstract relative filling equivalence in RelativeEdge.lean is a candidate Lean formalization of this step. As X is acyclic, Q is acyclic iff the kernel is exact.
+
+If the quotient ground has only n vertices, X is the full simplex. Otherwise use the smaller-ground conjecture when dim Q=n; if dim Q<n, complete by the cone over the complete (n−1)-skeleton away from an apex, containing all faces of cardinality ≤n. Lift as in admissible-edge/PROOF.md: keep every face avoiding u; for each u+s of cardinality ≤n include both endpoint copies and the edge-containing face; for each u+s of cardinality n+1 choose one endpoint copy, prescribed by X if present. Assumption 2 guarantees no conflict. All original edge-containing faces are preserved and the result is downward closed with complete (n−1)-skeleton. The new kernel is the full signed paired complex (the new link condition holds), so the new complex is acyclic. This does not require the link condition in X and does not claim that a suitable pair exists in every acyclic complex.
+
+Example: on vertices 0,…,6 let X have facets 013,023,123,2456, and identify 1 with 0. The common link is the edge 23; the pair link is vertex 3. The relative chain complex is the single unit boundary from 23 to 2. The ordinary link condition fails, but there is no duplicate tetrahedron. The explicit smaller-ground completion is the cone with apex 2. The lifted completion contains every original face and has complete two-skeleton. The checker certifies acyclicity by elementary free-face collapses, not just rational ranks; the original, quotient, quotient completion and lifted completion each collapse to one vertex.
+
+Local exact replay under Python 3.13.5: python3 check.py > CHECK.json ; python3 check.py | diff -u CHECK.json - ; both exit zero. SHA256 of checker 0a0696aac9cab4ddd02bc11667006f9af6d9c70786bcc8f875203ad239d0d9aa ; output 2d92a793ccabcf0e8959a76bb903c00cc4f0ec6acd7877386fe44751209b319a . The relative filling declaration is a candidate pending pinned Lean compilation and direct standard-axiom audit. The combinatorial translation is mathematical, not kernel verified.
