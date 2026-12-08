@@ -42,9 +42,10 @@ theorem many_of_clique_free (A : Finset Plane) (free : (graph A (popular A)).Cli
     · tauto
     · intro h
       exact ⟨rare_sub h,fun e => e.2 h⟩
+  have scarce_complement : ScarceColourCover.spectrum A \ popular A = rareDistances A := complement
   have count := IndependentPaletteDeficit.palette_budget A (popular A) sdiff_subset free A.card
-    (by rw [complement]; intro d hd; exact (mem_filter.mp hd).2.2)
-  rw [complement,IndependentPaletteDeficit.three_part_count] at count
+    (by rw [scarce_complement]; intro d hd; exact (mem_filter.mp hd).2.2)
+  rw [scarce_complement,IndependentPaletteDeficit.three_part_count] at count
   have budget : A.card.choose 2 - A.card^2/3 ≤ A.card*(rareDistances A).card := by omega
   have low := CriticalRankArithmetic.excess A.card (by omega)
   have upper := low.trans (Nat.mul_le_mul_left 6 budget)
@@ -81,7 +82,10 @@ are assumed to be odd integer multiples of a common scale. -/
 theorem odd_multiples (A : Finset Plane) (unit : ℝ) (hu : unit ≠ 0)
     (all : ∀ d∈popular A, ∃ k : ℤ, d=unit*(2*(k:ℝ)+1)) :
     A.card ≤ 6*(rareDistances A).card+3 := by
-  apply common_residue (Int.castRingHom ℝ) (by intro x y eq; exact_mod_cast eq)
+  apply common_residue (Int.castRingHom ℝ) (by
+      intro x y eq
+      change (x : ℝ) = (y : ℝ) at eq
+      exact_mod_cast eq)
     (Int.castRingHom (ZMod 8)) (unit^2) (pow_ne_zero _ hu) (1 : ZMod 8) (by decide +kernel) A
   intro d hd
   obtain ⟨k,hk⟩ := all d hd

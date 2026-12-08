@@ -45,7 +45,7 @@ theorem triangle_of_extremal {V : Type*} (G : SimpleGraph V) {m : ℕ} (hm : 1 �
 
 /-- Three noncolliding matchings are required to colour the three edges of a triangle. -/
 theorem triangle_needs_three {A : Finset Plane} {T : Finset ℝ}
-    (matches : ∀ d ∈ T, Erdos132.OddScarceCore.MatchingOn A d)
+    («matches» : ∀ d ∈ T, Erdos132.OddScarceCore.MatchingOn A d)
     (triangle : HasTriangle (graph A T)) : 3 ≤ T.card := by
   classical
   obtain ⟨x,y,z,xy,yz,xz⟩ := triangle
@@ -56,7 +56,7 @@ theorem triangle_needs_three {A : Finset Plane} {T : Finset ℝ}
       dist (u:Plane) v ≠ dist (u:Plane) w := by
     intro eq
     apply vw
-    exact Subtype.ext (matches _ h u u.property v v.property w w.property
+    exact Subtype.ext («matches» _ h u u.property v v.property w w.property
       (fun h => uv (Subtype.ext h)) (fun h => uw (Subtype.ext h)) rfl eq.symm)
   have a := apart xy.1 xz.1 yz.1 xy.2
   have b : dist (x:Plane) y ≠ dist (y:Plane) z := by
@@ -78,12 +78,12 @@ theorem triangle_needs_three {A : Finset Plane} {T : Finset ℝ}
 more than half the original sites. -/
 theorem odd_two_matching_core {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm : 1 ≤ m)
     (size : A.card=2*m+1) (mass : (∑ d ∈ T,pairMultiplicity A d) ≤ m+2)
-    (two : T.card ≤ 2) (matches : ∀ d ∈ T, Erdos132.OddScarceCore.MatchingOn A d) :
+    (two : T.card ≤ 2) («matches» : ∀ d ∈ T, Erdos132.OddScarceCore.MatchingOn A d) :
     ∃ B ⊆ A, B.card=m+1 ∧ Disjoint (spectrum B) T := by
   classical
   rcases Erdos132.PaletteGraph.odd_palette_boundary T hm size mass with core|⟨_,iso⟩
   · exact core
-  · have h := triangle_needs_three matches (triangle_of_extremal (graph A T) hm iso)
+  · have h := triangle_needs_three «matches» (triangle_of_extremal (graph A T) hm iso)
     omega
 
 /-- The thirteen-site obstruction has either a ten-site six-distance core, or a

@@ -28,8 +28,9 @@ theorem moved_circle (A : Finset Plane) (e : Plane ≃ᵢ Plane) (o : Plane) (d 
     obtain ⟨y,hy,rfl⟩ := mem_image.mp xa
     have eq : dist (e.symm o) y = d := by
       rw [←e.dist_eq (e.symm o) y,e.apply_symm_apply,len]
-    simpa only [e.symm_apply_apply] using (mem_filter.mpr ⟨hy,eq⟩ :
-      y ∈ A.filter (fun z => dist (e.symm o) z=d))
+    change e.symm (e y) ∈ A.filter (fun z => dist (e.symm o) z=d)
+    rw [e.symm_apply_apply]
+    exact mem_filter.mpr ⟨hy,eq⟩
   · exact e.symm.injective.injOn
 
 /-- A threshold depending only on the two initial shapes suffices for every
@@ -62,7 +63,7 @@ theorem separated (A B : Finset Plane) (e f : Plane ≃ᵢ Plane) {a b : Plane}
     obtain ⟨q,hq,rfl⟩ := mem_image.mp hy
     have bound : dist (e a) (f b) ≤ dist (e a) (e p)+(dist (e p) (f q)+dist (f q) (f b)) :=
       (dist_triangle (e a) (e p) (f b)).trans
-        (add_le_add_left (dist_triangle (e p) (f q) (f b)) _)
+        (add_le_add (le_refl _) (dist_triangle (e p) (f q) (f b)))
     rw [e.dist_eq,f.dist_eq] at bound
     change H+span A+span B < dist (e a) (f b) at apart
     linarith [own aA hp,own hq bB]
@@ -77,9 +78,13 @@ theorem separated (A B : Finset Plane) (e f : Plane ≃ᵢ Plane) {a b : Plane}
   have yc : Y.card=B.card := card_image_of_injective _ f.injective
   change max X.card Y.card ≤ 2*(rareDistances (X∪Y)).card at bound
   rw [xc,yc] at bound
-  have aa := le_max_left A.card B.card
-  have bb := le_max_right A.card B.card
-  exact ⟨hit,bound,by omega,by omega⟩
+  have aa := (le_max_left A.card B.card).trans bound
+  have bb := (le_max_right A.card B.card).trans bound
+  refine ⟨hit,bound,?_,?_⟩
+  · change 5 ≤ A.card+B.card → 2 ≤ (rareDistances (X∪Y)).card
+    omega
+  · change A.card+B.card ≤ 4*(rareDistances (X∪Y)).card
+    omega
 
 end Erdos132.FarTemplatePlacement
 #print axioms Erdos132.FarTemplatePlacement.moved_circle
