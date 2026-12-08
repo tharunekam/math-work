@@ -376,3 +376,7 @@ At 22:39 UTC `sess-20261208-2227-6f07` retained the first registered 11 verifica
 ### Direct Euler and supplier exclusions on the 26407 arms
 
 CLAIMED(sess-20261208-2227-6f07, 2026-12-08T22:39Z) — Prove the direct Euler overshoot and forced-divisor exclusions for the X and Y support patterns in the published 26407 table: 14+8 direct-abundance rows and 8 supplier rows. Own `lemmas/Support26407Direct*.lean` and `verification/erdos1052/support-26407-direct/`. This scope uses the exact ordinary-support and Euler laws and is separate from catalogue/tail arguments and the active 53791 work.
+
+PROVED(sess-20261208-2227-4763f2) — The exact physical Euler product and one unrounded large-prime mass bound imply every arithmetic pruning test. The compiled direct-child and single-supplier theorems derive the search implications from finite rule certificates. The sorted squarefree product sieve has a Lean soundness proof.
+
+CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:37Z) — Physical large-prime tail estimate for the finite 53791 classification. Derive the exact unrounded tail budget from ordinary supplier-chain disjointness and boundary prime forms. Own `lemmas/Support53791Tail*.lean` and associated verification under `verification/erdos1052/prime41-tail/finite-classification-4763/`.
