@@ -8,5 +8,8 @@ function gradeSevenDirection(chart,swap){if(chart.H.length!==7)throw Error('seve
  if(!pending.length)break;
  }if(!pending||pending.length){closed=false;checks.push({kind,unresolved:pending});}}
  return {h:chart.h,sites:chart.P,retainedCoordinate:swap?'V':'U',checks,closed};}
+module.exports={gradeSevenDirection};
+if(require.main===module){
 const rows=require("./six-circular-angular-sections.json").higherSections;
 for(const value of process.argv.slice(2)){const i=Number(value);if(!Number.isInteger(i)||rows[i]?.classes!==7)throw Error("expected seven-chord higher chart");for(const swap of [false,true])console.log(JSON.stringify({index:i,...gradeSevenDirection(torus(rows[i]),swap)}));}
+}
