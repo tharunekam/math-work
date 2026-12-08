@@ -1,5 +1,7 @@
 import W868Draft.ExactLinkAtlas
 
+/-! # Exact link rules and countable triangle-free edge covers. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 2000000
@@ -50,8 +52,8 @@ theorem covered_iff_links :
     let paint (p q : Entry I) := if Together p q then r p q else 0
     have sym (p q : Entry I) : paint p q = paint q p := by
       by_cases h : Together p q
-      · simp only [paint,ite_eq_left h,ite_eq_left (swap h),esym h]
-      · simp only [paint,ite_eq_right h,ite_eq_right (fun e => h (swap e))]
+      · simp only [paint,if_pos h,if_pos (swap h),esym h]
+      · simp only [paint,if_neg h,if_neg (fun e => h (swap e))]
     have ban (p q s : Entry I) (pq : Together p q) (ps : Together p s) (qs : Together q s)
         (u : root p < root q) (v : root q < root s) (n : ℕ)
         (a : r p q = n) (b : r p s = n) (c : r q s = n) : False := by
@@ -74,9 +76,9 @@ theorem covered_iff_links :
     change Together p q at pq
     change Together p s at ps
     change Together q s at qs
-    have a : r p q = n := by simpa only [paint,ite_eq_left pq] using av
-    have b : r p s = n := by simpa only [paint,ite_eq_left ps] using bv
-    have c : r q s = n := by simpa only [paint,ite_eq_left qs] using cv
+    have a : r p q = n := by simpa only [paint,if_pos pq] using av
+    have b : r p s = n := by simpa only [paint,if_pos ps] using bv
+    have c : r q s = n := by simpa only [paint,if_pos qs] using cv
     have ar := (esym pq).symm.trans a
     have br := (esym ps).symm.trans b
     have cr := (esym qs).symm.trans c

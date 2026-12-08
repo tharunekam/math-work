@@ -1,6 +1,8 @@
 import W868Draft.TwoClosedLinks
 import W868Draft.ThreeLinkCover
 
+/-! # An atlas of compatible closed neighbourhoods for the exact graph reduction. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 3000000

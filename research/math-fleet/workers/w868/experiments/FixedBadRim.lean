@@ -1,6 +1,8 @@
 import Mathlib
 import W868Draft.HistoryEdgeLists
 
+/-! # A fixed labelled rim obstructing every countable vertex palette. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 2200000
@@ -35,7 +37,7 @@ private theorem shared_lookup (paint : Row → ℕ) :
   let D := Set.range paint
   let rep (n : ℕ) : Row := if h : n ∈ D then h.choose else fun _ => 0
   have val {n : ℕ} (hn : n ∈ D) : paint (rep n) = n := by
-    simpa only [rep,dite_eq_left hn] using hn.choose_spec
+    simpa only [rep,dif_pos hn] using hn.choose_spec
   let y := encodeRows D rep
   have alive (n : ℕ) : liveRow y n ↔ n ∈ D := by
     by_cases hn : n ∈ D <;> simp [liveRow,y,encodeRows,hn]
@@ -51,7 +53,7 @@ private theorem shared_lookup (paint : Row → ℕ) :
   have equal : rep (Nat.find someRow) = rep i := (readAt _).symm.trans hit
   have found : Nat.find someRow = i :=
     (val ((alive _).mp present)).symm.trans ((congrArg paint equal).trans (val inside))
-  have code : lookup x y = i := by simpa only [lookup,dite_eq_left someRow] using found
+  have code : lookup x y = i := by simpa only [lookup,dif_pos someRow] using found
   exact ⟨x,y,(val inside).trans code.symm,code.symm⟩
 
 private abbrev OrderPoints (K : Type) := LinearExtension (Set (Set K))
@@ -116,7 +118,7 @@ private theorem rim_hard (paint : RVertex → ℕ) : ¬ Adapted rim rimLabel pai
   have lt : u.val.1 < v.val.1 := join ▸ u.property
   obtain ⟨x,y,left,right⟩ := shared_lookup (row u)
   have adj : rim.Adj (u,x) (v,y) := Or.inl join
-  have label : rimLabel (u,x) (v,y) = lookup x y := ite_eq_left lt
+  have label : rimLabel (u,x) (v,y) = lookup x y := if_pos lt
   exact ok (u,x) (v,y) adj (left.trans label.symm)
     (((congrFun equal y).symm.trans right).trans label.symm)
 

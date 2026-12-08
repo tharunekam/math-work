@@ -1,5 +1,7 @@
 import W868Draft.OnlineHistories
 
+/-! # Sensitivity of online edge-colour histories to changes in an earlier row. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 

@@ -4,6 +4,8 @@ import W868Draft.HyperforestEscape
 import W868Draft.TriangleParity
 import W868Draft.TriangleCycleCompactness
 
+/-! # The finite even-incidence triangle criterion for countable triangle-free edge covers. -/
+
 namespace W868.TriangleCycleGraph
 
 open W868.TracePrecolouring

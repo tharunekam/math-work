@@ -1,6 +1,8 @@
 import W868Draft.RowSensitivity
 import W868Draft.CountablePairPartition
 
+/-! # Consequences of homogeneous colourings for row sensitivity. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 2000000

@@ -1,6 +1,8 @@
 import W868Draft.FixedBadRim
 import W868Draft.HistoryListHost
 
+/-! # Realization of prescribed forbidden-colour lists and the fixed rim obstruction. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 

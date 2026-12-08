@@ -1,6 +1,8 @@
 import W868Draft.RootedAtlas
 import W868Draft.OnlineHistories
 
+/-! # The two-closed-neighbourhood atlas and its exact online colouring criterion. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 2500000
@@ -112,7 +114,7 @@ theorem wins_online {r : Entry I → Entry I → ℕ} (win : WinsLinks r) :
     have ordered (a b : I) (h : a < b) :
         c a b = r (entry G free a) (entry G free b) := by
       change (if a < b then _ else _) = _
-      rw [ite_eq_left h]
+      rw [if_pos h]
       change r (entry (point G free b).graph (point G free b).free a)
         (entry (point G free b).graph (point G free b).free b) = _
       rw [entry_prefix G free h.le,entry_prefix G free (le_rfl : b ≤ b)]
