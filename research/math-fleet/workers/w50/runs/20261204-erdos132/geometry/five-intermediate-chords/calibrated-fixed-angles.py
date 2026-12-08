@@ -37,7 +37,7 @@ def phase_matches(ledger,generic):
     return ans
 
 
-def board_grade(pins,S,hues,k,K):
+def board_grade(pins,S,hues,k,K,words=None):
     p=K.p
     def dist(x,y):
         return K.add(K.square(K.sub(x[0],y[0])),K.scale(K.square(K.sub(x[1],y[1])),k))
@@ -49,7 +49,14 @@ def board_grade(pins,S,hues,k,K):
         if x not in marked and len({dist(x,y) for y in marked}-base)<=1:
             pts.add(x)
     accept((0,0))
-    for i,j,l in combinations(range(5),3):
+    triples=list(combinations(range(5),3))
+    subset=[[] for _ in triples]
+    if words is not None:
+        for word in sorted(set(words)):
+            tr,c=divmod(word,7);tr,b=divmod(tr,7);tr,a=divmod(tr,7)
+            assert 0<=tr<len(triples)
+            subset[tr].append((hues[a],hues[b],hues[c]))
+    for tr,(i,j,l) in enumerate(triples):
         x,y=pins[i]
         A,B=2*(pins[j][0]-x)%p,2*k*(pins[j][1]-y)%p
         C,F=2*(pins[l][0]-x)%p,2*k*(pins[l][1]-y)%p
@@ -58,7 +65,7 @@ def board_grade(pins,S,hues,k,K):
             return None
         iv=pow(den,-1,p)
         A,B,C,F=(n*iv%p for n in (A,B,C,F))
-        for a,b,c in product(hues,repeat=3):
+        for a,b,c in (product(hues,repeat=3) if words is None else subset[tr]):
             e=K.sub(a,b);f=K.sub(a,c)
             z=(K.sub(K.scale(e,F),K.scale(f,B)),K.sub(K.scale(f,A),K.scale(e,C)))
             if z not in pts and dist(z,pins[i])==a:
@@ -146,7 +153,7 @@ def rich_screen(pins,S,hues,possible,bank,val,K,k,threshold):
     return len(pts),best
 
 
-def grade_phase(model,S,co,possible=None,bank=None):
+def grade_phase(model,S,co,possible=None,bank=None,words=None):
     pins,D,old,k,_=core['geometry'](model)
     f=fmpz_poly(list(co))
     def zero(g):
@@ -206,7 +213,7 @@ def grade_phase(model,S,co,possible=None,bank=None):
                     if high is not None and high[1]<required:
                         result.append(dict(seed=r,rich_candidates=high[0],rich_upper=high[1],required=required))
                         continue
-                grade=board_grade(pins0,center,H,k,K)
+                grade=board_grade(pins0,center,H,k,K,words)
                 if grade is None or any(z<2 for _,z,_ in grade['large']):
                     break
                 result.append(dict(seed=r,**grade))
