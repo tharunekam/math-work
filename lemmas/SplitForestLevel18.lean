@@ -4,6 +4,14 @@ import SeedCofactorRoots
 import SeedParities
 import FourFactors
 
+/-!
+# The level-18 split-forest bound for Erdős 1052
+
+The two cofactor descendant sets are constructed from the ordinary prime divisors of a
+unitary-perfect number with unique repeated odd prime 53. Their combined valuation
+and the binary valuation satisfy the four inequalities in `level18Triple`.
+-/
+
 namespace Erdos1052.SplitForestDyadic
 
 /-- Ordinary prime divisors, with 2 and the exceptional prime 53 omitted. -/
