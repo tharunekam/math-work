@@ -1,0 +1,28 @@
+{
+  "module": "PrimePathEulerLoss",
+  "source_sha256": "c03974114a779c4e17a4ba810a4f53470eba3e5b86e18f4e3d029646b67a503b",
+  "olean_sha256": "93287a84815e77852672191b8bc45c85f8aee19c8284dde944d38887f4be4c3c",
+  "toolchain": "Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, source-built stage1",
+  "working_directory": "/tmp/euler-loss-cafda5",
+  "toolchain_directory": "/workspace/scratch/6283deca97d0/stock-toolchain",
+  "lean_wrapper": "/tmp/euler-loss-cafda5/compile",
+  "axiom_driver": "/tmp/euler-loss-cafda5/EulerAudit.lean",
+  "original_checks": [
+    {"check": "Lean elaboration with -DwarningAsError=true and olean output", "exit_code": 0},
+    {"check": "Lean #print axioms on prefix_bound, marked_loss, and uniform_loss", "exit_code": 0},
+    {"check": "leanchecker PrimePathEulerLoss", "exit_code": 0}
+  ],
+  "reported_axioms": {
+    "PrimePathEulerLoss.prefix_bound": ["propext", "Classical.choice", "Quot.sound"],
+    "PrimePathEulerLoss.marked_loss": ["propext", "Classical.choice", "Quot.sound"],
+    "PrimePathEulerLoss.uniform_loss": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "replay": [
+    "cd /tmp/euler-loss-cafda5",
+    "./compile -DwarningAsError=true -o PrimePathEulerLoss.olean PrimePathEulerLoss.lean",
+    "./compile -DwarningAsError=true EulerAudit.lean",
+    "base=/workspace/scratch/6283deca97d0/stock-toolchain",
+    "PATH=$base/build/stage1/bin:$PATH LD_LIBRARY_PATH=$base/uvbuild LEAN_PATH=$PWD:$base/build/stage1/lib/lean LEAN_NUM_THREADS=2 leanchecker PrimePathEulerLoss"
+  ],
+  "provenance": "This record transcribes completed local checks from the execution transcript. The original stdout was not redirected to a file. The source and olean hashes were checked again when writing this record."
+}

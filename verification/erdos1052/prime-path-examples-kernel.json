@@ -1,0 +1,63 @@
+{
+  "lean": "Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "lemmas/PrimePathExamples.lean",
+  "sha256": "a6756b820370fae512de79a8e1e7610932473af69cd5624d9fdebc833b87a34a",
+  "compiled_olean_sha256": "503f118282a4f57d4069b3bbacd6bfbb2a6ddd3dab1863651b682495c797a89b",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathExamples.olean",
+        "PrimePathExamples.lean"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathExamples"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "replaying PrimePathExamples\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_and_stderr": "'PrimePathExamples.fermat_dvd' depends on axioms: [propext, Quot.sound]\n'PrimePathExamples.dvd_of_return' depends on axioms: [propext, Quot.sound]\n'PrimePathExamples.fermat_return' depends on axioms: [propext, Quot.sound]\n'PrimePathExamples.first_composite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimePathExamples.seed19' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "axiom_audit": "import PrimePathExamples\n#print axioms PrimePathExamples.fermat_dvd\n#print axioms PrimePathExamples.dvd_of_return\n#print axioms PrimePathExamples.fermat_return\n#print axioms PrimePathExamples.first_composite\n#print axioms PrimePathExamples.seed19\n",
+  "axioms": {
+    "fermat_dvd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "dvd_of_return": [
+      "propext",
+      "Quot.sound"
+    ],
+    "fermat_return": [
+      "propext",
+      "Quot.sound"
+    ],
+    "first_composite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "seed19": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}
