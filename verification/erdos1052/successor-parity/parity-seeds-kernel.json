@@ -1,0 +1,39 @@
+{
+  "scope": "All five numerical seeds and the lift to arbitrary odd multiples.",
+  "source_sha256": "6afbf3c4e2ae9e20769f008405b12156a5c17b204e37e3d3c57073074be8a4a9",
+  "source_commit": "5779a913c747e3511aea9be34f5119e8acbbac60",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ParitySeeds.olean",
+        "ParitySeeds.lean"
+      ],
+      "exit": 0,
+      "output": "'ParitySeeds.seed_for_odd_multiple' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "ParitySeeds"
+      ],
+      "exit": 0,
+      "output": "replaying ParitySeeds with --fresh\n"
+    }
+  ],
+  "olean_sha256": "350bc2c35b7252aca733b96cc1668240140b84755046a21ee4a1c1ed71f87aa9"
+}
