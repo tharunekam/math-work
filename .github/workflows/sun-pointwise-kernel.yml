@@ -1,0 +1,94 @@
+name: Sun pointwise proof replay
+on:
+  push:
+    branches: [swarm/problem-OeisA308734.conjecture]
+    paths:
+      - lemmas/BaseNineCover.lean
+      - lemmas/FiniteLeast3125.lean
+      - lemmas/JointValuationFilter.lean
+      - lemmas/SunBaseNineStep.lean
+      - .github/workflows/sun-pointwise-kernel.yml
+permissions:
+  contents: read
+concurrency:
+  group: sun-pointwise-kernel
+  cancel-in-progress: false
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: lemmas
+      - name: Install the upstream Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o lean.tar.zst \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          mkdir pinned-lean
+          tar --zstd -xf lean.tar.zst --strip-components=1 -C pinned-lean --exclude='*/src' --exclude='*.a'
+          "$RUNNER_TEMP/pinned-lean/bin/lean" --version | tee lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' lean-version.txt
+          echo "$RUNNER_TEMP/pinned-lean/bin" >> "$GITHUB_PATH"
+      - name: Compile isolated modules and record kernel results
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export LEAN_PATH="$PWD"
+          mkdir -p results
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          dependencies = ["PrimitiveBinaryNorm", "PrimitiveFinite", "PrimitiveOrderStep"]
+          candidates = ["BaseNineCover", "FiniteLeast3125", "JointValuationFilter", "SunBaseNineStep"]
+          version = subprocess.check_output(["lean", "--version"], text=True).strip()
+
+          def run(command):
+              process = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              print("$", " ".join(command), flush=True)
+              print(process.stdout, end="", flush=True)
+              print("Exit code", process.returncode, flush=True)
+              return {"command": command, "output": process.stdout, "exit_code": process.returncode}
+
+          ok = True
+          for name in dependencies + candidates:
+              source = Path("lemmas") / (name + ".lean")
+              if name in candidates and not source.exists():
+                  continue
+              data = source.read_bytes()
+              receipt = {"commit": os.environ["GITHUB_SHA"], "lean": version, "source": str(source),
+                         "source_sha256": hashlib.sha256(data).hexdigest()}
+              compiled = run(["lean", "-j1", "-R", ".", "-o", str(source.with_suffix(".olean")), str(source)])
+              receipt["compile"] = compiled
+              passed = compiled["exit_code"] == 0
+              if name in candidates and passed:
+                  replay = run(["leanchecker", "-v", "lemmas." + name])
+                  receipt["replay"] = replay
+                  passed = replay["exit_code"] == 0
+                  passed &= re.search(r"\b(?:sorry|admit|axiom|native_decide)\b", data.decode()) is None
+                  passed &= not any(s in compiled["output"] for s in ["warning:", "sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"])
+              receipt["passed"] = passed
+              Path("results", name + ".json").write_text(json.dumps(receipt, indent=2) + "\n")
+              ok &= passed
+          raise SystemExit(0 if ok else 1)
+          PY
+      - name: Save the compiler and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sun-pointwise-receipts
+          path: results
+          if-no-files-found: warn
+          retention-days: 30
