@@ -129,11 +129,13 @@ theorem word_profile (κ : Cardinal) (hi : ℵ₀ ≤ κ) (copies : κ ≤ #B)
     exact (Cardinal.one_lt_aleph0.trans_le hi).not_ge card
   · intro h
     obtain ⟨j,hj⟩ := fills (label root v) ξ h
-    let ins (b : B) : wordNeighbors r root v ∩ {w | ξ ≤ r (label root w)} :=
+    let tall : Set (List (L × B)) := wordNeighbors r root v ∩ {w | ξ ≤ r (label root w)}
+    let ins (b : B) : ↥tall :=
       ⟨(j,b)::v,Or.inl ⟨j,b,rfl,hj.trans_lt h⟩,hj.ge⟩
     have hinj : Function.Injective ins := by
       intro b c eq
-      have e : (j,b)::v = (j,c)::v := congrArg Subtype.val eq
+      have e := congrArg (fun w : ↥tall => w.val) eq
+      change (j,b)::v = (j,c)::v at e
       exact congrArg Prod.snd (List.cons.inj e).1
     exact copies.trans (Cardinal.mk_le_of_injective hinj)
 
