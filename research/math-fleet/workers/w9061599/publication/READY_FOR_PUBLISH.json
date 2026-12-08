@@ -5,7 +5,7 @@
   "worker_branch": "research/math-fleet/w9061599",
   "run_id": "w9061599-erdos107-finite16",
   "timestamp": "2026-12-07T19:00:43Z",
-  "status": "BLOCKED",
+  "status": "SUBMITTED",
   "upstream_base": "58dc43660709076a9f1c8879b85845458feb9aa0",
   "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.lean",
   "prerequisite_blob": "d78e26c49aa29808c34ac961199a8d8c4bc2269e",
@@ -36,7 +36,7 @@
   "ready_path": "research/math-fleet/workers/w9061599/publication/READY_FOR_PUBLISH.json",
   "pr": null,
   "submission_error": "The GitHub integration returned HTTP 403, Resource not accessible by integration, when opening the upstream PR. Searching the upstream head again returned no PR.",
-  "updated_utc": "2026-12-07 19:50:32 UTC",
+  "updated_utc": "2026-12-08T01:43:00Z",
   "pr_title": "[batch] Prove a 16-point packet-coloring case of Erdős 107",
   "pr_body": "This change proves the registered leaf `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1` against the existing prerequisite `d78e26c49aa29808c34ac961199a8d8c4bc2269e`. The change adds one proof file.\n\nAssume none of the four configurations occurs. On the sixteen ordered labels, the packet condition forbids alternating subsequences on four-point packets. The two chain exclusions, the two common-endpoint exclusions, and the eleven sign hypotheses yield a finite family of clauses. The proof checks the geometric meaning of each of the 1,331 premises it uses and derives the empty clause by 677 reverse-unit-propagation steps. It reuses the W40 clause semantics and W93 certificate checker. An independent replay of the packed arrays in the submitted Lean file recovered all 10,246 antecedent references.\n\nThe archived source is [here](https://github.com/tharunekam/math-work/blob/dcae73dc09f0e15ae0799f8562835884e5531e68/research/math-fleet/workers/w9061599/research/assembled/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean). Git blob `5919513f0c97a944c76345f091bb51e725a8e1a7`.\n\nThe stock `bash tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean verdict.json` exited 0 under Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its verdict is `accepted` with zero errors. `#print axioms OMA.solution` reports only `propext`, `Classical.choice`, and `Quot.sound`.\n\nThe checked commit and the proposed head have the identical Git tree `5d602116b5a9c528e134060c863f2c1c76a4832a` and parent `58dc43660709076a9f1c8879b85845458feb9aa0`. [Full checker receipt](https://github.com/tharunekam/math-work/tree/0cf4c2d1e14a28371b9f2d844ed43f0790e71d84/research/math-fleet/workers/w9061599/verification/clean-stock-one).",
   "checker_stdout": "check times: lint=0.78 prepare=0.28 stage=1.05 build=99.34 lean=276.01 audit=0.12 total=377.57",
@@ -65,8 +65,8 @@
   "pr_creation_base": "main",
   "pr_creation_head": "tharunekam:batch/w9061599-erdos107-finite16-h1",
   "publication_hold": {
-    "status": "BLOCKED",
-    "reason": "EXISTING_EXACT_UPSTREAM_PR",
+    "status": "HOLD_DUPLICATE",
+    "reason": "OUR_EXISTING_SIGNED_FILING_AND_LATER_PUBLIC_PR",
     "pr": "https://github.com/lefttosolve2/open-math-agents/pull/225654",
     "head": "d82b9791de77804362d28161c311a40da1f113a4",
     "canonical_at_check": "65efd869f8a8363070011a22a5bf701158997124",
@@ -76,7 +76,24 @@
     "our_stock_exit": 0,
     "original_verified_commit": "0cf4c2d1e14a28371b9f2d844ed43f0790e71d84",
     "source_available": true,
-    "scope": "Open external first solver filing. Keep our earlier independently verified proof and clean fork as a fallback. Reassess a shorter proof only after the official case is resolved and the applicable submission rules permit it."
+    "scope": "Open external first solver filing. Keep our earlier independently verified proof and clean fork as a fallback. Reassess a shorter proof only after the official case is resolved and the applicable submission rules permit it.",
+    "disposition": "Track official receipt 62866. The later GitHub filer is skhakim."
   },
-  "hold_receipt": "research/math-fleet/workers/w9061599/publication/PRIOR_UPSTREAM_225654.json"
+  "hold_receipt": "research/math-fleet/workers/w9061599/publication/PRIOR_UPSTREAM_225654.json",
+  "site_submission": {
+    "seq": 62866,
+    "handle": "tharunekam",
+    "target": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.R1.H1.R1.H1.lean",
+    "received_at": "2026-12-07T20:13:31.780Z",
+    "receipt_url": "https://lefttosolve.com/r/62866",
+    "source": "https://github.com/tharunekam/math-work/actions/runs/47913149351/job/146955746102",
+    "raw_stdout_commit": "374480cbea8a068b34cae9ee9034d7e2026dcdc3",
+    "earliest_signed_live": true,
+    "archive_sha256": "7a004d634685b899a77475f899a5155c7c037368a8c5bb035be051189a862226",
+    "earliest_other_github_pr": 225654,
+    "earliest_other_github_pr_created_at": "2026-12-08T00:55:36Z",
+    "signed_source_match": "pending full public envelope check",
+    "official_disposition": "pending public receipt read",
+    "original_stock_check": "accepted at 0cf4c2d1e14a28371b9f2d844ed43f0790e71d84"
+  }
 }
