@@ -8,8 +8,8 @@ import subprocess
 import sys
 
 mode = sys.argv[1]
-if mode not in {"identity", "packets"}:
-    raise ValueError("choose identity or packets")
+if mode not in {"identity", "helpers", "packets"}:
+    raise ValueError("choose identity, helpers, or packets")
 root = Path.cwd()
 area = Path(__file__).resolve().parent
 work = area.parent
@@ -26,7 +26,7 @@ def git(directory, *args):
 
 if git(root / "native-loader", "hash-object", str(loader)) != "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f":
     raise ValueError("unexpected Windows loader")
-if mode == "packets" and git(formal, "rev-parse", "HEAD") != pins["formal"]:
+if mode != "identity" and git(formal, "rev-parse", "HEAD") != pins["formal"]:
     raise ValueError("unexpected formal-conjectures revision")
 api = runpy.run_path(str(loader))
 api["TEMP"].mkdir(exist_ok=True)
@@ -62,8 +62,19 @@ with (result / "mathlib-cache.log").open("wb") as out:
 if git(formal / ".lake/packages/mathlib", "rev-parse", "HEAD") != pins["mathlib"]:
     raise ValueError("unexpected Mathlib revision")
 stage = root / "packet-modules"
-subprocess.run([sys.executable, "-I", str(area / "stage_accelerated.py"), str(work / pins["proof"]),
+subprocess.run([sys.executable, "-I", str(area / "stage_accelerated.py"), str(work / "domain-width/Repaired.lean"),
                 str(area / "verify-original.py"), str(stage), "--timeout", "480"], check=True)
+if mode == "helpers":
+    manifest = stage / "local-balls/kernel-inputs.json"
+    specs = json.loads(manifest.read_bytes())
+    manifest.write_text(json.dumps({"PackedHelpers": specs["PackedHelpers"]}, indent=2) + "\n")
 verdicts = subprocess.run([lake, "env", sys.executable, str(stage / "local-balls/verify_modules.py"),
-                           str(lean), str(result / "packets")], cwd=formal)
+                           str(lean), str(result / mode)], cwd=formal)
+if verdicts.returncode:
+    for file in sorted((result / mode).glob("*.json")):
+        record = json.loads(file.read_bytes())
+        if isinstance(record, dict) and record.get("passed") is False:
+            for log in [file.with_suffix(".stdout"), file.with_suffix(".stderr")]:
+                if log.exists():
+                    print(log.read_text(encoding="utf-8", errors="replace"), flush=True)
 sys.exit(verdicts.returncode)

@@ -1,11 +1,11 @@
-name: Verify the two-hop row identity and locate the expensive graph orders
+name: Verify the common graph proofs and replay the 19 corrected packet orders
 on:
   push:
     branches: [research/math-fleet/w9061608]
     paths:
       - '.github/workflows/w9061608-packet-checks.yml'
       - 'research/math-fleet/workers/w9061608/diagnostics/**'
-      - 'research/math-fleet/workers/w9061608/two-hop/CheckCore.lean'
+      - 'research/math-fleet/workers/w9061608/domain-width/Repaired.lean'
 permissions:
   contents: read
 jobs:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mode: [identity, packets]
+        mode: [packets]
     runs-on: windows-2025-vs2026
     timeout-minutes: 210
     env:
@@ -42,7 +42,9 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
-      - name: Run the pinned Lean kernel and audit declaration dependencies
+      - name: Check the common graph lemmas and their axiom reports
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/diagnostics/run.py helpers
+      - name: Run the pinned Lean kernel and audit each packet
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/diagnostics/run.py ${{ matrix.mode }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

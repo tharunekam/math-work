@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import re
 
-CANDIDATE_SHA = "ee798cc234ec461bfe616ca862c34eaa2f72d8f18671c373562e0c6093d3e89e"
+CANDIDATE_SHA = "9cf3a7609c1cd3e74fe6d9b8869069db1c03918aaaa89635162169bf1c463734"
 VERIFIER_BLOB = "fa11c9467f3f6fd4de9623065566a78c1806f903"
 DECLARATIONS = [
     "W402.LongestPath.PackedBoard.rowBits_mem",
@@ -31,14 +31,14 @@ def digest(data):
 def stage(candidate_path, verifier_path, stage_path, selected, timeout):
     source = candidate_path.read_bytes()
     if digest(source) != CANDIDATE_SHA:
-        raise ValueError("candidate differs from the accelerated source at 8553b28b")
+        raise ValueError("candidate differs from the pinned repaired graph proof")
     verifier = verifier_path.read_bytes()
     sha = hashlib.sha1(b"blob " + str(len(verifier)).encode() + b"\0" + verifier).hexdigest()
     if sha != VERIFIER_BLOB:
         raise ValueError("unexpected original W402 verifier")
 
     # Capture separators and newlines too, so concatenation reconstructs the
-    # exact 518944-byte original, including the registered conclusion.
+    # exact pinned single-file source, including the registered conclusion.
     matches = list(re.finditer(rb"(?m)^namespace W402\.LongestPath\.Fixed\.P(\d\d)\n", source))
     if tuple(int(m[1]) for m in matches) != ALL:
         raise ValueError("unexpected packet order list")
@@ -80,7 +80,7 @@ def stage(candidate_path, verifier_path, stage_path, selected, timeout):
         imports = "".join(f"import {name}\n" for name in names)
         module("PackedComposition", imports.encode() + footer, names, [f"{NS}.bounded_two_defects"])
     (output / "kernel-inputs.json").write_text(json.dumps(specs, indent=2) + "\n")
-    provenance = dict(original_commit="8553b28b6f9e45d633daa5a2a13090a59b2106da",
+    provenance = dict(original_certificate_commit="8553b28b6f9e45d633daa5a2a13090a59b2106da",
                       original_sha256=digest(source), compiler_verifier_blob=sha,
                       selected_orders=selected, original_prefix_sha256=digest(first),
                       original_suffix_sha256=digest(suffix),
