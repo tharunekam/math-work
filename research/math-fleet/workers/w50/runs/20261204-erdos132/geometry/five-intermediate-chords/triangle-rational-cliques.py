@@ -22,7 +22,7 @@ def rational_atom(row, field, atom, chart):
     t=Fraction(-int(f[0]),int(f[1]))
     a,b=(evaluate(q,t) for q in atom["p"])
     assert b
-    return fixed(chart,t/int(row["scale"]),v=-a/b)
+    return fixed(chart,t/int(row["scale"]),v=-a/b,count_rare=True)
 
 
 def grade(data):
