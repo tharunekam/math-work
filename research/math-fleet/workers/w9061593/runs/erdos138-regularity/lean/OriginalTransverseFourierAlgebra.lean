@@ -1,0 +1,84 @@
+import CubicInverseCore
+
+open scoped BigOperators ComplexConjugate
+open Finset Classical OMA.AP4Counting
+
+namespace E138Regularity.PhysicalProbeSampling
+
+noncomputable def physicalFourierAlgebra {G : Type*} [Fintype G] [AddCommGroup G]
+    (f : G → ℂ) : ℝ := ∑ χ : AddChar G ℂ, ‖fourierCoeff f χ‖
+
+/-- Repeated frequencies may be represented by distinct original hidden
+configurations. Their combined Fourier mass is bounded without enforcing
+an arbitrary choice of one representative configuration. -/
+theorem algebra_of_original_character_mixture {G J : Type*} [Fintype G] [AddCommGroup G]
+    [Fintype J] (c : J → ℂ) (λ₀ : J → AddChar G ℂ) (f : G → ℂ)
+    (expansion : ∀ x, f x=∑ j, c j*λ₀ j x) :
+    physicalFourierAlgebra f ≤ ∑ j, ‖c j‖ := by
+  classical
+  have eq : f=(fun x => ∑ j, c j*λ₀ j x) := funext expansion
+  have freq (χ : AddChar G ℂ) : fourierCoeff f χ=∑ j, if λ₀ j=χ then c j else 0 := by
+    rw [eq,fourierCoeff_sum]
+    apply sum_congr rfl
+    intro j _
+    rw [fourierCoeff_mul,fourierCoeff_char]
+    split_ifs <;> simp
+  unfold physicalFourierAlgebra
+  calc
+    _ ≤ ∑ χ : AddChar G ℂ, ∑ j, ‖if λ₀ j=χ then c j else 0‖ := by
+      apply sum_le_sum
+      intro χ _
+      rw [freq]
+      exact norm_sum_le _ _
+    _ = ∑ j, ∑ χ : AddChar G ℂ, ‖if λ₀ j=χ then c j else 0‖ := sum_comm
+    _ = _ := by
+      apply sum_congr rfl
+      intro j _
+      simp [apply_ite]
+
+theorem original_fourier_algebra_product {G : Type*} [Fintype G] [AddCommGroup G]
+    (f g : G → ℂ) :
+    physicalFourierAlgebra (fun x => f x*g x) ≤ physicalFourierAlgebra f*physicalFourierAlgebra g := by
+  classical
+  let X := AddChar G ℂ
+  let c (s : X × X) := fourierCoeff f s.1*fourierCoeff g s.2
+  let h (s : X × X) := s.1+s.2
+  have reindex (x : G) : f x*g x=∑ s : X × X, c s*h s x := by
+    rw [←fourier_expansion f x,←fourier_expansion g x,Fintype.sum_prod_type]
+    rw [sum_mul]
+    apply sum_congr rfl
+    intro χ _
+    rw [mul_sum]
+    apply sum_congr rfl
+    intro ψ _
+    dsimp only [h,c]
+    rw [AddChar.add_apply]
+    ring
+  apply (algebra_of_original_character_mixture c h _ reindex).trans_eq
+  rw [Fintype.sum_prod_type]
+  simp only [c,norm_mul,←mul_sum,←sum_mul,physicalFourierAlgebra]
+
+theorem original_fourier_algebra_conj {G : Type*} [Fintype G] [AddCommGroup G]
+    (f : G → ℂ) : physicalFourierAlgebra (fun x => conj (f x)) ≤ physicalFourierAlgebra f := by
+  classical
+  let c (χ : AddChar G ℂ) := conj (fourierCoeff f χ)
+  let λ₀ (χ : AddChar G ℂ) := -χ
+  have exp (x : G) : conj (f x)=∑ χ, c χ*λ₀ χ x := by
+    rw [←fourier_expansion f x,map_sum]
+    apply sum_congr rfl
+    intro χ _
+    simp only [map_mul,c,λ₀,AddChar.neg_apply,AddChar.map_neg_eq_conj]
+  apply (algebra_of_original_character_mixture c λ₀ _ exp).trans_eq
+  simp only [c,Complex.norm_conj,physicalFourierAlgebra]
+
+/-- Along one genuine physical axis a fixed-height output character is an
+autocorrelation. Bounded original vertex weights give Fourier algebra norm ≤1. -/
+theorem original_autocorrelation_fourier_algebra {G : Type*} [Fintype G] [AddCommGroup G]
+    (f : G → ℂ) (cap : ∀ x, ‖f x‖ ≤ 1) : physicalFourierAlgebra (complexCorrelation f) ≤ 1 := by
+  classical
+  unfold physicalFourierAlgebra
+  simp only [fourierCoeff_correlation_normSq,Complex.norm_real,Real.norm_eq_abs,
+    abs_of_nonneg (Complex.normSq_nonneg _)]
+  exact fourier_mass_le_one f cap
+
+end E138Regularity.PhysicalProbeSampling
