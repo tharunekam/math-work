@@ -48,6 +48,23 @@ MODULES = {
     "AffinePhysicalSpanning": 1,
     "DyadicClockPadding": 1,
     "LegalMaskDistinct": 2,
+    "AffineControlDetection": 1,
+    "LegalCoefficientFreedom": 3,
+    "PhysicalClockPrograms": 7,
+    "PhysicalTimeCosets": 4,
+    "LegalCoefficientCharts": 4,
+    "BinaryTowerAlgebra": 4,
+    "BinaryTowerInvariant": 1,
+    "BinaryTowerExtension": 1,
+    "BinaryTowerDetection": 1,
+    "BinaryStabilizerTower": 2,
+    "BinaryPermutation": 3,
+    "PureLegalPermutation": 4,
+    "PureGateCharacter": 1,
+    "PositivePhysicalPrograms": 2,
+    "PurePhysicalGeneration": 2,
+    "ControlledStripAllWidths": 4,
+    "ControlledStripExactCount": 4,
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -76,7 +93,9 @@ def main() -> None:
             )
             if proc.returncode:
                 raise RuntimeError(f"{module} returned {proc.returncode}\n{proc.stdout}{proc.stderr}")
-            lines = [s for s in proc.stdout.splitlines() if s.startswith("'")]
+            lines = [re.sub(r"\s+", " ", m.group(0)).strip() for m in re.finditer(
+                r"(?m)^'[^']+' (?:does not depend on any axioms|depends on axioms:\s*\[[^\]]*\])", proc.stdout
+            )]
             if len(lines) != audits_expected:
                 raise RuntimeError(f"Expected {audits_expected} audited theorems for {module}: {lines!r}")
             for line in lines:
