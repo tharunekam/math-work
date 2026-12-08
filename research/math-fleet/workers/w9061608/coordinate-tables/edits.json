@@ -1,0 +1,14 @@
+[
+  [
+    "theorem Longest.reversed (symm : ∀ {u v : V}, R u v → R v u)\n    {xs : List V} (longest : Longest R xs) : Longest R xs.reverse := by\n  refine ⟨List.nodup_reverse.mpr longest.simple, ?_, ?_⟩\n  · apply List.isChain_reverse.mpr\n    exact longest.chain.imp_of_mem_imp (fun _ _ _ _ h => symm h)\n  · intro ys distinct linked\n    simpa only [List.length_reverse] using longest.maximal ys distinct linked\n\n",
+    ""
+  ],
+  [
+    "def PackedBoard.positiveEmbedding (s t : PackedBoard) (image : Nat → Nat) : Bool :=\n",
+    "/-- Tabulate a map on the finite source of an embedding. -/\nprivate def coordinateTable (n : Nat) (f : Nat → Nat) : Nat → Nat :=\n  let coords := Array.ofFn fun i : Fin n => f i.val\n  fun i => if h : i < coords.size then coords[i] else f i\n\nprivate theorem coordinateTable_eq (n : Nat) (f : Nat → Nat) : coordinateTable n f = f := by\n  funext i\n  by_cases h : i < n <;> simp [coordinateTable, h]\n\ndef PackedBoard.positiveEmbedding (s t : PackedBoard) (image : Nat → Nat) : Bool :=\n  let image := coordinateTable s.size image\n"
+  ],
+  [
+    "    (ok : s.positiveEmbedding t image = true) : s.diagram.checkEmbedding t.diagram image = true := by\n",
+    "    (ok : s.positiveEmbedding t image = true) : s.diagram.checkEmbedding t.diagram image = true := by\n  unfold PackedBoard.positiveEmbedding at ok\n  rw [coordinateTable_eq] at ok\n"
+  ]
+]
