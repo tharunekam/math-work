@@ -1,0 +1,82 @@
+{
+  "scope": "computer-assisted mathematical transfer-lattice theorem; no Lean or official acceptance",
+  "canonical_reduction": {
+    "path": "reductions/mo-364725.R2.lean",
+    "blob": "8aa2c0a7fbe7863b060425fa2d319b89d016b073"
+  },
+  "toolchains": [
+    "g++ (Debian 14.2.0-19) 14.2.0",
+    "Python 3.13.5"
+  ],
+  "commands": [
+    {
+      "command": "g++ -std=c++17 -O3 -Wall -Wextra -pedantic transfer_rank_five.cpp -o /tmp/mo-transfer-five && /tmp/mo-transfer-five > CENSUS.txt",
+      "exit": 0
+    },
+    {
+      "command": "g++ -std=c++17 -O2 -Wall -Wextra -pedantic transfer_rank_five.cpp -o /tmp/mo-transfer-five-second && /tmp/mo-transfer-five-second | diff -u CENSUS.txt -",
+      "exit": 0
+    },
+    {
+      "command": "python3 physical.py > PHYSICAL.json",
+      "exit": 0
+    },
+    {
+      "command": "python3 physical.py | diff -u PHYSICAL.json -",
+      "exit": 0
+    }
+  ],
+  "files": {
+    "transfer_rank_five.cpp": {
+      "bytes": 4810,
+      "sha256": "5a76606414f9bd189c452446ca38b32af7f35033b5c1736ffd02e796a9a43407",
+      "blob": "91222c420486c0ec39a2bf45fdb8416e13486579"
+    },
+    "CENSUS.txt": {
+      "bytes": 1104,
+      "sha256": "735c1aeead58ae2fccf652d488c224e613abbea3d6cc69ad787b5ed52e520036",
+      "blob": "a2a7bd6dd961b6c9ea416581bc15090d49d9f53e"
+    },
+    "physical.py": {
+      "bytes": 3953,
+      "sha256": "d72c2a54b5d72880b5802a0fef2c6cb8ea0bfd27722d55c528ac4fa49abb6264",
+      "blob": "7d734d13d78e5cc11b0e159c7b718496f41c6395"
+    },
+    "PHYSICAL.json": {
+      "generated": true,
+      "bytes": 6512,
+      "sha256": "26e39464244bbd233b0fe1fbdc84a28f2cb8cebbc383c7cbedcde479a0f04bf7",
+      "blob": "90cefdc477231c4748fa3a0f1e9d4a2922957797"
+    }
+  },
+  "census": {
+    "boards": 3289023,
+    "outside_exchanges": 7320912,
+    "max_abs_minor_by_size": [
+      1,
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "physical": {
+    "A": [
+      5,
+      26
+    ],
+    "D": [
+      26,
+      55
+    ],
+    "transfer_minor_det": 5,
+    "local_kernel_ranks": [
+      8,
+      8
+    ],
+    "full_kernel_basis_rank": 21,
+    "full_kernel_basis_det": 1
+  },
+  "stock_lean_verdict": null,
+  "axioms": null
+}
