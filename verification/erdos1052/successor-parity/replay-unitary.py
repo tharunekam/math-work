@@ -87,6 +87,8 @@ research = {
     'BinaryReservation': supplement,
     'UnitarySuccessorParity': supplement,
     'FiveSuccessorExclusions': lemmas,
+    'Binary26Supplier': lemmas,
+    'UnitaryBinary53': supplement,
 }
 for module, directory in research.items():
     copyfile(directory / (module + '.lean'), project / (module + '.lean'))
@@ -103,6 +105,7 @@ dependencies = ['L18Imports', 'FormalConjectures/ErdosProblems/1052',
                 'OMAReductions/R_Erdos1052_erdos_1052_R1', 'OMAReductions/' + mod,
                 'Repeated53Levels', 'UnitaryOrdinaryPaths', 'Unitary53OddPaths']
 primary = ['FiveSuccessorExclusions']
+binary_supply = ['ModThreeElementary', 'Binary26Supplier', 'UnitaryBinary53']
 secondary = ['ModThreeElementary', 'ModThreeRigidity', 'ModThreeComponents',
              'SuccessorParity', 'BinaryReservation', 'UnitarySuccessorParity']
 
@@ -122,7 +125,7 @@ if not all(compile_module(name) for name in dependencies):
     raise SystemExit(1)
 
 success = True
-for chain in [primary, secondary]:
+for chain in [primary, binary_supply, secondary]:
     if not all(compile_module(name) for name in chain):
         success = False
         continue
