@@ -1,0 +1,41 @@
+name: Authenticate the original four-file W406 submission after the registry repair
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w406-post-repair-signed-read.yml]
+permissions:
+  contents: read
+jobs:
+  signed-group:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Enable long paths before Git materializes the original sources
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d9792729b656d8b2ac2f055c0f49514f1a540da0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-live.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-group.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/progression-incidence/recover-group-envelope.py
+      - name: Copy the pinned reader and group manifest directly from the Git object database
+        shell: python
+        run: |
+          import pathlib, subprocess
+          for path in ["verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-live.py", "verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/w406-group.json", "verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/progression-incidence/recover-group-envelope.py"]:
+              raw=subprocess.check_output(['git','cat-file','blob','HEAD:'+path])
+              pathlib.Path(pathlib.Path(path).name).write_bytes(raw)
+      - name: Read all four exact paths on the signed ledger and both pending feeds
+        run: python -I -X utf8 w406-live.py
+      - name: Authenticate every returned public ledger entry and its existing SSH signature
+        run: python -I -X utf8 recover-group-envelope.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-original-four-post-registry-signed-read
+          path: w406-public/
+          if-no-files-found: warn
+          retention-days: 30
