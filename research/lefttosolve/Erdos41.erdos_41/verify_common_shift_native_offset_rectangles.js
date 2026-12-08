@@ -21,7 +21,7 @@ function check(){
   for(let p of [11,17,23,31,43,59,71,89]){
     let A=[],B=3n*BigInt(p),P=BigInt(p);for(let i=0n;i<P;i++)A.push(i+B*(i*i%P)+B*B*(i*i*i%P)+1n);
     A.sort((x,y)=>x<y?-1:x>y?1:0);b3(A);
-    let m=Math.floor(p/5),old=A.slice(0,m),roles=[A.slice(m,2*m),A.slice(2*m,3*m),A.slice(3*m,4*m),A.slice(4*m,5*m)];
+    let m=Math.floor(p/5),old=A.slice(0,m),lo=A.slice(m,3*m),hi=A.slice(3*m,5*m),roles=[hi.filter((_,i)=>i%2===0),lo.filter((_,i)=>i%2===1),hi.filter((_,i)=>i%2===1),lo.filter((_,i)=>i%2===0)];
     let H=A.at(-1)/2n,buckets=new Map(),rt=0,edges=0,seenT=new Set();
     for(let a of roles[0])for(let l of roles[1])for(let b of roles[2])for(let d of roles[3]){
       let u=a+l-b-d;if(u<1n||u>H)continue;
@@ -76,7 +76,7 @@ function check(){
     assert(num*8n*32n**BigInt(r*(t+1))>=den*BigInt(m),"exact DRC expectation");
     assert(num<=den*BigInt(m),"upper expectation");z.drcCases++;if(r>1&&t>1)z.nontrivialDRC++;
   }
-  assert(z.conflictEdges>0,"must exercise diagonal conflict");assert(z.positiveLoss>0,"must exercise deletion");
+  assert(z.raw>0,"must exercise actual positive raw offsets");assert(z.conflictEdges>0,"must exercise diagonal conflict");assert(z.positiveLoss>0,"must exercise deletion");
   return z;
 }
 console.log(JSON.stringify(check(),null,2));
