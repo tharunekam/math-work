@@ -70,7 +70,7 @@ theorem anchored_circle_capacity (Z : Finset Plane) (O p : Plane) (R : ℝ) (pos
     obtain ⟨anti,old⟩ := mem_erase.mp hz
     obtain ⟨diff,member⟩ := mem_erase.mp old
     exact ⟨member,diff,anti⟩
-  have ne : p≠O := dist_pos.mp (pc ▸ pos)
+  have ne : p≠O := dist_pos.mp (pc.symm ▸ pos)
   have cap := circle_palette_capacity W O p R B ne (fun z hz=>circle z (fromW hz).1)
     (fun z hz=>allowed z (fromW hz).1 (fromW hz).2.1 (fromW hz).2.2)
   have erase (A : Finset Plane) (y : Plane) : A.card≤(A.erase y).card+1 := by
@@ -82,7 +82,64 @@ theorem anchored_circle_capacity (Z : Finset Plane) (O p : Plane) (R : ℝ) (pos
   change ((Z.erase p).erase (O+O-p)).card≤2*B.card at cap
   omega
 
+/-- The reflection about O exchanges the two distances in an antipodal pair. -/
+theorem turn_spoke (O x p : Plane) : dist (O+O-x) p=dist x (O+O-p) := by
+  rw [dist_eq_norm,dist_eq_norm]
+  rw [show O+O-x-p= -(x-(O+O-p)) by abel,norm_neg]
+
+theorem turn_radius (O x : Plane) : dist (O+O-x) O=dist x O := by
+  simpa only [add_sub_cancel_right] using turn_spoke O x O
+
+/-- Two distinct admissible circle completions of an antipodal 2m-site core
+with only m short lengths must themselves be antipodal. -/
+theorem two_circle_completions (T : Finset Plane) (O p x y : Plane) (R : ℝ) (pos : 0<R)
+    (pT : p∈T) (circle : ∀z∈T,dist z O=R) (anti : ∀z∈T,O+O-z∈T)
+    (B : Finset ℝ) (size : T.card=2*B.card)
+    (short : ∀z∈T,z≠p → z≠O+O-p → dist z p^2∈B)
+    (xT : x∉T) (yT : y∉T) (different : x≠y) (xc : dist x O=R) (yc : dist y O=R)
+    (xs : ∀z∈T,dist z x^2∈B) (ys : ∀z∈T,dist z y^2∈B) : y=O+O-x := by
+  classical
+  by_contra missed
+  let w := O+O-x
+  have wc : dist w O=R := (turn_radius O x).trans xc
+  have wT : w∉T := by
+    intro hit
+    have twice := anti w hit
+    have identity : O+O-w=x := by dsimp [w]; abel
+    exact xT (identity ▸ twice)
+  have wx : w≠x := by
+    intro eq
+    have h := opposite_distance_sum x x O
+    change O+O-x=x at eq
+    rw [eq,dist_self,xc] at h
+    nlinarith only [h,sq_pos_of_pos pos]
+  have wy : w≠y := Ne.symm missed
+  let Z := insert w (insert y (insert x T))
+  have cardZ : Z.card=T.card+3 := by
+    have hy : y∉insert x T := by simp [different.symm,yT]
+    have hw : w∉insert y (insert x T) := by simp [wy,wx,wT]
+    simp only [Z,card_insert_of_notMem hw,card_insert_of_notMem hy,card_insert_of_notMem xT]
+  have inCircle (z : Plane) (hz : z∈Z) : dist z O=R := by
+    simp only [Z,mem_insert] at hz
+    rcases hz with rfl|rfl|rfl|h
+    · exact wc
+    · exact yc
+    · exact xc
+    · exact circle z h
+  have spoke (z : Plane) (hz : z∈Z) (zp : z≠p) (za : z≠O+O-p) : dist z p^2∈B := by
+    simp only [Z,mem_insert] at hz
+    rcases hz with rfl|rfl|rfl|h
+    · change dist (O+O-x) p^2∈B
+      rw [turn_spoke,dist_comm x (O+O-p)]
+      exact xs _ (anti p pT)
+    · rw [dist_comm]; exact ys p pT
+    · rw [dist_comm]; exact xs p pT
+    · exact short z h zp za
+  have bound := anchored_circle_capacity Z O p R pos (circle p pT) inCircle B spoke
+  omega
+
 end Erdos132.NearPerfectGeometry
 #print axioms Erdos132.NearPerfectGeometry.reflected_constant_unique
 #print axioms Erdos132.NearPerfectGeometry.antipodal_observer_radius
 #print axioms Erdos132.NearPerfectGeometry.anchored_circle_capacity
+#print axioms Erdos132.NearPerfectGeometry.two_circle_completions
