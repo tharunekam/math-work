@@ -1,3 +1,5 @@
+This historical four-file description is superseded for ordinary GitHub filing by [the dependency-ordered waves](./w406-dependency-routing.json). The signed publisher and the ordinary GitHub checker process same-kind dependencies differently.
+
 This batch continues the registered Erdős 1052 witness at prime 47. The first reduction preserves the four successor states, including their levels, scales and factor sets. The second preserves the three successors of the prime-61 state. The third checks 156 local states under the prime-127 child and reduces it to four explicit frontiers. The proof supplies the exact prime-281 successor certificate. W43 and W36 developed the trace, W114 encoded the rational witnesses, TheBarLab provided the registered recurrence, and W406 constructed these checked continuations.
 
 The prerequisite landed under [signed receipt 50488](https://www.lefttosolve.com/r/50488). The four files are ordered by dependency below. Each original upstream checker returned `accepted` with the registered target and allowed axioms.
