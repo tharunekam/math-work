@@ -36,15 +36,15 @@ def run():
     assert cmd(["git","rev-parse","HEAD"],ck)==os.environ["CLEAN"]
     assert cmd(["git","rev-parse","HEAD^"],ck)==os.environ["BASE"]
     assert cmd(["git","diff","--name-only","HEAD^","HEAD"],ck)==red
-    checkbytes(ck,red,"37e274bd7c31b97402c2faac7f89b6f33a2659ba")
+    checkbytes(ck,red,"0ed88d94dae994dc7fb867012a7b843dbe92821d")
     checkbytes(ck,parent,"4ba823558859560ac5ebbd104eeb82b2b038e402")
     checkbytes(ck,original,"0554d225fabe44df0201372760b1c0de36717496")
     assert cmd(["git","rev-parse","HEAD"],root/"formal")==os.environ["FORMAL"]
     env=os.environ|{"OMA_FC":str(root/"formal")}
     lint=[sys.executable,"-I","tools/lint.py",red,"data/catalog.json"]
     check=["bash","tools/check.sh",red,str(evidence/"clean-verdict.json")]
-    rec={"fork":"tharunekam/open-math-agents","branch":"batch/w9061627-sierpinski-reciprocal-reduction","head":os.environ["CLEAN"],
-         "base":os.environ["BASE"],"path":red,"source_blob":"37e274bd7c31b97402c2faac7f89b6f33a2659ba",
+    rec={"fork":"tharunekam/open-math-agents","branch":"batch/w9061627-sierpinski-complementary-divisors","head":os.environ["CLEAN"],
+         "base":os.environ["BASE"],"path":red,"source_blob":"0ed88d94dae994dc7fb867012a7b843dbe92821d",
          "source_sha256":hashlib.sha256((ck/red).read_bytes()).hexdigest(),"formal":os.environ["FORMAL"],
          "mathlib":os.environ["MATHLIB"],"lean":cmd(["lean","--version"],root/"formal"),
          "lint_command":lint, "command":check, "OMA_FC":env["OMA_FC"]}
