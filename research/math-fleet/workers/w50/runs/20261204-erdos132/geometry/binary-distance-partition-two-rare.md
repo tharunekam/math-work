@@ -1,0 +1,11 @@
+# Every separated binary distance partition yields two rare distances
+
+Let a finite set S of n≥3 distinct planar sites have a partition into nonempty B and C. Assume the set of positive lengths realized across B,C is disjoint from the set of positive lengths realized within B or within C. Then S has at least two positive distances each occurring on at most n unordered pairs.
+
+Choose d_cross maximal among red-blue pairs, coloring B red and C blue. All occurrences of this value cross the two colors by disjointness. The bichromatic diameter theorem of A. Dumitrescu and M. Guha, "Extreme distances in multicolored point sets", Theorem 3(i), gives at most |B|+|C|=n occurrences. Its hypotheses permit arbitrary placements of the colors; there is no linear-separation condition. The bound is also available in W50 as incidence/BichromaticDiameter.lean.
+
+Since n≥3, at least one part contains two sites. Choose d_in maximal among all positive distances within the two parts. It is different from d_cross. Every occurrence is internal. In any part realizing it, it is the ordinary diameter of that part; by the planar diameter bound there are at most as many occurrences as sites in that part. Summing over the two disjoint parts gives at most n. This proves both witnesses, independent of the ordering of d_in and d_cross or of the fiber sizes.
+
+This closes every case left in the independent W50 two-fiber-budget.md at 5558eb5a01a6996d301a01ee47f4da9980247110, whose first paragraph explicitly says that the cross lengths lie in the singleton minimum orbit and every internal length in the other two orbits. Its three-fiber companion d9528dd4c1ea7aebdf65f4086d32ef52a8c23067 already gives ordinary closure for three occupied fibers at the rank-one minimum. The present two-fiber argument does not require the at-most-nine-per-fiber estimate, degree bounds, internal histogram, or any small planar classification. In the three doubling-orbit sector the one-fiber case at the chosen primitive minimum is vacuous when at least one cross edge has that grade. The ordinary rank-one minimum case with two or three occupied fibers is therefore closed. This is a restricted sector of the unrestricted Erdős 132 root.
+
+Primary source for the bichromatic bound: https://doi.org/10.7155/jgaa.00080 .
