@@ -68,3 +68,12 @@ for(const file of fs.readdirSync(path.join(__dirname,"roots")).filter(f=>/^range
 }
 if(process.argv.includes("--complete"))assert.equal(start,plan.orderedRemainingProducts.length);
 console.log(JSON.stringify({coveredRootProducts:start,required:plan.orderedRemainingProducts.length,regularComplete:regular.products.every(x=>rowsByProduct.has(x.product)),lateComplete:late.products.every(x=>rowsByProduct.has(x.product)),totals},null,2));
+
+const profiles=require("../symbolic/words.cjs").reconstruct();
+const certified=[...priorRoots,...rowsByProduct.keys()];
+const summary=read("rank-five-shorter/compatible-subsets/coverage.json");
+for(const [length,expected] of [[17,summary.symbolic18],[16,summary.symbolic17]]){
+ const rr=profiles.filter(x=>x.names.length===length).map(x=>x.names);
+ const v=subsetCheck(rr,sources,certified,group);assert.deepEqual(v.counter,expected);assert.equal(v.products.length,0);assert.equal(v.clear.length,rr.length);
+}
+assert.deepEqual(totals,summary.finalTotals);
