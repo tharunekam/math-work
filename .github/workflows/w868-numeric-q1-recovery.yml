@@ -1,0 +1,75 @@
+name: W868 authenticated Q1 partial-object recovery
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-numeric-q1-recovery.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w868-numeric-q1-recovery
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: macos-15-intel
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/ci/hosted_modules.py
+            /research/math-fleet/workers/w868/experiments/nine_word_shards.py
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/q1-recovery.py
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147217046660-audit.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Retrieve both independently pinned original Q1 artifact ZIPs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16161208014/zip" > q1-receipts.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16162156546/zip" > q1-objects.zip
+          python3 - <<'PY'
+          import hashlib, pathlib
+          for name, expected in (
+              ("q1-receipts.zip", "9649a8f7efdd3410a725c7fba696fcf776b31164e657d474c37cd09156cede97"),
+              ("q1-objects.zip", "8995d1fe82a0ffc487d6d6749c616af8c70c45e9a2d94987c8bc6439fcdd82c2")):
+              with pathlib.Path(name).open("rb") as f:
+                  assert hashlib.file_digest(f, "sha256").hexdigest() == expected
+          PY
+      - name: Install exact compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PY'
+          import hashlib, pathlib, sys
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          PY
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify prior objects, recompile only unsuccessful modules and import exact Q1 theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -u evidence/research/lefttosolve/Erdos595.erdos_595/w868/native/q1-recovery.py --evidence evidence --receipts-zip q1-receipts.zip --objects-zip q1-objects.zip --out q1-recovered
+      - name: Preserve recovery provenance, source bytes, receipts and ordinary module objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-q1-recovered-${{ github.sha }}-${{ github.run_attempt }}
+          path: q1-recovered/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: warn
