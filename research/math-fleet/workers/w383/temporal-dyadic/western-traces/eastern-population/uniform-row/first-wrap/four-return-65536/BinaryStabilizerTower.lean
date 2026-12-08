@@ -89,13 +89,18 @@ theorem triangular_stabilizer_tower : ∀ (w : Nat) (P : A → Prop) (act : A �
     apply triangular_stabilizer_tower w P lower (fun g hg => low_triangular (tr g hg))
     · intro g h hg hh x
       change (act (g*h) (x,false)).1=_
-      rw [mul g h hg hh,decomp h hh,decomp g hg]
+      have e := (mul g h hg hh (x,false)).trans ((congrArg (act g) (decomp h hh x false)).trans
+        (decomp g hg (lower h x) (false ⊻ bit h x)))
+      have first := congrArg (fun y : Bits (w+1) => y.1) e
+      exact first
     · let Q := fixAll P lower
       apply cut_sites bit (allStates w) Q
       · intro x _ g h hg hh
-        change (act (g*h) (x,false)).2=_
-        rw [mul g h hg.1 hh.1,decomp h hh.1,decomp g hg.1,hh.2 x]
-        change (false ⊻ bit h x) ⊻ bit g x=bit g x ⊻ bit h x
+        have e := congrArg Prod.snd ((mul g h hg.1 hh.1 (x,false)).trans
+          ((congrArg (act g) (decomp h hh.1 x false)).trans (decomp g hg.1 _ _)))
+        change bit (g*h) x=(false ⊻ bit h x) ⊻ bit g (lower h x) at e
+        change bit (g*h) x=bit g x ⊻ bit h x
+        rw [e,hh.2 x]
         cases bit h x <;> cases bit g x <;> rfl
       · have eq : fixAll P act=(fun g => Q g ∧ ∀ x, x∈allStates w → bit g x=false) := by
           funext g

@@ -30,7 +30,8 @@ private theorem read_character_on_word (w : Nat) (f : FiniteMap (Bits w) → Boo
   | g::gs,h => by
     have hg : Gate.valid w g := h g (.head _)
     have hl : All (Gate.valid w) gs := fun v hv => h v (.tail _ hv)
-    have combined := wordPerm_append w [g] gs (singletonValid hg) hl h
+    have combined : wordPerm w (g::gs) h=wordPerm w [g] (singletonValid hg)*wordPerm w gs hl :=
+      wordPerm_append w [g] gs (singletonValid hg) hl h
     change pureGateChar w f g ⊻ signature (pureGateChar w f) gs=_
     rw [read_character_on_word w f hf gs hl,combined,
       hf _ _ (wordPerm_legal w [g] _) (wordPerm_legal w gs hl)]
@@ -44,7 +45,7 @@ theorem pure_gate_character (w : Nat) (f : FiniteMap (Bits w) → Bool) (hf : Ch
   apply congrArg f
   apply FiniteMap.ext_map
   intro x
-  rw [wordPerm_apply,wordPerm_apply,he]
+  exact (wordPerm_apply w l hl x).trans ((congrArg (fun v => action w v x) he).trans (wordPerm_apply w r hr x).symm)
 
 #print axioms pure_gate_character
 

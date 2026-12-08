@@ -88,7 +88,7 @@ theorem every_legal_eventually_uniform (r m w : Nat) (clock : w≤2*2^r) (len : 
   intro t ht f hf
   obtain ⟨g,hm,eq⟩ := complete_tables states (blankState w) (Rule30BinaryTower.all_states_complete w) f states
   have same : g=f := funext fun x => eq x (Rule30BinaryTower.all_states_complete w x)
-  cases same
+  rw [←same] at hf ⊢
   exact hn t ht g hm hf
 
 /-- The exact late-time law for every residual phase. The time threshold is

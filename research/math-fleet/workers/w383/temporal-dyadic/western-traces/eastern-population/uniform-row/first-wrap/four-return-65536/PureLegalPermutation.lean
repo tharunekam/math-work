@@ -20,14 +20,18 @@ private theorem both_valid (w : Nat) : ∀ (l r : List Gate),
     | tail _ h => exact both_valid w gs r (fun y hy => ha y (.tail _ hy)) hb _ h
 
 theorem legalPerm_closed (w : Nat) : Closed (legalPerm w) where
-  unit := ⟨[],fun _ h => by cases h,fun x => (pack_unpack w x).symm⟩
+  unit := by
+    refine ⟨[],?_,fun x => (pack_unpack w x).symm⟩
+    intro g h
+    cases h
   mul := by
     rintro p q ⟨l,hl,hp⟩ ⟨r,hr,hq⟩
     refine ⟨l++r,both_valid w l r hl hr,?_⟩
     intro x
     rw [FiniteMap.mul_action,hp,hq]
     change action w (word l) (pack w (word r (unpack w x)))=_
-    rw [pack_action w _ (normal_of_word w l hl),word_append]
+    rw [pack_action w _ (normal_of_word w l hl)]
+    exact congrArg (pack w) (word_append l r (unpack w x)).symm
   inv := by
     rintro e ⟨gs,hg,he⟩
     obtain ⟨rs,sub,rev⟩ := inverse_word gs
@@ -81,7 +85,8 @@ theorem wordPerm_append (w : Nat) (l r : List Gate) (hl : All (Gate.valid w) l)
   intro x
   rw [FiniteMap.mul_action,wordPerm_apply,wordPerm_apply,wordPerm_apply]
   change _=action w (word l) (pack w (word r (unpack w x)))
-  rw [pack_action w _ (normal_of_word w l hl),word_append]
+  rw [pack_action w _ (normal_of_word w l hl)]
+  exact congrArg (pack w) (word_append l r (unpack w x))
 
 #print axioms legalPerm_closed
 #print axioms wordPerm_apply

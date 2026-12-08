@@ -39,7 +39,8 @@ theorem detect_proper_in_tower {P : A → Prop} (tower : Tower P) :
           · rw [hc _ _ pz (hp.inv ph),char_inv hp hc ph,a,phase]; rfl
           · intro hz
             have restored := hh.mul hz.1 hhH
-            rwa [BinaryGroup.assoc,BinaryGroup.inv_left,BinaryGroup.one_right] at restored
+            rw [BinaryGroup.assoc,BinaryGroup.inv_left,BinaryGroup.one_right] at restored
+            exact nz restored
       obtain ⟨f,hf,v,ne⟩ := descend missing
       obtain ⟨u,hu,kill,wit,stable⟩ := invariant_kernel_character hp hh hc h ph hhH phase f hf
         (fun x hx hk => v x ⟨hx,hk.2⟩) ne

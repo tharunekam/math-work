@@ -52,16 +52,25 @@ theorem inv_action (g : FiniteMap X) (x : X) : (g⁻¹).forward x=g.backward x :
 
 end FiniteMap
 
+private theorem pair_ext {A : Type u} {B : Type v} {x y : A × B} (l : x.1=y.1) (r : x.2=y.2) : x=y := by
+  obtain ⟨a,b⟩ := x
+  obtain ⟨c,d⟩ := y
+  change a=c at l
+  change b=d at r
+  cases l
+  cases r
+  rfl
+
 instance product_binary_group (A : Type u) (B : Type v) [BinaryGroup A] [BinaryGroup B] :
     BinaryGroup (A × B) where
   one := (1,1)
   mul := fun a b => (a.1*b.1,a.2*b.2)
   inv := fun a => (a.1⁻¹,a.2⁻¹)
-  assoc := fun a b c => Prod.ext (BinaryGroup.assoc a.1 b.1 c.1) (BinaryGroup.assoc a.2 b.2 c.2)
-  one_left := fun a => Prod.ext (BinaryGroup.one_left a.1) (BinaryGroup.one_left a.2)
-  one_right := fun a => Prod.ext (BinaryGroup.one_right a.1) (BinaryGroup.one_right a.2)
-  inv_left := fun a => Prod.ext (BinaryGroup.inv_left a.1) (BinaryGroup.inv_left a.2)
-  inv_right := fun a => Prod.ext (BinaryGroup.inv_right a.1) (BinaryGroup.inv_right a.2)
+  assoc := fun a b c => pair_ext (BinaryGroup.assoc a.1 b.1 c.1) (BinaryGroup.assoc a.2 b.2 c.2)
+  one_left := fun a => pair_ext (BinaryGroup.one_left a.1) (BinaryGroup.one_left a.2)
+  one_right := fun a => pair_ext (BinaryGroup.one_right a.1) (BinaryGroup.one_right a.2)
+  inv_left := fun a => pair_ext (BinaryGroup.inv_left a.1) (BinaryGroup.inv_left a.2)
+  inv_right := fun a => pair_ext (BinaryGroup.inv_right a.1) (BinaryGroup.inv_right a.2)
 
 structure Phase where
   bit : Bool
