@@ -1,0 +1,17 @@
+# Explicit coverage from 35 fixed offsets
+
+Among primes in the registered 25-mask progression, the upper relative natural density of denominators that can fail **all 35 offset tests** is at most **0.000067556477**. For all integers in that progression, the corresponding upper density is at most **0.000069846737**. Equivalently the tests supply the bounded divisor witness on at least 99.9932443523% of prime candidates and 99.9930153263% of all integer candidates in the limiting relative-density sense. This statement uses fixed finite moduli, giving an explicit periodic sieve independent of the asymptotic Selberg argument and independent of the finite 10^18 replay.
+
+Take every prime m≡4 modulo 5 with 19≤m≤839. Write u=gcd(55692,(m+1)/5), x=(p+m)/5=u n. Under the canonical progression p≡1 modulo 278460, this is always integral. For each p class r≠0 mod m, fix a unit class d mod m. Compute n mod m as r/(5u); if d divides n, put e=n/d. Every t in the divisors of u multiplies any of 1,d,e,n to give a divisor of x. Test all these divisors modulo m for the unweighted or weighted sum. The resulting classification depends only on r and d modulo m. If it succeeds for d=1, the candidate class r immediately has the required witness. Otherwise every prime q dividing n must avoid every successful divisor class d modulo m.
+
+Count residue classes of the possible denominators jointly. Fix the vector (p mod m) at the 35 offsets. The first six of these primes, 19,29,59,79,89,109, have their own registered masks. At each other m the p classes among prime candidates are the nonzero classes; for integer candidates all m classes occur, and the possibly zero class is conservatively treated as uncovered. These coordinates are pairwise independent by CRT. For any trial prime 839<q≤10^6 the successful offset tests forbid distinct reduced residues p≡−m modulo q, one for each qualifying m. Since q is prime to all 5u, this is exactly the condition that q divide n for that m.
+
+If J(q) offsets forbid a class, the surviving fraction at q is 1−J(q)/(q−1) for prime candidates or 1−J(q)/q for integers. For either denominator D=q−1 or q,
+
+    1−J(q)/D ≤ (1−1/D)^J(q).
+
+Consequently the joint possible fraction is bounded above by the product over offsets of their one-offset fractions calculated from the same q's. This is a deterministic inequality; it needs no independence approximation for the events at the same q. Averaging this product over the independent offset coordinates factorizes exactly as a product of 35 one-coordinate averages. Independence over distinct trial primes follows from CRT. The equality between reduced class proportions and prime relative natural density uses the prime number theorem in fixed progressions. Dropping the finitely many p≤839 does not affect either density.
+
+The script enumerates every relevant unit residue and all induced divisors, marks all primes through 10^6 by Eratosthenes, and rounds each upper-bound product **up** to a 10^−30 grid. On the unmasked offset primes, it includes the possible zero class in the integer average. The resulting rational upper bounds are 67556476007829681061129133/10^30 and 69846736453732278151259968/10^30. The first trial prime actually examined is 853. The result records each coordinate's average and the successive joint bounds.
+
+Run `node combined-sieve.mjs canonical-R2.lean` with the source blob pinned in README.md.
