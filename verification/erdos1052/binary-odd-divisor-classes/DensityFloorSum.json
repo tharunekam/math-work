@@ -1,0 +1,74 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T06:48:18.078485+00:00",
+  "source": {
+    "path": "DensityFloorSum.lean",
+    "size_bytes": 1680,
+    "sha256": "efddf201ee50a55925f15134793dbd3bf817a55bdeeda078781b03a9b011adee",
+    "git_blob": "678c599e155d12668de146d05bb84fb7edf0ed48"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityFloorSum.olean",
+        "DensityFloorSum.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.count_le_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactorDensity.two_classes_le_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "DensityFloorSum"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityFloorSum.olean",
+    "sha256": "37893b69e9d0b132842762f673d0d0361ff9c3047ab05f82dd9c4623d5420899"
+  },
+  "imports": [
+    "Init"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.count_le_floor_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.two_classes_le_floor_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
