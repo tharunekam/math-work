@@ -43,7 +43,7 @@ theorem simultaneous_affine_phase_step (m : ℕ) (linear square : Fin m → ℝ)
               congr 1
               push_cast
               ring
-        _ = (c:ℝ)^2*|square i*(b:ℝ)^2-(z i:ℝ)| := by rw [abs_mul,abs_of_nonneg (sq_nonneg _)]; ring
+        _ = (c:ℝ)^2*|square i*(b:ℝ)^2-(z i:ℝ)| := by rw [abs_mul,abs_of_nonneg (sq_nonneg (c:ℝ))]; ring
         _ ≤ (Q:ℝ)^(2*m)*(big:ℝ)⁻¹ := mul_le_mul ccap2 (bgood i) (abs_nonneg _) (by positivity)
         _ = _ := inverse
 

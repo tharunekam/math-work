@@ -25,7 +25,7 @@ structure OriginalMarkedRectangleRefinement {W H : ℕ} (step K : ℕ)
   yval : ∀ j, (y j).val=y₀+j.val*step
   marks : Finset (Fin w × Fin h)
   origin : ∀ z, z ∈ marks ↔ (x z.1,y z.2) ∈ S
-  mass : δ*((w*h:ℕ):ℝ)≤marks.card
+  mass : δ*((w*h:ℕ):ℝ) ≤ marks.card
 
 theorem select_genuine_marked_rectangle_step {W H step K : ℕ} (sp : 0<step) (kp : 0<K)
     (wroom : step*K≤W) (hroom : step*K≤H) (S : Finset (Fin W × Fin H))
@@ -34,8 +34,8 @@ theorem select_genuine_marked_rectangle_step {W H step K : ℕ} (sp : 0<step) (k
   classical
   obtain ⟨P,px⟩ := exists_ordinary_ap_partition sp kp wroom
   obtain ⟨Q,qy⟩ := exists_ordinary_ap_partition sp kp hroom
-  letI : Nonempty P.Label := ⟨(P.index.symm ⟨0,(Nat.mul_pos sp kp).trans_le wroom⟩).1⟩
-  letI : Nonempty Q.Label := ⟨(Q.index.symm ⟨0,(Nat.mul_pos sp kp).trans_le hroom⟩).1⟩
+  let _ : Nonempty P.Label := ⟨(P.index.symm ⟨0,(Nat.mul_pos sp kp).trans_le wroom⟩).1⟩
+  let _ : Nonempty Q.Label := ⟨(Q.index.symm ⟨0,(Nat.mul_pos sp kp).trans_le hroom⟩).1⟩
   obtain ⟨a,b,_,weight⟩ := select_original_product_partition P.length Q.length
     (fun i => kp.trans_le (px i).2.1) (fun j => kp.trans_le (qy j).2.1)
     (fun i j => P.index ⟨i,j⟩) (fun i j => Q.index ⟨i,j⟩) P.index.bijective Q.index.bijective S dp

@@ -22,7 +22,9 @@ theorem dense_genuine_original_height_fibers {X Y Ω : Type*} [Fintype X] [Nonem
   have bar (y : Y) : ((frequencyFiber e A y).card:ℝ) ≤ α/2*q+(if y∈good then 1 else 0)*q := by
     by_cases hy : y∈good
     · rw [if_pos hy,one_mul]
-      have cap : ((frequencyFiber e A y).card:ℝ) ≤ q := by exact_mod_cast Finset.card_le_univ _
+      have cap : ((frequencyFiber e A y).card:ℝ) ≤ q := by
+        change ((frequencyFiber e A y).card:ℝ) ≤ (Fintype.card X:ℝ)
+        exact_mod_cast (Finset.card_le_univ (frequencyFiber e A y))
       exact cap.trans (le_add_of_nonneg_left (mul_nonneg (by positivity) q0))
     · rw [if_neg hy,zero_mul,add_zero]
       exact le_of_lt (lt_of_not_ge (fun h => hy (mem_filter.mpr ⟨mem_univ _,h⟩)))
@@ -30,7 +32,7 @@ theorem dense_genuine_original_height_fibers {X Y Ω : Type*} [Fintype X] [Nonem
     exact_mod_cast sum_frequency_fiber_sizes e A
   have total := Finset.sum_le_sum (s:=univ) (fun y _ => bar y)
   have one : (∑ y : Y, if y∈good then (1:ℝ) else 0)=(good.card:ℝ) := by
-    simp [Finset.sum_boole]
+    simp
   have marked : (∑ y : Y, (if y∈good then (1:ℝ) else 0)*q)=(good.card:ℝ)*q := by
     rw [← sum_mul,one]
   rw [sumA,sum_add_distrib,marked] at total

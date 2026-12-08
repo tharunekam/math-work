@@ -58,7 +58,8 @@ theorem transfer_drift_horizon_log {p C : ℕ} (cost : 0 < C) (reserve : (4*C)^2
   have logBound : Real.log (p:ℝ) ≤ 4*Real.log (H:ℝ) := by
     calc
       Real.log (p:ℝ) ≤ Real.log ((H:ℝ)^4) := Real.log_le_log pp power
-      _ = 4*Real.log (H:ℝ) := by rw [Real.log_pow]
+      _ = 4*Real.log (H:ℝ) := by
+        rw [Real.log_pow]
         norm_num
   refine ⟨large, small, fit, by linarith only [budget, logBound], Real.exp_le_exp.mpr ?_⟩
   apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr

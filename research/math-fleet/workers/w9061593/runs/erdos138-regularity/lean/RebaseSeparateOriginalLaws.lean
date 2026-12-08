@@ -37,6 +37,6 @@ theorem rebase_separate_original_laws {I G V : Type*} [DecidableEq I]
   have rebased := interval_freiman_prime_rebase patch original (a i) (q i) m (M i)
     (size i) bounded inOriginal
   have combined := (laws i (physical w)).comp rebased
-  simpa only [patch,Function.comp_apply,commutes] using combined
+  simpa only [patch,Function.comp_def,commutes] using combined
 
 end E138Regularity.Higher

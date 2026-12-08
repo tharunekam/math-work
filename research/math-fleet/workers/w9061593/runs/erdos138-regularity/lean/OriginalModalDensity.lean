@@ -64,7 +64,7 @@ theorem dense_original_modal_vertical_models {G Z V : Type*} {q : ℕ}
       t^m ≤ ((O z).filter fun x => L z x = L z b).card := by
     by_cases hz : z ∈ rows h
     · have hs : m * (Fintype.card G)^(m-1) * (t-1) < (O z).card := by
-        exact_mod_cast surplus.trans_le (hlarge z hz)
+        exact (Nat.cast_lt (α:=ℝ)).mp (surplus.trans_le (hlarge z hz))
       obtain ⟨b,_,bound⟩ := OMA.OriginalRectangleMass.original_axis_invariant_atom
         (O z) (L z) t (by simpa only [Fintype.card_fin] using hs) (invariant z)
       exact ⟨b,fun _ => by simpa only [Fintype.card_fin] using bound⟩

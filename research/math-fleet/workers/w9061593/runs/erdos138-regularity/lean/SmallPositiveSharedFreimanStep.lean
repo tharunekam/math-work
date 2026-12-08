@@ -50,7 +50,7 @@ theorem shared_freiman_small_step_all_translates {p:ℕ} [Fact p.Prime]
       (∀ i,(sets i).card≤⌈128*(Real.log 2+
         ((4096*(r i)^2*(r i+2)^2:ℕ):ℝ)*Real.log (1/density (A i)))⌉₊) ∧
       joint.card≤∑ i,(sets i).card ∧
-      ∀ m L bound:ℕ, 0<m → bound<p → (m+1)^(2*joint.card)≤bound →
+      ∀ m L bound : ℕ, 0 < m → bound<p → (m+1)^(2*joint.card)≤bound →
         (∀ i,2*(L:ℝ)*(4/(m:ℝ))≤density (A i)/(8*max 1 ((sets i).card:ℝ))) →
         ∃ (q:ℕ) (slope:∀ i,H i), 0<q ∧ q≤bound ∧ (q:ZMod p)≠0 ∧
           ∀ i (a:ZMod p), ∃ b:H i, ∀ j<L, a+j • (q:ZMod p)∈A i →

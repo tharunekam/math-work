@@ -29,7 +29,7 @@ theorem genuine_selected_graph_fourth_moment {G Z J : Type*} [Fintype G] [AddCom
       simp only [f,g,prod_mul_distrib]
       ring
     simp_rw [point]
-    rw [←mul_expect,mean_independent_original_summands]
+    rw [←mul_expect,mean_independent_original_summands (fun j y => conj (ξ j h y)*H j h y)]
     apply congrArg (fun c : ℂ => (θ h:ℂ)*c)
     exact prod_congr rfl (fun j _ => exactAmp j h)
   have mean : (𝔼 t : J → Z, 𝔼 h : G, f t h*g t h)=(total:ℂ) := by
