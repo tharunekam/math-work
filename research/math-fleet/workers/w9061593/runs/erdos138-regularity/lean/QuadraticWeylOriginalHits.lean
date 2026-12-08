@@ -8,7 +8,7 @@ open scoped BigOperators
 noncomputable def originalQuadraticWeyl (a b c : ℝ) (j : ℕ) : ℂ :=
   recurPhase (a*(j:ℝ)^2+b*(j:ℝ)+c)
 
-private theorem actual_phase_chord (x y : ℝ) :
+theorem actual_original_phase_chord (x y : ℝ) :
     recurPhase x*starRingEnd ℂ (recurPhase y)=recurPhase (x-y) := by
   have cj : starRingEnd ℂ (recurPhase y)=recurPhase (-y) := by
     rw [recurPhase,recurPhase,←Complex.exp_conj]
@@ -30,7 +30,7 @@ theorem norm_actual_quadratic_weyl_overlap (a b c : ℝ) (N h : ℕ) :
     rw [mul_sum]
     refine sum_congr rfl (fun j _ => ?_)
     unfold originalQuadraticWeyl
-    rw [actual_phase_chord,←recurPhase_add,Nat.cast_add]
+    rw [actual_original_phase_chord,←recurPhase_add,Nat.cast_add]
     congr 1
     dsimp only [offset]
     ring
