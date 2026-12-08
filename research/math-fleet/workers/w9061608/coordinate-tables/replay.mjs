@@ -56,7 +56,7 @@ for (const [old, replacement] of JSON.parse(readFileSync(join(here, 'edits.json'
   if (source.split(old).length !== 2) throw Error('nonunique source edit');
   source = source.replace(old, replacement);
 }
-if (digest(source) !== 'c9113e62db9f563152f696be3bca850460ad0450dacafb46209dc580d719987e' || Buffer.byteLength(source) !== 523991) {
+if (digest(source) !== '2f035ac6e1b5304c540a42a5f7cb24576c520cdaa2a502ae43f45f8b1670f074' || Buffer.byteLength(source) !== 523987) {
   throw Error('unexpected combined proof');
 }
 mkdirSync(output, {recursive:true});

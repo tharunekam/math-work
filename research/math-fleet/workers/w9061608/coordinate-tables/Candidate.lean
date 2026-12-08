@@ -2647,7 +2647,7 @@ private theorem PackedBoard.meets_hazard (b : PackedBoard) (deg : Fin b.size →
       ⟨w.isLt, by simpa [PackedBoard.hazard, w.isLt] using mark⟩
     have bad := congrArg (fun a : Nat => a.testBit w) empty
     change (b.rowBits v &&& flags b.size (b.hazard deg)).testBit w = (0 : Nat).testBit w at bad
-    simpa [Nat.testBit_and, r, m] using bad
+    simp [Nat.testBit_and, r, m] at bad
 
 private def PackedBoard.quickReject (b : PackedBoard) : Fin b.size → Fin b.size → Bool :=
   let deg := degreeTable fun v : Fin b.size => (b.diagram.knownRow v).card

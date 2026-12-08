@@ -51,8 +51,12 @@ theorem card_bits (width word : Nat) :
     rw [Fin.card_filter_univ_succ']
     simp only [Fin.val_zero, Fin.val_succ, Nat.testBit_succ]
     rw [ih, ones]
-    rw [Nat.testBit_zero, decide_eq_true_eq]
-    split <;> omega
+    have low : (if word.testBit 0 = true then 1 else 0) = word % 2 := by
+      by_cases odd : word % 2 = 1
+      · simp [Nat.testBit_zero, odd]
+      · have even : word % 2 = 0 := by omega
+        simp [Nat.testBit_zero, even]
+    exact congrArg (fun x : Nat => x + ones width (word / 2)) low
 
 private theorem enough_ones (k width word : Nat) (cap : word < 2^width) :
     enough k word = true ↔ k ≤ ones width word := by
@@ -84,7 +88,7 @@ theorem intersects_iff (row marked : Nat) :
   · rintro ⟨v, hr, hm⟩ eq
     have h := congrArg (fun x : Nat => x.testBit v) eq
     change (row &&& marked).testBit v = (0 : Nat).testBit v at h
-    simpa [Nat.testBit_and, hr, hm] using h
+    simp [Nat.testBit_and, hr, hm] at h
 
 end W402.DegreeThresholds
 

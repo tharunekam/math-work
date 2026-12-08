@@ -7,24 +7,6 @@ on:
       - 'research/math-fleet/workers/w9061608/degree-thresholds/**'
 permissions: {}
 jobs:
-  retire-old-replay:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w9061608'
-    runs-on: ubuntu-24.04
-    permissions:
-      actions: write
-    timeout-minutes: 2
-    steps:
-      - name: Retire the archived candidate retriggered by a checkpoint-only change
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -eu
-          endpoint="repos/tharunekam/math-work/actions/runs/47995560938"
-          archived_sha=$(gh api "$endpoint" --jq .head_sha)
-          test "$archived_sha" = 754b8cdd688b771999c380928e0dfba2631eeb47
-          if [ "$(gh api "$endpoint" --jq .status)" != completed ]; then
-            gh api --method POST "$endpoint/cancel"
-          fi
   verify:
     runs-on: windows-2025-vs2026
     permissions:
@@ -68,7 +50,7 @@ jobs:
           node "$area/replay.mjs" reference/research/math-fleet/workers/w402 > result/profile.json
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -c "import json,pathlib; actual=json.loads(pathlib.Path('result/profile.json').read_text(encoding='utf-8-sig')); expected=json.loads(pathlib.Path('$area/profile.json').read_bytes()); assert actual==expected"
-      - name: Audit the three threshold and intersection declarations
+      - name: Audit the arithmetic thresholds, cached incidence rows and embedding coordinates
         if: ${{ !cancelled() }}
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/degree-thresholds/check.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

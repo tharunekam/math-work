@@ -37,19 +37,40 @@ with (result / "mathlib-cache.log").open("wb") as out:
     subprocess.run([lake, "exe", "cache", "get"], cwd=formal, stdout=out, stderr=subprocess.STDOUT, check=True)
 if git(formal / ".lake/packages/mathlib", "rev-parse", "HEAD") != pins["mathlib"]:
     raise ValueError("unexpected Mathlib revision")
-source = area / "DegreeThresholds.lean"
-args = [str(lake), "env", str(lean), "-j1", "-DwarningAsError=true", str(source)]
-run = subprocess.run(args, cwd=formal, capture_output=True)
-(result / "DegreeThresholds.stdout").write_bytes(run.stdout)
-(result / "DegreeThresholds.stderr").write_bytes(run.stderr)
-print(run.stdout.decode(errors="replace"), run.stderr.decode(errors="replace"), flush=True)
-receipt = {"command": args, "cwd": str(formal), "worker_commit": os.environ["GITHUB_SHA"],
-           "version": version, "exit_code": run.returncode, "source_sha256": sha256(source.read_bytes()).hexdigest(),
-           "mathlib_revision": pins["mathlib"]}
-ok = run.returncode == 0 and not run.stderr
-if ok:
-    receipt["axioms"] = {decl: api["axioms"](run.stdout.decode(), "W402.DegreeThresholds." + decl)
-                         for decl in ("card_bits", "enough_iff_card", "intersects_iff")}
-receipt["passed"] = ok
-(result / "DegreeThresholds.json").write_text(json.dumps(receipt, indent=2) + "\n")
-sys.exit(0 if ok else 1)
+def audit(source, label, declarations, source_commit):
+    command = [str(lake), "env", str(lean), "-j1", "-DwarningAsError=true", str(source)]
+    proc = subprocess.run(command, cwd=formal, capture_output=True)
+    (result / (label + ".stdout")).write_bytes(proc.stdout)
+    (result / (label + ".stderr")).write_bytes(proc.stderr)
+    print(proc.stdout.decode(errors="replace"), proc.stderr.decode(errors="replace"), flush=True)
+    receipt = {"command": command, "cwd": str(formal), "worker_commit": source_commit,
+               "version": version, "exit_code": proc.returncode,
+               "source_sha256": sha256(source.read_bytes()).hexdigest(), "mathlib_revision": pins["mathlib"]}
+    clean = proc.returncode == 0 and not proc.stderr
+    if clean:
+        receipt["axioms"] = {decl: api["axioms"](proc.stdout.decode(), decl) for decl in declarations}
+        clean = all(set(used) <= {"propext", "Classical.choice", "Quot.sound"}
+                    for used in receipt["axioms"].values())
+    receipt["passed"] = clean
+    (result / (label + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+    return clean
+
+
+thresholds = ["W402.DegreeThresholds." + x for x in ["card_bits", "enough_iff_card", "intersects_iff"]]
+threshold_ok = audit(area / "DegreeThresholds.lean", "DegreeThresholds", thresholds, os.environ["GITHUB_SHA"])
+source = work / "coordinate-tables/Candidate.lean"
+candidate = source.read_bytes()
+if sha256(candidate).hexdigest() != "2f035ac6e1b5304c540a42a5f7cb24576c520cdaa2a502ae43f45f8b1670f074":
+    raise ValueError("unexpected cache-integrated graph proof")
+prefix, separator, _ = candidate.partition(b"namespace W402.LongestPath.Fixed.P03\n")
+first, rest = prefix.split(b"\n", 1)
+if not separator or first != b"import " + pins["target_module"].encode():
+    raise ValueError("unexpected canonical or packet boundary")
+declarations = ["W402.LongestPath.PackedBoard." + name for name in
+                ["rowBits_mem", "embedding_of_positive", "real_included", "fastChildren_eq"]]
+declarations += ["W402.EndpointMasks.sweepRowsAll_eq", "W402.LongestPath.Fixed.not_real_of_visit",
+                 "W402.LongestPath.Fixed.bounded_two_defects_of_wire"]
+module = result / "CachedGraph.lean"
+module.write_bytes(rest + b"\n" + b"".join(b"#print axioms " + d.encode() + b"\n" for d in declarations))
+graph_ok = audit(module, "CachedGraph", declarations, os.environ["GITHUB_SHA"])
+sys.exit(0 if threshold_ok and graph_ok else 1)
