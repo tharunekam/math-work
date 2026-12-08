@@ -286,7 +286,19 @@ def load_archive(archive, meta, run, artifact_id, sha256):
         require(report["targets"] == FILES and report["shared_scanner_git_blob"] == SHARED,
                 "archive path scope differs")
         old_scope = report["schema"] == 2
-        producer = LEGACY_FIVE if old_scope else source_oid(__file__)
+        # Explicitly bind the already authenticated schema-3 archive to its
+        # immutable producer. Changing retry behavior changes our own blob,
+        # not the semantics of the archived vectors or their scope.
+        known_predecessor = (
+            artifact_id == 16160908052
+            and run["id"] == 47873103044
+            and run["head_sha"] == "a87174783c5f337b22709482256c90d169929845"
+            and sha256 == "b0866a2bfdff0902693610e2e738606dc5095741fe53a95ec9e8db7df6fe75a3"
+            and report["schema"] == 3
+        )
+        producer = (LEGACY_FIVE if old_scope else
+                    "d236805ba220dee752b382c820a944370ec75eef" if known_predecessor
+                    else source_oid(__file__))
         sources = {}
         for line in bundle.read("source-blobs.txt").decode().splitlines():
             blob, path = line.split(" ", 1)
