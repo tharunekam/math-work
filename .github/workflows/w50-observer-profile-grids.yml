@@ -42,6 +42,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/eighteen-digit-nine-lifts.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/nine-old-lifts.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/rich-small-palettes.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicBankBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/nineteen-digit-ten-lifts.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/exact-planar-rigidity.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/ten-old-scale.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -75,6 +79,10 @@ jobs:
           diff -u twenty-five-norm-phase/rich-small-palettes.json /tmp/w50-small-rich.json
           node twenty-five-norm-phase/nine-old-lifts.mjs > /tmp/w50-nine-old-lifts.json
           diff -u twenty-five-norm-phase/nine-old-lifts.json /tmp/w50-nine-old-lifts.json
+          node twenty-five-norm-phase/nineteen-digit-ten-lifts.mjs > /tmp/w50-nineteen-digit-ten.json
+          diff -u twenty-five-norm-phase/nineteen-digit-ten-lifts.json /tmp/w50-nineteen-digit-ten.json
+          node twenty-five-norm-phase/ten-old-scale.mjs > /tmp/w50-ten-old-scale.json
+          diff -u twenty-five-norm-phase/ten-old-scale.json /tmp/w50-ten-old-scale.json
           node five-roots-sixteen/eighteen-clebsch.mjs
           node five-roots-sixteen/nineteen-projections.mjs
           node five-roots-sixteen/nineteen-projections.mjs 20 19
@@ -115,7 +123,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           failed=0
-          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace EighteenClebsch NineteenProjection FourElementTrace FourElementPlace CyclotomicTrace ClebschDiameterDegree FiveAdicComplement DenseResidueDirections; do
+          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace EighteenClebsch NineteenProjection FourElementTrace FourElementPlace CyclotomicTrace ClebschDiameterDegree FiveAdicComplement DenseResidueDirections FiveAdicBankBudget; do
             cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/$mod.lean" "$mod.lean"
             sha256sum "$mod.lean" | tee -a ../receipts/sources.txt
             echo "lake env lean -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
@@ -131,7 +139,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1),('EighteenClebsch',4),('NineteenProjection',4),('FourElementTrace',6),('FourElementPlace',1),('CyclotomicTrace',3),('ClebschDiameterDegree',2),('FiveAdicComplement',5),('DenseResidueDirections',4)]:
+          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1),('EighteenClebsch',4),('NineteenProjection',4),('FourElementTrace',6),('FourElementPlace',1),('CyclotomicTrace',3),('ClebschDiameterDegree',2),('FiveAdicComplement',5),('DenseResidueDirections',4),('FiveAdicBankBudget',4)]:
               assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',Path(mod+'.lean').read_text())
               rows=[l for l in Path('../receipts',mod+'.stdout').read_text().splitlines() if 'axioms' in l]
               assert len(rows)==expected,rows
