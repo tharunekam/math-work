@@ -1,12 +1,15 @@
-name: Verify affine-chain structure and exhaust the E1052 support-45 high branch
+name: Verify all eight E1052 supplier and chain exports on Windows in UTF-8
 on:
   push:
     branches: [verification/w9061598-single-chain-63-replay]
     paths: ['.github/workflows/w9061598-single-chain-63-replay.yml']
 permissions:
   contents: read
+env:
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
 jobs:
-  chain:
+  supplier:
     runs-on: windows-2025
     timeout-minutes: 80
     steps:
@@ -16,7 +19,7 @@ jobs:
           git config --global core.longpaths true
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: cc89069458ae519b4e6caed98f1bee438e0c575f
+          ref: aa05b7283632f57a73cbc68b29d6b3279879e425
           path: material
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -27,11 +30,8 @@ jobs:
           ref: 0df444a360eaa60ab8c11dca51a86af692955474
           path: mathlib
           persist-credentials: false
-      - name: Recompute 233 candidate chains and divide out all 165097460 residual possibilities
-        run: |
-          New-Item -ItemType Directory -Path results | Out-Null
-          node material/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/verify-chain90.cjs | Tee-Object results/finite.txt
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Create kernel result directory
+        run: New-Item -ItemType Directory -Path results | Out-Null
       - name: Restore the official native Windows Lean 4.33.1 kernel
         id: compiler
         shell: pwsh
@@ -46,7 +46,7 @@ jobs:
           $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
           if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
           "E1052_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Compile the original supplier, rooted chain, and affine recurrence declarations
+      - name: Compile the odd divisor and unitary supplier laws from the checked predecessor
         shell: python
         run: |
           import json,os,pathlib,re,shutil,subprocess
@@ -65,16 +65,20 @@ jobs:
           checked("cache.log",[lake,"exe","cache","get","Mathlib.Data.Nat.Basic"])
           shutil.copyfile(source,math/"AffineChain.lean")
           checked("compile.log",[lake,"env","lean","--root=.","-DwarningAsError=true","-o",".lake/build/lib/lean/AffineChain.olean","AffineChain.lean"])
-          names=["E1052.AffineChain.unique_product_supplier","E1052.AffineChain.unique_supplier","E1052.AffineChain.successor_eq","E1052.AffineChain.one_chain","E1052.AffineChain.successor_affine","E1052.AffineChain.successor_increases"]
-          (math/"Audit.lean").write_bytes(("import AffineChain\n"+"".join("#print axioms "+n+"\n" for n in names)).encode())
+          second=source.with_name("TwiceUnitarySupplier.lean")
+          assert subprocess.check_output(["git","-C","material","hash-object","research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/TwiceUnitarySupplier.lean"],text=True).strip()=="14c4d93ca004430cb9070d409faf3c2fbe550d2d"
+          shutil.copyfile(second,math/"TwiceUnitarySupplier.lean")
+          checked("twice.log",[lake,"env","lean","--root=.","-DwarningAsError=true","-o",".lake/build/lib/lean/TwiceUnitarySupplier.olean","TwiceUnitarySupplier.lean"])
+          names=["E1052.AffineChain.unique_product_supplier","E1052.AffineChain.unique_supplier","E1052.AffineChain.successor_eq","E1052.AffineChain.one_chain","E1052.AffineChain.successor_affine","E1052.AffineChain.successor_increases","E1052.AffineChain.odd_dvd_of_dvd_twice","E1052.AffineChain.unique_supplier_of_odd_simple"]
+          (math/"Audit.lean").write_bytes(("import TwiceUnitarySupplier\n"+"".join("#print axioms "+n+"\n" for n in names)).encode())
           out=checked("axioms.log",[lake,"env","lean","--root=.","-DwarningAsError=true","Audit.lean"])
           for n in names:
               rows=re.findall("'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",out)
               assert len(rows)==1 and set(x.strip() for x in rows[0].split(",") if x.strip())<={"propext","Classical.choice","Quot.sound"}
-          print("E1052_SINGLE_CHAIN_KERNEL",len(names),"exports")
+          print("E1052_TWICE_SUPPLIER_KERNEL",len(names),"exports")
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: E1052-unique-chain-and-exhausted-2p63
+          name: E1052-unitary-odd-supplier-kernel
           path: results/
           retention-days: 60
