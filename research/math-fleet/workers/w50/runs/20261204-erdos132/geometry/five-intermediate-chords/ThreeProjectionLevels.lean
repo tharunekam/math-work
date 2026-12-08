@@ -6,11 +6,11 @@ import Mathlib.Tactic.Ring
 
 namespace Erdos132.ThreeProjectionLevels
 
-def mean (b : Fin 3 → ℝ) : ℝ := (∑ i, b i) / 3
+noncomputable def mean (b : Fin 3 → ℝ) : ℝ := (∑ i, b i) / 3
 
 def spoke (N r b : ℝ) : ℝ := 1 + N*r^2 - 2*r*b
 
-def energy (b : Fin 3 → ℝ) : ℝ := ∑ i, (b i - mean b)^2
+noncomputable def energy (b : Fin 3 → ℝ) : ℝ := ∑ i, (b i - mean b)^2
 
 theorem sum_spokes (b : Fin 3 → ℝ) (N r : ℝ) :
     (∑ i, spoke N r (b i)) = 3 * spoke N r (mean b) := by
