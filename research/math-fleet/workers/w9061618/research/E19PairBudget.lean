@@ -82,8 +82,46 @@ theorem six_size_sum (S : Finset (Finset (Fin 13)))
       _ = _ := by simp [Finset.sum_add_distrib,six]
   omega
 
+/-- An exact accounting of the departure from the all-triple cost. -/
+theorem profile (S : Finset (Finset (Fin 13)))
+    (sizes : ∀ b ∈ S, 3 ≤ b.card ∧ b.card ≤ 5) :
+    ∑ b ∈ S, cost b = 2*S.card + 3*(S.filter (fun b => b.card=4)).card +
+      7*(S.filter (fun b => b.card=5)).card := by
+  classical
+  have per {r : ℕ} (lo : 3 ≤ r) (hi : r ≤ 5) :
+      r.choose 2 - 1 = 2 + (if r=4 then 3 else 0) + (if r=5 then 7 else 0) := by
+    interval_cases r <;> decide
+  have sumTest (r v : ℕ) :
+      (∑ b ∈ S, if b.card=r then v else 0) = v*(S.filter (fun b => b.card=r)).card := by
+    rw [←Finset.sum_filter]
+    simp [Nat.mul_comm]
+  calc
+    _ = ∑ b ∈ S, (2 + (if b.card=4 then 3 else 0) + (if b.card=5 then 7 else 0)) :=
+      Finset.sum_congr rfl (fun b hb => per (sizes b hb).1 (sizes b hb).2)
+    _ = _ := by rw [Finset.sum_add_distrib,Finset.sum_add_distrib,sumTest,sumTest]; simp [Nat.mul_comm]
+
+theorem eleven_all_triples (S : Finset (Finset (Fin 13)))
+    (sizes : ∀ b ∈ S, 3 ≤ b.card ∧ b.card ≤ 5) (count : S.card = 11)
+    (budget : ∑ b ∈ S, cost b ≤ 23) : ∀ b ∈ S, b.card = 3 := by
+  classical
+  have eq := profile S sizes
+  rw [count] at eq
+  intro b hb
+  have interval := sizes b hb
+  by_cases four : b.card = 4
+  · have positive : 0 < (S.filter (fun u => u.card=4)).card :=
+      Finset.card_pos.mpr ⟨b,Finset.mem_filter.mpr ⟨hb,four⟩⟩
+    omega
+  by_cases five : b.card = 5
+  · have positive : 0 < (S.filter (fun u => u.card=5)).card :=
+      Finset.card_pos.mpr ⟨b,Finset.mem_filter.mpr ⟨hb,five⟩⟩
+    omega
+  omega
+
 end E19PairBudget
 #print axioms E19PairBudget.total_pairs
 #print axioms E19PairBudget.savings
 #print axioms E19PairBudget.budget_23
 #print axioms E19PairBudget.six_size_sum
+#print axioms E19PairBudget.profile
+#print axioms E19PairBudget.eleven_all_triples

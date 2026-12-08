@@ -35,7 +35,7 @@ file = formal / "E19PairBudget.lean"
 file.write_bytes(src)
 out = run("theorems", [native / "lake.exe","env",native / "lean.exe","-DwarningAsError=true","-DElab.async=false","--json",file.name], formal)
 audits = [json.loads(line)["data"] for line in out.splitlines() if line.strip()]
-for t in ("total_pairs","savings","budget_23","six_size_sum"):
+for t in ("total_pairs","savings","budget_23","six_size_sum","profile","eleven_all_triples"):
     only = [s for s in audits if "'E19PairBudget."+t+"'" in s]
     assert len(only)==1, (t,only)
     ax = re.search(r"depends on axioms: \[(.*?)\]",only[0])
