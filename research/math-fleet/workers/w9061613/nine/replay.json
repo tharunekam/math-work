@@ -1,0 +1,11 @@
+{
+  "scope": "Independent exhaustive computation of all double-corner clean-edge relations for widths ≥30",
+  "implementation": "nine/edge_frontiers.cpp",
+  "source_commit": "5e1beccd22b39a75bd7da11a83728a8adc552387",
+  "published_comparison": "https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072/8d97b0a90ad3ee2b2d66776a613508d090fcb2b9",
+  "command": "g++ -std=c++20 -O3 -Wall -Wextra -Werror edge_frontiers.cpp -o edge_frontiers && ./edge_frontiers",
+  "exit_code": 0,
+  "stdout": "30 8 0 0 1\n31 0 0 0 0\n32 0 0 0 0\n33 0 0 0 0\n34 4 0 1 0\n35 0 0 0 0\n36 8 0 0 1\n37 0 0 0 0\n38 0 0 0 0\n39 0 0 0 0\n40 4 0 1 0\n41 0 0 0 0\n42 8 0 0 1\n43 0 0 0 0\n44 0 0 0 0\n45 0 0 0 0\n46 4 0 1 0\n47 0 0 0 0\n48 8 0 0 1\n49 0 0 0 0\n50 0 0 0 0\n51 0 0 0 0\n52 4 0 1 0\n53 0 0 0 0\n54 8 0 0 1\n55 0 0 0 0\n56 0 0 0 0\n57 0 0 0 0\n58 4 0 1 0\n59 0 0 0 0\n60 8 0 0 1\ncycle 55 61\n",
+  "interpretation": "Each row records n and four four-bit endpoint sets. Every possible endpoint is incompatible with its transpose as an endpoint. Sorted complete occupancy sets at widths 55 and 61 are elementwise equal, which propagates the result indefinitely under the fixed clean-column transition.",
+  "remaining": "The physical completeness of the strip model, the four exhaustive double-corner patterns, and the computed frontier table still require Lean kernel proofs."
+}
