@@ -1,24 +1,26 @@
 {
   "status": 0,
-  "seconds": 37.1,
+  "seconds": 23.6,
   "command": [
     "/workspace/scratch/4e72a34c45ad/focused-native/runtime/lean-4.33.1-linux/bin/lean",
     "-j1",
     "--json",
-    "--setup=/workspace/scratch/4e72a34c45ad/focused-native/diagnostics/LeaveCut.setup.json",
+    "--setup=/workspace/scratch/4e72a34c45ad/focused-native/diagnostics/GraphCutFinal.setup.json",
     "/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean"
   ],
-  "module": "LeaveCut",
-  "sourceSHA256": "e7eac63d4563021df74ef320fbf19ad4f56ef3cf2042c7fee6cb37c3a053c554",
-  "outputSHA256": "b57e3b189fc2e754052a3694d55b983e4fd6d9ca2056718867bb249ec2ab200f",
+  "module": "GraphCutFinal",
+  "sourceSHA256": "aa698e1f14557c5797cb94d2b13e0565cae81f355cdcd5c40356153bc35fccce",
+  "outputSHA256": "6304c5c0a019aef990cdc5a63d89e1c2862a122ed5c2b9ad35bc56488c37cee4",
   "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
   "original_output": [
-    "{\"caption\":\"\",\"data\":\"'_private.LeaveCut.0.Erdos552.LeaveCut.energy' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":54},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":54},\"severity\":\"information\"}",
-    "{\"caption\":\"\",\"data\":\"'_private.LeaveCut.0.Erdos552.LeaveCut.boundary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":55},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":55},\"severity\":\"information\"}",
-    "{\"caption\":\"\",\"data\":\"'_private.LeaveCut.0.Erdos552.LeaveCut.majority_of_closed_cut' depends on axioms: [propext,\\n Classical.choice,\\n Quot.sound]\",\"endPos\":{\"column\":6,\"line\":56},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":56},\"severity\":\"information\"}"
+    "{\"caption\":\"\",\"data\":\"'Erdos552.LeaveCut.energy' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":125},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":125},\"severity\":\"information\"}",
+    "{\"caption\":\"\",\"data\":\"'Erdos552.LeaveCut.boundary_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":126},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":126},\"severity\":\"information\"}",
+    "{\"caption\":\"\",\"data\":\"'Erdos552.LeaveCut.majority_of_closed_cut' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":127},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":127},\"severity\":\"information\"}",
+    "{\"caption\":\"\",\"data\":\"'Erdos552.LeaveCut.graph_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":129},\"fileName\":\"/workspace/scratch/4e72a34c45ad/support/erdos552/LeaveCut.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":129},\"severity\":\"information\"}"
   ],
   "stderr": "",
-  "source_blob": "82818ac6acb38976a0ea931c5c1c70926b356d81",
-  "scope": "Cut energy from the three exact graph counts, boundary inequality, and majority of a closed cut. The graph interpretation is proved by double counting in Cut.md."
+  "source_blob": "4e77f429e66bbbfba0da3c091e4c358d3ebe17bc",
+  "scope": "Finite incidence double counts, graph cut lower bound from pointwise common-neighbor counts, exact cut energy, and the majority condition. The vertex-level interpretation and existence of a positive component by additivity are in Cut.md.",
+  "replay": "Use an environment with Lean 4.33.1 and the pinned Mathlib, then run lake env lean LeaveCut.lean."
 }
