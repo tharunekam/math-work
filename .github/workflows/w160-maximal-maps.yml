@@ -1,0 +1,109 @@
+{
+  "name": "Verify the 119 maximal Vega16 support homomorphisms",
+  "on": {
+    "push": {
+      "branches": [
+        "research/w160-authenticated-native-six-20261208"
+      ],
+      "paths": [
+        ".github/workflows/w160-maximal-maps.yml",
+        "research/math-fleet/workers/w160/support/maximal-maps/**"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "support": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 110,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/support/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "67381d7ca1008badf0007acf7f794d39f942ee73",
+            "path": "evidence",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/bounded-subtrees/request.json\n/research/math-fleet/workers/w160/verification/bounded-subtrees/registered-adapter/\n/research/math-fleet/workers/w160/vega16/nine/Interpolation.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenPacket.lean\n/research/math-fleet/workers/w160/vega16/ten/lean/TenMeaning.lean"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "maps",
+            "ref": "5fea72e026cb2478884322aa310bc4f8d81a6fcd",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/ten/registered-supports-920/all-induced-homomorphisms/certificate.json"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "formal",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "persist-credentials": false,
+            "repository": "google-deepmind/formal-conjectures"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "kernel_setup",
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/face-fan-native/"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Verify the pinned compiler and build the exact mathlib environment",
+          "run": "python3 -I kernel_setup/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Check finite maps and the conditional real-weight lifting theorem",
+          "run": "python3 -I control/research/math-fleet/workers/w160/support/registered-maps/verify.py"
+        },
+        {
+          "name": "Check the 119-map finite census and the real-weight transfer",
+          "run": "python3 -I control/research/math-fleet/workers/w160/support/maximal-maps/verify.py"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w160-119-maximal-support",
+            "path": "result/\nproof/",
+            "if-no-files-found": "error"
+          }
+        }
+      ]
+    }
+  }
+}
