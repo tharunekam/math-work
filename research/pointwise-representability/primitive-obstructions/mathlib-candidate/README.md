@@ -28,3 +28,5 @@ lake env sh -ec '
 ```
 
 On this host a public-module version of the source was terminated by SIGKILL before any Lean diagnostic, first on the standard direct import after 354 seconds and again using a public-artifact setup. No successful receipt has been claimed for the canonical source. The independent core-only theorem and its stock kernel receipt are in `lemmas/SunInertCompanion.lean` and `verification/pointwise-representability/inert-companion.json`. They give the second prime, the strict square-root restriction, and a proof that an exact odd inert valuation excludes a two-square representation.
+
+A final [cold-build receipt](pinned-local-attempt.json) binds the original candidate and all pins. The host killed Lean before diagnostics after 144.5 seconds at 622,796 KiB peak RSS. [The hosted Ubuntu check](https://github.com/tharunekam/math-work/actions/runs/48007873089) uses the same candidate and pinned dependency closure.
