@@ -9,7 +9,7 @@ open Green17Bridge.Sparse
 as UNSAT. The propagation justification below is the same argument as in
 the pinned KernelBridge.lean (blob 160c74affb663471fcd49024ed41b737ce860d8b), using its unchanged
 RUP.propagate. No new axioms and no trust in external solver exits. -/
-private def allSat (f : Nat → Bool) (db : DB) : Prop :=
+def allSat (f : Nat → Bool) (db : DB) : Prop :=
   ∀ c ∈ db, c.eval f = true
 
 private def allFalse (f : Nat → Bool) (ls : Clause) : Prop :=
