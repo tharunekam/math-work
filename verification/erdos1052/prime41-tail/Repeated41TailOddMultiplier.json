@@ -1,0 +1,57 @@
+{
+  "module": "Repeated41TailOddMultiplier",
+  "source_sha256": "4f32246556ca54069c84c7aef4a4f73da3d03c5e48ce62715cf93e55397ee70d",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:46:26.655261+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import Repeated41TailOddMultiplier\n#print axioms Repeated41TailOddMultiplier.odd_power\n#print axioms Repeated41TailOddMultiplier.lift\n#print axioms Repeated41TailOddMultiplier.chain_excludes\n#print axioms Repeated41TailOddMultiplier.excludes_divisor\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 4.64
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41TailOddMultiplier.olean",
+        "Repeated41TailOddMultiplier.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.57
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41TailOddMultiplier"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 5.6
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'Repeated41TailOddMultiplier.odd_power' depends on axioms: [propext, Quot.sound]\n'Repeated41TailOddMultiplier.lift' depends on axioms: [propext, Quot.sound]\n'Repeated41TailOddMultiplier.chain_excludes' does not depend on any axioms\n'Repeated41TailOddMultiplier.excludes_divisor' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 5.29
+    }
+  ],
+  "olean_sha256": "5d34ea59d379268a1c407f7574a737359761915802fac4122d763740288d43aa"
+}
