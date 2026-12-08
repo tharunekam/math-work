@@ -2,7 +2,13 @@ name: Grade actual physical field recognition and canonical counting on Windows
 on:
   push:
     branches: [research/math-fleet/w50]
-    paths: [.github/workflows/w50-physical-fields-windows.yml]
+    paths:
+      - .github/workflows/w50-physical-fields-windows.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFields.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeRecognition.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaSites.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparamMatch.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean
   workflow_dispatch:
 concurrency:
   group: w50-physical-fields-windows
@@ -80,7 +86,7 @@ jobs:
           New-Item -ItemType Directory -Path 'formal/OMAStatements' -Force
           Copy-Item 'upstream/statements/erdos-132.lean' 'formal/OMAStatements/S_erdos_132.lean'
           $deps = Join-Path $env:GITHUB_WORKSPACE 'certificates-base/research/math-fleet/workers/w50/runs/20261204-erdos132'
-          foreach ($f in @('MixedGram','PatternSoundness','ReflectedSparseCore','ReflectedGramCore','ReflectedSparseSoundness','ReflectedGramSoundness')) { Copy-Item "$deps/finite/$f.lean" 'formal/' }
+          foreach ($f in @('MixedGram','PatternSoundness','ReflectedSparseCore','ReflectedGramCore','ReflectedGramSoundness')) { Copy-Item "$deps/finite/$f.lean" 'formal/' }
           foreach ($f in @('NineSpectrumCore','SpectrumDimensions','SpectrumGeometry')) { Copy-Item "$deps/certificates/nine-projective/$f.lean" 'formal/' }
           git -C certificates-base rev-parse HEAD | Set-Content (Join-Path $receipt 'certificates-base.txt')
           Set-Location formal

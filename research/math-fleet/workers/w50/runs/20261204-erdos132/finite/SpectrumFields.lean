@@ -61,7 +61,8 @@ theorem quartic_irreducible {p : ℤ[X]} (hm : p.Monic) (dg : p.natDegree=4)
     have c0 := congrArg (fun f : ℤ[X] => f.coeff 0) productEq
     have c1 := congrArg (fun f : ℤ[X] => f.coeff 1) productEq
     have c3 := congrArg (fun f : ℤ[X] => f.coeff 3) productEq
-    norm_num [coeff_add,coeff_C_mul,coeff_C,coeff_X_pow,coeff_X] at c0 c1 c3
+    simp only [coeff_add, coeff_C_mul_X_pow, coeff_C_mul_X, coeff_X_pow, coeff_C] at c0 c1 c3
+    norm_num at c0 c1 c3
     have unit : b*d=1 := c0.symm.trans one
     have alternatives := Erdos132.SpectrumIrreducibility.quartic_middle a b c d unit
     rw [c1,c3] at unequal

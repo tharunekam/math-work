@@ -22,7 +22,9 @@ theorem identify_of_one_new {radii ys : List V} {new : V} (nonzero : zero∉ys)
   unfold identify
   rw [hzero]
   cases eq : ys.filter (fun v => decide (v∉radii)) with
-  | nil => simp [eq] at hn
+  | nil =>
+    rw [eq] at hn
+    cases hn
   | cons a rest =>
     have single (v : V) (hv : v∈a::rest) : v=new := by
       rw [←eq] at hv

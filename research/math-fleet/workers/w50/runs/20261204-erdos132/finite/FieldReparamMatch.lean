@@ -18,7 +18,7 @@ def reducedCoefficients (m : Modulus) (v : V) : List Int :=
   | .cubic _ _ _ => [v.a,v.b,v.c]
   | .quartic _ _ _ _ => [v.a,v.b,v.c,v.d]
 
-def matches (r : Change) (m : Model) : Bool :=
+def «matches» (r : Change) (m : Model) : Bool :=
   decide (r.normalized=monicCoefficients m.m ∧ r.newPalette=m.palette.map (reducedCoefficients m.m))
 
 end Erdos132.FieldReparam

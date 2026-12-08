@@ -72,6 +72,8 @@ theorem long_pair_of_sites {ι : Type*} (sites : Finset ι) (word : ι → Nat)
   obtain ⟨⟨u,v⟩,_,hu,hv,h⟩ := longer_hit checked group (selected_sublist sites word g.stars) size quota
   obtain ⟨i,hi,iu⟩ := mem_image.mp ((mem_selected covers).mp hu)
   obtain ⟨j,hj,jv⟩ := mem_image.mp ((mem_selected covers).mp hv)
+  change word i = u at iu
+  change word j = v at jv
   rw [←iu,←jv] at h
   refine ⟨i,hi,j,hj,?_,h⟩
   intro eq
