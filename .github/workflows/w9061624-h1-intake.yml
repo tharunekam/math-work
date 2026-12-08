@@ -1,0 +1,37 @@
+name: Audit unclaimed Sierpiński exceptional-residue scope
+on:
+  push:
+    branches: ['research/math-fleet/w9061624']
+    paths:
+      - '.github/workflows/w9061624-h1-intake.yml'
+      - 'research/math-fleet/workers/w9061624/research/sierpinski-h1-intake.py'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    name: H1 filing and ownership inventory (${{ matrix.source }})
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [site, worker, fork]
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061624/research/sierpinski-h1-intake.py
+      - name: Inspect the public filing or Git records
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE: ${{ matrix.source }}
+        run: python3 'research/math-fleet/workers/w9061624/research/sierpinski-h1-intake.py' "$SOURCE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h1-intake-${{ matrix.source }}-${{ github.run_id }}
+          path: result
+          if-no-files-found: warn
+          retention-days: 14
