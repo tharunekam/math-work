@@ -1,0 +1,25 @@
+name: Authenticate the Mordell proof and the other files in signed receipt 64043
+on:
+  push:
+    branches: [research/math-fleet/w9061600]
+    paths: [.github/workflows/w9061600-signed-64043.yml]
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w9061600/verification/receipt-64043/verify.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check official chain, SSH signature and frozen proof bytes
+        run: python3 research/math-fleet/workers/w9061600/verification/receipt-64043/verify.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-64043-receipt-and-envelope
+          path: receipt/
+          if-no-files-found: warn
