@@ -143,6 +143,7 @@ private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
     rw [abs_mul] at hprod
     norm_num at hprod
     linarith
+  dsimp only [a,b,c] at hC hK hL
   apply bounded_box hn
   · exact_mod_cast hC
   · exact_mod_cast hK
