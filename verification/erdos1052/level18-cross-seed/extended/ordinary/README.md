@@ -19,3 +19,5 @@ python replay.py /path/to/math-work /tmp/level18-prime-replay
 ```
 
 Each successful compilation, independent kernel replay, and named audit is recorded in the replay directory. The generated Lean sources can also be inspected there.
+
+The optional `--split-seed` flag divides the private arithmetic computation in `ExtendedSeed53` into 22 independent blocks. Its public arithmetic definitions, literal list of 263 seeds, and public divisibility theorem retain their original Lean text. The generator checks the original source SHA-256 before rendering.

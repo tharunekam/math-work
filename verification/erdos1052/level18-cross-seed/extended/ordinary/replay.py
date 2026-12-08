@@ -26,7 +26,7 @@ def load_generator(name, path):
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def replay(fleet_root, stage):
+def replay(fleet_root, stage, split_seed=False):
     route_files = fleet_root / 'verification/erdos1052/level18-cross-seed/extended/routes'
     table = route_files.parent / 'certificates.json'
     stage.mkdir(parents=True, exist_ok=True)
@@ -55,13 +55,21 @@ def replay(fleet_root, stage):
             raise ValueError(f'{name} differs from the bound Lucas source')
         shutil.copy2(path, stage)
     for m in ['Extended53RoutePrimeSupport', 'Extended53RouteSeedBridge', 'Extended53CanonicalDivisors', 'Extended53OrdinaryExclusions']:
-        shutil.copy2(fleet_root/'lemmas'/(m+'.lean'),stage)
+        attempt = HERE / (m+'.lean')
+        if not attempt.is_file():
+            attempt = fleet_root / 'lemmas' / (m+'.lean')
+        shutil.copy2(attempt,stage)
+    seed_modules = ['ExtendedSeed53']
+    if split_seed:
+        seed_renderer = load_generator('render_seed_blocks', HERE/'render_seed_blocks.py')
+        seed_renderer.render(fleet_root/'lemmas/ExtendedSeed53.lean',stage)
+        seed_modules = ['Extended53SeedCore', *[f'Extended53SeedBlock{i:02}' for i in range(22)], 'ExtendedSeed53']
     last = generate_primes.source(table,stage)
     generate_domains.render(table,stage,stage)
     if sha(stage/'Extended53RoutePrimeDomain.lean') != sha(fleet_root/'lemmas'/'Extended53RoutePrimeDomain.lean'):
         raise ValueError('Generated prime-domain proof differs from the checked source')
     names = ['Level18RouteCriterion', *[f'Level18RouteBlock{i:02}' for i in range(22)],
-             *[f'Level18RouteSection{i}' for i in range(4)], 'Extended53Routes', 'ExtendedSeed53',
+             *[f'Level18RouteSection{i}' for i in range(4)], 'Extended53Routes', *seed_modules,
              *BASE_MODULES, 'Extended53RouteSeedBridge','Extended53RoutePrimeSupport',
              *[f'Extended53PrimeFacts{i}' for i in range(last+1)],
              *[f'Extended53OrdinaryPart{i}' for i in range(4)], 'Extended53RoutePrimeDomain',
@@ -72,12 +80,24 @@ def replay(fleet_root, stage):
         run(['leanchecker','--verbose',name])
     shutil.copy2(HERE/'OrdinaryAudit.lean',stage)
     axioms = run(['lean','-j1','-DwarningAsError=true','OrdinaryAudit.lean'])
-    if 'sorryAx' in axioms:
+    # Each named theorem must have one complete report using the stock axiom list.
+    names = [line.split()[-1] for line in (stage/'OrdinaryAudit.lean').read_text().splitlines()
+             if line.startswith('#print axioms ')]
+    lines = axioms.strip().splitlines()
+    if len(lines) != len(names):
         raise ValueError(axioms)
+    for name, line in zip(names, lines):
+        if line == f"'{name}' does not depend on any axioms":
+            continue
+        prefix = f"'{name}' depends on axioms: ["
+        allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+        if not line.startswith(prefix) or not line.endswith(']') or set(line[len(prefix):-1].split(', ')) - allowed:
+            raise ValueError(line)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('fleet_root', type=Path)
     parser.add_argument('stage', type=Path)
+    parser.add_argument('--split-seed', action='store_true', help='Check the same 263 seed computations in 22 independent blocks.')
     args=parser.parse_args()
-    replay(args.fleet_root.resolve(), args.stage.resolve())
+    replay(args.fleet_root.resolve(), args.stage.resolve(), args.split_seed)
