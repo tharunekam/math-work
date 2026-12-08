@@ -92,11 +92,48 @@ def phase_projection(chart):
             for q in factors:
                 if B["has_real_root"](q):
                     table[q].append(i)
+    refined=None
     if len(wild)>=10:
-        raise ValueError("ten unconditional records; grade generic components first")
-    supports=[{"phasePolynomial":q,"ids":sorted(wild+ids)} for q,ids in sorted(table.items())
+        # Ten records must either include an isolated incidence, or
+        # lie at the intersection of two distinct irreducible curves.
+        curves={}
+        curve_ids=defaultdict(set)
+        global_ids=[]
+        wild_ids=set(wild)
+        for rid,data in enumerate(triangle_records(chart)):
+            if rid not in wild_ids:
+                continue
+            active={}
+            factors,always=project(*data,filter_phase,active)
+            assert always
+            if "global" in active:
+                global_ids.append(rid)
+                continue
+            for key,f in active.items():
+                curves[key]=f
+                curve_ids[key].add(rid)
+            for q in factors:
+                if B["has_real_root"](q):
+                    table[q].append(rid)
+        largest=max([len(global_ids)]+[len(global_ids)+len(ids) for ids in curve_ids.values()])
+        if largest>=10:
+            raise ValueError(("one generic component supports ten records",chart,largest))
+        intersection_phases=set()
+        for f,g in combinations(curves.values(),2):
+            m=f.resultant(g,1)
+            assert m
+            p=filter_phase(m)
+            if p.degree()>0:
+                for t,_ in p.factor()[1]:
+                    q=tuple(map(int,t))
+                    if B["has_real_root"](q):
+                        intersection_phases.add(q)
+                        table[q]
+        refined={"globally_unrestricted":global_ids,"components":len(curves),"largest_component":largest,
+                 "intersection_phases":len(intersection_phases)}
+    supports=[{"phasePolynomial":q,"ids":sorted(set(wild+ids))} for q,ids in sorted(table.items())
               if len(wild)+len(ids)>=10]
-    return {"chart":chart,"words":i+1,"wild":wild,"realFactors":len(table),"supports":supports}
+    return {"chart":chart,"words":i+1,"wild":wild,"realFactors":len(table),**({"refined":refined} if refined else {}),"supports":supports}
 
 
 def rows(q):
@@ -125,3 +162,4 @@ if __name__=="__main__":
                               "options":[[rows(g) for g in group] for group in groups]},separators=(",",":")))
     else:
         print(json.dumps(phase_projection(args.chart),separators=(",",":")))
+
