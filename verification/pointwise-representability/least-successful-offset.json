@@ -1,0 +1,66 @@
+{
+  "verified_utc": "2026-12-08T06:59:33.411303+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "lemmas/PrimitiveBinaryNorm.lean": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983",
+    "lemmas/PrimitiveCrtCoordinates.lean": "0f2ef24f1fc775d92cd90dbcfb32fe3aedc62e26371233f173aa83728c830d52",
+    "lemmas/PrimitiveFermat.lean": "5ef5f9f2fccc898ab759416503f3990bfdd2ce6c18b6d065bab16a4ea58d2e63",
+    "lemmas/PrimitiveInertFactor.lean": "1778b88d60454023aeb17026cf6edf3424d02c1e08a86f37740f9270a7ff1755",
+    "lemmas/PrimitiveInertPrime.lean": "58686bdf5d15146deae80f36caff3e64b764509358accf28eed52729194bb1f4",
+    "lemmas/PrimitiveLocalLift.lean": "1589d0aa8ab0da813dd980e680c73a72e01c4fb01120d6d29852ddf1a7fcc593",
+    "lemmas/PrimitiveNormSurjectivity.lean": "8b22ecbfd023c97857d07540298261a2aceb5ce0337a9518836bea81c689d2a2",
+    "lemmas/PrimitivePigeonhole.lean": "8642deb7a01766d3ad214e75c9515b948495f064a2a76c7b2e7574a557aa099a",
+    "lemmas/SunBaseNineCrt.lean": "40e6261f6542fe20c0d6f46f326330d9c2054a8dfd40d2664639650b5ac0a422",
+    "lemmas/SunGapPrimes.lean": "3fa4bdbc171ce433e66570a8723f2d57562c487667d704868b62a270db3d95d4",
+    "lemmas/SunLeastNormOffset.lean": "4bca37e35090cca10599c3f933de38a61c65ec46b4324eb2167e6953099428a9",
+    "lemmas/SunPrimitiveOffsetBound.lean": "a1d6f83dbca8c687426c54129607fbacedf1c1b9f3607298a6c9ad6918a11c3e",
+    "lemmas/SunPrimitiveOffsetSharp.lean": "e45084801a7c7d71e38968d3bce2a0229c5aabaf08aafcfc5ce66b0adef3da3c"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M565",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunGapPrimes.olean",
+        "lemmas/SunGapPrimes.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunGapPrimes.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunGapPrimes"
+      ],
+      "exit_code": 0,
+      "output": "replaying lemmas.SunGapPrimes\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M565",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunLeastNormOffset.olean",
+        "lemmas/SunLeastNormOffset.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunLeastNormOffset.gap_after_norm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunLeastNormOffset.prescribed_least_offset' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunLeastNormOffset"
+      ],
+      "exit_code": 0,
+      "output": "replaying lemmas.SunLeastNormOffset\n"
+    }
+  ],
+  "scope": "Every primitive offset T occurs as the exact least successful integer offset at arbitrarily large represented inputs n congruent to 7 modulo 8. The residual at T is a binary norm. Every integer offset S<T has a nonnorm residual."
+}

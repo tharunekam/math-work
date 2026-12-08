@@ -1,5 +1,7 @@
 # Prescribing the exact least successful offset
 
+**Formal result.** For every primitive T and every cutoff B, [SunLeastNormOffset.prescribed_least_offset](../../../lemmas/SunLeastNormOffset.lean) gives a represented n>B in the seven-mod-eight stratum with exact least offset T. Both proof modules passed the stock warning-as-error compiler and independent kernel replay. The [receipt](../../../verification/pointwise-representability/least-successful-offset.json) binds their source and dependency hashes. The general arbitrary-modulus formulation below is the paper extension.
+
 A binary norm here is an integer of the form x²+y² with x,y natural. Let T be any primitive restricted offset, of one of the forms 9ᵇ+25ᵈ, 4·9ᵇ+25ᵈ, or 9ᵇ+4·25ᵈ. There are arbitrarily large represented n ≡ 7 (mod 8) such that n−T is a binary norm and **none of n−S for any integer 0 ≤ S < T is a binary norm**. The least successful restricted offset at every such n is exactly T. Thus every value in the primitive offset set occurs infinitely often as the exact least successful value.
 
 ## Construction
