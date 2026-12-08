@@ -113,13 +113,16 @@ theorem odd_budget {S : Finset Plane} {m : ℕ} (many : 5≤m) (size : S.card=2*
   have expanded := congrArg (fun z : ℕ => z*(2*m+2)) m1
   nlinarith only [left,expanded]
 
-/-- If each chosen matching pair has an extra diameter to another chosen pair, its
-    first endpoint witnesses one of m distinct directed diameter edges outside the
-    2m matching orientations. -/
-theorem clean_pins_of_double_lt_triple {S : Finset Plane} {m : ℕ} (D : ℝ)
+/-- Indices incident to at least one extra diameter within the chosen endpoints. -/
+def dirtyPins {m : ℕ} (a : (Fin m × Bool) ↪ Plane) (D : ℝ) : Finset (Fin m) :=
+  Finset.univ.filter (fun i => ∃ b (t : Fin m × Bool), t.1≠i ∧ dist (a (i,b)) (a t)=D)
+
+/-- Each dirty pin consumes a distinct oriented diameter beyond the 2m
+orientations of the prescribed matching. -/
+theorem dirty_pin_bound {S : Finset Plane} {m : ℕ} (D : ℝ)
     (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
-    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D) (few : 2*pairMultiplicity S D < 3*m) :
-    ∃ i, ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D := by
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D) :
+    (dirtyPins a D).card+2*m≤2*pairMultiplicity S D := by
   classical
   let E := edges S D
   let directed := fun t : Fin m × Bool => (a t,a (flip t))
@@ -137,11 +140,14 @@ theorem clean_pins_of_double_lt_triple {S : Finset Plane} {m : ℕ} (D : ℝ)
     have same := congrArg Prod.snd (a.injective eq)
     rcases t with ⟨i,b⟩
     cases b <;> simp [flip] at same
-  by_contra! dirty
+  let I := dirtyPins a D
+  have dirty (i : ↥I) : ∃ b (t : Fin m × Bool), t.1≠i.val ∧ dist (a (i.val,b)) (a t)=D :=
+    (Finset.mem_filter.mp i.property).2
   choose b t diff hit using dirty
-  let extra := fun i : Fin m => (a (i,b i),a (t i))
-  have exi : Function.Injective extra := fun _ _ h => congrArg Prod.fst (a.injective (congrArg Prod.fst h))
-  have extra_in (i : Fin m) : extra i∈E\M := by
+  let extra := fun i : ↥I => (a (i.val,b i),a (t i))
+  have exi : Function.Injective extra := fun _ _ h =>
+    Subtype.ext (congrArg Prod.fst (a.injective (congrArg Prod.fst h)))
+  have extra_in (i : ↥I) : extra i∈E\M := by
     apply Finset.mem_sdiff.mpr
     constructor
     · refine Finset.mem_filter.mpr ⟨Finset.mem_offDiag.mpr ⟨inside _,inside _,?_⟩,hit i⟩
@@ -151,7 +157,7 @@ theorem clean_pins_of_double_lt_triple {S : Finset Plane} {m : ℕ} (D : ℝ)
       have l := congrArg Prod.fst (a.injective (congrArg Prod.fst eq))
       have r := congrArg Prod.fst (a.injective (congrArg Prod.snd eq))
       exact diff i (r.symm.trans l)
-  have bound : m ≤ (E\M).card := by
+  have bound : I.card ≤ (E\M).card := by
     have h : Finset.univ.image extra ⊆ E\M := by
       intro x hx
       obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
@@ -159,7 +165,27 @@ theorem clean_pins_of_double_lt_triple {S : Finset Plane} {m : ℕ} (D : ℝ)
     have c := Finset.card_le_card h
     simpa [Finset.card_image_of_injective _ exi] using c
   have esize : E.card=2*pairMultiplicity S D := twice_multiplicity S D
+  have base := Finset.card_le_card sub
+  rw [esize,msize] at base
   rw [Finset.card_sdiff_of_subset sub,esize,msize] at bound
+  change I.card+2*m≤2*pairMultiplicity S D
+  omega
+
+/-- If each chosen matching pair has an extra diameter to another chosen pair, its
+    first endpoint witnesses one of m distinct directed diameter edges outside the
+    2m matching orientations. -/
+theorem clean_pins_of_double_lt_triple {S : Finset Plane} {m : ℕ} (D : ℝ)
+    (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D) (few : 2*pairMultiplicity S D < 3*m) :
+    ∃ i, ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D := by
+  classical
+  have bound := dirty_pin_bound D a inside pairs
+  by_contra! all
+  have full : dirtyPins a D=Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro i
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,all i⟩
+  rw [full,Finset.card_univ,Fintype.card_fin] at bound
   omega
 
 /-- The frequent-pair budget in the odd near-perfect case gives this specialization. -/
@@ -169,6 +195,7 @@ theorem clean_pins {S : Finset Plane} {m : ℕ} (many : 5≤m) (D : ℝ)
     ∃ i, ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D :=
   clean_pins_of_double_lt_triple D a inside pairs (by omega)
 
+#print axioms dirty_pin_bound
 #print axioms clean_pins_of_double_lt_triple
 #print axioms even_matching
 #print axioms odd_budget
