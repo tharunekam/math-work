@@ -27,3 +27,9 @@ Even granting the repair labels full freedom to use original primes, each of the
 `[[3,0],[5,0],[7,2],[11,2],[13,0],[17,4],[19,3],[37,7],[41,28],[43,24],[47,29],[53,20]]`
 
 If $d$ original odd rows are changed and one extra prime is added, at most $d+1$ prime classes are available to cover this stock. Thus a reversed parity incurs at least 11 original odd-row changes. The list of twelve covers the isolated stock. Additional holes created by actually releasing old rows remain a constraint for an extension of the original pattern.
+
+## The sharp width for four edits is 612
+
+With the original parity, width 614 would already cover 306 consecutive half-indices containing $[1,304]$. Their first site can be $-1,0$ or $1$. Trying all 111,930 choices of four released classes for each starting site, with five freely chosen replacements, gives no cover. The three searches use 810,351, 845,848 and 890,425 nodes. With reversed parity, the old interior by itself includes the 305 test sites $h=0,\ldots,304$ at physical position $2h+1$. The old odd rows leave 77 holes there, requiring the same twelve-class minimum confirmed above. Thus even preserving the original interval after reversing parity requires at least eleven odd-row changes.
+
+It follows that the maximum width among all rank-44 gaps whose interiors contain the old extremal interior, with at most four old odd rows replaced, is exactly 612. The [one-extra-prime witness](rank43-maximal-gap-extensions.json) already attains this width with no old odd-row changes.
