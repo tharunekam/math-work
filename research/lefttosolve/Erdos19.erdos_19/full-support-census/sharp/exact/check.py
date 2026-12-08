@@ -33,6 +33,10 @@ for row in gzip.decompress(raw).decode().splitlines():
             cap,ordinary=args
             cs=classify(large,10)
             assert cs['maximum_ordinary_capacity']==cap<ordinary==len(pairs)
+            A=7|25|1034|1044|2060|3073
+            B=8191^A
+            load=lambda m: 2*(m&A).bit_count()+(m&B).bit_count()
+            assert load(8191)==20 and sum(load(m)//3 for m in es)==61>10*(load(8191)//3)
         else:
             raise ValueError(how)
         lower=max(lower,11)
