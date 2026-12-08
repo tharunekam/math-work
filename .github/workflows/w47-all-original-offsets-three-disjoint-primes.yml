@@ -1,0 +1,70 @@
+name: Three distinct below-square prime witnesses for every original offset at every prime root in the next 20,000
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-all-original-offsets-three-disjoint-primes.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: '532068d74765f37c043b215969345acfbb51916c'
+jobs:
+  compute:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {low: 3200001, high: 3202500}
+          - {low: 3202501, high: 3205000}
+          - {low: 3205001, high: 3207500}
+          - {low: 3207501, high: 3210000}
+          - {low: 3210001, high: 3212500}
+          - {low: 3212501, high: 3215000}
+          - {low: 3215001, high: 3217500}
+          - {low: 3217501, high: 3220000}
+    runs-on: windows-2022
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 532068d74765f37c043b215969345acfbb51916c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/*.cjs
+      - name: Search every original eligible shift then verify every Lucas order and index exclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE_PIN"
+          node 'research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/run.cjs' ${{ matrix.low }} ${{ matrix.high }} output
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: all-h-three-prime-${{ matrix.low }}-${{ matrix.high }}
+          path: output/
+          retention-days: 30
+  aggregate:
+    needs: compute
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 532068d74765f37c043b215969345acfbb51916c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/merge.cjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: all-h-three-prime-*
+          path: receipts
+      - name: Prove the eight shard intervals concatenate exactly
+        shell: bash
+        run: |
+          set -euo pipefail
+          node 'research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/merge.cjs' receipts 3200001 3220000 complete.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-h-three-prime-complete
+          path: complete.json
+          retention-days: 30
