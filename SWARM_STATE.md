@@ -352,6 +352,10 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:27:00Z) — One ordinary-mode subset of the rejected mask. Its bases in replay order are 4993, 5653, 8681, 15173, 15809, 19993, 24109, 24421, 7309, 9629, 24133, 8093, 3389, 16481, 20533, 3673, 5881, 10861, 12973, 16633, 20249, 20921, 23957, 14009, 7193, 11393, 17957, 18097, 19717, 22073. Per-base receipts determine the finished subset.
+
+Lean checked sixteen multiplicative-order filters that preserve the original five-base Fermat predicate. For the 16,384 highest-work profiled moduli, the filters exclude 31,570,950 of 174,776,792 measured modular steps before exponentiation. [Kernel proof](lemmas/WitegOrderRules.lean) · [Profile](verification/erdos1052/witeg-forest/rejected-d425/order-summary.json).
+
 CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:20:00Z) — Compact dyadic direct row certificates for 6397, 18917 and 4513. The original-forest verifier accepts any threshold above four, and its subtree assembly checks the exact boundary states. [Generic kernel proof](lemmas/WitegDyadicRegions.lean).
 
 The original-forest pruning rule now accepts the precomputed dyadic terminal table. An exact rational check over 277,480 recorded upper leaves retained every pruning inequality with 94,518 of 558,700 terminal trials. This census selects cutoffs; each concrete Lean row still needs a replay. [Proof](lemmas/WitegTerminalTable.lean) · [Census](verification/erdos1052/witeg-forest/rejected-d425/dyadic-summary.json).
