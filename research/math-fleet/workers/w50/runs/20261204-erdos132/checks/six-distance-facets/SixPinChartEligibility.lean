@@ -72,7 +72,7 @@ theorem Chart.spoke_labels {A} (q : Chart A) (a : Fin 5) :
 
 theorem Chart.pin_labels {A} (q : Chart A) (base : Bank) (fit : q.matches base) :
     base.base=q.hues pinEdges := by
-  simpa only [hues,pinEdges,List.map_map,Function.comp_def,pinLabel] using fit
+  simpa only [matches,hues,pinEdges,List.map_map,Function.comp_def,pinLabel] using fit
 
 theorem Chart.single_eligible {A} (q : Chart A) (base : Bank) (fit : q.matches base)
     (single : SingleBank) (same : single.baseHues=base.base) (a : Fin 5)
