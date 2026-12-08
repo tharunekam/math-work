@@ -1,0 +1,44 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "LucasStageTwoIdentity.lean": "a8f17f3f51eb7607ec33b358d93e8fe2b035e85fd0911cf4e1bda328e9918b78",
+    "LucasStageTwoIdentity.olean": "cef7b9cfc8421618b547f7818a8f05323bad3eb51c195ff76db51fbcb51cdd17"
+  },
+  "commands": [
+    {
+      "command": "lean -DwarningAsError=true -o LucasStageTwoIdentity.olean LucasStageTwoIdentity.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "leanchecker LucasStageTwoIdentity",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/LucasStageTwoAudit.lean",
+      "exit_code": 0,
+      "stdout": "'LucasStageTwoIdentity.norm_one_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasStageTwoIdentity.lucas_eq_powerTrace' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasStageTwoIdentity.trace_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasStageTwoIdentity.stride' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasStageTwoIdentity.lucas_stage_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasStageTwoIdentity.giant_baby' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LucasStageTwoIdentity.power_trace_stage_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/LucasStageTwoFin.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "leanchecker --fresh LucasStageTwoIdentity",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "audit_sources": {
+    "check-only/LucasStageTwoAudit.lean": "import LucasStageTwoIdentity\n#print axioms LucasStageTwoIdentity.norm_one_identity\n#print axioms LucasStageTwoIdentity.lucas_eq_powerTrace\n#print axioms LucasStageTwoIdentity.trace_product\n#print axioms LucasStageTwoIdentity.stride\n#print axioms LucasStageTwoIdentity.lucas_stage_two\n#print axioms LucasStageTwoIdentity.giant_baby\n#print axioms LucasStageTwoIdentity.power_trace_stage_two\n",
+    "check-only/LucasStageTwoFin.lean": "import LucasStageTwoIdentity\nexample {n : Nat} [NeZero n] (p : Fin n) (w k j : Nat) (le : j \u2264 w*k) :\n    (LucasStageTwoIdentity.lucas (LucasStageTwoIdentity.lucas p w) k -\n      LucasStageTwoIdentity.lucas p j)^2 =\n    (LucasStageTwoIdentity.lucas p (w*k+j)-2) *\n      (LucasStageTwoIdentity.lucas p (w*k-j)-2) :=\n  LucasStageTwoIdentity.giant_baby p w k j le\n"
+  }
+}
