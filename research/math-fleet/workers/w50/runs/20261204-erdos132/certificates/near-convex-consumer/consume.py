@@ -123,10 +123,13 @@ def main():
         ("NearConvexCore", ["singleton_erase","two_rare_of_convex_core"]),
         ("NearConvexRigidity", ["convex_core","two_rare_almost_convex"]),
         ("NearConvexTwoExceptional", ["two_rare_even_two_outliers"]),
+        ("NearConvexDiameterSites", ["diameter_site_exposed", "diameter_sites_extreme",
+                                    "diameter_site_count", "two_rare_one_diameter_free",
+                                    "two_rare_even_two_diameter_free"]),
     ]:
         shutil.copyfile(HERE.parent / "near-convex" / (module+".lean"), build / (module+".lean"))
         execute(module, ["Erdos132.NearConvex."+n for n in names], env, build)
-    (RECEIPTS/"outcome.txt").write_text("VERIFIED: two_rare_almost_convex and two_rare_even_two_outliers\n")
+    (RECEIPTS/"outcome.txt").write_text("VERIFIED: almost-convex, two exceptional sites, and physical diameter-free bounds\n")
 
 
 if __name__ == "__main__":
