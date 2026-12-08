@@ -1,4 +1,4 @@
-"""Audit the two-prime extraction and registered planar certificate at an immutable tree."""
+"""Kernel-check the requested immutable research graph and audit each selected export."""
 import hashlib
 import json
 import os
@@ -41,7 +41,9 @@ modules = sources / relative
 result = root / 'results'
 oleans = result / 'modules'
 oleans.mkdir(parents=True, exist_ok=True)
-bin_dir = Path(os.environ['E138_WIN_BIN'])
+bin_dir = Path(os.environ.get('E138_NATIVE_BIN') or os.environ['E138_WIN_BIN'])
+lean = bin_dir / ('lean.exe' if os.name == 'nt' else 'lean')
+lake = bin_dir / ('lake.exe' if os.name == 'nt' else 'lake')
 env = dict(os.environ, PATH=str(bin_dir) + os.pathsep + os.environ['PATH'], LEAN_NUM_THREADS='2')
 def output(*args, cwd):
     return subprocess.check_output(args, cwd=cwd, env=env, text=True, encoding='utf-8').strip()
@@ -49,9 +51,9 @@ assert output('git', 'rev-parse', 'HEAD', cwd=sources) == source_sha
 assert output('git', 'status', '--porcelain', cwd=sources) == ''
 assert output('git', 'rev-parse', 'HEAD', cwd=formal) == '9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 assert output('git', 'rev-parse', 'HEAD', cwd=formal / '.lake/packages/mathlib') == '0df444a360eaa60ab8c11dca51a86af692955474'
-version = output(str(bin_dir/'lean.exe'), '--version', cwd=formal)
+version = output(str(lean), '--version', cwd=formal)
 assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
-paths = output(str(bin_dir/'lake.exe'), 'env', sys.executable, '-I', '-c',
+paths = output(str(lake), 'env', sys.executable, '-I', '-c',
                "import os; print(os.environ['LEAN_PATH'])", cwd=formal)
 env['LEAN_PATH'] = os.pathsep.join([str(oleans), *(str((formal/p).resolve()) for p in paths.split(os.pathsep) if p)])
 manifest = {}
@@ -86,7 +88,7 @@ for name in order:
         record(name,dict(module=name,accepted=False,failed_imports=failed))
         continue
     src = modules/(name+'.lean')
-    args = [str(bin_dir/'lean.exe'), '-j2', '--root=.', '-DwarningAsError=true','-DautoImplicit=false',
+    args = [str(lean), '-j2', '--root=.', '-DwarningAsError=true','-DautoImplicit=false',
             '-o',str(oleans/(name+'.olean')),src.name]
     now=time.monotonic()
     try:
@@ -104,7 +106,7 @@ for name, terms in audits.items():
     audit_path=result/('Audit'+name+'.lean')
     audit_path.write_text('import '+name+'\nset_option pp.fullNames true\n'+
                           ''.join('#print axioms '+term+'\n' for term in terms), encoding='utf-8')
-    args=[str(bin_dir/'lean.exe'),'-j2','--root=.','-DwarningAsError=true',audit_path.name]
+    args=[str(lean),'-j2','--root=.','-DwarningAsError=true',audit_path.name]
     proc=subprocess.run(args,cwd=result,env=env,capture_output=True,text=True,encoding='utf-8',timeout=500)
     log=proc.stdout+proc.stderr
     marks={}
