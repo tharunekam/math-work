@@ -60,8 +60,9 @@ def visit(name):
     ordered.append((name, path))
 
 visit("TwoUnmatched")
+visit("NearPerfectConcyclic")
 targets = {"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectBudget", "NearPerfectCenter", "NearPerfectMatching",
-           "TwoUnmatchedBudget", "TwoUnmatched"}
+           "TwoUnmatchedBudget", "TwoUnmatched", "NearPerfectConcyclic"}
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
 records = []
@@ -93,4 +94,4 @@ for name, path in ordered:
         if "warning:" in check.stdout:
             raise ValueError(f"warnings in {name}")
         shutil.copyfile(dest, receipts / dest.name)
-print("floor_half_matching and two_unmatched_few_diameters: all declarations passed", flush=True)
+print("floor_half_matching, two_unmatched_sparse_internal, and two_unmatched_concyclic: all declarations passed", flush=True)

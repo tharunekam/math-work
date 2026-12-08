@@ -11,18 +11,18 @@ open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 open Erdos132.ScarceColourCover (Plane spectrum)
 open Erdos132.PinnedIncidences (edges twice_multiplicity)
 
-/-- Adding just a center cannot create any new pair at a non-spoke hue. -/
-private theorem rare_off_spoke {S T : Finset Plane} {X : Plane} {D R c : ℝ}
-    (sub : T⊆S) (split : ∀ z∈S, z∈T ∨ z=X) (radius : ∀ p∈T, dist p X=R)
+/-- Deleting one site preserves the multiplicity of a hue absent from all of its spokes. -/
+theorem rare_of_absent_spokes {S T : Finset Plane} {X : Plane} {D c : ℝ}
+    (sub : T⊆S) (split : ∀ z∈S, z∈T ∨ z=X) (absent : ∀ p∈T, dist p X≠c)
     (covered : ∀ p∈T, ∃ q∈T, dist p q=D) (cap : ∀ p∈T, ∀ q∈T, dist p q≤D)
-    (inS : c∈spectrum S) (different : c≠R) : c∈rareDistances S := by
+    (inS : c∈spectrum S) : c∈rareDistances S := by
   classical
   have endpoint (p q : Plane) (pS : p∈S) (qS : q∈S) (ne : p≠q) (rad : dist p q=c) : p∈T := by
     rcases split p pS with pt|px
     · exact pt
     · subst p
       rcases split q qS with qt|qx
-      · exact (different (rad.symm.trans ((dist_comm X q).trans (radius q qt)))).elim
+      · exact (absent q qt ((dist_comm q X).trans rad)).elim
       · exact (ne qx.symm).elim
   have edgeSub : edges S c ⊆ edges T c := by
     intro e he
@@ -37,7 +37,7 @@ private theorem rare_off_spoke {S T : Finset Plane} {X : Plane} {D R c : ℝ}
   have rareT : c∈rareDistances T := by rw [Erdos132.DiametralSites.rare_eq_spectrum cap covered]; exact inT
   have low := (Finset.mem_filter.mp rareT).2.2
   have twice := Finset.card_le_card edgeSub
-  rw [twice_multiplicity,twice_multiplicity] at twice
+  rw [twice_multiplicity S c,twice_multiplicity T c] at twice
   have cards := Finset.card_le_card sub
   exact Finset.mem_filter.mpr ⟨inS,Erdos132.CollinearRare.realized_pos inS,by omega⟩
 
@@ -96,7 +96,7 @@ theorem odd_matching_large (S : Finset Plane) (m : ℕ) (many : 5≤m) (size : S
       omega
     obtain ⟨c,hc,cr⟩ := alt
     obtain ⟨cd,old⟩ := Finset.mem_erase.mp hc
-    have rc := rare_off_spoke sub split (fun p hp => center.symm ▸ circle p hp) tcovered tcap old cr
+    have rc := rare_of_absent_spokes sub split (fun p hp hit => cr (hit.symm.trans (center.symm ▸ circle p hp))) tcovered tcap old
     have ne : a (i,false) ≠ a (i,true) := fun eq => Bool.false_ne_true (congrArg Prod.snd (a.injective eq))
     have rd : D∈rareDistances S := Finset.mem_filter.mpr ⟨Finset.mem_image.mpr
       ⟨(a (i,false),a (i,true)),Finset.mem_offDiag.mpr ⟨inside _,inside _,ne⟩,pairs i⟩,
@@ -125,6 +125,7 @@ theorem floor_half_matching (S : Finset Plane) (many : 5≤S.card) (D : ℝ)
   · exact odd_matching S _ (by omega) many D a inside pairs upper
 
 end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.rare_of_absent_spokes
 #print axioms Erdos132.NearPerfectMatching.odd_matching_large
 #print axioms Erdos132.NearPerfectMatching.odd_matching
 #print axioms Erdos132.NearPerfectMatching.floor_half_matching

@@ -1,0 +1,128 @@
+import NearPerfectMatching
+import TwoUnmatchedBudget
+
+noncomputable section
+namespace Erdos132.NearPerfectMatching
+open Finset
+open scoped Classical
+open OMA.S_erdos_132 (rareDistances)
+open Erdos132.ScarceColourCover (Plane spectrum)
+
+/-- A circle containing more than twice as many core sites as there are short
+    distances must be centered at every site without a diameter partner. -/
+theorem uncovered_is_center {S T : Finset Plane} {D R : ℝ} {O : Plane}
+    (sub : T⊆S) (circle : ∀ p∈T, dist p O=R) (covered : ∀ p∈T, ∃ q∈T, dist p q=D)
+    (many : 2*((spectrum S).erase D).card<T.card)
+    (x : Plane) (xs : x∈S) (none : ∀ q∈S, dist x q≠D) : x=O := by
+  classical
+  by_contra outside
+  let B := (spectrum S).erase D
+  let squared := B.image (fun c : ℝ => c^2)
+  have xt : x∉T := by
+    intro h
+    obtain ⟨q,hq,d⟩ := covered x h
+    exact none q (sub hq) d
+  have spoke (p : Plane) (pt : p∈T) : dist p x^2∈squared := by
+    have ne : p≠x := fun eq => xt (eq ▸ pt)
+    have distance : dist p x∈B := Finset.mem_erase.mpr
+      ⟨fun eq => none p (sub pt) ((dist_comm x p).trans eq),
+       Finset.mem_image.mpr ⟨(p,x),Finset.mem_offDiag.mpr ⟨sub pt,xs,ne⟩,rfl⟩⟩
+    exact Finset.mem_image_of_mem _ distance
+  have cap := Erdos132.NearPerfectGeometry.circle_palette_capacity T O x R squared outside circle spoke
+  have lim : squared.card≤B.card := Finset.card_image_le
+  change 2*B.card<T.card at many
+  omega
+
+/-- Two unmatched sites force the canonical rare-distance conclusion if the matched
+    endpoints are concyclic. Their circle is allowed any center and radius, and
+    the graph may have arbitrarily many other diameter edges. -/
+theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m) (size : S.card=2*m+2)
+    (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D)
+    (O : Plane) (R : ℝ) (circle : ∀ p∈ends a, dist p O=R) :
+    2≤(rareDistances S).card := by
+  classical
+  by_contra! fail
+  have scarce : (rareDistances S).card≤1 := by omega
+  obtain ⟨budget,_,dp⟩ := two_extra_budget (by omega) size D a inside pairs upper scarce
+  let T := ends a
+  let B := (spectrum S).erase D
+  have sub : T⊆S := ends_subset inside
+  have tsize : T.card=2*m := ends_card a
+  have bsize : B.card=m-1 := budget
+  have tcovered : ∀ p∈T, ∃ q∈T, dist p q=D := covered_ends pairs
+  have strict : 2*B.card<T.card := by omega
+  by_cases all : ∀ x∈S, ∃ y∈S, dist x y=D
+  · have low := Erdos132.DiametralSites.linear_bound upper all
+    omega
+  push_neg at all
+  obtain ⟨X,xS,none⟩ := all
+  have xO := uncovered_is_center sub circle tcovered strict X xS none
+  have xT : X∉T := by
+    intro h
+    obtain ⟨q,hq,hit⟩ := tcovered X h
+    exact none q (sub hq) hit
+  let U := S.erase X
+  have uS : U⊆S := Finset.erase_subset _ _
+  have ucovered (z : Plane) (zu : z∈U) : ∃ v∈U, dist z v=D := by
+    obtain ⟨nz,zS⟩ := Finset.mem_erase.mp zu
+    have has : ∃ v∈S, dist z v=D := by
+      by_contra! no
+      exact nz ((uncovered_is_center sub circle tcovered strict z zS no).trans xO.symm)
+    obtain ⟨v,vs,edge⟩ := has
+    have nv : v≠X := by
+      rintro rfl
+      exact none z zS ((dist_comm _ _).trans edge)
+    exact ⟨v,Finset.mem_erase.mpr ⟨nv,vs⟩,edge⟩
+  have xdiff : X∈S\T := Finset.mem_sdiff.mpr ⟨xS,xT⟩
+  have unique : ((S\T).erase X).card=1 := by
+    rw [Finset.card_erase_of_mem xdiff,Finset.card_sdiff_of_subset sub,size,tsize]
+    omega
+  obtain ⟨Y,one⟩ := Finset.card_eq_one.mp unique
+  have alt : ∃ c∈B, c∉({R,dist Y X} : Finset ℝ) := by
+    by_contra! every
+    have subset : B⊆{R,dist Y X} := fun c hc => every c hc
+    have low := (Finset.card_le_card subset).trans Finset.card_le_two
+    omega
+  obtain ⟨c,hc,other⟩ := alt
+  obtain ⟨cd,old⟩ := Finset.mem_erase.mp hc
+  have missing (p : Plane) (pu : p∈U) : dist p X≠c := by
+    obtain ⟨px,pS⟩ := Finset.mem_erase.mp pu
+    intro hit
+    apply other
+    by_cases pt : p∈T
+    · apply Finset.mem_insert.mpr
+      left
+      exact hit.symm.trans (xO.symm ▸ circle p pt)
+    · have pother : p∈(S\T).erase X := Finset.mem_erase.mpr ⟨px,Finset.mem_sdiff.mpr ⟨pS,pt⟩⟩
+      rw [one,Finset.mem_singleton] at pother
+      exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (by simpa only [pother] using hit.symm)))
+  have split (z : Plane) (zs : z∈S) : z∈U ∨ z=X := by
+    by_cases eq : z=X
+    · exact Or.inr eq
+    · exact Or.inl (Finset.mem_erase.mpr ⟨eq,zs⟩)
+  have rc := rare_of_absent_spokes uS split missing ucovered
+    (fun p hp q hq => upper p (uS hp) q (uS hq)) old
+  let i : Fin m := ⟨0,by omega⟩
+  have ne : a (i,false)≠a (i,true) := fun eq => Bool.false_ne_true (congrArg Prod.snd (a.injective eq))
+  have rd : D∈rareDistances S := Finset.mem_filter.mpr ⟨Finset.mem_image.mpr
+    ⟨(a (i,false),a (i,true)),Finset.mem_offDiag.mpr ⟨inside _,inside _,ne⟩,pairs i⟩,dp,
+    Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges S D dp upper)⟩
+  exact cd ((Finset.card_le_one.mp scarce) c rc D rd)
+
+theorem two_unmatched_concyclic (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2) (many : 5≤S.card)
+    (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D)
+    (O : Plane) (R : ℝ) (circle : ∀ p∈ends a, dist p O=R) : 2≤(rareDistances S).card := by
+  by_cases large : 5≤m
+  · exact two_unmatched_concyclic_large S m large size D a inside pairs upper O R circle
+  by_cases small : S.card≤8
+  · exact Erdos132.SmallCardinalities.five_through_eight S many small
+  · exact (Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)).2
+
+end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.uncovered_is_center
+#print axioms Erdos132.NearPerfectMatching.two_unmatched_concyclic_large
+#print axioms Erdos132.NearPerfectMatching.two_unmatched_concyclic
