@@ -1,0 +1,4 @@
+#include <gmpxx.h>
+#include <iostream>
+using namespace std;
+int main(){mpz_class Q,b;while(cin>>Q>>b){unsigned v=mpz_scan1(Q.get_mpz_t(),0);mpz_class q=Q>>v;bool found=false;unsigned long tried=0;for(unsigned extra:{12,16,20}){unsigned e=max(v,(unsigned)mpz_sizeinbase(q.get_mpz_t(),2)+extra);mpz_class pow2=mpz_class(1)<<e,inv,k,m; if(!mpz_invert(inv.get_mpz_t(),pow2.get_mpz_t(),q.get_mpz_t()))return 1;k=((b-1)*inv)%q;if(k%2==0)k+=q;for(;k<pow2;k+=2*q){++tried;m=k*pow2+1;if(mpz_probab_prime_p(m.get_mpz_t(),10)==0)continue;mpz_class power,ex=(m-1)/2;for(unsigned a=2;a<1000;++a){mpz_class base=a;if(mpz_jacobi(base.get_mpz_t(),m.get_mpz_t())!=-1)continue;mpz_powm(power.get_mpz_t(),base.get_mpz_t(),ex.get_mpz_t(),m.get_mpz_t());if(power==m-1){cout<<e<<" "<<k<<" "<<a<<" "<<tried<<endl;found=true;}break;}if(found)break;}if(found)break;}if(!found){cout<<"FAIL "<<tried<<endl;return 2;}}}
