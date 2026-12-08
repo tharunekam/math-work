@@ -1,0 +1,76 @@
+name: Verify six pinned sparse rank declarations on Windows
+on:
+  push:
+    branches: [research/math-fleet/w16]
+    paths: ['.github/workflows/w16-peer-sparse-rank.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: peer
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w16/peer/Erdos601/least-sparse-rank
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          ref: dea36040a4538cf6fe5c565bbecf2749ec68cdc5
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w852
+            research/lefttosolve/erdos-601
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 52009956837f8ded82f9617c63135d1970e70f92
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the official Lean 4.33.1 Windows release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+      - name: Restore exact Mathlib and the genuine Erdős 601 source
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build +FormalConjecturesUtil
+          mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems
+          lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean
+      - name: Check the original sources and the pointwise least rank
+        run: python -I -u peer/research/math-fleet/workers/w16/peer/Erdos601/least-sparse-rank/verify-windows.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sparse-ranks-windows-${{ github.sha }}
+          path: results/
