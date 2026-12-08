@@ -1,0 +1,72 @@
+name: Erdős 19 pencil incidence bounds
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths:
+      - research/math-fleet/workers/w9061632/formal/PencilBounds.lean
+      - .github/workflows/w9061632-pencil-bounds.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: sources
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061632/formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Bind source and release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C sources rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C mathlib rev-parse HEAD | tee result/mathlib-head
+          test "$(cat result/mathlib-head)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          printf '%s\n' "$GITHUB_SHA" >result/source-head
+          cp sources/research/math-fleet/workers/w9061632/formal/PencilBounds.lean mathlib/
+          (cd mathlib && sha256sum PencilBounds.lean) >result/source.sha256
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl --fail --location --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$archive"
+          printf '%s  %s\n' f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >>"$GITHUB_PATH"
+      - name: Restore the pinned finite-set import closures
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lean --version | tee ../result/lean-version
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version
+          lake exe cache get Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean Mathlib/Data/Finset/Card.lean Mathlib/Data/Finset/Lattice/Union.lean
+      - name: Elaborate and check the axiom report
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o PencilBounds.olean PencilBounds.lean | tee ../result/lean.log
+          test -s PencilBounds.olean
+          sha256sum PencilBounds.olean >../result/object.sha256
+          python - <<'PY'
+          import json, pathlib
+          messages = [json.loads(x) for x in pathlib.Path("../result/lean.log").read_text().splitlines()]
+          for name in ["pencil_crossing", "pencil_union", "two_transversals_bound", "six_incidence_budget", "no_low_multiplicity"]:
+              label = "'E19Pencil." + name + "' depends on axioms: "
+              rows = [m["data"].removeprefix(label) for m in messages if m.get("data", "").startswith(label)]
+              empty = any(m.get("data", "") == "'E19Pencil." + name + "' does not depend on any axioms" for m in messages)
+              assert empty or len(rows) == 1 and set(rows[0].strip("[]").split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, rows
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061632-pencil-bounds-${{ github.sha }}
+          path: result/
+          retention-days: 30
