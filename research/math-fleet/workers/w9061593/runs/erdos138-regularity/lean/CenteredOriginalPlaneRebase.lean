@@ -51,7 +51,10 @@ theorem centered_original_plane_rebase {p P W H J : ℕ} [NeZero P]
     have e (i : Fin 2) := congrArg (fun x : Fin 2 → ZMod P => (x i).val) eq
     have u := e 0
     have v := e 1
-    simp only [vals,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.head_cons] at u v
+    change ((centeredOriginalPlaneIndex (P:=P) J z) 0).val=((centeredOriginalPlaneIndex (P:=P) J t) 0).val at u
+    change ((centeredOriginalPlaneIndex (P:=P) J z) 1).val=((centeredOriginalPlaneIndex (P:=P) J t) 1).val at v
+    rw [vals z 0,vals t 0] at u
+    rw [vals z 1,vals t 1] at v
     exact Prod.ext (Fin.ext (Nat.add_left_cancel u)) (Fin.ext (Nat.add_left_cancel v))
   have bounds (x) (hx : x ∈ A) (i : Fin 2) : 2*J≤(x i).val ∧ (x i).val<4*J := by
     obtain ⟨z,hz,rfl⟩ := mem_image.mp hx
