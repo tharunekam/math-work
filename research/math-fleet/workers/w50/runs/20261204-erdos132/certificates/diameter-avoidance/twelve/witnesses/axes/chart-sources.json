@@ -1,0 +1,978 @@
+{
+  "targets": [
+    "CappedPhysicalChordMask",
+    "CappedSparseReal"
+  ],
+  "providers": {
+    "canonical": {
+      "repository": "tharunekam/math-work",
+      "commit": "226d2a5d3e680b67ea2c3a18ffacc8b31b426df7"
+    },
+    "own": {
+      "repository": "tharunekam/math-work",
+      "commit": "b164587c5c8b198155731c72548266d4b424ac41"
+    },
+    "upstream": {
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "a70c833f611dce032da1f20f5d94ffe4f0662726"
+    },
+    "legacy": {
+      "repository": "tharunekam/math-work",
+      "commit": "b911e3058a333962266010341efc58c06f80eb45"
+    }
+  },
+  "modules": [
+    {
+      "name": "FourCoefficient",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourCoefficient.lean",
+      "blob": "427a7de2cdf4992706fd968915c08bae086cfa20",
+      "imports": []
+    },
+    {
+      "name": "SpectrumIrreducibility",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumIrreducibility.lean",
+      "blob": "74a18829616a6da8386535d0e474b627447895a1",
+      "imports": []
+    },
+    {
+      "name": "SpectrumFields",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFields.lean",
+      "blob": "8730d10032a5b769d701ad788d7acc227e7afa62",
+      "imports": [
+        "SpectrumIrreducibility"
+      ]
+    },
+    {
+      "name": "FourCoefficientReal",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FourCoefficientReal.lean",
+      "blob": "f61cc5380267e3f036eff13a93bd3c85328ca19c",
+      "imports": [
+        "FourCoefficient",
+        "SpectrumFields"
+      ]
+    },
+    {
+      "name": "SpectrumFieldList",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SpectrumFieldList.lean",
+      "blob": "1c812b1f423407b515b8e427a474703c9e9c1086",
+      "imports": [
+        "SpectrumFields"
+      ]
+    },
+    {
+      "name": "SmallFieldPullback",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SmallFieldPullback.lean",
+      "blob": "a7bd30877cb04c35c04ad221ebf8106c59271508",
+      "imports": [
+        "FourCoefficientReal",
+        "SpectrumFieldList"
+      ]
+    },
+    {
+      "name": "CappedStarElimination",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedStarElimination.lean",
+      "blob": "c773e78017c56d4a99cb8e3bd8e1e32c89c2a6d4",
+      "imports": [
+        "SmallFieldPullback"
+      ]
+    },
+    {
+      "name": "CappedStarCharts",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedStarCharts.lean",
+      "blob": "223769508e99a88d4485a42b531135091d98082c",
+      "imports": [
+        "CappedStarElimination"
+      ]
+    },
+    {
+      "name": "PlanarGram",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean",
+      "blob": "c325bd25c4885c1a89353f405b9630ff71045c8f",
+      "imports": []
+    },
+    {
+      "name": "OMAStatements.S_erdos_132",
+      "provider": "upstream",
+      "path": "statements/erdos-132.lean",
+      "blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+      "imports": []
+    },
+    {
+      "name": "FieldCoreContext",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCoreContext.lean",
+      "blob": "b1c49be2a9d2c5749dc83192a0660f3391ef041c",
+      "imports": [
+        "PlanarGram",
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "ReflectedSparseCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseCore.lean",
+      "blob": "78f6eafded4913a09515bd309c43e5085f991756",
+      "imports": []
+    },
+    {
+      "name": "ReflectedSparseSoundness",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedSparseSoundness.lean",
+      "blob": "1302ed6716fd3503b569d291ce762ca1d67bdae2",
+      "imports": [
+        "ReflectedSparseCore"
+      ]
+    },
+    {
+      "name": "ReflectedGramCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramCore.lean",
+      "blob": "eaedfcd5045d582dc34d86c345b96c0f9df775c2",
+      "imports": [
+        "ReflectedSparseCore"
+      ]
+    },
+    {
+      "name": "MixedGram",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean",
+      "blob": "114d5edce97496d3e89776ae52796f31b77c3ae4",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "PatternSoundness",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean",
+      "blob": "6517f828cc30445a337da841d90d8853a0870be7",
+      "imports": [
+        "MixedGram"
+      ]
+    },
+    {
+      "name": "ReflectedGramSoundness",
+      "provider": "legacy",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReflectedGramSoundness.lean",
+      "blob": "ecbaf3ae5f08716db7514b0b1de3dca6be298583",
+      "imports": [
+        "ReflectedSparseSoundness",
+        "ReflectedGramCore",
+        "PatternSoundness"
+      ]
+    },
+    {
+      "name": "CappedElevenBasics",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedElevenBasics.lean",
+      "blob": "d32f6e7a38ddee721fcef2e5cc6e1970139fde01",
+      "imports": [
+        "FieldCoreContext",
+        "ReflectedGramSoundness"
+      ]
+    },
+    {
+      "name": "Heptagon5483",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/Heptagon5483.lean",
+      "blob": "f58649cc5bf8a97a7099cd9863d43b94d5157839",
+      "imports": [
+        "PatternSoundness",
+        "ReflectedGramCore"
+      ]
+    },
+    {
+      "name": "CappedHeptagon5483",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedHeptagon5483.lean",
+      "blob": "de93a542598312f8217deb8424397b52cbb2d82a",
+      "imports": [
+        "CappedElevenBasics",
+        "Heptagon5483"
+      ]
+    },
+    {
+      "name": "TwelveAxialMetric",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TwelveAxialMetric.lean",
+      "blob": "b7f45378eccd22518975465b27e4b61761404efa",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "ThirteenCutCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenCutCore.lean",
+      "blob": "95e6c83e7bfcf9ba885d9b6cb53022094c432d25",
+      "imports": []
+    },
+    {
+      "name": "RhombusPolarization",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/RhombusPolarization.lean",
+      "blob": "5a44d2d95feccda73e96a46d6727c37fe28a6bd3",
+      "imports": [
+        "ThirteenCutCore"
+      ]
+    },
+    {
+      "name": "CoverageCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean",
+      "blob": "9204596855a1eeca87df7d9c4852fc59e2bafe7f",
+      "imports": []
+    },
+    {
+      "name": "CoverageCatalogue",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean",
+      "blob": "70b9214bdf6826e5f0d165ff8e913e40c2580aff",
+      "imports": []
+    },
+    {
+      "name": "FieldCatalogueWords",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCatalogueWords.lean",
+      "blob": "c8359c82486cf914370a5d7e39d0a890de0b6827",
+      "imports": [
+        "CoverageCore",
+        "CoverageCatalogue",
+        "ReflectedGramCore"
+      ]
+    },
+    {
+      "name": "NineSpectrumCore",
+      "provider": "legacy",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective/NineSpectrumCore.lean",
+      "blob": "107d98c963993189951a32d71590b8c7c266b0fc",
+      "imports": [
+        "ReflectedGramCore"
+      ]
+    },
+    {
+      "name": "SpectrumDimensions",
+      "provider": "legacy",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective/SpectrumDimensions.lean",
+      "blob": "eaa8d2bf1fcfed91e84cc118be552e857438207f",
+      "imports": [
+        "NineSpectrumCore"
+      ]
+    },
+    {
+      "name": "FieldSpoke",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpoke.lean",
+      "blob": "53d5c82ebeb55e2ede948dab6b3e1ed6da557cea",
+      "imports": [
+        "FourCoefficient"
+      ]
+    },
+    {
+      "name": "FieldReparam",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparam.lean",
+      "blob": "83479a61eebf3dc749ba2dbe7f648579ba14841a",
+      "imports": []
+    },
+    {
+      "name": "FieldReparamMatch",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparamMatch.lean",
+      "blob": "e543eaf199d0c4b0787b4e692635c8da2d037949",
+      "imports": [
+        "FieldSpoke",
+        "FieldReparam"
+      ]
+    },
+    {
+      "name": "FieldPrimitive",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPrimitive.lean",
+      "blob": "918368ae49b52993162c37da4b152e15215ec2f7",
+      "imports": [
+        "FieldReparamMatch"
+      ]
+    },
+    {
+      "name": "FieldGramBinding",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldGramBinding.lean",
+      "blob": "fd1499ddc9fed5a7f842f69ecb86c42eb8f50bda",
+      "imports": [
+        "SpectrumDimensions",
+        "FieldPrimitive"
+      ]
+    },
+    {
+      "name": "FieldReparamReal",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparamReal.lean",
+      "blob": "52e654ed5cd25e61307fa3ece6991c5c81f7ce39",
+      "imports": [
+        "FieldReparam"
+      ]
+    },
+    {
+      "name": "FieldSpokeRecognition",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeRecognition.lean",
+      "blob": "28cde2a55ffda2c5ece22678854c246756ca305a",
+      "imports": [
+        "FieldSpoke"
+      ]
+    },
+    {
+      "name": "FieldSpokeReal",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeReal.lean",
+      "blob": "eb47cbac73fe7e6990644bca465a49875fd0a115",
+      "imports": [
+        "SmallFieldPullback",
+        "FieldSpokeRecognition"
+      ]
+    },
+    {
+      "name": "FieldSpokeGroups",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeGroups.lean",
+      "blob": "85f22f049d5e9d3a48cc45c7c17844622776ddf2",
+      "imports": [
+        "FieldSpokeReal"
+      ]
+    },
+    {
+      "name": "FieldSpokeFamily",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeFamily.lean",
+      "blob": "333328a23c6031b440c7c5ed64c69d5f6da40bf8",
+      "imports": [
+        "FieldSpokeGroups"
+      ]
+    },
+    {
+      "name": "FieldSpokePlane",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlane.lean",
+      "blob": "a01a874f372acb14d1a46c97af93246ad71f180a",
+      "imports": [
+        "FieldSpokeFamily",
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneRows",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneRows.lean",
+      "blob": "ba7577ea254f2910d4ec5dcbe538f53158948409",
+      "imports": [
+        "FieldSpokePlane"
+      ]
+    },
+    {
+      "name": "FieldReparamRoot",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldReparamRoot.lean",
+      "blob": "5802b20dd443d434280f9b5f848c1b51c156ad19",
+      "imports": [
+        "FieldReparamReal",
+        "FieldReparamMatch",
+        "FieldSpokePlaneRows"
+      ]
+    },
+    {
+      "name": "FieldPrimitiveReal",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPrimitiveReal.lean",
+      "blob": "ec1ded924c5d3521e6c62fdc326db86482d5dcce",
+      "imports": [
+        "FieldPrimitive",
+        "FieldReparamRoot"
+      ]
+    },
+    {
+      "name": "FieldHomogeneous",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldHomogeneous.lean",
+      "blob": "31e5a124bead96f869824657b90022cf459f19db",
+      "imports": [
+        "FieldPrimitiveReal"
+      ]
+    },
+    {
+      "name": "FieldQuota",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuota.lean",
+      "blob": "b04d7a90ae2743394f0f27641b0e97364cbb9427",
+      "imports": []
+    },
+    {
+      "name": "FieldPairIndices",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPairIndices.lean",
+      "blob": "f7b3dcbef6915de07df67dc0bdbbf5eed3f0668e",
+      "imports": [
+        "FieldQuota",
+        "FieldSpoke"
+      ]
+    },
+    {
+      "name": "FieldPrimitivePlane",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldPrimitivePlane.lean",
+      "blob": "bc5ddad65503c8957accd748f14d97007e5ed026",
+      "imports": [
+        "FieldHomogeneous",
+        "FieldPairIndices"
+      ]
+    },
+    {
+      "name": "FieldHomogeneousCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldHomogeneousCore.lean",
+      "blob": "99f10c71417ce0ad3c52d02f9da913c11c0206d8",
+      "imports": [
+        "FieldPrimitivePlane"
+      ]
+    },
+    {
+      "name": "SpectrumGeometry",
+      "provider": "legacy",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective/SpectrumGeometry.lean",
+      "blob": "52de8d9dd9814c8939edad49848248f45a78d12f",
+      "imports": [
+        "SpectrumDimensions",
+        "ReflectedGramSoundness"
+      ]
+    },
+    {
+      "name": "FieldGramBindingReal",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldGramBindingReal.lean",
+      "blob": "5d7accbc445d48e07570535b95c510b515788f99",
+      "imports": [
+        "FieldGramBinding",
+        "FieldHomogeneousCore",
+        "SpectrumGeometry"
+      ]
+    },
+    {
+      "name": "FieldGramPhysical",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldGramPhysical.lean",
+      "blob": "c6969ee7deee573bd95506ff069bfdfe0edc60a2",
+      "imports": [
+        "FieldGramBindingReal"
+      ]
+    },
+    {
+      "name": "FieldGramNormalized",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldGramNormalized.lean",
+      "blob": "aa93937bf9ebabb8dcf29aa1f42e7c460810be75",
+      "imports": [
+        "FieldGramPhysical"
+      ]
+    },
+    {
+      "name": "FieldTables",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTables.lean",
+      "blob": "c98ad56a633d6ce8df438f29e3f10af8e71d1294",
+      "imports": [
+        "FieldSpoke",
+        "FieldQuota"
+      ]
+    },
+    {
+      "name": "ExtensionAnchors",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionAnchors.lean",
+      "blob": "73c3a1e4c5542755c5623b0c51dc90e73dc8627f",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "FieldQuotaSites",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaSites.lean",
+      "blob": "814d0d7a7f7f08566c03d08a09c663f9541435d6",
+      "imports": [
+        "FieldQuota",
+        "ExtensionAnchors"
+      ]
+    },
+    {
+      "name": "FieldQuotaGeometry",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaGeometry.lean",
+      "blob": "08938d88b07d6582963a1723ec436cde39311d20",
+      "imports": [
+        "FieldQuotaSites"
+      ]
+    },
+    {
+      "name": "FieldQuotaCounts",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaCounts.lean",
+      "blob": "f220cf26b568afce527beacb5c215c32349a9261",
+      "imports": [
+        "FieldQuotaGeometry"
+      ]
+    },
+    {
+      "name": "FieldTablesReal",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesReal.lean",
+      "blob": "003cb7d1aee38d041b47d9a382382ddef7642b45",
+      "imports": [
+        "FieldTables",
+        "FieldSpokeFamily",
+        "FieldQuotaCounts"
+      ]
+    },
+    {
+      "name": "FieldTablesPalette",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesPalette.lean",
+      "blob": "ecd5fc87cffed0f4327aa7dac879ef5f2df41927",
+      "imports": [
+        "FieldTablesReal"
+      ]
+    },
+    {
+      "name": "FieldTablesDiameter",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesDiameter.lean",
+      "blob": "560f7f3056fb60a2f930a2807acfdd6b60871f8c",
+      "imports": [
+        "FieldTablesPalette",
+        "FieldQuotaGeometry"
+      ]
+    },
+    {
+      "name": "FieldSpoke5434",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpoke5434.lean",
+      "blob": "9af6cc2e5e179af9730a2b25b7ef0765db367feb",
+      "imports": [
+        "ExtensionAnchors"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneIdentify",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneIdentify.lean",
+      "blob": "53223761b8aa318f2adfad22a3b8ce55d9cae172",
+      "imports": [
+        "FieldSpokePlaneRows"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneWord",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneWord.lean",
+      "blob": "a17138fa664141beae393e6e927bbb1e9b792532",
+      "imports": [
+        "FieldSpokePlaneIdentify"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneTrial",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneTrial.lean",
+      "blob": "de1793c86d0e8dac684a501f34c456b79421465d",
+      "imports": [
+        "FieldSpokePlaneWord"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneOld",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneOld.lean",
+      "blob": "d784bd5bcdda64184511da5d41faed4a30856158",
+      "imports": [
+        "FieldSpokePlaneTrial"
+      ]
+    },
+    {
+      "name": "FieldSpokeAnchorCover",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokeAnchorCover.lean",
+      "blob": "51b40afb18d377143be2a5014eb9ad0ee599bde7",
+      "imports": [
+        "FieldSpoke"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneCover",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneCover.lean",
+      "blob": "a343d9fd6e6cee793fd52aa0eb63f19528d32504",
+      "imports": [
+        "FieldSpokePlaneOld",
+        "FieldSpokeAnchorCover",
+        "ExtensionAnchors"
+      ]
+    },
+    {
+      "name": "FieldSpokePlaneComplete",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldSpokePlaneComplete.lean",
+      "blob": "971c36bbf5cbfc46605953561d67292d49cc038f",
+      "imports": [
+        "FieldSpoke5434",
+        "FieldSpokePlaneCover"
+      ]
+    },
+    {
+      "name": "FieldTablesPhysical",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesPhysical.lean",
+      "blob": "02129e274b455e8cf3a37cb70076dfa06b278b93",
+      "imports": [
+        "FieldTablesDiameter",
+        "FieldSpokePlaneComplete"
+      ]
+    },
+    {
+      "name": "FieldTablesDecode",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesDecode.lean",
+      "blob": "54886c716e63bcec6e3f587c19793b891d4b4c57",
+      "imports": [
+        "FieldTablesPhysical"
+      ]
+    },
+    {
+      "name": "FieldTablesMeasured",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesMeasured.lean",
+      "blob": "43bf05b98d0f52aedffd6a8eeed731811b293c3e",
+      "imports": [
+        "FieldTablesDecode"
+      ]
+    },
+    {
+      "name": "NormalizedFieldList",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NormalizedFieldList.lean",
+      "blob": "f2e805d16329795ee7c4284930ca25b42e646c4f",
+      "imports": [
+        "SmallFieldPullback"
+      ]
+    },
+    {
+      "name": "FieldRegisteredData",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRegisteredData.lean",
+      "blob": "346fb000c8e9990cafa73b74ff538926242dba0b",
+      "imports": [
+        "FieldSpokeAnchorCover",
+        "FieldTables",
+        "NormalizedFieldList"
+      ]
+    },
+    {
+      "name": "FieldQuotaEnumerated",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaEnumerated.lean",
+      "blob": "ffb965e66cf96d560062ce15f2ac2c97e54ec100",
+      "imports": [
+        "FieldQuotaCounts"
+      ]
+    },
+    {
+      "name": "FieldQuotaPhysicalPairs",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaPhysicalPairs.lean",
+      "blob": "9425efdc078270c1ef29cad9ce0f80d6ce8975a1",
+      "imports": [
+        "FieldQuotaEnumerated",
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "name": "FieldRegisteredGeometry",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRegisteredGeometry.lean",
+      "blob": "cf397c945620c276ca6cbb8a20eafa5c1c7cde85",
+      "imports": [
+        "FieldTablesMeasured",
+        "FieldRegisteredData",
+        "FieldQuotaPhysicalPairs"
+      ]
+    },
+    {
+      "name": "FieldTablesLabels",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesLabels.lean",
+      "blob": "8b91d4c098615bf26b01f24acc73dc83e4be8987",
+      "imports": [
+        "FieldTablesDecode",
+        "FieldPairIndices"
+      ]
+    },
+    {
+      "name": "FieldTablesCorePairs",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesCorePairs.lean",
+      "blob": "0b3b3a4c71c568242cc1b78607133e5924b451d2",
+      "imports": [
+        "FieldTablesLabels",
+        "FieldQuotaEnumerated"
+      ]
+    },
+    {
+      "name": "FieldTablesPrefix",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesPrefix.lean",
+      "blob": "9788f170475d505db83c1ae2a0b5297fc6c1bc55",
+      "imports": [
+        "FieldTablesCorePairs"
+      ]
+    },
+    {
+      "name": "FieldQuotaOrient",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldQuotaOrient.lean",
+      "blob": "14e72f73d2413f1ba3bb6259f419ce956f3b3e71",
+      "imports": [
+        "FieldQuotaPhysicalPairs"
+      ]
+    },
+    {
+      "name": "FieldTablesSplit",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldTablesSplit.lean",
+      "blob": "2ee0d4ca7bda1d92a0d17f4033b3c488bea47eef",
+      "imports": [
+        "FieldTablesPrefix",
+        "FieldQuotaOrient"
+      ]
+    },
+    {
+      "name": "FieldRegisteredActual",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRegisteredActual.lean",
+      "blob": "cce97e2787a57c9a85c5356c9bae22daec19879d",
+      "imports": [
+        "FieldRegisteredGeometry",
+        "FieldTablesSplit"
+      ]
+    },
+    {
+      "name": "FieldFivePhysical",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldFivePhysical.lean",
+      "blob": "ea04c5037f0897379a84448663ecfb0234eed753",
+      "imports": [
+        "FieldGramNormalized",
+        "FieldRegisteredActual"
+      ]
+    },
+    {
+      "name": "FieldMaximalCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldMaximalCore.lean",
+      "blob": "ec924a1fdbf54833acefd2c9e080b7b9160bb106",
+      "imports": [
+        "FieldFivePhysical",
+        "FieldCoreContext"
+      ]
+    },
+    {
+      "name": "FieldRootExcluded",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldRootExcluded.lean",
+      "blob": "91094ec71682f28a1711d0161333582f2b997e7e",
+      "imports": [
+        "FieldMaximalCore",
+        "FieldGramNormalized"
+      ]
+    },
+    {
+      "name": "FieldExceptionalRechart",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldExceptionalRechart.lean",
+      "blob": "b8d74b4fdaceae9f95887843a6a6280e7feacea6",
+      "imports": [
+        "FieldRootExcluded"
+      ]
+    },
+    {
+      "name": "FieldMaximumCore",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldMaximumCore.lean",
+      "blob": "5ab8ed2b05dbf0d9e63a94b345b5c749b9fc7302",
+      "imports": [
+        "FieldCoreContext"
+      ]
+    },
+    {
+      "name": "PatternRestriction",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean",
+      "blob": "d6694676f429410b374bea40809198f63d64875c",
+      "imports": [
+        "PatternSoundness"
+      ]
+    },
+    {
+      "name": "FieldCatalogueEmbedding",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldCatalogueEmbedding.lean",
+      "blob": "452765e446aa2c80d545c57723bbcfd3c9d95507",
+      "imports": [
+        "FieldCatalogueWords",
+        "FieldExceptionalRechart",
+        "FieldMaximumCore",
+        "PatternRestriction"
+      ]
+    },
+    {
+      "name": "CappedElevenContext",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedElevenContext.lean",
+      "blob": "2d8e067b336f475c5f0ffcc4a161465b4a02b875",
+      "imports": [
+        "FieldCatalogueEmbedding",
+        "CappedElevenBasics"
+      ]
+    },
+    {
+      "name": "FieldExceptionalSignature",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FieldExceptionalSignature.lean",
+      "blob": "4c87d22ccb3359cb892331eea841757a9e1672a9",
+      "imports": []
+    },
+    {
+      "name": "ExceptionalSignatureData",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/exceptional-lean/ExceptionalSignatureData.lean",
+      "blob": "c97d95f714b22b352527e7dce7985a36cdc0962a",
+      "imports": [
+        "FieldExceptionalSignature"
+      ]
+    },
+    {
+      "name": "CappedHexFrame",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedHexFrame.lean",
+      "blob": "50c59e5a1d73a2ee270c0d83ba809a16adf7646b",
+      "imports": [
+        "TwelveAxialMetric",
+        "RhombusPolarization",
+        "CappedElevenContext",
+        "ExceptionalSignatureData"
+      ]
+    },
+    {
+      "name": "Eleven5471Trials",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/Eleven5471Trials.lean",
+      "blob": "8a29490342b2c4ae78de25a0146bcc812a6f5217",
+      "imports": []
+    },
+    {
+      "name": "CappedHexNormalization",
+      "provider": "canonical",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedHexNormalization.lean",
+      "blob": "92ab6cbbe0036a9971f897c24388c9b7865afb5e",
+      "imports": [
+        "CappedHexFrame",
+        "Eleven5471Trials",
+        "CappedStarCharts"
+      ]
+    },
+    {
+      "name": "CappedObserverInputs",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/CappedObserverInputs.lean",
+      "blob": "47232f9ad119cfd5ebc38609c718a16f0d680dfa",
+      "imports": [
+        "CappedStarCharts",
+        "CappedHeptagon5483",
+        "CappedHexNormalization"
+      ]
+    },
+    {
+      "name": "CappedSparseRows",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/CappedSparseRows.lean",
+      "blob": "00a47bb7b37894cfea1eb501545623e9b3fd8390",
+      "imports": [
+        "FourCoefficient"
+      ]
+    },
+    {
+      "name": "CappedAxisMasks",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/CappedAxisMasks.lean",
+      "blob": "c4aedd5508a46f1920f23b4ff2bb0b31fce426c9",
+      "imports": [
+        "CappedSparseRows"
+      ]
+    },
+    {
+      "name": "ObserverChordCriterion",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/ObserverChordCriterion.lean",
+      "blob": "24b9870cb20b033ddebc96fb3d5779ba9fe51a47",
+      "imports": [
+        "PlanarGram"
+      ]
+    },
+    {
+      "name": "CappedPhysicalChordMask",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/CappedPhysicalChordMask.lean",
+      "blob": "77150ba239875b0cc60597bf6e89a5b0ac9357ac",
+      "imports": [
+        "CappedObserverInputs",
+        "CappedAxisMasks",
+        "ObserverChordCriterion"
+      ]
+    },
+    {
+      "name": "CappedSparseCombination",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/CappedSparseCombination.lean",
+      "blob": "e4ebbceca8c4040071857d2d1c5a1a481898974d",
+      "imports": [
+        "CappedSparseRows"
+      ]
+    },
+    {
+      "name": "CappedSparseClosed",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/CappedSparseClosed.lean",
+      "blob": "93517996e475b211936adb5f84fb2aeec2f6f123",
+      "imports": [
+        "CappedSparseRows"
+      ]
+    },
+    {
+      "name": "CappedSparseReal",
+      "provider": "own",
+      "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/CappedSparseReal.lean",
+      "blob": "45277827875b03f5b9ad76cd31d48c80a4832475",
+      "imports": [
+        "CappedSparseCombination",
+        "CappedSparseClosed",
+        "SmallFieldPullback"
+      ]
+    }
+  ]
+}

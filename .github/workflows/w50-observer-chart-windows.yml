@@ -1,0 +1,73 @@
+name: Verify the original measured observer chart without the 72 elimination pages
+on:
+  push:
+    branches: [evidence/w50-capped-kernel-20261208]
+    paths:
+      - .github/workflows/w50-observer-chart-windows.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/grade_locked_chart.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/chart-sources.json
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 350
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          ref: b164587c5c8b198155731c72548266d4b424ac41
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          persist-credentials: false
+          ref: 226d2a5d3e680b67ea2c3a18ffacc8b31b426df7
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: legacy
+          persist-credentials: false
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          persist-credentials: false
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          repository: lefttosolve2/open-math-agents
+          sparse-checkout: statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          persist-credentials: false
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          persist-credentials: false
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Verify all 102 pinned module sources and grade the real observer chart
+        run: python -X utf8 -I harness/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/grade_locked_chart.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-stock-observer-chart-${{ github.run_id }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 30
