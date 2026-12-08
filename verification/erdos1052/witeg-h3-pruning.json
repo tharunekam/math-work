@@ -1,0 +1,37 @@
+{
+  "session": "sess-20261208-0424-f271",
+  "scope": "Supporting lemmas for the registered Erd\u0151s 1052 H3 finite-abundance filter",
+  "source_files": {
+    "lemmas/WitegPruning.lean": {
+      "sha256": "b34af677d07769c3a4b292e4dbfa4dd2481e865417d5d4aeddb4f3fcd9914ca8",
+      "git_blob": "df8f62490e592c534c8690d6d34206a0a7e9b331"
+    }
+  },
+  "official_toolchain": "leanprover/lean4:v4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "environment": "Fresh working directory containing exactly the sources above and the generated Audit.lean. LEAN_PATH contains that directory and the compiled package libraries of the pinned formal-conjectures checkout.",
+  "commands": [
+    {
+      "command": "lean --version",
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o WitegPruning.olean WitegPruning.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true Audit.lean",
+      "exit_code": 0,
+      "stdout": "'WitegPruning.target_times_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruning.factor_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruning.factor_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruning.repeated_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruning.repeated_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegPruning.state_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit": "import WitegPruning\n#print axioms WitegPruning.target_times_fixed\n#print axioms WitegPruning.factor_gt_one\n#print axioms WitegPruning.factor_antitone\n#print axioms WitegPruning.repeated_gt_one\n#print axioms WitegPruning.repeated_le\n#print axioms WitegPruning.state_interval\n",
+  "public_theorems_checked": 6,
+  "registered_child_status": "open"
+}
