@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-08T03:45:00Z",
+    "updated_at": "2026-12-08T04:45:12Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -2716,6 +2716,92 @@
         47776606468
       ],
       "limitations": "No new native execution or independent agent review. Exact upstream root absent; direct upstream repo has no top-level Lean project, formal-conjectures toolchain/manifest independently re-read; checker configuration not yet rechecked."
+    },
+    "production_four_gate": {
+      "status": "CANARY_PASSED_PRODUCTION_ACTIVATION_COMMITTED",
+      "run": 47903773274,
+      "job": 147153564760,
+      "canary_interval": [
+        64,
+        66
+      ],
+      "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "theorem": "W868.NineMasks.JoinCanary.checked_64_66",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "imported_objects": 64,
+      "receipt": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-47903773274-join.log",
+      "artifact_metadata": [
+        {
+          "id": 16133227520,
+          "name": "w868-canary-joined-1",
+          "digest": "sha256:1724c4a2e21b00cfe6f512df7c5e7be20ee70abefed0d8b903dca2aad4e05e49",
+          "size": 1671872,
+          "expired": false
+        },
+        {
+          "id": 16127890940,
+          "name": "w868-canary-left-1",
+          "digest": "sha256:85980ae97943df7f235e21c9677834b58ef88efda44e5313d648c27c8399de49",
+          "size": 1783202,
+          "expired": false
+        },
+        {
+          "id": 16126991042,
+          "name": "w868-canary-right-receipts-1",
+          "digest": "sha256:f0ca7a82b21743cd8692c70b75c7fd1dfd8d78b408c1bb32a3abeecac3a3206d",
+          "size": 49662,
+          "expired": false
+        },
+        {
+          "id": 16126895483,
+          "name": "w868-canary-right-1",
+          "digest": "sha256:40dcf43c1c3bf897dc816da7c41e04aa7cba5e3bb8725fd42dd053b32590cf9b",
+          "size": 1754770,
+          "expired": false
+        },
+        {
+          "id": 16126309161,
+          "name": "w868-canary-left-receipts-1",
+          "digest": "sha256:0259bfc63247356983f57fc7932f1fe9e660bd97579ad7377744e9e47bc6414c",
+          "size": 49687,
+          "expired": false
+        }
+      ],
+      "zip_independently_extracted": false,
+      "production_workflow": ".github/workflows/w868-numeric-production-four.yml",
+      "production_ranges": [
+        [
+          0,
+          3137
+        ],
+        [
+          3137,
+          6875
+        ],
+        [
+          6875,
+          10776
+        ],
+        [
+          10776,
+          14664
+        ]
+      ],
+      "object_mode": "all",
+      "reason": "Original public-only canary failed; corrected all-companion-object canary passed. Gate now authenticates corrected run. No matching numerical production in observed worker branch and recent workflow listings; production activation via push only; no separate dispatch. No complete production result yet.",
+      "upstream_main": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
+      "root_file": "404",
+      "previous_prs": "193210 and 218838 open, mergeability unknown, no submitted reviews",
+      "failed_recovery_runs": [
+        47956106694,
+        47956153582,
+        47965501421,
+        47767547321
+      ]
     }
   },
   "upstream_submission": null

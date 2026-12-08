@@ -9,8 +9,8 @@ COVER = 'research/lefttosolve/Erdos595.erdos_595/w868/cover-nine'
 PLAN = '988db07e54f772ef27517e108f1f06b1b3c177c2092f4fff8b8a643d11b59206'
 CUTS = (0,3137,6875,10776,14664)
 RUNS = {
-    47775900383: ('3360bd1f3c8746c9398cfdb76ba936a53941ca13',
-                  {'left':146482975371,'right':146482975095,'join':146581516142}),
+    47903773274: ('cc9eb1f4aa18221b456c45db5211ca99083a15e4',
+                  {'left':146923165415,'right':146923164856,'join':147153564760}),
     47775786337: ('1cb4b896d2bd4d5865ce5c0ca19fa3052c9f152b',
                   {'largest-core':146482607591,'representative-batch':146482607992}),
 }
