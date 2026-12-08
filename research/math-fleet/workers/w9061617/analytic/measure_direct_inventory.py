@@ -53,13 +53,20 @@ def measure(source_zip, object_zip, directory):
                 sizes[name] = sum(len(buf[i]) for i in indices)
             result[kind] = {"original_span_union": sum(sizes.values()), "original_modules": sizes}
         original = sources.read("DensityTail.lean")
+    from mass_projection import DIRECT_ROOT, mass_projection
     from rewrite_weak_dyadic import EDITS, rewrite
     changed = rewrite(original, "original")
     caller_delta = (len(changed) - len(original) + text_bytes(EDITS[0][0])
                     - text_bytes("import WeakDyadicReuse\n") + text_bytes("import CriticalLine\n"))
     files = {name: (directory / (name + ".lean")).read_bytes() for name in [*DIRECT, "WeakDyadicReuse"]}
-    for entry in result.values():
-        size = entry["original_span_union"] + sum(map(len, files.values())) + caller_delta
+    old_window, new_window = mass_projection(original)
+    for kind, entry in result.items():
+        window_delta = 0
+        if kind == "mass":
+            window_delta = (text_bytes(new_window) - text_bytes(old_window) + text_bytes(DIRECT_ROOT)
+                            - entry["original_modules"]["ClassicalGap"])
+        entry["mass_projection_byte_delta"] = window_delta
+        size = entry["original_span_union"] + sum(map(len, files.values())) + caller_delta + window_delta
         entry.update(raw_source_inventory=size, remaining_before_context_or_missing_material=524288-size)
     return {"archives_sha256": hashes, "old_rewritten_caller_byte_delta": caller_delta,
             "source_bytes": {k: len(v) for k, v in files.items()},

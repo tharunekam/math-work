@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import runpy
 import subprocess
+import zipfile
 
 here = Path(__file__).resolve().parent
 context = runpy.run_path(str(here.parent / "verification/check_mass_bridge.py"))
@@ -38,6 +39,27 @@ try:
     report["unconditional_type"] = staging["MASS"]
     report["unconditional_exit"] = 0
     candidate_errors = {}
+    try:
+        projection = runpy.run_path(str(here / "mass_projection.py"))
+        native_archive = Path("original-objects/research/math-fleet/workers/w843/verification"
+                              "/analytic-complete-47722743205/reconstruction/full-sources.zip")
+        with zipfile.ZipFile(native_archive) as original:
+            density = original.read("DensityTail.lean")
+        original_h4 = (context["upstream"] / "proofs" /
+                       "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean").read_bytes()
+        mass_source = projection["signed_replay"](density, original_h4)
+        trial = output / "MassOnlyWindow.lean"
+        trial.write_bytes(mass_source)
+        out = run([lake, "env", "lean", "-j1", "-DautoImplicit=true",
+                   "-DrelaxedAutoImplicit=true", trial], formal, "mass-only-window")
+        match = re.search(r"w843_mass_window' depends on axioms:\s*\[([^\]]*)\]", out)
+        assert match, out
+        axioms = sorted(x.strip() for x in match[1].split(","))
+        assert set(axioms) <= context["kernel"]["ALLOWED"]
+        report["mass_only_window"] = {"source_sha256": hashlib.sha256(mass_source).hexdigest(),
+                                      "axioms": axioms, "exit_code": 0}
+    except (subprocess.CalledProcessError, AssertionError) as error:
+        candidate_errors["MassOnlyWindow"] = str(error)
     candidates = [
         ("AveragedCorrelation", 0, "Mathlib", "Fleet687.ClassicalPairs.average_correlation_step"),
         ("DiscreteCurvatureTest", 0, ("TruncatedPoisson", "IntegerWindowModes", "SecondDerivativeIntegral"), "Fleet687.ClassicalPairs.discrete_curvature_test"),
