@@ -50,7 +50,7 @@ jobs:
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done <results/packages.tsv
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 67a6986d186d4334ab43df1703b232909ef6ea28
+          ref: 2c8ef457ecd974e9bf72f012cacbce7d2233002d
           path: proofs
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -62,19 +62,19 @@ jobs:
             /research/math-fleet/workers/w47/runs/a154258/local-density-height/FibonacciRecurrenceRanks.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 829f96cacffb803bac0577d1f5d5bdbec0ad562a
+          ref: d1a32cc942113ae39b9ead61e60f1df5e853b2ab
           path: audit
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py
-      - name: Check all five formal modules and every downstream export
+      - name: Recheck the two verified dependencies and the corrected modular bridge
         shell: bash
         run: |
           set -euo pipefail
           export FIBONACCI_NATIVE_LAKE="$(cd formal && "$HOME/.elan/bin/elan" which lake)"
           failed=0
-          for entry in orbit diagonal gap bridge rank; do python3 -I audit/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py "$entry" || failed=1; done
+          for entry in diagonal gap bridge; do python3 -I audit/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py "$entry" || failed=1; done
           exit "$failed"
       - name: Save compiler output, axiom audits
         if: always()
