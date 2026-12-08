@@ -1,0 +1,100 @@
+{
+  "attribution": {
+    "author": "Zhi-Wei Sun",
+    "count_table_through": 10000,
+    "reported_positivity_through": 83000,
+    "sequence": "https://oeis.org/A239207",
+    "sequence_source_git_blob": "df869fff987c0ff2337475c980acadf01f7faa6d"
+  },
+  "claim": "aa2cb14d4be3b99b92f57d774d350b569966e128",
+  "input_sha256": "e83b62fc508e56dbbbf8a5ca2332dfd98dabf51713ed8e97888ac3e2356480d2",
+  "maximum_at": [
+    83003
+  ],
+  "maximum_least_k": 798,
+  "pari_replay": {
+    "file": "sparse-ecpp-independent-replay.log",
+    "native_checker": "PARI 2.15.4 primecertisvalid, cypari 2.5.7",
+    "sha256": "97a02aa2fe44b5183857302d2fa453956fbf103962961dd062af152f0dd7e397"
+  },
+  "partition_and_minimality_witnesses": {
+    "file": "sparse-coordinates-83001-83004.json",
+    "sha256": "90d14928be0e0041262c8d887ff92998ad1aff5d6fb5b638a9d96e4f33780974"
+  },
+  "registered_target": "OMA.R_oeis_a239207_R1.H2",
+  "rows": [
+    {
+      "certificate": "partition-prime-83001.ecpp.json",
+      "certificate_sha256": "b50c4664f01289115aab442ac19b0d1f3a001073b03869d621dbde10644784e1",
+      "digits": 854,
+      "ecpp_steps": 112,
+      "exact_input_and_receipt": "partition-prime-83001.ecpp-receipt.json",
+      "least_k": 11,
+      "n": 83001,
+      "python_replay": "check-ecpp-83001.log",
+      "python_replay_sha256": "ae97101fd1c430e066f974ff5c3aade667d15e5b58447f6f5dffa1cbd39e4798",
+      "receipt_sha256": "278fbe72bc361f12ebee6a9c164930615123bb884d4b788fe974093bc2d108d2",
+      "small_factor": 7,
+      "smaller_composite": 10,
+      "strong_miller_rabin_witness": 3
+    },
+    {
+      "certificate": "partition-prime-83002.ecpp.json",
+      "certificate_sha256": "ba57689f8d0b3f5827905af8ef40faba6bf0fb2312b04c5e31ae7bf71887853f",
+      "digits": 856,
+      "ecpp_steps": 126,
+      "exact_input_and_receipt": "partition-prime-83002.ecpp-receipt.json",
+      "least_k": 440,
+      "n": 83002,
+      "python_replay": "check-ecpp-83002.log",
+      "python_replay_sha256": "a003d7e3fdfb7031983cf4262243895f1b03e699da575bf65a8caca26c7b3779",
+      "receipt_sha256": "74143bc53a5755eb4efc4dccfa848c06b6d23435ba910490ceaec00275ba29ff",
+      "small_factor": 317,
+      "smaller_composite": 439,
+      "strong_miller_rabin_witness": 122
+    },
+    {
+      "certificate": "partition-prime-83003.ecpp.json",
+      "certificate_sha256": "40d2d0d62c647d2491fb0d8baf83cec866aa54584106e2e6c2389d0618393776",
+      "digits": 856,
+      "ecpp_steps": 107,
+      "exact_input_and_receipt": "partition-prime-83003.ecpp-receipt.json",
+      "least_k": 798,
+      "n": 83003,
+      "python_replay": "check-ecpp-83003.log",
+      "python_replay_sha256": "57cc87dc4f2efd10b143e7a46377ae62a41aac906983514f30512fdf017fa279",
+      "receipt_sha256": "2ce3ba3921490b73126e596348afb27bca0a26f253298355d262930e0d2d6be8",
+      "small_factor": 698,
+      "smaller_composite": 797,
+      "strong_miller_rabin_witness": 99
+    },
+    {
+      "certificate": "partition-prime-83004.ecpp.json",
+      "certificate_sha256": "a1bc1d49097e54ee8ada82cef85382890677c353721821896db91f0983589a57",
+      "digits": 856,
+      "ecpp_steps": 112,
+      "exact_input_and_receipt": "partition-prime-83004.ecpp-receipt.json",
+      "least_k": 179,
+      "n": 83004,
+      "python_replay": "check-ecpp-83004.log",
+      "python_replay_sha256": "f23fe7d0341e0250b6ba571313294c2997574024d37e267924ad9356d88c6754",
+      "receipt_sha256": "874927f1815ea8dfaeaa52d7476549bc8b222eefdfceb780174b73226114d228",
+      "small_factor": 127,
+      "smaller_composite": 178,
+      "strong_miller_rabin_witness": 51
+    }
+  ],
+  "scope": "Four individual indices immediately following the positivity range reported in OEIS A239207.",
+  "source_sha256": {
+    "certify_sparse_ecpp.py": "9fdb37900c24277d82f53224f57342275b22e8d90710206e8bb280e14abc0d31",
+    "check_ecpp.py": "9c8139fea6cdb4a7e69cd07eee54042b8e7af3c20216a72e93f6b7f5a2d023cd",
+    "check_sparse_coordinates.py": "9a7b0cdaa99132ea6847e36c8c85960a1280d91c53f458f4185587b195c0a6b9",
+    "verify_sparse_tail.py": "d25f7972c191805b2d35a87f3ec15715af42a90a6bcbb68ca6a2d523adf3865c"
+  },
+  "standard_library_replay": [
+    "python check_sparse_coordinates.py sparse-candidates-83001-83004.json",
+    "python check_ecpp.py partition-prime-8300{1,2,3,4}.ecpp-receipt.json"
+  ],
+  "total_ecpp_steps": 457,
+  "total_smaller_proved_composite": 1424
+}
