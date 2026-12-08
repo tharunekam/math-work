@@ -57,7 +57,7 @@ theorem registered_positive_original_planar_stage {p P W H B : ℕ} [Fact p.Prim
     inside h6 rows h T u up height fits wrap budget ep dp pairMass mass host loss r rp power
   have jn : J≤N := (Nat.le_div_iff_mul_le up).mpr
     (count.trans (by simpa only [Fintype.card_prod,Fintype.card_fin] using card_le_univ S))
-  obtain ⟨size,scale⟩ := original_planar_rank_envelope (r:=r) ep (Fact.out : P.Prime).one_le jn
+  obtain ⟨size,scale⟩ := original_planar_rank_envelope (r:=r) ep (Fact.out : P.Prime).pos jn
   obtain ⟨d,K,w,h₁,x₀,y₀,marks,jp,step,kp,wide,span,wl,wh,hl,hh,_,dense,_,_,c₀,c₁,c₂,c₃,onMarks⟩ :=
     stage C cp cap cost vfit (size room)
   have width : B≤K := by
@@ -73,7 +73,8 @@ theorem registered_positive_original_planar_stage {p P W H B : ℕ} [Fact p.Prim
       refine ⟨w,hw,sx,sy,j,?_⟩
       simpa only [smul,F,parent] using good ())
   have normalized : δ/48/(2:ℝ)^2=δ/192 := by ring
-  rw [normalized] at Γ
-  exact ⟨Γ,single,number.trans_le jn⟩
+  have result : ∃ c : OriginalChartCertificate p 2 B A ξ (δ/48/(2:ℝ)^2),
+      c.cellCount=1 ∧ c.alternatives≤N := ⟨Γ,single,number.le.trans jn⟩
+  simpa only [normalized] using result
 
 end E138Regularity.PhysicalProbeSampling
