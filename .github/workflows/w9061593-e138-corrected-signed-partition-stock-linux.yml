@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 30b94e4e64988e718eadad408b4272aa7bdcaa25
+          ref: b1bf277e9ba9e2aaf2f091f6b993ba6d57d4833e
           path: evidence
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -64,11 +64,11 @@ jobs:
           python3 -I - <<'PYTHON'
           from pathlib import Path
           import hashlib,json,subprocess
-          rows=[["reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.lean","67120f213b2d5527c7be6b11a5d8f6149a7ffe5c","publication-options/after-four-file/signed-partition"],["proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.H2.lean","119f2271a66792be23acd473a4844b06530ddbf2","publication-options/after-four-file/signed-partition"]]
+          rows=[["reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.lean","8ba9f2499d73e8e6a0ef00b220efdd3b3fbf3226","publication-options/after-four-file/signed-partition"],["proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.H2.lean","209147b5c34f37917eb7516ca6312f23aa320daf","publication-options/after-four-file/signed-partition"]]
           def git(repo,*args):
               return subprocess.check_output(['git','-C',repo,*args],text=True).strip()
           assert git('canonical','rev-parse','HEAD')=='7def0ab427ac865bd3b0d20ca2334b6d915de985'
-          assert git('evidence','rev-parse','HEAD')=='30b94e4e64988e718eadad408b4272aa7bdcaa25'
+          assert git('evidence','rev-parse','HEAD')=='b1bf277e9ba9e2aaf2f091f6b993ba6d57d4833e'
           assert git('formal','rev-parse','HEAD')=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
           assert json.loads(Path('canonical/data/catalog.json').read_bytes())['meta']['upstreamCommit']=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
           assert Path('formal/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1'
@@ -88,7 +88,7 @@ jobs:
           tree=git('canonical','write-tree')
           assert git('canonical','rev-parse','HEAD:tools/check.sh')=='811104a5e4640936c6756b6af84cebb84c13f9bc'
           print('Authenticated both corrected source blobs against the four-file parent',tree)
-          meta={'base':'7def0ab427ac865bd3b0d20ca2334b6d915de985','archive':'30b94e4e64988e718eadad408b4272aa7bdcaa25','formal':'9097e2f90e66d2f6244209cb1c07f7120d17ec53','tree':tree,'files':rows}
+          meta={'base':'7def0ab427ac865bd3b0d20ca2334b6d915de985','archive':'b1bf277e9ba9e2aaf2f091f6b993ba6d57d4833e','formal':'9097e2f90e66d2f6244209cb1c07f7120d17ec53','tree':tree,'files':rows}
           Path('results/manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
           Path('results/paths.txt').write_text('\n'.join(paths)+'\n')
           PYTHON
