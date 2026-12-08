@@ -1,0 +1,74 @@
+name: Verify global wedge complement identities
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SplitArea.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_split_area.js'
+      - '.github/workflows/w50-split-area.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify exact types and replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir results
+          packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C evidence rev-parse HEAD | tee results/worker-head.txt
+          git -C upstream rev-parse HEAD | tee results/canonical-head.txt
+          git -C formal rev-parse HEAD | tee results/formal-head.txt
+          sha256sum upstream/statements/erdos-132.lean | tee results/canonical-statement-sha256.txt
+          node "$packet/checks/replay_split_area.js" | tee results/replay-convex.json
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean 2>&1 | tee ../results/statement.log
+          cp "$packet/incidence/SplitArea.lean" SplitArea.lean
+          sha256sum "$packet/incidence/SplitArea.lean" | tee ../results/source-sha256.txt
+          lean -j1 -o SplitArea.olean SplitArea.lean 2>&1 | tee ../results/SplitArea.log
+          python "$packet/checks/audit_lean_log.py" SplitArea.lean ../results/SplitArea.log
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitArea.log)" = 3
+          printf '%s\n' 'import SplitArea' '#check @Erdos132.SplitArea.integral_norm_chord' '#print axioms Erdos132.SplitArea.integral_norm_chord' > SplitAreaReimport.lean
+          lean -j1 SplitAreaReimport.lean 2>&1 | tee ../results/reimport.log
+          python "$packet/checks/audit_lean_log.py" SplitAreaReimport.lean ../results/reimport.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-split-area
+          path: results
