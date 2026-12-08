@@ -1,0 +1,63 @@
+name: Reproduce and attest the complete Erdős 19 full-support coloring census
+on:
+  push:
+    branches: [research/math-fleet/w9061633]
+    paths: [.github/workflows/w9061633-attest-full-support.yml]
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  whole-census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0c9026ccfbe2b90f1a7f5f42c5f97e216ef69d58
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/full-support-census
+      - name: Authenticate the original generator and replay all geometries
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "0c9026ccfbe2b90f1a7f5f42c5f97e216ef69d58"
+          test "$(git rev-parse HEAD:research/lefttosolve/Erdos19.erdos_19/full-support-census)" = "aad9e0bfb10feae9a880e97fad72f788f77a70b1"
+          mkdir -p native evidence
+          cd native
+          for package in 'n/nauty/nauty_2.8.9+ds-1+b1_amd64.deb' 'n/nauty/libnauty-2.8.9_2.8.9+ds-1+b1_amd64.deb' 'c/cliquer/libcliquer1_1.21-3+b3_amd64.deb'; do
+            name=${package##*/}
+            curl --fail --location --retry 3 --output "$name" "https://deb.debian.org/debian/pool/main/$package"
+          done
+          python3 -I - <<'PY'
+          import pathlib,json,hashlib
+          want=json.loads(pathlib.Path('../research/lefttosolve/Erdos19.erdos_19/full-support-census/replay.json').read_text())['binaries']
+          for f,h in want.items(): assert hashlib.sha256(pathlib.Path(f).read_bytes()).hexdigest()==h
+          PY
+          for deb in *.deb; do dpkg-deb -x "$deb" here; done
+          cd ..
+          export GENBG="$PWD/native/here/usr/bin/nauty-genbg"
+          export LD_LIBRARY_PATH="$PWD/native/here/usr/lib:$PWD/native/here/usr/lib/x86_64-linux-gnu"
+          bash "research/lefttosolve/Erdos19.erdos_19/full-support-census/reproduce.sh" "$RUNNER_TEMP/replay" | tee evidence/full-replay.txt
+          python3 -I "research/lefttosolve/Erdos19.erdos_19/full-support-census/check-archive.py" | tee evidence/verified.json
+          python3 -I - <<'PY'
+          import pathlib,json,os
+          want=json.loads(pathlib.Path('research/lefttosolve/Erdos19.erdos_19/full-support-census/replay.json').read_text())
+          report=json.loads(pathlib.Path('evidence/verified.json').read_text())
+          assert report['lines_checked']==1099828 and sum(report['models'].values())==19748 and report['archive_sha256']==want['archive_sha256']
+          for rec in want['ranks']:
+              got=pathlib.Path(os.environ['RUNNER_TEMP'],'replay',f"graph6-{rec['rank']}.sha256").read_text().split()[0]
+              assert got==rec['graph6_sha256']
+          PY
+          cp "$RUNNER_TEMP/replay/all-colorings.tsv.gz" evidence/
+          sha256sum evidence/all-colorings.tsv.gz
+      - name: Sign build provenance for the independently regenerated certificate archive
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: evidence/all-colorings.tsv.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: full-support-census-verification
+          path: evidence/
+          retention-days: 30
