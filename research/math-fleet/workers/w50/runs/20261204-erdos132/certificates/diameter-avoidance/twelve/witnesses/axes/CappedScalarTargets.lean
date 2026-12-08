@@ -52,7 +52,9 @@ theorem target_nonzero (c : Shape) (n : Nat) (t X Y : R) (root : equation (modul
   | 1 => rw [target,value_prod root _ _ _ _ (constant_form ..),one,vx]; grind only
   | 2 => rw [target,value_prod root _ _ _ _ (constant_form ..),one,vy]; grind only
   | _+3 =>
-    rw [target,value_prod root _ _ _ _ (y_form ..),minus,minus,one,vx,vy]
+    change value t X Y (prod (modulus c)
+      (lzip sub linX (con (constant 1))) (lzip sub linY (con (constant 1)))) ≠ 0
+    rw [value_prod root _ _ _ _ (y_form ..),minus,minus,one,vx,vy]
     intro h
     rcases Field.of_mul_eq_zero h with h | h <;> grind only
 

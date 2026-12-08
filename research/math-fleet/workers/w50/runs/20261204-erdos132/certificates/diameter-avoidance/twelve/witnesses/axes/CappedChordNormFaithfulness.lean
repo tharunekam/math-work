@@ -31,7 +31,9 @@ theorem parallel_iff_root (c : Shape) (i j k l : Fin 7) (t : R)
       simp only [FourCoefficient.Scalar.eval_mul root _ _ closed,
         FourCoefficient.Scalar.eval_constant,vanish,Semiring.mul_zero] at valued
       have rem := (IsCharP.intCast_eq_zero_iff (α := R) 0 (DenominatorNorm.integerNorm c v)).mp valued.symm
-      exact (ne (by simpa only [Int.emod_zero] using rem)).elim
+      change DenominatorNorm.integerNorm c v % (0 : Int) = 0 at rem
+      rw [Int.emod_zero] at rem
+      exact (ne rem).elim
 
 theorem parallel_iff_evaluated (c : Shape) (i j k l : Fin 7) (t : R)
     (root : equation (modulus c) t = 0) :
@@ -41,9 +43,11 @@ theorem parallel_iff_evaluated (c : Shape) (i j k l : Fin 7) (t : R)
         4*eval (edge c i.val j.val) t*eval (edge c k.val l.val) t := by
   rw [parallel_iff_root c i j k l t root]
   have four : ((4 : Int) : R) = 4 := by grind
-  simp only [gap,FourCoefficient.Scalar.eval_sub,FourCoefficient.Scalar.eval_mul root _ _ (mixed_closed ..),
-    FourCoefficient.Scalar.eval_scale,FourCoefficient.Scalar.eval_mul root _ _ (edge_closed ..),
-    mixedVector,FourCoefficient.Scalar.eval_add,four]
+  rw [gap,FourCoefficient.Scalar.eval_sub,
+    FourCoefficient.Scalar.eval_mul root _ _ (mixed_closed c i.val j.val k.val l.val),
+    FourCoefficient.Scalar.eval_scale,
+    FourCoefficient.Scalar.eval_mul root _ _ (edge_closed c k.val l.val),four]
+  simp only [mixedVector,FourCoefficient.Scalar.eval_sub,FourCoefficient.Scalar.eval_add]
   grind only
 
 end Erdos132.CappedChordNorm
