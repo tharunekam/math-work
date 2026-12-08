@@ -13,7 +13,7 @@ noncomputable def forwardDiff : List ℝ → (ℝ → ℝ) → ℝ → ℝ
   | [], f, x => f x
   | h::hs, f, x => forwardDiff hs f (x+h) - forwardDiff hs f x
 
-private theorem forwardDiff_hasDerivAt (hs : List ℝ) {f d : ℝ → ℝ} {x : ℝ}
+theorem forwardDiff_hasDerivAt (hs : List ℝ) {f d : ℝ → ℝ} {x : ℝ}
     (pos : ∀ h ∈ hs, 0<h) (der : ∀ y ∈ Icc x (x+hs.sum), HasDerivAt f (d y) y) :
     HasDerivAt (forwardDiff hs f) (forwardDiff hs d x) x := by
   induction hs generalizing x with
