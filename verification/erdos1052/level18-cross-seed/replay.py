@@ -6,6 +6,7 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -19,7 +20,15 @@ results.mkdir(exist_ok=True)
 stage.mkdir(exist_ok=True)
 source_dir = evidence / 'research/math-fleet/workers/w154/valuation53'
 canonical_module = 'OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1'
-modules = ['Repeated53Levels', 'UnitaryOrdinaryPaths', 'Unitary53OddPaths', 'Level18CrossSeed']
+target = sys.argv[1] if len(sys.argv) == 2 else 'Level18CrossSeed'
+audits = {
+    'Level18CrossSeed': ['Level18CrossSeed.meeting_paths', 'Level18CrossSeed.exclusions'],
+    'CoprimeCofactorObstructions': ['Uniform53.exists_seed_progression', 'Level18Uniform.reciprocity_seed',
+                                   'Uniform53.excludes_class', 'Uniform53.exists_coprime_obstruction',
+                                   'Uniform53.arbitrary_progression_gaps'],
+}
+assert target in audits
+modules = ['Repeated53Levels', 'UnitaryOrdinaryPaths', 'Unitary53OddPaths', target]
 receipt = {'commands': [], 'sources': {}}
 
 
@@ -68,21 +77,21 @@ paths = [str((formal / p).resolve()) for p in search_path.split(os.pathsep) if p
 env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(stage), *paths]))
 receipt['LEAN_PATH'] = env['LEAN_PATH']
 for name in modules:
-    path = (evidence / 'lemmas' if name == 'Level18CrossSeed' else source_dir) / (name + '.lean')
+    path = (evidence / 'lemmas' if name == target else source_dir) / (name + '.lean')
     shutil.copyfile(path, stage / path.name)
     receipt['sources'][str(path.relative_to(evidence))] = sha(path)
     (results / path.name).write_bytes(path.read_bytes())
     args = ['lean', '-j1']
-    if name == 'Level18CrossSeed':
+    if name == target:
         args.append('-DwarningAsError=true')
     run('compile-' + name, [*args, '-o', name + '.olean', path.name], stage, env)
-run('replay-Level18CrossSeed', ['leanchecker', 'Level18CrossSeed'], stage, env)
+run('kernel-replay', ['leanchecker', target], stage, env)
 
-source = (stage / 'Level18CrossSeed.lean').read_text()
+source = (stage / (target + '.lean')).read_text()
 public_names = re.findall(r'^(?:theorem|lemma) ([A-Za-z0-9_]+)', source, re.M)
-assert {'meeting_paths', 'exclusions'} <= set(public_names)
-expected = {'Level18CrossSeed.' + n for n in public_names}
-audit = 'import Level18CrossSeed\n' + ''.join(f'#print axioms {n}\n' for n in sorted(expected))
+expected = set(audits[target])
+assert sorted(public_names) == sorted(n.split('.')[-1] for n in expected)
+audit = 'import ' + target + '\n' + ''.join(f'#print axioms {n}\n' for n in sorted(expected))
 (stage / 'Audit.lean').write_text(audit)
 (results / 'Audit.lean').write_text(audit)
 log = run('axioms', ['lean', '-j1', '-DwarningAsError=true', 'Audit.lean'], stage, env)
@@ -98,4 +107,4 @@ receipt['axioms'] = audit_rows
 receipt['status'] = 'passed'
 save()
 print(json.dumps({'status': 'passed', 'public_theorems': sorted(expected),
-                  'sha256': receipt['sources']['lemmas/Level18CrossSeed.lean']}))
+                  'sha256': receipt['sources']['lemmas/' + target + '.lean']}))
