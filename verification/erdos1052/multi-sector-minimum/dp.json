@@ -1,0 +1,33 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "module": "MultiSectorDP",
+  "source_git_blob": "20026134d77ec8f9c3a3147b755b1efb85126a89",
+  "source_sha256": "20ade8f820c94a1819a85956c27fcc4dd863b2c2f2f13dc2685e75f662f3a7f9",
+  "olean_sha256": "27c34b8ddcf333506f389ff8fe2ceef6d389b62b0e8a998d045684ca9ea8cac1",
+  "pinned_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "Bellman lower bounds for any list of positive weights with total at most 16 and cost(w) = 419w mod 702. Includes the corollary for arbitrary (deficit, weight) lists with pointwise deficit bounds.",
+  "invocations": [
+    {
+      "command": "flock ../lean-runtime/f99c-lean.lock python ../lean-runtime/once.py lean -j1 -DwarningAsError=true -o MultiSectorDP.olean MultiSectorDP.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "flock ../lean-runtime/f99c-lean.lock python ../lean-runtime/once.py leanchecker MultiSectorDP",
+      "stdin": "",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "flock ../lean-runtime/f99c-lean.lock python ../lean-runtime/once.py lean -DwarningAsError=true --stdin",
+      "stdin": "import MultiSectorDP\n#print axioms MultiSectorDP.weight_list_bound\n#print axioms MultiSectorDP.sector_bound\n",
+      "exit_code": 0,
+      "stdout": "'MultiSectorDP.weight_list_bound' depends on axioms: [propext, Quot.sound]\n'MultiSectorDP.sector_bound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "verified_at": "2026-12-08T15:56:11.264272+00:00"
+}

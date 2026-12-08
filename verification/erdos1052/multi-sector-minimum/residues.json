@@ -1,0 +1,57 @@
+{
+  "module": "MultiSectorResidues",
+  "source_sha256": "3722436a4556c925fed097932f845d57fda70fac802a252009702ed5dde911bf",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T15:55:02.965391+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorResidues\n#print axioms MultiSectorResidues.residue\n#print axioms MultiSectorResidues.cost_le\n#print axioms MultiSectorResidues.low_budget\n#print axioms MultiSectorResidues.decompose\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 14.64
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorResidues.olean",
+        "MultiSectorResidues.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 12.03
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorResidues"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 7.01
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorResidues.residue' depends on axioms: [propext, Quot.sound]\n'MultiSectorResidues.cost_le' depends on axioms: [propext, Quot.sound]\n'MultiSectorResidues.low_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorResidues.decompose' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 20.4
+    }
+  ],
+  "olean_sha256": "2adb273f12725e2f48b72c91f8a46a8c39bc2354ff7bf69abcb31bbd8ac936bf"
+}
