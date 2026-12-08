@@ -124,13 +124,13 @@ def main():
     (work/f'WitegPruneRow{w}.lean').write_text(gen.lean_row(row))
     forest=args.repo.resolve()/'verification/erdos1052/witeg-forest'
     for mod in ['Lookup','FinalForest','FastLookup','TinySort','BranchNodes','WitegPruneArithmetic',
-                'WitegTagConsume','WitegTreeTraversal','PrimePoolCover','PrimeFloorSound','CoveredBranch']:
+                'WitegTagConsume','WitegTreeTraversal','WitegPruneSound','PrimePoolCover','PrimeFloorSound','CoveredBranch']:
         if mod in ['WitegTagConsume','WitegTreeTraversal']:src=repo/'lemmas'/(mod+'.lean')
         elif mod in ['Lookup','FinalForest']:src=forest/(mod+'.lean')
         elif (HERE/(mod+'.lean')).is_file():src=HERE/(mod+'.lean')
         else:src=find_file(repo,mod+'.lean')
         shutil.copyfile(src,work/(mod+'.lean'))
-    for name in ['FloorBridge.lean','RowClosure.lean','check_floor_rows.py','check_bridge.py',
+    for name in ['FloorBridge.lean','RowClosure.lean','FlagSound.lean','check_floor_rows.py','check_bridge.py',
                  'check_covered_branches.py','check_closure.py']:
         src=(HERE/name).read_text().replace('5849',str(w))
         src=src.replace("['flock','/tmp/oma-b0c4-lean.lock','./run'","['./run'")
@@ -151,10 +151,10 @@ def main():
     def stage(name):
         subprocess.run([sys.executable,'-u',name+'.py'],env=env,cwd=work,check=True)
     for mod in ['Lookup','FastLookup','WitegTagConsume','WitegTreeTraversal','FinalForest','BranchNodes',
-                'TinySort','PrimePoolCover','PrimeFloorSound','WitegPruneArithmetic',f'WitegPruneRow{w}',
+                'TinySort','PrimePoolCover','PrimeFloorSound','WitegPruneArithmetic','WitegPruneSound',f'WitegPruneRow{w}',
                 'FloorBridge','CoveredBranch']:compile(mod)
     stage('check_floor_rows');stage('check_bridge');stage('check_covered_branches')
-    compile('RowClosure');stage('check_closure')
+    compile('RowClosure');compile('FlagSound');stage('check_closure')
     latest=json.loads((work/'guarded-closure-verified.json').read_text())[-1]
     expected=f'WitegRow{w}.root_excluded'
     if latest['exit_code'] or expected not in latest['stdout']:raise ValueError('Root theorem receipt missing.')
