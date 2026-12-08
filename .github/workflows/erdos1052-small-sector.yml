@@ -1,0 +1,62 @@
+name: Check the Erdős 1052 small-sector successor
+
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: [lemmas/UnitarySmallSectorSuccessor.lean]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/Power53DyadicPeriod.lean
+            /lemmas/SmallSectorDivisor.lean
+            /lemmas/SectorSuccessor53.lean
+            /lemmas/UnitarySmallSectorSuccessor.lean
+            /verification/erdos1052/level18-seed/stage2/SeedResidues.lean
+            /verification/erdos1052/level18-seed/stage2/SeedExponent.lean
+            /verification/erdos1052/level18-seed/stage2/Power53Order.lean
+            /verification/erdos1052/level24/sector-successors/check_small_sector.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch the two Mathlib import trees and run the kernel replay
+        run: |
+          set -euo pipefail
+          test "$(git -C research rev-parse HEAD)" = "$GITHUB_SHA"
+          export MATHLIB_CACHE_DIR
+          MATHLIB_CACHE_DIR="$(mktemp -d "$RUNNER_TEMP/small-sector-cache.XXXXXX")"
+          (cd formal && lake exe cache get Mathlib.NumberTheory.Fermat Mathlib.Data.Nat.Factors)
+          rm -r -- "$MATHLIB_CACHE_DIR"
+          python3 research/verification/erdos1052/level24/sector-successors/check_small_sector.py research formal results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: small-sector-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn

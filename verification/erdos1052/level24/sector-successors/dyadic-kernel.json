@@ -1,0 +1,57 @@
+{
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": {
+    "CheckSectorSuccessor53.lean": "260b8476a9813088c0a81460ad2b19467bdbb7bae0c2daa0c1b8e9e16cbcf78a",
+    "Power53DyadicPeriod.lean": "2aa00550cfb8168c5bbbfd4d078de9a2d12f12a6a16173d67e96ebb25d41bfa0",
+    "Power53Order.lean": "d0f5809bbc9a3042059a6abae975ace732c519562a694ee84f79e7f19af9f052",
+    "SectorSuccessor53.lean": "0459f4e73392101c9e8f74aa915789607005dae8f7ffd6e86b185e949fc19dc4",
+    "SeedExponent.lean": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144",
+    "SeedResidues.lean": "aca9c302ac6bb4021d697bbcf525be90e570bf3b9a83e9754c37fe10ca1a14ee",
+    "SmallSectorDivisor.lean": "075849d9d9d7edeb091c95cb0aaaf6db669f26238b43028b8d9503f70292be81"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SectorSuccessor53.olean",
+        "SectorSuccessor53.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CheckSectorSuccessor53.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SectorSuccessor53.not_pure' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "-v",
+        "SectorSuccessor53"
+      ],
+      "exit": 0,
+      "stdout": "replaying SectorSuccessor53\n",
+      "stderr": ""
+    }
+  ]
+}

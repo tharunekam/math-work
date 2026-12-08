@@ -1,0 +1,3 @@
+import CommonFactorOrbit
+#print axioms CommonFactorOrbit.recurring_residue
+#print axioms CommonFactorOrbit.recurring_successor
