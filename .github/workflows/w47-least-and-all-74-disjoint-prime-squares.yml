@@ -1,0 +1,79 @@
+name: Prove least separated prime root 3257 and all 74 complete positive and disjoint prime-square inventories
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-least-and-all-74-disjoint-prime-squares.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {stage: least, low: 0, high: 1}
+          - {stage: roots, low: 0, high: 16}
+          - {stage: roots, low: 16, high: 31}
+          - {stage: roots, low: 31, high: 46}
+          - {stage: roots, low: 46, high: 61}
+          - {stage: roots, low: 61, high: 74}
+    runs-on: windows-2025
+    timeout-minutes: 300
+    steps:
+      - name: Preserve the exact source blobs
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f94460257c3d93d29618b50674f017db8a040434
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/four-translates-eight-disjoint/lean/AdjacentEightKernel.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/four-common/disjoint/*.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/four-common/disjoint/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/four-common/disjoint/positive-74.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/four-common/disjoint/inventory/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean for Windows
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP "elan-win.zip"
+          $stage = Join-Path $env:RUNNER_TEMP "elan-win"
+          Invoke-WebRequest "https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip" -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne "299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c") { throw "unexpected elan release digest" }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $leanBin = Join-Path $env:USERPROFILE ".elan/bin"
+          $leanBin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne "leanprover/lean4:v4.33.1") { throw "unexpected project compiler" }
+          & "$leanBin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Restore the pinned compiled Mathlib imports
+        working-directory: formal
+        run: lake exe cache get Mathlib.Tactic Mathlib.NumberTheory.LucasPrimality Mathlib.Algebra.Field.ZMod Mathlib.Data.Nat.Fib.Basic
+      - name: Prove all distinct witness sets have empty intersection at the first square root
+        shell: bash
+        env:
+          SOURCE_PIN: 'f94460257c3d93d29618b50674f017db8a040434'
+          PYTHONUTF8: 1
+        run: |
+          set -euo pipefail
+          python -I -X utf8 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/all-square-translates/three-disjoint-below/four-common/disjoint/check-inventory.py' '${{ matrix.stage }}' ${{ matrix.low }} ${{ matrix.high }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: all-four-separated-${{ matrix.stage }}-${{ matrix.low }}-${{ matrix.high }}
+          path: |
+            results/
+          retention-days: 30
