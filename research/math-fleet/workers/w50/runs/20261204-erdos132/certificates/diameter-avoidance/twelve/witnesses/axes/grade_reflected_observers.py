@@ -185,7 +185,8 @@ def main():
             caches.append((directory,previous["modules"],"objects"))
         elif (directory/"grade-run.json").is_file():
             grade=json.loads((directory/"grade-run.json").read_bytes())
-            producers={"48019401431":"f41958c82e5714ff0c03ebd3baa1ad864f3adb1b",
+            producers={"48056704794":"69da6876578a3ab9063fa526dda45dcd804692f2",
+                       "48019401431":"f41958c82e5714ff0c03ebd3baa1ad864f3adb1b",
                        "48019095981":"ff2d43140ef82d750464aec0c2acdb2a2ed16aa4",
                        "48024236027":"49bc56df365d9cdfdb071343cb7bd92acce1c8e0"}
             if (grade.get("harness")!=producers.get(str(grade.get("run"))) or not grade.get("harness")
