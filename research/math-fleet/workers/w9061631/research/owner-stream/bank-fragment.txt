@@ -1,0 +1,16 @@
+private def familyBank : Array (ℕ × ℕ × ℕ) := families.toArray
+
+def ownerHit (n id : ℕ) : Bool :=
+  if n=1 then true else
+    if h : id < familyBank.size then fits n familyBank[id] else false
+
+theorem ownerHit_sound {n id : ℕ} (ok : ownerHit n id = true) : good n = true := by
+  by_cases unit : n=1
+  · simp [good,unit]
+  · by_cases range : id < familyBank.size
+    · have fit : fits n familyBank[id] = true := by simpa [ownerHit,unit,range] using ok
+      have member : familyBank[id] ∈ families := by
+        simpa [familyBank] using (Array.getElem_mem_toList range)
+      apply Bool.or_eq_true.mpr
+      exact Or.inr (List.any_eq_true.mpr ⟨_,member,fit⟩)
+    · simp [ownerHit,unit,range] at ok
