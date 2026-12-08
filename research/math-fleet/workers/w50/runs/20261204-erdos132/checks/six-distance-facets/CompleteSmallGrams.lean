@@ -162,8 +162,39 @@ theorem full_centered_dodecagon (p : Fin 13 ↪ Plane) (v : Nat → ℝ)
   have nz : (-18:ℝ)*v 4≠0 := mul_ne_zero (by norm_num) pos.ne'
   exact ⟨pos,a,b,c,d,(mul_eq_zero.mp product).resolve_left nz⟩
 
+/-- The quadratic chord pair determines the two irrational squared lengths,
+including their common scale and the option of exchanging their labels. -/
+theorem conjugate_chords (a b L : ℝ) (sum : a+b=4*L)
+    (root : a^2-4*a*L+L^2=0) :
+    (a=(2-Real.sqrt 3)*L ∧ b=(2+Real.sqrt 3)*L) ∨
+    (a=(2+Real.sqrt 3)*L ∧ b=(2-Real.sqrt 3)*L) := by
+  have square : (Real.sqrt 3)^2=3 := Real.sq_sqrt (by norm_num)
+  have factor : (a-(2-Real.sqrt 3)*L)*(a-(2+Real.sqrt 3)*L)=0 := by
+    calc (a-(2-Real.sqrt 3)*L)*(a-(2+Real.sqrt 3)*L) =
+          (a^2-4*a*L+L^2)+(3-(Real.sqrt 3)^2)*L^2 := by ring
+         _=0 := by rw [root,square]; ring
+  rcases mul_eq_zero.mp factor with lower|upper
+  · have ha := sub_eq_zero.mp lower
+    exact Or.inl ⟨ha,by linarith⟩
+  · have ha := sub_eq_zero.mp upper
+    exact Or.inr ⟨ha,by linarith⟩
+
+theorem sorted_dodecagon_palette (L : ℝ) (positive : 0<L) :
+    0<(2-Real.sqrt 3)*L ∧ (2-Real.sqrt 3)*L<L ∧ L<2*L ∧
+    2*L<3*L ∧ 3*L<(2+Real.sqrt 3)*L ∧ (2+Real.sqrt 3)*L<4*L := by
+  have root : (Real.sqrt 3)^2=3 := Real.sq_sqrt (by norm_num)
+  have a : 1<Real.sqrt 3 := by nlinarith [Real.sqrt_nonneg (3:ℝ)]
+  have b : Real.sqrt 3<2 := by nlinarith [Real.sqrt_nonneg (3:ℝ)]
+  have aL := mul_lt_mul_of_pos_right a positive
+  have bL := mul_lt_mul_of_pos_right b positive
+  exact ⟨mul_pos (by linarith) positive,by linarith,by linarith,
+    by linarith,by linarith,by linarith⟩
+
 end Erdos132.CompleteSmallGrams
 #print axioms Erdos132.CompleteSmallGrams.lattice_nine
 #print axioms Erdos132.CompleteSmallGrams.bare_dodecagon
 #print axioms Erdos132.CompleteSmallGrams.punctured_centered_dodecagon
 #print axioms Erdos132.CompleteSmallGrams.full_centered_dodecagon
+
+#print axioms Erdos132.CompleteSmallGrams.conjugate_chords
+#print axioms Erdos132.CompleteSmallGrams.sorted_dodecagon_palette
