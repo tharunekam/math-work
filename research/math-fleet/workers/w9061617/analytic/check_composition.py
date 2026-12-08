@@ -39,6 +39,7 @@ try:
     report["unconditional_exit"] = 0
     candidate_errors = {}
     candidates = [
+        ("LargeLogModes", 0, ("LogWindowPhase", "SecondDerivativeIntegral"), "Fleet687.ClassicalPairs.large_log_mode_bounds"),
         ("LogWindowPhase", 0, ("SharpPoissonWindow", "CoarseStationaryPhase"), "Fleet687.ClassicalPairs.mode_integral_log"),
         ("IntegerWindowModes", 0, "Mathlib", "Fleet687.ClassicalPairs.seventeen_modes"),
         ("LogDerivativeChain", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shifted_curvature_range"),
