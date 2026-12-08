@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 140
     env:
-      PROOF_SHA: a3d9119ff221c65ae614d6110e65b24fcc322c2f
+      PROOF_SHA: c4d7a31bce61143fca55a322edfe3a19c3fbd8c5
       EVIDENCE_SHA: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -144,7 +144,11 @@ jobs:
           cp "$new/LocalPruningPersistence.lean" stage/
           test "$(git hash-object "$new/AdaptivePathGame.lean")" = "fd879fe76955fdcce8efb0a5ef05034a223a6161"
           cp "$new/AdaptivePathGame.lean" stage/
-          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum LocalPruningPersistence AdaptivePathGame
+          test "$(git hash-object "$new/PruningRealization.lean")" = "40a2b74e4c65478d963b4c71e1b9873aedb47cb1"
+          cp "$new/PruningRealization.lean" stage/
+          test "$(git hash-object "$new/FirstLimitPathGame.lean")" = "f284f26479e68b1c48dc708410c170cd355d75bf"
+          cp "$new/FirstLimitPathGame.lean" stage/
+          python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum LocalPruningPersistence AdaptivePathGame FirstLimitPathGame
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
