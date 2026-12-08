@@ -1,0 +1,26 @@
+name: Inspect four exact numbered cash-prize leaves
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: [.github/workflows/w388-cash-leaf-status.yml]
+permissions:
+  contents: read
+jobs:
+  priority:
+    runs-on: ubuntu-slim
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w388/publication/cash-prize-leaves-20261208
+          persist-credentials: false
+      - name: Read official desks and per-path signed and public queues
+        run: python3 -I research/math-fleet/workers/w388/publication/cash-prize-leaves-20261208/read_desk.py receipts research/math-fleet/workers/w388/publication/cash-prize-leaves-20261208/targets.json
+      - name: Print every exact status and priority
+        if: always()
+        run: cat receipts/summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: four-cash-leaves-priority
+          path: receipts/
