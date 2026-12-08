@@ -1,13 +1,11 @@
-# The cofactor after the forced prime 7
+# Splitting the common odd component at dyadic level 24
 
-Let n be unitary perfect, with 53 its only repeated odd prime, binary valuation a congruent to 2 modulo 4, and v₅₃(n) = 2²⁴t for odd t. Put X = 53^(2²⁴), F = (X+1)/2, and H = (X+3)/28.
+Let `n` be unitary perfect, with 53 its only repeated odd prime, and write `v₅₃(n) = 2ᵏt` for positive odd `t`. Put `X = 53^(2ᵏ)` and `F = (X+1)/2`. For every `k ≡ 24 (mod 36137304)`, the odd integer `F` is composite and has at least two distinct prime divisors.
 
-**If F is prime, H is composite and squarefree.** The odd power factorization gives F | (Xᵗ+1)/2 | n. F is different from 53 and occurs simply. Its component F+1 = 14H divides 2n. We have X ≡ 53 modulo 196 and X ≡ 193 modulo 224, so H is a positive integer congruent to 2 modulo 7 and 7 modulo 8. Also H ≡ 2 modulo 53 because 28H ≡ 3 modulo 53. Thus H is odd, coprime to 7 and 53, divides n, and is squarefree. It exceeds 82507 by X ≥ 53⁶.
+Take `q = 22083602683`, a prime. At level 24, `53^(2²⁴) mod (2q) = 44167205363 = 2q−3`. Hence `q ∣ F+1`. Since `t` is odd, `X+1 ∣ Xᵗ+1`, and the component `53^v₅₃(n)+1` in the unitary identity `∏_{p∣n}(p^vₚ(n)+1)=2n` gives `F ∣ n`. If `F` were prime, it would be an odd prime greater than 53 and would occur only once in `n`. Its ordinary component `F+1` would force `q ∣ n`. Thus `q+1=17·1299035452` would force `17 ∣ n`, and the ordinary component `17+1=18` would give `9 ∣ n`. This contradicts the hypothesis on repeated odd primes. Since `F` is odd, coprime to 53, and divides `n`, it is squarefree as well as composite.
 
-Suppose H is prime. The exact residue X ≡ −31 modulo 28·82507 shows that 82507 | H+1. A simple odd prime p dividing n supplies its unitary factor p+1 to 2n, so the distinct primes H, 82507 and 20627 give the following implications.
+The same numerical obstruction has an exact period. The order of 53 modulo `q` is `q−1 = 2L`, where `L=11041801341` is odd. For `k ≥ 1`, the congruence `53^(2ᵏ) ≡ −3 (mod q)` is equivalent to `2ᵏ ≡ 2²⁴ (mod 2L)`, hence to `2^(k−1) ≡ 2²³ (mod L)`. The order of 2 modulo `L` is `36137304`. By invertibility of 2, the last congruence holds exactly for `k ≡ 24 (mod 36137304)`, including the case `k < 24`. Level zero fails directly. The parity of `X+3` makes `q ∣ X+3` equivalent to `q ∣ F+1`.
 
-1. H | n gives 82507 | n.
-2. 82507+1 = 4·20627 gives 20627 | n.
-3. 20627+1 = 4·27·191 gives 9 | n, contradicting the uniqueness of the repeated odd prime 53.
+Run `python3 -I direct_witness.py` to check primality by trial division, the modular seed and both unitary edges, and both multiplicative orders by complete factorization of their stated values. The script also verifies an independent Lucas certificate with base 3 for `q`.
 
-Consequently at least two distinct primes divide H. Together with 7 these give at least three distinct odd primes supplied by the single component F+1. The argument proves this alternative under the prime hypothesis on F. The question whether F itself must split is open.
+The earlier [cofactor argument](cofactor.md) proves an independent obstruction under the prime-component hypothesis. At every even dyadic level, a binary valuation congruent to six modulo twelve also forces the common factor to split. In detail, 13 divides the binary component, so 13 divides n. The common factor F exceeds 13, and 7 divides F+1. If F were prime, the two distinct components F+1 and 13+1 would give 49 | n. The [Lean source](../../../../lemmas/EvenLevelSevenCollision.lean) proves the arithmetic and the ordinary-pair implication for all even levels. The [Lean receipt](kernel-preliminary.json) records its axiom audit and a kernel replay, together with the [earlier cofactor lemma](../../../../lemmas/CompositeSuccessor.lean).
