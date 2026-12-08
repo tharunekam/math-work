@@ -67,6 +67,13 @@ theorem normalize {c : Catalogue} {n old raw : Nat} {pages : List Page}
   · obtain ⟨inside,embedding⟩:=Bool.and_eq_true_iff.mp ok
     exact ⟨_,of_decide_eq_true inside,permute_of_accepts embedding⟩
 
+/-- Fully physical normalization of one fixed old word for all possible stars. -/
+def Normal (c : Catalogue) (n old : Nat) : Prop :=
+  ∀ (raw : Nat),raw<rawCount n → Realizes n 4 (input n old raw) →
+    ∃ dest<c.positiveCount,∃s : Equiv.Perm (Fin n),∃h : Equiv.Perm (Fin 4),
+      ∀i j : Fin n,i≠j → colour (k:=4) (input n old raw) (s i) (s j)=
+        h (colour (k:=4) (c.positiveWord dest) i j)
+
 end Erdos132.DirectSixNormalization
 #print axioms Erdos132.DirectSixNormalization.permute_of_accepts
 #print axioms Erdos132.DirectSixNormalization.normalize
