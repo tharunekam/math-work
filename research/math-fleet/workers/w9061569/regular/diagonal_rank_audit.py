@@ -46,6 +46,7 @@ def incidence(n, d, index):
     raise AssertionError('incidence replay failed')
 
 def poly(v,p): return S.Poly(v,x,modulus=p)
+
 def trace_zero_root(B,d,p):
     n = len(B); P = poly(S.Matrix(B).charpoly(x).as_expr(),p)
     entries = []
