@@ -1,4 +1,4 @@
-// Four joined diameters, exactly one high unit contact on the singleton side.
+// Four joined diameters, exactly one high unit contact on the two-leaf side.
 // Reuses the fixed-coordinate multiquadratic algebra of joined-four-two-high-contacts.mjs.
 // Every coordinate is scaled by 4D. Pairwise equality implies vanishing norm.
 const trim=a=>{while(a.length && a.at(-1)===0n)a.pop();return a;};
@@ -220,8 +220,22 @@ function physicalCheck(i,j,I){
  }return branches.join('/')||'no real branches';
 }
 
+const referenceI=[6n*SCALE/5n,6n*SCALE/5n+1n],referenceRoots=[];
+for(let k=0;k<8;k++)for(let l=0;l<k;l++){
+ const sf=squarefreeNorm(sub(vals[k],vals[l]));
+ const hits=isolate(sf,I=>disjoint(at(vals[k],I),at(vals[l],I))?'eight reference lengths distinct':null);
+ for(const hit of hits)referenceRoots.push([l,k,...hit]);
+}
+if(!(at(vals[3],referenceI)[1]<at(vals[5],referenceI)[0]&&at(vals[7],referenceI)[1]<at(vals[5],referenceI)[0]))throw Error('reference distance order');
 function inspectPair(i,j){
- const sf=candidateNorm(i,j),rec={i,j,b:BP[i].label,u:UP[j].label,roots:[],unresolved:[]};
+ const rec={i,j,b:BP[i].label,u:UP[j].label,roots:[],unresolved:[]};
+ if(rec.b==='0=k3'||rec.u==='0=k3'){rec.excluded='below the necessary low spoke';return rec;}
+ if(rec.u==='3=k3'){rec.excluded='reflected r angle below the low spoke';return rec;}
+ if(rec.u==='3=v0'){rec.excluded='ur shorter than uc';return rec;}
+ if(rec.b==='3=v1'){rec.excluded='bv shorter than br';return rec;}
+ const mirror=rec.b==='2=v0'&&rec.u==='2=v0';
+ const sf=mirror?[2n,3n,-4n,-1n,1n]:candidateNorm(i,j);
+ if(mirror)rec.mirror=true;
  if(!sf){rec.identity=true;return rec;}
  rec.degree=sf.length-1;const st=sturm(sf),lo=SCALE,hi=divCeil(283n*SCALE,200n);
  if(!evsign(sf,lo,SCALE)||!evsign(sf,hi,SCALE))throw Error('search endpoint root');
@@ -237,5 +251,5 @@ const arg=process.argv[2];
 const rows=arg===undefined?BP.map((_,i)=>i):[Number(arg)];
 if(rows.some(i=>!Number.isInteger(i)||i<0||i>=BP.length))throw Error('expected a row number from 0 through 17');
 const families=rows.flatMap(i=>UP.map((_,j)=>inspectPair(i,j)));
-console.log(JSON.stringify({source:'four joined diameters, nonsingleton high',scale:String(SCALE),families},null,2));
+console.log(JSON.stringify({source:'four joined diameters, nonsingleton high',scale:String(SCALE),fixedComparisons:28,referenceRoots,families},null,2));
 if(families.some(q=>q.identity||q.unresolved.length))process.exitCode=1;
