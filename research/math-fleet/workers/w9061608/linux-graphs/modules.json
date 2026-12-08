@@ -1,0 +1,112 @@
+{
+  "PackedHelpers": {
+    "path": "local-certificates/BoundedThirteen.lean",
+    "sha": "c58330b50df35ff8a561f04ae17e83a27aff3d2a015e6d6865a4f0f3fcf48b8e",
+    "needs": [],
+    "decls": [
+      "W402.LongestPath.PackedBoard.fastChildren_eq",
+      "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+    ],
+    "input": "23772f3eed29c9c5f112a886b5ed12b593edb56d5f5f90aa180c4ef1ff6c570e",
+    "kind": "prefix"
+  },
+  "SparseCommon": {
+    "path": "guard-repair/Sparse.lean",
+    "sha": "3002ef6691c67ff73be31096595516f9f406cae00064ade6882a118c46fed354",
+    "needs": [],
+    "decls": [
+      "W402.SparseRows.labels_eq",
+      "W402.LongestPath.Fixed.fromBoard_row",
+      "W402.ByteDegree.weight_eq_card",
+      "W402.PathChecks.scan_empty_mask",
+      "W402.LongestPath.PackedBoard.fastChildren_eq",
+      "W402.LongestPath.Fixed.bounded_two_defects_of_wire"
+    ],
+    "input": "84b4afcc16b1a4b51d1390777199bdc6feda35569d21007636e4638256f6f0fb",
+    "kind": "canonical-prefix"
+  },
+  "LocalRules": {
+    "path": "local-certificates/LocalRules.lean",
+    "sha": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "needs": [
+      "PackedHelpers"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.copy",
+      "W402.LongestPath.Fixed.LocalCertificate.split"
+    ]
+  },
+  "Capacity": {
+    "path": "spanning-capacity/Capacity.lean",
+    "sha": "d869444d1207f63949bc4cf76bf6fe2ce9f62a4764f88e66e7c8a4c69daafe2e",
+    "needs": [
+      "LocalRules"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.actual_in_upper",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.degree_le_upper",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.inferred_two",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.named_two",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.dead_of_real_impossible",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_excluded",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.spanning_named_excluded"
+    ]
+  },
+  "LocalTable": {
+    "path": "local-tables/LocalTable.lean",
+    "sha": "e1392ddc0e1f9614af335b3778680e1f785cda9f5db34988fc0cc0e15cf9e994",
+    "needs": [
+      "LocalRules"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Table.row_sound",
+      "W402.LongestPath.Fixed.LocalCertificate.Table.table_sound"
+    ]
+  },
+  "ParentTable": {
+    "path": "parent-tables/ParentTable.lean",
+    "sha": "50b9db385382ea41f5d9753caf4bd7b991b59afcb38c3e882cbf74cc05c8ee11",
+    "needs": [
+      "LocalRules"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.ParentTable.row_sound",
+      "W402.LongestPath.Fixed.LocalCertificate.ParentTable.table_sound"
+    ]
+  },
+  "Table03": {
+    "path": "local-tables/Table03.lean",
+    "sha": "99e30db459f3a5faf50d91450ea685bd7850ace7f8ca9a4a1bc5568f9d67cf9a",
+    "needs": [
+      "LocalTable"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Table.T03.root_excluded"
+    ]
+  },
+  "Parent03": {
+    "path": "parent-tables/Parent03.lean",
+    "sha": "37594b161a832dc489a62154bc9e5283f81a27c68932e009fc69f49f68e01c5c",
+    "needs": [
+      "ParentTable"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.ParentTable.T03.root_excluded"
+    ]
+  },
+  "CapacityExamples": {
+    "path": "spanning-capacity/CapacityExamples.lean",
+    "sha": "05501d7538a66bc6fdda39b99a3ad8f531d33a7eafc025cf1766ee6aaa2f97be",
+    "needs": [
+      "Capacity"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e7",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e1888",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e1912",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e2602",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e18039",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e40478"
+    ]
+  }
+}
