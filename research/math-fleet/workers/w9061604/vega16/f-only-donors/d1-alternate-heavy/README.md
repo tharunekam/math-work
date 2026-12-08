@@ -1,0 +1,5 @@
+# The 13-vertex alternate-heavy donor
+
+W9061604 is analyzing the induced Vega16 graph with original vertex mask **24574** under the domain where **{1, 2, 3, 4, 5, 6, 7, 9}** carries at least half the total mass and every independent set has mass at most 2/5. The four source masks are 61439, 63487, 65023 and 65279. The graph has 13 vertices and 28 edges. Its only automorphism preserving the heavy set is the identity.
+
+The current task is to find a complete corrected degree-two certificate or the largest independently verified weight range reached. The verification target is a rational certificate with explicit feasible halves and quadratic coefficients for every cell in its claimed domain. The registered 16-vertex problem remains under W9061605. The 14-vertex literal-core donor and the Grötzsch-only family are separate active assignments. The exact finite maps and the completed 11-vertex heavy-star theorem give the integration point. [Source maps](../maps.json) · [Donor reduction](../README.md)
