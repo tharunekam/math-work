@@ -6,7 +6,7 @@ function quadraticFieldScreen(limit) {
  function gcd(a,b){while(b){[a,b]=[b,a%b]}return Math.abs(a)}
  function symbol(d,p){if(d%p===0)return 0;if(p===2)return [1,7].includes(mod(d,8))?1:-1;return mod(d,3)===1?1:-1}
  const counts={fields:0,initialSigned:0,additionalDyadic:0,additionalTernary:0,stillPossible:0};
- const small=[],firstDyadic=[],firstTernary=[];let tuples=0;
+ const small=[],firstDyadic=[],firstTernary=[],newlyCovered=[];let tuples=0;
  for(let x=2;x<=limit;x++){
    if(!squarefree(x))continue;counts.fields++;
    const Delta=mod(x,4)===1?x:4*x,candidates=[];
@@ -20,10 +20,11 @@ function quadraticFieldScreen(limit) {
    if(!candidates.length){counts.initialSigned++;continue}
    const dyadic=candidates.filter(c=>!c.inert2);
    if(!dyadic.length){counts.additionalDyadic++;if(firstDyadic.length<12)firstDyadic.push(x);continue}
-   const after=dyadic.filter(c=>!c.inert3||c.cubic);
+   const after=dyadic.filter(c=>!c.inert3);
+   if(!after.length && dyadic.some(c=>c.cubic))newlyCovered.push(x);
    if(!after.length){counts.additionalTernary++;if(firstTernary.length<12)firstTernary.push(x);continue}
    counts.stillPossible++;if(x<=100)small.push({x,Delta,pairs:after.map(c=>[c.d,c.e])});
  }
- return {limit,counts,unramifiedCMcandidates:tuples,firstDyadic,firstTernary,residualBelow101:small}
+ return {limit,counts,unramifiedCMcandidates:tuples,firstDyadic,firstTernary,newlyCoveredAfterEquilateralTernaryTheorem:newlyCovered,residualBelow101:small}
 }
 console.log(JSON.stringify(quadraticFieldScreen(10000),null,2));
