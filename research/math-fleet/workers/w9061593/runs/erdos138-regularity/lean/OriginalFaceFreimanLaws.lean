@@ -102,4 +102,23 @@ theorem original_vertical_face_laws {m : ℕ} (A : Set ((I → X) × G)) (F : (I
   exact IsAddFreimanHom.subset (fun u hu => actual u hu S)
     (source (vertex S a w)) (fun _ _ => Set.mem_univ _)
 
+
+/-- The two genuine height evaluations form one vector Freiman map on
+the shared retained horizontal row. The next-dimensional cover can
+therefore use one list index for both endpoint values. -/
+theorem paired_original_height_law {m : ℕ} (A : Set ((I → G) × H)) (F : (I → G) → H → V)
+    (source : ∀ i w z, IsAddFreimanHom m {u | (Function.update w i u,z) ∈ A} Set.univ
+      (fun u => F (Function.update w i u) z))
+    (T : Set G) (a w : I → G) (i : I) (s t : H)
+    (joint : ∀ u ∈ T, ∀ S : Finset I,
+      (vertex S a (Function.update w i u),s) ∈ A ∧
+      (vertex S a (Function.update w i u),t) ∈ A) :
+    IsAddFreimanHom m T Set.univ (fun u =>
+      (mixed F a (Function.update w i u) s, mixed F a (Function.update w i u) t)) := by
+  have left := (original_horizontal_face_laws A F source T a w i s
+    (fun u hu S => (joint u hu S).1)).1
+  have right := (original_horizontal_face_laws A F source T a w i t
+    (fun u hu S => (joint u hu S).2)).1
+  exact (left.prodMk right).superset (Set.subset_univ _)
+
 end OMA.MixedDifferenceFaces
