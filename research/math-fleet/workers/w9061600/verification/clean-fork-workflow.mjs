@@ -2,11 +2,12 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 /** Make the exact checked-out fork commit the subject of the ordinary upstream stock job. */
-export function cleanForkWorkflow(template, { base, head, blob, sha256 }) {
+export function cleanForkWorkflow(template, { base, head, blob, sha256, variant = "optimized" }) {
   for (const value of [base, head, blob]) {
     if (!/^[0-9a-f]{40}$/.test(value)) throw new Error("Expected full Git object ID");
   }
   if (!/^[0-9a-f]{64}$/.test(sha256) || base === head) throw new Error("Invalid source binding");
+  if (variant !== "optimized" && variant !== "original") throw new Error("Unknown certificate variant");
   function replaceOnce(source, before, after) {
     if (source.split(before).length !== 2) throw new Error("Stock workflow template drift at: " + before);
     return source.replace(before, () => after);
@@ -18,6 +19,17 @@ export function cleanForkWorkflow(template, { base, head, blob, sha256 }) {
   body = replaceOnce(body, "paths: ['.github/workflows/w9061600-mordell82-arm.yml', 'research/math-fleet/workers/w9061600/submission/*.lean']", "paths: ['" + runner + "']");
   body = replaceOnce(body, "repository: lefttosolve2/open-math-agents\n          ref: " + oldBase, "repository: tharunekam/open-math-agents\n          ref: " + head + "\n          fetch-depth: 2");
   body = replaceOnce(body, "            /data/", "            /" + target + "\n            /data/");
+  if (variant === "original") {
+    const dir = "research/math-fleet/workers/w9061600";
+    const name = target.slice("proofs/".length);
+    const path = dir + "/verification/alternate-stock/" + name;
+    body = replaceOnce(body,
+      '          node "work/' + dir + '/verification/assemble.mjs" >recreated.lean',
+      '          git -C work show "HEAD:' + path + '" >recreated.lean');
+    body = replaceOnce(body,
+      '          cmp recreated.lean "work/' + dir + '/submission/' + name + '"',
+      '          cmp recreated.lean "work/' + path + '"');
+  }
   body = replaceOnce(body, "          cp recreated.lean \"canonical/$TARGET\"", [
     "          cmp recreated.lean \"canonical/$TARGET\"",
     "          test \"$(git -C canonical rev-parse HEAD^)\" = \"" + base + "\"",
@@ -35,8 +47,8 @@ export function cleanForkWorkflow(template, { base, head, blob, sha256 }) {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  const [base, head, blob, sha256] = process.argv.slice(2);
+  const [base, head, blob, sha256, variant] = process.argv.slice(2);
   const templatePath = fileURLToPath(new URL("../../../../../.github/workflows/w9061600-mordell82-arm.yml", import.meta.url));
   const template = readFileSync(templatePath, "utf8");
-  process.stdout.write(cleanForkWorkflow(template, { base, head, blob, sha256 }));
+  process.stdout.write(cleanForkWorkflow(template, { base, head, blob, sha256, variant }));
 }
