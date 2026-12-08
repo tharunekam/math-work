@@ -69,6 +69,8 @@ def prepare(out, x, record):
     lo = lo[:begin] + residue + prime_list + lo[end:]
     lo = replace_once_source(lo, "p ≤ 83", f"p ≤ {x}")
     lo = replace_once_source(lo, "n = 23", f"n = {len(labels)}")
+    lo = replace_once_source(lo, "private theorem finite_cover",
+        "set_option maxRecDepth 8192 in\nprivate theorem finite_cover")
     emit("Lower83.lean", lo)
     exact = sizes(name(original("ExactCovered83.lean")))
     exact = replace_once_source(exact, "p ≤ 83", f"p ≤ {x}")
