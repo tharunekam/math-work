@@ -5,8 +5,8 @@ const wide = fs.readFileSync(path.join(__dirname, "../wide-fixed-rank-tail.cjs")
 const strengthened = wide.replace("const rFloor=1n<<48n","const rFloor=1n<<50n").split("module.exports")[0];
 const makeWide = Function(strengthened+"\nreturn makeWideTail")();
 
-function possibleNext(row, entry, model) {
-    const n = row.map(BigInt), first = (1n<<50n)-1n, rFloor = 1n<<50n, qFloor = 1n<<56n;
+function possibleNext(row, entry, model, first = (1n<<50n)-1n, rFloor = 1n<<50n) {
+    const n = row.map(BigInt), qFloor = first > (1n<<56n) ? first : 1n<<56n;
     let cut = (1n << BigInt(entry.cutPower))-1n, ub = BigInt(entry.upper);
     const lower = BigInt(entry.lower);
     if (entry.decision !== "forced" || ub >= lower) throw Error("invalid prior bound");
