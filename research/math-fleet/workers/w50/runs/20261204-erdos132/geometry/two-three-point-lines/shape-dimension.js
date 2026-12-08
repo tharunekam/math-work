@@ -13,5 +13,8 @@ function result(row){const m=new Map(),R=[];for(let i=0;i<10;i++){const k=row[i]
  h=retract(h);g=retract(g);const twoAP=new Set(row.slice(0,3)).size===2&&new Set(row.slice(3,6)).size===2;
  return {k:m.size,twoAP,numberRatiosGeneric:!rankThree,rankOneCurve:!rankTwo||h.length>1,threeMinorGcd:rankThree?(g.length>1?1:0):2,
    hostDegreeUpper:twoAP||!rankThree||!rankTwo||h.length>1?2:1};}
+function genericRatios(row){const first=new Map(),R=[];for(let i=0;i<10;i++){const k=row[i];if(first.has(k))R.push(diff[i][first.get(k)]);else first.set(k,i);}
+ for(let i=0;i<R.length;i++)for(let j=0;j<i;j++){const r=R[i],s=R[j],d=minor(r,s,1,2);if(!d.length)continue;const t=minor(r,s,2,0),c=minor(r,s,0,1),H=sub(mul(t,d),sq(c));if(!t.length||!H.length)return false;
+  const W=Q.map(q=>F.add(F.add(mul(q[0],d),mul(q[1],t)),mul(q[2],c)));for(let a=0;a<10;a++)for(let b=0;b<a;b++)if((row[a]===row[b])!==(!sub(W[a],W[b]).length))return false;return true;}return false;}
 function census(start,end){const p=patterns(),out=[];for(let i=start;i<Math.min(end,p.length);i++)out.push(result(p[i]));return {start,end:Math.min(end,p.length),out};}
-module.exports={patterns,result,census};
+module.exports={patterns,result,census,genericRatios};
