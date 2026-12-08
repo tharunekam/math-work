@@ -1,0 +1,70 @@
+name: Prove competing primes for the four explicit prime-square obstruction roots
+on:
+  push:
+    branches: [verification/w47-obstruction-prime-escapes]
+    paths: ['.github/workflows/w47-obstruction-prime-escapes.yml']
+permissions:
+  contents: write
+jobs:
+  proof:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {radius: 16, shard: 0}
+          - {radius: 16, shard: 1}
+          - {radius: 32, shard: 0}
+          - {radius: 32, shard: 1}
+          - {radius: 64, shard: 0}
+          - {radius: 64, shard: 1}
+          - {radius: 64, shard: 2}
+          - {radius: 64, shard: 3}
+          - {radius: 128, shard: 0}
+          - {radius: 128, shard: 1}
+          - {radius: 128, shard: 2}
+          - {radius: 128, shard: 3}
+          - {radius: 128, shard: 4}
+          - {radius: 128, shard: 5}
+          - {radius: 128, shard: 6}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a9275559c022cdbfcf5b04a1951b3b4e23ee0b8c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certify-competing-residuals.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/publish-competing-certificates.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/prime-residual-candidates.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/proth-simultaneous.json
+      - name: Install PARI for elliptic certificate generation
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends pari-gp pari-seadata
+          gp --version
+      - name: Check both prime certificates and the exact original indices
+        env:
+          RADIUS: ${{ matrix.radius }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a9275559c022cdbfcf5b04a1951b3b4e23ee0b8c"
+          mkdir -p receipt
+          gp --version >receipt/pari-version.txt 2>&1
+          python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/certify-competing-residuals.py "$RADIUS" "$SHARD" | tee receipt/checker.log
+      - name: Archive complete curve chains and arithmetic witnesses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prime-square-competitors-${{ matrix.radius }}-${{ matrix.shard }}
+          path: receipt/
+          retention-days: 90
+      - name: Persist each completed certificate on W47
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/publish-competing-certificates.py
