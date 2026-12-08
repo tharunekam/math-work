@@ -13,3 +13,5 @@ python check.py --math-work /path/to/math-work --formal /path/to/formal-conjectu
 ```
 
 The generator emits six bounded checks per Fibonacci row. The final declarations are `A154258.MaximumCommonPrime.Positive.no_seven_through_thirty_million` for all positive shifts and `A154258.MaximumCommonPrime.Small.no_seven_through_thirty_million` for the original parity-eligible shifts. The latter follows by retaining the two index lower bounds from eligibility.
+
+Pass `--grouped-rows` to check all six independent slice declarations and their row theorem within one Lean process per row. The same proof predicates, kernel reductions and printed axiom declarations apply in both modes.

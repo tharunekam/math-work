@@ -14,6 +14,7 @@ parser.add_argument("--math-work", type=Path, required=True)
 parser.add_argument("--formal", type=Path, required=True)
 parser.add_argument("--out", type=Path, required=True)
 parser.add_argument("--lean", default="lean")
+parser.add_argument("--grouped-rows", action="store_true", help="compile each row's six declarations together")
 args = parser.parse_args()
 root, formal, out = (p.resolve() for p in (args.math_work, args.formal, args.out))
 base = root / "research/math-fleet/workers/w47/runs/a154258"
@@ -32,6 +33,8 @@ version = subprocess.check_output([args.lean,"--version"],text=True).strip()
 assert "version 4.33.1," in version
 for generator in ["generate_tables.py","generate_rows.py"]:
     subprocess.run([sys.executable,str(local/generator),str(build)],check=True)
+if args.grouped_rows:
+    subprocess.run([sys.executable,str(local/"group_rows.py"),str(build)],check=True)
 parents = [base/"shift-difference/NearDifference.lean",base/"analysis/PatternReduction.lean",
            long/"SeparatedProgressions.lean",maximum/"SevenRectangle.lean",
            maximum/"all-positive/PositiveRectangle.lean"]
@@ -41,7 +44,8 @@ for f in files:
     shutil.copyfile(f,build/f.name)
 sequence = [f.stem for f in parents]+[f"PositiveMaskBucket{i:02}" for i in range(17)]+[f"PositiveMaskWord{k}" for k in range(1,7)]+["PositiveMaskData","PositiveMaskSound","PositiveMaskSlices"]
 for i in range(91):
-    sequence.extend(f"PositiveMaskR{i:02}C{j}" for j in range(6))
+    if not args.grouped_rows:
+        sequence.extend(f"PositiveMaskR{i:02}C{j}" for j in range(6))
     sequence.append(f"PositiveMaskRow{i:02}")
     if i%7 == 6:
         sequence.append(f"PositiveSmall{i//7:02}")
