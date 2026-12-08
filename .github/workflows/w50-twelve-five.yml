@@ -1,0 +1,78 @@
+name: W50 twelve-site five-distance classifier and even-diameter graph
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-twelve-five.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/EvenDiameterTwelve.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/twelve-five/classify.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/twelve-five/final.pack
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets/twelve-five/pairs.pack
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    concurrency:
+      group: w50-twelve-five-number-and-graph
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - name: Recompute every explicit distance-word inclusion
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        run: |
+          set -eu -o pipefail
+          mkdir -p "$GITHUB_WORKSPACE/receipt/maps"
+          node twelve-five/classify.mjs . "$GITHUB_WORKSPACE/receipt/maps" | tee "$GITHUB_WORKSPACE/receipt/numeric.json"
+          cmp twelve-five/pairs.pack "$GITHUB_WORKSPACE/receipt/maps/pairs.pack"
+          cmp twelve-five/final.pack "$GITHUB_WORKSPACE/receipt/maps/final.pack"
+          sha256sum twelve-five/classify.mjs twelve-five/pairs.pack twelve-five/final.pack > "$GITHUB_WORKSPACE/receipt/checker-sha256.txt"
+      - name: Install the hash-pinned Linux Lean 4.33.1 release
+        run: |
+          set -eu -o pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst' -o lean-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-linux.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean-linux.tar.zst
+          rm lean-linux.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the diameter decision trees in the stock kernel
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        run: |
+          set -eu -o pipefail
+          R="$GITHUB_WORKSPACE/receipt"
+          lean --version | tee "$R/lean-version.txt"
+          git rev-parse HEAD > "$R/git-head.txt"
+          git rev-parse HEAD:./EvenDiameterTwelve.lean > "$R/source-blob.txt"
+          cp EvenDiameterTwelve.lean "$R/"
+          cd "$R"
+          echo 'lean -j1 -s 65536 -o EvenDiameterTwelve.olean EvenDiameterTwelve.lean' > command.txt
+          set +e
+          lean -j1 -s 65536 -o EvenDiameterTwelve.olean EvenDiameterTwelve.lean > lean.log 2>&1
+          ex=$?
+          set -e
+          cat lean.log
+          echo "$ex" > exit-status.txt
+          test "$ex" = 0
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in Path("lean-version.txt").read_text()
+          log=Path("lean.log").read_text()
+          assert "warning:" not in log and "sorryAx" not in log
+          marks=dict(re.findall(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",log,re.M))
+          assert {"Erdos132.EvenDiameterTwelve.all_opposite","Erdos132.EvenDiameterTwelve.opposite_ends"}<=marks.keys()
+          for v in marks.values():
+              assert {q.strip() for q in v.split(",") if q.strip()}<={"propext","Classical.choice","Quot.sound"}
+          PY
+          sha256sum EvenDiameterTwelve.olean > object-sha256.txt
+      - name: Preserve original sources, finite witnesses and stock output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-twelve-five-kernel
+          path: receipt/
