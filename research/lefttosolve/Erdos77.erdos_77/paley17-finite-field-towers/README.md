@@ -46,3 +46,5 @@ The [different estimate](curve-bounds.md) and [Schubert degree calculation](schu
 The seventeen coordinates generate a [Galois field with dihedral group of order sixteen](dihedral-field.md). The conjugates of this displayed diagonal yield simultaneous rank twelve on a set of natural density exactly 1/32. The complete arithmetic check constructs all sixteen embeddings, tests their composition, and determines the minimal finite residue degrees.
 
 The [field-of-moduli computation](labelled-orbit.md) identifies the biquadratic subfield fixing the geometric isomorphism class. A nontrivial order-two or order-four Frobenius on the diagonal needs respectively a fourfold or eightfold extension to split all vertices of a descended weighted graph.
+
+The [Schur Jacobian and lifting counts](smooth-orbit.md) give 272 distinct smooth rank-twelve residue points at each of seven explicit primes. Each residue class contains exactly p^(2m−2) determinantal lifts modulo pᵐ, with exactly one retaining any graph symmetry.
