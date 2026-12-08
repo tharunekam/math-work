@@ -64,7 +64,8 @@ function generate(F,C,visit=()=>{}){
     c1=sub(add(add(times(scale(x[0],2),x[1]),times(x[0],y[1])),add(times(y[0],x[1]),times(scale(y[0],2),y[1]))),times(q9,u[1]));
   const first=!c1.length&&!c2.length?clean(c0):0;
   const tri=36*i+6*j+k;
-  if(first===one){stats.blocked++;visit({tri,initial:intern(c0),out:first});continue;}
+  visit({tri,initial:intern(!c1.length&&!c2.length?c0:[]),out:first});
+  if(first===one){stats.blocked++;continue;}
   const rows=other.map(n=>{const px=P[n][0],py=P[n][1],dx=add(scale(px,2),py),dy=add(px,scale(py,2));
     return Array.from({length:6},(_,h)=>{const r=L(h),B=sub(times(q9,sub(add(K[W[o][n]],u[0]),r[0])),add(times(x[0],dx),times(y[0],dy))),
       A=sub(times(q9,sub(u[1],r[1])),add(times(x[1],dx),times(y[1],dy)));
