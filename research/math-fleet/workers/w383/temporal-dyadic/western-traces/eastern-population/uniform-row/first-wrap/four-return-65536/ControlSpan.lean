@@ -1,4 +1,4 @@
-import Init
+prelude
 import Init.Omega
 
 namespace Rule30ControlSpan
@@ -58,11 +58,15 @@ private theorem cancel (a b : Bool) : (a ^^ (b ^^ a)) = b := by
 
 /-- The two physical input responses span every finite list of target characters. -/
 theorem represent (w : Nat) : ∀ target : Vec, ∃ is : List Nat,
-    (∀ i ∈ is, i < w) ∧ ∀ j, combine is j = (if j < w then target j else false) := by
+    (∀ i, i ∈ is → i < w) ∧ ∀ j, combine is j = (if j < w then target j else false) := by
   induction w with
   | zero =>
     intro target
-    exact ⟨[], by simp, by intro j; simp [combine]⟩
+    refine ⟨[], ?_, ?_⟩
+    · intro _ h
+      cases h
+    · intro j
+      simp [combine]
   | succ w ih =>
     intro target
     cases h : target w with
@@ -70,7 +74,7 @@ theorem represent (w : Nat) : ∀ target : Vec, ∃ is : List Nat,
       obtain ⟨is, hi, hv⟩ := ih target
       refine ⟨is, ?_, ?_⟩
       · intro i hm
-        exact Nat.lt.step (hi i hm)
+        exact Nat.lt_succ_of_lt (hi i hm)
       · intro j
         rw [hv]
         by_cases hj : j<w
@@ -84,9 +88,9 @@ theorem represent (w : Nat) : ∀ target : Vec, ∃ is : List Nat,
       obtain ⟨is, hi, hv⟩ := ih adjusted
       refine ⟨w::is, ?_, ?_⟩
       · intro i hm
-        rcases List.mem_cons.mp hm with eq | hm
-        · omega
-        · exact Nat.lt.step (hi i hm)
+        cases hm with
+        | head => omega
+        | tail _ hm => exact Nat.lt_succ_of_lt (hi i hm)
       · intro j
         change (leader w j ^^ combine is j) = _
         rw [hv]

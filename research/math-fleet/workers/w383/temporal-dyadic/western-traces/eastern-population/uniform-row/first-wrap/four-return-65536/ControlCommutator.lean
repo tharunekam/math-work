@@ -1,3 +1,4 @@
+prelude
 import ControlShearSemantics
 
 namespace Rule30Control
@@ -34,6 +35,7 @@ theorem commutator_at (u m s : Support) (i : Nat)
   induction b with
   | zero =>
     intro a
+    simp only [Nat.zero_add]
     change prepend (((a 0) ⊻ value m (lowerShear i s (tail a))) ⊻
         value m (lowerShear i s (lowerShear i s (tail a))))
       (lowerShear i s (lowerShear i s (tail a))) =
@@ -62,8 +64,8 @@ def signature (charge : Gate → Bool) : List Gate → Bool
 /-- A parity assignment on elementary gates defines a character when it
 has the same value on any two physical realizations of the same map. -/
 def respects (width : Nat) (charge : Gate → Bool) : Prop :=
-  ∀ l r : List Gate, (∀ g ∈ l, Gate.valid width g) →
-    (∀ g ∈ r, Gate.valid width g) → word l = word r →
+  ∀ l r : List Gate, (∀ g, g ∈ l → Gate.valid width g) →
+    (∀ g, g ∈ r → Gate.valid width g) → word l = word r →
       signature charge l = signature charge r
 
 theorem vanishing_charge (width : Nat) (charge : Gate → Bool) (h : respects width charge)
@@ -81,7 +83,23 @@ theorem vanishing_charge (width : Nat) (charge : Gate → Bool) (h : respects wi
     omega,hs⟩
   have iden : word [a,b,a,b] = word [g] :=
     funext fun x => commutator_at _ _ _ _ hd _ x
-  have cnt := h [a,b,a,b] [g] (by simpa using And.intro ga gb) (by simpa using hg) iden
+  have lv : ∀ z, z ∈ [a,b,a,b] → Gate.valid width z := by
+    intro z hz
+    cases hz with
+    | head => exact ga
+    | tail _ h1 => cases h1 with
+      | head => exact gb
+      | tail _ h2 => cases h2 with
+        | head => exact ga
+        | tail _ h3 => cases h3 with
+          | head => exact gb
+          | tail _ h4 => cases h4
+  have rv : ∀ z, z ∈ [g] → Gate.valid width z := by
+    intro z hz
+    cases hz with
+    | head => exact hg
+    | tail _ hh => cases hh
+  have cnt := h [a,b,a,b] [g] lv rv iden
   change (charge a ⊻ (charge b ⊻ (charge a ⊻ (charge b ⊻ false)))) = charge g ⊻ false at cnt
   cases ha : charge a <;> cases hb : charge b <;> cases hc' : charge g <;> simp_all
 
