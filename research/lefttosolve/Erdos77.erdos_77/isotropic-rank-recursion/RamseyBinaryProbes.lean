@@ -24,7 +24,7 @@ theorem determining_columns (A : Matrix ι κ F) :
     (Submodule.span_range_subtype_eq_top_iff U mem).mpr rfl
   let I : Set U := (linearIndepOn_empty F id).extend (Set.empty_subset (Set.range v))
   let b : Basis I F U := Basis.ofSpan spans.ge
-  letI : Fintype I := @Fintype.ofFinite _ (Module.Finite.finite_basis b)
+  let : Fintype I := @Fintype.ofFinite _ (Module.Finite.finite_basis b)
   have card : Fintype.card I = A.rank :=
     (Module.finrank_eq_card_basis b).symm.trans A.rank_eq_finrank_span_cols.symm
   let order : I ≃ Fin A.rank := Fintype.equivFinOfCardEq card
@@ -92,7 +92,7 @@ theorem binary_isotropic_partition {S : Type*} [Fintype S] [DecidableEq F] [Deci
   classical
   let B := A.submatrix e id
   let words := Set.range B.col
-  letI : Fintype words := Fintype.ofFinite _
+  let : Fintype words := Fintype.ofFinite _
   let rep (x : words) : ι := x.property.choose
   have represents (x : words) : B.col (rep x) = x.val := x.property.choose_spec
   have unique : Function.Injective (B.col ∘ rep) := by

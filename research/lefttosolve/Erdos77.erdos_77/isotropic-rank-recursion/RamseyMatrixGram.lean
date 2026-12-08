@@ -30,7 +30,7 @@ theorem matrix_radical_dimension (A : Matrix ι ι F) (symmetric : A.IsSymm) :
       change Matrix.toBilin' A x = 0
       apply LinearMap.ext
       intro y
-      rw [sym.eq x y,Matrix.toBilin'_apply',hx,dotProduct_zero]
+      simp [sym.eq x y, Matrix.toBilin'_apply', hx]
   have dq := (LinearMap.ker (Matrix.toBilin' A)).finrank_quotient_add_finrank
   have dm := A.mulVecLin.finrank_range_add_finrank_ker
   have dk := congrArg (fun S : Submodule F (ι → F) => finrank F S) kernels
@@ -77,7 +77,7 @@ theorem matrix_constant_cell {S T : Type*} [Fintype S] [Fintype T]
     (A : Matrix ι ι F) (sym : A.IsSymm) (e : S → ι) (v : T → ι) (anchor : T)
     (emptyBlock : ∀ a b, A (e a) (e b) = 0)
     (fixed : ∀ a j, A (e a) (v j) = A (e a) (v anchor)) :
-    (A.submatrix v v).rank + 2*(A.submatrix e id).rank ≤ A.rank+2 := by
+    (A.submatrix v v).rank + 2*(A.submatrix e _root_.id).rank ≤ A.rank+2 := by
   classical
   let B := quotientForm A sym
   let x : ι → QuotGram A := fun i => Submodule.Quotient.mk (Pi.single i 1)
@@ -106,13 +106,13 @@ theorem matrix_constant_cell {S T : Type*} [Fintype S] [Fintype T]
     { toFun := fun z i => B z (x i)
       map_add' := fun a b => by funext i; simp
       map_smul' := fun a b => by funext i; simp }
-  have rowspan : Submodule.span F (Set.range (A.submatrix e id).row) ≤ U.map evaluate := by
+  have rowspan : Submodule.span F (Set.range (A.submatrix e _root_.id).row) ≤ U.map evaluate := by
     apply Submodule.span_le.mpr
     rintro _ ⟨a,rfl⟩
     refine ⟨x (e a),Submodule.subset_span ⟨a,rfl⟩,?_⟩
     funext i
     exact gram (e a) i
-  have rowrank : (A.submatrix e id).rank ≤ finrank F U := by
+  have rowrank : (A.submatrix e _root_.id).rank ≤ finrank F U := by
     rw [Matrix.rank_eq_finrank_span_row]
     exact (Submodule.finrank_mono rowspan).trans (Submodule.finrank_map_le evaluate U)
   have estimate := constant_pattern_rank B (quotient_nondegenerate A sym) bs.isRefl U iso
