@@ -1,0 +1,29 @@
+name: W50 five through seven collinear pins
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/collinear-pins/**'
+      - '.github/workflows/w50-collinear-pins.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/collinear-pins
+      - name: Replay every geometric classification in the native Node runtime
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/collinear-pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          for checker in verify_seven_collinear.js verify_six_rulers.js verify_six_projections.js verify_six_sharp.js verify_five_progression.js verify_five_isolated.js verify_five_high_projections.js verify_five_six_labels.js verify_five_algebraic.js verify_five_final.js
+          do
+            node "$checker"
+          done
