@@ -15,7 +15,7 @@ theorem actual_polynomial_difference {R:Type*} [CommRing R] (s:ℕ) (h:R)
   have dt:(taylor h P).natDegree≤ s+1:=by rwa [natDegree_taylor]
   have top:(taylor h P).coeff (s+1)=P.coeff (s+1):=by
     by_cases eq:P.natDegree=s+1
-    · simpa only [← eq, coeff_taylor_natDegree]
+    · simp only [← eq, coeff_taylor_natDegree]
     · have small:P.natDegree< s+1:=by omega
       rw [coeff_eq_zero_of_natDegree_lt (by rw [natDegree_taylor];exact small),
         coeff_eq_zero_of_natDegree_lt small]
