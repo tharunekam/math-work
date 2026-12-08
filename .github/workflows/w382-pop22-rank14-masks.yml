@@ -1,0 +1,70 @@
+name: Verify the twelve rank-14 tails for the Erdős 142 population-22 case
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-pop22-rank14-masks.yml'
+      - 'research/math-fleet/workers/w382/finset-package/numeric-h2/verified-rank14/Rank14Masks.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  masks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      WORK: research/math-fleet/workers/w382/finset-package/numeric-h2/verified-rank14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/numeric-h2/verified-rank14
+      - name: Install the pinned Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  compiler.tar.zst' | sha256sum -c -
+          mkdir -p build/compiler
+          tar --zstd -xf compiler.tar.zst -C build/compiler --strip-components=1
+          build/compiler/bin/lean --version | tee build/compiler-version.txt
+      - name: Extract the exact physical and truth-column declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import os
+          from pathlib import Path
+          import runpy
+          import shutil
+          work = Path(os.environ['WORK'])
+          support = runpy.run_path(str(work / 'check-supported.py'))
+          checks = runpy.run_path(str(work / 'check-components.py'))
+          target = support['TARGET']
+          lines = target.read_text().splitlines(keepends=True)
+          geometry = checks['extract'](lines, None, 'both')['H2Geometry']
+          physical = support['physical_module'](target, checks['SOURCE_SHA256'])
+          out = Path('build/masks')
+          out.mkdir(parents=True, exist_ok=True)
+          (out / 'Patched.lean').write_text(physical)
+          (out / 'H2Geometry.lean').write_text(geometry)
+          shutil.copy(work / 'Rank14Masks.lean', out)
+          PY
+      - name: Check the exhaustive mask list with the stock kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build/masks
+          export LEAN_PATH="$PWD"
+          for module in Patched H2Geometry Rank14Masks; do
+            timeout 600 ../compiler/bin/lean -DwarningAsError=true -M6096 -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+          done
+          sha256sum *.lean *.olean > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pop22-rank14-masks-${{ github.run_id }}
+          path: |
+            build/masks
+            build/compiler-version.txt
+          retention-days: 30
