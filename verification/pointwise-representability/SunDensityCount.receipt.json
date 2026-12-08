@@ -1,0 +1,59 @@
+{
+  "module": "SunDensityCount",
+  "source_sha256": "159edb6e82e1bf9c343562d8c12f3acac5ef867943c052ad61c87723285a265e",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:20:46.902573+00:00",
+  "imports_sha256": {
+    "SunDensityMap": "36f11329bfd14173de3e82919f00ba17172ad88e073f624e98d348585f2cb2ea"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunDensityCount\n#print axioms SunDensityCount.finite_transfer\n#print axioms SunDensityCount.transfer_density\n#print axioms SunDensityCount.prescribed_first\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 8.22
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunDensityCount.olean",
+        "SunDensityCount.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 11.71
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunDensityCount"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 9.96
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunDensityCount.finite_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDensityCount.transfer_density' depends on axioms: [propext, Quot.sound]\n'SunDensityCount.prescribed_first' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 9.5
+    }
+  ],
+  "olean_sha256": "609c5742d227d4fd9b280f4e961cadbdad8afb343361e7768cbf95769b0d169f"
+}

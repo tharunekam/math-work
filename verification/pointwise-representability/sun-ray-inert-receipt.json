@@ -1,0 +1,64 @@
+{
+  "source": "SunRayInert.lean",
+  "source_sha256": "320907e92ce8a1076bcdecffaf5fa2ad1a84649e8c86df85edaf07438e5fd0f1",
+  "description": "At a prescribed input, three residuals at consecutive dyadic powers have pairwise disjoint inert primes once the first residual is a unit modulo 3. The product passes the odd-inert-valuation test exactly when all three do.",
+  "session_id": "sess-20261208-1409-cf2b",
+  "source_imports": [
+    "Init"
+  ],
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "runtime_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SunRayInert\n#print axioms SunRayInert.common_inert\n#print axioms SunRayInert.three_separated\n#print axioms SunRayInert.clear_of_product\n#print axioms SunRayInert.distinct_factors\n#print axioms SunRayInert.product_criterion\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start_utc": "2026-12-08T14:20:42.739022+00:00",
+      "seconds_including_queue": 8.38,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunRayInert.olean",
+        "SunRayInert.lean"
+      ],
+      "start_utc": "2026-12-08T14:20:51.119443+00:00",
+      "seconds_including_queue": 10.526,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunRayInert"
+      ],
+      "start_utc": "2026-12-08T14:21:01.645454+00:00",
+      "seconds_including_queue": 10.532,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "start_utc": "2026-12-08T14:21:12.177368+00:00",
+      "seconds_including_queue": 9.439,
+      "exit_code": 0,
+      "stdout": "'SunRayInert.common_inert' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunRayInert.three_separated' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunRayInert.clear_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunRayInert.distinct_factors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunRayInert.product_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "object_sha256": "50456ed2c9c783b342a1d0a96513a6382f6830c77956a2691a0921fc4a8af416"
+}
