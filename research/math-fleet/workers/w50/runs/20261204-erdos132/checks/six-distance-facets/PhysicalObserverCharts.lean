@@ -6,14 +6,14 @@ namespace Erdos132.ObserverCharts
 
 abbrev Point := ℝ × ℝ
 
-def norm2 (a : Point) : ℝ := a.1^2+a.2^2
+noncomputable def norm2 (a : Point) : ℝ := a.1^2+a.2^2
 
-def dist2 (a b : Point) : ℝ := (a.1-b.1)^2+(a.2-b.2)^2
+noncomputable def dist2 (a b : Point) : ℝ := (a.1-b.1)^2+(a.2-b.2)^2
 
-def A (a b : Point) : ℝ := 2*(b.1-a.1)
-def B (a b : Point) : ℝ := 2*(b.2-a.2)
-def det (a b c : Point) : ℝ := A a b*B a c - B a b*A a c
-def rhs (a b : Point) (da db : ℝ) : ℝ := norm2 b-norm2 a+(da-db)
+noncomputable def A (a b : Point) : ℝ := 2*(b.1-a.1)
+noncomputable def B (a b : Point) : ℝ := 2*(b.2-a.2)
+noncomputable def det (a b c : Point) : ℝ := A a b*B a c - B a b*A a c
+noncomputable def rhs (a b : Point) (da db : ℝ) : ℝ := norm2 b-norm2 a+(da-db)
 
 /-- Subtracting two squared circle equations yields the affine row used
 by every signed observer chart. -/
