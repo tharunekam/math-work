@@ -1,0 +1,5 @@
+# A sharp cutoff for the original Fibonacci shift through 30,000,000
+
+For every integer from 5 through 30,000,000 the exhaustive odd-prime sieve found a representation whose Fibonacci shift is at most 196,443. This cutoff is optimal for this interval. At input 17,582,216, every smaller eligible shift gives a composite residual. The shift 196,443 is F₂₇ + F₅², and the residual is the odd prime 17,385,773. This is the unique input that requires the cutoff.
+
+Run `python offset_budget.py`. The program marks odd primes through 30,000,000 with an Eratosthenes sieve, enumerates both Fibonacci indices starting at two, retains the original oddness condition, and translates the prime bitset by each eligible shift in strictly increasing value order. It reports the last newly covered inputs and asserts uniqueness at the final shift. The 277 shifts up to the threshold cover all 29,999,996 inputs. The repository's separate contiguous Lean proof currently ends at 4,004,000. This larger range result is an integer computation.
