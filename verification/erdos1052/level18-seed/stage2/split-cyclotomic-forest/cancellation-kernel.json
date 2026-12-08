@@ -1,0 +1,75 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "Natural-number list-cancellation theorem and Euler-factor bounds derived from the per-vertex factorizations.",
+  "canonical_observed": "caa499a172d123e90e1f1a221b9729f526644477",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain",
+  "git_blob": "0325b905ec616aaa22482685023e739a44e65ed4",
+  "sha256": "4ac9c76d0bd574bb46b2f5c477fc65045670b85dbaa2e91eab69cfc1ba8bc424",
+  "bytes": 3148,
+  "audit_source": "import SplitForestCancellation\n#print axioms Erdos1052.SplitForestDyadic.forestCancellation\n#print axioms Erdos1052.SplitForestDyadic.eulerLower\n#print axioms Erdos1052.SplitForestDyadic.eulerUpper\n#print axioms Erdos1052.SplitForestDyadic.memberEuler\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.127
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestCancellation.olean",
+        "SplitForestCancellation.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 7.182
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestCancellation"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestCancellation\n",
+      "stderr": "",
+      "seconds": 3.263
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestCancellationAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.forestCancellation' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.eulerLower' does not depend on any axioms\n'Erdos1052.SplitForestDyadic.eulerUpper' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.memberEuler' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.795
+    }
+  ],
+  "import_sources": {
+    "SplitForestDyadic": "842ff7ea991cbad374f6966781a5c3425d168e68",
+    "SplitForestProducts": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+    "SplitForestValuations": "ea9de79c4cfb535e63a982432fcbad13d5bd1774"
+  },
+  "verified_at": "2026-12-08T14:27:20.351797+00:00"
+}
