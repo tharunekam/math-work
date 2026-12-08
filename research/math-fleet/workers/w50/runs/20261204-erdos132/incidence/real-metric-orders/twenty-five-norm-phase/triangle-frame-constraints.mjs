@@ -77,4 +77,5 @@ function examine(right,maxColours){
  }
  return stats;
 }
-console.log(JSON.stringify({triangles:examine(triangle,4),triangleRhombus:examine(rhombus,5)},null,2));
+export {triangle,rhombus,mod,frequencies,partitions,geometry};
+if(process.argv[1]&&import.meta.url===(await import("node:url")).pathToFileURL(process.argv[1]).href)console.log(JSON.stringify({triangles:examine(triangle,4),triangleRhombus:examine(rhombus,5)},null,2));
