@@ -35,12 +35,13 @@ theorem adjustable_derivative_test (F : ℕ → ℝ → ℝ) {P a b r : ℕ} (H 
       (∀ x ∈ Set.Icc (a:ℝ) b, F (2+r) x ≤ -λ₀))
     {W B : ℝ} (w : 0 ≤ W)
     (diagonal : ∀ j, j < r → 1/(H j : ℝ) ≤ W^(2^(j+1)))
-    (budget : ((17+36*μ/Real.sqrt λ₀)/P)*(∏ i ∈ range r, Real.sqrt (H i)) +
-        ((90/Real.sqrt λ₀)/P)*(∏ i ∈ range r, 2/Real.sqrt (H i)) ≤ B*W^(2^r)) :
+    (budget : 17/P + (((36*μ/Real.sqrt λ₀)/P)*(∏ i ∈ range r, Real.sqrt (H i)) +
+        ((90/Real.sqrt λ₀)/P)*(∏ i ∈ range r, 2/Real.sqrt (H i))) ≤ B*W^(2^r)) :
     ‖∑ n ∈ Icc a b, cisPhase (F 0 n)‖ / P ≤ max 1 (max 8 B)*W := by
   let f := fun n : ℕ ↦ F 0 n / (2*Real.pi)
   have weighted := average_terminal_halves H r (correlationRatio f P a b) hH
-    (by positivity : 0 ≤ (17+36*μ/Real.sqrt λ₀)/(P:ℝ))
+    (by positivity : 0 ≤ (17:ℝ)/P)
+    (by positivity : 0 ≤ (36*μ/Real.sqrt λ₀)/(P:ℝ))
     (by positivity : 0 ≤ (90/Real.sqrt λ₀)/(P:ℝ)) (by
       intro hs valid
       obtain ⟨order,pos⟩ := valid_shift_data H valid

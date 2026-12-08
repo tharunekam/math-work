@@ -67,16 +67,32 @@ theorem shift_half_means {H : ℕ} (hH : 0 < H) :
       _ ≤ (2*Real.sqrt H)/H := div_le_div_of_nonneg_right (sum_inverse_sqrt H) hp.le
       _ = 2/Real.sqrt H := (div_eq_div_iff hp.ne' sp.ne').2 (by nlinarith [Real.sq_sqrt hp.le])
 
+private theorem shiftBoxMean_one_le (H : ℕ → ℕ) (hH : ∀ j, 0 < H j) (j : ℕ) :
+    shiftBoxMean H j (fun _ ↦ 1) ≤ 1 := by
+  induction j with
+  | zero => exact le_rfl
+  | succ j ih =>
+    refine (shiftBoxMean_mono H j _ (fun _ ↦ 1) (fun _ _ ↦ ?_)).trans ih
+    apply (div_le_iff₀ (show 0 < (H j : ℝ) by exact_mod_cast hH j)).2
+    simp only [sum_const, nsmul_eq_mul, mul_one, one_mul]
+    exact_mod_cast (show (Ico 1 (H j)).card ≤ H j by rw [Nat.card_Ico]; omega)
+
+private theorem shiftBoxMean_plus_const (H : ℕ → ℕ) (j : ℕ) (f : List ℕ → ℝ) (c : ℝ) :
+    shiftBoxMean H j (fun hs ↦ c + f hs) =
+      c*shiftBoxMean H j (fun _ ↦ 1) + shiftBoxMean H j f := by
+  simpa only [mul_one, one_mul] using shiftBoxMean_linear H j (fun _ ↦ 1) f c 1
+
 /-- All factors from the last differencing step can be averaged independently. -/
-theorem average_terminal_halves (H : ℕ → ℕ) (j : ℕ) (f : List ℕ → ℝ) {a b : ℝ}
-    (hH : ∀ i, 0 < H i) (ha : 0 ≤ a) (hb : 0 ≤ b)
+theorem average_terminal_halves (H : ℕ → ℕ) (j : ℕ) (f : List ℕ → ℝ) {c a b : ℝ}
+    (hH : ∀ i, 0 < H i) (hc : 0 ≤ c) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (pointwise : ∀ xs, validShifts H j xs →
-      f xs ≤ a*(xs.map (fun h ↦ Real.sqrt h)).prod +
-        b*(xs.map (fun h ↦ (h:ℝ)^(-(1:ℝ)/2))).prod) :
-    shiftBoxMean H j f ≤ a*(∏ i ∈ range j, Real.sqrt (H i)) +
-      b*(∏ i ∈ range j, 2/Real.sqrt (H i)) := by
+      f xs ≤ c + (a*(xs.map (fun h ↦ Real.sqrt h)).prod +
+        b*(xs.map (fun h ↦ (h:ℝ)^(-(1:ℝ)/2))).prod)) :
+    shiftBoxMean H j f ≤ c + (a*(∏ i ∈ range j, Real.sqrt (H i)) +
+      b*(∏ i ∈ range j, 2/Real.sqrt (H i))) := by
   refine (shiftBoxMean_mono H j f _ pointwise).trans ?_
-  rw [shiftBoxMean_linear, shiftBoxMean_product, shiftBoxMean_product]
+  rw [shiftBoxMean_plus_const, shiftBoxMean_linear, shiftBoxMean_product, shiftBoxMean_product]
+  apply add_le_add (by simpa only [mul_one] using mul_le_mul_of_nonneg_left (shiftBoxMean_one_le H hH j) hc)
   apply add_le_add
   · apply mul_le_mul_of_nonneg_left _ ha
     exact Finset.prod_le_prod (fun i _ ↦ div_nonneg

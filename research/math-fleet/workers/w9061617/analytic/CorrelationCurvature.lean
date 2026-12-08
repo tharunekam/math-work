@@ -49,8 +49,8 @@ theorem correlationRatio_curvature (F : ℕ → ℝ → ℝ) (hs : List ℕ) {P 
     (curvature : (∀ x ∈ Set.Icc (a:ℝ) b, λ₀ ≤ F (2+hs.length) x) ∨
       (∀ x ∈ Set.Icc (a:ℝ) b, F (2+hs.length) x ≤ -λ₀)) :
     correlationRatio (fun n ↦ F 0 n/(2*Real.pi)) P a b hs ≤
-      ((17+36*μ/Real.sqrt λ₀)/P)*(hs.map (fun h ↦ Real.sqrt h)).prod +
-      ((90/Real.sqrt λ₀)/P)*(hs.map (fun h ↦ (h:ℝ)^(-(1:ℝ)/2))).prod := by
+      17/P + (((36*μ/Real.sqrt λ₀)/P)*(hs.map (fun h ↦ Real.sqrt h)).prod +
+      ((90/Real.sqrt λ₀)/P)*(hs.map (fun h ↦ (h:ℝ)^(-(1:ℝ)/2))).prod) := by
   let shifts := hs.map (fun h ↦ (h:ℝ))
   let X := shifts.prod
   obtain ⟨one, roots, invs⟩ := shift_half_products hs pos
@@ -60,7 +60,7 @@ theorem correlationRatio_curvature (F : ℕ → ℝ → ℝ) (hs : List ℕ) {P 
   have ls : 0 < Real.sqrt λ₀ := Real.sqrt_pos.2 λpos
   have pp : 0 < (P:ℝ) := by exact_mod_cast hP
   rw [← roots,← invs]
-  change _ ≤ ((17+36*μ/Real.sqrt λ₀)/P)*Real.sqrt X + ((90/Real.sqrt λ₀)/P)*(Real.sqrt X)⁻¹
+  change _ ≤ 17/P + (((36*μ/Real.sqrt λ₀)/P)*Real.sqrt X + ((90/Real.sqrt λ₀)/P)*(Real.sqrt X)⁻¹)
   by_cases ab : a ≤ b-hs.sum
   · have keep : hs.sum ≤ b := by omega
     have totalNat : (b-hs.sum)+hs.sum=b := Nat.sub_add_cancel keep
@@ -93,17 +93,13 @@ theorem correlationRatio_curvature (F : ℕ → ℝ → ℝ) (hs : List ℕ) {P 
     refine raw.trans ?_
     change 17+18*(2*(X*μ)+5)/Real.sqrt (X*λ₀) ≤ _
     rw [Real.sqrt_mul Xpos.le]
-    have sqrtOne : 1 ≤ Real.sqrt X := by simpa using Real.sqrt_le_sqrt one
     have split : 18*(2*(X*μ)+5)/(Real.sqrt X*Real.sqrt λ₀) =
         (36*μ/Real.sqrt λ₀)*Real.sqrt X + (90/Real.sqrt λ₀)*(Real.sqrt X)⁻¹ := by
       calc
         _ = 18*(2*((Real.sqrt X)^2*μ)+5)/(Real.sqrt X*Real.sqrt λ₀) := by rw [Real.sq_sqrt Xpos.le]
         _ = _ := by field_simp [Xs.ne',ls.ne'] <;> ring
     rw [split]
-    calc
-      _ ≤ 17*Real.sqrt X + ((36*μ/Real.sqrt λ₀)*Real.sqrt X +
-          (90/Real.sqrt λ₀)*(Real.sqrt X)⁻¹) := by linarith [sqrtOne]
-      _ = _ := by field_simp [pp.ne',Xs.ne',ls.ne'] <;> ring
+    field_simp [pp.ne',Xs.ne',ls.ne'] <;> ring
   · unfold correlationRatio
     rw [Finset.Icc_eq_empty_of_lt (Nat.lt_of_not_ge ab),Finset.sum_empty,norm_zero,zero_div]
     positivity
