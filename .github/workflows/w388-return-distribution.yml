@@ -1,0 +1,20 @@
+name: W388 exact return-gap median
+on:
+  push:
+    branches: [research/w388-physical-maximal-gap-starts]
+    paths:
+      - '.github/workflows/w388-return-distribution.yml'
+      - 'research/lefttosolve/Erdos687.erdos_687.parts.i/physical-return-distribution/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: macos-26-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos687.erdos_687.parts.i/rank-maximizer-census
+            research/lefttosolve/Erdos687.erdos_687.parts.i/physical-return-distribution
+      - run: node research/lefttosolve/Erdos687.erdos_687.parts.i/physical-return-distribution/verify.mjs
