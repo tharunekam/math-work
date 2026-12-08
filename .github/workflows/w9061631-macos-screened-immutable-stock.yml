@@ -1,0 +1,112 @@
+name: Run both stock checkers on the exact screened Sierpinski fork commit using Intel macOS
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths:
+      - .github/workflows/w9061631-macos-screened-immutable-stock.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 330
+    env:
+      BASE: 63868f2b023ccb2784dac4b90ca054d8590505f6
+      PROOF_COMMIT: ab94a7be8b67744b2e835427acbdb1f8bcbaeb00
+      EXPECTED_TREE: da07c55a1359474d711d0389440da8ad3ccd8441
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/verification/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.PROOF_COMMIT }}
+          fetch-depth: 4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean
+            /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify the published fork commit and its complete two-file diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          cd canonical
+          test "$(git rev-parse HEAD)" = "$PROOF_COMMIT"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          r='reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean'
+          p='proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean'
+          test "$(git hash-object "$r")" = 88db56f84e4686bb9afca41e9a804216aea9415f
+          test "$(git hash-object "$p")" = 14a0b519a0fa6bb4189f95cbb38485da08d5d603
+          git diff --no-renames --name-status "$BASE" HEAD | sort > ../result/diff.txt
+          diff -u <(printf 'A\t%s\n' "$r" "$p" | sort) ../result/diff.txt
+          test -z "$(git status --porcelain)"
+          shasum -a 256 "$p" "$r" > ../result/intake-sha256.txt
+          echo '6b09706ed819837c2871c68fbf2ea88a6781d3a9628553d71b30011a678ff32c  '"$p" | shasum -a 256 -c -
+      - name: Install the pinned macOS compiler and GNU command-line tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          command -v gtimeout >/dev/null || brew install coreutils
+          gnubin="$(brew --prefix coreutils)/libexec/gnubin"
+          test -x "$gnubin/timeout"
+          test -x "$gnubin/sha256sum"
+          echo "$gnubin" >>"$GITHUB_PATH"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Warm the ancestors and apply both upstream checkers
+        shell: bash
+        run: bash harness/research/math-fleet/workers/w9061631/verification/screened-fork-stock.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-1e17-macos-clean-fork-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
