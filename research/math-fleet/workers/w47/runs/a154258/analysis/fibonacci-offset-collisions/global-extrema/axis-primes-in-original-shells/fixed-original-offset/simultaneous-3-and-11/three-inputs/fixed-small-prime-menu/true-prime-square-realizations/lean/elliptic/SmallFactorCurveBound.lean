@@ -1,6 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Tactic
 
