@@ -1,0 +1,21 @@
+# Five extra sites on every stable F25 support
+
+For a conjugation-stable place with F25 residue and Frobenius conjugation, every normalized finite planar set with s occupied digits and exactly five extra sites has at least two rare distances. This includes all allowed supports and arbitrary same-digit multiplicities.
+
+Under uniqueness of the rare distance, all within-digit edges must be diameters whenever their individual hues occur at most n=s+5 times. In fact the total possible number of any single internal hue is at most nine for five extras. The general planar single-distance maxima on 2 through 6 sites are respectively 1,3,5,7,9. For a partition of five extras, adding these bounds over its nontrivial digits gives at most nine (the all-in-one case gives nine, the partitions 4+1 and 3+2 give eight). The known n≤10 case covers smaller configurations. All inner edges are therefore D; a diameter clique has at most three sites and a diameter triangle cannot coexist with a diameter edge in a separate digit. With five extras the only remaining profile is five disjoint diameter pairs, in five different digits, plus singletons.
+
+The leading-direction and cyclic-order tests are in MATCHED-CYCLIC-ORDERS.md, MATCHED-ELEVEN-THROUGH-TWENTY-FIVE.md and FOUR-EXTRA-TWENTY.md. Applying the same tests to five marked digits eliminates every support of size at most 19. At s=20,21,22 there are respectively 1,180, 4,604, 25,247 placements in the marked-set orbit census. The norm-bank thresholds for true hues come from the weighted edge capacity in every placement; every cross hue must have at least n+1 pairs. For s≥20 no bank can pay for four hues: putting q=25−s, its edge count is at most 75−6q+binom(q,2)+30+10, which is strictly below 4(s+6) for these s.
+
+For s=20,21,22 take a minimum-budget bank and normalize an unmarked edge of that bank to 0,1. Such an edge exists since the unmarked support has at least 15 sites and a norm-bank independent set has at most seven. Group all remaining placements after normalization by their common quota vector and representative support, trying anchor choices and conjugation. This gives respectively 29, 205 and 83 groups. For s=23 and 24 use the unrestricted cap (3,3,3,3) and the disjoint anchor-edge covers in the high-support program. At least one of its displayed six disjoint edges contains two unmarked vertices for any five marked digits. Size 25 follows from FULL-PLANE-DIAMETER-FOUR.md, which requires a bank with at least four genuine lengths as soon as any same-digit pair is a global diameter.
+
+Apply the ring/first-nonaffine-tangent alternative and the common physical grade g of the diameter segments as in FOUR-EXTRA-ALL.md. If the chart grade is k and g>k, both endpoints of a marked digit collapse to its chart representative and the matching weights double the projected multiplicities. If g=k, all extra chart points have one common nonzero norm of the first displacement, occupy the prescribed digits, and are compatible simultaneously with all original and extra chart points. Each observed projected hue must receive at least n+1 edges, because it aggregates one or more true abundant hues. A smaller g cannot precede the first nonsimilarity in the doubled configuration: it either makes a nonaffine tangent already or contradicts the ring step's lower-valuation bound. The affine obstructions on s≥19, even with three hues per bank, are in NINETEEN-AFFINE-PHASES.md.
+
+| Support | Ring clique visits | Tangent clique visits | Passing either grade |
+|---:|---:|---:|---:|
+|20|16,944|0|0|
+|21|674,212|0|0|
+|22|1,484,460|43,176|0|
+|23|126,538|4,224|0|
+|24|70,992|2,216|0|
+
+Generate candidate placements using `node matched-leading-census.mjs 5 5 --placements > placements.txt`. For each size 20 through 22 run `node matched-middle-graded.mjs 5 SIZE MODE placements.txt` in both modes ring and tangent. For each of 23 and 24 use `node matched-high-graded.mjs SIZE MODE 5`. The full output is in five-extra-receipt.json. In particular the 22-site tangent replay tests 9,277,876 marked placements collapsing to a chart representative and 64 same-grade placements; no such weighted palette pays its threshold. This establishes the five-extra result by exact finite replay and the geometric arguments above. Its complete Lean formalization is outstanding.
