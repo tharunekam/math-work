@@ -12,7 +12,7 @@ For all 1<=L<=D, writing T=min(R^2,4K), the total number m of oriented diameter 
             + 625 T L^4 (L+1+32 epsilon D)
             + 100 R L^2 (L+1) + 1600 R epsilon D L.       (1)
 
-The constants are deliberately loose. In particular for a sequence of original triangle-free global optimizers with D->infinity, K=o(D), bounded R and epsilon=o(1), one has liminf b/D >= 1/2. Neither a bounded number of phases nor a maximum diameter degree bound is required. For unbounded R, the same conclusion holds if some L->infinity satisfies L<=D, T L^5=o(D) and T epsilon L^4=o(1).
+The constants are deliberately loose. In particular for a sequence of original triangle-free global optimizers with D->infinity, K=o(D), bounded R and epsilon=o(1), one has liminf b/D >= 1/2. Neither a bounded number of phases nor a maximum diameter degree bound is required. For unbounded R, the same conclusion holds under K=o(D) if some L->infinity satisfies L<=D, T L^5=o(D) and T epsilon L^4=o(1).
 
 ## 1. Cyclic order and run budget
 
@@ -45,6 +45,6 @@ In contrast to the general arbitrary-grain exception estimate, the leading b ter
 
 ## 4. Consequences and exact scope
 
-For bounded R and epsilon=o(1), choose L=min(D^(1/6),epsilon^(-1/5)) with the second term omitted when epsilon=0. Then all error terms in (1) divided by D tend to zero if K=o(D). More generally the stated three conditions on L and T imply this, since R<=T, L>=1. (The latter inequality follows from R<=K and R>=1.) For the native-checked original diameter count of DIAMETER-COUNT.md, a triangle-free global optimizer with n>=3 has m>=2D. Thus 2D<=4b+o(D), giving liminf b/D>=1/2. If B is empty and epsilon=0, for example, any connected-class cover with K=o(D) and bounded R is impossible, even with an unbounded number of phases. This is a conditional exact-triangle criterion for the ORIGINAL optimizer, not for rounded sites or a different minimizer.
+For bounded R and epsilon=o(1), choose L=min(D^(1/6),epsilon^(-1/5)) with the second term omitted when epsilon=0. Then all error terms in (1) divided by D tend to zero if K=o(D). More generally, under K=o(D), the stated three conditions on L and T imply that the remaining error terms are o(D), since R<=T, L>=1. (The latter inequality follows from R<=K and R>=1.) For the native-checked original diameter count of DIAMETER-COUNT.md, a triangle-free global optimizer with n>=3 has m>=2D. Thus 2D<=4b+o(D), giving liminf b/D>=1/2. If B is empty and epsilon=0, for example, any connected-class cover with K=o(D) and bounded R is impossible, even with an unbounded number of phases. This is a conditional exact-triangle criterion for the ORIGINAL optimizer, not for rounded sites or a different minimizer.
 
 The planar connection assumption is essential to this improvement; arbitrary endpoint grains need not satisfy the nonalternation property. Interior patch rounding has not yet established the hypothesis on boundary endpoints, nor K=o(D). The unrestricted nonunit matching is not excluded and the root remains open. No native proof or upstream publication is asserted.
