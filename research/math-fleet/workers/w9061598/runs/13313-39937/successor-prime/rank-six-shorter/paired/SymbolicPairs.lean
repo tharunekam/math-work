@@ -51,7 +51,10 @@ theorem odd_difference_quotient {b c x y : ℤ} (hb : Odd b) (hc : Even c) :
 theorem six_montgomery_squares {G : Type*} [CommGroup G] (g : G) :
     let step : G → G := fun x => x^2 / g^64
     step (step (step (step (step (step (g^11)))))) = (g^3328)⁻¹ := by
-  dsimp
-  group
+  dsimp only
+  have step (e : ℤ) : (g ^ e) ^ 2 / g ^ (64 : ℕ) = g ^ (e+e-64) := by
+    rw [pow_two, zpow_sub, zpow_add] <;> norm_num
+  have h0 : g ^ (11 : ℕ) = g ^ (11 : ℤ) := by norm_num
+  rw [h0, step, step, step, step, step, step] <;> norm_num
 
 end E1052.SymbolicPairs
