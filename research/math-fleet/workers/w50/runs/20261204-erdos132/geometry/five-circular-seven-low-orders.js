@@ -1,0 +1,4 @@
+'use strict';
+function lowOrderFive(data,finite,chart){const ids=data.seven.terminal.map((q,i)=>q.d===1&&q.H.length===7?i:null).filter(i=>i!==null),continuous=ids.map(i=>chart(i,data)),all=finite.sixSmallHosts({discrete:[],continuous},5),scores=[];for(const {N,pins} of all){const H=new Set();for(let i=0;i<5;i++)for(let j=0;j<i;j++){const a=Math.abs(pins[i]-pins[j]);H.add(Math.min(a,N-a));}if(H.size===7)scores.push(finite.projectedSixHigh(N,pins,7,5));}return {charts:ids,lowOrdersAppearing:all.length,sevenChordHosts:scores.length,unitGrades:scores.reduce((n,q)=>n+q.grades.length,0),upper:Math.max(...scores.flatMap(q=>q.grades.map(v=>6+v.maximum))),scores};}
+module.exports={lowOrderFive};
+if(require.main===module)console.log(JSON.stringify(lowOrderFive(require('./five-circular-high-direct-tori.json'),require('./verify_six_circular_high_hosts.js'),require('./five-circular-seven-one-parameter.js').fiveChart)));
