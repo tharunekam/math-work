@@ -120,3 +120,4 @@ out.visits+=mult;const f=new Uint16Array(25),deg=Array.from({length:size},()=>ne
   }
  }return out;
 }
+export {palettes as correctionPalettes};
