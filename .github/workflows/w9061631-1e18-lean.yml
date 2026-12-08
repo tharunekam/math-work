@@ -26,6 +26,7 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean
             /research/math-fleet/workers/w9061631/research/finite-1e18/emit.mjs
+            /research/math-fleet/workers/w9061631/research/seek-top/SeekTopCorrect.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -47,8 +48,8 @@ jobs:
           test "$(git -C parent rev-parse HEAD)" = 6b5c4e877143714912d1cee0a861d330ae266d66
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
-          echo '66c3b5bb855041087e3ad450815b9f8ee963b76d8afcdfc81e8b62672a7df68d  worker/research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean' | shasum -a 256 -c -
-          test "$(wc -c < 'worker/research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean' | tr -d ' ')" = 679937
+          echo 'e4b21e83851797c74cf28b4e7172cd3f91b27801ccbb94149be058ce7229acae  worker/research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean' | shasum -a 256 -c -
+          test "$(wc -c < 'worker/research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean' | tr -d ' ')" = 680148
           git -C worker rev-parse HEAD >evidence/worker-commit.txt
           git -C parent rev-parse HEAD >evidence/upstream-commit.txt
       - name: Verify and install the pinned Linux Lean archive
@@ -67,6 +68,11 @@ jobs:
           "$native/lean" --version | tee evidence/native-toolchain.txt
           grep -F "$LEAN_REV" evidence/native-toolchain.txt
           echo "$native" >> "$GITHUB_PATH"
+      - name: Check the generic equality with the original position enumerator
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean -DwarningAsError=true "worker/research/math-fleet/workers/w9061631/research/seek-top/SeekTopCorrect.lean" | tee evidence/position-equivalence.txt
       - name: Populate pinned Mathlib using its official cache
         shell: bash
         working-directory: formal

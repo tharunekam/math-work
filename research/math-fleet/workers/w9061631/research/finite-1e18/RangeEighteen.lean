@@ -323,11 +323,17 @@ def bitmap (r : ℕ) : ℕ :=
 
 /-- Read the highest set bit, then remove it. The finite comparison in
 `verified` checks the enumerated list against the whole original bitmap. -/
+def seekTop (bits : Nat) : Nat → Nat → Nat
+  | 0, acc => acc
+  | steps+1, acc =>
+    let trial := acc + (1 <<< steps)
+    if bits >>> trial = 0 then seekTop bits steps acc else seekTop bits steps trial
+
 private def collectPositions : ℕ → ℕ → List ℕ
   | 0, _ => []
   | fuel+1, bits =>
     if bits=0 then [] else
-    let i := Nat.log2 bits
+    let i := seekTop bits 17 0
     i :: collectPositions fuel (bits % 2^i)
 
 def positions (r : ℕ) : List ℕ := collectPositions 128 (bitmap r)
