@@ -26,9 +26,9 @@ function modelThreeMasks(Kernel,row){const seed=liftTrace(row.poly.map(BigInt)),
  if(polys.size)masks.push({id:row.id,polys:[...polys.values()]});}
  return [{f:f.map(String),masks}];}catch(e){if(!e.factor)throw e;const g=e.factor,h=divZ(f,g);if(!h||g.length<=1||h.length<=1)throw e;return [...one(g),...one(h)];}}
  return {scale:seed.a.toString(),pieces:one(seed.f)};}
-function concurrentMasks(full){const scale=BigInt(full.scale);function turn(f,masks){try{const N=finiteFieldOfSteps(f,scale),parts=[],wild=masks.filter(q=>q.wild).map(q=>q.id);
+function concurrentMasks(full,minRecords=4){const scale=BigInt(full.scale);function turn(f,masks){try{const N=finiteFieldOfSteps(f,scale),parts=[],wild=masks.filter(q=>q.wild).map(q=>q.id);
  for(const row of masks)for(const array of row.polys||[]){let p=N.sqfree(N.native(array.map(q=>q.map(BigInt))));for(let j=0,n=parts.length;j<n&&p.length>1;j++){const part=parts[j],g=N.gcd(part.p,p);if(g.length<2)continue;const a=N.div(part.p,g);if(a.length>1){part.p=a;parts.push({p:g,ids:new Set([...part.ids,row.id])});}else part.ids.add(row.id);p=N.div(p,g);}if(p.length>1)parts.push({p,ids:new Set([row.id])});}
- const atoms=parts.filter(q=>wild.length+q.ids.size>=4).map(q=>({p:q.p.map(v=>v.map(String)),ids:[...wild,...q.ids]}));return [{f:f.map(String),wild,atoms}];}catch(e){if(!e.factor)throw e;const g=e.factor,h=divZ(f,g);if(!h||h.length<2||g.length<2)throw e;return [...turn(g,masks),...turn(h,masks)];}}
+ const atoms=parts.filter(q=>wild.length+q.ids.size>=minRecords).map(q=>({p:q.p.map(v=>v.map(String)),ids:[...wild,...q.ids]}));return [{f:f.map(String),wild,atoms}];}catch(e){if(!e.factor)throw e;const g=e.factor,h=divZ(f,g);if(!h||h.length<2||g.length<2)throw e;return [...turn(g,masks),...turn(h,masks)];}}
  return {scale:full.scale,pieces:full.pieces.flatMap(t=>turn(t.f.map(BigInt),t.masks))};}
 
 module.exports={liftTrace,finiteFieldOfSteps,modelThreeMasks,concurrentMasks};
