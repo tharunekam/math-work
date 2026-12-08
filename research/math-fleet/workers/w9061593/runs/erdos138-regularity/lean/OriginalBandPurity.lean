@@ -48,7 +48,10 @@ theorem many_pure_original_band_tests {J : Type*} (T : Finset J) (mass outside :
     calc
       _ ≤ ε*κ*p := loss
       _ = _ := by ring
+  have lossSum : (∑ j ∈ T, outside j/(8*ε)) ≤ κ*p/8 := by
+    rw [←sum_div]
+    exact high
   change 3*κ*p/8 ≤ (B.card:ℝ)
-  linarith
+  nlinarith only [total,weighted,low,lossSum]
 
 end E138Regularity.PhysicalProbeSampling
