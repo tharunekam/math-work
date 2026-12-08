@@ -17,8 +17,8 @@ private theorem lagrange (u p : Point) :
   simp only [dot,det,normSq]
   ring
 
-def x (u p : Point) (s : ℝ) : ℝ := 2*dot u p/s
-def y (u p : Point) (s : ℝ) : ℝ := 2*det u p/s
+noncomputable def x (u p : Point) (s : ℝ) : ℝ := 2*dot u p/s
+noncomputable def y (u p : Point) (s : ℝ) : ℝ := 2*det u p/s
 
 /-- All coordinates use the common squared scale; choosing a square root of the scale
 or fixing the sign of the orientation is unnecessary. -/
@@ -28,20 +28,25 @@ theorem horizontal {u p : Point} {s a b : ℝ} (hs : s≠0) (base : normSq u=9*s
   unfold x
   rw [polar,base,left,right]
   field_simp [hs]
-  <;> ring
 
 theorem radial {u : Point} (p : Point) {s : ℝ} (hs : s≠0) (base : normSq u=9*s) :
     (x u p s)^2+(y u p s)^2=36*normSq p/s := by
   calc
-    _ = 4*(dot u p^2+det u p^2)/s^2 := by unfold x y; field_simp [hs] <;> ring
-    _ = _ := by rw [lagrange,base]; field_simp [hs] <;> ring
+    _ = 4*(dot u p^2+det u p^2)/s^2 := by
+      unfold x y
+      field_simp [hs]
+      ring
+    _ = _ := by
+      rw [lagrange,base]
+      field_simp [hs]
+      ring
 
 theorem height {u p : Point} {s a b : ℝ} (hs : s≠0) (base : normSq u=9*s)
     (left : normSq p=s*a) (right : dSq u p=s*b) :
     (y u p s)^2=36*a-(9+a-b)^2 := by
   have h := radial p hs base
   rw [horizontal hs base left right,left] at h
-  have e : 36*(s*a)/s=36*a := by field_simp [hs] <;> ring
+  have e : 36*(s*a)/s=36*a := by field_simp [hs]
   linarith [e]
 
 private theorem gram_difference (u p q : Point) :
@@ -56,8 +61,11 @@ theorem pair_distance {u : Point} (p q : Point) {s : ℝ}
     _ = 4*((dot u p-dot u q)^2+(det u p-det u q)^2)/s^2 := by
       unfold x y
       field_simp [hs]
-      <;> ring
-    _ = _ := by rw [gram_difference,base]; field_simp [hs] <;> ring
+      ring
+    _ = _ := by
+      rw [gram_difference,base]
+      field_simp [hs]
+      ring
 
 /-- The single squared equation and the sign of its unsquared side encode the
 distance of the two points. -/
@@ -67,7 +75,7 @@ theorem signed_numerator {u p q : Point} {s d : ℝ} (hs : s≠0) (base : normSq
       2*y u p s*y u q s := by
   have h := pair_distance p q hs base
   rw [pair] at h
-  have e : 36*(s*d)/s=36*d := by field_simp [hs] <;> ring
+  have e : 36*(s*d)/s=36*d := by field_simp [hs]
   rw [e] at h
   nlinarith only [h]
 

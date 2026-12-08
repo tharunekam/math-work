@@ -62,7 +62,7 @@ inductive Result where
 
 @[expose] def identify (radii values : List V) : Result :=
   if values.any (fun v => decide (v=zero)) then .coincident else
-    match values.filter (fun v => decide (v∉radii)) with
+    match values.filter (fun v => !(radii.any fun p => decide (p=v))) with
     | [] => .onlyOld
     | z::zs =>
       if zs.all (fun v => decide (v=z)) then .star (encode (labels radii values)) z else .severalNew
