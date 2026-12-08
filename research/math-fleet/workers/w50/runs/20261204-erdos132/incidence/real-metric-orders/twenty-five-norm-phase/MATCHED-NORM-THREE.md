@@ -1,0 +1,23 @@
+# A bank joining two doubled digits must split into three true lengths on twenty digits
+
+Use the conjugation-stable F25 setting and common positive segment length of MATCHED-DIGIT-LINE.md. Let at least two distinct digits contain one of the marked pairs and let the entire support occupy s distinct digits.
+
+**If s≥20, every nonzero residue norm occurring between two marked digits contains at least three genuine cross lengths.** In particular, if at least eight digits are marked then all four norm banks occur between marked digits (their individual independence numbers are seven), and the configuration has at least twelve distinct cross lengths. The marked segments may have any common nonzero physical length and the support may contain more sites. Equilateral triangles and arbitrary ramification are permitted.
+
+There is also a statement concerning just four cross pairs. If the four cross lengths between two equal-length segments in different digits take at most two values, both segment vectors are perpendicular in the residue plane to the difference of their digits. Thus in any graph of marked digits joined whenever their four physical lengths take at most two values, every connected component of at least two vertices lies on a single affine residue line. Every leading segment direction in that component is the same line normal up to sign.
+
+## Ruling out a single nonzero first variation
+
+Write the marked endpoints as z_i±u_i, with z_i the midpoint. Use the real element λ of the common positive valuation of the u_i from MATCHED-DIGIT-LINE.md. The leading vectors v_i=res(u_i/λ) have the same nonzero norm. For a second marked digit j, write d=res(z_i−z_j), p=Tr(d conjugate(v_i)), and q=Tr(d conjugate(v_j)). The four squared distances have first-order differences represented, up to a common translation, by the four values ±p±q. If p,q are both nonzero, there are at least three such values.
+
+Suppose exactly one is nonzero, say p=0 and q≠0. There are two distinct first-order slots distinguished by the sign at j. If the four physical lengths take at most two values, each slot is a single physical squared length. Each endpoint at j is then equidistant from the endpoints at i, so the two physical segments are perpendicular. Reduce the perpendicularity after division of both vectors by λ. This would give two perpendicular residue vectors with equal nonzero norms. In the residue form Q(x,y)=x²+2y², a normal to (x,y) is a scalar multiple of (−2y,x), of norm 2Q(x,y) times the scalar square. Since 2 is a nonsquare in F5, equality of the two norms is impossible. Interchanging i,j covers the other case. Therefore p=q=0. The equal-norm vectors v_i,v_j are consequently equal up to sign, both normal to d. Along any connected chain the same normal propagates and all digit steps are perpendicular to it.
+
+## A bank with at most two true cross lengths
+
+Suppose the complete bank h occurring between marked i,j contains at most two actual lengths. The four distances between these two segments cannot be all equal: both segments would lie on the other's perpendicular bisector and have a common midpoint. Their midpoint residues are their distinct digits because 2 is a unit. Thus the four distances use both true hues of the bank. Since p=q=0, the difference of these two squared lengths, after division by λ, reduces to zero.
+
+Now take any marked digit u and any occupied digit w at norm h from it. Compare the two squared distances from one representative at w to the marked endpoints at u. They are drawn from those same two hues. The normalized difference reduces to a nonzero constant multiple of Tr((w−u) conjugate(v_u)), and must vanish. Hence every occupied h-neighbor of u lies on a single line through u. A line meets its nonzero norm circle in at most two points. At least four of its six h-neighbors must therefore be missing from the support.
+
+Do this at two distinct marked digits. Their h-circles have at most two common points: subtract their norm equations to obtain a nontrivial affine line, which meets either circle at most twice. The union of the required missing neighbors has cardinality at least 4+4−2=6. Thus s≤19, proving the claim.
+
+More quantitatively, with t marked digits each requires four missing h-neighbors, and two such chosen four-sets overlap in at most two. By Cauchy–Schwarz on their occupancy counts, the total number m of missing digits satisfies m≥8t/(t+1). Indeed the number of incidences is 4t and the sum of the squared multiplicities is at most 4t+4 binom(t,2)=2t(t+1). This strengthens the missing-digit bound to at least seven when t≥4 and at least eight when t≥8.
