@@ -11,3 +11,11 @@ Indeed, for any nonzero polynomial Q of total degree at most n, the fraction of 
 For the real derivative, complex conjugacy gives H(h)=−H(h) pointwise. Pick any h in D' and a polynomial P with nonzero value there. Some polynomial Q gives Q(h)=−P(h), hence Q+P vanishes identically by property 3 for length two. The partner is unique after merging duplicates, and p odd rules out P=−P except for identically zero P. One such h suffices to force the same polynomial involution globally. This identifies the true spectral opposite of a prescribed maximizer on the entire retained set. The original amplitude need not be close to its local maximum possible mass.
 
 The finite bound n(2K+1)^max(2,r)/L gives the permitted exceptional set at any particular prime. It does not assert arbitrary field coefficients may vary with p in a simultaneously tested word. More generally any preassigned finite family of coefficient vectors whose size is o(L) enjoys the same conclusion, at loss at most n times its size divided by L.
+
+## A power-growing Freiman order at the same chart cost
+
+For the genuine K labels count coefficient vectors themselves. Both sides of a balanced relation of order r give a difference vector (c₁,…,c_K) with each integer c_i∈[−r,r]. Thus at most (2r+1)^K distinct polynomials need testing, regardless of the lengths of their ordered descriptions. Choose
+
+    r=floor((δ L/(2n))^(1/K)/5).
+
+For sufficiently large p this exceeds two, and 2r+1≤3r≤(δ L/(2n))^(1/K). The entire exceptional volume is at most δ/2. The result therefore holds at one growing order r≫_(n,δ,K) L^(1/K)≫_(n,d,λ) p^(Δ/K), simultaneously at every retained direction. All integer coefficient relations with |c_i|≤r stabilize in this stronger version, including unbalanced sums. This is finite-grid interpolation of the actual Fourier support, as distinct from separately Freiman hypotheses on a selected frequency as a function of its direction.
