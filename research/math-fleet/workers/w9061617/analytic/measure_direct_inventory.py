@@ -59,6 +59,8 @@ def measure(source_zip, object_zip, directory):
     caller_delta = (len(changed) - len(original) + text_bytes(EDITS[0][0])
                     - text_bytes("import WeakDyadicReuse\n") + text_bytes("import CriticalLine\n"))
     files = {name: (directory / (name + ".lean")).read_bytes() for name in [*DIRECT, "WeakDyadicReuse"]}
+    from compact_direct_helpers import fragments
+    before, after, source_order = fragments(files)
     old_window, new_window = mass_projection(original)
     for kind, entry in result.items():
         window_delta = 0
@@ -67,8 +69,13 @@ def measure(source_zip, object_zip, directory):
                             - entry["original_modules"]["ClassicalGap"])
         entry["mass_projection_byte_delta"] = window_delta
         size = entry["original_span_union"] + sum(map(len, files.values())) + caller_delta + window_delta
-        entry.update(raw_source_inventory=size, remaining_before_context_or_missing_material=524288-size)
-    return {"archives_sha256": hashes, "old_rewritten_caller_byte_delta": caller_delta,
+        joined = size - sum(map(len, files.values())) + len(before) + len(after)
+        entry.update(raw_source_inventory=size, remaining_before_context_or_missing_material=524288-size,
+                     joined_source_inventory=joined, joined_remaining_before_context_or_missing_material=524288-joined)
+    return {"ordered_new_sources_before_the_dyadic_estimate": source_order,
+            "new_fragment_bytes": [len(before), len(after)],
+            "new_fragment_sha256": [hashlib.sha256(data).hexdigest() for data in (before, after)],
+            "archives_sha256": hashes, "old_rewritten_caller_byte_delta": caller_delta,
             "source_bytes": {k: len(v) for k, v in files.items()},
             "source_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()},
             "closure": result}
