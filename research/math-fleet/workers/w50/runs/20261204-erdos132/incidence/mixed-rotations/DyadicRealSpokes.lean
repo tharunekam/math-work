@@ -23,18 +23,18 @@ theorem power_chord (z : ℂ) (unit : ‖z‖=1) (n : ℕ) :
   | zero => simp
   | succ n ih =>
     have identity : (1-z^(n+1))=(1-z^n)+z^n*(1-z) := by rw [pow_succ]; ring
-    have term : ‖z^n*(1-z)‖ = ‖1-z‖ := by simp [norm_mul,norm_pow,unit]
+    have term : ‖z^n*(1-z)‖ = ‖1-z‖ := by simp [norm_pow,unit]
     calc
       ‖1-z^(n+1)‖ = ‖(1-z^n)+z^n*(1-z)‖ := by rw [identity]
       _ ≤ ‖1-z^n‖+‖z^n*(1-z)‖ := norm_add_le _ _
-      _ ≤ (n:ℝ)*‖1-z‖+‖1-z‖ := by rw [term]; exact add_le_add_right ih _
+      _ ≤ (n:ℝ)*‖1-z‖+‖1-z‖ := by rw [term]; exact add_le_add ih le_rfl
       _ = (n+1:ℕ)*‖1-z‖ := by push_cast; ring
 
 /-- A distinct reduced rational is separated from a reference fraction.
 The first bound comes from a certified nonzero integer determinant. -/
 theorem separation {q Q p P ω : ℝ} (Qpos : 0<Q)
-    (det : 1≤|q*P-p*Q|) (approx : |q*(P-Q*ω)|<1/2) :
-    1/(2*Q)<|q*ω-p| := by
+    (det : 1 ≤ abs (q*P-p*Q)) (approx : abs (q*(P-Q*ω)) < 1/2) :
+    1/(2*Q) < abs (q*ω-p) := by
   have identity : q*P-p*Q = q*(P-Q*ω) + Q*(q*ω-p) := by ring
   have triangle := abs_add_le (q*(P-Q*ω)) (Q*(q*ω-p))
   rw [←identity,abs_mul Q (q*ω-p),abs_of_pos Qpos] at triangle
