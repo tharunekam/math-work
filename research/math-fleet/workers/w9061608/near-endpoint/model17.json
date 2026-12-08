@@ -1,0 +1,337 @@
+{
+  "order16": {
+    "n": 16,
+    "variables": 168,
+    "models": 737,
+    "clauses": 21609,
+    "conflicts": 24913,
+    "core": [
+      10758,
+      23849,
+      319791
+    ],
+    "watchVisits": 89974411,
+    "geometry": {
+      "short": 90,
+      "over": 871,
+      "three": 368,
+      "adjacent": 15,
+      "near": 52,
+      "independent": 93,
+      "cycle": 7116,
+      "expose": 2153
+    },
+    "source_bytes": 3878441,
+    "source_sha256": "2f8510e3912129f28b37df0331972ac4dcad8db4cf767d2de421c34256e0bb38"
+  },
+  "endpoint_only_countermodel": {
+    "n": 17,
+    "chords": [
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        8,
+        16
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        11,
+        16
+      ]
+    ],
+    "exposed": [
+      0,
+      3,
+      7,
+      9,
+      12,
+      16
+    ],
+    "degree_two": [
+      3,
+      12
+    ],
+    "degree_at_least_four": [
+      5,
+      8,
+      14
+    ]
+  },
+  "six_covers": [
+    {
+      "u": 1,
+      "front": [
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "chords": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          16
+        ]
+      ]
+    },
+    {
+      "u": 5,
+      "front": [
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        0,
+        4,
+        3,
+        2,
+        7,
+        6,
+        5
+      ],
+      "chords": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          11,
+          16
+        ]
+      ]
+    },
+    {
+      "u": 6,
+      "front": [
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        2,
+        1,
+        0,
+        4,
+        5,
+        6
+      ],
+      "chords": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          11,
+          16
+        ]
+      ]
+    },
+    {
+      "u": 10,
+      "front": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        8,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10
+      ],
+      "chords": [
+        [
+          0,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          11,
+          16
+        ]
+      ]
+    },
+    {
+      "u": 14,
+      "front": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        8,
+        9,
+        13,
+        12,
+        11,
+        16,
+        15,
+        14
+      ],
+      "chords": [
+        [
+          2,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          8,
+          16
+        ],
+        [
+          11,
+          16
+        ]
+      ]
+    },
+    {
+      "u": 15,
+      "front": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "chords": [
+        [
+          0,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          9,
+          13
+        ],
+        [
+          11,
+          16
+        ]
+      ]
+    }
+  ],
+  "order17_solver": {
+    "n": 17,
+    "variables": 187,
+    "models": 724,
+    "final": 27822,
+    "conflicts": 34470,
+    "decisions": 65211,
+    "searchVisits": 93714885,
+    "freshCuts": 54
+  },
+  "method": "Assume an unnamed neighbor y of u. Append y to a 16-vertex path ending at u. The resulting path is longest, so every neighbor of y lies on it. A second neighbor would close a cycle of length 4, 8 or 16 through y. Thus y has degree at most one, contradicting the minimum degree. No bound on the size of the ambient graph is needed.",
+  "verification": "Order 16 has independent geometric and unit-propagation replays. Order 17 using 54 new coverage witnesses reached the empty clause; full physical and unit proof replay is pending. Pinned Lean checking is pending."
+}
