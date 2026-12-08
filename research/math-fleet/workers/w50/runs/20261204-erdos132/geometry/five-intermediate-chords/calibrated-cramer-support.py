@@ -1,0 +1,164 @@
+"""Exact angular support of calibrated six-point frames with seven named colors.
+
+Every extra point other than the circle center uses a named color on at least
+three of the five pins. Solve those three equations by Cramer's rule. Their
+quadratic consistency condition, in the seed's function field, cuts out a
+finite list of phases unless it vanishes identically. Handle generic rows by
+the seven-color guard at all six marked points. A common denominator is
+nonzero for all admitted real phases since any three distinct pins on the
+circle are noncollinear. All coefficient lists use ascending powers.
+"""
+from collections import defaultdict
+from functools import lru_cache
+from itertools import combinations, product
+from math import isqrt
+from pathlib import Path
+import json, runpy, sys
+from flint import fmpz_poly
+
+lib=runpy.run_path(str(Path(__file__).with_name('calibrated-pair-incidences.py')))
+P=fmpz_poly
+O=P([]);I=P([1])
+
+def radical(discriminant):
+    if not discriminant:
+        return O,O,[0]
+    unit,factors=discriminant.factor()
+    square=I;free=P([unit])
+    for f,n in factors:
+        square*=f**(n//2)
+        if n%2: free*=f
+    assert square*square*free==discriminant
+    if free.degree()==0 and int(free[0])>=0:
+        t=isqrt(int(free[0]))
+        if t*t==int(free[0]): return square,free,[t,-t]
+    return square,free,[None]
+
+def project(model, index):
+    pins,D,old,k,_=lib['core']['geometry'](model)
+    S=lib['templates'](model)[index]
+    q0,q1,q2=S['Q'];L=S['L']
+    sq,free,branches=radical(q1*q1-4*q2*q0)
+    guard=lib['excluded_phase'](model)*L*q2
+    triples=list(combinations(range(5),3))
+    for i,j,l in triples:
+        x,y=pins[i];a,b=pins[j];v,w=pins[l]
+        guard*=(a-x)*(w-y)-(b-y)*(v-x)
+    guard=guard//guard.gcd(guard.derivative())
+    def add(a,b):return a[0]+b[0],a[1]+b[1]
+    def sub(a,b):return a[0]-b[0],a[1]-b[1]
+    def by(a,p):return a[0]*p,a[1]*p
+    def mul(a,b):return a[0]*b[0]+free*a[1]*b[1],a[0]*b[1]+a[1]*b[0]
+    def nn(a):return bool(a[0]) or bool(a[1])
+    def code(p):return tuple(map(int,p))
+    def canonical(v):
+        g=O
+        for a in v: g=g.gcd(a)
+        return tuple(code(a//g) for a in v)
+    @lru_cache(maxsize=None)
+    def real_factors(coeff):
+        return tuple(code(t) for t,_ in P(list(coeff)).factor()[1]
+                     if lib['boundary']['has_real_root'](code(t)))
+    def factors(ab):
+        n=ab[0]*ab[0]-free*ab[1]*ab[1] if ab[1] else ab[0]
+        if not n: raise ArithmeticError('zero norm of nonzero element')
+        n=n//n.gcd(n.derivative())
+        n=n//n.gcd(guard)
+        if n.degree()<1:return ()
+        return real_factors(code(n//n.content()))
+    def sqdist(x,y):return add(mul(x,x),by(mul(y,y),k))
+    phases=set();summaries=[]
+    for root in branches:
+        den=2*q2*L
+        def seedval(ab):
+            a,b=ab
+            z=2*q2*a-q1*b;w=sq*b
+            return (z,w) if root is None else (z+root*w,O)
+        seed=[seedval(v) for v in (S['X'],S['Y'])]
+        hue=[(h*den,O) for h in old]+[seedval(v) for v in S['hues']]
+        pu=[(a,O) for h in (*seed,*hue) for a in h]
+        g=den
+        for a,_ in pu: g=g.gcd(a)
+        den=den//g;seed=[(a//g,b//g) for a,b in seed];hue=[(a//g,b//g) for a,b in hue]
+        def dist(a,b):
+            x,y,d=a;u,v,e=b
+            return sqdist(sub(by(x,e),by(u,d)),sub(by(y,e),by(v,d))),(d*e)**2
+        def equiv(a,b):return not nn(sub(by(a[0],b[1]),by(b[0],a[1])))
+        def hue_delta(a,b):return sub(by(a[0],b[1]),by(b[0],a[1]))
+        hp=[(v,den) for v in hue]
+        fixed=[((a,O),(b,O),I) for a,b in pins]+[(*seed,den)]
+        center=((O,O),(O,O),I)
+        if (any(not nn(a) for a in hue) or any(not nn(sub(a,b)) for a,b in combinations(hue,2))
+             or equiv(dist(fixed[-1],center),((D*D,O),I))):
+            summaries.append({'root':root,'valid':False});continue
+        def key(p):
+            x,y,d=p
+            return canonical([*x,*y,d])
+        base_keys={key(z) for z in fixed+[center]}
+        generic={};events=defaultdict(set)
+        counts=[0,0,0]
+        def mark(ab,word):
+            for f in factors(ab):events[f].add(word)
+        for htr,(i,j,l) in enumerate(triples):
+            x,y=pins[i]
+            A,B=2*(pins[j][0]-x),2*k*(pins[j][1]-y)
+            C,F=2*(pins[l][0]-x),2*k*(pins[l][1]-y)
+            det=A*F-B*C;d=det*den
+            for a,b,c in product(range(7),repeat=3):
+                if a==b==c:continue
+                word=((htr*7+a)*7+b)*7+c
+                e,f=sub(hue[a],hue[b]),sub(hue[a],hue[c])
+                X=sub(by(e,F),by(f,B));Y=sub(by(f,A),by(e,C))
+                ex,ey=sub(X,(d*x,O)),sub(Y,(d*y,O))
+                resid=sub(sqdist(ex,ey),by(hue[a],det*d))
+                if nn(resid):
+                    mark(resid,word);counts[0]+=1;continue
+                pt=(X,Y,d);pkey=key(pt)
+                if pkey in base_keys:continue
+                ds=[dist(pt,z) for z in fixed]
+                fresh=[]
+                for z in ds:
+                    if not any(equiv(z,h) for h in hp+fresh):fresh.append(z)
+                if len(fresh)>1:
+                    u,v=fresh[:2]
+                    for left,right in [(u,v)]+[(z,h) for z in (u,v) for h in hp]:
+                        mark(hue_delta(left,right),word)
+                    counts[1]+=1;continue
+                if pkey not in generic:generic[pkey]=(pt,word)
+                counts[2]+=1
+        pts=fixed+[center]+[x for x,_ in generic.values()]
+        generic_ids=[word for _,word in generic.values()]
+        cap=len(pts)
+        palette_cut=set();visits=0
+        if cap>=17:
+            edges=[[dist(p,q) for q in pts[:i]] for i,p in enumerate(pts)]
+            def walk(chosen,start,actual):
+                nonlocal visits
+                visits+=1
+                if len(chosen)>=17:
+                    raise ArithmeticError('generic 17-point seven-marked-color graph needs a multiplicity check')
+                for i in range(start,len(pts)):
+                    if len(chosen)+len(pts)-i<17:break
+                    next_hs=actual.copy()
+                    for j in chosen:
+                        v=edges[i][j]
+                        if not any(equiv(v,h) for h in next_hs):next_hs.append(v)
+                        if len(next_hs)==9:break
+                    if len(next_hs)<=8:walk(chosen+[i],i+1,next_hs)
+                    else:
+                        for u,v in combinations(next_hs,2):
+                            palette_cut.update(factors(hue_delta(u,v)))
+            walk(list(range(6)),6,hp)
+        # Distinct non-generic sites choose distinct word IDs on each admitted
+        # finite branch because Cramer's reconstruction for a word is unique.
+        keep={f for f,ids in events.items() if cap+len(ids)>=17}
+        phases.update(keep|palette_cut)
+        summaries.append(dict(root=root,valid=True,rows=counts,generic_words=generic_ids,
+            generic_including_six_and_center=cap,raw_fields=len(events),
+            retained_fields=len(keep),palette_walk=visits,collision_fields=len(palette_cut)))
+    return dict(model=model,seed=index,triples=10,words_per_triple=343,branches=summaries,
+                phases=[list(t) for t in sorted(phases)])
+
+if __name__=='__main__':
+    ans=project(sys.argv[1],int(sys.argv[2]))
+    print(json.dumps(ans,separators=(',',':')))
