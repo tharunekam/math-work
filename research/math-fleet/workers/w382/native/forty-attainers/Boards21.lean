@@ -940,9 +940,87 @@ private def p21_022 : List Nat := [
 
 def boards21 : List Nat := p21_000 ++ p21_001 ++ p21_002 ++ p21_003 ++ p21_004 ++ p21_005 ++ p21_006 ++ p21_007 ++ p21_008 ++ p21_009 ++ p21_010 ++ p21_011 ++ p21_012 ++ p21_013 ++ p21_014 ++ p21_015 ++ p21_016 ++ p21_017 ++ p21_018 ++ p21_019 ++ p21_020 ++ p21_021 ++ p21_022
 
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 0 in
-theorem inventory21 : boards21.length = 890 ∧ boards21.Nodup ∧ boards21.all (valid 21 19) = true := by decide +kernel
+set_option Elab.async false
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+
+private theorem p21_000_valid : p21_000.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_001_valid : p21_001.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_002_valid : p21_002.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_003_valid : p21_003.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_004_valid : p21_004.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_005_valid : p21_005.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_006_valid : p21_006.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_007_valid : p21_007.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_008_valid : p21_008.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_009_valid : p21_009.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_010_valid : p21_010.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_011_valid : p21_011.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_012_valid : p21_012.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_013_valid : p21_013.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_014_valid : p21_014.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_015_valid : p21_015.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_016_valid : p21_016.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_017_valid : p21_017.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_018_valid : p21_018.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_019_valid : p21_019.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_020_valid : p21_020.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_021_valid : p21_021.all (valid 21 19) = true := by decide +kernel
+
+private theorem p21_022_valid : p21_022.all (valid 21 19) = true := by decide +kernel
+
+private theorem boards21_length : boards21.length = 890 := by decide +kernel
+
+private theorem boards21_increasing : increasingFrom 0 boards21 = true := by decide +kernel
+
+private theorem boards21_valid : boards21.all (valid 21 19) = true :=
+  p21_000_valid
+    |> (all_append_of_true · p21_001_valid)
+    |> (all_append_of_true · p21_002_valid)
+    |> (all_append_of_true · p21_003_valid)
+    |> (all_append_of_true · p21_004_valid)
+    |> (all_append_of_true · p21_005_valid)
+    |> (all_append_of_true · p21_006_valid)
+    |> (all_append_of_true · p21_007_valid)
+    |> (all_append_of_true · p21_008_valid)
+    |> (all_append_of_true · p21_009_valid)
+    |> (all_append_of_true · p21_010_valid)
+    |> (all_append_of_true · p21_011_valid)
+    |> (all_append_of_true · p21_012_valid)
+    |> (all_append_of_true · p21_013_valid)
+    |> (all_append_of_true · p21_014_valid)
+    |> (all_append_of_true · p21_015_valid)
+    |> (all_append_of_true · p21_016_valid)
+    |> (all_append_of_true · p21_017_valid)
+    |> (all_append_of_true · p21_018_valid)
+    |> (all_append_of_true · p21_019_valid)
+    |> (all_append_of_true · p21_020_valid)
+    |> (all_append_of_true · p21_021_valid)
+    |> (all_append_of_true · p21_022_valid)
+
+theorem inventory21 : boards21.length = 890 ∧ boards21.Nodup ∧ boards21.all (valid 21 19) = true :=
+  ⟨boards21_length, nodup_of_increasingFrom boards21_increasing, boards21_valid⟩
 
 theorem physical21 : ∀ w ∈ boards21, w < 2^90 ∧ count w.testBit 0 45 = 21 ∧ count w.testBit 45 45 = 19 ∧ Free w.testBit 90 := each inventory21.2.2
 

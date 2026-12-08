@@ -265,9 +265,39 @@ private def p22_006 : List Nat := [
 
 def boards22 : List Nat := p22_000 ++ p22_001 ++ p22_002 ++ p22_003 ++ p22_004 ++ p22_005 ++ p22_006
 
-set_option maxRecDepth 131072 in
-set_option maxHeartbeats 0 in
-theorem inventory22 : boards22.length = 247 ∧ boards22.Nodup ∧ boards22.all (valid 22 18) = true := by decide +kernel
+set_option Elab.async false
+set_option maxRecDepth 131072
+set_option maxHeartbeats 0
+
+private theorem p22_000_valid : p22_000.all (valid 22 18) = true := by decide +kernel
+
+private theorem p22_001_valid : p22_001.all (valid 22 18) = true := by decide +kernel
+
+private theorem p22_002_valid : p22_002.all (valid 22 18) = true := by decide +kernel
+
+private theorem p22_003_valid : p22_003.all (valid 22 18) = true := by decide +kernel
+
+private theorem p22_004_valid : p22_004.all (valid 22 18) = true := by decide +kernel
+
+private theorem p22_005_valid : p22_005.all (valid 22 18) = true := by decide +kernel
+
+private theorem p22_006_valid : p22_006.all (valid 22 18) = true := by decide +kernel
+
+private theorem boards22_length : boards22.length = 247 := by decide +kernel
+
+private theorem boards22_increasing : increasingFrom 0 boards22 = true := by decide +kernel
+
+private theorem boards22_valid : boards22.all (valid 22 18) = true :=
+  p22_000_valid
+    |> (all_append_of_true · p22_001_valid)
+    |> (all_append_of_true · p22_002_valid)
+    |> (all_append_of_true · p22_003_valid)
+    |> (all_append_of_true · p22_004_valid)
+    |> (all_append_of_true · p22_005_valid)
+    |> (all_append_of_true · p22_006_valid)
+
+theorem inventory22 : boards22.length = 247 ∧ boards22.Nodup ∧ boards22.all (valid 22 18) = true :=
+  ⟨boards22_length, nodup_of_increasingFrom boards22_increasing, boards22_valid⟩
 
 theorem physical22 : ∀ w ∈ boards22, w < 2^90 ∧ count w.testBit 0 45 = 22 ∧ count w.testBit 45 45 = 18 ∧ Free w.testBit 90 := each inventory22.2.2
 
