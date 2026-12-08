@@ -1,0 +1,35 @@
+name: A214294 open-corner kernel certificates
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - '.github/workflows/w9061613-corner-certificates.yml'
+      - 'research/math-fleet/workers/w9061613/Zones.lean'
+      - 'research/math-fleet/workers/w9061613/resolution/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [9, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613
+      - name: Replay geometric and resolution certificates
+        working-directory: research/math-fleet/workers/w9061613
+        run: bash resolution/verify_corner.sh ${{ matrix.side }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: A214294-corner-${{ matrix.side }}-${{ github.sha }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: warn
