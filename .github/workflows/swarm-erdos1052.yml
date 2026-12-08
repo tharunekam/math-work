@@ -4,7 +4,7 @@ on:
     branches: [swarm/problem-Erdos1052.erdos_1052]
     paths:
       - '.github/workflows/swarm-erdos1052.yml'
-      - 'lemmas/UnarySupplierPath.lean'
+      - 'lemmas/*.lean'
       - 'research/math-fleet/workers/w154/valuation53/*.lean'
       - 'research/math-fleet/workers/w154/valuation53/check_supplier_arithmetic.py'
 permissions:
@@ -34,6 +34,50 @@ jobs:
         run: |
           cp lemmas/UnarySupplierPath.lean "$SRC/UnarySupplierPath.lean"
           python3 "$SRC/check_supplier_arithmetic.py" "$SRC" "$RUNNER_TEMP/supplier-results"
+      - name: Check endpoint recovery and range against the same compiled dependency
+        run: |
+          set -euo pipefail
+          cd lemmas
+          export LEAN_PATH="$RUNNER_TEMP/supplier-olean"
+          mkdir -p "$LEAN_PATH"
+          lean -j1 -DwarningAsError=true -o "$LEAN_PATH/UnarySupplierPath.olean" UnarySupplierPath.lean
+          export PYTHONPATH="$GITHUB_WORKSPACE/$SRC"
+          python3 - "$PWD" "$RUNNER_TEMP/supplier-results/endpoints" <<'PY'
+          import sys
+          import check_supplier_arithmetic as checker
+          from pathlib import Path
+          import re
+          original = Path(sys.argv[1])
+          declarations = {
+              "UnaryPathRecovery": ["eq_of_width_offsets", "eq_of_width_advance", "eq_of_advance"],
+              "UnaryPathRange": ["offsets_range_iff", "endpoint_deficit_iff"],
+          }
+          # The shared checker forms fully qualified names from each module's
+          # stem. These sources extend the namespace of their common dependency.
+          import subprocess
+          import json
+          import hashlib
+          result_dir = Path(sys.argv[2])
+          result_dir.mkdir(parents=True)
+          rows = {}
+          for module, names in declarations.items():
+              source = (original / (module + ".lean")).read_bytes()
+              qualified = ["UnarySupplierPath." + n for n in names]
+              probe = result_dir / (module + ".lean")
+              probe.write_bytes(source + b"\n" + "".join("#print axioms " + n + "\n" for n in qualified).encode())
+              run = subprocess.run(["lean", "-j1", "-DwarningAsError=true", probe.name],
+                                   cwd=result_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+              (result_dir / (module + ".log")).write_text(run.stdout)
+              results = re.findall(r"'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", run.stdout)
+              axioms = {name: [x.strip() for x in values.split(",") if x.strip()] for name, values in results}
+              clean = (run.returncode == 0 and len(run.stdout.splitlines()) == len(qualified)
+                       and set(axioms) == set(qualified) and all(set(a) <= checker.ALLOWED for a in axioms.values()))
+              rows[module] = {"sha256": hashlib.sha256(source).hexdigest(), "returncode": run.returncode,
+                              "clean": clean, "axioms": axioms}
+              print(run.stdout, flush=True)
+          (result_dir / "results.json").write_text(json.dumps(rows, indent=2) + "\n")
+          sys.exit(0 if all(row["clean"] for row in rows.values()) else 1)
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
