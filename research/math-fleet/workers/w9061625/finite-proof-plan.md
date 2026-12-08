@@ -1,0 +1,7 @@
+# A239207, finite step for 2 through 1000
+
+The exact registered proposition is OMA.R_oeis_a239207_R1.H1 in reductions/oeis-a239207.R1.lean at blob c80fb6eaa0f10c01cae425e43314bccfeac3a14d. The upstream statement defines p by the cardinality of all natural partitions, q by the cardinality of the distinct-part partitions, and r=p−q. A proof must give, for each of the 999 indices, a positive k≤n and establish primality of k p(n) q(n) (p(n)−q(n))−1. The reduction author @goldjoshua81-dev reports prior exact-integer/sieve experiments through 2000. The original OEIS conjecture is due to Zhi-Wei Sun.
+
+1. Relate a finite coefficient computation over part sizes 1 through 1000 to the two upstream partition cardinalities. Ordinary partitions allow arbitrarily many copies of each part; strict partitions allow only zero or one. Cross-check the two tables independently by Euler's pentagonal recurrence and the identity Q(x)=P(x)∏(1−x^{2i}).
+2. Select bounded witnesses using exact integers. A probable-prime test is a filter. Produce replayable certificates for the chosen primes and their dependencies and check them separately.
+3. Use the two certified tables to discharge the exact finite declaration. Check against the unmodified upstream statement and checker, retain the raw verdict, and inspect prior signed/PR submissions before publishing. The separate infinite tail is outside this worker's claim.
