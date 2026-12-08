@@ -1,4 +1,4 @@
-name: Check E142 translated covers and five new movable-window bounds
+name: Check eight E142 physical proofs after the native reserved-name correction
 on:
   push:
     branches: [verification/fleet-pr-metadata-20261207]
@@ -6,22 +6,29 @@ on:
 permissions:
   contents: read
 jobs:
-  translated-bounds:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 37
+  fixed-proofs:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 155
     steps:
-      - name: Check out the exact mathematical inputs
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 130f6f3482b4442c71a77a0964e4d0b48a8ce2b1
+          ref: 13535539e6e4549a3314882ef8cecda84798818f
           path: evidence
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/DirectionalAvailability.leanfrag
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/affine-transfer/UnitCompletion.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/WeightedCover.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/WholeBoardInequalities.lean
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean
-      - name: Install the official pinned Linux release
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/DirectionalAvailability.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/hereditary/SixteenSiteFractionalBound.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/pair-cover/PairCoverStandalone.lean
+      - name: Install the official hash-pinned Linux release
+        id: compiler
         shell: bash
         run: |
           set -euo pipefail
@@ -30,16 +37,42 @@ jobs:
           test "$(stat -c %s lean.tar.zst)" = 570405234
           echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check --strict
           tar --zstd -xf lean.tar.zst
-      - name: Recheck both component files, all ten printed declarations and their axioms
-        shell: bash
+      - name: Check the weighted modules and store each exact axiom report
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
         run: |
-          set -euo pipefail
-          python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean
-      - name: Preserve the kernel receipts and raw output for both independent sources
+          mkdir weighted
+          cd weighted
+          python3 -I ../evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" rank22-cores/rational-cover/affine-transfer/UnitCompletion.lean rank22-cores/rational-cover/WeightedCover.lean rank22-cores/rational-cover/WholeBoardInequalities.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: W382-two-boundary-proofs-and-five-rank22-cases
-          path: physical-kernel-receipts/
+          name: W382-fixed-weighted-kernel-receipts
+          path: weighted/physical-kernel-receipts/
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 45
+      - name: Check the translated modules and store each exact axiom report
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
+        run: |
+          mkdir translated
+          cd translated
+          python3 -I ../evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: W382-fixed-translated-kernel-receipts
+          path: translated/physical-kernel-receipts/
+          if-no-files-found: warn
+          retention-days: 45
+      - name: Check the physical modules and store each exact axiom report
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' }}
+        run: |
+          mkdir physical
+          cd physical
+          python3 -I ../evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" packed-visit/DirectionalAvailability.lean rank22-cores/rational-cover/hereditary/SixteenSiteFractionalBound.lean rank22-cores/pair-cover/PairCoverStandalone.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: W382-fixed-physical-kernel-receipts
+          path: physical/physical-kernel-receipts/
+          if-no-files-found: warn
+          retention-days: 45
