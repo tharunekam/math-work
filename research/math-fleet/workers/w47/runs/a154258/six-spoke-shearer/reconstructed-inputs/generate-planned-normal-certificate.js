@@ -1,0 +1,13 @@
+"use strict";
+const fs=require("node:fs"),path=require("node:path");
+const {generateNormal,auditNormal}=require("./normal-gaussian-certificates.js");
+const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,name),"utf8"));
+const degree=Number(process.argv[2]),out=process.argv[3];
+const plan=read("1119-scaled-lenstra-plan-and-exclusion.json").constraints.new_degree_plan.find(p=>p.degree===degree);
+if(!plan||!out)throw Error("supply a planned degree and output filename");
+const n=BigInt(read("1119-partial-orders.json").cofactor);
+const certificate=generateNormal(n,degree,plan.markers);
+if(certificate.conductor!==plan.conductor)throw Error("conductor");
+const audit=auditNormal(n,certificate);
+fs.writeFileSync(out,JSON.stringify({certificate,audit})+"\n");
+console.log(JSON.stringify(audit));
