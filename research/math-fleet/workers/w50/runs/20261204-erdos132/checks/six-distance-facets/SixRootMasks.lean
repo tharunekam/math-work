@@ -145,7 +145,8 @@ theorem lift_from_erasures (bank : List Root) (orders : List (List Nat)) (lookup
     (List.all_eq_true.mp projection_bounds s (List.mem_range.mpr bound)) i hi)
   have agrees := of_decide_eq_true (List.all_eq_true.mp
     (List.all_eq_true.mp mask i hi) (projection s i) (List.mem_range.mpr slot))
-  exact agrees.trans (eq ▸ orbit)
+  rw [agrees,eq]
+  exact orbit
 
 
 end Erdos132.SixRootMasks
