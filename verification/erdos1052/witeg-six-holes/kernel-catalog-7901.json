@@ -1,0 +1,88 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "archive_payload": "1d7785416d9fe38f65d27128f885800e5e8cd57d014149a67886f914f3acef76",
+  "numeric_reference": "a48f3c4c601746ef420b6bdc5a467b1586d5d89d2009deec40725e69c5953bb6",
+  "source_hashes": {
+    "generate_prune.py": "e6d8515573f49872210992f7616e5a5206f063bde8865817f80d5cd8ab5ffa3a",
+    "make_terminallist_proof.py": "a1ea5aae694fb3b889e58d68345c9bfdb4ff8b50dce16a84570652908c7a81a2",
+    "check_catalog_rows.py": "6e85c6ce2a02f38090e6bb1d962a62dc744f9db98861d28d9787bcc0bfdc024f",
+    "WitegPruneArithmetic.lean": "74cb56e4679dce0cf1f94452269fea76144fbf731d2353ce818c98742b268a5f",
+    "WitegDonorFilter.lean": "bad46370925786b5a8f8ce457e6b89d0c3faa18e1f1f690bd14fb3af56e3d19e",
+    "WitegTerminalWitness.lean": "d107d920c85d77fc9aee8a71237d89138f2657ee4864fac33ec448ed43ad0cc9"
+  },
+  "shard": 204,
+  "shards": 922,
+  "scope": "Pinned stock-kernel CI-driver replay for the exact arithmetic row (13 lower prunes, 197 upper prunes, 127 expansions) and finite j=0 rectangle. The membership theorem for 7901 additionally accepts five Fermat identities. The companion passes_of_permitted lemma extracts all five from the reference filter, whose soundness for genuine ordinary primes is established in WitegPrimeFilter.permitted_prime under the supplier nondivisibility hypotheses.",
+  "result": {
+    "w": 7901,
+    "elapsed_seconds": 13.083,
+    "checked": true,
+    "k_max": 100,
+    "i_max": 5,
+    "counts": {
+      "outside": 11,
+      "divisor": 552,
+      "listed": 20,
+      "fermat": 17
+    },
+    "witness_sha256": "c5c7a498f0c8fcdedfdbb12edc5995ebb3e795a9c4a696840351f2e26bbfc54b",
+    "runs": [
+      {
+        "module": "WitegPruneRow7901",
+        "source_sha256": "9dca8a66850a0ad43e108f92e8dfc437b36a231d2a7be57a5ea1471d9e52f661",
+        "command": [
+          "/workspace/scratch/6283deca97d0/stock-toolchain/official/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "WitegPruneRow7901.olean",
+          "WitegPruneRow7901.lean"
+        ],
+        "stdout": [
+          "'WitegPruneRow7901.checked' depends on axioms: [propext]"
+        ],
+        "exit_code": 0,
+        "checked": true
+      },
+      {
+        "module": "WitegCatalog7901",
+        "source_sha256": "341bd27d2659770e558f577a9f7d056a0c826e412b00910d711d5d0e7aa679d0",
+        "command": [
+          "/workspace/scratch/6283deca97d0/stock-toolchain/official/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "WitegCatalog7901.olean",
+          "WitegCatalog7901.lean"
+        ],
+        "stdout": [
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit0' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit10' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit20' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit30' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit40' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit50' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit60' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit70' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit80' depends on axioms: [propext, Quot.sound]",
+          "'_private.WitegCatalog7901.0.WitegCatalog7901.audit90' depends on axioms: [propext, Quot.sound]",
+          "'WitegCatalog7901.prime_mem' depends on axioms: [propext, Quot.sound]"
+        ],
+        "exit_code": 0,
+        "checked": true
+      }
+    ]
+  },
+  "bridge": {
+    "source_sha256": "a4d2139a678d92701036e8a0d5e252e6fadcb2bfa6dbe498b216500ba9224d54",
+    "exit_code": 0,
+    "report": "'WitegCatalogFilter.passes_of_permitted' depends on axioms: [propext, Quot.sound]\n"
+  },
+  "input_sources": {
+    "check_catalogs.py": "9762830c55c39080b52c24e3d291dded1b0bd8201e499c2f6cfeee3f9364a9d6",
+    "catalog-sweep.json": "a48f3c4c601746ef420b6bdc5a467b1586d5d89d2009deec40725e69c5953bb6"
+  },
+  "source_7901": "341bd27d2659770e558f577a9f7d056a0c826e412b00910d711d5d0e7aa679d0"
+}
