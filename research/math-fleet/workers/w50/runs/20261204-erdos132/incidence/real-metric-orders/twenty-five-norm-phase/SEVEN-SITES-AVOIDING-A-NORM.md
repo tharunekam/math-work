@@ -1,0 +1,7 @@
+# Seven points is the maximum support omitting a prescribed F25 norm
+
+Let h be any nonzero norm. Choose u with N(u)=h and v=ζ₆u, where ζ₆²−ζ₆+1=0. Then u,v are an F5 basis of F25 and N(u)=N(v)=N(u−v)=h. If a support S omits h, its translates S, S+u and S+v are pairwise disjoint. Thus 3|S|≤25, so it suffices to exclude |S|=8.
+
+At eight sites the three translates miss exactly one point. Index the five parallel lines in direction u by multiples of v; relabel them cyclically so that the missing point is in line 0. Let a_i be the number of original S sites in line i. Each of the full lines i=1,2,3,4 contains two copies of a_i and one copy of a_{i−1}. Hence a_{i−1}=5−2a_i four times, giving a_0=16a_4−25. This lies outside the integer interval [0,5] for every integer a_4. No enumeration is needed for the eight-site threshold.
+
+This sharpens FOUR-MARKED-SEVEN-COLOURS.md immediately: **four congruent marked segment digits on any support of size at least eight require eight actual cross colours**. Indeed all four banks now occur; the finite portfolio proof allows at most three other occupied digits. Equality in the support-only bound occurs, for instance, for h=1 in the basis (1,ζ₆) at (0,0), (2,0), (3,1), (0,2), (1,3), (3,3), (4,4). The pair norms x²+xy+y² lie in {2,3,4}.
