@@ -1,3 +1,7 @@
+## Independent explicit prime-root addendum — 2026-12-08
+
+Supersedes the earlier statement that simultaneous sparse obstruction examples lack explicit prime roots. Four reduced classes at radii 16, 32, 64, 128 now have exact Proth-certified prime roots of 40, 74, 144, 298 decimal digits, respectively. Proof 5733b66f5c2021ccc40c6ce69d00a7658e2bad68, independent verifier 1590c2e684b1b96349e0fff6b6e74e5f83cedf97, raw receipt f79ad76a269fa8b5dfb89dcbfa81ffd6a7e66e87. These certify 92 target inputs, 229 signed displacements and 1,473 target/shift pairs; no eligible odd prime residual occurs within its radius about the corresponding prime square. This is not a counterexample to unrestricted H2 or A154258, and no kernel verdict is asserted.
+
 ## Independent lane checkpoint — 2026-12-08, 02:55 UTC
 
 - H1/H2 and A154258 remain OPEN. New sparse H2 displacement obstruction: for an unbounded sequence of odd prime roots m, the eligible input m²+2 has no eligible odd prime residual within exp(c(log m)^(1/3)) of m², for an absolute c>0. Elementary reduced progression Q=P((P-1)^2-2), log Q=O(log³ B), combined with the proved Linnik least-prime theorem. This is NOT a counterexample to the original pointwise conjecture. Proof 66696f8104d7a51de760fee80843cc1666b6224f, exact integer/Lucas replay 0c4d1db99cfb439fb37a7a6e19ec7b2be6aab546: 17 radii, 1,239 checks, 36 recursive certificate nodes, three distinct certified prime roots.
