@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 0f25ec655e0320c64fd68e7a9895bc376dee8e28
+          ref: 48f66c782463657c313ffb8d925138d42d1add0f
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -37,7 +37,7 @@ jobs:
           test "$(cat ../receipt/formal-project.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
           root="../evidence/$RUN_SOURCE"
-          cp "$root/geometry/five-high-models/FivePinProjection.lean" "$root/geometry/five-high-models/FivePinCoverage.lean" ../build/
+          cp "$root/geometry/five-high-models/FivePinProjection.lean" "$root/geometry/five-high-models/FivePinCoverage.lean" "$root/geometry/five-high-models/FivePinCircleRank.lean" ../build/
           cp ../build/*.lean ../receipt/
           installer="../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
@@ -49,12 +49,12 @@ jobs:
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lake env python3 -c 'import os; from pathlib import Path; print(os.pathsep.join(str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > ../receipt/mathlib-path.txt
-      - name: Check ten physical observer identities and their axiom dependencies
+      - name: Check twelve physical observer identities and their axiom dependencies
         working-directory: build
         run: |
           set -euo pipefail
           export LEAN_PATH="$(cat ../receipt/mathlib-path.txt)"
-          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" FivePinProjection FivePinCoverage
+          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" FivePinProjection FivePinCoverage FivePinCircleRank
           cp ./*.olean* ../receipt/
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
