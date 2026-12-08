@@ -1,3 +1,4 @@
+import {compatibleCalibratedComponents} from "./calibrated-five-component-lattice.mjs";
 import {paysCalibratedFive} from "./calibrated-five-weighted-cuts.mjs";
 // Input: node dense-calibrated-shape-grade.mjs t support comma-separated non-singleton weights.
 const [t,maxSupport]=process.argv.slice(2,4).map(Number);
@@ -159,7 +160,10 @@ for(let h=1;h<=4;h++){
 }if((impossibleNonmedian&18)&&(impossibleNonmedian&12))return false;
 
    
-return true;}
+for(let h=1;h<=4;h++)if(W[h]<6*L&&(reach[h]&marked)){
+ const frameBits=(1<<h)|(1<<(h+5));
+ if((allowed&frameBits)&&!compatibleCalibratedComponents(U,h,R,marked,near))allowed&=~frameBits;
+}return Boolean(allowed);}
     function choose(exempt,start,left){
      if(!left)return valid(triples&~exempt);
      for(let b=(triples&~exempt)&~((1<<start)-1);b;b&=b-1){const bit=b&-b;if(choose(exempt|bit,32-Math.clz32(bit),left-1))return true;}
