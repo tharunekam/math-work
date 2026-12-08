@@ -104,6 +104,25 @@ jobs:
               checked.add(m[1])
           assert len(rows) == 4 and checked == expected
           PY
+      - name: Verify the five binary window and dyadic arithmetic theorems
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/PaleyBinaryWindows.lean"
+          lean -j1 -DElab.async=false -DwarningAsError=true --json "$file" | tee results/binary-windows.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path('results/binary-windows.jsonl').read_text().splitlines()]
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          expected = {'window_cut', 'overlap_impossible', 'exception_double_count', 'dyadic_width', 'even_determinant_threshold'}
+          checked = set()
+          for row in rows:
+              assert row['severity'] == 'information', row
+              m = re.fullmatch(r"'Erdos77PaleyBinary\.(\w+)' depends on axioms: \[([^\]]*)\]", row['data'])
+              assert m and {x.strip() for x in m[2].split(',')} <= allowed, row
+              checked.add(m[1])
+          assert len(rows) == 5 and checked == expected
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
