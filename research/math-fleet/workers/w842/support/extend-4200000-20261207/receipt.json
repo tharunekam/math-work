@@ -1,0 +1,29 @@
+{
+  "scope": "New computational coverage only; owner integration and native Lean pending.",
+  "previous_support": "2143f8d763cc16897702208dd11a9036751296da",
+  "source_commit": "2143f8d763cc16897702208dd11a9036751296da",
+  "construction_commit": "9774c87a05b1dda36b491f89a84f861afc1aa2d3",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "build": "g++ -O3 -std=c++17 -Wall -Wextra extend.cpp -o extend",
+  "command": "/usr/bin/time -f 'elapsed=%e user=%U system=%S exit=%x' -o timings.txt timeout 40 ./extend 4449999 4200000 1800 >stdout.txt 2>stderr.txt",
+  "exit": 0,
+  "elapsed_seconds": 16.85,
+  "user_seconds": 16.75,
+  "system_seconds": 0.07,
+  "lower": 4200000,
+  "upper": 4449999,
+  "rows": 105,
+  "bands": 1050,
+  "crt_candidates": 236580488,
+  "source_sha256": "f61e97f1e6072b864807dbe68e0d9b601865bc4f35e7004e54968165edfcdc8e",
+  "stdout_sha256": "7615687ac48c3c3bbdf390c8cdced0bea0dedb920f7e18aa85ea0e9c2c877605",
+  "git_blobs": {
+    "extend.cpp": "44f25ca9a68d067b39ac62e98297f03950882a1d",
+    "stdout.txt": "f3856b98a03b62db4c9298d47e2e2a3a75a10675",
+    "stderr.txt": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "timings.txt": "b9dab4ff7ae9ff3818d06ebe0c71035d8e23f586",
+    "exit.txt": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+  },
+  "contiguous_rows_locally_checked": true,
+  "method": "Unchanged wider ratio-200 verifier. Covers 199*m0 < g <= 511*e, 3 divides g, with the ratio-200, far-512 and different-residue theorems. Original construction attribution retained (Stacey–Weidl, Ranđelović, @ordinarybob, @Air-crypto, @i-qedaudit and W842 contributors)."
+}
