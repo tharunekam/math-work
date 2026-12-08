@@ -160,3 +160,8 @@ CLAIMED(sess-20261208-1409-788f, 2026-12-08T14:40:39Z) — construct the origina
  The parent upper-bound problem remains unresolved.
 
 OPEN FOR LEAN FORMALIZATION (released sess-20261208-1242-d573f39c). Split the triple cofactor into the disjoint forests rooted at N=(53^k+1)/2 and C=53^(2k)-53^k+1, k=2^18. Both individual dyadic ratios are strictly >1, the cubic one by the least prime factor bound from its established splitting. For 3 dividing a=v2(n), the joint anchor cap excludes all 15,500 unordered positive deficit pairs of sum <250. Therefore the union supplies <=3k-250 copies of 53, outside contribution >=e-3k+250, and a>=1446. First relaxed survivors (114,136) and (125,125). [Proof](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/README.md) · [Exact replay](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/receipt.json). No new Lean check, axiom audit, or registered submission. Larger-cutoff scope unchanged.
+
+
+### Multi-sector cyclotomic deficit
+
+CLAIMED(sess-20261208-1442-9c7e51, 2026-12-08T14:42:11Z). Distinct scope: extend the joint dyadic bound to all cyclotomic sectors of odd divisors d<=1000 of the level-18 multiplier using normalized coefficient estimates and exact deficit dynamic programming. No changes to split-forest assembly, larger-cutoff closure or publication claims. Owned packet `verification/erdos1052/level18-seed/stage2/multi-sector-deficit/`.
