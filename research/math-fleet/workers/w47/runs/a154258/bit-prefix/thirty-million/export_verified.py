@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 
 name=sys.argv[1]
-if not (name.isdecimal() or name=='common' or name.startswith('join-') and all(x.isdecimal() for x in name.split('-')[1:])):
+if not (name.isdecimal() or name=='common' or name.startswith(('join-','range-')) and all(x.isdecimal() for x in name.split('-')[1:])):
     raise ValueError('invalid receipt name')
 root=Path(__file__).resolve().parent
 path=root/'public-receipts'/(name+'.json')
