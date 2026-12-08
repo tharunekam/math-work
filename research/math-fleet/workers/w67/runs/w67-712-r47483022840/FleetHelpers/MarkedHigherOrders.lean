@@ -3,12 +3,17 @@ import Init.Omega
 import Init.Data.Nat.Bitwise.Basic
 import Init.Data.List.Lemmas
 import Init.Data.List.Range
+import Init.Data.List.Nat.Range
 
 namespace FleetHelpers.MarkedHigherOrders
 
+private def concatMap {α β : Type} (f : α → List β) : List α → List β
+  | [] => []
+  | x :: xs => f x ++ concatMap f xs
+
 def triples (n : Nat) : List Nat :=
-  (List.range n).flatMap fun i => ((List.range n).drop (i+1)).flatMap fun j =>
-    ((List.range n).drop (j+1)).map fun k => 2^i + 2^j + 2^k
+  concatMap (fun i => concatMap (fun j =>
+    ((List.range n).drop (j+1)).map fun k => 2^i + 2^j + 2^k) ((List.range n).drop (i+1))) (List.range n)
 
 def incidentCount (mask : Nat) : List Nat → Nat → Nat
   | [], _ => 0
@@ -226,8 +231,8 @@ theorem thirteenCap (w i : Nat) (hw : w ∈ maximalThirteen) (hi : i < 13) :
   exact of_decide_eq_true (List.all_eq_true.mp a i (List.mem_range.mpr hi))
 
 def ranks (n : Nat) : List Nat :=
-  (List.range n).flatMap fun i => ((List.range n).drop (i+1)).flatMap fun j =>
-    ((List.range n).drop (j+1)).map fun k => rank n i j k
+  concatMap (fun i => concatMap (fun j =>
+    ((List.range n).drop (j+1)).map fun k => rank n i j k) ((List.range n).drop (i+1))) (List.range n)
 
 theorem witnessRanks : ranks 14 = List.range (binom3 14) ∧
     ranks 15 = List.range (binom3 15) ∧ ranks 16 = List.range (binom3 16) := by decide +kernel

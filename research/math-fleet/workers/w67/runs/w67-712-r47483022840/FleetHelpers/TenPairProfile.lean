@@ -1,6 +1,7 @@
 prelude
 import Init.Omega
 import Init.Data.List.Lemmas
+import Init.Data.List.Pairwise
 import Init.Data.List.Range
 
 namespace FleetHelpers.TenPairProfile
