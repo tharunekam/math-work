@@ -289,3 +289,4 @@ if (typeof process!=="undefined" && process.argv[1] &&
   const graphs=readJSON("./graphs-25.json"), roster=readJSON("../../affine-grid/all-c-targets-2598.json");
   console.log(JSON.stringify(verifyTwentyFive(graphs,roster),null,2));
 }
+export { factorTables, candidate, checkCandidate, mixedCandidate, checkMixed };
