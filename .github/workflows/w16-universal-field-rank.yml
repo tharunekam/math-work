@@ -24,6 +24,20 @@ jobs:
           node verify-universal-rigidity.js > "$RUNNER_TEMP/universal-rigidity.json"
           cmp universal-rigidity.json "$RUNNER_TEMP/universal-rigidity.json"
           sha256sum verify-universal-rigidity.js universal-rigidity.json
+      - name: Replay integral identities and all six triple orbits
+        working-directory: research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/
+        run: |
+          set -euo pipefail
+          node verify-triangle.js universal-rigidity.json > "$RUNNER_TEMP/triangle-certificate.json"
+          cmp triangle-certificate.json "$RUNNER_TEMP/triangle-certificate.json"
+          python3 triangle-census.py > "$RUNNER_TEMP/triangle-census.json"
+          cmp triangle-census.json "$RUNNER_TEMP/triangle-census.json"
+          node verify-smooth-eleven.js > "$RUNNER_TEMP/smooth-eleven.json"
+          cmp smooth-eleven.json "$RUNNER_TEMP/smooth-eleven.json"
+          node verify-dyadic-eleven.js > "$RUNNER_TEMP/dyadic-eleven.json"
+          cmp dyadic-eleven.json "$RUNNER_TEMP/dyadic-eleven.json"
+          node verify-triples.js > "$RUNNER_TEMP/all-triples.json"
+          cmp all-triples.json "$RUNNER_TEMP/all-triples.json"
       - name: Load the pinned Lean 4.33.1 release
         run: |
           set -euo pipefail
@@ -58,6 +72,25 @@ jobs:
               found.add(match[1])
           assert found == names and len(lines) == 4, (found, lines)
           Path('results/exit.txt').write_text('0\n')
+          PY
+      - name: Verify the four finite precision theorems
+        run: |
+          set -euo pipefail
+          file="research/lefttosolve/Erdos77.erdos_77/paley17-universal-rigidity/RamseyPaleyPrecision.lean"
+          lean -j1 -DElab.async=false -DwarningAsError=true --json "$file" | tee results/precision.jsonl
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          rows = [json.loads(line) for line in Path('results/precision.jsonl').read_text().splitlines()]
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          expected = {'two_exceptions', 'third_precision', 'half_precision_of_unit', 'full_precision_of_two_units'}
+          checked = set()
+          for row in rows:
+              assert row['severity'] == 'information', row
+              m = re.fullmatch(r"'Erdos77PaleyPrecision\.(\w+)' depends on axioms: \[([^\]]*)\]", row['data'])
+              assert m and {x.strip() for x in m[2].split(',')} <= allowed, row
+              checked.add(m[1])
+          assert len(rows) == 4 and checked == expected
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
