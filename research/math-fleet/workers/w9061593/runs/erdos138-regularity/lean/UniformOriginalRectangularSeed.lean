@@ -4,7 +4,7 @@ import ChooseOriginalScalarWindow
 namespace E138Regularity.PhysicalProbeSampling
 
 /-- A finite set of transverse directions of arbitrary cardinality and the original vertical prime admit simultaneous uniform floors for a positive true package, after any given number of coordinate restrictions. -/
-theorem uniform_original_rectangular_seed (μ θ : ℝ) (μp : 0<μ) (μ1 : μ≤1) (θp : 0<θ) (θ1 : θ≤1) (k : ℕ) :
+theorem uniform_original_two_prime_rectangular_seed (μ θ : ℝ) (μp : 0<μ) (μ1 : μ≤1) (θp : 0<θ) (θ1 : θ≤1) (k : ℕ) :
     let α := μ/4
     let e := α^4*θ^4
     let β := e^2/32
@@ -18,9 +18,9 @@ theorem uniform_original_rectangular_seed (μ θ : ℝ) (μp : 0<μ) (μ1 : μ�
     let Γ₀ := (e/16)^4096*(r₀^2/128)^2
     let amp := trueGeneratorMass Γ₀ (a₀/4) k
     let η := min (amp/4) (b₀*a₀/8)
-    0<r₀ ∧ 0<a₀ ∧ 0<η ∧ ∀ p X : ℕ, 0<p → 0<X → 1024*N^14≤p → 4≤a₀*(X:ℝ) → 1≤η*(X:ℝ) →
-      let L := p/(512*N^14)
-      let κ := (L:ℝ)/p
+    0<r₀ ∧ 0<a₀ ∧ 0<η ∧ ∀ p out X : ℕ, 0<p → 0<X → 1024*N^14≤out → 4≤a₀*(X:ℝ) → 1≤η*(X:ℝ) →
+      let L := out/(512*N^14)
+      let κ := (L:ℝ)/out
       let radius := (κ/4)*(τ/2)
       let b := (1-8*ε)*radius*p
       let a := (3*κ/8)*((β^8192/4)*(μ/2)*(X:ℝ))
@@ -52,7 +52,7 @@ theorem uniform_original_rectangular_seed (μ θ : ℝ) (μp : 0<μ) (μ1 : μ�
   have ampPos : 0<amp := true_generator_mass_pos gp (by positivity : 0<a₀/4) _
   have ηp : 0<η := lt_min (by positivity) (by positivity)
   refine ⟨rp,ap,ηp,?_⟩
-  intro p X pp xp large aRoom eRoom L κ radius b a
+  intro p out X pp xp large aRoom eRoom L κ radius b a
   have pr : 0<(p:ℝ) := by exact_mod_cast pp
   have xr : 0<(X:ℝ) := by exact_mod_cast xp
   have κfloor : κ₀≤κ := (choose_original_scalar_window (pow_pos np 14) large).2.2.2
@@ -76,5 +76,33 @@ theorem uniform_original_rectangular_seed (μ θ : ℝ) (μp : 0<μ) (μ1 : μ�
   have chosen := original_rectangular_extraction_rounding X p k xp pp a₀ b₀ Γ₀ a b
     ((e/16)^4096*(radius^2/128)^2) ap bp gp afloor bfloor gfloor aRoom eRoom
   exact ⟨rfloor,(mul_pos bp pr).le.trans bfloor,chosen.2⟩
+
+/-- Same-field specialization of the original two-prime marked package floors. -/
+theorem uniform_original_rectangular_seed (μ θ : ℝ) (μp : 0<μ) (μ1 : μ≤1) (θp : 0<θ) (θ1 : θ≤1) (k : ℕ) :
+    let α := μ/4
+    let e := α^4*θ^4
+    let β := e^2/32
+    let τ := β^4096*β
+    let ε := β^4194304
+    let N := ⌈16384/τ^8⌉₊
+    let κ₀ := (1:ℝ)/(1024*((N^14:ℕ):ℝ))
+    let r₀ := (κ₀/4)*(τ/2)
+    let a₀ := (3*κ₀/8)*((β^8192/4)*(μ/2))
+    let b₀ := r₀/2
+    let Γ₀ := (e/16)^4096*(r₀^2/128)^2
+    let amp := trueGeneratorMass Γ₀ (a₀/4) k
+    let η := min (amp/4) (b₀*a₀/8)
+    0<r₀ ∧ 0<a₀ ∧ 0<η ∧ ∀ p X : ℕ, 0<p → 0<X → 1024*N^14≤p → 4≤a₀*(X:ℝ) → 1≤η*(X:ℝ) →
+      let L := p/(512*N^14)
+      let κ := (L:ℝ)/p
+      let radius := (κ/4)*(τ/2)
+      let b := (1-8*ε)*radius*p
+      let a := (3*κ/8)*((β^8192/4)*(μ/2)*(X:ℝ))
+      r₀≤radius ∧ 0≤b ∧ ∃ T v u : ℕ, 0<T ∧ 0<v ∧ 0<u ∧
+        (v:ℝ)≤trueGeneratorMass ((e/16)^4096*(radius^2/128)^2) ((T:ℝ)/X) k*X ∧
+        (u:ℝ)≤b*(a-T) ∧ η*(X:ℝ)≤v ∧ η*(X:ℝ)*p≤u := by
+  intro a e β τ ε N κ₀ r₀ a₀ b₀ Γ₀ amp η
+  obtain ⟨rp,ap,ep,all⟩ := uniform_original_two_prime_rectangular_seed μ θ μp μ1 θp θ1 k
+  exact ⟨rp,ap,ep,fun p X => all p p X⟩
 
 end E138Regularity.PhysicalProbeSampling
