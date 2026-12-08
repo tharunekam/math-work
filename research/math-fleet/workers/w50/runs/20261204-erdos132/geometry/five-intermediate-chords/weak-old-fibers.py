@@ -94,8 +94,8 @@ def grade_subsets(P,marked,kind,baseline,K,k):
         for i in range(start,len(P)):
             if len(board)+len(P)-i<=maximum and len(board)+len(P)-i<17:
                 break
-            new_axes=tuple(ax[a]+(a in kind[i]) for a in range(3))
-            if max(new_axes)>3:
+            new_axes=tuple(ax[a]+(a in kind[i]) for a in range(len(ax)))
+            if max(new_axes,default=0)>3:
                 continue
             t=counts.copy()
             t.update(E[i][j] for j in board)
