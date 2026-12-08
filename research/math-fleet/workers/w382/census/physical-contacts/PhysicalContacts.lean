@@ -31,9 +31,33 @@ def boards : List (Nat × Nat) :=
    (27403407863021, 29426462655488),
    (31489444416413, 28841902956544)]
 
-private theorem sorted_left_keys :
-    recoveredWords.mergeSort (fun a b => decide (a ≤ b)) =
-      (entries.take 2892).map Entry.left := by
+/-- Stable bucketing by the low `bits` sites. The source pages of the
+physical coverage proof are indexed by the low twelve bits. -/
+private def lowBuckets : Nat → List Nat → List Nat
+  | 0, xs => xs
+  | _ + 1, [] => []
+  | _ + 1, [a] => [a]
+  | k + 1, a :: b :: tail =>
+    let xs := a :: b :: tail
+    lowBuckets k (xs.filter (fun w => !(w.testBit k))) ++
+      lowBuckets k (xs.filter (fun w => w.testBit k))
+
+private theorem mem_lowBuckets (w : Nat) (bits : Nat) (xs : List Nat) :
+    w ∈ lowBuckets bits xs ↔ w ∈ xs := by
+  induction bits generalizing xs with
+  | zero => rfl
+  | succ k ih =>
+    cases xs with
+    | nil => rfl
+    | cons a tail =>
+      cases tail with
+      | nil => rfl
+      | cons b tail =>
+        simp only [lowBuckets, List.mem_append, ih, List.mem_filter]
+        cases h : w.testBit k <;> simp
+
+private theorem routed_left_keys :
+    lowBuckets 12 ((entries.take 2892).map Entry.left) = recoveredWords := by
   decide +kernel
 
 private theorem has_entry {s : Nat → Bool} (free : Free s 90)
@@ -43,10 +67,9 @@ private theorem has_entry {s : Nat → Bool} (free : Free s 90)
     intro a d positive inside x₀ x₁ x₂ x₃
     exact free a d positive (by omega) x₀ x₁ x₂ x₃
   have member := RangedCatalogue.complete recoveredCover s half size
-  have sorted : mask s 0 45 ∈ recoveredWords.mergeSort (fun a b => decide (a ≤ b)) :=
-    List.mem_mergeSort.mpr member
-  rw [sorted_left_keys] at sorted
-  obtain ⟨e, present, same⟩ := List.mem_map.mp sorted
+  rw [← routed_left_keys] at member
+  have indexed := (mem_lowBuckets _ _ _).mp member
+  obtain ⟨e, present, same⟩ := List.mem_map.mp indexed
   exact ⟨e, List.mem_of_mem_take present, same⟩
 
 private def contacts : List (Nat × Nat) :=

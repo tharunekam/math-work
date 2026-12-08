@@ -20,7 +20,7 @@ GAPS = re.compile(rb"\b(sorry|admit|sorryAx|native_decide|implemented_by)\b|^\s*
 build, original, prior, lean = (Path(arg).resolve() for arg in sys.argv[1:])
 build.mkdir(exist_ok=True, parents=True)
 assert os.environ["GITHUB_REPOSITORY"] == REPOSITORY
-assert os.environ["GITHUB_REF"] == "refs/heads/research/math-fleet/w382"
+assert os.environ["GITHUB_REF"] == "refs/heads/research/erdos142-forty-witness-stock-3021e378"
 assert subprocess.check_output([lean, "--version"], encoding="utf-8").strip() == COMPILER
 
 def sha(data):
@@ -120,6 +120,13 @@ check("DenseRightResults", WORKER / "census/dense-spectrum-recovery/DenseRightRe
       [scope + "Checked.exact_entries"], "80c1bbe418884eddd2939b6f494febbd1923acc8947055af16c7ac266b959bc7")
 check("PhysicalContacts", HERE / "PhysicalContacts.lean",
       [scope + "PhysicalContacts." + name for name in ("physical_contacts_iff", "number_of_boards", "number_of_left_masks")])
+archive = WORKER / "native/forty-attainers"
+witness_ns = "Erdos142Interval90.FortyWitnesses."
+check("FortyWitnesses", archive / "FortyWitnesses.lean",
+      [witness_ns + "sound", witness_ns + "each"], "8051e7886bfdca9c76e3865d18893ce2cf1bd6ea43cf99499fabfc2369b0dada")
+check("Boards23", archive / "Boards23.lean",
+      [witness_ns + "inventory23", witness_ns + "physical23"], "8b8d9166500b5c870517ad2121aacb8e91e63b5acc521cd4ccd7584f6117f14f")
+check("PhysicalCovers2317", HERE / "PhysicalCovers2317.lean", [witness_ns + "covers_23_17"])
 report = {"commit": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"], "compiler": compiler,
           "archives": origins, "restored_objects": objects, "checks": records, "exit_status": 0}
 (build / "physical-contacts.receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
