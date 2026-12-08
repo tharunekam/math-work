@@ -1,0 +1,27 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "base_commit": "6ba68293f432cee08b4449c02fcd523eff3bc458",
+  "candidate_sha256": "2a18386dfc784f810553f06d42f508d3ef456eee6ef856481448d8dde2e92fde",
+  "environment": {
+    "LEAN_PATH": "working directory"
+  },
+  "checks": [
+    {
+      "source": "PageWindow.lean",
+      "sha256": "752dcf41461180ae4669eaf3181c66220adba14e02917c8a424694d3bffaca88",
+      "command": "lean -j1 -DwarningAsError=true -o PageWindow.olean PageWindow.lean",
+      "exit": 0,
+      "stdout": "'PageWindow.takeBits_window' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "source": "Natural.lean",
+      "sha256": "41a4e940a106bd238363f8225568c4b650b109d9248f5c8a0e22df63f4672f9d",
+      "command": "lean -j1 -DwarningAsError=true Natural.lean",
+      "exit": 0,
+      "stdout": "'PageWindow.natural_field' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "The page-window and natural-field helper declarations."
+}
