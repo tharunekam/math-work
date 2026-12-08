@@ -108,8 +108,8 @@ Writing its half-exponent as 2^k d gives the indicated factor of a shifted power
 theorem reciprocity_seed {k d q : ℕ} (hq : q.Prime)
     (hshape : q = 2 ^ (k + 1) * d + 1) (hres : q % 53 = 2) :
     q ∣ 53 ^ (2 ^ k * d) + 1 := by
-  letI : Fact q.Prime := ⟨hq⟩
-  letI : Fact (Nat.Prime 53) := ⟨by norm_num⟩
+  let : Fact q.Prime := ⟨hq⟩
+  let : Fact (Nat.Prime 53) := ⟨by norm_num⟩
   have hdouble : q = 2 * (2 ^ k * d) + 1 := by
     calc
       q = 2 ^ (k + 1) * d + 1 := hshape

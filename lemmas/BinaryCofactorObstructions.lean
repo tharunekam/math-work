@@ -11,7 +11,7 @@ open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_
 
 private theorem binary_seed {q d : ℕ} (prime : q.Prime) (shape : q = 4*d+1) (odd : Odd d) :
     q ∣ 2^(2*d)+1 := by
-  letI : Fact q.Prime := ⟨prime⟩
+  let : Fact q.Prime := ⟨prime⟩
   obtain ⟨j, hj⟩ := odd
   have q8 : q % 8 = 5 := by omega
   have symb : legendreSym q 2 = -1 := by

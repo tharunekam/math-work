@@ -1,0 +1,46 @@
+{
+  "state": "PROVED",
+  "scope": "All 263 displayed pairs satisfy q \u2223 53^(262144*d)+1.",
+  "compiler": "source-built release tag",
+  "version": "Lean (version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "730e0794f43c86abcbdba91b1463125fa61b59871fd76e1504434ce68a6eae36",
+  "olean_sha256": "b0bc1708608273096e7ecd37c8e76bf5b010f038c61196942df8c4419f0d6a38",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtendedSeed53.olean",
+        "ExtendedSeed53.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "ExtendedSeed53"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SeedAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'ExtendedSeed53.powSteps_spec' depends on axioms: [propext, Quot.sound]\n'ExtendedSeed53.seed_dvd' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit_source": "import ExtendedSeed53\n#print axioms ExtendedSeed53.powSteps_spec\n#print axioms ExtendedSeed53.seed_dvd\n",
+  "data_sha256": "10490257273c00bfe47b53bb113143d6e80a5941339fc6168f6d29bf80333ae1",
+  "session": "sess-20261208-0432-5ef6"
+}
