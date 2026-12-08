@@ -1,0 +1,4 @@
+function possibleRepresentations(rec,ary,each){const m=BigInt(rec.m),f=[0n,1n];while(f.at(-1)<m*m+30n)f.push(f.at(-1)+f.at(-2));let hits=[],used=[new Set,new Set,new Set];for(const h of [3,11,27]){const threshold=m*m+BigInt(h),list=[];for(let j=2;f[j]*f[j]<threshold;j++)for(let i=2;f[i]+f[j]*f[j]<threshold;i++){let p=threshold-f[i]-f[j]*f[j];if(p>2n&&p%2n===1n&&p!==m*m)list.push([i,j,p])}
+ let seed=Number(m%4294967296n);for(let j=list.length-1;j>0;j--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let k=seed%(j+1);[list[j],list[k]]=[list[k],list[j]]}
+ let count=0;for(const [i,j,p]of list){if(used[0].has(i)||used[1].has(j)||used[2].has(String(p))||ary.negative(p,6))continue;used[0].add(i);used[1].add(j);used[2].add(String(p));hits.push({h,p:String(p),i,j});if(++count===each)break}if(count!==each)throw Error("too few probable candidates")}return {root:rec.m,certification:"pending",candidates:hits}}
+module.exports={possibleRepresentations};
