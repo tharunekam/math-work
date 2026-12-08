@@ -52,7 +52,7 @@ jobs:
           $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
           if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
           "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Compile the general direct selector and retain UTF-8 Lean diagnostics
+      - name: Audit the three typechecked general physical-selection declarations
         id: core
         run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py DescendingCore "$env:E142_NATIVE"
       - name: Certify all 31 physical words at suffix rank 14
@@ -68,7 +68,7 @@ jobs:
             descending-checked/*.lean
           if-no-files-found: warn
           retention-days: 30
-      - name: Retest the original H1 rank-fourteen theorem at its original 4 GiB ceiling
+      - name: Check the H1 rank-fourteen theorem using 5937 proved-cap search calls at 4 GiB
         if: ${{ !cancelled() && steps.compiler.outcome == 'success' && steps.fibre.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
