@@ -1,7 +1,6 @@
 """Join the 400-module coordinate proof to the unchanged, full twelve-site consumer."""
 import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import runpy
@@ -12,7 +11,7 @@ from types import SimpleNamespace
 
 ROOT = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
 DIRECTORY = ROOT/"certificates/diameter-avoidance"
-CANONICAL = "76ad2c4885bad279c5fa4afe21d558f857030796"
+CANONICAL = "dde0471714c987887996ecbb8989461db8fb15ef"
 INTERFACE = "49bc56df365d9cdfdb071343cb7bd92acce1c8e0"
 NONAGON = {"run":47992832882,"head":"5a8a99c09f39e675afd7dd9078e4226f696495f7"}
 NATIVE = 48024236027
@@ -36,13 +35,21 @@ def head(path):
     return subprocess.check_output(["git","-C",path,"rev-parse","HEAD"],text=True).strip()
 
 
+def available_artifacts(run_id,expected_head,workflow):
+    from restore_field_shards import api
+    try:
+        run=api(f"actions/runs/{run_id}")
+        assert run["head_sha"]==expected_head and run["path"]==workflow
+        return api(f"actions/runs/{run_id}/artifacts?per_page=100")["artifacts"]
+    except (OSError,subprocess.CalledProcessError,json.JSONDecodeError) as exc:
+        print(f"Optional native producer {run_id} is unavailable ({exc}); using pinned sources.",flush=True)
+        return []
+
+
 def verify_nonagon(workspace,work,receipt,plan):
     import canonical_inputs
-    from restore_field_shards import api
-    run=api(f"actions/runs/{NONAGON['run']}")
-    assert run["head_sha"]==NONAGON["head"] and run["path"]==canonical_inputs.WORKFLOWS["nonagon"]
-    listdata=api(f"actions/runs/{NONAGON['run']}/artifacts")
-    names={a["name"] for a in listdata["artifacts"] if not a["expired"]}
+    listed=available_artifacts(NONAGON["run"],NONAGON["head"],canonical_inputs.WORKFLOWS["nonagon"])
+    names={a["name"] for a in listed if not a["expired"]}
     required={f"nonagon-stock-shard-{i}" for i in range(8)}
     use=required<=names
     if use:
@@ -68,10 +75,7 @@ def compatible_objects(workspace,work,receipt,checked,lock,info,worktree):
     def done(reason,count=0):
         dep.update(reason=reason,accepted_objects=count)
         record.write_text(json.dumps(dep,indent=2)+"\n")
-    from restore_field_shards import api
-    run=api(f"actions/runs/{NATIVE}")
-    assert run["head_sha"]==INTERFACE and run["path"]==".github/workflows/w50-coordinate-observer-interface.yml"
-    listed=api(f"actions/runs/{NATIVE}/artifacts")["artifacts"]
+    listed=available_artifacts(NATIVE,INTERFACE,".github/workflows/w50-coordinate-observer-interface.yml")
     candidate=[a for a in listed if a["name"]==name and not a["expired"]]
     if not candidate:
         done("source fallback because the verified interface archive is unavailable")
@@ -149,7 +153,8 @@ def run():
     assert sys.argv[4]=="canonical12" and head(workspace/"own")==CANONICAL
     directory=workspace/"own"/DIRECTORY
     base=directory/"grade.py"
-    assert oid(base)=="825a4f4f4eafeee2581152fab615a166e08a51a7"
+    assert oid(base)=="00acc31ad4b568407e5680498f0ac000e784dd7e"
+    assert oid(workspace/"own"/ROOT/"checks/verify_eleven_residuals.py")=="c002775d9ff277b4f7b00893d290bf60ac123f00"
     root=directory/"twelve/TwelveCanonical.lean"
     assert oid(root)=="ade69baa4b0d01c7cabf33f5b5d781973c6736e7"
     assert oid(directory/"twelve/Capped52FieldRoots.lean")=="dd45043d3ceffc9184b05a1ebe00771a1b20b9b8"

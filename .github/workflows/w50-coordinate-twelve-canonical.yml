@@ -9,6 +9,8 @@ on:
 permissions:
   contents: read
   actions: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
 jobs:
   canonical-twelve:
     runs-on: ubuntu-24.04
@@ -88,9 +90,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: own
-          ref: 76ad2c4885bad279c5fa4afe21d558f857030796
+          ref: dde0471714c987887996ecbb8989461db8fb15ef
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance
@@ -120,6 +123,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd "$RUNNER_TEMP" && lean --version)
           lake exe cache get Mathlib
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
           worker="$GITHUB_WORKSPACE/runner/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes"
