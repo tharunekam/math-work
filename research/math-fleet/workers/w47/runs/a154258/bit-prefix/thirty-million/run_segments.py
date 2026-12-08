@@ -5,11 +5,13 @@ import json
 import os
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import time
 from split_segment import split_segment
 from public_modules import public_source
+
+class KernelMemoryError(RuntimeError):
+    pass
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -68,7 +70,9 @@ def run():
                    seconds=round(time.monotonic()-before,3),exit_code=proc.returncode,stdout=proc.stdout)
         if proc.returncode:
             print(json.dumps(entry),flush=True)
-            raise SystemExit(1)
+            if proc.returncode == -9 or "excessive memory consumption" in proc.stdout:
+                raise KernelMemoryError(name)
+            raise RuntimeError(name)
         for axioms in re.findall(r'depends on axioms: \[([^\]]*)\]',proc.stdout):
             if set(axioms.split(', '))-{'propext','Classical.choice','Quot.sound'}:
                 raise ValueError(axioms)
@@ -82,10 +86,23 @@ def run():
     (receipt_dir/'common.json').write_text(json.dumps(common,indent=2)+'\n')
     for record in records:
         start=record['start']
-        modules=split_segment(src/f'Segment{start}.lean',record)
-        observations=[compile(n,src/(n+'.lean')) for n in modules]
+        layout=build/f'layout-{start}.txt'
+        group_limit=int(layout.read_text()) if layout.exists() else 4
+        for attempt in range(4):
+            modules=split_segment(src/f'Segment{start}.lean',record,group_limit)
+            try:
+                observations=[compile(n,src/(n+'.lean')) for n in modules]
+                break
+            except KernelMemoryError as err:
+                if attempt==3:
+                    raise
+                if 'Part' in str(err):
+                    group_limit=max(1,group_limit//2)
+                    layout.write_text(str(group_limit))
+                time.sleep(2+attempt)
+
         assert 'covers_inputs' in observations[-1]['stdout']
-        receipt=dict(interval=record,lean=version,modules=observations)
+        receipt=dict(interval=record,lean=version,page_group_limit=group_limit,modules=observations)
         (receipt_dir/f'{start}.json').write_text(json.dumps(receipt,indent=2)+'\n')
         print(f"verified [{start}, {record['end']}] in {len(modules)} modules",flush=True)
 

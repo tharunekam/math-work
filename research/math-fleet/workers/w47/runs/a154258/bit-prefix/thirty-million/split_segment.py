@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-def split_segment(path, record):
+def split_segment(path, record, group_limit=4):
     text = path.read_text()
     tag = path.stem.removeprefix('Segment')
     ns = f'A154258.SegmentedPrimeCover.B{tag}'
@@ -15,7 +15,7 @@ def split_segment(path, record):
     checks = re.findall(r'private theorem check(\d+) : ([^\n]+)\n  rw \[trial_eq\d+\]\n  decide \+kernel',text[first:last])
     assert len(checks) == text[first:last].count('private theorem')
     width = int(re.search(r'testPrime flags \d+ (\d+)',text[first:last]).group(1))
-    per_group = 2 if width > 180_000 else 4
+    per_group = min(group_limit, 2 if width > 180_000 else 4)
     groups = []
     for i in range(0,len(checks),per_group):
         group = f'Segment{tag}Part{i:02d}'
