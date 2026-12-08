@@ -1,0 +1,47 @@
+name: W50 exact real seven-site Gram covers and physical reduction
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-seven-rigid-gram-matrices.yml']
+permissions:
+  contents: read
+jobs:
+  grade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,lower]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Recompute mixed Gram minors, signed real root covers and physical checks
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/gram"
+          mkdir -p "$out"
+          git rev-parse HEAD | tee "$out/head"
+          node --version | tee "$out/node-version"
+          sha256sum seven-rigid-gram-eliminants.js seven-rigid-gram-root-grades.js seven-rigid-box-extensions.js seven-lower-model-cover.js seven-real-radical-field.js | tee "$out/source.sha256"
+          if [[ "$SHARD" == lower ]]; then
+            node seven-lower-model-cover.js > "$out/lower.json"
+            cmp seven-lower-model-cover.json "$out/lower.json"
+          else
+            node seven-rigid-gram-cover.js "$SHARD" > "$out/rigid.json"
+            cmp "seven-rigid-gram-cover-$SHARD.json" "$out/rigid.json"
+          fi
+          echo "independent exact output reproduced" > "$out/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-real-gram-${{ github.run_id }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/gram
