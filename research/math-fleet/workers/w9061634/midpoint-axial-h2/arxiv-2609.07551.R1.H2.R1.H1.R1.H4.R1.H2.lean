@@ -6881,7 +6881,6 @@ noncomputable section
 open Set
 open scoped ContDiff InnerProductSpace
 namespace EuclideanMidpointRigidity
-open SmoothPolynomial
 
 variable {d : ℕ}
 
