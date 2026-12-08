@@ -8,9 +8,9 @@ function genericMovingBank(model,s=37,p=65521){
   if(!old.some(h=>eq(h.val,val)))old.push({val,phases:[A,B]});
   const e=mul(N[i][0],N[j][0]);if(!axes.some(a=>eq(a.e,e)))axes.push({e,i,j});
  }
- if(old.length!==5)throw Error('only five intrinsic chords supported');
+ const k=old.length;if(k!==4&&k!==5)throw Error('expected four or five intrinsic chords');
  const numerical=N.map(q=>q.map(ev)),hs=old.map(q=>ev(q.val)),zeroSet=new Set(hs);
- if(zeroSet.has(0)||zeroSet.size!==5||new Set(axes.map(a=>ev(a.e))).size!==axes.length)throw Error('bad residue for circular frame');
+ if(zeroSet.has(0)||zeroSet.size!==k||new Set(axes.map(a=>ev(a.e))).size!==axes.length)throw Error('bad residue for circular frame');
  const positions=new Map(),stats={templates:0,onCircle:0,tangent:0,duplicate:0,mergedAtResidue:0,weakAxes:0};
  const cross=(u,v,x,y)=>sub(mul(u,y),mul(v,x));
  function sameLineAtRoot(a,b,rp){
@@ -41,10 +41,10 @@ function genericMovingBank(model,s=37,p=65521){
    if(group.ts.length)stats.mergedAtResidue++;group.ts.push(temp);
   }
  }
- for(let i=0;i<5;i++)for(let j=0;j<i;j++)for(let a=0;a<5;a++)for(let b=0;b<5;b++)create(i,a,[sub(N[j][1],N[i][1]),sub(N[j][0],N[i][0]),sub(old[a].val,old[b].val)]);
+ for(let i=0;i<5;i++)for(let j=0;j<i;j++)for(let a=0;a<k;a++)for(let b=0;b<k;b++)create(i,a,[sub(N[j][1],N[i][1]),sub(N[j][0],N[i][0]),sub(old[a].val,old[b].val)]);
  for(const ax of axes){const g=[];for(let i=0;i<5;i++){const pr=add(N[i][0],mul(ax.e,N[i][1]));if(!g.some(([s])=>eq(s,pr)))g.push([pr,i]);}
   if(g.length<=3)stats.weakAxes++;
-  for(const [,i] of g)for(let a=0;a<5;a++)create(i,a,[one,sub(O,ax.e),O]);
+  for(const [,i] of g)for(let a=0;a<k;a++)create(i,a,[one,sub(O,ax.e),O]);
  }
  const pts=numerical.slice(),id0=x=>x[0]===0&&x[1]===0;
  const chargeCenter=stats.weakAxes>0;if(!chargeCenter)pts.push([0,0]);
