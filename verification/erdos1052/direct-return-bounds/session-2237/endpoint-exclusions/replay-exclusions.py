@@ -86,6 +86,17 @@ def parse_axioms(output, names):
 
 
 def replay(args, work, report):
+    # A persistent directory may be resumed only from the original clean build.
+    # In particular, do not let unrelated project or Init objects shadow imports.
+    allowed = {"Audit.lean"} | {
+        module + suffix for module in MODULES for suffix in
+        (".lean", ".olean", ".olean.private", ".olean.server", ".ir", ".ir.sig")
+    }
+    unexpected = {p.name for p in work.iterdir()} - allowed
+    if unexpected:
+        raise ValueError(f"Unexpected files in replay directory: {sorted(unexpected)}")
+    if not args.resume and any(work.iterdir()):
+        raise ValueError("Use an empty workspace for a new run.")
     root = Path(__file__).resolve().parent
     odd = args.odd or root.parent / "odd-multiplier"
     for module in MODULES:
@@ -102,6 +113,13 @@ def replay(args, work, report):
         report["sources"][filename] = digest(work / filename)
     env = dict(os.environ)
     env.pop("LEAN_SYSROOT", None)
+    env["LEAN_NUM_THREADS"] = "1"
+    env["MALLOC_ARENA_MAX"] = "1"
+    report["checker_environment"] = {"LEAN_NUM_THREADS": "1", "MALLOC_ARENA_MAX": "1"}
+    if hasattr(os, "sched_getaffinity") and hasattr(os, "sched_setaffinity"):
+        core = min(os.sched_getaffinity(0))
+        os.sched_setaffinity(0, {core})
+        report["checker_environment"]["cpu_affinity"] = [core]
     env["LEAN_PATH"] = str(work)
     env["PATH"] = str(args.bin.resolve()) + os.pathsep + env["PATH"]
 
@@ -128,13 +146,44 @@ def replay(args, work, report):
     for name in ("lean", "leanchecker"):
         report["binary_sha256"][name] = digest(args.bin / name)
 
-    for module in MODULES:
-        print("Compiling", module, flush=True)
-        run(["lean", *FLAGS, "-o", module + ".olean", module + ".lean"])
-        for artifact in sorted(work.glob(module + ".olean*")):
-            report["objects"][artifact.name] = digest(artifact)
-        if module + ".olean" not in report["objects"]:
-            raise RuntimeError(f"Missing compiled object for {module}")
+    if args.resume:
+        prior = json.loads(args.resume.read_text())
+        for key in ("pinned_lean_commit", "module_order", "toolchain", "binary_sha256", "sources"):
+            if prior[key] != report[key]:
+                raise ValueError(f"Prior build disagrees on {key}")
+        for module in MODULES:
+            compile_command = ["lean", *FLAGS, "-o", module + ".olean", module + ".lean"]
+            if not any(c["argv"] == compile_command and c["exit"] == 0 for c in prior["commands"]):
+                raise ValueError(f"Missing successful clean compile for {module}")
+        expected = {m+s for m in MODULES for s in (".olean", ".olean.private", ".olean.server")}
+        if set(prior["objects"]) != expected:
+            raise ValueError("Missing or unexpected prior Lean object")
+        for filename, expected_sum in prior["objects"].items():
+            if digest(work / filename) != expected_sum:
+                raise ValueError(f"Object differs from the original build: {filename}")
+        report["objects"].update(prior["objects"])
+        report["prior_attempt"] = {
+            "sha256": digest(args.resume), "driver_sha256": prior["driver_sha256"],
+            "result": prior["result"], "error": prior.get("error"),
+            "command_count": len(prior["commands"]),
+        }
+        report["commands"] = prior["commands"] + report["commands"]
+        for module in prior.get("fresh_replays", []):
+            argv = ["leanchecker", "--fresh", "-v", module]
+            if not any(c["argv"] == argv and c["exit"] == 0 and
+                       f"replaying {module} with --fresh" in c["stdout"] + c["stderr"]
+                       for c in prior["commands"]):
+                raise ValueError(f"Missing successful prior fresh replay for {module}")
+            report["fresh_replays"].append(module)
+        save(args.receipt, report)
+    else:
+        for module in MODULES:
+            print("Compiling", module, flush=True)
+            run(["lean", *FLAGS, "-o", module + ".olean", module + ".lean"])
+            for artifact in sorted(work.glob(module + ".olean*")):
+                report["objects"][artifact.name] = digest(artifact)
+            if module + ".olean" not in report["objects"]:
+                raise RuntimeError(f"Missing compiled object for {module}")
 
     names = [f"{ns}.{theorem}" for ns, members in EXPORTS.items() for theorem in members.split()]
     audit_text = "module\nprelude\n" + "".join(f"import {m}\n" for m in MODULES)
@@ -145,11 +194,14 @@ def replay(args, work, report):
     report["axioms"] = parse_axioms(run(["lean", *FLAGS, audit.name]), names)
 
     for module in MODULES:
+        if module in report["fresh_replays"]:
+            continue
         print("Replaying", module, flush=True)
         output = run(["leanchecker", "--fresh", "-v", module])
         if f"replaying {module} with --fresh" not in output:
             raise RuntimeError(f"Missing fresh replay marker for {module}: {output}")
         report["fresh_replays"].append(module)
+        save(args.receipt, report)
 
 
 def main():
@@ -158,7 +210,11 @@ def main():
     parser.add_argument("--bounds", type=Path, required=True, help="path to the upstream DirectReturnBounds.lean")
     parser.add_argument("--odd", type=Path, help="odd-multiplier module directory (default: ../odd-multiplier)")
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--work", type=Path, help="persistent isolated directory (empty for a new run)")
+    parser.add_argument("--resume", type=Path, help="prior receipt for an exact-hash-verified workspace")
     args = parser.parse_args()
+    if args.resume and not args.work:
+        parser.error("--resume requires --work")
     args.receipt = args.receipt.resolve()
     report = {
         "session": "sess-20261208-2237-8516", "result": "in progress",
@@ -168,8 +224,12 @@ def main():
         "commands": [], "axioms": {}, "fresh_replays": [],
     }
     try:
-        with tempfile.TemporaryDirectory(prefix="endpoint-exclusions-") as tmp:
-            replay(args, Path(tmp), report)
+        if args.work:
+            args.work.mkdir(parents=True, exist_ok=True)
+            replay(args, args.work.resolve(), report)
+        else:
+            with tempfile.TemporaryDirectory(prefix="endpoint-exclusions-") as tmp:
+                replay(args, Path(tmp), report)
     except Exception as error:
         report["result"] = "failed"
         report["error"] = str(error)
