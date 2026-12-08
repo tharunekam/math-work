@@ -1,5 +1,6 @@
 import BinaryReservation
 import SuccessorParity
+import Mathlib.NumberTheory.LegendreSymbol.Basic
 
 /-! Successor valuations for the ordinary prime divisors of a unitary
 perfect integer whose only repeated odd prime is 53. -/
@@ -42,6 +43,45 @@ theorem excluded_seed {n q : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     valuation_one (by decide : Nat.Prime 53) (by omega) d53 s53
   simp [a, b] at par
 
+/-- Every prime in the odd 53-component is one modulo twelve. In every
+one of its successors, the exponent of 53 is even. -/
+theorem factors_of_53_component {n q : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (unique : ∀ r, r.Prime ∧ r ≠ 2 ∧ r^2 ∣ n ↔ r = 53) (hq : q.Prime)
+    (hd : q ∣ (1 + 53 ^ n.factorization 53) / 2) :
+    q % 12 = 1 ∧ (q+1).factorization 53 % 2 = 0 := by
+  let e := n.factorization 53
+  let M := (1 + 53 ^ e) / 2
+  have mod3 := ModThreeComponents.component h unique hq hd
+  have oddq := hq.odd_of_ne_two (by omega)
+  have mod4 : 53^e % 4 = 1 := by
+    simpa [Nat.ModEq] using (show (53 : ℕ) ≡ 1 [MOD 4] by decide).pow e
+  have twice : 2*M = 1 + 53^e := by dsimp [M]; omega
+  have root : 53 ∣ n := (by decide : 53 ∣ 53^2).trans ((unique 53).mpr rfl).2.2
+  have supply := ModThreeComponents.single_dvd h
+    (Nat.mem_primeFactors.mpr ⟨(by decide : Nat.Prime 53), root, h.2.ne'⟩)
+  have half_dvd : M ∣ n := by
+    apply (Nat.mul_dvd_mul_iff_left (by decide : 0 < 2)).mp
+    rw [twice]
+    exact supply
+  have whole : q ∣ 1 + 53^e := by
+    rw [← twice]
+    exact hd.trans (dvd_mul_left M 2)
+  obtain ⟨v, hv⟩ := ModThreeComponents.exponent_even h unique
+  have he : e = v * 2 := by dsimp [e]; omega
+  rw [he, pow_mul] at whole
+  letI : Fact q.Prime := ⟨hq⟩
+  have cast_zero := (ZMod.natCast_eq_zero_iff (1 + (53^v)^2) q).2 whole
+  push_cast at cast_zero
+  have is_neg : ((53 : ZMod q)^v)^2 = -1 := by
+    calc
+      ((53 : ZMod q)^v)^2 = (1 + ((53 : ZMod q)^v)^2) - 1 := by ring
+      _ = -1 := by simp [cast_zero]
+  have no_three := ZMod.mod_four_ne_three_of_sq_eq_neg_one is_neg
+  obtain ⟨w, hw⟩ := oddq
+  have m12 : q % 12 = 1 := by omega
+  exact ⟨m12, even_valuation_at_seed h unique hq (hd.trans half_dvd) m12⟩
+
+#print axioms factors_of_53_component
 #print axioms successor_parity
 #print axioms excluded_seed
 
