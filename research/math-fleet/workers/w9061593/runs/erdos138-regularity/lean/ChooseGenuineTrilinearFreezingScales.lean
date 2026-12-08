@@ -41,12 +41,10 @@ theorem choose_genuine_trilinear_freezing_scales {p : ℕ} [Fact p.Prime]
     simpa only [originalPhaseDisplacement,zmod_character_eq_standard,mul_assoc,mul_comm,mul_left_comm] using linear i
   have hx : originalPhaseDisplacement ZMod.stdAddChar (q*(r:ZMod p)^2*(s:ZMod p)^2*(B i+D i*b))≤
       2*Real.pi*(U₂:ℝ)⁻¹ := by
-    simpa only [originalPhaseDisplacement,zmod_character_eq_standard,Equiv.symm_apply_apply,u,
-      if_true,mul_assoc,mul_comm,mul_left_comm] using square (h (i,true))
+    simpa [originalPhaseDisplacement,zmod_character_eq_standard,u,mul_assoc,mul_comm,mul_left_comm] using square (h (i,true))
   have hy : originalPhaseDisplacement ZMod.stdAddChar (q*(r:ZMod p)^2*(s:ZMod p)^2*(C i+D i*a))≤
       2*Real.pi*(U₂:ℝ)⁻¹ := by
-    simpa only [originalPhaseDisplacement,zmod_character_eq_standard,Equiv.symm_apply_apply,u,
-      Bool.false_eq_true,if_false,mul_assoc,mul_comm,mul_left_comm] using square (h (i,false))
+    simpa [originalPhaseDisplacement,zmod_character_eq_standard,u,mul_assoc,mul_comm,mul_left_comm] using square (h (i,false))
   have hd : originalPhaseDisplacement ZMod.stdAddChar (q*(r:ZMod p)^3*D i)≤2*Real.pi*(U₃:ℝ)⁻¹ := by
     simpa only [originalPhaseDisplacement,zmod_character_eq_standard,mul_assoc,mul_comm,mul_left_comm] using cubic i
   apply (genuine_nested_biaffine_prefix_bound ZMod.stdAddChar q (A i) (B i) (C i) (D i) a b r s t e f x y k).trans
