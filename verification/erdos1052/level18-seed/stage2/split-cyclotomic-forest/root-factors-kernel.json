@@ -1,0 +1,85 @@
+{
+  "source_commit": "00f5c5ffe46d281cf7c26aca72c81dca948ffb81",
+  "module": "SplitForestRootFactors",
+  "source_path": "lemmas/SplitForestRootFactors.lean",
+  "source_sha256": "327f780857e855e9cf1d839430ffeec9ec74f8b10de23116493827a179066304",
+  "git_blob": "7dae640e94563416de1dbf930c38aba5d1fdb36f",
+  "olean_sha256": "5c0ab5aad33455436ae9ac272e48214f46f81408b4e6b1a35011b81fc473df87",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_path": [
+    "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+    "/workspace/scratch/6a9c5f33a3f9/split-unitary-1417/lemmas",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/Qq/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/aesop/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/batteries/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/plausible/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  ],
+  "audit_source": "import SplitForestRootFactors\n#print axioms Erdos1052.SplitForestDyadic.compositeFrom1747\n#print axioms Erdos1052.SplitForestDyadic.primeFactorBound\n",
+  "commands": [
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "started_utc": "2026-12-08T15:23:10.562384+00:00",
+      "completed_utc": "2026-12-08T15:23:10.782155+00:00"
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestRootFactors"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestRootFactors\n",
+      "stderr": "",
+      "started_utc": "2026-12-08T15:23:10.782525+00:00",
+      "completed_utc": "2026-12-08T15:29:31.266241+00:00"
+    },
+    {
+      "argv": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestRootFactorsScopeAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.compositeFrom1747' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.primeFactorBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "started_utc": "2026-12-08T15:29:31.267285+00:00",
+      "completed_utc": "2026-12-08T15:37:20.570162+00:00"
+    }
+  ],
+  "verified": true,
+  "compile": {
+    "argv": [
+      "python",
+      "../../forest-build-1409/mathlean.py",
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "../../forest-build-1409/SplitForestRootFactors.olean",
+      "SplitForestRootFactors.lean"
+    ],
+    "cwd": "forest-1409/lemmas",
+    "exit_status": 0,
+    "stdout": "",
+    "stderr": "",
+    "resource_monitor_interval_seconds": 15,
+    "last_recorded_elapsed_seconds": 555,
+    "wrapper_source": "from pathlib import Path\nimport os,sys\nb=Path('/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin')\nf=Path('/home/agent/.codex/.arcade-git/aggregate-skills/math-fleet-fc.oFGagm6K/formal')\nhere=Path(__file__).resolve().parent\nos.environ.update(PATH=str(b)+os.pathsep+os.environ['PATH'], LEAN_NUM_THREADS='1', LEAN_PATH=os.pathsep.join(map(str,[here,here.parent/\"split-unitary-1417\"/\"lemmas\",Path(\"/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/build/lib/lean\"),f/'.lake/build/lib/lean',*sorted((f/'.lake/packages').glob('*/.lake/build/lib/lean'))])))\nos.execv(b/sys.argv[1],[str(b/sys.argv[1]),*sys.argv[2:]])\n"
+  }
+}
