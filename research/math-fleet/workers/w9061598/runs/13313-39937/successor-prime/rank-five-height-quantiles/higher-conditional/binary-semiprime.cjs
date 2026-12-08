@@ -4,9 +4,11 @@ const O=[13313n,39937n,1238926361552897n,934616397153579777691635581996068965840
 const C=(2n**3328n+1n)/((2n**256n+1n)*O[0]*O[1]);
 function lower(arr,value){let a=0,b=arr.length;while(a<b){const m=(a+b)>>1;if(arr[m]<value)a=m+1;else b=m;}return a;}
 function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
-function binarySource(tips,d,bitsStart,bitsEnd,fromP=0,toP=1000){
+function binarySource(tips,d,bitsStart,bitsEnd,fromP=0,toP=1000,interval=null){
   if(O.some(q=>gcd(C,q)!==1n))throw Error("fixed and residual sources intersect");
-  const low=1n<<BigInt(bitsStart),high=(1n<<BigInt(bitsEnd))-1n;
+  const low=interval?BigInt(interval[0]):1n<<BigInt(bitsStart);
+  const high=interval?BigInt(interval[1]):(1n<<BigInt(bitsEnd))-1n;
+  if(low<2n||high<low)throw Error("invalid residual interval");
   const H=(1n<<75n)-1n,U=C*(H+1n)/H;
   const q0=d?BigInt(d)*low-1n:1n,q1=d?BigInt(d)*high-1n:1n;
   const least=2n*q0*low,coefU=U/least,ab=[];
@@ -47,6 +49,7 @@ function binarySource(tips,d,bitsStart,bitsEnd,fromP=0,toP=1000){
     }
   }
   shards.sort((a,b)=>a.j-b.j);
-  return {d,bitsStart,bitsEnd,fromP,toP,tipCount:tips.length,twoMarkProducts:ab.length,mask512,compatible,shards,kept};
+  const domain=interval?{low:String(low),high:String(high)}:{bitsStart,bitsEnd};
+  return {d,...domain,fromP,toP,tipCount:tips.length,twoMarkProducts:ab.length,mask512,compatible,shards,kept};
 }
 module.exports={binarySource};
