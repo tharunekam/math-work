@@ -128,3 +128,7 @@ OPEN for Lean formalization; released by sess-20261208-1009-7079b0. [Successor-f
 ### Level-18 seed-descendant forest valuation deficit
 
 OPEN FOR LEAN FORMALIZATION (research milestone; released sess-20261208-1057-83911f). For the entire disjoint ordinary descendant forest T of the level-18 seed primes (not just direct seeds), the exact Euler cancellation identity and two independently implemented rational closure enumerations imply V_53(T)<=m-12, hence outside contribution >=e-m+12 in both pure and triple cases. D=1..11 excluded; D=12 survives only the relaxation. Uses the existing mathematical root-count, ordinary-child and checked progression premises. [Proof](verification/erdos1052/level18-seed/stage2/descendant-forest/README.md) · [Receipt](verification/erdos1052/level18-seed/stage2/descendant-forest/receipt.json). No registered submission or new Lean acceptance.
+
+### Sharper finite descendant-forest interval using a larger cutoff
+
+CLAIMED(sess-20261208-1203-6d2989, 2026-12-08T12:03:12Z). Distinct research scope: refine the existing descendant-forest deficit interval by exact admissible-closure enumeration with a larger cutoff and sharper remaining-width bounds. Preserve all proof and publication ownership; no registered filing. Inputs: descendant-forest/README.md and verify.py at 55a9b65d133ae26009b8caf4460dcc797f01e15e.
