@@ -34,13 +34,16 @@ def radical(discriminant):
         if t*t==int(free[0]): return square,free,[t,-t]
     return square,free,[None]
 
-def project(model, index):
-    pins,D,old,k,_=lib['core']['geometry'](model)
+def project(model, index, seed_only=False):
+    pins,D,old,k,_=lib['geometry_model'](model)
     S=lib['templates'](model)[index]
     q0,q1,q2=S['Q'];L=S['L']
     sq,free,branches=radical(q1*q1-4*q2*q0)
     guard=lib['excluded_phase'](model)*L*q2
-    triples=list(combinations(range(5),3))
+    size=len(old)+3
+    budget=8-size
+    assert budget in (0,1)
+    triples=list(combinations(range(5),3)) if budget else [(0,1,2)]
     for i,j,l in triples:
         x,y=pins[i];a,b=pins[j];v,w=pins[l]
         guard*=(a-x)*(w-y)-(b-y)*(v-x)
@@ -92,6 +95,8 @@ def project(model, index):
         if (any(not nn(a) for a in hue) or any(not nn(sub(a,b)) for a,b in combinations(hue,2))
              or equiv(dist(fixed[-1],center),((D*D,O),I))):
             summaries.append({'root':root,'valid':False});continue
+        if seed_only:
+            summaries.append({'root':root,'valid':True});continue
         def key(p):
             x,y,d=p
             return canonical([*x,*y,d])
@@ -105,9 +110,9 @@ def project(model, index):
             A,B=2*(pins[j][0]-x),2*k*(pins[j][1]-y)
             C,F=2*(pins[l][0]-x),2*k*(pins[l][1]-y)
             det=A*F-B*C;d=det*den
-            for a,b,c in product(range(7),repeat=3):
+            for a,b,c in product(range(size),repeat=3):
                 if a==b==c:continue
-                word=((htr*7+a)*7+b)*7+c
+                word=((htr*size+a)*size+b)*size+c
                 e,f=sub(hue[a],hue[b]),sub(hue[a],hue[c])
                 X=sub(by(e,F),by(f,B));Y=sub(by(f,A),by(e,C))
                 ex,ey=sub(X,(d*x,O)),sub(Y,(d*y,O))
@@ -120,9 +125,9 @@ def project(model, index):
                 fresh=[]
                 for z in ds:
                     if not any(equiv(z,h) for h in hp+fresh):fresh.append(z)
-                if len(fresh)>1:
-                    u,v=fresh[:2]
-                    for left,right in [(u,v)]+[(z,h) for z in (u,v) for h in hp]:
+                if len(fresh)>budget:
+                    chosen=fresh[:budget+1]
+                    for left,right in list(combinations(chosen,2))+[(z,h) for z in chosen for h in hp]:
                         mark(hue_delta(left,right),word)
                     counts[1]+=1;continue
                 if pkey not in generic:generic[pkey]=(pt,word)
@@ -171,7 +176,7 @@ def project(model, index):
         summaries.append(dict(root=root,valid=True,rows=counts,generic_words=generic_ids,
             generic_bank=len(pts),generic_maximum=cap,raw_fields=len(events),
             retained_fields=len(keep),palette_walk=visits,collision_fields=len(palette_cut)))
-    return dict(model=model,seed=index,triples=10,words_per_triple=343,branches=summaries,
+    return dict(model=model,seed=index,triples=len(triples),words_per_triple=size**3,branches=summaries,
                 generic_words=sorted(generic_all),phases=[dict(phase=list(t),words=sorted(rows_by_field[t])) for t in sorted(phases)])
 
 if __name__=='__main__':
