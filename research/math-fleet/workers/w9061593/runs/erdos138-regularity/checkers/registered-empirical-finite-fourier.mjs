@@ -10,14 +10,15 @@ const sums = (p, h) => {
   return z;
 };
 const product = (a, x, v) => v.reduce((u, t) => u * a[(x + t) % a.length], 1);
+const registeredOrders = {4:0,5:0,6:0,7:0};
 let cases = 0, rawCubes = 0, originalMarks = 0, checkMoments = 0, testedDirections = 0, directFourierTerms = 0, maxAbsError = 0;
 for (const p of [5, 7, 11]) for (let M = 2; M <= (p-1)/2; M++) {
   const waves = Array.from({length: p}, (_, u) => Array.from({length: p}, (_, x) => {
     const angle = -2 * Math.PI * ((u*x) % p) / p;
     return [Math.cos(angle), Math.sin(angle)];
   }));
-  for (let mask = 1; mask < 2**M - 1; mask++) for (const n of [0,1,2]) {
-    if (n === 2 && p > 7) continue;
+  for (let mask = 1; mask < 2**M - 1; mask++) for (const n of [0,1,2,3]) {
+    if (n >= 2 && p > 7) continue;
     const red = Array.from({length: M}, (_, i) => (mask >>> i) & 1);
     const density = red.reduce((a,b) => a+b,0) / M;
     const F = Array.from({length: p}, (_, x) => 1<=x && x<=M ? red[x-1]-density : 0);
@@ -47,13 +48,19 @@ for (const p of [5, 7, 11]) for (let M = 2; M <= (p-1)/2; M++) {
     maxAbsError = Math.max(maxAbsError,Math.abs(actual-fourth));
     if (Math.abs(actual-fourth)>2e-12 || actual<=0) throw Error('actual cube fourth moment');
     const alpha = actual*0.75;
-    const k = n+4;
-    if (Math.log(alpha) < 2**(n+2)*Math.log(1/(4096*(k+1)**3*2**k))) throw Error('empirical threshold');
+    for (const k of [4,5,6,7]) {
+      const order = Math.max(2, k%2===1 ? k-2 : k-1);
+      if (n+2 !== order || p > 4*M) continue;
+      if (Math.log(alpha) < 2**order*Math.log(1/(4096*(k+1)**3*2**k))) throw Error('empirical threshold');
+      registeredOrders[k]++;
+    }
     const heavy = rows.filter(r=>Math.max(...r)>=alpha/2);
     if (heavy.length+1e-12 < alpha/2*original.length) throw Error('true selector density');
-    originalMarks += heavy.length; checked();
-    function checked() {checkMoments++;testedDirections+=original.length;cases++;}
+    originalMarks += heavy.length;
+    checkMoments++;
+    testedDirections += original.length;
+    cases++;
   }
 }
-const receipt={cases,rawCubes,originalMarks,checkedFourierMoments:checkMoments,testedDirections,directFourierTerms,maxAbsError};
+const receipt={cases,registeredOrders,rawCubes,originalMarks,checkedFourierMoments:checkMoments,testedDirections,directFourierTerms,maxAbsError};
 console.log(JSON.stringify(receipt,null,2));
