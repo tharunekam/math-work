@@ -17,7 +17,8 @@
     "command": "execute replay() in V8; archived equivalent node independent_check.js",
     "version": "V8 version not exposed",
     "exit_code": 0,
-    "agreement_on_totals_and_special_cases": true
+    "agreement_on_totals_and_special_cases": true,
+    "byte_identical_python_output": true
   },
   "lean": {
     "command": "lake env lean Q3FreePrime.lean",
@@ -29,7 +30,10 @@
       "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
       "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
-    }
+    },
+    "current_upstream_head": "c14030243e7c064da8da7bd2d7840b7dacf90f94",
+    "research_ci": "No workflow run for new support commit; latest branch run 47292584054 is historical and cancelled.",
+    "request": "Owner-scoped pinned verification of exact Q3FreePrime.lean, then record raw compile and axiom audit. No root submission."
   },
   "results": {
     "initial": 161443794124800,
@@ -54,5 +58,23 @@
         12032
       ]
     ]
-  }
+  },
+  "readback": {
+    "commit": "b2d80e1ddef7d1bbff3e7c24e63fa28ff932370c",
+    "python_source_exact": true,
+    "python_stdout_exact": true,
+    "python_and_javascript_byte_identical": true,
+    "principal_state_unchanged": true,
+    "registered_owner_unchanged": true,
+    "git_blobs": {
+      "replay.py": "b15eaff90b990c35a84092f98eafe77a63dd6cdc",
+      "independent_check.js": "c6295e127fc758e7691a43c4024546665ceb0776",
+      "python.stdout.json": "30107f373676e4441ca5168f5992988385578a31",
+      "javascript.stdout.json": "30107f373676e4441ca5168f5992988385578a31",
+      "Q3FreePrime.lean": "18746c772379c9c0b91b82a4f0e6b508ffa6b32b",
+      "lean.stdout.log": "4f00b159d2dd8f4c597b8e32c4b83356347a5fb8",
+      "lean.exit": "c75acbe2ff1053360e76c0ff6012517cbd1dec9b"
+    }
+  },
+  "review_correction": "General q=16 exclusion requires ell≠17. For ell=17 with 17∤B, n≡q−2 mod17, leaving q=16 unexcluded; free-prime census unchanged (ell=17 impossible mod7)."
 }
