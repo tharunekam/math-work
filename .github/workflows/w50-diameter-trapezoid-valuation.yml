@@ -49,7 +49,7 @@ jobs:
           cp "$packet/incidence/DiameterTrapezoidValuation.lean" .
           lean -j1 -o DiameterTrapezoidValuation.olean DiameterTrapezoidValuation.lean 2>&1 | tee ../results/DiameterTrapezoidValuation.log
           python "$packet/checks/audit_lean_log.py" DiameterTrapezoidValuation.lean ../results/DiameterTrapezoidValuation.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/DiameterTrapezoidValuation.log)" = 9
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/DiameterTrapezoidValuation.log)" = 13
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
