@@ -1,0 +1,52 @@
+name: Check remaining Erickson intervals with private cross colors
+on:
+  push:
+    branches: [research/math-fleet/w842-affine-kernel-20261208]
+    paths: [.github/workflows/w842-rectangle-intervals.yml]
+permissions:
+  contents: read
+jobs:
+  intervals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        bounds: ["799999 780973","780972 760000","759999 740000","739999 720000","719999 700000"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/support/affine-kernel-20261208/rectangles
+      - name: Compile and check the literal finite model
+        working-directory: research/math-fleet/workers/w842/support/affine-kernel-20261208/rectangles
+        run: |
+          set -euo pipefail
+          g++ --version
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror rectangle_regression.cpp -o regression
+          ./regression
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror periodic.cpp -o periodic
+      - name: Enumerate the exact gap intervals
+        env:
+          BOUNDS: ${{ matrix.bounds }}
+        run: |
+          set -euo pipefail
+          mkdir result
+          read -r upper lower <<< "$BOUNDS"
+          echo "LABEL=interval-$upper-$lower" >> "$GITHUB_ENV"
+          src=research/math-fleet/workers/w842/support/affine-kernel-20261208/rectangles
+          printf '%s\n' "$GITHUB_SHA" > result/source-commit
+          sha256sum "$src/periodic.cpp" "$src/periodic" > result/inputs.sha256
+          printf '%s\n' "periodic $upper $lower 1800 1600" > result/command.txt
+          status=0
+          /usr/bin/time -o result/time.txt -f 'elapsed=%e user=%U sys=%S' "$src/periodic" "$upper" "$lower" 1800 1600 >result/stdout.csv 2>result/stderr.txt || status=$?
+          printf '%d\n' "$status" > result/exit.txt
+          tail -2 result/stdout.csv
+          cat result/stderr.txt
+          exit "$status"
+      - name: Save completed intervals and the first outstanding gap in any unfinished interval
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ${{ env.LABEL }}
+          path: result/
