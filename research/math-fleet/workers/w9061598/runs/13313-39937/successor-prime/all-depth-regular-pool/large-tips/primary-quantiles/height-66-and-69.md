@@ -1,0 +1,15 @@
+# Heights of rank-five primary simple divisors
+
+Use the fixed-rank support and source-uniqueness lemmas previously established for W9061598. Write T_b=2^b−1. At least seven distinct simple divisors are at least T_66, and six are at least T_69, throughout this fixed rank-five case.
+
+The named closure through T_69 has 59,921 labels. Testing all compatible A,B,C residues and the exact dyadic order for the two variable bases gives no source hit (named-69.json). The earlier 223 and 607 fail every required modulus directly. The enumeration and fixed source tests are implemented in replay.cjs. If q<T_69 is prime and the order is a power of two, it divides 2^69, so the last squaring suffices.
+
+In an r-dependent q<T_b, b≤69, the factorization of q+1 has just one r-dependent factor counted with multiplicity. Their pairwise products, even repeating a factor, exceed the cutoff. Descending to r gives a sequence q=j r−1, q'=j'q−1. The other factors are named simples or repeated marks; enumeration admits arbitrary powers of these small generators. The modulus-three saturation requires first coefficient 1 modulo 3 and subsequent coefficients 2 modulo 3. Possible residues of r are propagated jointly along the entire word, with nonvanishing at every prime up to 251. Every genuine vertex exceeds 251. Because r≡13313 modulo 39936, all terminal residues modulo 1024 and 6656 are fixed.
+
+A simple prime has exponent one in 2n and cannot divide two distinct unitary source factors. This rules out a branch in a path from any direct root j r−1. A prime already supplied by a fixed primary source cannot also be supplied by the next simple prime in that path. Thus at most one actual terminal primary from the chosen sources can occur per direct root.
+
+At b=66 no eligible terminal word is 1 modulo 128, so all four A/B primary primes, a simple C primary, and a P primary exceed the lower cutoff. At b=69 exactly three terminal words remain for the 128 condition. The two beginning with 64 require r≡3 modulo 5; the third beginning with 256 needs r≡2 modulo 5. At most one of those six distinct primaries can lie below T_69. The terminal residues modulo 6656 are 3969,1281,2945, and modulo 1024 are 897,769,897, so C and P are themselves high.
+
+The F layer M=(F^(2^v)+1)/2 is squarefree, v≥3, and each prime factor is simple of order at least 16. It divides the fixed F source, so the same direct-root restriction applies. For each b=63,...,69, retain the affine words ending in 1 modulo 16, then specify one common value of r modulo 5,7,11 and 17. The 3840 possible nonzero residue tuples give upper bounds 1,2,2,2,3,3,3 on the number of different admissible direct roots. Every named factor already failed the dyadic-order test. If all factors of M lay below T_69 then M<(2^69)^3=2^207 by squarefreeness. In fact M≥(F^8+1)/2>2^400. A further distinct F primary reaches T_69, establishing the two unconditional height counts.
+
+This is exact arithmetic subject to the registered rank-five hypotheses. The parent signed filing remains separate.
