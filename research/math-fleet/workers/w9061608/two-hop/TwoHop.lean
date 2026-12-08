@@ -31,13 +31,14 @@ private theorem twoHop_fold (row : Nat → Nat) (used : Nat) (xs : List Nat) (ac
     simp only [removeLast, Nat.testBit_or, Nat.testBit_xor, Nat.testBit_and, Nat.zero_testBit]
     cases active.testBit t <;> cases used.testBit t <;> decide
   | cons w ws ih =>
+    rw [List.foldl_cons, ih]
     cases occupied : used.testBit w with
-    | true => simp [List.foldl_cons, twoHopMask, occupied, ih]
+    | true => simp [twoHopMask, occupied]
     | false =>
       by_cases zero : active = 0
       · subst active
-        simp [List.foldl_cons, twoHopMask, occupied, ih, removeLast]
-      · simp [List.foldl_cons, twoHopMask, occupied, zero, ih, twoHop_compose]
+        simp [twoHopMask, occupied, removeLast]
+      · simp [twoHopMask, occupied, zero, twoHop_compose]
 
 def sweepPairs (neighbors : Nat → List Nat) (row : Nat → Nat) :
     Nat → Nat → Nat → Nat → Nat
