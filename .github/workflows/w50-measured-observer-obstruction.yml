@@ -1,4 +1,4 @@
-name: Check the full coordinate-observer obstruction without an ambient irreducibility assumption
+name: Prove complete hex and hept coordinate-chart exclusion from measured spokes
 on:
   push:
     branches: [evidence/w50-capped-kernel-20261208]
@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
-      - name: Verify actual measured observers force a nonzero residual row
+      - name: Verify that all thirteen physical row identities rule out the coordinate chart
         run: python -X utf8 -I own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/grade_measured_observer_obstruction.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

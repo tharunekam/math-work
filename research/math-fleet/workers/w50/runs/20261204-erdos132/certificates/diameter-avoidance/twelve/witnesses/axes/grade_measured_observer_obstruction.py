@@ -1,4 +1,4 @@
-"""Check the complete measured-observer obstruction using the official Lean core."""
+"""Check the complete coordinate-chart exclusion using the official Lean core."""
 import hashlib
 import json
 import os
@@ -73,12 +73,13 @@ def main():
     assert len(maskrows)==36
     for f in maskrows:shutil.copyfile(f,build/f.name)
     for n,p in fixed.items():shutil.copyfile(p,build/(n+".lean"))
-    extra_names=["CappedFiniteObserverCertificate","ObserverChordPolynomial","ObserverChordScale","CappedMeasuredObserverCertificate","CappedDenominatorNorm","CappedFieldEvaluation","CappedScalarQuadratic","CappedNormPage0","CappedNormPage1","CappedNormPage2","CappedNonsingularWitnesses","CappedScalarTargets","CappedScalarReject","CappedRepresentativeObstruction","ObserverGramRows","CappedChordNorm","CappedChordNormFaithfulness","CappedMeasuredObserverObstruction"]
+    extra_names=["CappedFiniteObserverCertificate","ObserverChordPolynomial","ObserverChordScale","CappedMeasuredObserverCertificate","CappedDenominatorNorm","CappedFieldEvaluation","CappedScalarQuadratic","CappedNormPage0","CappedNormPage1","CappedNormPage2","CappedNonsingularWitnesses","CappedScalarTargets","CappedScalarReject","CappedRepresentativeObstruction","ObserverGramRows","CappedChordNorm","CappedChordNormFaithfulness","CappedMeasuredObserverObstruction","CappedPhysicalClosure","CappedRowValues",
+           "CappedPhysicalRelabel","CappedScalarPhysicalRows","CappedCoordinateChartExclusion"]
     for name in extra_names:
         shutil.copyfile(axes/(name+".lean"),build/(name+".lean"))
     norm_pages=runpy.run_path(str(axes/"render_all_chord_norms.py"))["render"](build)
     source_ids=json.loads((axes/"measured-obstruction-sources.json").read_bytes())
-    assert len(source_ids)==287
+    assert len(source_ids)==292
     for name,wanted in source_ids.items():
         raw=(build/(name+".lean")).read_bytes().replace(b"\r\n",b"\n")
         actual=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
@@ -170,7 +171,8 @@ def main():
            "CappedScalarQuadratic","CappedNormPage0","CappedNormPage1","CappedNormPage2",
            "CappedNonsingularWitnesses","CappedScalarTargets","CappedScalarReject",
            "CappedRepresentativeObstruction","ObserverGramRows","CappedChordNorm",*norm_pages,
-           "CappedChordNormArchive","CappedChordNormFaithfulness","CappedMeasuredObserverObstruction"]
+           "CappedChordNormArchive","CappedChordNormFaithfulness","CappedMeasuredObserverObstruction","CappedPhysicalClosure","CappedRowValues",
+           "CappedPhysicalRelabel","CappedScalarPhysicalRows","CappedCoordinateChartExclusion"]
     assert set(order)==set(source_ids) and len(order)==len(source_ids)
     for n in order:
         check(n)
