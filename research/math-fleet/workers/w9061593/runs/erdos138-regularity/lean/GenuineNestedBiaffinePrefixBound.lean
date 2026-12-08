@@ -11,7 +11,7 @@ theorem original_phase_displacement_add {K : Type*} [AddCommGroup K] [Fintype K]
     (χ : AddChar K ℂ) (x y : K) :
     originalPhaseDisplacement χ (x+y)≤originalPhaseDisplacement χ x+originalPhaseDisplacement χ y := by
   unfold originalPhaseDisplacement
-  rw [map_add_eq_mul]
+  rw [AddChar.map_add_eq_mul]
   calc
     _ = ‖(χ x-1)+χ x*(χ y-1)‖ := by congr 1; ring
     _ ≤ ‖χ x-1‖+‖χ x*(χ y-1)‖ := norm_add_le _ _
