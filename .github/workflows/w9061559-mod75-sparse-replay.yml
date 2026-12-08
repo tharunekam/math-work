@@ -26,6 +26,7 @@ jobs:
           source_dir="research/math-fleet/workers/w9061559/erdos711/prime-widths/upper-kernel/cyclic/mod75-dag"
           test "$(git hash-object "$source_dir/mod75-dag.json")" = 7058662e863f27f0b258a38d8963e38c925c77d6
           test "$(git hash-object "$source_dir/verify_mod75_dag.js")" = 47a8922070bfc4438a05783a2d8370dda48b73ac
+          test "$(git hash-object "$source_dir/generated-seeds/generate_seed_modules.js")" = 12c14b93e0e76b79222b2cc66824766914580616
           python3 "$source_dir/generated-seeds/run_seed_kernel.py" "$source_dir" "$RUNNER_TEMP/mod75-seed-replay" sparse
       - name: Archive exact sources and raw native diagnostics
         if: always()
