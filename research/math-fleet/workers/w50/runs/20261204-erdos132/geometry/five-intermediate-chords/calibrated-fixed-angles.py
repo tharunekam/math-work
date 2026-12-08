@@ -65,7 +65,6 @@ def board_grade(pins,S,hues,k,K):
     P=marked+sorted(pts)
     edges=[[dist(a,b) for b in P[:i]] for i,a in enumerate(P)]
     M=len(marked); marked_ids=tuple(range(M))
-    basecounts=Counter(edges[i][j] for j,i in combinations(marked_ids,2))
     best=M; hist=Counter()
     def visit(chosen,start,hue):
         nonlocal best
@@ -112,10 +111,12 @@ def grade_phase(model,S,co):
     def values(g):
         return tuple(map(int,g))
     for p in (1009,2017,2521,3373,7561,10009,15121,20161,65521,65537,131071,524287,998244353):
-        if not fmpz(p).is_prime():
+        if not fmpz(p).is_prime() or int(f.leading_coefficient())%p==0:
             continue
         for rt,_ in nmod_poly(list(co),p).roots():
             u=int(rt); val=lambda g:ev(g,u,p)
+            if not val(f.derivative()):
+                continue
             if val(L)==0 or val(D)==0 or val(Q[2])==0 or (val(disc)==0)!=truly_double:
                 continue
             pins0=[(val(x),val(y)) for x,y in pins]
