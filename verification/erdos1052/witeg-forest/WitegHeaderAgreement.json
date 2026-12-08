@@ -1,0 +1,51 @@
+{
+  "module": "WitegHeaderAgreement",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "6f3e1cf9f9e06bbe25a8bcbaba9ea3f1d63d3ebcd888aae5c2314e84ee72ece5",
+  "olean_sha256": "155e646b32c66a78be448bb723ad92c2df1691a11e1b173f3c4f56cfe4a32924",
+  "olean_bytes": 313856,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegHeaderAgreement.olean",
+    "WitegHeaderAgreement.lean"
+  ],
+  "audit_source": "import WitegHeaderAgreement\n#print axioms WitegHeaderAgreement.inverse_rep\n#print axioms WitegHeaderAgreement.raw_rep\n#print axioms WitegHeaderAgreement.tail_rep\n#print axioms WitegHeaderAgreement.valid_of_header\n#print axioms WitegHeaderAgreement.baseTail_rep_of_header\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegHeaderAgreementCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegHeaderAgreement.inverse_rep' depends on axioms: [propext, Quot.sound]\n'WitegHeaderAgreement.raw_rep' depends on axioms: [propext, Quot.sound]\n'WitegHeaderAgreement.tail_rep' depends on axioms: [propext, Quot.sound]\n'WitegHeaderAgreement.valid_of_header' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegHeaderAgreement.baseTail_rep_of_header' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegHeaderAgreement"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegHeaderAgreement\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}
