@@ -1,4 +1,8 @@
-# A sufficient total of 482m colors
+# Far-range certificates for Erickson's conjecture
+
+The strongest result in this packet is the **476m bound**. For every m≥3 and c≥476m there is an exact c-coloring of the countably infinite complete graph avoiding m colors on every infinite induced clique. Its proof refines the scalar calculation below by grouping occupancies into sixteen residue classes and using the sharp parity-specific support budget. [Proof and verification for 476m](FAR-476.md) · [Complete native receipt](native-476.json)
+
+## The scalar 482m estimate
 
 For every integer m≥3 and every c≥482m, a countably infinite complete graph admits an exact c-edge-coloring for which no infinite induced clique has exactly m colors. This is a mathematical consequence of the earlier four-role construction and a finite exact calculation. The full result here has not been checked in Lean.
 
