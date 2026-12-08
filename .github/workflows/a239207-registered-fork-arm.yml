@@ -1,0 +1,101 @@
+name: Check the published A239207 finite proof on ARM
+on:
+  push:
+    branches: [swarm/problem-oeis-a239207]
+    paths: [.github/workflows/a239207-registered-fork-arm.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 150
+    env:
+      LEAF: proofs/oeis-a239207.R1.H1.lean
+      LEAN_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: refs/heads/proof/oeis-a239207-r1-h1-w9061625
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a239207.lean
+            /reductions/oeis-a239207.R1.lean
+            /proofs/oeis-a239207.R1.H1.lean
+      - name: Authenticate the published proof and unchanged prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd canonical
+          git rev-parse HEAD | tee ../results/checked-commit.txt
+          test "$(git rev-parse HEAD)" = 05f9da0fc5dd66545667fa0dc84187ca9a998b27
+          test "$(git rev-parse HEAD^)" = b0fcfbe360119dd3733f8d44aeaf97bf58329b1f
+          git diff --no-renames --name-status HEAD^ HEAD | tee ../results/tree-delta.txt
+          test "$(cat ../results/tree-delta.txt)" = "$(printf 'A\t%s' "$LEAF")"
+          test -z "$(git status --porcelain)"
+          test "$(git hash-object "$LEAF")" = 195b0c90930bb8f91595d93b74da47e9a2d97e18
+          test "$(git hash-object tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git hash-object statements/oeis-a239207.lean)" = 94d48d4646fe8451a587035531cf02a47df68fc1
+          test "$(git hash-object reductions/oeis-a239207.R1.lean)" = c80fb6eaa0f10c01cae425e43314bccfeac3a14d
+          sha256sum "$LEAF" tools/{check.sh,lint.py,oma_audit.lean,oma_stage.lean} statements/oeis-a239207.lean reductions/oeis-a239207.R1.lean > ../results/inputs.sha256
+          echo "457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27  $LEAF" | sha256sum --check
+          test "$(jq -r '.meta.upstreamCommit' data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore ARM Lean 4.33.1 and the exact Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          lean_bin="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin"
+          echo "$lean_bin" >> "$GITHUB_PATH"
+          export PATH="$lean_bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then break; fi
+            if [ "$attempt" = 3 ]; then tail -60 results/cache.log; exit 1; fi
+            sleep 10
+          done
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the full-import theorem with the upstream checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/results"
+          cd canonical
+          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$LEAF" "$out/verdict.json" > "$out/command.txt"
+          rc=0
+          /usr/bin/time -v -o "$out/resources.txt" bash tools/check.sh "$LEAF" "$out/verdict.json" > "$out/stdout.txt" 2> "$out/stderr.txt" || rc=$?
+          echo "$rc" > "$out/exit-code.txt"
+          cat "$out/stdout.txt" "$out/stderr.txt"
+          if [ -f "$out/verdict.json" ]; then cat "$out/verdict.json"; fi
+          test "$rc" = 0
+          jq -e '.ok == true and .verdict == "accepted" and .errors == [] and .target == "OMA.R_oeis_a239207_R1.H1" and .theorem == "OMA.solution"' "$out/verdict.json"
+          test -z "$(git status --porcelain)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a239207-registered-fork-arm
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
