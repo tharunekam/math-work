@@ -33,6 +33,7 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/six-matching/
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
@@ -41,6 +42,14 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132
             cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          path: spectrum
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures

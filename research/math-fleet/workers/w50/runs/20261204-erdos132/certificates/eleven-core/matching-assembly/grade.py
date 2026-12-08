@@ -54,6 +54,8 @@ for manifest in manifests:
 new = ["ElevenSixLeaf","ElevenSixHall","ElevenSixMatching","ElevenSixAllWords","ElevenMatchingAssembly"]
 for name in new:
     add(name,integration/(name+".lean"))
+for name in ["SaturatedStarPhysical","SaturatedStarMidpoints","SaturatedStarRanks","SaturatedStarOrder"]:
+    add(name,own/"incidence/real-metric-orders/five-roots-sixteen"/(name+".lean"))
 from collections import defaultdict
 fallback = defaultdict(list)
 for path in evidence.rglob("*.lean"):

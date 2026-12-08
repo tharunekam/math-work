@@ -36,6 +36,12 @@ for folder in source_dirs:
 names = ["ElevenSixLeaf", "ElevenSixHall", "ElevenSixMatching", "ElevenSixAllWords"]
 for name in names:
     local[name] = [own / "certificates/integration" / (name + ".lean")]
+for name in ["SaturatedStarPhysical","SaturatedStarMidpoints","SaturatedStarRanks","SaturatedStarOrder"]:
+    local[name] = [own / "incidence/real-metric-orders/five-roots-sixteen" / (name+".lean")]
+spectral = Path(os.environ["GITHUB_WORKSPACE"]) / "spectrum" / "research/math-fleet/workers/w50/runs/20261204-erdos132"
+for name in ["NineSpectrumCore","SpectrumDimensions","SpectrumGeometry"]:
+    local[name] = [spectral/"certificates/nine-projective"/(name+".lean")]
+local["ReflectedGramSoundness"] = [spectral/"finite/ReflectedGramSoundness.lean"]
 # Small-cardinality sources and certificates can use older standalone names.
 fallback = {}
 for path in packet.rglob("*.lean"):
