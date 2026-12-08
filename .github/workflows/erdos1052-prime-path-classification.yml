@@ -1,0 +1,44 @@
+name: Check Erdos 1052 single-path classification
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/erdos1052-prime-path-classification.yml'
+      - 'lemmas/PrimePath*.lean'
+      - 'lemmas/UnarySupplierPath.lean'
+      - 'lemmas/BranchPathGain.lean'
+      - 'lemmas/BranchPathTail.lean'
+      - 'lemmas/BranchMultiplierInterval.lean'
+      - 'verification/erdos1052/prime-path-kernel-replay.py'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-single-path-stock
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052
+      - name: Restore Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the prime paths and save each kernel and axiom report
+        run: python3 verification/erdos1052/prime-path-kernel-replay.py "$RUNNER_TEMP/prime-path-kernel.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: prime-path-kernel-${{ github.sha }}
+          path: ${{ runner.temp }}/prime-path-kernel.json
+          if-no-files-found: warn
