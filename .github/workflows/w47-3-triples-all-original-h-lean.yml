@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 25953b13843977d616a73960f80bce002771cdba
+          ref: 243853fd90f8a84fb9aef4afb22a2f7de1a35ff2
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -53,7 +53,7 @@ jobs:
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
       - name: Compile the three-prime pilot over the genuine original indexed statement
         env:
-          SOURCE_PIN: '25953b13843977d616a73960f80bce002771cdba'
+          SOURCE_PIN: '243853fd90f8a84fb9aef4afb22a2f7de1a35ff2'
         run: |
           set -euo pipefail
           export PATH="$RUNNER_TEMP/lean-4.33.1-darwin/bin:$PATH"
@@ -66,7 +66,7 @@ jobs:
           retention-days: 30
       - name: Compile the three-prime full over the genuine original indexed statement
         env:
-          SOURCE_PIN: '25953b13843977d616a73960f80bce002771cdba'
+          SOURCE_PIN: '243853fd90f8a84fb9aef4afb22a2f7de1a35ff2'
         run: |
           set -euo pipefail
           export PATH="$RUNNER_TEMP/lean-4.33.1-darwin/bin:$PATH"
