@@ -1,5 +1,4 @@
-import CompanionComposites
-import CompanionGeometry
+import CompanionFermat
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 1200000

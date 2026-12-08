@@ -1,17 +1,10 @@
 import CompanionOrders
+import CompanionFermat
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 1200000
 namespace A154258.LocalCompanion
 open A154258.KernelPratt A154258.Pocklington
-
-theorem alternate_composite : ¬ alternate.Prime := by
-  have witness : ¬ ((2 : ZMod alternate)^(alternate-1) = 1) := by
-    exact power_ne_one (lowBits 11577 (alternate-1)) (by decide +kernel) (by decide +kernel)
-  intro prime
-  letI : Fact alternate.Prime := ⟨prime⟩
-  have nz : (2 : ZMod alternate) ≠ 0 := by decide +kernel
-  exact witness (ZMod.pow_card_sub_one_eq_one nz)
 
 theorem locally_the_same (k : ℕ) (hpos : 0 < k) (hk : k ≤ 1402) : m^2 % k = B % k := by
   have finite : ∀ t : Fin 1403, t.val = 0 ∨ m^2 % t.val = B % t.val := by decide +kernel
