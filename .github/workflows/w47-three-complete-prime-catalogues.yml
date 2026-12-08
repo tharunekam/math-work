@@ -1,0 +1,57 @@
+name: Verify every true prime on three disjoint original inputs at seven prime roots
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-three-complete-prime-catalogues.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: eb75bf0be3fe270129ee5e6d2b28fc3a76aef5bf
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [71503, 91079, 316853, 327583, 428339, 621241, 649529]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: eb75bf0be3fe270129ee5e6d2b28fc3a76aef5bf
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/lean/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/lean/native.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/lean/native-plan.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore exact upstream toolchain
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          src=../proof/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 -c 'from pathlib import Path; import hashlib,sys; assert hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest()=="a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"' "$src"
+          bash "$src" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get Mathlib > ../result/cache.log 2>&1
+      - name: Certify all three unrestricted prime catalogues and the all-index nonaxis theorem
+        run: python3 -I proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/lean/native.py ${{ matrix.root }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: disjoint-original-prime-catalogues-${{ matrix.root }}
+          path: result/*.json
