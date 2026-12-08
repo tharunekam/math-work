@@ -1,0 +1,48 @@
+{
+  "source": "LucasBound.lean",
+  "source_sha256": "601e819196137749837154445749e69828817e55d23c433067693936ea5371b7",
+  "olean_sha256": "5bf446b1f0eb0bcdd6f06f09520a821ab9c069698f573a11405e02f820e2ffa3",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "exponent": "1182266884102822267511361600",
+  "bound": 64,
+  "trace_mod_1000000007": 11335602,
+  "stage_one_gcd": 1,
+  "audit_source": "import LucasBound\n#print axioms LucasBound.exponent64\n#print axioms LucasBound.trace_agreement_64\n#print axioms LucasBound.trace_fingerprint_64\n#print axioms LucasBound.stage_one_64\n#print axioms LucasBound.no_common_divisor_64\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "LucasBound.olean",
+        "LucasBound.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "LucasBound"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "note": "Object-only replay directory contained LucasBound.olean and no LucasBound.lean."
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "LucasBoundAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'LucasBound.exponent64' does not depend on any axioms\n'LucasBound.trace_agreement_64' depends on axioms: [propext]\n'LucasBound.trace_fingerprint_64' depends on axioms: [propext]\n'LucasBound.stage_one_64' depends on axioms: [propext]\n'LucasBound.no_common_divisor_64' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
