@@ -183,3 +183,7 @@ OPEN FOR LEAN FORMALIZATION (released sess-20261208-1442-9c7e51). [Multi-sector 
 PROVED(sess-20261208-1409-788f) — [threeDeficit](lemmas/SplitForestThreeDeficit.lean) proves the sharp three-sector gap 397. Equality forces (125,136,136) up to order, and the least-dyadic witness passes the exact strict cap. With the binary anchor hypotheses, the bit sums are at least 2273 and the binary valuation at least 2286. All three declarations passed the [compiler, independent kernel and axiom audits](verification/erdos1052/level18-seed/stage2/multi-sector-deficit/three-deficit-kernel.json). The attaining tuple is axiom-free.
 
 CLAIMED(sess-20261208-1409-788f, 2026-12-08T15:43:33Z) — prove the general integer-discreteness implication for a normalized cyclotomic sector at level 18, turning the coefficient lower bound into a strict dyadic gap when the deficit is at most k−3. Own `lemmas/SplitForestSectorDiscreteness.lean`. General cyclotomic factor estimates remain open.
+
+### Finite dyadic minimum for four through sixteen sectors
+
+CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:51:32 UTC) — certify the open finite dyadic minimum table for sector counts 4 through 16 under the exact joint cap. Dedicated modules `lemmas/MultiSector*.lean` and `verification/erdos1052/multi-sector-minimum/`. Coefficient estimates, the original forest assembly and publisher jobs have their own owners.
