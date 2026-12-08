@@ -532,7 +532,7 @@ def weighted (A : Set ℕ) (N : ℕ) : ℕ :=
 private theorem rectangle_sum (U V : Finset ℕ) (f : ℕ → ℕ) :
     (∑ p ∈ U ×ˢ V, f p.1)=V.card*(∑ x ∈ U, f x) := by
   rw [Finset.sum_product]
-  simp only [sum_const,nsmul_eq_mul,mul_sum]
+  simp only [sum_const,nsmul_eq_mul,Nat.cast_id,mul_sum]
 
 theorem weighted_sandwich {A : Set ℕ} {X N : ℕ} (hXN : X≤N) :
     ((marks A N).card-(marks A X).card)*(∑ x ∈ marks A X, weight N x) ≤ weighted A N ∧
@@ -545,11 +545,13 @@ theorem weighted_sandwich {A : Set ℕ} {X N : ℕ} (hXN : X≤N) :
   · have lo := sum_le_sum_of_subset_of_nonneg ((rectangle_subset A X N).trans incl)
       (f:= fun p : ℕ × ℕ => weight N p.1) (by intros; positivity)
     simpa only [rectangle_sum,card_sdiff_of_subset (marks_mono A hXN),weighted] using lo
-  · have up := sum_le_sum_of_subset_of_nonneg
-      (filter_subset (fun p : ℕ × ℕ => p.1<p.2 ∧ p.2≤p.1+N)
-        (marks A N ×ˢ marks A (N+N)))
-      (f:= fun p : ℕ × ℕ => weight N p.1) (by intros; positivity)
-    simpa only [rectangle_sum] using up
+  · have sub : pairs A N N ⊆ marks A N ×ˢ marks A (N+N) := by
+      intro p hp
+      simp only [pairs, mem_filter] at hp
+      exact hp.1
+    have up := sum_le_sum_of_subset_of_nonneg sub
+      (f := fun p : ℕ × ℕ => weight N p.1) (by intros; positivity)
+    simpa only [weighted,rectangle_sum] using up
 
 theorem weighted_mono (A : Set ℕ) : Monotone (weighted A) := by
   intro M N le
@@ -587,8 +589,12 @@ private theorem endpoint_layer_cap (b W k : ℕ) (P : ℕ → Prop) [DecidablePr
     rw [sum_range_succ]
     by_cases hp : P k
     · rw [if_pos hp]
+      have point (i : ℕ) : (if P i then (2 : ℕ)^(b+i) else 0) ≤ 2^(b+i) := by
+        split
+        · exact le_rfl
+        · exact Nat.zero_le _
       have prev : (∑ i ∈ range k, if P i then (2 : ℕ)^(b+i) else 0) ≤ 2^(b+k) :=
-        (sum_le_sum (fun i _ => by split <;> omega)).trans (endpoint_pow_sum b k)
+        (sum_le_sum (fun i _ => point i)).trans (endpoint_pow_sum b k)
       have top := ok k (mem_range.mpr (by omega)) hp
       rw [pow_succ] at top
       omega
@@ -596,9 +602,8 @@ private theorem endpoint_layer_cap (b W k : ℕ) (P : ℕ → Prop) [DecidablePr
       exact ih (fun i hi => ok i (mem_range.mpr (Nat.lt_succ_of_lt (mem_range.mp hi))))
 
 private theorem endpoint_square_root {a b : ℕ} (h : a^2 ≤ b^2) : a ≤ b := by
-  by_contra! bad
-  have bound := Nat.pow_le_pow_left (Nat.succ_le_of_lt bad) 2
-  nlinarith only [h,bound]
+  exact Nat.le_of_not_lt (fun bad =>
+    Nat.not_lt_of_ge h (Nat.pow_lt_pow_left bad (by decide : 2 ≠ 0)))
 
 private theorem endpoint_power_growth (k : ℕ) : 16*k ≤ 2^(4*k) := by
   induction k with
@@ -656,7 +661,12 @@ private theorem endpoint_tail_half (A : Set ℕ) {d k : ℕ} (hk : 0 < k) (hd : 
   let V : ℕ := 2^(4*k)
   let M := (marks A (2^(16*k))).card
   have pop : (marks A V).card ≤ V+1 := by
-    simpa only [card_range] using card_le_card (filter_subset (· ∈ A) (range (V+1)))
+    calc
+      (marks A V).card ≤ (range (V+1)).card := by
+        apply card_le_card
+        intro x hx
+        exact mem_range.mpr (Nat.lt_succ_of_le (mem_marks.mp hx).2)
+      _ = V+1 := card_range _
   have scale := endpoint_power_growth k
   change 16*k ≤ V at scale
   have hv : 0 < V := by dsimp [V]; positivity

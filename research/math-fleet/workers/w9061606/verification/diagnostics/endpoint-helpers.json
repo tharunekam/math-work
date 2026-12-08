@@ -1,0 +1,49 @@
+{
+  "problem": "Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1",
+  "worker": "w9061606",
+  "source_job": "https://github.com/tharunekam/math-work/actions/runs/47555784373/job/145785565212",
+  "suite_commit": "7a2936d37e8069d8c637331fe98c2739a7fb7e34",
+  "historical_artifact": {
+    "id": 15958541209,
+    "sha256": "4612bca2a794bcf5e357346c429a741592bd5d2c7acc24edde1079f9603d3dd5"
+  },
+  "candidate_before": "ba49bff88cca1a2e47dfa2c45c28ff9f6f8c3070c7d0e7a210ec7df97862d9ba",
+  "candidate_after": "03d35fdca492bbcf70adc65d625e3c4f2d8e0c2eef048150b492b2c1c13ec9f1",
+  "source_comparison": "Matched each failing proof fragment exactly in both the historical native-check input and the current candidate before applying the repairs. This record describes the historical errors. A fresh full theorem check is required for acceptance.",
+  "diagnostics": [
+    {
+      "declaration": "rectangle_sum",
+      "diagnostic": "W96PeakSourceDiagnostics.lean:2587:51: error: unsolved goals\nU V : Finset ℕ\nf : ℕ → ℕ\n⊢ ∑ x ∈ U, ↑(#V) * f x = ∑ i ∈ U, #V * f i"
+    },
+    {
+      "declaration": "weighted_sandwich",
+      "diagnostic": "W96PeakSourceDiagnostics.lean:2606:4: error: Type mismatch: After simplification, term\nup\nhas type\n@LE.le ℕ Nat.instPreorder.toLE (∑ i ∈ marks A N ×ˢ marks A (N + N) with i.1 < i.2 ∧ i.2 ≤ i.1 + N, weight N i.1)\n(#(marks A (N + N)) * ∑ x ∈ marks A N, weight N x)\nbut is expected to have type\n@LE.le ℕ instLENat (weighted A N) (#(marks A (N + N)) * ∑ x ∈ marks A N, weight N x)"
+    },
+    {
+      "declaration": "endpoint_layer_cap",
+      "diagnostic": "W96PeakSourceDiagnostics.lean:2681:45: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\na ≤ -1\nwhere\na := ↑2 ^ (b + i)"
+    },
+    {
+      "declaration": "endpoint_square_root",
+      "diagnostic": "W96PeakSourceDiagnostics.lean:2691:2: error: linarith failed to find a contradiction\na b : ℕ\nh : a ^ 2 ≤ b ^ 2\nbad : b < a\nbound : b.succ ^ 2 ≤ a ^ 2\n⊢ False\nfailed"
+    },
+    {
+      "declaration": "endpoint_tail_half",
+      "diagnostic": "W96PeakSourceDiagnostics.lean:2749:4: error: Type mismatch: After simplification, term\ncard_le_card (filter_subset (fun x => x ∈ A) (range (V + 1)))\nhas type\n@LE.le ℕ instLENat (#({x ∈ range (V + 1) | x ∈ A})) (V + 1)\nbut is expected to have type\n@LE.le ℕ instLENat (#(marks A V)) (V + 1)"
+    }
+  ],
+  "historical_prefix": {
+    "canonical_input_blob": "8431b34d761f2698549274618f24dfde595cad6c",
+    "canonical_lemmas": [
+      "sidon_diff_inj",
+      "sidonCount_mul_pred_le",
+      "annulus_population_reserve"
+    ],
+    "historical_component_checks": {
+      "W96PeakBudget.lean": "2ea5c77232defad4c76b55c53c2b1092e7b32ce5e8b2c3063525b50c12eee067",
+      "W96PeakHardy.lean": "7f2ab07d7ccdc42065293b9203e09e5d9da9bf4fc09bd4f63677b409788aeb77",
+      "W96PeakQuad.lean": "e1ba6d2d518edab0b4479bb41d9a5f223a59ef403359b10c81bde8de4e38efeb"
+    },
+    "scope": "All three historical components compiled with exit 0. Sixteen shared declarations match the candidate through the end of W96PeakQuad up to formatting, comments and two references to the corresponding local canonical lemmas. The eight suite errors before 2587 came from the separate PeakShift and PeakGapGram files."
+  }
+}

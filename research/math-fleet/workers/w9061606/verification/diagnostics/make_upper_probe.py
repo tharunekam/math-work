@@ -1,10 +1,9 @@
-"""Build an isolated diagnostic of W96's weighted upper bound from its pinned source."""
+"""Build an isolated diagnostic of W96's weighted upper bound from a saved candidate."""
 import argparse
 import hashlib
 from pathlib import Path
 
 
-CANDIDATE = "ba49bff88cca1a2e47dfa2c45c28ff9f6f8c3070c7d0e7a210ec7df97862d9ba"
 IMPORTS = """import FormalConjecturesForMathlib.Combinatorics.Basic
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Data.Finset.Prod
@@ -56,8 +55,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--expect-sha256", help="refuse a candidate with a different digest")
     options = parser.parse_args()
     raw = options.candidate.read_bytes()
-    if hashlib.sha256(raw).hexdigest() != CANDIDATE:
+    if options.expect_sha256 and hashlib.sha256(raw).hexdigest() != options.expect_sha256:
         parser.error("the candidate differs from the recorded proof revision")
     options.output.write_text(build(raw.decode("utf-8")), encoding="utf-8")
