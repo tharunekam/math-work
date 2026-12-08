@@ -1,0 +1,24 @@
+{
+  "run": 48011079513,
+  "job": 147288917018,
+  "diagnostics": [
+    "ComponentLift.lean:38:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    "ComponentLift.lean:26:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached",
+    "ComponentLift.lean:62:8: error: (kernel) unknown constant 'W402.Components.closed_part'"
+  ],
+  "previous": {
+    "ComponentLift": {
+      "path": "component-cycles/ComponentLift.lean",
+      "sha256": "fefb8caa54e81514eefdbdbcf0ff4252d28a057fd78c1cac1f84049406cfa833"
+    },
+    "JoinComponents": {
+      "path": "component-cycles/JoinComponents.lean",
+      "sha256": "a1fc71544ad7a8b7ffedd7e153100292a5081e0fb70262f460c93b93f43ec8ed"
+    },
+    "BoundedComponents": {
+      "path": "component-cycles/BoundedComponents.lean",
+      "sha256": "d11e64294284e6505bd465f3ff86e44ef04500de0e9d01ab78f2710708bea7be"
+    }
+  },
+  "repair": "Give the graph, vertex subtype, and vertex explicitly to Mathlib's degree-under-induction theorem and increase the local elaboration budget."
+}

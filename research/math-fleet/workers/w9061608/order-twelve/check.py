@@ -74,9 +74,9 @@ elif mode == "standalone":
 elif mode in ("lift", "component-join", "component-standalone"):
     area = area.parent / "component-cycles"
     selections = {
-        "lift": ("ComponentLift", "fefb8caa54e81514eefdbdbcf0ff4252d28a057fd78c1cac1f84049406cfa833"),
+        "lift": ("ComponentLift", "c4c907cc4c296d7ce0772323e416b5686714ea8e2d2cf97366d547b787edea92"),
         "component-join": ("JoinComponents", "a1fc71544ad7a8b7ffedd7e153100292a5081e0fb70262f460c93b93f43ec8ed"),
-        "component-standalone": ("BoundedComponents", "d11e64294284e6505bd465f3ff86e44ef04500de0e9d01ab78f2710708bea7be"),
+        "component-standalone": ("BoundedComponents", "7980e07b5394f7bd2be80c49b5e55ae6acbde64698b78c800601e97feb9eaf34"),
     }
     module, source_sha = selections[mode]
     component_exports = ["W402.Components.closed_part", "W402.Components.disconnected_lift",

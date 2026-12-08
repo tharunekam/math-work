@@ -3441,6 +3441,7 @@ abbrev SmallCycleBound (bound : Nat) : Prop :=
     (∀ v, 2 ≤ H.degree v) → (∀ v ∉ D, 3 ≤ H.degree v) → cycleGraph 4 ⊑ H ∨ cycleGraph 8 ⊑ H
 
 /-- A nonempty neighbor-closed part inherits all its vertices' degrees. -/
+set_option maxHeartbeats 1500000 in
 theorem closed_part {bound : Nat} (small : SmallCycleBound bound)
     {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (M s : Finset V)
     (inhabited : s.Nonempty) (cap : s.card ≤ bound)
@@ -3452,9 +3453,8 @@ theorem closed_part {bound : Nat} (small : SmallCycleBound bound)
   let H := G.induce T
   let D : Finset T := Finset.univ.filter fun x => x.val ∈ M
   have degree (x : T) : H.degree x = G.degree x.val := by
-    apply SimpleGraph.degree_induce_of_neighborSet_subset
-    intro y hy
-    exact closed x.val x.property y hy
+    exact SimpleGraph.degree_induce_of_neighborSet_subset (G := G) (s := T) (v := x)
+      (by intro y hy; exact closed x.val x.property y hy)
   let embed : T ↪ V := ⟨Subtype.val, Subtype.val_injective⟩
   have marks : D.card ≤ M.card := by
     have sub : D.map embed ⊆ M := by
