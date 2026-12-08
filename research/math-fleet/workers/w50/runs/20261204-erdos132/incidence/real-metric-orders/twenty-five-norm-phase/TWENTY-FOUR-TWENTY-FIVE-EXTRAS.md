@@ -1,6 +1,6 @@
 # Twenty-four and twenty-five extra sites on all stable F25 supports
 
-> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+> **Eight-distance provenance.** The separate Amit–Claude eight-distance paper proves the unrestricted size bound used by `--g8`. The dependency and the independent `--g7` evidence are recorded in [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md).
 
 Let a finite normalized planar configuration occupy s residue digits at a conjugation-stable F25 place with Frobenius conjugation. At n=s+24 and n=s+25 it has two true distances occurring at most n times. This includes all digit multiplicities. The pure matching is already in matched-joint-orders.json.
 

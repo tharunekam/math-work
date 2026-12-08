@@ -13,7 +13,7 @@ function unitRaw(m,sharp){
  return best;
 }
 // --g7 uses the published seven-distance bound and the diameter-cover recurrence thereafter.
-// --g8 additionally assumes g(8)<=19 for arbitrary charts, a separate unproved hypothesis.
+// --g8 uses the unrestricted eight-distance paper, frozen tree 78a847bf10c6e12b12b89091d19947b1f828e500.
 const assumeEight=process.argv.includes("--g8"),extended=assumeEight||process.argv.includes("--g7");
 const distinct=m=>m<=3?1:m<=5?2:m<=7?3:m<=9?4:m<=12?5:m<=13?6:extended?(m<=16?7:assumeEight&&m>19?9:8):7;
 

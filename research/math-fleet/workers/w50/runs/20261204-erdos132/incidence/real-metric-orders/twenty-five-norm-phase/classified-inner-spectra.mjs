@@ -21,7 +21,7 @@ function extraRows(name) {
  }
  extraCatalogue.set(name,rows);return rows;
 }
-// true selects the historical conditional g(8)<=19 table; "g7" uses only published size bounds.
+// true uses Amit and Claude’s separate unrestricted eight-distance theorem; "g7" uses only g(7).
 export function residual(shape,extended=false) {
  const n=shape.reduce((a,b)=>a+b,0), E=shape.reduce((u,m)=>u+m*(m-1)/2,0), M=Math.max(...shape),
  minimum=M<=3?1:M<=5?2:M<=7?3:M<=9?4:M<=12?5:extended?(M<=13?6:M<=16?7:extended===true&&M>19?9:8):6, limit=1+Math.floor((E-1)/(n+1)),

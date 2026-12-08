@@ -1,6 +1,6 @@
 # Three occupied digits in the 31-extra grade
 
-> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+> **Eight-distance provenance.** The separate Amit–Claude eight-distance paper proves the unrestricted size bound used by `--g8`. The dependency and the independent `--g7` evidence are recorded in [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md).
 
 The remaining small-support three-digit cases are (3,7,24), (4,6,24), (4,5,25), (10,12,12), (11,11,12). The first two are excluded by the 24-site reflection/near-packing argument at 739ccc8b8b4a4e337591a21f84ea19313ea4f877, and the third by the 25-site graded fork cut at 2255b216b7fffef1fd5b2d602e5c56c7aec3567f.
 

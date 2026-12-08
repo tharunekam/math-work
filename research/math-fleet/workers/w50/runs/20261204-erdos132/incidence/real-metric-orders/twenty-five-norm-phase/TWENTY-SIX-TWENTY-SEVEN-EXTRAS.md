@@ -1,6 +1,6 @@
 # Twenty-six and twenty-seven extra sites on all stable F25 supports
 
-> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+> **Eight-distance provenance.** The separate Amit–Claude eight-distance paper proves the unrestricted size bound used by `--g8`. The dependency and the independent `--g7` evidence are recorded in [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md).
 
 Let n finite real planar sites be normalized at a conjugation-stable place whose residue field is F25 and on which conjugation acts by Frobenius. If s residue digits occur and n−s equals 26 or 27, there are two distinct positive distances of unordered multiplicity at most n. Together with the earlier cases this establishes all 0≤n−s≤27, for all possible positive digit multiplicities and n≥5.
 

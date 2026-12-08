@@ -1,6 +1,6 @@
 # The 32-extra grade on six or more occupied digits
 
-> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+> **Eight-distance provenance.** The separate Amit–Claude eight-distance paper proves the unrestricted size bound used by `--g8`. The dependency and the independent `--g7` evidence are recorded in [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md).
 
 With n=s+32, use the sharp extended profiles from `inner-diameter-cover.mjs`, then `filter-triangle-support-profiles.mjs`. On candidates with a digit of size at least twenty, `outside-pin-bank-caps.mjs` leaves only 40 profiles at s=6 and 40 at s=7. Running `outside-pin-product.mjs` checks 1 050 504 and 5 283 033 normalized weighted placements, respectively, with no survivors. All s≥8 heavy profiles fail the bank-cap bound before the exact pin selection.
 

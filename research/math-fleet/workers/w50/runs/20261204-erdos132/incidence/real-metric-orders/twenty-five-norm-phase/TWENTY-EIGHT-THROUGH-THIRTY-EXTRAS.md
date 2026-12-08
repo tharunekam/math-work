@@ -1,6 +1,6 @@
 # All stable residue configurations with 28, 29 or 30 extra sites
 
-> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+> **Eight-distance provenance.** The separate Amit–Claude eight-distance paper proves the unrestricted size bound used by `--g8`. The dependency and the independent `--g7` evidence are recorded in [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md).
 
 Consider the normalized complex configuration with conjugation-stable residue field F25 and conjugation inducing Frobenius, under the hypotheses of the earlier extras packets. Write s for the number of occupied first digits, t=n−s, and D for the putative unique rare physical distance. Every other squared distance must have multiplicity at least n+1. The nested-cut diameter lemma separates the inner and cross palettes. Together with the earlier t≤27 packets, the following exclusions cover the continuous interval 0≤t≤30.
 
