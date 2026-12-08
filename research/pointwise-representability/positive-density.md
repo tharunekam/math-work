@@ -41,6 +41,24 @@ Apply the analytic input to $A=S'_\delta$. For every resulting $m=a+G^j$, set $n
 
 The same proof allows additional prime-power factors at any primes congruent to 1 modulo 4. Keep at most one distinct odd prime congruent to 3 modulo 4 in the modulus, and use the two choices of $u$ to avoid that prime. Take the least nonnegative representative $\delta$ and put $d=\gcd(\delta,L)$. Its prime factors are all 1 modulo 4. Then $d\equiv1\bmod4$, the reduced class $\delta/d$ is a unit modulo $L/d$, and $dS'_{\delta/d\bmod L/d}\subseteq S'_{\delta\bmod L}$. This gives the needed lower order after a fixed scaling. The upper and pair bounds still follow by inclusion in $S'$.
 
+### Four additional inert primes can be avoided simultaneously
+
+In fact the progression conclusion above holds for every modulus divisible by 4 with **at most four distinct prime divisors $q\equiv3\bmod4$ other than 3**. Any power of 3 and any split-prime factors are allowed. Here the second root varies through a subsequence of powers of 5 multiplied by a fixed factor 1 or 2.
+
+Choose $e=0$ if $h\equiv3\bmod4$ and $e=1$ otherwise. Choose the fixed first root $u$ from $\{2,6\}$ for $h\equiv1\bmod4$ and from $\{1,3\}$ otherwise. The candidate second roots $2^e5^d$ have squares $4^e25^d$. If $3\mid L$, choose $u$ so $3\nmid h-u^2-4^e$: both $4^e$ and $25^d$ are 1 modulo 3 and the two first squares differ by a power of two. Every candidate then leaves a residue 1 modulo 4 and nonzero modulo 3.
+
+For any other inert prime $q\mid L$, call $d$ blocked if $h-u^2-4^e25^d\equiv0\bmod q$. Two blocked indices at distance $j$ force $q\mid25^j-1$. The only inert primes other than 3 that occur for $1\le j\le4$ are 7 and 31, both of order 3 for 25. In detail, the factors of $25^j-1$ at $j=1,2,3,4$ are respectively $2^3\cdot3$, $2^4\cdot3\cdot13$, $2^3\cdot3^2\cdot7\cdot31$, and $2^5\cdot3\cdot13\cdot313$. Also $25^6-1=(25^3-1)\cdot2\cdot13\cdot601$, so the same two inert primes are the only additional possibilities at distance six.
+
+On $0\le d<15$, a prime other than 7 or 31 therefore blocks at most three indices, one per block of five. Each of 7 and 31 blocks at most five indices in one class modulo 3. With at most one of them present, four primes can block at most $5+3+3+3=14$ indices. When both are present, take an unblocked class $t\bmod3$, with $0\le t<3$. On $t,t+3,t+6$ each of the remaining two primes blocks at most one index. At least one index $d$ survives in either case.
+
+Fix this $d$ and write $\lambda=4^e25^d$. Choose $T$ so $G=25^T$ is 1 modulo the prime-power factors of $L$ coprime to 5 and 0 modulo its 5-part when that part is present. Euler's theorem and a sufficiently large multiple of the resulting exponent suffice. Thus $G^j\equiv G\bmod L$ for $j\ge1$. The residue $\delta=h-u^2-\lambda G\bmod L$ is 1 modulo 4 and has no inert prime divisor in common with $L$.
+
+Take a positive representative $r_0$ of $\delta\bmod L$. Its common prime divisors with $\lambda L$ can only be split primes, because $\lambda$ has no prime divisors besides 2 and 5. Applying the split-factor argument above at the modulus $\lambda L$ shows that the increasing sequence
+\[
+ A=\{Lk:k\ge1,\ r_0+\lambda Lk\in S'\}
+\]
+has the required counting order. A pair at shift $v$ embeds into a pair of $S'$ with shift $\lambda v$, whose totient ratio increases by at most the fixed factor $\lambda/\varphi(\lambda)$. Hence the pair bound holds as well. For each $m=Lk+G^j$ obtained from the sumset theorem, the output $n=u^2+r_0+\lambda m$ is in the prescribed class, has fixed first root $u$, and has second root $2^e5^{d+Tj}$. The fixed affine map preserves positivity of the lower density and the number of different roots.
+
 ## Positive density at exact minimum 250
 
 Use the branch's fixed $C,M$ and its theorem that, for every $n=C+Mt$ with $t\ge0$, any representation with second root below 3125 must have that root equal to 250. Thus it suffices to construct many representations at 250 on the same progression. [Constants](https://github.com/tharunekam/math-work/blob/703d005b0262e78985c9c88cf4a7da6a52d02eb3/lemmas/Channel3125Offsets.lean) · [Uniform exclusion](https://github.com/tharunekam/math-work/blob/703d005b0262e78985c9c88cf4a7da6a52d02eb3/lemmas/Channel3125.lean)
