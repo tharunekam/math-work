@@ -1,6 +1,8 @@
 import CanonicalEHM
 import Ray
 
+/-! Order types realized by independent subsets and their downward closure. -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601 SimpleGraph Set

@@ -1,5 +1,7 @@
 import CanonicalEHM
 
+/-! Closure of the ordinal partition property under countable limit tails. -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal Erdos601

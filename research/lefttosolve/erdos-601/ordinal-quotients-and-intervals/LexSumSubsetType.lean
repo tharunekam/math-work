@@ -1,5 +1,7 @@
 import CanonicalEHM
 
+/-! Order types of subsets of ordered disjoint sums. -/
+
 namespace OrdinalRay
 
 open Ordinal Set

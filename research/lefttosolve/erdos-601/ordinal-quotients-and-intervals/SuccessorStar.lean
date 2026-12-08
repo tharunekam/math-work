@@ -2,6 +2,8 @@ import Ray
 import Mathlib.Combinatorics.SimpleGraph.Clique
 import FormalConjectures.ErdosProblems.«601»
 
+/-! Star graphs as rayless witnesses for successor-order obstructions. -/
+
 namespace OrdinalRay
 
 open Ordinal SimpleGraph Set
