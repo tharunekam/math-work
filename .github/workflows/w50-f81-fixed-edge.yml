@@ -1,0 +1,69 @@
+name: Verify fixed-edge residue cells and F81 computational replay
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/FixedEdgeCells.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/checks/f81_*'
+      - '.github/workflows/w50-f81-fixed-edge.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Replay exact computation and grade general cell lemma
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir results
+          git -C evidence rev-parse HEAD | tee results/worker-head.txt
+          sha256sum "$packet"/checks/f81_* "$packet"/incidence/FixedEdgeCells.lean | tee results/source-sha256.txt
+          g++ -O3 -std=c++17 "$packet/checks/f81_small_palette.cpp" -o main
+          g++ -O3 -std=c++17 "$packet/checks/f81_small_palette_independent.cpp" -o independent
+          for k in 2 3 4 5; do ./main "$k" | tee "results/k$k.txt"; done
+          for k in 4 5; do ./independent "$k" | tee "results/independent$k.txt"; done
+          cd results
+          sha256sum -c <<'EOF'
+          f40874fd846afe16055091ce43f72e1e03738fc60972d6b050ad34b10bb8b4a7  k2.txt
+          f3355191198d2f47a1e0854f87c34c77d6eb1ba93734f6f1e4772c635e2c6459  k3.txt
+          612d27cc131c1473c021db92197a6b21b4fa1f94491f37800d1c850d78ec2394  k4.txt
+          d1c4a9c308c0f9b2dc9b620bebd54b125820bfd8d71d6ec6e8cb51ba2bdf008d  k5.txt
+          def81ba5752d0da3063a757893bbbaaca5dbb1bb735f88520dcdd1149c47372d  independent4.txt
+          e63d8539b7c2f64afcd66a9596315533a41fbf4bdc4e96e63cdeb4d12591c1cd  independent5.txt
+          EOF
+          cd ..
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          cp "$packet/incidence/FixedEdgeCells.lean" .
+          lean -j1 -o FixedEdgeCells.olean FixedEdgeCells.lean 2>&1 | tee ../results/FixedEdgeCells.log
+          python "$packet/checks/audit_lean_log.py" FixedEdgeCells.lean ../results/FixedEdgeCells.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-f81-fixed-edge
+          path: results
