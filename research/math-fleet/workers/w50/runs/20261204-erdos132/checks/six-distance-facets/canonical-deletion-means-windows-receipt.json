@@ -1,0 +1,79 @@
+{
+  "status": "VERIFIED_CONDITIONAL_DELETION_THEOREMS",
+  "repo": "tharunekam/math-work",
+  "branch": "research/math-fleet/w50",
+  "head": "352c7ab29f7528e93b24c9fb9f12cf20c0a1cd0b",
+  "workflow_run": 48012345856,
+  "job": 147293047757,
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/48012345856/job/147293047757",
+  "toolchain": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "canonical_statement_blob": "dbd51d6176978b2a6a89be618e5deb0843295f57",
+  "archive": {
+    "id": 16156851590,
+    "name": "w50-schema-deletion-means",
+    "size_in_bytes": 759073,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16156851590",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16156851590/zip",
+    "expired": false,
+    "created_at": "2026-12-08T10:12:26Z",
+    "expires_at": "2027-03-08T07:38:14Z",
+    "updated_at": "2026-12-08T10:12:26Z",
+    "digest": "sha256:8ec9cbf77cdc1c4e838384c8a7203f42f58b0a835be74d25058551555c66b4c2",
+    "workflow_run": {
+      "id": 48012345856,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w50",
+      "head_sha": "352c7ab29f7528e93b24c9fb9f12cf20c0a1cd0b"
+    }
+  },
+  "archive_digest_provenance": "GitHub Actions artifact metadata; complete checker stdout for the two new physical modules was independently read from the job log.",
+  "modules": {
+    "DeletionMeanTransfer": {
+      "source_blob": "61f4c59be10cb09f77d0d41673d93d4a58c9e4b9",
+      "command": "lean -j1 -s 65536 -o DeletionMeanTransfer.olean DeletionMeanTransfer.lean",
+      "stdout": "DeletionMeanTransfer.lean:60:12: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nDeletionMeanTransfer.lean:60:12: warning: Unused tactic linter: `first\n| rfl\n| (apply sum_congr rfl; intro v hv; congr 1; ext p; simp only [mem_filter])` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n'Erdos132.SixColourFacets.sum_deleting_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.SixColourFacets.deletion_mean_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.SixColourFacets.sum_deleting_multiplicity": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.SixColourFacets.deletion_mean_witnesses": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "DeletionAverages": {
+      "source_blob": "a3648827d78b36bc23a203922ca57fba926463ac",
+      "command": "lean -j1 -s 65536 -o DeletionAverages.olean DeletionAverages.lean",
+      "stdout": "'Erdos132.SixColourFacets.no_thirteen_one_rare_average' does not depend on any axioms\n'Erdos132.SixColourFacets.no_fourteen_one_rare_averages' does not depend on any axioms\n",
+      "exit_code": 0,
+      "axioms": {}
+    },
+    "CanonicalDeletionObstruction": {
+      "source_blob": "5d4f7bd97f9857bd26cbd845f8a88afc969a5b21",
+      "command": "lean -j1 -s 65536 -o CanonicalDeletionObstruction.olean CanonicalDeletionObstruction.lean",
+      "stdout": "'Erdos132.SixColourFacets.exclude_thirteen_projected_deletions' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.SixColourFacets.exclude_fourteen_projected_deletions' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "exit_code": 0,
+      "axioms": {
+        "Erdos132.SixColourFacets.exclude_thirteen_projected_deletions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Erdos132.SixColourFacets.exclude_fourteen_projected_deletions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  },
+  "verification_scope": "Both canonical projected-deletion contradictions require the stated lower-order catalogue memberships. The original catalogue statement file contains its published placeholder. Neither new theorem depends on sorryAx. The displayed warning in DeletionMeanTransfer describes an unreachable fallback after convert closed its goal."
+}
