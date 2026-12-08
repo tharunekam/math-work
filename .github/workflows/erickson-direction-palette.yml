@@ -1,0 +1,77 @@
+name: Verify the two-class direction palette for Erickson colorings
+on:
+  push:
+    branches: [research/erickson-direction-palette-20261208]
+    paths:
+      - 'research/math-fleet/workers/w842/support/direction-palette/**'
+      - '.github/workflows/erickson-direction-palette.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      CANONICAL: 8bde40409aeb892d50fd8e83bbc9b64067f7de02
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PACKAGE: research/math-fleet/workers/w842/support/direction-palette
+    steps:
+      - name: Read the bridge and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w842/support/direction-palette
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Fetch the canonical coloring statement and reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the verified runtime and check the imported theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/version.txt
+          python3 "evidence/$PACKAGE/prepare.py"
+          (cd formal && lake exe cache get) >result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          (cd formal && lake build +OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1) >result/dependencies.log 2>&1
+          printf 'lake env lean -o DirectionPalette.olean DirectionPalette.lean\nlake env lean Audit.lean\n' > result/command.txt
+          (cd formal && lake env lean -o DirectionPalette.olean DirectionPalette.lean) >result/compile.log 2>&1 || { cat result/compile.log; exit 1; }
+          (cd formal && lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean Audit.lean') >result/audit.log 2>&1 || { cat result/audit.log; exit 1; }
+          cat result/compile.log result/audit.log
+          python3 "evidence/$PACKAGE/audit.py"
+      - name: Retain the exact proof receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erickson-direction-palette-${{ github.sha }}
+          path: result/
