@@ -1,0 +1,76 @@
+name: Check the physical matching reduction for all eleven-site six-core words
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenSix*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/six-matching/grade.py
+      - .github/workflows/w50-near-perfect-matching.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  matching:
+    name: eleven-site maximum six / ${{ matrix.scope }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: endpoint
+            runner: ubuntu-26.04
+          - scope: five-pairs
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 210
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/six-matching/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore checked nine-site objects and grade the canonical matching theorem
+        working-directory: formal
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../matching-receipts
+          installer=../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          export ELAN_TOOLCHAIN="$(cat lean-toolchain)"
+          lean --version
+          lake exe cache get Mathlib
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mine="$GITHUB_WORKSPACE/own/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD | tee ../matching-receipts/provider-head.txt
+          git -C "$GITHUB_WORKSPACE/own" rev-parse HEAD | tee ../matching-receipts/research-head.txt
+          python3 "$mine/certificates/eleven-core/six-matching/grade.py" "$packet" "$mine" "$RUNNER_TEMP/near-perfect" "$GITHUB_WORKSPACE/matching-receipts" "${{ matrix.scope }}" | tee "$GITHUB_WORKSPACE/matching-receipts/assembly.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-eleven-six-matching-${{ matrix.scope }}
+          path: matching-receipts/
