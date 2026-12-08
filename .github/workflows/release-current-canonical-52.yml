@@ -1,0 +1,77 @@
+name: Read the exact canonical trees for 52 held descendants and the eight original fleet PRs
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/release-current-canonical-52.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  release-trees:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Read the immutable proof registry and its original seven signed custodians
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d027443fdd2a92ea7f1b0732f53707fd55c3a211
+          path: audit
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/evidence/20261208-seven-signed-prerequisites/current-canonical
+      - name: Read the canonical Git object database at the observed main head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ce9248f87589fc3c6526d77dff23ad9a7d4f85e5
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Compare every original path and recover signed or PR evidence for any newly available ancestor
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I audit/verification/oma-publication/evidence/20261208-seven-signed-prerequisites/current-canonical/check.py canonical audit/verification/oma-publication/evidence/20261208-seven-signed-prerequisites/current-canonical/targets.json canonical-release.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-52-canonical-release-dispositions
+          path: canonical-release.json
+          if-no-files-found: warn
+      - name: Reuse the existing E142 diagnostic readout when it is available
+        id: earlier
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import json,os,urllib.request
+          request=urllib.request.Request("https://api.github.com/repos/tharunekam/math-work/actions/runs/48111585752/jobs?per_page=5",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"]})
+          with urllib.request.urlopen(request,timeout=25) as response:
+              data=json.load(response)
+          found=any(step.get("name","").startswith("Print the actual first compiler diagnostic") and step.get("conclusion")=="success" for job in data["jobs"] for step in job.get("steps",[]))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("present="+str(found).lower(),file=out)
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: steps.earlier.outputs.present == 'false'
+        with:
+          github-token: ${{ github.token }}
+          repository: tharunekam/math-work
+          run-id: 48107590555
+          artifact-ids: 16189169143
+          path: existing
+          merge-multiple: true
+      - name: Recover the original kernel diagnostics alongside the completed canonical tree readback
+        if: steps.earlier.outputs.present == 'false'
+        run: |
+          python3 -I - <<'PY'
+          import hashlib,pathlib,re
+          pins={"fixed-order-masks":"07ae9180a42e0021c1c75930fa65531b348e87ecc2f64a933e1d3b62b7d18eb6","degrees-per-leaf":"54bdbfbdad42469cd480bc80598b7ded5be8791f6b1f4a77eb4362002fdaae09"}
+          for p in pathlib.Path("existing").rglob("compiler.log"):
+              name=p.parent.name;raw=p.read_bytes();assert hashlib.sha256(raw).hexdigest()==pins[name]
+              text=raw.decode().splitlines();src=(p.parent/"Paired.lean").read_text().splitlines();seen=set()
+              for i,line in enumerate(text):
+                  m=re.search(r"Paired\.lean:(\d+):(\d+): (?:warning|error): (.*)",line)
+                  if not m or m[3] in seen: continue
+                  seen.add(m[3]);print("FIRST_COMPILER_DIAGNOSTIC",name,line);print("SOURCE",src[int(m[1])-1][:400])
+                  for detail in text[i+1:i+9]: print(detail[:330])
+          PY
