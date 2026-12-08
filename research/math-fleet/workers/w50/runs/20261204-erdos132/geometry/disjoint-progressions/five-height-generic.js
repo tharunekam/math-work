@@ -29,7 +29,7 @@ function key(A,B,r,D){
  A=A.map(x=>x/g);B=B.map(x=>x/g);D=D.map(x=>x/g);
  return A.join()+':'+B.join()+':'+r.join()+'/'+D.join();
 }
-function grade(h){
+function grade(h,includeSites=false){
  const P=[[-2,0],[0,0],[2,0],[h-2,1],[h,1],[h+2,1]];
  const n=P.map(([x,y])=>nztrim([BigInt(x*x),BigInt(y*y)])),vals=new Map(),eq=[];
  for(let i=0;i<6;i++)for(let j=0;j<i;j++){
@@ -70,7 +70,7 @@ function grade(h){
  const masks=[...new Map(sites.map(z=>[z.fresh.join('|'),z.fresh])).values()];
  const groups=unions(masks,3);let max=0,byFresh=[0,0,0,0];for(const p of sites)byFresh[p.fresh.length]++;
  for(const u of groups)max=Math.max(max,sites.filter(p=>p.fresh.every(x=>u.includes(x))).length);
- return {h,raw,distinctConstructions:seen.size,bank:sites.length,byFresh,masks:masks.length,palettes:groups.length,max};
+ return {h,...(includeSites?{sites}:{}),raw,distinctConstructions:seen.size,bank:sites.length,byFresh,masks:masks.length,palettes:groups.length,max};
 }
 module.exports={smallSquarefree,radical,key,grade};
 if(require.main===module)for(const h of [0,1])console.log(JSON.stringify(grade(h)));
