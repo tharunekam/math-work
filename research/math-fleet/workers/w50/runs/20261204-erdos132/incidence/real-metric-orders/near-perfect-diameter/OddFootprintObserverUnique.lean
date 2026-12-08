@@ -77,7 +77,7 @@ theorem unique_doubled_odd_observer (n : ℕ) (odd : Odd n) (T : Finset ℂ) (B 
     rw [odd.neg_pow,roots _ hp]
     norm_num
   by_cases existsEq : -p=q
-  · exact (forbidden (existsEq ▸ roots q hq)).elim
+  · exact (forbidden (existsEq.symm ▸ roots q hq)).elim
   have reflected := mirror_mate wn (circle q hq) (by simpa using circle p hp) existsEq equal
   exact (forbidden (reflected.symm ▸ roots _ (wm q hq).1)).elim
 
