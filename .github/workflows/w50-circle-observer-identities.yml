@@ -1,0 +1,60 @@
+name: Check the 183 circle-compatible observer identities in the Lean kernel
+on:
+  push:
+    branches: [evidence/w50-capped-kernel-20261208]
+    paths:
+      - .github/workflows/w50-circle-observer-identities.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/check_page.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/axis-certificates.jsonl
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/circular_hints.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/check_lean_witnesses.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/CappedSparseRows.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/sparse-star-certificates.jsonl
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        page: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: fields
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Compile the original integer arithmetic and disjoint certificate pages
+        shell: bash
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+          PAGE: ${{ matrix.page }}
+        run: |
+          set -euo pipefail
+          installer=own/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          python "own/$root/certificates/diameter-avoidance/twelve/witnesses/axes/check_page.py" \
+            --four "fields/$root/finite/FourCoefficient.lean" --output receipt \
+            --page "$PAGE" --commit "$GITHUB_SHA"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: capped-circle-observer-${{ matrix.page }}
+          path: |
+            receipt/*.json
+            receipt/*.lean
+            receipt/*.log
+            receipt/*.txt
