@@ -82,6 +82,16 @@ function classify(U,w,t,initialRare){
   if(rareBank&&!W[rareBank])continue;
   const Q=W.map((e,h)=>h===rareBank?1+Math.floor((e-1)/(n+1)):Math.floor(e/(n+1)));
   if(Q.some((q,h)=>q<lo[h]))continue;
+  let twoPins=true;
+  for(let j=0;j<s&&twoPins;j++)if(w[j]>1){
+   for(let a=0;a<s&&twoPins;a++)if(a!==j)for(let b=0;b<a;b++)if(b!==j){
+    const ax=U[a]%5-U[j]%5,ay=(U[a]/5|0)-(U[j]/5|0);
+    const bx=U[b]%5-U[j]%5,by=(U[b]/5|0)-(U[j]/5|0);
+    const collinear=mod(ax*by-ay*bx)===0;
+    if(w[j]>(collinear?2:1)*Q[norm(U[a],U[j])]*Q[norm(U[b],U[j])]){twoPins=false;break;}
+   }
+  }
+  if(!twoPins)continue;
   const choices=U.map((a,i)=>w[i]<2?dir:dir.filter(v=>U.every((b,j)=>{
    if(i===j)return true;
    const dx=a%5-b%5,dy=(a/5|0)-(b/5|0),x=v%5,y=v/5|0;
