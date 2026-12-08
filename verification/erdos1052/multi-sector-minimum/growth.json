@@ -1,0 +1,49 @@
+{
+  "module": "MultiSectorGrowth",
+  "session": "sess-20261208-1548-a6cb",
+  "source_sha256": "6bce8436f520d0b569b20bdc8ea2d2cf641615ea2507da3ee873d8175b427929",
+  "source_git_blob": "d103aa9ee60033243ed5a6105299c4bd559e16e3",
+  "olean_sha256": "5be64ef7d2786914c9d4f5e0b5f8402d5b3c49d3d9794ba4040ea9da4b0201cf",
+  "imports_sha256": {
+    "MultiSectorLinear": "69d3be98e5ed5053382f4c08224a2834c944221ef69752709d71dbfcf970502a",
+    "MultiSectorResidues": "3722436a4556c925fed097932f845d57fda70fac802a252009702ed5dde911bf"
+  },
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorGrowth\n#print axioms MultiSectorGrowth.weight_growth\n#print axioms MultiSectorGrowth.weight_growth6200\n#print axioms MultiSectorGrowth.sector_growth\n#print axioms MultiSectorGrowth.conditional_growth\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorGrowth.olean",
+        "MultiSectorGrowth.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "MultiSectorGrowth"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorGrowth.weight_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorGrowth.weight_growth6200' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorGrowth.sector_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorGrowth.conditional_growth' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
