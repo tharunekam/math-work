@@ -1,3 +1,9 @@
+## December 8, 22:56 UTC — exact original statement through 5,004,000 and signed landings
+
+All 313 source blobs for the Mathlib endpoint match 56c15f81d9942d46b6a981ed49e1cd341c487fb8. The terminal proof and its predecessor give the original witnesses at every input from 5 through 5,004,000. The same receipt proves the exact budget equivalence at 17,582,216. Immutable receipt 307f00f744d443544c949572c263feb0b5aca087. The independent corrected native job 48179922468 checks the complete baseline dependency graph and the 299 original sharp-budget segments. Its source is 9e0a9b684c5b6cf8df17aa5679178dd8df9f01e4. Whole-range acceptance requires its terminal receipt or an equivalent completed pinned local check.
+
+W841's registered graph-coloring proof and W844's A247824 reduction landed in b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6, receipts 46951 and 46952. Both exact canonical blobs were checked at 81a16be82f68151852a5ec675c182b9ca6d49f9c and central tracking already retired them. Their source workers retain credit. The live intake at 36e5237de1e5403b859474831bfb2dff38f632a8 contains 149 rows. W406 six-file envelope is still queued at 22:45 UTC. Recheck the dependent files of the newly landed A247824 reduction and preserve original publisher custody.
+
 ## December 8, 22:27 UTC — three distinct original primes and two arbitrary deletions
 
 Pinned Linux Lean 4.33.1 verified all 250 source modules at 34948af6104500fd4fb7d50ffd96ea2f1842cd48 with 198 axiom audits and 62 numeric windows. Every n from 12 through 4,004,000 has three pairwise different eligible odd-prime witnesses. For any two prescribed primes, a remaining eligible witness exists for every n in that range. The immutable receipt is 77f2813f8ff5098bce43aa8046fce1be4c1e9bb3. The unrestricted root remains open.
