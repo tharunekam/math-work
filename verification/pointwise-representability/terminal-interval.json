@@ -1,0 +1,102 @@
+{
+  "scope": "Fixed-input terminal interval at residual scales one and two, with unrestricted-offset sharpness. Research support for OeisA308734.conjecture.",
+  "session_id": "sess-20261208-0538-137e",
+  "source_base_commit": "cbe9ec3036bc818b171ec75dc8b14841a533d5c7",
+  "branch": "swarm/problem-OeisA308734.conjecture",
+  "repository": "tharunekam/math-work",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "imports": "Init and lemmas.PrimitiveFinite. No Mathlib imports.",
+  "environment": "Working directory holds lemmas/ and Audit.lean. LEAN_PATH includes the working directory, LEAN_NUM_THREADS=1. Stock 4.33.1 Init files were materialized in a temporary sysroot from archive sha256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235.",
+  "sources": {
+    "lemmas/PrimitiveFinite.lean": {
+      "sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c"
+    },
+    "lemmas/SunTerminalInterval.lean": {
+      "sha256": "b1c90930de00fe62347f5520ae39a575d090d811e4d4588245fd7d83e10e28a5",
+      "git_blob": "23b293281991569cb3234fe52b14dd113c3ed2df"
+    }
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/PrimitiveFinite.olean",
+        "lemmas/PrimitiveFinite.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 5.545
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunTerminalInterval.olean",
+        "lemmas/SunTerminalInterval.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "evidence": "Compiler command captured in session 15279, completed with exit 0. stderr was redirected to stdout."
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.PrimitiveFinite",
+        "lemmas.SunTerminalInterval"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying lemmas.SunTerminalInterval\nreplaying lemmas.PrimitiveFinite\n",
+      "stderr": "",
+      "wall_seconds": 5.902
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunTerminalInterval.modulus' does not depend on any axioms\n'SunTerminalInterval.offset' does not depend on any axioms\n'SunTerminalInterval.roots' does not depend on any axioms\n'SunTerminalInterval.residualIdentities' depends on axioms: [propext, Quot.sound]\n'SunTerminalInterval.representation' depends on axioms: [propext, Quot.sound]\n'SunTerminalInterval.endpoint' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "wall_seconds": 1.787
+    }
+  ],
+  "started_utc": "2026-12-08T05:58:51.829193+00:00",
+  "additional_attempts": [
+    {
+      "description": "Parallel clean rebuild at 05:57 UTC received SIGKILL during concurrent host memory pressure. The kernel and audit below use the output of the successful original compile."
+    }
+  ],
+  "audit_source": "import lemmas.SunTerminalInterval\n#print axioms SunTerminalInterval.modulus\n#print axioms SunTerminalInterval.offset\n#print axioms SunTerminalInterval.roots\n#print axioms SunTerminalInterval.residualIdentities\n#print axioms SunTerminalInterval.representation\n#print axioms SunTerminalInterval.endpoint\n",
+  "axioms": {
+    "SunTerminalInterval.modulus": [],
+    "SunTerminalInterval.offset": [],
+    "SunTerminalInterval.roots": [],
+    "SunTerminalInterval.residualIdentities": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunTerminalInterval.representation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunTerminalInterval.endpoint": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "status": "passed",
+  "finished_utc": "2026-12-08T05:58:59.574907+00:00"
+}
