@@ -1,0 +1,61 @@
+{
+  "kind": "restricted physical examples; local computational replay, not root verification",
+  "source_commit": "2960a69ae9dc4278034005623785f21afb63465e",
+  "source": {
+    "path": "research/lefttosolve/mo-364725/exact-link-descent/check.js",
+    "git_blob": "74136de47881dfdadd0c9ac56511db362ab9f202",
+    "sha256": "5bf7a143fdc7ed67488ab924d4cfd977d89aef5becfccf6e9e44a83e6adbacba"
+  },
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--version"
+      ],
+      "stdout": "v22.16.0\n",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "node",
+        "check.js"
+      ],
+      "stdout_file": "CHECK.json",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "node",
+        "check.js"
+      ],
+      "stdout_file": "CHECK.second.json",
+      "exit": 0
+    },
+    {
+      "argv": [
+        "cmp",
+        "CHECK.json",
+        "CHECK.second.json"
+      ],
+      "exit": 0
+    }
+  ],
+  "output": {
+    "path": "research/lefttosolve/mo-364725/exact-link-descent/CHECK.json",
+    "git_blob": "0a1d4b782b123f04f6a0bc0aca8aaa37e8526aa1",
+    "sha256": "1d1ebec05264fff9c64e9d7c90a09e610b1028e2eb05884c1795fd008dad37d5"
+  },
+  "source_and_stdout_remote_git_blob_match": true,
+  "lean_candidate": {
+    "path": "research/lefttosolve/mo-364725/exact-link-descent/ExactLinkDescent.lean",
+    "git_blob": "28ab1c2ddcda807c27406af9cd702ac7ba991a24",
+    "sha256": "479fb16a726fb92c5bf9a7cc5e6fb2cb754d8276d76ff63217f8ab282a020872",
+    "status": "native compile and direct axiom audit pending",
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "canonical_root_statement_blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62",
+    "canonical_root_solved": false
+  }
+}
