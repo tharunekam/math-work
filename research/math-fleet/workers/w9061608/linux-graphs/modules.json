@@ -108,5 +108,64 @@
       "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e18039",
       "W402.LongestPath.Fixed.LocalCertificate.Capacity.Examples.e40478"
     ]
+  },
+  "ForcedEdges": {
+    "path": "forced-edges/ForcedEdges.lean",
+    "sha": "f9f81ab4c210d582d0e2a6c1a6321a3e72e9a028848488748e6b319ef21b7df1",
+    "needs": [
+      "Capacity"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.minimum_le",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mandatory_edge",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.edge_step",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.mark_step",
+      "W402.LongestPath.Fixed.LocalCertificate.Capacity.short_row"
+    ]
+  },
+  "ForcedWire": {
+    "path": "forced-spanning/ForcedWire.lean",
+    "sha": "9521e73f427aeb7759d503e8e916d8e1edec30b9031dd07eac1d2c445757cbba",
+    "needs": [
+      "ForcedEdges"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.completed"
+    ]
+  },
+  "ForcedTape": {
+    "path": "forced-spanning/ForcedTape.lean",
+    "sha": "19aa714f8dffb7b23712706a2d879e9c1cff8a378105d1053e98980c7e6c4cef",
+    "needs": [
+      "ForcedWire"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Tape.excludes",
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.three_marks_check"
+    ]
+  },
+  "Spanning21": {
+    "path": "forced-spanning/Spanning21.lean",
+    "sha": "0589cab5ea7e40f527ca415db0f36e1ef9e46ae9f1c6dca052645d626c9d2b73",
+    "needs": [
+      "ForcedTape"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Spanning21.root_excluded"
+    ],
+    "seconds": 1800
+  },
+  "StandaloneSpanning21": {
+    "path": "forced-spanning/StandaloneSpanning21.lean",
+    "sha": "7366ef9a446ddd62e13d8f17064cd7f13a1ac414fa17ba27b7929f19a6e36c18",
+    "needs": [
+      "Spanning21"
+    ],
+    "decls": [
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.Spanning21.root_excluded",
+      "W402.LongestPath.Fixed.LocalCertificate.ForcedWire.completed"
+    ],
+    "seconds": 1800,
+    "standalone": true
   }
 }

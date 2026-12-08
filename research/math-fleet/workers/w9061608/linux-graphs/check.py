@@ -22,7 +22,7 @@ def head(path):
 if pins["kernel"] not in version or head(project)!=pins["formal"] or head(project/".lake/packages/mathlib")!=pins["mathlib"]:
     raise ValueError("unexpected Lean, Mathlib or formal-conjectures revision")
 raw = subprocess.check_output([lake,"env","printenv","LEAN_PATH"],cwd=project,text=True).strip()
-env = dict(os.environ,LEAN_PATH=os.pathsep.join([str(modules)]+[str((project/p).resolve()) for p in raw.split(os.pathsep) if p]))
+paths = [str((project/p).resolve()) for p in raw.split(os.pathsep) if p]
 def digest(data):
     return sha256(data).hexdigest()
 def save(name,record):
@@ -41,6 +41,9 @@ def run(label,args,limit):
             "stdout":stdout.decode(errors="replace"),"stderr":stderr.decode(errors="replace")}
 passed={}
 for name,spec in specs.items():
+    modules = out/("standalone" if spec.get("standalone") else "modules")
+    modules.mkdir(exist_ok=True)
+    env = dict(os.environ,LEAN_PATH=os.pathsep.join([str(modules)]+paths))
     if any(not passed.get(dep) for dep in spec["needs"]):
         passed[name]=False
         save(name,{"module":name,"skipped":"dependency did not compile"})
@@ -61,7 +64,7 @@ for name,spec in specs.items():
     (modules/(name+".lean")).write_bytes(src)
     rec={"module":name,"commit":os.environ["GITHUB_SHA"],"lean":version,"mathlib":pins["mathlib"],
          "formal":pins["formal"],"source_sha256":digest(src)}
-    check=run(name,[lean,"-j1","-DwarningAsError=true","-o",name+".olean",name+".lean"],1000 if name=="CapacityExamples" else 600)
+    check=run(name,[lean,"-j1","-DwarningAsError=true","-o",name+".olean",name+".lean"],spec.get("seconds",1000 if name=="CapacityExamples" else 600))
     rec["compile"]=check
     ok=check["exit"]==0 and not check["stdout"] and not check["stderr"]
     if ok:

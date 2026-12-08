@@ -1,4 +1,4 @@
-name: Audit sparse graph predicates and forced spanning degrees on Linux
+name: Audit forced graph degrees and the complete order-21 path certificate on Linux
 on:
   push:
     branches: [research/math-fleet/w9061608]
@@ -10,7 +10,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 155
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -48,6 +48,17 @@ jobs:
           test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
           lean --version
           lake exe cache get Mathlib.Tactic Mathlib.Tactic.Push Mathlib.Combinatorics.SimpleGraph.CycleGraph Mathlib.Combinatorics.SimpleGraph.Copy Mathlib.Data.List.Chain Mathlib.Data.List.Nodup Mathlib.Data.Fintype.Card Mathlib.Data.Nat.Find Mathlib.Data.Finset.Card Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Combinatorics.SimpleGraph.DeleteEdges Mathlib.Data.Set.Card Mathlib.Order.Minimal Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+      - name: Rebuild the 37540-instruction order-21 packet and its Lean module
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          area=harness/research/math-fleet/workers/w9061608/forced-spanning
+          source=reference/research/math-fleet/workers/w402/longest-path/complete
+          node "$area/generate.mjs" "$source" results/span21.json
+          cmp results/span21.json "$area/order21.json"
+          node "$area/emit.mjs" results/span21.json results/Generated21.lean
+          cmp results/Generated21.lean "$area/Spanning21.lean"
       - name: Compile the common sources and finite samples and audit their declarations
         run: python3 -I harness/research/math-fleet/workers/w9061608/linux-graphs/check.py
       - name: Independently verify 430211 candidate edges and all retained exclusions
