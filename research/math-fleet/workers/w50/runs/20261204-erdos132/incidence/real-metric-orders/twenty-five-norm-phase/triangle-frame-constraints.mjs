@@ -25,7 +25,7 @@ function geometry(gear,L,R){
  }return out;}
 function examine(right,maxColours){
  const rows=[];for(const [x,y]of triangle)for(const [u,v]of right)rows.push([-2*x,-2*y,2*u,2*v,-2*(3*x*u+y*v),6*(x*v-y*u),3*x*x+y*y+3*u*u+v*v]);
- const stats={modes:0,partitions:0,consistent:0,frames:0,admissible:0,centerLines:{},slotPatterns:{}};
+ const stats={modes:0,partitions:0,consistent:0,frames:0,admissible:0,centerLines:{},slotPatterns:{},calibratedFiveHuePoses:0};
  for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(mod(a*a+3*b*b)===1)for(let X=0;X<5;X++)for(let Y=0;Y<5;Y++)if(X||Y){
   stats.modes++;const code=frequencies({a,b,X,Y},rows),spaces=new Map();
   partitions(code,maxColours,tag=>{stats.partitions++;const equalities=rows.flatMap((r,i)=>tag[i]===i?[]:[r.map((v,j)=>v-rows[tag[i]][j])]);
@@ -44,6 +44,23 @@ function examine(right,maxColours){
     stats.centerLines[locus]=(stats.centerLines[locus]||0)+1;
     if(right.length===3&&!["[[0,1,0]]","[[3,-1,0]]","[[3,1,0]]"].includes(locus))throw Error("unknown centroid direction");
     if(right.length===4){const U=mod(a*X+3*b*Y),V=mod(-b*X+a*Y),h=mod(U*U+3*V*V),key=h+":"+(U&&V?"off":"axial");
+     if(h===2||h===3){
+      const rx=pose.rows.find(r=>r[0]!==0),ry=pose.rows.find(r=>r[1]!==0);
+      if(!rx||!ry||rx[1]||ry[0])throw Error("undetermined calibrated displacement");
+      const [A,B,d,lx,ly,kx,ky]=[pose.A,pose.B,pose.den,rx[0],ry[1],rx[2],ry[2]].map(BigInt);
+      const scale=3n*d*lx*ly;
+      const translationX=d*ly*(lx-3n*kx),translationY=-3n*d*lx*ky;
+      const values=new Set();
+      for(const [x,y]of triangle)for(const [u,v]of rhombus){
+        const X=translationX+3n*lx*ly*(A*BigInt(u)-B*BigInt(v))-scale*BigInt(x);
+        const Y=translationY+3n*lx*ly*(3n*B*BigInt(u)+A*BigInt(v))-scale*BigInt(y);
+        const numerator=25n*(3n*X*X+Y*Y),denominator=4n*scale*scale;
+        if(numerator%denominator)throw Error("unexpected calibrated rational value");
+        values.add(Number(numerator/denominator));
+      }
+      if([...values].sort((x,y)=>x-y).join(",")!=="4,9,19,39,49")throw Error("unexpected calibrated spectrum: "+[...values]);
+      stats.calibratedFiveHuePoses++;
+     }
      stats.slotPatterns[key]??=[];
      for(const tag of tags){
       const histogram=[0,0,0,0,0];for(const j of new Set(tag))histogram[code[j]]++;
