@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "module": "WitegRankScan",
+  "source_sha256": "0899ffd0a8f623d788a06e48ec28bbbf3fa92944c2246e12965a38cb3be047aa",
+  "source_blob": "eb4292f2061810279ea28869aeb1edbc57ba1131",
+  "environment": "Official Lean 4.33.1 compiler and libraries. The working directory is first on LEAN_PATH. Dependency sources use the same compiler.",
+  "started_at": "2026-12-08T06:23:46.838939+00:00",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 14.53
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegRankScan.olean",
+        "WitegRankScan.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 2.34
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegRankScanAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegRankScan.rank_succ' depends on axioms: [propext]\n'WitegRankScan.append' depends on axioms: [propext]\n'WitegRankScan.sound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.14
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegRankScan"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegRankScan\n",
+      "stderr": "",
+      "seconds": 62.0
+    }
+  ],
+  "audit_input": "module\nprelude\npublic import WitegRankScan\n#print axioms WitegRankScan.rank_succ\n#print axioms WitegRankScan.append\n#print axioms WitegRankScan.sound\n",
+  "olean_bytes": 40440,
+  "complete_replay": true
+}

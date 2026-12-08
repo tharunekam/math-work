@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "module": "WitegTreeTraversal",
+  "source_sha256": "ce1259379e3faca5b1ab340cde786e7db256594d546e909cac470c9d18fee983",
+  "source_blob": "67d020e4f37e4bd87b8d7a28d517a8118fb3902f",
+  "environment": "Official Lean 4.33.1 compiler and libraries. The working directory is first on LEAN_PATH. Dependency sources use the same compiler.",
+  "started_at": "2026-12-08T06:27:14.138027+00:00",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 45.87
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegTreeTraversal.olean",
+        "WitegTreeTraversal.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 3.01
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegTreeTraversalAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegTreeTraversal.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.84
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegTreeTraversal"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegTreeTraversal\n",
+      "stderr": "",
+      "seconds": 4.04
+    }
+  ],
+  "audit_input": "module\nprelude\npublic import WitegTreeTraversal\n#print axioms WitegTreeTraversal.excludes\n",
+  "olean_bytes": 167768,
+  "complete_replay": true
+}

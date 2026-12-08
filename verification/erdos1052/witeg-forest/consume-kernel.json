@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "module": "WitegTagConsume",
+  "source_sha256": "6be1a9c24db15e274bf0eb31b9eaf3c942139c07f3672b93008c8b18de6e9451",
+  "source_blob": "67c672d85b24d42903c617381219f7d0b23ed2cb",
+  "environment": "Official Lean 4.33.1 compiler and libraries. The working directory is first on LEAN_PATH. Dependency sources use the same compiler.",
+  "started_at": "2026-12-08T06:28:07.908040+00:00",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.49
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegTagConsume.olean",
+        "WitegTagConsume.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.81
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegTagConsumeAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegTagConsume.consume_exact' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.56
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegTagConsume"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegTagConsume\n",
+      "stderr": "",
+      "seconds": 2.51
+    }
+  ],
+  "audit_input": "module\nprelude\npublic import WitegTagConsume\n#print axioms WitegTagConsume.consume_exact\n",
+  "olean_bytes": 19512,
+  "complete_replay": true
+}

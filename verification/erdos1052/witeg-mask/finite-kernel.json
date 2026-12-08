@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "module": "WitegMaskTables",
+  "source_sha256": "1ff8890350ebb2413c916336c5ff80c529d98bf208e6af5899650b0837956f89",
+  "source_blob": "7644f53feb23d567088a3b5d479a5ebb1650d7e2",
+  "environment": "Official Lean 4.33.1 compiler and libraries. The working directory is first on LEAN_PATH. Dependency sources use the same compiler.",
+  "started_at": "2026-12-08T06:30:15.336715+00:00",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.06
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "WitegMaskTables.olean",
+        "WitegMaskTables.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 9.33
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegMaskTablesAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegMaskTables.mask_eq_kept' depends on axioms: [propext, Quot.sound]\n'WitegMaskTables.surviving_bit' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.18
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegMaskTables"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegMaskTables\n",
+      "stderr": "",
+      "seconds": 12.9
+    }
+  ],
+  "audit_input": "module\nprelude\npublic import WitegMaskTables\n#print axioms WitegMaskTables.mask_eq_kept\n#print axioms WitegMaskTables.surviving_bit\n",
+  "olean_bytes": 23776,
+  "complete_replay": true
+}
