@@ -812,6 +812,158 @@ theorem two_oriented_rigidity {r s : ℝ} {u v : Fin 2 → Point}
     unfold squareDist
     nlinarith
 
+
+private theorem two_coordinate_rigidity (S : Finset Point) (Pmem : leftPin ∈ S) (Qmem : rightPin ∈ S)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, squareDist p q ≤ 1) (r s : ℝ)
+    (a : (Fin 2 × Bool) ↪ Point) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ leftPin ∧ a k ≠ rightPin) (pal : ∀ k, Palette r s (a k))
+    (edge : ∀ i, squareDist (a (i,false)) (a (i,true)) = 1) :
+    r+s=1 ∧ ∀ i, a (i,false) + a (i,true) = 0 := by
+  have L (k) := diam (a k) (inside k) leftPin Pmem
+  have R (k) := diam (a k) (inside k) rightPin Qmem
+  have x (k) := interior (pins k).1 (pins k).2 (L k) (R k)
+  have orient : ∀ i, ∃ b : Bool, 0 < (a (i,b)).2 ∧ (a (i,!b)).2 < 0 := by
+    intro i
+    rcases opposite_ordinates (x (i,false)) (x (i,true))
+      (L (i,false)) (R (i,false)) (L (i,true)) (R (i,true)) (edge i) with h|h
+    · exact ⟨false,h.1,h.2⟩
+    · exact ⟨true,h.2,h.1⟩
+  choose b upper lower using orient
+  let u : Fin 2 → Point := fun i => a (i,b i)
+  let v : Fin 2 → Point := fun i => turn (a (i,!(b i)))
+  have oriented : r+s=1 ∧ ∀ i, u i = v i := by
+    apply two_oriented_rigidity (u := u) (v := v) (r := r) (s := s)
+    · exact fun i j h => congrArg Prod.fst (a.injective h)
+    · exact fun i j h => congrArg Prod.fst (a.injective (turn_injective h))
+    · exact upper
+    · exact fun i => neg_pos.mpr (lower i)
+    · exact fun i => x (i,b i)
+    · intro i
+      have bounds := x (i,!(b i))
+      change -1/2 < -(a (i,!(b i))).1 ∧ -(a (i,!(b i))).1 < 1/2
+      constructor <;> linarith [bounds.1,bounds.2]
+    · exact fun i => pal (i,b i)
+    · exact fun i => palette_turn (pal (i,!(b i)))
+    · intro i
+      change sumSq (a (i,b i)) (turn (a (i,!(b i)))) = 1
+      rw [sumSq_turn]
+      cases h : b i with
+      | false => exact edge i
+      | true => exact (squareDist_comm _ _).trans (edge i)
+    · intro i j
+      change sumSq (a (i,b i)) (turn (a (j,!(b j)))) ≤ 1
+      rw [sumSq_turn]
+      exact diam _ (inside _) _ (inside _)
+  refine ⟨oriented.1,?_⟩
+  intro i
+  have e := oriented.2 i
+  change a (i,b i) = -a (i,!(b i)) at e
+  cases h : b i with
+  | false =>
+    have hEq : a (i,false) = -a (i,true) := by simpa only [h] using e
+    exact eq_neg_iff_add_eq_zero.mp hEq
+  | true =>
+    have hEq : a (i,true) = -a (i,false) := by simpa only [h] using e
+    exact (add_comm _ _).trans (eq_neg_iff_add_eq_zero.mp hEq)
+
+private def adapt (p q : Point) (d : ℝ) (x : Point) : Point :=
+  (((x.1-p.1)*(q.1-p.1)+(x.2-p.2)*(q.2-p.2))/d - 1/2,
+   ((q.1-p.1)*(x.2-p.2)-(q.2-p.2)*(x.1-p.1))/d)
+
+private theorem adapt_square {d : ℝ} (d0 : d ≠ 0) (p q x y : Point) :
+    squareDist (adapt p q d x) (adapt p q d y) * d^2 =
+      squareDist p q * squareDist x y := by
+  dsimp [squareDist,adapt]
+  field_simp [d0] <;> ring
+
+private theorem adapt_left (p q : Point) (d : ℝ) : adapt p q d p = leftPin := by
+  apply Prod.ext <;> simp [adapt,leftPin] <;> ring
+
+private theorem adapt_reflect {p q : Point} {d : ℝ} (d0 : d ≠ 0)
+    (len : squareDist p q = d) (y : Point) :
+    adapt p q d (p+q-y) = -adapt p q d y := by
+  unfold squareDist at len
+  apply Prod.ext
+  · dsimp [adapt]
+    field_simp [d0] <;> nlinarith only [len]
+  · dsimp [adapt]
+    field_simp [d0] <;> ring
+
+private theorem adapt_right {p q : Point} {d : ℝ} (d0 : d ≠ 0) (len : squareDist p q = d) :
+    adapt p q d q = rightPin := by
+  have h := adapt_reflect d0 len p
+  rw [add_sub_cancel_left,adapt_left] at h
+  exact h.trans (by apply Prod.ext <;> norm_num [leftPin,rightPin])
+
+
+/-- In the original Euclidean coordinates, any two disjoint further diameters in a common
+    two-radius observer bank share the midpoint of the pins. For ordinary spoke distances,
+    the sum of the two squared radii is the squared diameter of the set. -/
+theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q) (r s : ℝ)
+    (a : (Fin 2 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
+      (dist (a k) Q = r ∨ dist (a k) Q = s))
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q) :
+    r^2+s^2=dist P Q^2 ∧ ∀ i, a (i,false) + a (i,true) = P+Q := by
+  classical
+  let d := dist P Q ^ 2
+  have hd : 0 < d := pow_pos (dist_pos.mpr distinct) 2
+  have len : squareDist (xy P) (xy Q) = d := squareDist_xy P Q
+  let f := fun x : Plane => adapt (xy P) (xy Q) d (xy x)
+  have measure (x y : Plane) : squareDist (f x) (f y) = dist x y^2/d := by
+    have eq := adapt_square hd.ne' (xy P) (xy Q) (xy x) (xy y)
+    rw [len,squareDist_xy] at eq
+    change squareDist (f x) (f y)*d^2 = d*dist x y^2 at eq
+    apply (eq_div_iff hd.ne').mpr
+    apply mul_right_cancel₀ hd.ne'
+    nlinarith only [eq]
+  have inj : Function.Injective f := by
+    intro x y h
+    have eq := measure x y
+    rw [h] at eq
+    have z : dist x y^2/d = 0 := by simpa [squareDist] using eq.symm
+    have zz := (div_eq_iff hd.ne').mp z
+    exact dist_eq_zero.mp (by simpa using zz)
+  have fp : f P = leftPin := adapt_left _ _ _
+  have fq : f Q = rightPin := adapt_right hd.ne' len
+  let T := S.image f
+  let A : (Fin 2 × Bool) ↪ Point := a.trans ⟨f,inj⟩
+  have mem {x : Plane} (hx : x ∈ S) : f x ∈ T := Finset.mem_image.mpr ⟨x,hx,rfl⟩
+  have choices {x : ℝ} (h : x = r ∨ x = s) : x^2/d = r^2/d ∨ x^2/d = s^2/d :=
+    h.imp (congrArg (fun z : ℝ => z^2/d)) (congrArg (fun z : ℝ => z^2/d))
+  have oriented : r^2/d + s^2/d = 1 ∧ ∀ i, A (i,false) + A (i,true) = 0 := by
+    refine two_coordinate_rigidity T (fp ▸ mem Pmem) (fq ▸ mem Qmem) ?_
+      (r^2/d) (s^2/d) A (fun k => mem (inside k)) ?_ ?_ ?_
+    · intro p hp q hq
+      obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hp
+      obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hq
+      rw [measure]
+      exact (div_le_one hd).mpr (sq_monotone dist_nonneg (diam x hx y hy))
+    · exact fun k => ⟨fun h => (pins k).1 (inj (h.trans fp.symm)),
+        fun h => (pins k).2 (inj (h.trans fq.symm))⟩
+    · intro k
+      change Palette (r^2/d) (s^2/d) (f (a k))
+      unfold Palette
+      simp only [← fp,← fq,measure]
+      exact ⟨choices (pal k).1,choices (pal k).2⟩
+    · intro i
+      change squareDist (f (a (i,false))) (f (a (i,true))) = 1
+      rw [measure,edge i]
+      exact div_self hd.ne'
+  constructor
+  · have h := oriented.1
+    rw [← add_div] at h
+    have eq := (div_eq_iff hd.ne').mp h
+    simpa using eq
+  · intro i
+    have eq : f (a (i,false)) = -f (a (i,true)) := eq_neg_iff_add_eq_zero.mpr (oriented.2 i)
+    have opposite : f (P+Q-a (i,true)) = -f (a (i,true)) :=
+      adapt_reflect hd.ne' len (xy (a (i,true)))
+    exact eq_sub_iff_add_eq.mp (inj (eq.trans opposite.symm))
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -824,5 +976,6 @@ theorem two_oriented_rigidity {r s : ℝ} {u v : Fin 2 → Point}
 #print axioms common_midpoint_of_opposite_cross_distances
 #print axioms common_midpoint_of_diametral_cross_distances
 #print axioms two_oriented_rigidity
+#print axioms two_at_diameter_pins
 
 end Erdos132.TwoRadiusDiameterObservers
