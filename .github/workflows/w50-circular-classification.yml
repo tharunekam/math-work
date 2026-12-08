@@ -16,6 +16,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_seven_chords.js
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_angular_charts.js
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/eight-angular-charts.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/check_eight_angular_nullspaces.py
 permissions:
   contents: read
 jobs:
@@ -50,3 +51,25 @@ jobs:
         with:
           name: w50-circular-eight-distance-exact
           path: ${{ runner.temp }}/circular-eight-distance-grade.log
+  angular-nullspaces:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Reconstruct every angular section from its exact integer nullspaces
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            git rev-parse HEAD
+            python3 --version
+            python3 check_eight_angular_nullspaces.py
+          } | tee "$RUNNER_TEMP/eight-angular-nullspaces.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-eight-pin-integer-nullspaces
+          path: ${{ runner.temp }}/eight-angular-nullspaces.log
