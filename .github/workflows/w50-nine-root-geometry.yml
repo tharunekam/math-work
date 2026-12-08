@@ -1,0 +1,129 @@
+name: Check the squared spectra, circumcenters and diameter bounds for nine-site cores
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenNine*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenRoot5524Spokes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/5524-native-sources.json
+      - .github/workflows/w50-nine-root-geometry.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_physical_eleven.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/BalancedDiameter.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineCoreSpokes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineCoreSpectra.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineRhombus.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CircumcenterSpokes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/StarRuleGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PhysicalStarRules.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-nine-root-geometry-5524
+  cancel-in-progress: false
+jobs:
+  lean:
+    runs-on: macos-15
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - name: Read the theorem sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 62f5fe32212cfb572c9f28538ea276e32c8a0764
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read original reflected-colour and finite spectrum definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          path: peer
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
+      - name: Read own canonical geometric proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: bridge
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the native kernel and exact Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | shasum -a 256 -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check each declaration against the original problem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../results OMAStatements
+          test "$(git hash-object ../upstream/statements/erdos-132.lean)" = dbd51d6176978b2a6a89be618e5deb0843295f57
+          git -C ../evidence rev-parse HEAD > ../results/research-commit.txt
+          git -C ../upstream rev-parse HEAD > ../results/upstream-commit.txt
+          git rev-parse HEAD > ../results/formal-library-commit.txt
+          lean --version | tee ../results/kernel.txt
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lake env lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          python3 - <<'PY'
+          import json, shutil, subprocess
+          from pathlib import Path
+          root = Path('research/math-fleet/workers/w50/runs/20261204-erdos132/')
+          local = Path('../bridge') / root
+          spec = json.loads((local / 'certificates/eleven-core/5524-native-sources.json').read_text())
+          work = Path('../sources').resolve()
+          (work/'finite').mkdir(parents=True)
+          for checkout, key, rev in [('evidence','original',spec['base']),('peer','external',spec['peer'])]:
+              repo = Path('..') / checkout
+              assert subprocess.check_output(['git','rev-parse','HEAD'],cwd=repo,text=True).strip() == rev
+              for module, name in spec[key].items():
+                  shutil.copyfile(repo/root/name, work/'finite'/(module+'.lean'))
+          for module in spec['own']:
+              name = module + '.lean'
+              shutil.copyfile(local/'certificates/integration'/name, work/'finite'/name)
+          shutil.copytree(Path('../evidence')/root/'checks', work/'checks')
+          PY
+          git -C ../bridge rev-parse HEAD > ../results/candidate-commit.txt
+          lake env python3 ../sources/checks/check_physical_eleven.py ../sources ../sources ../results ElevenNineCircumradius ElevenNineSpokeCap ElevenNineSpokeFrequency ElevenRoot5524Spokes
+          grep -F "'Erdos132.ElevenNineCircumradius.excluded_5524' depends on axioms:" ../results/ElevenRoot5524Spokes.log
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nine-root-5524-spokes-kernel
+          path: results/
+          if-no-files-found: error
