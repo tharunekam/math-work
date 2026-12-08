@@ -84,25 +84,29 @@ export function multiOffset(indices, selected=offsets, trialLimit=997) {
     for(const k of pool) {
       const p=278460n*BigInt(k)+1n, r=Number(p%BigInt(m));
       if(!r) {next.push(k);continue;}
-      const n=55692/u*k+c/u;
-      if(!Number.isSafeInteger(n) || BigInt(5*u)*BigInt(n)!==p+BigInt(m)) throw Error('unsafe quotient');
-      const residues=new Map([[1,1]]);
-      let D=1, how='fixed', witness=choose(r,1), rem=n;
+      const N=(p+BigInt(m))/BigInt(5*u), RADIX=67108864n;
+      if(N*BigInt(5*u)!==p+BigInt(m)) throw Error('inexact quotient');
+      let high=Number(N/RADIX),low=Number(N%RADIX);
+      if(!Number.isSafeInteger(high)) throw Error('large integer limb');
+      const residues=new Map([[1,1n]]);
+      let D=1n, how='fixed', witness=choose(r,1);
       for(const q of primes) {
         if(witness)break;
-        while(rem%q===0 && !witness) {
-          rem/=q;
+        while(!witness) {
+          const residue=(high%q)*67108864+low;
+          if(residue%q)break;
+          high=Math.floor(high/q);low=residue/q;
           for(const [a,d] of [...residues]) {
-            const dm=d*q,b=a*(q%m)%m;
+            const dm=d*BigInt(q),b=a*(q%m)%m;
             if(!residues.has(b)) {const first=choose(r,b);
-              if(first) {D=dm;witness=first;how=d===1?'prime':'product';break;}
+              if(first) {D=dm;witness=first;how=d===1n?'prime':'product';break;}
               residues.set(b,dm);
             }
           }
         }
       }
       if(!witness) {next.push(k);continue;}
-      const bigD=BigInt(D),N=BigInt(n), X=BigInt(u)*N,M=BigInt(m), E=N/bigD;
+      const bigD=D, X=BigInt(u)*N,M=BigInt(m), E=N/bigD;
       const values=[1n,bigD,E,N].flatMap(v=>divs.map(t=>BigInt(t)*v));
       const [i,j,weighted]=witness,a=values[i],b=values[j];
       if(N!==bigD*E || X%a || X%b || p>=5n*X || 5n*X>3n*p || (5n*X-p)!==M ||
