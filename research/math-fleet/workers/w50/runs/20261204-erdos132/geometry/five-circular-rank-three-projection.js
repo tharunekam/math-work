@@ -1,0 +1,30 @@
+'use strict';
+const {gg,cyclo,pg,modp,pp,pm}=require('./six-higher-eight-pin-curve-sieve.js');
+const {diffZ,prodZ,primitiveMat,atZ}=require('./six-higher-model-nine-projection.js');
+const {gcdV}=require('./six-higher-model-one-reflected-spokes.js');
+const {divRows}=require('./six-higher-model-three-step-projection.js');
+function rankThreeAlgebra(K){const enc=(a,b,c)=>a*65536+b*256+c,dec=k=>[Math.floor(k/65536),Math.floor(k/256)%256,k%256];
+ const packed=t=>{if(!t.size)return new Map();const rows=[...t].map(([k,v])=>[...K.unpack(k),v]),lo=[0,1,2].map(j=>Math.min(...rows.map(q=>q[j])));return new Map(rows.map(([a,b,c,v])=>[enc(a-lo[0],b-lo[1],c-lo[2]),v]));};
+ function quot(p,d){const r=new Map(p),m=Math.max(...d.keys()),[a,b,c]=dec(m),out=new Map();while(r.size){const k=Math.max(...r.keys()),[x,y,z]=dec(k);if(x<a||y<b||z<c||r.get(k)%d.get(m))return null;const shift=k-m,q=r.get(k)/d.get(m);out.set(shift,q);
+ for(const [i,v] of d){const z=i+shift,t=(r.get(z)||0)-v*q;if(t)r.set(z,t);else r.delete(z);}}return out;}
+ const D=new Map(),take=v=>{const g=v.reduce(gg,0);if(!g)return;const h=v.find(x=>x)>0?1:-1,a=v.map(x=>x*h/g);for(let d=1;d<=g;d++)if(g%d===0){const k=[...a,d].join();if(D.has(k))continue;const q=new Map();for(const [i,c] of cyclo(d).entries())if(c)q.set(enc(...a.map(x=>x*i)),c);D.set(k,packed(q));}};
+ for(let i=0;i<K.labels.length;i++){take(K.labels[i]);for(let j=0;j<i;j++)for(const s of [1,-1])take(K.labels[i].map((x,k)=>x+s*K.labels[j][k]));}
+ function sat(t){let p=packed(t);if(!p.size)return [];for(const d of D.values())for(;;){const q=quot(p,d);if(q===null)break;p=q;}const rows=[];for(const [k,v] of p){const [i,j,h]=dec(k);while(rows.length<=h)rows.push([]);while(rows[h].length<=j)rows[h].push([]);while(rows[h][j].length<=i)rows[h][j].push(0n);rows[h][j][i]=BigInt(v);}return rows;}
+ const base=[];for(const d of D.values()){const a=[];if([...d.keys()].some(k=>dec(k)[2]!==0))continue;for(const [key,v] of d){const [x,y]=dec(key);while(a.length<=y)a.push([]);while(a[y].length<=x)a[y].push(0n);a[y][x]=BigInt(v);}if(a.length>1)base.push(a);}return {sat,base};}
+const btrim=p=>{while(p.length&&!p.at(-1).length)p.pop();return p;};
+function bsum(a,b,sign=1n){return btrim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>diffZ(a[i]||[],(b[i]||[]).map(t=>-sign*t))));}
+function bmul(a,b){if(!a.length||!b.length)return [];const p=Array.from({length:a.length+b.length-1},()=>[]);for(let i=0;i<a.length;i++)if(a[i].length)for(let j=0;j<b.length;j++)if(b[j].length)p[i+j]=diffZ(p[i+j],prodZ(a[i],b[j]).map(x=>-x));return btrim(p);}
+function bresult(a,b){if(!a.length||!b.length)return [];const m=a.length-1,n=b.length-1,N=m+n;if(!m&&!n)throw Error('two scalar conditions');const rows=[];for(const [z,c] of [[a,n],[b,m]])for(let j=0;j<c;j++){const p=Array.from({length:N},()=>[]);for(let i=0;i<z.length;i++)p[j+i]=z[i];rows.push(p);}
+ let layer=new Map([[0,[[1n]]]]);for(const row of rows){const next=new Map();for(const [mask,c] of layer)for(let i=0;i<N;i++){if(mask>>i&1||!row[i].length)continue;let sign=1n;for(let t=mask>>(i+1);t;t&=t-1)sign=-sign;const k=mask|(1<<i);next.set(k,bsum(next.get(k)||[],bmul(c,row[i]),sign));}layer=next;}return layer.get((1<<N)-1)||[];}
+const trim=p=>{while(p.length&&!p.at(-1))p.pop();return p;};
+function modResult(a,b){if(!a.length||!b.length)return [];const m=a.length-1,n=b.length-1,N=m+n;if(!m&&!n)throw Error('scalar resultant');const rows=[];for(const [z,c] of [[a,n],[b,m]])for(let j=0;j<c;j++){const q=Array.from({length:N},()=>[]);for(let i=0;i<z.length;i++)q[i+j]=z[i];rows.push(q);}
+ let layer=new Map([[0,[1]]]);for(const row of rows){const next=new Map();for(const [mask,s] of layer)for(let i=0;i<N;i++){if(mask>>i&1||!row[i].length)continue;let sign=1;for(let t=mask>>(i+1);t;t&=t-1)sign=-sign;const k=mask|(1<<i);next.set(k,pp(next.get(k)||[],pm(s,row[i]),sign));}layer=next;}return layer.get((1<<N)-1)||[];}
+function curveWords(K,alg,word){const z=K.build(word);if(!z.off.size)return {word,curves:[]};const a=alg.sat(z.r1),b=alg.sat(z.r2);
+ const clear=p=>{while(p.length&&!p[0].length)p=p.slice(1);for(const disc of alg.base)while(p.length>=disc.length){const q=divRows(p,disc);if(q===null)break;p=q;}return p.length>1?primitiveMat(p).rows:p.length?[[1n]]:[];};
+ const evalp=(g,x)=>trim(g.map(p=>modp(Number(atZ(p,BigInt(x))%65521n)))),gcd=(u,v)=>{if(!u.length)return v;if(!v.length)return u;for(const s of [37,41]){const U=evalp(u,s),V=evalp(v,s);if((U.length===u.length||V.length===v.length)&&pg(U,V).length===1)return [[1n]];}return gcdV(u,v);};
+ const base=[];if(a.length===1)base.push(clear(a[0]));if(b.length===1)base.push(clear(b[0]));if(a.length>1&&b.length>1)base.push(clear(bresult(a,b)));let H=base.reduce(gcd,[]);if(H.length===1)return {word,curves:[]};if(!a.length&&!b.length)return {word,wild:true};
+ const x=[37,41,43,47,53].find(s=>H.length>1&&evalp(H,s).length===H.length),U=x===undefined?[]:evalp(H,x),am=a.map(g=>evalp(g,x||37)),bm=b.map(g=>evalp(g,x||37));
+ const out=new Map();for(const cc of z.extra){const c=alg.sat(cc);if(U.length>1){const cm=c.map(g=>evalp(g,x));let k=U;if(c.length===1)k=pg(k,cm[0]);if(k.length>1&&c.length>1&&a.length>1)k=pg(k,modResult(am,cm));if(k.length>1&&c.length>1&&b.length>1)k=pg(k,modResult(bm,cm));if(k.length===1)continue;}
+ let g=H;if(c.length===1)g=gcd(g,clear(c[0]));if(g.length!==1&&c.length>1&&a.length>1)g=gcd(g,clear(bresult(a,c)));if(g.length!==1&&c.length>1&&b.length>1)g=gcd(g,clear(bresult(b,c)));if(!g.length)return {word,wild:true};if(g.length>1){const h=g.map(p=>p.map(String));out.set(JSON.stringify(h),h);}}return {word,curves:[...out.values()]};}
+module.exports={rankThreeAlgebra,curveWords,bresult,modResult};
+if(require.main===module){const K=require('./five-circular-eight-three-observers.js').rankThreeObservers(),A=rankThreeAlgebra(K),i=Number(process.argv[2]);console.log(JSON.stringify(curveWords(K,A,K.records[i])));}
