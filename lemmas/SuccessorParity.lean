@@ -12,11 +12,10 @@ theorem decompose (m : ℕ) :
     2 ^ m.factorization 2 * 53 ^ m.factorization 53 * ordinaryPart m = m := by
   have h53 : (ordCompl[2] m).factorization 53 = m.factorization 53 := by
     rw [Nat.factorization_ordCompl, Finsupp.erase_ne (by decide : (53 : ℕ) ≠ 2)]
-  have step := Nat.ordProj_mul_ordCompl_eq_self (ordCompl[2] m) 53
-  rw [h53] at step
-  rw [Nat.mul_assoc]
-  change 2 ^ m.factorization 2 * (53 ^ m.factorization 53 * ordCompl[53] (ordCompl[2] m)) = m
-  rw [step, Nat.ordProj_mul_ordCompl_eq_self]
+  rw [Nat.mul_assoc, ← h53]
+  change 2 ^ m.factorization 2 *
+    (ordProj[53] (ordCompl[2] m) * ordCompl[53] (ordCompl[2] m)) = m
+  rw [Nat.ordProj_mul_ordCompl_eq_self, Nat.ordProj_mul_ordCompl_eq_self]
 
 theorem ordinaryPart_dvd (m : ℕ) : ordinaryPart m ∣ m :=
   (Nat.ordCompl_dvd (ordCompl[2] m) 53).trans (Nat.ordCompl_dvd m 2)
