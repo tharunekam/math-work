@@ -1,0 +1,46 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "CertifiedSeedBudget.lean": "c999ba435fe7175ac79c94ef6024cad007543c8288e5c6c32559ecf1987836fd",
+    "CertifiedSeedBudget.olean": "dd45aa6d467611027d1fc975a7bb1e023890816d13a3d010ccdc8d6d78965406",
+    "SeedQuadraticClass.lean": "eb0ceb8895545770429aa52d94e079b8d9ba680cd6bca3c330782cd1866e7a6a",
+    "SeedQuadraticClass.olean": "110b2fa23f6babc96440b49432e0ae812d3d6e4026950e926a603796da2f8992",
+    "SeedClassParity.lean": "4c4d1d579ee59171af702abd5874a5b11a25ded53fde5bcda0e6e14986a7e946",
+    "SeedClassParity.olean": "9a1361040c47d9f7303afa87bad8ffcd65d87b28d2f0660a0712cb0df9d651fa"
+  },
+  "scope": "Ordinary independent kernel rechecks of three previously compiled modules, plus axiom inspection of all five public theorems.",
+  "commands": [
+    {
+      "command": "leanchecker CertifiedSeedBudget",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_shared_lock": 19.63
+    },
+    {
+      "command": "leanchecker SeedQuadraticClass",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_shared_lock": 11.37
+    },
+    {
+      "command": "leanchecker SeedClassParity",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_including_shared_lock": 8.48
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/SeedCertifiedAuxiliaryAudit.lean",
+      "exit_code": 0,
+      "stdout": "'CertifiedSeedBudget.outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedQuadraticClass.odd_count' depends on axioms: [propext, Quot.sound]\n'SeedQuadraticClass.no_square' depends on axioms: [propext]\n'SeedClassParity.parity' depends on axioms: [propext, Quot.sound]\n'SeedClassParity.few_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_including_shared_lock": 7.3
+    }
+  ],
+  "audit_sources": {
+    "check-only/SeedCertifiedAuxiliaryAudit.lean": "import CertifiedSeedBudget\nimport SeedQuadraticClass\nimport SeedClassParity\n#print axioms CertifiedSeedBudget.outside\n#print axioms SeedQuadraticClass.odd_count\n#print axioms SeedQuadraticClass.no_square\n#print axioms SeedClassParity.parity\n#print axioms SeedClassParity.few_rows\n"
+  }
+}
