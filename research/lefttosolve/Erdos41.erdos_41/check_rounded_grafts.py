@@ -21,6 +21,13 @@ TARGETS = (
 def numerical():
     problem = Path(__file__).resolve().parent
     source = ['rounded_graft_certificate.py', 'exact_rounded_graft.js']
+    # Retain successful immutable independent numeric receipts; only rerun on source changes.
+    hashes = {n: hashlib.sha256((problem / n).read_bytes()).hexdigest() for n in source}
+    for old_receipt in sorted(RECEIPTS.glob('rounded-graft-number-check-*.json')):
+        old = json.loads(old_receipt.read_text())
+        if old.get('all_passed') is True and old.get('sha256') == hashes:
+            print(f'Reusing verified numeric receipt {old_receipt.name}')
+            return
     cmd = [sys.executable, 'rounded_graft_certificate.py']
     proc = subprocess.run(cmd, cwd=problem, text=True, capture_output=True)
     receipt = {'source_commit': os.environ['GITHUB_SHA'], 'command': cmd,
