@@ -1,0 +1,57 @@
+name: Check the rational capacity of the Erdos 1052 search
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/WitegFraction.lean'
+      - 'lemmas/WitegFiniteAbundance.lean'
+      - 'lemmas/WitegDonorFilter.lean'
+      - 'lemmas/WitegSlabJump.lean'
+      - 'lemmas/WitegTreeTraversal.lean'
+      - 'lemmas/WitegTagConsume.lean'
+      - 'lemmas/WitegForest.lean'
+      - 'lemmas/WitegSixSlabFloor.lean'
+      - 'lemmas/WitegCapacityIndex.lean'
+      - 'lemmas/WitegCapacityForm.lean'
+      - 'lemmas/WitegFractionProof.lean'
+      - 'lemmas/WitegFractionRat.lean'
+      - 'lemmas/TagCancellation.lean'
+      - 'lemmas/WitegRefinedTagMass.lean'
+      - 'lemmas/WitegCapacityValue.lean'
+      - 'lemmas/WitegResidualDonors.lean'
+      - 'lemmas/WitegLeastDonor.lean'
+      - 'lemmas/WitegAllocatedMass.lean'
+      - 'lemmas/WitegCapacityBound.lean'
+      - 'lemmas/WitegTerminalProduct.lean'
+      - 'lemmas/WitegBaseValue.lean'
+      - 'lemmas/WitegTailFraction.lean'
+      - 'verification/erdos1052/witeg-forest/check_capacity.py'
+      - '.github/workflows/erdos1052-h3-forest-capacity.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos1052-forest-capacity-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fSL --retry 3 -o "$RUNNER_TEMP/lean.tar.zst" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          tar --use-compress-program=unzstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and independently replay the capacity proof modules
+        run: python3 verification/erdos1052/witeg-forest/check_capacity.py lemmas "$RUNNER_TEMP/forest-check"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: forest-capacity-receipt
+          path: ${{ runner.temp }}/forest-check/capacity-replay.json
