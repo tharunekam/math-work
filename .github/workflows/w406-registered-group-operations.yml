@@ -1,0 +1,65 @@
+name: Hand the original four checked W406 files to their single existing publisher
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w406-registered-group-operations.yml]
+permissions:
+  contents: write
+jobs:
+  group-handoff:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - name: Preserve the original Git bytes at checkout
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-released-50488-47887/w406-four-operations.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: packet
+          ref: 3abf5a8853e32807c6d316df92536061367705d8
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-released-50488-47887/w406-four-file-checked-handoff.json
+            /verification/oma-publication/evidence/20261208-released-50488-47887/w406-original-publisher.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: planner
+          ref: b40fd17f19a1ee476bbe1085d8d5425e234ffd33
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.json
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.json
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.json
+            /verification/oma-publication/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: registry
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/agent-operations/CONTROL.json
+      - name: Run the canonical compare-and-swap planner against the receipt-pinned group
+        run: python -I -X utf8 evidence/verification/oma-publication/evidence/20261208-released-50488-47887/w406-four-operations.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-original-four-operations-checkpoint
+          path: observed/
+          if-no-files-found: warn
+          retention-days: 30
