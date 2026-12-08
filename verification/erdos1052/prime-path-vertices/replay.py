@@ -14,7 +14,8 @@ ROOT = HERE.parents[2]
 MODULES = (
     "UnarySupplierPath", "BranchPathGain", "BranchMultiplierInterval", "BranchPathTail",
     "PrimePathBarrier", "PrimePathEulerLoss", "PrimePathFiniteEuler", "PrimePathBound",
-    "PrimePathCyclotomic", "PrimePathSingleTerminal", "PrimePathAllExponents", "PrimePathFour",
+    "PrimePathExamples", "PrimePathCyclotomic", "PrimePathSingleTerminal", "PrimePathSeedBounds",
+    "PrimePathSharpness", "PrimePathAllExponents", "PrimePathFour",
     "PrimePathTwo", "PrimePathClassification", "PrimePathEndpointWords", "PrimePathWordEuler",
     "PrimePathWordClassification", "PrimePathVertexBridge", "PrimePathThreeVertices",
 )
@@ -26,6 +27,11 @@ THEOREMS = (
     "PrimePathWordEuler.at_seven", "PrimePathWordEuler.from_seven",
     "PrimePathWordClassification.classify", "PrimePathVertexBridge.all_multiplier_words_iff",
     "PrimePathVertexBridge.all_vertex_lists",
+)
+CAP_THEOREMS = (
+    "PrimePathSeedBounds.prime_path_cap", "PrimePathSeedBounds.seven_seed_caps",
+    "PrimePathSharpness.bypass_vertices", "PrimePathSharpness.euler_telescopes",
+    "PrimePathSharpness.bypass_ratio", "PrimePathSharpness.cofinal_below_cap",
 )
 CLOSED_THEOREMS = (
     "PrimePathThreeVertices.all_multiplier_words_iff", "PrimePathThreeVertices.all_vertex_lists",
@@ -67,11 +73,15 @@ def replay(target):
         for audit, expected, allowed in (
             ("Audit.lean", THEOREMS, "propext, Quot.sound"),
             ("CanonicalAudit.lean", CLOSED_THEOREMS, "propext, Classical.choice, Quot.sound"),
+            ("CapsAudit.lean", CAP_THEOREMS, "propext, Classical.choice, Quot.sound"),
         ):
             shutil.copyfile(HERE / audit, stage / audit)
             out = run("lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", audit)
             current = dict(re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", out))
-            if set(current) != set(expected) or any(value != allowed for value in current.values()):
+            expected_reports = dict.fromkeys(expected, allowed)
+            if audit == "CapsAudit.lean":
+                expected_reports["PrimePathSharpness.euler_telescopes"] = "propext, Quot.sound"
+            if current != expected_reports:
                 raise ValueError(f"Unexpected axiom audit for {audit}: {out}")
             reports.update(current)
             audit_hashes[audit] = sha(stage / audit)
