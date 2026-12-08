@@ -46,9 +46,9 @@ function rootScreen(lo,hi) {
   return {representatives,pending};
 }
 
-function searchPhase(a,budget) {
-  const masks=labels.map(p=>Uint16Array.from({length:W+1},(_,x)=>x%p));
+const masks=labels.map(p=>Uint16Array.from({length:W+1},(_,x)=>x%p));
   const hist=labels.map(p=>new Uint16Array(p));
+function searchPhase(a,budget) {
   let nodes=0,cutoff=false,witness=null;
   function branch(s,i,b,chosen,privacy) {
     if(++nodes>budget){cutoff=true;return false;}
