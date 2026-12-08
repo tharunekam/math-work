@@ -155,6 +155,26 @@ private theorem ratio_bank_transfer (bank : List (List RationalFormula)) :
     · subst Gs; exact front k (lt_of_le_of_lt (le_max_left _ _) gt)
     · exact back k (lt_of_le_of_lt (le_max_right _ _) gt) Gs e
 
+/-- A single positive modulus misses every bank member on its entire eventual
+multiple-index class. In particular the missed prime inputs include the
+entire eventual prime progression 1 modulo P*D. -/
+theorem rational_function_bank_escape_progression (bank : List (List RationalFormula)) {m P : ℕ}
+    (hm : 0<m) (sizes : ∀Fs∈bank, Fs.length<m) :
+    ∃ D K : ℕ, 0<D ∧ ∀k : ℕ, K<k → D∣k → ∀Fs∈bank, ¬ratioHits Fs m P k := by
+  obtain ⟨A,transfer⟩ := ratio_bank_transfer bank
+  let qs := bank.map (fun Fs => Fs.map RationalFormula.quotient)
+  have lengths : ∀ps∈qs, (ps.length:ℝ)<m := by
+    intro ps h
+    obtain ⟨Fs,hF,rfl⟩ := List.mem_map.mp h
+    simp only [List.length_map]
+    exact_mod_cast sizes Fs hF
+  obtain ⟨D,B,hD,avoid⟩ := bank_progression qs (P:=(P:ℝ))
+    (by exact_mod_cast (show 1≤m from hm)) (by positivity) lengths
+  refine ⟨D,max A B,hD,?_⟩
+  intro k gt div Fs mem hit
+  exact avoid k (lt_of_le_of_lt (le_max_right _ _) gt) div _ (List.mem_map.mpr ⟨Fs,mem,rfl⟩)
+    (transfer k (lt_of_le_of_lt (le_max_left _ _) gt) Fs mem m P hit)
+
 theorem rational_function_bank_prime_escape (bank : List (List RationalFormula)) {m P : ℕ}
     (hm : 0<m) (hP : 0<P) (sizes : ∀Fs∈bank, Fs.length<m) (bound : ℕ) :
     ∃ p k : ℕ, p.Prime ∧ bound<p ∧ p=1+P*k ∧ ∀Fs∈bank, ¬ratioHits Fs m P k := by
