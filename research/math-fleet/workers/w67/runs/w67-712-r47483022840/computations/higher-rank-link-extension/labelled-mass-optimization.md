@@ -24,3 +24,7 @@ The exact selected mass vector is (321, 306, 342, 304, 340, 375, 355, 342, 373, 
     d(10,6) >= 38265602862627255010705/69487513248523058876358.
 
 It exceeds the previous averaged bound by 11668292885943032215266368335711606644526/6954658515632473632775315980430657779565053. The explicit best two-level labelled assignment alone already gives 3816432419938547108104/6948759322944610472043. The additional mass search tested 2070 candidate transfers and accepted 18; this is a finite exact heuristic search, not a claim of global optimality or even exhaustive mass optimization. The replay and receipt preserve the actual computation. The physical Lean bridge and registered exact limit remain outstanding.
+
+## Comparison with the stronger existing general lower bound
+
+This improvement is only within the restricted repeated-fibre construction. The worker's already official-verified `FleetHelpers.SidorenkoDensity.sidorenko_density` (source blob 9720e818c74c667525d7f7576c646864b06633f0, verification/sidorenko-density-kernel.json) gives d(10,6) >= 1-(5/9)^5 = 55924/59049, far stronger. The present construction is a labelled coefficient/mass optimization step, not an improved best known global bound. A productive next direction is applying these counting techniques to an admissible refinement of the cyclic construction rather than treating the restricted numerical bound as globally competitive.
