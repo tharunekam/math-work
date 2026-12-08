@@ -1,0 +1,7 @@
+# Equality in the circle-versus-spectrum inequality
+
+Suppose b sites of a finite planar set lie on a circle, there are s distinct positive distances, and some off-circle site is not its center. At equality in the [circle bound](https://github.com/tharunekam/math-work/blob/5ae8ee81548647740265e10d56f6997b88ffeb91/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/circle-distinct-distance-threshold.md), namely 3b=4s+4, the b points form a full regular b-gon or a regular (b+1)-gon minus one vertex. Also b is divisible by four.
+
+Indeed divisibility is immediate. The size h of the quotient set of unit directions satisfies 2h≤4s+2<3b, so it is a group by the circle proof. The b sites occupy a coset of order h with t=h−b holes. Every off-circle site different from the center lies on a host reflection axis, since otherwise it sees b>s distinct lengths. For even h the axis bound is h+2b≤4s+4=3b, forcing t=0. For odd h and even t it is h+2b≤4s+3, impossible. For odd h and odd t it is h+2b≤4s+5, so t=1. This gives both necessary shapes. Existence of an off-circle equality extension for a given b is a separate question.
+
+In particular twelve circular sites of an eight-distance set with a noncenter off-circle site have the pattern of R12 or R13 minus a vertex. The former has six antipodal pairs. The latter has eleven pairs at its largest chord, because removing one vertex removes two edges of the thirteen-edge diameter cycle. This conclusion uses no classification of unrestricted eight-distance sets.
