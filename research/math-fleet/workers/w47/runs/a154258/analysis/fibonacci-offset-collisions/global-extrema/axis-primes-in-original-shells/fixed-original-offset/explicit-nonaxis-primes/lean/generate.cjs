@@ -10,7 +10,7 @@ function generatePrimeModule(rec,name){
  text.push("theorem "+who+"_prime : "+who+".Prime := by","  apply prime_of_large_order (F := "+label+") (by decide +kernel) (by decide +kernel)","    (by decide +kernel) ("+w+" : ZMod "+who+")","  · exact power_one "+bs(F)+" (by decide +kernel) (by decide +kernel)","  · intro q hq divides");
  if(qs.length===1)text.push("    obtain rfl := prime_divisor_two_power hq divides");else text.push("    rcases prime_divisor_eight_times hq auxiliary_prime divides with e|e <;> subst q");
  qs.forEach((q,i)=>{const inv=proofs?proofs[i]:inverse((pow(w,F/q,number)-1n+number)%number,number),qsLean=q===2n?"2":"auxiliary",space=qs.length===2?"    · ":"    ";text.push(space+"exact unit_check "+who+" "+w+" (("+label+")/"+qsLean+") "+inv,"        "+bs(F/q)+" (by decide +kernel) (by decide +kernel)")});text.push("")}
- text.push("theorem original_representation : ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧","    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p+Nat.fib s+(Nat.fib t)^2 = root^2+11 := by","  exact ⟨residual,10,3,residual_prime,by decide +kernel,by decide,by decide,","    Or.inr (by decide),by decide +kernel⟩","","#print axioms root_prime","#print axioms residual_prime","#print axioms original_representation","end A154258."+name);
+ text.push("theorem original_representation : ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧","    (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p+Nat.fib s+(Nat.fib t)^2 = root^2+11 := by","  exact ⟨residual,10,3,residual_prime,by decide +kernel,by decide,by decide,","    Or.inl (by decide),by decide +kernel⟩","","#print axioms root_prime","#print axioms residual_prime","#print axioms original_representation","end A154258."+name);
  return text.join("\n")+"\n";
 }
 module.exports={generatePrimeModule};

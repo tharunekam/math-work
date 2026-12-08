@@ -41,7 +41,7 @@ theorem residual_prime : residual.Prime := by
 theorem original_representation : ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧
     (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p+Nat.fib s+(Nat.fib t)^2 = root^2+11 := by
   exact ⟨residual,10,3,residual_prime,by decide +kernel,by decide,by decide,
-    Or.inr (by decide),by decide +kernel⟩
+    Or.inl (by decide),by decide +kernel⟩
 
 #print axioms root_prime
 #print axioms residual_prime
