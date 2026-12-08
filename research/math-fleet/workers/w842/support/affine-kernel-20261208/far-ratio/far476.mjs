@@ -2,7 +2,15 @@
 // Scalar coefficient algorithms follow W842 balanced-slots-512.mjs.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-const ratio=476, extra=80, period=16;
+// The default reproduces the original 917-row certificate.
+const profiles = {
+  "476": { ratio: 476, extra: 80, tilt: 96, firstS: 76, lastS: 992, samples: [76, 400, 992] },
+  "453": { ratio: 453, extra: 74, tilt: 95, firstS: 86, lastS: 362, samples: [86, 224, 360, 362] }
+};
+const requested = process.argv[2] ?? "476";
+assert.ok(process.argv.length <= 3 && Object.hasOwn(profiles, requested), "usage: node far476.mjs [453|476]");
+const { ratio, extra, tilt, firstS, lastS, samples } = profiles[requested];
+const period = 16;
 
 const chooseSix = [1n, 6n, 15n, 20n, 15n, 6n, 1n];
 const chooseSeven = [1n, 7n, 21n, 35n, 35n, 21n, 7n, 1n];
@@ -143,7 +151,7 @@ function separateResidues(r,q,P,Q) {
 function check(S) {
   const q=minimumOrder(S), r=Math.ceil(S/2), M=6*q+extra;
   assert.ok(q>extra+r && 3*q>10*extra+9*r);
-  let P=96n*15625n*BigInt(S), Q=100n*102024n*BigInt(4*q-S);
+  let P=BigInt(tilt)*15625n*BigInt(S), Q=100n*102024n*BigInt(4*q-S);
   const divisor=gcd(P,Q); P/=divisor; Q/=divisor;
   assert.ok(0n<P && P<Q);
   const roles=byResidue(r,q,P,Q,extra,period);
@@ -153,7 +161,7 @@ function check(S) {
   assert.equal(total,mixedRecurrence(r,q,P,Q));
   const alternating=roles.reduce((a,b,j)=>a+(j%2?-b:b),0n);
   assert.equal(alternating,mixedRecurrence(r,q,-P,Q));
-  if([76,400,992].includes(S)) assert.deepEqual(roles,separateResidues(r,q,P,Q));
+  if(samples.includes(S)) assert.deepEqual(roles,separateResidues(r,q,P,Q));
   const two=cyclicProduct(roles,roles),four=cyclicProduct(two,two);
   assert.equal(four.reduce((a,b)=>a+b),total**4n);
   let denseNum=0n;
@@ -172,12 +180,12 @@ function check(S) {
 }
 const summary=[], hash=createHash("sha256");
 let minimumAt=0,minimumSlack=Infinity;
-for(let S=76;S<=992;++S) {
+for(let S=firstS;S<=lastS;++S) {
   const v=check(S);
   summary.push([S,v.q,v.slack]);
   hash.update(`${S},${v.q},${v.roles.join(",")}\n`);
   if(v.slack<minimumSlack){minimumSlack=v.slack;minimumAt=S;}
 }
-console.log(JSON.stringify({ratio,extra,period,firstS:76,lastS:992,count:summary.length,
+console.log(JSON.stringify({ratio,extra,period,firstS,lastS,count:summary.length,
   minimumSlackMillionths:minimumSlack,minimumAt,residueVectorSha256:hash.digest("hex"),
   rowsSha256:createHash("sha256").update(JSON.stringify(summary)).digest("hex")},null,2));
