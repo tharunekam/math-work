@@ -34,12 +34,16 @@ theorem total_ledger_cap (n:ℕ) : totalLedger n+400≤400*2^(n+1) := by
 /-- With n original frequency directions the registered inverse uses
 d=n+1 and its innermost Chapman power is exactly 2^(n+11). -/
 theorem total_ledger_fits_published (n:ℕ) : totalLedger n+2*n+400≤2^(n+11) := by
-  have h:=total_ledger_cap n
+  have exp (m : ℕ) : m ≤ 2^m := by
+    induction m with
+    | zero => decide
+    | succ m ih =>
+      rw [pow_succ]
+      have positive : 0 < 2^m := by positivity
+      omega
+  have room := exp n
+  have h := total_ledger_cap n
   rw [pow_succ] at h
-  have exp:n≤2^n:=by
-    induction n with
-    | zero=>decide
-    | succ n ih=>rw [pow_succ];have p:0<2^n:=by positivity;omega
   rw [pow_add]
   norm_num
   omega
