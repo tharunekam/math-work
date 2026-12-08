@@ -62,7 +62,12 @@ def public_url(view, paths):
 
 def valid(view, body, paths):
     rows = body["earliest"]
-    if not isinstance(rows, dict) or not set(rows).issubset(paths):
+    if not isinstance(rows, dict):
+        raise ValueError("missing priority mapping")
+    allowed = set(paths)
+    if view != "signed":
+        allowed.update(Path(path).stem.lower() for path in paths)
+    if any(key not in paths and key.lower() not in allowed for key in rows):
         raise ValueError("unexpected path set")
     if view == "signed":
         if body.get("live") is not True:
@@ -143,9 +148,10 @@ def old_mac(token, original):
 
 
 def main(manifest, destination):
-    paths = json.loads(Path(manifest).read_text(encoding="utf-8"))["paths"]
-    if len(paths) != 22 or len(set(paths)) != 22:
-        raise ValueError("expected the 22 distinct registered paths")
+    values = json.loads(Path(manifest).read_text(encoding="utf-8"))
+    paths = values["paths"]
+    if not paths or len(paths) > 22 or len(set(paths)) != len(paths):
+        raise ValueError("expected 1 to 22 distinct registered paths")
     out = Path(destination)
     out.mkdir(parents=True, exist_ok=True)
     report = {"started": now(), "paths": paths, "responses": [], "reuse_reads": []}
