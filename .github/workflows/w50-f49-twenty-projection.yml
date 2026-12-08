@@ -1,0 +1,66 @@
+name: W50 maximal twenty-point F49 projection obstruction
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths: [.github/workflows/w50-f49-twenty-projection.yml]
+  workflow_dispatch:
+concurrency:
+  group: w50-f49-twenty-projection
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    env:
+      SRC: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/forty-nine-norm-phase
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: ${{ env.SRC }}
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          curl --retry 3 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore pinned imports
+        working-directory: formal
+        run: |
+          lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.ZMod.Basic Mathlib.Tactic
+      - name: Run independent arithmetic and geometry modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          unit="$GITHUB_WORKSPACE/evidence/$SRC"
+          cd formal
+          deps="$(lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(d) for d in os.environ["LEAN_PATH"].split(os.pathsep)))')"
+          export LEAN_PATH="$unit:$deps"
+          cd "$unit"
+          lean --version | tee native-version.log
+          git rev-parse HEAD | tee geometric-head.log
+          sha256sum ProjectionPositivity.lean TwentyProjectionContrasts.lean > geometric-hashes.log
+          status=0
+          for file in ProjectionPositivity TwentyProjectionContrasts; do
+            echo "lean -j1 -o $file.olean $file.lean" | tee "$file.log"
+            if lean -j1 -o "$file.olean" "$file.lean" >> "$file.log" 2>&1; then
+              echo "exit_status=0" >> "$file.log"
+            else
+              status=1
+              echo "exit_status=1" >> "$file.log"
+            fi
+            cat "$file.log"
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: f49-twenty-projection-${{ github.run_id }}
+          path: evidence/${{ env.SRC }}/*.log
