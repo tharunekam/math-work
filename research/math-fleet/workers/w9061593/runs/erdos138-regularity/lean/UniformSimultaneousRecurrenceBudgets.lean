@@ -5,28 +5,28 @@ namespace OMA.AllDegreeSimultaneous
 /-- Leading-coefficient Weyl inverse budgets with a fixed degree increment. -/
 def scalarExponent (s:ℕ):ℕ:=64*16^(s-2)
 
-theorem scalarExponent_next {s:ℕ} (base:2≤s) : scalarExponent (s+1)=16*scalarExponent s := by
+theorem scalarExponent_next {s:ℕ} (base:2≤ s) : scalarExponent (s+1)=16*scalarExponent s := by
   unfold scalarExponent
   rw [show s+1-2=(s-2)+1 by omega,pow_succ]
   ring
 
-theorem scalarExponent_room {s:ℕ} (base:2≤s) : 3*(s+1)+12≤scalarExponent s := by
+theorem scalarExponent_room {s:ℕ} (base:2≤ s) : 3*(s+1)+12≤ scalarExponent s := by
   induction s,base using Nat.le_induction with
   | base => decide
   | succ s hs ih => rw [scalarExponent_next hs];omega
 
 /-- Exact integer comparison at the primitive-denominator and extreme-
 hit step, before passing to the next scalar degree. -/
-theorem scalar_descent_exponents {s:ℕ} (base:2≤s) :
-    6*scalarExponent s+6≤scalarExponent (s+1) ∧
-    9*scalarExponent s+3*(s+1)+12≤scalarExponent (s+1) := by
+theorem scalar_descent_exponents {s:ℕ} (base:2≤ s) :
+    6*scalarExponent s+6≤ scalarExponent (s+1) ∧
+    9*scalarExponent s+3*(s+1)+12≤ scalarExponent (s+1) := by
   have room:=scalarExponent_room base
   rw [scalarExponent_next base]
   omega
 
 /-- Every lower-rank Gaussian step remains inside the sharp scalar
 horizon, for any list size and any current rank. -/
-theorem rank_horizon_room {s J j:ℕ} (base:2≤s) (steps:j≤J) :
+theorem rank_horizon_room {s J j:ℕ} (base:2≤ s) (steps:j≤J) :
     8*scalarExponent s+(3*scalarExponent s+5)*j≤16*scalarExponent s*(J+1) := by
   have room:=scalarExponent_room base
   have sm:3*scalarExponent s+5≤16*scalarExponent s:=by omega

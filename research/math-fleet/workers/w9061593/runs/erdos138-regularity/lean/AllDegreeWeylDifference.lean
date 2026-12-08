@@ -8,15 +8,15 @@ open scoped BigOperators
 lower coefficients, loses a degree and has the required leading
 coefficient on the original physical shift. -/
 theorem actual_polynomial_difference {R:Type*} [CommRing R] (s:ℕ) (h:R)
-    (P:R[X]) (degree:P.natDegree≤s+1) :
-    (taylor h P-P).natDegree≤s ∧
+    (P:R[X]) (degree:P.natDegree≤ s+1) :
+    (taylor h P-P).natDegree≤ s ∧
     (taylor h P-P).coeff s=((s+1:ℕ):R)*h*P.coeff (s+1) := by
   classical
-  have dt:(taylor h P).natDegree≤s+1:=by rwa [natDegree_taylor]
+  have dt:(taylor h P).natDegree≤ s+1:=by rwa [natDegree_taylor]
   have top:(taylor h P).coeff (s+1)=P.coeff (s+1):=by
     by_cases eq:P.natDegree=s+1
-    · rw [←eq,coeff_taylor_natDegree];rfl
-    · have small:P.natDegree<s+1:=by omega
+    · rw [←eq,coeff_taylor_natDegree] <;> rfl
+    · have small:P.natDegree< s+1:=by omega
       rw [coeff_eq_zero_of_natDegree_lt (by rw [natDegree_taylor];exact small),
         coeff_eq_zero_of_natDegree_lt small]
   refine ⟨natDegree_le_iff_coeff_eq_zero.mpr ?_,?_⟩
@@ -27,7 +27,7 @@ theorem actual_polynomial_difference {R:Type*} [CommRing R] (s:ℕ) (h:R)
     · rw [coeff_eq_zero_of_natDegree_lt (by omega : (taylor h P).natDegree<j),
         coeff_eq_zero_of_natDegree_lt (by omega : P.natDegree<j),sub_self]
   · let F:=fun Q:R[X]=>(taylor h Q-Q).coeff s
-    have term (j:ℕ) (a:R) (cap:j≤s+1) :
+    have term (j:ℕ) (a:R) (cap:j≤ s+1) :
         F (monomial j a)=(if j=s+1 then ((s+1:ℕ):R)*h*a else 0) := by
       dsimp only [F]
       rw [coeff_sub,taylor_monomial,coeff_C_mul,coeff_X_add_C_pow,coeff_monomial]
