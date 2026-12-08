@@ -34,6 +34,7 @@ function complete(z,K){
    const pair=[];for(let i=0;i<qs.length;i++)for(let j=0;j<i;j++)pair.push(edgeDistance(z,qs[i],qs[j]));
    best=cut(z,qs,K);for(const d of pair)best=Math.max(best,cut(z,qs,[...K,d]));
  }
+ delta.push(...K); // Eight actual values can occupy the seven fixed components.
  delta.push(z.d); // Possible center with a fresh pin distance.
  for(const y of delta){
    const full=[...K,y],sites=candidates(z,full);
