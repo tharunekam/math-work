@@ -57,6 +57,8 @@ jobs:
         working-directory: patch/research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/
         run: |
           set -euo pipefail
+          node smith_lift_audit.js > "$RUNNER_TEMP/smith-lift.json"
+          diff --strip-trailing-cr -u smith-lift-audit.json "$RUNNER_TEMP/smith-lift.json"
           node two_adic_audit.js > "$RUNNER_TEMP/two-adic.json"
           diff --strip-trailing-cr -u two-adic-audit.json "$RUNNER_TEMP/two-adic.json"
           node field_rank_audit.js > "$RUNNER_TEMP/field-rank.json"
