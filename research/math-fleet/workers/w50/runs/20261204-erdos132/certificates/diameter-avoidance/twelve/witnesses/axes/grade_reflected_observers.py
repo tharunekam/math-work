@@ -105,6 +105,29 @@ def prepare(args,lock,here,work):
     return parsed
 
 
+OBJECT_SUFFIXES=(".olean",".olean.private",".olean.server",".ir",".ir.sig",".ilean")
+
+
+def restore_objects(cache,work,name,files):
+    stem=local(name).as_posix()
+    main=stem+".olean"
+    allowed={stem+suffix for suffix in OBJECT_SUFFIXES}
+    if not isinstance(files,dict) or main not in files or not set(files)<=allowed:
+        return False
+    staged={}
+    for path,digest in files.items():
+        try:
+            data=(cache/"objects"/path).read_bytes()
+        except OSError:
+            return False
+        if sha(data)!=digest:
+            return False
+        staged[path]=data
+    for path,data in staged.items():
+        (work/path).write_bytes(data)
+    return True
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--workspace",type=Path,default=Path.cwd())
@@ -141,11 +164,18 @@ def main():
     assert KERNEL in version and "version 4.33.1" in version
     caches=[]
     for directory in args.cache:
-        previous=json.loads((directory/"receipt.json").read_bytes())
-        assert previous["lean"]==version
-        if "harness" in previous:assert previous["harness"]=="84313e7623e5630fc8c949bfff5b9404fd664dc4" and previous["mathlib"]==MATHLIB
-        else:assert previous["commit"] in {"f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60","6fbe6965928e2db04a1d03c8437e8d4af09bc8ce"}
-        caches.append((directory,previous["modules"]))
+        try:
+            previous=json.loads((directory/"receipt.json").read_bytes())
+        except (OSError,ValueError):
+            continue
+        if not isinstance(previous,dict) or previous.get("lean")!=version or not isinstance(previous.get("modules"),dict):
+            continue
+        if "harness" in previous:
+            locked=previous.get("harness")=="84313e7623e5630fc8c949bfff5b9404fd664dc4" and previous.get("mathlib")==MATHLIB
+        else:
+            locked=previous.get("commit") in {"f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60","6fbe6965928e2db04a1d03c8437e8d4af09bc8ce"}
+        if locked:
+            caches.append((directory,previous["modules"]))
     reports={}
     columns={"lean":version,"formal":FORMAL,"mathlib":MATHLIB,"lock_sha256":metadata["lock_sha256"],"modules":reports}
     for name,source in sources.items():
@@ -155,6 +185,8 @@ def main():
             row["blocked"]=[d for d in source["imports"] if not reports[d].get("accepted")]
             save(out/"receipt.json",columns)
             continue
+        for suffix in OBJECT_SUFFIXES:
+            (work/(str(local(name))+suffix)).unlink(missing_ok=True)
         restored=False
         for cache,bank in caches:
             old=bank.get(name,{})
@@ -162,13 +194,9 @@ def main():
             if any(bank.get(d,{}).get("objects",{}).get(local(d).as_posix()+".olean")!=reports[d]["olean_sha256"]
                    for d in source["imports"]):continue
             files=old.get("objects",{})
-            if local(name).as_posix()+".olean" not in files:continue
-            for rel,expected in files.items():
-                if not rel.startswith(local(name).as_posix()+".") or ".." in PurePosixPath(rel).parts:raise ValueError(rel)
-                raw=(cache/"objects"/rel).read_bytes()
-                assert sha(raw)==expected
-                (work/rel).write_bytes(raw)
-            row.update(accepted=True,from_cache=str(cache),olean_sha256=files[local(name).as_posix()+".olean"])
+            if not restore_objects(cache,work,name,files):continue
+            row.update(accepted=True,from_cache=str(cache),olean_sha256=files[local(name).as_posix()+".olean"],
+                       declarations=old.get("declarations",[]),axioms=old.get("axioms",[]))
             restored=True
             break
         if restored:
