@@ -1,6 +1,5 @@
 import NaturalShade
-import PrimePlane
-import Plane1039
+import TrialPrime
 import DivisorFamily
 
 namespace Erickson.EnumeratedPalette
@@ -23,14 +22,14 @@ exact (m+405,000,000)-coloring of the infinite complete graph avoiding m. -/
 theorem gap405000000 {m : Nat} (lo : 1349646 ≤ m) (hi : m ≤ 1350685) :
     Avoiding (m+405000000) m := by
   obtain ⟨b,r,large,room,positive,bound,count,avoid⟩ := Erickson.AffineDivisor.example_interval lo hi
-  obtain ⟨shade,sym,onto,sat⟩ := EricksonParallel.plane1039 room large positive bound
+  obtain ⟨shade,sym,onto,sat⟩ := EricksonParallel.prime_residue_shade EricksonParallel.prime_1039_by_trial room large positive bound
   exact avoiding_of_shade count shade sym onto sat avoid
 
 /-- In total 1,040 targets and 336,367 distinct gaps. -/
 theorem gap_family {m k : Nat} (lo : 1349646 ≤ m) (hi : m ≤ 1350685) (hk : k < 336367) :
     Avoiding (m+(1292+1294*k)) m := by
   obtain ⟨b,r,large,room,positive,bound,count,avoid⟩ := Erickson.AffineDivisor.example_family lo hi hk
-  obtain ⟨shade,sym,onto,sat⟩ := EricksonParallel.plane1039 room large positive bound
+  obtain ⟨shade,sym,onto,sat⟩ := EricksonParallel.prime_residue_shade EricksonParallel.prime_1039_by_trial room large positive bound
   exact avoiding_of_shade count shade sym onto sat avoid
 
 end Erickson.EnumeratedPalette
