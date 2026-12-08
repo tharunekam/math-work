@@ -1,0 +1,103 @@
+{
+  "verified_at_utc": "2026-12-08 04:49:12 UTC",
+  "problem": "oeis-a075788.R1.H3.R1.H2",
+  "scope": "Independent Git object inspection before the second checker verdict",
+  "method": "Fetched the actual verified submission branch with its parent, the upstream canonical head, and the accepted-source base through the Git protocol. Compared tracked paths and Git blobs and hashed the submission bytes.",
+  "heads": {
+    "verified": "06d8519f8e7cfc073866048cd0bcf9d9e9a724b2",
+    "verified^": "c14030243e7c064da8da7bd2d7840b7dacf90f94",
+    "canonical": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
+    "accepted": "3631d249884d7a850448a8bce812991e15ab9f21"
+  },
+  "files": {
+    "tools/check.sh": {
+      "verified": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+      "verified^": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+      "canonical": "811104a5e4640936c6756b6af84cebb84c13f9bc",
+      "accepted": "811104a5e4640936c6756b6af84cebb84c13f9bc"
+    },
+    "tools/lint.py": {
+      "verified": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "verified^": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "canonical": "1de1860775096b64aa201a05483e73a5b8309d61",
+      "accepted": "1de1860775096b64aa201a05483e73a5b8309d61"
+    },
+    "tools/oma_audit.lean": {
+      "verified": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "verified^": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "canonical": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+      "accepted": "9015b86e89b0de2725b18088f46a3bdc330b3a7b"
+    },
+    "tools/oma_stage.lean": {
+      "verified": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "verified^": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "canonical": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "accepted": "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+    },
+    "tools/proof_checkout.py": {
+      "verified": "a76434322d636a059bee6892d474ebcd23d03242",
+      "verified^": "a76434322d636a059bee6892d474ebcd23d03242",
+      "canonical": "a76434322d636a059bee6892d474ebcd23d03242",
+      "accepted": "a76434322d636a059bee6892d474ebcd23d03242"
+    },
+    "statements/oeis-a075788.lean": {
+      "verified": "395f64b2cabebfe67a520baa624b89d42cb4506f",
+      "verified^": "395f64b2cabebfe67a520baa624b89d42cb4506f",
+      "canonical": "395f64b2cabebfe67a520baa624b89d42cb4506f",
+      "accepted": "395f64b2cabebfe67a520baa624b89d42cb4506f"
+    },
+    "reductions/oeis-a075788.R1.lean": {
+      "verified": "4e14028fc0650c0bd5022abb04ac94d69da96ff0",
+      "verified^": "4e14028fc0650c0bd5022abb04ac94d69da96ff0",
+      "canonical": "4e14028fc0650c0bd5022abb04ac94d69da96ff0",
+      "accepted": "4e14028fc0650c0bd5022abb04ac94d69da96ff0"
+    },
+    "reductions/oeis-a075788.R1.H3.R1.lean": {
+      "verified": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
+      "verified^": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
+      "canonical": "48c414dd3e2b17cad1f25239cd121e8cb682e5da",
+      "accepted": "48c414dd3e2b17cad1f25239cd121e8cb682e5da"
+    },
+    "proofs/oeis-a075788.R1.H3.R1.H2.lean": {
+      "verified": "349c3a6e06fb6adca20d0a4753ac00104240dd35",
+      "verified^": null,
+      "canonical": null,
+      "accepted": null
+    }
+  },
+  "changes": "A\tproofs/oeis-a075788.R1.H3.R1.H2.lean",
+  "source": {
+    "sha256": "7b484da9548b4d3a921bc58b9710eaa4bcb5a55893deeff8e5f770eb0659d04f",
+    "bytes": 52301,
+    "holes_or_unapproved_declarations": [],
+    "imports": [
+      "import OMAReductions.R_oeis_a075788_R1_H3_R1",
+      "import Mathlib"
+    ],
+    "end": [
+      "  obtain ⟨z, hz⟩ := cube_up_to_quadratic_unit (QuadraticBridge.alpha x) w E absOne",
+      "    (QuadraticBridge.cube_identity x y u v eqn)",
+      "  apply exclude_unit_cubes x y h z",
+      "  rcases hz with hz | hz | hz",
+      "  · exact Or.inl hz",
+      "  · exact Or.inr (Or.inl (hz.trans (mul_comm _ _)))",
+      "  · exact Or.inr (Or.inr (hz.trans (mul_comm _ _)))"
+    ]
+  },
+  "stock_replay": {
+    "owner_run": 47987045959,
+    "independent_run": 47989387340,
+    "independent_commit": "83b869396f17bd4c476f010209415b222cbbbc40",
+    "status": "pending",
+    "source": "The direct reduction imports the registered OMAStatements library. The stock checker configures both libraries on its own."
+  },
+  "site_checks": {
+    "as_of": "2026-12-08T04:38:00Z",
+    "signed_view_live": true,
+    "earliest_exact_receipt": null,
+    "exact_pending_for_tharunekam": null,
+    "exact_pending_for_lefttosolve2": null,
+    "sibling_PR": 225875,
+    "sibling_path": "proofs/oeis-a075788.R1.H3.R1.H1.lean"
+  }
+}
