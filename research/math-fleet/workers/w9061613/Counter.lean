@@ -35,8 +35,7 @@ theorem counter_assignment (hole : ℕ → Bool) (length bound : ℕ)
   constructor
   · intro j old yes
     simp only [reached] at old ⊢
-    simp [prefix, yes]
-    omega
+    simp [prefix, yes] <;> omega
   · intro j last old yes
     simp only [reached] at old
     simp [prefix, yes] at remaining
