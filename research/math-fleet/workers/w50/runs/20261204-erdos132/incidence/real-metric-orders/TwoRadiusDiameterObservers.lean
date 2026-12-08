@@ -159,7 +159,7 @@ private theorem axis_increase {p q z : Point}
   rw [px,qx]
   linarith
 
-private theorem column_injective {r s : ℝ} {u v : Fin 3 → Point}
+private theorem column_injective {ι : Type*} {r s : ℝ} {u v : ι → Point}
     (ui : Function.Injective u) (uy : ∀ i, 0 < (u i).2) (vy : ∀ i, 0 < (v i).2)
     (pu : ∀ i, Palette r s (u i)) (edge : ∀ i, sumSq (u i) (v i) = 1)
     (cap : ∀ i j, sumSq (u i) (v j) ≤ 1) : Function.Injective (fun i => column (u i)) := by
@@ -572,6 +572,102 @@ theorem common_midpoint_of_diametral_cross_distances (m n v w : Point)
       rw [eq,add_neg_eq_sub] at cap
       exact opposite_caps cap (same.ge.trans cap)
   · exact common_midpoint_coordinates m n v w h same other
+
+
+private theorem off_point_heights {r s : ℝ} {p q : Point}
+    (pp : Palette r s p) (pq : Palette r s q) (px : p.1 ≠ 0) (qx : q.1 ≠ 0)
+    (py : 0 < p.2) (qy : 0 < q.2) :
+    (p.1 = q.1 ∨ p.1 = -q.1) ∧ p.2 = q.2 := by
+  obtain ⟨xp,np⟩ := off_axis pp px
+  obtain ⟨xq,nq⟩ := off_axis pq qx
+  have sameX := xp.trans xq.symm
+  unfold normSq at np nq
+  have sameY : p.2^2 = q.2^2 := by linarith
+  refine ⟨sq_equal sameX,?_⟩
+  rcases sq_equal sameY with h|h
+  · exact h
+  · linarith
+
+private theorem axis_difference {r s : ℝ} {p q : Point}
+    (pp : Palette r s p) (pq : Palette r s q) (px : p.1 = 0) (qx : q.1 ≠ 0) :
+    (p.2^2 - normSq q)^2 = q.1^2 := by
+  obtain ⟨x,n⟩ := off_axis pq qx
+  rcases axis_radius pp px with h|h
+  · have eq : p.2^2 - normSq q = (r-s)/2 := by linarith
+    rw [eq,x] <;> ring
+  · have eq : p.2^2 - normSq q = -(r-s)/2 := by linarith
+    rw [eq,x] <;> ring
+
+private theorem sq_bound {u v : ℝ} (v0 : 0 ≤ v) (h : u^2 ≤ v^2) : u ≤ v := by
+  by_contra! lt
+  exact (not_lt_of_ge h) (sq_strict v0 lt)
+
+private theorem sq_monotone {u v : ℝ} (u0 : 0 ≤ u) (h : u ≤ v) : u^2 ≤ v^2 := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr h) (show 0 ≤ v+u by linarith)]
+
+private theorem axis_no_circular_edge {r s : ℝ} {p q : Point}
+    (pp : Palette r s p) (pq : Palette r s q) (px : p.1 = 0) (qx : q.1 ≠ 0)
+    (qy : 0 < q.2) (n : normSq q = 1/4) (edge : sumSq p q = 1) : False := by
+  have difference := axis_difference pp pq px qx
+  rw [n] at difference
+  unfold normSq at n
+  unfold sumSq at edge
+  rw [px] at edge
+  have ordinate : q.2^2 = 1/4-(p.2^2-1/4)^2 := by rw [difference]; linarith
+  have cross : 2*p.2*q.2 = 3/4-p.2^2 := by nlinarith
+  have factor : (p.2^2-1/4)*(p.2^2-3/4)*(p.2^2+3/4) = 0 := calc
+    _ = ((3/4-p.2^2)^2 - 4*p.2^2*(1/4-(p.2^2-1/4)^2))/4 := by ring
+    _ = 0 := by rw [← ordinate,← cross] <;> ring
+  rcases mul_eq_zero.mp factor with first|negative
+  · rcases mul_eq_zero.mp first with small|large
+    · rw [small] at difference
+      have zero : q.1^2 = 0 := by simpa using difference.symm
+      exact qx (by simpa using zero)
+    · have val : p.2^2-1/4 = 1/2 := by linarith
+      rw [val] at difference
+      have zero : q.2^2 = 0 := by nlinarith
+      have y : q.2 = 0 := by simpa using zero
+      linarith
+  · nlinarith [sq_nonneg p.2]
+
+private theorem mixed_axis_edges {r s : ℝ} {p q a b : Point}
+    (pp : Palette r s p) (pq : Palette r s q) (pa : Palette r s a)
+    (px : p.1 = 0) (bx : b.1 = 0) (qx : q.1 ≠ 0) (ax : a.1 ≠ 0)
+    (py : 0 < p.2) (qy : 0 < q.2) (ay : 0 < a.2) (byPos : 0 < b.2)
+    (interiorX : -1/2 < q.1 ∧ q.1 < 1/2)
+    (first : sumSq p q = 1) (second : sumSq a b = 1)
+    (axisCap : sumSq p b ≤ 1) (cornerCap : sumSq a q ≤ 1) : False := by
+  obtain ⟨_,sameY⟩ := off_point_heights pa pq ax qx ay qy
+  have sameX := (off_axis pa ax).1.trans (off_axis pq qx).1.symm
+  unfold sumSq at first second axisCap cornerCap
+  rw [px] at first
+  rw [bx,sameY] at second
+  rw [px,bx] at axisCap
+  rw [sameY] at cornerCap
+  have square : (p.2+q.2)^2 = (b.2+q.2)^2 := by nlinarith
+  have height : p.2 = b.2 := by
+    rcases sq_equal square with h|h <;> linarith
+  rw [← height] at axisCap
+  have halfP : p.2 ≤ 1/2 := sq_bound (by norm_num) (by nlinarith)
+  have halfQ : q.2 ≤ 1/2 := sq_bound (by norm_num) (by nlinarith [sq_nonneg (a.1+q.1)])
+  have fullP := sq_monotone py.le halfP
+  have fullQ := sq_monotone qy.le halfQ
+  let width := |q.1|
+  have wpos : 0 < width := abs_pos.mpr qx
+  have upper : width < 1/2 := abs_lt.mpr ⟨by linarith [interiorX.1],interiorX.2⟩
+  have widthSq : width^2 = q.1^2 := sq_abs q.1
+  have diff := axis_difference pp pq px qx
+  rw [← widthSq] at diff
+  unfold normSq at diff
+  have bound : p.2+q.2 ≤ 1-width := by
+    rcases sq_equal diff with h|h
+    · have small : q.2 ≤ 1/2-width := sq_bound (by linarith) (by nlinarith)
+      linarith
+    · have small : p.2 ≤ 1/2-width := sq_bound (by linarith) (by nlinarith)
+      linarith
+  have squares := sq_monotone (show 0 ≤ p.2+q.2 by linarith) bound
+  have strict := mul_pos wpos (show 0 < 1-width by linarith)
+  nlinarith
 
 #print axioms interior
 #print axioms opposite_ordinates
