@@ -1,0 +1,62 @@
+name: Check two-radius diameter observers in the Euclidean plane
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TwoRadiusDiameterObservers.lean
+      - .github/workflows/w50-two-radius-diameter.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TwoRadiusDiameterObservers.lean
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the diameter observer declarations
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../receipts
+          installer=../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          git -C ../evidence rev-parse HEAD | tee ../receipts/source-commit.txt
+          git rev-parse HEAD | tee ../receipts/formal-commit.txt
+          lean --version | tee ../receipts/lean-version.txt
+          lake exe cache get Mathlib
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          cp "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TwoRadiusDiameterObservers.lean" TwoRadiusDiameterObservers.lean
+          sha256sum TwoRadiusDiameterObservers.lean | tee ../receipts/module.sha256
+          echo 'lake env lean -j1 -o TwoRadiusDiameterObservers.olean TwoRadiusDiameterObservers.lean' | tee ../receipts/command.txt
+          set +e
+          lake env lean -j1 -o TwoRadiusDiameterObservers.olean TwoRadiusDiameterObservers.lean > ../receipts/stdout.txt 2>&1
+          status=$?
+          set -e
+          cat ../receipts/stdout.txt
+          echo "$status" | tee ../receipts/exit.txt
+          test "$status" -eq 0
+          python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py" TwoRadiusDiameterObservers.lean ../receipts/stdout.txt
+          test "$(grep -c '^#print axioms' TwoRadiusDiameterObservers.lean)" -eq "$(grep -cE \"^'.*' (depends on axioms:|does not depend on any axioms)\" ../receipts/stdout.txt)"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: two-radius-diameter-kernel
+          path: receipts/
