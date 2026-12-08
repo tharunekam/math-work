@@ -1,0 +1,58 @@
+name: Odd profile obstruction
+on:
+  push:
+    branches:
+      - research/publication/w16-odd-atomic-obstruction
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/odd-atomic-obstruction/**'
+      - '.github/workflows/w16-odd-atomic.yml'
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/odd-atomic-obstruction/**'
+      - '.github/workflows/w16-odd-atomic.yml'
+permissions:
+  contents: read
+jobs:
+  certificate:
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Replay both independent exact integer certificates
+        working-directory: research/lefttosolve/Erdos77.erdos_77/odd-atomic-obstruction
+        run: |
+          node exact_counts.js > "$RUNNER_TEMP/w16-odd-counts.json"
+          diff -u counts.json "$RUNNER_TEMP/w16-odd-counts.json"
+          python3 -I verify_counts.py
+
+  finite-lean:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 20
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+          sparse-checkout: 'research/lefttosolve/Erdos77.erdos_77/odd-atomic-obstruction'
+      - name: Install stock ARM64 Lean and replay the finite theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          f="$RUNNER_TEMP/lean4331.tar.zst"
+          curl -fsSL --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst -o "$f"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $f" | sha256sum --check
+          tar --zstd -xf "$f" -C "$RUNNER_TEMP"
+          export NATIVE_LEAN="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin/lean"
+          python3 -I 'research/lefttosolve/Erdos77.erdos_77/odd-atomic-obstruction/verify_lean.py' "$RUNNER_TEMP/odd-atomic-lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-odd-atomic-${{ env.SOURCE_SHA }}
+          path: |
+            ${{ runner.temp }}/odd-atomic-lean/receipt.json
+            ${{ runner.temp }}/odd-atomic-lean/stdout.jsonl
+          if-no-files-found: warn
