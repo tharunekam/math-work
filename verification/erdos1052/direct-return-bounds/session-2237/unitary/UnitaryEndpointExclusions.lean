@@ -1,5 +1,5 @@
 import Unitary53OddPaths
-import EndpointDyadicPrimes
+import SeedReturns
 import IntermediatePrimes
 
 /-! Two endpoint primes and two odd-multiplier exclusions for the unique-53 case. -/
@@ -50,15 +50,13 @@ theorem excluded18 : n.factorization 53 % (2 * (2^18 * 201051)) ≠ 2^18 * 20105
     (q := 210817253377) (p := 5) (s := 11) (r := 3)
     [109, 5] [109, 11] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
     (by decide) (by decide) (by decide)
-  exact Repeated53Levels.dvd_pow_add_one_of_powMod 53 (2^18 * 201051) 210817253377 11
-    (by decide) (by decide) (by decide +kernel)
+  exact (DirectReturnSeeds.times18 201051).2 (by decide)
 
 theorem excluded24 : n.factorization 53 % (2 * (2^24 * 17155)) ≠ 2^24 * 17155 := by
   apply Unitary53OddPaths.square_path h unique ordinary
     (q := 3453757685761) (p := 17) (r := 3) [614766409, 17]
     (by decide) (by decide) (by decide +kernel) (by decide)
-  exact Repeated53Levels.dvd_pow_add_one_of_powMod 53 (2^24 * 17155) 3453757685761 11
-    (by decide) (by decide) (by decide +kernel)
+  exact (DirectReturnSeeds.times24 17155).2 (by decide)
 
 omit h unique in
 private theorem phase_of_odd_multiple {s t d : ℕ} (hd : d % 2 = 1) (ht : t % 2 = 1)
