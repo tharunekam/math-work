@@ -1,0 +1,51 @@
+name: Read public MO76761 filing records
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths: [".github/workflows/w388-mo76761-public-order.yml"]
+permissions: {}
+jobs:
+  public-intake:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Read signed and pending exact-path records
+        shell: python
+        run: |
+          from concurrent.futures import ThreadPoolExecutor
+          import json
+          from pathlib import Path
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          paths = ["proofs/mo-76761.lean", "reductions/mo-76761.R1.lean"]
+          group = ",".join(paths)
+          origin = "https://lefttosolve.com"
+          def read(route):
+              try:
+                  req = Request(origin+route, headers={"Accept":"application/json","User-Agent":"math-work-W388-public-desk"})
+                  with urlopen(req, timeout=22) as response:
+                      return {"url":response.geturl(),"status":response.status,"json":json.loads(response.read())}
+              except Exception as exc:
+                  return {"route":route,"error":repr(exc)}
+
+          routes = ["/api/queue?"+urlencode({"view":"earliest","paths":group})]
+          for who in ("tharunekam","AndrewG179","github-actions"):
+              routes.append("/api/pending?"+urlencode({"view":"earliest","by":who,"paths":group}))
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              results = list(pool.map(read,routes))
+              first = results[0].get("json",{}).get("earliest")
+              seq = sorted({r["seq"] for r in (first or {}).values() if isinstance(r,dict) and type(r.get("seq")) is int})
+              individual = list(pool.map(read,("/r/"+str(n) for n in seq)))
+          packet = {"paths":paths,"signed":results[0],"pending":results[1:],"receipts":individual}
+          Path("priority.json").write_text(json.dumps(packet,indent=2)+"\n")
+          print(json.dumps(packet))
+          assert results[0].get("status")==200 and results[0]["json"].get("live") is True
+          assert isinstance(first,dict) and not set(first).difference(paths)
+          for row in results[1:]:
+              assert row.get("status")==200 and isinstance(row["json"].get("earliest"),dict)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mo76761-public-intake-readback
+          path: priority.json
