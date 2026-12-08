@@ -147,5 +147,64 @@
       ]
     }
   ],
-  "consequence": "At eleven sites exactly one capped profile has largest multiplicity at most 13; it has five multiplicities of 11 and is the cyclic word at index 60. The other three profiles each have an edge multiplicity at least 18. At twelve sites the only five-distance word has frequencies 3,12,12,15,24, and no thirteen-site word survives."
+  "consequence": "At eleven sites exactly one capped profile has largest multiplicity at most 13; it has five multiplicities of 11 and is the cyclic word at index 60. The other three profiles each have an edge multiplicity at least 18. At twelve sites the only five-distance word has frequencies 3,12,12,15,24, and no thirteen-site word survives.",
+  "six_site_replay": {
+    "source_blob": "f1f9493e2d76640b782bba91c7ecc6019d818ae4",
+    "total_source_words": 20229,
+    "five_colour_rows": 1620,
+    "command": "node facet-closure.mjs L6.json results-five6.json 5",
+    "algorithm_commit": "d5b49f935ae156494b3b529c7a153d3af3d25f82",
+    "observed": [
+      {
+        "n": 7,
+        "candidates": 429,
+        "raw": 3314,
+        "freq": null
+      },
+      {
+        "n": 8,
+        "candidates": 169,
+        "raw": 1160,
+        "freq": null
+      },
+      {
+        "n": 9,
+        "candidates": 58,
+        "raw": 447,
+        "freq": null
+      },
+      {
+        "n": 10,
+        "candidates": 19,
+        "raw": 140,
+        "freq": null
+      },
+      {
+        "n": 11,
+        "candidates": 4,
+        "raw": 31,
+        "freq": [
+          "11,11,11,11,11",
+          "2,9,10,13,21",
+          "3,10,10,12,20",
+          "3,10,12,12,18"
+        ]
+      },
+      {
+        "n": 12,
+        "candidates": 1,
+        "raw": 3,
+        "freq": [
+          "3,12,12,15,24"
+        ]
+      },
+      {
+        "n": 13,
+        "candidates": 0,
+        "raw": 0,
+        "freq": []
+      }
+    ],
+    "scope": "Starting with only the 1,620 six-site words, all 429 purely combinatorial seven-site candidates are retained, including 31 absent from the geometric seven-site list. Their 169 eight-site and 58 nine-site descendants collapse to the same nineteen ten-site and four eleven-site words. No seven-site Gram certificate is needed for the eleven-site five-distance cap once six-site coverage is proved."
+  }
 }
