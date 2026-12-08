@@ -1,0 +1,71 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "Derivation of the two gaps and joint cap from cross-multiplied forest cancellation and Euler-factor bounds.",
+  "canonical_observed": "bd86bdee34a2c77d42485717c46a7efcc55367c3",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain",
+  "git_blob": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+  "sha256": "eb79bc4381767b3411cc438049e3922dab0a136e6e6f0b4291bc88b2492cc877",
+  "bytes": 3431,
+  "audit_source": "import SplitForestProducts\n#print axioms Erdos1052.SplitForestDyadic.leastPrimeFactorBound\n#print axioms Erdos1052.SplitForestDyadic.normalizedBounds\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.238
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestProducts.olean",
+        "SplitForestProducts.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 5.575
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestProducts"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestProducts\n",
+      "stderr": "",
+      "seconds": 2.041
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestProductsAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.leastPrimeFactorBound' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.normalizedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.901
+    }
+  ],
+  "import_source": "842ff7ea991cbad374f6966781a5c3425d168e68",
+  "verified_at": "2026-12-08T14:19:58.824532+00:00"
+}
