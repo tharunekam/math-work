@@ -1,0 +1,110 @@
+name: Check both repaired fractional sieve bounds
+on:
+  push:
+    branches: [research/math-fleet/w9061615]
+    paths:
+      - '.github/workflows/w9061615-fractional-sieve.yml'
+      - 'research/math-fleet/workers/w9061615/analytic-sieve-recovery/source-pins.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      W843_BRUN_FAMILY: twenty-nine-eighths
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061615/analytic-sieve-recovery/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 0b5f68aaeff06978d7cfd58ebc235d9aaaed727c
+          path: previous
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/quadratic/*.lean
+            /research/math-fleet/workers/w843/research/**/*.lean
+            /research/math-fleet/workers/w843/research/eleven-thirds/check.py
+            /research/math-fleet/workers/w843/research/twenty-nine-eighths/contract.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 29bbc75a258897458ffe4845d25150294293815c
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.lean
+      - name: Prepare source and verify the pinned Lean environment
+        id: environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C previous rev-parse HEAD)" = 0b5f68aaeff06978d7cfd58ebc235d9aaaed727c
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s\n' "$GITHUB_SHA" > receipt/source-commit
+          prev=previous/research/math-fleet/workers/w843
+          repair=evidence/research/math-fleet/workers/w9061615/analytic-sieve-recovery
+          test "$(git hash-object "$prev/research/eleven-thirds/check.py")" = 7995d7a4670edceb1bcff1839c84c174b9f8e021
+          python3 -I "$repair/prepare_sieve.py" "$prev" "$repair" prepared
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  previous/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh" | sha256sum -c -
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum -c -
+          bash previous/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../receipt/lean-version
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/lean-version
+          lake exe cache get > ../receipt/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../receipt/dependencies.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../receipt/dependencies.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../receipt/build-import.log
+      - name: Verify the translated prime-window theorem against its accepted prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -I evidence/research/math-fleet/workers/w9061615/analytic-sieve-recovery/centers/check.py canonical formal receipt/translated-strip
+      - name: Compile the complete dependencies and audit the canonical bounds
+        if: ${{ !cancelled() && steps.environment.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          root="$PWD"
+          prev="$root/previous/research/math-fleet/workers/w843"
+          cd formal
+          lake env python3 -I "$prev/research/eleven-thirds/check.py" "$root/prepared" "$root/receipt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos687-fractional-sieve
+          path: |
+            receipt/source-commit
+            receipt/lean-version
+            receipt/dependencies.tsv
+            receipt/build-import.log
+            receipt/translated-strip/*.log
+            receipt/translated-strip/receipt.json
+            receipt/twenty-nine-eighths/*.json
+            receipt/twenty-nine-eighths/logs/
+          if-no-files-found: error
+          retention-days: 30

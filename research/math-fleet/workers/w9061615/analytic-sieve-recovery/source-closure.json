@@ -1,0 +1,475 @@
+{
+  "baseline": "0b5f68aaeff06978d7cfd58ebc235d9aaaed727c",
+  "original_job": 146716601890,
+  "repair_source": "40b18c3ec2ec029812c2986ee1369c53d8eddc37",
+  "roots": [
+    "ImprovedComposition",
+    "FractionalComposition",
+    "RowPopulation"
+  ],
+  "modules": 62,
+  "axiom_directives": 195,
+  "external_imports": [
+    "FormalConjectures.ErdosProblems.«687»",
+    "Init",
+    "Mathlib",
+    "Mathlib.Analysis.Complex.ExponentialBounds",
+    "Mathlib.Data.Nat.Choose.Bounds",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Data.Nat.Choose.Vandermonde",
+    "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+    "Mathlib.NumberTheory.Chebyshev",
+    "Mathlib.Tactic"
+  ],
+  "verified_source_sha256_and_import_order": true,
+  "dependency_order": [
+    {
+      "module": "SieveModulusScale",
+      "git_blob": "a333c363515993d3f34ca53f050e56401793e643",
+      "imports": []
+    },
+    {
+      "module": "ChebyshevStep",
+      "git_blob": "190c4d3fed7238362c4989057c0ffca9cff7332a",
+      "imports": []
+    },
+    {
+      "module": "ChebyshevRatio",
+      "git_blob": "19cb4cc8d4505c5475ac2dfeee66e965272ec014",
+      "imports": [
+        "ChebyshevStep"
+      ]
+    },
+    {
+      "module": "ChebyshevConvolution",
+      "git_blob": "7907d5a991bac60077c579ce60f89f85a34ddbfc",
+      "imports": [
+        "ChebyshevRatio"
+      ]
+    },
+    {
+      "module": "QuadraticResidual",
+      "git_blob": "8eefcfec8f8faebb64e6dc23d6744f98a92271a1",
+      "imports": []
+    },
+    {
+      "module": "AffineCapacity",
+      "git_blob": "16440de8b0ee57a03e2c510641dce2b648db7019",
+      "imports": [
+        "QuadraticResidual"
+      ]
+    },
+    {
+      "module": "DyadicWheel",
+      "git_blob": "62871f2b1153717ed0095184afb39c2db82ed2d1",
+      "imports": [
+        "AffineCapacity"
+      ]
+    },
+    {
+      "module": "BlockThreeHalves",
+      "git_blob": "13e26101553b7c8d3ef9a03a6c56c6199c8a2e95",
+      "imports": [
+        "DyadicWheel"
+      ]
+    },
+    {
+      "module": "Bonferroni",
+      "git_blob": "e4a0827fc1df77ef3a888bf2467e27efc52e7027",
+      "imports": [
+        "QuadraticResidual"
+      ]
+    },
+    {
+      "module": "IntersectionCounts",
+      "git_blob": "c4c1ff0dc54d8ef565dc8eb5ea60eebda8971b1c",
+      "imports": [
+        "Bonferroni"
+      ]
+    },
+    {
+      "module": "EulerBounds",
+      "git_blob": "5c2ce6ebe31c375e90de6023a241ae77831b82c3",
+      "imports": [
+        "IntersectionCounts"
+      ]
+    },
+    {
+      "module": "Quasipolynomial",
+      "git_blob": "f3903b78406e61c73ffa33ce2e6efbc263caa4fd",
+      "imports": [
+        "EulerBounds"
+      ]
+    },
+    {
+      "module": "BlockProduct",
+      "git_blob": "b58dae40455c705bd5fe6bebada923f70121e87f",
+      "imports": []
+    },
+    {
+      "module": "BlockMoments",
+      "git_blob": "6d4e488fc96e30f11427a941b8f2417843afde75",
+      "imports": [
+        "BlockProduct"
+      ]
+    },
+    {
+      "module": "BlockShell",
+      "git_blob": "b7aeeaef14d1dddfc87f29b9f88adea7f9c8b3c2",
+      "imports": [
+        "DyadicWheel",
+        "BlockMoments"
+      ]
+    },
+    {
+      "module": "BlockPartition",
+      "git_blob": "f43dee83b52f2eee86633b9d704491ac41240d5b",
+      "imports": [
+        "BlockShell"
+      ]
+    },
+    {
+      "module": "BlockSupport",
+      "git_blob": "f2743c04eb743c75053f63677b9688a59e259115",
+      "imports": []
+    },
+    {
+      "module": "BlockRounding",
+      "git_blob": "41084cf3152fcbe30c2a27666f9a60be05ae00bb",
+      "imports": [
+        "Quasipolynomial",
+        "BlockSupport"
+      ]
+    },
+    {
+      "module": "BlockEnvelope",
+      "git_blob": "daf13707d48efbb57f33a0be8ab9d86e178a3f73",
+      "imports": []
+    },
+    {
+      "module": "BlockConvolution",
+      "git_blob": "ceaec596fdd2abdbb27b7a482d57c368a2f759bd",
+      "imports": []
+    },
+    {
+      "module": "BlockExtension",
+      "git_blob": "f55016162ceb3abe23926e44011e91e01bf51b62",
+      "imports": [
+        "BlockConvolution",
+        "BlockEnvelope"
+      ]
+    },
+    {
+      "module": "BlockState",
+      "git_blob": "902cde33c6a625b7999429b9330fd345d09dd167",
+      "imports": [
+        "BlockExtension"
+      ]
+    },
+    {
+      "module": "BlockIteration",
+      "git_blob": "260192f6ece0670b9910a1b75a82ff2c016d1fcb",
+      "imports": [
+        "BlockState"
+      ]
+    },
+    {
+      "module": "BlockModulus",
+      "git_blob": "ad250e1fb501436c4c35dd03cfd18837596cdf17",
+      "imports": [
+        "BlockIteration",
+        "BlockSupport"
+      ]
+    },
+    {
+      "module": "BlockCanonical",
+      "git_blob": "c1fbf36e6bbe16fe62ba0bc4f3f1278c370f5c3d",
+      "imports": [
+        "BlockIteration",
+        "BlockRounding"
+      ]
+    },
+    {
+      "module": "BlockOrders",
+      "git_blob": "17d9fb54a35ed09cb9de4a5d784828c1047fa5b2",
+      "imports": [
+        "BlockMoments"
+      ]
+    },
+    {
+      "module": "BlockWindow",
+      "git_blob": "ee8e6bab0e9713dbe1c65a4b796e9d140328f2d3",
+      "imports": [
+        "BlockPartition",
+        "BlockModulus",
+        "BlockOrders"
+      ]
+    },
+    {
+      "module": "BlockPolynomial",
+      "git_blob": "28f7c4cfbc1054f7625f90c4f31854f954ca45da",
+      "imports": [
+        "BlockWindow",
+        "BlockCanonical"
+      ]
+    },
+    {
+      "module": "BlockFactorial",
+      "git_blob": "d0bb0509721f0532e4c7c6b3c1af4d8008ec2251",
+      "imports": [
+        "BlockEnvelope"
+      ]
+    },
+    {
+      "module": "BlockSeventh",
+      "git_blob": "ff575d5d8fa6c5e872e08f66846a7de951468c29",
+      "imports": [
+        "BlockThreeHalves",
+        "BlockFactorial",
+        "BlockPartition"
+      ]
+    },
+    {
+      "module": "BlockPaired",
+      "git_blob": "f86d6ec9ea9890523c5700fd90f0664aa1fbb802",
+      "imports": [
+        "BlockSeventh",
+        "BlockOrders",
+        "BlockWindow"
+      ]
+    },
+    {
+      "module": "SquareWheel",
+      "git_blob": "8bae731118bd07bd768b02bb6a32414ea4a7b9f9",
+      "imports": [
+        "BlockCanonical"
+      ]
+    },
+    {
+      "module": "BlockFifth",
+      "git_blob": "7db8d0d1e31c241c3f9141c9065b3ee872f50373",
+      "imports": [
+        "BlockSeventh"
+      ]
+    },
+    {
+      "module": "BlockShifted",
+      "git_blob": "2da7335e8eaebd6e2edb0cc09da50e8f35202f12",
+      "imports": [
+        "BlockFifth",
+        "BlockPaired"
+      ]
+    },
+    {
+      "module": "BlockSingleExtra",
+      "git_blob": "4ffb75923b456422fd2ab933391c606279acc531",
+      "imports": [
+        "BlockModulus"
+      ]
+    },
+    {
+      "module": "BlockActualDensity",
+      "git_blob": "4774e511a9d733714e97fc62e6e13379566afd4b",
+      "imports": [
+        "BlockCanonical"
+      ]
+    },
+    {
+      "module": "TenthArithmetic",
+      "git_blob": "38796f788c3a70dd69f7d398813a98b56d65668c",
+      "imports": []
+    },
+    {
+      "module": "AbelShell",
+      "git_blob": "c1df617ef1dd94753e26314ceb8ba61dec20f5a8",
+      "imports": [
+        "TenthArithmetic"
+      ]
+    },
+    {
+      "module": "TenthMoments",
+      "git_blob": "9acc4a7edb43bc27c90e1fe3cc4a1f54108a4001",
+      "imports": [
+        "AbelShell",
+        "BlockShifted"
+      ]
+    },
+    {
+      "module": "NinthArithmetic",
+      "git_blob": "746ef30583718b81ec2c6516968f738e20d141bd",
+      "imports": [
+        "TenthArithmetic"
+      ]
+    },
+    {
+      "module": "NinthMoments",
+      "git_blob": "163415e360a854a00373735f8a3faecf5b9d0ffc",
+      "imports": [
+        "TenthMoments",
+        "NinthArithmetic"
+      ]
+    },
+    {
+      "module": "Density",
+      "git_blob": "34d49cc9850f2a95bde4235aecbb24226f83a5c3",
+      "imports": [
+        "SquareWheel",
+        "BlockPartition"
+      ]
+    },
+    {
+      "module": "Packets",
+      "git_blob": "2e517bdaaf9e60343aaf5aeb87cf44cc887e992c",
+      "imports": [
+        "ChebyshevRatio"
+      ]
+    },
+    {
+      "module": "PacketTheta",
+      "git_blob": "4a55507f7ae0d5a92577fdcec7adfb101f714324",
+      "imports": [
+        "Packets",
+        "ChebyshevConvolution"
+      ]
+    },
+    {
+      "module": "FifthShell",
+      "git_blob": "499cbfdc0ca785ed5102375fec627baf746ef2e4",
+      "imports": [
+        "AbelShell",
+        "PacketTheta"
+      ]
+    },
+    {
+      "module": "FifthMoments",
+      "git_blob": "9b27c025585d4d6211f3d3aa8b2d2afa3b1024ac",
+      "imports": [
+        "FifthShell",
+        "NinthMoments"
+      ]
+    },
+    {
+      "module": "OffsetMass",
+      "git_blob": "3dfa8bb547486eae7b6411187ed2c1fe0a56dfe7",
+      "imports": [
+        "FifthMoments"
+      ]
+    },
+    {
+      "module": "FractionalDensity",
+      "git_blob": "95fd7fb29566b55a1dc3edc0f2663be29e8da47c",
+      "imports": [
+        "Density"
+      ]
+    },
+    {
+      "module": "VariableMass",
+      "git_blob": "87239621a3efae062faf46fe0410b1722885cd8a",
+      "imports": [
+        "FifthShell"
+      ]
+    },
+    {
+      "module": "VariableMoments",
+      "git_blob": "b7c9a0a1a3380260d5a6f65baae0084a5748b8b0",
+      "imports": [
+        "FifthMoments"
+      ]
+    },
+    {
+      "module": "FineGrid",
+      "git_blob": "c2670b7c8905ed25646634777953e709a616823c",
+      "imports": []
+    },
+    {
+      "module": "BandPartition",
+      "git_blob": "d7f1c2fcc377a740ef86006347405ec8191a2527",
+      "imports": [
+        "BlockPartition"
+      ]
+    },
+    {
+      "module": "FractionalArithmetic",
+      "git_blob": "7e86b8b5d611b4c34e9b4e1d3dc8c3cc2469762e",
+      "imports": [
+        "SieveModulusScale"
+      ]
+    },
+    {
+      "module": "BandModel",
+      "git_blob": "44ea0992c356206fc98664119bbf2822a87cb685",
+      "imports": [
+        "VariableMass",
+        "VariableMoments",
+        "BandPartition",
+        "OffsetMass"
+      ]
+    },
+    {
+      "module": "BandMoments",
+      "git_blob": "7391a8f18e163e47d1e8b00c07cdfb8f5aec914f",
+      "imports": [
+        "BandModel"
+      ]
+    },
+    {
+      "module": "BandBudget",
+      "git_blob": "e9917c1297958c53c9bd9de3ca06471d0051522c",
+      "imports": [
+        "BandMoments"
+      ]
+    },
+    {
+      "module": "BandModulus",
+      "git_blob": "aca8d8b85f43319ba2b92a04b52fb1c1b248cd50",
+      "imports": [
+        "BandBudget",
+        "FractionalArithmetic"
+      ]
+    },
+    {
+      "module": "FractionalComposition",
+      "git_blob": "26f0fa41b1a586ed0420a2f6dfe8a16a4cd1a752",
+      "imports": [
+        "FineGrid",
+        "FractionalDensity",
+        "BandModulus",
+        "BlockActualDensity",
+        "BlockSingleExtra",
+        "BlockPolynomial"
+      ]
+    },
+    {
+      "module": "RowPopulation",
+      "git_blob": "b001d80dc1a0f67f4cbcc352e80dacf03f2742c1",
+      "imports": []
+    },
+    {
+      "module": "Density128",
+      "git_blob": "39155f5f315519700a57f491b62a58b27c0df86b",
+      "imports": [
+        "Density"
+      ]
+    },
+    {
+      "module": "Modulus128",
+      "git_blob": "bac61e44afb713edb4f65c02cc6abf4dd7a7b64d",
+      "imports": [
+        "SieveModulusScale"
+      ]
+    },
+    {
+      "module": "ImprovedComposition",
+      "git_blob": "f369e8299921f9a7486340ebecfa68d7cc0560eb",
+      "imports": [
+        "FineGrid",
+        "Density128",
+        "Modulus128",
+        "BandModulus",
+        "BlockActualDensity",
+        "BlockSingleExtra",
+        "BlockPolynomial"
+      ]
+    }
+  ]
+}
