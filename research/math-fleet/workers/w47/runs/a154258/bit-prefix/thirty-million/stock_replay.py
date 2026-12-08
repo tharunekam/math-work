@@ -28,10 +28,38 @@ def read_imports(text):
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def prefix_sources(receipts, public, mathlib):
+    """Resolve the exact archived six-million-input extension, including its Mathlib bridge."""
+    upper = 10_004_000
+    cursor = 4_004_001
+    modules = {}
+    def register(rows):
+        for row in rows:
+            name = row['module']
+            source = public / (name + '.lean')
+            assert row['exit_code'] == 0 and sha(source) == row['source_sha256'], name
+            modules[name] = source
+    register(json.loads((receipts / 'common.json').read_text(encoding='utf-8')))
+    while cursor <= upper:
+        doc = json.loads((receipts / f'{cursor}.json').read_text(encoding='utf-8'))
+        assert doc['interval']['start'] == cursor <= doc['interval']['end'] <= upper
+        register(doc['modules'])
+        cursor = doc['interval']['end'] + 1
+    join = json.loads((receipts / 'range-4004001-10004000.json').read_text(encoding='utf-8'))
+    assert (join['first'], join['last']) == (4_004_001, upper)
+    register(join['modules'])
+    assert cursor == upper + 1 and len(modules) == 489
+    modules['TranslatedCore'] = public / 'TranslatedCore.lean'
+    for name in ['ExactRepresentation', 'OriginalIntervalGlue', 'OriginalThrough10004000']:
+        modules[name] = mathlib / (name + '.lean')
+    return modules
+
 def run():
     ap=argparse.ArgumentParser()
     for name in ['proof','baseline','formal','results']:
         ap.add_argument('--'+name,type=Path,required=True)
+    ap.add_argument('--archived-ten-million', action='store_true',
+                    help='Replay the archived prefix through 10004000 and check the original witness statement.')
     args=ap.parse_args()
     formal,proof,baseline,results=map(Path.resolve,[args.formal,args.proof,args.baseline,args.results])
     for name,path in [('formal',formal),('baseline',baseline)]:
@@ -83,6 +111,7 @@ def run():
             raise RuntimeError(cp.stdout)
         for names in re.findall(r'depends on axioms: \[([^\]]*)\]',cp.stdout):
             assert set(names.split(', '))<={'propext','Classical.choice','Quot.sound'}
+        return entry
     done=set()
     def build_base(name):
         if name in done:
@@ -91,6 +120,33 @@ def run():
             build_base(dep)
         checker(name,sources[name],base)
         done.add(name)
+    if args.archived_ten_million:
+        archived = prefix_sources(project/'public-receipts', project/'public', project/'mathlib')
+        terminal = 'OriginalThrough10004000'
+        checked = {}
+        def build_prefix(name):
+            if name in checked:
+                return
+            source = archived[name]
+            for dep in read_imports(source.read_text(encoding='utf-8')):
+                if dep in archived:
+                    build_prefix(dep)
+                elif dep in mods:
+                    build_base(dep)
+                elif not dep.startswith(('Mathlib.', 'Init.', 'Lean.', 'Std.')):
+                    raise ValueError(f'Unresolved import in {name}: {dep}')
+            checked[name] = checker(name, source, output)
+        build_prefix(terminal)
+        final = checked[terminal]
+        assert re.search(r"'A154258\.SegmentedPrimeCover\.represent_10004000' depends on axioms: \[[^\]]*\]",
+                         final['stdout']), final['stdout']
+        receipt = dict(first=5, last=10_004_000, count=10_003_996,
+                       proof_pin=subprocess.check_output(['git','rev-parse','HEAD'],cwd=proof,text=True).strip(),
+                       formal_pin=PINS['formal'], baseline_pin=PINS['baseline'], lean=version,
+                       archived_modules=len(checked), baseline_modules=len(done), terminal=final)
+        (logs/'pinned-original-through-10004000.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps(receipt),flush=True)
+        return
     for name in mods:
         build_base(name)
     def python(name,*argv):
