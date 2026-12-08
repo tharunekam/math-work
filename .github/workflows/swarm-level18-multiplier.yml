@@ -1,0 +1,96 @@
+name: Check the level-18 multiplier exclusions
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/Level18Multiplier.lean'
+      - '.github/workflows/swarm-level18-multiplier.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    env:
+      PACKET: research/math-fleet/workers/w154/valuation53
+      MODULE: OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: |
+            lemmas
+            research/math-fleet/workers/w154/valuation53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 688c48fe95ba7b37479061ef2a411c9549fb66c4
+          path: canonical
+          sparse-checkout: |
+            tools
+            data
+            reductions
+            statements
+          persist-credentials: false
+      - name: Restore the pinned environment
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build the prerequisite and check the exclusion theorem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          for lib in OMAStatements OMAReductions; do
+            mkdir -p "$lib"
+            cat >> lakefile.toml <<TOML
+
+          [[lean_lib]]
+          name = "$lib"
+          globs = ["$lib.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          done
+          lean --run ../canonical/tools/oma_stage.lean "$GITHUB_WORKSPACE/canonical" "$MODULE" --git
+          lake build "$MODULE"
+          src="$GITHUB_WORKSPACE/evidence/$PACKET"
+          mkdir -p ResearchObjects
+          cp "$src"/{Repeated53Levels,UnitaryOrdinaryPaths,Unitary53OddPaths}.lean .
+          cp ../evidence/lemmas/Level18Multiplier.lean .
+          sha256sum Repeated53Levels.lean UnitaryOrdinaryPaths.lean Unitary53OddPaths.lean Level18Multiplier.lean
+          lake env bash -euo pipefail -c '
+            export LEAN_PATH="$PWD/ResearchObjects:$LEAN_PATH"
+            for mod in Repeated53Levels UnitaryOrdinaryPaths Unitary53OddPaths Level18Multiplier; do
+              lean -j1 -o "ResearchObjects/$mod.olean" "$mod.lean"
+            done
+            leanchecker Level18Multiplier
+            printf "%s\n" "import Level18Multiplier" "#print axioms Level18Multiplier.exclusions" > Level18Audit.lean
+            lean -DwarningAsError=true Level18Audit.lean | tee Level18Axioms.txt
+          '
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          line = Path("Level18Axioms.txt").read_text().strip()
+          match = re.fullmatch(r"'Level18Multiplier\.exclusions' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", line)
+          assert match and (not match[1] or set(match[1].split(", ")) <= {"propext", "Quot.sound", "Classical.choice"}), line
+          PY
