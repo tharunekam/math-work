@@ -1,0 +1,38 @@
+name: W50 unequal antipodal arms
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-unequal-antipodal.yml]
+permissions: {contents: read}
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 927dbfb85ebae6b2c5dc48a143ecd2b533a32056
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/centered-square
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/centered-rectangle
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-five-ruler
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-six-ruler
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/symmetric-ruler
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-progression
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-short-ruler
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/unequal-antipodal-frames
+      - name: Recompute all eleven exceptional shapes and the generic shape
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/unequal-antipodal-frames
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/antipodal"
+          git rev-parse HEAD > "$RUNNER_TEMP/antipodal/source.txt"
+          node --version > "$RUNNER_TEMP/antipodal/runtime.txt"
+          node --max-old-space-size=1300 verify.js --recompute > "$RUNNER_TEMP/antipodal/verified.json"
+          diff -u verified.json "$RUNNER_TEMP/antipodal/verified.json"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-unequal-antipodal-${{ github.run_id }}
+          path: ${{ runner.temp }}/antipodal
