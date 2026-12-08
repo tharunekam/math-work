@@ -13,7 +13,7 @@ $$
  \qquad 0<5x_i-n\le n\exp[-c'_\theta(\log n)^\theta].
 $$
 
-All $3H$ denominators in the indicated collection are pairwise different. At $\theta=1/3$ one obtains $(\log n)^{2/3}$ disjoint representations with $O(X\exp[-c(\log X)^{2/3}])$ exceptions. This is an almost-all integer result. In particular, division by the prime number theorem converts the same exception bound to a relative $O(\log X\exp[-c(\log X)^{\min(2\theta,1-\theta)}])$ exceptional proportion among primes. It also applies among primes in each fixed reduced residue class, with constants depending on the modulus.
+All $3H$ denominators in the indicated collection are pairwise different. At $\theta=1/3$ one obtains $\gg(\log n)^{2/3}$ disjoint representations with $O(X\exp[-c(\log X)^{2/3}])$ exceptions. This is an almost-all integer result. In particular, division by the prime number theorem converts the same exception bound to a relative $O(\log X\exp[-c(\log X)^{\min(2\theta,1-\theta)}])$ exceptional proportion among primes. It also applies among primes in each fixed reduced residue class, with constants depending on the modulus.
 
 ## The finite tilted sieve
 
