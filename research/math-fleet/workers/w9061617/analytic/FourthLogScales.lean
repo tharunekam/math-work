@@ -11,7 +11,7 @@ private theorem scale_mul {T P : ℝ} (t : 0 < T) (p : 0 < P) (a b c d : ℝ) :
 
 private theorem scale_pow {T P : ℝ} (t : 0 < T) (p : 0 < P) (a b : ℝ) (n : ℕ) :
     (scale T P a b)^n = scale T P (a*n) (b*n) := by
-  rw [scale,scale,mul_pow,Real.rpow_mul_natCast t.le,Real.rpow_mul_natCast p.le]
+  simp only [scale,mul_pow,Real.rpow_mul_natCast t.le,Real.rpow_mul_natCast p.le]
 
 /-- The fourth-derivative scales for the logarithm. A and B in the conclusion
 are the geometric shift scale and the final normalized error, respectively. -/
@@ -37,9 +37,9 @@ theorem fourth_log_scales {T P : ℝ} (t1 : 1 ≤ T) (p1 : 1 ≤ P)
   have a7 : A^7 = Real.sqrt T/P^2 := by
     change (scale T P _ _)^7 = _
     rw [scale_pow t p]
-    norm_num
-    rw [scale,Real.rpow_neg p.le,← Real.sqrt_eq_rpow]
-    norm_num [div_eq_mul_inv]
+    calc
+      _ = scale T P (1/2) (-(2:ℝ)) := by norm_num
+      _ = _ := by simp [scale,Real.rpow_neg p.le,Real.sqrt_eq_rpow,div_eq_mul_inv]
   have a3v4 : (P/Real.sqrt T)*A^3 = V^4 := by
     have eq : P/Real.sqrt T = scale T P (-(1/2)) 1 := by
       rw [scale,Real.rpow_neg t.le,← Real.sqrt_eq_rpow,Real.rpow_one]
@@ -54,14 +54,12 @@ theorem fourth_log_scales {T P : ℝ} (t1 : 1 ≤ T) (p1 : 1 ≤ P)
       rw [ss]
       dsimp only [A]
       rw [scale_mul t p]
-      norm_num [scale]
-      exact lower
+      convert lower using 1 <;> norm_num [scale]
     have v : V*Real.sqrt P ≤ T^((27:ℝ)/164) := by
       rw [ss]
       dsimp only [V]
       rw [scale_mul t p]
-      norm_num [scale]
-      exact upper
+      convert upper using 1 <;> norm_num [scale]
     dsimp only [B]
     rcases le_total A V with av | va
     · rw [max_eq_right av,mul_assoc]
@@ -81,18 +79,20 @@ theorem fourth_log_scales {T P : ℝ} (t1 : 1 ≤ T) (p1 : 1 ≤ P)
     calc
       1 = T^((2:ℝ)/7)*T^(2*(-1/7:ℝ)) := by rw [←Real.rpow_add t]; norm_num
       _ ≤ _ := mul_le_mul_of_nonneg_left dec (by positivity)
-  · have exact : (16*T/P^3)/(P*Real.sqrt (T/(4*P^4))) = 32*A^7 := by
+  · have identity : (16*T/P^3)/(P*Real.sqrt (T/(4*P^4))) = 32*A^7 := by
       rw [roots,a7]
-      field_simp [p.ne',rt.ne']
-      nlinarith [Real.sq_sqrt t.le]
-    rw [exact]
+      have cancel : T/Real.sqrt T=Real.sqrt T := (div_eq_iff rt.ne').2 (by nlinarith [Real.sq_sqrt t.le])
+      calc
+        _ = 32*((T/Real.sqrt T)/P^2) := by field_simp [p.ne',rt.ne'] <;> ring
+        _ = _ := by rw [cancel]
+    rw [identity]
     calc
       32*A^7 ≤ (4*A)^4*A^3 := by nlinarith [pow_nonneg ap.le 7]
       _ ≤ _ := mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) ma 4) (by positivity)
-  · have exact : (1/(P*Real.sqrt (T/(4*P^4))))*A^3 = 2*V^4 := by
+  · have identity : (1/(P*Real.sqrt (T/(4*P^4))))*A^3 = 2*V^4 := by
       rw [roots,← a3v4]
       field_simp [p.ne',rt.ne'] <;> ring
-    rw [exact]
+    rw [identity]
     calc
       2*V^4 ≤ (4*V)^4 := by nlinarith [pow_nonneg vp.le 4]
       _ ≤ _ := pow_le_pow_left₀ (by positivity) mv 4
