@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Tauto
 
 namespace Erdos132.ThreeFreshRadii
 
