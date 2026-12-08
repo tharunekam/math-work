@@ -28,7 +28,7 @@ jobs:
           for line in Path(sys.argv[1]).read_text().splitlines():
               k,q,w,period,nodes=map(int,line.split())
               actual[k,q]=(w,nodes)
-          assert actual == expected and len(actual)==59
+          assert actual == expected and len(actual)==67
           phase_counts = {}
           for line in Path(sys.argv[2]).read_text().splitlines():
               rank, prime, phase, nodes = map(int, line.split())
@@ -42,7 +42,7 @@ jobs:
                   if a <= mirror:
                       assert phase_counts[k, q, a] == phase_counts[k, q, mirror] == next(expected_counts)
               assert next(expected_counts, None) is None
-          print("All 59 exclusions and each extension phase reproduce exactly.")
+          print("All 67 exclusions and each extension phase reproduce exactly.")
           PY
       - uses: actions/upload-artifact@v4
         with:
