@@ -104,5 +104,35 @@ theorem root_in_allowed_bay (p : Packet) (grade : valid p=true)
   have denpos : (0:ℝ) < p.den := by exact_mod_cast hd
   simpa using (mul_nonneg denpos.le positive.le)
 
+
+theorem carrier_of_input (p : Packet) (grade : valid p=true) (slot : Nat) (f : Coeffs)
+    (hit : atIndex p.inputs slot=some f) (x : ℝ) (positive : 0<x) (nonunit : x ≠ 1)
+    (root : val x f=0) : val x p.carrier=0 :=
+  carrier_zero x positive nonunit p.carrier p.inputs p.quotients
+    (Bool.and_eq_true_iff.mp (Bool.and_eq_true_iff.mp grade).1).2 f (at_mem _ _ hit) root
+
+theorem roots_in_same_bay (p : Packet) (grade : valid p=true) (c : Cell)
+    (member : c ∈ p.cells) (bay : c.isBay=true) (x y : ℝ)
+    (hx : Holds (c.lo,c.hi) ((p.den : ℝ)*x))
+    (hy : Holds (c.lo,c.hi) ((p.den : ℝ)*y))
+    (zx : val x p.carrier=0) (zy : val y p.carrier=0) : x=y := by
+  have extract (cs : List Cell) (start : Int) (checked : partition p start cs=true)
+      (mem : c ∈ cs) : cellCheck p c=true := by
+    induction cs generalizing start with
+    | nil => simp at mem
+    | cons a cs ih =>
+      obtain ⟨head,tail⟩ := Bool.and_eq_true_iff.mp checked
+      rcases List.mem_cons.mp mem with e | e
+      · exact e.symm ▸ (Bool.and_eq_true_iff.mp head).2
+      · exact ih a.hi tail e
+  obtain ⟨left,right⟩ := Bool.and_eq_true_iff.mp grade
+  have denPos : 0<p.den := of_decide_eq_true (Bool.and_eq_true_iff.mp left).1
+  have cc := extract p.cells 0 (Bool.and_eq_true_iff.mp right).1 member
+  obtain ⟨bounds,mode⟩ := Bool.and_eq_true_iff.mp cc
+  have both : (uniqueGuard p.carrier p.den c.lo c.hi &&
+      flagCheck p.den c.lo c.hi p.inputs c.exclusions)=true := by simpa [bay] using mode
+  exact unique_on_bay p.carrier p.den c.lo c.hi denPos (of_decide_eq_true bounds).1
+    (Bool.and_eq_true_iff.mp both).1 x y hx hy zx zy
+
 end Erdos132.RealRootCover
 #print axioms Erdos132.RealRootCover.root_in_allowed_bay

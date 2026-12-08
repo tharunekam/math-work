@@ -14,8 +14,7 @@ private theorem val_horner (X : Nat → ℝ) (v : Poly) (f : List Int) :
   induction f with
   | nil => rfl
   | cons c f ih =>
-    rw [horner,eval_add,eval_constant,eval_mul,ih]
-    rfl
+    simp only [horner,eval_add,eval_constant,eval_mul,ih,RealRootCover.val]
 
 private theorem matching {f : List Int} (goals : List (Nat × Poly))
     (fs : List (List Int)) (first j : Nat) (ok : links first goals fs = true)
@@ -37,7 +36,8 @@ private theorem matching {f : List Int} (goals : List (Nat × Poly))
         exact ⟨q,.head _,by simpa [e] using row⟩
       | succ j =>
         obtain ⟨u,hu,eq⟩ := ih fs (first+1) j tail hit
-        exact ⟨u,.tail _ hu,by convert eq using 2 <;> omega⟩
+        have arithmetic : first+j.succ = (first+1)+j := by omega
+        exact ⟨u,.tail _ hu,by rw [arithmetic]; exact eq⟩
 
 /-- Every unnormalized Euclidean realization of the word places each true
 squared-length ratio in a specific allowed certified root box. -/
