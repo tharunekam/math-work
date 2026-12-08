@@ -7,6 +7,10 @@ Problem [Sun’s restricted four-square conjecture](https://lefttosolve.com/p/Oe
 | primitive_selector_delay | CLAIMED(sess-20261208-0415-540d, 2026-12-08 04:15 UTC) | Construct positive seven-mod-eight inputs with a provably large minimal second exponent on the selected branch. |
 | primitive_finite_certificate | PROVED(sess-20261208-0415-540d) | Prove a concrete exact witness and the first-root exclusions in pinned Lean and replay independently. |
 | primitive_alternative_root | CLAIMED(sess-20261208-0415-540d, 2026-12-08 04:15 UTC) | Give an admissible alternative first root when arbitrarily many selected-branch exponents fail. |
+| exponent_sieve | PROVED(sess-20261208-0427-1c15) | [PrimitiveExponentSieve.lean](lemmas/PrimitiveExponentSieve.lean). If 3 divides the exponent of 5 on the stated progression, the first odd exponent is zero and the second is divisible by 21 or 93. |
+| four_restricted_pairs | PROVED(sess-20261208-0427-1c15) | [FiniteRootPairs.lean](lemmas/FiniteRootPairs.lean). The four possible ordered restricted-root pairs at 9,990,895 are characterized in both directions. |
+| least_second_root_125 | PROVED(sess-20261208-0427-1c15) | [PrimitiveLeastSecondRoot.lean](lemmas/PrimitiveLeastSecondRoot.lean). An explicit increasing family has least second restricted root exactly 125. |
+| eleven_classes_finite | PROVED(sess-20261208-0427-1c15) | [ModerateExponentWitness.lean](lemmas/ModerateExponentWitness.lean). At 6,009,713,500,803,843,031 a primitive witness exists and every representation excludes eleven exponent classes modulo 27. |
 | pointwise_representability | CLAIMED(sess-20261208-0427-1c15, 2026-12-08 04:30 UTC) | For every n > 1, produce an admissible representation, or exhibit a certified counterexample. |
 
 The upstream target remains outstanding. The three research lemmas have no admitted declarations. The main assembly has one mathematical obligation outstanding. The previous finite, local and selection results and dead ends are in [W105 STATE.json](https://github.com/tharunekam/math-work/blob/22ba9b55f4c3bd4c92f6f13f2fe751698b636e6d/research/math-fleet/workers/w105/STATE.json).
