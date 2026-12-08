@@ -1,11 +1,8 @@
 import PuncturedWalkSteps
+import WalkDisplacement
 
 namespace Erdos132.PuncturedWalk
 open Erdos132.CircleChordProgressions (sq sq_mul sq_pos punctured_thirteen)
-
-def displacement (u : Nat → ℂ) : Nat → ℂ
-  | 0 => 0
-  | i+1 => displacement u i+u i
 
 /-- The lag data specific to word 12 make the shift rotation a primitive
 thirteenth root. Coordinates are expressed relative to the first point. -/
