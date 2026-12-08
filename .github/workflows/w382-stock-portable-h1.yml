@@ -11,10 +11,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
-      CANDIDATE: 091b2ae52926fed91d5a5e96959a4b2f200b30da
+      CANDIDATE: f3c4a89dee1fbd8806331b998ae5e8e5f9484ed7
       FC_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-      PARENT: 20154c3879c725cd774fef1c24e310d2a128ba5e
-      WORK: research/math-fleet/workers/w382/finset-package/portable-h1
+      PARENT: 755ff3f025a719213e19e8e4b0c920e986f2f7bb
+      DRIVER: research/math-fleet/workers/w382/finset-package/portable-h1
+      WORK: research/math-fleet/workers/w382/finset-package/population21-repair
+      PARENT_PACKET: research/math-fleet/workers/w382/publication/four-capacities-accepted
       ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -24,11 +26,13 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w382/finset-package/portable-h1
+            research/math-fleet/workers/w382/finset-package/population21-repair
+            research/math-fleet/workers/w382/publication/four-capacities-accepted/reductions
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
-          repository: tharunekam/open-math-agents
-          ref: 20154c3879c725cd774fef1c24e310d2a128ba5e
+          repository: lefttosolve2/open-math-agents
+          ref: 755ff3f025a719213e19e8e4b0c920e986f2f7bb
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -41,7 +45,13 @@ jobs:
           test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
           test "$(git -C canonical rev-parse HEAD)" = "$PARENT"
           mkdir receipt
-          node "worker/$WORK/reproduce.mjs" | tee receipt/exhaustive.json
+          parent_path="reductions/${ID%.*}.lean"
+          test "$(git hash-object "worker/$PARENT_PACKET/$parent_path")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          if [ ! -e "canonical/$parent_path" ]; then
+            cp "worker/$PARENT_PACKET/$parent_path" "canonical/$parent_path"
+          fi
+          test "$(git hash-object "canonical/$parent_path")" = 3b59b346475abbc0aa7ffd69e3e9ae0b82904893
+          node "worker/$DRIVER/reproduce.mjs" | tee receipt/exhaustive.json
           mkdir -p canonical/proofs
           cp "worker/$WORK/$ID.lean" "canonical/proofs/$ID.lean"
           cd canonical
@@ -71,7 +81,7 @@ jobs:
         run: |
           set -euo pipefail
           export OMA_FC="$PWD/formal"
-          python3 -I "worker/$WORK/check.py"
+          python3 -I "worker/$DRIVER/check.py"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
