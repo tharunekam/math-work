@@ -1,0 +1,73 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T06:53:05.024342+00:00",
+  "source": {
+    "path": "DensityForbiddenPrime.lean",
+    "size_bytes": 3019,
+    "sha256": "950fc9779dedaf849d212e46820433cfc7dc3740397f37d9b94351ff9afbcc74",
+    "git_blob": "d4d63b0d54864093eaa28bea15e3f9a18aa1e581"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".:../uniform-a091",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityForbiddenPrime.olean",
+        "DensityForbiddenPrime.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.forbidden_prime_divisor' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.forbidden_prime_outside' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "DensityForbiddenPrime"
+      ],
+      "stdout": "replaying DensityForbiddenPrime\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityForbiddenPrime.olean",
+    "sha256": "a2b85d9881508d446173c249b99842e9bf93fb890d1854ee7f74fc70f8cbedc5"
+  },
+  "imports": [
+    "Init"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.forbidden_prime_divisor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.forbidden_prime_outside": [
+      "propext",
+      "Quot.sound"
+    ]
+  }
+}
