@@ -1,0 +1,88 @@
+name: Verify the paired roots of the Sierpinski nested common-divisor sieve
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-nested-sieve.yml]
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: macos-15-intel
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 324c9efc476fcc75d6082b4b601d158168ee2db7
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nested-sieve/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Authenticate the originals and check 7,168,648 witness incidences
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = 324c9efc476fcc75d6082b4b601d158168ee2db7
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          test "$(git hash-object NestedSieveRoots.lean)" = e8560cda3a526bf7c1e372b4d6713125e729c72c
+          node verify-local.mjs >"$GITHUB_WORKSPACE/evidence/local-replay.json"
+          cmp local-replay.json "$GITHUB_WORKSPACE/evidence/local-replay.json"
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Fetch exact theorem support and run the kernel with four axiom audits
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/NestedSieveRoots.lean mathlib/NestedSieveRoots.lean
+          cd mathlib
+          lake exe cache get Mathlib/Algebra/Field/ZMod.lean Mathlib/Tactic.lean
+          python3 -I - <<'PY'
+          import pathlib,subprocess,time,json
+          out=pathlib.Path("../evidence")
+          names=["SierpinskiNestedSieve."+x for x in ["registered_free","paired_exclusions","card_residues","avoids_residues"]]
+          source=pathlib.Path("NestedSieveRoots.lean")
+          assert subprocess.check_output(["git","hash-object",str(source)],text=True).strip()=="e8560cda3a526bf7c1e372b4d6713125e729c72c"
+          with source.open("a") as f:
+              for n in names:f.write("\n#print axioms "+n+"\n")
+          cmd=["lake","env","lean","-DwarningAsError=true","NestedSieveRoots.lean"]
+          start=time.monotonic()
+          run=subprocess.run(cmd,capture_output=True,timeout=2700)
+          (out/"lean.stdout").write_bytes(run.stdout)
+          (out/"lean.stderr").write_bytes(run.stderr)
+          txt=(run.stdout+run.stderr).decode(errors="replace")
+          rec={"commit":"324c9efc476fcc75d6082b4b601d158168ee2db7","blob":"e8560cda3a526bf7c1e372b4d6713125e729c72c","command":cmd,"exit":run.returncode,"seconds":round(time.monotonic()-start,3)}
+          (out/"kernel.json").write_text(json.dumps(rec,indent=2)+"\n")
+          print(json.dumps(rec),flush=True)
+          print(txt,flush=True)
+          ok=run.returncode==0 and all(n in txt for n in names) and not any(x in txt for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          raise SystemExit(0 if ok else 1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nested-sieve-roots-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
