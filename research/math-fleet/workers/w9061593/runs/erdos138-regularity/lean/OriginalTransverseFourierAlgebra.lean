@@ -22,7 +22,10 @@ theorem algebra_of_original_character_mixture {G J : Type*} [Fintype G] [AddComm
     apply sum_congr rfl
     intro j _
     rw [fourierCoeff_mul,fourierCoeff_char]
-    split_ifs <;> simp
+    by_cases same : λ₀ j=χ
+    · subst χ
+      simp
+    · simp [same,Ne.symm same]
   unfold physicalFourierAlgebra
   calc
     _ ≤ ∑ χ : AddChar G ℂ, ∑ j, ‖if λ₀ j=χ then c j else 0‖ := by
@@ -80,5 +83,35 @@ theorem original_autocorrelation_fourier_algebra {G : Type*} [Fintype G] [AddCom
   simp only [fourierCoeff_correlation_normSq,Complex.norm_real,Real.norm_eq_abs,
     abs_of_nonneg (Complex.normSq_nonneg _)]
   exact fourier_mass_le_one f cap
+
+theorem original_fourier_algebra_expect {G J : Type*} [Fintype G] [AddCommGroup G]
+    [Fintype J] (f : J → G → ℂ) :
+    physicalFourierAlgebra (fun x => 𝔼 j : J, f j x) ≤ 𝔼 j : J, physicalFourierAlgebra (f j) := by
+  classical
+  unfold physicalFourierAlgebra
+  simp only [fourierCoeff_expect,Finset.expect_sum_comm]
+  exact sum_le_sum (fun χ _ => complex_norm_expect_le (fun j => fourierCoeff (f j) χ))
+
+theorem original_fourier_algebra_one {G : Type*} [Fintype G] [AddCommGroup G] :
+    physicalFourierAlgebra (fun _ : G => (1:ℂ)) = 1 := by
+  classical
+  change (∑ χ : AddChar G ℂ, ‖fourierCoeff (fun x => (0:AddChar G ℂ) x) χ‖) = 1
+  simp [fourierCoeff_char,apply_ite]
+
+theorem original_fourier_algebra_finprod {G J : Type*} [Fintype G] [AddCommGroup G]
+    (S : Finset J) (f : J → G → ℂ) (cap : ∀ j ∈ S, physicalFourierAlgebra (f j) ≤ 1) :
+    physicalFourierAlgebra (fun x => ∏ j ∈ S, f j x) ≤ 1 := by
+  classical
+  induction S using Finset.induction_on with
+  | empty => simp [original_fourier_algebra_one]
+  | @insert j S hj ih =>
+    simp only [prod_insert hj]
+    calc
+      _ ≤ physicalFourierAlgebra (f j) * physicalFourierAlgebra (fun x => ∏ k ∈ S, f k x) :=
+        original_fourier_algebra_product _ _
+      _ ≤ 1*1 := mul_le_mul (cap j (mem_insert_self _ _))
+        (ih (fun k hk => cap k (mem_insert_of_mem hk)))
+        (sum_nonneg (fun _ _ => norm_nonneg _)) zero_le_one
+      _ = 1 := one_mul 1
 
 end E138Regularity.PhysicalProbeSampling
