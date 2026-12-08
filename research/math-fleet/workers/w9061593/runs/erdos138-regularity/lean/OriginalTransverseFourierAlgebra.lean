@@ -60,6 +60,11 @@ theorem original_fourier_algebra_product {G : Type*} [Fintype G] [AddCommGroup G
   apply (algebra_of_original_character_mixture c h _ reindex).trans_eq
   rw [Fintype.sum_prod_type]
   simp only [c,norm_mul,←mul_sum,←sum_mul,physicalFourierAlgebra]
+  apply congrArg₂ (·*·)
+  all_goals
+    apply Finset.sum_congr
+    · ext χ; constructor <;> intro _ <;> exact Finset.mem_univ _
+    · intro χ _; rfl
 
 theorem original_fourier_algebra_conj {G : Type*} [Fintype G] [AddCommGroup G]
     (f : G → ℂ) : physicalFourierAlgebra (fun x => conj (f x)) ≤ physicalFourierAlgebra f := by

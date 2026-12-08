@@ -62,7 +62,7 @@ theorem trim_weighted_poor_partners {X : Type*} [Fintype X]
 /-- A pair with a substantial true joint weighted neighborhood has many
 distinct original witnesses on which both popular edges pass the cutoff. -/
 theorem popular_original_common_neighbors {I : Type*} [Fintype I]
-    (L r s : I → ℝ) {p τ : ℝ} (_pp : 0 < p) (tp : 0 ≤ τ)
+    (L r s : I → ℝ) {p τ : ℝ} (pp : 0 < p) (tp : 0 ≤ τ)
     (nl : ∀ i, 0 ≤ L i) (cl : ∀ i, L i ≤ 1) (nr : ∀ i, 0 ≤ r i) (cr : ∀ i, r i ≤ 1)
     (ns : ∀ i, 0 ≤ s i) (cs : ∀ i, s i ≤ 1) (mass : (∑ i, L i) ≤ p)
     (common : τ*p ≤ ∑ i, L i*(r i*s i)) :

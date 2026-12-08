@@ -23,11 +23,17 @@ theorem pure_translated_original_row {A K X : Type*} [Fintype A] [Fintype K]
   intro κ mass bad B
   let n : ℝ := Fintype.card A
   let p : ℝ := Fintype.card K
-  have pp : 0 < p := by exact_mod_cast Fintype.card_pos
+  have pp : 0 < p := by
+    dsimp only [p]
+    exact_mod_cast (Fintype.card_pos : 0<Fintype.card K)
   have kp : 0 ≤ κ := div_nonneg (Nat.cast_nonneg _) pp.le
   have units : κ*(n*p)=(I.card:ℝ)*n := by dsimp only [κ,n,p]; field_simp
-  have ratio : 3*n ≤ 4*(S.card:ℝ) := by exact_mod_cast many
-  have sc : (S.card:ℝ) ≤ n := by exact_mod_cast card_le_univ S
+  have ratio : 3*n ≤ 4*(S.card:ℝ) := by
+    dsimp only [n]
+    exact_mod_cast many
+  have sc : (S.card:ℝ) ≤ n := by
+    dsimp only [n]
+    exact_mod_cast card_le_univ S
   have card : ((S ×ˢ (univ : Finset K)).card:ℝ) ≤ n*p := by
     rw [card_product,card_univ,Nat.cast_mul]
     exact mul_le_mul_of_nonneg_right sc pp.le
@@ -61,7 +67,7 @@ theorem pure_translated_original_row {A K X : Type*} [Fintype A] [Fintype K]
   have result := many_pure_original_band_tests (S ×ˢ (univ : Finset K)) mass bad kp ep card
     (fun t _ => cap t) (fun t _ => pos t) total cut
   calc
-    _ = 3*(κ*(n*p))/8 := by rw [units]
+    _ = 3*(κ*(n*p))/8 := by rw [units]; dsimp only [n]; ring
     _ = 3*κ*(n*p)/8 := by ring
     _ ≤ _ := result
 

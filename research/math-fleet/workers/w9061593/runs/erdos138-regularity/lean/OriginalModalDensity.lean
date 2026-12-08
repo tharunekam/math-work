@@ -14,6 +14,7 @@ theorem masks_are_original_corners {G : Type*} [AddCommGroup G] {m : ℕ}
   by_cases hi : i ∈ S <;>
     simp [hi, corner, OMA.OriginalRectangleMass.actualCorner, Pi.add_apply]
 
+set_option maxHeartbeats 1600000 in
 /-- On many actual directions, a positive family of heights carries one vertical
 Freiman map and a common physical origin. Each height still has at least t^m
 original origins realizing the registered mixed mark on all genuine corners. -/
@@ -36,7 +37,15 @@ theorem dense_original_modal_vertical_models {G Z V : Type*} {q : ℕ}
           ∀ x ∈ C z, (∀ S, (corner x h S,z) ∈ A) ∧
             OMA.MixedDifferenceFaces.mixed F x (x+h) z = tag z := by
   classical
-  obtain ⟨T,rows,large,good⟩ := OMA.OriginalRectangleMass.popular_actual_rectangles m A hd density
+  obtain ⟨T,rows,large,good⟩ := OMA.OriginalRectangleMass.popular_actual_rectangles
+    (G:=G) (H:=Z) (d:=d) m A hd (by
+      apply density.trans
+      apply le_of_eq
+      apply Finset.expect_congr rfl
+      intro z _
+      apply Finset.expect_congr rfl
+      intro w _
+      by_cases hw : (w,z) ∈ A <;> simp only [if_pos hw,if_neg hw])
   refine ⟨T,large,?_⟩
   intro h hh
   obtain ⟨hrows,hlarge⟩ := good h hh

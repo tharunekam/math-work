@@ -22,7 +22,7 @@ theorem original_correlation_fourier {G : Type*} [Fintype G] [AddCommGroup G]
     simp only [originalSpectrum,f,pow_two]
   simp_rw [coeff] at e
   have re := congrArg Complex.re e.symm
-  simpa only [f,Complex.re_sum,Complex.ofReal_mul_re] using re
+  simpa only [f,Complex.re_sum,Complex.mul_re,Complex.ofReal_re,Complex.ofReal_im,zero_mul,sub_zero] using re
 
 /-- A weighted fourfold correlation vanishes unless its shift has an actual
 four-point representation in the support. No lower bound on an atom is used. -/
@@ -74,8 +74,8 @@ theorem original_spectrum_parseval_bound {G : Type*} [Fintype G] [AddCommGroup G
 
 theorem original_spectrum_zero {G : Type*} [Fintype G] [AddCommGroup G] (y : G → ℝ) :
     originalSpectrum y 0=(𝔼 x, y x)^2 := by
-  have z : fourierCoeff (fun x => (y x:ℂ)) (0 : AddChar G ℂ)=((𝔼 x, y x):ℝ) := by
-    simp [fourierCoeff,Complex.ofReal_expect]
+  have z : OMA.AP4Counting.fourierCoeff (fun x => (y x:ℂ)) (0 : AddChar G ℂ)=((𝔼 x, y x):ℝ) := by
+    simp [OMA.AP4Counting.fourierCoeff,Complex.ofReal_expect]
   rw [originalSpectrum,z,Complex.normSq_ofReal,pow_two]
 
 end E138Regularity.PhysicalProbeSampling
