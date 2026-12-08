@@ -1,0 +1,147 @@
+name: Stock-check the E142 H3 end-rank reduction and its high-rank matching proof
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-end-rank-reduction-stock.yml]
+permissions:
+  contents: read
+jobs:
+  hinted-h3:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 185
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read the exact registered child, signed prerequisite and original stock driver
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/check-registered-current-linux.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/end-rank-reduction/
+      - name: Read first-party priority for the original and the precise alternate reduction
+        continue-on-error: true
+        run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/end-rank-reduction/priority.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-end-rank-first-party-priority
+          path: end-rank-authorities/
+          if-no-files-found: warn
+      - name: Read the current upstream checker and stock ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 48d7ed5ea7c18b95b1d39872a64c81a877d54a33
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/Erdos142*.lean
+            /reductions/Erdos142.erdos_142.variants.lower.R1*.lean
+            /proofs/Erdos142.erdos_142.variants.lower.R1*.lean
+      - name: Read the exact signed W382 reduction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 20154c3879c725cd774fef1c24e310d2a128ba5e
+          path: signed
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.lean
+      - name: Check out the canonical Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Run the canonical linter on the exact three named cases and the separate high-rank proof
+        run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/end-rank-reduction/stock.py stage
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-end-rank-stock-lint
+          path: |
+            intel-stock/*-lint.*
+            intel-stock/*.json
+          if-no-files-found: warn
+      - name: Install the official Linux 4.33.1 release and prepare the isolated stock environment
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          test "$(stat -c %s "$archive")" = 570405234
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check --strict
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          distribution="$RUNNER_TEMP/lean-4.33.1-linux"
+          "$distribution/bin/lean" --version | tee intel-stock/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 intel-stock/version.txt
+          echo "$distribution/bin" >> "$GITHUB_PATH"
+          echo "LEAN_DIST=$distribution" >> "$GITHUB_ENV"
+          filesystem="$RUNNER_TEMP/w382-stock-rootfs"
+          mkdir -p "$filesystem"/{usr,etc,tmp,repo}
+          for link in bin sbin lib lib64; do ln -s "usr/$link" "$filesystem/$link"; done
+          tar -C "$filesystem" -cf - . | docker import - w382-linux-stock:local >/dev/null
+      - name: Restore the exact pinned Mathlib cache and stage the signed parent
+        id: build
+        run: |
+          set -euo pipefail
+          project="$PWD"
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          for attempt in 1 2 3; do
+            if lake exe cache get >>"$project/intel-stock/cache.log" 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          python3 -I - <<'PY'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          original=p.read_text()
+          with p.open("a") as f:
+              for lib in ("OMAStatements","OMAReductions"):
+                  Path(lib).mkdir(exist_ok=True)
+                  if f'name = "{lib}"' not in original:
+                      f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\n')
+                      f.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          parent=OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2
+          (
+            lean --run "$project/canonical/tools/oma_stage.lean" "$project/canonical" "$parent" --git
+            lake build "$parent"
+          ) >"$project/intel-stock/ancestor-build.log" 2>&1 || { tail -100 "$project/intel-stock/ancestor-build.log"; exit 1; }
+      - name: Verify the reflection of the full interval and the three oriented physical subgoals
+        id: reducer
+        run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/end-rank-reduction/stock.py reducer
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-end-rank-submitted-reducer
+          path: intel-stock/reducer/
+          if-no-files-found: warn
+      - name: Build the physically staged, stock-accepted reduction as the companion's unchanged prerequisite
+        run: |
+          set -euo pipefail
+          project="$PWD"
+          cd formal
+          module=OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1_H1_R2_H3_R1
+          (lean --run "$project/canonical/tools/oma_stage.lean" "$project/canonical" "$module" --git && lake build "$module") >"$project/intel-stock/end-rank-ancestor.log" 2>&1 || { tail -100 "$project/intel-stock/end-rank-ancestor.log"; exit 1; }
+      - name: Verify the complete 62-board high-rank child with the unchanged stock checker
+        run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/end-rank-reduction/stock.py child
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-end-rank-staged-stock
+          path: intel-stock/
+          if-no-files-found: warn
+          retention-days: 30
