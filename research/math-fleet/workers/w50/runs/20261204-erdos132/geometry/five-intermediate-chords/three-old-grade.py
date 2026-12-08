@@ -39,12 +39,12 @@ def grade_positions(points,marked,k,p):
     return maximum,[[a,b,c] for (a,b),c in sorted(hist.items())]
 
 
-def grade_factor(worddata,template,generic,model):
+def grade_factor(worddata,template,generic,model,all_fields=False):
     pins,D,old,k,_=core["geometry"](model)
     poly=worddata["phase"]
     f=fmpz_poly(poly)
     ids=[i for i in generic+worddata["ids"] if all(g%f!=0 for g in template[i][3])]
-    if len(ids)+6<17:
+    if not ids or (not all_fields and len(ids)+6<17):
         return {"phase":poly,"records":len(ids),"upper":len(ids)+6,"large":[]}
     for p in (1009,2017,2521,3361,7561,10009,15121,20161,65521,65537,998244353):
         if not fmpz(p).is_prime():
@@ -74,12 +74,13 @@ def grade_factor(worddata,template,generic,model):
 if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("source")
+    cli.add_argument("--all-fields",action="store_true")
     args=cli.parse_args()
     src=json.loads(Path(args.source).read_text())
     model=src["model"]
     templates=list(core["templates"](model))
     assert len(templates)==640 and len(src["generic"])+6<17
-    selected=[q for q in src["exceptional"] if len(q["ids"])+len(src["generic"])+6>=17]
-    grades=[grade_factor(q,templates,src["generic"],model) for q in selected]
+    selected=[q for q in src["exceptional"] if args.all_fields or len(q["ids"])+len(src["generic"])+6>=17]
+    grades=[grade_factor(q,templates,src["generic"],model,args.all_fields) for q in selected]
     print(json.dumps({"model":model,"generic_upper":len(src["generic"])+6,
                       "total_factors":src["factors"],"grades":grades},separators=(",",":")))
