@@ -105,4 +105,75 @@ theorem window_card_budget {n x : ℕ} (P : Finset ℕ) (hn : 50 ≤ n)
     _ = n ^ 100 := by ring
     _ ≤ x := hx
 
+/-- An elementary corollary of Chebyshev's explicit lower bound. -/
+theorem prime_count_lower {n : ℕ} (hn : 100 ≤ n) :
+    2 * n ^ 49 ≤ Nat.primeCounting (n ^ 52) := by
+  have hn2 : 2 ≤ n := by omega
+  have hr : (100 : ℝ) ≤ n := by exact_mod_cast hn
+  have hpos : 0 < (n : ℝ) := by linarith
+  have h52 : 0 < n ^ 52 := pow_pos (by omega) _
+  have h53 : n ^ 52 + 1 ≤ n ^ 53 := calc
+    n ^ 52 + 1 ≤ n ^ 52 + n ^ 52 := by omega
+    _ = 2 * n ^ 52 := by ring
+    _ ≤ n * n ^ 52 := Nat.mul_le_mul_right _ hn2
+    _ = n ^ 53 := by ring
+  have h49 : 0 < n ^ 49 := pow_pos (by omega) _
+  have h50 : n ≤ n ^ 50 := calc
+    n ≤ n * n ^ 49 := by simpa using Nat.mul_le_mul_left n h49
+    _ = n ^ 50 := by ring
+  have hsmall : (n : ℝ) ≤ (n : ℝ) ^ 50 := by exact_mod_cast h50
+  have hsquare : (400 : ℝ) ≤ (n : ℝ) ^ 2 := by nlinarith [sq_nonneg ((n : ℝ) - 100)]
+  have hbig : 400 * (n : ℝ) ^ 50 ≤ (n : ℝ) ^ 52 := calc
+    400 * (n : ℝ) ^ 50 ≤ (n : ℝ) ^ 2 * (n : ℝ) ^ 50 :=
+      mul_le_mul_of_nonneg_right hsquare (by positivity)
+    _ = _ := by ring
+  have half : (1/2 : ℝ) ≤ Real.log 2 := by
+    have h := Real.log_le_sub_one_of_pos (show 0 < (2 : ℝ)⁻¹ by norm_num)
+    rw [Real.log_inv] at h
+    norm_num at h
+    linarith
+  have hlinn : Real.log (n : ℝ) ≤ (n : ℝ) :=
+    (Real.log_le_sub_one_of_pos hpos).trans (by linarith)
+  have hsmalllog : Real.log ((n : ℝ)^52 + 1) ≤ 53 * (n : ℝ) := calc
+    Real.log ((n : ℝ)^52 + 1) ≤ Real.log ((n : ℝ)^53) :=
+      Real.log_le_log (by positivity) (by exact_mod_cast h53)
+    _ = 53 * Real.log (n : ℝ) := by norm_num [Real.log_pow]
+    _ ≤ _ := by linarith
+  have hden : 0 < Real.log ((n : ℝ)^52) := by
+    rw [Real.log_pow]
+    exact mul_pos (by norm_num) (Real.log_pos (by linarith))
+  have hlog : Real.log ((n : ℝ)^52) ≤ 52 * (n : ℝ) := by
+    rw [Real.log_pow]
+    norm_num only [Nat.cast_ofNat] at *
+    linarith
+  have hprod : 2 * (n : ℝ)^49 * Real.log ((n : ℝ)^52) ≤ 104 * (n : ℝ)^50 := calc
+    _ ≤ 2 * (n : ℝ)^49 * (52 * (n : ℝ)) :=
+      mul_le_mul_of_nonneg_left hlog (by positivity)
+    _ = _ := by ring
+  have hhalf := mul_le_mul_of_nonneg_left half (show 0 ≤ (n : ℝ)^52 by positivity)
+  have hmain : 2 * (n : ℝ)^49 ≤
+      ((n : ℝ)^52 * Real.log 2 - Real.log ((n : ℝ)^52 + 1)) / Real.log ((n : ℝ)^52) := by
+    apply (le_div_iff₀ hden).2
+    linarith only [hhalf,hprod,hbig,hsmalllog,hsmall]
+  have hcheb : ((n : ℝ)^52 * Real.log 2 - Real.log ((n : ℝ)^52 + 1)) /
+        Real.log ((n : ℝ)^52) ≤ (Nat.primeCounting (n^52) : ℝ) := by
+    simpa only [Nat.cast_pow, Nat.cast_add, Nat.cast_one] using Chebyshev.pi_ge (n^52)
+  exact_mod_cast hmain.trans hcheb
+
+/-- All lengths below the strict cutoff have enough prime predecessors. -/
+theorem window_predecessors {n x p : ℕ} (hn : 2 ^ 100 ≤ n)
+    (hx : x < (n+1)^100) (hp : n^52 < p) : (x-1)/p ≤ Nat.primeCounting' p := by
+  have hb := block_length_le hn hx hp
+  have hc := prime_count_lower (n := n) (by omega)
+  have hmono : Nat.primeCounting (n^52) ≤ Nat.primeCounting' p :=
+    Nat.monotone_primeCounting' hp
+  omega
+
+/-- A fixed analytic mass and the standard power window suffice for the full first-moment count. -/
+theorem window_floor_mass {n x : ℕ} (P : Finset ℕ) (hn : 50 ≤ n) (hx : n^100 ≤ x)
+    (hP : ∀ p ∈ P, 0 < p ∧ p ≤ n^99)
+    (hMass : (13 : ℝ)/25 ≤ ∑ p ∈ P, (p : ℝ)⁻¹) :
+    x ≤ 2 * ∑ p ∈ P, (x - 1) / p :=
+  reciprocal_to_floor P x (fun p hp => (hP p hp).1) (window_card_budget P hn hx hP) hMass
+
 end Erdos358Cutoff
