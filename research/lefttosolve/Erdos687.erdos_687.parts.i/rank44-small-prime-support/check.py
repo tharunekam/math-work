@@ -1,7 +1,7 @@
 from pathlib import Path
 import json, os, subprocess, sys
 here = Path(__file__).resolve().parent
-data = json.loads((here/"direct-30.json").read_text())
+data = json.loads((here/"full-31.json").read_text())
 out = subprocess.check_output([sys.argv[1], str(data["limit"]), str(data["budget"])],text=True)
 counts = {}
 totals = None
