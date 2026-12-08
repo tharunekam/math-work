@@ -1,0 +1,55 @@
+name: W50 stock Node regular hexagon
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-hexagon-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hexagon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Verify all seven immutable original sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+          mkdir -p "$RUNNER_TEMP/hexagon-receipt"
+          exec > >(tee "$RUNNER_TEMP/hexagon-receipt/stock-node.log") 2>&1
+          node --version
+          git rev-parse HEAD
+          test "$(git hash-object verify_hexagon_adjacent_sum.js)" = 3f61537c803a38dad3ca0a6e39594a7f30eaecc6
+          echo "node verify_hexagon_adjacent_sum.js @ 3f61537c803a38dad3ca0a6e39594a7f30eaecc6"
+          node verify_hexagon_adjacent_sum.js
+          test "$(git hash-object verify_hexagon_all_axial.js)" = 8a0dc19dda6de5ab65148cf180c38a29dc5a1004
+          echo "node verify_hexagon_all_axial.js @ 8a0dc19dda6de5ab65148cf180c38a29dc5a1004"
+          node verify_hexagon_all_axial.js
+          test "$(git hash-object verify_hexagon_axial_double.js)" = f7a79c7d3d6a6a0756ca3f14026106a6c434faf7
+          echo "node verify_hexagon_axial_double.js @ f7a79c7d3d6a6a0756ca3f14026106a6c434faf7"
+          node verify_hexagon_axial_double.js
+          test "$(git hash-object verify_hexagon_quadratic_seeds.js)" = 60c2e269a92a5d514a4342e126e0fafccb755908
+          echo "node verify_hexagon_quadratic_seeds.js @ 60c2e269a92a5d514a4342e126e0fafccb755908"
+          node verify_hexagon_quadratic_seeds.js
+          test "$(git hash-object verify_hexagon_rational_seeds.js)" = f6892c5503be15dc0c13a0c98cb33fa05b7d1bdd
+          echo "node verify_hexagon_rational_seeds.js @ f6892c5503be15dc0c13a0c98cb33fa05b7d1bdd"
+          node verify_hexagon_rational_seeds.js
+          test "$(git hash-object verify_hexagon_seven_label_seeds.js)" = 87f7ccbd82e04b1627982a206648827b195b7a1a
+          echo "node verify_hexagon_seven_label_seeds.js @ 87f7ccbd82e04b1627982a206648827b195b7a1a"
+          node verify_hexagon_seven_label_seeds.js
+          test "$(git hash-object verify_hexagon_single_old.js)" = 438394b6e1c9aa5d65c30cee0d5d2090bb26dd57
+          echo "node verify_hexagon_single_old.js @ 438394b6e1c9aa5d65c30cee0d5d2090bb26dd57"
+          node verify_hexagon_single_old.js
+          echo "all seven Node programs exited 0"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w50-hexagon-stock-node-${{ github.run_id }}
+          path: ${{ runner.temp }}/hexagon-receipt/
