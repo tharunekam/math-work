@@ -89,7 +89,7 @@ theorem modular_defect_dvd_natAbs (A : Matrix ι ι ℤ) (p : ℕ) [Fact p.Prime
     p ^ modularDefect A p ∣ A.det.natAbs := by
   obtain ⟨z,hz⟩ := modular_defect_dvd A p
   refine ⟨z.natAbs,?_⟩
-  simp [hz]
+  rw [hz, Int.natAbs_mul, Int.natAbs_pow, Int.natAbs_natCast]
 
 private theorem coprime_product {J : Type*} (a : ℕ) (b : J → ℕ) (S : Finset J)
     (each : ∀ j ∈ S, a.Coprime (b j)) : a.Coprime (∏ j ∈ S, b j) := by
@@ -112,7 +112,7 @@ theorem simultaneous_defects_dvd (A : Matrix ι ι ℤ) (P : Finset ℕ)
   | @insert p P hp ih =>
     rw [Finset.prod_insert hp]
     have pp := primes p (Finset.mem_insert_self ..)
-    letI : Fact p.Prime := ⟨pp⟩
+    let : Fact p.Prime := ⟨pp⟩
     have tail (q : ℕ) (hq : q ∈ P) := primes q (Finset.mem_insert_of_mem hq)
     have cop : (p ^ modularDefect A p).Coprime (∏ q ∈ P, q ^ modularDefect A q) := by
       apply coprime_product
