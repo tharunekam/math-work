@@ -45,7 +45,7 @@ theorem seam_entry {d modulus state other p q r : Nat} (buckets : Buckets)
   have atR := List.all_eq_true.mp allR r (List.mem_range.mpr hr)
   simpa [bit] using atR
 
-/-- The five row/column bits at a seam are determined by disjointness and
+/-- The low strip bits at a seam are determined by disjointness and
 coverage on the low strip; higher overhang bits are carried explicitly. -/
 theorem partner_shape (d a b : Nat) (apart : a &&& b=0)
     (filled : (a ||| b) &&& (2^d-1)=2^d-1) :
