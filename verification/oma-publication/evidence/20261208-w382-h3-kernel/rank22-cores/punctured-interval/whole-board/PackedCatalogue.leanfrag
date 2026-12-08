@@ -1,0 +1,87 @@
+namespace OMA.Erdos142.Omission
+
+def readAPs : Nat → Nat → List Nat × Nat
+  | 0, data => ([],data)
+  | n+1, data =>
+    let tail := readAPs n (data/65536)
+    ((data%65536)::tail.1, tail.2)
+
+def parseMany (one : Nat → Option (Tree × Nat)) :
+    Nat → Nat → Option (List Tree × Nat)
+  | 0, data => some ([],data)
+  | n+1, data =>
+    match one data with
+    | none => none
+    | some (first, afterFirst) =>
+      match parseMany one n afterFirst with
+      | none => none
+      | some (more, last) => some (first::more,last)
+
+def decode : Nat → Nat → Option (Tree × Nat)
+  | 0, _ => none
+  | fuel+1, data =>
+    let tag := data%256
+    let tail := data/256
+    if tag=0 then some (.enough,tail)
+    else if tag≤45 then
+      let (rows,left) := readAPs tag tail
+      some (.matching rows,left)
+    else if tag=128 then some (.completed (tail%65536),tail/65536)
+    else if 129≤tag ∧ tag≤132 then
+      match parseMany (decode fuel) (tag-128) (tail/65536) with
+      | none => none
+      | some (children,left) => some (.branch (tail%65536) children,left)
+    else none
+
+structure Entry where
+  word : Nat
+  depth : Nat
+  encoded : Nat
+
+def leftSites (w : Nat) : List Nat := (List.range 45).filter (fun j => w.testBit j)
+
+def acceptedEntry (e : Entry) : Bool :=
+  let fixedSites := leftSites e.word
+  match decode e.depth e.encoded with
+  | none => false
+  | some (tree,left) =>
+    decide (left=1) && verify (rightRow fixedSites) e.depth (available fixedSites) []
+      ((available fixedSites).length-17) tree
+
+def Statement (word : Nat) : Prop :=
+  ∀ s : Nat → Bool, Free s 90 → (∀ j ∈ leftSites word, s j = true) →
+    weight s (physicalSites 45 45) ≤ 17
+
+theorem entry_sound (e : Entry) (certified : acceptedEntry e = true) : Statement e.word := by
+  intro s free held
+  cases readBack : decode e.depth e.encoded with
+  | none => simp [acceptedEntry,readBack] at certified
+  | some witness =>
+    obtain ⟨tree,left⟩ := witness
+    have ok : left=1 ∧ verify (rightRow (leftSites e.word)) e.depth (available (leftSites e.word))
+        [] ((available (leftSites e.word)).length-17) tree = true := by
+      simpa [acceptedEntry,readBack,Bool.and_eq_true] using certified
+    exact certified_right free (leftSites e.word) held 17 e.depth tree ok.2
+
+/-- The executable lookup is separated from the already checked numerical witnesses. -/
+structure Dictionary where
+  has : Nat → Bool
+  sound : ∀ w, has w = true → Statement w
+
+def bucket (entries : List Entry) (certified : entries.all acceptedEntry = true) : Dictionary where
+  has := fun w => entries.any (fun e => e.word == w)
+  sound := by
+    intro w ok
+    obtain ⟨e, belongs, eq⟩ := List.any_eq_true.mp ok
+    have same : e.word = w := beq_iff_eq.mp eq
+    subst w
+    exact entry_sound e (List.all_eq_true.mp certified e belongs)
+
+def fork (pivot : Nat) (left right : Dictionary) : Dictionary where
+  has := fun word => if word < pivot then left.has word else right.has word
+  sound := by
+    intro word good
+    by_cases smaller : word < pivot
+    · exact left.sound word (by simpa [smaller] using good)
+    · exact right.sound word (by simpa [smaller] using good)
+
