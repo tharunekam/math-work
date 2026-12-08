@@ -24,6 +24,10 @@ def atMostThree (n : Nat) (pairs : List (Nat × Nat)) : Prop :=
 
 instance (n : Nat) (pairs : List (Nat × Nat)) : Decidable (atMostThree n pairs) := by
   unfold atMostThree
+  refine @Nat.decidableForallFin n _ (fun i=>?_)
+  refine @Nat.decidableForallFin n _ (fun j=>?_)
+  refine @Nat.decidableForallFin n _ (fun k=>?_)
+  refine @Nat.decidableForallFin n _ (fun l=>?_)
   infer_instance
 
 def incompatible (C : Diagram) (a b : Entry) : Coeffs :=
