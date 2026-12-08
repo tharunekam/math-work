@@ -1,0 +1,59 @@
+name: Verify Erdős 138 original spectral relations, saturated real modes and one-degree Gowers reduction
+on:
+  push:
+    branches: [verification/w9061593-robust-physical-template-models]
+    paths: ['.github/workflows/w9061593-spectral-geometry-and-real-order-drop.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 120
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve canonical source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4e2a71013d3c82fd5e0551abbcd0a78eeeae0aa7
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4bf0a25428e1478c92540acf100c07f0a5e084cb
+          path: sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Authenticate Lean 4.33.1 and the complete original Mathlib pins
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/native.py prepare
+      - name: Kernel-check the actual transitive source graph and audit all registered exports
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/two_prime_planar.py harness/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/spectral-geometry-and-real-order-drop.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e138-spectral-geometry-and-real-order-drop-receipts
+          path: |
+            results/**/*.log
+            results/**/*.json
+            results/**/*.txt
+          retention-days: 30
