@@ -45,13 +45,24 @@ theorem eleven_profiles {n : Nat} (large : 30≤n) {F : Finset (Finset (Nat × N
   · change 3≤c .nw ∨ 3≤c .ne ∨ 3≤c .se ∨ 3≤c .sw
     omega
   · intro s t
-    cases s <;> cases t <;>
-      change c _=4 → c _=3 ∧ c _=2 ∧ c _=2 ∧ c .north=0 ∧ c .east=0 ∧ c .south=0 ∧ c .west=0 <;>
-      simp only [cornerZone,Bool.not_true,Bool.not_false,Bool.false_eq_true,if_true,if_false] <;> omega
+    cases s <;> cases t
+    · change c .nw=4 → c .se=3 ∧ c .sw=2 ∧ c .ne=2 ∧ c .north=0 ∧ c .east=0 ∧ c .south=0 ∧ c .west=0
+      omega
+    · change c .ne=4 → c .sw=3 ∧ c .se=2 ∧ c .nw=2 ∧ c .north=0 ∧ c .east=0 ∧ c .south=0 ∧ c .west=0
+      omega
+    · change c .sw=4 → c .ne=3 ∧ c .nw=2 ∧ c .se=2 ∧ c .north=0 ∧ c .east=0 ∧ c .south=0 ∧ c .west=0
+      omega
+    · change c .se=4 → c .nw=3 ∧ c .ne=2 ∧ c .sw=2 ∧ c .north=0 ∧ c .east=0 ∧ c .south=0 ∧ c .west=0
+      omega
   · intro s t
-    cases s <;> cases t <;>
-      change c _=3 → c _=2 → c _=2 → c _=2 → c _=0 ∧ c _=0 ∧ c _=1 ∧ c _=1 <;>
-      simp only [cornerZone,sideStrip,topStrip,Bool.not_true,Bool.not_false,Bool.false_eq_true,if_true,if_false] <;>
+    cases s <;> cases t
+    · change c .nw=3 → c .se=2 → c .sw=2 → c .ne=2 → c .west=0 ∧ c .north=0 ∧ c .east=1 ∧ c .south=1
+      omega
+    · change c .ne=3 → c .sw=2 → c .se=2 → c .nw=2 → c .east=0 ∧ c .north=0 ∧ c .west=1 ∧ c .south=1
+      omega
+    · change c .sw=3 → c .ne=2 → c .nw=2 → c .se=2 → c .west=0 ∧ c .south=0 ∧ c .east=1 ∧ c .north=1
+      omega
+    · change c .se=3 → c .nw=2 → c .ne=2 → c .sw=2 → c .east=0 ∧ c .south=0 ∧ c .west=1 ∧ c .north=1
       omega
 
 end PentominoPhysicalZones
