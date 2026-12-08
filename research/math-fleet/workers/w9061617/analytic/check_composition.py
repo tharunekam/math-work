@@ -28,6 +28,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("FirstAEstimate", 4, ("FirstADifference", "FiniteACorrelation"), "Fleet687.ClassicalPairs.log_dyadic_one_sixth"),
         ("FiniteACorrelation", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.finite_A_of_correlations"),
         ("FirstADifference", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
         ("InitialBCurvature", 3, "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
@@ -35,8 +36,17 @@ try:
     report["candidate_lemmas"] = {}
     for name, component, original_module, theorem in candidates:
         candidate = (here / (name + ".lean")).read_text(encoding="utf-8")
-        first, body = candidate.split("\n", 1)
-        assert first == "import " + original_module
+        if isinstance(original_module, tuple):
+            imports = "".join(f"import {name}\n" for name in original_module)
+            assert candidate.startswith(imports)
+            dependencies = []
+            for name_in_import in original_module:
+                _, source = (here / (name_in_import + ".lean")).read_text(encoding="utf-8").split("\n", 1)
+                dependencies.append(source)
+            body = "\n".join([*dependencies, candidate[len(imports):]])
+        else:
+            first, body = candidate.split("\n", 1)
+            assert first == "import " + original_module
         trial = output / (name + ".lean")
         candidate_namespace = f"W843Replay.Source{component}"
         if component == 4:
