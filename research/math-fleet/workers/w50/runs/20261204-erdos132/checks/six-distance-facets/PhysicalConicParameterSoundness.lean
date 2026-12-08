@@ -15,7 +15,7 @@ noncomputable def chartV (F : Family) (t : ℝ) : ℝ :=
 private theorem bad_palette (F : Family) (x y d : Int) (dn : d≠0) (scale : 0<F.scale)
     (n : Nat → ℝ) (positive : ∀ c,c<5 → 0<n c)
     (distinct : ∀ i j,i<5 → j<5 → i≠j → n i≠n j)
-    (values : ∀ i,i<5 → F.scale*n i=linearValue (line F i) (x/d) (y/d))
+    (values : ∀ i,i<5 → F.scale*n i=linearValue (line F i) ((x:ℝ)/(d:ℝ)) ((y:ℝ)/(d:ℝ)))
     (bad : degenerates F x y d=true) : False := by
   have dnr : (d:ℝ)≠0 := by exact_mod_cast dn
   have scaleR : (F.scale:ℝ)≠0 := by exact_mod_cast (ne_of_gt scale)
