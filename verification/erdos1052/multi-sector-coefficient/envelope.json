@@ -1,0 +1,57 @@
+{
+  "module": "MultiSectorCoefficientEnvelope",
+  "source_sha256": "0d7357b993a675fc92582f46032fab6fc384c612d9b3c8978677bcb53f818fe6",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:01:10.467031+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorCoefficientEnvelope\n#print axioms MultiSectorCoefficientEnvelope.lower\n#print axioms MultiSectorCoefficientEnvelope.tail_envelope\n#print axioms MultiSectorCoefficientEnvelope.envelope\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 5.34
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorCoefficientEnvelope.olean",
+        "MultiSectorCoefficientEnvelope.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 7.87
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorCoefficientEnvelope"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 7.01
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorCoefficientEnvelope.lower' does not depend on any axioms\n'MultiSectorCoefficientEnvelope.tail_envelope' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficientEnvelope.envelope' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 17.27
+    }
+  ],
+  "olean_sha256": "1603bec1c1ccbb4dd7f626b90a7a7a9420735108e422bf32553e393af1a455f0"
+}

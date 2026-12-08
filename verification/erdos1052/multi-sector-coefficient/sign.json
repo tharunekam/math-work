@@ -1,0 +1,69 @@
+{
+  "module": "MultiSectorCoefficientSign",
+  "source_sha256": "b45524230335ebb5410e757c66aebc42ec21d0f910c360d8907a87fe35eac6c8",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:01:24.443333+00:00",
+  "imports_sha256": {
+    "MultiSectorCoefficientEnvelope": "0d7357b993a675fc92582f46032fab6fc384c612d9b3c8978677bcb53f818fe6"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorCoefficientSign\n#print axioms MultiSectorCoefficientSign.dominant\n#print axioms MultiSectorCoefficientSign.dominant_reverse\n#print axioms MultiSectorCoefficientSign.coefficient_gt\n#print axioms MultiSectorCoefficientSign.coefficient_lt\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 11.62
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorCoefficientSign.olean",
+        "MultiSectorCoefficientSign.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 17.15
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorCoefficientSign"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 5.26
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorCoefficientSign.dominant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientSign.dominant_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientSign.coefficient_gt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientSign.coefficient_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 6.26
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "MultiSectorCoefficientSign"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "olean_sha256": "a16dd130dfb17b2f81ac8bd4db95dd634bca17e6103a7ef0b048d55edcfa2d9c"
+}
