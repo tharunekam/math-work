@@ -25,6 +25,12 @@ set_option maxRecDepth 100000 in
 theorem catalogue13 : Erdos132.SixColourFacets.words13[2]?=some word13 := by decide
 
 set_option maxRecDepth 100000 in
+theorem eleven_covers : ∀ a : Fin 12, a=9 ∨ ∃ j : Fin 11, rim11 j.val=a := by decide
+
+set_option maxRecDepth 100000 in
+theorem thirteen_covers : ∀ a : Fin 13, ∃ j : Fin 13, rim13 j.val=a := by decide
+
+set_option maxRecDepth 100000 in
 private theorem rim11_data : ∀ i : Fin 12,
     rim11 i.val≠9 ∧ hue word11 (rim11 i.val) 9=5 ∧
     rim11 i.val≠rim11 (i.val+1) ∧ hue word11 (rim11 i.val) (rim11 (i.val+1))=0 ∧
@@ -48,7 +54,12 @@ theorem centered_eleven (site : Fin 12 → ℂ) (inj : Function.Injective site) 
     exact (measured _ _ h).trans (congrArg value e)
   have triple (i : Nat) (bound : i+2≤11) : z i*z (i+2)=(z (i+1))^2 := by
     obtain ⟨_,_,adj,a,adj',b,apart⟩ := rim11_data ⟨i,by omega⟩
-    have ends : z i≠z (i+2) := fun e => apart (inj (sub_right_inj.mp e))
+    have ends : z i≠z (i+2) := by
+      intro e
+      apply apart
+      apply inj
+      dsimp [z] at e
+      linear_combination e
     have chord (j k : Nat) : z j-z k=site (rim11 j)-site (rim11 k) := by dsimp [z]; ring
     apply consecutive (nonzero _ (by omega)) ends
       ((radius i (by omega)).trans (radius (i+1) (by omega)).symm)
@@ -57,8 +68,12 @@ theorem centered_eleven (site : Fin 12 → ℂ) (inj : Function.Injective site) 
     exact (measured _ _ adj).trans ((congrArg value a).trans
       (((measured _ _ adj').trans (congrArg value b)).symm))
   have shape := segment z 11 nonzero triple
-  have separate (i : Nat) (hpos : 0<i) (bound : i<11) : z i≠z 0 :=
-    fun e => no_early_return ⟨i,bound⟩ hpos (inj (sub_right_inj.mp e))
+  have separate (i : Nat) (hpos : 0<i) (bound : i<11) : z i≠z 0 := by
+    intro e
+    apply no_early_return ⟨i,bound⟩ hpos
+    apply inj
+    dsimp [z] at e
+    linear_combination e
   have period := full_period (by decide : 0<11) _ (nonzero 0 (by decide)) shape (by rfl) separate
   refine ⟨z 0,z 1/z 0,nonzero 0 (by decide),period.1,period.2,?_⟩
   intro i hi
@@ -89,6 +104,8 @@ theorem regular_thirteen (site : Fin 13 → ℂ) (inj : Function.Injective site)
     exact (measured _ _ h).trans (congrArg value e)
 
 end Erdos132.CyclicSmallWords
+#print axioms Erdos132.CyclicSmallWords.eleven_covers
+#print axioms Erdos132.CyclicSmallWords.thirteen_covers
 #print axioms Erdos132.CyclicSmallWords.catalogue11
 #print axioms Erdos132.CyclicSmallWords.catalogue13
 #print axioms Erdos132.CyclicSmallWords.centered_eleven
