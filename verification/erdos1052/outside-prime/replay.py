@@ -137,7 +137,10 @@ def main():
     audit = check([lean, '-j1', '-DwarningAsError=true', 'Audit.lean'])
     if audit.splitlines() != [f"'{n}' depends on axioms: [propext, Classical.choice, Quot.sound]" for n in declarations]:
         raise ValueError('Final theorem axiom audit mismatch')
-    targets = [n.replace('/', '.') for n in order[1:]]
+    # Lean parses unescaped numeric CLI components as Name.num. Source-file
+    # components, including the numeric problem filename, are Name.str.
+    targets = ['.'.join('«'+c+'»' if c.isdigit() else c for c in name.split('/'))
+               for name in order[1:]]
     kernel_output = check([checker, '-v', *targets])
     for target in targets:
         if 'replaying '+target not in kernel_output.splitlines():
