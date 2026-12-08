@@ -8,4 +8,4 @@ function geometry(_,T){const c=frac(T,2n),P=[c,radical(minus(int(1),square(c)))]
  const d=dist(X,zbar(Q)),cs=minus(int(1),frac(d,2n)),ss=radical(minus(int(1),square(cs)));if(!ss)continue;for(const A of pins)for(const t of [ss,neg(ss)]){const R=zmul(A,[cs,t]),all=[...H,...pins.map(p=>dist(p,R))];if(!all.some(h=>over(h,dist(X,R))))continue;const n=C.population(R);if(n===null||n>=12)return {};upper=Math.max(upper,n);}}
  return {upper};};}
 function grade(hosts,fields,maxDepth=42){const bank=threeFixedSpokes(),rows=fields.map(r=>({i:r.index,scale:r.scale,survivor:r.joined.filter(t=>t.atoms.length||t.wild.length)}));return physicalBatch(0,hosts.map(q=>({realBoxes:q.realRoots.map(t=>t.join(','))})),rows,maxDepth,{bank,min:1,geometry});}
-module.exports={grade};
+module.exports={grade,geometry};
