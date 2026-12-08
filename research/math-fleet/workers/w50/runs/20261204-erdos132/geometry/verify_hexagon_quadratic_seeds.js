@@ -45,11 +45,29 @@ function hexQuadraticField(){
  for(const v of dirs){const D=BigInt(norm(v)),div=inv(2n*D);for(const c of A){const u=BigInt(2*v[0]*c[0]+v[1]*c[0]+v[0]*c[1]+2*v[1]*c[1]);for(const r of Q){const w=root(mod(u*u-4n*D*(1n-r)));for(const a of [w,sub(0n,w)]){const t=mul(add(mod(u),a),div);record(v.map(x=>scale(t,x)));}}}}
  const Z=[...cand.values()];let best=0,visits=0;
  function dfs(S,V,col){visits++;best=Math.max(best,S.length);for(let j=0;j<V.length&&S.length+V.length-j>best;j++){const b=V[j],colors=new Set([...col,...b.spec]);for(const a of S){const d=dist(a.v,b.v);if(!K.has(d))colors.add(d);}if(colors.size+K.size<=8)dfs([...S,b],V.slice(j+1),colors);}}
- dfs([],Z,new Set());return {q:Q.length,candidates:Z.length,max:7+best,visits};}
+ dfs([],Z,new Set());const baseMax=7+best;
+ if(Q.length!==5)return {q:Q.length,candidates:Z.length,max:baseMax,visits};
+ const W=new Set();function both(a){W.add(a);W.add(sub(0n,a));}
+ for(const old of Q)both(root(mod(3n*old*inv(4n))));
+ for(const b of [-1n,0n,1n]){const h=root(b*b+4n);for(const s of [h,sub(0n,h)])W.add(mul(add(mod(b),s),inv(2n)));}
+ let forced=0,paletteCount=0,poolMax=0;
+ for(const radius of W){
+ const M=add(1n,mul(mul(radius,radius),inv(3n))),D=new Set([...Q,sub(M,radius),M,add(M,radius)]);
+ if(D.size!==8)continue;
+ const all=new Map();
+ function enter(v){const id=v.join(',');if(id===S.join(',')||nk(v)===1n)return;if([...P,S].every(a=>D.has(dist(v,a))))all.set(id,v);}
+ for(const z of Z)enter(z.v);
+ for(const d of dirs.slice(3))for(const sign of [-1n,1n])enter(d.map(x=>mul(radius,mod(BigInt(x)*sign*inv(3n)))));
+ const V=[...all.values()];poolMax=Math.max(poolMax,V.length);let largest=0;
+ function clique(n,available){if(n>largest)largest=n;for(let j=0;j<available.length&&n+available.length-j>largest;j++){const v=available[j];clique(n+1,available.slice(j+1).filter(u=>D.has(dist(v,u))));}}
+ clique(0,V);forced=Math.max(forced,7+largest);paletteCount++;
+ }
+ return {q:Q.length,candidates:Z.length,max:baseMax,visits,paletteCount,poolMax,forced,upper:Math.max(baseMax+3,forced)};}
  return {grade,p:String(p),k:String(k),w:String(w),exp};
 }
 const assert=require('node:assert/strict');
 const {seeds,pk}=hexagonResearch(),F=hexQuadraticField();
 const rows=seeds.filter(s=>s.D.length<=6&&s.v.some(c=>[...c.keys()].some(d=>Number(d)!==1))).map(s=>({seed:pk(s.v),...F.grade(s)}));
 assert.equal(rows.length,9);assert.equal(rows.filter(r=>r.q===6&&r.max===10).length,4);assert.equal(rows.filter(r=>r.q===5&&r.max===13).length,5);
+assert(rows.filter(r=>r.q===5).every(r=>r.upper<=16));
 console.log(JSON.stringify({p:F.p,witness:F.w,rows},null,2));
