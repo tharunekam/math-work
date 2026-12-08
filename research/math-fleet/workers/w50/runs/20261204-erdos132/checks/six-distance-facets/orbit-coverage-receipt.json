@@ -1,0 +1,47 @@
+{
+  "scope": "Combinatorial candidate coverage; independent native labelled-orbit count, with no algebraic identity or Lean claim in this receipt.",
+  "source": "alonamit1729/planar-distance-sets@f60293a1805d5574a842e128c09d9d1d884dc78c",
+  "verifier": {
+    "cpp_blob": "696166ef4f7206a4b07630d901224144851e254c",
+    "cpp_sha256": "0af63de116872a66cb8e7a419fd1de5eb961bc59fef819473fdf13a0586722bf",
+    "driver_blob": "96e3719c7c0f9739e6eb55994f0f850739412a39",
+    "driver_sha256": "50521a35c5260971bf1a5168ea4c78baed6bd189781bc62a1ca2b27b49cb1d2d",
+    "compiled_sha256": "63c9fa4263170fb8e70377318f01cf73a6149f839b19a98fba62bbb0aeb232c8",
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "python": "3.12.16",
+    "compile": "g++ -O3 -std=c++17 -Wall -Wextra -Werror coverage-orbits.cpp -o coverage-orbits"
+  },
+  "checks": [
+    {
+      "command": "python -u check-orbit-coverage.py 5 seven-distances raw-certs ./coverage-orbits",
+      "exit": 0,
+      "stdout": {
+        "order": 5,
+        "labelledFeasible": 109053,
+        "labelledAccounted": 109053,
+        "orbits": 1193,
+        "kept": 922,
+        "excluded": 271,
+        "labelledTables": [
+          202
+        ]
+      }
+    },
+    {
+      "command": "python -u check-orbit-coverage.py 6 seven-distances raw-certs ./coverage-orbits",
+      "exit": 0,
+      "stdout": {
+        "order": 6,
+        "labelledFeasible": 380063110,
+        "labelledAccounted": 380063110,
+        "orbits": 537230,
+        "kept": 20229,
+        "excluded": 517001,
+        "labelledTables": [
+          202,
+          88043
+        ]
+      }
+    }
+  ]
+}
