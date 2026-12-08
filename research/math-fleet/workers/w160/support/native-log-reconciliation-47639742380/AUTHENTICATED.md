@@ -1,0 +1,7 @@
+# Six additional native ten-class proofs
+
+All four original archives from GitHub Actions run 47639742380 match the SHA-256 digest and size recorded by GitHub. The audit verified each member, source, compiled object and checker command, then compared the ten vertices of each compiled theorem with the original triangulation. Seven root declarations passed with the standard axioms. Six of them extend the 970-root ledger at 5fea72e026cb2478884322aa310bc4f8d81a6fcd to **976 distinct native-checked simplices**. The seven fresh proof logs and exact import commands are in `authenticated-native.json`. Older dependency modules emitted unused-section-variable linter warnings. Each new root and its slice modules compiled with empty diagnostic logs.
+
+The remaining 30 IDs are listed in the receipt. These declarations cover the ten-class graph. The aggregate ten-class theorem and the registered sixteen-vertex theorem require separate checks.
+
+To replay, download the four original Actions artifact archives to a local directory as `a0.zip` through `a3.zip` according to the group numbers in the receipt. Put `audit.json` from this directory beside them as `logs.json`. Copy `native-970.json` from `verification/original-native-47639742380/group-0/` and the two pinned geometric inputs `vega16/ten/polytope.json` and `vega16/ten/triangulation.json`. Run `python3 audit_original_archives.py <directory>`.
