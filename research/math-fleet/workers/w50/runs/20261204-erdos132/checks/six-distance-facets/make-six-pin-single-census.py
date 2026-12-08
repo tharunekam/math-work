@@ -54,10 +54,13 @@ for r,b in enumerate(banks):
     eq=f"layout{r}";decl+=f"theorem {eq} : {bname}.valid=true := by\n  simp only [SingleBank.valid,{bname},List.all_cons,List.all_nil,Bool.and_self,"+",".join("groupOK"+t for t in tags)+"]\n"
     tbl=head+"Layout";emit(tbl,parts,decl,[eq]);rootModules.append(tbl)
     rangeTheorems=[]
-    for start in range(0,15625,625):
-        name=head+f"Scan{start//625:02}";th=f"range{r}_{start//625}"
-        body=f"theorem {th} : ((List.range 625).map (fun i=>i+{start})).all {bname}.covers=true := by decide\n"
-        emit(name,[tbl],body,[th]);rangePages.append(name);rangeTheorems.append((name,th,start))
+    for block in range(5):
+        name=head+f"Scan{block:02}";facts=[];bodies=[]
+        for window in range(5*block,5*block+5):
+            start=625*window;th=f"range{r}_{window}"
+            bodies.append(f"theorem {th} : ((List.range 625).map (fun i=>i+{start})).all {bname}.covers=true := by decide\n")
+            facts.append(th);rangeTheorems.append((name,th,start))
+        emit(name,[tbl],"\n".join(bodies),facts);rangePages.append(name)
     finish=head+"All";targets=[t for _,t,_ in rangeTheorems]
     nums=[f"((List.range 625).map (fun i=>i+{start}))" for _,_,start in rangeTheorems]
     finishBody=f"theorem complete{r} : {bname}.exhausts=true := by\n  unfold SingleBank.exhausts\n  rw [coverageRanges]\n  simp only [List.all_append,Bool.and_self,"+",".join(targets)+"]\n"
