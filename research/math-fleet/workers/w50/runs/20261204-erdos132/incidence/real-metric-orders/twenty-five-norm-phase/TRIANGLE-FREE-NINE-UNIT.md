@@ -1,0 +1,11 @@
+# A fourteen-edge bound for triangle-free unit-distance graphs on nine sites
+
+Every simple triangle-free graph on nine vertices in which two distinct vertices have at most two common neighbours has at most fourteen edges. It applies to any one distance on nine planar sites when no equilateral triangle of that size occurs, by the two-circle intersection bound.
+
+If maximum degree d≤3, the edge count is at most floor(27/2)=13. Fix a vertex of maximum degree d≥4. Its d neighbours form an independent set A. Let R consist of the remaining 8−d vertices. Every vertex in R has at most two neighbours in A, since they are common neighbours with the fixed vertex. Consequently the number of edges is at most d+2(8−d)+floor((8−d)²/4), by the triangle-free bound on R. For d≥5 this is at most thirteen. Suppose d=4.
+
+If there were at least fifteen edges, the four vertices of R would have either three or four edges. In the four-edge case R is a four-cycle. Adjacent R vertices have disjoint A-neighbour sets by triangle-freeness, and opposite R vertices already have two common R neighbours, leaving their A-neighbour sets disjoint as well. Hence there are at most four A–R edges, inconsistent with fifteen overall. In the three-edge case all eight A–R edges must occur, giving each R vertex a two-element subset of A. Along every R edge the two subsets are complementary. There is a path of length two in the three-edge graph on four vertices. Its endpoints therefore have identical two-element A-neighbour sets plus the middle R neighbour, three common neighbours. This is impossible.
+
+The purely graph-theoretic bound fourteen is sharp. Take a vertex joined to A={1,2,3,4}, four vertices R attached respectively to pairs {1,2},{3,4},{1,3},{2,4}, and edges joining the first two and the last two R vertices. This realizes fourteen edges and satisfies the two premises. No physical unit-distance realization is needed for the upper bound.
+
+For (4,9,24) at 34 extras, the 37 sites require 38 occurrences per ordinary hue. The cross budget is nine colours (4·9+13·24=348), and 24>floor(9²/4)=20, hence both small digits are equilateral-free by the ordinary two-pin direction test. Their per-colour contributions are at most 4 and 14. Each ordinary hue must consequently occur at least 20 times inside the 24-site digit.
