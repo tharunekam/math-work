@@ -1,0 +1,37 @@
+# Effective degrees for the two Paley curves
+
+The two smooth charts in [the main paper](README.md) give separable, geometrically integral function fields of transcendence degree one over F₃ and F₁₁, respectively. Work over the algebraic closure for degree estimates and let C denote the smooth projective normalization. We bound the genus using the different, so the numerical genus estimates apply to wild covers as well.
+
+Write the twelve ordinary pivot coordinates as (x₁,…,x₁₁,s) where s is the separating parameter described in the main paper. After eliminating the other diagonal entries, the curve is a generically isolated component of eleven polynomial equations. In both characteristics every equation has degree at most one in each xⱼ. At eleven every equation also has degree at most one in s. At three ten have degree at most one in s and the remaining equation at most two. Homogenize each variable separately to put the system in (P¹)¹²; use these upper bounds as multidegrees, which may introduce additional boundary components. All twelve coordinate functions give morphisms on C. Write dⱼ for the degree of the j-th projection, taking degree zero for a constant coordinate, and dₛ for the degree of s. The affine open has a nonsingular generic Jacobian in the eleven x variables.
+
+## Degrees of the individual projections
+
+Intersect the isolated curve with a generic coordinate fiber. At eleven, the multihomogeneous Bézout bound for the remaining eleven variables is 11! for every coordinate. At three the s projection has degree at most 11!, and every other projection has degree at most 11!+10!. Indeed, the coefficient of the square-free product of eleven hyperplane classes in the product of the eleven divisors is the permanent of their partial degree matrix. It equals 11! when all entries are one. Replacing one entry by two additionally counts the 10! permutations using that entry. Positive-dimensional extraneous components on the boundary do not invalidate this upper bound for isolated affine intersections, counted with multiplicities. It also applies to inseparable individual projections by the scheme-theoretic degree of the generic fiber. [Multihomogeneous Bézout and product decompositions](https://doi.org/10.1137/0732061).
+
+Write D for the bound on the sum of the twelve projection degrees. We obtain D₁₁=12!=479,001,600 and D₃=12!+11!=518,918,400. The degree of the ordinary projective closure is at most D. A generic affine hyperplane section, homogenized in (P¹)¹², has multidegree (1,…,1) and hence cuts out a divisor of total degree at most this sum on C.
+
+The number-field example in the ramified ternary chart uses the smooth Hensel point with two fixed shifts. At fixed nonzero π=√3 the two original coordinates z₁₅,z₁₆ are fixed quadratic-field constants (with their actual prescribed tangent values). Eliminating four of the nonpivot diagonal variables leaves eleven equations in eleven pivot variables, each separately affine. The nonsingular specialized Jacobian makes the point isolated. All Galois conjugates over ℚ(√3) are isolated solutions and there are at most 11! of them. Thus the residue field L of this point satisfies [L:ℚ]≤2·11!=79,833,600.
+
+## A local Jacobian bound for the different
+
+Let J be the determinant of the eleven-by-eleven Jacobian with respect to the x variables. The generic smoothness above ensures J≠0. For any geometric point P of C, choose either the ordinary or the reciprocal coordinate for each of the twelve variables so all are integral there. Clear the relevant separate denominators in the eleven homogenized equations, and denote their local x-Jacobian by Jₚ. In the finite separable extension of completed local fields L/K at P for the s map, this determinant lies in the different ideal of the extension of valuation rings.
+
+Here is the trace-dual proof of the last claim. Write O for the valuation ring of L and R for that of K. The eleven integral local x coordinates generate L over K. Before completion they generate the full global function field over the parameter. After completion the subfield that they generate over the completed parameter field is closed, being a finite-dimensional extension, and contains the initial dense field. Form a divided-difference matrix for the eleven equations in two tuples X and Y, with polynomial entries in R[X,Y], such that the ith polynomial difference is the ith row multiplied by X−Y. Substitute X=x⊗1, Y=1⊗x in O⊗ᴿO. Write δ for its determinant. Evaluating in the separable generic fiber at the identity embedding gives Jₚ. Under every other embedding the tuples differ in some coordinate, and the divided-difference matrix kills their nonzero difference vector. Its determinant there is zero. Thus in L⊗ᴷL, δ is Jₚ times the idempotent of the identity factor.
+
+Express δ as Σaᵢ⊗bᵢ with integral aᵢ,bᵢ. If v belongs to the inverse different, Tr(bᵢv)∈R for every i. Summing over embeddings gives Jₚv=ΣaᵢTr(bᵢv)∈O, by the preceding diagonal/off-diagonal values of δ. This proves Jₚ is in the different. Consequently its vanishing order bounds the local different exponent from above, including in wild ramification. [Trace-dual definition](https://stacks.math.columbia.edu/tag/0BW0) · [Noether different](https://stacks.math.columbia.edu/tag/0BVK).
+
+## Global Jacobian degree
+
+When one unknown xⱼ is replaced by 1/xⱼ, clearing that coordinate from equation i multiplies it by xⱼ^(−dᵢⱼ). On the solution locus the derivative of that prefactor contributes zero. The derivative of the changed variable contributes −xⱼ² in column j. The local Jacobians consequently glue, up to sign, to a section of the bundle of multidegree Σᵢdᵢⱼ−2 in the unknown xⱼ and Σᵢdᵢₛ in the parameter s, whose column is not differentiated. This argument uses derivatives of the declared multihomogenizations and still holds when some leading coefficients vanish identically on another component. Their restriction to our smooth projective normalization yields a nonzero global section. Its zero divisor bounds the different at every place by the local argument.
+
+For the eleven unknowns Σᵢdᵢⱼ−2=9. The parameter coefficient is 11 in characteristic eleven, and 12 in characteristic three. Riemann–Hurwitz subtracts 2dₛ from the degree of the different to obtain 2g−2. Hence
+* over F₁₁, 2g≤9D₁₁+2=4,311,014,402;
+* over F₃, 2g≤9D₃+dₛ+2≤9D₃+11!+2=4,710,182,402.
+
+[Riemann–Hurwitz with the different](https://stacks.math.columbia.edu/tag/0C1D).
+
+## Points on the required open set
+
+Remove the hyperplane at infinity, the vanishing pivot determinant, and the vanishing eleven-by-eleven Jacobian from the ordinary curve. In characteristic three remove also all four vanishing reciprocal coordinates. The total of the ordinary polynomial degrees is at most 160 in either case (at most 1+12+132+4). Thus at most 160D geometric points are removed from the normalization. The Hasse–Weil lower bound produces a point in the open as soon as
+$$q+1-(2g)\sqrt q-160D>0.$$
+For p=3 the displayed numerical bounds first imply this at f=41, and for p=11 at f=19, where q=pᶠ. In each case the inequalities are exact integer comparisons, q+1>160D and (q+1−160D)²>q(2g)². The normalized left-hand side increases with q. The open point yields a rank-twelve completion over F_q and a nonsingular set of eleven ordinary equations for lifting over a mixed-characteristic local field with that residue. [Executed bounds](curve-degree-bounds.json).
