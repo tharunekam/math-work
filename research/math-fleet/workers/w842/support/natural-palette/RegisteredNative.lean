@@ -13,7 +13,7 @@ theorem not_P_of_avoiding {c m : ℕ} (h : Avoiding c m) : ¬ P c m := by
   obtain ⟨χ, symmetric, onto, avoids⟩ := h
   let col : Sym2 ℕ → Fin c := Sym2.lift ⟨χ, symmetric⟩
   have seen (T : Set ℕ) (k : Fin c) : k ∈ colorsOn col T ↔ Seen χ (fun i => i ∈ T) k := by
-    simp only [colorsOn, Set.mem_setOf_eq, Seen, col, Sym2.lift_mk]
+    simp only [colorsOn, Set.mem_ofPred_eq, Seen, col, Sym2.lift_mk]
   have full : colorsOn col Set.univ = Set.univ := by
     apply Set.eq_univ_of_forall
     intro k
