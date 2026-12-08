@@ -10,7 +10,7 @@ def spent : ℕ := 3*5*7*19
 
 def labels : ℕ := 31*223*607
 
-private theorem known_values : (∏ p ∈ known, p + 1) = 2^23 * spent ∧
+private theorem known_values : (∏ p ∈ known, (p + 1)) = 2^23 * spent ∧
     (∏ p ∈ known, p) = spent * labels := by decide +kernel
 
 noncomputable def removePrime (p : ℕ) : ℕ →* ℕ where
@@ -60,19 +60,19 @@ theorem initial {P N : Finset ℕ} {e : ℕ → ℕ} {w z A a : ℕ}
   have killed : (∏ p ∈ N, f (p ^ e p)) = 1 := by
     apply Finset.prod_eq_one
     intro p hp
-    rcases repeated p hp with rfl | rfl
-    · rw [map_pow, show f w = 1 from first, one_pow]
-    · rw [map_pow, show f z = 1 from second, one_pow]
+    rcases repeated p hp with h | h
+    · rw [h, map_pow, show f w = 1 from first, one_pow]
+    · rw [h, map_pow, show f z = 1 from second, one_pow]
   have killed_powers : (∏ p ∈ N, (f p) ^ e p) = 1 := by
     simpa only [map_pow] using killed
   have fixed_prod : (∏ p ∈ P, f p) = ∏ p ∈ P, p := Finset.prod_congr rfl fix
-  have all : (∏ p ∈ P, p+1) ∣ 2^a * (∏ p ∈ N, p^e p) * (∏ p ∈ P, p) := by
+  have all : (∏ p ∈ P, (p+1)) ∣ 2^a * (∏ p ∈ N, p^e p) * (∏ p ∈ P, p) := by
     rw [← balance]
     exact dvd_mul_left _ _
   obtain ⟨q, hq⟩ := all
   have mapped := congrArg f hq
   simp only [map_mul, map_pow, map_prod, show f 2 = 1 from two, one_pow,
-    one_mul, killed, killed_powers, fixed_prod] at mapped
+    one_mul, killed_powers, fixed_prod] at mapped
   have splitId := Finset.prod_sdiff included (f := fun p : ℕ => p)
   have re : (∏ p ∈ known, f (p+1)) = spent := by
     rw [← map_prod, known_values.1, map_mul, map_pow, show f 2 = 1 from two, one_pow, one_mul, cleanSpent]
