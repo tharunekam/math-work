@@ -1,0 +1,37 @@
+name: W50 remaining eleven-endpoint diameter orbits
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-eleven-endpoint-final.yml'
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    strategy:
+      fail-fast: false
+      matrix:
+        orbits: ['243,247,251,256', '244,248,253,258', '245,249,254', '246,250,255']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Run the exact diameter-rank search
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+        env:
+          ORBITS: ${{ matrix.orbits }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          node verify_lower_endpoints.js 11 28000 7 "--orbits=$ORBITS" | tee graded.jsonl
+      - name: Retain every mathematical result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: eleven-endpoints-${{ matrix.orbits }}
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/graded.jsonl

@@ -90,7 +90,9 @@ if(argument==="--receipt"){
 }else{
   const limit=Number(argument),cap=Number(process.argv[4]||8);
   if(!Number.isInteger(limit)||limit<1||![7,8].includes(cap))throw Error("positive node cap and circle cap 7 or 8 required");
-  const rows=lowerGrade(m,C,records,table.bits,limit,cap);
+  const selection=process.argv.find(v=>v.startsWith("--orbits="));
+  const selected=selection?selection.slice(9).split(",").map(v=>{if(!/^[0-9]+$/.test(v)||!records[Number(v)])throw Error("invalid orbit: "+v);return records[Number(v)];}):records;
+  const rows=lowerGrade(m,C,selected,table.bits,limit,cap);
   for(const row of rows)console.log(JSON.stringify(row));
   console.log(JSON.stringify({m,C,quartets:table.count,graphs:rows.length,closed:rows.filter(x=>x.closed).length}));
 }
