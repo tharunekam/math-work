@@ -6,15 +6,15 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_PIN: 2a270753b89bd59a81aee7a9b2156d81f629a28f
+  SOURCE_PIN: a2c0cef9b78f2d3b18a483f3fd4dce949e9ad422
 jobs:
   proof:
-    runs-on: ubuntu-24.04
+    runs-on: macos-26
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2a270753b89bd59a81aee7a9b2156d81f629a28f
+          ref: a2c0cef9b78f2d3b18a483f3fd4dce949e9ad422
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
