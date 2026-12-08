@@ -12,7 +12,7 @@
 //
 // Start at the seven-site catalogue to reconstruct all later levels without
 // geometric calculations, or at the ten-site catalogue for the short run.
-// Usage: node facet-closure.mjs path/to/L7.json-or-L10.json [output.json] [5|6]
+// Usage: node facet-closure.mjs path/to/L6.json-or-L7.json-or-L10.json [output.json] [5|6]
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -115,6 +115,7 @@ function classify(basePatterns, maxSize = 14, palette = 6) {
 const file = readFileSync(process.argv[2]);
 const hash = createHash("sha1").update("blob " + file.length + "\0").update(file).digest("hex");
 const sources = {
+  "f1f9493e2d76640b782bba91c7ecc6019d818ae4": {n:6, count:20229, fiveBase:1620, fiveLevels:[429,169,58,19,4,1,0]},
   "ab9db2a15ace697740f3dee3af1516301d498f41": {n:7, count:4667, levels:[1565,635,228,62,15,3,0], fiveBase:398, fiveLevels:[157,57,19,4,1,0]},
   "b49a49d183e5d6a8187af99674c472ea651765d8": {n:10, count:228, levels:[62,15,3,0], fiveBase:19, fiveLevels:[4,1,0]}
 };
@@ -126,6 +127,7 @@ assert.equal(base.count, expected.count);
 assert.equal(base.patterns.length, expected.count);
 const palette = Number(process.argv[4] ?? 6);
 assert.ok(palette === 5 || palette === 6);
+assert.ok(palette === 5 || expected.levels, "the six-site replay is configured for the five-colour endpoint");
 const input = base.patterns.filter(word => word.every(colour => colour < palette));
 assert.equal(input.length, palette === 5 ? expected.fiveBase : expected.count);
 const levels = classify(input, 14, palette);
