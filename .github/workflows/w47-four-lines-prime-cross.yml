@@ -1,0 +1,50 @@
+name: Verify complete four-line prime witnesses at Fibonacci displacement 144
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-four-lines-prime-cross.yml']
+permissions:
+  contents: read
+env:
+  SOURCE_PIN: eec7e29e500ffe931448088b8f915395f7b2f500
+  PYTHONUTF8: '1'
+jobs:
+  proof:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 200
+    steps:
+      - name: Preserve exact Lean sources
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proofs
+          ref: eec7e29e500ffe931448088b8f915395f7b2f500
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/shared-144-displacement/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/shared-144-displacement/native-four-line.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Check original prime and Fibonacci predicates
+        run: python -I proofs/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/shared-144-displacement/native-four-line.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: four-lines-144-native
+          path: result/*.json
+          retention-days: 60
