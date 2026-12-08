@@ -1,0 +1,5 @@
+# Weighted divisors beyond 10^18
+
+The registered reducer is `reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean` Git blob `2150a04f5e8de94335121fa6b1e97b2f2e2515d3`. The 1,684-family baseline comes from the certified-through-10^18 research dictionary, Git blob `46a10a401a13af3274914d9b5f97007821f98d05`. Shard 0 covers `10^18 < p ≤ 1.1 × 10^18`. Run `node certify-shard.mjs registered-R2.lean families-1e18.json 0 shard-00.json`. All 90 equal-width shards together cover `10^18 < p ≤ 10^19`.
+
+Every output index k passes all 25 registered masks for p = 278460 k + 1. The program constructs the entire list twice with different wheels, then checks the original weighted-divisor range, the exact cubic identity and strict denominator order using integers. It checks composite survivors too. For members outside the old bank, the corresponding row lists k, the literal decimal p, a, d, f, e with ef = 5a²d + 1. The registered Lean stock acceptance is tracked separately.
