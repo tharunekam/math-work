@@ -186,6 +186,114 @@ theorem dyadic_bound (a q j k₀ k : Nat) (ps : List Nat) (hk₀ : 1 ≤ k₀)
 
 end ResidualEffectiveBound
 
+
+namespace ResidualEffectiveBound
+
+/-- After each removal the numerator bound U is replaced by 2 M U². -/
+def envelope (M : Nat) : Nat → Nat → Nat
+  | 0, U => U
+  | k+1, U => envelope M k (2*M*U*U)
+
+theorem le_envelope (M k U : Nat) (hm : 0 < M) : U ≤ envelope M k U := by
+  induction k generalizing U with
+  | zero => exact Nat.le_refl _
+  | succ k ih =>
+    apply Nat.le_trans _ (ih (2*M*U*U))
+    cases U with
+    | zero => exact Nat.zero_le _
+    | succ u =>
+      have one : 1 ≤ 2*M := by omega
+      have grow := Nat.mul_le_mul (Nat.mul_le_mul_right (u+1) one) (show 1 ≤ u+1 by omega)
+      simpa only [Nat.one_mul, Nat.mul_one] using grow
+
+/-- Uniform effective cutoff, with the same recurrence used in the exact search. -/
+theorem sharp_parameter_bound (M k U D N b : Nat) (ps : List Nat) (hD : 0 < D)
+    (hlen : ps.length ≤ k) (hk : k ≤ M) (hN : N ≤ U)
+    (bal : D*(b+1)*numerator ps = N*b*denominator ps) :
+    b+1 ≤ 2*envelope M k U := by
+  induction k generalizing U D N b ps with
+  | zero =>
+    exact Nat.le_trans (parameter_bound 0 D N b ps hD hlen bal) (Nat.mul_le_mul_left 2 hN)
+  | succ k ih =>
+    have hm : 0 < M := by omega
+    by_cases small : b+1 ≤ 2*U
+    · exact Nat.le_trans small (Nat.mul_le_mul_left 2 (le_envelope M (k+1) U hm))
+    have big : 2*N < b+1 := by omega
+    have ne : 0 < ps.length := by
+      cases ps with
+      | nil =>
+        simp only [numerator, denominator, Nat.mul_one] at bal
+        have cut := empty_parameter_bound D N b hD bal
+        omega
+      | cons x xs => exact Nat.zero_lt_succ _
+    obtain ⟨p, hp, hpbound⟩ := exists_small_factor D N b ps hD big ne bal
+    obtain ⟨rs, hl, hnum, hden⟩ := strip_factor hp
+    have fac := Nat.mul_le_mul (Nat.mul_le_mul_left 2 hN) (Nat.le_trans hlen hk)
+    have hle : p ≤ 2*U*M := by omega
+    have numerator_bound : N*p ≤ 2*M*U*U := by
+      calc
+        _ ≤ U*(2*U*M) := Nat.mul_le_mul hN hle
+        _ = _ := by ac_rfl
+    apply ih (2*M*U*U) (D*(p+1)) (N*p) b rs (Nat.mul_pos hD (by omega))
+      (by omega) (by omega) numerator_bound
+    rw [hnum, hden] at bal
+    calc
+      _ = D*(b+1)*((p+1)*numerator rs) := by ac_rfl
+      _ = N*b*(p*denominator rs) := bal
+      _ = _ := by ac_rfl
+
+end ResidualEffectiveBound
+
+
+namespace ResidualEffectiveBound
+
+/-- Cross-multiplied endpoints for the least remaining factor in the exact Euler balance. -/
+theorem least_factor_interval {G H p : Nat} {ps : List Nat} (hp : p ∈ ps)
+    (least : ∀ v ∈ ps, p ≤ v) (bal : G*numerator ps = H*denominator ps) :
+    G ≤ (H-G)*p ∧ (H-G)*(p+1) ≤ ps.length*H := by
+  have compare : G*numerator ps ≤ H*numerator ps := by
+    rw [bal]
+    exact Nat.mul_le_mul_left H (denominator_le ps)
+  have g_le_h := Nat.le_of_mul_le_mul_right compare (numerator_pos ps)
+  have split : (H-G) + G = H := by omega
+  constructor
+  · obtain ⟨rest, _, hn, hd⟩ := strip_factor hp
+    have scaled : (G*(p+1))*numerator rest ≤ (H*p)*numerator rest := by
+      calc
+        _ = G*numerator ps := by rw [hn]; ac_rfl
+        _ = H*denominator ps := bal
+        _ = (H*p)*denominator rest := by rw [hd]; ac_rfl
+        _ ≤ _ := Nat.mul_le_mul_left (H*p) (denominator_le rest)
+    have cancel := Nat.le_of_mul_le_mul_right scaled (numerator_pos rest)
+    have eqn : H*p = (H-G)*p + G*p := by rw [← Nat.add_mul, split]
+    rw [Nat.mul_add, Nat.mul_one, eqn] at cancel
+    omega
+  · have loss := product_loss (p+1) ps (fun v hv => Nat.succ_le_succ (least v hv))
+    have scaled : (H*(p+1))*numerator ps ≤ (G*(p+1) + ps.length*H)*numerator ps := by
+      calc
+        _ = H*((p+1)*numerator ps) := by ac_rfl
+        _ ≤ H*((p+1)*denominator ps + ps.length*numerator ps) := Nat.mul_le_mul_left H loss
+        _ = (p+1)*(H*denominator ps) + (ps.length*H)*numerator ps := by rw [Nat.mul_add]; ac_rfl
+        _ = _ := by rw [← bal, Nat.add_mul (G*(p+1)) (ps.length*H) (numerator ps)]; ac_rfl
+    have cancel := Nat.le_of_mul_le_mul_right scaled (numerator_pos ps)
+    have eqn : H*(p+1) = (H-G)*(p+1) + G*(p+1) := by rw [← Nat.add_mul, split]
+    rw [eqn] at cancel
+    omega
+
+/-- Integer ceiling and floor used to enumerate the next least factor. -/
+theorem least_factor_division_interval {G H p : Nat} {ps : List Nat} (gap : 0 < H-G)
+    (hp : p ∈ ps) (least : ∀ v ∈ ps, p ≤ v) (bal : G*numerator ps = H*denominator ps) :
+    (G + (H-G) - 1) / (H-G) ≤ p ∧ p ≤ ps.length*H / (H-G) - 1 := by
+  obtain ⟨lo, hi⟩ := least_factor_interval hp least bal
+  constructor
+  · apply (Nat.div_le_iff_le_mul_add_pred gap).2
+    omega
+  · have next : p+1 ≤ ps.length*H / (H-G) :=
+      (Nat.le_div_iff_mul_le gap).2 (by simpa only [Nat.mul_comm (p+1)] using hi)
+    omega
+
+end ResidualEffectiveBound
+
 namespace ResidualCardinality
 
 open ResidualEffectiveBound
@@ -213,6 +321,21 @@ theorem effective_finset_bound (a q j k₀ M : ℕ) (S : Finset ℕ)
   apply dyadic_bound a q j k₀ M ps hk ha (hlen.trans_le hcard)
   simpa only [hn, hd] using bal
 
+/-- For a fixed cap M on the residual cardinality, the uniform bound is twice
+the Mth iterate of U ↦ 2 M U², starting at q^j. -/
+theorem sharp_finset_bound (a q j k₀ M : ℕ) (S : Finset ℕ)
+    (hk : 1 ≤ k₀) (ha : k₀ ≤ a+1) (hcard : S.card ≤ M)
+    (bal : (2^a+1) * (∏ p ∈ S, (1+p)) = 2^(a+1-k₀)*q^j*∏ p ∈ S, p) :
+    2^a+1 ≤ 2*envelope M M (q^j) := by
+  obtain ⟨ps, hlen, hd, hn⟩ := list_realization S
+  apply sharp_parameter_bound M M (q^j) (2^(k₀-1)) (q^j) (2^a) ps (Nat.pow_pos (by decide))
+    (hlen.trans_le hcard) (Nat.le_refl _) (Nat.le_refl _)
+  have he : k₀-1 + (a+1-k₀) = a := by omega
+  rw [hd, hn, Nat.mul_assoc, bal]
+  calc
+    _ = (2^(k₀-1)*2^(a+1-k₀))*q^j*(∏ p ∈ S, p) := by ac_rfl
+    _ = _ := by rw [← Nat.pow_add, he]; ac_rfl
+
 end ResidualCardinality
 #print axioms ResidualEffectiveBound.numerator_pos
 #print axioms ResidualEffectiveBound.denominator_le
@@ -224,5 +347,10 @@ end ResidualCardinality
 #print axioms ResidualEffectiveBound.empty_parameter_bound
 #print axioms ResidualEffectiveBound.parameter_bound
 #print axioms ResidualEffectiveBound.dyadic_bound
+#print axioms ResidualEffectiveBound.le_envelope
+#print axioms ResidualEffectiveBound.sharp_parameter_bound
+#print axioms ResidualEffectiveBound.least_factor_interval
+#print axioms ResidualEffectiveBound.least_factor_division_interval
 #print axioms ResidualCardinality.list_realization
 #print axioms ResidualCardinality.effective_finset_bound
+#print axioms ResidualCardinality.sharp_finset_bound

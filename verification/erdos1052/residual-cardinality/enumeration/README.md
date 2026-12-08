@@ -87,7 +87,7 @@ would make the equation vacuous. $t=1$ never satisfies the equation.
 
 ## Reproduction
 
-Run `python -S quantitative/verify_residual_search.py` from the project root.
+Run `python -S verify_residual_search.py` in this directory.
 The verifier tests finite factor domains by directly solving
 $(NA-DB)t=NA$ for every enumerated list. It also checks the unrestricted
 one- and two-factor search against a different procedure. For two factors
