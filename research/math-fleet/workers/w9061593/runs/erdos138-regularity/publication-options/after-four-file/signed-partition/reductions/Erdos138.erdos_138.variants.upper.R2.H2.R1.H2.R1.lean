@@ -41,18 +41,6 @@ def H2 : Prop :=
 
 section PartitionSums
 
-private theorem shifted_sum (n:ℕ) (F:ℕ→ℝ) :
-    (∑ j∈range n,F (j+1))=∑ t∈Icc 1 n,F t := by
-  refine sum_bij (fun j _=>j+1) ?_ ?_ ?_ (fun _ _=>rfl)
-  · intro j hj
-    have lt:=mem_range.mp hj
-    exact mem_Icc.mpr (by omega)
-  · intro i _ j _ e
-    omega
-  · intro t ht
-    obtain ⟨lo,hi⟩:=mem_Icc.mp ht
-    refine ⟨t-1,mem_range.mpr (by omega),by omega⟩
-
 private theorem complete_sum {c M : ℕ} (b q m:Fin c→ℕ)
     (cover : (Σ i : Fin c, Fin (m i)) ≃ ↥(Icc 1 M))
     (site : ∀ i (j:Fin (m i)),(cover ⟨i,j⟩).val=b i+(j.val+1)*q i)
@@ -64,10 +52,20 @@ private theorem complete_sum {c M : ℕ} (b q m:Fin c→ℕ)
       apply sum_congr rfl
       intro i _
       simp_rw [site]
-      rw [Fin.sum_univ_eq_sum_range]
-      exact (shifted_sum (m i) (fun t=>F (b i+t*q i))).symm
+      symm
+      refine sum_bij (fun (j : Fin (m i)) _ => j.val+1) ?_ ?_ ?_ (fun _ _ => rfl)
+      · intro j _
+        exact mem_Icc.mpr (by have := j.isLt; omega)
+      · intro j _ k _ eq
+        apply Fin.ext
+        omega
+      · intro t ht
+        obtain ⟨lo,hi⟩ := mem_Icc.mp ht
+        refine ⟨⟨t-1,by omega⟩,mem_univ _,?_⟩
+        change t-1+1=t
+        omega
     _ = ∑ z : (Σ i : Fin c, Fin (m i)), F (cover z).val := by rw [Fintype.sum_sigma]
-    _ = ∑ z : ↥(Icc 1 M), F z.val := Equiv.sum_comp cover _
+    _ = ∑ z : ↥(Icc 1 M), F z.val := Equiv.sum_comp cover (fun z : ↥(Icc 1 M) => F z.val)
     _ = _ := Finset.sum_coe_sort (Icc 1 M) F
 
 end PartitionSums
@@ -77,7 +75,6 @@ theorem main : H1 → H2 → OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H2
   intro signed select k hk
   dsimp only
   intro M P floor reserve prime lower upper ψ
-  dsimp only
   intro energy
   let θ : ℝ := ((2:ℝ)^(2^(3*2^(k+7)):ℕ))⁻¹
   let δ : ℝ := (((Icc 1 M).filter fun t=>ψ t=0).card:ℝ)/M
