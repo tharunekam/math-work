@@ -1,0 +1,75 @@
+name: W50 decagon norm bank and diameter pairing
+on:
+  push:
+    branches: ['research/w50-rational-gram-anchors-20261205']
+    paths:
+      - '.github/workflows/w50-f16-decagon-diameters.yml'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/RegularDecagonObstruction.lean'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/DiameterOpposition.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: installer
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 96aecbbb4cfe71cce54ae170b948154623fef2b6
+          path: geometric
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - name: Check the isolated decagon scalar theorem and physical four-point determinant
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$PWD/decagon.log"
+          exec > >(tee "$log") 2>&1
+          installer=installer/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git -C evidence rev-parse HEAD
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          cp ../geometric/research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean .
+          cp ../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen/{RegularDecagonObstruction,DiameterOpposition}.lean .
+          sha256sum PlanarGram.lean RegularDecagonObstruction.lean DiameterOpposition.lean
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Tactic.Ring Mathlib.Tactic.LinearCombination Mathlib.Tactic.NormNum Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Data.Finset.Card
+          export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
+          for m in RegularDecagonObstruction PlanarGram DiameterOpposition; do
+            echo "lean -o $m.olean $m.lean"
+            lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
+            echo "$m exit=0"
+            if grep -E 'warning:|error:|sorryAx' "$m.log"; then exit 1; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decagon-pairing-receipt
+          path: |
+            decagon.log
+            formal/RegularDecagonObstruction.log
+            formal/PlanarGram.log
+            formal/DiameterOpposition.log
