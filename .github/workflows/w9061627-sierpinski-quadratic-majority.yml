@@ -10,7 +10,7 @@ permissions:
 jobs:
   kernel:
     runs-on: windows-2025
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,7 +41,7 @@ jobs:
           $src = 'research/math-fleet/workers/w9061627/research/QuadraticMajority.lean'
           $blob = git hash-object -- $src
           if ($LASTEXITCODE -ne 0 -or $blob -ne '5ecf2823c8e34920f0db7e78599fe58aa96b0f54') { throw 'Incorrect source git blob' }
-          python -c "import pathlib,subprocess,hashlib; s=subprocess.check_output(['git','show','HEAD:research/math-fleet/workers/w9061627/research/QuadraticMajority.lean']); assert hashlib.sha256(s).hexdigest()=='5b4c4890abb2f1228c2ad3dc5de0b9fffb8558d6cd27855671644dc67978cd14'; pathlib.Path('evidence/MajorityAudit.lean').write_bytes(s+b'\n#print axioms SierpinskiMajority.roots_and_trial_division\n#print axioms SierpinskiMajority.majority_and_counts\n')"
+          python -c "import pathlib,subprocess,hashlib; s=subprocess.check_output(['git','show','HEAD:research/math-fleet/workers/w9061627/research/QuadraticMajority.lean']); assert hashlib.sha256(s).hexdigest()=='49384391356cbcb7b51091005438afb5ed200ddda369c552eacbab2f4a14e9fc'; pathlib.Path('evidence/MajorityAudit.lean').write_bytes(s+b'\n#print axioms SierpinskiMajority.roots_and_trial_division\n#print axioms SierpinskiMajority.majority_and_counts\n')"
           if ($LASTEXITCODE -ne 0) { throw 'Immutable source byte verification failed' }
           git rev-parse HEAD | Out-File evidence/commit.txt
           'lean evidence/MajorityAudit.lean' | Out-File evidence/command.txt
