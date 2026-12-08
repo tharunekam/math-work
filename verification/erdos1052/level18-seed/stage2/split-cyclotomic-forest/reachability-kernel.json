@@ -1,0 +1,78 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "SplitForestReachability helper in the split-forest inequality for Erdos 1052.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "074457f5f7e214ca1ae7813ec2e308e2acdc6fc0",
+  "sha256": "ffc37966ea6eab3fa2bc80f82b64ab65fb6020e6be2b3863ab51e01decedddf0",
+  "bytes": 6729,
+  "audit_source": "import SplitForestReachability\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.select\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.selectSubset\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.selectNodup\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.selectRoot\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.selectChild\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.disjointSelections\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.172
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestReachability.olean",
+        "SplitForestReachability.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 27.945
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestReachability"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestReachability\n",
+      "stderr": "",
+      "seconds": 3.369
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestReachabilityAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.OrdinaryForest.select' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.selectSubset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.selectNodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.selectRoot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.selectChild' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.disjointSelections' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": "",
+      "seconds": 1.653
+    }
+  ],
+  "import_sources": {
+    "SplitForestDyadic": "842ff7ea991cbad374f6966781a5c3425d168e68",
+    "SplitForestProducts": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+    "SplitForestValuations": "ea9de79c4cfb535e63a982432fcbad13d5bd1774",
+    "SplitForestCancellation": "0325b905ec616aaa22482685023e739a44e65ed4",
+    "SplitForestAnchors": "95ebf77ca7fb22f838729003ba62902289d21bea",
+    "SplitForestBound": "5a6d0999f0dcfbf46b7f46c6eae79321e1dd4526"
+  },
+  "verified_at": "2026-12-08T14:40:21.765997+00:00"
+}

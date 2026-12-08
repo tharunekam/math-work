@@ -153,7 +153,9 @@ PROVED(sess-20261208-1409-788f) — [anchorEuler and anchorBinary](lemmas/SplitF
 
 PROVED(sess-20261208-1409-788f) — [the assembled finite-forest theorem](lemmas/SplitForestBound.lean) now takes the actual vertex and root lists, unique supplier partitions, each vertex's factorization, the two root products and the unitary product. It derives the least cubic root bound, all Euler and anchor inequalities, the 250-factor deficit and the 1446 binary bound. [Full assertion, compiler, independent leanchecker and axiom audit](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/bound-kernel.json). OPEN: construct these two disjoint supplier partitions from the original primality and unitary-perfect hypotheses.
 
-CLAIMED(sess-20261208-1409-788f, 2026-12-08T14:33:20Z) — construct the two disjoint reachable subforests from separate external root groups and a single finite parent-child relation with unique suppliers. Owned file `lemmas/SplitForestReachability.lean`. Number-theoretic construction of that relation on actual prime factors remains open.
+PROVED(sess-20261208-1409-788f) — [ordinary forest selection and disjointness](lemmas/SplitForestReachability.lean) constructs the full descendant forest of any externally selected roots. Uniqueness of all parents and exclusion of roots from ordinary children are derived from the original duplicate-free vertex/child permutation. Disjoint root groups have disjoint full descendant sets. [Native and independent kernel/axiom receipts](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/reachability-kernel.json).
+
+CLAIMED(sess-20261208-1409-788f, 2026-12-08T14:40:39Z) — construct the original complete supplier forest by prime-factorizing the two special Euler components and all ordinary p+1; derive the global identity for the actual unitary-perfect number and transfer the four binary anchor vertices onto the complement of both chosen roots. Owned files `lemmas/SplitForestPrimeFactors.lean`, `lemmas/SplitForestUnitary.lean` and `lemmas/SplitForestPartition.lean`.
 
  The parent upper-bound problem remains unresolved.
 
