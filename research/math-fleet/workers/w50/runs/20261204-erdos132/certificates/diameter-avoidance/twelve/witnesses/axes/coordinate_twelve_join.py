@@ -12,9 +12,9 @@ from types import SimpleNamespace
 ROOT = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
 DIRECTORY = ROOT/"certificates/diameter-avoidance"
 CANONICAL = "dde0471714c987887996ecbb8989461db8fb15ef"
-INTERFACE = "49bc56df365d9cdfdb071343cb7bd92acce1c8e0"
+INTERFACE = "6ceeb23f03a6e08de31ac6c816de887e16f26a7b"
 NONAGON = {"run":47992832882,"head":"5a8a99c09f39e675afd7dd9078e4226f696495f7"}
-NATIVE = 48024236027
+NATIVE = 48034962654
 OUTPUT = "w50-coordinate-observer-interface"
 ALLOWED = {"propext","Quot.sound","Classical.choice"}
 TARGETS = ["Erdos132.CappedEleven."+n for n in (
