@@ -22,7 +22,9 @@ theorem denominator_nonzero [IsCharP R 0] (p : Certificate) (verified : verify p
   intro vanish
   rw [vanish,Semiring.mul_zero] at eqv
   have rem := (IsCharP.intCast_eq_zero_iff (α := R) 0 a).mp eqv.symm
-  exact ha (by simpa only [Int.emod_zero] using rem)
+  change a % (0 : Int) = 0 at rem
+  rw [Int.emod_zero] at rem
+  exact ha rem
 
 theorem reject_witness [IsCharP R 0] (p : Certificate) (verified : verify p = true)
     (checked : DenominatorNorm.check p = true) (t X Y : R)
