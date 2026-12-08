@@ -1,5 +1,6 @@
 import SumOverActualNormalizedWordIntervals
-import ActualQuarticTreeSignedPhysicalWords
+import ActualWindowPhysicalLevel
+import ExactOriginalTwoStageWindow
 
 namespace E138Regularity.Higher
 open Finset Complex Polynomial Classical E138Regularity.Straightening
