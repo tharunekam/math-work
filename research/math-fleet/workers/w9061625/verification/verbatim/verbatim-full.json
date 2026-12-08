@@ -1,0 +1,145 @@
+{
+  "phase": "verbatim",
+  "candidate_sha256": "457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27",
+  "cwd": "/tmp/clean/narrow/check",
+  "LEAN_PATH": "/tmp/clean/narrow/check:/tmp/clean/narrow/objects:/tmp/clean/prime:/dev/shm/a239-lean-extra/lib/lean",
+  "version": {
+    "argv": [
+      "/tmp/clean/lean/bin/lean",
+      "--version"
+    ],
+    "elapsed_seconds": 0.201,
+    "exit": 0,
+    "max_sampled_rss_bytes": 94208,
+    "at_peak_rss_bytes": {
+      "RssAnon": 36864,
+      "RssFile": 57344,
+      "RssShmem": 0
+    },
+    "memory_guard": null,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "narrow_imports": [
+    "Mathlib.Data.Nat.Prime.Defs",
+    "Mathlib.Combinatorics.Enumerative.Partition.Basic",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Data.Nat.ModEq",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Powerset"
+  ],
+  "modules": [
+    {
+      "module": "A239207Candidate",
+      "sha256": "457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "6656",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "A239207Candidate.olean",
+          "A239207Candidate.lean"
+        ],
+        "elapsed_seconds": 1285.354,
+        "exit": 0,
+        "max_sampled_rss_bytes": 3466448896,
+        "at_peak_rss_bytes": {
+          "RssAnon": 1722888192,
+          "RssFile": 901120,
+          "RssShmem": 1742659584
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "bdfc7950b32e2285ebd2fb681110ccaf0a7a20bb82b04bba024c51eb8e1bd49b",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "A239207Candidate"
+        ],
+        "elapsed_seconds": 1165.978,
+        "exit": 0,
+        "max_sampled_rss_bytes": 2955853824,
+        "at_peak_rss_bytes": {
+          "RssAnon": 1440710656,
+          "RssFile": 933888,
+          "RssShmem": 1514209280
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    },
+    {
+      "module": "A239207CandidateAudit",
+      "sha256": "c35068a89c63b346a5cdf3d5e5f342f10c3ae7afafffe211894346a83ef52f16",
+      "compile": {
+        "argv": [
+          "/tmp/clean/lean/bin/lean",
+          "-j1",
+          "-M",
+          "4000",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "A239207CandidateAudit.olean",
+          "A239207CandidateAudit.lean"
+        ],
+        "elapsed_seconds": 1.204,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1849933824,
+        "at_peak_rss_bytes": {
+          "RssAnon": 131010560,
+          "RssFile": 897024,
+          "RssShmem": 1718026240
+        },
+        "memory_guard": null,
+        "stdout": [
+          "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        ],
+        "stderr": []
+      },
+      "object_sha256": "8af18cb23c4ec18c47876d1c28b91b0f7da4c3175cdeea96d6dbac60d6e179e0",
+      "checker": {
+        "argv": [
+          "/tmp/clean/lean/bin/leanchecker",
+          "A239207CandidateAudit"
+        ],
+        "elapsed_seconds": 1.828,
+        "exit": 0,
+        "max_sampled_rss_bytes": 1584209920,
+        "at_peak_rss_bytes": {
+          "RssAnon": 64294912,
+          "RssFile": 929792,
+          "RssShmem": 1518985216
+        },
+        "memory_guard": null,
+        "stdout": [],
+        "stderr": []
+      }
+    }
+  ],
+  "description": "Separate stock Lean elaboration and stock leanchecker replay of the complete unchanged one-file submission in the explicit-import Mathlib environment.",
+  "theorem": "OMA.solution : OMA.R_oeis_a239207_R1.H1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_bytes": 502668,
+  "compiled_object_bytes": 19574648,
+  "original_statement_sha256": "c389ee8c5bc8404fbcd3ed7832a59e4ad01468259f3e4790090db603b0489c31",
+  "explicit_import_statement_sha256": "ea9c4902dc3bb0f21dfe9b3f035e3321ab2788cafabd1376d85889c1cc8b8a9a",
+  "immutable_canonical_reduction_sha256": "3a0d660922909d4598a0cc60c78e5ffa61a5e7948e8db15238d2cb45f175d992",
+  "confirmed_statement_change": "Only the initial import Mathlib line was replaced by the nine listed imports.",
+  "official_cache_inventory_sha256": "026aa52e6c5207ea6e9789174eae8841fbdeebbe67ba820c4cd7372722a35af2",
+  "proof_compiler_scheduling": "Synchronous elaboration via -DElab.async=false; numeric kernel checks are preserved.",
+  "upstream_scope": "The platform stock checker uses the unchanged top-level Mathlib umbrella import and issues its own verdict."
+}
