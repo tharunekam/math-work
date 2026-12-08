@@ -201,3 +201,5 @@ PROVED(sess-20261208-1548-a6cb) — [Two strict integer power comparisons](lemma
 ### Uniform normalized cyclotomic coefficient estimates
 
 CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:56:47 UTC) — take the separately OPEN general cyclotomic coefficient estimate using the normalized Möbius products at an odd index, with a uniform envelope independent of the divisor count. This owns `lemmas/MultiSectorCoefficient*.lean`. The separately claimed integer-discreteness and supplier-forest work are untouched.
+
+CLAIMED(sess-20261208-1409-788f, 2026-12-08T16:02:49Z) — prove that each nonempty ordinary sector has positive deficit from its component cancellation and a coefficient below 3/2. Use the uniform (p+1)/p ≤ 4/3 for p ≥ 3, and the ordinary binary valuations, in `lemmas/SplitForestSectorPositivity.lean`. The general forest partition and other sector counts stay open.
