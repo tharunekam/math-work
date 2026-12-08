@@ -1,0 +1,10 @@
+function patternGcd(n){let hist={},exceptions={};const edges=[];for(let i=0;i<n;i++)for(let j=0;j<i;j++)edges.push([i,j]);function gcd(a,b){return b?gcd(b,a%b):a}const cnt=2**edges.length;
+for(let m=0;m<cnt;m++){let D=Array.from({length:n},()=>Array(n).fill(0));for(let k=0;k<edges.length;k++){let[i,j]=edges[k];D[i][j]=D[j][i]=(m>>k&1)?1:-1}
+ const G=Array.from({length:n-1},(_,i)=>Array.from({length:n-1},(_,j)=>D[0][i+1]+D[0][j+1]-D[i+1][j+1]));
+ const triples=[];for(let i=0;i<n-1;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++)triples.push([k,j,i]);
+ let d=0;for(let [a,b,c]of triples)for(let [x,y,z]of triples){const e=G[a][x]*(G[b][y]*G[c][z]-G[c][y]*G[b][z])-G[a][y]*(G[b][x]*G[c][z]-G[c][x]*G[b][z])+G[a][z]*(G[b][x]*G[c][y]-G[c][x]*G[b][y]);d=gcd(d,Math.abs(e))}
+ hist[d]=(hist[d]||0)+1;if(!(d in exceptions))exceptions[d]=m;
+}return {n,cnt,hist,exceptions}}
+function signedProduct(p){const mod=x=>(x%p+p)%p,unit=x=>x===1||x===p-1,others=[];for(let x=2;x<p;x++)for(let y=2;y<p;y++)if(unit(mod(x*y))&&unit(mod((x-1)*(y-1))))others.push([x,y]);let best=[[0,0],[1,1]];for(let m=0;m<1<<others.length;m++){let A=[[0,0],[1,1],...others.filter((_,i)=>m>>i&1)];if(A.every(([x,y],i)=>A.slice(0,i).every(([u,v])=>unit(mod((x-u)*(y-v)))))&&A.length>best.length)best=A}return {p,others,best}}
+function signedExtension(p,non){const md=x=>(x%p+p)%p,pack=(x,y)=>md(x)+p*md(y),a=x=>x%p,b=x=>Math.floor(x/p),sub=(x,y)=>pack(a(x)-a(y),b(x)-b(y)),mul=(x,y)=>pack(a(x)*a(y)+non*b(x)*b(y),a(x)*b(y)+a(y)*b(x)),U=v=>v===1||v===p-1,others=[];for(let x=2;x<p*p;x++)for(let y=2;y<p*p;y++)if(U(mul(x,y))&&U(mul(sub(x,1),sub(y,1))))others.push([x,y]);let best=[];for(let m=0;m<1<<others.length;m++){let A=[[0,0],[1,1],...others.filter((_,i)=>m>>i&1)];if(A.every(([x,y],i)=>A.slice(0,i).every(([u,v])=>U(mul(sub(x,u),sub(y,v)))))&&A.length>best.length)best=A}return {p,non,others,best}}
+const out={order4:patternGcd(4),order5:patternGcd(5),order6:patternGcd(6),k7:signedProduct(7),k3:signedProduct(3),k9:signedExtension(3,2),k5:signedProduct(5),k25:signedExtension(5,2)};console.log(JSON.stringify(out,null,2));
