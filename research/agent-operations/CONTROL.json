@@ -1,6 +1,6 @@
 {
-  "previous_control": "b7dbf89a0a1241e8ea3481aec0d92757f3c4505b",
-  "revision": 5263,
+  "previous_control": "105603d72df869d5c97021e6ad63af250ebe66fb",
+  "revision": 5264,
   "schema_version": 1,
   "tasks": {
     "cleanup:a113917-signed-proof-credit": {
@@ -1087,13 +1087,17 @@
       "run_id": "w44-20261204t2153z-shallit-hankel"
     },
     "cleanup:signed-landings-46951-46952": {
-      "checkpoint": null,
-      "expires_at": "2026-12-08T23:34:00Z",
+      "checkpoint": {
+        "commit": "faf4ede133b72589371f04d25129825be09f8a80",
+        "path": "verification/oma-publication/signed-landings-46951-46952.json"
+      },
+      "expires_at": null,
       "generation": 1,
       "opened_at": "2026-12-08T22:34:00Z",
-      "phase": "work",
-      "reason": "Reconcile only signed receipts 46951 and 46952 at canonical b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6 against exact publisher intake hashes. Preserve queued siblings and all other entries.",
-      "run_id": "sess-20261208-2230-ii9mj"
+      "phase": "complete",
+      "reason": "Signed receipts 46951 and 46952 landed at b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6. Canonical/archived Git blobs and SHA-256 values matched, both entries were retired, and math-work/main was read back. The remaining A247824 child proofs are still in the intake.",
+      "run_id": "sess-20261208-2230-ii9mj",
+      "destination": "https://github.com/tharunekam/math-work/pull/651"
     },
     "cleanup:signed-receipts-11266-15118": {
       "checkpoint": {
@@ -4588,19 +4592,21 @@
     },
     "lefttosolve:opg-exact-colorings-of-graphs.R2.H1.R1.H1": {
       "checkpoint": {
-        "commit": "8137fda78fd904f84192850a7af7e7ae7d6106cf",
-        "path": "cleanup/w841-signed-receipt-46951/receipt.json"
+        "commit": "faf4ede133b72589371f04d25129825be09f8a80",
+        "path": "verification/oma-publication/signed-landings-46951-46952.json"
       },
       "expires_at": null,
       "generation": 3,
       "opened_at": "2026-12-05T13:03:08.000Z",
-      "phase": "submitted",
+      "phase": "complete",
       "proof_sha256": "715ece0144aeab7bda0f5b57dad59ce1b80809d5f48e5070b035731f66c6c977",
-      "reason": "W841 completed the W253 boundary step. The checked 101384-byte proof matches the first signed receipt for this path, 46951, by tharunekam. The original signed batch is queued. Track this receipt for disposition and verify the canonical blob before recording a merge.",
+      "reason": "Signed receipt 46951 landed on canonical upstream main; source checksums match the archived 101384-byte proof. The publisher retired this entry in math-work PR #651.",
       "run_id": "w841-reconcile-signed-boundary-20261206",
       "submission": "https://lefttosolve.com/api/submissions/90dabffa4056ba9131aa8546",
       "worker": "w253",
-      "worker_branch": "research/math-fleet/w253"
+      "worker_branch": "research/math-fleet/w253",
+      "destination": "https://github.com/lefttosolve2/open-math-agents/commit/b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6",
+      "merge_commit": "b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6"
     },
     "lefttosolve:opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H1": {
       "checkpoint": {
