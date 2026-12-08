@@ -1,0 +1,43 @@
+name: Complete the 945-digit elliptic endpoint and certify the 1119-digit primitive factor
+on:
+  push:
+    branches: [verification/w47-pari-945-endpoint]
+    paths: ['.github/workflows/w47-pari-945-endpoint.yml']
+permissions:
+  contents: read
+jobs:
+  prime:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 97854b2036fe8f5cb1038d1edc75d9aeaaf62a5a
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-elliptic-prefix-29.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-partial-orders.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/certify-1119-elliptic.py
+      - name: Install the packaged PARI/GP elliptic prover
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends pari-gp pari-seadata
+          gp --version
+      - name: Verify the PARI and independent affine and Lucas certificates
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "97854b2036fe8f5cb1038d1edc75d9aeaaf62a5a"
+          mkdir -p receipt
+          gp --version >receipt/pari-version.txt 2>&1
+          python3 -I research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/certify-1119-elliptic.py | tee receipt/checker.log
+          test -s receipt/prime-1119-elliptic.json
+          sha256sum receipt/*.json receipt/pari-suffix.txt
+      - name: Save the full elliptic chain and deterministic leaf certificate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: primitive-1119-elliptic-certificate
+          path: receipt/
+          retention-days: 90
