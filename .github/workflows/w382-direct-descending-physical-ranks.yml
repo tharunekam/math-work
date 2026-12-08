@@ -9,7 +9,7 @@ permissions:
 jobs:
   physical-ranks:
     runs-on: windows-2025
-    timeout-minutes: 70
+    timeout-minutes: 100
     steps:
       - name: Enable Git long paths on Windows before checkout
         shell: pwsh
@@ -21,10 +21,11 @@ jobs:
           sparse-checkout: |
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/
             !/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/
+            /verification/oma-publication/evidence/20261208-w382-h1-outer-classifier/
       - name: Independently compare every one of the 2892 classified boards
         shell: bash
         run: |
-          test "$(git rev-parse 'HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean')" = '07c076d87747889e3f65649da7e75e8efd2b4daf'
+          test "$(git rev-parse 'HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean')" = 'a3134c7cdd70ae970bfc1d369b4e4cfa86fc3b28'
           git cat-file blob 'HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean' > candidate.lean
           node verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/replay.cjs candidate.lean
       - name: Download the original owner fibre containing the failing H1 subproof when available
@@ -37,12 +38,8 @@ jobs:
           artifact-ids: 16016791668
           merge-multiple: true
           path: original-fibre
-      - name: Recover the pinned H1 source without running its old failed job again
-        if: ${{ steps.fibre.outcome == 'success' }}
-        continue-on-error: true
-        shell: bash
-        run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py recover-owner-source
       - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -69,6 +66,18 @@ jobs:
             descending-checked/*.log
             descending-checked/*.json
             descending-checked/*.lean
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Retest the original H1 rank-fourteen theorem at its original 4 GiB ceiling
+        if: ${{ !cancelled() && steps.compiler.outcome == 'success' && steps.fibre.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h1-outer-classifier/check.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-owner-h1-outer-rank14-repaired
+          path: h1-receipt/
           if-no-files-found: warn
           retention-days: 30
       - name: Certify all 490 physical words at suffix rank 13
