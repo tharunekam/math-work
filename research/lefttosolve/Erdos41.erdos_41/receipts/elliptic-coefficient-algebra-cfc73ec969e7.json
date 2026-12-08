@@ -1,0 +1,181 @@
+{
+  "source_commit": "cfc73ec969e7af2049dfac7b3762ba4128f7b687",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47794993873",
+  "targets": [
+    "GeometricRadialCoefficients",
+    "MinimalGeometricShift",
+    "SquaredSignalLedger"
+  ],
+  "lean_path": ".",
+  "modules": [
+    {
+      "module": "RmsEllipticScalar",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RmsEllipticScalar.lean",
+      "source_sha256": "10af28a550a694f282032803446b677145d878a5ad801318587c8a970249443f",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RmsEllipticScalar.olean",
+        "RmsEllipticScalar.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RmsEllipticScalar.exact_moment' does not depend on any axioms\n'Erdos41.RmsEllipticScalar.finite_scalar' does not depend on any axioms\n'Erdos41.RmsEllipticScalar.six_terms' does not depend on any axioms\n",
+      "axioms": [],
+      "olean_bytes": 67704,
+      "seconds": 0.166,
+      "validated": true
+    },
+    {
+      "module": "RefinedEllipticScalar",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RefinedEllipticScalar.lean",
+      "source_sha256": "bb9323406aa8b05641cf172e275ab4f8e271a5d89ef6dcfa0513395ff521034b",
+      "requires": [
+        "RmsEllipticScalar"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RefinedEllipticScalar.olean",
+        "RefinedEllipticScalar.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RefinedEllipticScalar.five' does not depend on any axioms\n'Erdos41.RefinedEllipticScalar.rounding' does not depend on any axioms\n'Erdos41.RefinedEllipticScalar.separation' does not depend on any axioms\n",
+      "axioms": [],
+      "olean_bytes": 24280,
+      "seconds": 0.102,
+      "validated": true
+    },
+    {
+      "module": "RationalNormRefinement",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RationalNormRefinement.lean",
+      "source_sha256": "bb4d87b93d69ff58b055f84291a0e5131b283dfd25f55fe76f4cf74082e19475",
+      "requires": [
+        "RefinedEllipticScalar"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RationalNormRefinement.olean",
+        "RationalNormRefinement.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RationalNormRefinement.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.RationalNormRefinement.valid_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 53920,
+      "seconds": 0.376,
+      "validated": true
+    },
+    {
+      "module": "GeneralRadialCharge",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/GeneralRadialCharge.lean",
+      "source_sha256": "53be6feb286e41887c376e6767906ab92470560c089dbc46ceaef05425d4c5ff",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "GeneralRadialCharge.olean",
+        "GeneralRadialCharge.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.GeneralRadialCharge.bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 15048,
+      "seconds": 0.771,
+      "validated": true
+    },
+    {
+      "module": "GeometricRadialCoefficients",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/GeometricRadialCoefficients.lean",
+      "source_sha256": "1dfc3f86d9f12857da9d2b6da317234942b4bfc6034366a822c392309f5aef05",
+      "requires": [
+        "RationalNormRefinement",
+        "GeneralRadialCharge"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "GeometricRadialCoefficients.olean",
+        "GeometricRadialCoefficients.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.GeometricRadialCoefficients.angle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.GeometricRadialCoefficients.fine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 20384,
+      "seconds": 0.578,
+      "validated": true
+    },
+    {
+      "module": "MinimalGeometricShift",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/MinimalGeometricShift.lean",
+      "source_sha256": "9fd7bd21d656e7c4aba83159750caa499f789ab4fd8d387f60718da782568a0f",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "MinimalGeometricShift.olean",
+        "MinimalGeometricShift.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.MinimalGeometricShift.valid' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.MinimalGeometricShift.bounded' depends on axioms: [propext, Quot.sound]\n'Erdos41.MinimalGeometricShift.previous' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 37704,
+      "seconds": 0.426,
+      "validated": true
+    },
+    {
+      "module": "SquaredSignalLedger",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/SquaredSignalLedger.lean",
+      "source_sha256": "4622c0811daef871127ec57438933381f8d9e6fbd8c77a54cecf520a6ddeb950",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SquaredSignalLedger.olean",
+        "SquaredSignalLedger.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.SquaredSignalLedger.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10408,
+      "seconds": 0.231,
+      "validated": true
+    }
+  ],
+  "all_passed": true
+}
