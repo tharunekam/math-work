@@ -9,9 +9,9 @@ namespace Erdos358PrimeBlocks
 
 open Finset
 
-def total (b : ℕ) : ℕ := ∑ i ∈ range b, Nat.nth Nat.Prime (i+1)
+noncomputable def total (b : ℕ) : ℕ := ∑ i ∈ range b, Nat.nth Nat.Prime (i+1)
 
-def blocks (x : ℕ) : Finset (ℕ × ℕ) :=
+noncomputable def blocks (x : ℕ) : Finset (ℕ × ℕ) :=
   ((range x) ×ˢ (range x)).filter fun q => q.1 < q.2 ∧ total q.2 - total q.1 < x
 
 /-- Every term of an interval ending at the prime `p` is at most `p`. -/
