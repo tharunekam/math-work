@@ -71,7 +71,7 @@ theorem five_pairs (A : Finset Plane) (d : ℝ) (pos : 0<d) (upper : Upper A d)
   classical
   obtain ⟨a,aA,one⟩ := exists_leaf A d pos upper size small cap
   obtain ⟨b,only⟩ := Finset.card_eq_one.mp one
-  have member : b∈nbr A d a := only ▸ Finset.mem_singleton_self _
+  have member : b∈nbr A d a := by rw [only]; exact Finset.mem_singleton_self _
   obtain ⟨bA,edge⟩ := Finset.mem_filter.mp member
   have ab : a≠b := by rintro rfl; exact pos.ne (by simpa using edge)
   have leaf (z) (zA : z∈A) (e : dist a z=d) : z=b := by
