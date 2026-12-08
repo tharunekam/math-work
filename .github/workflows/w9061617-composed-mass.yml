@@ -15,12 +15,14 @@ on:
       - 'research/math-fleet/workers/w9061617/analytic/ShiftedLogDual.lean'
       - 'research/math-fleet/workers/w9061617/analytic/ShiftedDualDerivatives.lean'
       - 'research/math-fleet/workers/w9061617/analytic/CoarseStationaryPhase.lean'
+      - 'research/math-fleet/workers/w9061617/analytic/OscillatoryTail.lean'
+      - 'research/math-fleet/workers/w9061617/analytic/FiniteFresnel.lean'
       - 'research/math-fleet/workers/w9061617/analytic/compose_clean_fork.py'
 permissions:
   contents: read
 concurrency:
   group: w9061617-composed-kernel
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   kernel:
     runs-on: windows-2025-vs2026
