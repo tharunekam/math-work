@@ -194,3 +194,43 @@ function finiteCheck(job,cut,reserve,remaining) {
   }
   return [demands.size,samples,pairs];
 }
+function run(orders, plan, expectedPairs, witnesses) {
+  const orderRows = new Map(orders.map(([k,r])=>[k,r]));
+  requireTrue(orderRows.size===96,"intermediate order list");
+  const cases = new Map(plan.map(row=>[row[0],row]));
+  requireTrue(cases.size===plan.length,"duplicate plan row");
+  const obtained = [];
+  const totals = {uniform:0, middle:0, offsets:0, analytic:0, finiteTargets:0, finiteOrders:0, samples:0, finitePairs:0};
+  for (let m=14303; m<=64879; m++) {
+    const k=firstOrder(m+1);
+    if (k%2===0 || k%3===0) {totals.uniform++; continue;}
+    const r0=orderRows.get(k);
+    requireTrue(Number.isInteger(r0),"missing intermediate order");
+    if (m<=triangle(k+1)-2*(r0-1)+1) {totals.middle++; continue;}
+    if (triangle(k)-m<=12) {totals.offsets++; continue;}
+    const row=cases.get(m);
+    requireTrue(row && row.length===5,"absent plan row " + m);
+    const [,cut,reserve,xNumerator,yDenominator]=row, job=parameters(m);
+    requireTrue(row.every(Number.isSafeInteger) && reserve>=4 && xNumerator>0 && yDenominator>1,"integer plan");
+    verifyTail(job,cut,reserve,xNumerator,yDenominator);
+    const [ordersChecked,samples,pairs]=finiteCheck(job,cut,reserve,obtained);
+    totals.analytic++;
+    if (cut>job.q0) totals.finiteTargets++;
+    totals.finiteOrders+=ordersChecked;
+    totals.samples+=samples;
+    totals.finitePairs+=pairs;
+  }
+  requireTrue(totals.analytic === plan.length,"extraneous plan row");
+  obtained.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);
+  requireTrue(new Set(obtained.map(p=>p.join(","))).size===obtained.length,"duplicate residual");
+  requireTrue(JSON.stringify(obtained)===JSON.stringify(expectedPairs),"residual set mismatch");
+  const keys=witnesses.map(v=>v.slice(0,2)).sort((a,b)=>a[0]-b[0] || a[1]-b[1]);
+  requireTrue(JSON.stringify(obtained)===JSON.stringify(keys),"affine witness coverage mismatch");
+  return {...totals,remainingPairs:obtained.length,remainingTargets:new Set(obtained.map(p=>p[0])).size};
+}
+
+console.log(JSON.stringify(run(
+  readJson("../middle-order-intervals-20261208/orders.json"),
+  readJson("plan.json"), readJson("residuals.json"),
+  readJson("../middle-affine-witnesses-20261208/affine-witnesses.json")
+)));
