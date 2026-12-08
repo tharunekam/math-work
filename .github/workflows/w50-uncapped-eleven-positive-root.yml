@@ -1,0 +1,41 @@
+name: W50 uncapped eleven-site nonempty sparse-six observer certificate
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-uncapped-eleven-positive-root.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install the exact released stock Lean binary
+        env:
+          EXPECTED: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "$EXPECTED  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Verify the 180 fully coloured eleven-site observer states and their exhaustive predecessors
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        run: |
+          set -euo pipefail
+          python3 -u grade-uncapped-eleven-positive-root.py "$RUNNER_TEMP/eleven-roots" "$RUNNER_TEMP/receipts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-uncapped-eleven-positive-root-${{ github.run_id }}
+          path: ${{ runner.temp }}/receipts
