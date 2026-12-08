@@ -187,4 +187,58 @@ theorem weighted_iff_divisor_forms {n : ℕ} (hn : 0<n) :
     · obtain ⟨x,a,b,lo,hi,ad,bd,fit⟩ := divisor_typeI_to_second h
       exact ⟨x,lo,hi,a,b,ad,bd,Or.inr fit⟩
 
+
+/-- The second weighted branch cannot hold at any power of five. -/
+theorem no_second_five_power (e : ℕ) : ¬branch (5^e) (5^e) := by
+  intro H
+  obtain ⟨g,h,N,A,D,F,_,_,hn,_,_,hf,en,cap,fac,div⟩ := second_to_divisor_typeI H
+  have nd : N∣5^e := ⟨g*h,by rw [en]; ring⟩
+  obtain ⟨j,_,eqn⟩ := (Nat.dvd_prime_pow (by decide : Nat.Prime 5)).mp nd
+  have f5 : ¬5∣F := by
+    intro z
+    have total := z.trans fac
+    have old : 5∣5*g*A^2*D := ⟨g*A^2*D,by ring⟩
+    have impossible : 5∣1 := (Nat.dvd_add_iff_right old).mpr total
+    exact (by decide : ¬5∣1) impossible
+  have sum : 5∣N+F := (show 5∣5*A*D from ⟨A*D,by ring⟩).trans div
+  cases j with
+  | zero =>
+    have one : N=1 := by simpa only [pow_zero] using eqn
+    have atLeast := Nat.le_of_dvd (by omega : 0<N+F) sum
+    omega
+  | succ j =>
+    have mult : 5∣N := by rw [eqn,pow_succ]; exact dvd_mul_left 5 (5^j)
+    exact f5 ((Nat.dvd_add_iff_right mult).mpr sum)
+
+private theorem no_first_five : ¬branch 5 1 := by
+  rintro ⟨x,a,b,lo,hi,da,db,hit⟩
+  have hx : 0<x := by omega
+  have aa := Nat.le_of_dvd hx da
+  have bb := Nat.le_of_dvd hx db
+  have pa := Nat.pos_of_dvd_of_pos da hx
+  have fit : 5*x-5∣a+b := by simpa only [Nat.one_mul] using hit
+  have weight := Nat.le_of_dvd (by omega : 0<a+b) fit
+  omega
+
+theorem first_five_power_iff (e : ℕ) : branch (5^e) 1 ↔ 2≤e := by
+  constructor
+  · intro H
+    by_contra! small
+    have cases' : e=0 ∨ e=1 := by omega
+    rcases cases' with zero | one
+    · rw [zero,pow_zero] at H
+      obtain ⟨x,_,_,lo,hi,_,_,_⟩ := H
+      omega
+    · rw [one,pow_one] at H
+      exact no_first_five H
+  · intro le
+    let j := e-2
+    have split : e=j+2 := by dsimp [j]; omega
+    have base : branch 25 1 := by
+      refine ⟨6,2,3,?_⟩
+      decide
+    have out := branch_scale_same (by positivity : 0<5^j) base
+    have form : 5^e=5^j*25 := by rw [split,pow_add]; norm_num
+    simpa only [form] using out
+
 end SierpinskiNormalForms
