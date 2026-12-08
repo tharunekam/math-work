@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export OMA_CHECK_GIT_SOURCE=1 PYTHONUTF8=1
+workspace=$PWD
+canonical=$workspace/canonical
+formal=$workspace/formal
+result=$workspace/result
+reduction=reductions/Erdos39.erdos_39.R3.H2.R1.lean
+child=proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean
+module=OMAReductions.R_Erdos39_erdos_39_R3
+mkdir -p "$result"
+timeout --version > "$result/timeout-version.txt"
+test "$(python3 -I -c 'import os; print(os.name)')" = posix
+test "$(git -C "$formal" rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+test "$(git -C "$formal/.lake/packages/mathlib" rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+cd "$canonical"
+test "$(git rev-parse HEAD)" = "$PROOF_COMMIT"
+test "$(git rev-parse HEAD^)" = "$BASE"
+git diff --no-renames --name-status "$BASE" "$PROOF_COMMIT" | sort > "$result/changed-files.txt"
+diff -u <(printf 'A\t%s\n' "$child" "$reduction" | sort) "$result/changed-files.txt"
+test -z "$(git status --porcelain)"
+test "$(git rev-parse HEAD^{tree})" = bb6cd786e979e0bf485bbae1f20cc59dcd3a561e
+test "$(git hash-object "$reduction")" = 1d4712b31f5d728f457c3d06fcbf8f71ec09123b
+test "$(git hash-object "$child")" = 39e5080c2fb172036013fdb6fe691043113bc82f
+test "$(git hash-object reductions/Erdos39.erdos_39.R3.lean)" = c8616e3b395d92d2056614922532d68099a92111
+printf '%s  %s\n' b226aa88a124dde7736741ae16a1fd3c4b64d8d5099146f18a0d1b2898192259 "$reduction" 1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2 "$child" | sha256sum -c - | tee "$result/source-sha256.txt"
+git rev-parse HEAD HEAD^ > "$result/commits.txt"
+git ls-tree -r HEAD -- tools > "$result/checker-tree.txt"
+(cd "$formal" && lean --version) > "$result/lean-version.txt"
+grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$result/lean-version.txt"
+# Prime the same accepted ancestor libraries configured by stock tools/check.sh.
+(cd "$formal" && python3 -I - <<'PY'
+from pathlib import Path
+p = Path("lakefile.toml")
+text = p.read_text(encoding="utf-8")
+with p.open("a", encoding="utf-8", newline="\n") as out:
+    for lib in ("OMAStatements", "OMAReductions"):
+        Path(lib).mkdir(exist_ok=True)
+        if f'name = "{lib}"' not in text:
+            out.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\n')
+            out.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+PY
+)
+
+(cd "$formal" && lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" --git && lake build "$module") > "$result/prerequisite-build.log" 2>&1 || {
+  tail -100 "$result/prerequisite-build.log"
+  exit 2
+}
+status=0
+for label in reduction h1; do
+  if [[ "$label" == reduction ]]; then file=$reduction; else file=$child; fi
+  printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$file" "$result/$label-verdict.json" > "$result/$label-command.txt"
+  rc=0
+  OMA_FC="$formal" bash tools/check.sh "$file" "$result/$label-verdict.json" > "$result/$label-stdout.log" 2> "$result/$label-stderr.log" || rc=$?
+  printf '%d\n' "$rc" > "$result/$label-exit.txt"
+  cat "$result/$label-stdout.log" "$result/$label-stderr.log"
+  test -s "$result/$label-verdict.json" && cat "$result/$label-verdict.json"
+  if [[ "$rc" != 0 ]]; then status=1; continue; fi
+  python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["ok"] and d["verdict"]=="accepted" and d["file"]==sys.argv[2] and not d["errors"], d' "$result/$label-verdict.json" "$file" || status=1
+done
+exit "$status"
