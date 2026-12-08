@@ -116,6 +116,51 @@ theorem reduce_four {n a b c t : Nat} (large : 30≤n)
     part true false _ (point_bounds.2 ⟨c,cv⟩).2.2,
     part true true _ (point_bounds.1 ⟨t,tv⟩).2.2]
 
+def cornerList (n : Nat) (L : Bool→Bool→List Cell) :=
+  (L false false).map (frame n false false) ++ (L false true).map (frame n false true) ++
+  (L true false).map (frame n true false) ++ (L true true).map (frame n true true)
+
+def cornerResidues (r : Nat) (L : Bool→Bool→List Cell) :=
+  (L false false).map (actual r false false) ++ (L false true).map (actual r false true) ++
+  (L true false).map (actual r true false) ++ (L true true).map (actual r true true)
+
+/-- Extract four local lists, leaving an arbitrary number of additional holes on the board. -/
+theorem corner_subset {n : Nat} (large : 30≤n) {F : Finset (Finset Cell)}
+    (L : Bool→Bool→List Cell) (distinct : ∀ s t,(L s t).Nodup)
+    (small : ∀ s t,∀ p∈L s t,p.1<15 ∧ p.2<15)
+    (occupied : ∀ s t,∀ p∈L s t,defect (n:=n) F (frame n s t p)) :
+    (cornerList n L).Nodup ∧ (cornerList n L).toFinset⊆BoardHoles n F := by
+  classical
+  have zone (s t : Bool) : ∀ q∈(L s t).map (frame n s t), locate n q=cornerZone s t := by
+    intro q hq
+    obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hq
+    exact local_zone large s t (small s t p hp).1 (small s t p hp).2
+  have distinct' (s t : Bool) := List.Nodup.map (frame_inv n s t).injective (distinct s t)
+  refine ⟨four_clean (distinct' false false) (distinct' false true) (distinct' true false)
+    (distinct' true true) (zone false false) (zone false true) (zone true false) (zone true true),?_⟩
+  intro p hp
+  have h : p∈cornerList n L := by simpa using hp
+  simp only [cornerList,List.mem_append,List.mem_map] at h
+  rcases h with ⟨q,hq,rfl⟩|⟨q,hq,rfl⟩|⟨q,hq,rfl⟩|⟨q,hq,rfl⟩
+  · exact occupied false false q hq
+  · exact occupied false true q hq
+  · exact occupied true false q hq
+  · exact occupied true true q hq
+
+theorem residue_list {n : Nat} (large : 30≤n) (L : Bool→Bool→List Cell)
+    (small : ∀ s t,∀ p∈L s t,p.1<15 ∧ p.2<15) :
+    (cornerList n L).map pointResidues=cornerResidues (n%6) L := by
+  have part (s t : Bool) : ((L s t).map (frame n s t)).map pointResidues=(L s t).map (actual (n%6) s t) := by
+    rw [List.map_map]
+    apply map_on
+    intro p hp
+    have bounds := small s t p hp
+    exact reduced_frame s t p (by omega) (by omega)
+  simp only [cornerList,cornerResidues,List.map_append,part]
+
+
 end PentominoPhysicalZones
+#print axioms PentominoPhysicalZones.corner_subset
+#print axioms PentominoPhysicalZones.residue_list
 #print axioms PentominoPhysicalZones.exact_four
 #print axioms PentominoPhysicalZones.reduce_four
