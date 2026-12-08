@@ -29,11 +29,24 @@ def emit(table, out):
             entries = ",\n  ".join(map(str, group[i:i+8]))
             lines.extend([f"def {page} : List Nat := [", "  "+entries+"]",
                           f"theorem {page}_ok : {page}.all (checked {n} {k} {lower}) = true := by decide", ""])
-        lines.extend(["def catalogue : List Nat := " + " ++ ".join(pages),
+        level = pages
+        next_group = 0
+        while len(level) > 1:
+            parents = []
+            for left, right in zip(level[::2], level[1::2]):
+                name = f"group{next_group:02d}"
+                next_group += 1
+                lines.extend([f"def {name} : List Nat := {left} ++ {right}",
+                              f"theorem {name}_ok : {name}.all (checked {n} {k} {lower}) = true :=",
+                              f"  all_append_ok (xs := {left}) (ys := {right}) {left}_ok {right}_ok", ""])
+                parents.append(name)
+            if len(level) % 2:
+                parents.append(level[-1])
+            level = parents
+        root = level[0]
+        lines.extend([f"def catalogue : List Nat := {root}",
                       f"theorem verified (word : Nat) (member : word ∈ catalogue) : {lower} ≤ rareCount {n} {k} word := by",
-                      f"  have green : catalogue.all (checked {n} {k} {lower}) = true := by",
-                      "    simp only [catalogue, List.all_append, " + ", ".join(p+"_ok" for p in pages) + ", Bool.and_self]",
-                      "  exact checked_sound (List.all_eq_true.mp green word member)",
+                      f"  exact checked_sound (List.all_eq_true.mp {root}_ok word member)",
                       "", "end Erdos132.ExtensionCensus." + stem, "",
                       "#print axioms Erdos132.ExtensionCensus." + stem + ".verified", ""])
         (out / (stem+".lean")).write_text("\n".join(lines))

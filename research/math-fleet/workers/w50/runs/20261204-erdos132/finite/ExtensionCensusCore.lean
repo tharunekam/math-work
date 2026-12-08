@@ -23,6 +23,10 @@ def checked (sites colours rare packed : Nat) : Bool :=
   (List.range colours).all (fun c => 0 < occurrences c edges packed) &&
   decide (rare ≤ rareCount sites colours packed)
 
+theorem all_append_ok {α : Type} {p : α → Bool} {xs ys : List α}
+    (left : xs.all p = true) (right : ys.all p = true) : (xs ++ ys).all p = true := by
+  rw [List.all_append, left, right]
+
 theorem checked_sound {n k r word : Nat} (h : checked n k r word = true) :
     r ≤ rareCount n k word := by
   exact of_decide_eq_true (Bool.and_eq_true_iff.mp h).2
