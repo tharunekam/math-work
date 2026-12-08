@@ -54,8 +54,13 @@ def check(audit, repo, targets, rows, cache, heads, budget):
             needed[n] = pr
     new_heads = sorted({pr["headRefOid"] for pr in needed.values()} - heads.keys())
     errors = {}
+    paused = None
     for offset in range(0, len(new_heads), 24):
-        budget.check()
+        try:
+            budget.check()
+        except audit.Paused as stop:
+            paused = str(stop)
+            break
         group = new_heads[offset:offset + 24]
         args = ["-c", "protocol.version=2", "fetch", "--quiet", "--depth=1", "--filter=blob:none",
                 "--no-tags", "--no-write-fetch-head", "--no-auto-maintenance", "--recurse-submodules=no",
@@ -80,7 +85,7 @@ def check(audit, repo, targets, rows, cache, heads, budget):
                                "present": heads[head]}
         else:
             certificates[n] = {"pr": n, "base": base, "head": head, "method": "unresolved",
-                               "error": errors.get(head, "head not obtained")}
+                               "error": errors.get(head, paused or "head not obtained")}
     return certificates
 
 

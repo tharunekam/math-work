@@ -37,4 +37,24 @@ with tempfile.TemporaryDirectory() as name:
     present = incoming.existing_paths(audit, repo, head, targets)
     assert set(present) == {"reductions/Test.R1.lean"}
     assert present["reductions/Test.R1.lean"]["object"] == git("rev-parse", "HEAD:reductions/Test.R1.lean")
-print("E1052 incoming-source regression passed on real Git additions and deletions")
+
+    class EmptyCache:
+        def get(self, pr):
+            return None
+
+    class ExpiredBudget:
+        def check(self):
+            raise audit.Paused("time budget reached")
+
+    retained = {original: incoming.existing_paths(audit, repo, original, targets)}
+    rows = {n: {"number": n, "baseRefOid": original, "headRefOid": oid}
+            for n, oid in enumerate([original, head], 1)}
+    partial = incoming.check(audit, repo, targets, rows, EmptyCache(), retained, ExpiredBudget())
+    assert partial[1]["method"] == "incoming-source-at-immutable-head"
+    assert set(partial[1]["present"]) == {"proofs/Test.lean"}
+    assert partial[2]["method"] == "unresolved" and partial[2]["error"] == "time budget reached"
+    emitted = incoming.emit(audit, repo, "expiry", {"complete": True}, partial, targets)
+    assert not emitted["clear"] and emitted["gaps"] == [2]
+    assert [r["pr"] for r in emitted["possible_incoming"]] == [1]
+
+print("E1052 checked additions, deletions, and partial results after budget expiry")
