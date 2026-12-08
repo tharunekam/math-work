@@ -1,6 +1,7 @@
 import RareDiameterAvoidance
 import NearConvexTwoExceptional
 import PinnedIncidences
+import OddDiameterExceptions
 
 namespace Erdos132.RareDiameterAvoidance
 open Finset Erdos132.PlanarGram (Plane)
