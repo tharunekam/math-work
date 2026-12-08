@@ -352,6 +352,8 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:20:00Z) — Compact dyadic direct row certificates for 6397, 18917 and 4513. The original-forest verifier accepts any threshold above four, and its subtree assembly checks the exact boundary states. [Generic kernel proof](lemmas/WitegDyadicRegions.lean).
+
 The original-forest pruning rule now accepts the precomputed dyadic terminal table. An exact rational check over 277,480 recorded upper leaves retained every pruning inequality with 94,518 of 558,700 terminal trials. This census selects cutoffs; each concrete Lean row still needs a replay. [Proof](lemmas/WitegTerminalTable.lean) · [Census](verification/erdos1052/witeg-forest/rejected-d425/dyadic-summary.json).
 
 The kernel proved that cutting off each dyadic terminal column conservatively bounds the original `terminalCap` with any cutoff above four. The existing 202-state six-hole row at 14449 now also replays from 634 bits of instructions, without precomputed states or terminals. [Terminal bound](lemmas/WitegTerminalColumns.lean) · [Concrete replay](verification/erdos1052/witeg-forest/rejected-d425/directive-14449-receipt.json).
