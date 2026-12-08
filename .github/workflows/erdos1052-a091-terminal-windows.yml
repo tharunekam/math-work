@@ -1,0 +1,110 @@
+name: Verify both registered Erdős 1052 terminal leaves on native Windows
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-a091-terminal-windows.yml
+      - verification/erdos1052/session-a091-terminals/windows_setup.py
+      - verification/erdos1052/session-a091-terminals/windows_stock.sh
+permissions:
+  contents: read
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 240
+    env:
+      PACKET: research/verification/erdos1052/session-a091-terminals
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Preserve exact proof bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-a091-terminals
+      - name: Check for an accepted stock run on the identical pair
+        id: select
+        run: |
+          $prior = Invoke-RestMethod -Uri 'https://api.github.com/repos/tharunekam/math-work/actions/runs/48004794932' -MaximumRetryCount 3 -RetryIntervalSec 5
+          if ($prior.id -ne 48004794932 -or $prior.head_sha -ne '12de0a12f81f01b68241a3bd5d8f848249c73075' -or $prior.path -ne '.github/workflows/erdos1052-a091-terminal-stock.yml') { throw 'Unrecognized Linux comparator' }
+          $exact = ((Get-FileHash "$env:PACKET/request.json").Hash -eq 'ee670c4c8f656bfdd959bc052ec376c8981dc735213b5bb6ef01c90c792b59ae') -and ((Get-FileHash "$env:PACKET/check_batch.py").Hash -eq '7d39510c56ce4be8e82d89dbb4107b0e45c3705f77154500517d33a9b93d0954')
+          $request = Get-Content -Raw "$env:PACKET/request.json" | ConvertFrom-Json
+          foreach ($proof in $request.proofs.PSObject.Properties) {
+            if ((Get-FileHash "$env:PACKET/proofs/$($proof.Name)").Hash -ne $proof.Value) { throw 'Proof digest differs from request' }
+          }
+          $skip = $exact -and $prior.status -eq 'completed' -and $prior.conclusion -eq 'success'
+          "needed=$((!$skip).ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+          Write-Host "Linux stock comparator $($prior.id): $($prior.status) $($prior.conclusion); matching acceptance=$skip"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.select.outputs.needed == 'true'
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c1882668d352f15e95a738eca70988fa54994827
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.select.outputs.needed == 'true'
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.select.outputs.needed == 'true'
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Restore pinned native Lean and Mathlib
+        if: steps.select.outputs.needed == 'true'
+        run: python -X utf8 -I "$env:PACKET/windows_setup.py"
+      - name: Install the POSIX tools required by the upstream checker
+        if: steps.select.outputs.needed == 'true'
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build shared ancestry and run both exact stock checks
+        if: steps.select.outputs.needed == 'true'
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc "$env:PACKET/windows_stock.sh"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.select.outputs.needed == 'true'
+        with:
+          name: erdos1052-terminal-windows-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
