@@ -1,0 +1,51 @@
+{
+  "module": "WitegCapacityIndex",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "f6097cbed16a3aa76e4bb379356a0dee124a675efe0067958b4bec7e1e53e97a",
+  "olean_sha256": "5ff31b7a74633c512d1d16e405134fcbddb6c4f96fed93456e4575a8d2874cd1",
+  "olean_bytes": 34728,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegCapacityIndex.olean",
+    "WitegCapacityIndex.lean"
+  ],
+  "audit_source": "module\nprelude\npublic import WitegCapacityIndex\n#print axioms WitegCapacityIndex.pays_iff_least\n#print axioms WitegCapacityIndex.fast_eq_reference\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegCapacityIndexCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegCapacityIndex.pays_iff_least' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegCapacityIndex.fast_eq_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegCapacityIndex"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegCapacityIndex\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}
