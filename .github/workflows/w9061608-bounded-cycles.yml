@@ -1,4 +1,4 @@
-name: Check the complete Erdős 64 graph proof after fixing guarded endpoint predicates and cached quotas
+name: Stock verification of the new full bounded cycle proof with independent order 21
 on:
   push:
     branches: [research/w9061608-stock-window-pruned-20261208]
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 6805e1ce128b7a5d95f8b3e5c13b626186f01631
+          ref: 64eeefc69e4afd73a9d56aa26f72e54bbb370e52
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -90,7 +90,7 @@ jobs:
         with:
           path: formal/.lake/build/lib/lean
           key: w9061608-canonical-windows-da083d3adcda56045cf016ff1e210796080f31e94db4cd2d6ef8cb6934ecdd50
-      - name: Check the complete sparse-row graph submission with the official verifier
+      - name: Check the complete hybrid graph proof with the official verifier
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
