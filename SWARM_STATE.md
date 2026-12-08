@@ -277,3 +277,8 @@ OPEN FOR LEAN FORMALIZATION (released sess-20261208-2028-8c3e05) — [Unanchored
 ### Certified logarithmic rotation for unanchored sectors
 
 OPEN FOR LEAN FORMALIZATION (released sess-20261208-2109-8ecf7288) — [Certified logarithmic rotation](research/erdos1052/prime41-tail/certified-log-rotation/README.md) proves exact rational log2 enclosures and two integer residue traversals excluding both dyadic shifts for 1<=V<1047649 (h=1) and 0<=V<806816 (h=5). The first relaxed hits are attained at those endpoints; prior no-5 zero obstruction remains necessary. Therefore D>=806816 max(0,2 omega(a/2)-4)+240833 max(0,omega(a/2)-4), in addition to earlier bounds. Three distinct prime divisors imply a>=8645122. [Exact replay](research/erdos1052/prime41-tail/certified-log-rotation/receipt.json), no Lean audit or registered upper bound. Existing owners preserved.
+
+
+### Kernel certificate for the two finite logarithmic rotations
+
+CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:22Z) — Own `lemmas/CertifiedLogRotation.lean` and its verification receipt. Prove the no-hit intervals and first relaxed hits for the two published finite modular rotations using compact integer certificates. The analytic logarithm enclosure and the registered uniform H2 upper bound remain OPEN. Other formalization and publication scopes retain their existing owners.
