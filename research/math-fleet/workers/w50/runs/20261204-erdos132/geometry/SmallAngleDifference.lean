@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Prod
+import Mathlib.Algebra.Group.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic.Abel
 
 namespace Erdos132.SmallAngleDifference
 
@@ -28,7 +32,7 @@ theorem fiber_bound {A : Finset G} {d : G} (hd : d ∈ differences A) :
   obtain ⟨a, ha, b, hb, rfl⟩ := mem_differences.mp hd
   let T (p : G) := A.image fun x => x - p
   have hsize (p : G) : (T p).card = A.card := by
-    exact Finset.card_image_of_injective _ (fun _ _ h => sub_right_cancel h)
+    exact Finset.card_image_of_injective _ (fun _ _ h => sub_left_inj.mp h)
   have hsub (p : G) (hp : p ∈ A) : T p ⊆ differences A := by
     intro z hz
     obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hz
