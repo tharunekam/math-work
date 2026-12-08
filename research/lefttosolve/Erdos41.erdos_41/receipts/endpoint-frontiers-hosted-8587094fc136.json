@@ -1,0 +1,1512 @@
+{
+  "source_commit": "8587094fc136441e19f86090afdcc7c1f7441572",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "workflow": "https://github.com/tharunekam/math-work/actions/runs/47738321916",
+  "targets": [
+    "DepthNineteen6339Next",
+    "DepthNineteen4539Upper",
+    "CyclicAffineDefect",
+    "ThreeLiteralIntervalBuffers",
+    "PhysicalFourRank16Lattice",
+    "PhysicalFourRank19Lattice",
+    "PhysicalFourRank20Lattice",
+    "Optimal16Rank23Minimax"
+  ],
+  "lean_path": ".",
+  "modules": [
+    {
+      "module": "PrefixTransplant",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PrefixTransplant.lean",
+      "source_sha256": "4fe97a6b1d75d460e05ec64b812683f1eba0820372bf4565f8ebd7f437ce2150",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PrefixTransplant.olean",
+        "PrefixTransplant.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.PrefixTransplant.unique_graft_decompositions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.PrefixTransplant.graft_B3' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 19672,
+      "seconds": 0.515,
+      "validated": true
+    },
+    {
+      "module": "SortedTripleMask",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/SortedTripleMask.lean",
+      "source_sha256": "30e199a23f817df51a33908f8955d89e5e2ec5c56359eea1398670887918d6b2",
+      "requires": [
+        "PrefixTransplant"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SortedTripleMask.olean",
+        "SortedTripleMask.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.SortedTripleMask.b3_of_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.SortedTripleMask.b3_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 39184,
+      "seconds": 0.343,
+      "validated": true
+    },
+    {
+      "module": "DepthNineteen6339Upper",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/DepthNineteen6339Upper.lean",
+      "source_sha256": "803a069e45cbc0d73e678a9863e687655f697607c9caec2d7887a231e2712a0e",
+      "requires": [
+        "SortedTripleMask"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthNineteen6339Upper.olean",
+        "DepthNineteen6339Upper.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.DepthNineteen6339Upper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthNineteen6339Upper.price' depends on axioms: [propext]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 20768,
+      "seconds": 0.61,
+      "validated": true
+    },
+    {
+      "module": "RootedFrontier",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RootedFrontier.lean",
+      "source_sha256": "53bb7b15eee3d591c6bd7fd6e65ab5a971d7279ec40fd6326e545605044b9f90",
+      "requires": [
+        "PrefixTransplant"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RootedFrontier.olean",
+        "RootedFrontier.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RootedFrontier.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 136888,
+      "seconds": 0.395,
+      "validated": true
+    },
+    {
+      "module": "RootedFrontierPartition",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RootedFrontierPartition.lean",
+      "source_sha256": "bfcd5037a88154f068247b37e4e6510670721e274b6e19af938e5868c4a4b9da",
+      "requires": [
+        "RootedFrontier"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RootedFrontierPartition.olean",
+        "RootedFrontierPartition.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RootedFrontierPartition.step' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 17648,
+      "seconds": 0.244,
+      "validated": true
+    },
+    {
+      "module": "FrontierBitset",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierBitset.lean",
+      "source_sha256": "408d3543723da4b857e0be1abdb496467a3bd5dae85e1d59da4d101dc9fecf8e",
+      "requires": [
+        "PrefixTransplant"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierBitset.olean",
+        "FrontierBitset.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierBitset.blocked_witness' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierBitset.blocked_excludes' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 42672,
+      "seconds": 0.33,
+      "validated": true
+    },
+    {
+      "module": "DepthNineteen6339Next",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/DepthNineteen6339Next.lean",
+      "source_sha256": "2dd71f4afd28b5c6c27bebdba166721d91bec98da222af1280d234d465853596",
+      "requires": [
+        "DepthNineteen6339Upper",
+        "RootedFrontierPartition",
+        "FrontierBitset"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthNineteen6339Next.olean",
+        "DepthNineteen6339Next.lean"
+      ],
+      "exit_status": 1,
+      "stdout": "DepthNineteen6339Next.lean:27:22: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b \u2265 0\n  0 \u2264 a \u2264 9873\n  a - b \u2265 1\nwhere\n a := \u2191x\n b := \u2191((fun x => 9873) (19 + 1))\n'Erdos41.DepthNineteen6339Next.least' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos41.DepthNineteen6339Next.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "olean_bytes": 0,
+      "seconds": 0.692,
+      "validated": false
+    },
+    {
+      "module": "CollisionFreeInsertion",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/CollisionFreeInsertion.lean",
+      "source_sha256": "5beadc69629f10374e18d49d85d88b639e4e9cf8dc517a880b29489cfc123df1",
+      "requires": [
+        "PrefixTransplant"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "CollisionFreeInsertion.olean",
+        "CollisionFreeInsertion.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.CollisionFreeInsertion.b3_insert' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10544,
+      "seconds": 0.387,
+      "validated": true
+    },
+    {
+      "module": "FrontierExactBitset",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierExactBitset.lean",
+      "source_sha256": "703ca5859f4c796447522f0c63d42308a167c6c0bc81ad580043c1f8009eb1ef",
+      "requires": [
+        "FrontierBitset"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierExactBitset.olean",
+        "FrontierExactBitset.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierExactBitset.twice_excludes' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierExactBitset.sparse_excludes' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 33136,
+      "seconds": 0.292,
+      "validated": true
+    },
+    {
+      "module": "FrontierInsertionIff",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierInsertionIff.lean",
+      "source_sha256": "1b46f9d92d04d8fa595dd3efb806cda23aef300d6d64ad415e8278fd6597419f",
+      "requires": [
+        "CollisionFreeInsertion",
+        "FrontierExactBitset"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierInsertionIff.olean",
+        "FrontierInsertionIff.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierInsertionIff.insert_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierInsertionIff.insert_any_iff' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 19096,
+      "seconds": 0.449,
+      "validated": true
+    },
+    {
+      "module": "DescendingRowAudit",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/DescendingRowAudit.lean",
+      "source_sha256": "a6fd29f95aec6d08c2352070580257fe3c310bddc8e6f4c139d65157d0c95282",
+      "requires": [
+        "FrontierInsertionIff"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DescendingRowAudit.olean",
+        "DescendingRowAudit.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.DescendingRowAudit.sound' depends on axioms: [propext, Quot.sound]\n'Erdos41.DescendingRowAudit.increasing_row' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 22616,
+      "seconds": 0.206,
+      "validated": true
+    },
+    {
+      "module": "FrontierCoefficients",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierCoefficients.lean",
+      "source_sha256": "cdf6e67e89ed377c8fdcb378b7bab961bc737546b51278c1797446a8d89ae650",
+      "requires": [
+        "FrontierBitset"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierCoefficients.olean",
+        "FrontierCoefficients.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierCoefficients.insertPair_iff' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 33208,
+      "seconds": 0.348,
+      "validated": true
+    },
+    {
+      "module": "FrontierSignedTable",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierSignedTable.lean",
+      "source_sha256": "00ea639c86fc8f26780787c464bef5871aff78e775f67893301c00b125341e52",
+      "requires": [
+        "FrontierCoefficients"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierSignedTable.olean",
+        "FrontierSignedTable.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierSignedTable.table_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierSignedTable.difference_iff' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 34008,
+      "seconds": 0.534,
+      "validated": true
+    },
+    {
+      "module": "FrontierCachedGrid",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierCachedGrid.lean",
+      "source_sha256": "e8cb1545dddf861db534d29583494ae9e5158910197cdcd7707462f6492605c0",
+      "requires": [
+        "FrontierSignedTable"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierCachedGrid.olean",
+        "FrontierCachedGrid.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierCachedGrid.step_matches' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierCachedGrid.build_matches' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 93280,
+      "seconds": 0.349,
+      "validated": true
+    },
+    {
+      "module": "FrontierCachedCollision",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierCachedCollision.lean",
+      "source_sha256": "ccbd8efa912eb468754de3219cba7211249fbff4e284bc22591c267d11022bbf",
+      "requires": [
+        "FrontierCachedGrid",
+        "FrontierInsertionIff"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierCachedCollision.olean",
+        "FrontierCachedCollision.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierCachedCollision.one_iff' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierCachedCollision.two_iff' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11336,
+      "seconds": 0.286,
+      "validated": true
+    },
+    {
+      "module": "FrontierSearch",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierSearch.lean",
+      "source_sha256": "7f2817edbdda6215b36a5f5b72497dedcf67f6485e8beda4bcbc0d36a495f135",
+      "requires": [
+        "RootedFrontier"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierSearch.olean",
+        "FrontierSearch.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierSearch.listed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierSearch.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 66240,
+      "seconds": 0.372,
+      "validated": true
+    },
+    {
+      "module": "FrontierSplitting",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierSplitting.lean",
+      "source_sha256": "41bdda50c9cbdfc9865651f2e547e68bd34302937238b22a1286f1f092b925d6",
+      "requires": [
+        "FrontierSearch"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierSplitting.olean",
+        "FrontierSplitting.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierSplitting.children_empty' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11808,
+      "seconds": 0.204,
+      "validated": true
+    },
+    {
+      "module": "FrontierCandidates",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierCandidates.lean",
+      "source_sha256": "560584fdd7d96eba71c6685f4af26eea3cbb8f08f37ecf3726ab8af1947c7c6e",
+      "requires": [
+        "FrontierSplitting",
+        "FrontierExactBitset"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierCandidates.olean",
+        "FrontierCandidates.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierCandidates.refutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierCandidates.children_empty' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 40432,
+      "seconds": 0.272,
+      "validated": true
+    },
+    {
+      "module": "FrontierCachedSearch",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierCachedSearch.lean",
+      "source_sha256": "35457e2ef5d8ef8d95a03266406b5969e8d4dfd101107cf86e4fa6cd8fec3479",
+      "requires": [
+        "FrontierCachedCollision",
+        "FrontierCandidates"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierCachedSearch.olean",
+        "FrontierCachedSearch.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierCachedSearch.run_eq' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 48216,
+      "seconds": 0.25,
+      "validated": true
+    },
+    {
+      "module": "FrontierDecision",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierDecision.lean",
+      "source_sha256": "ca86f6bc1ec903da624171e4387267fe3138390f20a377a5920583d8b11a04fc",
+      "requires": [
+        "FrontierCandidates",
+        "FrontierInsertionIff"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierDecision.olean",
+        "FrontierDecision.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierDecision.of_false' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierDecision.empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 17776,
+      "seconds": 0.397,
+      "validated": true
+    },
+    {
+      "module": "RootedCubicBridge",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/RootedCubicBridge.lean",
+      "source_sha256": "891e27447e4bf984eeacb9db80796ca3741016bd6d80c4ce2fadd3096f213864",
+      "requires": [
+        "RootedFrontier"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "RootedCubicBridge.olean",
+        "RootedCubicBridge.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.RootedCubicBridge.exists_large' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 19840,
+      "seconds": 0.245,
+      "validated": true
+    },
+    {
+      "module": "FrontierPositions",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierPositions.lean",
+      "source_sha256": "477238a9d21c0631132a62efd0e987943271d633c0aee1d680222ce03df8cba7",
+      "requires": [
+        "RootedCubicBridge"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierPositions.olean",
+        "FrontierPositions.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierPositions.follows_iff' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 12192,
+      "seconds": 0.221,
+      "validated": true
+    },
+    {
+      "module": "FrontierNormalization",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierNormalization.lean",
+      "source_sha256": "4edab019b11787b39c61f96c39ed779c735bb0f13422f936fdc1c99c96ac9878",
+      "requires": [
+        "FrontierDecision",
+        "FrontierPositions"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierNormalization.olean",
+        "FrontierNormalization.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierNormalization.pullback_add' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierNormalization.empty_iff_zero_seed' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 8760,
+      "seconds": 0.33,
+      "validated": true
+    },
+    {
+      "module": "FrontierIndex",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierIndex.lean",
+      "source_sha256": "ad81eaec1e96960e7b8a3b0285c8bed89b10c19e1b8597560f7b87e76e0c8a7d",
+      "requires": [
+        "FrontierDecision",
+        "FrontierPositions"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierIndex.olean",
+        "FrontierIndex.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierIndex.empty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11632,
+      "seconds": 0.248,
+      "validated": true
+    },
+    {
+      "module": "GlobalCubicCertificate",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/GlobalCubicCertificate.lean",
+      "source_sha256": "06a43b89600cef66c9e3663b8ffa58397aee8d4925732d1efd7ceeaf009a353d",
+      "requires": [
+        "FrontierCachedSearch",
+        "FrontierNormalization",
+        "FrontierIndex",
+        "SortedTripleMask"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "GlobalCubicCertificate.olean",
+        "GlobalCubicCertificate.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.GlobalCubicCertificate.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 20800,
+      "seconds": 0.231,
+      "validated": true
+    },
+    {
+      "module": "FrontierFeasible",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierFeasible.lean",
+      "source_sha256": "1027946fa56645822ee08b66110c35ff55d8c6b1b7d2c2954f3f615c448fcb47",
+      "requires": [
+        "FrontierIndex"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierFeasible.olean",
+        "FrontierFeasible.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierFeasible.valid' depends on axioms: [propext, Quot.sound]\n'Erdos41.FrontierFeasible.feasible' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 33112,
+      "seconds": 0.39,
+      "validated": true
+    },
+    {
+      "module": "FrontierCofinal",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierCofinal.lean",
+      "source_sha256": "82a821c864e65d1d9ff840ee3b0592047ea89f0ff3df45bf35de079fac5ac515",
+      "requires": [
+        "FrontierIndex",
+        "FrontierNormalization"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierCofinal.olean",
+        "FrontierCofinal.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierCofinal.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierCofinal.dyadic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierCofinal.zero_seed_dyadic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 13968,
+      "seconds": 0.22,
+      "validated": true
+    },
+    {
+      "module": "FrontierMinimax",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/FrontierMinimax.lean",
+      "source_sha256": "20808b119cade2258a3b5cfa6ab711e0d922eab34beb3bcce17d0f7f92579bd5",
+      "requires": [
+        "FrontierFeasible",
+        "FrontierCofinal",
+        "FrontierCachedSearch"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "FrontierMinimax.olean",
+        "FrontierMinimax.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.FrontierMinimax.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.FrontierMinimax.eventual_growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 66528,
+      "seconds": 0.592,
+      "validated": true
+    },
+    {
+      "module": "GlobalCubicValue",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/GlobalCubicValue.lean",
+      "source_sha256": "ab5d170e845cee1000bb638365b9af3f467fb7859ad3e7fadadefbeb0804d6b5",
+      "requires": [
+        "GlobalCubicCertificate",
+        "FrontierMinimax"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "GlobalCubicValue.olean",
+        "GlobalCubicValue.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.GlobalCubicValue.exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 13424,
+      "seconds": 0.226,
+      "validated": true
+    },
+    {
+      "module": "DepthNineteen4539Upper",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/DepthNineteen4539Upper.lean",
+      "source_sha256": "3054cc2979be5eea0cc05a71462e0b08d7ce6dd5721a29239a4a67900d8a9b4a",
+      "requires": [
+        "DescendingRowAudit",
+        "GlobalCubicValue"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthNineteen4539Upper.olean",
+        "DepthNineteen4539Upper.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.DepthNineteen4539Upper.attained' depends on axioms: [propext, Quot.sound]\n'Erdos41.DepthNineteen4539Upper.global_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11688,
+      "seconds": 0.264,
+      "validated": true
+    },
+    {
+      "module": "CyclicAffineDefect",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/CyclicAffineDefect.lean",
+      "source_sha256": "ea32d9987156d89964379b288321b025dc45d9e6e9865714c1bc13a4860ec842",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "CyclicAffineDefect.olean",
+        "CyclicAffineDefect.lean"
+      ],
+      "exit_status": 1,
+      "stdout": "CyclicAffineDefect.lean:15:72: error: No goals to be solved\nCyclicAffineDefect.lean:15:30: error: unsolved goals\nf : Nat \u2192 Int\nj : Nat\nhj : j \u2264 0\nhz : j = 0\n\u22a2 f 0 \u2264 f j\n'Erdos41.CyclicAffineDefect.cyclic_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos41.CyclicAffineDefect.affine_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "olean_bytes": 0,
+      "seconds": 0.509,
+      "validated": false
+    },
+    {
+      "module": "TrueIntervalCarry",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/TrueIntervalCarry.lean",
+      "source_sha256": "06402446073a0827a1bee155bd2d93ee52bbb69f82e4722cb68bbd91fcaf3985",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "TrueIntervalCarry.olean",
+        "TrueIntervalCarry.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.TrueIntervalCarry.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 64048,
+      "seconds": 0.503,
+      "validated": true
+    },
+    {
+      "module": "TrueSumIntervals",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/TrueSumIntervals.lean",
+      "source_sha256": "5ca2acfc80cc86e9a2c026fc8a2f66cb31449ab7761a741e2d76ea1753c4c57e",
+      "requires": [
+        "FrontierBitset",
+        "TrueIntervalCarry"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "TrueSumIntervals.olean",
+        "TrueSumIntervals.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.TrueSumIntervals.witness' depends on axioms: [propext, Quot.sound]\n'Erdos41.TrueSumIntervals.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 29896,
+      "seconds": 0.291,
+      "validated": true
+    },
+    {
+      "module": "ThreeLiteralIntervalBuffers",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/ThreeLiteralIntervalBuffers.lean",
+      "source_sha256": "df54482e34f31544cfbb862cbf8a0db010092a61e3fba193b2278308afbb0e25",
+      "requires": [
+        "TrueSumIntervals"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "ThreeLiteralIntervalBuffers.olean",
+        "ThreeLiteralIntervalBuffers.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.ThreeLiteralIntervalBuffers.rank20' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.ThreeLiteralIntervalBuffers.rank19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.ThreeLiteralIntervalBuffers.rank16' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 19184,
+      "seconds": 0.26,
+      "validated": true
+    },
+    {
+      "module": "MixedFourLinearCertificate",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/MixedFourLinearCertificate.lean",
+      "source_sha256": "183c3cdff52680c4438238044d1c6359009d9c2156595a0e27e70b0135bbdaed",
+      "requires": [],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "MixedFourLinearCertificate.olean",
+        "MixedFourLinearCertificate.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.MixedFourLinearCertificate.follows' depends on axioms: [propext, Quot.sound]\n",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 107096,
+      "seconds": 0.224,
+      "validated": true
+    },
+    {
+      "module": "PhysicalFourIntegralCertificate",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PhysicalFourIntegralCertificate.lean",
+      "source_sha256": "f4b9382e1c802492f018e07b83a4e3b1dddeb031c0e158210c633a705c793f7c",
+      "requires": [
+        "MixedFourLinearCertificate"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "PhysicalFourIntegralCertificate.olean",
+        "PhysicalFourIntegralCertificate.lean"
+      ],
+      "exit_status": 1,
+      "stdout": "PhysicalFourIntegralCertificate.lean:53:18: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true_iff.mp`\nPhysicalFourIntegralCertificate.lean:53:9: error: Tactic `rcases` failed: `x\u271d : ?m.14` is not an inductive datatype\nPhysicalFourIntegralCertificate.lean:60:14: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true_iff.mp`\nPhysicalFourIntegralCertificate.lean:59:46: error: unsolved goals\nsites : List Nat\nu : Row\nrows weights : List Row\nhc : checked sites u rows weights = true\nf : Nat \u2192 Int\nhf : Law sites f\ni : Nat\nhi : i < sites.length\n\u22a2 f i = f 0 + valueAt sites i * evaluate f 0 u\n'Erdos41.PhysicalFourIntegralCertificate.integral_row' depends on axioms: [propext, sorryAx]\n'Erdos41.PhysicalFourIntegralCertificate.affine' depends on axioms: [propext, sorryAx]\n",
+      "axioms": [
+        "propext",
+        "sorryAx"
+      ],
+      "olean_bytes": 0,
+      "seconds": 0.162,
+      "validated": false
+    },
+    {
+      "module": "PhysicalFourRank16Lattice",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PhysicalFourRank16Lattice.lean",
+      "source_sha256": "5dbbf5aac817823dcaa22e913fe7171bea56c7d1aee7c77e289636c8636bd272",
+      "requires": [
+        "PhysicalFourIntegralCertificate"
+      ],
+      "blocked_imports": [
+        "PhysicalFourIntegralCertificate"
+      ]
+    },
+    {
+      "module": "PhysicalFourRank19Lattice",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PhysicalFourRank19Lattice.lean",
+      "source_sha256": "6c2ecc7ef9c21db0acedea39b1e5b9a2abe286653e4694ff4315774f4a2b5876",
+      "requires": [
+        "PhysicalFourIntegralCertificate"
+      ],
+      "blocked_imports": [
+        "PhysicalFourIntegralCertificate"
+      ]
+    },
+    {
+      "module": "PhysicalFourRank20Lattice",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/PhysicalFourRank20Lattice.lean",
+      "source_sha256": "d01a23a9639d2330dfc4032b3d8779890b02f6fcb319c0d0326f0048f09f88c4",
+      "requires": [
+        "PhysicalFourIntegralCertificate"
+      ],
+      "blocked_imports": [
+        "PhysicalFourIntegralCertificate"
+      ]
+    },
+    {
+      "module": "DepthSixteen395Upper",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/DepthSixteen395Upper.lean",
+      "source_sha256": "95950914df2ffb97496da9fb3a9b27dbe02b890882211527c2c1f86b3cffdfe5",
+      "requires": [
+        "SortedTripleMask"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "DepthSixteen395Upper.olean",
+        "DepthSixteen395Upper.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.DepthSixteen395Upper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.DepthSixteen395Upper.increasing' does not depend on any axioms\n'Erdos41.DepthSixteen395Upper.cubic_deadlines' depends on axioms: [propext]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 20448,
+      "seconds": 0.448,
+      "validated": true
+    },
+    {
+      "module": "Optimal16SuffixMinimax",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16SuffixMinimax.lean",
+      "source_sha256": "006c0bc7c2577b06862d9676497f9acf88879fa4eb63b34f44e099dea7a276ae",
+      "requires": [
+        "DepthSixteen395Upper",
+        "RootedFrontier",
+        "FrontierBitset"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16SuffixMinimax.olean",
+        "Optimal16SuffixMinimax.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16SuffixMinimax.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal16SuffixMinimax.attained18' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal16SuffixMinimax.lower19' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal16SuffixMinimax.attained19' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 33504,
+      "seconds": 1.132,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts00",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts00.lean",
+      "source_sha256": "0a276425770d59f3660cfb137ae6c9b937d1f0284ae1a662236a16f851956156",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts00.olean",
+        "Optimal16Rank23Parts00.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part02.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10320,
+      "seconds": 2.73,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts01",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts01.lean",
+      "source_sha256": "8040d23ac211fe1c74bb190170eac62ec85b2f67cfb7477c59a9051de1919033",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts01.olean",
+        "Optimal16Rank23Parts01.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part05.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10320,
+      "seconds": 2.753,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts02",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts02.lean",
+      "source_sha256": "bff917d392c727bfffa5eb088a5f36514373ead84584be8076f979929a54dd47",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts02.olean",
+        "Optimal16Rank23Parts02.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part08.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10320,
+      "seconds": 3.778,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts03",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts03.lean",
+      "source_sha256": "dae0b8c8904803ecc42e21a93c01cf3f731ddff0ccdc886ca0b1b3d838bc35f5",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts03.olean",
+        "Optimal16Rank23Parts03.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part11.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10720,
+      "seconds": 3.128,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts04",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts04.lean",
+      "source_sha256": "b13bc887410d1f0c78c3d4fcb2e9a590f0723dff4d3b555cda1cf53ed0aac2be",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts04.olean",
+        "Optimal16Rank23Parts04.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part14.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 10920,
+      "seconds": 3.218,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts05",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts05.lean",
+      "source_sha256": "fea2ec7bd6e4e94c8e4b375af28854de63cb4679ff1c0146dca6d4fdad7112a5",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts05.olean",
+        "Optimal16Rank23Parts05.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part17.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11320,
+      "seconds": 3.084,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts06",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts06.lean",
+      "source_sha256": "0264c0f732098ae90cf8cc9594bfc9b59bb224c2e5fe24c5356e4feb1177f150",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts06.olean",
+        "Optimal16Rank23Parts06.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part20.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11320,
+      "seconds": 3.076,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts07",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts07.lean",
+      "source_sha256": "a2771858c6cf10919dad0b6954bab86d0c188b0f6750f205d424af50a107e19b",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts07.olean",
+        "Optimal16Rank23Parts07.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part23.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 11720,
+      "seconds": 2.995,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts08",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts08.lean",
+      "source_sha256": "ebe4bc14a36dacd9de9982698f27eb7d5b469d6b5d1b4ad63acc0ca00c7f7e4c",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts08.olean",
+        "Optimal16Rank23Parts08.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part26.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 12720,
+      "seconds": 3.52,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts09",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts09.lean",
+      "source_sha256": "de5e47c872bb4cddb25f59d1a1aa8d40acd20d923c33e6e10572823836dd6511",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts09.olean",
+        "Optimal16Rank23Parts09.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part29.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 12520,
+      "seconds": 3.502,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts10",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts10.lean",
+      "source_sha256": "c3f9f0ec81182f26f13f0295643aab519c3e19d447979ac44a1337353fd0b4ff",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts10.olean",
+        "Optimal16Rank23Parts10.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part32.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 13320,
+      "seconds": 3.552,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts11",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts11.lean",
+      "source_sha256": "13971ffee9eee3ae8eddacf4eec96967b866eedaa932162cb41f520861a211c3",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts11.olean",
+        "Optimal16Rank23Parts11.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part35.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 13920,
+      "seconds": 3.511,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts12",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts12.lean",
+      "source_sha256": "2a7e8d607b83353032cce81dac74fcade5b02a82389403cc2f61be269d57822f",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts12.olean",
+        "Optimal16Rank23Parts12.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part38.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 15720,
+      "seconds": 3.676,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts13",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts13.lean",
+      "source_sha256": "212a2370987ceab4e9e2286ed2c710f4bdb18d70ffad7e0c1d4ffa73dc63c771",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts13.olean",
+        "Optimal16Rank23Parts13.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part41.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 18920,
+      "seconds": 3.65,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts14",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts14.lean",
+      "source_sha256": "3ca04e44f34e7e741d2e0c0275f8d774fd6aa730737b56b178b61f6272ec2b17",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts14.olean",
+        "Optimal16Rank23Parts14.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part44.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 21120,
+      "seconds": 3.682,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Parts15",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Parts15.lean",
+      "source_sha256": "b3ebf81ce1ce62e9a80a0cc07a383a59053a2c0582da4359033235d35d5a7de1",
+      "requires": [
+        "Optimal16SuffixMinimax",
+        "RootedFrontierPartition"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Parts15.olean",
+        "Optimal16Rank23Parts15.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Part46.dead' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 19904,
+      "seconds": 2.358,
+      "validated": true
+    },
+    {
+      "module": "Optimal16Rank23Minimax",
+      "source_path": "research/lefttosolve/Erdos41.erdos_41/Optimal16Rank23Minimax.lean",
+      "source_sha256": "c01fa7de0449e41b8b3942ed7d06a371246d2056bc9cac57c4f211cac1a6354b",
+      "requires": [
+        "Optimal16Rank23Parts00",
+        "Optimal16Rank23Parts01",
+        "Optimal16Rank23Parts02",
+        "Optimal16Rank23Parts03",
+        "Optimal16Rank23Parts04",
+        "Optimal16Rank23Parts05",
+        "Optimal16Rank23Parts06",
+        "Optimal16Rank23Parts07",
+        "Optimal16Rank23Parts08",
+        "Optimal16Rank23Parts09",
+        "Optimal16Rank23Parts10",
+        "Optimal16Rank23Parts11",
+        "Optimal16Rank23Parts12",
+        "Optimal16Rank23Parts13",
+        "Optimal16Rank23Parts14",
+        "Optimal16Rank23Parts15"
+      ],
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "Optimal16Rank23Minimax.olean",
+        "Optimal16Rank23Minimax.lean"
+      ],
+      "exit_status": 0,
+      "stdout": "'Erdos41.Optimal16Rank23Minimax.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos41.Optimal16Rank23Minimax.attained' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "olean_bytes": 25640,
+      "seconds": 1.309,
+      "validated": true
+    }
+  ],
+  "all_passed": false
+}
