@@ -1,0 +1,37 @@
+name: W50 two complete five-chord six-pin classifications
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-five-chord-complete.yml]
+permissions: {contents: read}
+concurrency:
+  group: w50-five-chord-complete
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e79788223c6d649712956099a7fb3f88aa58c9eb
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/five-chord
+      - name: Check every calibrated rational and quadratic seed
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/five-chord
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w50-five-chord"
+          git rev-parse HEAD > "$RUNNER_TEMP/w50-five-chord/source.txt"
+          node --version > "$RUNNER_TEMP/w50-five-chord/node.txt"
+          node five-chord-low-sector.js > "$RUNNER_TEMP/w50-five-chord/low.json"
+          diff -u five-chord-low-sector.json "$RUNNER_TEMP/w50-five-chord/low.json"
+          node antipodal-generic-seed.js > "$RUNNER_TEMP/w50-five-chord/generic.json"
+          diff -u antipodal-generic-seed.json "$RUNNER_TEMP/w50-five-chord/generic.json"
+          node calibrated-rational-grade.js > "$RUNNER_TEMP/w50-five-chord/rational.json"
+          node quadratic-axial-grade.js > "$RUNNER_TEMP/w50-five-chord/quadratic.jsonl"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-five-chord-complete-${{ github.run_id }}
+          path: ${{ runner.temp }}/w50-five-chord
