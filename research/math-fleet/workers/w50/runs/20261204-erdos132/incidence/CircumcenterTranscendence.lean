@@ -20,8 +20,9 @@ theorem dimension_loss (A : Finset Plane) :
     2*dimension A + (centers A (popular A)).card ≤ 4*A.card := by
   obtain ⟨E,_,cost,scalar,field_eq⟩ := CircumcenterField.coordinate_field A
   have rank : dimension A ≤ (values (A \ E)).card := by
-    unfold dimension
-    rw [field_eq]
+    have same : dimension A = (Algebra.trdeg ℚ (Subfield.closure (values (A \ E) : Set ℝ))).toNat :=
+      congrArg (fun K : Subfield ℝ => (Algebra.trdeg ℚ K).toNat) field_eq
+    rw [same]
     simpa only [Cardinal.toNat_natCast] using
       Cardinal.toNat_le_toNat (finite_generators (values (A \ E))) (by simp)
   omega

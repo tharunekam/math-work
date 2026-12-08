@@ -42,7 +42,7 @@ has at most one outgoing edge of each of the two slope signs at every site. -/
 theorem maximal_rare (A : Finset Plane) (site : Plane → V) (inj : Set.InjOn site (A:Set Plane))
     (h : Rigid A site) (e : Plane × Plane) (he : e∈A.offDiag)
     (maximal : ∀ f∈A.offDiag, key site f=key site e →
-      mass (vector site f)≤mass (vector site e)) : dist e.1 e.2∈rareDistances A := by
+      mass (vector site f) ≤ mass (vector site e)) : dist e.1 e.2∈rareDistances A := by
   classical
   let d := dist e.1 e.2
   let E := A.offDiag.filter (fun p => dist p.1 p.2=d)
@@ -85,7 +85,7 @@ theorem maximal_rare (A : Finset Plane) (site : Plane → V) (inj : Set.InjOn si
         omega
   have realize : d∈A.offDiag.image (fun p => dist p.1 p.2) := mem_image.mpr ⟨e,he,rfl⟩
   have small : pairMultiplicity A d≤A.card := by
-    have lim : E.card≤A.card*2 := by simpa using edges
+    have lim : E.card ≤ 2*A.card := by simpa [Nat.mul_comm] using edges
     exact Nat.div_le_of_le_mul lim
   exact mem_filter.mpr ⟨realize,Erdos132.CollinearRare.realized_pos realize,small⟩
 

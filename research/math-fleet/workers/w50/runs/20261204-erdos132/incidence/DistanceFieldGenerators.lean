@@ -57,13 +57,13 @@ theorem anchors (A : Finset Plane) :
   obtain ⟨a,ha,b,hb,ab⟩ := one_lt_card.mp (by omega : 1 < A.card)
   by_cases full : ∃ c ∈ A, orient a b c ≠ 0
   · obtain ⟨c,hc,straight⟩ := full
-    refine ⟨{a,b,c},by simpa using And.intro ha (And.intro hb hc),card_le_three,?_⟩
+    refine ⟨{a,b,c},insert_subset ha (insert_subset hb (singleton_subset_iff.mpr hc)),card_le_three,?_⟩
     intro K coords lens x hx
     exact center_mem_of_differences K x a b c (anchor_coords coords a (by simp))
       (anchor_coords coords b (by simp)) (anchor_coords coords c (by simp))
       (K.sub_mem (square_mem hx ha K lens) (square_mem hx hb K lens))
       (K.sub_mem (square_mem hx ha K lens) (square_mem hx hc K lens)) straight
-  · refine ⟨{a,b},by simpa using And.intro ha hb,(by have h := card_le_two (a:=a) (b:=b); omega),?_⟩
+  · refine ⟨{a,b},insert_subset ha (singleton_subset_iff.mpr hb),(by have h := card_le_two (a:=a) (b:=b); omega),?_⟩
     intro K coords lens x hx
     apply collinear_coords K ab (anchor_coords coords a (by simp)) (anchor_coords coords b (by simp))
       (not_not.mp (fun bad => full ⟨x,hx,bad⟩)) (square_mem ha hb K lens)
