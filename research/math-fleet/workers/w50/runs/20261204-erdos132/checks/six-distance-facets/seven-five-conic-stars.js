@@ -1,5 +1,5 @@
 'use strict';
-function familyStars(F,vertical=false){
+function familyStars(F,vertical=false,allDiameterModes=false){
  const trim=a=>{while(a.length&&a.at(-1)===0n)a.pop();return a};
  const add=(a,b)=>trim(Array.from({length:Math.max(a.length,b.length)},(_,i)=>(a[i]||0n)+(b[i]||0n)));
  const sc=(a,k)=>trim(a.map(x=>x*BigInt(k))),sub=(a,b)=>add(a,sc(b,-1)),mul=(a,b)=>{const z=Array(a.length+b.length).fill(0n);for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)z[i+j]+=a[i]*b[j];return trim(z)};
@@ -35,6 +35,7 @@ function familyStars(F,vertical=false){
  function linear(v,idx){return v===5?idx?one:z:idx?z:K[v];}
  const rest=[0,1,2,3,4,5,6].filter(n=>!F.triangle.includes(n)),stars=[];
  for(let ra=0;ra<6;ra++)for(let rb=0;rb<6;rb++)for(let rc=0;rc<6;rc++){
+  if(allDiameterModes&&ra===5&&rb===5&&rc===5)continue;
   const X=[],Y=[];for(let e=0;e<2;e++){const t=linear(ra,e),u=linear(rb,e),v=linear(rc,e),c=e?z:Q;
    X.push(add(sub(add(c,t),sc(u,2)),v));Y.push(sub(add(add(c,t),u),sc(v,2)));}
   const c0=sub(sqNorm(X[0],Y[0]),mul(Q9,linear(ra,0))),c1=sub(add(add(mul(sc(X[0],2),X[1]),mul(X[0],Y[1])),add(mul(Y[0],X[1]),mul(sc(Y[0],2),Y[1]))),mul(Q9,linear(ra,1))),
@@ -50,7 +51,7 @@ function familyStars(F,vertical=false){
   const word=Array(7).fill(0);word[i]=ra;word[j]=rb;word[k]=rc;
   function dfs(t,lines,p,count){
    if(t===4){stars.push({word:word.join(''),p:p?p.map(String):null});return;}
-   const n=rest[t];for(let r=0;r<6;r++){if(r===5&&count>=4)continue;const l=options[t][r];let h=l.p?(p?gcd(p,l.p):l.p):p;if(h&&h.length<=1)continue;
+   const n=rest[t];for(let r=0;r<6;r++){if(!allDiameterModes&&r===5&&count>=4)continue;const l=options[t][r];let h=l.p?(p?gcd(p,l.p):l.p):p;if(h&&h.length<=1)continue;
     for(const prev of lines){h=restrict(h,sub(mul(l.a,prev.b),mul(prev.a,l.b)));if(h&&h.length<=1)break;}
     if(h&&h.length<=1)continue;word[n]=r;dfs(t+1,[...lines,l],h,count+Number(r===5));
    }
@@ -60,7 +61,10 @@ function familyStars(F,vertical=false){
  return {idx:F.idx,vertical,Q:Q.map(String),K:K.map(f=>f.map(String)),P:P.map(q=>q.map(f=>f.map(String))),stars};
 }
 
+module.exports=familyStars;
+if(require.main===module){
 const fs=require('node:fs'),path=require('node:path');
 const families=JSON.parse(fs.readFileSync(path.join(__dirname,'seven-five-family-conics.json'),'utf8'));
 const result=families.flatMap(f=>[false,true].map(v=>familyStars(f,v)));
 console.log(JSON.stringify(result));
+}
