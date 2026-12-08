@@ -11,7 +11,8 @@ function fourSiteFilter(s,t,shape) {
  const first=Math.max(0,four-deficit);
  const rhombi=first>=1?four:0;
  const triangles=rhombi+Math.max(0,three-deficit);
- const ordinary=4*bankCount(triangles)+2*bankCount(rhombi)+(s>=8?4-bankCount(triangles):0);
+ const mixed=rhombi?Math.max(bankCount(rhombi),Math.ceil((triangles-1)/6)):0;
+ const ordinary=4*bankCount(triangles)+bankCount(rhombi)+mixed+(s>=8?4-bankCount(triangles):0);
  const large=rhombi>=11?36:rhombi>=8?33:rhombi>=5?15+(s>=8?2:0):0;
  return Math.max(ordinary,large)*(n+1)>n*(n-1)/2-E;
 }
@@ -20,5 +21,5 @@ for(const line of readFileSync(process.argv[2],"utf8").split(/\r?\n/)){
  const [_,t0,s0,raw]=line.split(" "),t=Number(t0),s=Number(s0),shape=raw.split(",").map(Number);
  if(s<=5){console.log(line);continue;}
  const full=[...Array(s-shape.length).fill(1),...shape];
- if(residual(full).possible&&!fourSiteFilter(s,t,shape))console.log(line);
+ if(residual(full,process.argv.includes("--g8")).possible&&!fourSiteFilter(s,t,shape))console.log(line);
 }
