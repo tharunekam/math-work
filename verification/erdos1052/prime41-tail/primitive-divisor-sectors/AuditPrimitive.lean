@@ -1,0 +1,6 @@
+import ReciprocalFiveRotation
+#print axioms Erdos1052.RotationPowerCells.reciprocal_cell_755
+#print axioms Erdos1052.ReciprocalFiveRotation.unshifted
+#print axioms Erdos1052.ReciprocalFiveRotation.five
+#print axioms Erdos1052.ReciprocalFiveRotation.inverseFive
+#print axioms Erdos1052.ReciprocalFiveRotation.inverseFive_first

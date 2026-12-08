@@ -115,4 +115,38 @@ theorem reciprocal_cell :
       (2^761)^scale < 2^(0+1) * (2^761-1)^scale :=
   @weakCell (2^761) (2^761-1) 0 (by decide +kernel) reciprocalCert
 
+set_option maxRecDepth 4096 in
+private theorem jointCapCert :
+    strictCert (evaluate 18129 18128) 79581600311927913573401911 := by
+  decide +kernel
+
+/-- Binary cell for the ordinary Euler product left after removing the forced support. -/
+theorem joint_cap_cell :
+    2^79581600311927913573401911 * 18128^scale < 18129^scale ∧
+      18129^scale < 2^(79581600311927913573401911+1) * 18128^scale :=
+  @strictCell 18129 18128 79581600311927913573401911 (by decide) jointCapCert
+
+set_option maxRecDepth 4096 in
+set_option exponentiation.threshold 1024 in
+private theorem correctionCert : weakCert (evaluate (2^760+1) (2^760)) 0 := by
+  decide +kernel
+
+set_option exponentiation.threshold 1024 in
+/-- Every upper Euler correction costs at most one binary unit at scale 10^30. -/
+theorem correction_cell :
+    2^0 * (2^760)^scale ≤ (2^760+1)^scale ∧
+      (2^760+1)^scale < 2^(0+1) * (2^760)^scale :=
+  @weakCell (2^760+1) (2^760) 0 (by decide +kernel) correctionCert
+
+set_option maxRecDepth 4096 in
+set_option exponentiation.threshold 1024 in
+private theorem reciprocalCert755 : weakCert (evaluate (2^755) (2^755-1)) 0 := by
+  decide +kernel
+
+set_option exponentiation.threshold 1024 in
+theorem reciprocal_cell_755 :
+    2^0 * (2^755-1)^scale ≤ (2^755)^scale ∧
+      (2^755)^scale < 2^(0+1) * (2^755-1)^scale :=
+  @weakCell (2^755) (2^755-1) 0 (by decide +kernel) reciprocalCert755
+
 end Erdos1052.RotationPowerCells

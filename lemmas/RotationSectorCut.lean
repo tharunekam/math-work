@@ -45,7 +45,7 @@ theorem of_ratio_cells
   exact ⟨Nat.le_of_lt a, Nat.le_of_lt b, Nat.le_of_lt c, Nat.le_of_lt d,
     Nat.le_of_lt hcap, hrec⟩
 
-private theorem raiseRatio {x y a b s T : Nat} (hs : s ≠ 0)
+theorem raiseRatio {x y a b s T : Nat} (hs : s ≠ 0)
     (strict : a*x < b*y) (upper : b^s ≤ T*a^s) : x^s < T*y^s := by
   have h := Nat.pow_lt_pow_left strict hs
   rw [Nat.mul_pow, Nat.mul_pow] at h
@@ -53,7 +53,7 @@ private theorem raiseRatio {x y a b s T : Nat} (hs : s ≠ 0)
   rw [Nat.mul_comm T (a^s), Nat.mul_assoc] at k
   exact Nat.lt_of_mul_lt_mul_left k
 
-private theorem productBounds {v B s t z h lo hi : Nat}
+theorem productBounds {v B s t z h lo hi : Nat}
     (hlo : 2^lo ≤ h^s) (hhi : h^s ≤ 2^hi)
     (zlo : 2^t ≤ z^s) (zhi : z^s ≤ 2^(t+1)) :
     2^(lo+B*s+t*v) ≤ (h*2^B*z^v)^s ∧
