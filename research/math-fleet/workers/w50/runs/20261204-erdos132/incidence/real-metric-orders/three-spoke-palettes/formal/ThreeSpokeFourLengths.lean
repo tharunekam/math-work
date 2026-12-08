@@ -27,8 +27,21 @@ private theorem ordered_three (P : Finset ℝ) (small : P.card≤3) :
   obtain ⟨k,rfl⟩ := range
   fin_cases k <;> simp
 
+
+theorem ordered_cross_cover (S : Finset Plane) (g : Plane→Fin 4) (c : ℝ)
+    (small : (crossLengths S g).card≤3) :
+    ∃l m h : ℝ,l<m ∧ m<h ∧ ∀x∈S,∀y∈S,g x≠g y→c^2*sqDist x y∈([l,m,h]:List ℝ) := by
+  classical
+  let P := (crossLengths S g).image (fun r=>c^2*r^2)
+  obtain ⟨l,m,h,lm,mh,cover⟩ := ordered_three P (card_image_le.trans small)
+  refine ⟨l,m,h,lm,mh,?_⟩
+  intro x hx y hy ne
+  apply cover
+  exact mem_image.mpr ⟨dist x y,mem_image.mpr ⟨(x,y),mem_filter.mpr
+    ⟨mem_offDiag.mpr ⟨hx,hy,fun eq=>ne (congrArg g eq)⟩,ne⟩,rfl⟩,rfl⟩
+
 set_option maxHeartbeats 0 in
-private theorem four_occupied : ∀f : Fin 4→Fin 4,
+theorem four_occupied : ∀f : Fin 4→Fin 4,
     10≤(∑i,(f i).val) → ∀i,0<(f i).val := by decide
 
 /-- A ten-site cell with at most three sites per child needs at least FOUR
@@ -50,15 +63,7 @@ theorem four_cross_lengths (S : Finset Plane) (g : Plane→Fin 4) {c : ℝ} (pc 
     obtain ⟨x,mem⟩ := card_pos.mp h
     exact ⟨x,(mem_filter.mp mem).1,(mem_filter.mp mem).2⟩
   by_contra! tooFew
-  let P := (crossLengths S g).image (fun r=>c^2*r^2)
-  have atMost : P.card≤3 := card_image_le.trans (by omega)
-  obtain ⟨l,m,u,lm,mu,cover⟩ := ordered_three P atMost
-  have outside (x : Plane) (hx : x∈S) (y : Plane) (hy : y∈S) (ne : g x≠g y) :
-      c^2*sqDist x y∈([l,m,u]:List ℝ) := by
-    apply cover
-    apply mem_image.mpr
-    refine ⟨dist x y,mem_image.mpr ⟨(x,y),?_,rfl⟩,rfl⟩
-    exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨hx,hy,fun w=>ne (congrArg g w)⟩,ne⟩
+  obtain ⟨l,m,u,lm,mu,outside⟩ := ordered_cross_cover S g c (by omega)
   have nine := exact_nine S g pc lm mu (by omega) small occ inside outside short
   omega
 
@@ -116,14 +121,7 @@ theorem four_cross_of_local_bound (S : Finset Plane) (g : Plane→Fin 4) {c : �
       (w 0) (w 1) v (wm 0).1 (wm 1).1 (fun i=>(vm i).1) (wi.ne (by decide))
       (eq3 (bw 0 1 (by decide))) (disj 0) (disj 1) (fun i j ne=>eq3 (av i j ne))
   by_contra! tooFew
-  let P := (crossLengths S g).image (fun r=>c^2*r^2)
-  have atMost : P.card≤3 := card_image_le.trans (by omega)
-  obtain ⟨l,m,h,lm,mh,cover⟩ := ordered_three P atMost
-  have ext (x : Plane) (hx : x∈S) (y : Plane) (hy : y∈S) (ne : g x≠g y) :
-      c^2*sqDist x y∈([l,m,h]:List ℝ) := by
-    apply cover
-    exact mem_image.mpr ⟨dist x y,mem_image.mpr ⟨(x,y),mem_filter.mpr
-      ⟨mem_offDiag.mpr ⟨hx,hy,fun eq=>ne (congrArg g eq)⟩,ne⟩,rfl⟩,rfl⟩
+  obtain ⟨l,m,h,lm,mh,ext⟩ := ordered_cross_cover S g c (by omega)
   have useTriangle (d : Fin 4) (z : Fin 3→Plane) (Z : Fin 6→Plane) (colour : Fin 6→Fin 3)
       (zi : Function.Injective z) (Zi : Function.Injective Z) (all : Function.Surjective colour)
       (zm : ∀i,z i∈S ∧ g (z i)=d) (ZM : ∀i,Z i∈S ∧ g (Z i)=d.succAbove (colour i))
