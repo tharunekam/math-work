@@ -1,4 +1,4 @@
-name: Verify the named two-commit finite Sierpinski fork using both upstream stock checkers
+name: Verify the corrected named three-commit finite Sierpinski fork using both upstream stock checkers
 on:
   push:
     branches: [research/math-fleet/w9061618]
@@ -14,8 +14,8 @@ jobs:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
       BASE: 63868f2b023ccb2784dac4b90ca054d8590505f6
-      PROOF_COMMIT: b960a59a2851646f52d0a31ceaf83d9bf4efc593
-      EXPECTED_TREE: da07c55a1359474d711d0389440da8ad3ccd8441
+      PROOF_COMMIT: ce3afbead4d4fb6f74b016f1863606f8ab9c6e84
+      EXPECTED_TREE: 7078f205f71dcd2faa04a0c3cb39673a6c98a3cc
     steps:
       - name: Preserve exact file bytes on checkout
         run: |
@@ -26,7 +26,7 @@ jobs:
           path: harness
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w9061618/verification/check-sierpinski-finite-windows.sh
+          sparse-checkout: /research/math-fleet/workers/w9061618/verification/check-sierpinski-named-windows.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: canonical
@@ -69,8 +69,9 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C canonical rev-parse HEAD)" = "$PROOF_COMMIT"
-          test "$(git -C canonical rev-parse HEAD^)" = "ad56b15761d02d209fb626a58ec2f9d3d571125e"
-          test "$(git -C canonical rev-parse HEAD^^)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD^)" = "b960a59a2851646f52d0a31ceaf83d9bf4efc593"
+          test "$(git -C canonical rev-parse HEAD^^)" = "ad56b15761d02d209fb626a58ec2f9d3d571125e"
+          test "$(git -C canonical rev-parse HEAD~3)" = "$BASE"
           test "$(git -C canonical rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
           mkdir -p result
           git -C canonical diff --no-renames --name-status "$BASE" HEAD | tee result/named-fork-diff.txt
@@ -88,7 +89,7 @@ jobs:
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061618/verification/check-sierpinski-finite-windows.sh
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061618/verification/check-sierpinski-named-windows.sh
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
