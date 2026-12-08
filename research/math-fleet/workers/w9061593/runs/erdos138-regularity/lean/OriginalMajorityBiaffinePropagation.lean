@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Tactic
 
 namespace E138Regularity.Higher.Majority
 
