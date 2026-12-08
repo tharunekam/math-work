@@ -1,0 +1,14 @@
+'use strict';
+const {rankThreeObservers}=require('./five-circular-eight-three-observers.js');
+const {charFiber}=require('./five-circular-eight-three-character-fibers.js');
+const {splitPrime}=require('./five-circular-splitting-prime.js');
+const {coreOrbits}=require('./five-circular-eight-three-fixed-cyclotomic.js');
+function prepare(K){const polys=new Map(),reg=raw=>{const k=[...raw].sort((a,b)=>a[0]-b[0]).flat().join();if(!polys.has(k)){const terms=[...raw].map(([key,c])=>[...K.unpack(key),c]);polys.set(k,{terms,lo:Math.min(...terms.map(q=>q[2])),hi:Math.max(...terms.map(q=>q[2]))});}return polys.get(k);};return K.records.map(w=>{const z=K.build(w);return {f1:reg(z.r1),f2:reg(z.r2),off:!!z.off.size,extra:z.extra.map(reg)};});}
+function screen(K,R,n,i,j,G){const p=G.ofroot(i,n),q=G.ofroot(j,n),powers=new Map(),cache=new WeakMap(),empty={m:[],hi:false,lo:false};function cast(r){if(!r.terms.length)return empty;if(cache.has(r))return cache.get(r);const f=Array(r.hi-r.lo+1).fill(0);for(const [a,b,h,c] of r.terms){const k=128*a+b;if(!powers.has(k))powers.set(k,G.modp(G.pow(p,a)*G.pow(q,b)));f[h-r.lo]=G.modp(f[h-r.lo]+c*powers.get(k));}const out={m:f,hi:!!f.at(-1),lo:!!f[0]};while(f.length&&!f.at(-1))f.pop();while(f.length&&!f[0])f.shift();cache.set(r,out);return out;}
+ const rows=[];for(const [k,r] of R.entries()){if(!r.off)continue;const a=cast(r.f1),b=cast(r.f2),H=G.pg(a.m,b.m),hi=a.hi||b.hi,lo=a.lo||b.lo;if(hi&&lo&&H.length===1)continue;
+ if(r.extra.some(f=>{const c=cast(f);if(!(hi||c.hi)||!(lo||c.lo))return true;return G.pg(H,c.m).length!==1;}))rows.push(k);}
+ return rows;}
+function grade(K,R,n,lo=0,hi=Infinity,start=65501){const G=splitPrime(n,start),orbits=coreOrbits(n),output=[];for(let k=lo;k<Math.min(hi,orbits.length);k++){const orbit=orbits[k],fixed=orbit[0],ids=screen(K,R,n,...fixed,G),B=charFiber(K,[0,0,n],1,37,fixed,G),wild=[],nonempty=[],parts=[];if(!B.good)throw Error('invalid core');for(const id of ids){const z=B.projected(K.records[id]);if(z.wild){wild.push(id);continue;}if(!z.mask.length)continue;let p=G.mon(G.pd(z.mask,G.pg(z.mask,z.mask.slice(1).map((c,j)=>G.modp(c*(j+1)))))[0]);nonempty.push({id,mask:p});for(let j=0,m=parts.length;j<m&&p.length>1;j++){const s=parts[j],g=G.pg(s.p,p);if(g.length<2)continue;const h=G.mon(G.pd(s.p,g)[0]);if(h.length>1){s.p=h;parts.push({p:g,ids:[...s.ids,id]});}else s.ids.push(id);p=G.mon(G.pd(p,g)[0]);}if(p.length>1)parts.push({p,ids:[id]});}output.push({index:k,representative:fixed,orbitSize:orbit.length,fullGuardChecks:ids.length,wild,nonempty,concurrent:parts.filter(q=>q.ids.length+wild.length>=4)});}
+ return {order:n,prime:G.prime,orbits:output};}
+module.exports={prepare,screen,grade};
+if(require.main===module){const K=rankThreeObservers(),R=prepare(K);console.log(JSON.stringify(grade(K,R,Number(process.argv[2]))));}
