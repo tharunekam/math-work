@@ -1,0 +1,67 @@
+name: Reconcile the checked MO 489584 source on its existing pull request
+on:
+  push:
+    branches: [cleanup/mo489584-current-stock-20261208]
+    paths:
+      - cleanup/mo489584-current-stock-20261208/registry-request.json
+permissions:
+  contents: write
+concurrency:
+  group: mo489584-pr193210-reconciliation
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read the planner wrapper and immutable evidence pointer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/mo489584-current-stock-20261208/registry-request.json
+            /cleanup/mo489584-current-stock-20261208/plan_reconciliation.py
+      - name: Fast-forward the unchanged original submission through its checked replacement
+        run: |
+          set -euo pipefail
+          packet=cleanup/mo489584-current-stock-20261208
+          receipt=$(jq -er '.commit' "$packet/registry-request.json")
+          evidence_path=$(jq -er '.path' "$packet/registry-request.json")
+          [[ "$receipt" =~ ^[0-9a-f]{40}$ ]]
+          case "$evidence_path" in
+            "$packet/receipt.json") ;;
+            research/math-fleet/workers/w852/cleanup/mo489584/replay-47731475590/independent-promotion-receipt.json) test "$receipt" = f373689868ca389f249a246e01fba7e30cd599ee ;;
+            *) exit 1 ;;
+          esac
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --quiet --no-tags --depth=1 origin "$PINNED_PLANNER" "$receipt"
+          github_url=https://github.com/lefttosolve2/open-math-agents.git
+          git -c protocol.version=2 fetch --quiet --no-tags --depth=1 --filter=blob:none "$github_url" refs/pull/193210/head
+          test "$(git rev-parse FETCH_HEAD)" = "$VERIFIED_HEAD"
+          status=$(curl --silent --show-error --fail --retry 2 --max-time 30 -H "Authorization: Bearer $GITHUB_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/193210)
+          jq -e --arg head "$VERIFIED_HEAD" '.state == "open" and (.merged == false) and .head.sha == $head and .base.ref == "main" and .head.repo.full_name == "tharunekam/open-math-agents"' <<<"$status" >/dev/null
+          for attempt in 1 2 3 4 5; do
+            git fetch --quiet --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            modern=$(git rev-parse origin/agent-operations)
+            legacy=$(git rev-parse origin/math-fleet-control)
+            python3 -I "$packet/plan_reconciliation.py" --repo . --modern "$modern" --legacy "$legacy" --receipt-commit "$receipt" --receipt-path "$evidence_path" --out "$RUNNER_TEMP/registry-result.json"
+            next=$(jq -er '.final_head' "$RUNNER_TEMP/registry-result.json")
+            current_legacy=$(git ls-remote --refs origin refs/heads/math-fleet-control | cut -f1)
+            if test "$legacy" != "$current_legacy"; then continue; fi
+            if test "$next" != "$modern"; then
+              if ! git push origin "$next:refs/heads/agent-operations"; then continue; fi
+            fi
+            git fetch --quiet --no-tags --depth=1 origin refs/heads/agent-operations
+            git show FETCH_HEAD:research/agent-operations/CONTROL.json >"$RUNNER_TEMP/readback.json"
+            jq -e --slurpfile plan "$RUNNER_TEMP/registry-result.json" '.tasks["lefttosolve:mo-489584"] == $plan[0].final' "$RUNNER_TEMP/readback.json"
+            echo "Verified MO 489584 on PR 193210 at registry commit $next." >>"$GITHUB_STEP_SUMMARY"
+            exit 0
+          done
+          exit 1
+        env:
+          PROBLEM: mo-489584
+          VERIFIED_HEAD: bd332363295700b0587aa050c96aaf824f571b6c
+          PINNED_PLANNER: bd880de4237f5fb4c5bcabd40358eeb6a18584aa
+          GITHUB_TOKEN: ${{ github.token }}
