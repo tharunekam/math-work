@@ -58,6 +58,28 @@ theorem all_bans {bank : Census} (all : Every joinDenied bank.groups) :
   intro g hg r hr
   exact Every.member (Every.member all hg) hr
 
+/-- The remaining hypotheses are physical charts and multiplicity/coverage tests
+on the observed subsets. All signed obstructions and finite cover checks are
+discharged when the concrete bank is installed. -/
+def LocalBound (single : SingleBank) (pairs : Census) : Prop :=
+  ∀ (a b c d e : Nat) (hue : Nat → Nat → Nat), a<b ∧ b<c ∧ c<d ∧ d<e →
+    (∀ s∈[a,b,c,d,e], s<15625 ∧ single.eligible s=true ∧
+      Erdos132.SixPinRules.Model single.base s) →
+    (∀ s∈[a,b,c,d,e], ∀ t∈[a,b,c,d,e], s<t → hue s t<5 ∧
+      Erdos132.SixPinPairCensus.eligible pairs.bank s t (hue s t)=true ∧
+      Realizes 8 5 (Erdos132.SixPinPairCensus.superword pairs.bank s t (hue s t))) →
+    ∃ label<5,14≤(Erdos132.SixPinClique.distances pairs.bank
+      (Erdos132.SixPinClique.fill a b c d e hue)).count label
+
+theorem close {single : SingleBank} {pairs : Census}
+    (same : single.accepted=pairs.bank.stars) (layout : single.valid=true)
+    (covered : single.exhausts=true) (pairOK : pairs.valid=true)
+    (cliqueOK : Erdos132.SixPinClique.checked pairs.bank=true)
+    (singles : Every columnDenied single.columns)
+    (pairsDenied : Every joinDenied pairs.groups) : LocalBound single pairs :=
+  Erdos132.SixPinBoundary.five_extra_sites single pairs same layout covered pairOK cliqueOK
+    (all_rules singles) (all_bans pairsDenied)
+
 end Erdos132.SixPinExcluded
 #print axioms Erdos132.SixPinExcluded.from_signed
 #print axioms Erdos132.SixPinExcluded.at_index
@@ -65,3 +87,4 @@ end Erdos132.SixPinExcluded
 #print axioms Erdos132.SixPinExcluded.Every.append
 #print axioms Erdos132.SixPinExcluded.all_rules
 #print axioms Erdos132.SixPinExcluded.all_bans
+#print axioms Erdos132.SixPinExcluded.close
