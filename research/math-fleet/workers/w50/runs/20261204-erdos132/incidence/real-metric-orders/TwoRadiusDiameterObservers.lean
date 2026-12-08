@@ -487,6 +487,48 @@ theorem no_three_at_diameter_pins (S : Finset Plane) (P Q : Plane)
     rw [measure,edge i]
     exact div_self hd.ne'
 
+
+/-- Equal opposite cross-distances make the midpoint displacement orthogonal to each of
+    the two directions. Independent directions force the midpoint displacement to vanish. -/
+theorem common_midpoint_coordinates (m n v w : Point)
+    (independent : v.1*w.2-v.2*w.1 ≠ 0)
+    (same : squareDist (m+v) (n+w) = squareDist (m-v) (n-w))
+    (other : squareDist (m+v) (n-w) = squareDist (m-v) (n+w)) : m = n := by
+  change ((m.1+v.1)-(n.1+w.1))^2 + ((m.2+v.2)-(n.2+w.2))^2 =
+    ((m.1-v.1)-(n.1-w.1))^2 + ((m.2-v.2)-(n.2-w.2))^2 at same
+  change ((m.1+v.1)-(n.1-w.1))^2 + ((m.2+v.2)-(n.2-w.2))^2 =
+    ((m.1-v.1)-(n.1+w.1))^2 + ((m.2-v.2)-(n.2+w.2))^2 at other
+  have dv : (m.1-n.1)*v.1 + (m.2-n.2)*v.2 = 0 := by nlinarith only [same,other]
+  have dw : (m.1-n.1)*w.1 + (m.2-n.2)*w.2 = 0 := by nlinarith only [same,other]
+  have dx : (m.1-n.1)*(v.1*w.2-v.2*w.1) = 0 := calc
+    _ = ((m.1-n.1)*v.1 + (m.2-n.2)*v.2)*w.2 -
+        ((m.1-n.1)*w.1 + (m.2-n.2)*w.2)*v.2 := by ring
+    _ = 0 := by rw [dv,dw] <;> ring
+  have dy : (m.2-n.2)*(v.1*w.2-v.2*w.1) = 0 := calc
+    _ = ((m.1-n.1)*w.1 + (m.2-n.2)*w.2)*v.1 -
+        ((m.1-n.1)*v.1 + (m.2-n.2)*v.2)*w.1 := by ring
+    _ = 0 := by rw [dv,dw] <;> ring
+  exact Prod.ext (sub_eq_zero.mp ((mul_eq_zero.mp dx).resolve_right independent))
+    (sub_eq_zero.mp ((mul_eq_zero.mp dy).resolve_right independent))
+
+/-- The two nonparallel segments have a common midpoint if both opposite pairs of cross
+    distances agree. The lengths of the two segments are arbitrary. -/
+theorem common_midpoint_of_opposite_cross_distances (m n v w : Plane)
+    (independent : v 0*w 1-v 1*w 0 ≠ 0)
+    (same : dist (m+v) (n+w) = dist (m-v) (n-w))
+    (other : dist (m+v) (n-w) = dist (m-v) (n+w)) : m = n := by
+  have a := congrArg (fun t : ℝ => t^2) same
+  have b := congrArg (fun t : ℝ => t^2) other
+  change dist (m+v) (n+w) ^ 2 = dist (m-v) (n-w) ^ 2 at a
+  change dist (m+v) (n-w) ^ 2 = dist (m-v) (n+w) ^ 2 at b
+  rw [← squareDist_xy,← squareDist_xy] at a b
+  have eq : xy m = xy n := common_midpoint_coordinates (xy m) (xy n) (xy v) (xy w)
+    independent a b
+  ext i
+  fin_cases i
+  · exact congrArg Prod.fst eq
+  · exact congrArg Prod.snd eq
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -495,5 +537,7 @@ theorem no_three_at_diameter_pins (S : Finset Plane) (P Q : Plane)
 #print axioms no_three_two_radius_diameters
 #print axioms no_three_at_unit_pins
 #print axioms no_three_at_diameter_pins
+#print axioms common_midpoint_coordinates
+#print axioms common_midpoint_of_opposite_cross_distances
 
 end Erdos132.TwoRadiusDiameterObservers
