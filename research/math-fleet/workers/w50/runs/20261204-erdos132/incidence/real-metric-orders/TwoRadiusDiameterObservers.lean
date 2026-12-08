@@ -440,6 +440,53 @@ theorem no_three_at_unit_pins (S : Finset Plane) (P Q : Plane)
     Pmem Qmem diam r s a inside pins pal edge
 
 
+
+/-- A diametral pair of any positive length has at most two pairwise disjoint further
+    diameter edges among its common two-radius observers. -/
+theorem no_three_at_diameter_pins (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q) (r s : ℝ)
+    (a : (Fin 3 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
+      (dist (a k) Q = r ∨ dist (a k) Q = s))
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q) : False := by
+  classical
+  let d := dist P Q
+  have hd : 0 < d := dist_pos.mpr distinct
+  let f := fun x : Plane => d⁻¹ • x
+  have measure (x y : Plane) : dist (f x) (f y) = dist x y / d := by
+    change dist (d⁻¹ • x) (d⁻¹ • y) = _
+    rw [dist_smul₀,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hd),div_eq_mul_inv] <;> ring
+  have inj : Function.Injective f := by
+    intro x y eq
+    have h : dist x y / d = 0 := by rw [← measure,eq,dist_self]
+    have hh := (div_eq_iff hd.ne').mp h
+    exact dist_eq_zero.mp (by simpa using hh)
+  let T := S.image f
+  let A : (Fin 3 × Bool) ↪ Plane := a.trans ⟨f,inj⟩
+  have mem {x : Plane} (hx : x ∈ S) : f x ∈ T := Finset.mem_image.mpr ⟨x,hx,rfl⟩
+  have unit : dist (f P) (f Q) = 1 := (measure P Q).trans (div_self hd.ne')
+  have choices {x : ℝ} (h : x = r ∨ x = s) : x/d = r/d ∨ x/d = s/d :=
+    h.imp (congrArg (fun z : ℝ => z/d)) (congrArg (fun z : ℝ => z/d))
+  refine no_three_at_unit_pins T (f P) (f Q) (mem Pmem) (mem Qmem) unit ?_
+    (r/d) (s/d) A (fun k => mem (inside k)) ?_ ?_ ?_
+  · intro p hp q hq
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hp
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hq
+    rw [measure]
+    exact (div_le_one hd).mpr (diam x hx y hy)
+  · exact fun k => ⟨fun h => (pins k).1 (inj h),fun h => (pins k).2 (inj h)⟩
+  · intro k
+    change (dist (f (a k)) (f P) = _ ∨ dist (f (a k)) (f P) = _) ∧
+      (dist (f (a k)) (f Q) = _ ∨ dist (f (a k)) (f Q) = _)
+    simp only [measure]
+    exact ⟨choices (pal k).1,choices (pal k).2⟩
+  · intro i
+    change dist (f (a (i,false))) (f (a (i,true))) = 1
+    rw [measure,edge i]
+    exact div_self hd.ne'
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -447,5 +494,6 @@ theorem no_three_at_unit_pins (S : Finset Plane) (P Q : Plane)
 #print axioms no_three_coordinate
 #print axioms no_three_two_radius_diameters
 #print axioms no_three_at_unit_pins
+#print axioms no_three_at_diameter_pins
 
 end Erdos132.TwoRadiusDiameterObservers
