@@ -60,5 +60,6 @@ function jointSix(chart){
     ...(generic.length?{genericSites:generic.length}:{}),
     ...(exceptionalAxes.length?{exceptionalAxes,orderBoundWithFourCollinear:Math.max(7+generic.length,...end.map(r=>r.maximum))+4*exceptionalAxes.length}:{})};
 }
-const charts=process.argv.includes("--six-cutoff")?require("./six-circular-smaller-palettes.json")["6"].charts.continuous:require("./six-circular-angular-sections.json").charts.continuous;
-for(const v of process.argv.slice(2).filter(x=>x!=="--precheck"&&x!=="--six-cutoff")){const i=Number(v);if(!Number.isInteger(i)||!charts[i]||charts[i].classes<6)throw Error("expected a six/seven/eight-chord chart index");console.log(JSON.stringify({index:i,...jointSix(charts[i])}));}
+const cutoff=process.argv.includes("--seven-cutoff")?"7":process.argv.includes("--six-cutoff")?"6":null;
+const charts=cutoff?require("./six-circular-smaller-palettes.json")[cutoff].charts.continuous:require("./six-circular-angular-sections.json").charts.continuous;
+for(const v of process.argv.slice(2).filter(x=>x!=="--precheck"&&x!=="--six-cutoff"&&x!=="--seven-cutoff")){const i=Number(v);if(!Number.isInteger(i)||!charts[i]||charts[i].classes<6)throw Error("expected a six/seven/eight-chord chart index");console.log(JSON.stringify({index:i,...jointSix(charts[i])}));}
