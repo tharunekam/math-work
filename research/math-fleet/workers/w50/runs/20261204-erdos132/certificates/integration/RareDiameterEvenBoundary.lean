@@ -64,7 +64,7 @@ theorem even_boundary (A : Finset Plane) (D : ℝ) (m : ℕ) (hm : 1≤m)
   obtain ⟨u,uc⟩ := Finset.card_pos.mp (show 0<C.card by omega)
   obtain ⟨v,vc,ne,uv⟩ := Erdos132.OddDiameterPartition.positive hm cs localUpper dense u uc
   have dRare : D∈rareDistances A := Finset.mem_filter.mpr
-    ⟨Finset.mem_image.mpr ⟨(u,v),Finset.mem_offDiag.mpr ⟨ca uc,ca vc,ne⟩,uv⟩,pos,by omega⟩
+    ⟨Finset.mem_image.mpr ⟨(u,v),Finset.mem_offDiag.mpr ⟨ca uc,ca vc,ne⟩,uv⟩,by omega,by omega⟩
   have palette : (spectrum A).card≤m+1 := by
     by_contra! large
     have budget := Erdos132.FrequencyBudget.distinct_lt_rare_add_half A (by omega)

@@ -54,9 +54,10 @@ theorem even_isolated_triple (A : Finset Plane) (D : ℝ) (many : 5≤A.card)
     obtain ⟨u,hu⟩ := Finset.card_pos.mp (show 0<E.card by omega)
     obtain ⟨v,hv,edge⟩ := cov u hu
     have ne : u≠v := by rintro rfl; exact pos.ne (by simpa using edge)
+    have used : D∈Erdos132.TwoRingGeometry.spectrum A := Finset.mem_image.mpr
+      ⟨(u,v),Finset.mem_offDiag.mpr ⟨ea hu,ea hv,ne⟩,edge⟩
     have rare : D∈rareDistances A := Finset.mem_filter.mpr
-      ⟨Finset.mem_image.mpr ⟨(u,v),Finset.mem_offDiag.mpr ⟨ea hu,ea hv,ne⟩,edge⟩,
-        pos,Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges A D pos upper)⟩
+      ⟨used,Erdos132.CollinearRare.realized_pos used,Erdos132.OddDiameterExceptions.diameter_cap upper⟩
     have count : E.card≤2*pairMultiplicity A D := endpoint_bound A D pos
     have yes := Erdos132.NearConvex.two_rare_even_two_outliers A E many even ea near strict rare
       (Or.inl (by omega))
