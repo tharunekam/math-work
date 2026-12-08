@@ -45,7 +45,8 @@ theorem Code.word_injective (C : Code) (p r : Nat) (hp : C.allowed p) (hr : C.al
   rw [←height] at smallr
   exact False.elim ((Nat.not_lt_of_ge (Nat.max_le.mpr ⟨smallp,smallr⟩)) (Nat.lt_of_lt_of_le large gap))
 
-private theorem capacity (q d : Nat → Nat) (bounded : ∀ j, q j ≤ 2^(2*j+2))
+/-- Binary size bound for every carry-free digit vector started at coordinate s. -/
+theorem encode_capacity (q d : Nat → Nat) (bounded : ∀ j, q j ≤ 2^(2*j+2))
     (digits : ∀ j, d j < 4*q j) (s n : Nat) :
     encode (fun i => 4*q (s+i)) (fun i => d (s+i)) n < 2^(2*s*n+n*n+3*n) := by
   induction n generalizing s with
@@ -81,8 +82,10 @@ theorem Code.word_size (C : Code) (upper : ∀ j, C.q j ≤ 2^(2*j+2)) (p : Nat)
     have pos := Nat.lt_trans (Nat.pow_pos (by decide : 0<2)) (C.grows j)
     have := (occupancy (C.active p hp) (C.active p hp) pos).2.2
     omega
-  simpa [Code.word] using capacity C.q (C.digit p) upper small 0 (C.height p)
+  simpa [Code.word] using encode_capacity C.q (C.digit p) upper small 0 (C.height p)
 
 end DenseSidon.MixedRadix
 #print axioms DenseSidon.MixedRadix.Code.word_injective
 #print axioms DenseSidon.MixedRadix.Code.word_size
+
+#print axioms DenseSidon.MixedRadix.encode_capacity
