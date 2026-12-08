@@ -1,8 +1,13 @@
-import Mathlib.Data.Nat.Factorization.Basic
-import ModThreeRigidity
+module
+prelude
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Data.Nat.ModEq
+public import ModThreeRigidity
 
 /-! Parity of the two exceptional valuations in an ordinary successor.
 The complementary factor is obtained by removing the full powers of 2 and 53. -/
+public section
+
 namespace SuccessorParity
 
 /-- Remove the two exceptional prime powers from an integer. -/

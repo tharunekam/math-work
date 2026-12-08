@@ -53,13 +53,9 @@ private theorem fermat {q a : ℕ} (hq : q.Prime) (ha : ¬q∣a) :
 
 /-- The dyadic progression for either seed degree, using Fermat for its actual
 prime divisor. The mod-12 assumption is supplied by unitary successor parity. -/
-theorem properties {m q : ℕ} (degree : m=262144 ∨ m=786432) (hq : q.Prime)
-    (divides : q ∣ half m) (class12 : q%12=1) :
+theorem properties_of {m q : ℕ} (degree : m=262144 ∨ m=786432) (hq : q.Prime)
+    (divides : q ∣ half m) (large : 2<q) (ndiv : ¬ q∣53) :
     1<q ∧ q∣53^786432+1 ∧ q%524288=1 := by
-  have large : 2<q := by have := hq.one_lt; omega
-  have ndiv : ¬q∣53 := by
-    intro h
-    rcases (Nat.dvd_prime (by decide : Nat.Prime 53)).mp h with one | same <;> omega
   have original : q∣53^m+1 := by rw [← twice]; exact divides.trans (Nat.dvd_mul_left _ _)
   rcases degree with rfl | rfl
   · have inclusion : half 262144 ∣ half 786432 := half_dvd (k := 3) (by decide) (by decide)
@@ -79,18 +75,29 @@ theorem properties {m q : ℕ} (degree : m=262144 ∨ m=786432) (hq : q.Prime)
       (fermat (a := (53:ℕ)^3) (q := q) hq ndiv3)
     exact ⟨hq.one_lt,original,by simpa only [show (2:ℕ)^(18+1)=524288 by decide] using result⟩
 
+theorem properties {m q : ℕ} (degree : m=262144 ∨ m=786432) (hq : q.Prime)
+    (divides : q ∣ half m) (class12 : q%12=1) :
+    1<q ∧ q∣53^786432+1 ∧ q%524288=1 := by
+  have hq1 := hq.one_lt
+  apply properties_of degree hq divides (by omega)
+  intro hd
+  rcases (Nat.dvd_prime (by decide : Nat.Prime 53)).mp hd with one | same <;> omega
+
 /-- Strip the entire power of 53 from a prime successor in the mod-12 class. -/
-theorem form {q : ℕ} (class12 : q%12=1) :
+theorem form_of {q : ℕ} (two : 2∣q+1) :
     ∃ c, q+1=2*c*53^((q+1).factorization 53) := by
   let s := (q+1).factorization 53
   have dvd53 : 53^s ∣ q+1 := Nat.ordProj_dvd (q+1) 53
-  have two : 2∣q+1 := by omega
   have cop : Nat.Coprime 2 (53^s) := (by decide : Nat.Coprime 2 53).pow_right s
   obtain ⟨c,hc⟩ := cop.mul_dvd_of_dvd_of_dvd two dvd53
   refine ⟨c,?_⟩
   change q+1=2*c*53^s
   rw [hc]
   ac_rfl
+
+theorem form {q : ℕ} (class12 : q%12=1) :
+    ∃ c, q+1=2*c*53^((q+1).factorization 53) :=
+  form_of (by omega)
 
 end SeedPrimeFactorRows
 
