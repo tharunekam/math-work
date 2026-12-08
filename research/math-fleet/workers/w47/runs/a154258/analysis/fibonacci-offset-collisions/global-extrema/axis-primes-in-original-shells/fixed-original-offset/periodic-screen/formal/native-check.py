@@ -8,7 +8,7 @@ assert cmd(proof,["git","rev-parse","HEAD"])==pin
 assert cmd(formal,["git","rev-parse","HEAD"])=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 assert cmd(formal/".lake/packages/mathlib",["git","rev-parse","HEAD"])=="0df444a360eaa60ab8c11dca51a86af692955474"
 report={"source":pin,"version":cmd(formal,["lean","--version"]),"toolchain":(formal/"lean-toolchain").read_text().strip(),"modules":[]}
-for module,names in {"AxisDoubling":[],"DoublingSteps":["two_lifts","ordinary_doubling","square_doubling"],"ProjectionThirteen":["ordinary_ne_one_mod_thirteen","square_ne_one_mod_thirteen","trace_zero_square"]}.items():
+for module,names in {"AxisDoubling":[],"DoublingSteps":["two_lifts","ordinary_doubling","square_doubling"],"JointDoubling":["square_one_doubling","square_two_doubling"],"ProjectionThirteen":["ordinary_ne_one_mod_thirteen","square_ne_one_mod_thirteen","trace_zero_square"]}.items():
     f=proof/"research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/periodic-screen/formal/"/(module+".lean")
     blob=f.read_bytes()
     assert not re.search(rb"\b(sorry|admit|axiom|native_decide)\b",blob)
