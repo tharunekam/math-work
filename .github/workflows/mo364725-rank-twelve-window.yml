@@ -46,8 +46,9 @@ jobs:
           test "$(git hash-object LOCAL-REPLAY.json)" = d2658c42f2dfe86e36990e7810f012e4db001798
           sha256sum RankTwelveWindow.lean RANK-TWELVE-WINDOW.md check.cpp CHECK.txt LOCAL-REPLAY.json > ../../../../../results/SHA256SUMS
           g++ --version > ../../../../../results/compiler-version.txt
-          node check.cpp > ../../../../../results/local-check.cppon
-          diff -u CHECK.txt ../../../../../results/local-check.cppon
+          g++ -std=c++17 -O3 check.cpp -o check
+          ./check > ../../../../../results/local-check.txt
+          diff -u CHECK.txt ../../../../../results/local-check.txt
           printf '%s  %s\n' 9e999270ed9266286c751178f8889f41a9d007d7a60ff11c5a6736eb977af9d8 check.cpp | sha256sum -c
           printf '%s  %s\n' 96565fc37413a3a745450151a30b26ab669ac0f3cc6aa1d2fcd96d14052d04e1 CHECK.txt | sha256sum -c
           cd ../../../../..
