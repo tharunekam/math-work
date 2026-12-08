@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 import {binary,three,four,five,pentagonCenter} from "./classified-inner-spectra.mjs";
 const G=[1,3,5,7,9,12,13,16,19],minH=m=>G.findIndex(x=>x>=m);
 function localShapes(m,matching,full){
@@ -47,7 +48,8 @@ function canPay(k,w,pool){
 }
 ;return canPay(k,w,fixedPool(k,w.at(-1)));}
 const unit=[0,0,1,3,5,7,9,12,14,18,20,23,27,30,33,37,41,43,46,50];
-for(const [B,A,da,db,max,full]of [[18,15,2,5,7,true],[19,14,1,6,11,false]]){
+export {localShapes,aggregate,unit};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)for(const [B,A,da,db,max,full]of [[18,15,2,5,7,true],[19,14,1,6,11,false]]){
  const b=localShapes(B,db,full),a=localShapes(A,da,full);a.push({w:[A],k:7,c:1,alloc:[[da]]});
  const received=[],total=[2,A,B].reduce((z,m)=>z+m*(m-1)/2,0);let scalar=0;
  for(const z of b)for(const y of a)if(z.k===y.k)for(let two=0;two<=1;two++){
