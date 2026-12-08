@@ -105,7 +105,7 @@ def fibonacci(i):
     return a
 
 def certify(n, target):
-    expression = f'c=primecert({n});\nif(type(c)!="t_VEC"||!primecertisvalid(c),error("invalid PARI certificate"));\nwrite("{target.resolve()}",c);\nprint("Validated with PARI");\nquit\n'
+    expression = f'c=primecert({n});\nif(type(c)!="t_VEC"||!primecertisvalid(c),error("invalid PARI certificate"));\nwrite("{target.resolve().as_posix()}",c);\nprint("Validated with PARI");\nquit\n'
     proc=subprocess.run(["gp","-fq","-s","400M","-D","parisizemax=4G"],input=expression,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     if proc.returncode or "Validated with PARI" not in proc.stdout or not target.is_file(): raise RuntimeError(proc.stdout)
     expected=n

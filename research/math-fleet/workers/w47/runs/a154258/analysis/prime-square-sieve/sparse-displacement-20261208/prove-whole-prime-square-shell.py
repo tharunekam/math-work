@@ -26,7 +26,7 @@ def certify_blocks(data):
             persist(dest)
 
 def persist(path, folder="whole-shell-B16"):
-    if folder not in ("whole-shell-B16", "whole-shell-B32"):
+    if folder not in ("whole-shell-B16", "whole-shell-B32", "whole-shell-B64-native", "whole-shell-B128-native"):
         raise ValueError("unknown shell")
     from base64 import b64encode
     from hashlib import sha1
