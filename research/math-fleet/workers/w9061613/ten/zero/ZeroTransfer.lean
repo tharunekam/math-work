@@ -19,7 +19,7 @@ def record (d i j : Nat) :=
   let far := frontier d j 15
   let small := frontier d i 43
   let steady := frontier d i 73
-  included (frontier d i 79) steady && separated d small far && separated d steady far
+  (included (frontier d i 79) steady && separated d small far) && separated d steady far
 
 theorem subsumed {a b : Trie} {s : Nat} (ok : included a b=true) (arrived : has a s=true) :
     has b s=true := List.all_eq_true.mp ok s (has_keys arrived)

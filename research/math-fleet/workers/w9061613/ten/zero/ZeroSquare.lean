@@ -42,7 +42,7 @@ theorem horizontal_direct {n a b d : Nat} (size : n=60 ∨ (90≤n ∧ n%6=0)) (
       ((framed_defect s t F _).mp ((transposed_defect G x y).mp h))
 
 def blockedSquare (a b c d : Nat) :=
-  blocks a c || blocks b d || blocks (transposed a) (transposed b) || blocks (transposed c) (transposed d)
+  ((blocks a c || blocks b d) || blocks (transposed a) (transposed b)) || blocks (transposed c) (transposed d)
 
 theorem square_clear {n a b c d : Nat} (size : n=60 ∨ (90≤n ∧ n%6=0)) (av : a<580) (bv : b<580) (cv : c<580)
     (dv : d<580) (cert : ∀ i : Fin 92,groupCheck (group i.val)=true)
