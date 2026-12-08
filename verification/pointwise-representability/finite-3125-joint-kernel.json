@@ -1,0 +1,226 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "repository": "tharunekam/math-work",
+  "original_commit": "270cc32c49e687b22684fbf10478c18538d176e9",
+  "verified": true,
+  "source_files": {
+    "lemmas/PrimitiveBinaryNorm.lean": {
+      "original_git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1",
+      "git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1",
+      "sha256": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983",
+      "bytes": 1926
+    },
+    "lemmas/PrimitiveFinite.lean": {
+      "original_git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "bytes": 7409
+    },
+    "lemmas/JointValuationFilter.lean": {
+      "original_git_blob": "5b053be8fc443221d4ccb2c8de2a4740d231c409",
+      "git_blob": "5b053be8fc443221d4ccb2c8de2a4740d231c409",
+      "sha256": "e44988ce0dbd8910ba0478acb3084a91a00ae663f30d1966da9de9b13cf561bc",
+      "bytes": 4106
+    },
+    "lemmas/FiniteLeast3125.lean": {
+      "original_git_blob": "15659e7e1a986f3755cede972db1f44922bad4ea",
+      "git_blob": "15659e7e1a986f3755cede972db1f44922bad4ea",
+      "sha256": "5d92240900aa84b78473cf8ec6bfd2d412bc12fa3f5d3bbceb2ecb4196cb0629",
+      "bytes": 5630
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "seconds": 0.046,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/PrimitiveBinaryNorm.olean",
+        "lemmas/PrimitiveBinaryNorm.lean"
+      ],
+      "seconds": 0.734,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.PrimitiveBinaryNorm"
+      ],
+      "seconds": 0.5,
+      "exit_code": 0,
+      "stdout": "replaying lemmas.PrimitiveBinaryNorm\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/PrimitiveFinite.olean",
+        "lemmas/PrimitiveFinite.lean"
+      ],
+      "seconds": 2.292,
+      "exit_code": 0,
+      "stdout": "'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.PrimitiveFinite"
+      ],
+      "seconds": 1.007,
+      "exit_code": 0,
+      "stdout": "replaying lemmas.PrimitiveFinite\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/JointValuationFilter.olean",
+        "lemmas/JointValuationFilter.lean"
+      ],
+      "seconds": 2.313,
+      "exit_code": 0,
+      "stdout": "'SunJointValuation.thirteen_classes' depends on axioms: [propext, Quot.sound]\n'SunJointValuation.first_exponent_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.JointValuationFilter"
+      ],
+      "seconds": 0.995,
+      "exit_code": 0,
+      "stdout": "replaying lemmas.JointValuationFilter\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/FiniteLeast3125.olean",
+        "lemmas/FiniteLeast3125.lean"
+      ],
+      "seconds": 2.946,
+      "exit_code": 0,
+      "stdout": "'SunFiniteLeast3125.lower_bound' depends on axioms: [propext, Quot.sound]\n'SunFiniteLeast3125.least_second_root' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.FiniteLeast3125"
+      ],
+      "seconds": 2.613,
+      "exit_code": 0,
+      "stdout": "replaying lemmas.FiniteLeast3125\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "seconds": 0.916,
+      "exit_code": 0,
+      "stdout": "'PrimitiveSelector.binaryNormEvenStep' depends on axioms: [propext, Quot.sound]\n'PrimitiveSelector.oddExactExcludesBinaryNorm' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.dvd_coords' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.excludesNorm' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.excludes_first_root_one' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveFinite.primitive_depth_two_certificate' depends on axioms: [propext, Quot.sound]\n'SunJointValuation.thirteen_classes' depends on axioms: [propext, Quot.sound]\n'SunJointValuation.first_exponent_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFiniteLeast3125.lower_bound' depends on axioms: [propext, Quot.sound]\n'SunFiniteLeast3125.least_second_root' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "toolchain_bin": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "working_directory": "/workspace/scratch/6a9c5f33a3f9/sun-check-dec8",
+  "LEAN_PATH": "/workspace/scratch/6a9c5f33a3f9/sun-check-dec8",
+  "audit_input": "import lemmas.PrimitiveBinaryNorm\nimport lemmas.PrimitiveFinite\nimport lemmas.JointValuationFilter\nimport lemmas.FiniteLeast3125\n#print axioms PrimitiveSelector.binaryNormEvenStep\n#print axioms PrimitiveSelector.oddExactExcludesBinaryNorm\n#print axioms SunPrimitiveFinite.dvd_coords\n#print axioms SunPrimitiveFinite.excludesNorm\n#print axioms SunPrimitiveFinite.excludes_first_root_one\n#print axioms SunPrimitiveFinite.primitive_depth_two_certificate\n#print axioms SunJointValuation.thirteen_classes\n#print axioms SunJointValuation.first_exponent_le_one\n#print axioms SunFiniteLeast3125.lower_bound\n#print axioms SunFiniteLeast3125.least_second_root\n",
+  "named_axioms": {
+    "PrimitiveSelector.binaryNormEvenStep": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimitiveSelector.oddExactExcludesBinaryNorm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunPrimitiveFinite.dvd_coords": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunPrimitiveFinite.excludesNorm": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunPrimitiveFinite.excludes_first_root_one": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunPrimitiveFinite.primitive_depth_two_certificate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunJointValuation.thirteen_classes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunJointValuation.first_exponent_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SunFiniteLeast3125.lower_bound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SunFiniteLeast3125.least_second_root": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "checked_utc": "2026-12-08T05:40:07.289795+00:00",
+  "runner_diagnostics": {
+    "initial_final_audit_invocation": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-Dpp.width=400",
+        "Audit.lean"
+      ],
+      "seconds": 0.393,
+      "exit_code": 1,
+      "stdout": "<input>:1:0: error: invalid -D parameter, unknown configuration option 'pp.width'\n\nIf the option is defined in a library, use '-Dweak.pp.width' to set it conditionally\n",
+      "stderr": ""
+    },
+    "resolution": "Removed unsupported output-formatting option and reran the same audit source. All source compiles, .olean replays and the final named audit passed."
+  },
+  "compiled_object_sha256": {
+    "FiniteLeast3125.olean": "906a70665de4bdeff9ce1846236f2c8689a78897047657b238860b92a24b1aa4",
+    "JointValuationFilter.olean": "8a23058abe26e5c3c321549cfea17ea678f442583a466fe2b3fcacfff6f4e380",
+    "PrimitiveBinaryNorm.olean": "46e57d35c3b1c738f6b198ad4036c901d158e895e06e86dbac1a824102015550",
+    "PrimitiveFinite.olean": "eb5fdecbb05408c4896cd118d7ab3973cfd2a449b87f457f01afa06e58561c7d"
+  }
+}
