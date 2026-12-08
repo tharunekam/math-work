@@ -20,6 +20,7 @@ const primeUsed=8191;
 if(!prime(primeUsed))throw Error('modulus');
 const input=[{id:'triangular',P:[1,3,4,7,9,12,13],selected:[4,5]},
  ...[16,19,21].map(v=>({id:'triangular+'+v,P:[1,3,4,7,9,12,13,v],selected:[4,5]})),
+ ...[19,21].map(v=>({id:'triangular+16+'+v,P:[1,3,4,7,9,12,13,16,v],selected:[4,5]})),
  ...[13,14,15].map(m=>({id:'R'+m+(m===13?'+center':''),...circ(m,m===13,primeUsed),selected:[0,1]}))];
 const report=[];
 for(const {id,P,t,selected:[i,j]} of input){
