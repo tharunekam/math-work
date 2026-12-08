@@ -1,0 +1,51 @@
+{
+  "session": "sess-20261208-0624-a091",
+  "utc": "2026-12-08T06:48:17.984106+00:00",
+  "source_file": "BinarySieveWheel.lean",
+  "sha256": "599a4da9edd63a7e9c2edde936ad7e06b82e205c9438cc94a98ae2b303813fe6",
+  "git_blob": "e27591cc035c35e7d8df5da5785fbb240fe5b4ee",
+  "object_sha256": "f52bfcf99d0ee7b01d272c6006269c69112e23366c7ae1c8cd97d2c674ec0121",
+  "imports": [
+    "Init"
+  ],
+  "env": {
+    "LEAN_PATH": ".",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-s",
+        "60000",
+        "-DwarningAsError=true",
+        "-o",
+        "BinarySieveWheel.olean",
+        "BinarySieveWheel.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'BinaryCofactor53.admissible_hits_wheel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactor53.wheel_count' depends on axioms: [propext]\n'BinaryCofactor53.surviving_per_period' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "BinarySieveWheel"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Finite 3640-period upper bound for any marked integers all of whose divisors are 1 or 3 modulo 8. The asymptotic density argument is separate."
+}
