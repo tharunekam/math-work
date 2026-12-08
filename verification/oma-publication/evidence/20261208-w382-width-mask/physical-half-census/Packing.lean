@@ -43,8 +43,9 @@ theorem packing_length_le {rows : Rows} {used removed : List Nat}
   | nil => simp [packing]
   | cons first rest ih =>
     simp only [packing] at holds ⊢
-    split at holds ⊢
-    next eligible =>
+    cases eligible : first.all (fun j => !used.contains j) with
+    | true =>
+      simp only [eligible, if_true] at holds ⊢
       obtain ⟨v, inFirst, deleted⟩ := holds first List.mem_cons_self
       have tail : Hits (removed.erase v) (packing (first ++ used) rest) := by
         intro e he
@@ -59,7 +60,10 @@ theorem packing_length_le {rows : Rows} {used removed : List Nat}
       have positive : 0 < removed.length := List.length_pos_of_mem deleted
       simp only [List.length_cons]
       omega
-    next => exact ih holds
+    | false =>
+      have disabled : (false : Bool) ≠ true := by decide
+      simp only [eligible, if_neg disabled] at holds ⊢
+      exact ih holds
 
 theorem packing_cutoff {rows : Rows} {used removed : List Nat} {budget : Nat}
     (exceeds : budget < (packing used rows).length) (within : removed.length ≤ budget)

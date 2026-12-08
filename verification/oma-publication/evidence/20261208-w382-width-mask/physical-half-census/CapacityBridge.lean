@@ -9,7 +9,7 @@ private theorem partition_count (s : Nat → Bool) (xs : List Nat) :
   induction xs with
   | nil => rfl
   | cons a xs ih =>
-    cases h : s a <;> simp [h, List.countP_cons] <;> omega
+    cases h : s a <;> simp [h] <;> omega
 
 def chosenCount (s : Nat → Bool) (width right : Nat) : Nat :=
   (List.range right).countP (fun j => s (width+j))
