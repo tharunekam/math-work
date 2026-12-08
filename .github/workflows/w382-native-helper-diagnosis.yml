@@ -1,0 +1,106 @@
+name: Recover the complete helper errors and evaluate the isolated E142 physical decoder
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-native-helper-diagnosis.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  decoder:
+    runs-on: macos-15-intel
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ab69b92896312295ddc228f067f551604d258e45
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/ThreeBounds.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/ThreeBounds.lean
+      - name: Download the exact existing two-kernel artifact through GitHub Actions
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          repository: tharunekam/math-work
+          run-id: 48107590555
+          artifact-ids: 16189169143
+          path: paired-original
+          merge-multiple: true
+      - name: Print the actual first compiler diagnostic and source for each error family
+        run: |
+          python3 -I - <<'PY'
+          import pathlib, re, hashlib
+          pins={"fixed-order-masks":"07ae9180a42e0021c1c75930fa65531b348e87ecc2f64a933e1d3b62b7d18eb6","degrees-per-leaf":"54bdbfbdad42469cd480bc80598b7ded5be8791f6b1f4a77eb4362002fdaae09"}
+          found=set()
+          for file in pathlib.Path("paired-original").rglob("compiler.log"):
+              raw=file.read_bytes();name=file.parent.name;found.add(name)
+              assert hashlib.sha256(raw).hexdigest()==pins[name]
+              source=(file.parent/"Paired.lean").read_text().splitlines();log=raw.decode().splitlines();seen=set()
+              for index,line in enumerate(log):
+                  m=re.search(r'Paired\.lean:(\d+):(\d+): (?:error|warning): (.*)',line)
+                  if not m or m[3] in seen: continue
+                  seen.add(m[3]);loc=int(m[1]);print("ORIGINAL",name,line)
+                  print("SOURCE",loc,source[loc-1][:350])
+                  for detail in log[index+1:index+15]: print(detail[:350])
+          assert found==set(pins)
+          PY
+      - name: Get the digest-pinned official x86_64 Lean 4.33.1 release
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst'
+          test "$(stat -f %z "$archive")" = '559073951'
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -x -f - -C "$RUNNER_TEMP"
+      - name: Compile only the shared helpers and report which pure decoder stage returns a value
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import pathlib
+          start="set_option maxRecDepth 131072 in\nset_option maxHeartbeats 0 in\ndef physicalHintExample1915"
+          for name,folder in (("original","verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3"),("fixed","verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching")):
+              small=(pathlib.Path(folder)/"ThreeBounds.lean").read_text()
+              assert start in small
+              raw=small.split(start)[0]
+              import re
+              match=re.search(r"def physicalHintExample1915 : ProvedWord := checkedHints (⟨\d+, \d+, 0x[0-9a-f]+⟩)",small)
+              assert match
+              raw += '\ndef diagnosticEntry : Entry := '+match[1]+'\n'
+              for dec in ("PackedBook.read","readHints","activeProgressions","eligibleProgressions","realizeHints","hintedTree","hintedAccepted","hintedSound"):
+                  raw += "#print axioms OMA.Erdos142.Omission."+dec+"\n"
+              raw += "#eval (readHints hintsAlphabet diagnosticEntry.depth diagnosticEntry.encoded).isSome\n"
+              raw += "#eval (hintedTree hintsAlphabet allAPKeys diagnosticEntry).isSome\n"
+              raw += "#eval (hintedAccepted hintsAlphabet allAPKeys diagnosticEntry)\nend OMA.Erdos142.Omission\n"
+              out=pathlib.Path("diagnose")/name;out.mkdir(parents=True);(out/"Helpers.lean").write_text(raw)
+          PY
+          compiler="$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean"
+          for variant in fixed original; do
+            (
+              cd "diagnose/$variant"
+              set +e
+              "$compiler" -o Helpers.olean Helpers.lean >compiler.log 2>&1
+              status=$?
+              echo "$status" >exit.txt
+              python3 -I - <<'PY'
+          import pathlib
+          s=pathlib.Path("compiler.log").read_text().splitlines()
+          for line in s[:250]: print(line[:420])
+          PY
+            )
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e142-isolated-complete-decoder-diagnostics
+          path: |
+            diagnose/*/compiler.log
+            diagnose/*/exit.txt
+            diagnose/*/Helpers.lean
+          if-no-files-found: warn
+          retention-days: 30
