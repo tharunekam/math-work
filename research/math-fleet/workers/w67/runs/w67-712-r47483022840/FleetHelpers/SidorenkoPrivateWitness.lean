@@ -13,7 +13,7 @@ variable {V : Type*} [DecidableEq V] {q : ℕ} [NeZero q]
 private theorem offset_shift {c j j' : Fin q}
     (h : (c-j').val + (j'-j).val < q) :
     (c-j).val = (c-j').val + (j'-j).val := by
-  have hshift : c-j = (c-j') + (j'-j) := by abel
+  have hshift : c-j = (c-j') + (j'-j) := by rw [sub_add_sub_cancel]
   rw [hshift, Fin.val_add, Nat.mod_eq_of_lt h]
 
 theorem unique_missing_of_window_extension {m : ℕ} (hm : 0 < m) (hq : m < q)
@@ -65,7 +65,7 @@ theorem unique_missing_of_window_extension {m : ℕ} (hm : 0 < m) (hq : m < q)
       have hsub : prefixSet E χ j d ⊆ E := filter_subset _ _
       rw [card_sdiff_of_subset hsub] at hc
       omega
-    · have hs := hstart (⟨1, by omega⟩ : Fin (m+1)) (by decide)
+    · have hs := hstart (⟨1, by omega⟩ : Fin (m+1)) (by change 0 < (1 : ℕ); omega)
       change 1 < (prefixSet F χ j' 1).card at hs
       have hb : prefixSet F χ j' 1 ⊆ T.filter (fun x => χ x = j') := by
         intro x hx
