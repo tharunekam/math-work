@@ -88,7 +88,7 @@ theorem eventually_prime_window :
     sum_split _ (Nat.pow_le_pow_right hp (by decide : 52≤76))
       (Nat.pow_le_pow_right hp (by decide : 76≤99))
   rw [join]
-  exact two_interval_margin Lpos herr A B
+  apply two_interval_margin Lpos herr <;> linarith only [A,B]
 
 end Erdos358FirstMoment
 

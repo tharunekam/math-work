@@ -329,7 +329,7 @@ theorem eventually_prime_window :
     sum_split _ (Nat.pow_le_pow_right hp (by decide : 52≤76))
       (Nat.pow_le_pow_right hp (by decide : 76≤99))
   rw [join]
-  exact two_interval_margin Lpos herr A B
+  apply two_interval_margin Lpos herr <;> linarith only [A,B]
 
 end Erdos358FirstMoment
 
@@ -417,8 +417,8 @@ theorem reciprocal_to_floor (P : Finset ℕ) (x : ℕ)
     rw [Finset.mul_sum]
     calc
       (∑ p ∈ P, (x : ℝ) * (p : ℝ)⁻¹) ≤
-          ∑ p ∈ P, (((x - 1) / p : ℕ) : ℝ) + 1 :=
-        Finset.sum_le_sum fun p hp => floor_term (hpos p hp)
+          ∑ p ∈ P, ((((x - 1) / p : ℕ) : ℝ) + 1) :=
+        Finset.sum_le_sum fun p hp => floor_term (x:=x) (hpos p hp)
       _ = _ := by simp [Finset.sum_add_distrib]
   have hm := mul_le_mul_of_nonneg_left hmass (show (0 : ℝ) ≤ x by positivity)
   have hc : 50 * (P.card : ℝ) ≤ (x : ℝ) := by exact_mod_cast hsize
@@ -488,7 +488,9 @@ theorem prime_count_lower {n : ℕ} (hn : 100 ≤ n) :
     linarith only [hhalf,hprod,hbig,hsmalllog,hsmall,hr]
   have hcheb : ((n : ℝ)^52 * Real.log 2 - Real.log ((n : ℝ)^52 + 1)) /
         Real.log ((n : ℝ)^52) ≤ (Nat.primeCounting (n^52) : ℝ) := by
-    simpa only [Nat.cast_pow, Nat.cast_add, Nat.cast_one] using Chebyshev.pi_ge (n^52)
+    have castPower : ((n^52 : ℕ) : ℝ) = (n : ℝ)^52 := Nat.cast_pow n 52
+    rw [←castPower]
+    simpa only [Nat.cast_add,Nat.cast_one] using Chebyshev.pi_ge (n^52)
   exact_mod_cast hmain.trans hcheb
 
 /-- All lengths below the strict cutoff have enough prime predecessors. -/
@@ -535,8 +537,11 @@ theorem weight_le_endpoint {p a : ℕ} (hp : p.Prime) (ha : a ≤ Nat.primeCount
     intro i hi
     have h := (mem_Ico.mp hi).2
     exact ((Nat.nth_monotone Nat.infinite_setOfPred_prime) (show i+1 ≤ Nat.primeCounting' p by omega)).trans he.le
-  simp only [sum_const, Nat.card_Ico, nsmul_eq_mul] at hbound
-  omega
+  calc
+    total (Nat.primeCounting\u0027 p)-total a =
+        ∑ i ∈ Ico a (Nat.primeCounting\u0027 p), Nat.nth Nat.Prime (i+1) := by
+      rw [←hsum,Nat.add_sub_cancel_left]
+    _ ≤ _ := by simpa only [sum_const,Nat.card_Ico,nsmul_eq_mul] using hbound
 
 /-- A prime endpoint and any allowable positive length give a short registered block. -/
 theorem endpoint_mem {p x j : ℕ} (hp : p.Prime) (hpx : p ≤ x)

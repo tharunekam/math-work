@@ -85,8 +85,8 @@ theorem reciprocal_to_floor (P : Finset ℕ) (x : ℕ)
     rw [Finset.mul_sum]
     calc
       (∑ p ∈ P, (x : ℝ) * (p : ℝ)⁻¹) ≤
-          ∑ p ∈ P, (((x - 1) / p : ℕ) : ℝ) + 1 :=
-        Finset.sum_le_sum fun p hp => floor_term (hpos p hp)
+          ∑ p ∈ P, ((((x - 1) / p : ℕ) : ℝ) + 1) :=
+        Finset.sum_le_sum fun p hp => floor_term (x:=x) (hpos p hp)
       _ = _ := by simp [Finset.sum_add_distrib]
   have hm := mul_le_mul_of_nonneg_left hmass (show (0 : ℝ) ≤ x by positivity)
   have hc : 50 * (P.card : ℝ) ≤ (x : ℝ) := by exact_mod_cast hsize
@@ -156,7 +156,9 @@ theorem prime_count_lower {n : ℕ} (hn : 100 ≤ n) :
     linarith only [hhalf,hprod,hbig,hsmalllog,hsmall,hr]
   have hcheb : ((n : ℝ)^52 * Real.log 2 - Real.log ((n : ℝ)^52 + 1)) /
         Real.log ((n : ℝ)^52) ≤ (Nat.primeCounting (n^52) : ℝ) := by
-    simpa only [Nat.cast_pow, Nat.cast_add, Nat.cast_one] using Chebyshev.pi_ge (n^52)
+    have castPower : ((n^52 : ℕ) : ℝ) = (n : ℝ)^52 := Nat.cast_pow n 52
+    rw [←castPower]
+    simpa only [Nat.cast_add,Nat.cast_one] using Chebyshev.pi_ge (n^52)
   exact_mod_cast hmain.trans hcheb
 
 /-- All lengths below the strict cutoff have enough prime predecessors. -/

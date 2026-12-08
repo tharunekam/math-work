@@ -26,8 +26,11 @@ theorem weight_le_endpoint {p a : ℕ} (hp : p.Prime) (ha : a ≤ Nat.primeCount
     intro i hi
     have h := (mem_Ico.mp hi).2
     exact ((Nat.nth_monotone Nat.infinite_setOfPred_prime) (show i+1 ≤ Nat.primeCounting' p by omega)).trans he.le
-  simp only [sum_const, Nat.card_Ico, nsmul_eq_mul] at hbound
-  omega
+  calc
+    total (Nat.primeCounting\u0027 p)-total a =
+        ∑ i ∈ Ico a (Nat.primeCounting\u0027 p), Nat.nth Nat.Prime (i+1) := by
+      rw [←hsum,Nat.add_sub_cancel_left]
+    _ ≤ _ := by simpa only [sum_const,Nat.card_Ico,nsmul_eq_mul] using hbound
 
 /-- A prime endpoint and any allowable positive length give a short registered block. -/
 theorem endpoint_mem {p x j : ℕ} (hp : p.Prime) (hpx : p ≤ x)
