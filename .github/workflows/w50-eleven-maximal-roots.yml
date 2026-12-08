@@ -4,7 +4,10 @@ on:
   push:
     branches: [research/math-fleet/w50]
     paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/all-165-maximal-roots-replay.json'
       - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/rooted_replay.cpp'
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/validate_rooted_interval.mjs'
       - '.github/workflows/w50-eleven-maximal-roots.yml'
 jobs:
   replay:
@@ -19,7 +22,15 @@ jobs:
       - name: Check all rooted extensions in this interval
         working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132
         run: |
+          set -euo pipefail
           c++ -Wall -Wextra -pedantic -O3 -std=c++20 certificates/eleven-core/rooted_replay.cpp -o /tmp/rooted-replay
           /tmp/rooted-replay certificates/models.tsv ${{ matrix.interval }} | tee /tmp/replay.log
           read -r first last <<< '${{ matrix.interval }}'
-          test "$(grep -c '^result ' /tmp/replay.log)" -eq "$((last - first + 1))"
+          node certificates/eleven-core/validate_rooted_interval.mjs certificates/models.tsv certificates/eleven-core/all-165-maximal-roots-replay.json /tmp/replay.log "$first" "$last" > "$RUNNER_TEMP/root-interval.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: maximal-roots-${{ matrix.interval }}
+          path: |
+            /tmp/replay.log
+            ${{ runner.temp }}/root-interval.json
