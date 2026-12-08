@@ -1,0 +1,7 @@
+# A finite certificate for primes whose successor factors easily
+
+For the candidate integer N=k·p·q·(p−q)−1, its successor is a product of four known factors. The verifier uses a complete prime factorization of N+1, recursively certified by ordinary Lucas tests. Given D and g=a+bX, multiply in (ℤ/Nℤ)[X]/(X²−D). Check g^(N+1)=1. For each distinct prime q dividing N+1, write g^((N+1)/q)=u+vX with integer residue representatives. Check gcd(N,u−1,v)=1.
+
+These checks prove primality of N>1. For any prime divisor d of N, reduce both coordinates modulo d. The full-power test still holds, so the reduced g is invertible. The gcd tests guarantee that none of the reduced powers with a prime removed equals 1. Consequently its multiplicative order is exactly N+1. The algebra over ℤ/dℤ has d² elements, so N+1 ≤ d². If N were composite it would have a prime divisor d≤√N, a contradiction. The argument works for every D. The generator chooses D as a quadratic nonresidue to find suitable coordinates quickly when N is prime.
+
+The producer uses multiplication of coordinate pairs and right-to-left repeated squaring. The independent verifier uses 2×2 matrices and left-to-right powering, recomputes both partition tables, verifies every factorization and every recursive ordinary Lucas certificate, and checks the permitted k range. Each certified index uses an actual primality proof. A separate Lean bridge and the upstream stock checker establish formal acceptance of the submitted theorem.
