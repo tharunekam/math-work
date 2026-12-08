@@ -12,6 +12,6 @@ const T=build('ring');function findAll(n){
  const report={n,nodes:stats.nodes,cliques:seen.size,full:full.size,ambiguous:amb.size,inconsistent:0,fullPalettes:{},ambiguousRejected:0,ambiguousPalettes:{}};
  for(const P of full.values()){const r=forcePalette(P,T);if(r.rank===9||r.ratio?.some(x=>x<=0)){report.inconsistent++;continue;}if(r.rank!==8||!r.ratio)throw Error('undetermined palette');const k=r.ratio.sort((a,b)=>a-b).join();report.fullPalettes[k]=(report.fullPalettes[k]||0)+1;}
  for(const P of amb.values()){const h=new Set();for(let i=0;i<n;i++)for(let j=0;j<i;j++){const a=T[P[i]][P[j]];if(a%5===1)h.add(a);}for(const x of h){const l=linearChart(P,T,x);if(l.rank!==n-3)throw Error('underdetermined points');const r=metricChart(P,T,x,l,false);if(!r){report.ambiguousRejected++;continue;}const k=r.palette.join();report.ambiguousPalettes[k]=(report.ambiguousPalettes[k]||0)+1;}}return report;}
-const reports=[18,19,20,21].map(findAll);
-if(reports.some((r,i)=>r.cliques!==[53392,8122,778,36][i]))throw Error('chart coverage');
+const reports=[18,19,20,21,22].map(findAll);
+if(reports.some((r,i)=>r.cliques!==[53392,8122,778,36,0][i]))throw Error('chart coverage');
 console.log(JSON.stringify(reports,null,2));
