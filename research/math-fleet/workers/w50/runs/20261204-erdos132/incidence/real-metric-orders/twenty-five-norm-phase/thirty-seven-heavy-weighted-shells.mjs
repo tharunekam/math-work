@@ -27,10 +27,12 @@ function weightedShell(w,s,t){
  }
  return {s,w,C,placements,survivors};
 }
+const target=Number(process.argv[3]||37);
+if(target!==37&&target!==38)throw Error("unsupported extras");
 const coarse={},cache=new Map(),weighted=[];
 for(const line of readFileSync(process.argv[2],"utf8").trim().split(/\r?\n/)){
  const [label,tt,ss,raw]=line.split(" ");if(label!=="profile")continue;
- const t=+tt,s=+ss,w=raw.split(",").map(Number),m=w.at(-1);if(t!==37||s<9||m<20)continue;
+ const t=+tt,s=+ss,w=raw.split(",").map(Number),m=w.at(-1);if(t!==target||s<9||m<20)continue;
  const n=s+t,C=Math.floor((n*(n-1)/2-w.reduce((a,v)=>a+v*(v-1)/2,0))/(n+1));
  const key=[s,m,C].join(",");if(!cache.has(key))cache.set(key,coarseShellSupport(m,C,s));
  const r=cache.get(key),weights=[...Array(s-w.length).fill(1),...w.slice(0,-1)];
