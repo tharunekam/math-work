@@ -72,8 +72,10 @@ theorem normalized_nine_histogram (Y : Finset Plane) (six : Y.card=6) (pin : Fin
     fin_cases k <;> simp [five]
   have p : 0<(scale q:ℝ) := by cases q <;> norm_num [scale]
   have res := canonical_physical_histogram Y six pin pi absent p F raw within
-  cases q <;> norm_num [scale,levels,unitLevel,five,colour,ev_low,ev_high] at res ⊢ <;>
-    convert res using 1 <;> ring_nf
+  have values : (five q).map (fun d=>ev d/(scale q:ℝ))=levels q++[1,3] := by
+    cases q <;> norm_num [scale,levels,unitLevel,five,colour,ev_low,ev_high]
+  rw [←values,List.map_map]
+  exact res
 
 #print axioms normalized_nine_histogram
 end Erdos132.ThreeSpokeSixSlots

@@ -25,6 +25,7 @@ conditional_targets = {
     "ThreeSpokeEndpoint":"two_gap_classification", "ThreeSpokeRareBank":"subunit_cross_colour",
     "ThreeSpokeFourCell":"actual_four_cell", "ThreeSpokeDiameterCell":"actual_four_cell_diameter",
     "ThreeSpokeTwoRare":"two_rare_of_four_cell", "ThreeSpokeRichCell":"two_rare_of_rich_four",
+    "ThreeSpokeExactlyNine":"exact_nine",
 }
 sources = {}
 for base in [old, evidence]:
