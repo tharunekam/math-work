@@ -1,0 +1,9 @@
+# What follows the symbolic seventeenth low prime
+
+Ten rank-five profiles with sixteen named low primes permit q=jr−1 at the seventeenth position. Their 21 multipliers give 44 disjoint intervals. At the least q₀ in each interval the reciprocal abundance deficit is bounded below with all six repeated powers, including the binary power, bounded below by 2^96. The actual repeated powers exceed this under the registered assumptions. Larger q increase the deficit. The old directed bound keeps every tip and is augmented by the full possible path starting from the new q, charged at ceil(10^26/T)+ceil(10^26/(T−1)). Each retained strict comparison forces another low Q<T. The largest actual T is 1324069079404967807.
+
+If Q+1 uses neither q nor r, the existing prime-containing degree-five family lists every possible Q. Its tail exceeds each cutoff. If only r occurs then Q=j₂r−1 with j₂>j. If q occurs then Q=dq−1 and d≡2 modulo 3. The bound T<qr−1 precludes both, and T<r² excludes a repeated r. The code enumerates the multiples of two supported on the allowed known marks and free squarefree tips with the indicated size. It clips each closed range by the exact ordered-prime and strict-cutoff constraints. Across the 44 intervals, 262 possible named continuations contain 38 distinct names, 11 are sibling intervals and 38 are descendant intervals.
+
+The 49 two-symbol alternatives use eight distinct triples (j,m,h), Q=mr−h. Every one is inside the corresponding closed case already assigned to the independent native ten-case cofactor sieve. Membership in that sieve is an exact inclusion. Full exclusion depends on the missing native partitions actually passing. The 262 named alternatives invoke a separate one-symbol analysis.
+
+Run `node replay.cjs` to reconstruct every interval and enforce its old native containment.
