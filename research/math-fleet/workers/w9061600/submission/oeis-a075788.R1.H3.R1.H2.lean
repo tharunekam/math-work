@@ -596,7 +596,7 @@ private theorem no_two (h K : ℤ) (hK₀ : 0 ≤ K) (hK₆ : K ≤ 6)
     (e : h ^ 2 = 82 * K ^ 2 + 8 ∨ h ^ 2 = 82 * K ^ 2 - 8) : False := by
   interval_cases K <;> rcases e with e | e
   · exact no_square_mod 3 (8) h (by decide +kernel) e
-  · exact no_square_mod 5 (-8) h (by decide +kernel) (e.trans (by norm_num))
+  · exact no_square_mod 5 (-8) h (by decide +kernel) (by norm_num at e; exact e)
   · exact no_square_mod 4 (90) h (by decide +kernel) e
   · exact no_square_mod 3 (74) h (by decide +kernel) e
   · exact no_square_mod 9 (336) h (by decide +kernel) e
@@ -615,11 +615,11 @@ private theorem nine_norm (h K : ℤ) (hK₀ : 0 ≤ K) (hK₆ : K ≤ 6)
     (K = 0 ∧ h ^ 2 = 729) ∨ (K = 3 ∧ h ^ 2 = 9) := by
   interval_cases K <;> rcases e with e | e
   · exact Or.inl ⟨rfl, e⟩
-  · exfalso; exact no_square_mod 4 (-729) h (by decide +kernel) (e.trans (by norm_num))
+  · exfalso; exact no_square_mod 4 (-729) h (by decide +kernel) (by norm_num at e; exact e)
   · exfalso; exact no_square_mod 4 (811) h (by decide +kernel) e
-  · exfalso; exact no_square_mod 5 (-647) h (by decide +kernel) (e.trans (by norm_num))
+  · exfalso; exact no_square_mod 5 (-647) h (by decide +kernel) (by norm_num at e; exact e)
   · exfalso; exact no_square_mod 5 (1057) h (by decide +kernel) e
-  · exfalso; exact no_square_mod 4 (-401) h (by decide +kernel) (e.trans (by norm_num))
+  · exfalso; exact no_square_mod 4 (-401) h (by decide +kernel) (by norm_num at e; exact e)
   · exfalso; exact no_square_mod 4 (1467) h (by decide +kernel) e
   · exact Or.inr ⟨rfl, e⟩
   · exfalso; exact no_square_mod 11 (2041) h (by decide +kernel) e
@@ -964,7 +964,8 @@ private theorem reduce_abs (a b : ℤ) (hb : b ≠ 0)
   have bp : 1 ≤ |b| := by have := abs_pos.mpr hb; omega
   have bn : 1 ≤ |b| * |b| := by nlinarith [mul_self_le_mul_self (show (0:ℤ) ≤ 1 by decide) bp]
   have hab : -1 ≤ |a| ^2-82 * |b| ^2 ∧ |a| ^2-82 * |b| ^2 ≤ 1 := by
-    simpa only [sq_abs, sq, mul_assoc] using hn
+    simp only [sq_abs]
+    simpa only [sq, mul_assoc] using hn
   have low : 8 * |b| < |a| := by
     by_contra! h
     have hs := mul_self_le_mul_self (abs_nonneg a) h
