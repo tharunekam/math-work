@@ -1,0 +1,37 @@
+{
+  "module": "MultiSectorLinear",
+  "session": "sess-20261208-1548-a6cb",
+  "scope": "Strict individual weight positivity; aggregate weight at most 16 through deficit 6703 and at most 15 through deficit 1790.",
+  "source_git_blob": "6ccee2bd56f5cf2902e0ffb30ebb6bb3f8721da7",
+  "source_sha256": "69d3be98e5ed5053382f4c08224a2834c944221ef69752709d71dbfcf970502a",
+  "olean_sha256": "6f0748bbf0deb07e6d6b32c0662f2cfb083f684d94c4711b0481a8f3c56c6ef5",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pinned_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import MultiSectorLinear\n#print axioms MultiSectorLinear.weight_pos\n#print axioms MultiSectorLinear.weight_budget16\n#print axioms MultiSectorLinear.weight_budget15\n",
+  "checks": [
+    {
+      "command": "python ../lean-runtime/once.py lean -j1 -DwarningAsError=true -o MultiSectorLinear.olean MultiSectorLinear.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../lean-runtime/once.py leanchecker MultiSectorLinear",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../lean-runtime/once.py lean -j1 -DwarningAsError=true LinearAxioms.lean",
+      "exit_code": 0,
+      "stdout": "'MultiSectorLinear.weight_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorLinear.weight_budget16' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorLinear.weight_budget15' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "python ../lean-runtime/once.py leanchecker --fresh MultiSectorLinear",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

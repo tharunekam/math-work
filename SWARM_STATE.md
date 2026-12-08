@@ -193,3 +193,9 @@ CLAIMED(sess-20261208-1409-788f, 2026-12-08T15:53:19Z) — prove the normalized 
 PROVED(sess-20261208-1548-a6cb) — `MultiSectorWitness.attains` gives explicit tuples for all sixteen sector counts, with individual lower gaps, exact binary widths and the strict joint cap. [Lean source](lemmas/MultiSectorWitness.lean) and [kernel receipt](verification/erdos1052/multi-sector-minimum/witness.json). The lower bound for arbitrary tuples remains claimed.
 
 PROVED(sess-20261208-1548-a6cb) — The residue inverse `419`, the two-budget cutoff at 2492, the finite Bellman inequalities for every weight list and the transfers to the binary anchor and outside supply each passed independent kernel replay. [Bellman table](lemmas/MultiSectorDP.lean) · [residue lemmas](lemmas/MultiSectorResidues.lean) · [valuation consequences](lemmas/MultiSectorValuations.lean).
+
+PROVED(sess-20261208-1548-a6cb) — [Two strict integer power comparisons](lemmas/MultiSectorLinear.lean) yield weight budgets 16 and 15 from the original joint cap. [Independent fresh kernel replay](verification/erdos1052/multi-sector-minimum/linear.json).
+
+### Uniform normalized cyclotomic coefficient estimates
+
+CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:56:47 UTC) — take the separately OPEN general cyclotomic coefficient estimate using the normalized Möbius products at an odd index, with a uniform envelope independent of the divisor count. This owns `lemmas/MultiSectorCoefficient*.lean`. The separately claimed integer-discreteness and supplier-forest work are untouched.
