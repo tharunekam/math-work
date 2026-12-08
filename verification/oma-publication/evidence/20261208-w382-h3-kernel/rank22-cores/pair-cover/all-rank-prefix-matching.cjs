@@ -42,17 +42,21 @@ function makeFastMatcher() {
   }
 }
 
-const capacities = [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,17,17,18,18,18,19,20,20,20,21,21,21,22,22,22,23,23,24];
-const check = makeFastMatcher();
-const results = [];
-for (const [rank,goal] of [[23,17],[22,18],[21,19]]) {
-  const buckets = {};
-  let uncovered=0;
-  const traversal = fastEnumerateHalf(45,rank,capacities,word => {
-    const needed = check(word,goal);
-    if (needed < 0) uncovered++;
-    else buckets[needed] = (buckets[needed] || 0) + 1;
-  });
-  results.push({rank,goal,seen:traversal.count,uncovered,buckets});
+module.exports = {makeFastMatcher};
+
+if (require.main === module) {
+  const capacities = [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,17,17,18,18,18,19,20,20,20,21,21,21,22,22,22,23,23,24];
+  const check = makeFastMatcher();
+  const results = [];
+  for (const [rank,goal] of [[23,17],[22,18],[21,19]]) {
+    const buckets = {};
+    let uncovered=0;
+    const traversal = fastEnumerateHalf(45,rank,capacities,word => {
+      const needed = check(word,goal);
+      if (needed < 0) uncovered++;
+      else buckets[needed] = (buckets[needed] || 0) + 1;
+    });
+    results.push({rank,goal,seen:traversal.count,uncovered,buckets});
+  }
+  console.log(JSON.stringify(results,null,2));
 }
-console.log(JSON.stringify(results,null,2));
