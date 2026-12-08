@@ -55,4 +55,56 @@ function verifyPrimeStages() {
   return records;
 }
 
-console.log(JSON.stringify({ ...verifyPowerScales(), primeStages: verifyPrimeStages() }, null, 2));
+function verifyPrescribedPrefixes() {
+  const p = 37, q = p - 1;
+  let generator = 2;
+  function residues(g) {
+    const values = [];
+    let x = 1;
+    for (let i = 0; i < q; i++) {
+      values.push(x);
+      x = x * g % p;
+    }
+    return values;
+  }
+  while (new Set(residues(generator)).size !== q) generator++;
+  const powers = residues(generator);
+  const block = powers.map((v, i) => {
+    let x = i;
+    while (x % p !== v) x += q;
+    return x;
+  });
+  const sidon = points => {
+    const sums = new Set();
+    for (let i=0; i<points.length; i++) for (let j=0; j<=i; j++) {
+      const v = points[i]+points[j];
+      if (sums.has(v)) return false;
+      sums.add(v);
+    }
+    return true;
+  };
+  assert(sidon(block), "prime block");
+  let cases = 0;
+  for (let B = 0; B <= 12; B++) for (let mask = 0; mask < 2**B; mask++) {
+    const P = Array.from({length:B}, (_,i)=>i+1).filter(x=>mask>>(x-1)&1);
+    if (!sidon(P)) continue;
+    const forbidden = new Set();
+    for (const x of P) for (const y of P) if (x<y) forbidden.add(y-x);
+    const L = 2*B + p*p + 1;
+    const remove = new Set();
+    for (const x of block) for (const y of block) if (x<y && forbidden.has(y-x)) remove.add(y);
+    const high = block.filter(x=>!remove.has(x)).slice(0,16-P.length).map(x=>L+x);
+    const all = P.concat(high);
+    assert(all.length===16 && sidon(all), "exact calibrated mass");
+    assert(all.filter(x=>x<=B).join(",")===P.join(","), "fixed initial membership");
+    const t = 1n << BigInt(4+B+P.length), m = BigInt(P.length);
+    assert(m<=t && BigInt(B)<=t && m*(m-1n)/2n<=t**4n, "loss budget");
+    assert(2n*BigInt(B) + 72n*t**8n + 1n <= 128n*t**14n, "first stage radius");
+    cases++;
+  }
+  return { cases, prime: p, primitiveRoot: generator, finalCardinality: 16 };
+}
+
+console.log(JSON.stringify({ ...verifyPowerScales(), primeStages: verifyPrimeStages(),
+  prescribedPrefixes: verifyPrescribedPrefixes() }, null, 2));
+
