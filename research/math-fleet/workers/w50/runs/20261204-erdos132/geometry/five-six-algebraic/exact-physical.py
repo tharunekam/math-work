@@ -22,7 +22,8 @@ def exact_points(m,J,u,v,ids):
     @cache
     def char(i,j):return ((u if i>=0 else inv(u))**abs(i)*(v if j>=0 else inv(v))**abs(j))%J
     Pn=[(char(i,j),char(-i,-j)) for i,j in B['pins']];H=[2-char(i,j)-char(-i,-j) for i,j in B['H']];tok=lambda z:str(z)
-    Hset={tok(z) for z in H};assert len(Hset)==6 and '0' not in Hset
+    Hset={tok(z) for z in H}
+    if len(Hset)<6 or '0' in Hset:return {'inadmissibleHost':True,'unresolved':0,'reachesThreshold':0,'fixedPaletteGrades':[]}
     def dist(a,b):return mul(a[0]-b[0],a[1]-b[1])
     rk=lambda pt:(tok(pt[0]),tok(pt[1]))
     pts={};invalid=0
