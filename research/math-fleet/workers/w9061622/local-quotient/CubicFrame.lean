@@ -22,14 +22,11 @@ structure CubicFrame (E : V → V → Prop) (core : Fin 4 → V) where
 private def side (i : Fin 4) : Fin 2 := ⟨i.val % 2, Nat.mod_lt _ (by decide)⟩
 private def first (p : Fin 2) : Fin 4 := ⟨p.val, by omega⟩
 private def second (p : Fin 2) : Fin 4 := ⟨p.val + 2, by omega⟩
-private def other (i : Fin 4) : Fin 4 := ⟨(i.val+2)%4, Nat.mod_lt _ (by decide)⟩
 
 private theorem pair_members : ∀ (p : Fin 2) (i : Fin 4),
     side i = p ↔ i = first p ∨ i = second p := by decide
 private theorem pair_facts : ∀ p : Fin 2, first p ≠ second p ∧
     side (first p) = p ∧ side (second p) = p := by decide
-private theorem other_facts : ∀ i : Fin 4, other i ≠ i ∧ side (other i) = side i ∧
-    (∀ j, side j = side i → j ≠ i → j = other i) := by decide
 private theorem mates_injective : ∀ i j : Fin 4, mate i = mate j → i = j := by decide
 
 private theorem same_side_of_neighbor (hc : Injective core) (hl : wholeLeave E core)
@@ -56,7 +53,12 @@ private theorem third_neighbor {v a b : V} (d : degreeThree E v)
   obtain ⟨i, j, k, hij, hik, hjk, spec⟩ := d
   have pick : ∃ s, s ≠ a ∧ s ≠ b ∧ (s = i ∨ s = j ∨ s = k) := by
     rcases (spec a).mp ha with ea | ea | ea <;> rcases (spec b).mp hb with eb | eb | eb <;>
-      subst a <;> subst b <;> first | contradiction | exact ⟨i, by assumption, by assumption, Or.inl rfl⟩ | exact ⟨j, by grind, by grind, Or.inr (Or.inl rfl)⟩ | exact ⟨k, by grind, by grind, Or.inr (Or.inr rfl)⟩
+      subst a <;> subst b
+    all_goals first
+      | contradiction
+      | exact ⟨i, by assumption, by assumption, Or.inl rfl⟩
+      | exact ⟨j, by grind, by grind, Or.inr (Or.inl rfl)⟩
+      | exact ⟨k, by grind, by grind, Or.inr (Or.inr rfl)⟩
   obtain ⟨s, hsa, hsb, hs⟩ := pick
   refine ⟨s, hsa, hsb, ?_⟩
   have ea := (spec a).mp ha
@@ -112,7 +114,7 @@ theorem frame_exists (hc : Injective core) (hl : wholeLeave E core)
   have Sspec (i : Fin 4) := Classical.choose_spec (three i)
   change ∀ i, S i ≠ core (mate i) ∧ S i ≠ H (side i) ∧
     ∀ x, E (core i) x ↔ x = core (mate i) ∨ x = H (side i) ∨ x = S i at Sspec
-  have Sedge (i : Fin 4) : E (core i) (S i) := (Sspec i).2.2 _ |>.mpr (Or.inr (Or.inr rfl))
+  have Sedge (i : Fin 4) : E (core i) (S i) := ((Sspec i).2.2 _).mpr (Or.inr (Or.inr rfl))
   have Sout (i k : Fin 4) : S i ≠ core k := by
     intro e
     have se := Sedge i

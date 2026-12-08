@@ -34,12 +34,13 @@ private theorem uniqueBits : ∀ a b c : Bool,
     ¬ (a = true ∧ c = true) → ¬ (b = true ∧ c = true) →
     a.toNat + b.toNat + c.toNat = 1 := by decide
 
-/-- Graph-level bridge from the exact cubic frame to the row constraints and
-the unique possible additional vertex of the whole host. -/
-theorem outside_unique (F : CubicFrame E core) (hl : wholeLeave E core)
-    (loopless : ∀ v, ¬ E v v) (symm : ∀ v w, E v w → E w v) (square : SquareFree E)
-    (u v : V) (uc : ∀ i, u ≠ core i) (ub : ∀ b, u ≠ F.boundary b)
-    (vc : ∀ i, v ≠ core i) (vb : ∀ b, v ≠ F.boundary b) : u = v := by
+/-- Every edge among the six boundary vertices, and every edge from a
+vertex beyond the frame to that boundary, agrees with the explicit model. -/
+theorem frame_edge_shape (F : CubicFrame E core) (hl : wholeLeave E core)
+    (loopless : ∀ v, ¬ E v v) (symm : ∀ v w, E v w → E w v) (square : SquareFree E) :
+    (∀ b d, E (F.boundary b) (F.boundary d) ↔ entry (cycleRow b) d = true) ∧
+    (∀ x, (∀ i, x ≠ core i) → (∀ b, x ≠ F.boundary b) →
+      ∀ d : Fin 6, E x (F.boundary d) ↔ d.val < 2) := by
   classical
   let bits (x : V) (b : Fin 6) := decide (E x (F.boundary b))
   let row (x : V) := encode (bits x)
@@ -119,15 +120,29 @@ theorem outside_unique (F : CubicFrame E core) (hl : wholeLeave E core)
         ((rowSpec _ _).mp ha) ((rowSpec _ _).mp (show entry (boundaryRow 1) 3 = true by rw [shape]; decide))
         ((rowSpec _ _).mp hb) ((rowSpec _ _).mp (show entry (boundaryRow 1) 5 = true by rw [shape]; decide))
       exact (show (3 : Fin 6) ≠ 5 by decide) (F.injective h35)
-  have ru := extraShape u uc ub
-  have rv := extraShape v vc vb
+  constructor
+  · intro b d
+    exact ((rowSpec _ _).symm.trans (show entry (boundaryRow b) d = true ↔ _ by rw [shape]))
+  · intro x oc ob d
+    have extraBits : ∀ b : Fin 6, entry 3 b = true ↔ b.val < 2 := by decide
+    rw [← rowSpec, extraShape x oc ob]
+    exact extraBits d
+
+/-- At most one host vertex lies outside both the cycle and its boundary. -/
+theorem outside_unique (F : CubicFrame E core) (hl : wholeLeave E core)
+    (loopless : ∀ v, ¬ E v v) (symm : ∀ v w, E v w → E w v) (square : SquareFree E)
+    (u v : V) (uc : ∀ i, u ≠ core i) (ub : ∀ b, u ≠ F.boundary b)
+    (vc : ∀ i, v ≠ core i) (vb : ∀ b, v ≠ F.boundary b) : u = v := by
+  have extra := (frame_edge_shape F hl loopless symm square).2
   have hubsDistinct : F.boundary 0 ≠ F.boundary 1 := fun e => (show (0 : Fin 6) ≠ 1 by decide) (F.injective e)
   apply square (F.boundary 0) (F.boundary 1) u v hubsDistinct
-  · exact symm _ _ ((rowSpec _ _).mp (show entry (row u) 0 = true by rw [ru]; decide))
-  · exact symm _ _ ((rowSpec _ _).mp (show entry (row u) 1 = true by rw [ru]; decide))
-  · exact symm _ _ ((rowSpec _ _).mp (show entry (row v) 0 = true by rw [rv]; decide))
-  · exact symm _ _ ((rowSpec _ _).mp (show entry (row v) 1 = true by rw [rv]; decide))
+  · exact symm _ _ ((extra u uc ub 0).mpr (by decide))
+  · exact symm _ _ ((extra u uc ub 1).mpr (by decide))
+  · exact symm _ _ ((extra v vc vb 0).mpr (by decide))
+  · exact symm _ _ ((extra v vc vb 1).mpr (by decide))
 
 end Erdos552.HostCubic
 
 #print axioms Erdos552.HostCubic.outside_unique
+
+#print axioms Erdos552.HostCubic.frame_edge_shape
