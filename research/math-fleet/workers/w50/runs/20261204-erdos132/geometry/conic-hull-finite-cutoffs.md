@@ -1,0 +1,17 @@
+# Explicit finite search ranges when the hull lies on a conic
+
+Let A have n≥5 sites, h extreme hull vertices and only one rare length. The preceding first-layer estimate gives 9(n+1)<59h. The following consequences apply when the hull, not necessarily A itself, lies on the indicated curve. The general cutoff for arbitrary real sets has 648,342 digits; these family bounds use only the individual circle/conic inputs from that argument.
+
+**Noncircular conic with no line or circle component.** The total number J of realized distances satisfies 2J≤n. Indeed, the J−1 abundant lengths each cost n+1 pairs and even the rare length costs one: 2((J−1)(n+1)+1)≤n(n−1) simplifies to 2J≤n. The h hull vertices realize at most J lengths. For the zero set of a real planar quadratic whose zero set contains no whole affine line or positive-radius circle, the proved bound `Erdos132.conicBound` gives h⁴≤(16·758³)J³. Consequently
+```
+     n < (16·758³)·59⁴ / (8·9⁴)
+       = 84437554391165312 / 52488
+       = 1608702072686 + 22544/52488.
+```
+Every such hull has at least two rare lengths for **n≥1,608,702,072,687**. Nondegenerate real parabolic, hyperbolic and noncircular elliptic hulls are included. The strictly convex hull bound is the [uncovered-site reduction](https://github.com/tharunekam/math-work/commit/ac32af92b1954b073154cd993ff4620dfeb53ac7).
+
+**Circular hull.** If all h outer vertices lie on a positive-radius circle, each hull d or e distance now has at most h unordered pairs because a pin on the circle has at most two partners at any fixed positive radius. The density calculation improves to m_e≤h+2h+(h+u)+(2a−j)≤3h+2a+t−1≤6h−1, where a≤h are diameter-active vertices, t≤h counts hull d-pairs, u counts uncovered noncorners and j counts extra d contacts. Thus n<6h. The proved density input `Erdos132.TwoBridge.circleBound 6 1` forces 6h≤n for n≥3840³·6¹⁰+24=**3,423,782,572,130,304,024**. This gives a separate finite bound for arbitrary cyclic hulls, including all regular polygons with arbitrary additional sites inside. If n is below the number required to define e it automatically satisfies the numerical bound.
+
+**Degenerate conics.** A hull contained in the union of two affine lines has at most four extreme vertices: at most two per line. It is therefore already covered at every size by the [triangle](https://github.com/tharunekam/math-work/commit/ef09b011a8fe1574fdf48ca8b494263faa817af7) and [quadrilateral](https://github.com/tharunekam/math-work/commit/76ad2c4885bad279c5fa4afe21d558f857030796) theorems, or is collinear. A nonzero real quadratic with a line in its zero set is divisible by that line's affine equation after choosing aligned coordinates. If it vanishes on a positive-radius circle its degree-two Fourier coefficients on that circle make it a multiple of the circle equation, as the constant and first- and second-order trigonometric modes are independent. This covers the exceptional geometries of the conic input.
+
+The individual quantitative conic and circle inputs are in the already stock-checked [Factory proof](https://github.com/lefttosolve2/open-math-agents/pull/167694) (source blob d9de9f9f9638b8a56d9d032dafe6e0d455c07161). The full hull-density geometry leading to these two displayed bounds is an ordinary proof, distinct from the [native global cutoff receipt](https://github.com/tharunekam/math-work/commit/a566e2065639c680b31fd4b72e0dd3dbc653a16a).
