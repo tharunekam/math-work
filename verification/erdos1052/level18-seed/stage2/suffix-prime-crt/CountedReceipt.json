@@ -1,0 +1,63 @@
+{
+  "session": "sess-20261208-1407-e5e9",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "SeedSuffixCubic": "ee53e4f8e7333461004c2697f4cf0e3e8a0316b1b20dd09f34f02ebcc7504efc",
+    "SeedCubic5001": "f16754aa7efc36e9f97ca69026b369dfb4c7aeb40926643dc41237fe20ee4691"
+  },
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SeedSuffixCubic.olean",
+        "SeedSuffixCubic.lean"
+      ],
+      "started_utc": "2026-12-08T15:05:03+00:00",
+      "seconds": 87.2,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SeedCubic5001.olean",
+        "SeedCubic5001.lean"
+      ],
+      "started_utc": "2026-12-08T15:09:27+00:00",
+      "seconds": 224.58,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "CountedAudit.lean"
+      ],
+      "started_utc": "2026-12-08T15:13:12+00:00",
+      "seconds": 22.94,
+      "exit": 0,
+      "stdout": "'SeedSuffixCubic.counted_run' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedSuffixCubic.from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedCubic5001.from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedCubic5001.ordinary_maximum' does not depend on any axioms\n'SeedCubic5001.large_maximum' does not depend on any axioms\n'SeedCubic5001.triple' depends on axioms: [propext, Quot.sound]\n'SeedCubic5001.triple_large' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedSuffixCubic"
+      ],
+      "started_utc": "2026-12-08T15:13:35+00:00",
+      "seconds": 20.05,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

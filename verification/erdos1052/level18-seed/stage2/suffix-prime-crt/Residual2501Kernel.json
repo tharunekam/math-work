@@ -1,0 +1,33 @@
+{
+  "session": "sess-20261208-1407-e5e9",
+  "utc": "2026-12-08T15:01:02.235246+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "98547774630a0e8f6b5ec38289d9e0aa857119a50414d3e45ea674be4ddd6337",
+  "olean_sha256": "bf67ed8949ae0c2875f849522ab0dd4197769c8e94823874f9cdf0ef3b84bfe0",
+  "audit": "import SeedResidual2501\n#print axioms SeedResidual2501.gcd_one\n#print axioms SeedResidual2501.bound\n",
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SeedResidual2501Audit.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.4,
+      "stdout": "'SeedResidual2501.gcd_one' depends on axioms: [propext, Quot.sound]\n'SeedResidual2501.bound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "SeedResidual2501"
+      ],
+      "exit": 0,
+      "seconds": 778.02,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
