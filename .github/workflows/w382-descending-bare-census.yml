@@ -1,0 +1,45 @@
+name: Complete the descending Erdős 142 physical suffix census
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths: ['.github/workflows/w382-descending-bare-census.yml']
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Check out the audited numerical engine
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 848f28f6358b797787f7cc0e85cf0e921499e703
+          persist-credentials: false
+          sparse-checkout: 'research/math-fleet/workers/w382/finset-package/population21-repair'
+      - name: Classify every rank-10 suffix
+        run: python3 research/math-fleet/workers/w382/finset-package/population21-repair/windows/bare-census/replay.py --from-rank 10 --through 10 --write results-10
+      - name: Preserve rank 10 for independent replay
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-bare-rank-10
+          path: results-10/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Classify every rank-9 suffix
+        run: python3 research/math-fleet/workers/w382/finset-package/population21-repair/windows/bare-census/replay.py --from-rank 9 --through 9 --write results-9
+      - name: Preserve rank 9 for independent replay
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-bare-rank-9
+          path: results-9/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Classify every rank-8 suffix
+        run: python3 research/math-fleet/workers/w382/finset-package/population21-repair/windows/bare-census/replay.py --from-rank 8 --through 8 --write results-8
+      - name: Preserve rank 8 for independent replay
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-bare-rank-8
+          path: results-8/
+          if-no-files-found: error
+          retention-days: 90
