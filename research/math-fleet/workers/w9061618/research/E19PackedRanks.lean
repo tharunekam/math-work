@@ -1,4 +1,4 @@
-import E19Packed
+import E19FastPacked
 
 /-! Original checked color data for classified support-12 configurations with eight and nine large blocks. -/
 namespace E19Packed
@@ -40,7 +40,8 @@ def rank8part0 : List (List Nat × Nat) := [
   ([131,276,1064,584,560,1104,2144,3968],0x38672014ba95685a772a85958946765439820737082306404321511)
 ]
 
-theorem rank8part0_checked : rank8part0.all (good 13) = true := by decide +kernel
+theorem rank8part0_checked : rank8part0.all (good 13) = true :=
+  Fast.all_good 13 rank8part0 (by decide +kernel)
 #print axioms rank8part0_checked
 
 def rank8part1 : List (List Nat × Nat) := [
@@ -78,7 +79,8 @@ def rank8part1 : List (List Nat × Nat) := [
   ([131,324,2072,1096,592,1168,2272,3840],0xb3640c219578a358197a714897683b1635a059437648a00601534222)
 ]
 
-theorem rank8part1_checked : rank8part1.all (good 13) = true := by decide +kernel
+theorem rank8part1_checked : rank8part1.all (good 13) = true :=
+  Fast.all_good 13 rank8part1 (by decide +kernel)
 #print axioms rank8part1_checked
 
 def rank8part2 : List (List Nat × Nat) := [
@@ -116,7 +118,8 @@ def rank8part2 : List (List Nat × Nat) := [
   ([7,56,1104,656,608,1184,2240,3840],0x47ab2091638567a9531b6954b78516472a76403876a345a229801523401)
 ]
 
-theorem rank8part2_checked : rank8part2.all (good 13) = true := by decide +kernel
+theorem rank8part2_checked : rank8part2.all (good 13) = true :=
+  Fast.all_good 13 rank8part2 (by decide +kernel)
 #print axioms rank8part2_checked
 
 def rank8part3 : List (List Nat × Nat) := [
@@ -154,7 +157,8 @@ def rank8part3 : List (List Nat × Nat) := [
   ([35,292,2072,1096,592,1168,2272,3840],0x29810b5a64375a34a72735194348765864a758793160218901523420)
 ]
 
-theorem rank8part3_checked : rank8part3.all (good 13) = true := by decide +kernel
+theorem rank8part3_checked : rank8part3.all (good 13) = true :=
+  Fast.all_good 13 rank8part3 (by decide +kernel)
 #print axioms rank8part3_checked
 
 def rank8part4 : List (List Nat × Nat) := [
@@ -192,7 +196,8 @@ def rank8part4 : List (List Nat × Nat) := [
   ([7,44,2072,1096,592,1168,2272,3840],0x7b139650a24849a96524675892541897668053a08377642301324501)
 ]
 
-theorem rank8part4_checked : rank8part4.all (good 13) = true := by decide +kernel
+theorem rank8part4_checked : rank8part4.all (good 13) = true :=
+  Fast.all_good 13 rank8part4 (by decide +kernel)
 #print axioms rank8part4_checked
 
 def rank8part5 : List (List Nat × Nat) := [
@@ -230,7 +235,8 @@ def rank8part5 : List (List Nat × Nat) := [
   ([13,70,2072,648,592,1168,2272,3840],0xb429a081735693256381a56a137a8614550789024737649801234520)
 ]
 
-theorem rank8part5_checked : rank8part5.all (good 13) = true := by decide +kernel
+theorem rank8part5_checked : rank8part5.all (good 13) = true :=
+  Fast.all_good 13 rank8part5 (by decide +kernel)
 #print axioms rank8part5_checked
 
 def rank8part6 : List (List Nat × Nat) := [
@@ -268,7 +274,8 @@ def rank8part6 : List (List Nat × Nat) := [
   ([137,194,324,304,584,1104,2144,3968],0xb729806a43158643212b59416a856a93a6807375909087405432121)
 ]
 
-theorem rank8part6_checked : rank8part6.all (good 13) = true := by decide +kernel
+theorem rank8part6_checked : rank8part6.all (good 13) = true :=
+  Fast.all_good 13 rank8part6 (by decide +kernel)
 #print axioms rank8part6_checked
 
 def rank8part7 : List (List Nat × Nat) := [
@@ -306,7 +313,8 @@ def rank8part7 : List (List Nat × Nat) := [
   ([1041,74,44,50,84,152,2272,3840],0x2a984b5013767654385732673a68152364279156a9a8487001543021)
 ]
 
-theorem rank8part7_checked : rank8part7.all (good 13) = true := by decide +kernel
+theorem rank8part7_checked : rank8part7.all (good 13) = true :=
+  Fast.all_good 13 rank8part7 (by decide +kernel)
 #print axioms rank8part7_checked
 
 def rank8part8 : List (List Nat × Nat) := [
@@ -344,7 +352,8 @@ def rank8part8 : List (List Nat × Nat) := [
   ([261,1034,642,524,1156,2184,240,3840],0x856241ab0793539476261a4b3968743556937182476828a000235141)
 ]
 
-theorem rank8part8_checked : rank8part8.all (good 13) = true := by decide +kernel
+theorem rank8part8_checked : rank8part8.all (good 13) = true :=
+  Fast.all_good 13 rank8part8 (by decide +kernel)
 #print axioms rank8part8_checked
 
 def rank8part9 : List (List Nat × Nat) := [
@@ -382,7 +391,8 @@ def rank8part9 : List (List Nat × Nat) := [
   ([35,140,84,56,1096,1168,2272,3840],0x25a9b0361847567a94176295736817ba84265045391a983001320452)
 ]
 
-theorem rank8part9_checked : rank8part9.all (good 13) = true := by decide +kernel
+theorem rank8part9_checked : rank8part9.all (good 13) = true :=
+  Fast.all_good 13 rank8part9 (by decide +kernel)
 #print axioms rank8part9_checked
 
 def rank8part10 : List (List Nat × Nat) := [
@@ -420,7 +430,8 @@ def rank8part10 : List (List Nat × Nat) := [
   ([37,25,22,42,67,140,240,3840],0x432198ba765053219768251684796a43589774956382432900113245)
 ]
 
-theorem rank8part10_checked : rank8part10.all (good 13) = true := by decide +kernel
+theorem rank8part10_checked : rank8part10.all (good 13) = true :=
+  Fast.all_good 13 rank8part10 (by decide +kernel)
 #print axioms rank8part10_checked
 
 def rank8part11 : List (List Nat × Nat) := [
@@ -441,7 +452,8 @@ def rank8part11 : List (List Nat × Nat) := [
   ([22,1027,133,138,1036,1168,2272,3840],0x4b09a2351867382a9657a49368263a82574497151692876010245130)
 ]
 
-theorem rank8part11_checked : rank8part11.all (good 13) = true := by decide +kernel
+theorem rank8part11_checked : rank8part11.all (good 13) = true :=
+  Fast.all_good 13 rank8part11 (by decide +kernel)
 #print axioms rank8part11_checked
 
 def rank9part0 : List (List Nat × Nat) := [
@@ -479,7 +491,8 @@ def rank9part0 : List (List Nat × Nat) := [
   ([2051,2068,1048,800,704,1184,1344,2432,3584],0x498b36072a157655a76a7423706149856251398984738a63429324105010)
 ]
 
-theorem rank9part0_checked : rank9part0.all (good 13) = true := by decide +kernel
+theorem rank9part0_checked : rank9part0.all (good 13) = true :=
+  Fast.all_good 13 rank9part0 (by decide +kernel)
 #print axioms rank9part0_checked
 
 def rank9part1 : List (List Nat × Nat) := [
@@ -517,7 +530,8 @@ def rank9part1 : List (List Nat × Nat) := [
   ([21,518,296,656,608,1104,1184,2240,3840],0xa3c9675b2418469b5276a56445278a0397a0690876835430012435121)
 ]
 
-theorem rank9part1_checked : rank9part1.all (good 13) = true := by decide +kernel
+theorem rank9part1_checked : rank9part1.all (good 13) = true :=
+  Fast.all_good 13 rank9part1 (by decide +kernel)
 #print axioms rank9part1_checked
 
 def rank9part2 : List (List Nat × Nat) := [
@@ -555,7 +569,8 @@ def rank9part2 : List (List Nat × Nat) := [
   ([37,522,2060,656,1104,608,1184,2240,3840],0x76ba13890524385a49b369b26538979076876007464a2538042513211)
 ]
 
-theorem rank9part2_checked : rank9part2.all (good 13) = true := by decide +kernel
+theorem rank9part2_checked : rank9part2.all (good 13) = true :=
+  Fast.all_good 13 rank9part2 (by decide +kernel)
 #print axioms rank9part2_checked
 
 def rank9part3 : List (List Nat × Nat) := [
@@ -593,7 +608,8 @@ def rank9part3 : List (List Nat × Nat) := [
   ([133,518,2088,1104,656,608,1184,2240,3840],0x3b4518620a7986a27298657396482126a906073a94575834054231110)
 ]
 
-theorem rank9part3_checked : rank9part3.all (good 13) = true := by decide +kernel
+theorem rank9part3_checked : rank9part3.all (good 13) = true :=
+  Fast.all_good 13 rank9part3 (by decide +kernel)
 #print axioms rank9part3_checked
 
 def rank9part4 : List (List Nat × Nat) := [
@@ -631,7 +647,8 @@ def rank9part4 : List (List Nat × Nat) := [
   ([1027,2084,392,1104,656,608,1184,2240,3840],0xa493b706812517636553a767594a6794a309a56370809284053142121)
 ]
 
-theorem rank9part4_checked : rank9part4.all (good 13) = true := by decide +kernel
+theorem rank9part4_checked : rank9part4.all (good 13) = true :=
+  Fast.all_good 13 rank9part4 (by decide +kernel)
 #print axioms rank9part4_checked
 
 def rank9part5 : List (List Nat × Nat) := [
@@ -669,7 +686,8 @@ def rank9part5 : List (List Nat × Nat) := [
   ([521,1154,100,148,88,168,2096,2240,3840],0x5a41672b89307a8457692373658938496572a6908273a465023540111)
 ]
 
-theorem rank9part5_checked : rank9part5.all (good 13) = true := by decide +kernel
+theorem rank9part5_checked : rank9part5.all (good 13) = true :=
+  Fast.all_good 13 rank9part5 (by decide +kernel)
 #print axioms rank9part5_checked
 
 def rank9part6 : List (List Nat × Nat) := [
@@ -707,7 +725,8 @@ def rank9part6 : List (List Nat × Nat) := [
   ([1027,524,152,104,1104,1184,2096,2240,3840],0x29b16758403a79a88a4a93729876325458069b8267096543014350211)
 ]
 
-theorem rank9part6_checked : rank9part6.all (good 13) = true := by decide +kernel
+theorem rank9part6_checked : rank9part6.all (good 13) = true :=
+  Fast.all_good 13 rank9part6 (by decide +kernel)
 #print axioms rank9part6_checked
 
 def rank9part7 : List (List Nat × Nat) := [
@@ -745,7 +764,8 @@ def rank9part7 : List (List Nat × Nat) := [
   ([133,1030,648,1104,2096,608,1184,2240,3840],0x8473b10a2659a42765b2a828657a9167093a578293048436053412110)
 ]
 
-theorem rank9part7_checked : rank9part7.all (good 13) = true := by decide +kernel
+theorem rank9part7_checked : rank9part7.all (good 13) = true :=
+  Fast.all_good 13 rank9part7 (by decide +kernel)
 #print axioms rank9part7_checked
 
 def rank9part8 : List (List Nat × Nat) := [
@@ -783,7 +803,8 @@ def rank9part8 : List (List Nat × Nat) := [
   ([131,292,336,584,392,656,1184,2240,3840],0x36941b5a80276742a1485a93735a65697363084651997248052431210)
 ]
 
-theorem rank9part8_checked : rank9part8.all (good 13) = true := by decide +kernel
+theorem rank9part8_checked : rank9part8.all (good 13) = true :=
+  Fast.all_good 13 rank9part8 (by decide +kernel)
 #print axioms rank9part8_checked
 
 def rank9part9 : List (List Nat × Nat) := [
@@ -821,7 +842,8 @@ def rank9part9 : List (List Nat × Nat) := [
   ([37,1030,392,1104,656,608,1184,2240,3840],0x9b8a07512634287a413a64a323457976548066a803979582034125110)
 ]
 
-theorem rank9part9_checked : rank9part9.all (good 13) = true := by decide +kernel
+theorem rank9part9_checked : rank9part9.all (good 13) = true :=
+  Fast.all_good 13 rank9part9 (by decide +kernel)
 #print axioms rank9part9_checked
 
 def rank9part10 : List (List Nat × Nat) := [
@@ -859,7 +881,8 @@ def rank9part10 : List (List Nat × Nat) := [
   ([21,42,140,1104,608,656,1184,2240,3840],0x18b2a039457646789293a462376473195819876506a58340035412021)
 ]
 
-theorem rank9part10_checked : rank9part10.all (good 13) = true := by decide +kernel
+theorem rank9part10_checked : rank9part10.all (good 13) = true :=
+  Fast.all_good 13 rank9part10 (by decide +kernel)
 #print axioms rank9part10_checked
 
 def rank9part11 : List (List Nat × Nat) := [
@@ -897,7 +920,8 @@ def rank9part11 : List (List Nat × Nat) := [
   ([19,644,104,152,2096,1104,1184,2240,3840],0x938156b24a07824a57a97462354839765276520098396384032450111)
 ]
 
-theorem rank9part11_checked : rank9part11.all (good 13) = true := by decide +kernel
+theorem rank9part11_checked : rank9part11.all (good 13) = true :=
+  Fast.all_good 13 rank9part11 (by decide +kernel)
 #print axioms rank9part11_checked
 
 def rank9part12 : List (List Nat × Nat) := [
@@ -935,7 +959,8 @@ def rank9part12 : List (List Nat × Nat) := [
   ([7,42,524,656,1104,608,1184,2240,3840],0xab430679521856738236916562b8495a857398471a907346014352120)
 ]
 
-theorem rank9part12_checked : rank9part12.all (good 13) = true := by decide +kernel
+theorem rank9part12_checked : rank9part12.all (good 13) = true :=
+  Fast.all_good 13 rank9part12 (by decide +kernel)
 #print axioms rank9part12_checked
 
 def rank9part13 : List (List Nat × Nat) := [
@@ -973,7 +998,8 @@ def rank9part13 : List (List Nat × Nat) := [
   ([11,2060,56,1104,656,608,1184,2240,3840],0x3ba97650421876547326679514685a32856a38a7083b7149024135210)
 ]
 
-theorem rank9part13_checked : rank9part13.all (good 13) = true := by decide +kernel
+theorem rank9part13_checked : rank9part13.all (good 13) = true :=
+  Fast.all_good 13 rank9part13 (by decide +kernel)
 #print axioms rank9part13_checked
 
 def rank9part14 : List (List Nat × Nat) := [
@@ -1011,7 +1037,8 @@ def rank9part14 : List (List Nat × Nat) := [
   ([2051,2060,2128,1184,800,704,1344,2432,3584],0x5a71b8260943672039a3682498a70749634a719875453186a25436501210)
 ]
 
-theorem rank9part14_checked : rank9part14.all (good 13) = true := by decide +kernel
+theorem rank9part14_checked : rank9part14.all (good 13) = true :=
+  Fast.all_good 13 rank9part14 (by decide +kernel)
 #print axioms rank9part14_checked
 
 def rank9part15 : List (List Nat × Nat) := [
@@ -1049,7 +1076,8 @@ def rank9part15 : List (List Nat × Nat) := [
   ([41,522,1036,1104,656,608,1184,2240,3840],0xa7b6029854316543984aa74a2138798763708571a6904562015423210)
 ]
 
-theorem rank9part15_checked : rank9part15.all (good 13) = true := by decide +kernel
+theorem rank9part15_checked : rank9part15.all (good 13) = true :=
+  Fast.all_good 13 rank9part15 (by decide +kernel)
 #print axioms rank9part15_checked
 
 def rank9part16 : List (List Nat × Nat) := [
@@ -1087,7 +1115,8 @@ def rank9part16 : List (List Nat × Nat) := [
   ([73,138,2060,1104,656,608,1184,2240,3840],0x3a970b6285417654798228a55418632aa961052989473076024315130)
 ]
 
-theorem rank9part16_checked : rank9part16.all (good 13) = true := by decide +kernel
+theorem rank9part16_checked : rank9part16.all (good 13) = true :=
+  Fast.all_good 13 rank9part16 (by decide +kernel)
 #print axioms rank9part16_checked
 
 def rank9part17 : List (List Nat × Nat) := [
@@ -1125,7 +1154,8 @@ def rank9part17 : List (List Nat × Nat) := [
   ([69,134,88,2096,656,608,1184,2240,3840],0x34629b0817a5a98487269a721ba651843768448765633592051342001)
 ]
 
-theorem rank9part17_checked : rank9part17.all (good 13) = true := by decide +kernel
+theorem rank9part17_checked : rank9part17.all (good 13) = true :=
+  Fast.all_good 13 rank9part17 (by decide +kernel)
 #print axioms rank9part17_checked
 
 def rank9part18 : List (List Nat × Nat) := [
@@ -1163,7 +1193,8 @@ def rank9part18 : List (List Nat × Nat) := [
   ([7,2177,74,50,44,84,152,224,3840],0x2153804b79a68765432784a653963a281441689275762978050312410)
 ]
 
-theorem rank9part18_checked : rank9part18.all (good 13) = true := by decide +kernel
+theorem rank9part18_checked : rank9part18.all (good 13) = true :=
+  Fast.all_good 13 rank9part18 (by decide +kernel)
 #print axioms rank9part18_checked
 
 def rank9part19 : List (List Nat × Nat) := [
@@ -1181,7 +1212,8 @@ def rank9part19 : List (List Nat × Nat) := [
   ([1027,148,100,88,168,2060,2096,2240,3840],0x845179a32b60295629836248179398765432085a864774a5045630121)
 ]
 
-theorem rank9part19_checked : rank9part19.all (good 13) = true := by decide +kernel
+theorem rank9part19_checked : rank9part19.all (good 13) = true :=
+  Fast.all_good 13 rank9part19 (by decide +kernel)
 #print axioms rank9part19_checked
 
 end E19Packed

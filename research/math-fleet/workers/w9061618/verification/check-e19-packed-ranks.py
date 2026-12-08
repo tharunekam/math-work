@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -17,7 +18,7 @@ commit = subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip()
 metadata = json.loads((repo/"research/math-fleet/workers/w9061618/research/receipts/e19-colors-8-9.json").read_bytes())
 expected = {row["symbol"]+"_checked" for row in metadata["partitions"]}
 stats = {}
-for module in ("E19Packed","E19PackedRanks"):
+for module in ("E19Packed","E19FastPacked","E19PackedRanks"):
     name = module + ".lean"
     path = "research/math-fleet/workers/w9061618/research/" + name
     data = subprocess.check_output(["git","show","HEAD:"+path])
@@ -32,9 +33,13 @@ for module in ("E19Packed","E19PackedRanks"):
     sys.stdout.flush()
     result.check_returncode()
     infos = [json.loads(l)["data"] for l in result.stdout.splitlines() if l.strip()]
-    goal_names = {"sixSeven_checked"} if module=="E19Packed" else expected
+    goal_names = {"E19Packed": {"sixSeven_checked"}, "E19FastPacked": {"quick_sound"}, "E19PackedRanks": expected}[module]
+    namespace = "E19Packed.Fast" if module=="E19FastPacked" else "E19Packed"
     assert len(infos)==len(goal_names)
     for t in goal_names:
-        assert any("'E19Packed."+t+"'" in x and "does not depend on any axioms" in x for x in infos), t
+        precise = [x for x in infos if "'" + namespace + "." + t + "'" in x]
+        assert len(precise) == 1, t
+        axes = re.search(r"depends on axioms: \[(.*?)\]",precise[0])
+        assert "does not depend on any axioms" in precise[0] or (axes and set(axes[1].split(", ")) <= {"propext","Classical.choice","Quot.sound"}), precise
     stats[module] = {"source_sha256":hashlib.sha256(data).hexdigest(),"verdicts":infos}
 (out/"receipt.json").write_text(json.dumps({"worker_commit":commit,"source_and_audit":stats,"families":987},indent=2))
