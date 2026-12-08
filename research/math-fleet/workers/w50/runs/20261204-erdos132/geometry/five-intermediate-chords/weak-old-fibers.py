@@ -158,11 +158,12 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser()
     cli.add_argument("supports"); cli.add_argument("strong_grade")
     cli.add_argument("first",type=int); cli.add_argument("end",type=int)
+    cli.add_argument("--small-strong",action="store_true",help="grade the remaining phases whose rational bank has fewer than eight places")
     a=cli.parse_args()
     d=json.loads(Path(a.supports).read_text()); prior=json.loads(Path(a.strong_grade).read_text())
     model=d["model"]; weak=weak_lines(model)
     by_phase={tuple(v["phase"]):v for v in d["exceptional"]}
-    selected=[v for v in prior["grades"] if v["upper"]+9>=17]
+    selected=[v for v in prior["grades"] if (v["upper"]+9<17)==a.small_strong]
     templ=list(core["combined_templates"](model,True))
     results=[grade_shape(model,by_phase[tuple(v["phase"])],d["generic"],templ,weak) for v in selected[a.first:a.end]]
     print(json.dumps(dict(model=model,first=a.first,end=min(a.end,len(selected)),total=len(selected),results=results),separators=(",",":")))
