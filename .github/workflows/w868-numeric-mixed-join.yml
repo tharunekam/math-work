@@ -1,0 +1,103 @@
+name: W868 authenticated mixed-provenance final numerical join
+on:
+  push:
+    branches: [research/math-fleet/w868]
+    paths:
+      - .github/workflows/w868-numeric-mixed-join.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w868-numeric-final-mixed-join
+  cancel-in-progress: false
+jobs:
+  join:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w868/ci/hosted_modules.py
+            /research/math-fleet/workers/w868/experiments/nine_word_shards.py
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join.py
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join-test.py
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-wave-pins.json
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147217046290-audit.json
+            /research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-job-147217046660-audit.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Syntax and fail-closed regression tests before authentication
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile evidence/research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join.py evidence/research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join-test.py
+          python3 evidence/research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join-test.py
+      - name: Download exact four original or recovered producer ZIPs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16162822632/zip" > q0.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16164509985/zip" > q1.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16193418320/zip" > q2.zip
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16189062678/zip" > q3.zip
+      - name: Install pinned Lean compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          python3 - "$installer" <<'PY'
+          import hashlib, pathlib, sys
+          assert hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() == "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53"
+          PY
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Authenticate exact inputs and compile the two halves, full theorem and ordinary import probe
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -u evidence/research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join.py \
+            --evidence evidence --out joined --wave-pins evidence/research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-wave-pins.json \
+            --q0 q0.zip --q1 q1.zip --q2 q2.zip --q3 q3.zip
+      - name: Print exact final compiler receipts, including on failure
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d joined/receipts ]]; then
+            find joined/receipts -maxdepth 1 -type f -name '*.json' -print -exec cat {} \;
+          fi
+      - name: Preserve exact final sources, typed objects, provenance and compiler receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w868-mixed-final-join-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            joined/authenticated-inputs.json
+            joined/join-result.json
+            joined/receipts/
+            joined/kernel-project/lean-toolchain
+            joined/kernel-project/lakefile.lean
+            joined/kernel-project/W868Draft/NineQuarterHalf*.lean
+            joined/kernel-project/W868Draft/NinePositiveVerified.lean
+            joined/kernel-project/W868Draft/NineJoinOrdinaryProbe.lean
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/NineQuarterHalf*.olean*
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/NineQuarterHalf*.ir
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/NinePositiveVerified.olean*
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/NinePositiveVerified.ir
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/NineJoinOrdinaryProbe.olean*
+            joined/kernel-project/.lake/build/lib/lean/W868Draft/NineJoinOrdinaryProbe.ir
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
