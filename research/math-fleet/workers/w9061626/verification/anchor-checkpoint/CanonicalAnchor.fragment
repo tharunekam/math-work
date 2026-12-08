@@ -1,0 +1,104 @@
+namespace A325480Modular
+
+open private checkOwnerSeed ownerSeed ownerRemainder siftMask nextMaskStates stateMask
+  candidateMask remainingChoices checkedRanks prepareTest PreparedTest calculateRank
+  cachedTable period setAnchor from OMAReductions.R_oeis_a325480_R1_H3_R2
+
+namespace AnchorCertificate
+open Owner36Anchor
+
+private abbrev State := List (Nat × Int)
+
+private def knownPart (state : State) (pivot : Nat × Int) : Nat :=
+  ((state.filter (fun a => a.1 != pivot.1)).map
+    (fun (q,y) => q^(pivot.2-y).natAbs.factorization q)).prod
+
+private def testsAt (N : Nat) (state : State) (pivot : Nat × Int) : List PreparedTest :=
+  (state.filter (fun a => a.1 != pivot.1)).filterMap
+    (fun (q,y) => prepareTest N pivot.1 q (pivot.2-y))
+
+private def anchorPeriod (p : Nat) : Nat :=
+  match cachedTable p 47 with
+  | some (_,t,_) => t
+  | none => period p 47
+
+private def anchorOrbit (p : Nat) : List (Nat × Nat) :=
+  (List.range (anchorPeriod p)).map (fun e => (e,p^e % 47))
+
+private def rankFit (T : Nat) (ranks : List (Nat × Nat)) (point : Nat × Nat) : Bool :=
+  ranks.all fun (t,r) => point.1 % T.gcd t == r % T.gcd t
+
+private def residue (state : State) (pivot : Nat × Int) (u : Nat) (point : Nat × Nat) : Nat :=
+  ((((point.2*((knownPart state pivot*u)%47) : Nat) : Int)-pivot.2) % 47 |>.toNat
+
+private def listsAt (N : Nat) (state : State) (pivot : Nat × Int) (unknown : List Nat) :=
+  unknown.map (anchorGroup
+    (fun u => checkedRanks (knownPart state pivot*u) [] (testsAt N state pivot))
+    (anchorOrbit pivot.1) (residue state pivot) (rankFit (anchorPeriod pivot.1)))
+
+private theorem candidate_eq (N : Nat) (state : State) (pivot : Nat × Int)
+    (unknown : List Nat) (allowed : Nat) :
+    candidateMask N state pivot unknown allowed = restrict (listsAt N state pivot unknown) allowed :=
+  orbitFold_eq _ _ _ _ _ _ _
+
+private def familiesAt (N : Nat) (s : State) (rem : List Nat) (pivot : Nat × Int) :=
+  listsAt N s pivot (remainingChoices N s pivot.2 rem)
+
+private def partialMask (N : Nat) (s : State) (rem : List Nat) (pivots : State) (a : Nat) :=
+  pivots.foldl (fun mask p => if mask=0 then 0 else
+    candidateMask N s p (remainingChoices N s p.2 rem) mask) a
+
+private theorem partial_eq (N : Nat) (s : State) (rem : List Nat) (ps : State) (a : Nat) :
+    partialMask N s rem ps a = applyMasks (ps.map (familiesAt N s rem)) a := by
+  induction ps generalizing a with
+  | nil => rfl
+  | cons p ps ih =>
+    have hp : (if a=0 then 0 else candidateMask N s p (remainingChoices N s p.2 rem) a) =
+        restrict (familiesAt N s rem p) a := by
+      by_cases h : a=0
+      · simp [h,restrict_zero]
+      · simp [h,candidate_eq,familiesAt]
+    change partialMask N s rem ps _ = applyMasks (ps.map (familiesAt N s rem)) _
+    rw [hp]
+    exact ih _
+
+private theorem full_sub_selected (N : Nat) (s : State) (rem : List Nat) (chosen : State)
+    (members : ∀ p ∈ chosen, p ∈ s) {a b : Nat} (hab : Sub a b) :
+    Sub (stateMask N s rem a) (partialMask N s rem chosen b) := by
+  change Sub (partialMask N s rem s a) (partialMask N s rem chosen b)
+  rw [partial_eq,partial_eq]
+  apply selectPivots _ hab
+  intro g hg
+  obtain ⟨p,hp,rfl⟩ := List.mem_map.mp hg
+  exact List.mem_map.mpr ⟨p,members p hp,rfl⟩
+
+private def choosePivots {α : Type} : List α → Nat → List α
+  | [], _ => []
+  | x :: xs, c =>
+    let rest := choosePivots xs (c/2)
+    if c%2=1 then x :: rest else rest
+
+private theorem choose_mem {α : Type} (xs : List α) (c : Nat) :
+    ∀ p ∈ choosePivots xs c, p ∈ xs := by
+  induction xs generalizing c with
+  | nil => simp [choosePivots]
+  | cons x xs ih =>
+    intro p hp
+    by_cases active : c%2=1
+    · simp only [choosePivots,if_pos active,List.mem_cons] at hp
+      rcases hp with rfl | h
+      · exact List.mem_cons_self
+      · exact List.mem_cons_of_mem _ (ih _ _ h)
+    · simp only [choosePivots,if_neg active] at hp
+      exact List.mem_cons_of_mem _ (ih _ _ hp)
+
+private def projected (N : Nat) (s : State) (rem : List Nat) (allowed code : Nat) :=
+  partialMask N s rem (choosePivots s code) allowed
+
+private theorem projected_sound (N : Nat) (s : State) (rem : List Nat)
+    (code : Nat) {a upper : Nat} (h : Sub a upper) :
+    Sub (stateMask N s rem a) (projected N s rem upper code) :=
+  full_sub_selected N s rem _ (choose_mem s code) h
+
+end AnchorCertificate
+end A325480Modular
