@@ -1,0 +1,15 @@
+# Explicit deterministic ordered-role certificate for the final low-bridge residual
+
+This is proposed disjoint support for W842, not new conjecture coverage or a root review. The original finite bridge at 6c3f3ff4646e855f83dd7145f1c20471b7c5ff0f already certifies 253143 constant-role pairs and one ordered-role pair. Credit the original W842 authors, including the ordered-role routines in twenty-five.mjs at 7d688ed4ee3f3f79419cf59482df95cc25cf0e03 (blob 8f9927c31a09b9fa0b2001623e05be341abedceb), and their cited prior work of Stacey and Weidl, Ranđelović, @ordinarybob and other contributors. This packet isolates and directly checks the only residual (11312,606632) of the deterministic constant-role audit at a07c1a6b5a26a3658e3a747d978958c342f430c8. Input is its unchanged residuals.csv blob 630ce200001e2ded089f5d0f58b26d791e5e1b00. No new lease or worker checkpoint change.
+
+Partition N into finite disjoint anchor sets A, B of sizes 178, 3388, and an infinite tail. Color tail-tail and A-A by one common color. Give each anchor its own distinct attachment color to the tail, and each A-B edge its own distinct cross color, all disjoint. Color every B-B edge by one more fresh color. The coloring of unordered pairs is symmetric by construction and surjective onto precisely 1+178+3388+178*3388+1 = 606632 colors (both anchor sets have at least two elements). Every infinite subset meets the tail infinitely and selects x A anchors and y B anchors. Its exact palette is 1+x+y+xy+[y>=2]. All indicated colors appear, no others appear, and the color sets are disjoint. If y<=1, the palette is at most 2+2*178=358. If y>=2, it equals (x+1)(y+1)+1. Equality with 11312 would give (x+1)(y+1)=11311, a prime, with 3<=y+1<=3389<11311, impossible. Trial division through floor(sqrt(11311))=106 proves primality. The literal integer check independently verifies all 606631 possible count pairs. No random construction, finite field, or graph clique search is required for this last pair.
+
+Together with the preceding deterministic constant-role certificates, this provides a deterministic construction for each of the 253144 already covered finite low-bridge exception pairs, conditional on the preceding audit's mathematical criteria and table. This is not a recheck of the interval union, nor a registered Lean theorem, nor an assertion of novelty for the ordered-role construction. Owner integration and formalization remain outstanding.
+
+Native GCC 14.2.0 (Debian 14.2.0-19), g++ -O2 -std=c++17 -Wall -Wextra verify.cpp -o verify; /usr/bin/time -f 'elapsed_seconds=%e\nexit_status=%x' -o timing.txt ./verify >stdout.txt 2>stderr.txt. Exit 0, elapsed 0.00 seconds at timer resolution, empty stderr. SHA256 of the actual local files:
+
+input.csv 99be959646130effd67108fd09abf75948209e8f9dd73844a17666df75f40d53
+verify.cpp 28ada69091a10d8da2fcd6c42448635f03311625f5398ea4bdfa936107eb1368
+stdout.txt 08ce62d88732638566a7591f01e72a367d5b5a150866936e6a6b5b8a1f987661
+stderr.txt e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+timing.txt 394a864c9a255fd57345faa9d5a0834ee163af67615675245db79fa9cce911f6
