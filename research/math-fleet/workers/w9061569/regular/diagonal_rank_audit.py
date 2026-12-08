@@ -80,7 +80,7 @@ ACTUAL23 = [1050240,266400,1052944,2135040,197636,1605634,663808,4259843,786500,
 
 def main():
     out=[]; checks=cyclic=0; controls=[]
-    for n,d,index in [(19,4,35),(29,4,8),(59,6,18)]:
+    for n,d,index in [(19,4,35),(29,4,8),(59,6,18),(67,6,2)]:
         R=incidence(n,d,index); B=R@R.T
         assert np.all(R.sum(axis=0)==d) and np.all(R.sum(axis=1)==d)
         assert np.all(B.diagonal()==d) and np.max(B-d*np.eye(n,dtype=np.int64))<=1
