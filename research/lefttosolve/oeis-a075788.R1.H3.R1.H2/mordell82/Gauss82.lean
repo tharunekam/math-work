@@ -60,7 +60,7 @@ private theorem small_leading {A B C : ℤ} (disc : B ^ 2 - A * C = 82)
     have bnd : |B| ≤ |A| := by linarith [abs_nonneg B]
     have sq : |B| ^ 2 ≤ |A| ^ 2 :=
       pow_le_pow_left₀ (abs_nonneg B) bnd 2
-    rw [sq_abs] at sq
+    simp only [sq_abs] at sq hprod
     linarith
   · rw [abs_of_neg (lt_of_not_ge high)] at hprod
     by_contra! large
@@ -90,8 +90,7 @@ theorem reduced_basis (a b c : ℤ) (disc : b ^ 2 - a*c = 82) :
         exact_mod_cast hn)
   have hd (i j k l : ℤ) (h : i*l-j*k = 1) :
       (mixed a b c i j k l)^2 - value a b c i j * value a b c k l = 82 := by
-    rw [discriminant_change, disc, h]
-    norm_num
+    rw [discriminant_change, disc, h] <;> norm_num
   have nz : value a b c u v ≠ 0 := by
     intro bad
     have h := hd u v s t det
