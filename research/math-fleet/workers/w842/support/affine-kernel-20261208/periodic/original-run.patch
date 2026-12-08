@@ -1,0 +1,43 @@
+--- periodic.cpp
++++ periodic.cpp
+@@ -107,7 +107,7 @@
+ bool cover_band(const std::vector<Anchor>& anchors, Integer low, Integer high,
+                 Counts& counts, Integer& failure) {
+     const Integer first = low/3+1, last = high/3;
+-    if (first > last) { ++counts.bands; return true; }
++    if (first > last) return true;
+     std::vector<Residues> rows;
+     std::vector<const Anchor*> active;
+     for (const auto& t : anchors) {
+@@ -125,26 +125,11 @@
+         return a != b ? a < b : u.period < v.period;
+     };
+     std::sort(rows.begin(),rows.end(),dense);
+-    auto second = rows.end();
+-    if (!rows.empty()) {
+-        second = std::find_if(rows.begin()+1,rows.end(),[&](const auto& s) {
+-            return std::gcd(rows.front().period,s.period)==1;
+-        });
+-    }
+-    if (second == rows.end()) {
+-        for (Integer h = first; h <= last; ++h) {
+-            const Integer gap = 3*h;
+-            if (std::none_of(active.begin(),active.end(),[&](const Anchor* a) {
+-                    return a->cap[gap%a->size] >= gap;
+-                })) {
+-                failure = gap;
+-                return false;
+-            }
+-            ++counts.by_individual;
+-        }
+-        ++counts.bands;
+-        return true;
+-    }
++    if (rows.empty()) throw std::runtime_error("empty residue basis");
++    auto second = std::find_if(rows.begin()+1,rows.end(),[&](const auto& s) {
++        return std::gcd(rows.front().period,s.period)==1;
++    });
++    if (second==rows.end()) throw std::runtime_error("second coprime modulus unavailable");
+     std::iter_swap(rows.begin()+1,second);
+     std::sort(rows.begin()+2,rows.end(),dense);
+     const int p = rows[0].period, q = rows[1].period, product=p*q;
