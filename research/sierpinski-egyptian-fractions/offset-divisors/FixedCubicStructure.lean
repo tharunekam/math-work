@@ -32,7 +32,7 @@ private theorem cubic_divisor {n d : ℕ} (hn : 0<n) (hall : allCubic n) (hd : d
     hall a (Nat.prime_of_mem_primeFactorsList ha) ((Nat.dvd_of_mem_primeFactorsList ha).trans hd))
   simpa only [Nat.prod_primeFactorsList hpos.ne'] using vals
 
-private theorem split_two {d n : ℕ} (hd : d∣2*n) :
+theorem split_two {d n : ℕ} (hd : d∣2*n) :
     ∃ s∈([1,2] : List ℕ), ∃ e : ℕ, e∣n ∧ d=s*e := by
   by_cases hh : 2∣d
   · obtain ⟨e,rfl⟩ := hh
@@ -67,7 +67,7 @@ theorem cubic_fails {p n : ℕ} (hn : 0<n) (hp : p%19=n%19) (hall : allCubic n) 
       (Nat.mod_modEq u 19).symm.add ((Nat.mod_modEq p 19).symm.mul (Nat.mod_modEq v 19).symm)
     exact h2 (Eq.trans (Eq.symm eq) (Nat.mod_eq_zero_of_dvd hh))
 
-private theorem all_rows {p n : ℕ} (hp : p%19=n%19)
+theorem all_rows {p n : ℕ} (hp : p%19=n%19)
     (hr : p%19∈([1,2,7,8,10,11,12] : List ℕ)) (fail : ¬hit p n) :
     ∀ d : ℕ, d∣n → possible (p%19) (d%19)=true := by
   intro d hd
