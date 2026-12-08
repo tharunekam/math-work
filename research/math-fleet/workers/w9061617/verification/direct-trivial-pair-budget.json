@@ -27,5 +27,41 @@
       "budget": 21516
     }
   },
-  "caveat": "These source-line union measurements insert the candidate proof declaration and assume two replacement transformations have zero cost. Their proof sources, surrounding Lean syntax and lint compliance still have to fit."
+  "caveat": "These source-line union measurements insert the candidate proof declaration and assume two replacement transformations have zero cost. Their proof sources, surrounding Lean syntax and lint compliance still have to fit.",
+  "formatting_sensitivity": {
+    "target": "mass",
+    "columns": [
+      "raw declaration source bytes",
+      "trim trailing horizontal whitespace",
+      "also omit wholly blank physical lines",
+      "also remove line and nested block comments, retain code indentation, spacing, quoted text and line boundaries"
+    ],
+    "baseline": [
+      1080709,
+      1080504,
+      1080504,
+      1040806
+    ],
+    "both_specialized_pairs_granted": [
+      501437,
+      501232,
+      501232,
+      495344
+    ],
+    "direct_base_with_two_transformations_granted": [
+      502772,
+      502567,
+      502567,
+      496511
+    ],
+    "whole_dyadic_theorem_granted": [
+      466136,
+      465931,
+      465931,
+      464774
+    ],
+    "pair_budget_after_last_profile": 28944,
+    "direct_base_budget_after_last_profile": 27777,
+    "scope": "Models the size of unchanged code layout before adding module context, required contributor/license notices and replacement proofs. Actual readable inputs should preserve meaningful explanations."
+  }
 }
