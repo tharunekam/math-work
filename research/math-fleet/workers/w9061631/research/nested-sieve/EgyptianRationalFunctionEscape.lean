@@ -104,11 +104,11 @@ private theorem list_agrees (Fs : List RationalFormula) :
     · subst G; exact first k (lt_of_le_of_lt (le_max_left _ _) gt)
     · exact later k (lt_of_le_of_lt (le_max_right _ _) gt) G e
 
-private theorem quotient_eval_real (F : RationalFormula) (k : ℕ) :
+theorem quotient_eval_real (F : RationalFormula) (k : ℕ) :
     (F.quotient.map (algebraMap ℚ ℝ)).eval (k:ℝ)=((F.quotient.eval k:ℚ):ℝ) := by
   simpa using Polynomial.eval_map_apply (p:=F.quotient) (algebraMap ℚ ℝ) (k:ℚ)
 
-private theorem ratio_sum_agrees (Fs : List RationalFormula) (k : ℕ)
+theorem ratio_sum_agrees (Fs : List RationalFormula) (k : ℕ)
     (all : ∀F∈Fs, F.value k=F.quotient.eval k) :
     reciprocalSum (functions (realPolys (Fs.map RationalFormula.quotient))) k=ratioSum Fs k := by
   induction Fs with

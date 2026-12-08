@@ -176,6 +176,23 @@ private theorem defect_at {ps : List (Polynomial ℝ)} {m P t : ℝ} (pt : 0≤P
     Polynomial.eval_one,Polynomial.eval_X,sub_eq_zero]
   exact calc'
 
+/-- Clearing the Egyptian identity at a nonnegative index preserves exactly
+its polynomial defect once every evaluated denominator is positive. -/
+theorem hits_iff_defect {ps : List (Polynomial ℝ)} {m P t : ℝ} (pt : 0≤P*t) :
+    hits ps m P t ↔ (∀p∈ps, 0<p.eval t) ∧ (defect ps m P).IsRoot t := by
+  constructor
+  · exact fun hit => ⟨hit.1,defect_at pt hit⟩
+  · rintro ⟨pos,root⟩
+    refine ⟨pos,?_⟩
+    change (defect ps m P).eval t=0 at root
+    simp only [defect,Polynomial.eval_sub,Polynomial.eval_mul,Polynomial.eval_add,Polynomial.eval_C,
+      Polynomial.eval_one,Polynomial.eval_X,sub_eq_zero] at root
+    apply (eq_div_iff (by linarith : 1+P*t≠0)).mpr
+    apply mul_right_cancel₀ (product_positive ps t pos).ne'
+    calc
+      _ = (1+P*t)*(reciprocalSum (functions ps) t*(denominatorProduct ps).eval t) := by ring
+      _ = _ := by rw [sum_cleared ps t pos]; exact root.symm
+
 theorem polynomial_hits_bounded (ps : List (Polynomial ℝ)) {m P : ℝ} (hm : 1≤m)
     (surplus : (ps.length:ℝ)<m) (hP : 0≤P) (ints : ∀p∈ps, ∃z : ℤ, p.eval 0=z) :
     ∃ R : ℝ, ∀ t : ℝ, R<t → ¬hits ps m P t := by
