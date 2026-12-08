@@ -1,5 +1,10 @@
 module
-public import Init
+prelude
+public import Init.Data.Int.Basic
+public import Init.Data.Int.Order
+public import Init.Data.List.Basic
+public import Init.Data.List.Notation
+public import Init.Tactics
 
 @[expose] public section
 
