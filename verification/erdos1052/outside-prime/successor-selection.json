@@ -1,0 +1,65 @@
+{
+  "recorded_utc": "2026-12-08T06:02:13.923711+00:00",
+  "session_id": "sess-20261208-0555-bf1e",
+  "claim_commit": "5ac73b6",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "imports": [
+    "Mathlib.Data.Nat.Factors",
+    "Mathlib.NumberTheory.LegendreSymbol.Basic"
+  ],
+  "source": {
+    "file": "OutsidePrimeSelection.lean",
+    "bytes": 5777,
+    "sha256": "2a543c1dc7b7cf78899670e0eb281b5bf5908adb35d9d82299a3b223160d9716",
+    "git_blob": "de9fa1c57d279b2ac15f63c90e9780894e09f4bd"
+  },
+  "checks": [
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o OutsidePrimeSelection.olean OutsidePrimeSelection.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -j1 -DElab.async=false -DwarningAsError=true OutsidePrimeSelectionAxioms.lean",
+      "exit_code": 0,
+      "stdout": "'OutsidePrimeSelection.carrier_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeSelection.carrier_of_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeSelection.other_prime_of_not_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeSelection.no_double_supply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeSelection.exists_outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsidePrimeSelection.choose_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit_source": "import OutsidePrimeSelection\n#print axioms OutsidePrimeSelection.carrier_mod_four\n#print axioms OutsidePrimeSelection.carrier_of_prime\n#print axioms OutsidePrimeSelection.other_prime_of_not_power\n#print axioms OutsidePrimeSelection.no_double_supply\n#print axioms OutsidePrimeSelection.exists_outside\n#print axioms OutsidePrimeSelection.choose_injective\n",
+  "axioms": {
+    "carrier_mod_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "carrier_of_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "other_prime_of_not_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "no_double_supply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exists_outside": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "choose_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "assumptions": "The Supply hypotheses are divisibility of every product of two distinct components by 2n in the direction c(q)c(r) | 2n, uniqueness of the repeated odd prime 53, the 2/5/53 source memberships, R|c(53), B|c(2), 5|B, and 3|c(5). Carrier hypotheses are its common support, q=1 mod 4, q different from 5 and 53, q+1|c(q), and nonexistence of a 53-power equal to (q+1)/2. carrier_of_prime derives the congruence and exclusions from the odd R, R|x\u00b2+1, and 5,53 not dividing R. The final choice takes an injective sector carrier family."
+}

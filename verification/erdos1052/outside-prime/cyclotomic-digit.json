@@ -1,6 +1,6 @@
 {
   "source": "OutsideCyclotomicDigit.lean",
-  "source_sha256": "d06d806714332270f3442b534049913726675884cce9ba038f2fbb30090595e3",
+  "source_sha256": "94f785787ee260db7fc9088a47b4ac2d7d8b71ee18e466b9b726a06fc78ddaa1",
   "session": "sess-20261208-0555-bf1e",
   "session_claim": "5ac73b6a294a623955f97388b24001959d7b0e46",
   "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
@@ -18,6 +18,12 @@
   },
   "portable_command": "lake env lean -j1 -DElab.async=false -DwarningAsError=true -o OutsideCyclotomicDigit.olean OutsideCyclotomicDigit.lean",
   "exit_code": 0,
-  "stdout_stderr": "'OutsideCyclotomicDigit.polynomial_first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideCyclotomicDigit.eval_first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
-  "theorem_scope": "For every positive d, the polynomial over the integers has the form cyclotomic(2*d) = 1 + X^h*(C c+X*U), for h>0, c=±1; for each integral prime-power input p^e, e>0, the resulting integer has the exact first-digit form needed by the unique minimum obstruction."
+  "stdout_stderr": "'OutsideCyclotomicDigit.polynomial_first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideCyclotomicDigit.first_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideCyclotomicDigit.radical_first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OutsideCyclotomicDigit.eval_first_digit' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "theorem_scope": "For positive d the first nonconstant coefficient of the integer polynomial cyclotomic(2*d) is ±1. For odd d it occurs in exact degree h=d/radical(d), the constant coefficient is 1, and every coefficient in between is zero. Polynomial and integer evaluation forms are both supplied.",
+  "public_theorems": [
+    "polynomial_first_digit",
+    "radical_first_digit",
+    "first_coefficients",
+    "eval_first_digit"
+  ]
 }
