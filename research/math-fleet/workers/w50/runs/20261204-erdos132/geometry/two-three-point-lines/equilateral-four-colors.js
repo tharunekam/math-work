@@ -12,4 +12,7 @@ function fixedCases(){const samples=[[3,2,3],[4,3,7],[-2,4,7]],rows=[];for(let i
 function symmetric(){const samples=[[3,5],[4,7],[-2,8]],rows=[];for(const [A,S]of samples){const z=inputs(A),a=z.a,s=BigInt(S),r=3n*s*s,known=[...z.old,r,r+1n-3n*s,r+a*a-3n*a*s].map(v=>2n*v);if(new Set(known).size!==7)throw Error('seven distinct published spokes required');
  const g=M.data(a,a,2,1,2,known),valid=[];for(let k=0;k<32768;k++){let h=k;const w=[];for(let j=0;j<5;j++){w.push(h%8);h=Math.floor(h/8);}if(M.solve(g,w))valid.push(k);}rows.push(valid);}
  const survivors=rows[0].filter(k=>rows.every(q=>q.includes(k)));return {samples,wordCounts:rows.map(v=>v.length),survivors};}
-module.exports={fixedCases,symmetric};
+function compatibility(z){const packs=[];for(const [A,S]of z.samples){const g=inputs(A),a=g.a,s=BigInt(S),r=3n*s*s,known=[...g.old,r,r+1n-3n*s,r+a*a-3n*a*s].map(v=>2n*v),t=M.data(a,a,2,1,2,known),buckets=new Map();let universal=0;function gcd(x,y){return y?gcd(y,x%y):x<0n?-x:x;}
+ for(const k of z.survivors){let x=k;const w=[];for(let j=0;j<5;j++){w.push(x%8);x=Math.floor(x/8);}const v=M.solve(t,w);if(v.fresh===undefined){universal++;continue;}const div=gcd(v.fresh,v.h)*(v.h<0n?-1n:1n),key=[v.fresh/div,v.h/div].join('/');buckets.set(key,(buckets.get(key)||0)+1);}packs.push({A,S,universal,largestFixed:Math.max(...buckets.values()),capacity:universal+Math.max(...buckets.values())});}
+ return packs;}
+module.exports={fixedCases,symmetric,compatibility};
