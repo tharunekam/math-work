@@ -1,6 +1,5 @@
 import Unitary53OddPaths
 
-
 namespace Uniform53
 
 private theorem coprime_of_congruent {x a m : ℕ} (h : x ≡ a [MOD m])
@@ -50,8 +49,9 @@ theorem exists_seed_progression (k M B : ℕ) (hM : 0 < M) :
   have ha : a.Coprime (U*(9*P)) := Nat.coprime_mul_iff_right.mpr
     ⟨coprime_of_congruent aU hoddU, coprime_of_congruent ax hx⟩
   have Upos : 0 < U := by dsimp [U]; positivity
+  have hmod : U*(9*P) ≠ 0 := by positivity
   obtain ⟨q, hqbound, hq, hqa⟩ :=
-    Nat.forall_exists_prime_gt_and_modEq (L*(B+1)+1) (by positivity) ha
+    Nat.forall_exists_prime_gt_and_modEq (L*(B+1)+1) hmod ha
   have qU : q ≡ L+1 [MOD U] :=
     (hqa.of_dvd (dvd_mul_right U (9*P))).trans aU
   have qx : q ≡ x [MOD 9*P] :=
@@ -72,7 +72,7 @@ theorem exists_seed_progression (k M B : ℕ) (hM : 0 < M) :
     rw [Nat.mul_add, Nat.mul_one] at hqbound
     omega
   have hpP {p : ℕ} (hp : p ∈ T) : p ∣ P := Finset.dvd_prod_of_mem id hp
-  have h53T : 53 ∈ T := by simp [T]
+  have h53T : 53 ∈ T := by norm_num [T]
   have h53 := qP.of_dvd (hpP h53T)
   have qplus : 9 ∣ q+1 := Nat.modEq_zero_iff_dvd.mp
     ((q9.add_right 1).trans (by decide : 8+1 ≡ 0 [MOD 9]))
