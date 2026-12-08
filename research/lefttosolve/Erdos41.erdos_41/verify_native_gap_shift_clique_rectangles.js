@@ -1,11 +1,11 @@
 function verify(){
- const C={rows:0,tripleSums:0,rawPositive:0,incidences:0,buckets:0,threeRoleShadows:0,lateSiteDegrees:0,erasureChecks:0,crossShiftPairs:0,columnConflicts:0,plantedRectangles:0,plantedCells:0,nativeShiftPairs:0,choiceIdentities:0,commonNeighbourChoices:0};
+ const C={rows:0,tripleSums:0,rawPositive:0,incidences:0,buckets:0,threeRoleShadows:0,lateSiteDegrees:0,erasureChecks:0,crossShiftPairs:0,columnConflicts:0,plantedRectangles:0,plantedCells:0,nativeShiftPairs:0,choiceIdentities:0,commonNeighbourChoices:0,multiRecordBuckets:0,positiveColumnConflicts:0,latinReuseCells:0,positiveErasures:0};
  const req=(x,msg)=>{if(!x)throw Error(msg)};
  function b3(row){const t=new Set();for(let i=0;i<row.length;i++)for(let j=i;j<row.length;j++)for(let k=j;k<row.length;k++){let u=row[i]+row[j]+row[k];req(!t.has(u),"not B3");t.add(u);C.tripleSums++}C.rows++}
  function groups(P,Q,blocks,H){
   const all=blocks.map(([A,L,B,D])=>{const g=new Map();for(const a of A)for(const l of L)for(const b of B)for(const d of D){const u=a+l-b-d;if(u<1n||u>H)continue;C.rawPositive++;for(const p of P)for(const q of Q){const z=u-p-q;if(!g.has(z))g.set(z,[]);g.get(z).push([a,l,b,d,p,q]);C.incidences++}}return g});
   for(let j=0;j<blocks.length;j++)for(const [z,records] of all[j]){
-   C.buckets++;const shadows=new Set(),deg=Array.from({length:6},()=>new Map()),perPair=new Set(),byDriver=new Map();
+   C.buckets++;if(records.length>1)C.multiRecordBuckets++;const shadows=new Set(),deg=Array.from({length:6},()=>new Map()),perPair=new Set(),byDriver=new Map();
    for(const row of records){for(let i=0;i<6;i++)for(let h=i+1;h<6;h++)for(let k=h+1;k<6;k++){let s=[i,h,k,row[i],row[h],row[k]].join(",");req(!shadows.has(s),"3 role shadow reused");shadows.add(s);C.threeRoleShadows++}
     for(let i=0;i<6;i++)deg[i].set(row[i],(deg[i].get(row[i])||0)+1);
     for(let i=0;i<4;i++){let key=[i,row[i],row[4],row[5]].join(",");req(!perPair.has(key),"late site reused at fixed p,q");perPair.add(key);C.lateSiteDegrees++}
@@ -16,11 +16,11 @@ function verify(){
    for(const rows of byDriver.values()){
     const pmap=new Map(),qmap=new Map();
     for(const row of rows){if(!pmap.has(row[4]))pmap.set(row[4],[]);pmap.get(row[4]).push(row);if(!qmap.has(row[5]))qmap.set(row[5],[]);qmap.get(row[5]).push(row)}
-    for(const sameP of pmap.values()){const seen=new Set();for(const row of sameP){for(const x of row.slice(1,4)){req(!seen.has(x),"same p across q collision");seen.add(x)}C.crossShiftPairs++}}
+    for(const sameP of pmap.values()){const seen=new Set();for(const row of sameP){for(const x of row.slice(1,4)){req(!seen.has(x),"same p across q collision");seen.add(x)}}C.crossShiftPairs+=sameP.length*(sameP.length-1)/2}
     for(const sameQ of qmap.values()){const seen=new Set();for(const row of sameQ)for(const x of row.slice(1,4)){req(!seen.has(x),"same q across p collision");seen.add(x)}}
     // Every site among selected columns is read at most s times; check the
     // corresponding conflict bound with the actual set of available q's.
-    let s=qmap.size;for(const [p,rs] of pmap){let conflict=new Set();for(const x of rs.flatMap(r=>r.slice(1,4)))for(const [pp,rr] of pmap)if(pp!==p&&rr.some(r=>r.slice(1,4).includes(x)))conflict.add(pp);req(conflict.size<=3*s*(s-1),"conflict bound");C.columnConflicts++}
+    let s=qmap.size;for(const [p,rs] of pmap){let conflict=new Set();for(const x of rs.flatMap(r=>r.slice(1,4)))for(const [pp,rr] of pmap)if(pp!==p&&rr.some(r=>r.slice(1,4).includes(x)))conflict.add(pp);req(conflict.size<=3*s*(s-1),"conflict bound");C.columnConflicts++;if(conflict.size>0)C.positiveColumnConflicts++}
    }
   }
   return all;
@@ -69,6 +69,24 @@ function verify(){
    req(direct===byPair,"driver-choice identity");C.choiceIdentities++;
   }
  }
- req(C.rawPositive>0&&C.crossShiftPairs>0&&C.plantedCells>0,"vacuous");return C;
+ // Plant real diagonal reuse, not merely disjoint sparse arrays.
+ for(const size of [2,3,4]){
+  let k=0;const unit=()=>32n**BigInt(k++),z=unit();
+  const P=Array.from({length:size},unit),Q=Array.from({length:size},unit),a=unit(),L=Array.from({length:size},unit),B=[],D=[];
+  const cells=[];
+  for(let i=0;i<size;i++)for(let j=0;j<size;j++){
+   const l=L[(i+j)%size],b=unit(),d=a+l-b-z-P[i]-Q[j];B.push(b);D.push(d);cells.push([a,l,b,d,P[i],Q[j]]);
+  }
+  // Every l is reused on a Latin diagonal, b remains private, and a genuine
+  // B3 check (including repeated summands) verifies the construction directly.
+  b3([...P,...Q,a,...L,...B,...D]);
+  const H=z+P[P.length-1]+Q[Q.length-1];
+  const result=groups(P,Q,[[[a],L,B,D]],H)[0].get(z);
+  req(result.length===size*size,"Latin common-z full grid");
+  const expected=new Set(cells.map(x=>x.join(",")));req(result.every(x=>expected.has(x.join(","))),"Latin exact records");
+  C.latinReuseCells+=result.length;
+  for(const l of L){const erased=result.filter(x=>x[1]===l).length;req(erased===size&&erased<=P.length*Q.length,"positive Latin erasure");C.positiveErasures++}
+ }
+ req(C.rawPositive>0&&C.crossShiftPairs>0&&C.plantedCells>0&&C.positiveColumnConflicts>0&&C.positiveErasures>0,"vacuous");return C;
 }
 console.log(JSON.stringify(verify(),null,2));
