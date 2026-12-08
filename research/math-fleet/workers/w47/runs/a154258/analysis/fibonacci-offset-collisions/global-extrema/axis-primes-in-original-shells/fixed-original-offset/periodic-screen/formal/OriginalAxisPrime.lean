@@ -31,6 +31,21 @@ theorem actual_index {m p n : ℕ} (sq : Bool) (prime : p.Prime)
     have dom : Domain g := of_decide_eq_true (List.all_eq_true.mp inside g hg)
     exact true_gate_admits g sq root eqn par prime dom
 
+private theorem far_ordinary {k s m p : ℕ} (large : 23≤m) (cap : m<Nat.fib k)
+    (far : 2*k+1≤s) : p+Nat.fib s ≠ m^2+2 := by
+  have gap := Nat.fib_mono far
+  rw [Nat.fib_two_mul_add_one] at gap
+  have h := Nat.pow_le_pow_left (show m+1≤Nat.fib k by omega) 2
+  intro eqn
+  nlinarith [Nat.zero_le p]
+
+private theorem far_square {k t m p : ℕ} (large : 23≤m) (cap : m<Nat.fib k)
+    (far : k≤t) : p+Nat.fib t^2 ≠ m^2+9 := by
+  have gap := Nat.fib_mono far
+  have h := Nat.pow_le_pow_left (show m+1≤Nat.fib t by omega) 2
+  intro eqn
+  nlinarith [Nat.zero_le p]
+
 theorem ordinary_line_impossible {m p s : ℕ} (prime : p.Prime)
     (root : m≡seedResidue [MOD seedModulus]) (large : 23≤m)
     (cap : m<Nat.fib 4944452729811851593487467321804799996) (valid : s%3=0) :
@@ -44,11 +59,7 @@ theorem ordinary_line_impossible {m p s : ℕ} (prime : p.Prime)
       omega
     · omega
   rcases bound with big|central
-  · have nmin : 2*4944452729811851593487467321804799996+1≤s := by omega
-    have gap := Nat.fib_mono nmin
-    rw [Nat.fib_two_mul_add_one] at gap
-    have h := Nat.pow_le_pow_left (show m+1≤Nat.fib 4944452729811851593487467321804799996 by omega) 2
-    nlinarith [Nat.zero_le p]
+  · exact far_ordinary large cap (by omega) eqn
   · rw [central] at eqn
     have v : Nat.fib 3=2 := by decide
     rw [v] at eqn
@@ -68,9 +79,7 @@ theorem square_line_impossible {m p t : ℕ} (prime : p.Prime)
       omega
     · omega
   rcases bound with big|central
-  · have gap := Nat.fib_mono big
-    have h := Nat.pow_le_pow_left (show m+1≤Nat.fib t by omega) 2
-    nlinarith [Nat.zero_le p]
+  · exact far_square large cap big eqn
   · rw [central] at eqn
     have v : Nat.fib 4^2=9 := by decide
     rw [v] at eqn
@@ -108,14 +117,14 @@ theorem five_exceptions_impossible {m p : ℕ} (prime : p.Prime)
     have cast := congrArg (fun n : ℕ => (n:ZMod 5)) e
     push_cast at cast
     rw [h5] at cast
-    apply add_right_cancel (b:=(24:ZMod 5))
-    simpa only [zero_add] using cast.trans (by decide +kernel : (4:ZMod 5)=24)
+    have equal : (p:ZMod 5)+24=(0:ZMod 5)+24 := cast.trans (by decide +kernel)
+    exact add_right_cancel equal
   · apply no_divisor prime (by decide : 1<5) (by omega)
     have cast := congrArg (fun n : ℕ => (n:ZMod 5)) e
     push_cast at cast
     rw [h5] at cast
-    apply add_right_cancel (b:=(54:ZMod 5))
-    simpa only [zero_add] using cast.trans (by decide +kernel : (4:ZMod 5)=54)
+    have equal : (p:ZMod 5)+54=(0:ZMod 5)+54 := cast.trans (by decide +kernel)
+    exact add_right_cancel equal
 
 #print axioms actual_index
 #print axioms ordinary_line_impossible
