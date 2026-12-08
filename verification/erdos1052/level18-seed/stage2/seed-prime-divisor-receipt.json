@@ -1,0 +1,47 @@
+{
+  "source": "SeedPrimeDivisor.lean",
+  "source_sha256": "42f5afddaa64e293378f43766eb11551b81d945f6796aff3357bc71737e60c5d",
+  "dependency_source_sha256": {
+    "SeedGCD.lean": "b7e8abe9107eab0974c73475b267a4f52dac523f47858de55807c89c1a656586"
+  },
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "audit_source": "import SeedPrimeDivisor\n#print axioms SeedPrimeDivisor.exists_ordinary_prime\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedPrimeDivisor.olean",
+        "SeedPrimeDivisor.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.5784129330004362
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedPrimeDivisor"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.8111119169998346
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "PrimeAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedPrimeDivisor.exists_ordinary_prime' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.7438012250004249
+    }
+  ]
+}
