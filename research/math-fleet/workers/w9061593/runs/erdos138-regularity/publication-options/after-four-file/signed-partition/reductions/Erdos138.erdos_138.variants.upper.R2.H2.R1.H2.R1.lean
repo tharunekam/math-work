@@ -1,3 +1,18 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
 import OMAReductions.R_Erdos138_erdos_138_variants_upper_R2_H2_R1
 import Mathlib
 
@@ -99,12 +114,15 @@ theorem main : H1 → H2 → OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H2
   have cap (i:Fin c) : v i≤(m i:ℝ) := by
     have c0 : (((Icc 1 (m i)).filter fun t=>ψ (b i+t*q i)=0).card) ≤ m i :=
       (card_filter_le _ _).trans (by simp [Nat.card_Icc])
-    have c1 : red i≤(m i:ℝ) := by exact_mod_cast c0
-    have c2 := mul_nonneg δpos (Nat.cast_nonneg (m i): (0:ℝ)≤m i)
+    have c1 : red i ≤ (m i : ℝ) := by
+      dsimp only [red]
+      exact_mod_cast c0
+    have c2 : 0 ≤ δ * (m i : ℝ) := mul_nonneg δpos (Nat.cast_nonneg _)
     dsimp [v]
     linarith
   obtain ⟨i,len,gain⟩ := select c m v M (θ*(M:ℝ)^θ) θ Mpos θpos balance full.le cap short absolute
-  have mp : (0:ℝ)<m i := lt_of_lt_of_le (by positivity : 0<θ*(M:ℝ)^θ) len
+  have positiveLength : 0 < θ * (M : ℝ) ^ θ := mul_pos θpos (Real.rpow_pos_of_pos Mpos θ)
+  have mp : (0 : ℝ) < (m i : ℝ) := lt_of_lt_of_le positiveLength len
   refine ⟨b i,q i,m i,step i,?_,len,(le_div_iff₀ mp).mpr ?_⟩
   · intro t lo hi
     let j : Fin (m i) := ⟨t-1,by omega⟩
