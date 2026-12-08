@@ -1,0 +1,146 @@
+name: Diagnose the seven population-21 ranks and their shared physical implication
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-h1-rank-kernels.yml'
+permissions:
+  contents: read
+env:
+  CANDIDATE: b2b20d0bc93fd3f89a74d9a9856a82db84613ea6
+  WORK: research/math-fleet/workers/w382/finset-package/portable-h1
+  ID: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 250
+    outputs:
+      rankable: ${{ steps.compile.outputs.rankable }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: ${{ env.WORK }}
+      - name: Install the immutable ordinary Lean binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Regenerate the independent Lean modules from the pinned submission bytes
+        run: |
+          set -euo pipefail
+          mkdir diagnostics
+          node "worker/$WORK/diagnostic/shard.mjs" "worker/$WORK/$ID" build
+      - name: Check physical coverage, the short oracle, right-side soundness and three ground instances
+        id: compile
+        run: python3 -I "worker/$WORK/diagnostic/kernel.py" base
+      - name: Archive generated sources and each accepted generic module
+        if: always()
+        run: tar -czf shared.tgz build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h1-shared-${{ github.run_id }}
+          path: |
+            shared.tgz
+            diagnostics/
+          retention-days: 30
+  rank:
+    needs: base
+    if: ${{ !cancelled() && needs.base.outputs.rankable == 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [14, 13, 12, 11, 10, 9, 8]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      RANK: ${{ matrix.rank }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: ${{ env.WORK }}
+      - name: Install the immutable ordinary Lean binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: h1-shared-${{ github.run_id }}
+          path: shared
+      - name: Restore the generic Lean objects from this run
+        run: tar -xzf shared/shared.tgz
+      - name: Run the original rank declaration on its complete physical domain
+        run: python3 -I "worker/$WORK/diagnostic/kernel.py" rank "$RANK"
+      - name: Archive the rank declaration and accepted kernel object
+        if: always()
+        run: tar -czf "rank-$RANK.tgz" build/H1Rank"$RANK".*
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h1-rank-${{ matrix.rank }}
+          path: |
+            rank-${{ matrix.rank }}.tgz
+            diagnostics/
+          retention-days: 30
+  join:
+    needs: [base, rank]
+    if: ${{ !cancelled() && needs.base.outputs.rankable == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: ${{ env.WORK }}
+      - name: Install the immutable ordinary Lean binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: h1-shared-${{ github.run_id }}
+          path: shared
+      - name: Restore the generic Lean objects from this run
+        run: tar -xzf shared/shared.tgz
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: h1-rank-*
+          path: ranks
+      - name: Join all seven original ranks into the physical opposite-half bound
+        run: |
+          set -euo pipefail
+          for k in 8 9 10 11 12 13 14; do tar -xzf "ranks/h1-rank-$k/rank-$k.tgz"; done
+          python3 -I "worker/$WORK/diagnostic/kernel.py" join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h1-rank-join-${{ github.run_id }}
+          path: |
+            build/H1Join.*
+            diagnostics/
+          retention-days: 30

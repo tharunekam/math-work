@@ -1,0 +1,41 @@
+name: Verify the listed extremal 40-point boards in the 90-site interval
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths: ['.github/workflows/w382-forty-witnesses.yml']
+permissions:
+  contents: read
+env:
+  CANDIDATE: 3021e378cac007878a45208550340837f48b77c9
+  PACKAGE: research/math-fleet/workers/w382/native/forty-attainers
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: ${{ env.PACKAGE }}
+      - name: Install pinned ordinary Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$CANDIDATE"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check each population, distinctness and progression freeness
+        run: python3 -I "worker/$PACKAGE/check.py"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: forty-point-witnesses-${{ github.run_id }}
+          path: |
+            receipt/
+            build/*.olean*
+          retention-days: 30
