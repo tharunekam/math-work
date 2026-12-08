@@ -8,10 +8,10 @@ TWO-EXTRA-ALL.md proves t≤2. Here t=3. The universal five-through-ten theorem 
 
 At most six same-digit unordered pairs exist. Each of their realized lengths is rare, so if the diameter is the only rare length then every same-digit pair is a diameter pair. The diameter is always rare in the Euclidean plane. Four mutually equidistant sites cannot lie in this plane. A triangle of diameter edges cannot coexist with another disjoint diameter edge, by Erdos132.TransitiveDiameter.meets_triangle or Erdos132.SparseDiameterCore.no_triangle_and_edge in the finite directory. The only remaining distribution is three distinct doubled digits and all other digits single. Every cross length must have at least s+4 unordered pairs.
 
-With a basis for F25 over F5 write the residue norm as Q(x,y)=x²+2y². Each nonzero norm h=1,2,3,4 has six directions. If D is the digit support and T is the three-element subset of doubled digits, let e_h be the number of h-edges among a single representative of each digit. The actual cross incidence capacity in bank h is
-[
+With a basis for F25 over F5 write the residue norm as Q(x,y)=x²+2y². Each nonzero norm h=1,2,3,4 has six directions. If the digit support is U and T is the three-element subset of doubled digits, let e_h be the number of h-edges among a single representative of each digit. The actual cross incidence capacity in bank h is
+$
 E_h=e_h+\sum_{u\in T}\deg_h(u)+\#\{\{u,v\}\subset T:Q(u-v)=h\}.
-]
+$
 Thus at most floor(E_h/(s+4)) true abundant lengths occupy bank h.
 
 The C++ replay visits every s-element subset and drops previously visited orbits under translations, multiplication by all nonzero residue-field elements, and conjugation. These operations carry norm banks to permuted norm banks, preserve line incidence, and carry the configurations of doubled digits bijectively. Every three-element T in each representative is tested. The following bounds are maxima of the **sum of the four quotas for the same placement**.
