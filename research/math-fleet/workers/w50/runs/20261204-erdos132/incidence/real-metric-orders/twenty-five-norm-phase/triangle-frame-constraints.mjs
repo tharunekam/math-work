@@ -23,7 +23,7 @@ function geometry(gear,L,R){
  });
  out.push({A,B,den,rows});
  }return out;}
-function examine(right,maxColours){
+function examine(right,maxColours,recordPose=()=>{}){
  const rows=[];for(const [x,y]of triangle)for(const [u,v]of right)rows.push([-2*x,-2*y,2*u,2*v,-2*(3*x*u+y*v),6*(x*v-y*u),3*x*x+y*y+3*u*u+v*v]);
  const stats={modes:0,partitions:0,consistent:0,frames:0,admissible:0,centerLines:{},slotPatterns:{},calibratedFiveHuePoses:0};
  for(let a=0;a<5;a++)for(let b=0;b<5;b++)if(mod(a*a+3*b*b)===1)for(let X=0;X<5;X++)for(let Y=0;Y<5;Y++)if(X||Y){
@@ -40,7 +40,7 @@ function examine(right,maxColours){
    }
    if(g.reduceRight((z,v)=>z*BigInt(t)+v,0n)%5n===0n)throw Error("unresolved rotation");
    for(const pose of geometry({a,X,Y,E,allowed},1,right.length===3?1:0)){
-    stats.admissible++;const locus=JSON.stringify(pose.rows);
+    stats.admissible++;recordPose({a,b,X,Y,...pose});const locus=JSON.stringify(pose.rows);
     stats.centerLines[locus]=(stats.centerLines[locus]||0)+1;
     if(right.length===3&&!["[[0,1,0]]","[[3,-1,0]]","[[3,1,0]]"].includes(locus))throw Error("unknown centroid direction");
     if(right.length===4){const U=mod(a*X+3*b*Y),V=mod(-b*X+a*Y),h=mod(U*U+3*V*V),key=h+":"+(U&&V?"off":"axial");
@@ -77,5 +77,5 @@ function examine(right,maxColours){
  }
  return stats;
 }
-export {triangle,rhombus,mod,frequencies,partitions,geometry};
+export {examine,triangle,rhombus,mod,frequencies,partitions,geometry};
 if(process.argv[1]&&import.meta.url===(await import("node:url")).pathToFileURL(process.argv[1]).href)console.log(JSON.stringify({triangles:examine(triangle,4),triangleRhombus:examine(rhombus,5)},null,2));
