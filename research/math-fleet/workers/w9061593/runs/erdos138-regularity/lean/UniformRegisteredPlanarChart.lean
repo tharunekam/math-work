@@ -1,5 +1,6 @@
 import PolynomialOriginalPlanarHost
 import RegisteredPlanarFromOriginalLaws
+import UniformOriginalPlanarDensityPowers
 
 namespace E138Regularity.PhysicalProbeSampling
 open Finset E138Regularity.Higher
@@ -9,8 +10,8 @@ a prime polynomially large in the prescribed side supports a genuinely positive 
 planar chart for each separately Freiman-six scalar map on an arbitrary
 sparse original domain. Both the retained density and the list bound
 are independent of the host prime and prescribed chart side. -/
-theorem polynomial_registered_planar_chart_of_separate_freiman (d : ℝ) (dp : 0<d) (du : d≤1) :
-    ∃ η : ℝ, 0<η ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧ ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
+theorem quantitative_polynomial_registered_planar_chart (d : ℝ) (dp : 0<d) (du : d≤1) :
+    ∃ η : ℝ, 0<η ∧ (d/2)^91224344731≤η ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧ ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
       ∀ (A : Finset (Fin 2 → ZMod p)) (ξ : (Fin 2 → ZMod p) → ZMod p),
       d*((p:ℝ)*p)≤A.card →
       (∀ z, IsAddFreimanHom 6 {x : ZMod p | (![x,z] : Fin 2 → ZMod p) ∈ A}
@@ -40,7 +41,8 @@ theorem polynomial_registered_planar_chart_of_separate_freiman (d : ℝ) (dp : 0
     ((natural_polynomial_bound_const ⌈4/a₀⌉₊).max ((natural_polynomial_bound_const ⌈(1:ℝ)/η⌉₊).max
       (polynomial_entire_original_planar_host η r₀)))
   obtain ⟨C,E,host⟩ := hb
-  refine ⟨η,ep,C+1,E+1,Nat.succ_pos _,Nat.succ_pos _,?_⟩
+  obtain ⟨_,_,densityFloor⟩ := uniform_original_planar_density_powers d dp du
+  refine ⟨η,ep,densityFloor,C+1,E+1,Nat.succ_pos _,Nat.succ_pos _,?_⟩
   intro B p inst big A ξ dense horizontal vertical
   have stretch : C*(B+1)^E≤(C+1)*(B+1)^(E+1) := Nat.mul_le_mul (by omega)
     (Nat.pow_le_pow_right (by omega : 1≤B+1) (by omega))
@@ -64,6 +66,20 @@ theorem polynomial_registered_planar_chart_of_separate_freiman (d : ℝ) (dp : 0
     horizontal vertical T v u large tp vp up modelFloor bpos originalFloor hfloor vfloor
   intro m spectral
   exact uniform_original_planar_host_budget p m v B η r₀ _ pp ep rp rmin hfloor spectral room
+
+/-- Uniform positive chart formulation for consumers requiring no explicit floor. -/
+theorem polynomial_registered_planar_chart_of_separate_freiman (d : ℝ) (dp : 0<d) (du : d≤1) :
+    ∃ η : ℝ, 0<η ∧ ∃ C E : ℕ, 0<C ∧ 0<E ∧ ∀ (B p : ℕ) [Fact p.Prime], C*(B+1)^E≤p →
+      ∀ (A : Finset (Fin 2 → ZMod p)) (ξ : (Fin 2 → ZMod p) → ZMod p),
+      d*((p:ℝ)*p)≤A.card →
+      (∀ z, IsAddFreimanHom 6 {x : ZMod p | (![x,z] : Fin 2 → ZMod p) ∈ A}
+        Set.univ (fun x => ξ ![x,z])) →
+      (∀ x, IsAddFreimanHom 6 {z : ZMod p | (![x,z] : Fin 2 → ZMod p) ∈ A}
+        Set.univ (fun z => ξ ![x,z])) →
+      ∃ Γ : OriginalChartCertificate p 2 B A ξ (η/192),
+        Γ.cellCount=1 ∧ (Γ.alternatives:ℝ)*η^3≤8192 := by
+  obtain ⟨η,positive,_,rest⟩ := quantitative_polynomial_registered_planar_chart d dp du
+  exact ⟨η,positive,rest⟩
 
 /-- For any fixed positive original density and prescribed chart side,
 every sufficiently large prime supports a genuinely positive registered
