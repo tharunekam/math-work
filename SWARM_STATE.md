@@ -126,7 +126,7 @@ PROVED(sess-20261208-1407-e5e9). The eight prime-specific deficit targets follow
 
 ### Valuation deficit from the full cofactor bound
 
-PROVED(sess-20261208-1407-e5e9). [SeedResidualComponent.component](lemmas/SeedResidualComponent.lean) proves deficits of 41 for the pure seed and 43 for the triple seed on the original divisor-row hypotheses. With even successor valuations the ordinary bounds become 42 and 44. Under the stronger lower bound on the marked zero row the triple deficit is 46 without parity. [Sorted recurrence](lemmas/SeedResidualWalk.lean) · [source, object and compiler receipts](verification/erdos1052/level18-seed/stage2/suffix-prime-crt/ResidualComponentBindings.json). The separate outside upper estimate is still open.
+PROVED(sess-20261208-1407-e5e9). [SeedResidualComponent.component](lemmas/SeedResidualComponent.lean) proves deficits of 41 for the pure seed and 43 for the triple seed on the original divisor-row hypotheses. With even successor valuations the ordinary bounds become 42 and 44. Under the stronger lower bound on the marked zero row the triple deficit is 46 without parity. [Sorted recurrence](lemmas/SeedResidualWalk.lean) · [source, object and compiler receipts](verification/erdos1052/level18-seed/stage2/suffix-prime-crt/ResidualComponentBindings.json). The [independent fresh kernel replay](verification/erdos1052/level18-seed/stage2/suffix-prime-crt/ResidualComponentAudit.json) completed in 1,171 seconds with exit 0 and empty output. The separate outside upper estimate is still open.
 
 ### Successor-factor sieve refinement of the level-18 CRT valuation bound
 
