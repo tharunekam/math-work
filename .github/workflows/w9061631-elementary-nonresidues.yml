@@ -62,7 +62,7 @@ jobs:
           git -C worker rev-parse HEAD | tee evidence/worker-commit.txt
           sha256sum "$src" | tee evidence/source.sha256
           cp "$src" formal/ElementaryNonresidues.lean
-          printf '\n#print axioms Sierpinski.ElementaryNonresidues.finite_cover\n' >> formal/ElementaryNonresidues.lean
+          printf '\n#print axioms Sierpinski.ElementaryNonresidues.finite_cover\n#print axioms Sierpinski.ElementaryNonresidues.avoiding_progression\n#print axioms Sierpinski.ElementaryNonresidues.not_summable_bad_prime_reciprocals\n' >> formal/ElementaryNonresidues.lean
           cd formal
           set +e
           lake env lean -DwarningAsError=true ElementaryNonresidues.lean 2>&1 | tee ../evidence/lean.log
