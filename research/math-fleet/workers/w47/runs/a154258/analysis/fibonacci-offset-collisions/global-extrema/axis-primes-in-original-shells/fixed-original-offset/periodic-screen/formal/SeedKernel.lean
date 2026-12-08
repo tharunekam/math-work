@@ -13,14 +13,14 @@ def digits : ℕ → ℕ → List Bool
   | 0, _ => []
   | k+1, n => if n=0 then [] else decide (n%2=1)::digits k (n/2)
 
-theorem digits_value {k n : ℕ} (small : n<2^k) : binaryValue (digits k n)=n := by
+theorem digits_value {k n : ℕ} (small : n < 2^k) : binaryValue (digits k n)=n := by
   induction k generalizing n with
   | zero =>
     have : n=0 := by simpa only [pow_zero, Nat.lt_one_iff] using small
     subst n
     rfl
   | succ k ih =>
-    have sm : n/2<2^k := by rw [pow_succ] at small; omega
+    have sm : n/2 < 2^k := by rw [pow_succ] at small; omega
     by_cases z : n=0
     · simp [digits,z,binaryValue]
     · by_cases o : n%2=1
@@ -40,7 +40,7 @@ def modularPair (R : Type*) [CommRing R] : List Bool → R × R
 theorem double0 (R : Type*) [CommRing R] (n : ℕ) :
     fibR R (2*n)=fibR R n*(2*fibR R (n+1)-fibR R n) := by
   have h := Nat.fib_mono (Nat.le_succ n)
-  have safe : Nat.fib n≤2*Nat.fib (n+1) := by omega
+  have safe : Nat.fib n ≤ 2*Nat.fib (n+1) := by omega
   simp [fibR,Nat.fib_two_mul,Nat.cast_sub safe]
 
 theorem double1 (R : Type*) [CommRing R] (n : ℕ) :
@@ -61,7 +61,7 @@ theorem modularPair_correct (R : Type*) [CommRing R] (bs : List Bool) :
 
 def fastPair (q n : ℕ) : ZMod q × ZMod q := modularPair (ZMod q) (digits 25 n)
 
-theorem fastPair_correct (q n : ℕ) (small : n<2^25) :
+theorem fastPair_correct (q n : ℕ) (small : n < 2^25) :
     fastPair q n=(fibR (ZMod q) n,fibR (ZMod q) (n+1)) := by
   rw [fastPair,modularPair_correct,digits_value small]
 
@@ -72,7 +72,7 @@ structure Gate where
 deriving DecidableEq, Repr
 
 def Gate.Valid (g : Gate) : Prop :=
-  0<g.period ∧ g.period<2^25 ∧ fastPair g.q g.period=(0,1)
+  0 < g.period ∧ g.period < 2^25 ∧ fastPair g.q g.period=(0,1)
 
 instance (g : Gate) : Decidable g.Valid := by unfold Gate.Valid; infer_instance
 
@@ -108,11 +108,11 @@ theorem Gate.accepts_of_admits (g : Gate) (good : g.Valid) (sq : Bool)
 def liftIndices (D e : ℕ) (old : List ℕ) : List ℕ :=
   (List.range e).flatMap (fun j => old.map (fun r=>r+D*j))
 
-theorem residue_in_lifts {D e n : ℕ} {old : List ℕ} (hd : 0<D) (he : 0<e)
+theorem residue_in_lifts {D e n : ℕ} {old : List ℕ} (hd : 0 < D) (he : 0 < e)
     (prev : n%D∈old) : n%(D*e)∈liftIndices D e old := by
   let r := n%(D*e)
-  have bound : r<D*e := Nat.mod_lt _ (Nat.mul_pos hd he)
-  have jbound : r/D<e := (Nat.div_lt_iff_lt_mul hd).2 (by simpa only [Nat.mul_comm e D] using bound)
+  have bound : r < D*e := Nat.mod_lt _ (Nat.mul_pos hd he)
+  have jbound : r/D < e := (Nat.div_lt_iff_lt_mul hd).2 (by simpa only [Nat.mul_comm e D] using bound)
   have residue : r%D=n%D := Nat.mod_mod_of_dvd n (dvd_mul_right D e)
   apply List.mem_flatMap.mpr
   refine ⟨r/D,List.mem_range.mpr jbound,?_⟩
@@ -121,7 +121,7 @@ theorem residue_in_lifts {D e n : ℕ} {old : List ℕ} (hd : 0<D) (he : 0<e)
   change n%D+D*(r/D)=r
   rw [←residue,Nat.mod_add_div]
 
-theorem filtered_step {D e n : ℕ} {old next : List ℕ} (hd : 0<D) (he : 0<e)
+theorem filtered_step {D e n : ℕ} {old next : List ℕ} (hd : 0 < D) (he : 0 < e)
     (g : Gate) (good : g.Valid) (dv : g.period ∣ D*e) (sq : Bool)
     (checked : (liftIndices D e old).filter (g.accepts sq)=next)
     (prev : n%D∈old) (allowed : g.admits sq n) : n%(D*e)∈next := by

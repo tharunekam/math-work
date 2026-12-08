@@ -32,7 +32,7 @@ theorem crossed_square_zero {R : Type*} [Field R] {m z c b u : R}
   apply (mul_eq_zero.mp (show (20:R)*(m^2+c-z^2)=0 by
     linear_combination 4*choice - b^2*norm - 5*row)).resolve_left unit20
 
-theorem square_lifts_at {R : Type*} [Field R] (k r t : ℕ) (large : r<k)
+theorem square_lifts_at {R : Type*} [Field R] (k r t : ℕ) (large : r < k)
     (m c b : R) (anti : ∀ s, fibR R (s+2*k) = -fibR R s)
     (norm : 5*(fibR R k)^2=(-4:R)) (unit20 : (20:R)≠0)
     (choice : 5*m^2=-(5*c+b^2))
@@ -56,7 +56,7 @@ theorem square_lifts_at {R : Type*} [Field R] (k r t : ℕ) (large : r<k)
     rw [per]
     exact crossed_square_zero unit20 norm choice right
 
-theorem square_one_doubling {R : Type*} [Field R] (k t : ℕ) (large : 1<k)
+theorem square_one_doubling {R : Type*} [Field R] (k t : ℕ) (large : 1 < k)
     (m : R) (anti : ∀ s, fibR R (s+2*k) = -fibR R s)
     (trace : 2*fibR R (k+1)=fibR R k) (norm : 5*(fibR R k)^2=(-4:R))
     (unit20 : (20:R)≠0) (choice : 5*m^2=(-6:R))
@@ -72,7 +72,7 @@ theorem square_one_doubling {R : Type*} [Field R] (k t : ℕ) (large : 1<k)
   · have hp : 2*fibR R (k+1)=(1:R)*fibR R k := by simpa using near.2
     exact square_of_scaled hp
 
-theorem square_two_doubling {R : Type*} [Field R] (k t : ℕ) (large : 2<k)
+theorem square_two_doubling {R : Type*} [Field R] (k t : ℕ) (large : 2 < k)
     (m : R) (anti : ∀ s, fibR R (s+2*k) = -fibR R s)
     (trace : 2*fibR R (k+1)=fibR R k) (norm : 5*(fibR R k)^2=(-4:R))
     (unit20 : (20:R)≠0) (choice : 5*m^2=(-14:R))

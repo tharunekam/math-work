@@ -4,18 +4,18 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace A154258.SharpPrimes
 
-def Axis (d : ℕ) : Prop := ∃ i j : ℕ, 1<j ∧ j<i ∧
+def Axis (d : ℕ) : Prop := ∃ i j : ℕ, 1 < j ∧ j < i ∧
   (Nat.fib i=Nat.fib j+d ∨ Nat.fib i^2=Nat.fib j^2+d)
 
-theorem axis_bound {d i j : ℕ} (small : d≤548343166545930114299087489259226) (hj : 1<j) (hji : j<i)
-    (eqn : Nat.fib i=Nat.fib j+d ∨ Nat.fib i^2=Nat.fib j^2+d) : i<170 := by
+theorem axis_bound {d i j : ℕ} (small : d ≤ 548343166545930114299087489259226) (hj : 1 < j) (hji : j < i)
+    (eqn : Nat.fib i=Nat.fib j+d ∨ Nat.fib i^2=Nat.fib j^2+d) : i < 170 := by
   by_contra! big
   obtain ⟨k,rfl⟩ : ∃ k, i=k+2 := ⟨i-2,by omega⟩
-  have lk := Nat.fib_mono (show 168≤k by omega)
+  have lk := Nat.fib_mono (show 168 ≤ k by omega)
   have start : Nat.fib 168=57602132235424755886206198685365216 := by decide +kernel
-  have next := Nat.fib_mono (show j≤k+1 by omega)
+  have next := Nat.fib_mono (show j ≤ k+1 by omega)
   have step := Nat.fib_add_two (n := k)
-  have far : Nat.fib j+57602132235424755886206198685365216≤Nat.fib (k+2) := by omega
+  have far : Nat.fib j+57602132235424755886206198685365216 ≤ Nat.fib (k+2) := by omega
   rcases eqn with eqn|eqn
   · omega
   · have large := Nat.pow_le_pow_left far 2
@@ -25,12 +25,12 @@ def fibAt : Fin 170 → ℕ := ![0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,98
 
 theorem fibAt_correct : ∀ i : Fin 170, fibAt i = Nat.fib i.val := by decide +kernel
 
-def LowerTable (d : ℕ) : Prop := ∀ i j : Fin 170, 1<j.val → j.val<i.val →
+def LowerTable (d : ℕ) : Prop := ∀ i j : Fin 170, 1 < j.val → j.val < i.val →
   fibAt i ≠ fibAt j+d ∧ (fibAt i)^2 ≠ (fibAt j)^2+d
 
 instance (d : ℕ) : Decidable (LowerTable d) := by unfold LowerTable; infer_instance
 
-theorem nonaxis_of_table {d : ℕ} (small : d≤548343166545930114299087489259226) (tab : LowerTable d) : ¬Axis d := by
+theorem nonaxis_of_table {d : ℕ} (small : d ≤ 548343166545930114299087489259226) (tab : LowerTable d) : ¬Axis d := by
   rintro ⟨i,j,hj,hji,eqn⟩
   have hi := axis_bound small hj hji eqn
   have tt := tab ⟨i,hi⟩ ⟨j,by omega⟩ hj hji
@@ -39,12 +39,12 @@ theorem nonaxis_of_table {d : ℕ} (small : d≤54834316654593011429908748925922
 
 def TruePair (m p i j s t d y k : ℕ) : Prop :=
   m.Prime ∧ p.Prime ∧ ¬Axis d ∧
-  (1<i ∧ 1<j ∧ 1<s ∧ 1<t ∧ (Nat.fib i%2=1 ∨ Nat.fib j%2=1) ∧
-    (Nat.fib s%2=1 ∨ Nat.fib t%2=1) ∧ 3≤p ∧ p%2=1 ∧ p≠m^2 ∧
-    450<m^2+Nat.fib i+Nat.fib j^2 ∧ m^2+Nat.fib i+Nat.fib j^2<(m+1)^2 ∧
+  (1 < i ∧ 1 < j ∧ 1 < s ∧ 1 < t ∧ (Nat.fib i%2=1 ∨ Nat.fib j%2=1) ∧
+    (Nat.fib s%2=1 ∨ Nat.fib t%2=1) ∧ 3 ≤ p ∧ p%2=1 ∧ p≠m^2 ∧
+    450 < m^2+Nat.fib i+Nat.fib j^2 ∧ m^2+Nat.fib i+Nat.fib j^2 < (m+1)^2 ∧
     p+Nat.fib s+Nat.fib t^2=m^2+Nat.fib i+Nat.fib j^2 ∧
     d=(m^2-p)+(p-m^2) ∧ y=max (Nat.fib i+Nat.fib j^2) (Nat.fib s+Nat.fib t^2) ∧
-    y^2+5*d^2<25*y*d ∧ 25*d*10^k<2*(y*10^k+d) ∧
-    605*(d*10^k)^2<(2*(y*10^k+d)-25*d*10^k)^2)
+    y^2+5*d^2 < 25*y*d ∧ 25*d*10^k < 2*(y*10^k+d) ∧
+    605*(d*10^k)^2 < (2*(y*10^k+d)-25*d*10^k)^2)
 
 end A154258.SharpPrimes

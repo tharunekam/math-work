@@ -16,8 +16,8 @@ def primePool : Fin 12 → List ℕ := ![[54261643,247658387,248165851,248171629
 
 def Checked (n center : ℕ) (pool : List ℕ) (s : Fin 43) (t : Fin 23) (d : ℕ) : Prop :=
   let p := n-(Nat.fib s.val+Nat.fib t.val^2)
-  1<s.val → 1<t.val → (Nat.fib s.val%2=1 ∨ Nat.fib t.val%2=1) →
-  3≤p → p%2=1 → p≠center^2 → (p∈pool ∨ (1<d ∧ d<p ∧ p=d*(p/d)))
+  1 < s.val → 1 < t.val → (Nat.fib s.val%2=1 ∨ Nat.fib t.val%2=1) →
+  3 ≤ p → p%2=1 → p≠center^2 → (p∈pool ∨ (1 < d ∧ d < p ∧ p=d*(p/d)))
 
 instance (n center : ℕ) (pool : List ℕ) (s : Fin 43) (t : Fin 23) (d : ℕ) :
     Decidable (Checked n center pool s t d) := by
@@ -25,16 +25,16 @@ instance (n center : ℕ) (pool : List ℕ) (s : Fin 43) (t : Fin 23) (d : ℕ) 
   infer_instance
 
 def AtHit (n p s t : ℕ) : Prop :=
-  p.Prime ∧ 3≤p ∧ p%2=1 ∧ p≠m^2 ∧ 1<s ∧ 1<t ∧
+  p.Prime ∧ 3 ≤ p ∧ p%2=1 ∧ p≠m^2 ∧ 1 < s ∧ 1 < t ∧
   (Nat.fib s%2=1 ∨ Nat.fib t%2=1) ∧ p+Nat.fib s+Nat.fib t^2=n
 
 def IsHit (k : Fin 12) (p s t : ℕ) : Prop := AtHit (target k) p s t
 
 theorem all_original_inputs : Nat.Prime m ∧ ∀ k : Fin 12,
-    1<ordinary k ∧ 1<squared k ∧
+    1 < ordinary k ∧ 1 < squared k ∧
     (Nat.fib (ordinary k)%2=1 ∨ Nat.fib (squared k)%2=1) ∧
     target k=m^2+Nat.fib (ordinary k)+Nat.fib (squared k)^2 ∧
-    450<target k ∧ target k<(m+1)^2 := by decide +kernel
+    450 < target k ∧ target k < (m+1)^2 := by decide +kernel
 
 theorem target_bound : ∀ k : Fin 12, target k ≤ 400000000 := by decide +kernel
 
@@ -43,12 +43,12 @@ theorem member_by_checks (k : Fin 12) (certificate : ∀ (s : Fin 43) (t : Fin 2
     (hit : IsHit k p s t) : p ∈ primePool k := by
   obtain ⟨prime,big,odd,ne,hs,ht,elig,eqn⟩ := hit
   have bound := target_bound k
-  have bs : s<43 := by
+  have bs : s < 43 := by
     by_contra! bad
     have v : Nat.fib 43=433494437 := by decide +kernel
     have monot := Nat.fib_mono bad
     omega
-  have bt : t<23 := by
+  have bt : t < 23 := by
     by_contra! bad
     have v : Nat.fib 23^2=821223649 := by decide +kernel
     have monot := Nat.pow_le_pow_left (Nat.fib_mono bad) 2
@@ -56,10 +56,10 @@ theorem member_by_checks (k : Fin 12) (certificate : ∀ (s : Fin 43) (t : Fin 2
   have ep : target k-(Nat.fib s+Nat.fib t^2)=p := by omega
   obtain ⟨d,test⟩ := certificate ⟨s,bs⟩ ⟨t,bt⟩
   have answer := test hs ht elig
-  change 3≤target k-(Nat.fib s+Nat.fib t^2) → (target k-(Nat.fib s+Nat.fib t^2))%2=1 →
+  change 3 ≤ target k-(Nat.fib s+Nat.fib t^2) → (target k-(Nat.fib s+Nat.fib t^2))%2=1 →
     target k-(Nat.fib s+Nat.fib t^2)≠m^2 →
     (target k-(Nat.fib s+Nat.fib t^2)∈primePool k ∨
-      (1<d ∧ d<target k-(Nat.fib s+Nat.fib t^2) ∧
+      (1 < d ∧ d < target k-(Nat.fib s+Nat.fib t^2) ∧
       target k-(Nat.fib s+Nat.fib t^2)=d*((target k-(Nat.fib s+Nat.fib t^2))/d))) at answer
   rw [ep] at answer
   rcases answer big odd ne with yes|⟨hd,lt,fact⟩

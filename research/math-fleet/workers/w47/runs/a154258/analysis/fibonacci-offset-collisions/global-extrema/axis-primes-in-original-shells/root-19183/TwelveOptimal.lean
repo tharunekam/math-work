@@ -45,8 +45,8 @@ theorem necessarily_nonaxis {k : Fin 12} {p s t : ℕ} (hit : IsHit k p s t) :
   have clean := of_decide_eq_true (List.all_eq_true.mp (pools_exclude_axes k) p mem)
   obtain ⟨_,_,_,_,_,_,_,eqn⟩ := hit
   have h := target_bound k
-  have cm : m^2≤400000000 := by decide +kernel
-  have gb : gap p≤400000000 := by unfold gap; omega
+  have cm : m^2 ≤ 400000000 := by decide +kernel
+  have gb : gap p ≤ 400000000 := by unfold gap; omega
   intro axis
   have yes := all_axes_below gb axis
   rw [yes] at clean
@@ -62,15 +62,15 @@ theorem twelve_forced (p s t : Fin 12 → ℕ) (hit : ∀ k, IsHit k (p k) (s k)
 
 theorem cover_by_twelve : IsCover designated := by
   intro i j hi hj par cap
-  have budget : Nat.fib i+Nat.fib j^2≤38366 := by
+  have budget : Nat.fib i+Nat.fib j^2 ≤ 38366 := by
     change 367987489 + Nat.fib i + Nat.fib j^2 < 368025856 at cap
     omega
-  have ib : i<24 := by
+  have ib : i < 24 := by
     by_contra! bad
     have a := Nat.fib_mono bad
     have v : Nat.fib 24=46368 := by decide +kernel
     omega
-  have jb : j<13 := by
+  have jb : j < 13 := by
     by_contra! bad
     have a := Nat.pow_le_pow_left (Nat.fib_mono bad) 2
     have v : Nat.fib 13^2=54289 := by decide +kernel
@@ -143,12 +143,12 @@ theorem cover_by_twelve : IsCover designated := by
     exact coverColumn23 j hj jb par cap
   omega
 
-theorem lower_bound (budget : Finset ℕ) (cover : IsCover budget) : 12≤budget.card := by
+theorem lower_bound (budget : Finset ℕ) (cover : IsCover budget) : 12 ≤ budget.card := by
   classical
   have all : ∀ k : Fin 12, ∃ p s t : ℕ, IsHit k p s t ∧ p∈budget := by
     intro k
     obtain ⟨hi,hj,par,eqn,_large,cap⟩ := all_original_inputs.2 k
-    have cap' : m^2+Nat.fib (ordinary k)+Nat.fib (squared k)^2<(m+1)^2 := by
+    have cap' : m^2+Nat.fib (ordinary k)+Nat.fib (squared k)^2 < (m+1)^2 := by
       rw [← eqn]
       exact cap
     obtain ⟨p,s,t,h,whereIs⟩ := cover (ordinary k) (squared k) hi hj par cap'
@@ -168,7 +168,7 @@ theorem lower_bound (budget : Finset ℕ) (cover : IsCover budget) : 12≤budget
   simpa using card
 
 theorem exact_minimum_nonaxis_prime_budget :
-    IsCover designated ∧ designated.card=12 ∧ ∀ budget : Finset ℕ, IsCover budget → 12≤budget.card :=
+    IsCover designated ∧ designated.card=12 ∧ ∀ budget : Finset ℕ, IsCover budget → 12 ≤ budget.card :=
   ⟨cover_by_twelve,designated_card,lower_bound⟩
 
 #print axioms twelve_forced

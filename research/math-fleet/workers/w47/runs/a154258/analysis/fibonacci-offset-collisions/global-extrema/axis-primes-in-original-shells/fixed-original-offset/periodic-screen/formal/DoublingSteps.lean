@@ -5,18 +5,18 @@ set_option maxHeartbeats 0
 namespace A154258.AxisDoubling
 
 /-- Each residue modulo d has two lifts when the modulus doubles. -/
-theorem two_lifts (n d : ℕ) (pos : 0<d) :
+theorem two_lifts (n d : ℕ) (pos : 0 < d) :
     n%(2*d)=n%d ∨ n%(2*d)=n%d+d := by
   let z := n%(2*d)
-  have bz : z<2*d := Nat.mod_lt _ (by omega)
+  have bz : z < 2*d := Nat.mod_lt _ (by omega)
   have reduce : z%d=n%d := by
     dsimp [z]
     exact Nat.mod_mod_of_dvd n (show d∣2*d from ⟨2,by omega⟩)
-  by_cases h : z<d
+  by_cases h : z < d
   · left
     simpa only [Nat.mod_eq_of_lt h] using reduce
   · right
-    have t : z-d<d := by omega
+    have t : z-d < d := by omega
     have w : (z-d)%d=z-d := Nat.mod_eq_of_lt t
     have eqn : z%d=(z-d)%d := by
       calc
@@ -26,7 +26,7 @@ theorem two_lifts (n d : ℕ) (pos : 0<d) :
     omega
 
 theorem ordinary_doubling {R : Type*} [CommRing R]
-    (L s : ℕ) (large : 3<L) (m : R)
+    (L s : ℕ) (large : 3 < L) (m : R)
     (h0 : fibR R L=0) (h1 : fibR R (L+1)=(-1:R)) (choice : m^2=(-4:R))
     (old : s%L=3 ∨ s%L=L-3) :
     s%(2*L)=3 ∨ s%(2*L)=2*L-3 ∨ m^2+2-fibR R s=0 := by
@@ -54,7 +54,7 @@ theorem ordinary_doubling {R : Type*} [CommRing R]
     ring
 
 theorem square_doubling {R : Type*} [Field R]
-    (k t : ℕ) (large : 4<k) (m : R)
+    (k t : ℕ) (large : 4 < k) (m : R)
     (h0 : fibR R (2*k)=0) (h1 : fibR R (2*k+1)=(-1:R))
     (trace : 2*fibR R (k+1)=fibR R k) (norm : 5*(fibR R k)^2=(-4:R))
     (unit20 : (20:R)≠0) (choice : 5*m^2=(-94:R))
