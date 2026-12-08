@@ -1,0 +1,89 @@
+{
+  "source_commit": "a2a6bd280ac75bf3a3307125b851e357642c835d",
+  "session": "sess-20261208-0423-d839",
+  "sources": {
+    "verification/erdos1052/level18-multiplier/Level18SeedAudit.lean": "2fd3963eae7b3d919e10b6fcbfb2ef7923a110eaa9d5eda7a81504334f00a73e",
+    "verification/erdos1052/level18-multiplier/certificate.json": "03ee6a77517b32db5d18218d06b8f352b4da3843971a6c19779607489760a7a1",
+    "lemmas/Level18Multiplier.lean": "026be8ebd3535cb5199c6829fb41d1574a33689ef0af0c88109a79a148c77854",
+    "research/math-fleet/workers/w154/valuation53/odd-parts/verify.py": "ce5863a80eb46c042e4070697e28abb2bbed47ff1803298532b24022b51bb460"
+  },
+  "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "audit_source": "import Level18SeedAudit\n#print axioms Level18SeedAudit.seed_divides\n#print axioms Level18SeedAudit.odd_multiple\n",
+  "native": {
+    "verified_rows": 20,
+    "verified_lucas_nodes": 31,
+    "forbidden_divisors": [
+      9,
+      19,
+      73,
+      107,
+      109,
+      113,
+      127,
+      137,
+      139,
+      163,
+      173,
+      191,
+      193,
+      197,
+      223,
+      227,
+      229,
+      233,
+      239,
+      251
+    ],
+    "verification": "Ran the pinned W154 verification function on each row with the full recursive Lucas certificate dictionary. Checked pairwise coprimality across rows.",
+    "exit_code": 0,
+    "joint_surviving_density": "268655621986677997338718667489464863109939200000/739720508502163598723767926901394634681310556323",
+    "joint_excluded_density": "471064886515485601385049259411929771571371356323/739720508502163598723767926901394634681310556323"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Level18SeedAudit.olean",
+        "Level18SeedAudit.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "Level18SeedAudit"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "stdout": "'Level18SeedAudit.seed_divides' depends on axioms: [propext, Quot.sound]\n'Level18SeedAudit.odd_multiple' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ]
+}
