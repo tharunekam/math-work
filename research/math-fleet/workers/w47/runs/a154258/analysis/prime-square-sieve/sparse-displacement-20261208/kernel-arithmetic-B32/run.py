@@ -15,7 +15,10 @@ if any(n.startswith('CoreShell32Row') for n in names):
     expanded=[]
     for n in names:
         if n.startswith('CoreShell32Row') and n[-3:].isdigit() and (src/(n+'Data.lean')).exists():
-            expanded.extend([n+'Data']+[z.stem for z in sorted(src.glob(n+'Part*.lean'))])
+            expanded.append(n+'Data')
+            for group in sorted(src.glob(n+'Part[0-9].lean')):
+                expanded.extend(z.stem for z in sorted(src.glob(group.stem+'Leaf*.lean')))
+                expanded.append(group.stem)
         expanded.append(n)
     names=expanded
 for name in names:
@@ -24,8 +27,9 @@ for name in names:
     file=work/filename;shutil.copyfile(original,file)
     out=obj/(name+'.olean');log=logs/(name+'.json');src_hash=hashlib.sha256(file.read_bytes()).hexdigest()
     if out.is_file() and log.is_file():
-        cooked=json.loads(log.read_bytes())
-        if cooked['exit']==0 and cooked['source_sha256']==src_hash and cooked['olean_sha256']==hashlib.sha256(out.read_bytes()).hexdigest():continue
+        try: cooked=json.loads(log.read_bytes())
+        except (ValueError,OSError): cooked={}
+        if cooked.get('exit')==0 and cooked['source_sha256']==src_hash and cooked['olean_sha256']==hashlib.sha256(out.read_bytes()).hexdigest():continue
     print('checking',name,flush=True)
     args=['bash',str(wrapper),'-DwarningAsError=true','-o',str(out),filename]
     before=time.monotonic()
