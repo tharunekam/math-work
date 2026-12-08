@@ -1,0 +1,134 @@
+{
+  "session": "sess-20261208-2237-8516",
+  "evidence": "Exact Lucas certificates, original independent modular arithmetic and build status",
+  "rows": [
+    {
+      "level": 18,
+      "n": 210817253377,
+      "g": 29,
+      "n_minus_one_factors": [
+        [
+          2,
+          20
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          89,
+          1
+        ],
+        [
+          251,
+          1
+        ]
+      ],
+      "full_power_residue": 1,
+      "proper_power_residues": [
+        {
+          "q": 2,
+          "residue": 210817253376
+        },
+        {
+          "q": 3,
+          "residue": 180427845698
+        },
+        {
+          "q": 89,
+          "residue": 69517664536
+        },
+        {
+          "q": 251,
+          "residue": 173371949727
+        }
+      ]
+    },
+    {
+      "level": 24,
+      "n": 3453757685761,
+      "g": 7,
+      "n_minus_one_factors": [
+        [
+          2,
+          26
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          47,
+          1
+        ],
+        [
+          73,
+          1
+        ]
+      ],
+      "full_power_residue": 1,
+      "proper_power_residues": [
+        {
+          "q": 2,
+          "residue": 3453757685760
+        },
+        {
+          "q": 3,
+          "residue": 1420463353384
+        },
+        {
+          "q": 5,
+          "residue": 3079967861141
+        },
+        {
+          "q": 47,
+          "residue": 715564170881
+        },
+        {
+          "q": 73,
+          "residue": 1649560509912
+        }
+      ]
+    }
+  ],
+  "lower_bound_source": "lemmas/DirectReturnBounds.lean at dd8dd5c275856a1bcca295511ffccba026992f04",
+  "source_sha256": {
+    "DirectReturnBounds": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+    "DirectReturnPrimeEndpoints": "e4c2f4d63e43c7b6512a2ed429850dfe4d3ce34587ced45231b099a743a52e4a",
+    "DirectReturnLeast": "8fa9ab83892ce369f6ffefcc6c94a25298121cc856b1b691a1870792d8bf281e"
+  },
+  "native": {
+    "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "command": "lean -j1 -DElab.async=false -DwarningAsError=true -o <module>.olean <module>.lean",
+    "DirectReturnBounds": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "DirectReturnPrimeEndpoints": {
+      "exit_code": 137,
+      "output": ""
+    },
+    "DirectReturnLeast": {
+      "status": "not reached"
+    }
+  },
+  "checks": {
+    "generic_lucas_proof": "The three generic Lean lemmas are character-for-character identical to their existing proof bodies in lemmas/BranchSeedPrimes.lean.",
+    "composition": "Uses Nat.dvd_prime_two_le and the four independently compiled DirectReturnBounds endpoint and lower-bound lemmas. The exact IsLeast declarations still require the hosted result.",
+    "imports": "Full transitive Mathlib source scan for LucasPrimality found the public Mathlib.Tactic.Conv dependency and Mathlib.Data.Nat.Prime.Defs. DirectReturnLeast explicitly imports Mathlib.Order.Bounds.Defs."
+  },
+  "hosted": {
+    "run": 48181592220,
+    "job": 147885685846,
+    "commit": "9629ea8d904558d630557669df69c6abff996400",
+    "status_at_2026_12_08_2258_utc": "queued",
+    "workflow": ".github/workflows/swarm-direct-return-primes.yml",
+    "driver": "check-mathlib.py"
+  }
+}
