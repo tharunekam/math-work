@@ -1,4 +1,5 @@
 import NormalizedOriginalProbeRow
+import OriginalMarkEnergyCoefficients
 
 open scoped BigOperators
 open Finset Classical
@@ -33,25 +34,7 @@ theorem original_shared_physical_probes {G Z V : Type*} {m : ℕ}
   intro μ₀ α η e δ
   let p := (Fintype.card Z:ℝ)
   have pp : 0 < p := by exact_mod_cast Fintype.card_pos
-  have rowCap (z : Z) : (𝔼 w : Fin m → G, if (w,z) ∈ A then (1:ℝ) else 0) ≤ 1 := by
-    simpa only [Fintype.expect_const] using Finset.expect_le_expect (s := univ)
-      (fun (w : Fin m → G) _ => (by split_ifs <;> norm_num : (if (w,z) ∈ A then (1:ℝ) else 0) ≤ 1))
-  have d1 : d ≤ 1 := density.trans (by
-    simpa only [Fintype.expect_const] using Finset.expect_le_expect (s := univ) (fun z _ => rowCap z))
-  have muPos : 0 < μ₀ := pow_pos hd _
-  have muOne : μ₀ ≤ 1 := by simpa using pow_le_pow_left₀ hd.le d1 (2^m)
-  have ap : 0 < α := div_pos muPos (by norm_num)
-  have a1 : α ≤ 1 := by dsimp only [α]; linarith
-  have mp : (1:ℝ) ≤ (m:ℝ) := by exact_mod_cast hm
-  have mp' : 0 < (m:ℝ) := zero_lt_one.trans_le mp
-  have etaPos : 0 < η := pow_pos (div_pos ap mp') _
-  have etaOne : η ≤ 1 := by
-    have an : α/(m:ℝ) ≤ 1 := (div_le_iff₀ mp').mpr (by simpa using a1.trans mp)
-    simpa using pow_le_pow_left₀ (div_nonneg ap.le mp'.le) an m
-  have ep : 0 < e := mul_pos (pow_pos ap _) (pow_pos etaPos _)
-  have e1 : e ≤ 1 := by
-    simpa using mul_le_mul (pow_le_pow_left₀ ap.le a1 4) (pow_le_pow_left₀ etaPos.le etaOne 4)
-      (pow_nonneg etaPos.le 4) (by norm_num : (0:ℝ)≤1^4)
+  have ⟨ep,e1⟩ := genuine_original_mark_energy_range hm hd (physical_domain_density_le_one A density)
   have dp : 0 < δ := div_pos (pow_pos ep _) (by norm_num)
   obtain ⟨T,total,visible⟩ := original_visible_probe_neighborhood hm A F hd density horizontal vertical
   let μ := originalMarkWeight A F
