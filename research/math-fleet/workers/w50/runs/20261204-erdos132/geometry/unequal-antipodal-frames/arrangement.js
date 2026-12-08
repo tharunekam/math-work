@@ -17,11 +17,12 @@ function linearCells(c,bank,st,rest){const g=words(c.flat,c.z.perp);if(g.cap>=12
  // The free parameter is one of t,b,e,f, hence never zero or one for a nondegenerate generic chart.
  for(const p of ps.values())for(const t of bank.roots(p)){st.lineRoots++;const f=K.field(t,bank),v=M.grade(Z,f.eq,f.pos);if(v.valid)st.lineValid++;st.lineMax=Math.max(st.lineMax,v.n);if(v.hit)rest.hits.push([c.index,row.q,p.map(String),t.I.map(String)]);}
  }}
-function vertices(c,st,rest){const q=c.rows.map(v=>v.q),found=new Set(),f=c.z.s.forms.map(v=>v.map(Number)),s=Number(c.z.s.D),w=c.z.w,L=c.z.L.map(v=>v.map(Number));for(const p of [...f,...L])if(p.some(t=>!Number.isSafeInteger(t)||Math.abs(t)>10000))throw Error('large chart');
+function vertices(c,st,rest){const q=c.rows.map(v=>v.q),found=new Set(),f=c.z.s.forms.map(v=>v.map(Number)),s=Number(c.z.s.D),w=c.z.w,L=c.z.L.map(v=>v.map(Number));if(!Number.isSafeInteger(s)||s<1||s>10000)throw Error("large chart denominator");for(const p of [...f,...L])if(p.some(t=>!Number.isSafeInteger(t)||Math.abs(t)>10000))throw Error('large chart');
  for(let i=0;i<q.length;i++){const [a,b,d]=q[i];for(let j=0;j<i;j++){const [e,h,k]=q[j];let den=b*k-d*h;if(!den)continue;let x=d*e-a*k,y=a*h-b*e;const div=gcd(gcd(x,y),den)*(den<0?-1:1);x/=div;y/=div;den/=div;
- const id=[den,x,y].join();if(found.has(id))continue;found.add(id);const at=q=>q[0]*den+q[1]*x+q[2]*y,D=s*den,T=at(f[0]),C=at(f[1]);if(!(0<T&&T<D&&(C>0||c.z.perp&&C===0)&&C*C<D*T))continue;const kL=L.map(at);if(kL.some(v=>v<=0)||new Set(kL).size!==8)continue;st.posRoots++;
+ const id=[den,x,y].join();if(found.has(id))continue;found.add(id);const at=q=>q[0]*den+q[1]*x+q[2]*y,D=s*den,T=at(f[0]),C=at(f[1]);if(!(0<T&&T<D&&(C>0||c.z.perp&&C===0)))continue;
+ const detPositive=Number.isSafeInteger(D*T)&&Number.isSafeInteger(C*C)?C*C<D*T:BigInt(C)*BigInt(C)<BigInt(D)*BigInt(T);if(!detPositive)continue;const kL=L.map(at);if(kL.some(v=>v<=0)||new Set(kL).size!==8)continue;st.posRoots++;
  // Cramer's rule and the affine evaluations above are small integers; assert the wider positivity checks too.
- if([D*T,C*C,...kL].some(v=>!Number.isSafeInteger(v)))throw Error('large rational vertex');
+ if([D,T,C,...kL].some(v=>!Number.isSafeInteger(v)))throw Error('large rational vertex');
  const [[a1,a2],[b1,b2]]=w.p,md=D%101,mt=T%101,mc=C%101,mx=(kL[a1]-kL[a2])%101,my=(kL[b1]-kL[b2])%101;
  const norm=md*mt*mx*mx+md*md*my*my-16*md*(kL[w.r]%101)*(md*mt-mc*mc),cross=2*md*mc*mx*my;
  if((norm-cross)%101&&(norm+cross)%101)continue;
