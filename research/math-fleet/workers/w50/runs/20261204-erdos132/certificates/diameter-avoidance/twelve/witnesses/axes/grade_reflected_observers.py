@@ -144,7 +144,7 @@ def main():
         previous=json.loads((directory/"receipt.json").read_bytes())
         assert previous["lean"]==version
         if "harness" in previous:assert previous["harness"]=="84313e7623e5630fc8c949bfff5b9404fd664dc4" and previous["mathlib"]==MATHLIB
-        else:assert previous["commit"] in {"f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60"}
+        else:assert previous["commit"] in {"f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60","6fbe6965928e2db04a1d03c8437e8d4af09bc8ce"}
         caches.append((directory,previous["modules"]))
     reports={}
     columns={"lean":version,"formal":FORMAL,"mathlib":MATHLIB,"lock_sha256":metadata["lock_sha256"],"modules":reports}
