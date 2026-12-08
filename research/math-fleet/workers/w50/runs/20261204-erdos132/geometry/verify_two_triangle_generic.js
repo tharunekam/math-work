@@ -15,7 +15,14 @@ function triangleProbe(t){
  function dfs(S,start,col){nodes++;best=Math.max(best,S.length);if(S.length===5)for(const i of S)eligible.add(i);if(S.length>=11)term[S.length]=(term[S.length]||0)+1;
  for(let i=start;i<C.length;i++){const c=new Set([...col,...C[i].sp,...S.map(k=>E[i][k])]);if(c.size<=8)dfs([...S,i],i+1,c);}}
  dfs([],0,old);const V=[...eligible].map(i=>C[i]),sharing=new Map();for(const pt of pts.values())for(let i=0;i<pt.wit.length;i++)for(let j=0;j<i;j++){let k=pt.wit[j]+','+pt.wit[i];sharing.set(k,(sharing.get(k)||0)+1);}
- return {p,t,ns,P,K,roots:descs.length,points:pts.size,unit:[...pts.values()].filter(z=>norm(z.v)===1).length,pool:C.length,eligible:V.length,nonbase:V.filter(v=>v.v.some(x=>x>=p)).length,nodes,best,term,sharing:[...sharing],descs,calibrated:V};
+ const special=new Set(['0,0']);for(let i=0;i<3;i++)for(let j=3;j<6;j++)special.add(P[i].map((x,k)=>m(-x-P[j][k])).join(','));
+ const R=C.map(v=>special.has(v.v.join(',')));if(R.filter(Boolean).length!==10)throw Error('special-site collapse');
+ const neighbor=C.map(()=>new Set());for(let i=0;i<C.length;i++)for(let j=0;j<i;j++){if(new Set([...old,...C[i].sp,...C[j].sp,E[i][j]]).size<=8){neighbor[i].add(j);neighbor[j].add(i);}}
+ const hist={};let fiveCliques=0,minLabels=Infinity;function checkFive(S,V){if(S.length===5){const labels=new Set(old);
+ for(const i of S){for(const d of C[i].sp)labels.add(d);for(const j of S)if(j<i&&(R[i]||R[j]))labels.add(E[i][j]);}minLabels=Math.min(minLabels,labels.size);hist[labels.size]=(hist[labels.size]||0)+1;fiveCliques++;return;}
+ for(let j=0;j<V.length&&S.length+V.length-j>=5;j++){const i=V[j];checkFive([...S,i],V.slice(j+1).filter(k=>neighbor[i].has(k)));}}
+ checkFive([],C.map((_,i)=>i));const lowDegree={fiveCliques,minLabels,hist};
+ return {p,t,ns,P,K,lowDegree,roots:descs.length,points:pts.size,unit:[...pts.values()].filter(z=>norm(z.v)===1).length,pool:C.length,eligible:V.length,nonbase:V.filter(v=>v.v.some(x=>x>=p)).length,nodes,best,term,sharing:[...sharing],descs,calibrated:V};
 }
 
 function certifyTriangleProbe(z,F){
@@ -38,8 +45,8 @@ function certifyTriangleProbe(z,F){
  for(let i=0;i<R.length;i++){const u=R[i],unit=[...pn[u.p],sub(scale(D,2),L[u.k])];if(common(u,[unit])!==z.descs[i].unit)throw Error('uncertified unit-circle coincidence '+i);}
  let shared=0;for(const [key,n] of z.sharing){const [i,j]=key.split(',').map(Number),u=R[i],v=R[j];const diff=[sub(pn[v.p][0],pn[u.p][0]),sub(pn[v.p][1],pn[u.p][1]),sub(L[u.k],L[v.k])];
  if(common(u,[v.line,diff])!==n)throw Error('uncertified descriptor collision '+key);shared+=n;}
- return {parameterResidue:z.t,prime:z.p,descriptions:R.length,sharedPairs:z.sharing.length,sharedPointsCountedByPairs:shared,points:z.points,unit:z.unit,pool:z.pool,maximumCalibratedIncludingCenter:z.best};
+ return {lowDegree:z.lowDegree,parameterResidue:z.t,prime:z.p,descriptions:R.length,sharedPairs:z.sharing.length,sharedPointsCountedByPairs:shared,points:z.points,unit:z.unit,pool:z.pool,maximumCalibratedIncludingCenter:z.best};
 }
 
 const {integerPolynomials}=require('./verify_eight_seven_chords.js'),assert=require('node:assert/strict');for(let d=2;d*d<=65521;d++)assert(65521%d!==0);
-const result=certifyTriangleProbe(triangleProbe(19),integerPolynomials());assert.equal(result.maximumCalibratedIncludingCenter,4);assert.equal(result.descriptions,600);assert.equal(result.sharedPairs,2457);console.log(JSON.stringify(result));
+const result=certifyTriangleProbe(triangleProbe(19),integerPolynomials());assert.equal(result.maximumCalibratedIncludingCenter,4);assert.equal(result.lowDegree.minLabels,9);assert.equal(result.descriptions,600);assert.equal(result.sharedPairs,2457);console.log(JSON.stringify(result));
