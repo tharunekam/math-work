@@ -1,0 +1,31 @@
+name: Check the thirteen remaining registered children from the December 8 upstream update
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-newly-exposed-steps.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/official-open-batches
+      - name: Read the official desks and public signed and unsigned filing-order views
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          git rev-parse HEAD > receipts/probe-commit.txt
+          file=research/math-fleet/workers/w852/publication/official-open-batches/new-reduction-children-dec08.json
+          test "$(git hash-object "$file")" = "22a94967f21b4a121914211dd35e66a9368b25d0"
+          python3 -I research/math-fleet/workers/w852/publication/official-open-batches/check-exposed-steps.py receipts "$file"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: newly-exposed-step-public-records
+          path: receipts
+          if-no-files-found: error
