@@ -46,7 +46,9 @@ theorem no_three_triples {a b c d : ℝ} (hcd : c ≠ d)
 two-element residual multisets when one squared spoke matches. -/
 theorem residual_pair {a b c d : ℝ} (hs : a+b=c+d)
     (hq : a^2+b^2=c^2+d^2) : (a=c ∧ b=d) ∨ (a=d ∧ b=c) := by
-  have e : (a-c)*(a-d)=0 := by nlinarith [sq_nonneg (a+b-c-d), congrArg (fun t : ℝ => t^2) hs]
+  have hb : b = c+d-a := by linarith
+  rw [hb] at hq
+  have e : (a-c)*(a-d)=0 := by nlinarith only [hq]
   rcases mul_eq_zero.mp e with e | e
   · left; constructor <;> linarith
   · right; constructor <;> linarith
