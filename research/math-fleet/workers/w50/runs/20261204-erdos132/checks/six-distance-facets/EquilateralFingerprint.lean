@@ -90,6 +90,37 @@ theorem swap_base_preserves_distance (a b c x y u v : Plane) (s : ℝ)
     linear_combination -first + second
   exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_left (mul_ne_zero (by norm_num) hs))
 
-#print axioms equilateral_fingerprint
-#print axioms swap_base_preserves_distance
+
+/-- The eight-point restriction of the sole interval-boundary word in the
+unrestricted twelve-site census, in lexicographic upper-triangular order. -/
+def boundaryColor (i j : Nat) : Fin 6 :=
+  match i, j with
+  | 0, 4 | 0, 5 | 1, 6 | 1, 7 | 2, 3 => 1
+  | 0, 7 | 1, 4 | 2, 5 | 2, 6 | 5, 6 => 2
+  | 3, 4 | 3, 7 | 4, 6 | 5, 7 => 3
+  | 4, 5 => 4
+  | 6, 7 => 5
+  | _, _ => 0
+
+theorem boundary_word_impossible (p : Fin 8 → Plane) (r : Fin 6 → ℝ)
+    (hr : Function.Injective r) (h0 : r 0 ≠ 0)
+    (edge : ∀ i j : Fin 8, i < j →
+      squared (p i) (p j) = r (boundaryColor i.val j.val)) : False := by
+  have eq := swap_base_preserves_distance (p 0) (p 1) (p 2) (p 4) (p 5)
+    (p 7) (p 6) (r 0) h0 (edge 0 1 (by decide)) (edge 0 2 (by decide))
+    (edge 1 2 (by decide))
+    ((edge 0 7 (by decide)).trans (edge 1 4 (by decide)).symm)
+    ((edge 1 7 (by decide)).trans (edge 0 4 (by decide)).symm)
+    ((edge 2 7 (by decide)).trans (edge 2 4 (by decide)).symm)
+    ((edge 0 6 (by decide)).trans (edge 1 5 (by decide)).symm)
+    ((edge 1 6 (by decide)).trans (edge 0 5 (by decide)).symm)
+    ((edge 2 6 (by decide)).trans (edge 2 5 (by decide)).symm)
+  have collision : r 4 = r 5 := (edge 4 5 (by decide)).symm.trans
+    (eq.trans ((squared_comm (p 7) (p 6)).trans (edge 6 7 (by decide))))
+  exact (by decide : (4 : Fin 6) ≠ 5) (hr collision)
+
 end Erdos132.EquilateralFingerprint
+
+#print axioms Erdos132.EquilateralFingerprint.equilateral_fingerprint
+#print axioms Erdos132.EquilateralFingerprint.swap_base_preserves_distance
+#print axioms Erdos132.EquilateralFingerprint.boundary_word_impossible
