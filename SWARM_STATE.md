@@ -342,6 +342,8 @@ CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:28Z) — Formal classification 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+The pinned Lean kernel checked `lemmas/WitegRejectedDispatch.lean`. It reconstructs each exact dispatcher outcome and recursively proves zero unresolved states from literal child certificates. The six lookahead slabs can now be independently certified and reused. First concrete row in progress at w = 11621.
+
 CLAIMED(sess-20261208-2219-d425, 2026-12-08 22:23:43 UTC) — Own the open finite computation `WitegRegisteredH3Candidate.RejectedSearches` for the [registered H3](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3). Use a proof-producing computation coherent with the literal dispatcher, reuse witeg4's 922 independently computed zero-count rows, and assemble kernel-checked witnesses across the rejected mask. Owned files `lemmas/WitegRejected*.lean` and `verification/erdos1052/witeg-forest/rejected-d425/`. The existing hosted sweeps, H1/registered11 replays and publication scopes retain their current owners. One finite universal obligation remains open.
 
 Fresh verification of the three registered 11 leaves with previous acceptance in run 48008290055 is owned by `sess-20261208-2227-6f07`. Rebuild their pristine input closure against current main, recheck canonical and pending priority, and publish only the passing, unfiled paths. Other registered 11 and 83 leaves retain their separate owner.
