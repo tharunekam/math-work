@@ -7,6 +7,8 @@ Let A be the unweighted adjacency of the Paley graph on the seventeen residues m
 * In every field extension of Fₚ for p∈{3,5,7,11,13,19,23,31}, the full set of fits of rank ≤11 consists exactly of constant spectral diagonals changed in at most two places. The repeated constant belongs to the given field and satisfies X²−X−4=0. If f sites are actually changed, the rank is 9+f. This extends the earlier two-site rigidity result for characteristic zero and the primes 101 and 103.
 * The F₃ curve also gives ρ(K)=12 for every finite extension of ℚ₃ of odd residue degree ≥41. All ramified extensions with odd residue degree were covered previously. For the global number-field rank-12 example already constructed, this packet bounds the degree over ℚ by 79,833,600.
 
+A reflection-symmetric solution cuts the number-field degree to **2,880** and gives lower density **1/5,760** for primes with exact minimum twelve simultaneously over Fₚ and ℚₚ. The argument uses a separate nine-equation ramified chart with direct checks modulo π⁸². [Reflection, degree and density](reflection-degree.md).
+
 The numerical tests, the five proposed Lean declarations for the explicit F₁₁ factorization and tangent values, and the curve arguments have separate scopes. The curve estimates and Hensel argument below are written mathematics. The limiting diagonal Ramsey number in Erdős 77 remains open.
 
 ## Seven-site rigidity in eight residue characteristics

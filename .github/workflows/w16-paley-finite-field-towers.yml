@@ -55,6 +55,8 @@ jobs:
           diff --strip-trailing-cr -u field-towers.json "$RUNNER_TEMP/field-towers.json"
           node verify-quadratic-differences.js > "$RUNNER_TEMP/differences.json"
           diff --strip-trailing-cr -u quadratic-differences.json "$RUNNER_TEMP/differences.json"
+          node verify-reflection-degree.js > "$RUNNER_TEMP/reflection-degree.json"
+          diff --strip-trailing-cr -u reflection-degree.json "$RUNNER_TEMP/reflection-degree.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
