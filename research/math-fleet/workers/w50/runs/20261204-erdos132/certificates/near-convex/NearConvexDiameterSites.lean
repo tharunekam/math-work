@@ -1,5 +1,5 @@
 import NearConvexTwoExceptional
-import DiameterArc
+import DiameterCount
 import PinnedIncidences
 
 noncomputable section
