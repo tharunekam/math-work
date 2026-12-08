@@ -1,0 +1,31 @@
+# Motion over the field of four pins with five distances
+
+**Theorem.** A planar set with at least 17 sites and at most eight positive distances has all its normalized squared distances algebraic over those of *any* four noncollinear sites determining exactly five distances. Here noncollinear means that the four do not all lie on one line; a collinear triple is allowed. In combination with the two dyadic four-pin charts, a 17-site Erdős 132 counterexample of shape rank three has **no noncollinear four-site subset with exactly five distances**.
+
+Choose the four pins in a similarity frame, and let K be the real field of their normalized coordinates. It is algebraic over their normalized squared-distance field by two-pin reconstruction. Call the five squared lengths old. Assume that some site's coordinates are transcendental over K. There are at most three additional squared lengths.
+
+At four pins with six edges and five different lengths, two distinct pair bisectors cannot coincide. Pairs sharing a vertex do not have the same bisector. For disjoint pairs a shared bisector would reflect the two pairs simultaneously, giving two equalities of cross edges, whereas the pins have only one equality. An outsider with at most two nonold values among its four spokes is algebraic over K: two old spokes give two circles, one old and a repeated nonold pair give a circle and a line, and with no old spoke two distinct bisectors suffice. Three distinct collinear sites cannot have a common circumcenter, so a parallel inconsistency causes no exception.
+
+A transcendental site P therefore sees exactly three different nonold values. Either it moves on a bisector with no old spoke, or it moves on a circle about a pin with one old spoke. Its parameter is transcendental, by the rational parameterizations of lines and circles. Each of its three nonold squared spokes is a nonconstant rational function of that parameter. On a line every squared-distance function has positive quadratic leading coefficient; on a circle only the distance to its center is constant. All three new labels are accordingly transcendental over K. Any site algebraic over K sees only old spokes to the pins. More generally every pair of algebraic sites is at an old distance. The algebraic sites together are a planar set on at most five positive distances and number at most twelve by Erdős and Fishburn, *Maximum planar sets determining k distances*, Discrete Mathematics 160 (1996), 115–125.
+
+For every other site Q, use any three noncollinear core pins. The two differences of their squared distances reconstruct Q by a nonsingular linear system. All four choices of squared spokes are old constants or one of P's three functions. Thus Q is a rational function of P and all the length equalities hold identically in the parameter. It remains to bound the transcendental sites.
+
+## A line motion gives at most four sites
+
+Write P=b+t v with v nonzero. Its three new squared spokes are quadratic polynomials with the same leading coefficient |v|². The above reconstruction makes Q a polynomial of degree at most two in t. If Q has an old spoke, it stays on a fixed circle for real t, so a polynomial Q is constant. Every nonconstant Q has all four spokes among the three new ones. Their differences are affine, hence Q=b_Q+t v_Q and |v_Q|²=|v|². All three new values actually occur at Q.
+
+For every two such sites the squared distance between them is old or one of the three new quadratics. Comparing leading coefficients gives |v_Q−v_S|² equal to 0 or |v|². Thus there can be at most two distinct velocities. Indeed three different vectors of the same norm with all pairwise separations equal to that norm would have a three-by-three Gram matrix with constant diagonal L and off-diagonal L/2; its determinant L³/2 is positive in a plane.
+
+Fix a velocity w. The set of linear coefficients of the three new polynomials is precisely the fixed set of projections −2w·A over the four pins A, translated by 2w·b_Q. A finite nonempty subset of the real line cannot equal a nontrivial translate of itself. Consequently w·b_Q is the same for every site in this velocity group. The pin projections take at least two values because the pins are noncollinear. Among the three new polynomials at least one linear coefficient occurs for just one polynomial. Take a core pin for that coefficient, the same for the whole group. At t=0 this fixes |b_Q−A|². The group positions b_Q lie on one line perpendicular to w and on one circle, so at most two are distinct. The two groups give at most four sites.
+
+## A circle motion gives at most one site
+
+Write P=O+x with |x|²=r>0. Its three new squared spokes are affine functions of x. The reconstruction gives every Q as an affine image c+Mx of the circle. For any one core pin the squared spoke is affine in x on that circle. Therefore xᵀMᵀMx is affine there. Its evenness makes its linear part zero, and evaluation in all directions shows MᵀM is scalar. A nonconstant Q thus traces a nondegenerate circle. It cannot satisfy a fixed bisector, so its one old spoke is the radius about some core pin O'. Its center c equals O'. Write MᵀM=λ²I, with λ>0, so Q's squared radius equals λ²r.
+
+Each of the remaining three pins on the Q side matches a distinct fresh spoke on the P side. Matching the spoke at A on the P side to B on the Q side identifies the constant and linear parts:
+    
+    A−O = Mᵀ(B−O'),    r+|A−O|²=λ²r+|B−O'|².
+
+It follows that (λ²−1)(|B−O'|²−r)=0 for each of the three B. If λ≠1, the core has three equal spokes at O', contradicting its five distinct lengths. Thus λ=1, and the isometry x↦O'+M(x−O) permutes the four pins. Its permutation is trivial. The four unique edge labels must each be fixed setwise, and a nonidentity permutation of four points fixes at most two edges setwise. An isometry fixing three noncollinear sites is the identity. It follows Q=P.
+
+The line and circle cases give at most 12+4=16 sites in the presence of a transcendental site. This proves the theorem. At order 17 a full-rank-three one-equality frame is excluded by notes/rank-three-one-equality-dyadic.md. A frame of rank at most two forces total shape rank at most two by the present theorem. There is no restriction here on algebraic degrees over the field of the four pins.
