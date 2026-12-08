@@ -30,8 +30,8 @@ def PackedOriginalQuadraticCorrelations {p : ℕ} [Fact p.Prime] (p' L : ℕ) (p
 /-- The ordinary fourth-cube mass itself suffices for a positive packed
 family of terminal quadratic windows. The new prime is selected after the
 original physical box, with change of scale at most a factor of two. -/
-theorem fourth_cube_packed_original_quadratic_windows (α : ℝ) (ap : 0<α) :
-    ∃ β : ℝ, 0<β ∧ β≤1 ∧ ∃ C E B₀ : ℕ, 0<C ∧ 0<E ∧
+theorem quantitative_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) :
+    ∃ β : ℝ, 0<β ∧ β≤1 ∧ (α≤1 → (α/2)^938402940405061582≤β) ∧ ∃ C E B₀ : ℕ, 0<C ∧ 0<E ∧
       ∀ (B p : ℕ) [Fact p.Prime], C*(max B B₀+1)^E≤p →
       ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
       (α≤𝔼 x : ZMod p, 𝔼 h : Fin 4 → ZMod p,
@@ -41,13 +41,15 @@ theorem fourth_cube_packed_original_quadratic_windows (α : ℝ) (ap : 0<α) :
         ∃ pr : p'.Prime, 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
           PackedOriginalQuadraticCorrelations p' L pr f b q β := by
   classical
-  obtain ⟨γ,gp,C,E,cp,ep,all⟩ := polynomial_fourth_cube_original_endpoint α ap
+  obtain ⟨γ,gp,gain,C,E,cp,ep,all⟩ := quantitative_polynomial_fourth_cube_original_endpoint α ap
   let β := min 1 γ
   have bp : 0<β := lt_min zero_lt_one gp
   have bu : β≤1 := min_le_left _ _
   let S : ℝ := (2:ℝ)^220*Real.log (3/(β/(2:ℝ)^28))^12
   let B₀ := ⌈Real.exp S⌉₊
-  refine ⟨β,bp,bu,C,E,B₀,cp,ep,?_⟩
+  have floor (au : α≤1) : (α/2)^938402940405061582≤β :=
+    le_min (pow_le_one₀ (by positivity) (by linarith only [au] : α/2≤1)) (gain au)
+  refine ⟨β,bp,bu,floor,C,E,B₀,cp,ep,?_⟩
   intro B p inst room f hf mass
   letI : Fact p.Prime := inst
   obtain ⟨L,b,q,c,wide,side,qn,oldFit,drift,signal,_⟩ := all (max B B₀) p room f hf mass
@@ -62,5 +64,19 @@ theorem fourth_cube_packed_original_quadratic_windows (α : ℝ) (ap : 0<α) :
   refine ⟨L,p',b,q,(le_max_left _ _).trans wide,side,qn,oldFit,drift,pr,lower,upper,?_⟩
   exact biaffine_packed_terminal_inverse (by omega) side oldFit lower.le (by omega)
     c f hf ZMod.stdAddChar b q qn bp bu logRoom ((min_le_right 1 γ).trans signal)
+
+/-- Positive-density packed terminal statement without recording the explicit input power. -/
+theorem fourth_cube_packed_original_quadratic_windows (α : ℝ) (ap : 0<α) :
+    ∃ β : ℝ, 0<β ∧ β≤1 ∧ ∃ C E B₀ : ℕ, 0<C ∧ 0<E ∧
+      ∀ (B p : ℕ) [Fact p.Prime], C*(max B B₀+1)^E≤p →
+      ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
+      (α≤𝔼 x : ZMod p, 𝔼 h : Fin 4 → ZMod p,
+        ∏ w : Fin 4 → Bool, f (x+∑ j, if w j then h j else 0)) →
+      ∃ (L p' : ℕ) (b : Fin 2 → ZMod p) (q : ZMod p),
+        B≤L ∧ 0<L ∧ q≠0 ∧ 3*(2*L)≤p ∧ 8*(3*(2*L))*q.val≤p ∧
+        ∃ pr : p'.Prime, 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
+          PackedOriginalQuadraticCorrelations p' L pr f b q β := by
+  obtain ⟨β,bp,bu,_,rest⟩ := quantitative_fourth_cube_packed_original_windows α ap
+  exact ⟨β,bp,bu,rest⟩
 
 end E138Regularity.Higher

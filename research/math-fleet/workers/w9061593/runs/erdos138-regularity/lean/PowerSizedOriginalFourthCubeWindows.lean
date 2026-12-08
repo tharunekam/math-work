@@ -38,7 +38,7 @@ L satisfying p<C(L+2)^E. Each retained outer window has a true terminal
 quadratic correlation with internal window length at least a fixed power
 of its own prime modulus, hence a fixed positive power of the old host. -/
 theorem power_sized_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) :
-    ∃ β : ℝ, 0<β ∧ β≤1 ∧ ∃ C E p₀ : ℕ, 0<C ∧ 0<E ∧
+    ∃ β : ℝ, 0<β ∧ β≤1 ∧ (α≤1 → (α/2)^938402940405061582≤β) ∧ ∃ C E p₀ : ℕ, 0<C ∧ 0<E ∧
       ∀ (p : ℕ) [Fact p.Prime], p₀≤p →
       ∀ f : ZMod p → ℝ, (∀ x, |f x|≤1) →
       (α≤𝔼 x : ZMod p, 𝔼 h : Fin 4 → ZMod p,
@@ -47,8 +47,8 @@ theorem power_sized_fourth_cube_packed_original_windows (α : ℝ) (ap : 0<α) :
         p<C*(L+2)^E ∧ 0<L ∧ q≠0 ∧ 3*(2*L)≤p ∧ 8*(3*(2*L))*q.val≤p ∧
         ∃ pr : p'.Prime, 3*(2*L)<p' ∧ p'≤2*(3*(2*L)) ∧
           PackedOriginalQuadraticCorrelations p' L pr f b q β := by
-  obtain ⟨β,bp,bu,C,E,t,cp,ep,all⟩ := fourth_cube_packed_original_quadratic_windows α ap
-  refine ⟨β,bp,bu,C,E,C*(t+1)^E,cp,ep,?_⟩
+  obtain ⟨β,bp,bu,gain,C,E,t,cp,ep,all⟩ := quantitative_fourth_cube_packed_original_windows α ap
+  refine ⟨β,bp,bu,gain,C,E,C*(t+1)^E,cp,ep,?_⟩
   intro p inst large f hf high
   letI : Fact p.Prime := inst
   obtain ⟨B,bt,lo,hi⟩ := largest_polynomial_original_side C E p t cp ep large
