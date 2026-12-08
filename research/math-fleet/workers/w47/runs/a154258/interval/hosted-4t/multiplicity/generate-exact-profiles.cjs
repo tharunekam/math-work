@@ -36,6 +36,6 @@ function buildWindowLean(profiles){
     out+="\ntheorem count_distinct : (["+l.join(",")+"] : List ℕ).Nodup ∧ (["+l.join(",")+"] : List ℕ).length="+l.length+" := by decide +kernel\n\n#print axioms exact_profile\n#print axioms count_distinct\nend A154258.FourthWindow."+name+"\n";
     files[name+".lean"]=out;
   }
-  files["FourthWindowPrimes.lean"]="import KernelPratt\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 200000\nnamespace A154258.FourthWindowPrimes\nopen A154258.KernelPratt\n\n"+primeSource.join("\n\n")+"\n\nend A154258.FourthWindowPrimes\n";return {files,prime_nodes:primeNodes.size};
+  let chunk=[],size=0,previous="KernelPratt",index=0;function flush(){if(!chunk.length)return;const name="FourthPratt"+String(++index).padStart(3,"0");files[name+".lean"]="import "+previous+"\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 200000\nnamespace A154258.FourthWindowPrimes\nopen A154258.KernelPratt\n\n"+chunk.join("\n\n")+"\n\nend A154258.FourthWindowPrimes\n";previous=name;chunk=[];size=0}for(const s of primeSource){if(size+s.length>40000)flush();chunk.push(s);size+=s.length}flush();files["FourthWindowPrimes.lean"]="import "+previous+"\n";return {files,prime_nodes:primeNodes.size};
 }
 module.exports={buildWindowLean};
