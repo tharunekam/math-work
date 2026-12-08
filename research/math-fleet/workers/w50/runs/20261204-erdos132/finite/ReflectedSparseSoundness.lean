@@ -37,9 +37,9 @@ theorem eval_insert (x : ℕ → ℝ) (k : ℕ) (c : ℤ) (p : Poly) :
     · subst l
       by_cases cancel : c+d=0
       · have zero : (c : ℝ)+(d : ℝ)=0 := by exact_mod_cast cancel
-        simp only [insert,if_pos rfl,if_true,if_pos cancel,eval]
+        simp only [insert,if_true,if_pos cancel,eval]
         rw [←add_assoc,←add_mul,zero,zero_mul,zero_add]
-      · simp only [insert,if_pos rfl,if_true,if_neg cancel,eval,Int.cast_add]
+      · simp only [insert,if_true,if_neg cancel,eval,Int.cast_add]
         ring
     · by_cases order : k<l
       · simp only [insert,if_neg same,if_pos order,eval]
