@@ -352,6 +352,10 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 ### Kernel proofs for the 922 rejected abundance-search bases
 
+All 90 commands of the independent 45-source geometric replay for 11621 passed. The Lean decoder also reconstructed the exact instruction integers for all 473,317 nodes from 154,948 printable characters. The encoding is available for the remaining proofs. [Proof archive](verification/erdos1052/witeg-forest/rejected-d425/dyadic-11621-sources.tar.gz) · [Cold replay](verification/erdos1052/witeg-forest/rejected-d425/dyadic-11621-cold-replay.json) · [Instructions and reproduction](verification/erdos1052/witeg-forest/rejected-d425/dyadic-instruction-reproduction.tar.gz).
+
+CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:30:00Z) — Direct region decomposition for ordinary base 15017 (3,417 states).
+
 CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:27:00Z) — One ordinary-mode subset of the rejected mask. Its bases in replay order are 4993, 5653, 8681, 15173, 15809, 19993, 24109, 24421, 7309, 9629, 24133, 8093, 3389, 16481, 20533, 3673, 5881, 10861, 12973, 16633, 20249, 20921, 23957, 14009, 7193, 11393, 17957, 18097, 19717, 22073. Per-base receipts determine the finished subset.
 
 Lean checked sixteen multiplicative-order filters that preserve the original five-base Fermat predicate. For the 16,384 highest-work profiled moduli, the filters exclude 31,570,950 of 174,776,792 measured modular steps before exponentiation. [Kernel proof](lemmas/WitegOrderRules.lean) · [Profile](verification/erdos1052/witeg-forest/rejected-d425/order-summary.json).
