@@ -1,0 +1,109 @@
+import AllSquareTriples
+import TripleFullP183
+import TripleFullP182
+import TripleFullP179
+import TripleFullP180
+import TripleFullP181
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 200000
+namespace A154258.AllSquareTriples.TripleFull
+open A154258.AdjacentEight
+
+theorem at3200039H2 : ThreeAt 3200039 2 :=
+  of_triple ⟨2,7,4,10240249601501⟩ ⟨2,5,8,10240249601077⟩ ⟨2,10,10,10240249598443⟩ (by decide +kernel) p10240249601501 p10240249601077 p10240249598443
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H3 : ThreeAt 3200039 3 :=
+  of_triple ⟨3,7,6,10240249601447⟩ ⟨3,13,3,10240249601287⟩ ⟨3,14,9,10240249599991⟩ (by decide +kernel) p10240249601447 p10240249601287 p10240249599991
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H4 : ThreeAt 3200039 4 :=
+  of_triple ⟨4,7,4,10240249601503⟩ ⟨4,11,5,10240249601411⟩ ⟨4,28,10,10240249280689⟩ (by decide +kernel) p10240249601503 p10240249601411 p10240249280689
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H5 : ThreeAt 3200039 5 :=
+  of_triple ⟨5,12,5,10240249601357⟩ ⟨5,6,8,10240249601077⟩ ⟨5,24,13,10240249500869⟩ (by decide +kernel) p10240249601357 p10240249601077 p10240249500869
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H6 : ThreeAt 3200039 6 :=
+  of_triple ⟨6,10,5,10240249601447⟩ ⟨6,2,7,10240249601357⟩ ⟨6,13,8,10240249600853⟩ (by decide +kernel) p10240249601447 p10240249601357 p10240249600853
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H7 : ThreeAt 3200039 7 :=
+  of_triple ⟨7,3,5,10240249601501⟩ ⟨7,12,8,10240249600943⟩ ⟨7,19,6,10240249597283⟩ (by decide +kernel) p10240249601501 p10240249600943 p10240249597283
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H9 : ThreeAt 3200039 9 :=
+  of_triple ⟨9,3,5,10240249601503⟩ ⟨9,10,6,10240249601411⟩ ⟨9,9,10,10240249598471⟩ (by decide +kernel) p10240249601503 p10240249601411 p10240249598471
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H10 : ThreeAt 3200039 10 :=
+  of_triple ⟨10,4,5,10240249601503⟩ ⟨10,5,7,10240249601357⟩ ⟨10,7,8,10240249601077⟩ (by decide +kernel) p10240249601503 p10240249601357 p10240249601077
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H11 : ThreeAt 3200039 11 :=
+  of_triple ⟨11,8,6,10240249601447⟩ ⟨11,17,9,10240249598779⟩ ⟨11,9,10,10240249598473⟩ (by decide +kernel) p10240249601447 p10240249598779 p10240249598473
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H12 : ThreeAt 3200039 12 :=
+  of_triple ⟨12,5,5,10240249601503⟩ ⟨12,19,2,10240249597351⟩ ⟨12,17,10,10240249596911⟩ (by decide +kernel) p10240249601503 p10240249597351 p10240249596911
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H14 : ThreeAt 3200039 14 :=
+  of_triple ⟨14,10,7,10240249601311⟩ ⟨14,22,8,10240249583383⟩ ⟨14,23,10,10240249569853⟩ (by decide +kernel) p10240249601311 p10240249583383 p10240249569853
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H17 : ThreeAt 3200039 17 :=
+  of_triple ⟨17,9,2,10240249601503⟩ ⟨17,10,6,10240249601419⟩ ⟨17,15,7,10240249600759⟩ (by decide +kernel) p10240249601503 p10240249601419 p10240249600759
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H22 : ThreeAt 3200039 22 :=
+  of_triple ⟨22,20,11,10240249586857⟩ ⟨22,16,14,10240249458427⟩ ⟨22,28,10,10240249280707⟩ (by decide +kernel) p10240249586857 p10240249458427 p10240249280707
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H25 : ThreeAt 3200039 25 :=
+  of_triple ⟨25,9,4,10240249601503⟩ ⟨25,12,11,10240249593481⟩ ⟨25,24,2,10240249555177⟩ (by decide +kernel) p10240249601503 p10240249593481 p10240249555177
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H26 : ThreeAt 3200039 26 :=
+  of_triple ⟨26,8,7,10240249601357⟩ ⟨26,13,8,10240249600873⟩ ⟨26,17,14,10240249457821⟩ (by decide +kernel) p10240249601357 p10240249600873 p10240249457821
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H27 : ThreeAt 3200039 27 :=
+  of_triple ⟨27,13,3,10240249601311⟩ ⟨27,18,2,10240249598963⟩ ⟨27,19,9,10240249596211⟩ (by decide +kernel) p10240249601311 p10240249598963 p10240249596211
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H28 : ThreeAt 3200039 28 :=
+  of_triple ⟨28,11,7,10240249601291⟩ ⟨28,16,10,10240249597537⟩ ⟨28,19,2,10240249597367⟩ (by decide +kernel) p10240249601291 p10240249597537 p10240249597367
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H30 : ThreeAt 3200039 30 :=
+  of_triple ⟨30,14,2,10240249601173⟩ ⟨30,16,8,10240249600123⟩ ⟨30,10,10,10240249598471⟩ (by decide +kernel) p10240249601173 p10240249600123 p10240249598471
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H33 : ThreeAt 3200039 33 :=
+  of_triple ⟨33,14,3,10240249601173⟩ ⟨33,12,8,10240249600969⟩ ⟨33,15,2,10240249600943⟩ (by decide +kernel) p10240249601173 p10240249600969 p10240249600943
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H35 : ThreeAt 3200039 35 :=
+  of_triple ⟨35,10,6,10240249601437⟩ ⟨35,18,4,10240249598963⟩ ⟨35,26,9,10240249479007⟩ (by decide +kernel) p10240249601437 p10240249598963 p10240249479007
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H38 : ThreeAt 3200039 38 :=
+  of_triple ⟨38,10,2,10240249601503⟩ ⟨38,14,4,10240249601173⟩ ⟨38,20,10,10240249591769⟩ (by decide +kernel) p10240249601503 p10240249601173 p10240249591769
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H43 : ThreeAt 3200039 43 :=
+  of_triple ⟨43,12,2,10240249601419⟩ ⟨43,11,6,10240249601411⟩ ⟨43,16,3,10240249600573⟩ (by decide +kernel) p10240249601419 p10240249601411 p10240249600573
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H46 : ThreeAt 3200039 46 :=
+  of_triple ⟨46,10,4,10240249601503⟩ ⟨46,14,2,10240249601189⟩ ⟨46,16,7,10240249600411⟩ (by decide +kernel) p10240249601503 p10240249601189 p10240249600411
+    (by decide +kernel) (by decide +kernel)
+
+theorem at3200039H56 : ThreeAt 3200039 56 :=
+  of_triple ⟨56,14,4,10240249601191⟩ ⟨56,16,7,10240249600421⟩ ⟨56,23,8,10240249572479⟩ (by decide +kernel) p10240249601191 p10240249600421 p10240249572479
+    (by decide +kernel) (by decide +kernel)
+
+end A154258.AllSquareTriples.TripleFull
