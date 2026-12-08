@@ -1,0 +1,13 @@
+'use strict';
+const a=require('node:assert/strict'),fs=require('node:fs'),p=require('node:path'),j=f=>JSON.parse(fs.readFileSync(p.resolve(__dirname,f),'utf8'));
+const plan=require('./planning'),validate=function validate(fine,rows,goal){let cursor=0,cells=0,empty=0,probes=0,minimum=Infinity;function test(a,b,v){if(a!==cursor||!(b>a)||!(Number.isSafeInteger(v)&&BigInt(v)*100000n>goal))throw Error('positive interval');cursor=b;cells++;minimum=Math.min(minimum,v);}
+ for(const g of fine)for(const [a,b,v,,ok]of g.cells){if(!ok)throw Error('fine interval');test(a,b,v);}
+ for(const g of rows){let [a,b,v,,ok]=g.coarse;if(ok){if(g.tests.length||g.observed.length)throw Error('unexpected refinement');test(a,b,v);continue;}if(a!==cursor||g.tests.length!==g.observed.length)throw Error('slabs');
+ for(const [k,s]of g.tests.entries()){if(s.lo!==cursor||!(s.hi>s.lo)||s.hi>b||s.cap!==null||g.observed[k].visits!==0||g.observed[k].live!==0||!g.observed[k].complete||g.observed[k].words.length)throw Error('residual left');if(s.empty){if(s.rlo<=s.rhi||s.tests.length)throw Error('empty');empty++;}else{let upper=s.rhi;for(const z of s.tests){if(z.y!==upper||z.x>z.y||!z.pass||BigInt(z.price)*100000n<=goal)throw Error('raw interval');upper=z.x;probes++;minimum=Math.min(minimum,z.price);}if(upper!==s.rlo||s.rlo>s.rhi||!s.tests.length)throw Error('raw ends');}cursor=s.hi;cells++;}if(cursor!==b)throw Error('coarse ends');}if(cursor!==727401)throw Error('exhaustion');return {coarseGroups:fine.length+rows.length,varianceCells:cells,empty,rawCells:probes,minimum,varianceEnd:cursor};};
+function run(full){const {M,L,planes,cond}=require('./model').model(full),fine=j('fine.json'),rows=j('mixed.json'),goal=1193565691963n;
+a.equal(M.max,727401);a.equal(M.entries.length,fine.length+rows.length);
+for(const [i,f]of fine.entries()){a.equal(f.i,i);const g=M.entries[i],c=M.eval(g.row),cells=c[4]?[c]:g.cuts.map(z=>M.eval(z));a.deepEqual(cells,f.cells);}
+for(const [k,row]of rows.entries()){const i=fine.length+k;a.equal(row.i,i);a.equal(row.L,L);a.deepEqual(M.eval(M.entries[i].row),row.coarse);
+ for(const t of row.tests){const s=plan.survey(M,cond,planes,t.lo,t.hi,{step:100000,ceiling:2150000});a.deepEqual(s,t);}}
+const count=require('./population').counts(44,L)[L];a.equal(count,planes.population);const result={n:45,L,population:count,covered:true,...validate(fine,rows,goal)};a.deepEqual(result,j('result.json'));return result;}
+module.exports={run};if(require.main===module)console.log(JSON.stringify(run(process.argv.includes('--full-inputs'))));

@@ -1,0 +1,1 @@
+The exact natural scale and adjusted adjoint cost rows must both be regenerated at n=45. All three transfer objectives use the full exact energy graph or a specified first-label prefix. Sign-sensitive integer lower and upper rounding handles the variance and raw slab endpoints.\n
