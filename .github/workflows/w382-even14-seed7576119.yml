@@ -72,7 +72,7 @@ jobs:
       - name: Verify all branches, classification, and the sharp attaining board
         shell: pwsh
         run: |
-          python -I current/research/math-fleet/workers/w382/native/forty-with-fourteen-even/seed7576119/check.py original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" build receipt
+          python -I -X utf8 current/research/math-fleet/workers/w382/native/forty-with-fourteen-even/seed7576119/check.py original/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" build receipt
           if ($LASTEXITCODE -ne 0) { throw 'Physical verification failed' }
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

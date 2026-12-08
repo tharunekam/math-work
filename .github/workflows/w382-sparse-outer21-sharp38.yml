@@ -63,7 +63,7 @@ jobs:
       - name: Check every physical continuation and the sharp attaining set
         shell: pwsh
         run: |
-          python -I current/research/math-fleet/workers/w382/census/sparse-outer21-sharp38/check.py build producer/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" receipt
+          python -I -X utf8 current/research/math-fleet/workers/w382/census/sparse-outer21-sharp38/check.py build producer/research/math-fleet/workers/w382 prior/research/math-fleet/workers/w128 "$env:W382_LEAN" receipt
           if ($LASTEXITCODE -ne 0) { throw 'Sparse 21-point verification failed' }
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
