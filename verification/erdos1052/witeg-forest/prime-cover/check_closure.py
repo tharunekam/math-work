@@ -5,7 +5,7 @@ import json,subprocess,time
 root=Path(__file__).resolve().parent;tree=json.loads((root/'tree-5849.json').read_text());indices={tuple(s):i for i,(s,_,_) in enumerate(tree)}
 assert len(indices)==len(tree) and all(indices[tuple(c)]>i for i,(s,k,cs) in enumerate(tree)for c in cs)
 branches={r['tree_node']:r['floor_block'] for r in json.loads((root/'covered-branches.json').read_text()) if r['exit_code']==0}
-recfile=root/'closure-verified.json';results=json.loads(recfile.read_text()) if recfile.exists() else [];done={r['module'] for r in results if r['exit_code']==0}
+recfile=root/'guarded-closure-verified.json';results=json.loads(recfile.read_text()) if recfile.exists() else [];done={r['module'] for r in results if r['exit_code']==0}
 previous=None
 for batch,start in enumerate(range(len(tree)-1,-1,-6)):
     name=f'ClosurePart{batch:03d}';ids=list(range(start,max(-1,start-6),-1))
@@ -24,6 +24,7 @@ set_option maxHeartbeats 0
         elif kind==1:out+='  exact sound.upper all_arithmetic_floors _ (by decide +kernel)\n'
         elif kind==3:
             k=branches[i];out+=f'  apply shrink sound (s := {st}) (e := es{k:03d}.getD 0 []) (hs := covered_{i:03d})\n'
+            out+='  · unfold CanExpand\n    decide +kernel\n'
             out+=f'  · exact first_checked floors_{k:03d}\n'
             term='every_nil (P:=avoided R)'
             for c in reversed(cs):term=f'every_cons (P:=avoided R) (x:=WitegBranchNodes.decode {c}) (avoids_{indices[tuple(c)]:03d} sound) ({term})'

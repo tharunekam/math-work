@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from hashlib import sha256
 import json, sys, subprocess, time
-from math import isqrt
+from math import gcd, isqrt
 
 ROOT=Path(__file__).resolve().parent
 def early(p):
@@ -14,9 +14,24 @@ def witness(p):
     if all(pow(a,p-1,p)==1 for a in [2,3,5,7,11]):
         return 0
     if p%2==0:return 2
-    for f in range(3,isqrt(p)+1,2):
+    limit=isqrt(p)
+    for f in range(3,min(limit,1000000)+1,2):
         if p%f==0:return f
-    raise ValueError(f'No nontrivial divisor found for {p}')
+    if limit*limit==p:return limit
+    if limit<=1000000:raise ValueError(f'No nontrivial divisor found for {p}')
+    # A failed Fermat congruence establishes compositeness externally. The
+    # certificate accepts only the exhibited, kernel-checked proper divisor.
+    c=1
+    while True:
+        x=y=2
+        common=1
+        while common==1:
+            x=(x*x+c)%p
+            y=(y*y+c)%p
+            y=(y*y+c)%p
+            common=gcd(abs(x-y),p)
+        if common<p:return common
+        c+=1
 
 @lru_cache(None)
 def slab(L,tags):
