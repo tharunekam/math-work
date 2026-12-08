@@ -14,7 +14,7 @@ jobs:
       - name: Check out the frozen research files
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 54288cdb5ee4bb7a485a1eaa80cc41c9f73ee89b
+          ref: e076c6f3e27cc6e402587e79c2ad184d46f8b20f
           path: sources
           sparse-checkout: research/math-fleet/workers/w852/research/degree-pruning-spectrum
           persist-credentials: false
@@ -40,12 +40,12 @@ jobs:
           target=sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum
           git -C sources rev-parse HEAD | tee receipts/source-commit.txt
           git -C formal rev-parse HEAD | tee receipts/formal-conjectures.txt
-          test "$(cat receipts/source-commit.txt)" = "54288cdb5ee4bb7a485a1eaa80cc41c9f73ee89b"
+          test "$(cat receipts/source-commit.txt)" = "e076c6f3e27cc6e402587e79c2ad184d46f8b20f"
           test "$(cat receipts/formal-conjectures.txt)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
           test "$(git hash-object "$target/DegreePruning.lean")" = "57480f4f797037fb8fc960a7068439ea338c2055"
           test "$(git hash-object "$target/PruningRealization.lean")" = "40a2b74e4c65478d963b4c71e1b9873aedb47cb1"
-          test "$(git hash-object "$target/README.md")" = "c279a997e96548174a8e4a19bed9dae41c88f307"
+          test "$(git hash-object "$target/README.md")" = "4c7862e99ee2ef722804a13b9f06139243544a42"
           test "$(git hash-object "$target/pruning.mjs")" = "1adda15869f1c5c9f16ca1d67db62b5c6337a51f"
           test "$(git hash-object "$target/finite-checks.json")" = "1e37b64c730f43fd3458e68dbe26f1e9e5da3f16"
           test "$(git hash-object "$target/RaylessDegreeBounds.lean")" = "149b3ab009d95d38d30e76745d0ba9328c48280d"
@@ -56,9 +56,11 @@ jobs:
           cp earlier/research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean formal/
           node "$target/pruning.mjs" | tee receipts/pruning.json
           cmp "$target/finite-checks.json" receipts/pruning.json
+          test "$(git hash-object "$target/FiniteSeparatorPruning.lean")" = "dd2594f799e62ad6dad1e36dfff91b824f9e75f3"
           cp "$target"/*.lean formal/
           cat > formal/PruningAudit.lean <<'LEAN'
           import PruningSpectrum
+          import FiniteSeparatorPruning
           #print axioms OrdinalRay.HasRay
           #print axioms OrdinalRay.ray_inside_of_infinite_neighbors
           #print axioms OrdinalRay.finite_neighbors_in_every_part
@@ -92,6 +94,12 @@ jobs:
           #print axioms DegreePruning.copy_layer
           #print axioms DegreePruning.copies_exhaust
           #print axioms DegreePruning.exhaustion_spectrum
+          #print axioms DegreePruning.layer_subset_start
+          #print axioms DegreePruning.survives_in_piece
+          #print axioms DegreePruning.empty_after_small_layer
+          #print axioms DegreePruning.component_separator
+          #print axioms DegreePruning.separator_exhausts
+          #print axioms DegreePruning.limit_le_separator_rank
           LEAN
       - name: Install the exact Lean release
         shell: bash
@@ -103,7 +111,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           rm "$RUNNER_TEMP/$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin" >> "$GITHUB_PATH"
-      - name: Compile six exact modules and audit 33 declarations
+      - name: Compile seven exact modules and audit 39 declarations
         shell: bash
         run: |
           set -euo pipefail
@@ -114,7 +122,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "0df444a360eaa60ab8c11dca51a86af692955474"
           lake env bash -euo pipefail -c '
           export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"
-          for mod in Ray FiniteNeighbors DegreePruning PruningRealization RaylessDegreeBounds PruningSpectrum PruningAudit; do
+          for mod in Ray FiniteNeighbors DegreePruning PruningRealization RaylessDegreeBounds PruningSpectrum FiniteSeparatorPruning PruningAudit; do
             echo "lean -j1 -DElab.async=false -DwarningAsError=true -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
             lean -j1 -DElab.async=false -DwarningAsError=true -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipts/$mod.log"
           done
@@ -123,7 +131,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import json, re
-          expected = ["OrdinalRay.HasRay","OrdinalRay.ray_inside_of_infinite_neighbors","OrdinalRay.finite_neighbors_in_every_part","DegreePruning.zero_layer","DegreePruning.successor_layer","DegreePruning.limit_layer","DegreePruning.antitone_layer","DegreePruning.large_of_small_exception","DegreePruning.agree_all_stages","DegreePruning.deletion","DegreePruning.local_edits","DegreePruning.neighborhood_stabilizes","DegreePruning.bounded_degree_fixed","DegreePruning.layer_of_ranking","DegreePruning.unique_parent","DegreePruning.child_length","DegreePruning.child_rank","DegreePruning.oriented_forest_rayless","DegreePruning.word_rayless","DegreePruning.word_profile","DegreePruning.realizes_ordinal","DegreePruning.loses_vertex","DegreePruning.degree_bound_empty","DegreePruning.vertex_bound","DegreePruning.exhaustion_bounds","DegreePruning.word_degree","DegreePruning.ordinal_word_degree","DegreePruning.copies_rayless","DegreePruning.copy_neighborhood_card","DegreePruning.copy_degree","DegreePruning.copy_layer","DegreePruning.copies_exhaust","DegreePruning.exhaustion_spectrum"]
+          expected = ["OrdinalRay.HasRay","OrdinalRay.ray_inside_of_infinite_neighbors","OrdinalRay.finite_neighbors_in_every_part","DegreePruning.zero_layer","DegreePruning.successor_layer","DegreePruning.limit_layer","DegreePruning.antitone_layer","DegreePruning.large_of_small_exception","DegreePruning.agree_all_stages","DegreePruning.deletion","DegreePruning.local_edits","DegreePruning.neighborhood_stabilizes","DegreePruning.bounded_degree_fixed","DegreePruning.layer_of_ranking","DegreePruning.unique_parent","DegreePruning.child_length","DegreePruning.child_rank","DegreePruning.oriented_forest_rayless","DegreePruning.word_rayless","DegreePruning.word_profile","DegreePruning.realizes_ordinal","DegreePruning.loses_vertex","DegreePruning.degree_bound_empty","DegreePruning.vertex_bound","DegreePruning.exhaustion_bounds","DegreePruning.word_degree","DegreePruning.ordinal_word_degree","DegreePruning.copies_rayless","DegreePruning.copy_neighborhood_card","DegreePruning.copy_degree","DegreePruning.copy_layer","DegreePruning.copies_exhaust","DegreePruning.exhaustion_spectrum","DegreePruning.layer_subset_start","DegreePruning.survives_in_piece","DegreePruning.empty_after_small_layer","DegreePruning.component_separator","DegreePruning.separator_exhausts","DegreePruning.limit_le_separator_rank"]
           allowed = {"propext", "Classical.choice", "Quot.sound"}
           reports = {}
           for name in expected:
