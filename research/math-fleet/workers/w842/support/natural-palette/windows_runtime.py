@@ -63,6 +63,7 @@ record = dict(lean_version=version, authenticated_asset=api["ASSET"], formal=os.
               command=args, exit_status=compiled.returncode, stdout=compiled.stdout, stderr=compiled.stderr)
 (RESULT / "windows-runtime.json").write_text(json.dumps(record, indent=2)+"\n", encoding="utf-8")
 print(compiled.stdout, compiled.stderr, flush=True)
+print("W842_RUNTIME_JSON=" + json.dumps(record, separators=(",", ":")), flush=True)
 compiled.check_returncode()
 with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as env:
     print("W842_NATIVE_LEAN=" + str(lean), file=env)

@@ -84,3 +84,4 @@ for spec in sources:
     entry["olean_sha256"] = digest((PROJECT / (name + ".olean")).read_bytes())
 receipt["passed"] = True
 (RESULT / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
+print("W842_REPLAY_JSON=" + json.dumps(receipt, separators=(",", ":")), flush=True)
