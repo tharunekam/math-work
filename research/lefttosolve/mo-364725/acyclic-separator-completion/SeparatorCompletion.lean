@@ -33,8 +33,8 @@ theorem exact_of_relative (A : G × H →+ U × V) (D : P × Q →+ G × H)
       rw [map_sub, hx, hAD, sub_zero]
     have hpair : z = (z.1, 0) := Prod.ext rfl hz
     have hfirst : (A (z.1, 0)).1 = 0 := by
-      rw [← hpair, hzero]
-      rfl
+      rw [← hpair]
+      exact congrArg Prod.fst hzero
     obtain ⟨p, hp⟩ := old z.1 hfirst
     have hd : D (p, 0) = z := Prod.ext hp (by rw [hD, hz])
     refine ⟨(p, 0) + (0, q), ?_⟩
