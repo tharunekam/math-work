@@ -1,0 +1,291 @@
+{
+  "name": "Verify 727 Grötzsch heavy-path leaves and the arbitrary-real sparse-half theorem",
+  "on": {
+    "push": {
+      "branches": [
+        "verification/w9061605-grotzsch-heavy-path"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/**",
+        ".github/workflows/w9061605-grotzsch-heavy-path.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "gpath-727-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "source": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 360,
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "control",
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path"
+          }
+        },
+        {
+          "name": "Regenerate and verify both trees",
+          "run": "python3 control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/replay.py > replay.json\npython3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == json.load(open(\"replay.json\"))' control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/receipt.json\npython3 -I control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/kernel/prepare.py source\ntar -czf source.tar.gz -C source ."
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "gpath-source",
+            "path": "source.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    "shard": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 360,
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "needs": "source",
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 4,
+        "matrix": {
+          "shard": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "control",
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "sparse-checkout": ".github/actions/w113-modular-lean"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Prepare the finite module directory",
+          "run": "mkdir -p formal"
+        },
+        {
+          "name": "Compile finite shard",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/kernel/native.py finite shard ${{ matrix.shard }}"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "gpath-finite-${{ matrix.shard }}",
+            "path": "finite.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        },
+        {
+          "name": "Prepare the pinned real-weight project",
+          "run": "mv formal finite-build"
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "bindings",
+            "ref": "1fa9bc3cf8301c5f40433fea6adbbc3c6a24d5ff",
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "formal",
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          }
+        },
+        {
+          "name": "Authenticate the compiler and mathlib package lock",
+          "run": "python3 -I bindings/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile real shard",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/kernel/native.py real shard ${{ matrix.shard }}"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "gpath-real-${{ matrix.shard }}",
+            "path": "real.tar.gz",
+            "if-no-files-found": "error",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "gpath-shard-${{ matrix.shard }}-reports",
+            "path": "reports",
+            "if-no-files-found": "warn",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    "join-finite": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 360,
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "needs": "shard",
+      "if": "${{ always() && !cancelled() && needs.shard.result != 'skipped' }}",
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "control",
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "sparse-checkout": ".github/actions/w113-modular-lean"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "run": "mkdir -p formal"
+        },
+        {
+          "name": "Compile finite join",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/kernel/native.py finite join"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "gpath-finite-theorem",
+            "path": "reports/finite",
+            "if-no-files-found": "warn",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    },
+    "join-real": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 360,
+      "env": {
+        "GH_TOKEN": "${{ github.token }}"
+      },
+      "needs": "shard",
+      "if": "${{ success() }}",
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "control",
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "sparse-checkout": ".github/actions/w113-modular-lean"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "bindings",
+            "ref": "1fa9bc3cf8301c5f40433fea6adbbc3c6a24d5ff",
+            "sparse-checkout": "research/math-fleet/workers/w160/verification/face-fan-native"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "persist-credentials": false,
+            "path": "formal",
+            "repository": "google-deepmind/formal-conjectures",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          }
+        },
+        {
+          "name": "Authenticate the compiler and mathlib package lock",
+          "run": "python3 -I bindings/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "name": "Compile real join",
+          "run": "python3 -I control/research/math-fleet/workers/w9061605/verification/grotzsch-heavy-path/kernel/native.py real join"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "gpath-real-theorem",
+            "path": "reports/real",
+            "if-no-files-found": "warn",
+            "compression-level": 0,
+            "overwrite": true
+          }
+        }
+      ]
+    }
+  }
+}
