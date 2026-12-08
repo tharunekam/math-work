@@ -1,0 +1,145 @@
+name: Check the two unitary common-factor obstructions
+
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - lemmas/UnitaryCommonSuccessors.lean
+      - verification/erdos1052/level24/common-successor/canonical-request.json
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PACKET: verification/erdos1052/level24/common-successor/canonical-request.json
+    steps:
+      - name: Check out the research sources at the triggering revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/level24/common-successor
+      - name: Read the accepted product formula
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c1882668d352f15e95a738eca70988fa54994827
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /data/catalog.json
+      - name: Check out the catalog's pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify source pins and install the official compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          git -C work rev-parse HEAD | tee results/research-commit.txt
+          test "$(cat results/research-commit.txt)" = "$GITHUB_SHA"
+          git -C upstream rev-parse HEAD > results/upstream-commit.txt
+          git -C formal rev-parse HEAD > results/formal-commit.txt
+          cp "work/$PACKET" results/request.json
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          request = json.loads(Path("results/request.json").read_bytes())
+          catalog = json.loads(Path("upstream/data/catalog.json").read_bytes())
+          formal = Path("results/formal-commit.txt").read_text().strip()
+          assert formal == request["formal"] == catalog["meta"]["upstreamCommit"]
+          assert Path("results/upstream-commit.txt").read_text().strip() == request["upstream"]
+          manifest = json.loads(Path("formal/lake-manifest.json").read_bytes())
+          pins = {p["name"]: p["rev"] for p in manifest["packages"]}
+          assert pins == request["lake_packages"]
+          for name, expected in request["sources_sha256"].items():
+              path = Path("work/lemmas") / (name + ".lean")
+              actual = hashlib.sha256(path.read_bytes()).hexdigest()
+              assert actual == expected, (str(path), actual, expected)
+          PY
+          test "$(git -C upstream hash-object reductions/Erdos1052.erdos_1052.R1.lean)" = 10c01c7ff558c9e08596993653aaa0a764ad4189
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the unmodified formal problem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+          lake build 'FormalConjectures.ErdosProblems.«1052»' 2>&1 | tee ../results/formal-build.log
+          lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p))' > "$RUNNER_TEMP/formal-lean-path"
+      - name: Compile the bridge and replay its exported theorems in the kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$RUNNER_TEMP/common-replay/OMAReductions"
+          cd "$RUNNER_TEMP/common-replay"
+          export LEAN_PATH="$PWD:$(cat "$RUNNER_TEMP/formal-lean-path")"
+          cp "$GITHUB_WORKSPACE/upstream/reductions/Erdos1052.erdos_1052.R1.lean" OMAReductions/R_Erdos1052_erdos_1052_R1.lean
+          modules=(ModThreeElementary Level24SeedArithmetic CompositeSuccessor CommonFactorSplit EvenLevelSevenCollision OutsidePrimeBalance UnitaryCommonSuccessors)
+          for module in "${modules[@]}"; do
+            cp "$GITHUB_WORKSPACE/work/lemmas/$module.lean" .
+          done
+          sha256sum OMAReductions/*.lean *.lean > "$out/replayed-sources.sha256"
+          set -x
+          lean -j1 -o OMAReductions/R_Erdos1052_erdos_1052_R1.olean OMAReductions/R_Erdos1052_erdos_1052_R1.lean 2>&1 | tee "$out/canonical-reduction.log"
+          for module in "${modules[@]}"; do
+            lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "$out/$module.compile.log"
+          done
+          leanchecker UnitaryCommonSuccessors 2>&1 | tee "$out/kernel.log"
+          cat > Audit.lean <<'LEAN'
+          import UnitaryCommonSuccessors
+          #print axioms UnitaryCommonSuccessors.common_dvd
+          #print axioms UnitaryCommonSuccessors.level24_common_not_prime
+          #print axioms UnitaryCommonSuccessors.even_level_common_not_prime
+          LEAN
+          lean -j1 -DwarningAsError=true Audit.lean 2>&1 | tee "$out/axioms.log"
+          python3 - "$out" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          report = (out/"axioms.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          declarations = ("common_dvd", "level24_common_not_prime", "even_level_common_not_prime")
+          axioms = {}
+          for decl in declarations:
+              name = "UnitaryCommonSuccessors." + decl
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", report)
+              if m is None:
+                  assert "'" + name + "' does not depend on any axioms" in report, name
+                  used = set()
+              else:
+                  used = set(re.findall(r"[A-Za-z][A-Za-z0-9_.]*", m[1]))
+              assert used <= allowed, (name, used - allowed)
+              axioms[name] = sorted(used)
+          verdict = {"compile_exit": 0, "kernel_exit": 0, "audit_exit": 0, "axioms": axioms}
+          (out/"verdict.json").write_text(json.dumps(verdict, indent=2)+"\n")
+          PY
+      - name: Save compiler output and axiom audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: common-successors-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
