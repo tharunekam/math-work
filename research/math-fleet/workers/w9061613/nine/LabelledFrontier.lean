@@ -84,7 +84,7 @@ def validEntry (d modulus : Nat) (buckets : Buckets) (entry : Entry) : Bool :=
 
 /-- A post-fixed finite dictionary contains every physically reachable
 successor. Hash collisions only affect lookup time: a found entry carries
-its exact natural-number state, and no dictionary completeness axiom occurs. -/
+its exact natural-number state, so collisions preserve the membership test. -/
 theorem closed_step {d modulus i state out : Nat} (buckets : Buckets)
     (positive : 0<modulus) (hi : i<84)
     (cert : ∀ b<modulus, (buckets b).all (validEntry d modulus buckets)=true)

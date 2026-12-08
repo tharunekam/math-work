@@ -65,8 +65,8 @@ theorem check_sound (core : Nat→Bool) (ways : Nat→List Nat) (nodes : Nat→N
       rcases consistent q selected with stays|within
       · exact stays
       · have bad := within p hit; simp [free] at bad
-    have move := List.mem_filter.mpr (p:=fun t => (t &&& used)==0)
-      (⟨hq,by simp [no_overlap outside]⟩ : q∈ways p ∧ ((q &&& used)==0)=true)
+    have move : q∈(ways p).filter (fun t => (t &&& used)==0) :=
+      List.mem_filter.mpr ⟨hq,by simp [no_overlap outside]⟩
     obtain ⟨child,next⟩ := paired_member every move
     exact ih child (used ||| q) (fun j hj => by simp [included j hj])
       (consistent_add consistent selected apart) next

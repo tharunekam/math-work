@@ -74,7 +74,7 @@ theorem classified_corner {n : Nat} (large : 30≤n) {F : Finset (Finset (Nat ×
   have different : a.val≠b.val := fun h => ne (Fin.ext h)
   by_cases before : a.val<b.val
   · exact ordered a b before ij
-  · exact ordered b a (by omega) (by simpa only [Finset.pair_comm] using ij)
+  · exact ordered b a (by omega) (ij.trans (Finset.pair_comm a b))
 
 end PentominoPhysicalZones
 #print axioms PentominoPhysicalZones.classified_corner
