@@ -24,5 +24,5 @@ for(const line of readFileSync(process.argv[2],"utf8").split(/\r?\n/)){
  const [_,t0,s0,raw]=line.split(" "),t=Number(t0),s=Number(s0),shape=raw.split(",").map(Number);
  if(s<=5){console.log(line);continue;}
  const full=[...Array(s-shape.length).fill(1),...shape];
- if(residual(full,process.argv.includes("--g8")).possible&&!fourSiteFilter(s,t,shape))console.log(line);
+ if(residual(full,process.argv.includes("--g8")||(process.argv.includes("--g7")?"g7":false)).possible&&!fourSiteFilter(s,t,shape))console.log(line);
 }
