@@ -27,7 +27,7 @@ function joint9(A,B){const L=A+B+2,total=(A*(A-1)+B*(B-1))/2,Dcap=total-8*L,out=
  budgets++;if(!aggregate(k,rows,L,Math.min(Dcap,E-(k-1)*L),L+Dcap-rs))continue;
  out.push({a:x.w,b:y.w,k,c,E,rs});
  }}return {A,B,L,total,Dcap,budgets,out};}
-export {solve34 as jointEight, joint9 as jointNine};
+export {solve34 as jointEight, joint9 as jointNine, rows9 as nineHueParentRows};
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const eight=[];for(const input of [[19,16,2,37],[18,17,2,37],[19,15,3,37],[18,16,3,37],[17,17,3,37],[19,14,4,37],[19,17,1,37],[18,18,1,37],[19,16,2,40],[18,17,2,40],[19,17,1,40],[18,18,1,40],[19,17,1,41],[18,18,1,41],[19,17,1,42],[18,18,1,42]]){const o=solve34(...input),counts={},unresolved=o.rows.filter(r=>{counts[r.k]=(counts[r.k]||0)+1;if(r.k===1&&(r.bw.length>=8&&r.bw.filter(x=>x===2).length>=4||r.bw.filter(x=>x===2).length>=6))return false;if(r.k===2&&!["P","R"].some(t=>binaryRow(o,r,t)))return false;if(r.k===7)return false;return true;});if(unresolved.length)throw Error("eight-hue residual");eight.push({input,scalar:o.scalar,afterAggregates:counts,remaining:0});}
 const nine=[];for(const [a,b]of [[16,20],[17,19],[18,18]]){const o=joint9(a,b);for(const r of o.out){const chunks=[...r.a,...r.b].filter(z=>z===4).length;if(r.k!==2||chunks<3||3*chunks<=o.Dcap)throw Error("unresolved pentagonal or nonbinary row");if(![r.a,r.b].some(w=>{const R=w.filter(z=>z===4).length;return R>=2&&w.length>=5||R>=3&&w.length>=4;}))throw Error("unresolved rhombus support");}nine.push({a,b,scalar:o.budgets,afterAggregates:o.out.length,remaining:0});}console.log(JSON.stringify({eight,nine},null,2));
