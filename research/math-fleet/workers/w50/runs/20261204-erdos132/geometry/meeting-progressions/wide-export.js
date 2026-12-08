@@ -1,0 +1,3 @@
+'use strict';const H=require('./manifest.js'),S=require('./shapes.js'),M=require('./observers.js');
+function input(data){const seed=S.classify(data.mixed)[data.index].seed;return data.wide.map(q=>{const z=M.restrict(seed,q.l.map(([i,a])=>[i,a.map(BigInt)])),guards=[...new Map(M.measurements(z).map(v=>[v.v.join(),v.v])).values()].filter(a=>a.slice(1).some(v=>!!v));return {m:data.mixed,i:data.index,dim:z.dim,t:z.T.map(String),c:z.C.map(String),D:String(z.D),L:z.L.map(p=>p.map(String)),cap:z.cap,w:q.w,guards:guards.map(p=>p.map(String))};});}
+module.exports={input};if(require.main===module){const fs=require('fs'),q=fs.readdirSync(__dirname).filter(s=>s.startsWith('sections-')&&s.endsWith('.json')).sort();console.log(JSON.stringify(q.flatMap(s=>input(require('./'+s)))));}
