@@ -223,7 +223,140 @@ theorem seeded_near_square_peaks (P : Finset ℕ) (B K : ℕ)
       _ ≤ 2*(K*count (union s two) Y.cap)^2 := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left enough 2)
       _ = _ := by ring
 
+
+private theorem weight_two (g : ℕ → ℕ) (s : Stage) : 2 ≤ g s.cap + 2 := by omega
+
+private noncomputable def adaptive (s : Stage) (g : ℕ → ℕ) : ℕ → Stage
+  | 0 => s
+  | n+1 => next (adaptive s g n) (weight_two g _)
+
+private def adaptiveUnion (s : Stage) (g : ℕ → ℕ) (x : ℕ) : Prop :=
+  ∃ n, x ∈ (adaptive s g n).pts
+
+private theorem adaptive_cap_ge (s : Stage) (g : ℕ → ℕ) (n : ℕ) :
+    n ≤ (adaptive s g n).cap := by
+  induction n with
+  | zero => exact Nat.zero_le _
+  | succ n ih =>
+    have grow : (adaptive s g n).cap < (adaptive s g (n+1)).cap := step_grows _ (weight_two g _)
+    omega
+
+private theorem adaptive_persists (s : Stage) (g : ℕ → ℕ) {n m x : ℕ}
+    (h : n≤m) (hx : x∈(adaptive s g n).pts) : x∈(adaptive s g m).pts := by
+  induction h with
+  | refl => exact hx
+  | step i ih => exact (spec (adaptive s g i) (weight_two g _)).2.2.1 ih
+
+private theorem adaptive_sidon (s : Stage) (g : ℕ → ℕ) : Sidon (adaptiveUnion s g) := by
+  rintro a b c d ⟨i,hi⟩ ⟨j,hj⟩ ⟨k,hk⟩ ⟨l,hl⟩ eq
+  let n := i+j+k+l
+  exact (adaptive s g n).sidon _ _ _ _
+    (adaptive_persists s g (by dsimp [n]; omega) hi) (adaptive_persists s g (by dsimp [n]; omega) hj)
+    (adaptive_persists s g (by dsimp [n]; omega) hk) (adaptive_persists s g (by dsimp [n]; omega) hl) eq
+
+private theorem adaptive_prefix (s : Stage) (g : ℕ → ℕ) {x : ℕ} (hx : x≤s.cap) :
+    adaptiveUnion s g x ↔ x∈s.pts := by
+  have all (n : ℕ) : s.cap≤(adaptive s g n).cap := by
+    induction n with
+    | zero => exact le_rfl
+    | succ n ih => exact ih.trans (step_grows _ (weight_two g _)).le
+  constructor
+  · rintro ⟨n,hn⟩
+    induction n with
+    | zero => exact hn
+    | succ n ih =>
+      exact ih (((spec (adaptive s g n) (weight_two g _)).2.2.2.1 x (hx.trans (all n))).mp hn)
+  · exact fun h => ⟨0,h⟩
+
+private theorem adaptive_counted (s : Stage) (g : ℕ → ℕ) (n N : ℕ)
+    (fit : (adaptive s g n).cap≤N) :
+    (adaptive s g n).pts.card≤count (adaptiveUnion s g) N := by
+  have sub : (adaptive s g n).pts ⊆ (points (adaptiveUnion s g) N).toFinset := by
+    intro x hx
+    have alive : adaptiveUnion s g x := ⟨n,hx⟩
+    obtain ⟨pos,small⟩ := (adaptive s g n).bound x hx
+    have le := small.trans fit
+    simp [points,Nat.lt_succ_iff,le,pos,alive]
+  have unique : (points (adaptiveUnion s g) N).Nodup := List.nodup_range.filter _
+  simpa only [List.toFinset_card_of_nodup unique,count] using Finset.card_le_card sub
+private theorem adaptive_cutoffs (s : Stage) (g : ℕ → ℕ) (incr : Monotone g) (N : ℕ)
+    (large : (adaptive s g 1).cap ≤ N) :
+    N≤2048*(g N+2)^2*(count (adaptiveUnion s g) N)^4 := by
+  have wide := adaptive_cap_ge s g (N+2)
+  obtain ⟨k,lower,upper⟩ := bracket (fun n => (adaptive s g n).cap) N N large (by omega)
+  let X := adaptive s g k
+  let Y := adaptive s g (k+1)
+  let p := primeAt X (weight_two g X)
+  let K := g Y.cap + 2
+  let q := primeAt Y (weight_two g Y)
+  let C := count (adaptiveUnion s g) N
+  have co : Y.cap = 2*p^2 := rfl
+  have cu : (adaptive s g (k+2)).cap = 2*q^2 := rfl
+  have pc : p ≤ 2*C := (prime_le_twice_size X (weight_two g X)).trans
+    (Nat.mul_le_mul_left 2 (adaptive_counted s g (k+1) N lower))
+  have ds : Y.cap ≤ 8*C^2 := calc
+    Y.cap = 2*p^2 := co
+    _ ≤ 2*(2*C)^2 := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left pc 2)
+    _ = 8*C^2 := by ring
+  have yd := Y.positive
+  have part : Y.cap+1≤2*Y.cap := by omega
+  have qsmall : q ≤ 32*K*C^2 := calc
+    q ≤ 2*(K*(Y.cap+1)) := (spec Y (weight_two g Y)).2.1
+    _ ≤ 2*(K*(2*Y.cap)) := Nat.mul_le_mul_left 2 (Nat.mul_le_mul_left K part)
+    _ ≤ 2*(K*(2*(8*C^2))) := Nat.mul_le_mul_left 2
+      (Nat.mul_le_mul_left K (Nat.mul_le_mul_left 2 ds))
+    _ = 32*K*C^2 := by ring
+  change N < (adaptive s g (k+2)).cap at upper
+  calc
+    N ≤ 2*q^2 := by omega
+    _ ≤ 2*(32*K*C^2)^2 := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left qsmall 2)
+    _ = 2048*K^2*C^4 := by ring
+    _ ≤ 2048*(g N+2)^2*C^4 := by
+      have leK : K ≤ g N+2 := Nat.add_le_add_right (incr lower) 2
+      exact Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left leK 2))
+
+/-- For any prescribed monotone unbounded growth allowance, a single Sidon
+extension realizes peak coefficients arbitrarily close to 1/√2 and obeys
+a fourth-power lower counting bound with that allowance at every large cutoff. -/
+theorem seeded_adaptive_square_peaks (P : Finset ℕ) (B : ℕ) (g : ℕ → ℕ)
+    (incr : Monotone g) (unbounded : ∀ L, ∃ m, L ≤ g m)
+    (bounded : ∀ x∈P, 0<x ∧ x≤B) (ps : Sidon (fun x => x∈P)) :
+    ∃ A : ℕ → Prop, (∀ x≤B, A x ↔ x∈P) ∧ Sidon A ∧ (∀ M, ∃ x, M<x ∧ A x) ∧
+      (∃ T, ∀ N≥T, N≤2048*(g N+2)^2*(count A N)^4) ∧
+      ∀ M L : ℕ, ∃ N>M, ∃ K≥L, 2≤K ∧ (K-1)^2*N ≤ 2*K^2*(count A N)^2 := by
+  let s : Stage := ⟨P,max 1 B,lt_of_lt_of_le (by decide : 0<1) (le_max_left _ _),
+    fun x hx => ⟨(bounded x hx).1,(bounded x hx).2.trans (le_max_right _ _)⟩,ps⟩
+  refine ⟨adaptiveUnion s g,fun x hx => adaptive_prefix s g (hx.trans (le_max_right 1 B)),
+    adaptive_sidon s g,?_,⟨(adaptive s g 1).cap,adaptive_cutoffs s g incr⟩,?_⟩
+  · intro M
+    obtain ⟨x,hx,large⟩ := new_point (adaptive s g M) (weight_two g _)
+    exact ⟨x,(adaptive_cap_ge s g M).trans_lt large,M+1,hx⟩
+  · intro M L
+    obtain ⟨m,hm⟩ := unbounded L
+    let n := max m M
+    let X := adaptive s g n
+    let Y := adaptive s g (n+1)
+    let K := g X.cap + 2
+    let p := primeAt X (weight_two g X)
+    have mn : m ≤ X.cap := (le_max_left m M).trans (adaptive_cap_ge s g n)
+    have gain : L ≤ K := by
+      have h := hm.trans (incr mn)
+      dsimp [K]
+      omega
+    have co : Y.cap = 2*p^2 := rfl
+    have large : M < Y.cap := (Nat.lt_succ_of_le (le_max_right m M)).trans_le (adaptive_cap_ge s g (n+1))
+    have enough : (K-1)*p ≤ K*count (adaptiveUnion s g) Y.cap :=
+      ((spec X (weight_two g X)).2.2.2.2.2.2).trans
+        (Nat.mul_le_mul_left K (adaptive_counted s g (n+1) Y.cap le_rfl))
+    refine ⟨Y.cap,large,K,gain,weight_two g X,?_⟩
+    calc
+      (K-1)^2*Y.cap = 2*((K-1)*p)^2 := by rw [co]; ring
+      _ ≤ 2*(K*count (adaptiveUnion s g) Y.cap)^2 := Nat.mul_le_mul_left 2 (Nat.pow_le_pow_left enough 2)
+      _ = _ := by ring
+
 end DenseSidon.NearSquareChain
 
 #print axioms DenseSidon.NearSquareChain.finite_extension
 #print axioms DenseSidon.NearSquareChain.seeded_near_square_peaks
+
+#print axioms DenseSidon.NearSquareChain.seeded_adaptive_square_peaks

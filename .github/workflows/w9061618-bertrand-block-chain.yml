@@ -67,6 +67,7 @@ jobs:
             printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" >"$root/results/$m.command"
             (cd "$root/stage" && elan run leanprover/lean4:v4.33.1 lean -j2 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean") >"$root/results/$m.jsonl" 2>&1 || { cat "$root/results/$m.jsonl"; exit 1; }
             cat "$root/results/$m.jsonl"
+            if [[ "$m" == InfiniteNearSquareSidon ]]; then grep -F seeded_adaptive_square_peaks "$root/results/$m.jsonl"; fi
             if grep -F 'sorryAx' "$root/results/$m.jsonl"; then exit 1; fi
             echo 0 >"$root/results/$m.exit"
           done

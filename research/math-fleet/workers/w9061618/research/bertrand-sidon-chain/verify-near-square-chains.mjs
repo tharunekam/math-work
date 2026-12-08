@@ -1,4 +1,4 @@
-function verifyChains() {
+function verifyChains(adaptive = false) {
   function modPow(a,e,p) {
     let y=1;while(e){if(e%2===1)y=y*a%p;a=a*a%p;e=Math.floor(e/2);}return y;
   }
@@ -37,21 +37,30 @@ function verifyChains() {
   }
   let cases=0,pairs=0,cutoffs=0,plateaus=0;
   const data=[];
-  for(const K of [2,3,4,5])for(const P of [[],[1],[2],[1,2]]){
-    const first=add(P,2,K),second=add(first.S,first.cap,K);
+  const profiles = adaptive ? [
+    n => 2 + Math.floor(Math.log2(n + 1) / 2),
+    n => 2 + Math.floor(Math.sqrt(Math.log2(n + 1))),
+    n => 2 + Math.floor(Math.log2(1 + Math.log2(n + 1))),
+    n => 3 + Math.floor(Math.log2(n + 1) / 4),
+  ] : [2,3,4,5].map(k => () => k);
+  for(const gain of profiles)for(const P of [[],[1],[2],[1,2]]){
+    const firstGain = gain(2);
+    const first = add(P,2,firstGain);
+    const secondGain = gain(first.cap);
+    const second = add(first.S,first.cap,secondGain);
     if(second.S.filter(x=>x<=2).join()!==P.join())throw Error('seed');
-    for(const stage of [first,second])
+    for(const [stage,K] of [[first,firstGain],[second,secondGain]])
       if(BigInt(K-1)**2n*BigInt(stage.cap)>2n*BigInt(K)**2n*BigInt(stage.S.length)**2n)throw Error('peak');
     const pts=second.S;
     for(let j=0;j<pts.length;++j){
       const lo=Math.max(first.cap,pts[j]),hi=j+1<pts.length?pts[j+1]-1:second.cap;
       if(hi<lo)continue;
-      if(BigInt(hi)>2048n*BigInt(K)**2n*BigInt(j+1)**4n)throw Error('lower bound');
+      if(BigInt(hi)>2048n*BigInt(gain(lo))**2n*BigInt(j+1)**4n)throw Error('lower bound');
       cutoffs+=hi-lo+1;++plateaus;
     }
     ++cases;pairs+=first.pairs+second.pairs;
-    if(P.length===2)data.push({K,first_prime:first.prime,first_count:first.S.length,second_prime:second.prime,second_count:second.S.length,second_cap:second.cap});
+    if(P.length===2)data.push({...(adaptive ? {firstGain,secondGain} : {K:firstGain}),first_prime:first.prime,first_count:first.S.length,second_prime:second.prime,second_count:second.S.length,second_cap:second.cap});
   }
   return {two_stage_chains:cases,exhaustive_pair_sums:pairs,all_cutoffs_via_plateaus:cutoffs,plateaus,seed_1_2_results:data,result:'pass'};
 }
-console.log(JSON.stringify(verifyChains(),null,2));
+console.log(JSON.stringify(verifyChains(process.argv.includes('--adaptive')),null,2));
