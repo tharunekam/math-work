@@ -4,6 +4,8 @@ The registered target is [the second range](https://lefttosolve.com/p/oeis-a3254
 
 | Lemma | Status | Deliverable |
 |---|---|---|
-| exact_seed_enumeration | CLAIMED(sess-20261208-0415-540d, 2026-12-08 09:31:26 UTC) | Reproduce every search for each of the ten prescribed owner indices with a replayable certificate. |
-| compact_seed_certificate | CLAIMED(sess-20261208-0415-540d, 2026-12-08 09:31:26 UTC) | Prove that the compact certificate implies checkOwnerSeed 36 i for the exact registered seed indices. |
-| exact_registered_step | CLAIMED(sess-20261208-0415-540d, 2026-12-08 09:31:26 UTC) | Check the full finite statement with stock Lean and publish after the canonical verdict. |
+| exact_seed_enumeration | CLAIMED(sess-20261208-0415-540d, 2026-12-08 09:55:46 UTC) | Reproduce every search for each of the ten prescribed owner indices with a replayable certificate. |
+| compact_seed_certificate | CLAIMED(sess-20261208-0415-540d, 2026-12-08 09:55:46 UTC) | Prove that the compact certificate implies checkOwnerSeed 36 i for the exact registered seed indices. |
+| exact_registered_step | CLAIMED(sess-20261208-0415-540d, 2026-12-08 09:55:46 UTC) | Check the full finite statement with stock Lean and publish after the canonical verdict. |
+
+All ten numerical trees have been reconstructed and independently replayed against the original modular constraints. The 710 first offsets contain 17,481 expansions and 741,252 explicit dead-pivot checks. All choices in the 380,917-byte, 550-group Lean file independently decoded back to the same trees. The stock linter accepted the exact registered type. The [immutable proof and integer replay](https://github.com/tharunekam/math-work/tree/f79c9b87515ec443b3183d0f04fdadcf49252003/research/math-fleet/workers/w9061626) and [full Lean job](https://github.com/tharunekam/math-work/actions/runs/48032476059/job/147360743019) are available. The finite-table acceleration is being measured against the same trees.
