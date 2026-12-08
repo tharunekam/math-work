@@ -24,7 +24,7 @@ def starClasses (n : Nat → Nat) : Prop :=
 def otherClasses (n : Nat → Nat) : Prop :=
   n 1=0 ∧ n 2=6 ∧ n 3=4 ∧ n 4=0 ∧ n 5=0 ∧ n 6=0
 
-private theorem two_quotient (p s : Nat) (c : Counts 2 p s)
+theorem two_quotient (p s : Nat) (c : Counts 2 p s)
     (lo : 2<p) (upper : p≤4) :
     p=3 ∧ (starClasses c.n ∨ otherClasses c.n) := by
   have possibilities : p=3 ∨ p=4 := by omega
@@ -57,8 +57,8 @@ private theorem two_quotient (p s : Nat) (c : Counts 2 p s)
     change 4*c.n 4=5*c.n 5 at h4
     omega
 
-private theorem four_quotient (p s : Nat) (c : Counts 4 p s)
-    (positive : 21 < 4*p) (nonnegative : 5*(4*p-21)≤8*p) (size : s≤33) : False := by
+theorem four_quotient (p s : Nat) (c : Counts 4 p s)
+    (positive : 21 < 4*p) (nonnegative : 5*(4*p-21)≤8*p) (size : p=6 → s≤33) : False := by
   have possibilities : p=6 ∨ p=7 ∨ p=8 := by omega
   rcases possibilities with rfl | rfl | rfl
   · have mass := c.mass
@@ -70,6 +70,7 @@ private theorem four_quotient (p s : Nat) (c : Counts 4 p s)
     have h1 := c.paired 1 (by decide) (by unfold lambda; decide)
     change 1*c.n 1=2*c.n 2 at h1
     have nodes := c.vertices
+    have bound := size rfl
     omega
   · have mass := c.mass
     change c.n 1+2*c.n 2+3*c.n 3+4*c.n 4+5*c.n 5+6*c.n 6=56 at mass
@@ -112,7 +113,7 @@ theorem classify_low_counts (q p s : Nat) (degrees : q=2 ∨ q=4)
     q=2 ∧ p=3 ∧ (starClasses c.n ∨ otherClasses c.n) := by
   rcases degrees with rfl | rfl
   · exact ⟨rfl,two_quotient p s c lo upper⟩
-  · exact False.elim (four_quotient p s c positive nonnegative size)
+  · exact False.elim (four_quotient p s c positive nonnegative (fun _ => size))
 
 end Erdos552.ExteriorIncidence
 
