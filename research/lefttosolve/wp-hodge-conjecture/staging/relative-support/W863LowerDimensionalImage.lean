@@ -1,4 +1,6 @@
-import OMAReductions.R_wp_hodge_conjecture_R2
+import «reductions».«wp-hodge-conjecture.R2»
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Prod
 
 /-! Staged candidate, not kernel verified. The same ambient-dimension
 Haar-null image theorem used by the canonical incidence argument also
@@ -79,5 +81,70 @@ theorem exists_outside_lower_dimensional_charts_w863 {k : ℕ}
     exact (NeZero.ne (Measure.addHaar (univ : Set (Fin (k + 1) → ℂ)))) hn
   obtain ⟨y, hy⟩ := Set.nonempty_compl.mpr hne
   exact ⟨y, fun a ha => hy (mem_iUnion.mpr ⟨a, ha⟩)⟩
+
+
+/-! Product-coordinate adapter for the jet graph. All declarations below
+are staged candidates, not kernel-verified. -/
+
+def packJetCoeff {d m : ℕ}
+    (a : ℂ × (Fin d → ℂ) × (Fin m → ℂ)) :
+    Fin (d + m + 1) → ℂ :=
+  Fin.cons a.1 (Fin.append a.2.1 a.2.2)
+
+theorem packJetCoeff_surjective (d m : ℕ) :
+    Function.Surjective (packJetCoeff (d := d) (m := m)) := by
+  intro y
+  refine ⟨(y 0, (fun i => Fin.tail y (Fin.castAdd m i)),
+    (fun i => Fin.tail y (Fin.natAdd d i))), ?_⟩
+  unfold packJetCoeff
+  rw [Fin.append_castAdd_natAdd, Fin.cons_self_tail]
+
+/-- Product chart domains and scalar/tuple/tuple outputs can be transported
+to the one-coordinate-deficit avoidance lemma. No measure change formula
+is needed: a missing packed coefficient has a preimage by surjectivity. -/
+theorem exists_outside_product_charts_w863 {d m : ℕ}
+    {ι : Type*} [Countable ι]
+    (U : ι → Set ((Fin d → ℂ) × (Fin m → ℂ)))
+    (G : ι → ((Fin d → ℂ) × (Fin m → ℂ)) →
+      ℂ × (Fin d → ℂ) × (Fin m → ℂ))
+    (hU : ∀ a, IsOpen (U a)) (hG : ∀ a, DifferentiableOn ℝ (G a) (U a)) :
+    ∃ y : ℂ × (Fin d → ℂ) × (Fin m → ℂ), ∀ a, y ∉ G a '' U a := by
+  let split : (Fin (d + m) → ℂ) → (Fin d → ℂ) × (Fin m → ℂ) :=
+    fun x => ((fun i => x (Fin.castAdd m i)), (fun i => x (Fin.natAdd d i)))
+  have hsplit : Differentiable ℝ split := by
+    apply Differentiable.prodMk
+    · exact differentiable_pi.mpr (fun i => differentiable_apply (Fin.castAdd m i))
+    · exact differentiable_pi.mpr (fun i => differentiable_apply (Fin.natAdd d i))
+  have hsurj : Function.Surjective split := by
+    rintro ⟨z, b⟩
+    refine ⟨Fin.append z b, Prod.ext ?_ ?_⟩
+    · exact funext (Fin.append_left z b)
+    · exact funext (Fin.append_right z b)
+  have hpack (a : ι) :
+      DifferentiableOn ℝ (fun x => packJetCoeff (G a (split x))) (split ⁻¹' U a) := by
+    have h : DifferentiableOn ℝ (fun x => G a (split x)) (split ⁻¹' U a) :=
+      (hG a).comp hsplit.differentiableOn (fun x hx => hx)
+    apply differentiableOn_pi.mpr
+    intro j
+    refine Fin.cases ?_ (fun i => ?_) j
+    · simpa only [packJetCoeff, Fin.cons_zero] using h.fst
+    · refine Fin.addCases (fun l => ?_) (fun r => ?_) i
+      · simpa only [packJetCoeff, Fin.cons_succ, Fin.append_left] using
+          (differentiableOn_pi.mp h.snd.fst l)
+      · simpa only [packJetCoeff, Fin.cons_succ, Fin.append_right] using
+          (differentiableOn_pi.mp h.snd.snd r)
+  obtain ⟨w, hw⟩ := exists_outside_lower_dimensional_charts_w863
+    (fun a => split ⁻¹' U a) (fun a x => packJetCoeff (G a (split x)))
+    (fun a => (hU a).preimage hsplit.continuous) hpack
+  obtain ⟨y, hy⟩ := packJetCoeff_surjective d m w
+  refine ⟨y, ?_⟩
+  intro a ha
+  obtain ⟨u, hu, he⟩ := ha
+  obtain ⟨x, hx⟩ := hsurj u
+  apply hw a
+  refine ⟨x, ?_, ?_⟩
+  · change split x ∈ U a
+    rwa [hx]
+  · rw [hx, he, hy]
 
 end OMA.R_wp_hodge_conjecture_R2
