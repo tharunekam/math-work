@@ -27,23 +27,37 @@ def script(c):
     assume('(distinct '+' '.join(f'l{i}' for i in range(8))+')')
     for q in c['guards']:assume(f'(not (= {affine(q)} 0))')
     def metric(x,y):return f'(+ (* {D} t {x} {x}) (* {D*D} {y} {y}) (* {-2*D} b {x} {y}))'
-    def cardinal(s,k):
+    card=0
+    def cardinal(bits,k):
+        nonlocal card
         if k<=0:return 'true'
-        if k>len(s):return 'false'
-        return '((_ at-least '+str(k)+') '+' '.join(s)+')'
+        if k>len(bits):return 'false'
+        card+=1;prev=['true']+['false']*k
+        for i,bit in enumerate(bits):
+            new=['true']
+            for j in range(1,k+1):
+                v=f'c{card}_{i}_{j}'
+                define(v,f'(or {prev[j]} (and {bit} {prev[j-1]}))','Bool')
+                new.append(v)
+            prev=new
+        return prev[k]
     picks=[];radii=[[] for _ in range(8)]
     for j,(r,i,k) in enumerate(c['w']):
         x=f'x{j}';y=f'y{j}';s=f's{j}';picks.append(s);radii[r].append(s);add(f'(declare-const {s} Bool)')
         define(x,f'(- (+ l{r} {D}) l{i})');define(y,f'(- (+ l{r} t) l{k})')
+        if not c['m']:
+            assume(f'(=> (and {s} (= t {D})) (not (= (* 2 (+ {D} b) (+ l{r} {2*D})) (* {3*D} (+ {x} {y})))))')
         assume(f'(=> {s} (and (not (= (* {D} {y}) (* b {x}))) (not (= (* t {x}) (* b {y}))) (= {metric(x,y)} (* {4*D} l{r} h))))')
     assume(cardinal(picks,12))
     for r,ss in enumerate(radii):assume('(not '+cardinal(ss,c['cap'][r]+1)+')')
     for i in range(len(picks)):
         for j in range(i):
+            for mx,my in (('0','0') if c['m'] else (str(4*D),'(* 4 b)'),('(* 4 b)','(* 4 t)')):
+                assume(f'(=> (and s{i} s{j}) (not (and (= (+ x{i} x{j}) {mx}) (= (+ y{i} y{j}) {my}))))')
             v=f'm{i}_{j}';define(v,metric(f'(- x{i} x{j})',f'(- y{i} y{j})'))
             tests=' '.join(f'(= {v} (* {4*D} l{k} h))' for k in range(8))
             assume(f'(=> (and s{i} s{j}) (or {tests}))')
-    add('(check-sat)')
+    add('(check-sat-using qfnra-nlsat)')
     return '\n'.join(text)+'\n'
 
 z=C.CDLL('libz3.so.4')
