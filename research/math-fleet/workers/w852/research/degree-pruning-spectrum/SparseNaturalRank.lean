@@ -32,22 +32,22 @@ theorem sparse_rank_of_vertexwise_loss {κ : Cardinal} {N : V → Set V}
   refine ⟨f,?_⟩
   intro v
   have stop : ¬ wins κ N (f v) v := Nat.find_spec (loss v)
-  cases e : f v with
-  | zero =>
-    rw [e] at stop
-    exact (stop True.intro).elim
-  | succ n =>
-    rw [e] at stop
-    apply lt_of_not_ge
-    intro big
-    apply stop
-    intro B few
-    obtain ⟨w,⟨edge,rank⟩,outside⟩ := (large_iff_escapes _).mp big B few
-    refine ⟨w,edge,outside,?_⟩
-    by_contra lost
-    have earlier : n < f w := by
-      simpa only [Set.mem_setOf_eq,e] using rank
-    exact (Nat.find_min (loss w) earlier) lost
+  have positive : f v ≠ 0 := by
+    intro eq
+    rw [eq] at stop
+    exact stop True.intro
+  obtain ⟨n,e⟩ := Nat.exists_eq_succ_of_ne_zero positive
+  rw [e] at stop
+  apply lt_of_not_ge
+  intro big
+  apply stop
+  intro B few
+  obtain ⟨w,⟨edge,rank⟩,outside⟩ := (large_iff_escapes _).mp big B few
+  refine ⟨w,edge,outside,?_⟩
+  by_contra lost
+  have ranked : f v ≤ f w := rank
+  have earlier : n < f w := by omega
+  exact (Nat.find_min (loss w) earlier) lost
 
 /-- For arbitrary neighborhoods and thresholds, disappearance at ω is exactly
 the existence of a natural-valued rank with small upward neighborhoods. -/

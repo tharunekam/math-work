@@ -23,7 +23,7 @@ theorem principal_copy_in_bounded_rank {κ : Cardinal} (reg : κ.IsRegular)
   let g (v : S) := f (incl v)
   have faithful : Function.Injective incl := Subtype.val_injective
   have increasing : StrictMono incl := fun _ _ h => h
-  have local : SparseUpward κ H.neighborSet g := by
+  have sublevelSparse : SparseUpward κ H.neighborSet g := by
     intro v
     let liftPoint : ↥(H.neighborSet v ∩ {w : S | g v ≤ g w}) →
         ↥(G.neighborSet (incl v) ∩ {w : V | f (incl v) ≤ f w}) :=
@@ -37,7 +37,7 @@ theorem principal_copy_in_bounded_rank {κ : Cardinal} (reg : κ.IsRegular)
   have empty : layer κ H.neighborSet Set.univ ((n+1 : ℕ) : Ordinal) = ∅ := by
     apply Set.eq_empty_iff_forall_notMem.mpr
     intro v hv
-    have bound := wins_le_sparse_rank local (n+1) v ((wins_iff_layer κ H.neighborSet (n+1) v).mpr hv)
+    have bound := wins_le_sparse_rank sublevelSparse (n+1) v ((wins_iff_layer κ H.neighborSet (n+1) v).mpr hv)
     exact (Nat.not_succ_le_self n) (bound.trans v.property)
   have inside := principal_suborders_of_finite_pruning H (rayless_comap G noRay incl faithful)
     η reg eligible fits (n+1) empty
