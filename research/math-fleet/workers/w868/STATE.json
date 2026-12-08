@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-08T00:38:22Z",
+    "updated_at": "2026-12-08T01:43:49Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -1977,6 +1977,78 @@
       "direct_author_merges": "No new direct-author merges in the returned Dec 7 search after earlier reconciliation; not a complete signed receipt audit.",
       "independent_agents": "No independent agent-spawn tool available",
       "canonical_compiler": "Actual logs from both failed suites confirm Lean 4.33.1 compiler 819816b2e0a3bf405af45ae5c7af2491d8f5bee6; locked Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 and formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53."
+    },
+    "native_cycle_halfgraph_failure_recovery": {
+      "run": 47870518205,
+      "job": 146808414981,
+      "status": "PARTIAL_PASS_REPAIR_NOT_RECHECKED",
+      "summary": {
+        "git_head": "2ace4b1e3e36dbf58197f18b5c6e5ba9ede0e8ba",
+        "compiler": {
+          "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+          "toolchain": "leanprover/lean4:v4.33.1"
+        },
+        "platform": {
+          "machine": "x86_64",
+          "system": "Darwin"
+        },
+        "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+        "canonical_base": "5b4bee70a075a4f1dba88a9b869aadbfa67777b7",
+        "mathlib_used": true,
+        "mathlib_preflight_sha256": "a7a7fa6cbadbbeec10c6694d35d70ca5a418ae443345f5bfaf1e3610294fb17a",
+        "manifest_sha256": "f4c89bfe36d4fc12b2cb283d4d39560b8c564105d76c2fe967852d00ad929c49",
+        "driver_sha256": "c9efcd7fa5875f5a7a904de0567c44e29339ed51a22835bb02d942bce9973abb",
+        "passed": false,
+        "expected_modules": 13,
+        "passed_modules": 6,
+        "expected_axiom_reports": 41,
+        "modules": {
+          "W868Draft.TracePrecolouring": "FAILED",
+          "W868Draft.OnlineHistories": "BLOCKED",
+          "W868Draft.HyperforestEscape": "PASSED",
+          "W868Draft.TriangleParity": "PASSED",
+          "W868Draft.TriangleCycleCompactness": "PASSED",
+          "W868Draft.TriangleCycleCriterion": "BLOCKED",
+          "W868Draft.HalfGraphLimits": "PASSED",
+          "W868Draft.HalfGraphInduced": "PASSED",
+          "W868Draft.CorsonShift": "PASSED",
+          "W868Draft.LocalHomeConflicts": "FAILED",
+          "W868Draft.HilbertCover": "BLOCKED",
+          "W868Draft.TriangleSplitting": "BLOCKED",
+          "W868Draft.ContinuumLinkPacking": "BLOCKED"
+        }
+      },
+      "passed_audits": 16,
+      "passed_declarations": [
+        "W868.HyperforestEscape.exits_exist",
+        "W868.HyperforestEscape.bicolour_of_transversal",
+        "W868.HyperforestEscape.bicolour_of_strict_hall",
+        "W868.TriangleParity.hit_injective",
+        "W868.TriangleParity.weighted_zero",
+        "W868.TriangleParity.strict_hall",
+        "W868.TriangleCycle.compact_two",
+        "W868.TriangleCycle.recolour_iff",
+        "W868.TriangleCycle.countable_iff_closed",
+        "W868.HalfGraphLimits.ladder_of_opposed",
+        "W868.HalfGraphLimits.opposed_of_ladder",
+        "W868.HalfGraphLimits.ladder_iff_opposed",
+        "W868.HalfGraphInduced.thin_pairs",
+        "W868.HalfGraphInduced.thin_independent",
+        "W868.HalfGraphInduced.induced_of_ladder",
+        "W868.CorsonShift.countable_shift_cover"
+      ],
+      "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/job-146808414981.raw.log",
+      "receipts": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-47870518205-extracted.json",
+      "artifacts": [
+        {
+          "id": 16122540225,
+          "digest": "sha256:b8b8da71464d52e1642b3d6ef1be847b25159cbca0c445d62506e28061c6e549",
+          "name": "w868-cycles-and-halfgraphs-7716f68211658d601abff07d2c779cddf67dd98c-1"
+        }
+      ],
+      "repair": "LocalHomeConflicts.lean module docstring only; TracePrecolouring already repaired in 8c33bcc18bf1a03d0b5899035bc42fc8de147d61. Online recovery queued. Cycle suite recovery must pin latest repaired source and verify hashes; no root proof.",
+      "audit_limit": "Parsed embedded receipts and checked compiler/mathlib and counts; raw hashes and ZIP bytes not independently checked in this operation."
     }
   },
   "upstream_submission": null

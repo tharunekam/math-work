@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«595»
 
+/-! # Countable triangle-free covers from local home-conflict tags -/
+
 namespace W868.LocalHomeConflicts
 
 open SimpleGraph
