@@ -21,3 +21,5 @@ This conclusion holds on every five-set. Fix any five vertices and let λ be the
 This is a written proof with an exact finite coefficient certificate. It concerns fixed Paley adjacency and does not settle the limiting diagonal Ramsey number problem.
 
 The [ramified-prime analysis](ramified-rank.md) also characterizes the sublevel set through rank eleven in characteristic seventeen and proves rank at least twelve for every multiple of 17². Together the two classifications exclude minimum rank ten at **every** integer modulus and over **every** field.
+
+In characteristic zero the [seven-point certificate](rank-eleven-characteristic-zero.md) strengthens the classification through rank eleven, allowing at most two changed sites. The same holds in every extension of F₁₀₁ and F₁₀₃. Both independent reductions verify a 1,989-dimensional coefficient span and all four-site spectral projections.

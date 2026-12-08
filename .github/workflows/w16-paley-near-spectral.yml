@@ -51,6 +51,8 @@ jobs:
         working-directory: patch/research/lefttosolve/Erdos77.erdos_77/paley17-near-spectral/
         run: |
           set -euo pipefail
+          node verify_rank_eleven.js > "$RUNNER_TEMP/paley17-two-site.json"
+          diff --strip-trailing-cr -u rank-eleven-receipt.json "$RUNNER_TEMP/paley17-two-site.json"
           node verify_rank_ten.js > "$RUNNER_TEMP/paley17-five-sets.json"
           diff --strip-trailing-cr -u rank-ten-receipt.json "$RUNNER_TEMP/paley17-five-sets.json"
           node verify_ramified.js > "$RUNNER_TEMP/paley17-ramified.json"
@@ -85,6 +87,7 @@ jobs:
           set -euo pipefail
           git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-near-spectral/RamseyPaleyNear.lean > ../staged/RamseyPaleyNear.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-near-spectral/RamseyPaleyEleven.lean > ../staged/RamseyPaleyEleven.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/paley17-near-spectral/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
