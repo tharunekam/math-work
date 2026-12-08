@@ -1,6 +1,8 @@
 import CanonicalSmallDivisorCover
 import PrimeCover1000566
 
+/-! Apply the verified 1,000,565-site certificate at cutoff 130087. -/
+
 namespace W388BitNumerical1000566
 
 theorem registered_lower_bound : 1000565 ≤ Erdos687.Y 130087 :=

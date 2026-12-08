@@ -1,6 +1,8 @@
 import FormalConjectures.ErdosProblems.«687»
 import PrimeProgressions
 
+/-! Translate a common prime residue cover into the registered Jacobsthal lower bound. -/
+
 namespace W388CutoffBridge
 
 /-- A common assignment of prime classes covering an initial interval gives a
