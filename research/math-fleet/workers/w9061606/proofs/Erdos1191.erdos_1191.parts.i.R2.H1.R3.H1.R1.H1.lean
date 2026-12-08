@@ -826,7 +826,7 @@ theorem band_square {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0∉S)
     nlinarith only [cap,up,Nat.zero_le (H^3*(count S H)^2)]
   have diff (i : ℕ) : shell S (n+i)=increment S H (i+1) := by
     simp only [shell,increment,H,Nat.add_one_sub_one]
-    rw [show n+i+1=n+(i+1) by omega, pow_add n (i+1), pow_add n i]
+    rw [show n+i+1=n+(i+1) by omega, pow_add (4 : ℕ) n (i+1), pow_add (4 : ℕ) n i]
   let f (i : ℕ) := 2^(n-(i+1))*shell S (n+i)
   have cs := sum_mul_sq_le_sq_mul_sq (range n) (fun _ => (1:ℕ)) f
   have eq : (∑ i ∈ range n, f i^2)=mass (increment S H) n := by
@@ -935,6 +935,7 @@ private theorem weight_sum_bound (S : Finset ℕ) (k : ℕ) :
       rw [←pow_succ',show k-(j+1)+1=k-j by omega]
     rw [band_succ]
     rw [pw] at joined
+    change (∑ x ∈ V, weight (4^k) x) ≤ _
     nlinarith only [joined]
 
 /-- All lower marks, including a possible zero, have total natural square-root
