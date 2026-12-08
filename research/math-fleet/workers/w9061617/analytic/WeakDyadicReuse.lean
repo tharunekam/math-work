@@ -1,11 +1,8 @@
 import CriticalLine
-import CanonicalLargeLog
 
 /-!
-The zero-free component calls the older one-fifth dyadic estimate twice.
-At large dyadic scales the original large-scale theorem already suffices.
-At arbitrary scales the stronger dyadic theorem gives this estimate after
-a fixed height, which the zero-free component's existing quantifier permits.
+Both one-fifth estimates in the zero-free argument can use the stronger dyadic
+bound once the outer height threshold absorbs its constant.
 -/
 
 namespace Fleet687.ClassicalPairs
@@ -31,29 +28,10 @@ private theorem height_scale {t p : ℝ} (ht : 1024 ≤ t) (hp : p ≤ 2*t^2) :
   · change p ≤ 256*c^2
     nlinarith [sq_nonneg c]
 
-theorem weak_dyadic_large {t : ℝ} (ht : 1024 ≤ t) {P m : ℕ} (hp : 1 ≤ P)
-    (left : P ≤ m) (right : m<2*P) (large : t ≤ P) (range : (P:ℝ) ≤ 2*t^2) :
-    ‖∑ n ∈ Icc P m, É.æ (É.Ý (t/(2*Real.pi)) n)‖^2 ≤
-      2000*(P:ℝ)*(t^((1:ℝ)/5))^2 := by
-  obtain ⟨c1,ct,pr⟩ := height_scale ht range
-  have sum := large_log_in_original_phase (by linarith : 0<t/(2*Real.pi)) hp left right (ct.trans large) pr
-  have s := pow_le_pow_left₀ (norm_nonneg _) sum 2
-  have exactSquare : (64*Real.sqrt (P:ℝ))^2=4096*(P:ℝ) := by
-    rw [mul_pow,Real.sq_sqrt (Nat.cast_nonneg P)]
-    norm_num
-  rw [exactSquare] at s
-  have small : (2:ℝ) ≤ t^((1:ℝ)/5) := by
-    have base : (32:ℝ)^((1:ℝ)/5)=2 := by
-      rw [show (32:ℝ)=2^(5:ℝ) by norm_num, ←Real.rpow_mul (by norm_num : (0:ℝ) ≤ 2)]
-      norm_num
-    rw [←base]
-    exact Real.rpow_le_rpow (by norm_num) (by linarith) (by norm_num)
-  have square := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 2) small 2
-  have scaled := mul_le_mul_of_nonneg_left square (show 0 ≤ 2000*(P:ℝ) by positivity)
-  nlinarith [Nat.cast_nonneg P]
+def EventualWeakDyadic : Prop := ∃ t₀ : ℝ, ∀ t, t₀ ≤ t → WeakDyadicAt t
 
 theorem weak_dyadic_eventually {K : ℝ} (hK : 1 ≤ K) (strong : É.W843DyadicBound K) :
-    ∃ t₀ : ℝ, ∀ t, t₀ ≤ t → WeakDyadicAt t := by
+    EventualWeakDyadic := by
   refine ⟨max 1024 (K^30),?_⟩
   intro t tall P m hp left right pr
   have ht : 1024 ≤ t := (le_max_left _ _).trans tall
@@ -85,6 +63,5 @@ theorem weak_dyadic_eventually {K : ℝ} (hK : 1 ≤ K) (strong : É.W843DyadicB
   rw [mul_pow,Real.sq_sqrt (Nat.cast_nonneg P)] at sq
   nlinarith [mul_nonneg (Nat.cast_nonneg P) (sq_nonneg (t^((1:ℝ)/5)))]
 
-#print axioms weak_dyadic_large
 #print axioms weak_dyadic_eventually
 end Fleet687.ClassicalPairs

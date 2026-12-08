@@ -61,6 +61,7 @@ try:
     except (subprocess.CalledProcessError, AssertionError) as error:
         candidate_errors["MassOnlyWindow"] = str(error)
     candidates = [
+        ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("MixedCurvature", 0, ("MixedDifferenceMVT", "DiscreteCurvatureTest"), "Fleet687.ClassicalPairs.mixed_correlation_curvature"),
         ("AveragedCorrelation", 0, "Mathlib", "Fleet687.ClassicalPairs.average_correlation_step"),
         ("DiscreteCurvatureTest", 0, ("TruncatedPoisson", "IntegerWindowModes", "SecondDerivativeIntegral"), "Fleet687.ClassicalPairs.discrete_curvature_test"),
@@ -78,7 +79,6 @@ try:
         ("PairedModeTail", 0, ("OscillatoryTail",), "Fleet687.ClassicalPairs.paired_mode_bound"),
         ("SharpPoissonWindow", 0, "Mathlib", "Fleet687.ClassicalPairs.symmetric_poisson_window"),
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
-        ("WeakDyadicReuse", 3, ("CriticalLine", "CanonicalLargeLog"), "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("SecondDerivativeIntegral", 0, ("FirstDerivativeIntegral",), "Fleet687.ClassicalPairs.second_derivative_integral"),
         ("ShiftPowerAverage", 0, "Mathlib", "Fleet687.ClassicalPairs.sum_shift_power"),
         ("CoarseDerivativeMargins", 0, "Mathlib", "Fleet687.ClassicalPairs.fifth_derivative_error"),
