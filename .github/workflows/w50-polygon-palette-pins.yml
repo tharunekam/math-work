@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w50-polygon-palette-pins.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/PolygonPalette*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterBoundaryPins.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/sym-sharp-stars*
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterCoverLeaves.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterRingIncidence.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/check-small*palettes.mjs
@@ -56,6 +58,9 @@ jobs:
           copy_source "$root/finite/PlanarGram.lean" c325bd25c4885c1a89353f405b9630ff71045c8f
           copy_source "$root/geometry/diameter-graph-structure/PolygonPaletteWitness.lean" 7f120dc768f546b2108299f8b758526f47dba2b0
           copy_source "$pins/DiameterRingIncidence.lean" 988908fc30ea58ff9231d667ec440494a05ed743
+          copy_source "$pins/DiameterBoundaryPins.lean" 932015eb51a0ba7b12e79a8fc84ca23f18f6659b
+          copy_source "$pins/sym-sharp-stars.mjs" a3c6f9d30927452c86bdde1631cb4d8ff8fb6e0e
+          copy_source "$pins/sym-sharp-stars-replay.json" 949849b060a1b9f86997c8ff3ea3ab1b0cb1eb2d
           copy_source "$pins/DiameterCoverLeaves.lean" e03ff715356b20b84e1183ec5844facde1f14aac
           copy_source "$pins/PolygonPaletteTriple.lean" 2707404e69eab45a7906e7706a8759073c0a182c
           copy_source "$pins/PolygonPaletteCount.lean" 90cbefb911d832d4511d71b260eda0a10c726524
@@ -64,6 +69,8 @@ jobs:
           copy_source "$pins/small-pinned-palette-replay.json" e3bda297c70899ce8c24b6d8d627d4c475c2f6c8
           copy_source "$pins/check-small-exception-palettes.mjs" 54e7541ad69e70fcb5296d97b47042f05c3356df
           copy_source "$pins/small-exception-palette-replay.json" e852df217809f597d5e6fb8b60e31fb67298bc45
+          node build/sym-sharp-stars.mjs > receipt/sym-sharp-stars-replay.json
+          diff -u build/sym-sharp-stars-replay.json receipt/sym-sharp-stars-replay.json
           node "build/check-small-pinned-palettes.mjs" > receipt/pinned-replay.json
           diff -u "build/small-pinned-palette-replay.json" receipt/pinned-replay.json
           node "build/check-small-exception-palettes.mjs" > receipt/maximum-replay.json
@@ -97,7 +104,7 @@ jobs:
         run: |
           set -euo pipefail
           export LEAN_PATH="$(cat ../receipt/mathlib-path.txt)"
-          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" PlanarGram PolygonPaletteWitness PolygonPaletteTriple DiameterRingIncidence DiameterCoverLeaves
+          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" DiameterBoundaryPins PlanarGram PolygonPaletteWitness PolygonPaletteTriple DiameterRingIncidence DiameterCoverLeaves
       - name: Preserve every completed object
         if: always()
         run: |
