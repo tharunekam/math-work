@@ -1,0 +1,114 @@
+/-- Bit i of each column denotes the ith progression in the original order. -/
+structure IncidenceIndex where
+  through : Array Nat
+  keys : Array Nat
+  width1 : Nat
+  width2 : Nat
+  width3 : Nat
+  width4 : Nat
+
+structure RowWidths where
+  one : Nat
+  two : Nat
+  three : Nat
+  four : Nat
+
+def removeBits (word erased : Nat) : Nat := word ^^^ (word &&& erased)
+
+def RowWidths.without (g : RowWidths) (mask : Nat) : RowWidths :=
+  ⟨removeBits g.one mask, removeBits g.two mask, removeBits g.three mask, removeBits g.four mask⟩
+
+def RowWidths.hold (g : RowWidths) (mask : Nat) : RowWidths :=
+  ⟨removeBits g.one mask ||| (g.two &&& mask), removeBits g.two mask ||| (g.three &&& mask),
+   removeBits g.three mask ||| (g.four &&& mask), removeBits g.four mask⟩
+
+def RowWidths.union (g : RowWidths) : Nat := g.one ||| g.two ||| g.three ||| g.four
+
+def IncidenceIndex.active (db : IncidenceIndex) (permitted : Nat) : RowWidths :=
+  let missing := (List.range 90).foldl (fun bad i =>
+    if permitted.testBit i then bad else bad ||| db.through[i]!) 0
+  (RowWidths.mk db.width1 db.width2 db.width3 db.width4).without missing
+
+def IncidenceIndex.right (db : IncidenceIndex) (row : Nat) : List Nat :=
+  let key := db.keys[row]!
+  let a := key % 90
+  let d := key / 90 + 1
+  [a,a+d,a+2*d,a+3*d].filter (fun p => decide (45 ≤ p))
+
+def IncidenceIndex.conflicts (db : IncidenceIndex) (held row : Nat) : Nat :=
+  (db.right row).foldl (fun bad p => if held.testBit p then bad else bad ||| db.through[p]!) 0
+
+def firstBit (candidates : Nat) : Nat :=
+  (candidates ^^^ (candidates &&& (candidates-1))).log2
+
+def nextMatchingRow (g : RowWidths) (blocked : Nat) : Option Nat :=
+  let a := removeBits g.one blocked
+  if a != 0 then some (firstBit a) else
+  let b := removeBits g.two blocked
+  if b != 0 then some (firstBit b) else
+  let c := removeBits g.three blocked
+  if c != 0 then some (firstBit c) else
+  let d := removeBits g.four blocked
+  if d != 0 then some (firstBit d) else none
+
+def completeMatching (db : IncidenceIndex) (g : RowWidths) (held : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n+1, blocked =>
+    match nextMatchingRow g blocked with
+    | none => []
+    | some row => db.keys[row]! :: completeMatching db g held n (blocked ||| db.conflicts held row)
+
+def preferMatching (db : IncidenceIndex) (g : RowWidths) (held : Nat) :
+    List Nat → Nat → Nat → List Nat
+  | _, 0, _ => []
+  | [], n+1, blocked => completeMatching db g held (n+1) blocked
+  | row::rows, n+1, blocked =>
+    if (removeBits g.union blocked).testBit row then
+      db.keys[row]! :: preferMatching db g held rows n (blocked ||| db.conflicts held row)
+    else preferMatching db g held rows (n+1) blocked
+
+def scanChildren (db : IncidenceIndex) (next : RowWidths → Nat → Nat → OmissionHint → Option Tree)
+    (need : Nat) : RowWidths → Nat → List Nat → List OmissionHint → Option (List Tree)
+  | _, _, [], [] => some []
+  | g, held, j::js, h::hs => do
+    let child ← next (g.without db.through[j]!) held need h
+    let more ← scanChildren db next need (g.hold db.through[j]!) (held ||| (1 <<< j)) js hs
+    return child :: more
+  | _, _, _, _ => none
+
+def buildIndexedTree (db : IncidenceIndex) : Nat → RowWidths → Nat → Nat → OmissionHint → Option Tree
+  | 0, _, _, _, _ => none
+  | _+1, _, _, 0, _ => some .enough
+  | _+1, _, _, _+1, .enough => some .enough
+  | _+1, _, _, _+1, .complete row => some (.completed db.keys[row]!)
+  | _+1, g, held, n+1, .matching preferred => some (.matching (preferMatching db g held preferred (n+1) 0))
+  | fuel+1, g, held, n+1, .branch row branches => do
+    if !g.union.testBit row then none else
+      let residual := (db.right row).filter (fun j => !(held.testBit j))
+      let children ← scanChildren db (buildIndexedTree db fuel) n g held residual branches
+      return .branch db.keys[row]! children
+
+def indexedTree (db : IncidenceIndex) (book : HintAlphabet) (e : Entry) : Option Tree := do
+  let (hint, ending) ← readHints book e.depth e.encoded
+  if ending != 1 then none else
+    let sites := wordAvailable e.word
+    let permitted := (e.word % 2^45) ||| physicalMask sites
+    buildIndexedTree db e.depth (db.active permitted) 0 (sites.length-17) hint
+
+def indexedAccepted (db : IncidenceIndex) (book : HintAlphabet) (e : Entry) : Bool :=
+  match indexedTree db book e with
+  | none => false
+  | some certificate =>
+    let sites := wordAvailable e.word
+    verify (wordRow e.word) e.depth sites [] (sites.length-17) certificate
+
+theorem indexedSound (db : IncidenceIndex) (book : HintAlphabet) (e : Entry)
+    (ok : indexedAccepted db book e = true) : Statement e.word := by
+  intro s free held
+  cases h : indexedTree db book e with
+  | none => simp [indexedAccepted,h] at ok
+  | some certificate =>
+    have good : verify (rightRow (leftSites e.word)) e.depth (available (leftSites e.word)) []
+        ((available (leftSites e.word)).length-17) certificate = true := by
+      simpa only [indexedAccepted,h,wordRow_eq,wordAvailable_eq] using ok
+    exact certified_right free (leftSites e.word) held 17 e.depth certificate good
