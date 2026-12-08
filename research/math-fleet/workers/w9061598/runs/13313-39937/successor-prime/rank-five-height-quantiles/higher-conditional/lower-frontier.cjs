@@ -68,8 +68,25 @@ function cohort(front,bits,ancestralNames,previousFixed){
         const bounds=Array.from({length:maxNames+1},(_,k)=>allShapeUpper(low,bits,e,k));
         if(bounds.every(x=>!x.possible)){row.end=e;row.allShapes=bounds;break;}
       }
-      if(!row.end)throw Error("multi-name frontier still open");
-      row.first=enumerateNames(tips,bits,row.end,maxNames+1);
+      if(!row.end){
+        assert.equal(low.length,18);
+        row.end=cap;row.zero=allShapeUpper(low,bits,cap,0);
+        assert(!row.zero.possible);
+        row.first=enumerateNames(tips,bits,cap,3);
+        for(const q of row.first){
+          const low19=[...low,q.q],t19=[...tips.filter(t=>!q.tips.includes(t)),q.q];
+          q.noFurther=terminalBudget(low19,bits,cap,()=>true,true);
+          q.twoSpare=q.noFurther.possible;
+          if(q.twoSpare)q.singlePossible=terminalBudget(low19,bits,cap,d=>d===4n).possible;
+          for(const u of q.descendants){
+            const low20=[...low19,u.q],t20=[...t19.filter(t=>!u.tips.includes(t)),u.q];
+            if(terminalBudget(low20,bits,cap,()=>true).possible){
+              u.stages=actualStages(low20,t20,bits,cap,bits-1);
+              if(!u.stages.end)u.binary=true;
+            }
+          }
+        }
+      }else row.first=enumerateNames(tips,bits,row.end,maxNames+1);
     }
     for(const q of leaves(row.first))labels.add(q);
     results.push(row);
