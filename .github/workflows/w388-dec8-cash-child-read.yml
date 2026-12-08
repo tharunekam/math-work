@@ -1,0 +1,25 @@
+name: Check signed and public priority for new odd-weird and finite coloring child statements
+on:
+  push:
+    branches: [verification/w388-current-original-intake]
+    paths:
+      - '.github/workflows/w388-dec8-cash-child-read.yml'
+      - 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout/check.py'
+permissions:
+  contents: read
+jobs:
+  first-party:
+    runs-on: windows-2025
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout'
+          persist-credentials: false
+      - name: Inspect six registered children and their exact direct outlets
+        run: python -X utf8 -I research/math-fleet/workers/w388/publication/fresh-cash-child-scout/check.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cash-child-eligibility
+          path: cash-child-eligibility/
