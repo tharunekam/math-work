@@ -1,0 +1,70 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T17:04:20.379954+00:00",
+  "source_sha256": "de142c5eccf7262e6ee3e18ed30907fc9e61b6d423c38f8a55b31f36afbf6832",
+  "source_git_blob": "4d0ec06319fef275da05ffa42e600de1f895f306",
+  "imports": {
+    "Repeated41TailRows": "43c438a313915a3bb4c4a406a9d13c23c32132c64bb1e02643007b21dc7cf8b9"
+  },
+  "pinned_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 10.81
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41TailEulerOvershoot.olean",
+        "Repeated41TailEulerOvershoot.lean"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 11.5
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Repeated41TailEulerOvershoot"
+      ],
+      "launcher": "replay-core-kernel.py",
+      "stdin": "",
+      "stdout": "replaying Repeated41TailEulerOvershoot\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 10.77
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "launcher": "once.py",
+      "stdin": "import Repeated41TailEulerOvershoot\n#print axioms Repeated41TailEulerOvershoot.excess\n#print axioms Repeated41TailEulerOvershoot.exclude_4434496357\n",
+      "stdout": "'Repeated41TailEulerOvershoot.excess' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41TailEulerOvershoot.exclude_4434496357' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 11.92
+    }
+  ],
+  "object_sha256": "922716c432dcab40aa69cec8d55e9500fadea19b2dd9eebcdd5fdda31395323f"
+}
