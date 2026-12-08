@@ -1,0 +1,89 @@
+{
+  "status": "PROVED",
+  "session": "sess-20261208-0624-a091",
+  "completed_utc": "2026-12-08T06:56:00.328676+00:00",
+  "source": {
+    "path": "DensityCover.lean",
+    "size_bytes": 5016,
+    "sha256": "a85f159a88712aa70578a389d9c16ba5569df1f6a91d2f815814b9c6324d8066",
+    "git_blob": "2a7251801d0829c544bf5e2377f9919e523cc26d"
+  },
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "binaries": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "env": {
+    "LEAN_PATH": ".:../uniform-a091",
+    "LEAN_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M768",
+        "-DwarningAsError=true",
+        "-o",
+        "DensityCover.olean",
+        "DensityCover.lean"
+      ],
+      "stdout": "'BinaryCofactorDensity.mem_newPrimes' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.newPrimes_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BinaryCofactorDensity.newPrimes_coprime_prod' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.newPrimes_cover' depends on axioms: [propext, Quot.sound]\n'BinaryCofactorDensity.newPrimes_floor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "DensityCover"
+      ],
+      "stdout": "replaying DensityCover\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "object_file": {
+    "path": "DensityCover.olean",
+    "sha256": "450f0db17ee2dd8319c0ddf809925097c9e42c170dbb6f8edd415e04c06c4e27"
+  },
+  "imports": [
+    "DensityForbiddenPrime",
+    "DensityFloorSum",
+    "DensityResidueCount"
+  ],
+  "kernel_replay_mode": "from-imports",
+  "axioms": {
+    "BinaryCofactorDensity.mem_newPrimes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.newPrimes_pairwise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.newPrimes_coprime_prod": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.newPrimes_cover": [
+      "propext",
+      "Quot.sound"
+    ],
+    "BinaryCofactorDensity.newPrimes_floor_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
