@@ -13,7 +13,7 @@ function render(fam,certificate,special,models,cover){
   const key='m'+String(target).padStart(4,'0'),root='Erdos132.ConicParameterCover.F'+id+'.p'+String(pi).padStart(3,'0');
   source.push('def '+key+' : Fiber :=','  ⟨'+[p.den,b.lo,b.hi,'['+original.xy.map(x=>'('+x.join(',')+')').join(',')+']'].join(',')+'⟩','',
     'theorem '+key+'_contained : valid '+c+' '+key+'=true := by decide','',
-    'theorem '+key+'_interval : '+root+'.intervals['+ci+']? = some ⟨'+key+'.lo,'+key+'.hi,true,0,'+b.root+'⟩ ∧ '+key+'.D='+root+'.den := by decide','');
+    'theorem '+key+'_interval : '+root+'.intervals['+ci+']?.map (fun b=>(b.lo,b.hi,b.bay,b.sign,b.root)) = some ('+key+'.lo,'+key+'.hi,true,0,'+b.root+') ∧ '+key+'.D='+root+'.den := by decide','');
   labels.push(key+'_contained',key+'_interval');records.push({target,ordinal,factor:pi,cell:ci,root:b.root});rows.push([pi,ci,target]);
  }
  if(new Set(rows.map(r=>r[2])).size!==special.roots.length)throw Error('missing physical observer seed');
@@ -29,3 +29,4 @@ if(require.main===module){
    fs.writeFileSync(path.join(out,'ConicFiberModels'+id+'.lean'),source);manifests.push({idx:f.idx,records});}
  fs.writeFileSync(path.join(out,'parameter-to-observer.json'),JSON.stringify(manifests)+'\n');console.log(JSON.stringify({families:manifests.length,physicalBoxes:manifests.reduce((n,m)=>n+m.records.length,0)}));
 }
+
