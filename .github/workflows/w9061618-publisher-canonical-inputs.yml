@@ -1,4 +1,4 @@
-name: Exercise canonical 150-file archive intake and unblocked six-file selection against live upstream
+name: Exercise canonical 151-file archive intake and seven registered W27/W31/W406 files against live upstream
 on:
   push:
     branches: [research/math-fleet/w9061618]
@@ -36,7 +36,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: registry
-          ref: 1904c224843c563ee0b371865f2cedfa49a16a7b
+          ref: 69945e6f6a82d60d188215efc4aadd7cca449666
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -63,6 +63,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: canonical-publisher-six-files-${{ github.run_id }}
+          name: canonical-publisher-seven-files-${{ github.run_id }}
           path: publish-check/
           retention-days: 30

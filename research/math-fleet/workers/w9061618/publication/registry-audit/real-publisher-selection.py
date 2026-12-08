@@ -19,7 +19,7 @@ revision=api["checkout_commit"](root,"HEAD")
 registry=api["checkout_commit"](reg,"HEAD")
 registry_rows=list(api["archived_ready"](reg,registry))
 print("REAL_ARCHIVE_INTAKE",registry,len(registry_rows),flush=True)
-expected=set(cfg["w27"]["files"])|set(cfg["w406"]["files"])
+expected=set().union(*(set(cfg[name]["files"]) for name in ("w27", "w406", "w31_registered")))
 chosen=[row for row in registry_rows if row["path"] in expected]
 assert {r["path"] for r in chosen}==expected
 tracked=set(expected)
@@ -39,7 +39,7 @@ for name,group in cfg.items():
     data["groups"][name]={"base":group["base"],"checked_fork_head":group["head"],"exact_original_publisher_input_comparison":unchanged,"canonical_target_blobs":current_files}
     print("FORK_INPUTS",name,unchanged,len(current_files),flush=True)
 print("PUBLISHER_SELECTION",len(registry_rows),len(ordered),len(held),flush=True)
-assert len(registry_rows) == len({row["path"] for row in registry_rows}) == 150
+assert len(registry_rows) == len({row["path"] for row in registry_rows}) == 151
 assert not held, held
 assert set(ordered)==expected, (ordered,expected)
 
