@@ -1,0 +1,14 @@
+// Data excerpt from the two frozen exact Amit–Claude catalogues identified in the proof.
+const records=[{"index":6,"solutions":[{"f":null,"lengths":["1","1/3","4/3","7/3","3"]}]},{"index":19,"solutions":[{"f":["1","-18","1"],"lengths":[["1","0"],["1/2","1/2"],["3/8","1/8"],["1/8","3/8"],["0","1"]]}]},{"index":23,"solutions":[{"f":null,"lengths":["1","4/9","7/9","1/9","1/3"]}]},{"index":24,"solutions":[{"f":null,"lengths":["1","1/3","7/3","4/3","3"]}]},{"index":48,"solutions":[{"f":null,"lengths":["1","9/7","4/7","1/7","3/7"]}]},{"index":62,"solutions":[{"f":["-3","9","-6","1"],"lengths":[["1","0","0"],["3","0","0"],["6","-5","1"],["0","4","-1"],["0","1","0"]]}]},{"index":63,"solutions":[{"f":["5/16","-5/4","1"],"lengths":[["1","0"],["5/4","-1"],["-1/4","1"],["1","-1"],["0","1"]]}]},{"index":77,"solutions":[{"f":null,"lengths":["1","9","7","3","4"]}]},{"index":108,"solutions":[{"f":null,"lengths":["1","7/4","3/4","9/4","1/4"]}]},{"index":116,"solutions":[{"f":null,"lengths":["1","1/9","7/9","1/3","4/9"]}]},{"index":131,"solutions":[{"f":null,"lengths":["1","1/7","9/7","3/7","4/7"]}]},{"index":133,"solutions":[{"f":null,"lengths":["1","4/7","1/7","3/7","9/7"]}]},{"index":139,"solutions":[{"f":["-1","14","-41","40","-12","1"],"lengths":[["1","0","0","0","0"],["39/23","-137/23","154/23","-47/23","4/23"],["-9/23","205/23","-285/23","94/23","-8/23"],["-6/23","267/23","-420/23","147/23","-13/23"],["0","1","0","0","0"]]}]},{"index":145,"solutions":[{"f":null,"lengths":["1","7/3","3","1/3","4/3"]}]},{"index":146,"solutions":[{"f":null,"lengths":["1","7/4","3/4","9/4","1/4"]}]},{"index":147,"solutions":[{"f":null,"lengths":["1","7/9","4/9","1/3","1/9"]}]},{"index":157,"solutions":[{"f":null,"lengths":["1","4/9","7/9","1/9","1/3"]}]},{"index":189,"solutions":[{"f":null,"lengths":["1","1/4","7/4","3/4","9/4"]}]},{"index":191,"solutions":[{"f":null,"lengths":["1","1/3","7/9","4/9","1/9"]}]}];
+const mod=x=>(x%5+5)%5;
+const reduce=t=>{const [n,d="1"]=String(t).split("/");if(mod(+d)===0)throw Error("nonunit denominator");return mod(+n*[0,1,3,2,4][mod(+d)]);};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const H=[1,3,4,7,9],out=[];let rational=0;
+for(const {index,solutions} of records)for(const {f,lengths}of solutions){
+ if(!f){const v=lengths.map(x=>x.split("/").map(Number)).map(([a,b=1])=>[a,b]);const den=v.reduce((z,[,b])=>z*b/gcd(z,b),1);const nums=v.map(([a,b])=>a*den/b).sort((a,b)=>a-b);const k=nums[0];if(!H.every((a,i)=>k*a===nums[i]))throw Error("rational palette");rational++;continue;}
+ const rows=[];for(let t=0;t<5;t++){const evalp=c=>c.reduceRight((a,x)=>mod(a*t+reduce(x)),0);
+ if(evalp(f)===0){const residues=lengths.map(evalp);if(residues.every(x=>x!==0))throw Error("unexcluded nonrational word");rows.push({t,residues});}}
+ out.push({index,rows});
+}
+if(records.length!==19||rational!==15||out.length!==4)throw Error("catalogue size");
+console.log(JSON.stringify({rational,nonrational:out}));
