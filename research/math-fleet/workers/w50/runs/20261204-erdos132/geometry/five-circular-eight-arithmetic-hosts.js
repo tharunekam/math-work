@@ -1,0 +1,9 @@
+'use strict';
+const {onlyNondegenerate,commonProjection}=require('./six-higher-model-three-step-projection.js');
+function fiveAPHost(id,Pencil){const relative={3:[[-3,0,1],[0,1,1]],4:[[0,0,-1],[0,1,1]],8:[[-2,-1,1],[0,1,1]],10:[[0,1,1],[-1,2,1]]}[id];if(!relative)throw Error('expected one of four arithmetic-progression charts');const pins=[[-1,0,1],[0,0,1],[1,0,1],...relative],bank=new Map();for(let i=0;i<5;i++)for(let j=0;j<i;j++){let [a,b]=[pins[i][0]-pins[j][0],pins[i][1]-pins[j][1]];const s=pins[i][2]*pins[j][2];if(a<0||!a&&b<0){a=-a;b=-b;}bank.set([a,b,s].join(),[a,b,s]);}const H=[...bank.values()];if(H.length!==8)throw Error('old palette count');const K=Pencil({H,relative}),records=[];for(let i=0;i<8;i++)for(let j=0;j<8;j++)for(let k=0;k<8;k++)records.push({word:[i,j,k]});
+ return {K,H,relative,pins,records,build:w=>{const b=K.build(...w);return {r:b.r,off:b.off,central:K.one,options:b.tests};}};}
+function fiveAPProjection(kernel,id){const {K,records,build}=kernel,word=records[id].word,z=build(word),excluded=[];if(!z.off.size)return {id,word,cosinePolynomials:[]};
+ for(const h of K.D)excluded.push(K.rect(h));for(let i=0;i<8;i++)for(let j=0;j<i;j++)excluded.push(K.rect(K.sub(K.D[i],K.D[j])));excluded.push(K.rect(z.off));const groups=z.options.map(t=>t.map(q=>K.rect(q)));
+ let seeds=z.r.size?[K.rect(z.r)]:groups.find(q=>q.every(p=>p.length));if(!seeds)return {id,word,wild:true};const polys=new Map();for(let r of seeds){r=onlyNondegenerate(r,excluded);if(!r.length)continue;const result=commonProjection(r,groups,[1,2,3],true);if(result===null)return {id,word,wild:true};for(const q of result)polys.set(q.join(),q);}return {id,word,cosinePolynomials:[...polys.values()]};}
+module.exports={fiveAPHost,fiveAPProjection};
+if(require.main===module){const K=fiveAPHost(Number(process.argv[2]),require('./high-model-zero/pencil.js').modelZeroPencil);console.log(JSON.stringify(fiveAPProjection(K,Number(process.argv[3]))));}
