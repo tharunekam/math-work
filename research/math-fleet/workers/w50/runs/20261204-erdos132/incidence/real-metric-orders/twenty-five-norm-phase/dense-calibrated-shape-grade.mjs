@@ -47,6 +47,21 @@ function winds(U,mask,h){
   }
  }}return false;
 }
+let lastSupportKey,lastGeometry;
+function supportGeometry(U){
+ const key=U.join(",");
+ if(key===lastSupportKey)return lastGeometry;
+ const s=U.length;
+ const H=Array.from({length:s},()=>new Uint8Array(s)),near=Array.from({length:s},()=>new Int32Array(5)),base=new Int16Array(5),degree=Array.from({length:s},()=>new Int16Array(5));
+ for(let i=0;i<s;i++)for(let j=0;j<i;j++){const h=norm(U[i],U[j]);H[i][j]=H[j][i]=h;near[i][h]|=1<<j;near[j][h]|=1<<i;base[h]+=9;degree[i][h]++;degree[j][h]++;}
+ const axisIndex=(x,y)=>x===0?5:mod(y*[0,1,3,2,4][x]);
+ const dir=Array.from({length:s},()=>new Int8Array(s));for(let i=0;i<s;i++)for(let j=0;j<i;j++)dir[i][j]=dir[j][i]=axisIndex(mod(U[i]%5-U[j]%5),mod((U[i]/5|0)-(U[j]/5|0)));
+ const perp=Array.from({length:6},(_,i)=>i===5?0:axisIndex(mod(-2*i),1));
+ const ordinaryClass=Array.from({length:6},(_,i)=>{const a=i===5?2:mod(1+2*i*i);return a===1||a===4?0:1;});
+ lastSupportKey=key;
+ lastGeometry={H,near,base,degree,dir,perp,ordinaryClass,windCache:new Map()};
+ return lastGeometry;
+}
 function denseTriangles(U,shape,n,selection){
  const s=U.length,L=n+1,w4=shape.filter(x=>x===4).length,w2=shape.filter(x=>x===2).length,w1=s-shape.length+shape.filter(x=>x===1).length,w3=s-w4-w2-w1;
  const delta=5*w4+3*w3+w2-L,T=w4+Math.max(0,w3-delta);
@@ -57,13 +72,8 @@ function denseTriangles(U,shape,n,selection){
   const choose=(n,k)=>{let a=1;for(let j=1;j<=k;j++)a=a*(n-j+1)/j;return a;};
   return [choose(s,w4)*choose(s-w4,w2)*choose(s-w4-w2,w1),0];
  }
- const H=Array.from({length:s},()=>new Uint8Array(s)),near=Array.from({length:s},()=>new Int32Array(5)),base=new Int16Array(5),degree=Array.from({length:s},()=>new Int16Array(5));
- for(let i=0;i<s;i++)for(let j=0;j<i;j++){const h=norm(U[i],U[j]);H[i][j]=H[j][i]=h;near[i][h]|=1<<j;near[j][h]|=1<<i;base[h]+=9;degree[i][h]++;degree[j][h]++;}
- const axisIndex=(x,y)=>x===0?5:mod(y*[0,1,3,2,4][x]);
- const dir=Array.from({length:s},()=>new Int8Array(s));for(let i=0;i<s;i++)for(let j=0;j<i;j++)dir[i][j]=dir[j][i]=axisIndex(mod(U[i]%5-U[j]%5),mod((U[i]/5|0)-(U[j]/5|0)));
- const perp=Array.from({length:6},(_,i)=>i===5?0:axisIndex(mod(-2*i),1));
- const ordinaryClass=Array.from({length:6},(_,i)=>{const a=i===5?2:mod(1+2*i*i);return a===1||a===4?0:1;});
-let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),chosen=[],dd=[];const all=(1<<s)-1;
+ const {H,near,base,degree,dir,perp,ordinaryClass,windCache}=supportGeometry(U);
+let count=0,remaining=0;const W=Int16Array.from(base),chosen=[],dd=[];const all=(1<<s)-1;
  function picks(count,w,start,avail,mask,next){if(count===0){next(mask,avail);return;}
   for(let candidates=(selection?selection[w]:all)&avail&~((1<<start)-1);candidates;candidates&=candidates-1){const bit=candidates&-candidates,i=31-Math.clz32(bit),v=w-3;
    for(let h=1;h<=4;h++)W[h]+=3*v*degree[i][h];
