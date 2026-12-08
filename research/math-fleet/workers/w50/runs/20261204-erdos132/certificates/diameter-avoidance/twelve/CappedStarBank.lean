@@ -244,13 +244,13 @@ theorem preserves (c : Kind) (k : Fin 16) (i j : Fin 7) :
 theorem page_entry {c : Kind} {start count index : Nat} (ok : arithmetic c start count=true)
     (low : start≤index) (high : index<start+count) : checked c (entry c index)=true := by
   have atIndex := List.all_eq_true.mp ok (index-start) (List.mem_range.mpr (by omega))
-  simpa only [Nat.add_sub_of_le low] using atIndex
+  simpa only [show start+(index-start)=index by omega] using atIndex
 
 theorem page_hint {c : Kind} {start w : Nat} (hs : Array Nat) (ok : coverage c start hs=true)
     (lo : start≤w) (hi : w<start+hs.size) : ∃h,matchHint c w h=true := by
   refine ⟨hs.getD (w-start) 0,?_⟩
   have atWord := List.all_eq_true.mp ok (w-start) (List.mem_range.mpr (by omega))
-  simpa only [Nat.add_sub_of_le lo] using atWord
+  simpa only [show start+(w-start)=w by omega] using atWord
 
 end Erdos132.CappedStar
 #print axioms Erdos132.CappedStar.preserves
