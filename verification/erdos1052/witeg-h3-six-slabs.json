@@ -1,0 +1,95 @@
+{
+  "recorded_utc": "2026-12-08T05:39:13.796861+00:00",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": {
+    "path": "WitegSixSlabFloor.lean",
+    "bytes": 7446,
+    "sha256": "50ab222d6d7559ba079cbee7b3a8c6fae3858ed31a00a797b3190d524a7e3b24",
+    "git_blob": "3073cde96be749f66a0847c9034c116c12d426ef"
+  },
+  "dependency": {
+    "path": "WitegFiniteAbundance.lean",
+    "bytes": 11853,
+    "sha256": "450e72c85e9a05db1e578d968c86e92a259b9af6018c4629438c42e15edcd800",
+    "git_blob": "351aa65498d0a0fcab3afaf71dd9672582e8097e"
+  },
+  "original_method": {
+    "repo": "witeg4/open-math-agents",
+    "commit": "034fdec6eba2c93598a0d676314e1681242430b4",
+    "path": "research/erdos1052-cross-suppliers/even_abundance.py",
+    "functions": "capacity, candidates"
+  },
+  "import_search_path": "Use the directory containing the newly built local modules as LEAN_PATH.",
+  "audit_source": "import WitegSixSlabFloor\nopen WitegSixSlabFloor\n#print axioms WitegSixSlabFloor.pays_iff\n#print axioms WitegSixSlabFloor.tagFloor_le_cutoff\n#print axioms WitegSixSlabFloor.tagFloor_le_candidate\n#print axioms WitegSixSlabFloor.sixCandidates_complete\n#print axioms WitegSixSlabFloor.tagFloor_sound\n#print axioms WitegSixSlabFloor.cutoff_le_of_large_factor\n#print axioms WitegSixSlabFloor.tagFloor_le_of_large_factor\n#print axioms WitegSixSlabFloor.capacity_floor_le\n#print axioms WitegSixSlabFloor.covered_capacity_floor\nexample : [3,7,11].map (tagFloor 8 7 5 [3,7,11] (fun p => decide (p%7=1))) = [29, 97, 43] := by decide\n",
+  "checks": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegFiniteAbundance.olean WitegFiniteAbundance.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegSixSlabFloor.olean WitegSixSlabFloor.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true WitegSixSlabFloorAxioms.lean",
+      "exit_code": 0,
+      "output": "'WitegSixSlabFloor.pays_iff' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.tagFloor_le_cutoff' depends on axioms: [propext]\n'WitegSixSlabFloor.tagFloor_le_candidate' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.sixCandidates_complete' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.tagFloor_sound' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.cutoff_le_of_large_factor' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.tagFloor_le_of_large_factor' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.capacity_floor_le' depends on axioms: [propext, Quot.sound]\n'WitegSixSlabFloor.covered_capacity_floor' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "axioms": {
+    "pays_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "tagFloor_le_cutoff": [
+      "propext"
+    ],
+    "tagFloor_le_candidate": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sixCandidates_complete": [
+      "propext",
+      "Quot.sound"
+    ],
+    "tagFloor_sound": [
+      "propext",
+      "Quot.sound"
+    ],
+    "cutoff_le_of_large_factor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "tagFloor_le_of_large_factor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "capacity_floor_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "covered_capacity_floor": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "fixture": {
+    "L": 8,
+    "Z": 7,
+    "w": 5,
+    "tags": [
+      3,
+      7,
+      11
+    ],
+    "permit": "p % 7 = 1",
+    "floors": [
+      29,
+      97,
+      43
+    ]
+  },
+  "scope": "Proves all six slab intervals complete, the least-tag cutoff sound for the stated donor decomposition, the extra-large-factor case, and their maximum with L and 2*q-1. Construction of those cases and allocations in an actual H3 state is separate."
+}
