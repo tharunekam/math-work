@@ -24,7 +24,7 @@ theorem words_complete (h : Nat) (w : List Nat) (k : Nat)
     refine List.mem_flatMap.mpr ⟨a,List.mem_range.mpr (bound a (by simp)),?_⟩
     apply List.mem_map.mpr
     refine ⟨tail,ih _ (fun y hy=>bound y (List.mem_cons_of_mem _ hy)) ?_,rfl⟩
-    by_cases hit : a=h
+    rcases Decidable.em (a=h) with hit|hit
     · subst a
       simp only [if_pos rfl,List.count_cons_self] at *
       omega
@@ -59,7 +59,8 @@ theorem local_cap {base star : List Nat} {W : List Witness}
     (ok : checked base W=true) (six : star.length=6) (bound : ∀x∈star,x<5)
     (five : coversFive base star=true) (physical : ∀h,∀w∈W,witnessed base star h w=false)
     (h : Nat) (range : h<5) : (base++star).count h≤13 := by
-  by_contra large
+  apply Decidable.byContradiction
+  intro large
   have want : 14-base.count h≤star.count h := by rw [List.count_append] at large; omega
   have member:=words_complete h star _ bound want
   rw [six] at member
