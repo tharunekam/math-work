@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-physical-half-lens.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterHalfLens.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/diameter-gap-star/DiameterSupportingContacts.lean
 permissions: {contents: read}
 jobs:
   geometry:
@@ -40,7 +41,8 @@ jobs:
           root="../evidence/$RUN_SOURCE"
           test "$(git hash-object "$root/finite/PlanarGram.lean")" = c325bd25c4885c1a89353f405b9630ff71045c8f
           test "$(git hash-object "$root/geometry/diameter-gap-star/DiameterHalfLens.lean")" = e1f7f87ef1ad37b849dee84549e6a575470eeaba
-          cp "$root/finite/PlanarGram.lean" "$root/geometry/diameter-gap-star/DiameterHalfLens.lean" ../build/
+          test "$(git hash-object "$root/geometry/diameter-gap-star/DiameterSupportingContacts.lean")" = 4a3c21b0f08dde067b5a5af9e7ad8e0bb7fec642
+          cp "$root/finite/PlanarGram.lean" "$root/geometry/diameter-gap-star/DiameterHalfLens.lean" "$root/geometry/diameter-gap-star/DiameterSupportingContacts.lean" ../build/
           cp ../build/*.lean ../receipt/
           installer="../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
@@ -52,12 +54,12 @@ jobs:
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lake env python3 -c 'import os; from pathlib import Path; print(os.pathsep.join(str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > ../receipt/mathlib-path.txt
-      - name: Check all six original and new declarations
+      - name: Check all eight original and new declarations
         working-directory: build
         run: |
           set -euo pipefail
           export LEAN_PATH="$(cat ../receipt/mathlib-path.txt)"
-          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" PlanarGram DiameterHalfLens
+          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" PlanarGram DiameterHalfLens DiameterSupportingContacts
           cp ./*.olean* ../receipt/
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
