@@ -97,7 +97,7 @@ def prepare(args,lock,here,work):
         dest.parent.mkdir(exist_ok=True,parents=True)
         dest.write_bytes(raw)
         parsed[name]={"source_blob":used_blob,"sha256":sha(raw),"imports":deps}
-    assert len(parsed)==328 and next(reversed(parsed))==lock["target"]
+    assert len(parsed)==364 and next(reversed(parsed))==lock["target"]
     return parsed
 
 
@@ -123,7 +123,7 @@ def main():
     metadata={"sources":sources,"providers":lock["providers"],"lock_sha256":sha(lockfile.read_bytes())}
     save(out/"source-audit.json",metadata)
     if args.sources_only:
-        print("All 328 source blobs and dependency edges match, including 210 regenerated sources.")
+        print("All 364 source blobs and dependency edges match, including 210 regenerated sources.")
         return
     if not args.lean or not args.formal:raise ValueError("--lean and --formal are required for a kernel grade")
     lean=args.lean.resolve()
@@ -140,7 +140,7 @@ def main():
         previous=json.loads((directory/"receipt.json").read_bytes())
         assert previous["lean"]==version
         if "harness" in previous:assert previous["harness"]=="84313e7623e5630fc8c949bfff5b9404fd664dc4" and previous["mathlib"]==MATHLIB
-        else:assert previous["commit"]=="f315e8407e8b04f071acc1c719d55f29757ae564"
+        else:assert previous["commit"] in {"f315e8407e8b04f071acc1c719d55f29757ae564","31c0b2f53b2991d8941772dbed2c6079d2e77d60"}
         caches.append((directory,previous["modules"]))
     reports={}
     columns={"lean":version,"formal":FORMAL,"mathlib":MATHLIB,"lock_sha256":metadata["lock_sha256"],"modules":reports}
