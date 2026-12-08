@@ -1,5 +1,12 @@
 import FormalConjectures.OEIS.«67599»
 
+/-!
+# Certified factor-list reconstruction for A067599
+
+A sorted list of certified prime factors with the prescribed product and
+encoding supplies a witness to the fixed-point existence statement.
+-/
+
 namespace OeisA67599Research
 
 /-- Reconstruct the exact ascending list used by the upstream decimal encoding.
