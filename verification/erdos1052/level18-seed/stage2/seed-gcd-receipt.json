@@ -1,0 +1,44 @@
+{
+  "source": "seed-gcd.cpp",
+  "source_sha256": "7a963a4b59fb402e02812fab28b99c73b13d87c246337e5957fb7d4b3c90624d",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "build": {
+    "command": [
+      "c++",
+      "-std=c++17",
+      "-O3",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "seed-gcd.cpp",
+      "-lgmpxx",
+      "-lgmp",
+      "-o",
+      "seed-gcd"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "run": {
+    "command": [
+      "./seed-gcd"
+    ],
+    "exit_code": 0,
+    "stdout": "GMP=6.3.0 m=262144\nsum_exponent=786432 mersenne_exponent=1572864\nsum_gcd=1 pure_gcd=1 triple_gcd=1\nbezout_difference=1 inverse_mod_1000000007=233140114 quotient_mod_1000000007=908661113\n",
+    "stderr": ""
+  },
+  "normalized_inverse": {
+    "definition": "least nonnegative inverse of 53^786432+1 modulo 2^1572864-1",
+    "encoding": "unsigned big-endian bytes",
+    "byte_count": 196608,
+    "sha256": "0d365fe9b365ae336461f6fd4e6e036506f0372cdcedbd89c2889acae67b07e6"
+  },
+  "independent_verification": {
+    "engine": "V8 BigInt",
+    "method": "Extended Lehmer Euclidean algorithm; direct multiplication checked U*inverse - M*quotient = 1 against the original U=53^786432+1, M=2^1572864-1.",
+    "normalized_inverse_sha256": "0d365fe9b365ae336461f6fd4e6e036506f0372cdcedbd89c2889acae67b07e6",
+    "inverse_mod_1000000007": 233140114,
+    "quotient_mod_1000000007": 908661113
+  }
+}
