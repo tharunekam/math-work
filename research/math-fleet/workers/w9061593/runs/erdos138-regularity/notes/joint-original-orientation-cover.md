@@ -1,0 +1,3 @@
+# Combining the final original orientation lists
+
+For each fixed orientation i, the dimension-(n−1) theorem covers every marked point of S outside its own exceptional set Eᵢ by an actual member of the finite model list. Simultaneously use the product of all these lists, and drop only the union of the original Eᵢ. The exception count is bounded by the sum of their original counts; a good point chooses its model independently in each of the finitely many orientations. No thin marked subset has to be fed back into a quantitative recursion. The exact number of model tuples is the product of the list cardinalities, including zero-cardinality and empty-orientation edge cases. The finite replay covered 450 domain/list families and 2868 retained original sites.

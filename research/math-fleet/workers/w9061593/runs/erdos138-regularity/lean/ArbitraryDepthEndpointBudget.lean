@@ -20,7 +20,9 @@ theorem arbitrary_depth_endpoint_budget {θ X M p B C Y T : ℝ}
       _ ≤ C*(4*M) := mul_le_mul_of_nonneg_left primeSize C0
       _ ≤ X*(4*M) := mul_le_mul_of_nonneg_right depth (by positivity)
       _ = (4*M)*X := mul_comm _ _
-  have few : B*X^3 ≤ 4*M := (mul_le_mul_iff_left₀ Xpos).mp area
+  have few : B*X^3 ≤ 4*M := by
+    by_contra! strict
+    exact (not_lt_of_ge area) (mul_lt_mul_of_pos_right strict Xpos)
   exact registered_endpoint_budget θpos small Xpos M0 B0 reserve tall
     (by linarith only [few, M0])
 
