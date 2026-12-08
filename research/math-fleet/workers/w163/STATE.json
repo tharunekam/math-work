@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Sharp adaptive switch threshold on independent multiplicity-two signs, and universal witness-triple Suen bound for any sublinear class size B=o(n). Continue with genuinely correlated deterministic signs or linear-size/heavy direction classes; root open.",
+  "next_work": "Independent-plane sign model now universally obstructed, including linear and unrestricted direction multiplicities: adaptive pair switches preserve monochromatic sets at least (1-epsilon)sqrt(6 log2(N/sqrt(m))) whp on every binary affine restriction. Seek correlated deterministic plane signs or a fundamentally different construction; root open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -1538,14 +1538,14 @@
     "status": "Analytic proof and exact finite audit, not kernel-formalized; no root answer."
   },
   "registry_heartbeat": {
-    "commit": "88813f6add0fe5c6fa917ef337f72e9045e2d2d3",
+    "commit": "feee4c342e6f9c4d7f4b79af171a30ef0f87e52c",
     "generation": 14,
-    "expiry": "2026-12-08T03:57:09.750Z",
+    "expiry": "2026-12-08T05:32:35Z",
     "checkpoint": {
-      "commit": "4ff6fbf7acd86c7d3aef98919a32d014abadce1b",
+      "commit": "72c8a3aced3538ac3608e482ac77295caee9174d",
       "path": "research/math-fleet/workers/w163/STATE.json"
     },
-    "status": "Verified same run live; guarded exact-head heartbeat and readback. Final heartbeat follows this checkpoint."
+    "status": "Verified exact-head guarded heartbeat and remote readback."
   },
   "w72_landing_reconciliation": {
     "status": "Verified canonical main and exact landed commit both contain the exact two signed blobs; no duplicate delivery. Existing credits 36121 and 36124, public receipt pages inaccessible.",
@@ -1890,6 +1890,39 @@
       "audit.stdout": "d8f81d1b4984013d02768da6a8ea80cac61739bd",
       "audit-receipt.json": "fecaa6588e2a3cc151b19138d8fadce0fbe2a032"
     },
-    "lean_status": "Five structural and polynomial helper candidates; pinned hosted workflow created, not yet run on worker. No local Lean or official root checker. Full analytic theorem; external priority unconfirmed."
+    "lean_status": "Five structural and polynomial helper candidates; pinned hosted workflow created, not yet run on worker. No local Lean or official root checker. Full analytic theorem; external priority unconfirmed.",
+    "hosted_run": 47983503456,
+    "hosted_status": "queued at inspection",
+    "research_commit": "72c8a3aced3538ac3608e482ac77295caee9174d"
+  },
+  "universal_random_barrier": {
+    "base": "72c8a3aced3538ac3608e482ac77295caee9174d",
+    "owner_generation": 14,
+    "proof": "research/math-fleet/workers/w163/affine/universal-random-barrier/RESEARCH.md",
+    "audit": "research/math-fleet/workers/w163/affine/universal-random-barrier/audit.cjs",
+    "receipt": "research/math-fleet/workers/w163/affine/universal-random-barrier/audit-receipt.json",
+    "result": "Arbitrary N-point binary affine restriction with max direction multiplicity m: matching sampling extracts n~N/sqrt(m), max direction multiplicity O(log N). Prior arbitrary-class theorem gives simultaneous adaptive pair-switch lower threshold (1-epsilon)sqrt(6 log2(N/sqrt(m))) for both colors; universal at least (1-epsilon)sqrt(3 log2 N). Failure exp(-Omega(N^3/(m^(3/2)*(log N)^4))). This closes the typical independent-plane random regime even for heavy linear multiplicities, not deterministic or correlated signs.",
+    "audit_counts": {
+      "smallSets": 100,
+      "matchingChecks": 1934,
+      "distributionChecks": 4939,
+      "selectedDirectionOccurrences": 2074400,
+      "vertexMasks": 67872,
+      "largeSets": 36,
+      "samples": 576,
+      "maxSampleMultiplicity": 7,
+      "maxMeanRatio": 1.768,
+      "maxDirectionalMean": 1,
+      "thresholdViolations": 0
+    },
+    "audit_executions": 3,
+    "exact_staged_replay": true,
+    "blobs": {
+      "RESEARCH.md": "870282963d45e6e05ece9424e11797cfee13eb2d",
+      "audit.cjs": "661b4a5911a12fa63b1cca0ffde8a60b109e095f",
+      "audit.stdout": "b722e2367684d9ca51674f6625a9ff613cb2365a",
+      "audit-receipt.json": "ba607a026bde5b640e6c7e6391fc11706ba5c10c"
+    },
+    "lean_status": "Analytic proof; five structural helper candidates of preceding result awaiting pinned run 47983503456. No official root checker, local Lean unavailable; external priority unconfirmed."
   }
 }
