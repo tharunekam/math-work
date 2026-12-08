@@ -1,0 +1,37 @@
+name: Verify the 26407 support, packing and forest certificates
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-26407-certificate-replay.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 80
+    env:
+      PACKET: verification/erdos1052/support-26407-packing/session-6f07
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/support-26407-packing/session-6f07
+      - name: Install the pinned Lean release
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o stock.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  stock.tar.zst' | sha256sum --check
+          mkdir stock
+          tar --zstd -xf stock.tar.zst -C stock --strip-components=1
+          echo "$RUNNER_TEMP/stock/bin" >> "$GITHUB_PATH"
+      - name: Check every independent research module
+        run: python3 "$PACKET/replay_snapshot.py" "$PACKET/research-sources.tar.gz" "$RUNNER_TEMP/receipts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: support-26407-certificate-receipts-${{ github.sha }}
+          path: ${{ runner.temp }}/receipts/
+          if-no-files-found: warn
