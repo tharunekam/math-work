@@ -1,0 +1,103 @@
+name: Check the three registered 11 proofs on their clean submission tree
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-a091-clean-tree-arm.yml
+      - verification/erdos1052/registered11-a091/session-6f07/replay.py
+      - verification/erdos1052/registered11-a091/session-6f07/submission-tree.json
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    env:
+      GIT_TERMINAL_PROMPT: '0'
+      LEAN_NUM_THREADS: '2'
+      PACKET: verification/erdos1052/registered11-a091/session-6f07
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/registered11-a091/session-6f07
+            lemmas/registered11-a091
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6
+          path: canonical
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Reproduce the checked submission tree
+        run: |
+          set -euo pipefail
+          python3 "harness/$PACKET/replay.py" canonical harness/lemmas/registered11-a091 result --case prepare
+      - name: Install the official pinned Linux ARM64 release
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo 'f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  lean.tar.zst' | sha256sum --check
+          mkdir stock
+          tar --zstd --strip-components=1 -xf lean.tar.zst -C stock
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/stock/bin" >> "$GITHUB_PATH"
+      - name: Populate the pinned mathematical imports
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | tee ../result/formal-commit
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lean --version | tee ../result/lean-version
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          lake exe cache get > ../result/mathlib-cache.log 2>&1 || { tail -100 ../result/mathlib-cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../result/mathlib-commit
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build 'FormalConjectures.ErdosProblems.«1052»' > ../result/prewarm.log 2>&1 || { tail -100 ../result/prewarm.log; exit 1; }
+      - name: Check each proof independently
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          failed=0
+          for index in 1 2 3; do
+            python3 "harness/$PACKET/replay.py" canonical harness/lemmas/registered11-a091 result --case "$index" || failed=1
+          done
+          exit "$failed"
+      - name: Preserve stock verdicts and dependency diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: three-registered-11-clean-tree-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
