@@ -58,3 +58,20 @@ Run from this directory with the archived table supplied as the argument.
 ```sh
 python3 check_completions.py /path/to/prime-factorizations/thirteen.json
 ```
+
+## Four exceptional points on the same block
+
+The case x = 4 allows a sharper finite compatibility test. The empty-fiber block E must then contain α, all four exceptional exterior points and one ordinary exterior point. An exceptional point selects its single section triple and, outside that triple and α, nine singleton-section blocks. Their fibers must cover H once, with six singleton fibers and three two-point fibers. The ordinary point selects two disjoint section triples and six two-point fibers covering H once. None of these five selections may use any physical block other than E twice across different points, since any two points on E are already joined there. A selection records the trace on U of one prospective point's pencil of blocks.
+
+**All fourteen archived order-thirteen factorizations admit five simultaneously compatible traces**, for every unordered hole pair and all four STS(13) on the fixed color labels invariant under addition of one. The action used here simultaneously translates the moving vertices and the factor labels. It groups the 91 hole pairs into seven orbits, one containing the fixed vertex and six indexed by cyclic distance. The 392 explicit certificates thus cover 5,096 labelled table, pair and section inputs. These certificates give local gluings for E and U. The other exterior points and blocks still have to be constructed for a direction design.
+
+For each input the search selects traces by exact cover of the section colors and vertices of H. It then chooses one ordinary trace and four exceptional traces disjoint in their block identifiers outside E. The 24 double secants must be covered by the four exceptional traces exactly once. The numbers of single-point candidates across the 392 inputs ranged from 49 to 152 for the ordinary point and from 1,026 to 1,440 for an exceptional point.
+
+The certificate rows contain the least starter index, two deleted vertex labels, cyclic section index, counts of individual candidates, and five hexadecimal block masks in ordinary-then-exceptional order. The block index is seven times the factor index plus the slot in its literal table row. Section triples are sorted lexicographically and numbered from 91. E is implicit in each mask. The independent replay reconstructs the triples, verifies the translation on every table, expands every mask and checks each pair incidence directly. Reproduction with the archived table uses
+
+```sh
+python3 search_empty_block.py /path/to/thirteen.json five-pencil-witnesses.json --workers 4
+python3 -I replay_witnesses.py /path/to/thirteen.json five-pencil-witnesses.json
+```
+
+The witness file has SHA-256 c7b43f244aa3fcfaac7e727bf7a1e29beed420c3d67ff913c292dcd82a0efa8b. The incidence bounds and alternating-completion proof received an independent mathematical review at commit fb24e28e54e33a946b7a084ed44093e2b582108c. An independent replay of its original verifier recovered all 1,274 inputs and the frequency table above.
