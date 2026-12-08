@@ -1,0 +1,53 @@
+{
+  "session": "sess-20261208-0427-1c15",
+  "lean": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "platform": "x86_64-unknown-linux-gnu"
+  },
+  "upstream_pin": {
+    "open_math_agents": "8df8c06fd798addb60286d7319610951be01a259",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "dependencies": [
+    {
+      "path": "lemmas/PrimitiveBinaryNorm.lean",
+      "revision": "b8e01e60b481ee21c841fc4a3375580ca0a96ef0",
+      "git_blob": "95ae84cf77fb1d0301123ef3150fc322f03dacb1",
+      "sha256": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983"
+    },
+    {
+      "path": "lemmas/PrimitiveFinite.lean",
+      "revision": "b8e01e60b481ee21c841fc4a3375580ca0a96ef0",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+      "sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f"
+    }
+  ],
+  "module": "lemmas.PrimitiveSecondRoot250",
+  "source": "lemmas/PrimitiveSecondRoot250.lean",
+  "source_sha256": "62a1feff3915288e5d62b519c853dc8a0bf3a0753f958ad938eb24c3095ac397",
+  "verification_scope": "Infinite primitive family of represented inputs with least possible second restricted root 250 and the finite limit of the odd-three-adic cutoff.",
+  "theorems": [
+    "SunSecondRoot250.least_second_root",
+    "SunSecondRoot250.lower_bound",
+    "SunSecondRoot250.attained",
+    "SunSecondRoot250.strictly_increasing",
+    "SunSecondRoot250.cutoff_limit"
+  ],
+  "source_git_blob": "dd0959a6b8b1ff6fe0fabaf7d85a5f89e7c29c86",
+  "source_commit": "cfcc3809c5c50c76817c547c3caa67bbdcc1c087",
+  "environment": {
+    "LEAN_PATH": "$WORKSPACE/idea-prs/check",
+    "dependencies_directory": "$WORKSPACE/idea-toolchain/modules/lemmas",
+    "setup": "Compiled dependency .olean files were symlinked into $LEAN_PATH/lemmas."
+  },
+  "checks": [
+    {
+      "cwd": "$WORKSPACE/idea-prs/check",
+      "command": "lean -j1 -R . -o lemmas/PrimitiveSecondRoot250.olean lemmas/PrimitiveSecondRoot250.lean",
+      "exit_code": 0,
+      "combined_stdout_stderr": "'SunSecondRoot250.cutoff_limit' depends on axioms: [propext, Quot.sound]\n'SunSecondRoot250.least_second_root' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSecondRoot250.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSecondRoot250.attained' does not depend on any axioms\n'SunSecondRoot250.strictly_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
