@@ -1,0 +1,78 @@
+name: Check the finite double-corner certificate with the stock Windows kernel
+on:
+  push:
+    branches: [research/math-fleet/w9061619]
+    paths:
+      - '.github/workflows/w9061619-corner-kernel-windows.yml'
+      - 'research/math-fleet/workers/w9061619/DoubleCorner10.lean'
+      - 'research/math-fleet/workers/w9061619/BranchTables.lean'
+permissions:
+  contents: read
+jobs:
+  finite:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Keep the original Lean file bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w9061619
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Verify the distribution and check both finite certificates
+        shell: python
+        run: |
+          from hashlib import sha256
+          import json
+          import os
+          from pathlib import Path
+          import runpy
+          import subprocess
+
+          source = Path("evidence/research/math-fleet/workers/w9061619").resolve()
+          result = Path("result").resolve()
+          result.mkdir()
+          loader = Path("loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py")
+          head = subprocess.check_output(["git", "-C", "evidence", "rev-parse", "HEAD"], text=True).strip()
+          assert head == os.environ["GITHUB_SHA"]
+          assert subprocess.check_output(["git", "hash-object", str(loader)], text=True).strip() == "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f"
+          api = runpy.run_path(str(loader))
+          api["TEMP"].mkdir(exist_ok=True)
+          lean = api["toolchain"]()
+          version = subprocess.check_output([lean, "--version"], text=True).strip()
+          assert "version 4.33.1" in version and "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+          audit = {"source_commit": head, "compiler": version, "modules": {}}
+          modules = {"BranchTables": ["odd_lines", "ten_table", "eleven_table"],
+                     "DoubleCorner10": ["DoubleCorner10.classify"]}
+          for name, declarations in modules.items():
+              path = source / (name + ".lean")
+              command = [str(lean), "-j1", "-DwarningAsError=true", "-o", str(result / (name + ".olean")), str(path)]
+              run = subprocess.run(command, cwd=source, capture_output=True, text=True, encoding="utf-8")
+              (result / (name + ".stdout")).write_text(run.stdout, encoding="utf-8")
+              (result / (name + ".stderr")).write_text(run.stderr, encoding="utf-8")
+              row = {"command": command, "sha256": sha256(path.read_bytes()).hexdigest(), "exit_status": run.returncode}
+              audit["modules"][name] = row
+              (result / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+              print(run.stdout, run.stderr, flush=True)
+              run.check_returncode()
+              row["axioms"] = {d: api["axioms"](run.stdout, "PentominoSigned." + d) for d in declarations}
+              (result / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-corner-kernel
+          path: |
+            result/*.json
+            result/*.stdout
+            result/*.stderr
+          if-no-files-found: error
