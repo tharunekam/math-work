@@ -162,6 +162,9 @@ if args.shards:
         "ThreeSpokeNineNormalized":"Erdos132.ThreeSpokeSixSlots.normalized_nine_histogram",
         "ThreeSpokeNineRarity":"Erdos132.ThreeSpokeSixSlots.three_rare_of_histogram",
         "ThreeSpokeSharpNine":"Erdos132.ThreeSpokeSharpNine.witness",
+        "ThreeSpokeSharpTwelve":"Erdos132.ThreeSpokeSharpTwelve.witness",
+        "ThreeSpokeBinaryCell":"Erdos132.BinarySpokes.three_cross",
+        "ThreeSpokeBinary":"Erdos132.BinarySpokes.card_le_four",
     }
     if args.generated:
         targets["ThreeSpokeDiameterFree"]="Erdos132.ThreeSpokeDiameterFree.four_cross_distances"
