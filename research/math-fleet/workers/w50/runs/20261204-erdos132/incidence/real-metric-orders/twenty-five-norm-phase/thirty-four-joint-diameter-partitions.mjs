@@ -15,7 +15,7 @@ function solve34(B,A,tiny,n){
  }
  return {B,A,tiny,n,L,max,dmin,slack,scalar,rows:received};}
 
-const G9=[1,3,5,7,9,12,13,16,19,99];
+const G9=[1,3,5,7,9,12,13,16,19,99,99];
 function rows9(m,k,c){const out=[];function go(w,v,lo){if(v){if(w.length>=G9[c])return;for(let i=lo;i<=Math.min(v,G9[k]);i++)go([...w,i],v-i,i);return;}const s=w.length,M=w.at(-1);if(s>1&&M===1&&s>=17)return;if(s>=16&&M>1)return;
 if(k===1&&M>3||k===1&&M===3&&w.filter(z=>z>1).length>1)return;
 if(k===1&&s>=8){const marks=w.filter(v=>v===2).length;if(marks>=5&&c<=8||marks>=4&&c<=7)return;}
