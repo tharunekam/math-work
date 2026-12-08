@@ -7,12 +7,12 @@ open Erdos132.PositiveGramPacket (hue variables)
 open Erdos132.ReflectedPattern (digit)
 open Erdos132.PlanarGram (Plane sqDist)
 
-def linearValue (v : Linear) (u w : ℝ) : ℝ := v.a*u+v.b*w+v.c
+noncomputable def linearValue (v : Linear) (u w : ℝ) : ℝ := v.a*u+v.b*w+v.c
 
-def quadValue (v : Quadratic) (u w : ℝ) : ℝ :=
+noncomputable def quadValue (v : Quadratic) (u w : ℝ) : ℝ :=
   v.a*u^2+v.b*u*w+v.c*w^2+v.d*u+v.e*w+v.f
 
-def ratio (F : Family) (r : Nat → ℝ) (i : Nat) : ℝ :=
+noncomputable def ratio (F : Family) (r : Nat → ℝ) (i : Nat) : ℝ :=
   (r (originalHue F 0))⁻¹*r (originalHue F i)
 
 theorem eval_linear (X : Nat → ℝ) (L : Linear) (u w : Poly) :
