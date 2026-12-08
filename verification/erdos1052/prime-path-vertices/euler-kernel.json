@@ -1,0 +1,46 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "lemmas/PrimePathWordEuler.lean",
+  "source_sha256": "76105e78564ef57a3d489ea7d3d140ac8a89a906ea5f26ee53d9ebecb7f78e21",
+  "object_sha256": "30031fe5a44d31a26ab154a3bc8351d7d05f47a75b9b21bd41acb7045428549d",
+  "prerequisite_sha256": "7c1c6b90a29ee8eb2e53817440d6d3d13d19b2d1895fc5982d61c3457b127843",
+  "scope": "Four target Euler products. Among all words of integer multipliers at least two, with the given start and a prime terminal vertex, each product identity determines the whole multiplier word. No intermediate primality is assumed.",
+  "audit": "prelude\nimport PrimePathWordEuler\nopen PrimePathWordEuler PrimePathEndpointWords\nexample {p : List Nat} (ok : admissible p) (hp : terminalIsPrime (terminal 3 p)) :\n    (numerator 3 p * 9 = denominator 3 p * 12 ↔ p = []) ∧\n    (numerator 3 p * 33 = denominator 3 p * 48 ↔ p = [4]) ∧\n    (numerator 3 p * 129 = denominator 3 p * 192 ↔ p = [4,4]) :=\n  ⟨at_three ok hp, at_five ok hp, at_seven ok hp⟩\nexample {p : List Nat} (ok : admissible p) (hp : terminalIsPrime (terminal 7 p)) :\n    numerator 7 p * 65 = denominator 7 p * 80 ↔ p = [2] := from_seven ok hp\n#print axioms PrimePathWordEuler.at_three\n#print axioms PrimePathWordEuler.at_five\n#print axioms PrimePathWordEuler.at_seven\n#print axioms PrimePathWordEuler.from_seven\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathWordEuler.olean",
+        "PrimePathWordEuler.lean"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathWordEuler"
+      ],
+      "exit_code": 0,
+      "output": "replaying PrimePathWordEuler\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "EulerAudit.lean"
+      ],
+      "exit_code": 0,
+      "output": "'PrimePathWordEuler.at_three' depends on axioms: [propext, Quot.sound]\n'PrimePathWordEuler.at_five' depends on axioms: [propext, Quot.sound]\n'PrimePathWordEuler.at_seven' depends on axioms: [propext, Quot.sound]\n'PrimePathWordEuler.from_seven' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "verdict": "passed"
+}

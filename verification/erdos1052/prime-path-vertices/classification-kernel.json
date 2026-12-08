@@ -1,0 +1,46 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "lemmas/PrimePathWordClassification.lean",
+  "source_sha256": "6e99f8b8e39a482b34e1a5093c6314655b5febe7e294243bd863b616be89def1",
+  "object_sha256": "914a0698c95838b062d00dcbabf866eca28cf6c10750a43e3b086874afe58607",
+  "prerequisite_sha256": "30031fe5a44d31a26ab154a3bc8351d7d05f47a75b9b21bd41acb7045428549d",
+  "scope": "For natural multiplier words of entries at least two and a prime terminal, the previously classified four parameter pairs imply the Euler identity holds exactly for the four corresponding whole multiplier words. The parameter classifier is an explicit theorem argument.",
+  "audit": "prelude\nimport PrimePathWordClassification\n#print axioms PrimePathWordClassification.classify\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PrimePathWordClassification.olean",
+        "PrimePathWordClassification.lean"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--verbose",
+        "PrimePathWordClassification"
+      ],
+      "exit_code": 0,
+      "output": "replaying PrimePathWordClassification\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "ClassAudit.lean"
+      ],
+      "exit_code": 0,
+      "output": "'PrimePathWordClassification.classify' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "verdict": "passed"
+}

@@ -1,0 +1,46 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "files": {
+    "Level18OddCofactor.lean": "4a25b379a91026c1cae01c4bcd5727b46eec63217bcf0b3773441a661b6a817e",
+    "Level18OddCofactor.olean": "9d4177fe23bcf1d2c9749d9423f20cd7d2d519d9519b0636459818d9f91d5aa1",
+    "OddCofactorAudit.lean": "1b20fe97e47673000336869e1deb11e1fdba22d4dd19df2ebc9e9c0645b0002a"
+  },
+  "audit": "prelude\nimport Level18OddCofactor\nexample {h d t : Nat} (pos : 0 < h) (odd : t % 2 = 1) :\n    (h*t) % (h*(2*d)) = h*d \u2194 d \u2223 t := Level18OddCofactor.half_period_iff pos odd\n#print axioms Level18OddCofactor.half_period_iff\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Level18OddCofactor.olean",
+        "Level18OddCofactor.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "Level18OddCofactor"
+      ],
+      "exit_code": 0,
+      "combined_output": "replaying Level18OddCofactor\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "OddCofactorAudit.lean"
+      ],
+      "exit_code": 0,
+      "combined_output": "'Level18OddCofactor.half_period_iff' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "result": "passed"
+}

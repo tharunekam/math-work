@@ -1,0 +1,82 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "scope": "Universal dyadic period criterion. Finite verification of the particular 263 rows is separate.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "DyadicPeriodDivisors": "1483fc74e5dff32a55df58f52468059ab9832ee1ac42ba3ba27f21b45aa76d01",
+    "DyadicSeedPeriodLaw": "f828203075c42a3fd9b6c355b601b38638146dda5749db3179c5cd4d669a029e"
+  },
+  "objects": {
+    "DyadicPeriodDivisors": "f09eed8e1146a95a00e47667c28d8c606a247096b6b60c75d7cbbc8fe5584f78",
+    "DyadicSeedPeriodLaw": "14a488396134873e3f91c3e97ced564291cf721f4dca8db127371c24216901dc"
+  },
+  "compile_commands": [
+    [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "DyadicPeriodDivisors.olean",
+      "DyadicPeriodDivisors.lean"
+    ],
+    [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "DyadicSeedPeriodLaw.olean",
+      "DyadicSeedPeriodLaw.lean"
+    ]
+  ],
+  "compile_stdout_stderr": {
+    "DyadicPeriodDivisors": "",
+    "DyadicSeedPeriodLaw": ""
+  },
+  "audit": "prelude\nimport DyadicSeedPeriodLaw\n\nexample {a k q d e : Nat} (hd : 0 < d) (hq : 2 < q)\n    (period : a^(2^(k+1)*d) % q = 1) (half : a^(2^k*d) % q + 1 = q)\n    (proper : ∀ v, v ∣ d → v < d → a^(2^(k+1)*v) % q ≠ 1) :\n    (a^e % q = 1 ↔ 2^(k+1)*d ∣ e) ∧ (q ∣ a^e+1 ↔ e % (2^(k+1)*d) = 2^k*d) :=\n  ⟨DyadicSeedPeriodLaw.full_order hd hq period half proper e,\n    DyadicSeedPeriodLaw.negative_residue hd hq period half proper e⟩\n\n#print axioms DyadicPeriodDivisors.full_dvd_of_periods\n#print axioms DyadicSeedPeriodLaw.full_order\n#print axioms DyadicSeedPeriodLaw.negative_residue\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "DyadicPeriodDivisors"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying DyadicPeriodDivisors\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "DyadicSeedPeriodLaw"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying DyadicSeedPeriodLaw\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "LawAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'DyadicPeriodDivisors.full_dvd_of_periods' depends on axioms: [propext, Quot.sound]\n'DyadicSeedPeriodLaw.full_order' depends on axioms: [propext, Quot.sound]\n'DyadicSeedPeriodLaw.negative_residue' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "result": "passed"
+}

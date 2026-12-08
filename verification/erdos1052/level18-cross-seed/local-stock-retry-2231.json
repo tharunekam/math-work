@@ -1,0 +1,86 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "date_utc": "2026-12-08",
+  "candidate": "Extended53.exclusions",
+  "canonical_replay_accepted": false,
+  "result": "The stock process was killed on prerequisite imports before elaborating the candidate. No candidate Lean diagnostic or kernel result was obtained.",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_files": {
+    "L18Imports.lean": "23e62df906317e564028043001893cfe0df5d7e197694decc09f22187265a4d2",
+    "Predicate.lean": "f84071e96d1224cc8f93f21d8fb39127c39f771eac774d3ac3a2cb61e22b3ac4",
+    "ExtendedSeed53.lean": "730e0794f43c86abcbdba91b1463125fa61b59871fd76e1504434ce68a6eae36",
+    "Level18ExtendedExclusions.lean": "96529a479352cbe15f25798ca7f36ab097c505434cb41f1b365675bda54bd6df"
+  },
+  "attempts": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "L18Imports.olean",
+        "L18Imports.lean"
+      ],
+      "exit": 137,
+      "seconds": 42.62,
+      "stdout": "",
+      "stderr": "",
+      "description": "Seven original W154 Mathlib imports",
+      "produced_olean": false
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Predicate.olean",
+        "Predicate.lean"
+      ],
+      "exit": 137,
+      "seconds": 99.73,
+      "stdout": "",
+      "stderr": "",
+      "description": "Original two definitions with a focused public import list",
+      "produced_olean": false
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "--setup=Predicate.setup.json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PredicatePublic.olean",
+        "Predicate.lean"
+      ],
+      "exit": 137,
+      "seconds": 107.3,
+      "stdout": "",
+      "stderr": "",
+      "description": "Same two definitions with explicit module setup containing 8,690 available public artifact entries",
+      "produced_olean": false
+    }
+  ],
+  "hosted_follow_up": "https://github.com/tharunekam/math-work/actions/runs/48179581000/job/147878621711",
+  "focused_imports": [
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Defs"
+  ],
+  "w154_imports": [
+    "import Mathlib.NumberTheory.LucasPrimality",
+    "import Mathlib.Algebra.Ring.GeomSum",
+    "import Mathlib.Tactic.NormNum.Prime",
+    "import Mathlib.Tactic.Ring",
+    "import Mathlib.Data.Nat.Factorization.Divisors",
+    "import Mathlib.Algebra.BigOperators.Ring.Finset",
+    "import Mathlib.NumberTheory.Divisors",
+    ""
+  ]
+}
