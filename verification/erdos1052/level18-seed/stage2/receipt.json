@@ -1,0 +1,21 @@
+{
+  "source": "stage2.cpp",
+  "source_sha256": "69f09b579f56a1eec321d107d4b6fe58f073ce0b496e87a7b910957bbf5b7d48",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "gmp": "6.3.0",
+  "build": {
+    "command": "c++ -std=c++17 -O3 -Wall -Wextra -Werror stage2.cpp -lgmpxx -lgmp -o stage2",
+    "exit_code": 0
+  },
+  "self_test": {
+    "command": "./stage2 --self-test",
+    "exit_code": 0,
+    "stdout": "self-test ok: proper factor 8423 at q=4211; saturated batch split; 1336-prime miss; whole-modulus term recognized\n"
+  },
+  "full_run": {
+    "command": "./stage2",
+    "exit_code": 0,
+    "stdout": "base=2 B1=4096 B2=16384 candidate_primes=1336 N_bits=1501539\nstage1_gcd=1 residue_mod_1000000007=347514309\nchecked=64 last_q=4649 batch_gcd=1\nchecked=128 last_q=5197 batch_gcd=1\nchecked=192 last_q=5743 batch_gcd=1\nchecked=256 last_q=6301 batch_gcd=1\nchecked=320 last_q=6869 batch_gcd=1\nchecked=384 last_q=7487 batch_gcd=1\nchecked=448 last_q=8053 batch_gcd=1\nchecked=512 last_q=8641 batch_gcd=1\nchecked=576 last_q=9199 batch_gcd=1\nchecked=640 last_q=9767 batch_gcd=1\nchecked=704 last_q=10333 batch_gcd=1\nchecked=768 last_q=10973 batch_gcd=1\nchecked=832 last_q=11597 batch_gcd=1\nchecked=896 last_q=12211 batch_gcd=1\nchecked=960 last_q=12781 batch_gcd=1\nchecked=1024 last_q=13397 batch_gcd=1\nchecked=1088 last_q=13999 batch_gcd=1\nchecked=1152 last_q=14653 batch_gcd=1\nchecked=1216 last_q=15259 batch_gcd=1\nchecked=1280 last_q=15803 batch_gcd=1\nchecked=1336 last_q=16381 batch_gcd=1\nall_batch_gcds_one checked=1336\n"
+  },
+  "prime_enumeration_cross_check": "Trial division independently confirmed all 1336 primes in (4096,16384] and the 21 batch endpoints."
+}
