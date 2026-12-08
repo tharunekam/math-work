@@ -1,0 +1,138 @@
+name: Verify the exact Mordell proof with the upstream checker on macOS ARM64
+on:
+  push:
+    branches: [research/math-fleet/w9061600]
+    paths: ['.github/workflows/w9061600-mordell82-macos.yml']
+permissions:
+  contents: read
+env:
+  TARGET: proofs/oeis-a075788.R1.H3.R1.H2.lean
+jobs:
+  stock:
+    runs-on: macos-15
+    timeout-minutes: 110
+    steps:
+      - name: Locate GNU tools and verify ARM64 architecture
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          command -v gtimeout >/dev/null || brew install coreutils
+          gnu_tools="$(brew --prefix coreutils)/libexec/gnubin"
+          echo "$gnu_tools" >> "$GITHUB_PATH"
+          command -v gtar
+          command -v zstd
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c8c4b2809b3bca11c7431fb5982958e6ad9b784e
+          path: work
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061600/
+            research/lefttosolve/oeis-a271648/checker/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 3631d249884d7a850448a8bce812991e15ab9f21
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /statements/oeis-a075788.lean
+            /reductions/oeis-a075788.R1.lean
+            /reductions/oeis-a075788.R1.H3.R1.lean
+      - name: Recreate the submitted bytes and run canonical lint
+        run: |
+          set -euo pipefail
+          mkdir -p canonical/proofs receipt
+          node "work/research/math-fleet/workers/w9061600/verification/assemble.mjs" >recreated.lean
+          cmp recreated.lean "work/research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean"
+          cp recreated.lean "canonical/$TARGET"
+          test "$(git -C canonical rev-parse HEAD)" = "3631d249884d7a850448a8bce812991e15ab9f21"
+          test "$(git hash-object canonical/tools/check.sh)" = "811104a5e4640936c6756b6af84cebb84c13f9bc"
+          test "$(git hash-object canonical/tools/lint.py)" = "1de1860775096b64aa201a05483e73a5b8309d61"
+          test "$(git hash-object canonical/tools/oma_audit.lean)" = "9015b86e89b0de2725b18088f46a3bdc330b3a7b"
+          test "$(git hash-object canonical/statements/oeis-a075788.lean)" = "395f64b2cabebfe67a520baa624b89d42cb4506f"
+          test "$(git hash-object canonical/reductions/oeis-a075788.R1.lean)" = "4e14028fc0650c0bd5022abb04ac94d69da96ff0"
+          test "$(git hash-object canonical/reductions/oeis-a075788.R1.H3.R1.lean)" = "48c414dd3e2b17cad1f25239cd121e8cb682e5da"
+          test "$(git hash-object canonical/tools/oma_stage.lean)" = "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+          test "$(git hash-object canonical/tools/proof_checkout.py)" = "a76434322d636a059bee6892d474ebcd23d03242"
+          git -C work rev-parse HEAD >receipt/worker-commit
+          git -C canonical rev-parse HEAD >receipt/canonical-base
+          sha256sum "canonical/$TARGET" | tee receipt/source.sha256
+          cp "canonical/$TARGET" receipt/Solution.lean
+          cd canonical
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../receipt/lint.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the registered compiler and dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl -fsSL --retry 3 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$archive"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | sha256sum -c -
+          gtar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/lean-version.txt
+          lake exe cache get >../receipt/cache.log 2>&1 || { tail -45 ../receipt/cache.log; exit 1; }
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../receipt/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < ../receipt/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the unmodified upstream checker with its exact theorem and kernel audit
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/receipt"
+          echo "bash tools/check.sh $TARGET $out/verdict.json" | tee "$out/command.txt"
+          # Distinguish upstream-library compilation from the proof elaborator if the job is interrupted.
+          (
+            while sleep 40; do
+              date -u
+              ps -axo comm,etime,args | awk '$1=="lean" || $1=="lake" {print substr($0,1,350)}'
+            done
+          ) >"$out/compiler-progress.log" &
+          watch_pid=$!
+          trap 'kill "$watch_pid" 2>/dev/null || true' EXIT
+          rc=0
+          bash tools/check.sh "$TARGET" "$out/verdict.json" >"$out/checker.log" 2>&1 || rc=$?
+          echo "$rc" > "$out/exit-status.txt"
+          cat "$out/checker.log" "$out/verdict.json"
+          if test "$rc" -ne 0; then
+            cd "$OMA_FC"
+            timeout 1800 lake env lean -j1 --json "$GITHUB_WORKSPACE/canonical/$TARGET" >"$out/full-diagnostics.jsonl" 2>"$out/full-diagnostics.stderr" || true
+            python3 -I -c 'import json,sys; rows=[json.loads(l) for l in sys.stdin if l.strip()]; [print("LEAN-ERROR",m.get("pos"),m.get("data","")) for m in rows if m.get("severity")=="error"]' <"$out/full-diagnostics.jsonl"
+            exit "$rc"
+          fi
+          jq -e '.ok and .verdict == "accepted" and (.errors|length) == 0 and .theorem == "OMA.solution"' "$out/verdict.json"
+      - name: Check the associated complete integral-point classification
+        if: success()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/receipt"
+          cp "canonical/$TARGET" formal/IntegralMordell82.lean
+          sed '/^import Composition$/d' "work/research/math-fleet/workers/w9061600/research/IntegralPoints.lean" >> formal/IntegralMordell82.lean
+          cd formal
+          rc=0
+          lake env lean -j1 -DautoImplicit=false IntegralMordell82.lean >"$out/integer-classification.log" 2>&1 || rc=$?
+          echo "$rc" > "$out/integer-classification.exit"
+          tail -60 "$out/integer-classification.log"
+          test "$rc" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mordell82-exact-stock-darwin-arm64-${{ github.sha }}
+          path: receipt/
