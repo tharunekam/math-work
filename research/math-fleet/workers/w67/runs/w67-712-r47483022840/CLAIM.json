@@ -225,14 +225,14 @@
     "request_path": "research/math-fleet/workers/w67/atomic/request.json",
     "upstream_cutoff": "2026-12-05T11:30:02Z"
   },
-  "expires_at": "2026-12-08T20:19:20Z",
+  "expires_at": "2026-12-08T21:16:50Z",
   "generation": 7,
   "last_request_commit": "e23e2c36ed0de7a79737c02e05142354c21f40e7",
   "problem_id": "Erdos712.erdos_712",
   "run_id": "w67-712-r47483022840",
   "status": "IN_PROGRESS",
   "timestamp": "2026-12-05T12:09:53.872769Z",
-  "updated_at": "2026-12-08T18:49:20Z",
+  "updated_at": "2026-12-08T19:46:50Z",
   "url": "https://www.lefttosolve.com/p/Erdos712.erdos_712",
   "worker": "w67",
   "worker_branch": "research/math-fleet/w67",
@@ -509,7 +509,7 @@
       "remaining": "exact density for all k>r>2"
     }
   },
-  "registry_commit": "0f303f23984fa8f6e17a3b85682e7d80cf6fc281",
+  "registry_commit": "ea579259ca0a13c67172a6e6f12b6c81c782f915",
   "independent_pg_defect_research": {
     "n": 14,
     "r": 3,
@@ -2542,6 +2542,161 @@
     "repair_run": 48123518813,
     "repair_status": "queued",
     "new_core_credit": 0,
+    "root_status": "IN_PROGRESS"
+  },
+  "independent_occupancy_capacity_eight": {
+    "commit": "a2a7ffc602e913dd1ea98df9fadd6b78cae6479b",
+    "path": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-capacity-eight.md",
+    "proof_blob": "9c506dcc145bd53a16ff9f3d8acbf36f4ccf032e",
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/higher-rank-link-extension/occupancy-capacity-eight-receipt.json",
+    "receipt_blob": "10e765766f2a79d17ee1ead063e7fac18650230b",
+    "bounds": {
+      "d(9,5)": "3905/4096",
+      "d(9,6)": "7665/8192",
+      "d(9,7)": "228921/262144"
+    },
+    "regression": [
+      {
+        "r": 5,
+        "k": 9,
+        "seeds": 11,
+        "missing_patterns": 88,
+        "occupancies": 11440,
+        "dominance_tests": 381082,
+        "ordered_words": 32768,
+        "missing_words": 1528,
+        "density": "3905/4096",
+        "coefficient": "191"
+      },
+      {
+        "r": 6,
+        "k": 9,
+        "seeds": 28,
+        "missing_patterns": 216,
+        "occupancies": 11440,
+        "dominance_tests": 1018596,
+        "ordered_words": 262144,
+        "missing_words": 16864,
+        "density": "7665/8192",
+        "coefficient": "2108"
+      },
+      {
+        "r": 7,
+        "k": 9,
+        "seeds": 107,
+        "missing_patterns": 856,
+        "occupancies": 11440,
+        "dominance_tests": 4135954,
+        "ordered_words": 2097152,
+        "missing_words": 265784,
+        "density": "228921/262144",
+        "coefficient": "33223"
+      }
+    ],
+    "scope": "Exact finite lower certificates and semigroup consequences; not exact limiting values, Lean verdict or literature priority.",
+    "root_status": "IN_PROGRESS"
+  },
+  "independent_native_matching_source_reconciliation": {
+    "receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/receipts/hosted-matching-repair-source-reconciliation-20261208-1946.json",
+    "original_run": 47947948533,
+    "original_job": 147078232388,
+    "original_artifact": 16196426142,
+    "api_and_log_zip_sha256": "0c20024ea741829d3a0dd6329770e4020899384a60aab4eba993219b7446de2e",
+    "compiler": "Lean 4.33.1 aarch64-unknown-linux-gnu commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "original_log": "8 helper failures, confirmed unused DecidableEq V section variable linter at private fibre_disjoint",
+    "artifact_zip": "not redownloaded; API and original log digest match earlier authenticated receipt",
+    "repair_run": 48123518813,
+    "repair_job": 147680234239,
+    "repair_status": "queued",
+    "private_witness_run": 48006543099,
+    "private_witness_job": 147274039420,
+    "private_witness_status": "queued",
+    "repair_request_blob": "986ae4e151e198c38223f7b7a47076aabea6a419",
+    "live_head": "a2a7ffc602e913dd1ea98df9fadd6b78cae6479b",
+    "repair_source_reconciliation": [
+      {
+        "module": "FleetHelpers.Blowup",
+        "expected": "e20876a0800f7d797e62a7e361572462cc7ce255",
+        "live": "e20876a0800f7d797e62a7e361572462cc7ce255",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.BlowupCount",
+        "expected": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+        "live": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.MultiplicityLink",
+        "expected": "8e382550c26dc4d8ba7e96f15d2107f56b6a7d18",
+        "live": "8e382550c26dc4d8ba7e96f15d2107f56b6a7d18",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalMultiplicityLink",
+        "expected": "fe547523c00874e88f1a8378776f2985c0f589c8",
+        "live": "fe547523c00874e88f1a8378776f2985c0f589c8",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalPairCount",
+        "expected": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+        "live": "2f0f121157d2ea6db55ae1b0d1c5af2b058f9550",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalFibrePatterns",
+        "expected": "f2e17fd7252b9cb6a11f22f4da74ea215b64de9e",
+        "live": "f2e17fd7252b9cb6a11f22f4da74ea215b64de9e",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalTypePatternCount",
+        "expected": "1b838a162f991cbb36ce6ead1d9e9ea0a0386143",
+        "live": "1b838a162f991cbb36ce6ead1d9e9ea0a0386143",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalSingletonCount",
+        "expected": "dacef052c7b936446b5163882b0182d087a73966",
+        "live": "dacef052c7b936446b5163882b0182d087a73966",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalPoolUncrossing",
+        "expected": "8cf9b8be67f43041361dff357cb322a643e146c4",
+        "live": "8cf9b8be67f43041361dff357cb322a643e146c4",
+        "match": true
+      },
+      {
+        "module": "FleetHelpers.PhysicalCompanionMatching",
+        "expected": "21f46eb7b03ac6f402a3ec590b775696556c04d2",
+        "live": "21f46eb7b03ac6f402a3ec590b775696556c04d2",
+        "match": true
+      }
+    ],
+    "foreground": [
+      {
+        "run": 47945458140,
+        "conclusion": "failure"
+      },
+      {
+        "run": 47949270415,
+        "conclusion": "failure"
+      },
+      {
+        "run": 47945459538,
+        "conclusion": "both target and release jobs failure"
+      }
+    ],
+    "local": "Lean and Lake not found; curl bootstrap DNS exit 6",
+    "new_core_credit": 0,
+    "prior_core": {
+      "modules": 85,
+      "audits": 522,
+      "total_modules": 93,
+      "total_audits": 624
+    },
     "root_status": "IN_PROGRESS"
   }
 }
