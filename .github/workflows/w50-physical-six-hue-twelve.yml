@@ -1,0 +1,40 @@
+name: W50 full physical twelve-site classification and thirteen-site deletion
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-physical-six-hue-twelve.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Check all uncapped observer words and every twelve-to-fourteen facet
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/grades"
+          mkdir -p "$d"
+          node --version | tee "$d/node-version"
+          git rev-parse HEAD | tee "$d/head"
+          for shard in 0 1 2 3 4 5 6 7 exceptional lower; do
+            node twelve-unrestricted-six-hue-census.js "$shard" > "$d/$shard.json"
+            cmp "twelve-unrestricted-six-hue-$shard.json" "$d/$shard.json"
+          done
+          node facet-closure.mjs all-twelve-thirteen-metric-profiles.json "$d/facets.json" 6 | tee "$d/facet-stdout"
+          cmp twelve-physical-facet-continuation.json "$d/facets.json"
+          echo "All 2447 labelled observer leaves and the full deletion continuation reproduced" | tee "$d/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-full-twelve-${{ github.run_id }}
+          path: ${{ runner.temp }}/grades
