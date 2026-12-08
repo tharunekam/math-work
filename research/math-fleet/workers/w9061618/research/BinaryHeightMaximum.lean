@@ -15,11 +15,11 @@ def places (r : Nat → Nat) : Nat → Nat
   | 0 => 1
   | k+1 => places r k * r k
 
-def prefix (r d : Nat → Nat) : Nat → Nat
+def prefixValue (r d : Nat → Nat) : Nat → Nat
   | 0 => 0
-  | k+1 => prefix r d k + places r k * d k
+  | k+1 => prefixValue r d k + places r k * d k
 
-def word (q u : Nat → Nat) (h : Nat) := prefix (radix q) (packed q u h) h
+def word (q u : Nat → Nat) (h : Nat) := prefixValue (radix q) (packed q u h) h
 
 def Valid (q u : Nat → Nat) (h : Nat) : Prop :=
   (∀ j, j<h → 0<u j ∧ u j<q j) ∧ (∀ j, h≤j → u j=0)
@@ -48,30 +48,34 @@ theorem packed_lt {q u : Nat → Nat} {h j : Nat} (pos : 0<q j)
 
 theorem places_pos {r : Nat → Nat} (hr : ∀ j, 0<r j) (k : Nat) : 0<places r k := by
   induction k with
-  | zero => decide
+  | zero => exact Nat.zero_lt_one
   | succ k ih => exact Nat.mul_pos ih (hr k)
 
 theorem places_mono {r : Nat → Nat} (hr : ∀ j, 0<r j) {i j : Nat} (le : i≤j) :
     places r i≤places r j := by
   induction j with
-  | zero => have h : i=0 := by omega; subst i; exact Nat.le_refl _
+  | zero =>
+    have e : i=0 := by omega
+    subst i
+    exact Nat.le_refl _
   | succ j ih =>
     by_cases eq : i=j+1
-    · rw [eq]
+    · subst i
+      exact Nat.le_refl _
     · have h:=ih (show i≤j by omega)
       have step:=Nat.mul_le_mul_left (places r j) (show 1≤r j from hr j)
       simp only [Nat.mul_one] at step
       exact Nat.le_trans h step
 
 theorem prefix_lt {r d : Nat → Nat} (k : Nat) (bound : ∀ j, j<k → d j<r j) :
-    prefix r d k < places r k := by
+    prefixValue r d k < places r k := by
   induction k with
-  | zero => decide
+  | zero => exact Nat.zero_lt_one
   | succ k ih =>
     have low:=ih (fun j hj => bound j (by omega))
     have room:=Nat.mul_le_mul_left (places r k) (Nat.succ_le_of_lt (bound k (by omega)))
     rw [Nat.mul_succ] at room
-    change prefix r d k+places r k*d k<places r k*r k
+    change prefixValue r d k+places r k*d k<places r k*r k
     omega
 
 theorem lower_word {q u : Nat → Nat} {k : Nat} (hv : Valid q u (k+1)) :
@@ -80,13 +84,13 @@ theorem lower_word {q u : Nat → Nat} {k : Nat} (hv : Valid q u (k+1)) :
   have pos: 1≤u k := (hv.1 k (by omega)).1
   have p:=Nat.mul_le_mul_left (places (radix q) k) pos
   simp only [Nat.mul_one] at p
-  simp only [word,prefix,packed,top,Nat.mul_zero,Nat.add_zero]
+  simp only [word,prefixValue,packed,top,Nat.mul_zero,Nat.add_zero]
   omega
 
 theorem half_word {q u : Nat → Nat} {h : Nat} (pos : ∀ j, 0<q j)
     (hv : Valid q u h) : 2*word q u h<places (radix q) h := by
   cases h with
-  | zero => decide
+  | zero => exact Nat.zero_lt_one
   | succ k =>
     let v:=places (radix q) k
     have low := prefix_lt (r:=radix q) (d:=packed q u (k+1)) k
@@ -96,9 +100,9 @@ theorem half_word {q u : Nat → Nat} {h : Nat} (pos : ∀ j, 0<q j)
     have cap:=radix_lower q k
     have room:=Nat.mul_le_mul_left v (show (u k+1)*2 ≤ radix q k by omega)
     rw [←Nat.mul_assoc,Nat.mul_succ v (u k)] at room
-    change 2*(prefix (radix q) (packed q u (k+1)) k+v*packed q u (k+1) k)<v*radix q k
+    change 2*(prefixValue (radix q) (packed q u (k+1)) k+v*packed q u (k+1) k)<v*radix q k
     simp only [packed,top,Nat.mul_zero,Nat.add_zero]
-    change prefix (radix q) (packed q u (k+1)) k<v at low
+    change prefixValue (radix q) (packed q u (k+1)) k<v at low
     omega
 
 theorem sorted_upper {q u v : Nat → Nat} {h k : Nat} (pos : ∀ j, 0<q j)

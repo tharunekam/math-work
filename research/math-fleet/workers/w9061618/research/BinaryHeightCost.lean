@@ -39,7 +39,7 @@ theorem marker_cost {k : Nat} (hk : k≠0) : 2^(slots k)≤2*k := by
 theorem capacity_product (q : Nat → Nat) (k : Nat) :
     places (radix q) k=2^k * places q k * 2^(slots k) := by
   induction k with
-  | zero => decide
+  | zero => rfl
   | succ k ih =>
     rw [places,ih,places,slots]
     by_cases m : marker k

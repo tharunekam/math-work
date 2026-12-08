@@ -8,27 +8,30 @@ namespace DenseSidon.MixedRadix.BinaryHeight
 open HeightTags (marker bit bit_lt)
 
 private theorem prefix_add (r f g : Nat → Nat) (k : Nat) :
-    prefix r (fun i => f i+g i) k=prefix r f k+prefix r g k := by
+    prefixValue r (fun i => f i+g i) k=prefixValue r f k+prefixValue r g k := by
   induction k with
   | zero => rfl
-  | succ k ih => simp only [prefix,ih,Nat.mul_add]; omega
+  | succ k ih => simp only [prefixValue,ih,Nat.mul_add]; omega
 
 private theorem prefix_same (r f g : Nat → Nat) (k : Nat) (same : ∀ i, i<k → f i=g i) :
-    prefix r f k=prefix r g k := by
+    prefixValue r f k=prefixValue r g k := by
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [prefix,prefix,ih (fun i hi => same i (by omega)),same k (by omega)]
+    rw [prefixValue,prefixValue,ih (fun i hi => same i (by omega)),same k (by omega)]
 
 private theorem padding (r d : Nat → Nat) {h n : Nat} (le : h≤n)
-    (zero : ∀ j, h≤j → d j=0) : prefix r d n=prefix r d h := by
+    (zero : ∀ j, h≤j → d j=0) : prefixValue r d n=prefixValue r d h := by
   induction n with
-  | zero => have e : h=0 := by omega; subst h; rfl
+  | zero =>
+    have e : h=0 := by omega
+    subst h
+    rfl
   | succ n ih =>
     by_cases e : h=n+1
     · rw [e]
     · have hn : h≤n := by omega
-      simp only [prefix,zero n hn,Nat.mul_zero,Nat.add_zero]
+      simp only [prefixValue,zero n hn,Nat.mul_zero,Nat.add_zero]
       exact ih hn
 
 private theorem packed_zero {q u : Nat → Nat} {h j : Nat} (hv : Valid q u h)
@@ -37,13 +40,13 @@ private theorem packed_zero {q u : Nat → Nat} {h j : Nat} (hv : Valid q u h)
 
 private theorem unique_prefix {r f g : Nat → Nat} (n : Nat)
     (hf : ∀ j, j<n → f j<r j) (hg : ∀ j, j<n → g j<r j)
-    (same : prefix r f n=prefix r g n) : ∀ j, j<n → f j=g j := by
+    (same : prefixValue r f n=prefixValue r g n) : ∀ j, j<n → f j=g j := by
   induction n with
   | zero => intro j h; omega
   | succ n ih =>
     have af:=prefix_lt n (fun j hj => hf j (by omega))
     have ag:=prefix_lt n (fun j hj => hg j (by omega))
-    change prefix r f n+places r n*f n=prefix r g n+places r n*g n at same
+    change prefixValue r f n+places r n*f n=prefixValue r g n+places r n*g n at same
     have top : f n=g n := by
       by_cases h : f n<g n
       · have d:=Nat.mul_le_mul_left (places r n) (Nat.succ_le_of_lt h)
@@ -63,8 +66,8 @@ def residual (q u v : Nat → Nat) (b j : Nat) := (u j+v j)+2*q j*tag b j
 private theorem split_sum {q u v : Nat → Nat} {a b : Nat}
     (hv : Valid q v b) (ba : b≤a) :
     word q u a+word q v b =
-      prefix (radix q) (residual q u v b) a+
-      prefix (radix q) (fun j => 2*q j*tag a j) a := by
+      prefixValue (radix q) (residual q u v b) a+
+      prefixValue (radix q) (fun j => 2*q j*tag a j) a := by
   unfold word
   rw [←padding (radix q) (packed q v b) ba (fun _ hj => packed_zero hv hj),
     ←prefix_add,←prefix_add]
@@ -131,7 +134,7 @@ theorem pair_iff {q u v w x : Nat → Nat} {a b c d : Nat} (pos : ∀ j, 0<q j)
   · intro same
     obtain rfl := max_height pos hu hv hw hx ba dc same
     rw [split_sum hv ba,split_sum hx dc] at same
-    have eq : prefix (radix q) (residual q u v b) a=prefix (radix q) (residual q w x d) a := by omega
+    have eq : prefixValue (radix q) (residual q u v b) a=prefixValue (radix q) (residual q w x d) a := by omega
     have cols:=unique_prefix a (fun j _ => residual_lt (pos j) hu hv)
       (fun j _ => residual_lt (pos j) hw hx) eq
     have all (j : Nat) : u j+v j=w j+x j ∧ tag b j=tag d j := by
