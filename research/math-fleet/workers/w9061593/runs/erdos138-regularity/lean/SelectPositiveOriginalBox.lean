@@ -20,7 +20,7 @@ theorem select_positive_original_box {I X : Type*} [Fintype I] [Nonempty I] [Fin
       ((Finset.univ.filter (fun t : B i => place ⟨i,t⟩ ∈ A)).card:ℝ) := by
   classical
   let w (x : X) := if x ∈ A then (1:ℝ) else 0
-  have inside : (∑ x, w x)=(A.card:ℝ) := by simp [w,Finset.sum_boole]
+  have inside : (∑ x, w x)=(A.card:ℝ) := by simp [w]
   have total : (∑ i, ∑ t : B i, w (place ⟨i,t⟩))=(A.card:ℝ) := by
     rw [← Fintype.sum_sigma (fun z : (i : I) × B i => w (place z)),bij.sum_comp,inside]
   have vol : (∑ i, (Fintype.card (B i):ℝ))=(Fintype.card X:ℝ) := by

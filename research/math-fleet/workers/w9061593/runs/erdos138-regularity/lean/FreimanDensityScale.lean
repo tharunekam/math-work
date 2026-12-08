@@ -38,6 +38,7 @@ theorem freiman_exponent_bound (k m : Nat) (hm : m ≤ k) :
       refine Nat.le_trans cost (Nat.le_trans (Nat.mul_le_mul_left 2048 ih) ?_)
       have e : 2*k+22+11*(j+1)=11+(2*k+22+11*j) := by omega
       rw [e,Nat.pow_add 2 11 (2*k+22+11*j)]
+      exact Nat.le_refl _
   exact Nat.le_trans (estimate m) (Nat.pow_le_pow_right (by decide) (by omega))
 
 theorem freiman_exponent_fits_registered (k m : Nat) (hm : m ≤ k) :

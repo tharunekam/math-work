@@ -12,7 +12,7 @@ theorem ambient_finite_fourier_collision {ι : Type*} [Fintype ι] [Nonempty ι]
     1≤(Fintype.card ι:ℝ)*∑ i, (w i)^2 := by
   classical
   let n : ℝ := Fintype.card ι
-  have pos : 0<n := by exact_mod_cast Fintype.card_pos
+  have pos : 0<n := by dsimp only [n]; exact_mod_cast (Fintype.card_pos : 0<Fintype.card ι)
   have squares : 0≤∑ i, (n*w i-1)^2 := sum_nonneg (fun _ _ => sq_nonneg _)
   have expand (i) : (n*w i-1)^2=n^2*(w i)^2-2*n*w i+1 := by ring
   simp only [expand,sum_add_distrib,sum_sub_distrib,←mul_sum,mass,mul_one,sum_const,card_univ,

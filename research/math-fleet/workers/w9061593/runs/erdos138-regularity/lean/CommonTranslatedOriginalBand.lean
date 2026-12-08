@@ -43,7 +43,7 @@ theorem common_translated_original_band {H A K X : Type*}
   · apply (mul_le_mul_iff_right₀ (mul_pos ap kp)).mp
     dsimp only [κ]
     calc
-      _ = (D.card:ℝ)*(3*(I.card:ℝ)*Fintype.card A/8) := by field_simp; ring
+      _ = (D.card:ℝ)*(3*(I.card:ℝ)*Fintype.card A/8) := by field_simp
       _ ≤ _ := raw
   · intro h hh
     have m := mem_filter.mp (show t ∈ J h from (mem_filter.mp hh).2)

@@ -17,7 +17,7 @@ theorem transverse_pairing_bound {G : Type*} [Fintype G] [AddCommGroup G] (f g :
     intro χ _
     ring
   have coeff (χ : AddChar G ℂ) : (𝔼 x : G, χ x*g x)=fourierCoeff g (-χ) := by
-    simp only [fourierCoeff,AddChar.neg_apply,AddChar.map_neg_eq_conj,Complex.conj_conj]
+    simp only [OMA.AP4Counting.fourierCoeff,AddChar.neg_apply,AddChar.map_neg_eq_conj,Complex.conj_conj]
   simp_rw [point]
   rw [expect_sum_comm]
   simp_rw [←mul_expect,coeff]

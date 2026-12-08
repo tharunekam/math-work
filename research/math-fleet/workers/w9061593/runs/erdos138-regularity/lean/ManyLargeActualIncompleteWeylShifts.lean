@@ -29,7 +29,7 @@ theorem many_large_actual_incomplete_weyl_shifts (f : ℕ → ℂ) (N : ℕ) (δ
   have np : 0<N := by
     by_contra! zero
     have n0 : N=0 := by omega
-    simp [n0] at size
+    norm_num [n0] at size
   have nr : 0<(N:ℝ) := by exact_mod_cast np
   let θ := δ^2*(N:ℝ)/8
   have th : 0<θ := by dsimp only [θ]; positivity

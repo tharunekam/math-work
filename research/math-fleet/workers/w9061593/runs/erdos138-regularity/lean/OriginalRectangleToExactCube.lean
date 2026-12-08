@@ -54,6 +54,6 @@ theorem exact_cube_from_comparable_rectangle {I : Type*} [Fintype I]
       _ ≤ ∑ c : I → Bool, ((localMarks c).image (point c)).card := Finset.card_biUnion_le
       _ ≤ ∑ _c : I → Bool, (localMarks b).card := Finset.sum_le_sum (fun c _ =>
         Finset.card_image_le.trans (best c (mem_univ c)))
-      _ = _ := by simp [Fintype.card_fun]
+      _ = _ := by simp
 
 end OMA.OriginalChartCover

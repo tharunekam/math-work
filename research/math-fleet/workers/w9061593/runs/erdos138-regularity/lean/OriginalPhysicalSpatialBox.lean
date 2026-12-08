@@ -17,7 +17,7 @@ structure OriginalPhysicalSpatialBox (p B : ℕ) [Fact p.Prime] (A : Set (Fin 3 
   nonzero : step≠0
   drift : 48*(step.val*K)≤p
   marks : Finset ((i : Fin 3) → Fin (len i))
-  mass : d*(Fintype.card ((i : Fin 3) → Fin (len i)):ℝ)≤marks.card
+  mass : d*(Fintype.card ((i : Fin 3) → Fin (len i)):ℝ) ≤ marks.card
   actual : ∀ u ∈ marks, (fun i => base i+(u i).val • step) ∈ A
 
 def originalSpatialTripleEquiv (L : Fin 3 → ℕ) :
@@ -42,6 +42,7 @@ theorem biaffine_on_original_physical_coordinates {I K : Type*} [Field K]
   refine ⟨A,B,C,D,?_⟩
   intro i x y
   dsimp only [A,B,C,D]
-  field_simp [nz] <;> ring
+  field_simp [nz]
+  ring
 
 end E138Regularity.PhysicalProbeSampling

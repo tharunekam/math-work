@@ -19,7 +19,7 @@ private theorem remaining_incidences {X Y : Type*} [Fintype Y] [DecidableEq Y]
       ext y
       simp [and_comm]
     calc
-      _ = ((univ \\ T).filter (fun y => y∈N x)).card := by rw [Finset.sum_boole]
+      _ = ((univ \ T).filter (fun y => y∈N x)).card := by rw [Finset.sum_boole]
       _ = _ := congrArg Finset.card e
   simp_rw [row]
   rw [sum_comm]
@@ -51,10 +51,10 @@ theorem many_distinct_common_sections {X Y : Type*} [Fintype Y] [DecidableEq Y]
       exact Nat.sub_le_sub_right (degree x (sub hx)) _
     have total : U.card*(s-j) ≤ ∑ y∈unused, (row y).card := by
       have le := sum_le_sum (s:=U) (fun x hx => degree' x hx)
-      simpa only [row,unused,remaining_incidences,sum_const,nsmul_eq_mul] using le
+      simpa only [row,unused,remaining_incidences,sum_const,nsmul_eq_mul,Nat.cast_id] using le
     have bestTotal : (∑ z∈unused, (row z).card) ≤ unused.card*(row y).card := by
       have le := sum_le_sum (s:=unused) (fun z hz => best z hz)
-      simpa only [sum_const,nsmul_eq_mul] using le
+      simpa only [sum_const,nsmul_eq_mul,Nat.cast_id] using le
     have one := total.trans bestTotal
     rw [uc] at one
     have fresh : y∉T := (mem_sdiff.mp hy).2

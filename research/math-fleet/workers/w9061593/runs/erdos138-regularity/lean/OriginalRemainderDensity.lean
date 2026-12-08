@@ -15,8 +15,9 @@ theorem original_remainder_density {X Z : Type*} [Fintype X] [Fintype Z]
   have count : (∑ z : Z, ∑ x : X, if (x,z) ∈ R then (1:ℝ) else 0)=(R.card:ℝ) := by
     rw [sum_comm]
     change (∑ x : X, ∑ z : Z, (fun t : X × Z => if t ∈ R then (1:ℝ) else 0) (x,z))=_
-    rw [←Fintype.sum_prod_type]
-    simp
+    calc
+      _ = ∑ t : X × Z, if t ∈ R then (1:ℝ) else 0 := (Fintype.sum_prod_type (fun t : X × Z => if t ∈ R then (1:ℝ) else 0)).symm
+      _ = _ := by simp
   simp only [Fintype.expect_eq_sum_div_card]
   rw [←sum_div,count,div_div]
 

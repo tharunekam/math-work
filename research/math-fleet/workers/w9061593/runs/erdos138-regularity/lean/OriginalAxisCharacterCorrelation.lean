@@ -11,6 +11,7 @@ variable {J G V : Type*} [Fintype J] [DecidableEq J] [AddCommGroup G] [AddCommGr
 private def axisVertex (x h : J → G) (i : J) (t : G) (S : Finset J) : J → G :=
   Function.update (corner x h S) i t
 
+omit [Fintype J] in
 private theorem axis_lower_vertex (x h : J → G) (i : J) (t b : G) (S : Finset J) (hi : i ∉ S) :
     corner (Function.update x i t) (Function.update h i b) S = axisVertex x h i t S := by
   funext j
@@ -19,6 +20,7 @@ private theorem axis_lower_vertex (x h : J → G) (i : J) (t b : G) (S : Finset 
     simp [corner,axisVertex,hi]
   · simp [corner,axisVertex,eq]
 
+omit [Fintype J] in
 private theorem axis_upper_vertex (x h : J → G) (i : J) (t b : G) (S : Finset J) :
     corner (Function.update x i t) (Function.update h i b) (insert i S) = axisVertex x h i (t+b) S := by
   funext j

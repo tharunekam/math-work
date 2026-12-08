@@ -1,4 +1,4 @@
-import Mathlib.Combinatorics.Pigeonhole
+import Mathlib
 
 open Finset
 namespace E138Regularity.PhysicalProbeSampling

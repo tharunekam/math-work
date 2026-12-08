@@ -37,11 +37,11 @@ theorem original_translate_retains_density {G J : Type*}
   obtain ⟨a, best⟩ := some_grid_retains_total_score (univ : Finset J)
     (fun j => Equiv.addRight (offset j)) score
   have total : (∑ x : G, score x) = (A.card : ℝ) := by
-    simp [score, ← Finset.sum_filter]
-  have local : (∑ j : J, score ((Equiv.addRight (offset j)) a)) =
+    simp [score]
+  have atOrigin : (∑ j : J, score ((Equiv.addRight (offset j)) a)) =
       ((univ.filter (fun j : J => a+offset j ∈ A)).card : ℝ) := by
-    simp [score, ← Finset.sum_filter]
-  rw [card_univ, total, local] at best
+    simp [score]
+  rw [card_univ, total, atOrigin] at best
   have pos : 0 < (Fintype.card G : ℝ) := by exact_mod_cast (Fintype.card_pos : 0 < Fintype.card G)
   refine ⟨a, (le_of_mul_le_mul_left ?_ pos)⟩
   calc

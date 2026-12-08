@@ -17,7 +17,7 @@ theorem affine_frequency_prefix_error {K : Type*} [Field K] [Fintype K]
       _ = _ := by rw [norm_mul,α.norm_apply,one_mul]
   have atOne : ‖(α+j • β) q-1‖ ≤ ‖α q-1‖+(j:ℝ)*‖β q-1‖ := by
     simp only [AddChar.add_apply,AddChar.nsmul_apply,←AddChar.map_nsmul_eq_pow]
-    exact mulBound.trans (add_le_add_left (character_nsmul_distance β q j) _)
+    exact mulBound.trans (add_le_add_right (character_nsmul_distance β q j) _)
   exact (character_nsmul_distance (α+j • β) q k).trans
     (mul_le_mul_of_nonneg_left atOne (by positivity))
 
@@ -31,7 +31,7 @@ theorem freeze_all_affine_frequency_rows {I K : Type*} [Field K] [Fintype K]
   apply (affine_frequency_prefix_error (α i) (β i) q j.val k.val).trans
   calc
     _ ≤ (L:ℝ)*(‖α i q-1‖+(J:ℝ)*‖β i q-1‖) :=
-      mul_le_mul kcap (add_le_add_left (mul_le_mul_of_nonneg_right jcap (norm_nonneg _)) _) (by positivity) (by positivity)
+      mul_le_mul kcap (add_le_add_right (mul_le_mul_of_nonneg_right jcap (norm_nonneg _)) _) (by positivity) (by positivity)
     _ = (L:ℝ)*‖α i q-1‖+((J:ℝ)*L)*‖β i q-1‖ := by ring
     _ ≤ _ := budget i
 

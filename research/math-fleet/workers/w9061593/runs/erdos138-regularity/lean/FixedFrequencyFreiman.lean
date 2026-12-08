@@ -35,6 +35,7 @@ theorem fixed_frequency_freiman (f : ZMod p → ℝ) (hf : ∀ x, |f x| ≤ 1)
       ∀ h ∈ D, δ^8/2 ≤ Complex.normSq (fourierCoeff (fun x => ((f x*f (x+h) : ℝ):ℂ))
         (φ h)) := by
   classical
+  letI : DecidableEq (ZMod p) := Classical.decEq _
   let α := δ^8
   have hα : 0 ≤ α := pow_nonneg hδ.le 8
   obtain ⟨H,hH,hits⟩ := many_derivative_fourier f hf α hα hE

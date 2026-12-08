@@ -30,7 +30,7 @@ theorem HasNaturalPolynomialBound.add {f g : ℕ → ℕ} (hf : HasNaturalPolyno
 
 theorem HasNaturalPolynomialBound.max {f g : ℕ → ℕ} (hf : HasNaturalPolynomialBound f)
     (hg : HasNaturalPolynomialBound g) : HasNaturalPolynomialBound (fun n => max (f n) (g n)) :=
-  (hf.add hg).of_le (fun n => max_le (Nat.le_add_right _ _) (Nat.le_add_left _ _))
+  (hf.add hg).of_le (fun _ => max_le (Nat.le_add_right _ _) (Nat.le_add_left _ _))
 
 theorem HasNaturalPolynomialBound.mul {f g : ℕ → ℕ} (hf : HasNaturalPolynomialBound f)
     (hg : HasNaturalPolynomialBound g) : HasNaturalPolynomialBound (fun n => f n*g n) := by

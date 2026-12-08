@@ -21,7 +21,7 @@ theorem affine_model_coordinates {K I : Type*} [CommRing K] [Fintype I]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro S _
-  have turn : (∏ i ∈ S, a i+b i*x i) = ∏ i ∈ S, (b i*x i+a i) :=
+  have turn : (∏ i ∈ S, (a i+b i*x i)) = ∏ i ∈ S, (b i*x i+a i) :=
     Finset.prod_congr rfl (fun i _ => add_comm _ _)
   have masks : S.powerset = univ.filter (fun T : Finset I => T ⊆ S) := by
     ext T
@@ -47,6 +47,7 @@ theorem index_model_on_physical_coordinates {K I : Type*} [Field K] [Fintype I]
   rw [model]
   apply congrArg (evaluate c)
   funext i
-  field_simp [nz i] <;> ring
+  field_simp [nz i]
+  ring
 
 end OMA.OriginalMultiaffine

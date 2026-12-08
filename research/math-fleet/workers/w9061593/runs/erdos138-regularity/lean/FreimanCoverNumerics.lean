@@ -65,7 +65,7 @@ theorem dyadic_total_original_rank {η : ℝ} {u t : ℕ}
       _ ≤ 2^t*2^(24+5*t) := Nat.mul_le_mul count (dyadic_original_freiman_rank t floor)
       _ = _ := by rw [← pow_add, show t+(24+5*t)=24+6*t by omega]
   apply max_le
-  · have pos : 1 ≤ (2:ℕ)^(24+6*t) := by positivity
+  · have pos : 1 ≤ (2:ℕ)^(24+6*t) := Nat.one_le_pow _ _ (by decide)
     exact_mod_cast pos
   · exact_mod_cast raw
 
@@ -89,7 +89,7 @@ theorem dyadic_original_chord_radius {η : ℝ} {t : ℕ} (floor : 1/(2:ℝ)^t �
     calc
       8*max 1 (T:ℝ) ≤ 8*(2:ℝ)^(24+5*t) := mul_le_mul_of_nonneg_left size (by positivity)
       _ = (1/(2:ℝ)^t)*((2:ℝ)^t*(8*(2:ℝ)^(24+5*t))) := by
-        field_simp <;> ring
+        field_simp
       _ ≤ _ := mul_le_mul_of_nonneg_right floor (by positivity)
 
 /-- An explicit sufficient binary host threshold for the prime-cover
@@ -107,7 +107,7 @@ theorem dyadic_original_prime_threshold {η : ℝ} {u t : ℕ}
   have denom : 64*R ≤ (2:ℝ)^(30+6*t) := by
     calc
       _ ≤ 64*(2:ℝ)^(24+6*t) := mul_le_mul_of_nonneg_left rank (by norm_num)
-      _ = _ := by rw [show 30+6*t=6+(24+6*t) by omega,pow_add]; norm_num
+      _ = _ := by rw [show 30+6*t=6+(24+6*t) by omega,pow_add (2:ℝ) 6 (24+6*t)]; norm_num
   refine ⟨denom, ?_⟩
   have chord : 1/(2:ℝ)^(27+6*t) ≤ ρ := dyadic_original_chord_radius floor
   have pos : 0 < ρ := (by positivity : (0:ℝ) < 1/2^(27+6*t)).trans_le chord

@@ -53,7 +53,9 @@ theorem exists_ordinary_ap_partition {N q J : ℕ} (qp : 0<q) (jp : 0<J) (room :
     · intro t
       obtain ⟨z,h⟩ := onto t.val t.isLt
       refine ⟨key.symm z,Fin.ext ?_⟩
-      simpa only [position,Equiv.apply_symm_apply] using h
+      change (key (key.symm z)).1.val + q*((key (key.symm z)).2.1.val*J+(key (key.symm z)).2.2.val)=t.val
+      rw [key.apply_symm_apply]
+      exact h
   let P : OrdinaryAPPartition N :=
     { Label := I, finite := inferInstance, length := size, stride := fun _ => q,
       start := fun i => i.1.val+q*(i.2.val*J), index := Equiv.ofBijective position bij,

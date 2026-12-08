@@ -7,8 +7,8 @@ open Classical
 additivity region, the same local map is Freiman-m on the whole patch. -/
 theorem local_additive_chart_freiman {G H:Type*} [AddCommGroup G] [AddCommGroup H]
     (D W:Set G) (g:G→H) (m:ℕ) (zero:g 0=0) (inside:W⊆D)
-    (hadd:∀ x∈D,∀ y∈D,x+y∈D→g (x+y)=g x+g y)
-    (sums:∀ s:Multiset G,s.card≤m→(∀ x∈s,x∈W)→s.sum∈D) :
+    (hadd:∀ x∈D,∀ y∈D,x+y∈D → g (x+y)=g x+g y)
+    (sums:∀ s:Multiset G,s.card ≤ m → (∀ x∈s,x∈W)→s.sum∈D) :
     IsAddFreimanHom m W Set.univ g := by
   have respects (s:Multiset G) (cap:s.card≤m) (keep:∀ x∈s,x∈W) :
       (s.map g).sum=g s.sum := by
@@ -34,7 +34,7 @@ supports and local difference functions are entirely unrelated. -/
 theorem shared_chart_represents_translated_row {G H:Type*} [AddCommGroup G] [AddCommGroup H]
     (D W S:Set G) (g f:G→H) (center o:G) (ho:o∈S) (hoW:o-center∈W)
     (inside:W⊆D) (diff:∀ x∈W,∀ y∈W,x-y∈D)
-    (hadd:∀ x∈D,∀ y∈D,x+y∈D→g (x+y)=g x+g y)
+    (hadd:∀ x∈D,∀ y∈D,x+y∈D → g (x+y)=g x+g y)
     (original:∀ x∈S,∀ y∈S,g (x-y)=f x-f y) :
     ∀ x∈S,x-center∈W→f x=(f o-g (o-center))+g (x-center) := by
   intro x hx hxW

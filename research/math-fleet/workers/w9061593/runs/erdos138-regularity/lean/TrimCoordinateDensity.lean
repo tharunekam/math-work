@@ -40,7 +40,7 @@ theorem sum_frequency_fiber_sizes {X Y Ω : Type*} [Fintype X] [Fintype Y] [Fint
     _ = ∑ y, ∑ x : X, F (e (y,x)) := by simp_rw [row]
     _ = ∑ pair : Y × X, F (e pair) := (Fintype.sum_prod_type (fun pair : Y × X => F (e pair))).symm
     _ = ∑ w : Ω, F w := e.sum_comp F
-    _ = _ := by simp [F,Finset.sum_boole]
+    _ = _ := by simp [F]
 
 set_option maxHeartbeats 1600000 in
 /-- A dense family can be trimmed one coordinate at a time. The selected

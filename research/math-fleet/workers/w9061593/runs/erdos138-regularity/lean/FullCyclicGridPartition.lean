@@ -89,6 +89,7 @@ theorem full_cyclic_grid_partition {p K : ℕ} [Fact p.Prime] (kp : 0 < K) (fit 
     let u := (x-a)/q
     obtain ⟨z, hz⟩ := onto u.val u.val_lt
     refine ⟨z, ?_⟩
+    change a+q*((z.1.val*K+z.2.val:ℕ):ZMod p)=x
     rw [hz, ZMod.natCast_zmod_val]
     dsimp only [u]
     field_simp [nz] <;> ring

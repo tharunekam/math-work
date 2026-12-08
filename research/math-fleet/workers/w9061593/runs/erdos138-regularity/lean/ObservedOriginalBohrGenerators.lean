@@ -10,8 +10,8 @@ frequency by at most their actual omitted mean. -/
 theorem observed_fourier_loss {G : Type*} [Fintype G] [AddCommGroup G]
     (m y : G → ℝ) (below : ∀ z, y z ≤ m z) (χ : AddChar G ℂ) :
     ‖fourierCoeff (fun z => (y z:ℂ)) χ-fourierCoeff (fun z => (m z:ℂ)) χ‖ ≤
-      𝔼 z, m z-y z := by
-  unfold fourierCoeff
+      𝔼 z, (m z-y z) := by
+  unfold OMA.AP4Counting.fourierCoeff
   rw [←expect_sub_distrib]
   calc
     _ ≤ 𝔼 z, ‖conj (χ z)*(y z:ℂ)-conj (χ z)*(m z:ℂ)‖ := complex_norm_expect_le _
@@ -26,7 +26,7 @@ theorem observed_fourier_loss {G : Type*} [Fintype G] [AddCommGroup G]
 observable row before the direction-specific Freiman graph has been chosen. -/
 theorem original_bohr_generators_remain_observable {G : Type*} [Fintype G] [AddCommGroup G]
     (m y : G → ℝ) (below : ∀ z, y z ≤ m z) {a : ℝ} (ap : 0 < a) (a1 : a ≤ 1)
-    (tiny : (𝔼 z, m z-y z) ≤ a^2/32) (χ : AddChar G ℂ)
+    (tiny : (𝔼 z, (m z-y z)) ≤ a^2/32) (χ : AddChar G ℂ)
     (selected : χ ∈ originalHeavyChars y a) :
     a^2/32 ≤ ‖fourierCoeff (fun z => (m z:ℂ)) χ‖ := by
   let u := fourierCoeff (fun z => (y z:ℂ)) χ

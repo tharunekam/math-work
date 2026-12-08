@@ -18,7 +18,7 @@ theorem card_original_dictionary_pairs {X Y : Type*} [Fintype Y] (B : Finset X) 
   classical
   calc
     _ = ∑ z ∈ B ×ˢ (univ : Finset Y), if z.2 ∈ Λ z.1 then (1:ℕ) else 0 := by
-      simp only [originalDictionaryPairs,sum_boole]
+      simp [originalDictionaryPairs]
     _ = _ := by rw [sum_product]; simp
 
 /-- Every real finite model list extracted from the entire original dictionary

@@ -17,7 +17,7 @@ theorem shared_freiman_step_all_translates {p:ℕ} [Fact p.Prime]
       (∀ i,(sets i).card≤⌈128*(Real.log 2+
         ((4096*(r i)^2*(r i+2)^2:ℕ):ℝ)*Real.log (1/density (A i)))⌉₊) ∧
       joint.card≤∑ i,(sets i).card ∧
-      ∀ m L:ℕ, 0<m → (m+1)^(2*joint.card)<p →
+      ∀ m L:ℕ, 0 < m → (m+1)^(2*joint.card)<p →
         (∀ i,2*(L:ℝ)*(4/(m:ℝ))≤density (A i)/(8*max 1 ((sets i).card:ℝ))) →
         ∃ (q:ZMod p) (slope:∀ i,H i), q≠0 ∧
           ∀ i (a:ZMod p), ∃ b:H i, ∀ j<L, a+j • q∈A i →

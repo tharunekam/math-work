@@ -38,8 +38,9 @@ theorem original_drift_horizon {p C : ℕ} (cost : 0 < C) (reserve : (4*C)^2 ≤
     exact (Nat.not_lt_of_ge (Nat.mul_le_mul_left p h)) smaller
   have one : 1 < H := by
     by_contra! h
-    have bound := Nat.pow_le_pow_left h 4
-    norm_num at bound
+    have small : H=1 := by omega
+    rw [small] at fourth
+    norm_num at fourth
     omega
   have less : H < p := (Nat.sqrt_le_sqrt (Nat.div_le_self p C)).trans_lt (Nat.sqrt_lt_self huge)
   exact ⟨one, less, fit, by exact_mod_cast fourth.le⟩
@@ -57,7 +58,8 @@ theorem transfer_drift_horizon_log {p C : ℕ} (cost : 0 < C) (reserve : (4*C)^2
   have logBound : Real.log (p:ℝ) ≤ 4*Real.log (H:ℝ) := by
     calc
       Real.log (p:ℝ) ≤ Real.log ((H:ℝ)^4) := Real.log_le_log pp power
-      _ = 4*Real.log (H:ℝ) := by rw [Real.log_pow] <;> norm_num
+      _ = 4*Real.log (H:ℝ) := by rw [Real.log_pow]
+        norm_num
   refine ⟨large, small, fit, by linarith only [budget, logBound], Real.exp_le_exp.mpr ?_⟩
   apply (div_le_div_iff₀ (by positivity) (by positivity)).mpr
   have compared := mul_le_mul_of_nonneg_right logBound Rpos.le

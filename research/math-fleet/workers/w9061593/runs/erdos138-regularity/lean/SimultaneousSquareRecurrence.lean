@@ -1,5 +1,7 @@
 import CubicFreezing
 
+set_option exponentiation.threshold 150000
+
 namespace E138Regularity.Higher
 open Classical
 
@@ -18,7 +20,7 @@ theorem simultaneous_square_recurrence (m:ℕ) (a:Fin m→ℝ) (Q:ℕ) (hQ:1≤Q
   | succ m ih =>
     have Qpos:(0:ℝ)<Q := by exact_mod_cast (show 0<Q by omega)
     let big:=Q^131073
-    have hbig:1≤big := Nat.one_le_pow _ _ hQ
+    have hbig : 1 ≤ big := Nat.one_le_pow 131073 Q hQ
     obtain ⟨b,old,hb,capB,errB⟩ := ih (Fin.tail a) big hbig
     obtain ⟨c,new,hc,capC,errC⟩ :=
       E138Regularity.CubicFreezing.quadratic_recurrence (a 0*(b:ℝ)^2) Q hQ
@@ -54,7 +56,7 @@ theorem simultaneous_square_recurrence (m:ℕ) (a:Fin m→ℝ) (Q:ℕ) (hQ:1≤Q
                 congr 1
                 simp only [vals,Fin.cons_succ,Int.cast_mul,Int.cast_pow,Int.cast_natCast,Nat.cast_mul]
                 ring
-          _ = (c:ℝ)^2*|a j.succ*(b:ℝ)^2-(old j:ℝ)| := by rw [abs_mul,abs_of_nonneg (sq_nonneg _)];ring
+          _ = (c:ℝ)^2*|a j.succ*(b:ℝ)^2-(old j:ℝ)| := by rw [abs_mul,abs_of_nonneg (sq_nonneg (c:ℝ)),mul_comm]
           _ ≤ (Q:ℝ)^131072*(big:ℝ)⁻¹ := mul_le_mul bound small (abs_nonneg _) (by positivity)
           _ = _ := exactBound
 

@@ -36,6 +36,6 @@ theorem nested_original_coordinates {G I : Type*} [AddCommGroup G] (a : I → G)
       (fun i => (a i+s i • q)+j i • (r • q)) := by
   funext i
   rw [add_nsmul, Nat.mul_comm r (j i), mul_nsmul]
-  exact (add_assoc _ _ _).symm
+  exact (add_assoc (a i) ((s i) • q) ((j i) • (r • q))).symm
 
 end E138Regularity.Higher

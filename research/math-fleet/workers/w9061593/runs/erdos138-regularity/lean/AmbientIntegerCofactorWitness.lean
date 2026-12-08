@@ -63,6 +63,6 @@ theorem ambient_integer_cofactor_witness (n d W : ℕ) (A : Matrix (Fin (n+1)) (
       _ = (M*M.adjugate) i pivot := rfl
       _ = _ := by
         rw [Matrix.mul_adjugate]
-        simp [Matrix.one_apply,smul_eq_mul]
+        simp [Matrix.one_apply]
 
 end E138Regularity.Higher

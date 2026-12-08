@@ -48,7 +48,7 @@ theorem affine_box_top_and_faces {R : Type*} [CommRing R] (m : ℕ)
     refine ⟨Fin.elim0,?_⟩
     intro w
     simp [axisPolynomialValue,axisPolynomialTop]
-    exact (one_mul (P : R)).symm
+    exact (@one_mul R _ P).symm
   | succ m ih =>
     let s := Fin.tail scale
     let b := Fin.tail offset

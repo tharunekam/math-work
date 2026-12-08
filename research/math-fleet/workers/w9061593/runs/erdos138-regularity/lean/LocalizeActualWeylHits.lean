@@ -27,7 +27,7 @@ theorem localize_actual_weyl_hits (S : Finset ℕ) (N L : ℕ) (β ε ρ : ℝ)
     have h := mul_le_mul_of_nonneg_left real rp.le
     simp only [T,card_range,nsmul_eq_mul]
     nlinarith only [h,density]
-  have tn : T.Nonempty := ⟨0,mem_range.mpr (by dsimp only [m]; omega)⟩
+  have tn : T.Nonempty := ⟨0,mem_range.mpr (Nat.zero_lt_succ (N/L))⟩
   obtain ⟨i,_,good⟩ := exists_le_card_fiber_of_nsmul_le_card_of_maps_to maps tn mass
   let E := S.filter (fun h => h/L=i)
   have nonempty : E.Nonempty := by
@@ -42,6 +42,7 @@ theorem localize_actual_weyl_hits (S : Finset ℕ) (N L : ℕ) (β ε ρ : ℝ)
   let R := E.image (fun x => x-h₀)
   have inj : Set.InjOn (fun x => x-h₀) (E:Set ℕ) := by
     intro x hx y hy eq
+    change x-h₀=y-h₀ at eq
     have lx : h₀≤x := min'_le E x hx
     have ly : h₀≤y := min'_le E y hy
     omega
