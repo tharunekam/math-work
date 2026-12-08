@@ -1,6 +1,10 @@
 import EarlyDifferenceCase
 import PowerEndpointDensity
 
+/-!
+# Power Endpoint Sidon Case
+-/
+
 namespace PowerEndpointCase
 
 open Set Filter EarlyDifferenceCase PowerEndpointDensity

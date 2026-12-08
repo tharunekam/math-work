@@ -1,5 +1,9 @@
 import PowerEndpointScales
 
+/-!
+# Power Endpoint Sidon Density
+-/
+
 namespace PowerEndpointDensity
 
 open ConcreteSidonBlocks RankPrefixStabilization RankDensityTransfer

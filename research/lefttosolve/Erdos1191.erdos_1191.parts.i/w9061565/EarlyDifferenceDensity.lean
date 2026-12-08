@@ -1,5 +1,9 @@
 import SparseDifferenceCase
 
+/-!
+# Early Sidon Difference Density
+-/
+
 namespace EarlyDifferenceDensity
 
 open ConcreteSidonBlocks RankPrefixStabilization RankDensityTransfer

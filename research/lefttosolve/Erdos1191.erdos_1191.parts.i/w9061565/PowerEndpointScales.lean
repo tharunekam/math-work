@@ -1,5 +1,9 @@
 import EarlyDifferenceDensity
 
+/-!
+# Power Endpoint Sidon Scales
+-/
+
 namespace PowerEndpointScales
 
 open RankDensityTransfer
