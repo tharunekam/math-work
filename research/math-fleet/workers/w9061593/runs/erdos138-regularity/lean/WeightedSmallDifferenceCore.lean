@@ -35,8 +35,9 @@ theorem difference_bound_from_weighted_intermediates {K : Type*} [Fintype K]
         fourSumPaths_card_lower univ W D id id x y τ tp
           (fun w hw => neighbors x w (mem_filter.mp hw).2.1)
           (fun w hw => neighbors y w (mem_filter.mp hw).2.2)
-      _ ≤ _ := by exact_mod_cast Finset.card_le_card
-        (fourSumPaths_mono_intermediates univ W univ D id id x y (subset_univ _))
+      _ ≤ _ := by
+        exact_mod_cast (Finset.card_le_card
+          (fourSumPaths_mono_intermediates univ W univ D id id x y (subset_univ _)))
   simpa using difference_bound_of_paths univ univ C D id id (fun _ _ h => h) (fun _ _ h => h)
     (ω*τ^2) paths
 
@@ -61,7 +62,11 @@ theorem dense_weighted_popular_sum_core {K : Type*} [Fintype K] [AddCommGroup K]
   have τp : 0 < τ := mul_pos tp dp
   let D := univ.filter fun s => τ/4 ≤ r s
   obtain ⟨C,live,loss,between⟩ := trim_weighted_poor_partners Y poor ep ny yp bad
-  refine ⟨C,live,loss,?_⟩
+  refine ⟨C,live,?_,?_⟩
+  · apply le_trans _ loss
+    apply sum_le_sum
+    intro x _
+    by_cases hx : x∈C <;> simp [hx]
   have nb (x w : K) (hw : ¬poor x w) : τ*p/2 ≤ ((sumCommonNeighbors univ D id id x w).card:ℝ) := by
     have input : τ*p ≤ ∑ i, L i*(r (i+x)*r (i+w)) := by
       calc

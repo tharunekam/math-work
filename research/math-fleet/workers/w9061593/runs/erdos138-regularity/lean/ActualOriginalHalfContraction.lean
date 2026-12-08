@@ -38,17 +38,20 @@ theorem evaluate_original_half_network {V : Type*} [Fintype V] [AddCommGroup V] 
   let Q (v : V) := ∏ j : Fin n, ∑ l : V, left j l*right j (w j+v-l)
   have prod (v : V) :
       (∑ r : Fin n × Bool → V, ∏ j : Fin n, P v j (fun k => r (j,k)))=Q v := by
-    rw [integrate_independent_original_rows (P v)]
-    apply prod_congr rfl
-    intro j _
-    exact contract_actual_pair_sum (left j) (right j) (w j+v)
+    calc
+      _ = ∑ r : Fin n → Bool → V, ∏ j : Fin n, P v j (r j) :=
+        Fintype.sum_equiv (Equiv.curry (Fin n) Bool V) _ _ (fun _ => rfl)
+      _ = ∏ j : Fin n, ∑ t : Bool → V, P v j t := by rw [Fintype.prod_sum]
+      _ = _ := prod_congr rfl (fun j _ => contract_actual_pair_sum (left j) (right j) (w j+v))
   let f (d : Bool → V) (r : Fin n × Bool → V) :=
     A d*((∏ j : Fin n, P (d false) j (fun k => r (j,k)))*gate (d false))
   have half (d : Bool → V) : (∑ r : Fin n × Bool → V, f d r)=A d*(Q (d false)*gate (d false)) := by
     dsimp only [f]
     rw [←mul_sum,←sum_mul,prod]
   calc
-    _ = ∑ d : Bool → V, ∑ r : Fin n × Bool → V, f d r := split_original_label_blocks f
+    _ = ∑ z : (Bool → V) × (Fin n × Bool → V), f z.1 z.2 :=
+      Fintype.sum_equiv (Equiv.sumArrowEquivProdArrow Bool (Fin n × Bool) V) _ _ (fun _ => rfl)
+    _ = ∑ d : Bool → V, ∑ r : Fin n × Bool → V, f d r := Fintype.sum_prod_type _
     _ = ∑ d : Bool → V, A d*(Q (d false)*gate (d false)) := sum_congr rfl (fun d _ => half d)
     _ = _ := contract_actual_duplicate target (fun v => Q v*gate v)
 
@@ -60,9 +63,15 @@ theorem average_original_half_network {V Z : Type*} [Fintype V] [AddCommGroup V]
     (𝔼 q : Fin n → Z, exactHalfEvaluation target (fun j => left j (q j)) (fun j => right j (q j)) w gate)=
       ∑ v : V, (target v)^2*((∏ j : Fin n, 𝔼 y : Z, ∑ l : V, left j y l*right j y (w j+v-l))*gate v) := by
   classical
-  simp only [exactHalfEvaluation,expect_sum_comm]
+  unfold exactHalfEvaluation
+  rw [expect_sum_comm]
   apply sum_congr rfl
   intro v _
-  rw [←mul_expect,←expect_mul,mean_independent_original_summands (fun j y => ∑ l : V, left j y l*right j y (w j+v-l))]
+  have independent (F : Fin n → Z → ℂ) :
+      (𝔼 q : Fin n → Z, ∏ j : Fin n, F j (q j))=∏ j : Fin n, 𝔼 y : Z, F j y := by
+    simp only [Fintype.expect_eq_sum_div_card,Fintype.card_fun,Finset.prod_div_distrib]
+    rw [Fintype.prod_sum]
+    simp
+  rw [←mul_expect,←expect_mul,independent (fun j y => ∑ l : V, left j y l*right j y (w j+v-l))]
 
 end E138Regularity.PhysicalProbeSampling

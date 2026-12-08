@@ -44,7 +44,6 @@ theorem genuine_band_fourier_algebra {G : Type*} [Fintype G] [AddCommGroup G] [D
   have diag (x : G) : (bandTriangle I x:ℂ)=(c:ℂ)*complexCorrelation f x := by
     rw [complexCorrelation,Fintype.expect_eq_sum_div_card,trace]
     simp only [bandTriangle,c,Complex.ofReal_div,Complex.ofReal_sum,Complex.ofReal_natCast]
-    push_cast
     field_simp
     apply sum_congr rfl
     intro t _
@@ -82,7 +81,7 @@ theorem genuine_affine_equation_test {H G : Type*} [Fintype H] [AddCommGroup H] 
   have ind (x : H) : (if L x=a then (1:ℂ) else 0)=(bandTriangle ({0}:Finset G) (L x+(-a)):ℂ) := by
     by_cases yes : L x=a
     · simp [bandTriangle,yes]
-    · have no : L x+(-a)≠0 := by simpa only [sub_eq_add_neg] using (sub_ne_zero.mpr yes)
+    · have no : a+(-L x)≠0 := by simpa only [sub_eq_add_neg] using (sub_ne_zero.mpr (Ne.symm yes))
       simp [bandTriangle,yes,no,Finset.filter_singleton]
   simp_rw [ind]
   exact (original_fourier_algebra_affine (fun x => (bandTriangle ({0}:Finset G) x:ℂ)) L (-a)).trans_eq

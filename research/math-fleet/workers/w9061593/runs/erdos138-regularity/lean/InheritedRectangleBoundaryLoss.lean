@@ -23,8 +23,8 @@ theorem original_rectangular_axis_loss {I : Type*} [Fintype I] [DecidableEq I]
     exact mem_biUnion.mpr ⟨i,mem_univ _,mem_filter.mpr ⟨hs,hi⟩⟩
   have cap (i : I) (z : X i) : (S.filter (fun x => x i=z)).card ≤ rest i := by
     let B := S.filter (fun x => x i=z)
-    let omit (x : B) (j : {j : I // j ≠ i}) : X j.val := x.val j.val
-    have inj : Function.Injective omit := by
+    let dropCoord (x : B) (j : {j : I // j ≠ i}) : X j.val := x.val j.val
+    have inj : Function.Injective dropCoord := by
       intro u v eq
       apply Subtype.ext
       funext j
@@ -32,7 +32,7 @@ theorem original_rectangular_axis_loss {I : Type*} [Fintype I] [DecidableEq I]
       · subst j
         exact (mem_filter.mp u.property).2.trans (mem_filter.mp v.property).2.symm
       · exact congrFun eq ⟨j,same⟩
-    simpa only [Fintype.card_coe] using Fintype.card_le_of_injective omit inj
+    simpa only [Fintype.card_coe] using Fintype.card_le_of_injective dropCoord inj
   have factor (i : I) : volume=Fintype.card (X i)*rest i := by
     simpa only [volume,rest,Fintype.card_prod] using Fintype.card_congr (Equiv.piSplitAt i X)
   have one (i : I) : (bad i).card*K ≤ T*volume := by
@@ -56,7 +56,7 @@ theorem ordinary_boundary_strip_card (L R : ℕ) :
   let high := univ.filter (fun j : Fin L => L ≤ j.val+R)
   have small : low.card ≤ R := by
     let f (x : low) : Fin R := ⟨x.val.val,(mem_filter.mp x.property).2⟩
-    have inj : Function.Injective f := fun _ _ eq => Subtype.ext (Fin.ext (congrArg Fin.val eq))
+    have inj : Function.Injective f := fun _ _ eq => Subtype.ext (Fin.ext (congrArg (fun z : Fin R => z.val) eq))
     simpa only [Fintype.card_coe, Fintype.card_fin] using Fintype.card_le_of_injective f inj
   have back (x : high) : L-1-x.val.val < R := by
     have h := (mem_filter.mp x.property).2
@@ -78,7 +78,7 @@ theorem ordinary_boundary_strip_card (L R : ℕ) :
     rcases (mem_filter.mp hj).2 with left | right
     · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ _,left⟩)
     · exact mem_union_right _ (mem_filter.mpr ⟨mem_univ _,right⟩)
-  exact ((card_le_card sub).trans Finset.card_union_le).trans (by omega)
+  exact ((card_le_card sub).trans (Finset.card_union_le low high)).trans (by omega)
 
 /-- In the original parent cell, removing every face boundary of radius R
 costs at most 2·n·R/K of its full volume. The estimate counts actual
