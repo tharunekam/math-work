@@ -10,6 +10,7 @@ on:
       - research/math-fleet/workers/w9061618/research/E19MaskDisjoint.lean
       - research/math-fleet/workers/w9061618/research/E19FreshMask.lean
       - research/math-fleet/workers/w9061618/research/E19Unordered.lean
+      - research/math-fleet/workers/w9061618/research/E19GeometricExtension.lean
 permissions:
   contents: read
 jobs:
@@ -36,7 +37,7 @@ jobs:
           cd evidence
           export LEAN_PATH=.
           status=0
-          for name in E19Incidence E19Canonical E19MaskKey E19Select E19Transpose E19MaskDisjoint E19FreshMask E19Unordered E19CycleJoin; do
+          for name in E19Incidence E19Canonical E19MaskKey E19Select E19Transpose E19MaskDisjoint E19FreshMask E19Unordered E19GeometricExtension E19CycleJoin; do
             cp "../research/math-fleet/workers/w9061618/research/$name.lean" .
             sha256sum "$name.lean" >> sources.sha256
             printf '%s\n' "LEAN_PATH=. $kernel -j1 -DwarningAsError=true -DElab.async=false --json -o $name.olean $name.lean" > "$name.command"
@@ -50,7 +51,7 @@ jobs:
           from pathlib import Path
           import json,re
           allowed={'propext','Classical.choice','Quot.sound'}
-          targets={'E19Select':['select_spec','extensions_spec'],'E19Transpose':['reconstruct'],'E19CycleJoin':['support_le_eleven'],'E19MaskDisjoint':['pairwise_spec','key_disjoint','chosen_spec'],'E19FreshMask':['withFresh_spec','exact_candidate'],'E19Unordered':['trans','normalize']}
+          targets={'E19Select':['select_spec','extensions_spec'],'E19Transpose':['reconstruct'],'E19CycleJoin':['support_le_eleven'],'E19MaskDisjoint':['pairwise_spec','key_disjoint','chosen_spec'],'E19FreshMask':['withFresh_spec','exact_candidate'],'E19Unordered':['trans','normalize'],'E19GeometricExtension':['capture']}
           for module, names in targets.items():
               output=[json.loads(x) for x in Path(module+'.stdout').read_text().splitlines() if x]
               assert all(m['severity']=='information' for m in output),module
