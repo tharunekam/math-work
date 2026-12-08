@@ -1,4 +1,4 @@
-import BoxSingleDiagonal
+import BoxSingleDiagonalCore
 
 open Finset
 open scoped BigOperators
