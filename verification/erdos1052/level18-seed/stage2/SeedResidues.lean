@@ -6,11 +6,11 @@ def base : Nat := 53^(2^18)
 def pure : Nat := (base + 1) / 2
 def triple : Nat := base * (base - 1) + 1
 
-private def squareMod (a m : Nat) : Nat → Nat
+def squareMod (a m : Nat) : Nat → Nat
   | 0 => a % m
   | k + 1 => let x := squareMod a m k; x * x % m
 
-private theorem squareMod_eq (a m k : Nat) : squareMod a m k = a^(2^k) % m := by
+theorem squareMod_eq (a m k : Nat) : squareMod a m k = a^(2^k) % m := by
   induction k with
   | zero => simp [squareMod]
   | succ k ih =>
