@@ -24,7 +24,13 @@ def marked : Site → Site → Bool
 noncomputable def exceptional : ℝ := 6-2*Real.sqrt 6
 
 theorem exceptional_irrational : Irrational exceptional := by
-  have irrational : Irrational (Real.sqrt 6) := by decide
+  have irrational : Irrational (Real.sqrt 6) := by
+    apply irrational_sqrt_ofNat_iff.mpr
+    rintro ⟨k,hk⟩
+    by_cases small : k ≤ 2
+    · interval_cases k <;> norm_num at hk
+    · have large : 3 * 3 ≤ k * k := Nat.mul_le_mul (by omega) (by omega)
+      omega
   intro h
   obtain ⟨q,hq⟩ := h
   apply irrational.ne_rat ((6-q)/2)
@@ -50,35 +56,23 @@ theorem values (i j : Site) :
     | line s =>
       refine ⟨(r-s)^2,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
     | apex =>
       refine ⟨r^2+2,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
     | left =>
       refine ⟨(r+1)^2+3,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
     | right =>
       refine ⟨(r-1)^2+3,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
   | apex =>
     cases j with
     | line s =>
       refine ⟨s^2+2,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
     | apex =>
       refine ⟨0,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
     | left =>
       simp only [marked,point,dSq,exceptional,if_true]
       nlinarith [h2,h3,h6]
@@ -90,41 +84,33 @@ theorem values (i j : Site) :
     | line s =>
       refine ⟨(s+1)^2+3,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
+      nlinarith [h2,h3]
     | apex =>
       simp only [marked,point,dSq,exceptional,if_true]
       nlinarith [h2,h3,h6]
     | left =>
       refine ⟨0,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
     | right =>
       refine ⟨4,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
+      nlinarith [h2,h3]
   | right =>
     cases j with
     | line s =>
       refine ⟨(s-1)^2+3,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
+      nlinarith [h2,h3]
     | apex =>
       simp only [marked,point,dSq,exceptional,if_true]
       nlinarith [h2,h3,h6]
     | left =>
       refine ⟨4,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
+      nlinarith [h2,h3]
     | right =>
       refine ⟨0,?_⟩
       simp [point,dSq]
-      <;> push_cast
-      <;> nlinarith [h2,h3]
 
 end Erdos132.SingletonSharp
 #print axioms Erdos132.SingletonSharp.exceptional_irrational

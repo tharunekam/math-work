@@ -1,4 +1,5 @@
 import json
+import re
 from itertools import combinations
 from pathlib import Path
 
@@ -47,6 +48,11 @@ end Erdos132.RamseySeven
 pages = []
 counts = {'internal':0,'leaves':0,'maximum_depth':0}
 
+def binder(edge, term):
+    name = 'h%d' % edge
+    return name if re.search(r'\b%s\b' % name, term) else '_'
+
+
 def branch(false, true, hypotheses, depth, cut=True):
     scores = [0] * len(edges)
     for f,t,name,vertices,indices in goals:
@@ -65,8 +71,9 @@ def branch(false, true, hypotheses, depth, cut=True):
     if depth == 5 and cut:
         name = 'page%02d'%len(pages)
         module = 'RamseySevenPage%02d'%len(pages)
-        args = ' '.join('(h%d : Eq (g %d %d) %s)' % (i,*edges[i],value) for i,value in hypotheses)
         proof = branch(false,true,hypotheses,depth,False)
+        args = ' '.join('(%s : Eq (g %d %d) %s)' % (binder(i, proof), *edges[i], value)
+                        for i, value in hypotheses)
         text = 'prelude\nimport RamseySevenBase\n\nnamespace Erdos132.RamseySeven\n'
         text += 'set_option maxRecDepth 8192\nset_option maxHeartbeats 5000000\n'
         text += 'theorem %s (g : Nat → Nat → Bool) %s : Witness g :=\n  %s\n' % (name,args,proof)
@@ -79,7 +86,8 @@ def branch(false, true, hypotheses, depth, cut=True):
     lo = branch(false | (1<<i), true, hypotheses+[(i,'false')], depth+1)
     hi = branch(false, true | (1<<i), hypotheses+[(i,'true')], depth+1)
     pad = '  ' * (depth+2)
-    return '(splitBit (g %d %d) (fun h%d =>\n%s%s) (fun h%d =>\n%s%s))' % (*edges[i],i,pad,lo,i,pad,hi)
+    return '(splitBit (g %d %d) (fun %s =>\n%s%s) (fun %s =>\n%s%s))' % (
+        *edges[i], binder(i, lo), pad, lo, binder(i, hi), pad, hi)
 
 term = branch(0,0,[],0)
 source = 'prelude\n'+''.join('import %s\n'%p for p in pages)
