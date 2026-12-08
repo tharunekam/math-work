@@ -109,5 +109,49 @@ theorem first_descent {r : ℕ} (hr : r ∈ registered) (q : ℕ) :
     subst r
     exact Or.inr ⟨b, nine_exact hab q⟩
 
+/-- The intercept inequality is sharp at just one tabulated residue. -/
+private theorem intercept {r b : ℕ} (h : (r,b) ∈ seven ++ nine) :
+    121*b ≤ 51*r ∧ (121*b = 51*r ↔ r = 121) := by
+  have hc : (seven ++ nine).all (fun p => decide
+      (121*p.2 ≤ 51*p.1 ∧ (121*p.2 = 51*p.1 ↔ p.1 = 121))) = true := by
+    decide +kernel
+  exact of_decide_eq_true (List.all_eq_true.mp hc _ h)
+
+private theorem ratio {r b a : ℕ} (q : ℕ) (ha : a = 1080 ∨ a = 1296)
+    (h : (r,b) ∈ seven ++ nine) :
+    121*(a*q+b) ≤ 51*(3125*q+r) ∧
+    (121*(a*q+b) = 51*(3125*q+r) ↔ q = 0 ∧ r = 121) := by
+  obtain ⟨hle, heq⟩ := intercept h
+  rcases ha with rfl | rfl <;> constructor
+  all_goals omega
+
+/-- The sharp uniform contraction factor at first descent is 51/121.
+Equality occurs exactly at the single input 121. -/
+theorem sharp_contraction {r : ℕ} (hr : r ∈ registered) (q : ℕ) :
+    ∃ k : ℕ, (k = 7 ∨ k = 9) ∧
+      (∀ j : ℕ, j < k → 3125*q+r ≤ (f^[j]) (3125*q+r)) ∧
+      (f^[k]) (3125*q+r) < 3125*q+r ∧
+      121*((f^[k]) (3125*q+r)) ≤ 51*(3125*q+r) ∧
+      (121*((f^[k]) (3125*q+r)) = 51*(3125*q+r) ↔ q = 0 ∧ r = 121) := by
+  rcases List.mem_append.mp (covered hr) with h | h
+  · obtain ⟨⟨a,b⟩, hab, hval⟩ := List.mem_map.mp h
+    change a = r at hval
+    subst r
+    obtain ⟨hend, hfall, hbefore⟩ := seven_exact hab q
+    refine ⟨7, Or.inl rfl, hbefore, ?_⟩
+    rw [hend]
+    exact ⟨hfall, ratio q (Or.inl rfl) (List.mem_append.mpr (Or.inl hab))⟩
+  · obtain ⟨⟨a,b⟩, hab, hval⟩ := List.mem_map.mp h
+    change a = r at hval
+    subst r
+    obtain ⟨hend, hfall, hbefore⟩ := nine_exact hab q
+    refine ⟨9, Or.inr rfl, hbefore, ?_⟩
+    rw [hend]
+    exact ⟨hfall, ratio q (Or.inr rfl) (List.mem_append.mpr (Or.inr hab))⟩
+
+theorem equality_witness : FirstAt 121 121 51 9 := by
+  have h : (121,51) ∈ nine := by decide +kernel
+  simpa using nine_exact h 0
+
 end A330073.FirstDescent
 

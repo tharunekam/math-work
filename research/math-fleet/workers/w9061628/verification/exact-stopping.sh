@@ -42,13 +42,15 @@ import ExactFirstDescent
 #print axioms A330073.FirstDescent.class_counts
 #print axioms A330073.FirstDescent.covered
 #print axioms A330073.FirstDescent.first_descent
+#print axioms A330073.FirstDescent.sharp_contraction
+#print axioms A330073.FirstDescent.equality_witness
 LEAN
 export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
 lean FirstDescentAxioms.lean | tee "$result/axioms.txt"
 python3 -I - "$result/axioms.txt" <<'PY'
 import pathlib, re, sys
 text = pathlib.Path(sys.argv[1]).read_text()
-for name in ["seven_exact", "nine_exact", "class_counts", "covered", "first_descent"]:
+for name in ["seven_exact", "nine_exact", "class_counts", "covered", "first_descent", "sharp_contraction", "equality_witness"]:
     lines = [line for line in text.splitlines() if f"'A330073.FirstDescent.{name}'" in line]
     assert len(lines) == 1, (name, text)
     line = lines[0]
