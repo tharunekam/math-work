@@ -1,5 +1,12 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1
 
+/-!
+# The unitary divisor product with ordinary prime factors separated
+
+When 53 is the unique repeated odd prime factor, each other odd prime contributes
+its successor to the unitary divisor sum and contributes itself to the number.
+-/
+
 namespace Erdos1052.SplitForestDyadic
 
 open scoped BigOperators

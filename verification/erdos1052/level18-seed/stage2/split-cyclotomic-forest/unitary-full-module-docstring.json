@@ -1,0 +1,71 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "support_session": "sess-20261208-1417-56fb",
+  "scope": "The complete unitary product with a duplicate-free list of ordinary prime divisors, from the original IsUnitaryPerfect and unique repeated odd prime.",
+  "integration_base": "65c8d6a40cff30a6b5799119990b7f13506517f8",
+  "upstream_base": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "prerequisite": "reductions/Erdos1052.erdos_1052.R1.lean",
+  "prerequisite_source": {
+    "bytes": 16852,
+    "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source": {
+    "bytes": 4241,
+    "sha256": "223fed8d24ffea53900f5d5aad2e7dd89e9d85b9734c6349bc36d020cb89cd2b",
+    "git_blob": "0af8710d9b2f9c9f2cdf51a61f45d661baed2b0a"
+  },
+  "audit_source": "import SplitForestUnitary\n#print axioms Erdos1052.SplitForestDyadic.unitaryOrdinaryProduct\n",
+  "lean_path": [
+    "/workspace/scratch/6a9c5f33a3f9/split-unitary-1417/lemmas",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/Qq/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/aesop/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/batteries/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/plausible/.lake/build/lib/lean",
+    "/home/agent/.codex/.arcade-git/aggregate-skills/full-check-sess-20261208-0555-bf1e/formal/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  ],
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/split-unitary-1417/lemmas",
+      "started_utc": "2026-12-08T14:51:37.485388+00:00",
+      "completed_utc": "2026-12-08T14:51:37.579882+00:00",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SplitForestUnitary.olean",
+        "SplitForestUnitary.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/split-unitary-1417/lemmas",
+      "started_utc": "2026-12-08T14:51:37Z",
+      "exit_observed_before_utc": "2026-12-08T16:20:36Z",
+      "exit_status": 1,
+      "combined_output": "SplitForestUnitary.lean:3:0: error: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n",
+      "object_emitted": false
+    }
+  ],
+  "source_commit": "426eb1c690a9bc89f5a19b31678bc234eed62cdc",
+  "repair": {
+    "change": "Add the required module documentation immediately after the unchanged import. All declarations and proof bodies are byte-identical.",
+    "new_source_bytes": 4479,
+    "new_sha256": "04031dcd7b0179671a638407c261a3e6715ae1855e741df5889905e93befa939",
+    "new_git_blob": "fb43156aedc7a9c9b930b0658388c79ca798e83f",
+    "canonical_dependencies_receipt": "unitary-canonical-inputs.json"
+  }
+}
