@@ -3,7 +3,10 @@ import {readFileSync} from "node:fs";
 
 const [sourceFile, fixtureFile] = process.argv.slice(2);
 const source = readFileSync(sourceFile, "utf8");
-const fixture = JSON.parse(readFileSync(fixtureFile, "utf8"));
+const fixtureBytes = readFileSync(fixtureFile);
+const fixtureBlob = createHash("sha1").update("blob " + fixtureBytes.length + "\0").update(fixtureBytes).digest("hex");
+if (fixtureBlob !== "e162822112ab0fdbd33f63186889384d7b800bb1") throw Error("unrecognized conductor fixture");
+const fixture = JSON.parse(fixtureBytes.toString("utf8"));
 const natural = name => BigInt(source.match(new RegExp("def " + name + " : ℕ := (\\d+)"))[1]);
 const stride = natural("stride");
 const width = natural("width");
