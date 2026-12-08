@@ -1,7 +1,7 @@
 name: Receipt for the immutable prescribed-prime source on Windows
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     branches: [swarm/problem-Erdos1052.erdos_1052]
     paths: ['.github/workflows/erdos1052-prescribed-prime-pr-check.yml']
 permissions:
@@ -15,7 +15,7 @@ jobs:
       run:
         shell: bash
     env:
-      SOURCE_COMMIT: cb9cbd3876cad77c51c37e15c5f22a1039703bd0
+      SOURCE_COMMIT: 3340bdb972c8bc83f0a302563ac461f14dc3ff32
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
     steps:
