@@ -1,5 +1,5 @@
 import SharpPhysicalTaylorSteps
-import DisjointFrozenPlanarRows
+import SimultaneousInheritedPlanarFreeze
 
 open E138Regularity.Higher
 
@@ -27,32 +27,10 @@ theorem sharp_simultaneous_inherited_planar_freeze {p : ℕ} [Fact p.Prime] {I :
       let Site := (c : P.Label) × (Fin (P.length c) × ((v : (V c).Label) × Fin ((V c).length v)))
       Function.Bijective (fun z : Site => (P.index ⟨z.1,z.2.1⟩,(V z.1).index z.2.2)) := by
   classical
-  intro n inner outer vertical small coarseSmall budget
   let e := Fintype.equivFin I
-  obtain ⟨P,all⟩ := bounded_disjoint_frozen_planar_rows_of_curvature n (fun i => a (e.symm i))
-    (fun i => b (e.symm i)) q qn Q U M J L H (originalTaylorHorizon n U) qp jp
-    (sharp_physical_square_rank_step n (fun i => b (e.symm i)) q U up) inner outer small coarseSmall budget
-  have room (c : P.Label) : P.stride c*L≤W := (Nat.mul_le_mul_right L (all c).2.1).trans vertical
-  choose V shape using fun c : P.Label => exists_ordinary_ap_partition (all c).1 lp (room c)
-  refine ⟨P,V,?_,shape,?_,?_⟩
-  · intro c
-    obtain ⟨pos,cap,lo,hi,nz,_⟩ := all c
-    exact ⟨pos,cap,lo,hi,nz⟩
-  · intro c i t k
-    obtain ⟨_,_,_,_,_,flat⟩ := all c
-    simpa only [Equiv.symm_apply_apply] using flat (e i) t k
-  intro Site
-  constructor
-  · rintro ⟨c,t,v⟩ ⟨d,s,w⟩ eq
-    have h : (⟨c,t⟩ : (i : P.Label) × Fin (P.length i))=⟨d,s⟩ :=
-      P.index.injective (congrArg Prod.fst eq)
-    cases h
-    have h' := (V c).index.injective (congrArg Prod.snd eq)
-    cases h'
-    rfl
-  · rintro ⟨x,y⟩
-    obtain ⟨⟨c,t⟩,hx⟩ := P.index.surjective x
-    obtain ⟨v,hv⟩ := (V c).index.surjective y
-    exact ⟨⟨c,t,v⟩,Prod.ext hx hv⟩
+  obtain ⟨r,rp,rc,good⟩ := sharp_physical_square_rank_step (Fintype.card I) (fun i => b (e.symm i)) q U up
+  exact simultaneous_inherited_planar_freeze_of_curvature a b q qn Q U M J L H W
+    (originalTaylorHorizon (Fintype.card I) U) qp jp lp
+    ⟨r,rp,rc,fun i => by simpa only [Equiv.symm_apply_apply] using good (e i)⟩
 
 end E138Regularity.PhysicalProbeSampling
