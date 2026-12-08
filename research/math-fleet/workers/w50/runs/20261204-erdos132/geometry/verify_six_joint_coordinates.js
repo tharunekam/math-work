@@ -5,7 +5,7 @@ const fast=process.argv.includes("--precheck");
 const fastRing=fast?require("./six-joint-certified-polynomial-precheck.js").fastRing:null;
 const circleField=order=>fast?fastRing(base.circleField(order),order):base.circleField(order);
 const rationalCircleField=order=>fast?fastRing(base.rationalCircleField(order),order):base.rationalCircleField(order);
-function jointSix(chart){
+function jointSix(chart,pinnedCount=6){
   const h=chart.h,sites=chart.sites,k=1+Math.max(...sites.map(v=>v[0])),degree=2*(k-1);
   const miss=Array.from({length:k*h},(_,i)=>i).filter(i=>!sites.some(([l,j])=>l*h+j===i));
   const ring=circleField(2*h),{one,zero,root,scale,plus,minus,times,shift,gcd,quo,pack}=ring;
@@ -19,9 +19,8 @@ function jointSix(chart){
     return pack(v);
   }
   const all=new Map(),keep=row=>all.set([row.p,row.x,row.y,row.d].join("|"),row);
-  const off=offaxisCircleFamily(h,k,miss,h<3?rationalCircleField(h):circleField(h),6,
-    e=>keep({p:embed(e.p),x:embed(e.x),y:embed(e.y),d:embed(e.d)}));
-  if(off.polynomials.includes("GENERIC"))throw Error("positive-dimensional off-axis solution");
+  const off=offaxisCircleFamily(h,k,miss,h<3?rationalCircleField(h):circleField(h),pinnedCount,
+    e=>keep({p:embed(e.p),x:embed(e.x),y:embed(e.y),d:embed(e.d)}),null,true);
   const offRecords=all.size;
   const mono=(n,j)=>shift([root(j)],n);
   let axialRecords=0;
@@ -29,7 +28,7 @@ function jointSix(chart){
   for(let a=0;a<=degree;a++)for(let j=0;j<h;j++){
     const paired=sites.reduce((n,[x,y],i)=>n+sites.slice(i+1).filter(([u,v])=>x+u===a&&(y+v)%h===j).length,0);
     if(paired&&sites.length-paired<2+(8-chart.classes)){exceptionalAxes.push({axis:a,phase:j});continue;}
-    const v=axialCircleFamily(h,k,miss,a,j,h===1?rationalCircleField(2):ring,6,true);if(!v)continue;
+    const v=axialCircleFamily(h,k,miss,a,j,h===1?rationalCircleField(2):ring,pinnedCount,true);if(!v)continue;
     for(const rec of v.records){axialRecords++;const N=parse(rec.n),D=parse(rec.d);
       keep({p:rec.p,x:pack(times(N,mono(degree+a,j))),y:pack(times(N,mono(degree-a,-j))),d:pack(shift(D,degree))});
     }
@@ -54,12 +53,15 @@ function jointSix(chart){
     allAtoms.push({polynomial:pack(P),sites:points.map(({x,y,d})=>({x,y,d}))});
   }
   for(const atom of rootAtoms(ring,rows.map(r=>r.p)))visit(atom);
-  const end=extendRootAtoms({h,k,miss,pinnedCount:6,orderCap:16-4*exceptionalAxes.length,a:allAtoms},ring);
+  const end=extendRootAtoms({h,k,miss,pinnedCount,orderCap:16-4*exceptionalAxes.length,a:allAtoms},ring);
   return {h,k,miss,offPolynomials:off.polynomials.length,offRecords,axialRecords,atoms:allAtoms.length,terminal:end.length,
-    classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(7+generic.length,...end.map(r=>r.maximum)),
+    classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(pinnedCount+1+generic.length,...end.map(r=>r.maximum)),
     ...(generic.length?{genericSites:generic.length}:{}),
-    ...(exceptionalAxes.length?{exceptionalAxes,orderBoundWithFourCollinear:Math.max(7+generic.length,...end.map(r=>r.maximum))+4*exceptionalAxes.length}:{})};
+    ...(exceptionalAxes.length?{exceptionalAxes,orderBoundWithFourCollinear:Math.max(pinnedCount+1+generic.length,...end.map(r=>r.maximum))+4*exceptionalAxes.length}:{})};
 }
+module.exports={jointSix};
+if(require.main===module){
 const cutoff=process.argv.includes("--seven-cutoff")?"7":process.argv.includes("--six-cutoff")?"6":null;
 const charts=cutoff?require("./six-circular-smaller-palettes.json")[cutoff].charts.continuous:require("./six-circular-angular-sections.json").charts.continuous;
 for(const v of process.argv.slice(2).filter(x=>x!=="--precheck"&&x!=="--six-cutoff"&&x!=="--seven-cutoff")){const i=Number(v);if(!Number.isInteger(i)||!charts[i]||charts[i].classes<6)throw Error("expected a six/seven/eight-chord chart index");console.log(JSON.stringify({index:i,...jointSix(charts[i])}));}
+}
