@@ -108,7 +108,7 @@ theorem middle_is_leaf (S : Finset Plane) {u b a c e f : Plane} {d D : ℝ}
         ((dist_comm u e).trans heu) ((dist_comm u f).trans hfu) re rf hef
       exact (not_lt_of_ge (mul_nonneg hbe.le hbf.le)) h
   · intro hw
-    obtain rfl := Finset.mem_singleton.mp hw
+    rw [Finset.mem_singleton.mp hw]
     exact Finset.mem_filter.mpr ⟨hu, (dist_comm u b).trans hbu⟩
 
 #print axioms Erdos132.FiveOuterFan.middle_is_leaf

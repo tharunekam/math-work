@@ -1,6 +1,6 @@
 module
 public import Mathlib.GroupTheory.Index
-public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.Prod
 public section
 
@@ -59,10 +59,12 @@ theorem mixed_cover {G F ι κ : Type*} [AddGroup G] [AddGroup F] [Fintype G] [F
     q^2*m ≤ q^2*((∑ i ∈ I, (Z₁ i).card)+(∑ j ∈ J, (Z₂ j).card)) :=
       Nat.mul_le_mul_left _ nodes
     _ = (∑ i ∈ I, q^2*(Z₁ i).card)+(∑ j ∈ J, q^2*(Z₂ j).card) := by
-      rw [Nat.mul_add,mul_sum,mul_sum]
+      rw [Nat.mul_add,Finset.mul_sum,Finset.mul_sum]
     _ = (∑ _i ∈ I, q*m)+(∑ _j ∈ J, m) :=
       congrArg₂ (fun x y : ℕ => x+y) (sum_congr rfl h₁) (sum_congr rfl h₂)
-    _ = (q*I.card+J.card)*m := by simp [Nat.add_mul,Nat.mul_comm,Nat.mul_left_comm,Nat.mul_assoc]
+    _ = (q*I.card+J.card)*m := by
+      rw [sum_const,sum_const,nsmul_eq_mul,nsmul_eq_mul,Nat.add_mul]
+      ac_rfl
   exact Nat.le_of_mul_le_mul_right total (Fintype.card_pos (α := G))
 
 end Erdos132.AffineFiberCover

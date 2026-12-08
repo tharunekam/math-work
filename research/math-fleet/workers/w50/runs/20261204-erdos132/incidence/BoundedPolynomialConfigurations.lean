@@ -15,7 +15,7 @@ private theorem nonzero_reduction {m p : ℕ} (f : MvPolynomial (Fin m) ℤ) (no
   apply nonzero
   ext s
   have hcast : ((MvPolynomial.coeff s f : ℤ) : ZMod p) = 0 := by
-    simpa only [MvPolynomial.coeff_map,MvPolynomial.coeff_zero]
+    simpa only [MvPolynomial.coeff_map,MvPolynomial.coeff_zero,Int.coe_castRingHom]
       using congrArg (MvPolynomial.coeff s) vanishes
   have div := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hcast
   have h := Int.eq_zero_of_dvd_of_natAbs_lt_natAbs div (by simpa using small s)
@@ -48,7 +48,7 @@ theorem eventually_many_rare (b H r : ℕ) :
     exact isUnit_neg_one
   obtain ⟨p,hp,prime,hres⟩ := Nat.forall_exists_prime_gt_and_eq_mod unit
     (max H (max b (2*b*r)))
-  letI : Fact p.Prime := ⟨prime⟩
+  let : Fact p.Prime := ⟨prime⟩
   have inert : p % 4 = 3 := calc
     p % 4 = (p : ZMod 4).val := (ZMod.val_natCast 4 p).symm
     _ = (3 : ZMod 4).val := congrArg ZMod.val hres

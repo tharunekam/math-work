@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Convex.StrictConvexBetween
 import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Convex
 import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic.Linarith
 
@@ -16,7 +17,7 @@ theorem cross_sum {a b c e z : Plane} (ac : Wbtw ℝ a z c) (be : Wbtw ℝ b z e
   have triangle := dist_triangle c z e
   rw [dist_comm z b] at strict
   rw [dist_comm c z] at triangle
-  linarith only [strict, triangle, ac.dist_add_dist, be.dist_add_dist]
+  linarith only [strict, triangle, dist_add_dist_eq_iff.mpr ac, dist_add_dist_eq_iff.mpr be]
 
 /-- In a rank-one distance graph, a blue side opposite a red side forces both
 diagonals of a properly crossing quadrilateral to be red. -/

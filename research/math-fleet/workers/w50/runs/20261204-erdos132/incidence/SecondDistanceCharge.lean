@@ -26,7 +26,7 @@ theorem outer_count {α : Type*} (S : Finset α) (outer inner sent received : α
     exact at_vertex a b c d e f g
   have summed := Finset.sum_le_sum localBound
   simp only [Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
-    smul_eq_mul] at summed
+    nsmul_eq_mul] at summed
   rw [balance, Nat.mul_comm S.card 6] at summed
   omega
 
