@@ -47,7 +47,10 @@ theorem obstruction_to_three_squared_indices {p q r a b c i j k : Nat}
     i=j ∨ i=k ∨ j=k := by
   have f : ∀ {p s t}, Eligible 136931 p s t → t=2 ∨ t=10 := by
     intro p s t h
-    rcases (exact_fiber_136931 p s t).mp h with h|h|h <;> omega
+    rcases (exact_fiber_136931 p s t).mp h with h|h|h
+    · exact Or.inl h.2.2
+    · exact Or.inr h.2.2
+    · exact Or.inl h.2.2
   rcases f x with h|h <;> rcases f y with h'|h' <;> rcases f z with h''|h'' <;> omega
 
 #print axioms exact_fiber_136931
