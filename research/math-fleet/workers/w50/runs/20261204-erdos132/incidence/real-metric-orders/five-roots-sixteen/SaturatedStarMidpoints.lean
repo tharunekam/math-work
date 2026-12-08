@@ -16,7 +16,7 @@ private theorem antipode_dist (p : Point) : squareDist (turn p) p=4*normSq p := 
   dsimp [normSq,turn,squareDist]
   ring
 
-private theorem swap_facing {k : ℕ} {u m : Fin k→Point} (U : Facing u m)
+theorem swap_facing {k : ℕ} {u m : Fin k→Point} (U : Facing u m)
     (mi : Function.Injective m) (edge : ∀i,squareDist (u i) (m i)=1)
     (cap : ∀i j,squareDist (u i) (m j)≤1) :
     Facing (fun i=>turn (m i)) (fun i=>turn (u i)) := by
