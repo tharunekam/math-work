@@ -43,7 +43,7 @@ const fs=require("node:fs"),P=require("node:path"),base=__dirname;
 const read=p=>JSON.parse(fs.readFileSync(P.join(base,p),"utf8"));
 const parts=n=>Array.from({length:n},(_,i)=>String(i).padStart(2,"0"));
 const list=read("shifts.json"),records=parts(12).flatMap(k=>read("records-"+k+".json"));
-const fact=new Map(parts(12).flatMap(k=>read("composites/factors-"+k+".json")));
+const fact=new Map(read("composites/manifest.json").files.flatMap(k=>read("composites/"+k)));
 const established=parts(10).flatMap(k=>read("../one-million/witnesses-"+k+".json")).filter(r=>!r[1]).map(r=>r[0]);
 if(established.join()!==records.map(x=>x[0]).join())throw Error("original root list");
 let fib=[0,1];while(fib.at(-1)<5e12)fib.push(fib.at(-1)+fib.at(-2));const shifts=new Map;
