@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: w50-f49-nineteen-radon
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -59,7 +59,7 @@ jobs:
             cat "$file.log"
           done
           test "$status" = 0
-          test "$(grep -c 'depends on axioms\|does not depend on any axioms' NineteenRadon.log)" = 6
+          test "$(grep -c 'depends on axioms\|does not depend on any axioms' NineteenRadon.log)" = 8
           if grep -E 'sorryAx|Lean.ofReduceBool|warning:' NineteenRadon.log; then exit 1; fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

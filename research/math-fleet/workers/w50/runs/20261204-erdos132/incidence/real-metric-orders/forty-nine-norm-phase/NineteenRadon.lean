@@ -259,4 +259,37 @@ theorem physical_orbit1 (p q : Site → ℝ) (inj : Function.Injective (fun j =>
 
 #print axioms physical_orbit1
 
+namespace Reconstruction
+open scoped BigOperators
+abbrev Digit := Fin 49
+abbrev Direction := Fin 8
+def normals : List Nat := [1,7,16,19,10,11,22,27]
+def project (u : Direction) (z : Digit) : Nat :=
+  let v := normals.getD u.val 0
+  ((v % 7)*(z.val % 7) + (v / 7)*(z.val / 7)) % 7
+def lineCount (S : Finset Digit) (u : Direction) (z : Digit) : ℕ :=
+  ∑ x ∈ S, if project u x = project u z then 1 else 0
+
+theorem common_line_count : ∀ x z : Digit,
+    (∑ u : Direction, if project u x = project u z then (1:ℕ) else 0) =
+      1 + (if x = z then 7 else 0) := by decide +kernel
+
+/-- The eight integer line projections recover membership of every digit. -/
+theorem inversion (S : Finset Digit) (z : Digit) :
+    (∑ u : Direction, lineCount S u z) =
+      S.card + (if z ∈ S then 7 else 0) := by
+  classical
+  calc
+    _ = ∑ x ∈ S, ∑ u : Direction, if project u x = project u z then (1:ℕ) else 0 := by
+      unfold lineCount
+      exact Finset.sum_comm
+    _ = ∑ x ∈ S, (1 + (if x = z then 7 else 0)) := by simp only [common_line_count]
+    _ = _ := by
+      rw [Finset.sum_add_distrib]
+      simp
+
+#print axioms common_line_count
+#print axioms inversion
+end Reconstruction
+
 end Erdos132.F49NineteenRadon
