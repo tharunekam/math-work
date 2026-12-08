@@ -1,0 +1,26 @@
+name: Bound the unrestricted Jacobsthal maximum at rank 44
+on:
+  push:
+    branches: [research/math-fleet/w388]
+    paths:
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/unrestricted-rank44/**'
+      - '.github/workflows/w388-unrestricted-rank44.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    env:
+      OMP_NUM_THREADS: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Search and validate the rank-44 interval
+        working-directory: research/math-fleet/workers/w388/verification/wheel-gap-census/unrestricted-rank44/
+        run: python3 bracket.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unrestricted-rank44-${{ github.run_id }}
+          path: ${{ runner.temp }}/rank44/
