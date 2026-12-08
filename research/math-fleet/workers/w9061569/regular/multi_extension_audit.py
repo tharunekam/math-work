@@ -130,5 +130,4 @@ def main():
     out={'atlas_graphs_considered':n_atlas,'atlas_qualifying_graphs':len(small),'controls':controls,'totals':{k:sum(a[k] for a in small+controls) for k in fields},'all_passed':True}
     print(json.dumps(out,indent=2,sort_keys=True))
 
-
 if __name__=='__main__':main()
