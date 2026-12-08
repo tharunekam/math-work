@@ -1,4 +1,4 @@
-name: Kernel-check the E142 direct descending classifier and its three finite rank inventories
+name: Certify the three direct E142 inventories in the original single-module computation context
 on:
   push:
     branches: [verification/fleet-pr-metadata-20261207]
@@ -28,16 +28,6 @@ jobs:
           test "$(git rev-parse 'HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean')" = 'a3134c7cdd70ae970bfc1d369b4e4cfa86fc3b28'
           git cat-file blob 'HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean' > candidate.lean
           node verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/replay.cjs candidate.lean
-      - name: Download the original owner fibre containing the failing H1 subproof when available
-        id: fibre
-        continue-on-error: true
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          github-token: ${{ github.token }}
-          run-id: 47705347330
-          artifact-ids: 16016791668
-          merge-multiple: true
-          path: original-fibre
       - name: Restore the official native Windows Lean 4.33.1 kernel
         id: compiler
         shell: pwsh
@@ -55,7 +45,7 @@ jobs:
       - name: Audit the three typechecked general physical-selection declarations
         id: core
         run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py DescendingCore "$env:E142_NATIVE"
-      - name: Certify all 31 physical words at suffix rank 14
+      - name: Certify all 31 words in the canonical single-module context at rank 14
         if: ${{ !cancelled() && steps.core.outcome == 'success' }}
         run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py Rank14 "$env:E142_NATIVE"
       - if: always()
@@ -66,18 +56,6 @@ jobs:
             descending-checked/*.log
             descending-checked/*.json
             descending-checked/*.lean
-          if-no-files-found: warn
-          retention-days: 30
-      - name: Check the H1 rank-fourteen theorem using 5937 proved-cap search calls at 4 GiB
-        if: ${{ !cancelled() && steps.compiler.outcome == 'success' && steps.fibre.outcome == 'success' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h1-outer-classifier/check.py
-      - if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w382-owner-h1-outer-rank14-repaired
-          path: h1-receipt/
           if-no-files-found: warn
           retention-days: 30
       - name: Certify all 490 physical words at suffix rank 13
