@@ -1,0 +1,12 @@
+'use strict';
+const {modelZeroPencil}=require('./high-model-zero/pencil.js');
+const {onlyNondegenerate,commonProjection}=require('./six-higher-model-three-step-projection.js');
+function threeFixedSpokes(){const H=[[2,0],[0,2],[1,1],[1,-1]],K=modelZeroPencil({H}),{m,D,one,add,sub,mul,mon}=K,twice=x=>add(x,x),sq=x=>mul(x,x),I=sub(m(1,0),m(-1,0)),J=sub(m(0,1),m(0,-1)),L=sub(add(m(0,1),m(0,-1)),add(m(1,0),m(-1,0))),den=twice(mul(I,L)),den2=sq(den),pins=[[1,0],[-1,0],[0,1],[0,-1]],two=twice(one),records=[];
+ for(let a=0;a<4;a++)for(let b=0;b<4;b++)if(a!==b)for(let c=0;c<4;c++)records.push({word:[a,b,c]});
+ function build([a,b,c]){const d=sub(D[a],D[b]),z=sub(mul(J,d),mul(I,sub(twice(D[c]),add(D[a],D[b])))),E=add(z,mul(d,L)),F=sub(z,mul(d,L)),main=add(mon(E,-1,0),mon(F,1,0)),EF=mul(E,F),r=sub(add(mul(den2,sub(one,D[a])),EF),mul(den,main)),off=sub(EF,den2),missing=sub(main,add(mon(E,0,1),mon(F,0,-1))),C1=sub(mul(sub(two,D[a]),den),missing),forbidden=[den,...D.map(h=>add(mul(sub(D[a],h),den),missing))],options=[];
+ const lines=D.map(h=>[F,E,add(mul(sub(D[a],h),den),main)]);for(const [x,y] of pins)lines.push([sub(F,mon(den,-x,-y)),sub(E,mon(den,x,y)),add(mul(sub(D[a],two),den),main)]);
+ for(const [x,y] of pins)for(const [A,B,C] of lines){const dc=mul(den,C),u=sub(mul(C1,B),mon(dc,x,y)),v=sub(mon(dc,-x,-y),mul(A,C1)),d=sub(mon(B,-x,-y),mon(A,x,y));options.push(sub(mul(u,v),mul(den2,sq(d))));}return {r,off,central:one,forbidden,options:[options]};}
+ return {K,build,records};}
+function project(B,id){const w=B.records[id].word,z=B.build(w),K=B.K,ex=[z.off,...z.forbidden,...K.D];for(let i=0;i<4;i++)for(let j=0;j<i;j++)ex.push(K.sub(K.D[i],K.D[j]));if(ex.some(p=>!p.size))return {id,word:w,cosinePolynomials:[]};if(!z.r.size)return {id,word:w,wild:true};const input=onlyNondegenerate(K.rect(z.r),ex.map(K.rect));if(!input.length)return {id,word:w,cosinePolynomials:[]};const out=commonProjection(input,z.options.filter(g=>g.every(t=>t.size)).map(g=>g.map(K.rect)),[1,2],true);return out===null?{id,word:w,wild:true}:{id,word:w,cosinePolynomials:out};}
+module.exports={threeFixedSpokes,project};
+if(require.main===module){const B=threeFixedSpokes();console.log(JSON.stringify(project(B,Number(process.argv[2]))));}
