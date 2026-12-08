@@ -41,16 +41,33 @@ theorem power_eval (n : ℕ) (s : ℂ) (hs : s^4-s^2+1=0) : eval (power n) s = s
   | zero => simp [power,one,eval]
   | succ n ih => rw [power,mul_eval _ _ _ hs,ih,pow_succ]; simp [gen,eval]
 
+/-- A full turn in the cyclotomic basis, indexed modulo twelve. -/
+def residue : Fin 12 → Coeff :=
+  ![⟨1, 0, 0, 0⟩, ⟨0, 1, 0, 0⟩, ⟨0, 0, 1, 0⟩,
+    ⟨0, 0, 0, 1⟩, ⟨-1, 0, 1, 0⟩, ⟨0, -1, 0, 1⟩,
+    ⟨-1, 0, 0, 0⟩, ⟨0, -1, 0, 0⟩, ⟨0, 0, -1, 0⟩,
+    ⟨0, 0, 0, -1⟩, ⟨1, 0, -1, 0⟩, ⟨0, 1, 0, -1⟩]
+
+private theorem residue_step : ∀ i : Fin 12, mul (residue i) gen = residue (i + 1) := by
+  decide
+
+theorem power_residue (n : ℕ) : power n = residue (n : Fin 12) := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simpa only [power, ih, Nat.cast_succ] using residue_step (n : Fin 12)
+
 def difference (k a u : ℕ) : Coeff := sub (add (power u) (power (k*u))) (power (a*u))
 
 def product (k a : ℕ) : Coeff :=
   mul (mul (difference k a 1) (difference k a 5))
       (mul (difference k a 7) (difference k a 11))
 
-set_option maxRecDepth 10000 in
-set_option maxHeartbeats 1600000 in
+set_option maxRecDepth 4096 in
 theorem four_norms : product 5 0 = ⟨4,0,0,0⟩ ∧ product 6 2 = ⟨4,0,0,0⟩ ∧
-    product 8 0 = ⟨4,0,0,0⟩ ∧ product 9 2 = ⟨4,0,0,0⟩ := by decide
+    product 8 0 = ⟨4,0,0,0⟩ ∧ product 9 2 = ⟨4,0,0,0⟩ := by
+  simp only [product, difference, power_residue]
+  decide
 
 def near (i j : Fin 12) : Bool :=
   let g := i-j
@@ -69,6 +86,7 @@ theorem no_four : ∀ i j k : Fin 12, near 0 i → near 0 j → near 0 k →
 
 #print axioms mul_eval
 #print axioms power_eval
+#print axioms power_residue
 #print axioms four_norms
 #print axioms three_slots
 #print axioms no_four
