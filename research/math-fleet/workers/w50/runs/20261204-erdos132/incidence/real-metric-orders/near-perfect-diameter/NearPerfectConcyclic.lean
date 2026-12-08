@@ -36,9 +36,9 @@ theorem uncovered_is_center {S T : Finset Plane} {D R : ℝ} {O : Plane}
   change 2*B.card<T.card at many
   omega
 
-/-- If a circle contains all 2m matched sites and there are m−1 short
-    distances, at most two outside sites cannot sustain a one-rare configuration. -/
-theorem concyclic_short_budget (S : Finset Plane) (m : ℕ) (many : 5≤m) (cover : S.card≤2*m+2)
+/-- If all 2m matched sites are concyclic and occupy the minimal spectrum, fewer
+    than m−1 external sites cannot sustain a configuration with only one rare hue. -/
+theorem concyclic_short_budget_of_few_outside (S : Finset Plane) (m : ℕ) (many : 5≤m) (cover : S.card+1<3*m)
     (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
     (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
     (upper : ∀ p∈S, ∀ q∈S, dist p q≤D) (O : Plane) (R : ℝ)
@@ -77,15 +77,15 @@ theorem concyclic_short_budget (S : Finset Plane) (m : ℕ) (many : 5≤m) (cove
     exact ⟨v,Finset.mem_erase.mpr ⟨nv,vs⟩,edge⟩
   have xdiff : X∈S\T := Finset.mem_sdiff.mpr ⟨xS,xT⟩
   let W := (S\T).erase X
-  have fewLeft : W.card≤1 := by
+  have fewLeft : W.card+1<B.card := by
     dsimp [W]
-    rw [Finset.card_erase_of_mem xdiff,Finset.card_sdiff_of_subset sub,tsize]
+    rw [Finset.card_erase_of_mem xdiff,Finset.card_sdiff_of_subset sub,tsize,bsize]
     omega
   let F := insert R (W.image (fun p => dist p X))
-  have fewSpokes : F.card≤2 := by
+  have fewSpokes : F.card<B.card := by
     have ins := Finset.card_insert_le R (W.image (fun p => dist p X))
     have im : (W.image (fun p => dist p X)).card≤W.card := Finset.card_image_le
-    change (insert R (W.image (fun p => dist p X))).card≤2
+    change (insert R (W.image (fun p => dist p X))).card<B.card
     omega
   have alt : ∃ c∈B, c∉F := by
     by_contra! every
@@ -118,6 +118,16 @@ theorem concyclic_short_budget (S : Finset Plane) (m : ℕ) (many : 5≤m) (cove
     Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges S D dp upper)⟩
   exact cd ((Finset.card_le_one.mp scarce) c rc D rd)
 
+/-- If a circle contains all 2m matched sites and there are m−1 short
+    distances, at most two outside sites cannot sustain a one-rare configuration. -/
+theorem concyclic_short_budget (S : Finset Plane) (m : ℕ) (many : 5≤m) (cover : S.card≤2*m+2)
+    (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D) (O : Plane) (R : ℝ)
+    (circle : ∀ p∈ends a, dist p O=R) (budget : ((spectrum S).erase D).card=m-1)
+    (scarce : (rareDistances S).card≤1) : False :=
+  concyclic_short_budget_of_few_outside S m many (by omega) D a inside pairs upper O R circle budget scarce
+
 /-- Two unmatched sites force the canonical rare-distance conclusion if the
     matched endpoints are concyclic. No other diameter edges are restricted. -/
 theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m) (size : S.card=2*m+2)
@@ -144,6 +154,7 @@ theorem two_unmatched_concyclic (S : Finset Plane) (m : ℕ) (size : S.card=2*m+
 
 end Erdos132.NearPerfectMatching
 #print axioms Erdos132.NearPerfectMatching.uncovered_is_center
+#print axioms Erdos132.NearPerfectMatching.concyclic_short_budget_of_few_outside
 #print axioms Erdos132.NearPerfectMatching.concyclic_short_budget
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_concyclic_large
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_concyclic
