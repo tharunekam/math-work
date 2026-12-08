@@ -33,6 +33,7 @@ ds={
     "SixColourWords":[], "TwelveHexagramLookup":["SixColourWords"],
     "ThirteenCutCore":[], "RhombusPolarization":["ThirteenCutCore"],
     "TwelveHexagramPalette":["RhombusPolarization"], "PlanarGram":[],
+    "NonlinearSmallGrams":["PlanarGram"],
     "FixedSixPaletteCensus":[], "FixedSixPalettePhysical":["FixedSixPaletteCensus","PlanarGram"],
 }
 record={"lean":version,"mathlib":mathlib,"formal":formal,"worker_head":git(packet,"rev-parse","HEAD"),"modules":{}}
