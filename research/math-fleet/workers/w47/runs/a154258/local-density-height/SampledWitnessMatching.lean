@@ -21,7 +21,7 @@ theorem occupied_rows {τ σ : Type*} [DecidableEq σ] (T : Finset τ) (ordinary
     Finset.card_eq_sum_card_image ordinary T
   have energy : (∑ s ∈ T.image ordinary, (degree s)^2) = T.card + collisions T ordinary := by
     simp_rw [sq_as_degree]
-    rw [Finset.sum_add_distrib, ← mass] <;> rfl
+    rw [Finset.sum_add_distrib, ← mass]
   have c := Finset.sum_mul_sq_le_sq_mul_sq (T.image ordinary) (fun _ => (1:ℕ)) degree
   simpa [← mass, energy] using c
 
@@ -54,5 +54,24 @@ theorem sampled_matching {τ σ : Type*} [DecidableEq σ] (T : Finset τ) (ordin
       rw [Finset.card_image_of_injective _ inj, Finset.card_attach]
     rw [size]
     exact occupied_rows T ordinary
+
+/-- A finite incidence budget converts many occupied squared indices into a matching. -/
+theorem matching_of_budget {τ σ : Type*} [DecidableEq σ] (T : Finset τ) (ordinary : τ → σ)
+    (k b : ℕ) (occupied : k ≤ T.card) (budget : T.card + collisions T ordinary ≤ b) :
+    ∃ M : Finset τ, M ⊆ T ∧ Set.InjOn ordinary (M : Set τ) ∧ k^2 ≤ M.card * b := by
+  obtain ⟨M, hMT, hI, hsize⟩ := sampled_matching T ordinary
+  refine ⟨M, hMT, hI, ?_⟩
+  calc
+    k^2 ≤ T.card^2 := Nat.pow_le_pow_left occupied 2
+    _ ≤ M.card * (T.card + collisions T ordinary) := hsize
+    _ ≤ M.card * b := Nat.mul_le_mul_left _ budget
+
+/-- Normalized second moments of two finite lists bound their mixed sum. -/
+theorem cross_sum_bound {ι : Type*} (S : Finset ι) (a b : ι → ℚ) (A B : ℚ)
+    (ha : (∑ i ∈ S, (a i)^2) ≤ A) (hb : (∑ i ∈ S, (b i)^2) ≤ B) :
+    (∑ i ∈ S, a i * b i)^2 ≤ A*B := by
+  have h0 : 0 ≤ ∑ i ∈ S, (a i)^2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have h1 : 0 ≤ ∑ i ∈ S, (b i)^2 := Finset.sum_nonneg fun _ _ => sq_nonneg _
+  exact (Finset.sum_mul_sq_le_sq_mul_sq S a b).trans (mul_le_mul ha hb h1 (h0.trans ha))
 
 end A154258.SampledWitnesses
