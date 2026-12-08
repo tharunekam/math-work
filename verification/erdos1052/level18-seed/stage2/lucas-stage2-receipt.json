@@ -24,5 +24,18 @@
     "stdout": "trace_mod_1000000007=360706173 B1=4096 B2=16384 stride=210 batch=64\nbatch=1 differences=64 gcd=1\nbatch=2 differences=64 gcd=1\nbatch=3 differences=64 gcd=1\nbatch=4 differences=64 gcd=1\nbatch=5 differences=64 gcd=1\nbatch=6 differences=64 gcd=1\nbatch=7 differences=64 gcd=1\nbatch=8 differences=64 gcd=1\nbatch=9 differences=64 gcd=1\nbatch=10 differences=64 gcd=1\nbatch=11 differences=64 gcd=1\nbatch=12 differences=64 gcd=1\nbatch=13 differences=64 gcd=1\nbatch=14 differences=64 gcd=1\nbatch=15 differences=64 gcd=1\nbatch=16 differences=54 gcd=1\nprimes=1336 differences=1014 batches=16 nonunit_intersections=0\n",
     "stderr": "",
     "elapsed_seconds": 27.99
+  },
+  "independent_full_replay": {
+    "source": "lucas-stage2-direct.cpp",
+    "source_sha256": "ebd293d14ec6daffb0352b5a893e8049c2d3f0a67bb6f4a9658fe6e5ff6a4da0",
+    "build": {
+      "command": "c++ -O3 -std=c++17 -Wall -Wextra -Werror lucas-stage2-direct.cpp -lgmpxx -lgmp -o lucas-stage2-direct",
+      "exit_code": 0
+    },
+    "command": "./lucas-stage2-direct lucas4096.hex",
+    "exit_code": 0,
+    "method": "Iterate V_0=2, V_1=x, V_(k+1)=x V_k−V_(k−1) modulo N through 16381, enumerating prime k independently by trial division. The 21 direct batch gcds all equal one.",
+    "stdout": "checked=64 last_prime=4649 gcd=1\nchecked=128 last_prime=5197 gcd=1\nchecked=192 last_prime=5743 gcd=1\nchecked=256 last_prime=6301 gcd=1\nchecked=320 last_prime=6869 gcd=1\nchecked=384 last_prime=7487 gcd=1\nchecked=448 last_prime=8053 gcd=1\nchecked=512 last_prime=8641 gcd=1\nchecked=576 last_prime=9199 gcd=1\nchecked=640 last_prime=9767 gcd=1\nchecked=704 last_prime=10333 gcd=1\nchecked=768 last_prime=10973 gcd=1\nchecked=832 last_prime=11597 gcd=1\nchecked=896 last_prime=12211 gcd=1\nchecked=960 last_prime=12781 gcd=1\nchecked=1024 last_prime=13397 gcd=1\nchecked=1088 last_prime=13999 gcd=1\nchecked=1152 last_prime=14653 gcd=1\nchecked=1216 last_prime=15259 gcd=1\nchecked=1280 last_prime=15803 gcd=1\nchecked=1336 last_prime=16381 gcd=1\n",
+    "stderr": ""
   }
 }

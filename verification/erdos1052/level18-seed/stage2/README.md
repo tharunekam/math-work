@@ -37,13 +37,13 @@ The pure cofactor $N$ has a prime divisor $p$ with $v_2(p-1)=19$. Indeed every p
 
 In the quadratic extension of the field of $p$ elements, let $\alpha=(51+7\sqrt{53})/2$. Its norm is $(51^2-49\cdot53)/4=1$. Frobenius sends $\sqrt{53}$ to $-\sqrt{53}$, so $\alpha^p=\alpha^{-1}$ and $\alpha^{p+1}=1$. For the Lucas sequence with trace 51 and norm one, $V_j=\alpha^j+\alpha^{-j}$ in this field. Hence any multiple $M$ of $p+1$ satisfies $p\mid V_M-2$. [Williams' factorization method](https://mathworld.wolfram.com/WilliamspPlus1FactorizationMethod.html)
 
-Put $L=\operatorname{lcm}(1,\ldots,4096)$. The full-modulus native stage I gives $\gcd(V_L-2,N)=1$. The second stage tests every prime $4096<\ell\le 16384$. With stride 210, 1,336 primes require 1,014 distinct trace differences across 16 batches. Every batch gcd was 1. The identity behind a difference is
+Put $L=\operatorname{lcm}(1,\ldots,4096)$. The full-modulus native stage I gives $\gcd(V_L-2,N)=1$. The second stage tests every prime $4096<\ell\le 16384$. With stride 210, 1,336 primes require 1,014 distinct trace differences across 16 batches. Every batch gcd was 1. A separate program evaluated the original linear recurrence through index 16,381 and independently tested every prime index by trial division. Its 21 batch gcds were also 1. The identity behind a difference is
 
 $$
 (V_m-V_j)^2=(V_{m+j}-2)(V_{m-j}-2).
 $$
 
-Using $V_k(V_L(51))=V_{kL}(51)$, this excludes $p+1\mid L\ell$ for every tested $\ell$. [Stage I and controls](lucas-plus-receipt.json) · [Stage II source](lucas-stage2.cpp) · [Stage II receipt](lucas-stage2-receipt.json) · [Kernel proof of the trace identity](LucasStageTwoIdentity.lean)
+Using $V_k(V_L(51))=V_{kL}(51)$, this excludes $p+1\mid L\ell$ for every tested $\ell$. [Stage I and controls](lucas-plus-receipt.json) · [Stage II source](lucas-stage2.cpp) · [Independent linear replay](lucas-stage2-direct.cpp) · [Stage II receipt](lucas-stage2-receipt.json) · [Kernel proof of the trace identity](LucasStageTwoIdentity.lean)
 
 Under the unitary-perfect hypotheses, $p$ is ordinary and $p+1$ divides $2n$. Also $v_2(p+1)=1$ and $53\nmid p+1$. Thus $p+1$ is squarefree. If all its prime divisors were at most 4,096 it would divide $L$. If just one prime $\ell$ exceeded 4,096 and that prime were at most 16,384, it would divide $L\ell$. Consequently this particular seed supplies **an ordinary prime above 16,384, or at least two distinct ordinary primes above 4,096**. This statement identifies sizes of prime factors of $p+1$; the value of $p$ remains unknown. [Squarefree product argument](SmoothChildAlternative.lean) · [Kernel receipt](smooth-child-receipt.json)
 
