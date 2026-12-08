@@ -57,7 +57,9 @@ function classify(U,w,t,initialRare){
   let opposite=0;for(let u=0;u<ls.length;u++)for(let v=0;v<u;v++)if(negAt(U[i],U[ls[u]])===U[ls[v]])opposite+=w[ls[u]]*w[ls[v]];
   star[h]+=biclique(w[i],m,two(m)+opposite,(opposite?2:1)*two(w[i]));
  }
- let rare=initialRare;
+ // The maximum actual within-digit length is a rare local diameter in every contributing digit.
+ const innerRare=Math.max(initialRare,Number(w.some(m=>m>1)));
+ let rare=innerRare;
  for(let h=1;h<5;h++)if(W[h]){
   const M=Math.min(maxPair[h],Math.floor(star[h]/2));
   const k=Math.max(lo[h],Math.ceil(W[h]/M));
@@ -65,7 +67,7 @@ function classify(U,w,t,initialRare){
  }
  if(rare>=2)return true;
  const dir=V.slice(1).filter(v=>{const x=v%5,y=v/5|0;return x===1||(!x&&y===1);});
- for(const rareBank of (initialRare?[0]:[0,1,2,3,4])){
+ for(const rareBank of (innerRare?[0]:[0,1,2,3,4])){
   if(rareBank&&!W[rareBank])continue;
   const Q=W.map((e,h)=>h===rareBank?1+Math.floor((e-1)/(n+1)):Math.floor(e/(n+1)));
   if(Q.some((q,h)=>q<lo[h]))continue;
