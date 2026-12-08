@@ -58,7 +58,7 @@ theorem OriginalQuarticGridTree.terminal_normalized_fibers {p : ℕ} [Fact p.Pri
       (0≤x ∧ x<(K₂:ℤ)) ∧ y.val<K₁ ∧ low≤(z.val:ℤ) ∧ (z.val:ℤ)≤high := by
   classical
   letI : Fact D.child.Prime := ⟨D.prime⟩
-  intro A K₁ K₂ t₂ t₁ y z levels
+  intro A _inst K₁ K₂ t₂ t₁ y z levels
   change (∃! ns, ns∈physicalLiftCandidates levels.length ∧ NormalizedPhysicalWord levels x low high ns) ↔ _
   rw [unique_normalized_candidate_iff]
   have inner : (A.innerPhysicalLevel j).cyclic x=(y.val:ℤ) := original_level_cyclic_value _ _ _ _ _
