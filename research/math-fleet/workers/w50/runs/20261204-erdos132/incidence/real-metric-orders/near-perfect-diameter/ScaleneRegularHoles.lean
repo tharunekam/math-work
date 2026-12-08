@@ -33,7 +33,9 @@ theorem scalene_holes_exclude_observer (c b : ℂ) (hb : b≠0)
       exact mem_map.mpr ⟨i,mem_filter.mpr ⟨mem_univ _,fun eq=>yt (iy ▸ eq)⟩,iy⟩
   have nP : P.card=15 := Erdos132.RegularRingCoordinates.polygon_card _ _ _ _
   have size : H.card=3 := by
-    rw [←card_map (f:=f),physical,card_sdiff_of_subset grid,nP,nT]
+    have count := congrArg Finset.card physical
+    rw [card_map,card_sdiff_of_subset grid,nP,nT] at count
+    exact count
   have inhabited : T.Nonempty := card_pos.mp (by omega)
   obtain ⟨k,keep⟩ := double_observer_regular_reflection c b hb T grid inhabited x off twins
   let mirror (i : rootsOfUnity 15 ℂ) := k/i
