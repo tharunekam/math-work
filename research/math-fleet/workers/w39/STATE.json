@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261208t1038z",
+  "run_id": "w39-recovery-20261208t2241z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-08T10:53:00Z",
+  "updated_at": "2026-12-08T22:56:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 21,
-  "operations_claim_commit": "e033004e4e47ffb87350f245c7580a47f23c7d86",
+  "operations_generation": 25,
+  "operations_claim_commit": "4b14667fa0fa4e5ae7993e4a3b83ee80bdda947b",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue from generation21-weighted-wheel: strengthen full-inventory wheel bound or pursue structural obstruction and complete counterexample/proof. Do not repeat completed ECPP stitching or already certified finite search. Full target remains open.",
+  "next_action": "Continue from generation25-conditional-wheel: strengthen through more conditioned residue cases or new correlation bounds; pursue exact full proof/counterexample. Do not repeat completed ECPP stitching or finite censuses.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 21 exact weighted wheel obstruction: infinitely many local admissible Catalan rows for odd R with <=18 and even R with <=27 odd prime factors. Full original conjecture remains open.",
+  "research_checkpoint": "Generation 25 conditional wheel: infinitely many local admissible Catalan rows for odd R with <=20 and even R with <=28 odd prime factors. Full root unresolved.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Generation 21 weighted wheel exact arithmetic certificate; written deduction from existing Catalan support results, not Lean or independent analytic review. Previous 14/18 thresholds strengthened to 19/28, and finite A excluded below thresholds.",
+  "theory_checkpoint": "Generation 25 adaptive conditional weight distributions, exact rational certificate and independent direct joint-period arithmetic replay across 23 exhaustive leaves; written deduction, not Lean or independent analytic review.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -1342,5 +1342,30 @@
     "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
     "proposal_blob": "8e5dc60b6c00c18ac97310b96bfc616f4b778f91",
     "method": "Unmodified archived original Python planner on exact reconstructed Git snapshots; stale earlier proposal discarded, fresh hashes matched and guarded update/readback passed."
+  },
+  "recovery_generation25": {
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "artifact": 16226322324,
+    "artifact_sha256": "d80735b5d001203a6dd7044f2a4a7d699e41dccaadf73753dfb4585faf12252e",
+    "expected_head": "40066c20b402b8c8eca3c9faf575916b9b27a780",
+    "expected_blob": "d32fbcd7a29397533d2e9bd53c1840bb0dc76854",
+    "legacy_head": "63d3f59ac103feafde38fedb322f1d92ba9dec4a",
+    "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+    "proposal_blob": "8c52ff818050a5f4d89d7e10acb8620b45414a0c",
+    "claim_commit": "4b14667fa0fa4e5ae7993e4a3b83ee80bdda947b",
+    "method": "Successful hosted planner artifact contained a stale operations snapshot. Reconstructed exact fresh snapshot with six task deltas and matched Git blob; original unmodified Python planner run locally, proposal blob matched, both heads checked, CAS and readback passed."
+  },
+  "generation25_conditional_wheel": {
+    "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/theory/catalan-support/generation25-conditional-wheel",
+    "proof_commit": "07bf6beaf34e3a6440a0415a54323145ff922a61",
+    "certificate_sha256": "f8c2638a62873dc4f777f807cfeb0c9ca9736202a930d585b08b469b77546c06",
+    "odd_R_minimum_odd_primes_if_finite_A": 21,
+    "even_R_minimum_odd_primes_if_finite_A": 29,
+    "exact_bounds": [
+      "4289288/1431573",
+      "1624928417/542074104"
+    ],
+    "cases": 23,
+    "status": "written argument and exact certificate; two integer arithmetic implementations; not Lean or independent analytic review; full target unresolved"
   }
 }
