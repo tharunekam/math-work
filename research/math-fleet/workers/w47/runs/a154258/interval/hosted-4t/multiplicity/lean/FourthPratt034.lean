@@ -1,4 +1,17 @@
+import KernelPratt
+import FourthPratt001
+import FourthPratt005
 import FourthPratt033
+import FourthPratt014
+import FourthPratt003
+import FourthPratt008
+import FourthPratt026
+import FourthPratt010
+import FourthPratt015
+import FourthPratt006
+import FourthPratt022
+import FourthPratt002
+import FourthPratt012
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 200000

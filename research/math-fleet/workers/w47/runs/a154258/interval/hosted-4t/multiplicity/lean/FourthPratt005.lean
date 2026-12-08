@@ -1,3 +1,6 @@
+import KernelPratt
+import FourthPratt001
+import FourthPratt003
 import FourthPratt004
 
 set_option maxHeartbeats 0

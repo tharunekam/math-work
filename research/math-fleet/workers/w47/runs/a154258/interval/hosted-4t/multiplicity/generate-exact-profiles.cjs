@@ -36,6 +36,11 @@ function buildWindowLean(profiles){
     out+="\ntheorem count_distinct : (["+l.join(",")+"] : List ℕ).Nodup ∧ (["+l.join(",")+"] : List ℕ).length="+l.length+" := by decide +kernel\n\n#print axioms exact_profile\n#print axioms count_distinct\nend A154258.FourthWindow."+name+"\n";
     files[name+".lean"]=out;
   }
-  let chunk=[],size=0,previous="KernelPratt",index=0;function flush(){if(!chunk.length)return;const name="FourthPratt"+String(++index).padStart(3,"0");files[name+".lean"]="import "+previous+"\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 200000\nnamespace A154258.FourthWindowPrimes\nopen A154258.KernelPratt\n\n"+chunk.join("\n\n")+"\n\nend A154258.FourthWindowPrimes\n";previous=name;chunk=[];size=0}for(const s of primeSource){if(size+s.length>40000)flush();chunk.push(s);size+=s.length}flush();files["FourthWindowPrimes.lean"]="import "+previous+"\n";return {files,prime_nodes:primeNodes.size};
+  const chunks=[],byPrime=new Map;let chunk=[],size=0;for(const line of primeSource){if(size+line.length>40000){chunks.push(chunk);chunk=[];size=0}chunk.push(line);size+=line.length}if(chunk.length)chunks.push(chunk);
+  const names=chunks.map((group,i)=>"FourthPratt"+String(i+1).padStart(3,"0"));
+  for(let i=0;i<chunks.length;i++)for(const line of chunks[i])byPrime.set(line.match(/^theorem prime_(\d+)/)[1],i);
+  for(let i=0;i<chunks.length;i++){const imports=new Set(["KernelPratt"]);for(const line of chunks[i])for(const hit of line.matchAll(/\bprime_(\d+)\b/g)){const prev=byPrime.get(hit[1]);if(prev===undefined||prev>i)throw Error("primality dependency out of order");if(prev<i)imports.add(names[prev])}
+    files[names[i]+".lean"]=[...imports].map(m=>"import "+m).join("\n")+"\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 200000\nnamespace A154258.FourthWindowPrimes\nopen A154258.KernelPratt\n\n"+chunks[i].join("\n\n")+"\n\nend A154258.FourthWindowPrimes\n"}
+  files["FourthWindowPrimes.lean"]=names.map(n=>"import "+n).join("\n")+"\n";return {files,prime_nodes:primeNodes.size};
 }
 module.exports={buildWindowLean};
