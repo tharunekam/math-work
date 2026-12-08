@@ -1,0 +1,49 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "source_sha256": {
+    "FortyWitnesses.lean": "be4dbe9d9e20b41a64481392bd2275e3286f36133bb7dcf4aabdfb278e590d42",
+    "BoardExtension.lean": "b934aa057503a2a21bdc4724f6c7230c0d4cd5520c96dbc6665e0a855a1dc49a",
+    "Deletion.lean": "8394beadc58f5ef2a902adbf072232e4732df52745837213749297ed00730b3c"
+  },
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "FortyWitnesses.olean",
+        "FortyWitnesses.lean"
+      ],
+      "stdout": "'Erdos142Interval90.FortyWitnesses.sound' depends on axioms: [propext, Quot.sound]\n'Erdos142Interval90.FortyWitnesses.each' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "BoardExtension.olean",
+        "BoardExtension.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "Deletion.olean",
+        "Deletion.lean"
+      ],
+      "stdout": "'Erdos142Interval90.FortyWitnesses.upper_of_unbalanced_saturation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": "",
+      "exit": 0
+    }
+  ]
+}
