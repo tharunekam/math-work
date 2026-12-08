@@ -1,0 +1,106 @@
+name: Verify prime escape for all finite polynomial banks with positive constant denominators
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-vaughan-finite-bank-escape.yml]
+permissions:
+  contents: read
+jobs:
+  normalization:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1554b40615d58610533a0f75c944e86b76e7c64b
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/research/nested-sieve/VaughanFiniteBankEscape.lean
+            /research/math-fleet/workers/w9061631/research/nested-sieve/verify-common-offsets.mjs
+            /research/math-fleet/workers/w9061631/research/nested-sieve/prime-offset-common-independent.json
+            /research/math-fleet/workers/w9061631/research/nested-sieve/verify-prime-offset-frontier.mjs
+            /research/math-fleet/workers/w9061631/research/nested-sieve/prime-offset-frontier-1e10.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Check both independent prime censuses through 10 billion and the exact maximum common offset
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = 1554b40615d58610533a0f75c944e86b76e7c64b
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          test "$(git hash-object VaughanFiniteBankEscape.lean)" = 73b1e327a1deb0587ef62f68cc547faf2bdc03fe
+          node verify-common-offsets.mjs 10000000000 >"$GITHUB_WORKSPACE/evidence/prime-offset-common-independent.json"
+          cmp prime-offset-common-independent.json "$GITHUB_WORKSPACE/evidence/prime-offset-common-independent.json"
+          node verify-prime-offset-frontier.mjs 1 10000000000 >"$GITHUB_WORKSPACE/evidence/direct-1e10.json"
+          python3 -I - <<'PY'
+          import json, pathlib, os
+          out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"evidence"
+          direct=json.loads((out/"direct-1e10.json").read_text())
+          common=json.loads((out/"prime-offset-common-independent.json").read_text())
+          saved=json.loads(pathlib.Path("prime-offset-frontier-1e10.json").read_text())
+          assert direct["primes"]==common["primeCount"]==saved["primeCount"]
+          assert direct["histogram"]==common["independentFirstSecondAndCommonHistograms"][:2]==saved["histograms"]
+          assert direct["allOffsetsAbove49"]==saved["allIndividualOffsetsAbove49"]
+          assert common["firstAttainingMaximum"]==saved["maxima"]
+          print(saved["primeCount"],saved["maxima"])
+          PY
+      - name: Install exact Linux Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux x86_64"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Elaborate the unrestricted finite-bank theorem and audit the six declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/VaughanFiniteBankEscape.lean mathlib/
+          cd mathlib
+          lake exe cache get Mathlib/NumberTheory/PrimesCongruentOne.lean Mathlib/Tactic.lean
+          python3 -I - <<'PY'
+          import pathlib,subprocess,time,json
+          out=pathlib.Path("../evidence")
+          names=["SierpinskiFiniteBank."+x for x in ["specialize_divisor","ruleModulus_pos","excludes_progression","finite_bank_prime_escape","polynomial_preserves_zero","finite_polynomial_bank_prime_escape"]]
+          blobs={"VaughanFiniteBankEscape":"73b1e327a1deb0587ef62f68cc547faf2bdc03fe"}
+          for mod,sha in blobs.items():
+              assert subprocess.check_output(["git","hash-object",mod+".lean"],text=True).strip()==sha
+          pathlib.Path("AuditNormalForms.lean").write_text("import VaughanFiniteBankEscape\n"+"".join("#print axioms "+n+"\n" for n in names))
+          output=pathlib.Path(".lake/build/lib/lean")
+          output.mkdir(parents=True,exist_ok=True)
+          for mod in [*blobs,"AuditNormalForms"]:
+              cmd=["lake","env","lean","-DwarningAsError=true"]
+              if mod in blobs:cmd+=["-o",str(output/(mod+".olean"))]
+              cmd.append(mod+".lean")
+              start=time.monotonic();run=subprocess.run(cmd,capture_output=True,timeout=2300)
+              (out/(mod+".stdout")).write_bytes(run.stdout);(out/(mod+".stderr")).write_bytes(run.stderr)
+              txt=(run.stdout+run.stderr).decode(errors="replace")
+              rec={"worker":"1554b40615d58610533a0f75c944e86b76e7c64b","blob":blobs.get(mod),"command":cmd,"exit":run.returncode,"seconds":round(time.monotonic()-start,3)}
+              (out/(mod+".json")).write_text(json.dumps(rec,indent=2)+"\n")
+              print(json.dumps(rec),flush=True);print(txt,flush=True)
+              if run.returncode or (mod=="AuditNormalForms" and (not all(n in txt for n in names) or any(x in txt for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"]))):raise SystemExit(1)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: vaughan-finite-bank-escape-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
