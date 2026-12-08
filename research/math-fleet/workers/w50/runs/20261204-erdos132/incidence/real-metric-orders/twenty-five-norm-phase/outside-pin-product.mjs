@@ -4,7 +4,6 @@ for(const line of readFileSync(process.argv[2],"utf8").split(/\r?\n/)){
  if(!line.startsWith("profile "))continue;
  const [_,t,s,raw]=line.split(" "),w=raw.split(",").map(Number);
  if(Number(s)<6||w.at(-1)<20)continue;
- if(w.filter(m=>m===w.at(-1)).length!==1)throw Error("expected a unique heavy digit");
  data.set([t,s,raw].join(" "),{t:Number(t),s:Number(s),w});
 }
 const maxSupport=Math.max(2,...[...data.values()].map(v=>v.s));
@@ -56,7 +55,7 @@ function heavyCheck(U,shape){
     for(let j=1;j<occupied.length;j++)if(m>Q[H[large][occupied[j]]]**2)return;
     survive++;return;
    }
-   const w=rest[i],start=i&&w===rest[i-1]?occupied.at(-1)+1:0;
+   const w=rest[i],start=i&&w===rest[i-1]?occupied.at(-1)+1:w===m?large+1:0;
    for(let a=start;a<s;a++)if(!(current&1<<a)){
     const d=Array.from(degree[a],x=>(w-1)*x);for(let j=0;j<occupied.length;j++)d[H[a][occupied[j]]]+=(w-1)*(weights[j]-1);
     for(let h=1;h<=4;h++)W[h]+=d[h];occupied.push(a);weights.push(w);
