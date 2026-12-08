@@ -1,4 +1,4 @@
-name: Check the Fibonacci diagonal identity and finite-field gap
+name: Check corrected orbit descent and twenty Fibonacci diagonal exports
 on:
   push:
     branches: [verification/w47-native-diagonal-conic-gap]
@@ -50,34 +50,37 @@ jobs:
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done <results/packages.tsv
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5fb83a015db3423ed3f7b328c388f2fd7e3a2dc5
+          ref: 67a6986d186d4334ab43df1703b232909ef6ea28
           path: proofs
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/FrobeniusOrbitDescent.lean
             /research/math-fleet/workers/w47/runs/a154258/local-density-height/DiagonalFibonacciConic.lean
             /research/math-fleet/workers/w47/runs/a154258/local-density-height/PellConicGap.lean
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/DiagonalModularGap.lean
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/FibonacciRecurrenceRanks.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 2a28b70d85f7d3ff78a2e09b38bb34203eaa0cf8
+          ref: 829f96cacffb803bac0577d1f5d5bdbec0ad562a
           path: audit
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-audit.py
-      - name: Check both formal modules and every downstream export
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py
+      - name: Check all five formal modules and every downstream export
         shell: bash
         run: |
           set -euo pipefail
           export FIBONACCI_NATIVE_LAKE="$(cd formal && "$HOME/.elan/bin/elan" which lake)"
           failed=0
-          for entry in diagonal gap; do python3 -I audit/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-audit.py "$entry" || failed=1; done
+          for entry in orbit diagonal gap bridge rank; do python3 -I audit/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py "$entry" || failed=1; done
           exit "$failed"
       - name: Save compiler output, axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: diagonal-fibonacci-conic-and-finite-field-gap
+          name: corrected-orbit-and-diagonal-exports
           path: |
             result/
             !result/cache.log
