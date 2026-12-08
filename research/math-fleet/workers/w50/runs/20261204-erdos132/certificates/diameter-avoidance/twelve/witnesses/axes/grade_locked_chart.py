@@ -112,7 +112,7 @@ def main():
         row.update(declarations=actual,axioms=sorted(axioms))
         if rec["provider"]=="upstream":
             assert rec["blob"]=="dbd51d6176978b2a6a89be618e5deb0843295f57" and name=="OMAStatements.S_erdos_132"
-            warnings_ok=all("declaration uses 'sorry'" in l for l in log.splitlines() if "warning:" in l)
+            warnings_ok=all(re.search(r": warning: declaration uses (?:'sorry'|`sorry`)$",l.rstrip()) is not None for l in log.splitlines() if "warning:" in l)
         else:
             warnings_ok="warning:" not in log and not re.search(r"\b(?:sorry|admit|sorryAx|native_decide|axiom)\b",source)
         row["accepted"]=bool(row.get("exit")==0 and audited and not (axioms-STANDARD) and warnings_ok)

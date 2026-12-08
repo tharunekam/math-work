@@ -232,7 +232,7 @@ def main():
         axioms={v for group in re.findall(r"depends on axioms:\s*\[([^\]]*)\]",text) for v in re.findall(r"[\w.]+",group)}
         good=code==0 and len(required)==len(actual) and all(n==d or n.endswith("."+d) for n,d in zip(actual,required)) and not (axioms-ALLOWED)
         if source["source_blob"]=="dbd51d6176978b2a6a89be618e5deb0843295f57":
-            good=good and all("declaration uses 'sorry'" in l for l in text.splitlines() if "warning:" in l)
+            good=good and all(re.search(r": warning: declaration uses (?:'sorry'|`sorry`)$",l.rstrip()) is not None for l in text.splitlines() if "warning:" in l)
         else:good=good and "warning:" not in text and "sorryAx" not in text
         row.update(exit=code,accepted=bool(good),command=cmd,cwd=str(work),seconds=round(time.monotonic()-start,3),
                    stdout_sha256=sha(logpath.read_bytes()),axioms=sorted(axioms),declarations=actual)
