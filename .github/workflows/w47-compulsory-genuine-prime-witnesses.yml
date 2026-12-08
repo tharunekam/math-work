@@ -1,4 +1,4 @@
-name: Prove genuine 169-, 249- and 403-digit prime witnesses in the original Fibonacci equation
+name: Prove genuine 169- to 634-digit prime witnesses in the original Fibonacci equation
 on:
   push:
     branches: [verification/w47-windows-40-digit-shell-pilot]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_PIN: 8bd62f2bb6c878967f0946521486fa1423d99409
+  SOURCE_PIN: 4f1af3a76d502e3df23b2375300645de83c6eff3
 jobs:
   proof:
     runs-on: ubuntu-22.04
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8bd62f2bb6c878967f0946521486fa1423d99409
+          ref: 4f1af3a76d502e3df23b2375300645de83c6eff3
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -44,7 +44,7 @@ jobs:
           lean --version
           lake exe cache get Mathlib > ../result/cache.log 2>&1
       - name: Compile the partial Pocklington criterion and all three actual original prime representations
-        run: python3 -I proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/explicit-nonaxis-primes/lean/native.py TruePrime256 TruePrime384 TruePrime640
+        run: python3 -I proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/explicit-nonaxis-primes/lean/native.py TruePrime256 TruePrime384 TruePrime640 TruePrime1024
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
