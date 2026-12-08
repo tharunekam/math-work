@@ -109,6 +109,9 @@ def main():
                "--root=" + str(root), "-o", str(obj)]
         if module.startswith("Applications."):
             cmd.extend(["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3"])
+        # Preserve the credited proof body; 4.33.1 promotes this style-only lint to an error.
+        if module == "Applications.RHLogDeriv":
+            cmd.append("-Dlinter.unnecessarySeqFocus=false")
         if strict:
             cmd.append("-DwarningAsError=true")
         cmd.append(str(source))

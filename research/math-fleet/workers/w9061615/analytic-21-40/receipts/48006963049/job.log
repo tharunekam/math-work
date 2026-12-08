@@ -1,0 +1,479 @@
+﻿2026-12-08T21:30:44.4834939Z Current runner version: '2.338.2'
+2026-12-08T21:30:44.4851448Z ##[group]Runner Image Provisioner
+2026-12-08T21:30:44.4852045Z Hosted Compute Agent
+2026-12-08T21:30:44.4852393Z Version: 20261111.635
+2026-12-08T21:30:44.4852758Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T21:30:44.4853236Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T21:30:44.4853708Z Worker ID: {56a3359f-fc5a-4e00-bfea-4834601fe8bb}
+2026-12-08T21:30:44.4854152Z Region: centralus
+2026-12-08T21:30:44.4854488Z Cloud: Azure
+2026-12-08T21:30:44.4854801Z ##[endgroup]
+2026-12-08T21:30:44.4855575Z ##[group]Operating System
+2026-12-08T21:30:44.4856133Z Ubuntu
+2026-12-08T21:30:44.4856480Z 26.04.1
+2026-12-08T21:30:44.4856884Z LTS
+2026-12-08T21:30:44.4857193Z ##[endgroup]
+2026-12-08T21:30:44.4857552Z ##[group]Runner Image
+2026-12-08T21:30:44.4857974Z Image: ubuntu-26.04
+2026-12-08T21:30:44.4858329Z Version: 20261129.15.1
+2026-12-08T21:30:44.4859070Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-08T21:30:44.4860216Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-08T21:30:44.4860829Z ##[endgroup]
+2026-12-08T21:30:44.4861491Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T21:30:44.4862687Z Contents: read
+2026-12-08T21:30:44.4863096Z Metadata: read
+2026-12-08T21:30:44.4863474Z ##[endgroup]
+2026-12-08T21:30:44.4864743Z Secret source: Actions
+2026-12-08T21:30:44.4865348Z Cache mode: write
+2026-12-08T21:30:44.4865756Z Prepare workflow directory
+2026-12-08T21:30:44.5117234Z Prepare all required actions
+2026-12-08T21:30:44.5161694Z Getting action download info
+2026-12-08T21:30:44.7161465Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-08T21:30:44.7822769Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-08T21:30:44.9441913Z Complete job name: analytic
+2026-12-08T21:30:44.9968442Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T21:30:44.9968958Z with:
+2026-12-08T21:30:44.9969201Z   path: evidence
+2026-12-08T21:30:44.9969590Z   sparse-checkout: research/math-fleet/workers/w9061615/analytic-21-40/provider-port
+2026-12-08T21:30:44.9970047Z   repository: tharunekam/math-work
+2026-12-08T21:30:44.9972156Z   token: ***
+2026-12-08T21:30:44.9972396Z   ssh-strict: true
+2026-12-08T21:30:44.9972641Z   ssh-user: git
+2026-12-08T21:30:44.9972894Z   persist-credentials: true
+2026-12-08T21:30:44.9973166Z   clean: true
+2026-12-08T21:30:44.9973417Z   sparse-checkout-cone-mode: true
+2026-12-08T21:30:44.9973708Z   fetch-depth: 1
+2026-12-08T21:30:44.9973949Z   fetch-tags: false
+2026-12-08T21:30:44.9974201Z   show-progress: true
+2026-12-08T21:30:44.9974453Z   lfs: false
+2026-12-08T21:30:44.9974690Z   submodules: false
+2026-12-08T21:30:44.9974941Z   set-safe-directory: true
+2026-12-08T21:30:44.9975228Z   allow-unsafe-pr-checkout: false
+2026-12-08T21:30:44.9975618Z env:
+2026-12-08T21:30:44.9976045Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-08T21:30:44.9976309Z   LEAN_NUM_THREADS: 4
+2026-12-08T21:30:44.9976558Z ##[endgroup]
+2026-12-08T21:30:45.1717359Z Syncing repository: tharunekam/math-work
+2026-12-08T21:30:45.1718392Z ##[group]Getting Git version info
+2026-12-08T21:30:45.1718790Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-08T21:30:45.1719336Z [command]/usr/bin/git version
+2026-12-08T21:30:45.1721068Z git version 2.56.1
+2026-12-08T21:30:45.1735245Z ##[endgroup]
+2026-12-08T21:30:45.1738942Z Temporarily overriding HOME='/home/runner/work/_temp/a8db0e16-f4ed-42d2-917c-47182589a2f6' before making global git config changes
+2026-12-08T21:30:45.1739654Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:30:45.1741989Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-08T21:30:45.1787814Z ##[group]Initializing the repository
+2026-12-08T21:30:45.1789980Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-08T21:30:45.1856377Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T21:30:45.1857102Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T21:30:45.1857588Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T21:30:45.1857973Z hint: call:
+2026-12-08T21:30:45.1858226Z hint:
+2026-12-08T21:30:45.1858633Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T21:30:45.1858961Z hint:
+2026-12-08T21:30:45.1859269Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T21:30:45.1859749Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T21:30:45.1860133Z hint:
+2026-12-08T21:30:45.1860422Z hint: 	git branch -m <name>
+2026-12-08T21:30:45.1860738Z hint:
+2026-12-08T21:30:45.1861076Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T21:30:45.1865430Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-08T21:30:45.1871995Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-08T21:30:45.1989819Z ##[endgroup]
+2026-12-08T21:30:45.1990240Z ##[group]Disabling automatic garbage collection
+2026-12-08T21:30:45.1991669Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T21:30:45.2014997Z ##[endgroup]
+2026-12-08T21:30:45.2015436Z ##[group]Setting up auth
+2026-12-08T21:30:45.2018555Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:30:45.2041393Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T21:30:45.2346450Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:30:45.2370217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T21:30:45.2571299Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:30:45.2595758Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T21:30:45.2797826Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T21:30:45.2826808Z ##[endgroup]
+2026-12-08T21:30:45.2827543Z ##[group]Fetching the repository
+2026-12-08T21:30:45.2834800Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3e4517c4554cdd73ee7f39d4f95d7766b8d279eb:refs/remotes/origin/verification/erdos687-pinned-analytic-provider
+2026-12-08T21:30:45.6821561Z From https://github.com/tharunekam/math-work
+2026-12-08T21:30:45.6822681Z  * [new ref]         3e4517c4554cdd73ee7f39d4f95d7766b8d279eb -> origin/verification/erdos687-pinned-analytic-provider
+2026-12-08T21:30:45.6826314Z ##[endgroup]
+2026-12-08T21:30:45.6827001Z ##[group]Determining the checkout info
+2026-12-08T21:30:45.6828636Z ##[endgroup]
+2026-12-08T21:30:45.6829442Z ##[group]Setting up sparse checkout
+2026-12-08T21:30:45.6833808Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w9061615/analytic-21-40/provider-port
+2026-12-08T21:30:45.6874467Z ##[endgroup]
+2026-12-08T21:30:45.6877111Z ##[group]Checking out the ref
+2026-12-08T21:30:45.6878002Z [command]/usr/bin/git checkout --progress --force -B verification/erdos687-pinned-analytic-provider refs/remotes/origin/verification/erdos687-pinned-analytic-provider
+2026-12-08T21:30:45.9876291Z Switched to a new branch 'verification/erdos687-pinned-analytic-provider'
+2026-12-08T21:30:45.9883940Z branch 'verification/erdos687-pinned-analytic-provider' set up to track 'origin/verification/erdos687-pinned-analytic-provider'.
+2026-12-08T21:30:45.9888250Z ##[endgroup]
+2026-12-08T21:30:45.9925203Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T21:30:45.9945114Z 3e4517c4554cdd73ee7f39d4f95d7766b8d279eb
+2026-12-08T21:30:46.0220794Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-08T21:30:46.0221675Z with:
+2026-12-08T21:30:46.0222258Z   repository: AlexKontorovich/PrimeNumberTheoremAnd
+2026-12-08T21:30:46.0223070Z   ref: 55270df807213fc3584523d09e0311d7dc073ff5
+2026-12-08T21:30:46.0223766Z   path: pnt
+2026-12-08T21:30:46.0229677Z   token: ***
+2026-12-08T21:30:46.0230176Z   ssh-strict: true
+2026-12-08T21:30:46.0230677Z   ssh-user: git
+2026-12-08T21:30:46.0231180Z   persist-credentials: true
+2026-12-08T21:30:46.0231751Z   clean: true
+2026-12-08T21:30:46.0232257Z   sparse-checkout-cone-mode: true
+2026-12-08T21:30:46.0232866Z   fetch-depth: 1
+2026-12-08T21:30:46.0233353Z   fetch-tags: false
+2026-12-08T21:30:46.0233868Z   show-progress: true
+2026-12-08T21:30:46.0234395Z   lfs: false
+2026-12-08T21:30:46.0234874Z   submodules: false
+2026-12-08T21:30:46.0235391Z   set-safe-directory: true
+2026-12-08T21:30:46.0236052Z   allow-unsafe-pr-checkout: false
+2026-12-08T21:30:46.0236655Z env:
+2026-12-08T21:30:46.0237121Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-08T21:30:46.0237668Z   LEAN_NUM_THREADS: 4
+2026-12-08T21:30:46.0293186Z ##[endgroup]
+2026-12-08T21:30:46.0841602Z Syncing repository: AlexKontorovich/PrimeNumberTheoremAnd
+2026-12-08T21:30:46.0844333Z ##[group]Getting Git version info
+2026-12-08T21:30:46.0845627Z Working directory is '/home/runner/work/math-work/math-work/pnt'
+2026-12-08T21:30:46.0864045Z [command]/usr/bin/git version
+2026-12-08T21:30:46.0893274Z git version 2.56.1
+2026-12-08T21:30:46.0905291Z ##[endgroup]
+2026-12-08T21:30:46.0913511Z Temporarily overriding HOME='/home/runner/work/_temp/3054f430-498b-4285-9ee1-4656bf050709' before making global git config changes
+2026-12-08T21:30:46.0916454Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:30:46.0918663Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/pnt
+2026-12-08T21:30:46.0942877Z ##[group]Initializing the repository
+2026-12-08T21:30:46.0946194Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/pnt
+2026-12-08T21:30:46.0979952Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T21:30:46.0981266Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T21:30:46.0983090Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T21:30:46.0984533Z hint: call:
+2026-12-08T21:30:46.0985216Z hint:
+2026-12-08T21:30:46.0986220Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T21:30:46.0987351Z hint:
+2026-12-08T21:30:46.0988400Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T21:30:46.0990166Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T21:30:46.0991528Z hint:
+2026-12-08T21:30:46.0992211Z hint: 	git branch -m <name>
+2026-12-08T21:30:46.0993071Z hint:
+2026-12-08T21:30:46.0994178Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T21:30:46.0995497Z Initialized empty Git repository in /home/runner/work/math-work/math-work/pnt/.git/
+2026-12-08T21:30:46.0997825Z [command]/usr/bin/git remote add origin https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+2026-12-08T21:30:46.1048258Z ##[endgroup]
+2026-12-08T21:30:46.1049569Z ##[group]Disabling automatic garbage collection
+2026-12-08T21:30:46.1050802Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T21:30:46.1075322Z ##[endgroup]
+2026-12-08T21:30:46.1076695Z ##[group]Setting up auth
+2026-12-08T21:30:46.1079522Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:30:46.1104909Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T21:30:46.1317808Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:30:46.1342189Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T21:30:46.1550151Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:30:46.1576431Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T21:30:46.1786610Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T21:30:46.1817819Z ##[endgroup]
+2026-12-08T21:30:46.1819048Z ##[group]Fetching the repository
+2026-12-08T21:30:46.1824628Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 55270df807213fc3584523d09e0311d7dc073ff5
+2026-12-08T21:30:46.7990805Z From https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+2026-12-08T21:30:46.7991994Z  * branch            55270df807213fc3584523d09e0311d7dc073ff5 -> FETCH_HEAD
+2026-12-08T21:30:46.7994606Z ##[endgroup]
+2026-12-08T21:30:46.7995285Z ##[group]Determining the checkout info
+2026-12-08T21:30:46.7997245Z ##[endgroup]
+2026-12-08T21:30:46.8001261Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T21:30:46.8033117Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T21:30:46.8061891Z ##[group]Checking out the ref
+2026-12-08T21:30:46.8063805Z [command]/usr/bin/git checkout --progress --force 55270df807213fc3584523d09e0311d7dc073ff5
+2026-12-08T21:30:46.8392807Z Note: switching to '55270df807213fc3584523d09e0311d7dc073ff5'.
+2026-12-08T21:30:46.8393260Z 
+2026-12-08T21:30:46.8393578Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T21:30:46.8394152Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T21:30:46.8394726Z state without impacting any branches by switching back to a branch.
+2026-12-08T21:30:46.8395089Z 
+2026-12-08T21:30:46.8395399Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T21:30:46.8396144Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T21:30:46.8396501Z 
+2026-12-08T21:30:46.8396725Z   git switch -c <new-branch-name>
+2026-12-08T21:30:46.8396991Z 
+2026-12-08T21:30:46.8397213Z Or undo this operation with:
+2026-12-08T21:30:46.8397476Z 
+2026-12-08T21:30:46.8397670Z   git switch -
+2026-12-08T21:30:46.8397919Z 
+2026-12-08T21:30:46.8398155Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T21:30:46.8398435Z 
+2026-12-08T21:30:46.8398623Z HEAD is now at 55270df chore: bump to v4.33.1 (#1779)
+2026-12-08T21:30:46.8400223Z ##[endgroup]
+2026-12-08T21:30:46.8427126Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T21:30:46.8446043Z 55270df807213fc3584523d09e0311d7dc073ff5
+2026-12-08T21:30:46.8570188Z ##[group]Run set -euo pipefail
+2026-12-08T21:30:46.8570585Z [36;1mset -euo pipefail[0m
+2026-12-08T21:30:46.8570927Z [36;1marchive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"[0m
+2026-12-08T21:30:46.8571547Z [36;1mcurl --fail --location --retry 3 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst[0m
+2026-12-08T21:30:46.8572233Z [36;1mecho "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -[0m
+2026-12-08T21:30:46.8572711Z [36;1mtar --zstd -xf "$archive" -C "$RUNNER_TEMP"[0m
+2026-12-08T21:30:46.8573041Z [36;1mrm "$archive"[0m
+2026-12-08T21:30:46.8573386Z [36;1mecho "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"[0m
+2026-12-08T21:30:46.8605187Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T21:30:46.8605706Z env:
+2026-12-08T21:30:46.8606116Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-08T21:30:46.8606393Z   LEAN_NUM_THREADS: 4
+2026-12-08T21:30:46.8606693Z ##[endgroup]
+2026-12-08T21:30:46.8728469Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+2026-12-08T21:30:46.8729120Z                                  Dload  Upload  Total   Spent   Left   Speed
+2026-12-08T21:30:46.8729462Z 
+2026-12-08T21:30:47.0919645Z   0      0   0      0   0      0      0      0                              0
+2026-12-08T21:30:47.0920326Z   0      0   0      0   0      0      0      0                              0
+2026-12-08T21:30:47.0920821Z   0      0   0      0   0      0      0      0                              0
+2026-12-08T21:30:47.0921115Z 
+2026-12-08T21:30:48.0912487Z   0      0   0      0   0      0      0      0                              0
+2026-12-08T21:30:49.0399338Z  42 543.9M  42 233.6M   0      0 191.7M      0   00:02   00:01   00:01 233.6M
+2026-12-08T21:30:49.0399817Z 100 543.9M 100 543.9M   0      0 250.9M      0   00:02   00:02         233.6M
+2026-12-08T21:30:49.0400189Z 100 543.9M 100 543.9M   0      0 250.9M      0   00:02   00:02         233.6M
+2026-12-08T21:30:49.0400531Z 100 543.9M 100 543.9M   0      0 250.9M      0   00:02   00:02         233.6M
+2026-12-08T21:30:49.3785422Z /home/runner/work/_temp/lean-4.33.1-linux.tar.zst: OK
+2026-12-08T21:30:57.1008127Z ##[group]Run set -euo pipefail
+2026-12-08T21:30:57.1008348Z [36;1mset -euo pipefail[0m
+2026-12-08T21:30:57.1008615Z [36;1mport="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port"[0m
+2026-12-08T21:30:57.1008905Z [36;1mmkdir "$GITHUB_WORKSPACE/receipt"[0m
+2026-12-08T21:30:57.1009100Z [36;1mexec > >(tee "$GITHUB_WORKSPACE/receipt/build.log") 2>&1[0m
+2026-12-08T21:30:57.1009289Z [36;1mlean --version[0m
+2026-12-08T21:30:57.1009509Z [36;1mpython3 "$port/cache_roots.py" "$PWD" > "$GITHUB_WORKSPACE/receipt/cache-roots.txt"[0m
+2026-12-08T21:30:57.1009791Z [36;1mmapfile -t roots < "$GITHUB_WORKSPACE/receipt/cache-roots.txt"[0m
+2026-12-08T21:30:57.1010015Z [36;1mtest "${#roots[@]}" -gt 0[0m
+2026-12-08T21:30:57.1010176Z [36;1mlake exe mathlib/cache get "${roots[@]}"[0m
+2026-12-08T21:30:57.1010368Z [36;1mlake build PrimeNumberTheoremAnd.StrongPNT[0m
+2026-12-08T21:30:57.1010651Z [36;1mlake env python3 "$port/verify.py" --pnt "$PWD" --out "$GITHUB_WORKSPACE/receipt"[0m
+2026-12-08T21:30:57.1041135Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T21:30:57.1041331Z env:
+2026-12-08T21:30:57.1041454Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-08T21:30:57.1041587Z   LEAN_NUM_THREADS: 4
+2026-12-08T21:30:57.1041710Z ##[endgroup]
+2026-12-08T21:30:57.1512755Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T21:30:57.2048418Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4.git
+2026-12-08T21:31:18.2331793Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-08T21:31:19.6884474Z info: PrimeCert: cloning https://github.com/b-mehta/PrimeCert
+2026-12-08T21:31:20.5352140Z info: PrimeCert: checking out revision '916ee9c35a57af128d5089a69172415051e700ca'
+2026-12-08T21:31:20.5482611Z info: leancert: cloning https://github.com/alerad/leancert.git
+2026-12-08T21:31:21.4987456Z info: leancert: checking out revision '621a43d7cf21f87872392a01e874f2f1dbddc926'
+2026-12-08T21:31:21.5583514Z info: checkdecls: cloning https://github.com/PatrickMassot/checkdecls.git
+2026-12-08T21:31:21.8227789Z info: checkdecls: checking out revision '3d425859e73fcfbef85b9638c2a91708ef4a22d4'
+2026-12-08T21:31:21.8632028Z info: LeanArchitect: cloning https://github.com/hanwenzhu/LeanArchitect.git
+2026-12-08T21:31:22.3054978Z info: LeanArchitect: checking out revision '0f5bc0209ae02a7fb0cfe7d113d4094542cee221'
+2026-12-08T21:31:22.8886809Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-08T21:31:23.2176920Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-08T21:31:23.2283631Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-08T21:31:23.5681144Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-08T21:31:23.5779855Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-08T21:31:23.9039882Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-08T21:31:23.9190123Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-08T21:31:24.4465151Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-08T21:31:24.8236692Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-08T21:31:25.3885574Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-08T21:31:25.4032473Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-08T21:31:25.7689353Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-08T21:31:25.7795735Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-08T21:31:28.3295325Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-08T21:31:28.3958696Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-08T21:31:28.8665627Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-08T21:31:29.1807453Z ✔ [2/26] Built Cache.Cli (253ms)
+2026-12-08T21:31:29.2780118Z ✔ [5/26] Built Cache.Lean (321ms)
+2026-12-08T21:31:29.2796871Z ✔ [6/26] Built Cache.Cli:c.o (121ms)
+2026-12-08T21:31:29.3784218Z ✔ [7/26] Built Cache.Lean:c.o (108ms)
+2026-12-08T21:31:29.4785161Z ✔ [8/26] Built Cache.Infra (335ms)
+2026-12-08T21:31:29.6789574Z ✔ [9/26] Built Cache.Infra:c.o (131ms)
+2026-12-08T21:31:29.7791222Z ✔ [10/26] Built Batteries.Tactic.OpenPrivate (627ms)
+2026-12-08T21:31:30.4798351Z ✔ [11/26] Built Batteries.Tactic.OpenPrivate:c.o (721ms)
+2026-12-08T21:31:30.6800550Z ✔ [12/26] Built Cache.IO (903ms)
+2026-12-08T21:31:31.3817547Z ✔ [13/26] Built Cache.Hashing (698ms)
+2026-12-08T21:31:31.6812335Z ✔ [14/26] Built Cache.Hashing:c.o (264ms)
+2026-12-08T21:31:31.7813248Z ✔ [15/26] Built Cache.IO:c.o (1.1s)
+2026-12-08T21:31:32.6823780Z ✔ [16/26] Built Cache.Requests (1.3s)
+2026-12-08T21:31:33.0829614Z ✔ [17/26] Built Cache.Marker (432ms)
+2026-12-08T21:31:33.1829882Z ✔ [18/26] Built Cache.Marker:c.o (74ms)
+2026-12-08T21:31:33.6837470Z ✔ [19/26] Built Cache.Query (569ms)
+2026-12-08T21:31:33.8838066Z ✔ [20/26] Built Cache.Query:c.o (181ms)
+2026-12-08T21:31:34.2848854Z ✔ [21/26] Built Cache.Warning (591ms)
+2026-12-08T21:31:34.3849627Z ✔ [22/26] Built Cache.Requests:c.o (1.8s)
+2026-12-08T21:31:34.4850590Z ✔ [23/26] Built Cache.Warning:c.o (208ms)
+2026-12-08T21:31:35.0856418Z ✔ [24/26] Built Cache.Main (829ms)
+2026-12-08T21:31:35.6863032Z ✔ [25/26] Built Cache.Main:c.o (585ms)
+2026-12-08T21:31:36.2869551Z ✔ [26/26] Built cache:exe (620ms)
+2026-12-08T21:31:39.2311212Z Current branch: HEAD
+2026-12-08T21:31:39.2311554Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-08T21:31:39.2312048Z Attempting to download 3602 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-08T21:31:39.5109457Z 
+2026-12-08T21:31:39.6397088Z Downloaded: 1 file(s) [attempted 1/3602 = 0%, 341 KB/s], Decompressed: 0
+2026-12-08T21:31:39.7453511Z Downloaded: 275 file(s) [attempted 275/3602 = 7%, 8495 KB/s], Decompressed: 14
+2026-12-08T21:31:39.8648523Z Downloaded: 468 file(s) [attempted 468/3602 = 12%, 3496 KB/s], Decompressed: 14
+2026-12-08T21:31:39.9657168Z Downloaded: 777 file(s) [attempted 777/3602 = 21%, 1563 KB/s], Decompressed: 93
+2026-12-08T21:31:40.0647286Z Downloaded: 1055 file(s) [attempted 1055/3602 = 29%, 6938 KB/s], Decompressed: 93
+2026-12-08T21:31:40.1687176Z Downloaded: 1256 file(s) [attempted 1256/3602 = 34%, 622 KB/s], Decompressed: 93
+2026-12-08T21:31:40.2662906Z Downloaded: 1586 file(s) [attempted 1586/3602 = 44%, 5194 KB/s], Decompressed: 93
+2026-12-08T21:31:40.3717810Z Downloaded: 1889 file(s) [attempted 1889/3602 = 52%, 3094 KB/s], Decompressed: 93
+2026-12-08T21:31:40.4894962Z Downloaded: 2176 file(s) [attempted 2176/3602 = 60%, 15432 KB/s], Decompressed: 93
+2026-12-08T21:31:40.6067230Z Downloaded: 2376 file(s) [attempted 2376/3602 = 65%, 12558 KB/s], Decompressed: 93
+2026-12-08T21:31:40.7147195Z Downloaded: 2648 file(s) [attempted 2648/3602 = 73%, 8648 KB/s], Decompressed: 93
+2026-12-08T21:31:40.8234599Z Downloaded: 2839 file(s) [attempted 2839/3602 = 78%, 8249 KB/s], Decompressed: 93
+2026-12-08T21:31:40.9570026Z Downloaded: 3131 file(s) [attempted 3131/3602 = 86%, 13762 KB/s], Decompressed: 93
+2026-12-08T21:31:41.0550664Z Downloaded: 3362 file(s) [attempted 3362/3602 = 93%, 4749 KB/s], Decompressed: 93
+2026-12-08T21:31:41.1765105Z Downloaded: 3548 file(s) [attempted 3548/3602 = 98%, 5074 KB/s], Decompressed: 93
+2026-12-08T21:31:41.1830378Z Downloaded: 3602 file(s) [attempted 3602/3602 = 100%, 1370 KB/s], Decompressed: 557
+2026-12-08T21:31:41.1830926Z Downloaded: 3602 file(s) [attempted 3602/3602 = 100%, 1370 KB/s], Decompressed: 557
+2026-12-08T21:31:47.7733242Z Decompressed 3602 file(s)
+2026-12-08T21:31:47.7733473Z Already decompressed 3602 file(s)
+2026-12-08T21:31:49.1759166Z ✔ [2175/2479] Built Architect.Command (782ms)
+2026-12-08T21:31:49.5787880Z ✔ [3124/3201] Built Architect.Basic (1.1s)
+2026-12-08T21:31:49.9769438Z ✔ [3185/3201] Built Batteries.Tactic.Lemma (653ms)
+2026-12-08T21:31:50.3777346Z ✔ [3186/3252] Built Architect.CollectUsed (845ms)
+2026-12-08T21:31:50.6781825Z ✔ [3454/3614] Built Architect.Tactic (1.1s)
+2026-12-08T21:31:50.7777458Z ✔ [3604/3614] Built Architect.Content (843ms)
+2026-12-08T21:31:51.7787531Z ✔ [3605/3614] Built PrimeNumberTheoremAnd.Auxiliary (2.4s)
+2026-12-08T21:31:52.5793324Z ✔ [3606/3628] Built Architect.Output (1.8s)
+2026-12-08T21:31:52.5817067Z ✔ [3607/3628] Built PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Basic (1.9s)
+2026-12-08T21:31:53.2817255Z ✔ [3615/3632] Built Architect.Attribute (1.5s)
+2026-12-08T21:31:53.4817370Z ✔ [3618/3633] Built Architect.Load (888ms)
+2026-12-08T21:31:54.3927634Z ✔ [3619/3633] Built PrimeNumberTheoremAnd.Mathlib.Algebra.Notation.Support (1.1s)
+2026-12-08T21:31:54.7877595Z ✔ [3621/3637] Built PrimeNumberTheoremAnd.Tactic.AdditiveCombination (2.3s)
+2026-12-08T21:31:55.2877345Z ✔ [3632/3643] Built Architect (850ms)
+2026-12-08T21:31:56.2880872Z ✔ [3633/3643] Built PrimeNumberTheoremAnd.EulerMaclaurin (2.8s)
+2026-12-08T21:31:57.2897135Z ✔ [3634/3643] Built PrimeNumberTheoremAnd.Sobolev (6.6s)
+2026-12-08T21:31:58.0917243Z ✔ [3635/3643] Built PrimeNumberTheoremAnd.ZetaConj (2.9s)
+2026-12-08T21:31:59.0957259Z ✔ [3636/3643] Built PrimeNumberTheoremAnd.SmoothExistence (3.8s)
+2026-12-08T21:32:00.2056304Z ✔ [3637/3643] Built PrimeNumberTheoremAnd.Rectangle (3.9s)
+2026-12-08T21:32:02.2138567Z ✔ [3638/3643] Built PrimeNumberTheoremAnd.Fourier (4.1s)
+2026-12-08T21:32:07.2268386Z ⚠ [3639/3643] Built PrimeNumberTheoremAnd.MellinCalculus (9.9s)
+2026-12-08T21:32:07.2276694Z warning: PrimeNumberTheoremAnd/MellinCalculus.lean:1282:40: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:07.2296559Z warning: PrimeNumberTheoremAnd/MellinCalculus.lean:1282:40: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:08.3267668Z ✔ [3640/3643] Built PrimeNumberTheoremAnd.ResidueCalcOnRectangles (8.2s)
+2026-12-08T21:32:22.0409705Z ⚠ [3641/3643] Built PrimeNumberTheoremAnd.ZetaBounds (13s)
+2026-12-08T21:32:22.0410335Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1076:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0411063Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1169:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0411770Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1318:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0412728Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1332:32: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0413483Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1338:56: `Set.preimage_setOf_eq` has been deprecated: Use `Set.preimage_ofPred_eq` instead
+2026-12-08T21:32:22.0414305Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1348:56: `Set.preimage_setOf_eq` has been deprecated: Use `Set.preimage_ofPred_eq` instead
+2026-12-08T21:32:22.0415096Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1352:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0415838Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1368:54: `Set.preimage_setOf_eq` has been deprecated: Use `Set.preimage_ofPred_eq` instead
+2026-12-08T21:32:22.0416783Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1400:22: `Set.setOf_subset_setOf` has been deprecated: Use `Set.ofPred_subset_ofPred` instead
+2026-12-08T21:32:22.0417604Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1412:15: `Set.setOf_subset_setOf` has been deprecated: Use `Set.ofPred_subset_ofPred` instead
+2026-12-08T21:32:22.0418359Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1412:59: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0419273Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:1428:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0419975Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2188:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0420677Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2190:45: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0421423Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2193:28: `Set.setOf_subset_setOf` has been deprecated: Use `Set.ofPred_subset_ofPred` instead
+2026-12-08T21:32:22.0422177Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2197:28: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0422885Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2281:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0423596Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2287:20: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0424312Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:2505:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0425031Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:3498:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:22.0425756Z warning: PrimeNumberTheoremAnd/ZetaBounds.lean:3554:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:39.9579681Z ⚠ [3642/3643] Built PrimeNumberTheoremAnd.MediumPNT (17s)
+2026-12-08T21:32:39.9580298Z warning: PrimeNumberTheoremAnd/MediumPNT.lean:214:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:39.9581081Z warning: PrimeNumberTheoremAnd/MediumPNT.lean:1682:14: `Set.setOf_subset_setOf` has been deprecated: Use `Set.ofPred_subset_ofPred` instead
+2026-12-08T21:32:39.9581879Z warning: PrimeNumberTheoremAnd/MediumPNT.lean:1688:32: `Set.setOf_subset_setOf` has been deprecated: Use `Set.ofPred_subset_ofPred` instead
+2026-12-08T21:32:39.9582621Z warning: PrimeNumberTheoremAnd/MediumPNT.lean:1689:12: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:39.9583276Z warning: PrimeNumberTheoremAnd/MediumPNT.lean:3509:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:39.9583941Z info: PrimeNumberTheoremAnd/MediumPNT.lean:4141:0: 'MediumPNT' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-08T21:32:55.3798375Z ⚠ [3643/3643] Built PrimeNumberTheoremAnd.StrongPNT (15s)
+2026-12-08T21:32:55.3800050Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:82:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3801150Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:358:9: `Set.setOf_subset_setOf` has been deprecated: Use `Set.ofPred_subset_ofPred` instead
+2026-12-08T21:32:55.3801979Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:630:10: `Set.notMem_setOf_iff` has been deprecated: Use `Set.notMem_ofPred_iff` instead
+2026-12-08T21:32:55.3802761Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:673:48: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3803375Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:720:10: `Set.notMem_setOf_iff` has been deprecated: Use `Set.notMem_ofPred_iff` instead
+2026-12-08T21:32:55.3803816Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:819:48: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3804252Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1106:27: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3804692Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1397:64: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3805123Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1597:8: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3805689Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1617:14: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3806373Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1622:14: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3806890Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1777:85: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3807321Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1793:66: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3807751Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1797:66: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3808183Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1869:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3808624Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1958:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3809074Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1969:48: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3809506Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1995:26: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3810098Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:1997:26: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3810955Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2011:50: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3811642Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2460:85: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3812320Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2484:66: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3813014Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2488:66: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3813693Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2524:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3814375Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2642:43: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3815052Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2681:50: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3815733Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2686:50: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3816670Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2694:50: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3817440Z warning: PrimeNumberTheoremAnd/StrongPNT.lean:2702:47: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+2026-12-08T21:32:55.3818146Z info: PrimeNumberTheoremAnd/StrongPNT.lean:2898:0: 'StrongPNT' depends on axioms: [propext, choice, Quot.sound]
+2026-12-08T21:32:55.3916668Z Build completed successfully (3643 jobs).
+2026-12-08T21:33:01.1965715Z $ lean -j1 --tstack=400000 -DmaxHeartbeats=4000000 --root=/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port -o /home/runner/work/math-work/math-work/receipt/objects/Applications/RHLogDeriv.olean -DautoImplicit=false -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -DwarningAsError=true /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port/Applications/RHLogDeriv.lean
+2026-12-08T21:33:01.1967207Z /home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port/Applications/RHLogDeriv.lean:36:19: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-08T21:33:01.1967590Z 
+2026-12-08T21:33:01.1967909Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-08T21:33:01.2429981Z Traceback (most recent call last):
+2026-12-08T21:33:01.2432354Z   File "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port/verify.py", line 154, in <module>
+2026-12-08T21:33:01.2432827Z     main()
+2026-12-08T21:33:01.2432936Z     ~~~~^^
+2026-12-08T21:33:01.2433225Z   File "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port/verify.py", line 130, in main
+2026-12-08T21:33:01.2433652Z     compile_module("Applications." + name, HERE / "Applications" / (name + ".lean"), HERE)
+2026-12-08T21:33:01.2433910Z     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-08T21:33:01.2434290Z   File "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w9061615/analytic-21-40/provider-port/verify.py", line 124, in compile_module
+2026-12-08T21:33:01.2434693Z     raise ValueError(f"Lean failed or reported a proof placeholder in {module}")
+2026-12-08T21:33:01.2434974Z ValueError: Lean failed or reported a proof placeholder in Applications.RHLogDeriv
+2026-12-08T21:33:01.2889442Z ##[error]Process completed with exit code 1.
+2026-12-08T21:33:01.2966433Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-08T21:33:01.2966653Z with:
+2026-12-08T21:33:01.2966778Z   name: pinned-provider-receipt
+2026-12-08T21:33:01.2966960Z   path: receipt/*.log
+receipt/*.json
+receipt/cache-roots.txt
+
+2026-12-08T21:33:01.2967155Z   if-no-files-found: ignore
+2026-12-08T21:33:01.2967289Z   compression-level: 6
+2026-12-08T21:33:01.2967412Z   overwrite: false
+2026-12-08T21:33:01.2967536Z   include-hidden-files: false
+2026-12-08T21:33:01.2967662Z env:
+2026-12-08T21:33:01.2967779Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-08T21:33:01.2967904Z   LEAN_NUM_THREADS: 4
+2026-12-08T21:33:01.2968020Z ##[endgroup]
+2026-12-08T21:33:01.3968400Z (node:3218) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T21:33:01.3968891Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T21:33:01.4004267Z With the provided path, there will be 4 files uploaded
+2026-12-08T21:33:01.4007019Z Artifact name is valid!
+2026-12-08T21:33:01.4007273Z Root directory input is valid!
+2026-12-08T21:33:01.6761962Z Beginning upload of artifact content to blob storage
+2026-12-08T21:33:01.6924197Z (node:3218) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-08T21:33:01.8819280Z Uploaded bytes 5032
+2026-12-08T21:33:01.9307885Z Finished uploading artifact content to blob storage!
+2026-12-08T21:33:01.9308387Z SHA256 digest of uploaded artifact zip is bf574b67b9f8a3d186c63722a0d40757a2030203111e56a2790b86c0d7049de7
+2026-12-08T21:33:01.9309607Z Finalizing artifact upload
+2026-12-08T21:33:02.2915976Z Artifact pinned-provider-receipt.zip successfully finalized. Artifact ID 16219889294
+2026-12-08T21:33:02.2916647Z Artifact pinned-provider-receipt has been successfully uploaded! Final size is 5032 bytes. Artifact ID is 16219889294
+2026-12-08T21:33:02.2919861Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/48006963049/artifacts/16219889294
+2026-12-08T21:33:02.3068714Z Post job cleanup.
+2026-12-08T21:33:02.3594501Z [command]/usr/bin/git version
+2026-12-08T21:33:02.3622426Z git version 2.56.1
+2026-12-08T21:33:02.3642639Z Temporarily overriding HOME='/home/runner/work/_temp/c60b3d45-0750-4d8d-8285-4180cca5e784' before making global git config changes
+2026-12-08T21:33:02.3643191Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:33:02.3645466Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/pnt
+2026-12-08T21:33:02.3672402Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:33:02.3698621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T21:33:02.3943383Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:33:02.3961364Z http.https://github.com/.extraheader
+2026-12-08T21:33:02.3968343Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T21:33:02.3993566Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T21:33:02.4194733Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:33:02.4217982Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T21:33:02.4525570Z Post job cleanup.
+2026-12-08T21:33:02.5049521Z [command]/usr/bin/git version
+2026-12-08T21:33:02.5080281Z git version 2.56.1
+2026-12-08T21:33:02.5102552Z Temporarily overriding HOME='/home/runner/work/_temp/bd223a9c-cf7c-4fbb-9cb2-d97e30a309ff' before making global git config changes
+2026-12-08T21:33:02.5103250Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T21:33:02.5105706Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-08T21:33:02.5135259Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T21:33:02.5161226Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T21:33:02.5394443Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T21:33:02.5412988Z http.https://github.com/.extraheader
+2026-12-08T21:33:02.5420535Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-08T21:33:02.5447166Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T21:33:02.5665631Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T21:33:02.5689632Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T21:33:02.6013935Z Cleaning up orphan processes
+2026-12-08T21:33:02.6235042Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
