@@ -1,0 +1,87 @@
+name: W50 four consecutive collinear sites at order seventeen
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-four-collinear-progression.yml]
+permissions: {contents: read}
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3c7a61209ecfae84585a9060172e9ea7c52da72b
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-progression
+      - name: Check all real progression hosts and both rare unordered-pair multiplicities
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-progression
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/progression"
+          git rev-parse HEAD > "$RUNNER_TEMP/progression/source.txt"
+          node --version > "$RUNNER_TEMP/progression/node.txt"
+          node verify-three-new.js > "$RUNNER_TEMP/progression/through-three-fresh.json"
+          node verify-four-new.js > "$RUNNER_TEMP/progression/four-fresh.json"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-four-collinear-progression-exact-${{ github.run_id }}
+          path: ${{ runner.temp }}/progression
+  geometry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      RUN_SOURCE: research/math-fleet/workers/w50/runs/20261204-erdos132
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3c7a61209ecfae84585a9060172e9ea7c52da72b
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/four-progression
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the pinned source and install the pinned compiler
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../build ../receipt
+          git -C ../evidence rev-parse HEAD > ../receipt/source.txt
+          git rev-parse HEAD > ../receipt/formal-project.txt
+          test "$(cat ../receipt/formal-project.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
+          root="../evidence/$RUN_SOURCE"
+          cp "$root/geometry/four-progression/FourProgressionCoordinates.lean" ../build/
+          cp ../build/*.lean ../receipt/
+          installer="../evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../receipt/compiler.txt
+          rg -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/compiler.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env python3 -c 'import os; from pathlib import Path; print(os.pathsep.join(str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > ../receipt/mathlib-path.txt
+      - name: Check the physical spoke and pair-distance formulas
+        working-directory: build
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$(cat ../receipt/mathlib-path.txt)"
+          python3 -u "$GITHUB_WORKSPACE/evidence/$RUN_SOURCE/checks/grade-eleven-fields.py" FourProgressionCoordinates
+          cp ./*.olean* ../receipt/
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-four-collinear-progression-lean-${{ github.run_id }}
+          path: receipt
