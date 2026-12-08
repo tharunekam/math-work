@@ -32,9 +32,11 @@ theorem affine_finite_slope (B : Finset ℝ) (many : 1<B.card) (s t : ℝ)
   obtain ⟨b,bm,bl⟩ := onto lo lm
   have pre := diameter am bm
   have scale : hi-lo=|s|*|a-b| := by
-    rw [←abs_mul,show s*(a-b)=hi-lo by linarith only [ah,bl],abs_of_pos positive]
-  have lower : hi-lo≤|s|*(hi-lo) := scale ▸ mul_le_mul_of_nonneg_left pre (abs_nonneg s)
-  have one : |s|=1 := by nlinarith only [image,lower,positive]
+    rw [←abs_mul,show s*(a-b)=hi-lo by linear_combination ah-bl,abs_of_pos positive]
+  have lower : hi-lo≤|s|*(hi-lo) := calc
+    _ = |s|*|a-b| := scale
+    _ ≤ _ := mul_le_mul_of_nonneg_left pre (abs_nonneg s)
+  have one : |s|=1 := mul_right_cancel₀ positive.ne' ((le_antisymm image lower).trans (one_mul _).symm)
   rcases le_total 0 s with pos|neg
   · exact Or.inl (by simpa only [abs_of_nonneg pos] using one)
   · exact Or.inr (by rw [abs_of_nonpos neg] at one;linarith)
