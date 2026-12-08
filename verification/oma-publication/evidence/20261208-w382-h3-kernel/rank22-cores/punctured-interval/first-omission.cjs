@@ -6,7 +6,7 @@
  * This partitions the witness search and gives disjoint-edge packing a
  * stronger bound on the potential omissions.
  */
-function checkFirstOmission(board,window,cap,limit) {
+function checkFirstOmission(board,window,cap,limit,maxStates=Infinity) {
   const [a,n]=window;
   const vertices=board.live.filter(i=>i<a||i>=a+n);
   let lo=0,hi=0;
@@ -14,7 +14,7 @@ function checkFirstOmission(board,window,cap,limit) {
   const edges=board.minimal.filter(e=>(lo&e.rl)===e.rl&&(hi&e.rh)===e.rh);
   let states=0,packed=0,branches=0,maxDepth=0;
   function visit(current,remaining,lockedLo,lockedHi,depth) {
-    states++;maxDepth=Math.max(maxDepth,depth);
+    states++;if(states>maxStates)throw Error("omission search budget exceeded");maxDepth=Math.max(maxDepth,depth);
     if(remaining<0)return [0];
     if(current.length===0)return null;
     const degree=new Uint16Array(45),rows=[];
