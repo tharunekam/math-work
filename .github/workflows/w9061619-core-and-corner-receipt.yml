@@ -1,50 +1,22 @@
-name: Recover the finite corner receipt and check the residual placement chain
+name: Replay the corrected residual placement chain on stock Lean
 on:
   push:
     branches: [research/math-fleet/w9061619]
     paths: ['.github/workflows/w9061619-core-and-corner-receipt.yml']
 permissions:
-  actions: read
   contents: read
 jobs:
-  archive-and-check:
+  check-residual-placement:
     runs-on: windows-2025-vs2026
     timeout-minutes: 55
     steps:
-      - name: Recover exact bytes of the successful corner check
-        shell: python
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          import base64
-          import hashlib
-          import io
-          from pathlib import Path
-          import subprocess
-          import zipfile
-
-          output = Path("result/original")
-          output.mkdir(parents=True)
-          endpoint = "repos/tharunekam/math-work/actions/artifacts/16145198631/zip"
-          data = subprocess.check_output(["gh", "api", endpoint])
-          assert len(data) == 1429
-          assert hashlib.sha256(data).hexdigest() == "84b69dd80b8c249c7cc573206cf61ac2cd822210178671c75af6e42726a27d51"
-          (output / "finite-corner.zip").write_bytes(data)
-          print("CORNER_ARCHIVE_BASE64=" + base64.b64encode(data).decode("ascii"), flush=True)
-          with zipfile.ZipFile(io.BytesIO(data)) as archive:
-              assert archive.testzip() is None
-              audits = [n for n in archive.namelist() if n.split("/")[-1] == "audit.json"]
-              assert len(audits) == 1
-              audit = archive.read(audits[0])
-          (output / "audit.json").write_bytes(audit)
-          print("CORNER_AUDIT_BASE64=" + base64.b64encode(audit).decode("ascii"), flush=True)
       - name: Preserve committed Lean source bytes
         if: ${{ !cancelled() }}
         run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         if: ${{ !cancelled() }}
         with:
-          ref: 69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8
+          ref: ${{ github.sha }}
           persist-credentials: false
           path: evidence
           sparse-checkout: research/math-fleet/workers/w9061619
@@ -75,7 +47,7 @@ jobs:
           loader = Path("loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py")
           assert subprocess.check_output(["git", "hash-object", str(loader)], text=True).strip() == "8c0b8fb00eb8392100d37c716d3695d96b1bbb6f"
           source_commit = subprocess.check_output(["git", "-C", str(worker), "rev-parse", "HEAD"], text=True).strip()
-          assert source_commit == "69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8"
+          assert source_commit == os.environ["GITHUB_SHA"]
           api = runpy.run_path(str(loader))
           api["TEMP"].mkdir(exist_ok=True)
           lean = api["toolchain"]()
@@ -88,7 +60,7 @@ jobs:
           modules = [
               ("DoubleCorner10", "2617d9b12b9ccd54d7cf102313a227d55bf74156", ["DoubleCorner10.classify"]),
               ("ResidualSignatures", "51a8239b142895e7c203a550b3a4b76ebe867649", ["ResidualSignatures.sites_iff"]),
-              ("ResidualPlacement", "fec22aa13fc7a9f198ef1f3fd7d98e1e6616e8e0",
+              ("ResidualPlacement", "c3a26983f346b502a4daade88376580fa25096c9",
                ["ResidualPlacement.realize", "ResidualPlacement.stripe_placement_iff"]),
               ("DeepResidualPlacement", "8b204dcfc79cb129d38d697088a0b741bf65e711",
                ["ResidualPlacement.middle_representatives", "ResidualPlacement.outside_depth_fifteen"]),
@@ -111,6 +83,8 @@ jobs:
               report["modules"][name] = row
               path = result / "audit.json"
               path.write_bytes(json.dumps(report, indent=2).encode("utf-8"))
+              print("MODULE_STATUS " + name + " " + str(run.returncode), flush=True)
+              print("RESIDUAL_AUDIT_BASE64=" + base64.b64encode(path.read_bytes()).decode("ascii"), flush=True)
               run.check_returncode()
               row["axioms"] = {f"PentominoSigned.{d}": api["axioms"](stdout, f"PentominoSigned.{d}") for d in exports}
               path.write_bytes(json.dumps(report, indent=2).encode("utf-8"))
@@ -118,9 +92,8 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: corner-and-residual-kernel-records
+          name: corrected-residual-placement-kernel
           path: |
-            result/original/
             result/residual/*.json
             result/residual/*.stdout
             result/residual/*.stderr

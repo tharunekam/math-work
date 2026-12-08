@@ -1,0 +1,84 @@
+{
+  "run": 48011612050,
+  "job": 147290628149,
+  "workflow_commit": "83821fe75d958bb8772c6baa39cf5665173ec6d1",
+  "source_commit": "69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8",
+  "compiler": {
+    "version": "4.33.1",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "distribution": "stock Windows"
+  },
+  "conclusion": "failure",
+  "scope": "Log-derived receipt; successful module exits inferred from sequential subprocess check_returncode and exact output. Original ZIP copied byte-for-byte from hash-verified runner output, independently decoded and checked for SHA256 and ZIP CRC. Not an acceptance of the placement chain.",
+  "modules": {
+    "DoubleCorner10": {
+      "source_blob": "2617d9b12b9ccd54d7cf102313a227d55bf74156",
+      "exit": 0,
+      "axioms": {
+        "PentominoSigned.DoubleCorner10.classify": [
+          "propext",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ResidualSignatures": {
+      "source_blob": "51a8239b142895e7c203a550b3a4b76ebe867649",
+      "exit": 0,
+      "axioms": {
+        "PentominoSigned.ResidualSignatures.sites_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    "ResidualPlacement": {
+      "source_blob": "fec22aa13fc7a9f198ef1f3fd7d98e1e6616e8e0",
+      "exit": 1,
+      "diagnostic": "55:36: Application type mismatch: same has type slot i = slot j but is expected to have type i = j in congrArg Fin.val same",
+      "rejected_exports": [
+        "PentominoSigned.ResidualPlacement.realize",
+        "PentominoSigned.ResidualPlacement.stripe_placement_iff"
+      ],
+      "forbidden_axiom": "sorryAx"
+    },
+    "DeepResidualPlacement": {
+      "source_blob": "8b204dcfc79cb129d38d697088a0b741bf65e711",
+      "exit": null,
+      "status": "not reached"
+    }
+  },
+  "official_artifact": {
+    "id": 16154232345,
+    "bytes": 4410,
+    "sha256": "44e900b85c57574b9bd057c4db69966ded559439d9cbe8d2a549a9256ee13b2a",
+    "url": "https://github.com/tharunekam/math-work/actions/runs/48011612050/artifacts/16154232345"
+  },
+  "original_archive": {
+    "run": 48002997744,
+    "artifact": {
+      "id": 16145198631,
+      "bytes": 1429,
+      "sha256": "84b69dd80b8c249c7cc573206cf61ac2cd822210178671c75af6e42726a27d51",
+      "url": "https://github.com/tharunekam/math-work/actions/runs/48002997744/artifacts/16145198631"
+    },
+    "git_blob": "2cda8d8ca484bcf000fff512bc9091ae4a830782",
+    "path": "research/math-fleet/workers/w9061619/receipts/48002997744/finite-corner.zip",
+    "audit_blob": "5f6e2c57eeb7932bcc0dd90c55eeb611b25f205e",
+    "previous_worker_receipt": "0a74b335708f3b734664ffdcc19f199515a17e76"
+  },
+  "complete_job_log": {
+    "git_blob": "811e58151471a424a19340f7d4ced5f4fc6ea0c2",
+    "path": "research/math-fleet/workers/w9061619/receipts/48011612050/job.log"
+  },
+  "repair": {
+    "old_blob": "fec22aa13fc7a9f198ef1f3fd7d98e1e6616e8e0",
+    "new_blob": "c3a26983f346b502a4daade88376580fa25096c9",
+    "change": {
+      "from": "exact Fin.ext (congrArg Fin.val same)",
+      "to": "exact Fin.ext (congrArg (fun k : Fin 4 => k.val) same)"
+    },
+    "status": "proposed; stock replay required"
+  },
+  "attribution": "lania980 for the A214294 source; existing W619 proofs and W843 pinned native Windows verifier."
+}

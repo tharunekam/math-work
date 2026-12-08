@@ -52,7 +52,7 @@ theorem realize {n h : Nat} (hn : 17 ≤ n) (hh : h ≤ 4) (f : Fin h → Residu
   refine ⟨p, ?_, ?_⟩
   · intro i j eq
     have same : slot i = slot j := slot_eq_of_place_eq eq
-    exact Fin.ext (congrArg Fin.val same)
+    exact Fin.ext (congrArg (fun k : Fin 4 => k.val) same)
   · intro i
     obtain ⟨small, hr, hc⟩ := placement_table (f i).1 (f i).2 (slot i)
     refine ⟨?_, hr, hc⟩
