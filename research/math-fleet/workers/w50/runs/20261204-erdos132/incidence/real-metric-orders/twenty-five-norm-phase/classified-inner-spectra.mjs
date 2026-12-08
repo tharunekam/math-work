@@ -5,9 +5,9 @@ const three=catalogue("hexagon"),four=catalogue([1,3,4,7].map(I));
 const five=catalogue([1,3,4,7,9].map(I),null,null,null,12);
 const pentagonCenter=catalogue([I(1),div(sub(I(5),sqrt(I(5))),I(2)),div(add(I(5),sqrt(I(5))),I(2))],null,null,null,7);
 const binary=[["four-point ratio 2",I(2)],["four-point ratio 3",I(3)],["four-point pentagon ratio",phiSquared]].map(([name,r])=>[name,catalogue([I(1),r],null,null,null,5)]);
-export function residual(shape) {
+export function residual(shape,extended=false) {
  const n=shape.reduce((a,b)=>a+b,0), E=shape.reduce((u,m)=>u+m*(m-1)/2,0), M=Math.max(...shape),
- minimum=M<=3?1:M<=5?2:M<=7?3:M<=9?4:M<=12?5:6, limit=1+Math.floor((E-1)/(n+1)),
+ minimum=M<=3?1:M<=5?2:M<=7?3:M<=9?4:M<=12?5:extended?(M<=13?6:M<=16?7:M<=19?8:9):6, limit=1+Math.floor((E-1)/(n+1)),
  labels=[];
  for(let k=minimum;k<=limit;k++){
   const reserve=shape.reduce((u,m)=>u+(k===3&&m===6?2:k===3&&m===7?3:k===4&&m===8?2:k===4&&m===9?4:k===5&&m===11?2:k===5&&m===12?3:0),0);
@@ -57,5 +57,5 @@ else {
  }
 }
 const distinct=new Map(shapes.map(w=>{const z=[...w].sort((a,b)=>a-b);return[z.join(","),z];}));
-console.log(JSON.stringify([...distinct.values()].map(residual),null,2));
+console.log(JSON.stringify([...distinct.values()].map(shape=>residual(shape,process.argv.includes("--g8"))),null,2));
 }
