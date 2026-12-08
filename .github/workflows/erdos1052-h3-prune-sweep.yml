@@ -1,0 +1,143 @@
+name: Kernel-check arithmetic in 922 Erdos 1052 search rows
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - lemmas/WitegPruneArithmetic.lean
+      - verification/erdos1052/witeg-six-holes/generate_prune.py
+      - verification/erdos1052/witeg-six-holes/check_prune_rows.py
+      - verification/erdos1052/witeg-six-holes/replay.json
+      - .github/workflows/erdos1052-h3-prune-sweep.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  MATERIAL: verification/erdos1052/witeg-six-holes
+jobs:
+  trace:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/witeg-six-holes
+      - name: Regenerate and identify the arithmetic trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p trace
+          curl --fail --location --retry 3 --output trace/even_abundance.py https://raw.githubusercontent.com/witeg4/open-math-agents/034fdec6eba2c93598a0d676314e1681242430b4/research/erdos1052-cross-suppliers/even_abundance.py
+          echo '2110105f5bd663dea4e567cfc813dbc956aa6e840a3049e039239e72b6100fc3  trace/even_abundance.py' | sha256sum -c -
+          python3 "$MATERIAL/generate_prune.py" trace/even_abundance.py "$MATERIAL/replay.json" --archive trace/row-arithmetic.jsonl.gz --workers 2
+          gzip -cd trace/row-arithmetic.jsonl.gz | sha256sum > trace/payload.sha256
+          grep -Fq '1d7785416d9fe38f65d27128f885800e5e8cd57d014149a67886f914f3acef76' trace/payload.sha256
+          sha256sum trace/row-arithmetic.jsonl.gz "$MATERIAL/generate_prune.py" "$MATERIAL/replay.json" > trace/sources.sha256
+          git rev-parse HEAD > trace/research-commit
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-prune-trace-${{ github.sha }}
+          path: trace/
+          overwrite: true
+          if-no-files-found: error
+  check:
+    needs: trace
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/witeg-six-holes
+      - name: Download the immutable trace and install the pinned Lean release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "h3-prune-trace-$GITHUB_SHA" --dir trace
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel-check each row and record its axiom audit
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          mkdir -p build receipts
+          cp lemmas/WitegPruneArithmetic.lean build/
+          (cd build && lean -j1 -DElab.async=false -DwarningAsError=true -o WitegPruneArithmetic.olean WitegPruneArithmetic.lean) | tee receipts/checker.log
+          python3 "$MATERIAL/check_prune_rows.py" trace/row-arithmetic.jsonl.gz receipts --lean "$(command -v lean)" --module-dir build --jobs 1 --shard "$SHARD" --num-shards 8
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h3-prune-kernel-${{ github.sha }}-${{ matrix.shard }}
+          path: receipts/
+          overwrite: true
+          if-no-files-found: error
+  summarize:
+    needs: check
+    if: always() && github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/witeg-six-holes
+      - name: Verify 922 distinct row receipts and all 473317 comparisons
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p summary
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern "h3-prune-kernel-$GITHUB_SHA-*" --dir components
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          import hashlib
+          rows = {}
+          parts = list(Path('components').glob('*/inputs.json'))
+          manifests = [json.loads(p.read_text()) for p in parts]
+          assert {m['shard'] for m in manifests} == set(range(8)) and len(parts)==8
+          for key in ('archive_sha256','checker_sha256','generator_sha256','lean_version'):
+              assert len({m[key] for m in manifests})==1, key
+          assert all(m['num_shards']==8 for m in manifests)
+          assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in manifests[0]['lean_version']
+          generator=Path(os.environ['MATERIAL'])/'generate_prune.py'
+          assert hashlib.sha256(generator.read_bytes()).hexdigest()==manifests[0]['generator_sha256']
+          for f in (p.with_name('rows.jsonl') for p in parts):
+              for line in f.read_text().splitlines():
+                  r = json.loads(line)
+                  assert r['status']=='checked' and r['exit_code']==0 and r['w'] not in rows, r
+                  rows[r['w']]=r
+          expected = json.loads((Path(os.environ['MATERIAL'])/'replay.json').read_text())['rows']
+          assert len(rows)==len(expected)==922
+          for r in expected:
+              counts = [r['lower'],r['upper'],r['visited']-r['lower']-r['upper']]
+              assert rows[r['w']]['counts']==counts
+          counts=[sum(r['counts'][i] for r in rows.values()) for i in range(3)]
+          assert counts==[35589,277480,160248] and sum(counts)==473317
+          Path('summary/rows.jsonl').write_text(''.join(json.dumps(rows[w],sort_keys=True)+'\n' for w in sorted(rows)))
+          Path('summary/verified.json').write_text(json.dumps({'research_commit':os.environ['GITHUB_SHA'],'rows':len(rows),'lower':counts[0],'upper':counts[1],'expanded':counts[2],'scope':'Record arithmetic and cutoff checks only; traversal, completeness of the terminal list, and tag-floor semantics are separate.'},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h3-prune-summary-${{ github.sha }}
+          path: summary/
+          overwrite: true
+          if-no-files-found: warn
