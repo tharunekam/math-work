@@ -1,0 +1,49 @@
+{
+  "module": "Force8191ForestBound",
+  "session": "sess-20261208-1548-a6cb",
+  "source_sha256": "1faf710ef69639416ba04439830edcf00b8afbf8ca719081d162d0444c1ea3be",
+  "source_git_blob": "6286a203c962a4c9f556d3cab9ee90dce25b8a86",
+  "olean_sha256": "ef7075ee541982341adb47250c20eeb49327f5805e8d0451d07c4508a4e16488",
+  "imports_sha256": {
+    "Force8191ForestSupport": "3851dac41c97b4c449fb1ec984432686eb623b9438544822a165976fdd651524",
+    "Force8191BaseBudget": "44e6db1a376913af321e11122ca070bb731fdf9b51fab22062267c79acc63987"
+  },
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import Force8191ForestBound\n#print axioms Force8191ForestBound.mass_bound\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191ForestBound.olean",
+        "Force8191ForestBound.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "Force8191ForestBound"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'Force8191ForestBound.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

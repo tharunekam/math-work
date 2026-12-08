@@ -1,0 +1,46 @@
+{
+  "module": "Force8191Forest",
+  "session": "sess-20261208-1548-a6cb",
+  "source_sha256": "e0451032c63509352ea1cb0476153c8d52b603adf57ee282e24352d26619fbe0",
+  "source_git_blob": "d93f87448c643d6a579e3f5494e3239ff3336f63",
+  "olean_sha256": "003b39299bd0f29c8405ac0a2ce8544f1d943eb482624fb9e44c80f38aa7d888",
+  "imports_sha256": {},
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import Force8191Forest\n#print axioms Force8191Forest.charge\n#print axioms Force8191Forest.candidate_bound\n#print axioms Force8191Forest.reciprocal_charge\n#print axioms Force8191Forest.total_subset\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191Forest.olean",
+        "Force8191Forest.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "Force8191Forest"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'Force8191Forest.charge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191Forest.candidate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191Forest.reciprocal_charge' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191Forest.total_subset' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "module": "Force8191BaseBudget",
+  "toolchain_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_version": "4.33.1",
+  "session": "sess-20261208-1548-a6cb",
+  "source_git_blob": "92f2e0ec32c33794cf6fdd1247ce53b5196da021",
+  "source_sha256": "44e6db1a376913af321e11122ca070bb731fdf9b51fab22062267c79acc63987",
+  "object_sha256": "50f925d3afbe1ac9a33edb5781a41f9967474e541d3fa4421ee9fcd1214e0a59",
+  "imports": {
+    "Force8191Seeds": "f7880813de48084b1cd656c162b70ebca2cfa45899f14118b9e37c9d3a1a69f3",
+    "Force8191Tail": "37784464e1e0ef620e63e3f0d99d5e4c32b30360e30a8ca4bed1be2043395b50"
+  },
+  "checks": [
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -M 1400 -DElab.async=false -DwarningAsError=true -o Force8191BaseBudget.olean Force8191BaseBudget.lean",
+      "exit": 0,
+      "stdout": "'Force8191BaseBudget.budget_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py leanchecker Force8191BaseBudget",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

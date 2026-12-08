@@ -1,0 +1,48 @@
+{
+  "module": "Force8191ForestSupport",
+  "session": "sess-20261208-1548-a6cb",
+  "source_sha256": "3851dac41c97b4c449fb1ec984432686eb623b9438544822a165976fdd651524",
+  "source_git_blob": "bef920952a0c58e2838e3c832bf2c6aaf5dca53c",
+  "olean_sha256": "368a0c59a99fffeb3d5622026621f00f37b96231e33cba239c2b820a481386a5",
+  "imports_sha256": {
+    "Force8191Forest": "e0451032c63509352ea1cb0476153c8d52b603adf57ee282e24352d26619fbe0"
+  },
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import Force8191ForestSupport\n#print axioms Force8191ForestSupport.support_bound\n#print axioms Force8191ForestSupport.strong_edge\n#print axioms Force8191ForestSupport.denominator_exact\n#print axioms Force8191ForestSupport.denominator_pos\n#print axioms Force8191ForestSupport.leaves_nodup\n#print axioms Force8191ForestSupport.mem_leaves\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191ForestSupport.olean",
+        "Force8191ForestSupport.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "Force8191ForestSupport"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'Force8191ForestSupport.support_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Force8191ForestSupport.strong_edge' depends on axioms: [propext, Quot.sound]\n'Force8191ForestSupport.denominator_exact' depends on axioms: [propext]\n'Force8191ForestSupport.denominator_pos' depends on axioms: [propext, Quot.sound]\n'Force8191ForestSupport.leaves_nodup' depends on axioms: [propext]\n'Force8191ForestSupport.mem_leaves' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
