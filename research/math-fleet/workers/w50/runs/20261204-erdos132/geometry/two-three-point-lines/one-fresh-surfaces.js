@@ -1,7 +1,7 @@
 'use strict';
-function data(a,b,T,C,D){[a,b,T,C,D]=[a,b,T,C,D].map(BigInt);const pins=[[0n,0n],[1n,0n],[a,0n],[0n,1n],[0n,b]],dist=([x,y])=>D*x*x+T*y*y+2n*C*x*y,rho=pins.map(dist),labels=[];
+function data(a,b,T,C,D,supplied=null){[a,b,T,C,D]=[a,b,T,C,D].map(BigInt);const pins=[[0n,0n],[1n,0n],[a,0n],[0n,1n],[0n,b]],dist=([x,y])=>D*x*x+T*y*y+2n*C*x*y,rho=pins.map(dist),labels=[];
  const edges=[[0,1],[0,2],[1,2],[0,3],[0,4],[3,4],[1,3],[2,3],[1,4],[2,4]];for(const [i,j]of edges){const d=dist(pins[i].map((n,k)=>n-pins[j][k]));if(!labels.includes(d))labels.push(d);}
- if((labels.length!==7&&labels.length!==6)||D*T<=C*C)throw Error('sample shape is not a positive seven-label stratum');const banks=[];
+ if(supplied)labels.splice(0,labels.length,...supplied);if((labels.length!==7&&labels.length!==6)||D*T<=C*C)throw Error('sample shape is not a positive seven-label stratum');const banks=[];
  for(let mask=0;mask<32;mask++){const rows=[];for(let j=0;j<5;j++)for(let i=0;i<j;i++)if(((mask>>i)&1)===((mask>>j)&1))rows.push([i,j,pins[j][0]-pins[i][0],pins[j][1]-pins[i][1]]);
   let used;for(let i=0;i<rows.length&&!used;i++)for(let j=0;j<i;j++){const A=rows[i],B=rows[j],det=A[2]*B[3]-A[3]*B[2];if(det){used=[A,B,det];break;}}if(!used)throw Error('two colors on five pins cannot suppress every projection difference');banks.push(used);}
  return {pins,rho,labels,banks,T,C,D};}
