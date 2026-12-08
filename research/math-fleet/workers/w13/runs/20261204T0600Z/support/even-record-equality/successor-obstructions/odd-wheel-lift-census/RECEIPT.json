@@ -1,0 +1,63 @@
+{
+  "root_solved": false,
+  "kernel_checked": false,
+  "proof_status": "Ordinary proof; independent exact arithmetic; uncompiled Lean draft",
+  "local_sha256": {
+    "census.py": "262bfbb7479f65f09c7a6eba2728e150b501fe733a1508b2ed99bcb783a5b7ad",
+    "independent.cpp": "3368c2e09f9dc2cd2dd014f3c1f9e1f18813efae6d5925c094fc6d71c186daed",
+    "seed.py": "b7cab427d1d90ff0964f9d13f370bb7b44b6383c45a068191c5be3abc25d73b6",
+    "python.stdout.json": "9f3dc8285a4ecab940b87ebc81ad8169fa1e8c45fe3fbf886722a54a5ccf30a9",
+    "cpp.stdout.json": "538ba194a2d7463b780553257f4b223811793ad224dfe411b6aa0bc10e88f0bc",
+    "seed.stdout.json": "d69cad596f3608936ce00083690357edeb85d57cc923e69966a574831fb0c6c4",
+    "WheelLift.lean": "5f47691daea1f04aff44fdb8b4c6b1984a3dbc15df91dcc1ee80f04d6f647900",
+    "lean.stdout.log": "e173652e0452717776d326e7c13577f110b5057d43bfa06f6935bb028d7a3b97",
+    "lean.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe",
+    "seed_check.js": "86b0c991dfaca47c4e011536bcb38aaf22aa194c06d4c7f55ba6b81aa14d5cab",
+    "seed_check.stdout.json": "f99d9bfc68897cf6172f1816db8e4634c7c83cf48c109c6359c4354767f4d2bd"
+  },
+  "expected_git_blobs": {
+    "census.py": "665fd4fa6b86d982be440d7c023fa8c5b75a5655",
+    "independent.cpp": "992356bf6a22f7d7b0afb5216ccd619f80f97254",
+    "seed.py": "b850a9e31a3e06369efcd9e6dcaac2f0650034fb",
+    "python.stdout.json": "41a71e227cf1f7dd1784e3ca9fc3539555fe891e",
+    "cpp.stdout.json": "5bc710209d37ce85ea1cf2026e51ff6c39c5f981",
+    "seed.stdout.json": "9ddc38c7d8f87c98c6c23275e3fd6b1ce468f9f0",
+    "WheelLift.lean": "110dbf9cd24358f88ac7923c3efc05476dd882d9",
+    "lean.stdout.log": "9e65ef25188b1d66e1ac80a2f8bd5f1455a6d67f",
+    "lean.exit": "c75acbe2ff1053360e76c0ff6012517cbd1dec9b",
+    "seed_check.js": "4907145a274eefc8719c598f7453614d868c180e",
+    "seed_check.stdout.json": "26b6ab03ca7edf6cf770d6db7ce98bd90b8e28c7"
+  },
+  "python": {
+    "command": "python census.py > python.stdout.json",
+    "version": "Python 3.13.5",
+    "exit": 0
+  },
+  "cpp": {
+    "command": "g++ -O3 -std=c++17 independent.cpp -o independent && ./independent > cpp.stdout.json",
+    "version": "g++ (Debian 14.2.0-19) 14.2.0",
+    "exit": 0
+  },
+  "agreement": "Python and C++ complete parsed JSON equality, all eight rows and old baseline",
+  "seed": {
+    "command": "python seed.py > seed.stdout.json",
+    "exit": 0,
+    "independent": "node seed_check.js > seed_check.stdout.json",
+    "node": "v22.16.0",
+    "independent_exit": 0,
+    "trial_limit": 9391038
+  },
+  "lean": {
+    "command": "lake env lean WheelLift.lean",
+    "exit": 127,
+    "stdout": "lean.stdout.log",
+    "archive_pins": {
+      "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "current_pins": "unconfirmed; git DNS failure",
+    "upstream_head_observed": "4b5a932405dcbed4b5d805feced4b73f6c8901e6"
+  },
+  "subagents": "No callable subagent; independent C++ and Node implementations instead"
+}
