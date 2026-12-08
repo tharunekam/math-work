@@ -1,0 +1,55 @@
+name: Check the sparse row identities for every capped observer representative
+on:
+  push:
+    branches: [evidence/w50-capped-kernel-20261208]
+    paths:
+      - .github/workflows/w50-sparse-observer-identities.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/**
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            cleanup/issue84-divisor-density-proof-review/checker
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: fields
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Compile the original integer arithmetic and disjoint certificate pages
+        shell: bash
+        env:
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          installer=own/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          root=research/math-fleet/workers/w50/runs/20261204-erdos132
+          python "own/$root/certificates/diameter-avoidance/twelve/witnesses/check_lean_witnesses.py" \
+            --four "fields/$root/finite/FourCoefficient.lean" --output receipt \
+            --shards 16 --shard "$SHARD" --commit "$GITHUB_SHA"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: capped-sparse-observer-${{ matrix.shard }}
+          path: |
+            receipt/*.json
+            receipt/*.lean
+            receipt/*.log
+            receipt/*.txt
