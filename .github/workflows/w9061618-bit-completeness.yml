@@ -1,10 +1,11 @@
-name: Check exact bit-mask membership and completeness for finite Sidon lists
+name: Check the bit-mask characterization of finite Sidon lists
 on:
   push:
     branches: [research/math-fleet/w9061618]
     paths:
       - '.github/workflows/w9061618-bit-completeness.yml'
       - 'research/math-fleet/workers/w9061618/research/BitSidonCompleteness.lean'
+      - 'research/math-fleet/workers/w9061618/research/BitSidonCharacterization.lean'
 permissions:
   contents: read
 jobs:
@@ -38,7 +39,7 @@ jobs:
           out="$PWD/result"
           git rev-parse HEAD > "$out/commit.txt"
           cd research/math-fleet/workers/w9061618/research
-          for mod in GreedyProfile CubicCounting OrderedCoverage FiniteSidonCertificate BitSidonCertificate BitSidonCompleteness; do
+          for mod in GreedyProfile CubicCounting OrderedCoverage FiniteSidonCertificate BitSidonCertificate BitSidonCompleteness BitSidonCharacterization; do
             sha256sum "$mod.lean" >> "$out/input-sha256.txt"
             cmd=(lean -j1 -s 131072 -DElab.async=false -DautoImplicit=false -DwarningAsError=true --json -o "$LEAN_PATH/$mod.olean" "$mod.lean")
             printf '%q ' "${cmd[@]}" >> "$out/commands.txt"
@@ -52,20 +53,26 @@ jobs:
             sha256sum "$LEAN_PATH/$mod.olean" >> "$out/output-sha256.txt"
             if grep -F sorryAx "$out/$mod.log"; then exit 1; fi
           done
-          python3 -I - "$out/BitSidonCompleteness.log" <<'PY'
-          import json, re, sys
-          messages = [json.loads(line)['data'] for line in open(sys.argv[1], encoding='utf-8') if line.startswith('{')]
+          python3 -I - "$out" <<'PY'
+          import json, pathlib, re, sys
+          checks = {
+              'BitSidonCompleteness': ['scan_point_bit_iff', 'scan_sum_bit_iff', 'scan_valid_of_pairSums_nodup'],
+              'BitSidonCharacterization': ['pairSums_nodup_of_sidon', 'scan_valid_iff_nodup_sidon'],
+          }
           allowed = {'propext', 'Quot.sound', 'Classical.choice'}
-          for leaf in ['scan_point_bit_iff', 'scan_sum_bit_iff', 'scan_valid_of_pairSums_nodup']:
-              name = 'DenseSidon.FiniteCertificate.' + leaf
-              reports = [s for s in messages if name in s and 'axiom' in s]
-              assert len(reports) == 1, (name, reports)
-              report = reports[0]
-              match = re.search(r'depends on axioms: \[([^\]]*)\]', report)
-              if match:
-                  assert {v.strip() for v in match[1].split(',') if v.strip()} <= allowed, report
-              else:
-                  assert 'does not depend on any axioms' in report, report
+          for module, names in checks.items():
+              path = pathlib.Path(sys.argv[1]) / (module + '.log')
+              messages = [json.loads(line)['data'] for line in path.read_text(encoding='utf-8').splitlines() if line.startswith('{')]
+              for leaf in names:
+                  name = 'DenseSidon.FiniteCertificate.' + leaf
+                  reports = [s for s in messages if name in s and 'axiom' in s]
+                  assert len(reports) == 1, (name, reports)
+                  report = reports[0]
+                  match = re.search(r'depends on axioms: \[([^\]]*)\]', report)
+                  if match:
+                      assert {v.strip() for v in match[1].split(',') if v.strip()} <= allowed, report
+                  else:
+                      assert 'does not depend on any axioms' in report, report
           PY
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
