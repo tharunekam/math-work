@@ -1,5 +1,7 @@
 import SevenGridField
 
+set_option exponentiation.threshold 1024
+
 open scoped goldenRatio
 namespace A154258.SevenGrid
 
@@ -26,7 +28,7 @@ private theorem exact_bracket (i j : Fin 300) :
       | mk c d => simp [grid,scaledNum,basisU,basisV,h,k]
   have geqi : (grid i.val j.val : ℤ) = scaledNum i.val j.val / denom := by
     rw [geq,Int.toNat_of_nonneg (Int.ediv_nonneg nonneg dp.le)]
-  have hr := Int.emod_add_ediv (scaledNum i.val j.val) denom
+  have hr := Int.emod_add_mul_ediv (scaledNum i.val j.val) denom
   have hr0 := Int.emod_nonneg (scaledNum i.val j.val) dp.ne'
   have hr1 := Int.emod_lt_of_pos (scaledNum i.val j.val) dp
   rw [← geqi] at hr
@@ -72,7 +74,7 @@ theorem grid_error (i j : Fin 300) :
   have ee : 0≤e ∧ e<1 := phi_within_unit
   have pm : |10000*(basisV i.val j.val:ℝ)*e| < (denom:ℝ) := by
     rw [abs_mul,abs_of_nonneg ee.1]
-    calc |10000*(basisV i.val j.val:ℝ)|*e ≤ |10000*(basisV i.val j.val:ℝ)|*1 :=
+    calc |10000*(basisV i.val j.val:ℝ)| * e ≤ |10000*(basisV i.val j.val:ℝ)| * 1 :=
            mul_le_mul_of_nonneg_left ee.2.le (abs_nonneg _)
          _ < (denom:ℝ) := by rw [mul_one]; exact abs_lt.mpr ⟨vL,vU⟩
   let w := 10000*(Real.sqrt 5*value i.val + value j.val)-(grid i.val j.val : ℝ)
