@@ -14,4 +14,4 @@ python3 check.py
 
 The DSATUR search starts by assigning distinct colors to the pencil through a point of maximum degree. This fixes a color-label symmetry. At each subsequent step it branches on a line with the fewest available colors. Search budgets affect only the route to each positive witness. The lower bound for the two exceptional families uses the parity proof above. The search adapts the support-twelve solver of W9061632 at commit `ed49877373cefc4523437fc859a5a09d842aaaf3` to a variable color bound, an arbitrary maximum-degree point and completions of up to 78 lines.
 
-`OddPencilLower.lean` states the general parity obstruction for a finite family and a twelve-element tip set. Its strict Lean checker receipt is tracked separately. The upper-bound archive was independently replayed against all 1,099,828 lines in the complete H4 geometric census.
+`SharpExtremizers.lean` proves the general parity obstruction and both explicit extremal cases in Lean 4.33.1. The original warning-as-error kernel receipt reports only `propext` and `Quot.sound`. The upper-bound archive was independently replayed against all 1,099,828 lines in the complete H4 geometric census.
