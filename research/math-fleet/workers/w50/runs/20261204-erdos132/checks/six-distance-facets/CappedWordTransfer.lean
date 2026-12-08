@@ -37,7 +37,6 @@ theorem count_lower {A : Finset Plane} {n : Nat} {w : String} (model : RealizedW
     intro p hp
     obtain ⟨e,he,rfl⟩ := mem_map.mp hp
     have data := (mem_filter.mp he).2
-    change _ ∧ _ at data
     apply mem_filter.mpr
     refine ⟨mem_offDiag.mpr ⟨(model.sites _).mpr ⟨e.1,rfl⟩,
       (model.sites _).mpr ⟨e.2,rfl⟩, model.site.injective.ne data.1⟩,?_⟩
