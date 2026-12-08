@@ -1,0 +1,77 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "An odd product dividing the actual 53^e+1 component determines exact prime root groups in the unitary product, with multiplicity. The theorem derives the union Euler bound and the seven anchor binary units without asking for coprimality of the factors.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Pinned Mathlib, the stated Lean version, and the local Lean source imports listed below",
+  "git_blob": "1e8d6b6d354bd490e2f5d49ecacc15424fd46e83",
+  "sha256": "27523fe40836f17c97b688af3117d5c4b758f76e1f9712e45de8774eee59e820",
+  "bytes": 4661,
+  "audit_source": "import SplitForestFactorGroups\n#print axioms Erdos1052.SplitForestDyadic.ordinaryDivisorGroups\n#print axioms Erdos1052.SplitForestDyadic.divisorGroupBounds\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.221
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-math-1409/SplitForestFactorGroups.olean",
+        "SplitForestFactorGroups.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 240.19
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestFactorGroups"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestFactorGroups\n",
+      "stderr": "",
+      "seconds": 167.517
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestFactorGroupsAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.ordinaryDivisorGroups' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.divisorGroupBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 161.762
+    }
+  ],
+  "source_imports": {
+    "SplitForestRootGroups": "28d6c00a37b5690bdf93ccd85d132c54d3f63af1",
+    "SplitForestRootFactors": "7dae640e94563416de1dbf930c38aba5d1fdb36f"
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verified_at": "2026-12-08T16:34:34.475835+00:00",
+  "source_commit": "9fc650d72995c8b4b3fe485d24fa1ff28c45b661"
+}
