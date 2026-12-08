@@ -18,3 +18,11 @@ c++ -std=c++17 -O3 -Wall -Wextra -Werror scan.cpp -o scan
 ```
 
 The three commands and positive controls are recorded in [the computational receipt](receipt.json). A separate progression sieve checked every prime candidate in the last interval, including 12,484,932 primes in the second progression. The earlier W154 search used j ≤ 350,000. A direct extension should start at 1,500,000,001. A proof of the registered level-18 bound still requires a contradiction or bound valid for all surviving cases.
+
+## A smooth-order test independent of the index limit
+
+Put N = (53^262144+1)/2. Direct GMP computation gives gcd(2^E−1,N)=1 for E equal to 2^64 times the least common multiple of the odd integers through 4096. Intermediate bounds 64, 256, and 1024 also gave gcd 1. For any prime p dividing N, Fermat's theorem therefore rules out p−1 dividing E, irrespective of p's size. [GMP source](smooth.cpp) · [Commands and receipts](smooth-receipt.json).
+
+The congruence N ≡ 524289 modulo 1048576 gives a further restriction. All prime factors of N are 1 modulo 524288 by the multiplicative-order argument above. If all were also 1 modulo 1048576, their product would be 1 modulo 1048576. Thus some p satisfies v₂(p−1)=19. For this p the odd part of p−1 fails to divide the least common multiple of the odd integers through 4096. In particular it has an odd prime-power divisor greater than 4096. [Lean proof of the residue and factor-list implication](ExactOrder.lean).
+
+The smooth-order test produced no factor. A larger stage-one bound or a stage-two search would cover a different set of orders. Any candidate still requires a primality certificate and an ordinary-prime contradiction before it can close a registered case.

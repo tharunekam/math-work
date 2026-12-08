@@ -1,0 +1,68 @@
+{
+  "session": "sess-20261208-0423-d839",
+  "source_commit": "b89449d8d7954c772ec4bfbce79608701f4e07da",
+  "lean_source_sha256": "2236e014307450362bffb1a3b27c76ff667eb68c8b6e57b11eb2aa0a45dd3dcf",
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "environment": {
+    "LEAN_PATH": "."
+  },
+  "audit_source": "import ExactOrder\n#print axioms Level18ExactOrder.cofactor_residue\n#print axioms Level18ExactOrder.exact_residue_factor\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "ExactOrder.olean",
+        "ExactOrder.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "ExactOrder"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "stdout": "'Level18ExactOrder.cofactor_residue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Level18ExactOrder.exact_residue_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit_code": 0
+    }
+  ],
+  "native": {
+    "source_commit": "b89449d8d7954c772ec4bfbce79608701f4e07da",
+    "file": "verification/erdos1052/level18-seed/smooth.cpp",
+    "sha256": "4191bb0917d0f8fdd817e434d3bb8b63cbd0d473200a0d95dea05b7d0c29c31f",
+    "build": "c++ -std=c++17 -O3 -Wall -Wextra -Werror smooth.cpp -lgmpxx -lgmp -o smooth",
+    "command": "./smooth",
+    "exit_code": 0,
+    "stdout": "B=64 exponent_bits=148 residue_mod_1000000007=40186732 gcd=1\nB=256 exponent_bits=419 residue_mod_1000000007=747718184 gcd=1\nB=1024 exponent_bits=1533 residue_mod_1000000007=688461009 gcd=1\nB=4096 exponent_bits=5977 residue_mod_1000000007=347514309 gcd=1\n",
+    "independent_bound_64": {
+      "method": "System GMP through Python ctypes, with the modulus and full exponent constructed directly.",
+      "exponent": "340765228716668655686657379766144808150630400",
+      "gcd": 1
+    }
+  }
+}
