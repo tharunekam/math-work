@@ -4,7 +4,7 @@ function replayTrace(t){
  function put(p,m,x){if(!x)return;x+=(p.get(m)||0n);if(x)p.set(m,x);else p.delete(m);}
  function add(p,q,c=1n){const a=new Map(p);for(const [m,x]of q)put(a,m,c*x);return a;}
  function mul(p,q){const a=new Map();for(const [m,x]of p)for(const [n,y]of q)put(a,m*n,x*y);return a;}
- const same=(p,q)=>!add(p,q,-1n).size,hues=[one,...primes.slice(0,t.eliminants.length).map(u)],W=Array.from({length:t.N},()=>Array(t.N).fill(-1)),factors=[];
+ const same=(p,q)=>!add(p,q,-1n).size,hues=[one,...primes.slice(0,t.sparseGoals?Math.max(...Array.from(t.word,Number)):t.eliminants.length).map(u)],W=Array.from({length:t.N},()=>Array(t.N).fill(-1)),factors=[];
  let e=0;for(let i=0;i<t.N;i++)for(let j=i+1;j<t.N;j++)W[i][j]=W[j][i]=+t.word[e++];
  for(let i=1;i<hues.length;i++){factors.push(hues[i]);for(let j=0;j<i;j++)factors.push(add(hues[i],hues[j],-1n));}
  function minor(code){const digits=Array.from({length:7},(_,i)=>Math.floor(code/(16**i))%16),[b,i,j,k,u,v,w]=digits,D=(a,c)=>a===c?zero:hues[W[a][c]],g=(a,c)=>add(add(D(b,a),D(b,c)),D(a,c),-1n);
@@ -13,16 +13,18 @@ function replayTrace(t){
  for(const r of t.rows){if(!BigInt(r.scale))throw Error('zero scale');let a=mul(wrap([[1,r.scale]]),wrap(r.result)),b=zero;for(const p of r.factors){const x=wrap(p);if(!factors.some(y=>same(x,y)))throw Error('unapproved factor');a=mul(a,x);}for(const [i,p]of r.terms){if(!pool[i])throw Error('absent antecedent');b=add(b,mul(wrap(p),pool[i]));}
    if(!same(a,b))throw Error('invalid integer identity');pool.unshift(wrap(r.result));}
  for(let c=0;c<t.eliminants.length;c++){const norm=new Map();for(const [j,z]of t.eliminants[c].entries())put(norm,primes[c]**j,BigInt(z));if(!same(norm,pool[t.targetPoolIndices[c]]))throw Error('invalid projected target');}
+ if(t.sparseGoals){if(t.sparseGoals.length!==t.targetPoolIndices.length)throw Error('sparse target count');for(const [i,p] of t.sparseGoals.entries())if(!same(wrap(p),pool[t.targetPoolIndices[i]]))throw Error('invalid sparse target');}
  return true;
 }
 function renderTrace(t,id){
  const poly=p=>'['+p.map(([k,z])=>'('+k+','+z+')').join(',')+']',primes=[2,3,5,7,11];
  const lists=(a,fn)=>'['+a.map(fn).join(',')+']';
  const rows=lists(t.rows,r=>'⟨'+r.scale+','+poly(r.result)+','+lists(r.factors,poly)+','+lists(r.terms,([i,p])=>'('+i+','+poly(p)+')')+'⟩');
- const goals=lists(t.eliminants,(p,i)=>'('+t.targetPoolIndices[i]+','+poly(p.flatMap((v,a)=>BigInt(v)?[[primes[i]**a,v]]:[]))+')');
+ const targetTerms=t.sparseGoals||t.eliminants.map((p,i)=>p.flatMap((v,a)=>BigInt(v)?[[primes[i]**a,v]]:[]));
+ const goals=lists(targetTerms,(p,i)=>'('+t.targetPoolIndices[i]+','+poly(p)+')');
  const word=Array.from(t.word).reduce((v,x,j)=>v+(BigInt(x)<<BigInt(3*j)),0n);
  const name='w'+String(id).padStart(4,'0');
- return 'def '+name+' : Packet :=\n  ⟨'+t.N+','+(t.eliminants.length+1)+','+word+','+lists(t.minors,String)+',\n  '+rows+',\n  '+goals+'⟩\n\ntheorem '+name+'_valid : valid '+name+' = true := by decide\n';
+ return 'def '+name+' : Packet :=\n  ⟨'+t.N+','+(t.sparseGoals?Math.max(...Array.from(t.word,Number))+1:t.eliminants.length+1)+','+word+','+lists(t.minors,String)+',\n  '+rows+',\n  '+goals+'⟩\n\ntheorem '+name+'_valid : valid '+name+' = true := by decide\n';
 }
 module.exports={replayTrace,renderTrace};
 if(require.main===module){
