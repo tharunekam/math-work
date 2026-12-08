@@ -1,34 +1,9 @@
-import PackedOriginalWindows
+import OriginalTranslateAveraging
 import OriginalChartCertificateToPhysicalBox
 
 namespace E138Regularity.Higher
 open Finset OMA.PhysicalPolarization
 open scoped BigOperators
-
-/-- Some translated copy of any fixed finite list of shifts retains the
-full ambient density of the actual marked set, counting original marks. -/
-theorem original_translate_retains_density {G J : Type*}
-    [AddCommGroup G] [Fintype G] [DecidableEq G] [Fintype J] (A : Finset G) (offset : J → G)
-    {d : ℝ} (mass : d*(Fintype.card G : ℝ) ≤ A.card) :
-    ∃ a : G, d*(Fintype.card J : ℝ) ≤
-      ((univ.filter (fun j : J => a+offset j ∈ A)).card : ℝ) := by
-  classical
-  let score (x : G) : ℝ := if x ∈ A then 1 else 0
-  obtain ⟨a, best⟩ := some_grid_retains_total_score (univ : Finset J)
-    (fun j => Equiv.addRight (offset j)) score
-  have total : (∑ x : G, score x) = (A.card : ℝ) := by
-    simp [score, ← Finset.sum_filter]
-  have local : (∑ j : J, score ((Equiv.addRight (offset j)) a)) =
-      ((univ.filter (fun j : J => a+offset j ∈ A)).card : ℝ) := by
-    simp [score, ← Finset.sum_filter]
-  rw [card_univ, total, local] at best
-  have pos : 0 < (Fintype.card G : ℝ) := by exact_mod_cast (Fintype.card_pos : 0 < Fintype.card G)
-  refine ⟨a, (le_of_mul_le_mul_left ?_ pos)⟩
-  calc
-    (Fintype.card G : ℝ)*(d*(Fintype.card J : ℝ)) =
-        (Fintype.card J : ℝ)*(d*(Fintype.card G : ℝ)) := by ring
-    _ ≤ (Fintype.card J : ℝ)*(A.card : ℝ) := mul_le_mul_of_nonneg_left mass (by positivity)
-    _ ≤ _ := best
 
 /-- A family of local models on every translated window yields the
 registered geometric certificate with its exact original mark density.

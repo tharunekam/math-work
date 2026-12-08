@@ -1,4 +1,4 @@
-import CyclicGridIndexLaw
+import OriginalCyclicGridBasics
 
 namespace E138Regularity.Higher
 open Finset
