@@ -1,5 +1,8 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.FDeriv.Mul
+import Mathlib.Analysis.Calculus.FDeriv.Add
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -62,5 +65,44 @@ theorem singularJet_iff_exists {d m : ℕ} (z : Fin d → ℂ) (f : Fin m → �
     exact ⟨a.2.2, jetParam_factor z f D a ha⟩
   · rintro ⟨b, rfl⟩
     exact jetParam_singular z f D b
+
+/-- Joint differentiability of the singular-jet parametrization on the
+open graph domain times the entire space of free coefficients.
+Only differentiability of the first derivative entries is required. -/
+theorem jetParam_differentiableOn {d m : ℕ}
+    (U : Set (Fin d → ℂ)) (f : (Fin d → ℂ) → Fin m → ℂ)
+    (D : (Fin d → ℂ) → Fin d → Fin m → ℂ)
+    (hf : DifferentiableOn ℝ f U)
+    (hD : ∀ l i, DifferentiableOn ℝ (fun z => D z l i) U) :
+    DifferentiableOn ℝ
+      (fun x : (Fin d → ℂ) × (Fin m → ℂ) =>
+        jetParam x.1 (f x.1) (D x.1) x.2)
+      (Prod.fst ⁻¹' U) := by
+  let V : Set ((Fin d → ℂ) × (Fin m → ℂ)) := Prod.fst ⁻¹' U
+  have hz : ∀ l : Fin d, DifferentiableOn ℝ (fun x => x.1 l) V := by
+    intro l
+    exact ((differentiable_apply l).comp differentiable_fst).differentiableOn
+  have hb : ∀ i : Fin m, DifferentiableOn ℝ (fun x => x.2 i) V := by
+    intro i
+    exact ((differentiable_apply i).comp differentiable_snd).differentiableOn
+  have hF : ∀ i : Fin m, DifferentiableOn ℝ (fun x => f x.1 i) V := by
+    intro i
+    exact (differentiableOn_pi.mp hf i).comp differentiable_fst.differentiableOn
+      (fun x hx => hx)
+  have hE : ∀ l i, DifferentiableOn ℝ (fun x => D x.1 l i) V := by
+    intro l i
+    exact (hD l i).comp differentiable_fst.differentiableOn (fun x hx => hx)
+  have hv : ∀ l : Fin d,
+      DifferentiableOn ℝ (fun x => pivotSlope (D x.1) x.2 l) V := by
+    intro l
+    unfold pivotSlope
+    exact (DifferentiableOn.sum (fun i _ => (hb i).mul (hE l i))).neg
+  have hc : DifferentiableOn ℝ
+      (fun x => -((∑ l, pivotSlope (D x.1) x.2 l * x.1 l) +
+        (∑ i, x.2 i * f x.1 i))) V :=
+    ((DifferentiableOn.sum (fun l _ => (hv l).mul (hz l))).add
+      (DifferentiableOn.sum (fun i _ => (hb i).mul (hF i)))).neg
+  exact hc.prodMk ((differentiableOn_pi.mpr hv).prodMk
+    differentiable_snd.differentiableOn)
 
 end W863JetGraph
