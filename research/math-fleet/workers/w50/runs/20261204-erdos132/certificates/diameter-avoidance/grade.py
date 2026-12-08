@@ -10,9 +10,9 @@ import sys
 
 workspace, work, receipt = [Path(arg).resolve() for arg in sys.argv[1:4]]
 scope=sys.argv[4] if len(sys.argv)>4 else "general"
-if scope not in {"general","preflight","cycle","twelve"}:
+if scope not in {"general","preflight","cycle","twelve","models","five"}:
     raise ValueError("unknown proof scope: "+scope)
-full=scope in {"general","twelve"}
+full=scope in {"general","twelve","five"}
 root = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
 own, evidence, peer = [workspace / k / root for k in ("own","evidence","peer")]
 work.mkdir(parents=True, exist_ok=True)
@@ -25,6 +25,9 @@ def sha(path):
 pins = {"evidence":"69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c",
         "peer":"a86523e635e106a995ea5c41a8dad65e30060727",
         "upstream":"a70c833f611dce032da1f20f5d94ffe4f0662726","formal":"9097e2f90e66d2f6244209cb1c07f7120d17ec53"}
+if scope=="five":
+    pins.update(primary="6e8fa2541f4853486857130c5bc82f5bd4694909",
+                provider="dc65c2b4647c2d9499a95f19e8661699111293bc")
 for directory,value in pins.items():
     assert git(workspace/directory,"rev-parse","HEAD") == value
 assert (proj/"lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1"
@@ -69,14 +72,40 @@ for item in json.loads(odd.read_text())["modules"]:
 general=["RareDiameterAvoidance","RareDiameterMajority","RareDiameterEvenBoundary"]
 geometry=["NonagonCubicSound","NonagonRowRecovery","NonagonMeasured"]
 joined=["NonagonArchive","NonagonPhysical"]
-new={"general":general,"preflight":geometry,"cycle":geometry+joined,
+models=["TwelveEightObstruction","TwelveMeasured","TwelveEightAtlas","TwelveNinePhysicalFrequency","TwelveNineAtlas","TwelveEightAndSparseNine","TwelveAllModels","TwelveRechart"]
+new={"models":models,"five":["TwelvePaletteReduction","TwelvePhysicalInputs","TwelveFiveColours"],"general":general,"preflight":geometry,"cycle":geometry+joined,
      "twelve":general+geometry+joined+["RareDiameterTwelve"]}[scope]
 for name in general+["RareDiameterTwelve"]:
     sources[name]=own/"certificates/integration"/(name+".lean")
 nonagon=own/"certificates/diameter-avoidance/nonagon/lean"
 for path in nonagon.glob("*.lean"):
     sources[path.stem]=path
-if scope in {"cycle","twelve"}:
+if scope in {"models","five"}:
+    for path in (own/"certificates/integration").glob("*.lean"):
+        sources.setdefault(path.stem,path)
+    for path in (own/"certificates/diameter-avoidance/twelve").glob("*.lean"):
+        sources[path.stem]=path
+if scope=="five":
+    primary,provider=[workspace/k/root for k in ("primary","provider")]
+    sys.path[:0]=[str(primary/"certificates"),str(primary/"checks")]
+    from restore_field_shards import api
+    classifier=provider/"certificates/five-colour/four-colour-amalgamation"
+    compact=api("actions/runs/47775313861")
+    if compact["conclusion"]=="success":
+        from verify_eleven_residuals import load_compact
+        locations.insert(0,load_compact(evidence,primary,provider,work,receipt))
+    else:
+        generated=work/"classification"
+        generated.mkdir()
+        for script in ("emit_lean.py","emit_geometry.py"):
+            subprocess.run([sys.executable,str(classifier/script),str(primary/"certificates/models.tsv"),
+                            str(generated)],check=True)
+        for path in generated.glob("*.lean"):
+            sources[path.stem]=path
+        for name in ("AmalgamationBatch","AmalgamationGeometry","AmalgamationTransport"):
+            sources[name]=classifier/(name+".lean")
+        sources["DenseSixRetained"]=classifier.parent/"dense-nine/DenseSixRetained.lean"
+if scope in {"cycle","twelve","five"}:
     expected={f"NonagonGramPage{i:02}" for i in range(40)}|{f"NonagonOrbitPage{i:02}" for i in range(64)}
     found=set()
     shards=sorted((workspace/"arithmetic").glob("nonagon-stock-shard-*"))
