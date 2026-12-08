@@ -1,4 +1,4 @@
-import OMAReductions.R_opg_exact_colorings_of_graphs_R2_H1_R1
+import OMAStatements.S_opg_exact_colorings_of_graphs
 import NativeIntegration
 
 namespace Erickson.EnumeratedPalette
