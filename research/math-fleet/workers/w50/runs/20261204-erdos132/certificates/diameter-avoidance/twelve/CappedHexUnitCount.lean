@@ -14,6 +14,28 @@ private def hexUnitEdges : Finset (Fin 7 × Fin 7) :=
 
 private theorem hexUnitEdges_card : hexUnitEdges.card = 24 := by decide +kernel
 
+private theorem hexUnitAtCenter :
+    ∀ i : Fin 7, i ≠ 0 → (colour (k:=4) 0x2201490002440000 (0 : Fin 7) i).val = 0 := by
+  decide +kernel
+
+/-- With the registered numbering, the first site is the physical center of
+the other six. The conclusion also applies to a reordered boundary vertex. -/
+theorem hex_center_radius {x : Nat → Plane} {R : Nat → ℝ}
+    (core : ∀ i j : Fin 7, i < j →
+      sqDist (x i.val) (x j.val) = (R (colour (k:=4) 0x2201490002440000 i j).val)^2)
+    (i : Fin 7) (hi : i ≠ 0) : sqDist (x 0) (x i.val) = (R 0)^2 := by
+  have nv : i.val ≠ 0 := fun h => hi (Fin.ext h)
+  have lt : (0 : Fin 7) < i := Nat.pos_of_ne_zero nv
+  have distEq := core 0 i lt
+  simpa only [hexUnitAtCenter i hi] using distEq
+
+theorem hex_exterior_ne_center {A : Finset Plane} {x : Nat → Plane} {p : Plane}
+    (hp : p ∈ A \ physicalCore 7 x) : p ≠ x 0 := by
+  intro eq
+  apply (mem_sdiff.mp hp).2
+  rw [eq]
+  exact mem_physicalCore.mpr ⟨0,by decide,rfl⟩
+
 /-- The centred hexagon supplies twenty-four directed unit edges internally.
 Each exterior site with a unit spoke supplies one more directed edge with a
 new first coordinate. Twenty-eight such edges exceed the cap of thirteen pairs. -/
@@ -91,5 +113,7 @@ theorem hex_excludes_of_unit_spoke {A : Finset Plane} {x : Nat → Plane} {R : N
   change edges.card / 2 ≤ 13 at cap
   omega
 
+#print axioms Erdos132.CappedEleven.hex_center_radius
+#print axioms Erdos132.CappedEleven.hex_exterior_ne_center
 #print axioms Erdos132.CappedEleven.hex_excludes_of_unit_spoke
 end Erdos132.CappedEleven
