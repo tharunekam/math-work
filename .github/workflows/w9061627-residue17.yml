@@ -1,0 +1,51 @@
+name: Check all sixteen nonexceptional Sierpiński mod-17 classes
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths: ['research/math-fleet/workers/w9061627/research/Residue17.lean', '.github/workflows/w9061627-residue17.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061627/research/Residue17.lean
+          persist-credentials: false
+      - name: Check the stock Lean release and compile the complete polynomial identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          mkdir receipt
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' '93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf' "$archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          lean="$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean"
+          "$lean" --version | tee receipt/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
+          git rev-parse HEAD >receipt/commit.txt
+          file='research/math-fleet/workers/w9061627/research/Residue17.lean'
+          git hash-object "$file" >receipt/source-blob.txt
+          shasum -a 256 "$file" | tee receipt/source-sha256.txt
+          cat "$file" >receipt/audit.lean
+          printf '\n#print axioms SierpinskiResidue17.cover\n' >>receipt/audit.lean
+          echo 'lean receipt/audit.lean' >receipt/command.txt
+          status=0
+          "$lean" receipt/audit.lean >receipt/stdout.txt 2>receipt/stderr.txt || status=$?
+          cat receipt/stdout.txt receipt/stderr.txt
+          echo "$status" >receipt/exit-status.txt
+          test "$status" -eq 0
+          grep -F SierpinskiResidue17.cover receipt/stdout.txt
+          ! grep -Eq 'sorryAx|Lean.trustCompiler|Lean.ofReduceBool' receipt/stdout.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: class17-kernel-${{ github.run_id }}
+          path: receipt
+          retention-days: 30
