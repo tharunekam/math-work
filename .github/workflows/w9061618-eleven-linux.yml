@@ -49,7 +49,7 @@ jobs:
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version | tee results/compiler.txt
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/compiler.txt
-          (cd formal && lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.NumberTheory.Bertrand Mathlib.Algebra.Field.ZMod Mathlib.RingTheory.IntegralDomain && lake build FormalConjecturesForMathlib.Combinatorics.Basic)
+          (cd formal && lake exe cache get Mathlib.NumberTheory.Chebyshev Mathlib.NumberTheory.Bertrand Mathlib.Algebra.Field.ZMod Mathlib.RingTheory.IntegralDomain Mathlib.Tactic.Linarith && lake build FormalConjecturesForMathlib.Combinatorics.Basic)
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
       - name: Check the prime generators, Chebyshev estimate and explicit Erdős 39 construction
         shell: bash
@@ -74,7 +74,7 @@ jobs:
           import json, pathlib, re
           logs=pathlib.Path("../results/SurvivorDensity.jsonl").read_text()
           rows=[json.loads(line) for line in logs.splitlines() if line.strip()]
-          for theorem in ("survivingSet_sidon","survivingSet_degree_nine","erdos39_integer_bounds_through_eleven"):
+          for theorem in ("survivingSet_sidon","survivingSet_degree_nine","erdos39_integer_bounds_through_eleven","survivingSet_stage_count","survivingSet_endpoint_loss","survivingSet_all_rational_exponents"):
               found=[row["data"] for row in rows if "depends on axioms" in row.get("data","") and ("DenseSidon.MixedRadix."+theorem+"'") in row["data"]]
               assert len(found)==1, (theorem,found)
               deps=re.search(r"depends on axioms: \[(.*?)\]",found[0]).group(1)

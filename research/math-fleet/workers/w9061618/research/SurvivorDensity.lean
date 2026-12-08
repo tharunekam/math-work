@@ -1,6 +1,7 @@
 import ConcreteAlteredWords
 import DyadicPrimeCount
 import AlterationDensity
+import Mathlib.Tactic.Linarith
 import FormalConjecturesForMathlib.Combinatorics.Basic
 
 namespace DenseSidon.MixedRadix
@@ -95,3 +96,71 @@ end DenseSidon.MixedRadix
 #print axioms DenseSidon.MixedRadix.survivingSet_sidon
 #print axioms DenseSidon.MixedRadix.survivingSet_degree_nine
 #print axioms DenseSidon.MixedRadix.erdos39_integer_bounds_through_eleven
+
+namespace DenseSidon.MixedRadix
+
+/-- The surviving labels retain their stage count before a fixed rational
+exponent is chosen. -/
+theorem survivingSet_stage_count {k N : ℕ} (hk : 4000 ≤ k) (low : stageCutoff k ≤ N) :
+    2 ^ (7*(k*k)/17-4*k) ≤ (Set.Icc 1 N ∩ survivingSet).ncard := by
+  let L := 7*(k*k)/17
+  have sq := Nat.mul_le_mul_right k hk
+  have pos : 0 < L := by dsimp [L]; omega
+  have estimate := DenseSidon.PrimeCount.dyadic (L-1)
+  rw [show L-1+1=L by omega] at estimate
+  exact altered_prime_supply hk L rfl estimate (labelled_count k N hk low) (erased_size k)
+
+/-- At height k the loss relative to the exponent 7/17 is explicitly at most
+a factor 2^(103k+44) in the seventeenth power of the counting function. -/
+theorem survivingSet_endpoint_loss {k N : ℕ} (hk : 4000 ≤ k)
+    (hl : stageCutoff k ≤ N) (hu : N ≤ stageCutoff (k+1)) :
+    N^7 ≤ (Set.Icc 1 N ∩ survivingSet).ncard^17 * 2^(103*k+44) := by
+  let t := 7*(k*k)/17-4*k
+  have lost : 7*(k*k) ≤ 17*t+68*k+16 := by dsimp [t]; omega
+  have ex : ((k+1)*(k+1)+3*(k+1))*7 ≤ t*17+(103*k+44) := by
+    simp only [Nat.add_mul,Nat.mul_add,Nat.mul_one,Nat.one_mul]
+    omega
+  have cap := Nat.pow_le_pow_left hu 7
+  unfold stageCutoff at cap
+  rw [←Nat.pow_mul] at cap
+  have lo := Nat.pow_le_pow_left (survivingSet_stage_count hk hl) 17
+  change (2^t)^17 ≤ _ at lo
+  rw [←Nat.pow_mul] at lo
+  exact cap.trans ((Nat.pow_le_pow_right (by decide : 0<2) ex).trans (by
+    rw [Nat.pow_add]
+    exact Nat.mul_le_mul_right _ lo))
+
+/-- One fixed infinite Sidon set attains every rational exponent strictly
+less than 7/17 at every sufficiently large cutoff, with multiplicative constant one. -/
+theorem survivingSet_all_rational_exponents (a b : ℕ) (hab : 17*a < 7*b) :
+    ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N → N^a ≤ (Set.Icc 1 N ∩ survivingSet).ncard^b := by
+  let s := max 4000 (153*a+84*b+1)
+  refine ⟨stageCutoff s, ?_⟩
+  intro N hn
+  obtain ⟨k,hk,low,high⟩ := stage_window hn
+  have big : 4000 ≤ k := (le_max_left _ _).trans hk
+  have room0 : 153*a+84*b ≤ k := by
+    have h : 153*a+84*b+1 ≤ k := (le_max_right _ _).trans hk
+    omega
+  let t := 7*(k*k)/17-4*k
+  have lost : 7*(k*k) ≤ 17*t+68*k+16 := by dsimp [t]; omega
+  have gap := Nat.mul_le_mul_right (k*k) (show 17*a+1 ≤ 7*b by omega)
+  have room := Nat.mul_le_mul_right k room0
+  have loss := Nat.mul_le_mul_right b lost
+  have sa := Nat.mul_le_mul_right a (show 4 ≤ 4*k by omega)
+  have sb := Nat.mul_le_mul_right b (show 16 ≤ 16*k by omega)
+  have ex : ((k+1)*(k+1)+3*(k+1))*a ≤ t*b := by
+    nlinarith only [gap,room,loss,sa,sb]
+  have upper := Nat.pow_le_pow_left (Nat.le_of_lt high) a
+  unfold stageCutoff at upper
+  rw [←Nat.pow_mul] at upper
+  have lower := Nat.pow_le_pow_left (survivingSet_stage_count big low) b
+  change (2^t)^b ≤ _ at lower
+  rw [←Nat.pow_mul] at lower
+  exact upper.trans ((Nat.pow_le_pow_right (by decide : 0<2) ex).trans lower)
+
+end DenseSidon.MixedRadix
+
+#print axioms DenseSidon.MixedRadix.survivingSet_stage_count
+#print axioms DenseSidon.MixedRadix.survivingSet_endpoint_loss
+#print axioms DenseSidon.MixedRadix.survivingSet_all_rational_exponents
