@@ -10,12 +10,12 @@ the coefficient independent of the Fourier frequency.
 namespace Fleet687.ClassicalPairs
 open Set MeasureTheory Topology
 
-private theorem cisPhase_norm (x : ℝ) : ‖cisPhase x‖=1 := by
+theorem cisPhase_norm (x : ℝ) : ‖cisPhase x‖=1 := by
   unfold cisPhase
   rw [mul_comm]
   exact Complex.norm_exp_ofReal_mul_I _
 
-private theorem cisPhase_add (x y : ℝ) : cisPhase (x+y)=cisPhase x*cisPhase y := by
+theorem cisPhase_add (x y : ℝ) : cisPhase (x+y)=cisPhase x*cisPhase y := by
   unfold cisPhase
   rw [← Complex.exp_add]
   congr 1
