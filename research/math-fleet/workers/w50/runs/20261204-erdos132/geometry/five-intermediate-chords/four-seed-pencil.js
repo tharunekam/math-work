@@ -4,7 +4,7 @@ const {onlyNondegenerate}=require('../six-higher-model-three-step-projection.js'
 const {primitiveMat}=require('../six-higher-model-nine-projection.js');
 const {pg,pd,pm,pl,modp}=require('../six-higher-eight-pin-curve-sieve.js');
 const {modularFactors}=require('../five-circular-seven-ap-supports.js');
-function fourSeedPencil(model,index,swap=false){
+function fourSeedPencil(model,index,swap=false,merge=null){
  if(![1,3].includes(model.h)||model.d!==1||model.H.length!==4)throw Error('four-chord moving family required');
  const K=model.h===1?modelZeroPencil():require("./eisenstein-pencil.js").eisensteinPencil(swap),m=model.h===1?((a,b)=>swap?K.m(b,a):K.m(a,b)):K.m,{add,sub,mul,one,rect}=K,cross=(a,b,c,d)=>sub(mul(a,d),mul(b,c));
  const pins=model.P.map(([a,j])=>[m(a,0,j),m(-a,0,-j)]),old=[],axes=[],D0=(p,q)=>mul(sub(p[0],q[0]),sub(p[1],q[1]));
@@ -12,6 +12,13 @@ function fourSeedPencil(model,index,swap=false){
  const i=Math.floor(index/4),j=index%4,v=m(0,1),iv=m(0,-1);
  const S=index<20?[add(pins[i][0],mul(v,mul(pins[i][0],sub(old[j].x,one)))),add(pins[i][1],mul(iv,mul(pins[i][1],sub(old[j].y,one))))]:[mul(axes[index-20],v),v];
  const L=old.map(q=>q.h);for(const p of pins){const z=D0(S,p);if(!L.some(h=>!sub(h,z).size))L.push(z);}
+ let forced=null;
+ if(merge!==null){
+  const [a,b]=merge;
+  if(index>=20||L.length!==8||!Number.isInteger(a)||!Number.isInteger(b)||a<0||a>=b||b<4||b>=8)throw Error('invalid calibrated merge');
+  forced=sub(L[b],L[a]);
+  L.splice(b,1);
+ }
  const n=L.length;if(n!==7&&n!==8)throw Error('bad palette');
  const chartGuards=[sub(mul(S[0],S[1]),one),...L];for(let j=0;j<n;j++)for(let i=0;i<j;i++)chartGuards.push(sub(L[j],L[i]));
  const points=pins.concat([S]),records=[],frames=new Map();
@@ -29,7 +36,7 @@ function fourSeedPencil(model,index,swap=false){
   }
   return {norm:sub(tests[i],labels[a]),guards,groups,coord:[X,Y,den]};
  }
- return {K,points,L,n,records,build};
+ return {K,points,L,n,records,build,forced};
 }
 function fourSeedRows(B,first,count,at=37){
  const P=65521n,x=BigInt(at),trim=p=>{while(p.length&&!p.at(-1))p.pop();return p;};
