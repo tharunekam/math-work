@@ -1,0 +1,33 @@
+{
+  "verification": "Independent local incremental kernel compilation, followed by a fresh Lean process importing NativeIntegration.olean",
+  "toolchain": "Lean 4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_commit": "bf49c96f5a7da94a5f6a1bff79eb71de56f8367e",
+  "geometry_commit": "fcf325331cf8b4365b83cedcfcc13d6cc7f2a814",
+  "arithmetic_commit": "5f5cdb83481117a5dfc3a18be8d0c174441233e4",
+  "scope": "The native definition of Avoiding uses an actually onto symmetric Nat → Nat → Fin c coloring and all duplicate-free enumerations of the colors on every unbounded subset of the naturals.",
+  "replay": [
+    {
+      "command": "LEAN_PATH=palette-bridge lean433/bin/lean -o palette-bridge/NaturalShade.olean palette-bridge/NaturalShade.lean",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=palette-bridge:affine-proof:w842-geometry lean433/bin/lean -o palette-bridge/NativeIntegration.olean palette-bridge/NativeIntegration.lean",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "LEAN_PATH=palette-bridge:affine-proof:w842-geometry lean433/bin/lean palette-bridge/AuditIntegration.lean",
+      "exit_status": 0,
+      "stdout": "'Erickson.EnumeratedPalette.avoiding_of_shade' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erickson.EnumeratedPalette.avoiding_of_prime_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erickson.EnumeratedPalette.gap405000000' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erickson.EnumeratedPalette.gap_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "distinct_targets": 1040,
+  "distinct_gaps": 336367,
+  "distinct_pairs": 349821680,
+  "canonical_predicate_adapter": "Separate Mathlib-dependent verification required.",
+  "recorded_at_utc": "2026-12-08 04:31:29 UTC"
+}
