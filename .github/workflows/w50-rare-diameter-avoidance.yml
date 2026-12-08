@@ -1,0 +1,75 @@
+name: Check strict diameter-free majorities in both parities
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/RareDiameter*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/grade.py
+      - .github/workflows/w50-rare-diameter-avoidance.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diameter-avoidance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a86523e635e106a995ea5c41a8dad65e30060727
+          path: peer
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Recover original providers and grade the source dependency closure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          worker="$GITHUB_WORKSPACE/own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          python "$worker/grade.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/diameter" "$GITHUB_WORKSPACE/results" | tee "$GITHUB_WORKSPACE/results/assembly.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-all-cardinalities-diameter-free-majorities
+          path: results/
+          if-no-files-found: error
