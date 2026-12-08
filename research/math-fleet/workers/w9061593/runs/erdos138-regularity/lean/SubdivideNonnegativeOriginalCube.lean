@@ -18,9 +18,9 @@ theorem subdivide_nonnegative_original_cube {G : Type} [AddCommGroup G] {n M L N
   let X := Fin n → Fin M
   let A := Fin n → Fin N
   let Y := Fin n → Fin L
-  letI : Nonempty (Fin M) := ⟨⟨0,mp⟩⟩
-  letI : Nonempty (Fin L) := ⟨⟨0,lp⟩⟩
-  letI : Nonempty (Fin N) := ⟨⟨0,np⟩⟩
+  let _ : Nonempty (Fin M) := ⟨⟨0,mp⟩⟩
+  let _ : Nonempty (Fin L) := ⟨⟨0,lp⟩⟩
+  let _ : Nonempty (Fin N) := ⟨⟨0,np⟩⟩
   let key (j : X) : A × Y := (fun i => ⟨(j i).val/L,(Nat.div_lt_iff_lt_mul lp).mpr ((j i).isLt.trans_le cover)⟩,
     fun i => ⟨(j i).val%L,Nat.mod_lt _ lp⟩)
   have inj : Function.Injective key := by
@@ -35,13 +35,13 @@ theorem subdivide_nonnegative_original_cube {G : Type} [AddCommGroup G] {n M L N
   let start (a : A) (i : Fin n) := b i+((a i).val*L) • q
   let V (z : A × Y) := W (fun i => start z.1 i+(z.2 i).val • q)
   have equals (u : X) : V (key u)=W (fun i => b i+(u i).val • q) := by
-    congr 1
+    apply congrArg W
     funext i
     change (b i+((u i).val/L*L) • q)+((u i).val%L) • q=b i+(u i).val • q
     rw [add_assoc,←add_nsmul,Nat.mul_comm ((u i).val/L) L,Nat.div_add_mod]
   have dom : (∑ u : X, W (fun i => b i+(u i).val • q))≤∑ a : A, ∑ k : Y, V (a,k) := calc
     _ = ∑ u : X, V (key u) := sum_congr rfl (fun u _ => (equals u).symm)
-    _ = ∑ z ∈ (univ : Finset X).map (Function.Embedding.ofInjective key inj), V z := (sum_map _ _ _).symm
+    _ = ∑ z ∈ (univ : Finset X).map (⟨key,inj⟩ : X ↪ A × Y), V z := (sum_map _ _ _).symm
     _ ≤ ∑ z : A × Y, V z := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun z _ _ => wn _)
     _ = _ := Fintype.sum_prod_type _
   rw [Fintype.expect_eq_sum_div_card] at average

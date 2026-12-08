@@ -41,11 +41,11 @@ theorem tensor_distribution_domination {A B X:Type*}
       ih (fun i=>s i.succ) (fun i=>v i.succ) (fun i=>rows i.succ)
         (fun z=>F (Fin.cons (s 0 a) z)) (fun z=>positive _)
     have ad (a:A) (t:Fin n→A) :
-        (fun i=>s i (Fin.cons a t i))=Fin.cons (s 0 a) (fun i=>s i.succ (t i)) := by
+        (fun i=>s i ((Fin.cons a t : Fin (n+1) → A) i))=Fin.cons (s 0 a) (fun i=>s i.succ (t i)) := by
       funext i
       exact Fin.cases (by rfl) (fun j=>by rfl) i
     have bd (b:B) (t:Fin n→B) :
-        (fun i=>v i (Fin.cons b t i))=Fin.cons (v 0 b) (fun i=>v i.succ (t i)) := by
+        (fun i=>v i ((Fin.cons b t : Fin (n+1) → B) i))=Fin.cons (v 0 b) (fun i=>v i.succ (t i)) := by
       funext i
       exact Fin.cases (by rfl) (fun j=>by rfl) i
     rw [real_head_tail (fun t=>F (fun i=>s i (t i))),
@@ -67,7 +67,15 @@ private theorem one_endpoint_expect {p L:ℕ} [NeZero p] (hL:0<L)
   unfold progressionMean progressionEndpointMean at h
   simp only [Fintype.expect_eq_sum_div_card,Fintype.card_prod,Fintype.card_fin,Fintype.sum_prod_type,
     Nat.cast_mul,Nat.cast_ofNat]
-  simpa only [Fin.sum_univ_eq_sum_range,pow_two] using h
+  have one {n : ℕ} (g : ℕ → ℝ) : (∑ j : Fin n,g j.val)=∑ j∈range n,g j :=
+    Fin.sum_univ_eq_sum_range _ _
+  have left := one (n:=L) (fun j => F (b+q*(j:ZMod p)))
+  have right : (∑ a : Fin (2*L), ∑ d : Fin (2*L), F (b+q*((d.val:ZMod p)-(a.val:ZMod p))))=
+      ∑ a∈range (2*L), ∑ d∈range (2*L), F (b+q*((d:ZMod p)-(a:ZMod p))) := calc
+    _ = ∑ a∈range (2*L), ∑ d : Fin (2*L), F (b+q*((d.val:ZMod p)-(a:ZMod p))) := one _
+    _ = _ := sum_congr rfl (fun a _ => one (fun d => F (b+q*((d:ZMod p)-(a:ZMod p)))))
+  rw [left,right]
+  simpa only [pow_two] using h
 
 /-- Every coordinate of the original frequency box uses the same genuine
 ordinary window and physical step. Nonnegativity is required on the full
@@ -77,8 +85,8 @@ theorem all_direction_endpoint_domination {p:ℕ} [NeZero p] (n L:ℕ) (hL:0<L)
     (𝔼 t:Fin n→Fin L,F (fun i=>b i+q*((t i).val:ZMod p))) ≤
       (4:ℝ)^n*(𝔼 t:Fin n→Fin (2*L)×Fin (2*L),
         F (fun i=>b i+q*(((t i).2.val:ZMod p)-((t i).1.val:ZMod p)))) := by
-  letI : NeZero L:=⟨Nat.ne_of_gt hL⟩
-  letI : NeZero (2*L):=⟨by omega⟩
+  let _ : NeZero L:=⟨Nat.ne_of_gt hL⟩
+  let _ : NeZero (2*L):=⟨by omega⟩
   exact tensor_distribution_domination (by norm_num : (0:ℝ)≤4) n _ _
     (fun i g nn=>one_endpoint_expect hL (b i) q g nn) F pos
 

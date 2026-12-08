@@ -10,13 +10,13 @@ theorem local_additive_chart_freiman {G H:Type*} [AddCommGroup G] [AddCommGroup 
     (hadd:∀ x∈D,∀ y∈D,x+y∈D → g (x+y)=g x+g y)
     (sums:∀ s:Multiset G,s.card ≤ m → (∀ x∈s,x∈W)→s.sum∈D) :
     IsAddFreimanHom m W Set.univ g := by
-  have respects (s:Multiset G) (cap:s.card≤m) (keep:∀ x∈s,x∈W) :
+  have respects (s:Multiset G) (cap:s.card ≤ m) (keep:∀ x∈s,x∈W) :
       (s.map g).sum=g s.sum := by
     induction s using Multiset.induction_on with
     | empty => simp [zero]
     | cons a s ih =>
-      have ca:s.card≤m := by
-        have succ:s.card+1≤m := by simpa [Multiset.card_cons] using cap
+      have ca:s.card ≤ m := by
+        have succ:s.card+1 ≤ m := by simpa [Multiset.card_cons] using cap
         omega
       have sk:∀ x∈s,x∈W := fun x hx=>keep x (by simp [hx])
       have ak:a∈W := keep a (by simp)
