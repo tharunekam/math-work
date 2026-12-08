@@ -16,7 +16,7 @@ Suppose each relative factor g_e extends meromorphically to the whole complex pl
 
 For each e there is a rational function r_e with the same finite divisor as g_e, |r_e(u)|=1 for real u and r_e(0)=1: take the finite product of ((z-a)/(z-conj(a)))^{m_e(a)} over the upper-half-plane representatives a of the pairs in the divisor, with m_e(a)=ord_a(g_e), and divide by its value at zero. Its quotient g_e/r_e is an entire nowhere-zero function, so on simply connected C it is exp(h_e) for an entire h_e with h_e(0)=0. To see existence of h_e, integrate its logarithmic derivative from zero, since this derivative is entire; the initial value fixes the multiplicative constant. For e0 take r_e0=1, h_e0=0.
 
-Use the classical exponential-independence theorem of Borel in the case of constant coefficients, and its polynomial-coefficient extension due to R. Narasimhan: exponentials of finitely many entire functions whose pairwise differences are nonconstant are linearly independent over C[z]. They are then independent over C(z) by clearing denominators. Source: W. Dale Brownawell, "The Algebraic Independence of Certain Exponential Functions", Canadian Journal of Mathematics 28 (1976), 968–976, opening paragraph, https://doi.org/10.4153/CJM-1976-092-5 (article page https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/algebraic-independence-of-certain-exponential-functions/1250D3A9560C412092E1DD588C4B5FBF). The theorem is an external classical complex-analysis input, not a Lean-verified result in this project.
+Use the classical exponential-independence theorem of Borel in the case of constant coefficients, and its polynomial-coefficient extension due to R. Narasimhan: exponentials of finitely many entire functions whose pairwise differences are nonconstant are linearly independent over C[z]. They are then independent over C(z) by clearing denominators. Source: W. Dale Brownawell, "The Algebraic Independence of Certain Exponential Functions", Canadian Journal of Mathematics 28 (1976), 968–976, opening paragraph, https://doi.org/10.4153/CJM-1976-094-9 (article page https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/algebraic-independence-of-certain-exponential-functions/1250D3A9560C412092E1DD588C4B5FBF). Primary source: R. Narasimhan, theorem 1, https://doi.org/10.5802/aif.391. The theorem is an external classical complex-analysis input, not a Lean-verified result in this project.
 
 Group edges by equality of h_e. Because all h_e(0)=0, distinct classes have nonconstant differences. For any oriented closed walk C the meromorphic identity
     sum_j exp(h_j(z)) [sum_{e in C of class j} d_e r_e(z)] = 0
@@ -33,6 +33,14 @@ Assume the relative g_e are rational. By the reflection identity each is a produ
 If these integer vectors have rational linear span of dimension zero, all g_e are one. If the span has dimension one, choose a primitive integer vector m spanning it. Every integer vector on that line is an integer multiple k_e m: the gcd of the primitive vector's coordinates is one, so a Bezout linear combination of them equals one, which gives integrality of k_e. Let R be the normalized rational product associated with m. Then g_e=R^{k_e}. The distinct Laurent powers of a nonconstant rational function are linearly independent over C: after clearing a common negative power, a nonzero polynomial cannot vanish on its infinite image. Section 1 now forces rigidity.
 
 Thus any nonrigid rational flex must have divisor vectors of rank at least two. In particular it must use at least two distinct conjugate zero/pole pairs among its normalized relative edge rotations. More generally any proposed flex whose normalized factors lie in a cyclic multiplicative group of nonconstant functions is rigid whenever the generator has infinite image on the interval. No assumption of a common degree bound or common pole order is needed for the rank-one exclusion.
+
+## 4. Rank two does not imply function independence
+
+For A(z)=-(z-i)/(z+i) and B(z)=-(z-2i)/(z+2i), the four distinct rational functions 1,A,B,AB all have modulus one on the real axis and value one at zero. Their divisor vectors have rank two, but direct expansion over the common denominator (z+i)(z+2i) gives
+
+    AB = 1 + 3A - 3B.
+
+Thus a divisor-rank-two extension of the Laurent-power argument by function independence alone is false. This is a counterexample at the level of normalized functions only, not a feasible geometric flex or packing counterexample. Further cycle/geometry information is needed in rank two and higher.
 
 ## Scope
 
