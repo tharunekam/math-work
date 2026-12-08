@@ -1,0 +1,1691 @@
+{
+  "scope": "research helpers for wp-hodge-conjecture",
+  "worker": "7e28acaa37621b9b0dc57b11855044ab012a2ad6",
+  "upstream": "1ad9f72985a34a31eeafcfe81c668e81f76f6c14",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit_code": 0,
+    "stdout": "Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": ""
+  },
+  "statement_sha256": "6954a057e3d9887865477bcf824615de844795b7ee87f69b761aa3e11f847ced",
+  "modules": {
+    "W863RealEquations": {
+      "sha256": "9ad4fb5aa6c8fd42f201b2d115ec6eef6a55850d05b6b3cb9dce9f9d9468b254",
+      "declarations": [
+        "W863RealEquations.components",
+        "W863RealEquations.zeros",
+        "W863RealEquations.real_zeros",
+        "W863RealEquations.conjugateCoordinates",
+        "W863RealEquations.realCoordinates",
+        "W863RealEquations.conjugate_zeros"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863RealEquations.components": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RealEquations.zeros": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RealEquations.real_zeros": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RealEquations.conjugateCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RealEquations.realCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RealEquations.conjugate_zeros": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863RealEquations.olean",
+          "W863RealEquations.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863RealEquations.components' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RealEquations.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RealEquations.real_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RealEquations.conjugateCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RealEquations.realCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RealEquations.conjugate_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863QuadraticRemainder": {
+      "sha256": "f8972bd776b3feaa71310196098893f55906fba8a566cb343c6f685347a83b15",
+      "declarations": [
+        "W863QuadraticRemainder.compact_convex",
+        "W863QuadraticRemainder.closedBall"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863QuadraticRemainder.compact_convex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863QuadraticRemainder.closedBall": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863QuadraticRemainder.olean",
+          "W863QuadraticRemainder.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863QuadraticRemainder.compact_convex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863QuadraticRemainder.closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863NearestPoints": {
+      "sha256": "ef86d601f5107caf77077e740feab74f8ddf68b693d16885d927e2afa4a420f0",
+      "declarations": [
+        "W863NearestPoints.Nearest",
+        "W863NearestPoints.exists_nearest",
+        "W863NearestPoints.normal",
+        "W863NearestPoints.normal_chord",
+        "W863NearestPoints.distance_le_twice",
+        "W863NearestPoints.tube_projection"
+      ],
+      "imports": [
+        "W863QuadraticRemainder"
+      ],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863NearestPoints.olean",
+          "W863NearestPoints.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863NearestPoints.lean:40:16: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).\nW863NearestPoints.lean:41:6: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).\nW863NearestPoints.lean:40:4: error: Type mismatch: After simplification, term\n  value\n has type\n  @Eq ℝ (((innerSL ℝ) (x - u) ∘SL D + (innerSL ℝ) (x - u) ∘SL D) v) 0\nbut is expected to have type\n  @Eq ℝ (⟪x - u, D v⟫_ℝ + ⟪x - u, D v⟫_ℝ) 0\n",
+        "stderr": ""
+      }
+    },
+    "W863TubeExtension": {
+      "sha256": "045412579d36319edac89b7eb11397288ad38fcb84720b6b30e09ef644d2105c",
+      "declarations": [
+        "W863TubeExtension.extend"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863TubeExtension.extend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863TubeExtension.olean",
+          "W863TubeExtension.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863TubeExtension.extend' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863SignGraph": {
+      "sha256": "a7d8970f721d1c4d2eafb8ed01e9ea63d4ff41734ea3816b884eef76068e003c",
+      "declarations": [
+        "W863SignGraph.point",
+        "W863SignGraph.signs",
+        "W863SignGraph.vanishing_factor",
+        "W863SignGraph.eliminant",
+        "W863SignGraph.eliminant_ne_zero",
+        "W863SignGraph.polynomial_of_graph"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863SignGraph.point": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SignGraph.signs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SignGraph.vanishing_factor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SignGraph.eliminant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SignGraph.eliminant_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863SignGraph.polynomial_of_graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863SignGraph.olean",
+          "W863SignGraph.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863SignGraph.point' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SignGraph.signs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SignGraph.vanishing_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SignGraph.eliminant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SignGraph.eliminant_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863SignGraph.polynomial_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863UnivariateSamples": {
+      "sha256": "0e42002954163f8169eaa59d9241200b07e5c8ed27e78c2f6704c98ed67066be",
+      "declarations": [
+        "W863UnivariateSamples.realRoots",
+        "W863UnivariateSamples.radius",
+        "W863UnivariateSamples.inside_radius",
+        "W863UnivariateSamples.samples",
+        "W863UnivariateSamples.sample_interval",
+        "W863UnivariateSamples.activeProduct",
+        "W863UnivariateSamples.activeProduct_ne_zero",
+        "W863UnivariateSamples.signs",
+        "W863UnivariateSamples.signs_eq_on_interval",
+        "W863UnivariateSamples.representative",
+        "W863UnivariateSamples.exists_iff_samples"
+      ],
+      "imports": [],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863UnivariateSamples.olean",
+          "W863UnivariateSamples.lean"
+        ],
+        "exit_code": 1,
+        "stdout": "W863UnivariateSamples.lean:72:76: error: unsolved goals\np : ℝ[X]\nhp : p ≠ 0\nx : ℝ\ns : Finset ℝ := realRoots p\nhx : x ∉ s\nlo : Finset ℝ := {t ∈ s | t < x}\nhi : Finset ℝ := {t ∈ s | x < t}\nhlo : lo.Nonempty\nhhi : ¬hi.Nonempty\n⊢ radius s = -radius (realRoots p) ∨ radius s = radius (realRoots p)\nW863UnivariateSamples.lean:78:75: error: unsolved goals\np : ℝ[X]\nhp : p ≠ 0\nx : ℝ\ns : Finset ℝ := realRoots p\nhx : x ∉ s\nlo : Finset ℝ := {t ∈ s | t < x}\nhi : Finset ℝ := {t ∈ s | x < t}\nhlo : ¬lo.Nonempty\n⊢ radius s = radius (realRoots p) ∨ -radius s = radius (realRoots p)\n",
+        "stderr": ""
+      }
+    },
+    "W863SampleTails": {
+      "sha256": "961cbe57e9975be45c4294d5118b2a43a10dcf8539a97c3f3da5a0e58a3aec70",
+      "declarations": [
+        "W863SampleTails.positiveTail",
+        "W863SampleTails.reflected",
+        "W863SampleTails.negativeTail",
+        "W863SampleTails.eventual_positive",
+        "W863SampleTails.signs_reflected",
+        "W863SampleTails.eventual_negative",
+        "W863SampleTails.tail_values",
+        "W863SampleTails.exists_iff_tails_or_roots"
+      ],
+      "imports": [
+        "W863UnivariateSamples"
+      ],
+      "axioms": {},
+      "object_ready": false,
+      "passed": false,
+      "blocked_by": [
+        "W863UnivariateSamples"
+      ]
+    },
+    "W863TarskiSigns": {
+      "sha256": "6345c9a4efc31708e2921b15b50e63c1fad72296ebe91efbe8f809bea3afbda7",
+      "declarations": [
+        "W863TarskiSigns.profile",
+        "W863TarskiSigns.query",
+        "W863TarskiSigns.frequency",
+        "W863TarskiSigns.coefficient",
+        "W863TarskiSigns.reconstruct",
+        "W863TarskiSigns.reconstruct_query",
+        "W863TarskiSigns.queryFromCounts",
+        "W863TarskiSigns.query_from_frequency",
+        "W863TarskiSigns.queries_eq_iff"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863TarskiSigns.profile": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.query": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.frequency": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.coefficient": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.reconstruct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.reconstruct_query": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.queryFromCounts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.query_from_frequency": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863TarskiSigns.queries_eq_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863TarskiSigns.olean",
+          "W863TarskiSigns.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863TarskiSigns.profile' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.query' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.frequency' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.reconstruct_query' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.queryFromCounts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.query_from_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863TarskiSigns.queries_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863RCF": {
+      "sha256": "ec2be265b96a26085d486b1748592d509c9fd7a4af5aa5ae5ec3963aad79b24e",
+      "declarations": [
+        "W863RCF.Term",
+        "W863RCF.Formula",
+        "W863RCF.Formula.not",
+        "W863RCF.Formula.ex",
+        "W863RCF.cons",
+        "W863RCF.Term.eval",
+        "W863RCF.Formula.Holds",
+        "W863RCF.Formula.IsQF",
+        "W863RCF.Helpers.Env",
+        "W863RCF.Helpers.QFDefinable",
+        "W863RCF.Helpers.QFDefinable.of_formula",
+        "W863RCF.Helpers.QFDefinable.congr",
+        "W863RCF.Helpers.QFDefinable.fals",
+        "W863RCF.Helpers.QFDefinable.imp",
+        "W863RCF.Helpers.QFDefinable.not",
+        "W863RCF.Helpers.QFDefinable.tru",
+        "W863RCF.Helpers.QFDefinable.or",
+        "W863RCF.Helpers.QFDefinable.and",
+        "W863RCF.Helpers.QFDefinable.exists_finset",
+        "W863RCF.Helpers.QFDefinable.forall_finset",
+        "W863RCF.Helpers.QFDefinable.exists_finite",
+        "W863RCF.Helpers.QFDefinable.forall_finite",
+        "W863RCF.Helpers.EliminatesOne",
+        "W863RCF.Helpers.definable_of_eliminatesOne",
+        "W863RCF.Helpers.qeFrom",
+        "W863RCF.Helpers.isQF_qeFrom",
+        "W863RCF.Helpers.holds_qeFrom",
+        "W863RCF.Helpers.Coeff",
+        "W863RCF.Helpers.ParamPoly",
+        "W863RCF.Helpers.coeffEval",
+        "W863RCF.Helpers.specialize",
+        "W863RCF.Helpers.termPoly",
+        "W863RCF.Helpers.eval_termPoly",
+        "W863RCF.Helpers.exists_coeffTerm",
+        "W863RCF.Helpers.qf_coeff_lt",
+        "W863RCF.Helpers.qf_coeff_eq",
+        "W863RCF.Helpers.qf_coeff_sign",
+        "W863RCF.Helpers.atomPolys",
+        "W863RCF.Helpers.signTruth",
+        "W863RCF.Helpers.signTruth_congr",
+        "W863RCF.Helpers.holds_iff_signTruth",
+        "W863RCF.Helpers.HasSignProjection",
+        "W863RCF.Helpers.QFDefinable.constant",
+        "W863RCF.Helpers.eliminatesOne_of_signProjection",
+        "W863RCF.Helpers.FiniteQFMap",
+        "W863RCF.Helpers.FiniteQFMap.constant",
+        "W863RCF.Helpers.FiniteQFMap.pred",
+        "W863RCF.Helpers.FiniteQFMap.map",
+        "W863RCF.Helpers.FiniteQFMap.pair",
+        "W863RCF.Helpers.FiniteQFMap.map₂",
+        "W863RCF.Helpers.FiniteQFMap.congr",
+        "W863RCF.Helpers.FiniteQFMap.ite",
+        "W863RCF.Helpers.rootQuery",
+        "W863RCF.Helpers.SignConditions",
+        "W863RCF.Helpers.meets",
+        "W863RCF.Helpers.constrainedQuery",
+        "W863RCF.Helpers.weight₀",
+        "W863RCF.Helpers.weight₁",
+        "W863RCF.Helpers.weight₂",
+        "W863RCF.Helpers.sign_indicator",
+        "W863RCF.Helpers.weighted_sign_indicator",
+        "W863RCF.Helpers.constrainedQuery_nil",
+        "W863RCF.Helpers.constrainedQuery_cons",
+        "W863RCF.Helpers.HasRootQueries",
+        "W863RCF.Helpers.finiteQF_constrainedQuery",
+        "W863RCF.Helpers.constrainedQuery_one_pos_iff",
+        "W863RCF.Helpers.qf_exists_root_meets",
+        "W863RCF.Helpers.queryValues",
+        "W863RCF.Helpers.rootQuery_mem_queryValues",
+        "W863RCF.Helpers.hasRootQueries_of_definable_fibers",
+        "W863RCF.Helpers.qf_specialize_zero",
+        "W863RCF.Helpers.localCoeff",
+        "W863RCF.Helpers.localCoeff_eq_coeff",
+        "W863RCF.Helpers.localCoeff_eq_div",
+        "W863RCF.Helpers.localCoeff_zero",
+        "W863RCF.Helpers.localCoeff_ne_zero",
+        "W863RCF.Helpers.localCoeff_mul",
+        "W863RCF.Helpers.localCoeff_C",
+        "W863RCF.Helpers.localCoeffHom",
+        "W863RCF.Helpers.localCoeff_pow",
+        "W863RCF.Helpers.localCoeff_prod",
+        "W863RCF.Helpers.localCoeff_of_eval_ne_zero",
+        "W863RCF.Helpers.localCoeff_derivative",
+        "W863RCF.Helpers.localIndex",
+        "W863RCF.Helpers.localIndex_zero_left",
+        "W863RCF.Helpers.localIndex_zero_right",
+        "W863RCF.Helpers.localIndex_derivative_mul",
+        "W863RCF.Helpers.cauchyIndex",
+        "W863RCF.Helpers.localData_add_of_order_lt",
+        "W863RCF.Helpers.localIndex_mul_right",
+        "W863RCF.Helpers.localIndex_add_mul",
+        "W863RCF.Helpers.cauchyIndex_mod",
+        "W863RCF.Helpers.localIndex_C_mul_pos",
+        "W863RCF.Helpers.cauchyIndex_C_mul_pos",
+        "W863RCF.Helpers.cauchyIndex_add_mul",
+        "W863RCF.Helpers.cauchyIndex_of_natDegree_zero",
+        "W863RCF.Helpers.polyJump",
+        "W863RCF.Helpers.localIndex_reciprocal",
+        "W863RCF.Helpers.polyJumpSum",
+        "W863RCF.Helpers.cauchyIndex_reciprocal",
+        "W863RCF.Helpers.rootQuery_eq_cauchyIndex",
+        "W863RCF.Helpers.orderSign",
+        "W863RCF.Helpers.orderSignSum",
+        "W863RCF.Helpers.orderSignSum_eq",
+        "W863RCF.Helpers.sign_eval_of_roots_empty",
+        "W863RCF.Helpers.even_natDegree_of_roots_empty",
+        "W863RCF.Helpers.activeRoots",
+        "W863RCF.Helpers.sign_localCoeff_linear",
+        "W863RCF.Helpers.sign_localCoeff_roots",
+        "W863RCF.Helpers.odd_activeRoots_iff",
+        "W863RCF.Helpers.polyJumpSum_eq",
+        "W863RCF.Helpers.qf_specialize_natDegree_le",
+        "W863RCF.Helpers.qf_specialize_natDegree_eq",
+        "W863RCF.Helpers.finiteQF_coeffSign",
+        "W863RCF.Helpers.jumpValue",
+        "W863RCF.Helpers.qf_jumpValue",
+        "W863RCF.Helpers.finiteQF_jumpValue",
+        "W863RCF.Helpers.finiteQF_polyJumpSum",
+        "W863RCF.Helpers.exists_even_pseudo_remainder",
+        "W863RCF.Helpers.finiteQF_cauchyIndex",
+        "W863RCF.Helpers.hasRootQueries",
+        "W863RCF.Helpers.exists_same_sign_isLocalMax",
+        "W863RCF.Helpers.normalizedSquare",
+        "W863RCF.Helpers.continuous_normalizedSquare",
+        "W863RCF.Helpers.normalizedSquare_pos",
+        "W863RCF.Helpers.tendsto_normalizedSquare",
+        "W863RCF.Helpers.criticalPoly",
+        "W863RCF.Helpers.coeff_criticalPoly",
+        "W863RCF.Helpers.criticalPoly_ne_zero",
+        "W863RCF.Helpers.eval_mul_criticalPoly_eq_zero",
+        "W863RCF.Helpers.samplePoly",
+        "W863RCF.Helpers.samplePoly_ne_zero",
+        "W863RCF.Helpers.exists_root_same_sign",
+        "W863RCF.Helpers.conditionsOf",
+        "W863RCF.Helpers.meets_conditionsOf",
+        "W863RCF.Helpers.familyProduct",
+        "W863RCF.Helpers.parameterSample",
+        "W863RCF.Helpers.specialize_familyProduct",
+        "W863RCF.Helpers.specialize_parameterSample",
+        "W863RCF.Helpers.signProjection_of_rootQueries",
+        "W863RCF.Helpers.qeFromQueries",
+        "W863RCF.Helpers.isQF_qeFromQueries",
+        "W863RCF.Helpers.holds_qeFromQueries",
+        "W863RCF.Formula.tru",
+        "W863RCF.Formula.or",
+        "W863RCF.Formula.and",
+        "W863RCF.qe",
+        "W863RCF.isQF_qe",
+        "W863RCF.holds_qe",
+        "W863RCF.projection",
+        "W863RCF.isQF_projection",
+        "W863RCF.holds_projection"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863RCF.Term": [],
+        "W863RCF.Formula": [],
+        "W863RCF.Formula.not": [],
+        "W863RCF.Formula.ex": [],
+        "W863RCF.cons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Term.eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Formula.Holds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Formula.IsQF": [],
+        "W863RCF.Helpers.Env": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.of_formula": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.congr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.fals": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.imp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.not": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.tru": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.or": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.and": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.exists_finset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.forall_finset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.exists_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.forall_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.EliminatesOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.definable_of_eliminatesOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qeFrom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.isQF_qeFrom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.holds_qeFrom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.Coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.ParamPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.coeffEval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.specialize": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.termPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.eval_termPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.exists_coeffTerm": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_coeff_lt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_coeff_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_coeff_sign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.atomPolys": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.signTruth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.signTruth_congr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.holds_iff_signTruth": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.HasSignProjection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.QFDefinable.constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.eliminatesOne_of_signProjection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.pred": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.map": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.pair": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.map₂": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.congr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.FiniteQFMap.ite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.rootQuery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.SignConditions": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.meets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.constrainedQuery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.weight₀": [
+          "propext",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.weight₁": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.weight₂": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.sign_indicator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.weighted_sign_indicator": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.constrainedQuery_nil": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.constrainedQuery_cons": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.HasRootQueries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.finiteQF_constrainedQuery": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.constrainedQuery_one_pos_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_exists_root_meets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.queryValues": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.rootQuery_mem_queryValues": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.hasRootQueries_of_definable_fibers": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_specialize_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_eq_coeff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_eq_div": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_C": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeffHom": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_pow": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_prod": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_of_eval_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localCoeff_derivative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_zero_left": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_zero_right": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_derivative_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.cauchyIndex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localData_add_of_order_lt": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_mul_right": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_add_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.cauchyIndex_mod": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_C_mul_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.cauchyIndex_C_mul_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.cauchyIndex_add_mul": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.cauchyIndex_of_natDegree_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.polyJump": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.localIndex_reciprocal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.polyJumpSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.cauchyIndex_reciprocal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.rootQuery_eq_cauchyIndex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.orderSign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.orderSignSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.orderSignSum_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.sign_eval_of_roots_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.even_natDegree_of_roots_empty": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.activeRoots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.sign_localCoeff_linear": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.sign_localCoeff_roots": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.odd_activeRoots_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.polyJumpSum_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_specialize_natDegree_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_specialize_natDegree_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.finiteQF_coeffSign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.jumpValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qf_jumpValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.finiteQF_jumpValue": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.finiteQF_polyJumpSum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.exists_even_pseudo_remainder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.finiteQF_cauchyIndex": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.hasRootQueries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.exists_same_sign_isLocalMax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.normalizedSquare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.continuous_normalizedSquare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.normalizedSquare_pos": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.tendsto_normalizedSquare": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.criticalPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.coeff_criticalPoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.criticalPoly_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.eval_mul_criticalPoly_eq_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.samplePoly": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.samplePoly_ne_zero": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.exists_root_same_sign": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.conditionsOf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.meets_conditionsOf": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.familyProduct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.parameterSample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.specialize_familyProduct": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.specialize_parameterSample": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.signProjection_of_rootQueries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.qeFromQueries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.isQF_qeFromQueries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Helpers.holds_qeFromQueries": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.Formula.tru": [],
+        "W863RCF.Formula.or": [],
+        "W863RCF.Formula.and": [],
+        "W863RCF.qe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.isQF_qe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.holds_qe": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.isQF_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863RCF.holds_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863RCF.olean",
+          "W863RCF.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863RCF.Term' does not depend on any axioms\n'W863RCF.Formula' does not depend on any axioms\n'W863RCF.Formula.not' does not depend on any axioms\n'W863RCF.Formula.ex' does not depend on any axioms\n'W863RCF.cons' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Term.eval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Formula.Holds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Formula.IsQF' does not depend on any axioms\n'W863RCF.Helpers.Env' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.of_formula' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.fals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.imp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.not' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.tru' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.or' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.and' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.exists_finset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.forall_finset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.exists_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.forall_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.EliminatesOne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.definable_of_eliminatesOne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qeFrom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.isQF_qeFrom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.holds_qeFrom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.Coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.ParamPoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.coeffEval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.termPoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.eval_termPoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.exists_coeffTerm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_coeff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_coeff_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.atomPolys' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.signTruth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.signTruth_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.holds_iff_signTruth' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.HasSignProjection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.QFDefinable.constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.eliminatesOne_of_signProjection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.pred' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.map' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.map₂' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.FiniteQFMap.ite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.rootQuery' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.SignConditions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.meets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.constrainedQuery' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.weight₀' depends on axioms: [propext, Quot.sound]\n'W863RCF.Helpers.weight₁' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.weight₂' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.sign_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.weighted_sign_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.constrainedQuery_nil' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.constrainedQuery_cons' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.HasRootQueries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.finiteQF_constrainedQuery' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.constrainedQuery_one_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_exists_root_meets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.queryValues' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.rootQuery_mem_queryValues' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.hasRootQueries_of_definable_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_specialize_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_eq_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_C' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeffHom' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_prod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_of_eval_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localCoeff_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_zero_left' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_zero_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_derivative_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.cauchyIndex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localData_add_of_order_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_add_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.cauchyIndex_mod' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_C_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.cauchyIndex_C_mul_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.cauchyIndex_add_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.cauchyIndex_of_natDegree_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.polyJump' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.localIndex_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.polyJumpSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.cauchyIndex_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.rootQuery_eq_cauchyIndex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.orderSign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.orderSignSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.orderSignSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.sign_eval_of_roots_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.even_natDegree_of_roots_empty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.activeRoots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.sign_localCoeff_linear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.sign_localCoeff_roots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.odd_activeRoots_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.polyJumpSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_specialize_natDegree_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_specialize_natDegree_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.finiteQF_coeffSign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.jumpValue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qf_jumpValue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.finiteQF_jumpValue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.finiteQF_polyJumpSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.exists_even_pseudo_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.finiteQF_cauchyIndex' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.hasRootQueries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.exists_same_sign_isLocalMax' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.normalizedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.continuous_normalizedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.normalizedSquare_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.tendsto_normalizedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.criticalPoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.coeff_criticalPoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.criticalPoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.eval_mul_criticalPoly_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.samplePoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.samplePoly_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.exists_root_same_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.conditionsOf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.meets_conditionsOf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.familyProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.parameterSample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.specialize_familyProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.specialize_parameterSample' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.signProjection_of_rootQueries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.qeFromQueries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.isQF_qeFromQueries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Helpers.holds_qeFromQueries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.Formula.tru' does not depend on any axioms\n'W863RCF.Formula.or' does not depend on any axioms\n'W863RCF.Formula.and' does not depend on any axioms\n'W863RCF.qe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.isQF_qe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.holds_qe' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.isQF_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863RCF.holds_projection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863LipschitzImages": {
+      "sha256": "9d3410b28a2637c3e8da96a90eb610fc950a84ac9730b620b3b038d10739898a",
+      "declarations": [
+        "W863LipschitzImages.dimH_le_of_cover",
+        "W863LipschitzImages.interior_empty_of_cover",
+        "W863LipschitzImages.coordinates"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863LipschitzImages.dimH_le_of_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863LipschitzImages.interior_empty_of_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863LipschitzImages.coordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863LipschitzImages.olean",
+          "W863LipschitzImages.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863LipschitzImages.dimH_le_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863LipschitzImages.interior_empty_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863LipschitzImages.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863ThinPolynomial": {
+      "sha256": "042911f66185c7498848b97ab817fe11b83981dc218f40697fb1a7a788198d77",
+      "declarations": [
+        "W863ThinPolynomial.sign_stable",
+        "W863ThinPolynomial.relation_of_empty_interior"
+      ],
+      "imports": [],
+      "axioms": {
+        "W863ThinPolynomial.sign_stable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863ThinPolynomial.relation_of_empty_interior": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863ThinPolynomial.olean",
+          "W863ThinPolynomial.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863ThinPolynomial.sign_stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863ThinPolynomial.relation_of_empty_interior' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863PolynomialPullback": {
+      "sha256": "7389bfdb6db671baab9c636508a6491d838c1af9a1aca06d4485968e73b3a090",
+      "declarations": [
+        "W863PolynomialPullback.Presented",
+        "W863PolynomialPullback.interpret",
+        "W863PolynomialPullback.eval_interpret",
+        "W863PolynomialPullback.Presented.congr",
+        "W863PolynomialPullback.Presented.imp",
+        "W863PolynomialPullback.qf_pullback",
+        "W863PolynomialPullback.pullback"
+      ],
+      "imports": [
+        "W863RCF"
+      ],
+      "axioms": {
+        "W863PolynomialPullback.Presented": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialPullback.interpret": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialPullback.eval_interpret": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialPullback.Presented.congr": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialPullback.Presented.imp": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialPullback.qf_pullback": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialPullback.pullback": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863PolynomialPullback.olean",
+          "W863PolynomialPullback.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863PolynomialPullback.Presented' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialPullback.interpret' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialPullback.eval_interpret' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialPullback.Presented.congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialPullback.Presented.imp' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialPullback.qf_pullback' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialPullback.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863PolynomialProjection": {
+      "sha256": "12ac0fc144d633b7b595ed4a1fa0c133225b7fe732df01930d114a0beb167103",
+      "declarations": [
+        "W863PolynomialProjection.exists_coordinate",
+        "W863PolynomialProjection.forall_coordinate"
+      ],
+      "imports": [
+        "W863PolynomialPullback"
+      ],
+      "axioms": {
+        "W863PolynomialProjection.exists_coordinate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialProjection.forall_coordinate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863PolynomialProjection.olean",
+          "W863PolynomialProjection.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863PolynomialProjection.exists_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialProjection.forall_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    "W863PolynomialClosure": {
+      "sha256": "8ba2977dcc1768f45ba50b4f08e0f0117e771f0266a867b37ae792b4b8a6911f",
+      "declarations": [
+        "W863PolynomialClosure.preimage",
+        "W863PolynomialClosure.constant",
+        "W863PolynomialClosure.negate",
+        "W863PolynomialClosure.conjunction",
+        "W863PolynomialClosure.disjunction",
+        "W863PolynomialClosure.all_finset",
+        "W863PolynomialClosure.all_finite",
+        "W863PolynomialClosure.equal",
+        "W863PolynomialClosure.le",
+        "W863PolynomialClosure.exists_updates",
+        "W863PolynomialClosure.exists_finiteCoordinates",
+        "W863PolynomialClosure.forall_finiteCoordinates"
+      ],
+      "imports": [
+        "W863PolynomialProjection"
+      ],
+      "axioms": {
+        "W863PolynomialClosure.preimage": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.constant": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.negate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.conjunction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.disjunction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.all_finset": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.all_finite": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.equal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.exists_updates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.exists_finiteCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "W863PolynomialClosure.forall_finiteCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "object_ready": true,
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-o",
+          ".lake/build/lib/lean/W863PolynomialClosure.olean",
+          "W863PolynomialClosure.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "W863Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'W863PolynomialClosure.preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.negate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.conjunction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.disjunction' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.all_finset' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.all_finite' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.equal' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.exists_updates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.exists_finiteCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W863PolynomialClosure.forall_finiteCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    }
+  },
+  "registration": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/OMAStatements/S_wp_hodge_conjecture.olean",
+      "OMAStatements/S_wp_hodge_conjecture.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "OMAStatements/S_wp_hodge_conjecture.lean:162:8: warning: declaration uses `sorry`\n",
+    "stderr": ""
+  },
+  "root_reduction_sha256": "d943b5a12d364701744cd963ee8e93a22e2beb9cd5761640a8384222dc0cd55f",
+  "root_reduction": {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-o",
+      ".lake/build/lib/lean/OMAReductions/R_wp_hodge_conjecture_R1.olean",
+      "OMAReductions/R_wp_hodge_conjecture_R1.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "passed": false
+}
