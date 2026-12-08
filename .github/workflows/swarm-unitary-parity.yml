@@ -59,6 +59,52 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 688c48fe95ba7b37479061ef2a411c9549fb66c4
+          path: canonical-sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 5ac73b6a294a623955f97388b24001959d7b0e46
+          path: w154-sources
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w154/valuation53
+      - name: Stage the six pinned Lean sources for offline replay
+        shell: python {0}
+        run: |
+          import subprocess
+          from pathlib import Path
+
+          sources = Path('pinned-sources')
+          sources.mkdir()
+          groups = [
+              ('formal', '9097e2f90e66d2f6244209cb1c07f7120d17ec53', {
+                  '1052.lean': '8bf54d338ce698892379cac20cec50c8daa6f5c0',
+              }),
+              ('canonical-sources', '688c48fe95ba7b37479061ef2a411c9549fb66c4', {
+                  'CanonicalFirst.lean': '10c01c7ff558c9e08596993653aaa0a764ad4189',
+                  'CanonicalLast.lean': 'd4d484f850bae90c8f1949b38ccec57ce7ac4281',
+              }),
+              ('w154-sources', '5ac73b6a294a623955f97388b24001959d7b0e46', {
+                  'Repeated53Levels.lean': '95456554e3cf51df74272fadec2e7688e4425dea',
+                  'UnitaryOrdinaryPaths.lean': '855c2f0c7be3cdf31ec796dff1ef3de647ed7880',
+                  'Unitary53OddPaths.lean': '4a71bdadf27bfcc00e11ef37cb21642f421c043b',
+              }),
+          ]
+          for repo, expected_head, files in groups:
+              head = subprocess.check_output(['git', '-C', repo, 'rev-parse', 'HEAD'], text=True).strip()
+              if head != expected_head:
+                  raise RuntimeError(f'{repo}: expected {expected_head}, got {head}')
+              for name, blob in files.items():
+                  data = subprocess.check_output(['git', '-C', repo, 'cat-file', 'blob', blob])
+                  (sources / name).write_bytes(data)
       - name: Restore the exact Lean and Mathlib releases
         shell: python {0}
         run: |
@@ -78,8 +124,9 @@ jobs:
           $env:PATH = "$env:CLEAN_LEAN_BIN;$env:PATH"
           $work = Join-Path $env:GITHUB_WORKSPACE evidence
           $script = Join-Path $work 'verification/erdos1052/successor-parity/replay-unitary.py'
+          $sources = Join-Path $env:GITHUB_WORKSPACE pinned-sources
           $out = Join-Path $env:GITHUB_WORKSPACE replay
-          & (Join-Path $env:CLEAN_LEAN_BIN lake.exe) env python -X utf8 -I $script --work $work --output $out
+          & (Join-Path $env:CLEAN_LEAN_BIN lake.exe) env python -X utf8 -I $script --work $work --sources $sources --output $out
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
