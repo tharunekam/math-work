@@ -72,5 +72,8 @@ theorem original_two_labels :
 
 #print axioms original_two_labels
 end A154258.LocalCompanion
-`;return{"CompanionOrders.lean":o.join("\n")+"\n","CompanionComposites.lean":c,"CompanionGeometry.lean":g}}
+`;const orders=o.join("\n")+"\n";const i=orders.indexOf("def m :"),j=orders.indexOf("theorem m_prime"),k=c.indexOf("theorem alternate_composite"),l=c.indexOf("theorem locally_the_same");
+ const data=orders.slice(0,j)+"end A154258.LocalCompanion\n";
+ const ferm=c.slice(0,k).replace("import CompanionOrders","import CompanionData")+c.slice(k,l)+"#print axioms alternate_composite\nend A154258.LocalCompanion\n";
+ return{"CompanionData.lean":data,"CompanionFermat.lean":ferm,"CompanionOrders.lean":orders.slice(0,i).replace("import KnownOrder","import CompanionData")+orders.slice(j),"CompanionComposites.lean":c.slice(0,k).replace("import CompanionOrders","import CompanionOrders\nimport CompanionFermat")+c.slice(l),"CompanionGeometry.lean":g}}
 module.exports={localCompanionLean};

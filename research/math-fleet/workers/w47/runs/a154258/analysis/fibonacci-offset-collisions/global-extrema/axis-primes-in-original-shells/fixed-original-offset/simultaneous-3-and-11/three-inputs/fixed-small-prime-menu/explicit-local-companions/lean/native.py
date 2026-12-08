@@ -8,7 +8,7 @@ assert cmd(proof,["git","rev-parse","HEAD"])==pin
 assert cmd(formal,["git","rev-parse","HEAD"])=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 assert cmd(formal/".lake/packages/mathlib",["git","rev-parse","HEAD"])=="0df444a360eaa60ab8c11dca51a86af692955474"
 report={"source":pin,"version":cmd(formal,["lean","--version"]),"toolchain":(formal/"lean-toolchain").read_text().strip(),"modules":[]}
-names_by_module={"KernelPratt":["prime_of_checked"],"KnownOrder":["prime_of_large_order"],"GapFortyEight":["no_fibonacci_difference","no_fibonacci_square_difference"],"CompanionOrders":["m_prime","p_prime"],"CompanionComposites":["alternate_composite","locally_the_same","all_prescribed_factors"],"CompanionGeometry":["original_two_labels"]}
+names_by_module={"KernelPratt":["prime_of_checked"],"KnownOrder":["prime_of_large_order"],"GapFortyEight":["no_fibonacci_difference","no_fibonacci_square_difference"],"CompanionData":[],"CompanionFermat":["alternate_composite"],"CompanionOrders":["m_prime","p_prime"],"CompanionComposites":["alternate_composite","locally_the_same","all_prescribed_factors"],"CompanionGeometry":["original_two_labels"]}
 for module,names in names_by_module.items():
     location="research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/explicit-nonaxis-primes/lean/"
     if module=="KernelPratt": location="research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/"
@@ -25,7 +25,7 @@ for module,names in names_by_module.items():
     print(module,proc.returncode,proc.stdout,flush=True)
     if proc.returncode: sys.exit(proc.returncode)
     for name in names:
-        prefix="A154258."+({"KnownOrder":"Pocklington","CompanionOrders":"LocalCompanion","CompanionComposites":"LocalCompanion","CompanionGeometry":"LocalCompanion"}.get(module,module))+"."+name
+        prefix="A154258."+({"KnownOrder":"Pocklington","CompanionFermat":"LocalCompanion","CompanionOrders":"LocalCompanion","CompanionComposites":"LocalCompanion","CompanionGeometry":"LocalCompanion"}.get(module,module))+"."+name
         pattern=r"'"+re.escape(prefix)+r"' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])"
         matches=list(re.finditer(pattern,proc.stdout,re.S))
         assert len(matches)==1,(prefix,proc.stdout)
