@@ -1,0 +1,99 @@
+name: Verify the named two-commit finite Sierpinski fork using both upstream stock checkers
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-sierpinski-named-stock.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 220
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+      BASE: 63868f2b023ccb2784dac4b90ca054d8590505f6
+      PROOF_COMMIT: b960a59a2851646f52d0a31ceaf83d9bf4efc593
+      EXPECTED_TREE: da07c55a1359474d711d0389440da8ad3ccd8441
+    steps:
+      - name: Preserve exact file bytes on checkout
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/verification/check-sierpinski-finite-windows.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          ref: refs/heads/batch/w9061631-sierpinski-screened-weighted-divisors-1e17
+          fetch-depth: 4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean
+            /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: proven-setup
+          ref: 376d892c289c70b881dbe5b950a719d95d88e12f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061608/checker/prepare.py
+            /research/math-fleet/workers/w9061608/checker/inputs.json
+      - name: Confirm the two-file fork's exact branch, parent and base
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$PROOF_COMMIT"
+          test "$(git -C canonical rev-parse HEAD^)" = "ad56b15761d02d209fb626a58ec2f9d3d571125e"
+          test "$(git -C canonical rev-parse HEAD^^)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          mkdir -p result
+          git -C canonical diff --no-renames --name-status "$BASE" HEAD | tee result/named-fork-diff.txt
+      - name: Restore the pinned Lean and Mathlib dependencies
+        run: |
+          python -X utf8 -I -c "import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Install MSYS Python and the official checker utilities
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the read-back fork commit using canonical tools/check.sh
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061618/verification/check-sierpinski-finite-windows.sh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-screened-named-stock-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
