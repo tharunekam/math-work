@@ -585,7 +585,8 @@ def accepts (r : Nat × Certificate) : Bool :=
     fastCheck 90 40 bank r.2 (sites r.1 true) (sites r.1 false)
 
 theorem accepted {w : Nat} {t : Certificate} (h : accepts (w,t) = true) : Continuation w := by
-  obtain ⟨size, checked⟩ := Bool.and_eq_true.mp h
+  simp only [accepts, Bool.and_eq_true] at h
+  obtain ⟨size, checked⟩ := h
   have size' : count w.testBit 0 45 = 23 := of_decide_eq_true size
   intro s free known
   let cut := trim s w

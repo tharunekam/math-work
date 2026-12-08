@@ -1611,8 +1611,9 @@ private theorem pack_sound {cap : Nat → Nat} (oracle : Oracle 23 cap) {s : Nat
     have h := partition_upper (word := board) oracle free parts 45 small (by omega)
       (fun i _ hi on => support i (by omega) on)
     simpa only [sum] using h
-  rcases Bool.or_eq_true.mp ok with contiguous | parity
-  · rcases Bool.or_eq_true.mp contiguous with a | b
+  simp only [packs, Bool.or_eq_true] at ok
+  rcases ok with contiguous | parity
+  · rcases contiguous with a | b
     · exact Nat.le_trans (linear [22,23] (by decide) (by simp)) (of_decide_eq_true a)
     · exact Nat.le_trans (linear [23,22] (by decide) (by simp)) (of_decide_eq_true b)
   · have a := residue_upper (b:=1) (start:=22) (n:=23) oracle free support (by decide) (by decide) (by decide)
