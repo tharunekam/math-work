@@ -21,7 +21,7 @@
   "mathematical_scope": "Prove that a V-pentomino packing of an n by n square, n at least 17, cannot have nine, ten, or eleven holes under the registered corner assumptions.",
   "source": "https://gist.github.com/lania980/5d7f0c854a4a585601c2e650139cd072",
   "credit": "lania980 for the independently checkable combinatorial upper bound; previous W30 through W9061558 workers for the existing kernel bridge.",
-  "remaining": "Replay the concrete corner DAGs in the kernel and prove that every legal physical packing satisfies their active input clauses. The strip frontier checks and finite and infinite ten- and eleven-hole cases remain open.",
+  "remaining": "Verify the geometric-to-CNF projection and concrete 9/15 corner decisions. Verify the five-depth strip for nonzero residues and close its physical transfer soundness. A deeper clean strip is still needed for multiples of six. The n=17 and other small boards and the ten-/eleven-hole exclusions still require complete kernel proofs.",
   "central_claim": {
     "generation": 15,
     "commit": "d003a16963e6b0c494f3f2655e52f965344e29e3",
@@ -98,6 +98,33 @@
           1655,
           62915
         ]
+      },
+      "signed_profiles": {
+        "code": "d3690f60e4de9291a191b2b748e4b20834358b83",
+        "numeric_result": "fb7bbe0cf661a9d24e63900f32a769a7cf946967",
+        "four_double_signed_sum_lemma": "66a0908279185d2972193c4a526872092fe35b7a",
+        "depth16_negative_tree": "cd4b4b10836ff27f716384d003abe066ca5611af",
+        "status": "Numerically checked. The two new Lean sources await independent hosted kernel verification."
+      },
+      "shallow": {
+        "native_replay": "e83740da743b8191bc0a67452042521fe8b3f489",
+        "kernel_sources": "be7ee0d80316616b93e4dc754b44f6d31b0cabc5",
+        "checker_commit": "3f272d7b7745abf6c7e58e0b9ce1e7c6d4128a8f",
+        "physical_seam": "24bcc994eb0d024f5445557f225882a6a1cc5c7a",
+        "period_widths": [
+          30,
+          36
+        ],
+        "max_per_type": 31,
+        "depth": 5,
+        "excluded_residues_mod6": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "kernel_verified": false
       }
     },
     "kernel": {
@@ -120,14 +147,29 @@
       "local_obstructions": "00d485118d5e3589775247c9e7ec8f8faed5bac1",
       "nine_zone_prior_receipt": "1e9c1b665227f4d9b551b2e40ed4b51bff055d35",
       "nine_zone_reconstruction": "ac6123829532c3c7e9b0d4acb8bb56a7293ef865",
-      "nine_zone_reconstruction_verified": false
+      "nine_zone_reconstruction_verified": false,
+      "windows_audit": {
+        "run": 47998064454,
+        "status": "QUEUED",
+        "source": "4ea25b90b92d10c0876773859edc88c35618fc97"
+      },
+      "physical_corner_assignment": "2659e35c2ad5baf9db659cfaff658c54599400d8"
     },
     "color_support": {
       "verified_tile_receipt": "54049903667ffddf0460ad553ddf967c548527c3",
       "board_bridge": "f2f8747037603a445517f377f1258c084b7f65c7",
       "workflow": "https://github.com/tharunekam/math-work/actions/runs/47997314614",
-      "status": "QUEUED"
+      "status": "QUEUED",
+      "official_four_corner_bound": "84fcf94713e821d90a457e48be9434c8aa6085e1",
+      "ten_eleven_screen": "7e8550934044f1618947dd892097971c7d937385",
+      "portable_native_run": "97c0c59dd15092c78f96ad8c0266c43f06a63781"
     }
   },
-  "updated_at": "2026-12-08 05:51:54 UTC"
+  "updated_at": "2026-12-08 06:15:03 UTC",
+  "registry_update": {
+    "supersedes_local_checkpoint": "d743aabf1d71948e2a6f39d8148b80c3c58ebbd6",
+    "original_hosted_run": 47997580782,
+    "observed": "queued at 2026-12-08 06:14 UTC",
+    "guarded_renewal": "49d143add995f53f4aa73c6a35104b6b5b4fa93b"
+  }
 }
