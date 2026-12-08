@@ -461,7 +461,7 @@ private theorem nonzero_coordinate (g x : Cubic)
   have split : g^n = g^(n%24) * (perturb 29 x)^(n/24) := by
     rw [← hg, ← pow_mul, ← pow_add, Nat.mod_add_div]
   obtain ⟨w, hw⟩ := expansion 29 x (n/24)
-  let y := addTr (scaleTr (n/24) x)
+  let y := addTr (scaleTr ((n/24 : ℕ) : ℤ) x)
     (addTr (scaleTr (29*triangular (n/24)) (x*x)) (scaleTr (29^2) w))
   have hpow : (perturb 29 x)^(n/24) = perturb 29 y := hw
   let z := g^(n%24)
