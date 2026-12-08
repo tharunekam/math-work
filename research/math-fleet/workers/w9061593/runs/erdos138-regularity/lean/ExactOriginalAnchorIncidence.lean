@@ -4,10 +4,10 @@ namespace E138Regularity.PhysicalProbeSampling
 open Finset Classical
 open scoped BigOperators
 
-def originalAnchorRow {X H : Type*} [Fintype H] (S : Finset (X × H)) (x : X) : Finset H :=
+noncomputable def originalAnchorRow {X H : Type*} [Fintype H] (S : Finset (X × H)) (x : X) : Finset H :=
   univ.filter (fun t => (x,t)∈S)
 
-def originalPairSites {X H : Type*} (S : Finset (X × H)) (a : H × H) : Finset (X × H) :=
+noncomputable def originalPairSites {X H : Type*} (S : Finset (X × H)) (a : H × H) : Finset (X × H) :=
   S.filter (fun w => (w.1,a.1)∈S ∧ (w.1,a.2)∈S)
 
 theorem original_row_sum {X H : Type*} [Fintype X] [Fintype H] (S : Finset (X × H)) (g : X → ℝ) :
