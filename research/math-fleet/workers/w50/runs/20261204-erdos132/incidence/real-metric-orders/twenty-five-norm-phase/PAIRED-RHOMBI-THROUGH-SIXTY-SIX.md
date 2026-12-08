@@ -1,5 +1,7 @@
 # Two diameter rhombi and their cross distances
 
+**Correction.** See [the eight-chart orientation correction](PAIRED-RHOMBI-ORIENTATION-CORRECTION.md). A valid pair has just six cross lengths. The cardinality conclusions in this historical argument need a replacement proof.
+
 Let a planar set be normalized at a conjugation-stable F25 place with Frobenius conjugation. Suppose two distinct occupied digits each contain four points forming two equilateral triangles of equal side r with a common edge, on its opposite sides. Their long diagonals have the common length D=√3 r and attain the global diameter. Among the sixteen distances between the two rhombi there are at least seven true values. If there are just seven, their long diagonal lines make an angle of 60° as unoriented real lines, hence have different residue directions, and the difference between the digit centers reduces along the normalized long-diagonal direction of one of the rhombi.
 
 Here the direction of an internal segment is reduced after dividing by its common positive-valuation scale. The displacement between the two occupied digits is already a unit at the original normalization. Squared distances in the proof have the same equality pattern as ordinary lengths.
