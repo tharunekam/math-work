@@ -119,6 +119,7 @@ struct Window {
 };
 }
 
+#ifndef W388_OMIT_DIRECT_MAIN
 int main(int argc,char** argv){
   if(argc!=3)return 2;
   int h=std::stoi(argv[1]);std::uint64_t budget=std::stoull(argv[2]);
@@ -138,3 +139,5 @@ int main(int argc,char** argv){
   }
   std::cout<<"T "<<reps<<" "<<screen<<" "<<states<<" "<<maxNodes<<"\n";
 }
+
+#endif

@@ -11,7 +11,7 @@ permissions:
 jobs:
   exhaustive:
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,4 +20,6 @@ jobs:
         working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/rank44-small-prime-support/
         run: |
           c++ -O3 -std=c++17 -Wall -Wextra -Werror verify.cpp -o "$RUNNER_TEMP/check"
-          python3 check.py "$RUNNER_TEMP/check"
+          c++ -O3 -std=c++17 -Wall -Wextra -Werror unique.cpp -o "$RUNNER_TEMP/unique"
+          python3 check.py "$RUNNER_TEMP/check" "$RUNNER_TEMP/unique"
+          node replay-deep.mjs

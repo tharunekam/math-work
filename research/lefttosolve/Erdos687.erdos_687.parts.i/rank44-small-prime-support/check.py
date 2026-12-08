@@ -42,3 +42,17 @@ hits=[sum(x%p==r for p,r in rows) for x in range(617)]
 assert [x for x,v in enumerate(hits) if not v]==[0,616]
 assert sum(hits)==1184
 print("Four arbitrary distinct primes >=307 complete the prescribed four holes.")
+
+if len(sys.argv) > 2:
+    lines = subprocess.check_output([sys.argv[2]], text=True).splitlines()
+    solutions = [row.split(" / ") for row in lines if row.startswith("S ")]
+    assert len(solutions) == 1
+    prefix, uncovered = solutions[0]
+    tokens = prefix.split()
+    assert int(tokens[1]) == family["phase"] % 4849845
+    selected = [list(map(int, pair.split(":"))) for pair in tokens[2:]]
+    assert selected == family["half_rows"]
+    assert list(map(int, uncovered.split())) == family["half_remaining"]
+    summary = next(row.split() for row in lines if row.startswith("T "))
+    assert list(map(int, summary[1:4])) == [2424923, 160669, 1]
+    print("Unique extremal 40-prime support verified across all seven-prime phases.", lines[-1])

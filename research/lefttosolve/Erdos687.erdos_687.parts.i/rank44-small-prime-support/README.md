@@ -1,6 +1,6 @@
 # Rank 44 moduli with Jacobsthal spacing at least 616
 
-At least **40 distinct prime factors are below 307** in any positive integer with exactly 44 distinct prime factors and a coprime gap of width at least 616. This is sharp: the explicit 40-prime assignment leaves four sites, and any four distinct primes at least 307 complete an actual gap of width 616. The number of qualifying integers up to X has an asymptotic with the exact factor (log log X)³.
+At least **40 distinct prime factors are below 307** in any positive integer with exactly 44 distinct prime factors and a coprime gap of width at least 616. This is sharp: the explicit 40-prime assignment leaves four sites, and any four distinct primes at least 307 complete an actual gap of width 616. The 40-prime support and its half-interval assignment are unique up to reflection. This makes the leading constants for both counting functions explicit.
 
 ## Restricting the number of small factors
 
@@ -34,6 +34,25 @@ Let the sums below run over all eligible 40-element F. Then
     C    = (1/6) sum_F product_{p in F} 1/(p−1),
     C_sf = (1/6) sum_F product_{p in F} 1/p.
 
-Landau's fixed-rank prime-factor estimate counts integers with j distinct large prime factors by `X (log log X)^(j−1) / ((j−1)! log X)`. The corresponding squarefree estimate has the same main term. Excluding the finitely many smaller primes preserves the leading coefficient. For an unrestricted modulus, sum over all positive valuations on F. Terms with finite-part product a>sqrt(X) contribute O(X^(3/4)) since the sum of a^(-1/2) over this finite-prime semigroup converges. For smaller a, Landau's upper estimate gives a dominating constant times 1/a after division by the main scale. Summing 1/a over the positive valuations on F gives the first product. For squarefree moduli, a is simply the product of F. The terms with 1≤j≤3 have lower log-log order, and j=0 has at most polylogarithmically many moduli. The explicit family proves both coefficients positive. The packet gives each coefficient as a finite sum; the sum has not been numerically evaluated.
+Landau's fixed-rank prime-factor estimate counts integers with j distinct large prime factors by `X (log log X)^(j−1) / ((j−1)! log X)`. The corresponding squarefree estimate has the same main term. Excluding the finitely many smaller primes preserves the leading coefficient. For an unrestricted modulus, sum over all positive valuations on F. Terms with finite-part product a>sqrt(X) contribute O(X^(3/4)) since the sum of a^(-1/2) over this finite-prime semigroup converges. For smaller a, Landau's upper estimate gives a dominating constant times 1/a after division by the main scale. Summing 1/a over the positive valuations on F gives the first product. For squarefree moduli, a is simply the product of F. The terms with 1≤j≤3 have lower log-log order, and j=0 has at most polylogarithmically many moduli. The explicit family proves both coefficients positive. The sum has exactly one term, as shown in the complete extremal classification below.
+
+## The unique support and the two constants
+
+Write (F) for the primes in `four-large-prime-family.json`, including 2. A rank-44 modulus with four prime factors at least 307 has a coprime spacing of at least 616 if and only if its forty smaller prime factors are exactly (F). Positive exponents on all forty-four factors are arbitrary.
+
+With `D = 508530499258306860310153473763139443512017828059514104483704711881490`, the leading constant for squarefree moduli is exactly `1/(6D)`. For all moduli the constant is `1/(6φ(D))`. In particular the respective denominators are
+
+| Count | Denominator of the leading constant |
+| --- | ---: |
+| Squarefree | 3051182995549841161860920842578836661072106968357084626902228271288940 |
+| All positive moduli | 329330775271435124207589924834655152603081000672687067181875200000000 |
+
+Both constants multiply `X (log log X)^3 / log X` with natural logarithms.
+
+For the necessity argument, fix any solution with precisely forty small labels. Each odd small row must have at least two sites covered by that row alone. A row without two such sites can be replaced by a fresh prime above 307 while continuing to cover the interval, which contradicts the established lower bound of forty small primes. A large row covers at most one half-site and has to cover one privately, since the rank-43 maximum spacing is 610. The same two-private-site condition applies to every future small row during enumeration. If a currently chosen row has only two possible private sites left, every future row must spare both. All presently uncovered sites lacking any admissible future small class of size at least two must be assigned to the four large rows.
+
+The first capacity sieve leaves 160,669 of the 2,424,923 reflected early phases. Direct branch enumeration closes all but 141. The next pass closes 125 more. For each of the remaining sixteen early phases the proved compulsory primes 23 and 29 give 667 disjoint choices. Of the 10,672 choices, 29 need further search. The final enumeration gives one assignment, at nine-prime CRT phase 719116793. Its restriction to the seven-prime period is 1339733. The missing four half-sites are 134, 153, 168 and 194.
+
+`unique-extremal-core.json` contains the phased enumeration and its references. `unique.cpp` performs a separate single traversal from every seven-prime phase. It visits residues in descending order, permits skipping a label only above 29, and compares the unique output directly with the physical construction. `replay-deep.mjs` independently enumerates the final 29 subproblems using their physical sites. The previously published full fixed-slot checker establishes the 40-prime lower bound used in these tests.
 
 Sources: E. Landau, *Handbuch der Lehre von der Verteilung der Primzahlen*, vol. I, pp. 203–211; N. H. Bingham, [analytic number theory notes](https://www.ma.ic.ac.uk/~bin06/M34PM16-Analytic-Number-Theory/m3pm16div.pdf). The primorial vectors and their provenance appear in the companion `compulsory-primes-beyond-rank-43` packet.
