@@ -64,7 +64,7 @@ jobs:
           lean -j1 -o SplitGramPalette.olean SplitGramPalette.lean 2>&1 | tee ../results/SplitGramPalette.log
           python "$packet/checks/audit_lean_log.py" SplitGramPalette.lean ../results/SplitGramPalette.log
           test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitGramPalette.log)" = 6
-          printf '%s\n' 'import SplitGramPalette' '#check @Erdos132.SplitGramPalette.equal_norm_chords' '#print axioms Erdos132.SplitGramPalette.closed_coset_obstruction' > SplitGramPaletteReimport.lean
+          printf '%s\n' 'import SplitGramPalette' '#check @Erdos132.SplitGramPalette.equal_norm_chords' '#print axioms Erdos132.SplitGramPalette.equal_norm_chords' > SplitGramPaletteReimport.lean
           lean -j1 SplitGramPaletteReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitGramPaletteReimport.lean ../results/reimport.log
       - if: always()

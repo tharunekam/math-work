@@ -49,8 +49,8 @@ theorem two_roots (D u v w₁ w₂ : ℝ) (hD : D ≠ 0)
     linear_combination h₁-h₂
   rcases mul_eq_zero.mp h with h | h
   · rcases mul_eq_zero.mp h with h | h
-    · have : D=0 := by rcases mul_eq_zero.mp h with h | h <;> norm_num at h ⊢ <;> assumption
-      exact (hD this).elim
+    · have hn : 4*D ≠ 0 := mul_ne_zero (by norm_num) hD
+      exact (hn h).elim
     · exact Or.inl (sub_eq_zero.mp h)
   · exact Or.inr h
 
