@@ -55,7 +55,7 @@ theorem at_sum_of_two_infinite_initial_ordinals (κ ν : Cardinal.{0})
       | inr b => exact hr a b (fun eq => ne (congrArg (fun i => pick (Sum.inr i)) eq))
   · have k0 : κ = ℵ₀ := le_antisymm (le_of_not_gt (fun h => large (Or.inl h))) hk
     have n0 : ν = ℵ₀ := le_antisymm (le_of_not_gt (fun h => large (Or.inr h))) hn
-    simpa [k0,n0,mul_two] using (at_omega_times_nat 2)
+    simpa [k0, n0, Ordinal.mul_two] using (at_omega_times_nat 2)
 
 end OrdinalRay
 

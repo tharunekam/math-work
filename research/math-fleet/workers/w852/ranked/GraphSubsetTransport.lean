@@ -2,6 +2,8 @@ import IndependentOrderCopyOnEmbedding
 import FiniteSimultaneousRectangles
 import Mathlib.SetTheory.Cardinal.Ordinal
 
+/-! Transport full independent rectangles and independent subsets along embeddings. -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph
