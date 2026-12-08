@@ -20,3 +20,5 @@ The factor for $p=2$ shows that $97\mid 2n$, hence $97\mid n$. The integer 97 is
 This proves the uniform bound in the registered statement. The contradiction needs only the two conditions on the binary exponent and the uniqueness of the repeated odd prime.
 
 The exact target is H2 of [the canonical reduction](https://github.com/lefttosolve2/open-math-agents/blob/c1882668d352f15e95a738eca70988fa54994827/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.lean). The Lean verification status is recorded in [the shared ledger](../../../SWARM_STATE.md).
+
+The divisibilities $97\mid 2^{24}+1$ and $7^2\mid 97+1$ also appear in @intellicoins1’s obstruction table for odd multiples of 24. That theorem assumes an odd denominator with a single prime factor in a tail balance. Here the unitary divisor-product identity applies the same arithmetic directly to an integer whose sole repeated odd prime is 257. [Prior upstream proof, PR #49834](https://github.com/lefttosolve2/open-math-agents/pull/49834)
