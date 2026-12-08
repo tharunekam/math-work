@@ -1,9 +1,8 @@
-import OriginalWindowRestartsFrequency
+import ReflectedEnergyToScalarMarks
 import OriginalPackedEnergyConstants
-import RegisteredScalarPhysicalSelector
 
 namespace E138Regularity.Higher
-open Finset Complex Polynomial OMA.AP4Counting
+open Finset Complex Polynomial
 open scoped BigOperators
 
 /-- A common-step model in m+2 genuinely marked frequency directions
@@ -50,11 +49,6 @@ theorem original_chart_starts_lower_frequency {p L p' : ℕ} [Fact p.Prime] [Fac
     · exact (Complex.abs_im_le_norm _).trans cap
   have genuine := packed_real_energy_uniform (d := m+1) (W := 2*L) (by omega)
     upper (Fact.out : p'.Prime).pos pos.le energy
-  obtain ⟨ξ, A, mass, heavy⟩ :=
-    ordinary_window_restarts_frequency m (fun z => π (G z)) bounded (by positivity) genuine
-  refine ⟨fun h => AddChar.zmodAddEquiv.symm (ξ h), A, mass, ?_⟩
-  intro h hh
-  rw [← OMA.FiniteFourierCubes.Registered.character_eq_physical_integrand]
-  exact heavy h hh
+  exact reflected_energy_to_scalar_marks (m+1) (fun z => π (G z)) bounded (by positivity) genuine
 
 end E138Regularity.Higher
