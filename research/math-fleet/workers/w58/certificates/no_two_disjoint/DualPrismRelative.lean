@@ -31,10 +31,25 @@ private theorem read_fold (l : List (Nat × Nat)) (raw seed k : Nat) :
   induction l generalizing seed with
   | nil => simp
   | cons p t ih =>
-    rw [List.foldl_cons, ih, List.exists_mem_cons]
-    cases hp : raw.testBit p.2 with
-    | false => simp [install, hp]
-    | true => simp [install, hp, Nat.shiftLeft_eq, Nat.testBit_two_pow, or_assoc]
+    rw [List.foldl_cons, ih]
+    have hinstall :
+        (install raw seed p).testBit k = true ↔
+          seed.testBit k = true ∨ p.1 = k ∧ raw.testBit p.2 = true := by
+      cases hp : raw.testBit p.2 with
+      | false => simp [install, hp]
+      | true => simp [install, hp, Nat.shiftLeft_eq, Nat.testBit_two_pow]
+    rw [hinstall]
+    constructor
+    · rintro ((hs | ⟨hk, hr⟩) | ⟨q, hq, hk, hr⟩)
+      · exact Or.inl hs
+      · exact Or.inr ⟨p, List.mem_cons.mpr (Or.inl rfl), hk, hr⟩
+      · exact Or.inr ⟨q, List.mem_cons.mpr (Or.inr hq), hk, hr⟩
+    · rintro (hs | ⟨q, hq, hk, hr⟩)
+      · exact Or.inl (Or.inl hs)
+      · rcases List.mem_cons.mp hq with heq | ht
+        · subst q
+          exact Or.inl (Or.inr ⟨hk, hr⟩)
+        · exact Or.inr ⟨q, ht, hk, hr⟩
 
 /-- The action list agrees definitionally with the finite certificate's
 low-bit-first scatter on all four choices of marked face and omitted part. -/
@@ -76,12 +91,18 @@ theorem bits_bound (bs : List Bool) : bits bs < 2^bs.length := by
 
 def rawWord (lower choice : Bool) (flags : Fin 24 → Bool) : Fin 2048 :=
   let data := List.ofFn fun j : Fin 11 => flags (position lower choice j)
-  ⟨bits data, by simpa only [data, List.length_ofFn] using bits_bound data⟩
+  ⟨bits data, by
+    have hlen : data.length = 11 := by simp [data]
+    have hpow : (2 : ℕ)^11 = 2048 := by decide
+    have hb := bits_bound data
+    rw [hlen, hpow] at hb
+    exact hb⟩
 
 private theorem raw_bit (lower choice : Bool) (flags : Fin 24 → Bool) (j : Fin 11) :
     (rawWord lower choice flags).val.testBit j.val = flags (position lower choice j) := by
   unfold rawWord
   rw [bits_lookup, List.getElem?_ofFn, dif_pos j.isLt]
+  rfl
 
 /-- The raw word is constructed from the displayed eleven graph flags.
 All other bits in the relative decoding are determined by its marked edge

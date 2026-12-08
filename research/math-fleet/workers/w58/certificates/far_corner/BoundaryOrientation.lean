@@ -57,6 +57,7 @@ theorem decode (v : ι → κ → ZMod 2)
 theorem incidence_card (v : ι → κ → ZMod 2)
     (hv : ∀ i k, (∑ j, v i j * v k j) = if i = k then 1 else 0) :
     Fintype.card ι ≤ Fintype.card κ := by
+  classical
   have inj : Function.Injective (encode v) := by
     intro p q hp
     funext k
