@@ -23,9 +23,9 @@ A second enumeration starts at $S$ and forms all distinct nonempty intersections
 
 Suppose no two corners differ by $2^r\bmod 2^{r+1}$ in half-size. Set $v_i=v_2(h_i)$. Then
 
-$
+$$
 \sum_{i:\ v_i\le r}2^{v_i}\le 2^r-1.
-$
+$$
 
 Start with a separate signed sum for every eligible direction. Two sums of the same valuation $j<r$ can be replaced by a sum of valuation exactly $j+1$ on the union of their supports. Their odd parts are either equal or opposite modulo 4, so one of their sum and difference is 2 modulo 4 after division by $2^j$. Every surviving sum has coefficients in $\{-1,0,1\}$ by disjointness of the supports. The procedure preserves the total weight, since two terms of weight $2^j$ become one of weight $2^{j+1}$. A term reaching $r$ would give two cube corners whose difference is $2^r\bmod 2^{r+1}$. If this never happens, at most one term remains at each valuation below $r$, with total weight at most $2^r-1$. For a specified single $r$, this is the strongest possible restriction using just the valuations. When each eligible direction equals $2^{v_i}$, a total weight smaller than $2^r$ prevents every signed sum from equalling the forbidden residue.
 
