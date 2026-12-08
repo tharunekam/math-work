@@ -43,7 +43,8 @@ theorem sweepRows_saturated (neighbors : Nat → List Nat) (row : Nat → Nat)
     change ((row v) &&& used).testBit t = _ at ht
     rw [Nat.testBit_and] at ht
     simp only [removeLast, Nat.testBit_or, Nat.testBit_and, Nat.testBit_xor]
-    cases (row v).testBit t <;> cases used.testBit t <;> cases active.testBit t <;> simp_all
+    cases hr : (row v).testBit t <;> cases hu : used.testBit t <;> cases active.testBit t <;>
+      simp only [hr, hu] at ht ⊢ <;> first | rfl | contradiction
   | succ k =>
     rw [sweepRows]
     split
