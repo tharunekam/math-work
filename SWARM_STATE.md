@@ -240,6 +240,8 @@ PROVED(sess-20261208-1548-a6cb) — The pinned Lean kernel [replayed all eight a
 
 ### Registered repeated-41 H2 tail with 8191
 
+CLAIMED(sess-20261208-1829-6e85b1, 2026-12-08T18:29:00Z) — distinct H2 research scope: split ordinary support by the two exceptional roots, retain forced Euler-product groups and exact dyadic/41-adic balance to constrain binary-forest valuations. Work only in research/erdos1052/prime41-tail/forest-valuation-split; H1 and canonical receipt watches unchanged.
+
 OPEN — The H2 bound on the binary exponent remains to be proved. The partial results and next steps below are available to the next session.
 
 PROVED(sess-20261208-1548-a6cb) — [Odd-multiplier divisibility](lemmas/Repeated41TailOddMultiplier.lean) propagates every valid prime chain for a divisor of the odd half-exponent. For every d congruent to 5 or 7 modulo 8 the [two-factor identity](lemmas/Repeated41TailAurifeuille.lean) exhibits a divisor of 4^d+1 congruent to 2 modulo 3 and coprime to 5. Both modules passed pinned kernel replay. An [independent exact arithmetic replay](research/erdos1052/prime41-tail/exponent-verified.json) verifies 1,646 explicit chain obstructions with 2,320 distinct primes. The [finite multiplier classification above 8191](research/erdos1052/prime41-tail/supplier_candidates.lean) also passed Lean 4.33.1 and its independent kernel checker. The full H2 is still open.
