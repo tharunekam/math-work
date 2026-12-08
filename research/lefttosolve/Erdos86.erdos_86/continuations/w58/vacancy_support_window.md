@@ -36,7 +36,7 @@ In particular d<=T(M). By the triangle inequality applied off the diagonal,
     ||M||_F <= ||A_off||_F+||(mu mu^T)_off||_F
              <= sqrt(30)(T(M)-d)+d <= sqrt(30)T(M).
 
-Finally 2k entries of M are positive; their sum is one, so 1<=2k||M||_F^2. Also 1=(sum mu_i)^2<=m d. This proves (7). The order 1/sqrt(k) cannot be improved for arbitrary such couplings: for the uniform complete graph on m vertices, k=m(m-1)/2 and T(M)=1/(m-1) when m is even, by minimizing the square of the sign sum. For m odd the minimum sign-sum square is one and T(M)=1/m. These are statements about probability matrices, not constructions of ratio-optimal hypercube graphs.
+Finally 2k entries of M are positive; their sum is one, so 1<=2k||M||_F^2. Also 1=(sum mu_i)^2<=m d. This proves (7). The order 1/sqrt(k) cannot be improved for arbitrary such couplings: for the uniform complete graph on m vertices, k=m(m-1)/2 and T(M)=1/(m-1) when m is even, by minimizing the square of the sign sum. For m odd the minimum sign-sum square is one and T(M)=(m+1)/m^2. These are statements about probability matrices, not constructions of ratio-optimal hypercube graphs.
 
 ## 2. Application to actual random coordinate faces
 
