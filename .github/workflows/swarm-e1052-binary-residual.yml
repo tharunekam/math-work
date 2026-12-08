@@ -7,6 +7,9 @@ on:
       - 'lemmas/BinaryResidualFermat.lean'
       - 'lemmas/BinaryResidualComposite.lean'
       - 'lemmas/BinaryResidualLucasIdentities.lean'
+      - 'lemmas/BinaryResidualLucasCertificates.lean'
+      - 'lemmas/BinaryResidualTripleExclusions.lean'
+      - 'verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py'
       - 'lemmas/ExtendedSeed53.lean'
       - '.github/workflows/swarm-e1052-binary-residual.yml'
 permissions:
@@ -19,7 +22,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: lemmas
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion
       - name: Install the exact upstream Lean release
         shell: bash
         run: |
@@ -41,10 +46,26 @@ jobs:
           sha256sum BinaryResidualFactors.lean > ../results/source.sha256
           lean -j1 -DwarningAsError=true -o BinaryResidualFactors.olean BinaryResidualFactors.lean 2>&1 | tee ../results/compile.log
           leanchecker BinaryResidualFactors 2>&1 | tee ../results/kernel.log
-          for module in ExtendedSeed53 BinaryResidualFermat; do
+          for module in ExtendedSeed53 BinaryResidualFermat BinaryResidualLucasCertificates; do
             sha256sum "$module.lean" >> ../results/source.sha256
             lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.compile.log"
           done
+          leanchecker BinaryResidualLucasCertificates 2>&1 | tee ../results/lucas-certificates-kernel.log
+          cat > NumericAudit.lean <<'LEAN'
+          import BinaryResidualLucasCertificates
+          #print axioms BinaryResidualLucas.exponent_fits
+          #print axioms BinaryResidualLucas.p2657_lower
+          #print axioms BinaryResidualLucas.p2657_upper
+          #print axioms BinaryResidualLucas.p2657_triple_lower
+          #print axioms BinaryResidualLucas.p2657_triple_upper
+          #print axioms BinaryResidualLucas.p3761_lower
+          #print axioms BinaryResidualLucas.p3761_upper
+          #print axioms BinaryResidualLucas.p3761_triple_lower
+          #print axioms BinaryResidualLucas.p3761_triple_upper
+          LEAN
+          lean -j1 -DwarningAsError=true NumericAudit.lean | tee ../results/lucas-certificates-axioms.txt
+          test "$(grep -Fc 'depends on axioms: [propext]' ../results/lucas-certificates-axioms.txt)" = 8
+          grep -F 'does not depend on any axioms' ../results/lucas-certificates-axioms.txt
           leanchecker BinaryResidualFermat 2>&1 | tee ../results/fermat-kernel.log
           cat > ResidualAudit.lean <<'LEAN'
           import BinaryResidualFermat
@@ -76,7 +97,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout: lemmas
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: leanprover-community/mathlib4
@@ -104,7 +127,7 @@ jobs:
           root="$PWD"
           cd mathlib
           test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake exe cache get Mathlib/FieldTheory/Finite/Basic.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean
+          lake exe cache get Mathlib/FieldTheory/Finite/Basic.lean Mathlib/Tactic/LinearCombination.lean Mathlib/Tactic/NormNum.lean Mathlib/NumberTheory/LucasPrimality.lean Mathlib/Algebra/Ring/GeomSum.lean Mathlib/Tactic/NormNum/Prime.lean Mathlib/Tactic/Ring.lean Mathlib/Data/Nat/Factorization/Divisors.lean Mathlib/Algebra/BigOperators/Ring/Finset.lean Mathlib/NumberTheory/Divisors.lean
           lake env printenv LEAN_PATH > "$root/results/mathlib.path"
           # Lake can emit relative search paths. Resolve them before changing directory.
           library_path="$(python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in open("../results/mathlib.path").read().strip().split(os.pathsep) if p))')"
@@ -132,12 +155,31 @@ jobs:
           #print axioms BinaryResidualLucasIdentities.unitTrace_even
           #print axioms BinaryResidualLucasIdentities.unitTrace_odd
           #print axioms BinaryResidualLucasIdentities.unitTrace_two_of_order
+          #print axioms BinaryResidualLucasIdentities.step_trace
+          #print axioms BinaryResidualLucasIdentities.fold_from
+          #print axioms BinaryResidualLucasIdentities.fold_correct
           LEAN
           lean -j1 -DwarningAsError=true LucasIdentitiesAudit.lean | tee ../results/lucas-identities-axioms.txt
-          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/lucas-identities-axioms.txt)" = 4
+          test "$(grep -Fc 'depends on axioms: [propext, Quot.sound]' ../results/lucas-identities-axioms.txt)" = 7
           test "$(grep -Fc 'depends on axioms: [propext]' ../results/lucas-identities-axioms.txt)" = 2
           sha256sum BinaryResidualLucasIdentities.lean >> ../results/source.sha256
           sha256sum BinaryResidualLucasIdentities.olean >> ../results/object.sha256
+          python3 "$root/verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py" "$RUNNER_TEMP/triple"
+          cp BinaryResidualTripleExclusions.lean "$RUNNER_TEMP/triple/"
+          cd "$RUNNER_TEMP/triple"
+          export LEAN_PATH="$PWD:$library_path"
+          while IFS= read -r module; do
+            lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean"
+          done < order.txt
+          leanchecker BinaryResidualTripleExclusions 2>&1 | tee "$root/results/triple-kernel.log"
+          cat > TripleAudit.lean <<'LEAN'
+          import BinaryResidualTripleExclusions
+          #print axioms BinaryResidualTripleExclusions.exclusions
+          LEAN
+          lean -j1 -DwarningAsError=true TripleAudit.lean | tee "$root/results/triple-axioms.txt"
+          grep -F 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt"
+          sha256sum BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"
+          sha256sum BinaryResidualTripleExclusions.olean >> "$root/results/object.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
