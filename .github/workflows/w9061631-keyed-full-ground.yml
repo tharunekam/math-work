@@ -1,0 +1,51 @@
+name: Check all 345 closed assertions of the registered keyed Sierpinski finite proof
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-keyed-full-ground.yml]
+permissions:
+  contents: read
+jobs:
+  all-ground-checks:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 93deffec543dc708c89a5e75dc6d670480b90aee
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e20/keyed-groups/
+          persist-credentials: false
+      - name: Bind all source bytes and install the exact x86-64 Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 93deffec543dc708c89a5e75dc6d670480b90aee
+          test "$(uname -m)" = x86_64
+          mkdir receipt
+          base='research/math-fleet/workers/w9061631/research/finite-1e20/keyed-groups'
+          test "$(git hash-object "$base/wheel47.lean")" = 57ec64549092a7f45ca561e0f061eb84990d7d0f
+          test "$(git hash-object "$base/extract-ground.py")" = 8a176f11308f7aeadb027c7cbf602d96a5776873
+          test "$(git hash-object "$base/check-ground.py")" = 55c29c07c61b3d8f741885a95dd7a631c9a79439
+          printf '%s\n' "93deffec543dc708c89a5e75dc6d670480b90aee" "57ec64549092a7f45ca561e0f061eb84990d7d0f" "8a176f11308f7aeadb027c7cbf602d96a5776873" "55c29c07c61b3d8f741885a95dd7a631c9a79439" >receipt/pins.txt
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235' "$archive" | sha256sum -c - | tee receipt/release-digest.txt
+          zstd -dc "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version | tee receipt/version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/version.txt
+      - name: Extract unchanged closed statements and run each through Lean's kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          base='research/math-fleet/workers/w9061631/research/finite-1e20/keyed-groups'
+          python3 -I "$base/extract-ground.py" "$base/wheel47.lean" numerical | tee receipt/count.json
+          sha256sum numerical/*.lean >receipt/extracted-sha256.txt
+          python3 -I "$base/check-ground.py" numerical "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061631-native-345-ground-${{ github.run_id }}
+          path: receipt
+          retention-days: 30
