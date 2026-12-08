@@ -39,7 +39,8 @@ theorem cancel (jumps : List Nat) (v : Nat) (positive : 0 < v) :
       _ = (advance (2^(g+1)*v-1) rest + offsets rest) + 2^width rest := by omega
       _ = 2^width rest * ((2^(g+1)*v-1)+1) := by
         rw [ih _ (by omega), Nat.mul_add, Nat.mul_one]
-      _ = _ := by rw [restored, Nat.pow_add 2 (g+1) (width rest)]
+      _ = _ := by
+        rw [restored, Nat.pow_add 2 (g+1) (width rest)]
         ac_rfl
 
 /-- For a Mersenne terminal, the leading bit and all suffix bits account
