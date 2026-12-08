@@ -42,6 +42,12 @@ function denseTriangles(U,shape,n){
  const s=U.length,L=n+1,w4=shape.filter(x=>x===4).length,w2=shape.filter(x=>x===2).length,w1=s-shape.length+shape.filter(x=>x===1).length,w3=s-w4-w2-w1;
  const delta=5*w4+3*w3+w2-L,T=w4+Math.max(0,w3-delta);
  if(w4<=delta||T<8)throw Error("requires all four-site rhombi and eight guaranteed triangle digits");
+ const minimumRhombusCost=[0,0,0,0,23,26,28,28,33,33,33,36];
+ const crossPairs=n*(n-1)/2-w2-3*w3-6*w4;
+ if(crossPairs<L*minimumRhombusCost[Math.min(11,w4)]){
+  const choose=(n,k)=>{let a=1;for(let j=1;j<=k;j++)a=a*(n-j+1)/j;return a;};
+  return [choose(s,w4)*choose(s-w4,w2)*choose(s-w4-w2,w1),0];
+ }
  const H=Array.from({length:s},()=>new Uint8Array(s)),near=Array.from({length:s},()=>new Int32Array(5)),base=new Int16Array(5),degree=Array.from({length:s},()=>new Int16Array(5));
  for(let i=0;i<s;i++)for(let j=0;j<i;j++){const h=norm(U[i],U[j]);H[i][j]=H[j][i]=h;near[i][h]|=1<<j;near[j][h]|=1<<i;base[h]+=9;degree[i][h]++;degree[j][h]++;}
  const axisIndex=(x,y)=>x===0?5:mod(y*[0,1,3,2,4][x]);
