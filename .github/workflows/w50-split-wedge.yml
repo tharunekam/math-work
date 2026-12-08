@@ -63,7 +63,7 @@ jobs:
           sha256sum "$packet/incidence/SplitWedge.lean" | tee ../results/source-sha256.txt
           lean -j1 -o SplitWedge.olean SplitWedge.lean 2>&1 | tee ../results/SplitWedge.log
           python "$packet/checks/audit_lean_log.py" SplitWedge.lean ../results/SplitWedge.log
-          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitWedge.log)" = 3
+          test "$(grep -Ec 'depends on axioms:|does not depend on any axioms' ../results/SplitWedge.log)" = 5
           printf '%s\n' 'import SplitWedge' '#check @Erdos132.SplitWedge.complement_chord' '#print axioms Erdos132.SplitWedge.complement_chord' > SplitWedgeReimport.lean
           lean -j1 SplitWedgeReimport.lean 2>&1 | tee ../results/reimport.log
           python "$packet/checks/audit_lean_log.py" SplitWedgeReimport.lean ../results/reimport.log

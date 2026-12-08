@@ -29,7 +29,11 @@ theorem orthogonal_pair_antipodal (a b x y z w : ℝ)
     · have hp : 0 < (y-w)^2 := sq_pos_of_ne_zero (sub_ne_zero.mpr hy)
       nlinarith [sq_nonneg (x-z)]
   have hs := (mul_eq_zero.mp hprod).resolve_left (ne_of_gt hpos)
-  constructor <;> nlinarith [sq_nonneg (x+z),sq_nonneg (y+w)]
+  have hxs : (x+z)^2=0 := by nlinarith [sq_nonneg (x+z),sq_nonneg (y+w)]
+  have hys : (y+w)^2=0 := by nlinarith [sq_nonneg (x+z),sq_nonneg (y+w)]
+  have hxm : (x+z)*(x+z)=0 := by simpa [pow_two] using hxs
+  have hym : (y+w)*(y+w)=0 := by simpa [pow_two] using hys
+  exact ⟨(mul_eq_zero.mp hxm).elim id id, (mul_eq_zero.mp hym).elim id id⟩
 
 /-- Endpoints are translated to (a,b) and (-a,-b).
 Two distinct common D-neighbors are opposite about their midpoint. -/
@@ -59,7 +63,38 @@ theorem wedge_pointwise (d c : ℤ) (hd : 0 ≤ d)
   · have h' : 2 ≤ d := by omega
     nlinarith [mul_nonneg (show 0 ≤ d-1 by omega) (show 0 ≤ d-2 by omega)]
 
+/-- Aggregate the integer wedge inequality without an average-degree loss.
+The geometric wedge count and its palette capacity are separate inputs. -/
+theorem aggregate_wedge_bound {ι : Type*} (s : Finset ι)
+    (d w : ι → ℤ) (m B : ℤ)
+    (hd : ∀ i ∈ s, 0 ≤ d i)
+    (hw : ∀ i ∈ s, 2*w i=d i*(d i-1))
+    (hdegree : (∑ i ∈ s, d i)=2*m)
+    (hbudget : (∑ i ∈ s, w i) ≤ B) :
+    2*m ≤ (s.card : ℤ)+B := by
+  have hs : (∑ i ∈ s, d i) ≤ ∑ i ∈ s, (w i+1) :=
+    Finset.sum_le_sum (fun i hi => by
+      have hh := wedge_pointwise (d i) (w i) (hd i hi) (hw i hi)
+      omega)
+  rw [Finset.sum_add_distrib, hdegree] at hs
+  have hcard : (∑ _i ∈ s, (1:ℤ)) = (s.card : ℤ) := by simp
+  rw [hcard] at hs
+  linarith
+
+theorem rarity_of_wedge_budget {ι : Type*} (s : Finset ι)
+    (d w : ι → ℤ) (m B : ℤ)
+    (hd : ∀ i ∈ s, 0 ≤ d i)
+    (hw : ∀ i ∈ s, 2*w i=d i*(d i-1))
+    (hdegree : (∑ i ∈ s, d i)=2*m)
+    (hbudget : (∑ i ∈ s, w i) ≤ B)
+    (hsmall : B ≤ (s.card : ℤ)) :
+    m ≤ (s.card : ℤ) := by
+  have hh := aggregate_wedge_bound s d w m B hd hw hdegree hbudget
+  linarith
+
 end Erdos132.SplitWedge
 #print axioms Erdos132.SplitWedge.orthogonal_pair_antipodal
 #print axioms Erdos132.SplitWedge.complement_chord
 #print axioms Erdos132.SplitWedge.wedge_pointwise
+#print axioms Erdos132.SplitWedge.aggregate_wedge_bound
+#print axioms Erdos132.SplitWedge.rarity_of_wedge_budget
