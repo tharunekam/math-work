@@ -42,3 +42,14 @@ Use the W20 source checkout at commit `0d80531ab925f2e98ed29b8a102865edff64a1df`
 The first six chunk conditions were also submitted together to the standalone kernel. Three runs received process exit 137 before any per-condition success was recorded. They provide no successful kernel verdict for those six conditions.
 
 The common small-exponent equality was isolated and proved with `decide +kernel` by the same Lean compiler. The run exited 0 and `#print axioms` reported `[propext, Quot.sound]`.
+
+Fresh Lean processes then evaluated the six individual obligations separately. Each successful theorem reported exactly `[propext, Quot.sound]`.
+
+| Candidate state | Preorder opcodes | Kernel outcome |
+| --- | ---: | --- |
+| sb1 | 19 | Process exited 137 |
+| sb20 | 2 | Passed, exit 0 |
+| sb23 | 1 | Passed, exit 0 |
+| sb24 | 3 | Passed, exit 0 |
+| sb27 | 1 | Passed, exit 0 |
+| sb29 | 20 | Process exited 137 |
