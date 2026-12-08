@@ -1,7 +1,6 @@
 'use strict';
 
-// Checked at every recursive node. A translate can stabilize a nonempty set only
-// if that set contains the pair of antipodal residues in the cyclic 2-group.
+// Positive ranks through 45 keep every tested three-term sum exactly representable.
 function phaseGeometry(rank, values) {
   const period = 2 ** rank;
   if (!Number.isSafeInteger(period) || rank < 1 || rank > 45) throw Error('rank');
@@ -10,7 +9,7 @@ function phaseGeometry(rank, values) {
   if (!sorted.length || sorted.length !== residues.size ||
       sorted.some(x => !Number.isSafeInteger(x) || x < 0 || x >= period)) throw Error('residue');
   const mod = n => (n % period + period) % period;
-  if (sorted.some(x => residues.has(mod(x + period / 2)))) throw Error('antipodal pair');
+
   const diff = new Map;
   for (const x of sorted) for (const y of sorted) {
     if (x === y) continue;
@@ -46,20 +45,26 @@ function phaseGeometry(rank, values) {
   if (JSON.stringify([...diagonalKeys].sort())!==JSON.stringify([...rectangleKeys].sort())) {
     throw Error('independent rectangle mismatch');
   }
-  const memo=new Map;
-  function dimension(set) {
-    const key=set.join(',');
-    if(memo.has(key)) return memo.get(key);
-    let best=0;
-    const contains=new Set(set);
-    for(const h of diff.keys()) {
-      const intersection=set.filter(x=>contains.has(mod(x+h)));
-      if(!intersection.length) continue;
-      if(intersection.length===set.length) throw Error('translation-stable subset');
-      best=Math.max(best,1+dimension(intersection));
+  function boxBound(precision) {
+    const memo=new Map;
+    function dimension(set) {
+      const key=set.join(',');
+      if (memo.has(key)) return memo.get(key);
+      let best=0;
+      const contains=new Set(set);
+      for (const h of diff.keys()) {
+        if(h%(2**precision)===0)continue;
+        const next=set.filter(x=>contains.has(mod(x+h)));
+        if(!next.length)continue;
+        // This full subset supports repetitions of the same nonzero direction.
+        if(next.length===set.length)return Infinity;
+        best=Math.max(best,1+dimension(next));
+      }
+      memo.set(key,best);
+      return best;
     }
-    memo.set(key,best);
-    return best;
+    const v=dimension(sorted);
+    return Number.isFinite(v) ? v : 'unbounded';
   }
   const hist={};
   for(const count of diff.values()) hist[count]=(hist[count]||0)+1;
@@ -74,7 +79,8 @@ function phaseGeometry(rank, values) {
   }
   return {rank,period,phases:sorted,triple_count:triples.length,
     nonzero_difference_multiplicities:hist,rectangles:[...rectangleKeys].sort().map(JSON.parse),
-    maximum_cube_dimension_with_every_direction_nonzero:dimension(sorted),largest_coset_populations:largestCosets};
+    maximum_directions_nonzero_modulo_2_to_precision:Array.from({length:rank+1},(_,q)=>boxBound(q)),
+    largest_coset_populations:largestCosets};
 }
 if (typeof module!=='undefined') {
   module.exports={phaseGeometry};
