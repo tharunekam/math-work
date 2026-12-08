@@ -1,0 +1,59 @@
+{
+  "module": "MultiSectorGrowthTable",
+  "source_sha256": "20e54726967a27a1753443e37db789535d89bb370c414dd0c11390aa200f6fa2",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:10:13.267126+00:00",
+  "imports_sha256": {
+    "MultiSectorLinear": "69d3be98e5ed5053382f4c08224a2834c944221ef69752709d71dbfcf970502a"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorGrowthTable\n#print axioms MultiSectorGrowthTable.bounds\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 37.97
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorGrowthTable.olean",
+        "MultiSectorGrowthTable.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 56.46
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorGrowthTable"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 250.64
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorGrowthTable.bounds' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 58.81
+    }
+  ],
+  "olean_sha256": "236c204e3e47caf73e505e1ce21e661128aa91c3b9d6f334e15fd157d1ee720b"
+}

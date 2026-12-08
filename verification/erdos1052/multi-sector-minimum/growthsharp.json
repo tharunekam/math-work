@@ -1,0 +1,62 @@
+{
+  "module": "MultiSectorGrowthSharp",
+  "source_sha256": "c607747994cd7b67a97c25a84ec201c87e18452399c9ed2aa9394eb2bfbb15b2",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:15:04.226580+00:00",
+  "imports_sha256": {
+    "MultiSectorGrowth": "6bce8436f520d0b569b20bdc8ea2d2cf641615ea2507da3ee873d8175b427929",
+    "MultiSectorGrowthTable": "20e54726967a27a1753443e37db789535d89bb370c414dd0c11390aa200f6fa2",
+    "MultiSectorMinimum": "4ab9641285d19680788b9ce854084194e95854a92a72a6d34adba934b3f12cb1"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorGrowthSharp\n#print axioms MultiSectorGrowthSharp.lower\n#print axioms MultiSectorGrowthSharp.level18_saturation\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 9.66
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorGrowthSharp.olean",
+        "MultiSectorGrowthSharp.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 43.79
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorGrowthSharp"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.25
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorGrowthSharp.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorGrowthSharp.level18_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 5.95
+    }
+  ],
+  "olean_sha256": "461ee24e03c5f4d4a61ad9a2745797bc6941ad8fc943ea74fe07d228bf672bcd"
+}

@@ -1,0 +1,57 @@
+{
+  "module": "MultiSectorGrowthWitness",
+  "source_sha256": "8b26fb87d5b8119cd4b935f989bb748958155c838123b5102afb1b04c1e041b5",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:11:39.456105+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorGrowthWitness\n#print axioms MultiSectorGrowthWitness.realizes\n#print axioms MultiSectorGrowthWitness.exists_at\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 252.1
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorGrowthWitness.olean",
+        "MultiSectorGrowthWitness.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 60.16
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorGrowthWitness"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 22.06
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorGrowthWitness.realizes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorGrowthWitness.exists_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 38.02
+    }
+  ],
+  "olean_sha256": "3e8ec6b319e3feb1375af47618db7755e27bf4852f6bac81d287a181ec76b459"
+}

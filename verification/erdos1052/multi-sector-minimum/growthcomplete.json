@@ -1,0 +1,61 @@
+{
+  "module": "MultiSectorGrowthComplete",
+  "source_sha256": "4041918291d38e5784f3c314c59fc63867bb48ac6e719926e001e3049a85af98",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:14:50.080218+00:00",
+  "imports_sha256": {
+    "MultiSectorGrowthSharp": "c607747994cd7b67a97c25a84ec201c87e18452399c9ed2aa9394eb2bfbb15b2",
+    "MultiSectorGrowthWitness": "8b26fb87d5b8119cd4b935f989bb748958155c838123b5102afb1b04c1e041b5"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorGrowthComplete\n#print axioms MultiSectorGrowthComplete.attainable\n#print axioms MultiSectorGrowthComplete.greatest_lower_bound\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 5.7
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorGrowthComplete.olean",
+        "MultiSectorGrowthComplete.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.59
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorGrowthComplete"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.06
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorGrowthComplete.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorGrowthComplete.greatest_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 12.01
+    }
+  ],
+  "olean_sha256": "486d14c8059d64f2eb9a836f6328c96f0e133af3eb3f3b13b22440314b28c53a"
+}
