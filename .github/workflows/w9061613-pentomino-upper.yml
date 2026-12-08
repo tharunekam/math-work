@@ -3,7 +3,7 @@ on:
   push:
     branches: [research/math-fleet/w9061613]
     paths:
-      - 'research/math-fleet/workers/w9061613/SixCertificates.lean'
+      - 'research/math-fleet/workers/w9061613/*.lean'
       - '.github/workflows/w9061613-pentomino-upper.yml'
 permissions:
   contents: read
@@ -71,6 +71,8 @@ jobs:
           (cd formal && lake env lean -o OMAReductions/R_oeis_a214294_R2.olean OMAReductions/R_oeis_a214294_R2.lean) | tee results/reduction.log
           printf '%s\n' 'lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean' > results/command.txt
           git -C upstream rev-parse HEAD > results/upstream-commit.txt
+          cp "evidence/research/math-fleet/workers/w9061613/Physical.lean" formal/Physical.lean
+          (cd formal && lake env lean -j1 -DwarningAsError=true --json Physical.lean) > results/physical.jsonl
           rc=0
           (cd formal && lake env lean -j1 -DwarningAsError=true --json SixCertificates.lean) > results/lean.jsonl 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/lean.exit
@@ -80,7 +82,7 @@ jobs:
           approved={'propext','Classical.choice','Quot.sound'}
           audits=[]
           errors=[]
-          for line in (root/'lean.jsonl').read_text().splitlines():
+          for line in ((root/'lean.jsonl').read_text() + (root/'physical.jsonl').read_text()).splitlines():
               try: obj=json.loads(line)
               except ValueError: continue
               data=str(obj.get('data',''))
@@ -91,8 +93,8 @@ jobs:
           code=int((root/'lean.exit').read_text())
           result={'scope':'A214294 area and exact finite side lists; six geometric certificate families outstanding',
                   'compiler_exit':code,'errors':errors,'axioms':[sorted(a) for a in audits],
-                  'expected_audits':4,'observed_audits':len(audits),
-                  'success':code==0 and not errors and len(audits)==4 and all(a<=approved for a in audits)}
+                  'expected_audits':6,'observed_audits':len(audits),
+                  'success':code==0 and not errors and len(audits)==6 and all(a<=approved for a in audits)}
           (root/'receipt.json').write_text(json.dumps(result,indent=2)+'\n')
           print(json.dumps(result,indent=2))
           if not result['success']: raise SystemExit(1)
