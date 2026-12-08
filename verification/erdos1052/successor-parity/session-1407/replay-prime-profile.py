@@ -34,7 +34,8 @@ args.add_argument("--formal", required=True, type=Path)
 args.add_argument("--output", required=True, type=Path)
 args.add_argument("--target", default="UnitarySeedPrimeBudget",
                   choices=["UnitarySeedPrimeBudget", "SeedPrimeProfile", "SeedPrimeFactorRows",
-                           "UnitarySuccessorParity", "ModThreeComponents"])
+                           "UnitarySuccessorParity", "ModThreeComponents", "SeedPrimeProfileBounds",
+                           "SeedDistinctFactors"])
 args = args.parse_args()
 formal = args.formal.resolve()
 here = Path(__file__).resolve().parent
