@@ -25,7 +25,9 @@ def main():
         if module in visited: return
         if module in stack: raise ValueError('cyclic dependency: '+module)
         stack.add(module)
-        path = next((p/(module+'.lean') for p in args.source_dirs if (p/(module+'.lean')).is_file()), None)
+        candidates = [p/(module+'.lean') for p in args.source_dirs if (p/(module+'.lean')).is_file()]
+        path = next((p for p in candidates if p.with_suffix('.olean').is_file()), None)
+        if path is None: path = next(iter(candidates), None)
         if path is None: raise ValueError('missing module '+module)
         source = path.read_bytes()
         imports = re.findall(rb'^(?:public\s+)?import\s+([a-zA-Z0-9_.]+)', source, re.M)
