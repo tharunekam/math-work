@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iostream>
+#include <fstream>
 #include <numeric>
 #include <set>
 #include <stdexcept>
@@ -50,7 +51,12 @@ public:
   }
 };
 
-int main() {
+int main(int argc, char** argv) {
+  std::ofstream phase_counts;
+  if (argc > 1) {
+    phase_counts.open(argv[1]);
+    if (!phase_counts) return 1;
+  }
   for (int k = 44; k <= 54; ++k) {
     int stated, m; if (!(std::cin >> stated >> m) || stated != k) return 1;
     std::vector<bool> cover(m+1);
@@ -62,9 +68,9 @@ int main() {
     }
     if (std::find(cover.begin()+1,cover.end(),false)!=cover.end()) return 1;
     std::set<int> known;
-    for (int missing : {2,3,5,7,11,13}) {
-      if (missing==11 && k>46) continue;
-      if (missing==13 && k!=44) continue;
+    for (int missing : {2,3,5,7,11,13,17}) {
+      if (missing==13 && k>46) continue;
+      if (missing==17 && k!=44) continue;
       int w = missing==2 ? 2*m+1 : m, slots = missing==2 ? k : k-1;
       std::set<int> force=known;
       force.erase(2);
@@ -75,10 +81,13 @@ int main() {
         std::vector<int> left;
         for (int t=1; t<=w; ++t)
           if (std::gcd(a+t,period)==1) left.push_back(t);
+        const auto before = search.nodes;
         if (!search.impossible(left,0,slots-static_cast<int>(force.size()))) {
           std::cerr<<"surviving permutation "<<k<<" "<<missing<<" "<<a<<"\n";
           return 1;
         }
+        if (phase_counts.is_open())
+          phase_counts << k << " " << missing << " " << a << " " << search.nodes-before << "\n";
       }
       std::cout<<k<<" "<<missing<<" "<<w<<" "<<period<<" "<<search.nodes<<"\n";
       known.insert(missing);
