@@ -1,0 +1,78 @@
+name: Check the original prime-square obstruction to using only axis primes
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-axis-prime-obstruction.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: sources
+          ref: 27c541ff0cca6c954d7c927efe589715eee29abc
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /undefined*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ../result
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C ../sources rev-parse HEAD)" = 27c541ff0cca6c954d7c927efe589715eee29abc
+          installer="../sources/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../result/lean-version.txt
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib > ../result/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check all possible prime alternatives and both unbounded Fibonacci-axis types
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "../sources/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean" .
+          cp ../sources/undefined*.lean .
+          for module in AxisObstruction; do
+            sha256sum "$module.lean" >> ../result/sources.sha256
+            command="lake env lean -DwarningAsError=true -o .lake/build/lib/lean/$module.olean $module.lean"
+            echo "$command" | tee -a ../result/commands.txt
+            $command 2>&1 | tee "../result/$module.log"
+            echo "$module 0" >> ../result/exits.txt
+          done
+          python3 - <<'PY'
+          import pathlib, re
+          for name in ('every_prime_requires_nonaxis','original_and_genuine_witness'):
+              text=pathlib.Path('../result/AxisObstruction.log').read_text()
+              lines=[x for x in text.splitlines() if ('A154258.AxisObstruction.'+name+"'") in x]
+              assert len(lines)==1 and 'depends on axioms' in lines[0]
+              axioms=set(re.search(r'\[([^\]]*)\]',lines[0]).group(1).split(', '))
+              assert axioms <= {'propext','Quot.sound','Classical.choice'}
+          PY
+          echo '27c541ff0cca6c954d7c927efe589715eee29abc' > ../result/source-commit.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-nonaxis-obstruction-1860
+          path: |
+            result/*.txt
+            result/AxisObstruction.log
+            result/KernelPratt.log
+            result/sources.sha256
