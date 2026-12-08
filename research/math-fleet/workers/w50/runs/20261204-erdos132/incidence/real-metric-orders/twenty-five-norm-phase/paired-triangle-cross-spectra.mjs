@@ -1,3 +1,4 @@
+import {maximum} from "./rhombus-support-through-sixty-nine.mjs";
 // Paired short equilateral triangles and a matching-side diameter rhombus,
 // in the metric 3x²+y², before taking any quotient by sign changes.
 const triangle=[[1,0],[0,1],[0,-1]],rhombus=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -44,4 +45,7 @@ function examine(left,right,cap){
  }
  return {left:left.length,right:right.length,cap,codes:codes.size,partitions,contradictions,zeroRotation};
 }
-console.log(JSON.stringify([examine(triangle,triangle,3),examine(triangle,rhombus,4)],null,2));
+const pairedTriangles=[examine(triangle,triangle,3),examine(triangle,rhombus,4)];
+const normIndependence=[[1,2],[1,4],[1,2,3]].map(h=>maximum(h,1));
+if(normIndependence.map(r=>r.largest).join()!=="4,5,3")throw Error("unexpected independent set");
+console.log(JSON.stringify({pairedTriangles,normIndependence},null,2));
