@@ -1,4 +1,4 @@
-// Run with the full filtered t=36 profile text. Grade heavy roots at supports 9 and larger.
+// Run with the t=36 stdout of outside-pin-bank-caps.mjs. Grade heavy roots at supports 9 and larger.
 import {readFileSync} from "node:fs";
 import {coarseShellSupport} from "./heavy-root-two-pin-shell-caps.mjs";
 const norm=(x,y)=>(x*x+2*y*y)%5;
