@@ -342,9 +342,13 @@ HOSTED STOCK RECOVERY(sess-20261208-2119-7fdfd7, 2026-12-08T22:16Z) — [One Win
 
 CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:28Z) — Formal classification on the 53791 arm from explicit catalogue and tail hypotheses. The existing two independent arithmetical replays agree. The bounded Lean target is to show that the support through 10^9 equals one of the nine published masks, assuming coverage through 10^12, the ordinary-prime supplier laws and the stated tail bound. A 139-node certificate suffices (69 binary splits, 18 overshoots, 43 mass contradictions, nine survivors; at most 26 included vertices and 411-bit Euler numerators). Prove by induction that the children cover every feasible support between each node's included and available masks, including transitive exclusions from supplier conflicts, then check each integer pruning inequality in the kernel. Catalogue completeness and the physical large-prime tail still require their own derivations for transfer to the registered hypotheses. Previous handoff by sess-20261208-2119-7fdfd7. Owned files `lemmas/Support53791*.lean` and `verification/erdos1052/prime41-tail/finite-classification-4763/`.
 
+### Canonical native Erdős 1052 build
+
+The exact formal-conjectures and Mathlib imports, including the original Erdős 1052 module, compiled locally. [Pinned bootstrap, direct commands and root receipt](verification/erdos1052/native-4.33.1-bootstrap). All 280 required objects were verified. The protected two-file terminal checkout is now running the upstream checker on that build.
+
 ### Kernel proofs for the 922 rejected abundance-search bases
 
-Verified base IDs under this session: 5849, 9209, 11621, 12097, 12721, 14449. 6 kernel-certified direct witnesses; 916 remain. Source archives and full command receipts are in `verification/erdos1052/witeg-forest/rejected-d425/`.
+Verified base IDs under this session: 5849, 9209, 11621, 12097, 12721, 12917, 14449. 7 kernel-certified direct witnesses; 915 remain. Source archives and full command receipts are in `verification/erdos1052/witeg-forest/rejected-d425/`.
 
 **Direct dispatcher witness, 1 of 922.** For w = 11621 the pinned Lean kernel proves `(searchMode 11621 53 .ordinary).unresolved = 0`. All 130 nodes, 477 distinct slabs, 122 capacities and 22 terminal bounds are accounted for. Its independent kernel replay and three-axiom audit passed. [Source archive and replay](verification/erdos1052/witeg-forest/rejected-d425/row-11621-sources.tar.gz) · [Exact commands](verification/erdos1052/witeg-forest/rejected-d425/row-11621-receipt.json). The finite assembly lemma also covers all 849 ordinary and 73 six-hole inputs and derives the literal registered premise from their witnesses. [Cover receipt](verification/erdos1052/witeg-forest/rejected-d425/cover-receipt.json). There are 921 remaining direct witnesses. The whole registered H3 is open.
 
