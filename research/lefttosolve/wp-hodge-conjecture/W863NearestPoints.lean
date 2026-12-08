@@ -37,8 +37,9 @@ theorem normal {u x : E} {r : E → E} {D : E →L[ℝ] E}
   have zero := minimum.hasFDerivAt_eq_zero ((derivative.sub_const u).norm_sq)
   have value := DFunLike.congr_fun zero v
   have twice : 2 * ⟪x-u, D v⟫_ℝ = 0 := by
-    simpa only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, innerSL_apply_apply,
-      ContinuousLinearMap.zero_apply, smul_eq_mul, two_nsmul, two_smul, two_mul, fixes] using value
+    simp only [two_smul, ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply,
+      innerSL_apply_apply, ContinuousLinearMap.zero_apply, fixes] at value
+    linarith only [value]
   rw [inner_sub_left] at twice ⊢
   linarith
 

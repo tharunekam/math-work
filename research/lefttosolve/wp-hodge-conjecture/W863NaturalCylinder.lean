@@ -55,7 +55,6 @@ theorem evaluate_map (A : Transform E) (R : E → E) (hR : Continuous R) {q p : 
   rfl
 
 /-- The time coordinate of the cylinder comes from the second simplicial factor. -/
-set_option backward.isDefEq.respectTransparency false in
 noncomputable def cylinder (A : Transform E) (R : E → E) (hR : Continuous R) :
     singularSet E ⊗ Δ[1] ⟶ singularSet E where
   app q := ↾fun st => (simplexEquiv q.unop.len E).symm

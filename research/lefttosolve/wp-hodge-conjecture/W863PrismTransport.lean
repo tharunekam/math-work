@@ -72,7 +72,6 @@ private theorem signed_apply {A B : ModuleCat.{0} ℚ} {I : Type} [Fintype I]
   simp only [ModuleCat.hom_neg, LinearMap.neg_apply, ModuleCat.hom_sum, LinearMap.sum_apply,
     ModuleCat.hom_zsmul, LinearMap.smul_apply]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem prism_single (H : SSet.Homotopy f g) {j : ℕ} (s : Simplex j E) (a : ℚ) :
     prism H j (Finsupp.single s a) =
       -∑ i : Fin (j+1), (-1 : ℤ)^i.val • Finsupp.single (piece H i s) a := by
