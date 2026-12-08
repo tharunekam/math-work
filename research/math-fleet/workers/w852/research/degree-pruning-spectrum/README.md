@@ -1,0 +1,39 @@
+# Exact exhaustion ordinals for infinite-degree pruning
+
+Fix infinite cardinals κ ≤ μ ≤ λ. Start with all vertices of a graph. At each successor stage retain a vertex if at least κ of its neighbors remain. At a limit take the intersection of all earlier layers. Write Lξ for the layer at ξ and e(G) for the first empty layer of a rayless graph. Ordinals and cardinal comparisons below use initial ordinals when appropriate.
+
+**For rayless graphs on exactly λ vertices of maximum degree at most μ, the possible values of e(G) are precisely**
+```
+0 < δ ≤ μ⁺  and  |δ| ≤ λ.
+```
+For any θ>0, the minimum possible size of a rayless graph having a vertex in Lθ but outside L(θ+1) is max(κ,|θ|). The same rooted tree constructions realize every infinite threshold up to the multiplicity of their branches simultaneously.
+
+## Locality under edits and vertex deletion
+
+If fewer than κ incident adjacencies are changed at each vertex, every Lξ is unchanged. If fewer than κ vertices are deleted, Lξ of the induced graph consists exactly of the surviving vertices of the original Lξ. More generally for a set K of vertices, it suffices that every vertex outside K have fewer than κ neighbors in K. K itself can have any size. To combine changing edges with deleting K, require that the two graphs differ on fewer than κ neighbors outside K at each retained vertex, and that the discarded neighbors in each graph form a set of size <κ.
+
+At a successor step, by induction the retained neighborhoods outside the exceptional vertices agree up to a set of cardinality <κ. Adding or deleting fewer than κ points does not change whether a set has cardinality at least κ. This uses closure under a finite union of small sets, valid even at a singular κ. At a limit the claimed equalities commute with arbitrary intersections. This also gives exact componentwise pruning for a disjoint union. In the special case of deleting a finite vertex separator, the individual trajectories of *every* surviving vertex are fully preserved in its component.
+
+## Two upper bounds
+
+Every nonempty induced subgraph of a rayless graph has a vertex of finite internal degree, since otherwise one can extend a finite simple path to a ray. Thus each nonempty layer loses at least one vertex at the next step. Choosing one distinct removed vertex at each earlier stage shows |e(G)| ≤ λ and gives existence before λ⁺. This cardinality bound was already proved in [the worker's transfinite pruning module](../../ranked/TransfiniteDegreePruning.lean).
+
+For the degree bound, put γ=μ⁺. At any vertex v, there are at most μ neighbors. For each neighbor absent at γ, choose an earlier stage where it disappeared. Regularity of μ⁺ puts all these stages below a single b<γ. Consequently the neighborhoods of v inside Lb and Lγ agree. If v survives to γ, it survived b+1 and has at least κ such neighbors. Hence Lγ is fixed by pruning. Raylessness makes any nonempty fixed layer impossible. This argument also gives stabilization by μ⁺ for graphs with rays, with a possibly nonempty fixed layer. For an individual vertex the same continuity argument works at any limit of cofinality larger than its degree.
+
+## Trees realizing all ranks
+
+Fix a branching multiplicity ν≥κ and a root label θ. Form a tree of finite paths starting at θ: from a node labeled α include ν distinct children labeled β for every β<α. At a child choose a fresh copy index in ν. Adjacency joins a path to a one-step extension. A simple infinite path could first move toward the root only finitely often; it would then produce an infinite decreasing sequence of ordinals. Hence the tree is rayless.
+
+At every stage ξ a node survives exactly when its label is at least ξ. At a limit this is ordinal continuity. At a successor, a node labeled above ξ has ν children of label ξ, all alive. A node labeled exactly ξ has no live children and at most one live neighbor, its parent. This computation works simultaneously for every infinite threshold κ≤ν. The root has exact last stage θ. If θ>0 the tree has max(ν,|θ|) vertices: finite sequences over a set of that cardinal give the upper bound, and the first generation gives the lower bound. With ν=κ this is minimal, since survival past stage zero requires κ neighbors, and surviving through θ requires distinct losses at every earlier stage.
+
+For successor δ=θ+1 below μ⁺ take ν=μ and this tree. For δ=1 use isolated vertices. For limit 0<δ≤μ⁺ take the disjoint union of the trees of root labels θ in a cofinal subset of δ. Every θ used has cardinality at most μ. Each component has maximum degree at most μ. The first empty layer is the supremum of the component exhaustion ordinals, precisely δ. The union uses at most max(μ,cf δ) vertices; add isolated vertices to achieve exactly λ. This proves the stated spectrum, including δ=μ⁺ when λ≥μ⁺.
+
+## Relation to Schmidt rank and to the Erdős 601 work
+
+Schmidt rank zero means a finite graph. Positive Schmidt rank σ is the least admissible ordinal such that deletion of a finite set leaves components of strictly smaller rank. For every rayless graph of Schmidt rank σ, **L(σ+1) is empty**, for every infinite threshold κ. Induct on σ. For σ>0 take a finite separator from the definition. By induction each component of its deletion is empty by σ. Deletion invariance shows that Lσ of the original graph lies in the separator. The next layer is empty. This gives a bound by a graph invariant independent of the size of the vertex set.
+
+For θ>0 the tree above has Schmidt rank exactly θ. Removing its root yields copies of all the smaller trees. Conversely any finite deletion misses an entire copy of each smaller tree; rank is monotone under subgraphs, so its components cannot all have rank below any ordinal smaller than θ. Thus the Schmidt bound is attained at every ordinal. Subdividing every edge of any of these trees exactly once gives the complementary example. All subdivision vertices have degree two, and all original vertices are isolated after stage one. When θ>0 the root has infinite degree at every threshold up to ν in the original graph and still does after subdivision. The subdivided tree therefore empties exactly at stage two, while it has Schmidt rank at least θ by topological-minor monotonicity. This shows the extent to which the two ranks can differ.
+
+The existing Erdős 601 files establish that the first loss of a missing principal order type must occur at a nonzero limit stage. The examples here concern the total degree exhaustion time of rayless graphs. They show that the cardinal and degree bounds cannot be improved from raylessness and maximum degree alone. They impose no claim about which of these trees supports a counterexample to the registered ordinal partition problem.
+
+[Earlier principal order-type loss theorem](../../ranked/FirstPrincipalDegreeLoss.lean) · [Schmidt's recursion and its topological-minor monotonicity, in *The Number of Topological Types of Trees*](https://doi.org/10.1007/s00493-024-00087-2).
