@@ -1,0 +1,79 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "SplitForestPartition helper in the split-forest inequality for Erdos 1052.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "42076ec972e33dcb591bf3753ca51682fdf2114a",
+  "sha256": "da58b6edd032cf503071cdad8f52fcc2bb22df38f0472c88095d50e053613009",
+  "bytes": 5295,
+  "audit_source": "import SplitForestPartition\n#print axioms Erdos1052.SplitForestDyadic.completeSupplierBound\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.248
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestPartition.olean",
+        "SplitForestPartition.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 8.506
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestPartition"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestPartition\n",
+      "stderr": "",
+      "seconds": 30.154
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestPartitionAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.completeSupplierBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 32.435
+    }
+  ],
+  "import_sources": {
+    "SplitForestDyadic": "842ff7ea991cbad374f6966781a5c3425d168e68",
+    "SplitForestProducts": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+    "SplitForestValuations": "ea9de79c4cfb535e63a982432fcbad13d5bd1774",
+    "SplitForestCancellation": "0325b905ec616aaa22482685023e739a44e65ed4",
+    "SplitForestAnchors": "95ebf77ca7fb22f838729003ba62902289d21bea",
+    "SplitForestBound": "5a6d0999f0dcfbf46b7f46c6eae79321e1dd4526",
+    "SplitForestReachability": "074457f5f7e214ca1ae7813ec2e308e2acdc6fc0"
+  },
+  "verified_at": "2026-12-08T14:45:34.871482+00:00"
+}

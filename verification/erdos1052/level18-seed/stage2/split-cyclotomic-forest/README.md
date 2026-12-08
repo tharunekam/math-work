@@ -1,6 +1,6 @@
 # Joint dyadic deficit for the split level-18 cyclotomic forests
 
-Mathematical research, exact finite integer replay, not a Lean-checked theorem or registered filing. This strengthens the preceding conditional deficit 114 to 250 for the triple sector.
+The Lean theorem `completeSupplierBound` derives the deficit 250 and binary bound 1446 from a complete finite supplier forest, the root-product hypotheses and the unitary product identity. The construction connects the four binary anchors to the two selected forests. Instantiating the complete supplier forest with the ordinary prime factors of an arbitrary unitary-perfect integer is the remaining number-theoretic step. The earlier deficit for a single combined forest was 114.
 
 Assume a unitary-perfect n with 53 its unique repeated odd prime, a=v2(n) congruent to 2 mod 4, 3 dividing a, and e=v53(n) an odd multiple of 3k, where k=2^18. Write A=53^k. By the [stage-2 cofactor packet](../README.md), N=(A+1)/2 and C=A^2-A+1 are coprime squarefree divisors of n with at least two distinct prime factors each. The proof of splitting uses the forbidden successors 67 and 1747. Every prime factor of N or C is an ordinary prime supplied by the 53-component.
 
@@ -30,4 +30,4 @@ There is also a binary-exponent consequence: t_U t_W>1 and d+f>=250 give 2^(B_U+
 
 ## Reproduction and remaining obligations
 
-Run python3 -I verify.py; both exact algorithms run in that file. See stdout.txt and receipt.json. No Lean compiler or axiom audit was available for this new result. Formalize the disjoint forest split and cancellation, the least-prime bound for the cubic factor, the joint cap, and the finite pair exclusion before labeling the result kernel-checked. The larger-cutoff forest enumeration and all registered proofs retain their own owners.
+Run python3 -I verify.py; both exact algorithms run in that file. See stdout.txt and receipt.json. The [seven-module replay](full-kernel-65c8d6a.json) compiled immutable source commit `65c8d6a40cff30a6b5799119990b7f13506517f8` with Lean 4.33.1, replayed each module with `leanchecker`, and audited the declarations. Run `python3 replay-kernel.py --repo <math-work checkout> --lean-bin <pinned Lean bin directory>` to reproduce it. The [supplier-partition receipt](partition-kernel.json) covers `completeSupplierBound`. The larger-cutoff forest enumeration and all registered proofs retain their own owners.

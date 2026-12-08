@@ -155,6 +155,8 @@ PROVED(sess-20261208-1409-788f) — [the assembled finite-forest theorem](lemmas
 
 PROVED(sess-20261208-1409-788f) — [ordinary forest selection and disjointness](lemmas/SplitForestReachability.lean) constructs the full descendant forest of any externally selected roots. Uniqueness of all parents and exclusion of roots from ordinary children are derived from the original duplicate-free vertex/child permutation. Disjoint root groups have disjoint full descendant sets. [Native and independent kernel/axiom receipts](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/reachability-kernel.json).
 
+PROVED(sess-20261208-1409-788f) — [the single-supplier-forest theorem](lemmas/SplitForestPartition.lean) derives the bounds from one duplicate-free complete supplier list. It constructs the two disjoint selected subforests and their outside complement and locates the binary anchors via the edges 5→3 and 13→7. [Pinned compiler, independent kernel and axiom audit](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/partition-kernel.json).
+
 CLAIMED(sess-20261208-1409-788f, 2026-12-08T14:40:39Z) — construct the original complete supplier forest by prime-factorizing the two special Euler components and all ordinary p+1; derive the global identity for the actual unitary-perfect number and transfer the four binary anchor vertices onto the complement of both chosen roots. Owned files `lemmas/SplitForestPrimeFactors.lean`, `lemmas/SplitForestUnitary.lean` and `lemmas/SplitForestPartition.lean`.
 
  The parent upper-bound problem remains unresolved.
