@@ -1,0 +1,48 @@
+{
+  "source_commit": "5e57c1ae6606f2699542fb6f41c7124b08ab89f8",
+  "source_path": "lemmas/PrimitiveFermat.lean",
+  "source_git_blob": "c2e02d7ce5b72616480a0dcf42d92239aa3c6b95",
+  "source_sha256": "5ef5f9f2fccc898ab759416503f3990bfdd2ce6c18b6d065bab16a4ea58d2e63",
+  "object_sha256": "29a2acbd3a5780ef9b7491d3b5256309e8f56a0e20167f8576827c32c42078b6",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "LEAN_PATH": ".",
+  "imports": [
+    {
+      "module": "lemmas.PrimitiveInertPrime",
+      "source_commit": "44d01c67aac08f8807e3880c6e2df85c6171c104",
+      "source_sha256": "58686bdf5d15146deae80f36caff3e64b764509358accf28eed52729194bb1f4"
+    },
+    {
+      "module": "lemmas.PrimitiveInertFactor",
+      "source_commit": "9c6285892e01c7deebac7833e43b8c159d883ad6",
+      "source_sha256": "1778b88d60454023aeb17026cf6edf3424d02c1e08a86f37740f9270a7ff1755"
+    }
+  ],
+  "compile": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-M",
+      "700",
+      "-DwarningAsError=true",
+      "-o",
+      "lemmas/PrimitiveFermat.olean",
+      "lemmas/PrimitiveFermat.lean"
+    ],
+    "exit": 0,
+    "stdout": [
+      "'PrimitiveSelector.fermatPrimeByDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PrimitiveSelector.primeBinaryNormCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "stderr": []
+  },
+  "replay": {
+    "argv": [
+      "leanchecker",
+      "lemmas.PrimitiveFermat"
+    ],
+    "exit": 0,
+    "stdout": [],
+    "stderr": []
+  }
+}
