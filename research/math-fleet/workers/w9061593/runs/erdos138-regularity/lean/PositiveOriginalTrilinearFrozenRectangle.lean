@@ -38,7 +38,6 @@ theorem positive_original_trilinear_frozen_rectangle {p W H : ℕ} [Fact p.Prime
     (m J : ℕ) (jp : 0<J) (A B C D : Fin m → ZMod p) (q : ZMod p)
     (S₀ : Finset (Fin W × Fin H)) {δ : ℝ} (dp : 0<δ) (mass : δ*((W*H:ℕ):ℝ)≤S₀.card)
     (wroom : originalTrilinearParentWidth m J≤W) (hroom : originalTrilinearParentWidth m J≤H) :
-    let Z := originalTrilinearGridSizes m J
     ∃ step : ℕ, 0<step ∧ step*J≤originalTrilinearParentWidth m J ∧
       ∃ R : OriginalMarkedRectangleRefinement step J S₀ δ, ∀ i (x : Fin R.w) (y : Fin R.h) (k : ℕ), k≤2*J →
         let X := ((R.x x).val:ZMod p)
@@ -46,7 +45,7 @@ theorem positive_original_trilinear_frozen_rectangle {p W H : ℕ} [Fact p.Prime
         originalPhaseDisplacement ZMod.stdAddChar
           ((k:ZMod p)*((step:ZMod p)*q)*(A i+B i*X+C i*Y+D i*X*Y))≤1 := by
   classical
-  intro Z
+  let Z := originalTrilinearGridSizes m J
   have up : 0<Z.linearPrecision := by change 0<64*(2*J); positivity
   have tp : 0<Z.linearScale := pow_pos up _
   have ap : 0<Z.innerWidth := by change 0<2*Z.linearScale*J; positivity
@@ -64,8 +63,9 @@ theorem positive_original_trilinear_frozen_rectangle {p W H : ℕ} [Fact p.Prime
   have sl : s*L≤G := Nat.mul_le_mul_right L sc
   obtain ⟨Q⟩ := select_genuine_marked_rectangle_step ss lp (sl.trans P.wlo) (sl.trans P.hlo) P.marks dp P.mass
   have emax : Z.outerWidth=2*(2*G) := by change 2*Z.squareScale*(2*Z.linearScale*J)=2*(2*(Z.squareScale*(Z.linearScale*J))); ring
-  have ex : Q.x₀≤Z.outerWidth := by rw [emax]; omega
-  have ey : Q.y₀≤Z.outerWidth := by rw [emax]; omega
+  have cap : 2*G≤Z.outerWidth := by rw [emax]; omega
+  have ex : Q.x₀≤Z.outerWidth := Q.xstart.le.trans (P.whi.le.trans cap)
+  have ey : Q.y₀≤Z.outerWidth := Q.ystart.le.trans (P.hhi.le.trans cap)
   obtain ⟨t,tpos,tc,local⟩ := inner Q.x₀ Q.y₀ ex ey
   have tj : t*J≤L := Nat.mul_le_mul_right J tc
   obtain ⟨V⟩ := select_genuine_marked_rectangle_step tpos jp (tj.trans Q.wlo) (tj.trans Q.hlo) Q.marks dp Q.mass
