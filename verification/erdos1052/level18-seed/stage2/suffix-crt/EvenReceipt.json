@@ -1,0 +1,51 @@
+{
+  "session": "sess-20261208-1407-e5e9",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": {
+    "SeedDyadicEven.lean": "43c49650cc7f90a0aadfbc8cf9a9354674cb87e82e4c82c9ed4ea98b4febd5f5",
+    "SeedDyadicSearch.lean": "9811756c5f4bb6b2b04213e5719979727d60bb35895c66f9abed87ab2e5a3e54",
+    "SeedDyadicCoefficients.lean": "844c95b1c8e06b49297a7098ff629b03841eab526850c276b327e68d68fe2ccc",
+    "SeedDyadicRows.lean": "af5d4181cffff2ac292859f695c1ed3afc71acfa4916571cb70b977ea26ad04a",
+    "SeedDyadicWalk.lean": "1d3965353fcb4e957ee7212a7e959740356c57af543dc0cf5fd374a39a2890df",
+    "SeedSuffixCubicComponent.lean": "6735d6bb2cd1c94fe13a91e9b53bb0fd4db0cbe67d37961f86f4bc274bcacaaf"
+  },
+  "audit_source": "import SeedDyadicEven\n#print axioms SeedDyadicEven.row_sound\n#print axioms SeedDyadicEven.finite_envelope\n#print axioms SeedDyadicEven.component\n#print axioms SeedDyadicEven.outside\n",
+  "steps": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-o",
+        "SeedDyadicEven.olean",
+        "SeedDyadicEven.lean"
+      ],
+      "exit": 0,
+      "seconds": 15.73,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "AuditDyadicEven.lean"
+      ],
+      "exit": 0,
+      "seconds": 31.33,
+      "stdout": "'SeedDyadicEven.row_sound' depends on axioms: [propext, Quot.sound]\n'SeedDyadicEven.finite_envelope' does not depend on any axioms\n'SeedDyadicEven.component' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedDyadicEven.outside' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedDyadicEven"
+      ],
+      "exit": 0,
+      "seconds": 85.83,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
