@@ -1,0 +1,120 @@
+-- The concrete finite tables preceding this block are generated from the
+-- upstream rank words and 35-point geometry. All uses below have a proved
+-- fallback to the original arithmetic outside the verified finite domain.
+private abbrev PrepFields := Nat × Nat × Nat × Nat × Nat
+private abbrev PairRow := Nat × Option PrepFields
+
+private def pivotOwners : List Nat := [2,3,23,11,13,5,7,17,19,29,31]
+private def pivotOffsets : List Int := (List.range 71).map fun n => (n:Int)-35
+
+private def fieldsOf (x : PreparedTest) : PrepFields :=
+  ⟨x.factor,x.modulus,x.deltaInverse,x.period,x.table⟩
+
+private def ofFields (x : PrepFields) : PreparedTest :=
+  ⟨x.1,x.2.1,x.2.2.1,x.2.2.2.1,x.2.2.2.2⟩
+
+private theorem ofFields_fieldsOf (x : PreparedTest) : ofFields (fieldsOf x) = x := by
+  cases x
+  rfl
+
+private def sourcePair (p q : Nat) (d : Int) : PairRow :=
+  (q ^ d.natAbs.factorization q, (prepareTest 36 p q d).map fieldsOf)
+
+private def cachedPair (p q : Nat) (d : Int) : PairRow :=
+  let word := parameters q >>> (30 * (d + 35).toNat)
+  let g := word % 1024
+  let m := (word >>> 10) % 1024
+  let inv := (word >>> 20) % 1024
+  let (t,table) := rankTable p m
+  (g, if t = 0 then none else some ⟨g,m,inv,t,table⟩)
+
+private def pairRowOK (p : Nat) : Bool :=
+  pivotOwners.all fun q => pivotOffsets.all fun d =>
+    d == 0 || cachedPair p q d == sourcePair p q d
+
+-- PREPARED_ROW_GUARDS
+
+private theorem pivotOffset_mem (d : Int) (ha : -35 ≤ d) (hb : d ≤ 35) :
+    d ∈ pivotOffsets := by
+  apply List.mem_map.mpr
+  refine ⟨(d+35).toNat,List.mem_range.mpr (by omega),?_⟩
+  omega
+
+private theorem cachedPair_correct {p q : Nat} {d : Int}
+    (hp : p ∈ pivotOwners) (hq : q ∈ pivotOwners)
+    (ha : -35 ≤ d) (hb : d ≤ 35) (hn : d ≠ 0) :
+    cachedPair p q d = sourcePair p q d := by
+  have h := List.all_eq_true.mp (pairRow_pass p hp) q hq
+  have v := List.all_eq_true.mp h d (pivotOffset_mem d ha hb)
+  simpa [hn] using v
+
+private def safePair (p q : Nat) (d : Int) : PairRow :=
+  if p ∈ pivotOwners ∧ q ∈ pivotOwners ∧ -35 ≤ d ∧ d ≤ 35 ∧ d ≠ 0
+  then cachedPair p q d else sourcePair p q d
+
+private theorem safePair_eq (p q : Nat) (d : Int) :
+    safePair p q d = sourcePair p q d := by
+  unfold safePair
+  split
+  · rename_i h
+    exact cachedPair_correct h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2
+  · rfl
+
+private theorem safeFactor_eq (p q : Nat) (d : Int) :
+    (safePair p q d).1 = q ^ d.natAbs.factorization q :=
+  congrArg Prod.fst (safePair_eq p q d)
+
+private theorem safeTest_eq (p q : Nat) (d : Int) :
+    (safePair p q d).2.map ofFields = prepareTest 36 p q d := by
+  rw [safePair_eq]
+  unfold sourcePair
+  cases h : prepareTest 36 p q d with
+  | none => rfl
+  | some t => simp [ofFields_fieldsOf]
+
+private def sourceChoices (remainder : List Nat) (gap : Nat) : List Nat :=
+  divisorChoices (remainder.map fun q => (q,Nat.log q gap))
+
+private def optionsOK : Bool :=
+  (List.range 12).all fun len => (List.range 36).all fun gap =>
+    decide (len < 3) || (options len gap == sourceChoices (pivotOwners.drop len) gap)
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem options_pass : optionsOK = true := by decide +kernel
+
+private def safeChoices (len gap : Nat) (remainder : List Nat) : List Nat :=
+  if 3 ≤ len ∧ len < 12 ∧ gap < 36 ∧ remainder = pivotOwners.drop len
+  then options len gap else sourceChoices remainder gap
+
+private theorem safeChoices_eq (len gap : Nat) (remainder : List Nat) :
+    safeChoices len gap remainder = sourceChoices remainder gap := by
+  unfold safeChoices
+  split
+  · rename_i h
+    obtain ⟨h0,h1,h2,rfl⟩ := h
+    have h3 := List.all_eq_true.mp options_pass len (List.mem_range.mpr h1)
+    have h4 := List.all_eq_true.mp h3 gap (List.mem_range.mpr h2)
+    simpa [Nat.not_lt.mpr h0] using h4
+  · rfl
+
+private def fastDeadAt (N : Nat) (state : List (Nat × Int)) (remaining : List Nat)
+    (pivot : Nat × Int) : Bool :=
+  if N = 36 then
+    let others := state.filter (fun z => z.1 != pivot.1)
+    let known := (others.map (fun (q,y) => (safePair pivot.1 q (pivot.2-y)).1)).prod
+    let checks := others.filterMap (fun (q,y) =>
+      (safePair pivot.1 q (pivot.2-y)).2.map ofFields)
+    let choices := safeChoices state.length (remainingGap 36 state pivot.2) remaining
+    choices.all (fun u => (checkedRanks (known*u) [] checks).isNone)
+  else deadAt N state remaining pivot
+
+private theorem fastDeadAt_eq (N : Nat) (state : List (Nat × Int))
+    (remaining : List Nat) (pivot : Nat × Int) :
+    fastDeadAt N state remaining pivot = deadAt N state remaining pivot := by
+  unfold fastDeadAt
+  split
+  · rename_i h
+    subst N
+    simp only [safeChoices_eq, safeFactor_eq, safeTest_eq] <;> rfl
+  · rfl
