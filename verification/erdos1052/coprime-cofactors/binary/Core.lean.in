@@ -1,0 +1,36 @@
+import Unitary53OddPaths
+
+namespace BinaryLeastPrime53
+
+open OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1
+  (mem_pf odd_dvd single_dvd pair_dvd fac_one)
+
+private abbrev component (n q : ℕ) := 1 + q ^ n.factorization q
+
+private theorem bin_edge {n p u r : ℕ} (factor : n.factorization 2 = (2*p)*u)
+    (ou : Odd u) (hr : r ∣ 2^(2*p)+1) : r ∣ component n 2 := by
+  have lift := Odd.nat_add_dvd_pow_add_pow (2^(2*p)) 1 ou
+  rw [one_pow, ← pow_mul, ← factor] at lift
+  simpa only [component, Nat.add_comm 1] using hr.trans lift
+
+private theorem ordinary_edge {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53) (qm : q ∈ n.primeFactors)
+    (q2 : q ≠ 2) (q53 : q ≠ 53) (divisor : r ∣ q+1) : r ∣ component n q := by
+  simpa only [component, fac_one h.2.ne' uniq qm q2 q53, pow_one, Nat.add_comm 1] using divisor
+
+private theorem successor {n q r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (qm : q ∈ n.primeFactors) (rp : r.Prime) (r2 : r ≠ 2) (edge : r ∣ component n q) :
+    r ∈ n.primeFactors :=
+  mem_pf h.2.ne' rp (odd_dvd ((Nat.coprime_primes rp Nat.prime_two).mpr r2)
+    (edge.trans (single_dvd h qm)))
+
+private theorem no_square {n r : ℕ}
+    (uniq : ∀ x, x.Prime ∧ x ≠ 2 ∧ x^2 ∣ n ↔ x = 53)
+    (rp : r.Prime) (r2 : r ≠ 2) (r53 : r ≠ 53) (sq : r^2 ∣ 2*n) : False :=
+  r53 ((uniq r).mp ⟨rp, r2, odd_dvd (((Nat.coprime_primes rp Nat.prime_two).mpr r2).pow_left 2) sq⟩)
+
+private theorem double_edge {n q z r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (qm : q ∈ n.primeFactors) (zm : z ∈ n.primeFactors) (dif : q ≠ z)
+    (left : r ∣ component n q) (right : r ∣ component n z) : r^2 ∣ 2*n := by
+  rw [sq]
+  exact (mul_dvd_mul left right).trans (pair_dvd h qm zm dif)

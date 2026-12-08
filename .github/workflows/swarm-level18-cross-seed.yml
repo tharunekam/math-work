@@ -4,6 +4,11 @@ on:
     branches: [swarm/problem-Erdos1052.erdos_1052]
     paths:
       - 'lemmas/Level18CrossSeed.lean'
+      - 'lemmas/ExtendedSeed53.lean'
+      - 'lemmas/ExtendedSeed53Multiples.lean'
+      - 'lemmas/Level18ExtendedExclusions.lean'
+      - 'lemmas/BinaryLeastPrimeCertificates.lean'
+      - 'verification/erdos1052/level18-cross-seed/extended.py'
       - 'verification/erdos1052/level18-cross-seed/replay.py'
       - '.github/workflows/swarm-level18-cross-seed.yml'
 permissions:
@@ -11,7 +16,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 300
     env:
       CANONICAL: 14ebec77f56fa7c0ff364ff67653f77ea794cd93
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -45,6 +50,7 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Install the same Lean binary and Mathlib as the catalogue checker
+        id: toolchain
         working-directory: formal
         run: |
           set -euo pipefail
@@ -66,6 +72,9 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
       - name: Build canonical imports and replay every new public theorem
         run: python3 -I -u evidence/verification/erdos1052/level18-cross-seed/replay.py
+      - name: Check additional modules
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: python3 -I -u evidence/verification/erdos1052/level18-cross-seed/extended.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
