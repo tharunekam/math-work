@@ -1,6 +1,7 @@
-const paletteMode=process.argv[4];
-if(paletteMode && paletteMode!=="--palette")throw Error("optional fourth argument must be --palette");
-const {checkOrder}=await import(paletteMode?"./matched-palette-orders.mjs":"./matched-cyclic-orders.mjs");
+const searchMode=process.argv[4]||"--arcs";
+const verifiers={"--arcs":"./matched-cyclic-orders.mjs","--palette":"./matched-palette-orders.mjs","--rectangles":"./matched-forced-rectangles.mjs"};
+if(!Object.hasOwn(verifiers,searchMode))throw Error("choose --arcs, --palette, or --rectangles");
+const {checkOrder}=await import(verifiers[searchMode]);
 // Lower bounds from non-diameter distance graphs on the marked endpoints.
 const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
 const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
