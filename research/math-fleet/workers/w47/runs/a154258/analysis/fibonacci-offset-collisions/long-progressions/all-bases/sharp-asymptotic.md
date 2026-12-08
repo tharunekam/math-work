@@ -12,6 +12,10 @@ Then, as Y→∞ with k fixed,
 
 In particular the *actual full positive difference set* satisfies |(S−S)∩[1,Y]|=(8/81)(log_φ Y)^4+O((log(2Y))³). The finite joint periods make every C_k a positive explicit rational number. This sharpens the earlier fourth-power upper bound to a main term with a power-saving in the logarithm.
 
+## Relation to earlier W47 results
+
+The finite rectangle reduction and the every-base fourth-power upper bound were already proved in `shift-difference/NearDifference.lean`, `SparseDistances.lean`, and `SparseGoodStep.lean`. The single-gap constant 8/81 follows from the earlier full signed difference theorem, commit `4e50dcd354897a2fdda0794e03af95ac56531884`. The earlier step-spectrum computation also covers lengths through 154,368, including 1,024. The additional analytic result here is the **different-multiplier leading coefficient for the union of bad steps for each k**, with the cubic error, together with the fixed-step positive-density nonempty matching argument in the companion notes. The 1024-input, 29,646-prime complete pack is a new concrete application. The earlier spectrum is being rechecked with explicit true-prime counterwitnesses at each smaller step. The arguments below give a direct proof of the generalized asymptotic.
+
 ## Reduction to bounded index quadruples
 
 Write L=log_φ Y. For each multiplier h<k take g=hd>0. Apply the already established unrestricted joint index reduction to its two shift rows with B=(k−1)Y (or the integer part) and K the least integer ≥6 with B<F_(K−3). Aside from the two axis cases, every such representation has s,u≤2K and t,v≤K with K=O_k(L). Axis gaps are O_k(L²) distinct positive g and hence contribute only O_k(L²) possible d. Thus every other bad step is witnessed in a common box of O_k(L) indices on each of four axes. The reduction only needs to give one bounded representation; any additional axis representations do not alter the estimate.
