@@ -23,6 +23,7 @@ def run():
     parser.add_argument('first',type=int)
     parser.add_argument('last',type=int)
     parser.add_argument('--receipts',type=Path,required=True)
+    parser.add_argument('--private-imports',action='store_true')
     parser.add_argument('--build',type=Path,required=True)
     parser.add_argument('--lean',type=Path,required=True)
     parser.add_argument('--base-modules',type=Path,required=True)
@@ -54,14 +55,17 @@ def run():
                 parts+=group
                 continue
             start,end=group[0][0],group[-1][1]
-            module=f'Join{start}To{end}'
-            name=f'covers_{start}_{end}'
-            source='module\n\n'+''.join('public import '+r[3]+'\n' for r in group)
+            stem='Range' if args.private_imports else 'Join'
+            module=f'{stem}{start}To{end}'
+            name=(f'range_{start}_{end}' if args.private_imports else f'covers_{start}_{end}')
+            header='module\n\npublic import CertifiedRange\n' if args.private_imports else 'module\n\n'
+            visibility='import ' if args.private_imports else 'public import '
+            source=header+''.join(visibility+r[3]+'\n' for r in group)
             source+=f'\npublic section\nnamespace A154258.SegmentedPrimeCover\n'
             source+=f'theorem {name} : Covers 196443 {start} {end} :=\n  {balanced(group)}\n'
             source+=f'#print axioms {name}\nend A154258.SegmentedPrimeCover\n'
             path=build/(module+'.lean')
-            path.write_text(source)
+            path.write_bytes(source.encode("utf-8"))
             cmd=[str(args.lean),'-j1','-M900','-DwarningAsError=true','-o',module+'.olean',path.name]
             before=time.monotonic()
             cp=subprocess.run(cmd,cwd=build,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
@@ -75,7 +79,8 @@ def run():
             parts.append((start,end,name,module))
         records=parts
     output=dict(lean=version,first=args.first,last=args.last,modules=outputs,endpoint=records[0][2])
-    (receipts/f'join-{args.first}-{args.last}.json').write_text(json.dumps(output,indent=2)+'\n')
+    tag='range' if args.private_imports else 'join'
+    (receipts/f'{tag}-{args.first}-{args.last}.json').write_text(json.dumps(output,indent=2)+'\n')
     print(output['endpoint'],len(outputs),flush=True)
 
 if __name__=='__main__':

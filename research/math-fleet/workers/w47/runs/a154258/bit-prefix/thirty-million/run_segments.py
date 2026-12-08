@@ -62,7 +62,7 @@ def run():
             prior=json.loads(evidence.read_text())
             if prior.get('identity')==identity and prior['olean_sha256']==digest(out):
                 return prior
-        dest.write_text(source)
+        dest.write_bytes(source.encode("utf-8"))
         cmd=[str(args.lean),'-j1','-M800','-DwarningAsError=true','-o',out.name,dest.name]
         before=time.monotonic()
         proc=subprocess.run(cmd,cwd=build,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)

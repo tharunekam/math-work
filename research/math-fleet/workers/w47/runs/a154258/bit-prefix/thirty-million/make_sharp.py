@@ -101,4 +101,4 @@ instance (s t : Nat) : Decidable (proper s t) := by unfold proper; infer_instanc
     sources['SharpLower']=''.join(f'import SharpRows{a:02}\n' for a in range(0,28,2))+'namespace A154258.SegmentedPrimeCover.Sharp\nopen A154258.Bits\n'+proof+MONOTONICITY+LOWER_BOUND+'#print axioms least_shift_at_17582216\nend A154258.SegmentedPrimeCover.Sharp\n'
     sources['SharpWitness']='import Checked17504001\nimport TranslatedCore\nnamespace A154258.SegmentedPrimeCover\n'+ATTAINMENT+'#print axioms attained_prime_17385773\n#print axioms attained_17582216\nend A154258.SegmentedPrimeCover\n'
     for name,source in sources.items():
-        (out/(name+'.lean')).write_text(public_source(source))
+        (out/(name+'.lean')).write_bytes(public_source(source).encode('utf-8'))

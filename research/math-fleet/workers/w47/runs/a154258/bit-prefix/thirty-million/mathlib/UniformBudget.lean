@@ -6,7 +6,7 @@ public section
 namespace A154258.SegmentedPrimeCover
 
 /-- A budget covering every admissible shift up to the stated input range. -/
-def UniformBudget (cap hi : Nat) : Prop :=
+@[expose] def UniformBudget (cap hi : Nat) : Prop :=
   ∀ n : Nat, 5 ≤ n → n ≤ hi → OriginalBounded cap n
 
 theorem bounded_of_smaller (n : Nat) (lo : 5 ≤ n) (small : n ≤ 196443) :
