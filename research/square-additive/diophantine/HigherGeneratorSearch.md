@@ -35,7 +35,7 @@ python verify_higher_frontier.py .
 python elliptic_coverage.py --reports arbitrary-all-first.json arbitrary-pilot.json arbitrary-secondary-*.json --out replay-coverage.json
 g++ -O3 -std=c++17 marked_four_lattice.cpp -o four
 python marked_four_controls.py --census-file marked-census.jsonl.gz --binary ./four --out replay-controls.json
-g++ -O3 -std=c++17 ../extra-point-lattice/certify_subgroup.cpp -o subgroup
+g++ -O3 -std=c++17 ../extra-point-lattice/certify_subgroup.cpp -o subgroup -lgmpxx -lgmp
 python high_coset_generators.py --points high-generators-4096.points.json.gz --maps high-generators-4096.maps.json.gz --binary ./subgroup --out replay-certified --primes 40
 python high_shifted_lattice.py --points high-generators-4096.points.json.gz --maps high-generators-4096.maps.json.gz --certified high-certified.json.gz --census marked-census.jsonl.gz --binary ./four --bound 16 --depth 10 --primes 22 --extra-primes 33 --maximum 8 --out replay-cosets
 ```

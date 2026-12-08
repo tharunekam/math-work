@@ -1,4 +1,5 @@
 """Use certified outside points as shifts of the four marked rows on higher asymmetric charts."""
+import os
 import argparse,gzip,json,math,subprocess,time
 from fractions import Fraction as F
 from hashlib import sha256
@@ -17,7 +18,7 @@ def main():
     ap=argparse.ArgumentParser(description=__doc__)
     for k in ['points','maps','certified','binary','out','census']:ap.add_argument('--'+k,type=Path,required=True)
     for n,d in [('bound',15),('depth',9),('primes',21),('extra-primes',32),('batch',40),('maximum',8)]:ap.add_argument('--'+n,type=int,default=d)
-    ap.add_argument('--fourth-only',type=int,choices=[0,1]);o=ap.parse_args();start=time.monotonic()
+    ap.add_argument('--fourth-only',type=int,choices=[0,1]);ap.add_argument('--digest-only',action='store_true');o=ap.parse_args();start=time.monotonic()
     gs,info=read_census(o.census);rows=list(curve_rows(o.points,o.maps));cert=json.loads(gzip.decompress(o.certified.read_bytes()))
     assert cert['maps_sha256']==sha256(o.maps.read_bytes()).hexdigest() and cert['points_sha256']==sha256(o.points.read_bytes()).hexdigest()
     ps=[p for p in range(11,2000) if all(p%d for d in range(2,math.isqrt(p)+1))]
@@ -27,7 +28,7 @@ def main():
         for k,p,size in sorted(entries,key=sort_key)[:o.maximum]:work.append((i,k,p,size))
     input_h=sha256();raw_h=sha256();out=[];new={};full=[];nativetime=0;out_counts=defaultdict(int)
     raw_path=Path(str(o.out)+'.raw.gz')
-    with raw_path.open('wb') as rawf,gzip.GzipFile(fileobj=rawf,filename='',mode='wb',mtime=0) as zipout:
+    with (Path(os.devnull) if o.digest_only else raw_path).open('wb') as rawf,gzip.GzipFile(fileobj=rawf,filename='',mode='wb',mtime=0) as zipout:
         for pos in range(0,len(work),o.batch):
             jobs={};texts=[];basecache={}
             for ix,(i,k,wp,size) in enumerate(work[pos:pos+o.batch],pos):
@@ -83,7 +84,7 @@ def main():
             if pos%(100*o.batch)==0:print('groups',pos,'of',len(work),flush=True)
     st=dict(charts=cert['charts'],outside_generators_selected=len(work),presentations=len(set(i for i,*v in work)),cube_bound=o.bound,fourth_bound=o.depth,
         vectors=len(work)*(2*o.bound+1)**3*(2*o.depth+1),native_good_primes=o.primes,extra_good_primes=o.extra_primes,maximum_outside_per_curve=o.maximum,
-        selected_extra=o.fourth_only,input_sha256=input_h.hexdigest(),raw_sha256=raw_h.hexdigest(),prime_certificate_sha256=sha256(o.certified.read_bytes()).hexdigest(),
+        selected_extra=o.fourth_only,input_sha256=input_h.hexdigest(),raw_sha256=raw_h.hexdigest(),raw_retained=not o.digest_only,prime_certificate_sha256=sha256(o.certified.read_bytes()).hexdigest(),
         cumulative_counts=dict(out_counts),native_seconds=nativetime,seconds=time.monotonic()-start,records=out,near_rows=len(new),witnesses=full)
     Path(str(o.out)+'.json').write_text(json.dumps(st,separators=(',',':'))+'\n')
     Path(str(o.out)+'.seeds.json').write_text(json.dumps(list(new.values()),separators=(',',':'))+'\n')
