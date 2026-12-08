@@ -34,3 +34,7 @@ $
 So t²+4t−1≤0, and in particular 0<t<1/3. Every off-diagonal normalized inner product is now either t/(t+1) or −t/(1−t), both of absolute value strictly less than 1/2. The three unit directions cannot satisfy any nontrivial linear relation: choose a coefficient of maximal absolute value and take the inner product with its unit direction. The other two terms have total absolute value strictly smaller. This contradicts dimension two and proves that the graph has no triangle.
 
 The pair count follows from Mantel's theorem. Directly, for any edge uv in a triangle-free t-vertex graph one has deg(u)+deg(v)≤t. Summing over edges gives sum of squared degrees ≤t|E|. Cauchy–Schwarz yields 4|E|²≤t²|E|, so |E|≤floor(t²/4).
+
+## A linear bound on the number of two-length rectangles
+
+By MATCHED-NORM-THREE.md, every connected component of the two-length graph containing an edge lies on one residue line, so it has at most five vertices. Applying the triangle-free edge count separately to components of sizes 1,2,3,4,5 gives maxima 0,1,2,4,6 respectively. Each is at most six-fifths of the number of vertices. Hence the **total** number of rectangles with at most two true lengths is at most floor(6t/5). Consequently at least binom(t,2)−min(floor(t²/4),floor(6t/5)) rectangles each realize at least three genuine cross lengths. This bound grows quadratically in the number of marked diameters with only a linear allowance for exceptional rectangles.
