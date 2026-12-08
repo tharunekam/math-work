@@ -61,6 +61,12 @@ elif stage == "direct":
     mods.extend((branch, name) for name in ["DoubleData","DoubleShapes"])
     mods.extend((branch, f"DoubleRows{i}") for i in range(9))
     mods.append((branch, "DoubleAll"))
+elif stage == "seventeen":
+    external = repo / "sector/research/math-fleet/workers/w9061613/signed-colors/finite18"
+    local = worker / "finite/side17"
+    mods.append((external, "SectorSearch"))
+    mods.extend((local,n) for n in ["SeventeenBox","SeventeenModel","SeventeenPotential","SeventeenSearch"])
+    mods.append((local, f"SeventeenChecks{shard}"))
 elif stage == "odd_diagonal":
     mods.extend((worker / "nine", n) for n in ["RowScan", "LabelledFrontier"])
     mods.append((worker / "nine/envelope", "FrontierSeams"))
