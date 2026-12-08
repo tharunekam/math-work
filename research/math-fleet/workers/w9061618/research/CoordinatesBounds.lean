@@ -25,13 +25,13 @@ theorem Coordinates.word_below (F : Coordinates) (grow : ∀ j,2^(2*j+1)<F.q j)
   have s := Nat.mul_le_mul le le
   exact Nat.lt_of_lt_of_le cap (Nat.pow_le_pow_right (by decide) (by omega))
 
-/-- Word equality recovers the label even before the collision deletion. -/
-theorem Coordinates.word_injective (F : Coordinates) (grow : ∀ j,2^(2*j+1)<F.q j)
+/-- The product of active, pairwise coprime moduli separates all labels below it. -/
+theorem Coordinates.word_injective_of_mass (F : Coordinates) (pos : ∀ j, 0 < F.q j)
     (cop : ∀ i j,j<i → Nat.Coprime (F.q i) (F.q j)) {p r : Nat}
-    (pp : F.valid p) (rr : F.valid r) (hp : 0<F.height p)
-    (ps : p≤2^(F.height p*F.height p)) (rs : r≤2^(F.height r*F.height r))
+    (pp : F.valid p) (rr : F.valid r)
+    (ps : p < (moduli F.q 0 (F.height p)).prod)
+    (rs : r < (moduli F.q 0 (F.height r)).prod)
     (same : F.word p=F.word r) : p=r := by
-  have pos (j : Nat) := Nat.lt_trans (Nat.pow_pos (by decide : 0<2)) (grow j)
   have coll := F.collision_coordinates pos pp pp rr rr (Nat.le_refl _) (Nat.le_refl _) (by rw [same])
   have ht := coll.1
   have eq : encode (fun j => 4*F.q j) (F.digit p) (F.height p) =
@@ -50,12 +50,26 @@ theorem Coordinates.word_injective (F : Coordinates) (grow : ∀ j,2^(2*j+1)<F.q
   by_cases e : p=r
   · exact e
   have lo := residue_product_bound qs (coprime_moduli _ cop _ _) mods e
-  have high : 2^(F.height p*F.height p)<qs.prod := by
-    simpa [qs] using (modulus_growth F.q grow 0 (F.height p)).2 hp
   rw [←ht] at rs
-  exact False.elim ((Nat.not_lt_of_ge (Nat.max_le.mpr ⟨ps,rs⟩)) (Nat.lt_of_lt_of_le high lo))
+  exact False.elim ((Nat.not_lt_of_ge lo) (Nat.max_lt.mpr ⟨ps,rs⟩))
+
+/-- Word equality recovers the label even before the collision deletion. -/
+theorem Coordinates.word_injective (F : Coordinates) (grow : ∀ j,2^(2*j+1)<F.q j)
+    (cop : ∀ i j,j<i → Nat.Coprime (F.q i) (F.q j)) {p r : Nat}
+    (pp : F.valid p) (rr : F.valid r) (hp : 0<F.height p)
+    (ps : p≤2^(F.height p*F.height p)) (rs : r≤2^(F.height r*F.height r))
+    (same : F.word p=F.word r) : p=r := by
+  have pos (j : Nat) := Nat.lt_trans (Nat.pow_pos (by decide : 0<2)) (grow j)
+  have ht := (F.collision_coordinates pos pp pp rr rr (Nat.le_refl _) (Nat.le_refl _) (by rw [same])).1
+  have hr : 0<F.height r := ht ▸ hp
+  have enough (h : Nat) (positive : 0<h) : 2^(h*h) < (moduli F.q 0 h).prod := by
+    simpa using (modulus_growth F.q grow 0 h).2 positive
+  exact F.word_injective_of_mass pos cop pp rr (ps.trans_lt (enough _ hp))
+    (rs.trans_lt (enough _ hr)) same
 
 end DenseSidon.MixedRadix
 #print axioms DenseSidon.MixedRadix.Coordinates.word_positive
 #print axioms DenseSidon.MixedRadix.Coordinates.word_below
 #print axioms DenseSidon.MixedRadix.Coordinates.word_injective
+
+#print axioms DenseSidon.MixedRadix.Coordinates.word_injective_of_mass

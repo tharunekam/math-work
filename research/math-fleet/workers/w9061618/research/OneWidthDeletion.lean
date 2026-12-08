@@ -84,14 +84,65 @@ theorem label_gap {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k) 
       (rate*(V k:ℝ)-5*(width k:ℝ)-6) + ((4*width k+6:ℕ):ℝ) := by push_cast; ring
   rw [split,Nat.floor_add_natCast (nonnegative g hk) (4*width k+6)]
 
+theorem twice_labels_le {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k) :
+    2 * labels V k ≤ V k := by
+  have h := upper_label g hk
+  have cost := mul_nonneg (show 0 ≤ 1/2-rate by linarith [rate_bounds.2]) (Nat.cast_nonneg (V k) : (0:ℝ)≤_)
+  have z : 2*(labels V k:ℝ) ≤ (V k:ℝ) := by
+    nlinarith only [h,cost,show (0:ℝ)≤width k by positivity]
+  exact_mod_cast z
+
+theorem label_square {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k) :
+    labels V k ≤ k*k := by
+  have one := Nat.mul_le_mul_left k (show 1≤k by omega)
+  rw [Nat.mul_one] at one
+  have h := twice_labels_le g hk
+  have cap := g.upper k
+  omega
+
+/-- The two-height signed witness lies below the product of two admissible
+large-height labels. Each nonzero witness can have at most one prime owner. -/
+theorem owner_separation {V : ℕ → ℕ} (g : Geometry V) {k s : ℕ} (hk : 257 ≤ k) (hs : 256 ≤ s)
+    (step : V k ≤ V (k-1) + 2*k + 2) (overlap : V s ≤ labels V k + labels V s) :
+    1 + (labels V k + labels V s) < 2 * labels V (k-1) := by
+  have cap (n : ℕ) (hn : 256≤n) : (labels V n:ℝ) ≤ (5/12)*(V n:ℝ) := by
+    have h := upper_label g hn
+    have cost := mul_nonneg (show 0 ≤ 5/12-rate by linarith [rate_bounds.2])
+      (Nat.cast_nonneg (V n) : (0:ℝ)≤_)
+    nlinarith only [h,cost,show (0:ℝ)≤width n by positivity]
+  have ov : (V s:ℝ) ≤ (labels V k:ℝ)+labels V s := by exact_mod_cast overlap
+  have upper : 7*((labels V k:ℝ)+labels V s) ≤ 5*(V k:ℝ) := by
+    linarith only [cap k (by omega),cap s hs,ov]
+  have prev : rate*(V (k-1):ℝ)-(width (k-1):ℝ) < (labels V (k-1):ℝ)+1 := Nat.lt_floor_add_one _
+  have wprev : (width (k-1):ℝ) ≤ (k:ℝ) := by
+    exact_mod_cast (width_small (k-1)).trans (by omega : k-1+1≤k)
+  have delta : (V k:ℝ) ≤ (V (k-1):ℝ) + 2*(k:ℝ) + 2 := by exact_mod_cast step
+  have coeff := mul_nonneg (show 0 ≤ rate-2/5 by linarith [rate_bounds.1])
+    (Nat.cast_nonneg (V (k-1)) : (0:ℝ)≤_)
+  have kr : (257:ℝ) ≤ k := by exact_mod_cast hk
+  have growth : (k:ℝ)*(k:ℝ) ≤ 2*(V k:ℝ) := by exact_mod_cast g.lower k
+  have large := mul_nonneg (sub_nonneg.mpr kr) (Nat.cast_nonneg k : (0:ℝ)≤_)
+  have result : 1+((labels V k:ℝ)+labels V s) < 2*(labels V (k-1):ℝ) := by
+    nlinarith only [upper,prev,wprev,delta,coeff,kr,growth,large]
+  exact_mod_cast result
+
+theorem deletion_step {V : ℕ → ℕ} {k : ℕ} (hk : 256 ≤ k)
+    (rise : V k+k ≤ V (k+1)) : deletions V k ≤ deletions V (k+1) := by
+  apply Nat.floor_le_floor
+  have kr : (256:ℝ) ≤ k := by exact_mod_cast hk
+  have step : (V k:ℝ)+(k:ℝ) ≤ (V (k+1):ℝ) := by exact_mod_cast rise
+  have w : (width (k+1):ℝ) ≤ (width k:ℝ)+1 := by exact_mod_cast LogCritical.width_step k
+  have change := mul_le_mul_of_nonneg_left step (show 0≤rate by linarith [rate_bounds.1])
+  have cost := mul_nonneg (show 0≤rate-2/5 by linarith [rate_bounds.1]) (Nat.cast_nonneg k : (0:ℝ)≤_)
+  nlinarith only [change,cost,kr,w]
+
 /-- Charge every pair of heights, the signed quotient-list factor four,
 and the full logarithmic denominator from prime counting. Four bits remain. -/
-theorem supply_room {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k)
-    (labelCap : labels V k ≤ k*k) :
+theorem supply_room {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k) :
     16*(labels V k * ((k+1)*(k+1)*2^(2+deletions V k))) ≤ 2^(labels V k) := by
   have cap := width_cap k
   have kc := (Nat.le_succ k).trans cap
-  have label := labelCap.trans (Nat.mul_le_mul kc kc)
+  have label := (label_square g hk).trans (Nat.mul_le_mul kc kc)
   have rows := Nat.mul_le_mul cap cap
   have prod := Nat.mul_le_mul label (Nat.mul_le_mul_right (2^(2+deletions V k)) rows)
   apply (Nat.mul_le_mul_left 16 prod).trans
@@ -105,3 +156,6 @@ end DenseSidon.MixedRadix.OneWidth
 #print axioms DenseSidon.MixedRadix.OneWidth.collision_exponent
 #print axioms DenseSidon.MixedRadix.OneWidth.label_gap
 #print axioms DenseSidon.MixedRadix.OneWidth.supply_room
+
+#print axioms DenseSidon.MixedRadix.OneWidth.owner_separation
+#print axioms DenseSidon.MixedRadix.OneWidth.deletion_step

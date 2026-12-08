@@ -43,9 +43,11 @@ assert b"819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
 library = run([lake,"env",sys.executable,"-I","-c","import os;print(os.environ['LEAN_PATH'])"],formal,"path").stdout.decode().strip()
 env["LEAN_PATH"] = os.pathsep.join([str(stage)]+[str((formal/entry).resolve()) for entry in library.split(os.pathsep) if entry])
 invalid = set()
-theorems = {"OneWidthDeletion": ["collision_exponent","label_gap","supply_room"]}
+theorems = {"OneWidthDeletion": ["collision_exponent","label_gap","supply_room","owner_separation","deletion_step"],
+            "CoordinatesBounds": ["word_injective_of_mass","word_injective"],
+            "OctaveLabelGeometry": ["geometry","square_separation","active_label_below_product","word_injective"]}
 summary = {}
-for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget OneWidthDeletion".split():
+for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply CollisionWitness CollisionList AlterationCount CriticalSidonBudget CriticalSidonHeight LogCriticalBudget CollisionCoordinates CoordinatesBounds OctaveVolume OneWidthDeletion OctaveLabelGeometry".split():
     name = module + ".lean"
     source = git("show","HEAD:research/math-fleet/workers/w9061618/research/"+name)
     (stage/name).write_bytes(source)
@@ -70,7 +72,7 @@ for module in "MixedRadixSidon MixedRadixRigidity ModulusBlocks PrimeCodeSidon C
             audits.append(value)
     meta["audited_declarations"] = audits
     for name in theorems.get(module,[]):
-        namespace = "OneWidth"
+        namespace = {"CoordinatesBounds":"Coordinates","OctaveLabelGeometry":"OctaveVolume"}.get(module,"OneWidth")
         matched = [x for x in audits if namespace+"."+name+"'" in x]
         if len(matched)!=1:
             invalid.add(module)
