@@ -36,7 +36,8 @@ theorem residue_test (E s d : Nat) (hs : 0 < s) (hd : 0 < d) :
   | zero => omega
   | succ k =>
     rw [Nat.dvd_iff_mod_eq_zero, Nat.succ_mod_succ_eq_zero_iff]
-    have limit := Nat.mod_lt (E / s) (Nat.zero_lt_succ k)
+    change (E / s) % (k + 1) = k ↔ k ≤ (E / s) % (k + 1)
+    have limit : (E / s) % (k + 1) < k + 1 := Nat.mod_lt _ (Nat.succ_pos k)
     omega
 
 /-- This test takes only the observed endpoint, total width and proposed
