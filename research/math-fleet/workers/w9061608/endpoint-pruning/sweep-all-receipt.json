@@ -1,0 +1,22 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source": "CheckSweepAll.lean",
+  "source_sha256": "58429d3048fb74363a592ecbe8b9fdd9e13b15156eeab2492380aa9a73106744",
+  "input_commit": "34cc05876f2315b4faf73ad87d07006fe08af877",
+  "generate": "python3 portable.py CandidateWindow.lean CheckSweepAll.lean",
+  "command": "lean -j1 -DwarningAsError=true CheckSweepAll.lean",
+  "exit": 0,
+  "stdout": "'W402.EndpointMasks.sweepRowsAll_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Checks the complete endpoint-search implementation and its equality with the original list-based sweep at depths 3, 7, and 15. A fallback arithmetic tactic in the inherited fold_remove_bit discharges equality symmetry under Init. This extraction is independent of the Mathlib graph argument.",
+  "window": {
+    "command": "python3 portable.py CandidateWindow.lean CheckSweepAll.lean --portable-candidate portable-window.lean",
+    "stdout": "524166 292780eb2443f4e9c3dfe2f962e777be6b1d45ee5f79b2b8229f934dfd2e4fbe\n",
+    "exit": 0
+  },
+  "scalar": {
+    "command": "python3 portable.py CandidateScalar.lean CheckSweepAll.lean --portable-candidate portable-scalar.lean",
+    "stdout": "523742 81de83d84fb6a3556fef4205def5452d138cb340c400a65bbd755e7865a0824d\n",
+    "exit": 0
+  }
+}
