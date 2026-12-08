@@ -17,8 +17,8 @@ function distance(p,q,S){
  return rows.join(';')+'/'+(den/d);
 }
 function canonical(key){const {a,b,z,d}=radicalTerms(key);const rows=[];if(a)rows.push('1:'+a);if(b)rows.push(z+':'+b);return rows.join(';')+'/'+d;}
-function unions(masks){const all=new Map([['',[]]]);let work=[[]];while(work.length){const nxt=[];for(const a of work)for(const b of masks){
-  const s=[...new Set([...a,...b])].sort(),k=s.join('|');if(s.length<=4&&!all.has(k)){all.set(k,s);nxt.push(s);}
+function unions(masks,cap=4){const all=new Map([['',[]]]);let work=[[]];while(work.length){const nxt=[];for(const a of work)for(const b of masks){
+  const s=[...new Set([...a,...b])].sort(),k=s.join('|');if(s.length<=cap&&!all.has(k)){all.set(k,s);nxt.push(s);}
  }work=nxt;}return [...all.values()];}
 function orientations(points,pins){
  const raw=pins.map(([x,y])=>({key:number(x,0,0,1)+'|'+number(y,0,0,1)})).concat(points);
@@ -54,13 +54,13 @@ function possible(points,S,fixed,room,limit,pins){
  }
  return dfs(points.map((_,i)=>i),[],new Set());
 }
-function grade(h,H,limit=11){
- const B=combined(h,H),maskList=[...new Map(B.points.map(p=>[p.fresh.join('|'),p.fresh])).values()],U=unions(maskList);
+function grade(h,H,limit=11,board=null,cap=4){
+ const B=combined(h,H,board,cap),maskList=[...new Map(B.points.map(p=>[p.fresh.join('|'),p.fresh])).values()],U=unions(maskList,cap);
  const old=B.V.map(v=>canonical(number(v,0,0,1)));let checked=0,survive=0,maxCandidates=0;
  for(const u of U){
   const pts=B.points.filter(p=>p.fresh.every(v=>u.includes(v)));maxCandidates=Math.max(maxCandidates,pts.length);
   if(pts.length<limit)continue;checked++;
-  if(possible(pts,B.S,new Set([...old,...u.map(canonical)]),4-u.length,limit,B.P))survive++;
+  if(possible(pts,B.S,new Set([...old,...u.map(canonical)]),cap-u.length,limit,B.P))survive++;
  }
  return {h,H,bank:B.points.length,calibrated:B.calibrated,unions:U.length,maxCandidates,limit,checked,survive};
 }
