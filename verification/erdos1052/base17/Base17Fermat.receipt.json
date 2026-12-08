@@ -1,0 +1,75 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "Base17Fermat.lean": "4ea2cc2b799f1a3e89c8de303948378ce45d645b0136b1f03690d7dfa416c35a",
+    "Base17Fermat.olean": "c803272ce3b1fd552295e08dca143fd18c2a8cffa00febe3044c84c397269bb6",
+    "Base17ProperDivisor.lean": "e4d14218e62b0421486ffec3ac252dd4482710dadb2f3ec6836a7f8d5315fefb",
+    "Base17ProperDivisor.olean": "ea0d27d63663b129cd6acd2796c233af80f877b678ace9f4c689943a953f3e41"
+  },
+  "commands": [
+    {
+      "command": "lean -DwarningAsError=true -o Base17Fermat.olean Base17Fermat.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -DwarningAsError=true -o Base17ProperDivisor.olean Base17ProperDivisor.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/Base17FermatAudit.lean",
+      "exit_code": 0,
+      "stdout": "'Base17Fermat.power_identity' depends on axioms: [propext, Quot.sound]\n'Base17Fermat.residue_correct' depends on axioms: [propext]\n'Base17Fermat.fermat_remainder' depends on axioms: [propext, Quot.sound]\n'Base17Fermat.fingerprint512' does not depend on any axioms\n'Base17Fermat.fingerprint1024' does not depend on any axioms\n'Base17Fermat.fails512' depends on axioms: [propext, Quot.sound]\n'Base17Fermat.fails1024' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 15.357
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/Base17ProperAudit.lean",
+      "exit_code": 0,
+      "stdout": "'Base17ProperDivisor.exists_proper_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Base17ProperDivisor.proper512' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Base17ProperDivisor.proper1024' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_seconds_including_shared_lock": 27.53
+    },
+    {
+      "command": "leanchecker --fresh Base17ProperDivisor",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds_including_shared_lock": 329.49
+    }
+  ],
+  "audit_sources": {
+    "check-only/Base17FermatAudit.lean": "import Base17Fermat\n#print axioms Base17Fermat.power_identity\n#print axioms Base17Fermat.residue_correct\n#print axioms Base17Fermat.fermat_remainder\n#print axioms Base17Fermat.fingerprint512\n#print axioms Base17Fermat.fingerprint1024\n#print axioms Base17Fermat.fails512\n#print axioms Base17Fermat.fails1024\n",
+    "check-only/Base17ProperAudit.lean": "import Base17ProperDivisor\n#print axioms Base17ProperDivisor.exists_proper_divisor\n#print axioms Base17ProperDivisor.proper512\n#print axioms Base17ProperDivisor.proper1024\n"
+  },
+  "fresh_replay_scope": "Fresh checker run on Base17ProperDivisor rechecks Base17Fermat, its import. Initial overlapping standalone fresh check of Base17Fermat was killed; the recorded transitive replay was run under the shared lock.",
+  "fermat_test": {
+    "512": {
+      "exact_exponent": "N-1",
+      "base": 2,
+      "fingerprint_modulus": 1000000007,
+      "kernel_verified_fingerprint": 62667001,
+      "full_remainder_decimal_sha256_independent_python": "d2007152d02af49dad72d5ff58af839c86670beae8ac281c005ceb3f13148491"
+    },
+    "1024": {
+      "exact_exponent": "N-1",
+      "base": 2,
+      "fingerprint_modulus": 1000000007,
+      "kernel_verified_fingerprint": 461315580,
+      "full_remainder_decimal_sha256_independent_python": "b8e3df2edb9e4dbe2089c06098b692cd6d6e667ad6535488f5ab71f447bd431e"
+    }
+  },
+  "proper_divisors": "The verified result gives existence of an unspecified d with 1 < d < N and d dividing N, for N = (17^e+1)/2 at both e. Its proof uses no primality or Fermat hypothesis. It supplies no requested special residue class and no explicit factor.",
+  "optional_mathlib_adapter": {
+    "source": "Base17NotPrime.lean",
+    "sha256": "a41fd2bd442b8da58b36e4a2baf8a59a33d0dcf3e4aee20e991a160310e94093",
+    "status": "Source checked against the pinned Nat.dvd_prime signature. Not compiled in the local Init-only environment.",
+    "pinned_mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "pinned_mathlib_file": "Mathlib/Data/Nat/Prime/Defs.lean",
+    "pinned_mathlib_blob": "5a4bb9cd22784d65a0ade53b88c3641f38c19f85"
+  }
+}
