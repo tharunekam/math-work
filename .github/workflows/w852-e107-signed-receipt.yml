@@ -1,0 +1,25 @@
+name: Authenticate the signed Erdős 107 H1 submission
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-e107-signed-receipt.yml]
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w852/verification/erdos107-receipt-62866/verify.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check official chain, SSH signature and frozen proof bytes
+        run: python3 research/math-fleet/workers/w852/verification/erdos107-receipt-62866/verify.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-62866-receipt-and-envelope
+          path: receipt/
+          if-no-files-found: warn
