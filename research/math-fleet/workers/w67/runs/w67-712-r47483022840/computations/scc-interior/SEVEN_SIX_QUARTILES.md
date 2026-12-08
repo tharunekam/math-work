@@ -1,0 +1,15 @@
+# Thirteen stationary vertices with the seven-vertex part large
+
+Consider a finite support-minimal stationary strict counterexample in the bipartite square-cover block problem with coefficient eight and positive weights. Scale t=1. Suppose the seven-vertex part A is the larger one and B has six vertices. The preceding support reduction gives A>27/10. Stationarity gives (A−1)(B−1)>1/2, every weight is at most one and the second largest weight of either part is at most 3/4. The following necessary restrictions hold:
+\[
+ 27/10<A<13/4,\quad 11/8<B<19/10 .
+\]
+Exactly three A weights and one B weight are at least 1/4. Thus nine vertices have weight strictly below 1/4, and all nine must be sources by VARIANCE_DUAL.md.
+
+The proof uses (1) of VARIANCE_DUAL.md with the improved A-penalty factor from RETAINED_SOURCE_VARIANCE.md. For any proposed upper B bound v use the factor \(1-(2-v)_+^2/2\); for an unbounded B the factor one works. If the largest B weight has lower bound w≥v/2, one may also subtract \((1-w)_+^2+(1-v+w)_+^2\) from one. This follows from the dominant-atom argument and monotonicity in w above v/2. Replace every source penalty on a side by the sum over all vertices, since all terms are nonnegative.
+
+To maximize \( \sum p(a-cp)_+\) for sorted weights in individual boxes and total at least X, condition on the number k above the cutoff a/c. Those k contribute zero. Subtract the sum of their upper bounds from X. On the remaining rows intersect each interval with [0,a/c]. The sum to maximize is the concave quadratic \(a\sum p-c\sum p^2\). If setting each p to its individually clamped maximum at a/(2c) provides enough mass, this is optimal. Otherwise clamp a common level to the intervals and raise that level until the required total is reached. The exchange inequality for two coordinates establishes optimality, or equivalently this is Euclidean projection of the constant vector a/(2c). Dropping any remaining order constraints gives an upper bound. The opposite part's upper mass supplies a lower side mass via stationarity.
+
+The first three coarse price inequalities of the receipt exclude A≥13/4, B≥19/10 and B≤11/8 respectively. Initially use B>1 and, following the upper A bound, B>11/9. By the nine-small-source consequence, at most four of the thirteen vertices can weigh at least 1/4. At least two belong to A, since with at most one such weight A≤1+6/4<27/10. Write k,l for the large counts. The next four price inequalities exclude (2,0), (2,2), (3,0), (4,0) respectively. The only possibilities left are (2,1) and (3,1).
+
+For (2,1) partition B into the 21 closed intervals [j/40,(j+1)/40], 55≤j≤75, and its largest weight into the 15 intervals [k/20,(k+1)/20], 5≤k≤19. On every feasible cell the single price \(a=b=3/2\) gives a strict lower score of at least 1926433/1920000. There are 266 such cells and 49 impossible cells. This completes (2,1). Run node verify_seven_six_quartiles.mjs for all exact rational charges and counts. The remaining (3,1) case requires more information about the directions or weights.

@@ -1,0 +1,5 @@
+# Two order-fifteen size exclusions
+
+For ten vertices in the larger-mass side and five in the other, repeat the exact grouped-prefix proof of FOURTEEN_GROUPED_PREFIX.md. The new geometry at the endpoint requires the strict known inequality A>27/10. In a cell with k weights at least 1/4, small-weight total at most T and upper weights h_i for i<k, the cell is empty whenever T+Σ h_i≤27/10. Every other inequality is the same real stationary estimate. The larger top quartile count loops harmlessly include any count exceeding the number of vertices in its side as a redundant rectangle. All possible counts are included.
+
+The complete forest has 2,649 empty and 3,844 strict price leaves. Its minimum lower score is 134975440465160325259/134973322854763120000. Run node verify_fifteen_ten_five.mjs with fifteen_ten_five_forest.json in the same directory. ORTHOGONAL_PREFIX.md also excludes a six-vertex larger side against nine opposite vertices. At fifteen positive vertices the size patterns (9,6), (8,7) and (7,8) remain for a stationary violation, with larger-mass size written first.

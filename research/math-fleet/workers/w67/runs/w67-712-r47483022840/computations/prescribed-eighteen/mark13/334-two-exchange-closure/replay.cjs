@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('node:fs'),crypto=require('node:crypto'),{lattice,registry}=require('./physical.cjs'),{markedComponents16}=require('./component334.cjs'),{twoEdgeBoundary}=require('./twoBound334.cjs'),{literalBoundary}=require('./literalBoundary.cjs'),{coloured}=require('./refinements.cjs');
+function unpack(text,n,width){const raw=Buffer.from(text.trim(),'base64'),step=Math.ceil(width/8);if(raw.length!==n*step)throw Error('packed length');return Array.from({length:n},(_,j)=>Array.from({length:width},(_,b)=>raw[j*step+(b>>3)]>>(b&7)&1).join(''));}
+function run(){const seeds=unpack(fs.readFileSync('seeds404.b64','utf8'),404,560),goal=unpack(fs.readFileSync('closed758.b64','utf8'),758,560),K=lattice(16),trace=[];let words=seeds;
+ for(;;){const one=markedComponents16(words),two=twoEdgeBoundary(one.words);if(one.stopped)throw Error('capped');trace.push({start:words.length,one:one.counts,two:two.st,added:two.words.length});words=one.words.concat(two.words);if(!two.words.length)break;}
+ if(words.length!==goal.length||words.some((w,i)=>w!==goal[i]))throw Error('roster mismatch');
+ const independent=literalBoundary(words);if(independent.st.fresh||independent.st.physicalMoves!==2964)throw Error('independent boundary');const hist={};for(const w of words){if(w.length!==560||Array.from(w).filter(c=>c==='1').length!==334||K.points.reduce((s,t,i)=>s+Number(t[0]===0&&t[1]===1&&w[i]==='1'),0)!==11||K.other.some((S,t)=>w[t]==='1'&&S.some(row=>row.every(j=>w[j]==='1'))))throw Error('physical family');const t=coloured(K,Uint8Array.from(w,Number));if(t.flag)throw Error('undecided 18-point case');const key=t.counts.rows?'row pass':'row exclusion';hist[key]=(hist[key]||0)+1;}
+ console.log(JSON.stringify({trace,independent:independent.st,closed:words.length,restorations:0,hist,sha256:crypto.createHash('sha256').update(words.join('\n')+'\n').digest('hex')},null,2));
+}run();
