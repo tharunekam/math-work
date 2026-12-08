@@ -41,3 +41,9 @@ Write \(A(X)\) for the number of integers in \([1,X]\) whose positive divisors a
  \le \frac{X}{j+4}+2\varphi(M_j).
 \]
 First hold \(j\) fixed and let \(X\) grow, giving \(\limsup A(X)/X\le1/(j+4)\). Taking \(j\) arbitrarily large proves density zero. For the unitary-perfect application this counts possible exponents. A uniform upper bound for their sizes and finiteness of the unitary perfect numbers remain open.
+
+## Lean verification
+
+The [capstone](../../../lemmas/BinaryOddDivisorClasses.lean) proves the integer density-zero criterion for the full divisor-admissible set. All eleven proof modules were compiled from source in one empty directory under Lean 4.33.1 and replayed independently. The [full receipt](divisor-density-full.json) records the source hashes, commands, exits and named axiom audits. It can be reproduced with `python3 verification/erdos1052/binary-odd-divisor-classes/replay_density.py` using this Lean version. The [inclusive endpoint theorem](DensityClosedInterval.lean) proves the displayed finite bound on the exact interval from 1 through X. Further consequences include [arbitrarily large forbidden primes coprime to any given positive modulus](DensityFreshPrimes.lean) and [arbitrarily late gaps on every positive-step arithmetic progression](DensityGaps.lean).
+
+The [application to realized half-exponents](ErdosHalfExponentDensity.lean) uses the merged arithmetic of @lettucrisp and is being verified separately in the canonical Formal Conjectures environment.

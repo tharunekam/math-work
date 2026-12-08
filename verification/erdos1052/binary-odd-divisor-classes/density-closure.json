@@ -1,0 +1,246 @@
+{
+  "research_sha": "704a929880ca5b970d7f0c1b06cb502389ae5cb5",
+  "lean_sha": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "interpretation": "11 prerequisite sources match successful Linux proof and independent kernel replay receipts. The ErdosHalfExponentDensity application and its stock parent are pending hosted or local stock check.",
+  "canonical_parents": [
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H1_R1_H1_R1"
+  ],
+  "sources": {
+    "ErdosHalfExponentDensity": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/ErdosHalfExponentDensity.lean",
+      "source_sha256": "e4c661b7b306d41584bb91d775ed8f85b376c2f155a980771f8d31ec67a3f5d7",
+      "source_git_blob": "f939f5f00151cb56fe58b7a888c3bd551af84171",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1_H1_R1_H1_R1",
+        "BinaryOddDivisorClasses"
+      ]
+    },
+    "BinaryOddDivisorClasses": {
+      "source": "lemmas/BinaryOddDivisorClasses.lean",
+      "source_sha256": "e980b96c08b15ae8115fb235f7eb829ee026b1cb1b9e908d1c6f817191d9af62",
+      "source_git_blob": "4558e44e5e278ea0cdd3014a01b7bfd1bf496409",
+      "imports": [
+        "DensityStages",
+        "DensityGrowth",
+        "DensityAdmissible"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/BinaryOddDivisorClasses.json",
+      "receipt_sha256": "699bd58091e68276cd7f0cbea4c51969d3091e624bb2ac4ab6d41e640eb2ad00",
+      "kernel_replay": [
+        "leanchecker",
+        "BinaryOddDivisorClasses"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.admissible_count_bound",
+        "BinaryCofactorDensity.divisor_class_density_zero"
+      ]
+    },
+    "DensityStages": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityStages.lean",
+      "source_sha256": "55cf499acaa55a88bc591f15a7e5bd59c08b7b121e18b7e038e897c5131920e1",
+      "source_git_blob": "4c45143692d70975d8beb33961c087959d03114b",
+      "imports": [
+        "DensityCover",
+        "DensityProduct",
+        "DensityTotientBound"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityStages.json",
+      "receipt_sha256": "fb2c87c5c9bd4fe79a7b3ec3a8d8acdf2d54b0b151f5323215730f208d8d1de8",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityStages"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.sieveMod_zero",
+        "BinaryCofactorDensity.sieveMod_succ",
+        "BinaryCofactorDensity.sieveMod_odd",
+        "BinaryCofactorDensity.sieveMod_pos",
+        "BinaryCofactorDensity.sieveMod_step"
+      ]
+    },
+    "DensityCover": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityCover.lean",
+      "source_sha256": "a85f159a88712aa70578a389d9c16ba5569df1f6a91d2f815814b9c6324d8066",
+      "source_git_blob": "2a7251801d0829c544bf5e2377f9919e523cc26d",
+      "imports": [
+        "DensityForbiddenPrime",
+        "DensityFloorSum",
+        "DensityResidueCount"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityCover.json",
+      "receipt_sha256": "208038b954dac0a3840a9ac33a12d1ca11f3c3c8b37e822cc906734e0c72cb64",
+      "kernel_replay": [
+        "leanchecker",
+        "-v",
+        "DensityCover"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.mem_newPrimes",
+        "BinaryCofactorDensity.newPrimes_pairwise",
+        "BinaryCofactorDensity.newPrimes_coprime_prod",
+        "BinaryCofactorDensity.newPrimes_cover",
+        "BinaryCofactorDensity.newPrimes_floor_sum"
+      ]
+    },
+    "DensityForbiddenPrime": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityForbiddenPrime.lean",
+      "source_sha256": "950fc9779dedaf849d212e46820433cfc7dc3740397f37d9b94351ff9afbcc74",
+      "source_git_blob": "d4d63b0d54864093eaa28bea15e3f9a18aa1e581",
+      "imports": [
+        "Init"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityForbiddenPrime.json",
+      "receipt_sha256": "327870973baa07c68c7fb17b10e82edd2bdd7a1f6afb30f25f5de53d770e412b",
+      "kernel_replay": [
+        "leanchecker",
+        "-v",
+        "DensityForbiddenPrime"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.forbidden_prime_divisor",
+        "BinaryCofactorDensity.forbidden_prime_outside"
+      ]
+    },
+    "DensityFloorSum": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityFloorSum.lean",
+      "source_sha256": "efddf201ee50a55925f15134793dbd3bf817a55bdeeda078781b03a9b011adee",
+      "source_git_blob": "678c599e155d12668de146d05bb84fb7edf0ed48",
+      "imports": [
+        "Init"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityFloorSum.json",
+      "receipt_sha256": "efb566c7ec67a0ab289d1c7158b4b4463a1916d7ee6f005b32175a5e0af20012",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityFloorSum"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.count_le_floor_sum",
+        "BinaryCofactorDensity.two_classes_le_floor_sum"
+      ]
+    },
+    "DensityResidueCount": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityResidueCount.lean",
+      "source_sha256": "d1e3aa73147cac9b1ce78e0298b705ad8291db6a81384524dd4a1b284446198f",
+      "source_git_blob": "eb8a646e8e410c89804e94c7169a26fd75d056bf",
+      "imports": [
+        "Init"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityResidueCount.json",
+      "receipt_sha256": "76c1da2eb7791bbdaa14759f315a6d344fd90d0e148c98e6c51dee5e5512003f",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityResidueCount"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.class_list_length"
+      ]
+    },
+    "DensityProduct": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityProduct.lean",
+      "source_sha256": "bbcc183ee0b4aa66be8b33c07c24db4274d53af833d7b728e3af42bc9c3ffb75",
+      "source_git_blob": "f27aa60cc806a814cf43e49e863c3e46da920e0c",
+      "imports": [
+        "Init"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityProduct.json",
+      "receipt_sha256": "3c3fec146b419ab55e38a558538cb37b099da4b5d5430eca621c455472316699",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityProduct"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.floor_product_bound",
+        "BinaryCofactorDensity.step_of_floor_cover"
+      ]
+    },
+    "DensityTotientBound": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityTotientBound.lean",
+      "source_sha256": "1fb82d28732df0c0bf2503693b3b5d24f78f75484ae4aeed7d491e73edfac927",
+      "source_git_blob": "f0f91cb3bc7acb612190968b2128f522efb2badb",
+      "imports": [
+        "DensityResidueCount"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityTotientBound.json",
+      "receipt_sha256": "ec8c6edfe14e396d770fe57af1a1789e0bcc26425aed24b4d296c19726680e99",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityTotientBound"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.coprimeCount_mul_le",
+        "BinaryCofactorDensity.coprimeCount_pos"
+      ]
+    },
+    "DensityGrowth": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityGrowth.lean",
+      "source_sha256": "a27d35f4dcd891631144ed2ee24b8b8af87c185d36a397db99184247d8530f9c",
+      "source_git_blob": "4ac0a1b6baf457958ed4695e88b25a3a8888e0e5",
+      "imports": [
+        "Init"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityGrowth.json",
+      "receipt_sha256": "dacdba5a9365005c955fc5fe1f8b8475e4cd61313f082b7d68a63deff98e4bcd",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityGrowth"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.reciprocal_growth",
+        "BinaryCofactorDensity.count_bound",
+        "BinaryCofactorDensity.zero_density_of_bounds",
+        "BinaryCofactorDensity.zero_density_of_sieve"
+      ]
+    },
+    "DensityAdmissible": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityAdmissible.lean",
+      "source_sha256": "cce7db761e7c87e4b7a63e578b9c6f10ed9bc87776b5a5071c68a7a7e11e7bac",
+      "source_git_blob": "bee060d7703fefd52fb6a857859c9c2546ac4287",
+      "imports": [
+        "DensityResidueCount",
+        "DensityForbiddenPrime",
+        "DensityPeriodic"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityAdmissible.json",
+      "receipt_sha256": "79113f1a743095bfb1fd73d1b3a29bc7acc1bd72eaa58be70a21d9c6beeff519",
+      "kernel_replay": [
+        "leanchecker",
+        "DensityAdmissible"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.forbidden_coprime",
+        "BinaryCofactorDensity.admissible_period_bound"
+      ]
+    },
+    "DensityPeriodic": {
+      "source": "verification/erdos1052/binary-odd-divisor-classes/DensityPeriodic.lean",
+      "source_sha256": "2403c6c19e9da3b4fcb8e9693caf0279db5be8456887f5fd42710f36d6572c9a",
+      "source_git_blob": "cdd96dd40be522bf575e8adcd168e54880fd4daa",
+      "imports": [
+        "Init"
+      ],
+      "receipt": "verification/erdos1052/binary-odd-divisor-classes/DensityPeriodic.json",
+      "receipt_sha256": "0c6a8743b2a82e2d2d10882cc92ce93e239864871a5de4d01f387b2918904bf2",
+      "kernel_replay": [
+        "leanchecker",
+        "-v",
+        "DensityPeriodic"
+      ],
+      "kernel_exit": 0,
+      "named_axiom_audits": [
+        "BinaryCofactorDensity.marked_complete_periods",
+        "BinaryCofactorDensity.periodic_survivor_bound"
+      ]
+    }
+  }
+}
