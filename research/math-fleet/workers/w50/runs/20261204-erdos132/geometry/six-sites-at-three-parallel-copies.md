@@ -1,0 +1,10 @@
+# Exact six-site shape at three parallel occurrences
+
+Let a second distance d have three copies of the same unoriented vector v. Normalize d=1 and orient/rotate to v=(1,0). From c63cc1e73c60246ee9e8e97c4489487463638a03, exactly two starts share one projection (their separation is t=√(D²−1)), and the third has a different projection. One may take the repeated level to be the left one by reversing the chosen orientation and reflecting. After translation the six sites are
+[
+ (0,\pm t/2),\quad(1,\pm t/2),\quad (x,0),\quad(1+x,0),
+ \qquad x=\sqrt{1+3t²/4}-1,\quad 0<t≤1 .
+]
+Indeed t<D is realized, so t≤1. The last translated endpoint is a common D-neighbor of the two left starts, forcing its ordinate to be zero and (1+x)²+t²/4=1+t². The ranges make all six sites different. The complete list of pair lengths, allowing coincidences across rows, has 3 copies of 1, 4 of D, 2 of t, 4 of √(x²+t²/4), and 2 of √((1−x)²+t²/4). In particular such a direction is impossible with at most three diameter pairs.
+
+Write K for the number of distinct unoriented directions realizing d, m for the number of diameter pairs, and M for the multiplicity of d. Then M≤min(3K,2K+m). Each direction counted three times gives a rectangle with two diameter diagonals and a side of length d. Fix the midpoint of its diameter pair and view all diameter diagonals through that point as projective directions. For a fixed diameter direction, a partner giving such a rectangle must be at one of at most two prescribed projective angles (reflection across a side or its perpendicular). This follows from the chord formula on the circle of radius D/2. Each diameter is therefore in at most two such rectangles, yielding at most m rectangles in total. A nonsquare gives only one side direction of length d. In the square case each diagonal has only one partner (the perpendicular direction); there are then at most m/2 such rectangles, each contributing at most two directions. This proves that at most m of the K directions occur three times in both cases. The remaining directions occur at most twice, as required.
