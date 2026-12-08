@@ -7,8 +7,8 @@
   "run_id": "w9061608-erdos64-publish-20261208",
   "generation": 2,
   "claim_commit": "fac1f5d306a3dc4a15796f4282f828e2d4d08958",
-  "recorded_at": "2026-12-08T06:35:30Z",
-  "expires_at": "2026-12-08T08:01:51Z",
+  "recorded_at": "2026-12-08T06:46:50Z",
+  "expires_at": "2026-12-08T08:13:44Z",
   "prior_worker": "w402",
   "prior_worker_head": "25234fbeb2169391cf595b16f03a057935e085fb",
   "canonical_base": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
@@ -332,14 +332,14 @@
     }
   },
   "verified_registry_checkpoint": {
-    "commit": "cc1e63700dcd40ed8b933ada4f2aa5c9462c99fa",
-    "blob": "8f425ef1669c5a90b1b015a0bba9a5ea50a5fe5a",
-    "revision": 4830,
+    "commit": "f6725eefb991629943026116e63b8e80f6836940",
+    "blob": "25069faaae8bdee656d87ba5211b1387f8335257",
+    "revision": 4841,
     "generation": 2,
     "earlier_registry": "e75707bbfd2e3181564366b1d6b23a42e8cdd36a",
     "checkpoint": {
-      "commit": "754b8cdd688b771999c380928e0dfba2631eeb47",
-      "path": "research/math-fleet/workers/w9061608/verification/common-graph-reduction.json"
+      "commit": "d8b14c9f6af38b9c9db711b37204c2c47538e0da",
+      "path": "research/math-fleet/workers/w9061608/guarded-endpoints/profile.json"
     }
   },
   "path_distinctness": {
@@ -353,6 +353,14 @@
     "headTailDuplicatesRejected": 44096,
     "emptyAccepted": 19,
     "preoccupiedVerticesRejected": 816674,
-    "scope": "An incidence-mask scan agrees with ordinary pairwise checks on all 44096 archived simple paths and rejects all tested repeats and occupied coordinates. The general equivalence covers arbitrary natural lists and an arbitrary initial occupied mask; native verification is pending."
+    "scope": "An incidence-mask scan agrees with ordinary pairwise checks on all 44096 archived simple paths and rejects all tested repeats and occupied coordinates. The general equivalence covers arbitrary natural lists and an arbitrary initial occupied mask; native verification is pending.",
+    "standalone": {
+      "source": "path-distinctness/Candidate.lean",
+      "sha256": "b3e9a72e12014d2ee2580897ad1daa4bef46715495d226df3f01365116846a29",
+      "bytes": 524024,
+      "base_sha256": "3fb9af205251996c18ef3dfa3a483ab117b36463cc12f5d57495a54412c50481",
+      "exact_reproducer": "path-distinctness/materialize.mjs",
+      "change": "The exact path checker now uses the incidence-mask test of Nodup. Its geometric implication applies scan_empty_mask to recover ordinary List.Nodup. It retains all endpoint evidence and all numerical packets of the two-rotation input."
+    }
   }
 }

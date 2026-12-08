@@ -1,0 +1,18 @@
+[
+  [
+    "theorem Longest.rotate (symm : ∀ {u v : V}, R u v → R v u)\n    {left middle : List V} {pivot last : V}\n    (longest : Longest R ((left ++ [pivot]) ++ (middle ++ [last])))\n    (chord : R pivot last) :\n    Longest R ((left ++ [pivot]) ++ (middle ++ [last]).reverse) := by\n  have perm := List.Perm.append_left (left ++ [pivot]) (List.reverse_perm (middle ++ [last])).symm\n  have tail : (middle ++ [last]).IsChain (fun a b => R b a) :=\n    longest.chain.right_of_append.imp_of_mem_imp (fun _ _ _ _ h => symm h)\n  refine ⟨perm.nodup longest.simple, ?_, ?_⟩\n  · exact longest.chain.left_of_append.append (List.isChain_reverse.mpr tail) (by simpa using chord)\n  · intro ys distinct linked\n    rw [← perm.length_eq]\n    exact longest.maximal ys distinct linked\n\n",
+    ""
+  ],
+  [
+    "namespace W402.SlotMemo\n",
+    "namespace W402.PathChecks\n\n/-- Accept a path whose vertices are distinct and avoid the initial occupied mask. -/\ndef scan : Nat → List Nat → Bool\n  | _, [] => true\n  | seen, x :: xs => !(seen.testBit x) && scan (seen ||| 2^x) xs\n\nprivate theorem unused_insert (seen x i : Nat) :\n    (seen ||| 2^x).testBit i = false ↔ seen.testBit i = false ∧ x ≠ i := by\n  by_cases h : x = i\n  · subst i\n    simp [Nat.testBit_or]\n  · have opposite : i ≠ x := Ne.symm h\n    simp_all [Nat.testBit_or, Nat.testBit_two_pow]\n\ntheorem scan_iff (seen : Nat) (xs : List Nat) :\n    scan seen xs = true ↔ xs.Nodup ∧ ∀ i ∈ xs, seen.testBit i = false := by\n  induction xs generalizing seen with\n  | nil => simp [scan]\n  | cons x xs ih =>\n    constructor\n    · intro ok\n      have parts := Bool.and_eq_true_iff.mp ok\n      obtain ⟨distinct, outside⟩ := (ih _).mp parts.2\n      have head : seen.testBit x = false := by\n        cases h : seen.testBit x with\n        | false => rfl\n        | true => simp [h] at parts\n      refine ⟨List.nodup_cons.mpr ⟨?_, distinct⟩, ?_⟩\n      · intro repeated\n        exact ((unused_insert seen x x).mp (outside x repeated)).2 rfl\n      · intro i hi\n        rcases List.mem_cons.mp hi with rfl | hm\n        · exact head\n        · exact ((unused_insert seen x i).mp (outside i hm)).1\n    · rintro ⟨distinct, outside⟩\n      obtain ⟨absent, tail⟩ := List.nodup_cons.mp distinct\n      apply Bool.and_eq_true_iff.mpr\n      refine ⟨?_, (ih _).mpr ⟨tail, ?_⟩⟩\n      · have head := outside x (by simp)\n        simp [head]\n      · intro i member\n        refine (unused_insert seen x i).mpr ⟨outside i (List.mem_cons_of_mem _ member), ?_⟩\n        rintro rfl\n        exact absent member\n\ntheorem scan_empty_mask (xs : List Nat) : scan 0 xs = true ↔ xs.Nodup := by\n  simp [scan_iff]\n\nend W402.PathChecks\n\nnamespace W402.SlotMemo\n"
+  ],
+  [
+    "  decide (path.length = order ∧ path.Nodup) &&",
+    "  decide (path.length = order ∧ W402.PathChecks.scan 0 path = true) &&"
+  ],
+  [
+    "List.Nodup.map_on injective sizeAndSimple.2",
+    "List.Nodup.map_on injective ((W402.PathChecks.scan_empty_mask path).mp sizeAndSimple.2)"
+  ]
+]
