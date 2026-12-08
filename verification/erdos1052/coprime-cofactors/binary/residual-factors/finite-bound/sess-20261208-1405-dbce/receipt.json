@@ -1,0 +1,235 @@
+{
+  "repo": "tharunekam/math-work",
+  "revision": "1d6cc30741e4c5b7752ea80afa0f4f982044c5e1",
+  "as_of_utc": "2026-12-08T15:06:45.224805+00:00",
+  "arithmetic_status": "pass",
+  "range": "Primes p <= 4096 with p % 8 = 1. The 131 ordinary cases forbid p | m under their stated hypotheses. The exceptional certificates exclude 3*p | m for p = 2657 and 3761. The bound in BinaryResidualFiniteBound.prime_gt_4096_of_three additionally assumes 3 | m.",
+  "working_directory_for_all_commands": "source (pinned files staged at their repository-relative paths)",
+  "tools": {
+    "python3": "Python 3.12.16",
+    "node": "v24.22.3"
+  },
+  "source_hashes": {
+    "lemmas/BinaryLeastPrimeCertificates.lean": {
+      "git_blob": "166aa8bbcd414456d399b59bf6f800e336608289",
+      "sha256": "391cce8b85502e86795927c0c7a2adf0fecfc766c370a426096048ea6a98f97f"
+    },
+    "lemmas/BinaryResidualFiniteBound.lean": {
+      "git_blob": "f38658601a5903f3560bf27c2415e1461f915edd",
+      "sha256": "c84b38a3006ef9ddf47f850569aa2e237c3823560ec68068e1f752192d8aae50"
+    },
+    "lemmas/BinaryResidualTripleExclusions.lean": {
+      "git_blob": "5a9651b21854cd07c2f4aaf70dea302ccd42d267",
+      "sha256": "9218d2275afe55a4423f950c7430a4e3e0b93cb833c0d2eec6c3711b774df3af"
+    },
+    "verification/erdos1052/coprime-cofactors/binary/check.py": {
+      "git_blob": "6c3ecbee71eb152815222428965809d6160f6967",
+      "sha256": "2a8f1d6ba3520751d6bbc1237c952c44bac744370d51435472835afb108a0683"
+    },
+    "verification/erdos1052/coprime-cofactors/binary/least-primes.json": {
+      "git_blob": "150fb90a6817740e33a3c86dad4688287ad6f1f7",
+      "sha256": "93d7078f454efd07159b04f61519e7f12c854dc99ebc3ef07746fec4042ff3d6"
+    },
+    "verification/erdos1052/coprime-cofactors/binary/residual-factors/finite-bound/verify.mjs": {
+      "git_blob": "2392820aa5c5b598d3e98762d986699b67a2d45b",
+      "sha256": "535578d17fe7ad2121e71895ca7e5acb25efd8c66654745e89d63bae870c4199"
+    },
+    "verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/certificates.json": {
+      "git_blob": "ba5167e2a7552279d22422c3d1eeff989dded092",
+      "sha256": "6472fbfbc46bab2195583ae8f94c01fe7366b24a69e60ecafca42156827df1dd"
+    },
+    "verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/verify.js": {
+      "git_blob": "f390baf8d1e377f4f1ab745a0e3809ea54fc2551",
+      "sha256": "c2eac675db6eb6a6671b892446b40d02fd1915c92d35a9647aec5cf3eb54cf99"
+    },
+    "verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/verify.py": {
+      "git_blob": "3e4eed9a27d47e75f4235a44b0c3f9599cfa44ac",
+      "sha256": "f0f1adc61a6079e8cd14795722400a6c33096f76d529d3ca95241a7ea73d5a62"
+    }
+  },
+  "supplementary_check": {
+    "path": "crosscheck.py",
+    "sha256": "84d60c26c3f539479aa84eb911f17d011c81cd35be7b97040b7b90e92664c61c"
+  },
+  "runs": [
+    {
+      "argv": [
+        "python3",
+        "verification/erdos1052/coprime-cofactors/binary/check.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e835123e4cfa54766412d08cc07df23ea51a1c484b71eb8c45ef1727578a7a95",
+      "stdout": {
+        "limit": 4096,
+        "number_of_candidate_primes": 133,
+        "excluded": 131,
+        "first_without_a_certificate": 2657,
+        "unresolved": [
+          2657,
+          3761
+        ],
+        "recursive_primality_certificates": 285
+      }
+    },
+    {
+      "argv": [
+        "node",
+        "verification/erdos1052/coprime-cofactors/binary/residual-factors/finite-bound/verify.mjs"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b1a35c5d25f3db905c2c76768e1670190fcf2cf92b7500d91b9ba7239a0d18c8",
+      "stdout": {
+        "recursiveLucasCertificates": 285,
+        "LucasOrderChecks": 906,
+        "literalDivisibilityChecks": 394,
+        "ordinaryPaths": 131,
+        "primesOneModuloEightThrough4096": 133,
+        "remainingBeforeTripleTheorem": [
+          2657,
+          3761
+        ]
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d38e8b0ba6eaccbbcd4d96c972f6c7b2ab0a1aef946ea429ebb1a9c9e5b9e133",
+      "stdout": [
+        "2657 [5, 79, 1009, 159421] [3, 17, 235734677622601]",
+        "3761 [11, 12539, 781505713] [3, 5, 44537, 45605887, 91211773]",
+        "2657 divisors in the progression: [159421]",
+        "3761 divisors in the progression: [91211773, 781505713]",
+        "33 distinct certified primes including 2"
+      ]
+    },
+    {
+      "argv": [
+        "node",
+        "verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/verify.js"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "43680679aad8eeb3e26eed40d0bfe400691977f75f14c374b80f0582b7ce7c5b",
+      "stdout": {
+        "certifiedPrimes": 33,
+        "chains": [
+          {
+            "p": 2657,
+            "seeds": [
+              159421
+            ],
+            "exceptional": [
+              5,
+              79,
+              1009,
+              159421
+            ]
+          },
+          {
+            "p": 2657,
+            "seeds": [
+              235734677622601
+            ],
+            "exceptional": [
+              3,
+              17,
+              235734677622601
+            ]
+          },
+          {
+            "p": 3761,
+            "seeds": [
+              781505713
+            ],
+            "exceptional": [
+              11,
+              12539,
+              781505713
+            ]
+          },
+          {
+            "p": 3761,
+            "seeds": [
+              91211773,
+              5
+            ],
+            "exceptional": [
+              3,
+              5,
+              44537,
+              45605887,
+              91211773
+            ]
+          }
+        ],
+        "minima": [
+          {
+            "p": 2657,
+            "checked": 15,
+            "through": 159421,
+            "hits": [
+              159421
+            ]
+          },
+          {
+            "p": 3761,
+            "checked": 51948,
+            "through": 781505713,
+            "hits": [
+              91211773,
+              781505713
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "python3",
+        "../crosscheck.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ee3484f3db92599587c2d1ff4f0977dab0f93f94301f8dc5100b8f270de060ba",
+      "stdout": {
+        "progression": [
+          1,
+          4089
+        ],
+        "progression_values": 512,
+        "proper_composite_divisors": 378,
+        "primes": 133,
+        "first_prime": 17,
+        "last_prime": 4073,
+        "single_path_cases": 79,
+        "paired_path_cases": 52,
+        "exceptional_primes": [
+          2657,
+          3761
+        ]
+      }
+    }
+  ],
+  "historic_receipt": {
+    "previous_ordinary_source_revision": "1dde5e5031bb2c961720fc9fc067b364c17f071b",
+    "previous_ordinary_source_blob": "75990c5f66ea5ac5f7301d9a914f264036f07e58",
+    "current_ordinary_source_blob": "166aa8bbcd414456d399b59bf6f800e336608289"
+  },
+  "native_lean_status_at_snapshot": {
+    "source": "../finite133/native-receipt.json",
+    "receipt_sha256": "f5dacd4ccee22f3ef3c2ef50acc4cc8f639630bbed4461348e0448d40df04b3e",
+    "status": "in progress",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "coverage": "The finite proof, its complete two supplier path files, and the 133-case certificate table are original modules. Canonical parent and Repeated53Levels declarations are the verbatim subsets staged by the author\u2019s pinned native CI source-preparation script.",
+    "results_by_stage": {
+      "compiled": [
+        "ResidualImports"
+      ],
+      "audits": [],
+      "kernel": []
+    },
+    "detail": "The arithmetic runs issue no Lean compilation, axiom or kernel verdict. The native receipt tracks its own commands and returns independently."
+  }
+}
