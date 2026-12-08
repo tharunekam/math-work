@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Bound realized three- and four-row cycles for linear prime incidence families (or previous rainbow walk bounds); seek actual polynomial saving, balanced semiprime local cycle counts; verify signed spacing repair and mod75 sparse replay. Keep canonical publication gates.",
+  "next_mathematical_goal": "Prove uniform upper caps for actual triangles and quadrangles in all-direction dyadic bands using the new divisor-degeneracy theorem, including prime and balanced semiprime cases; monitor pinned sparse replay and signed spacing; canonical publication gated.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -1488,7 +1488,7 @@
     "workflow_commit": "a1db21aa2624c6378b90fe6602991f9d9ba83bf0",
     "workflow": "https://github.com/tharunekam/math-work/actions/runs/47947636706",
     "job": 147077151134,
-    "job_status": "queued",
+    "job_status": "Original run failed setup policy; repaired full action SHA pins and new run 48045662691 queued; no native verdict.",
     "counts": {
       "seeds": 40,
       "states": 4836,
@@ -2139,6 +2139,117 @@
       "byte_identical": true,
       "configurations": 375,
       "progression_indices": 51375
+    },
+    "root_proved": false
+  },
+  "density_sensitive_short_cycles": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_FINITE_JS_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/DensitySensitiveShortCycles.md",
+    "proof_commit": "64246f9082612f14a32592fb6740e56a958bae30",
+    "checker": "erdos711/kakeya/check_density_sensitive_short_cycles.js",
+    "checker_commit": "2dc66e7bdc7ef0fec6ad9f5b8e24460b6dde8f40",
+    "receipt_commit": "c9b30c92085562dc0ec8d216c8bf5e7536187658",
+    "counts": {
+      "families": 207,
+      "splitFamilies": 154,
+      "cloneSites": 584,
+      "paths": 36902402,
+      "orderedPairs": 4363809064,
+      "triangleChecks": 5592235,
+      "quadrangleChecks": 66786,
+      "projectionChecks": 190520,
+      "finiteDensityChecks": 6,
+      "affineSpaceControls": 40,
+      "positiveThresholds": 30,
+      "failures": 0
+    },
+    "immutable_replay": true,
+    "theorem": "For linear k-uniform incidence, B=m/s>=1, k>=8, B^2 k^4 >=64m/3 implies Q+B k T >= B^4 k^8/3072. Direct moment argument, no pruning.",
+    "root_proved": false
+  },
+  "dyadic_general_direction_short_cycles": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_FINITE_JS_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/DyadicGeneralDirectionShortCycles.md",
+    "proof_commit": "3a4da4b9f831ebbad32dcf7b979de2822c401039",
+    "checker": "erdos711/kakeya/check_dyadic_general_direction_short_cycles.js",
+    "checker_commit": "9af8bb8aabbf94f602a0faeaf0ae711dd9882145",
+    "receipt": "erdos711/kakeya/dyadic-general-direction-short-cycles-receipt.json",
+    "receipt_commit": "dd39634484778fd2733aeb0848c56a651b8f5a07",
+    "checker_blob": "7aadad9e309d06ec5cf3e0b478cdf6f8c90c647c",
+    "receipt_blob": "bc2067577c9c029669224711577113d9ad194286",
+    "counts": {
+      "arithmeticFamilies": 576,
+      "cyclicFamilies": 288,
+      "genericFamilies": 161,
+      "splitGraphs": 289,
+      "overlapChecks": 27048,
+      "paths": 55110,
+      "returnPaths": 9704,
+      "orderedPairs": 600552,
+      "sameMiddle": 140252,
+      "bothSites": 18568,
+      "crossFirst": 25988,
+      "crossLast": 24020,
+      "crossDifferentClones": 4544,
+      "sameFirst": 71910,
+      "sameLast": 71910,
+      "fourDistinct": 247904,
+      "triangles": 20262,
+      "quadrangles": 83393,
+      "failures": 0
+    },
+    "immutable_replay": true,
+    "theorem": "Arbitrary phases, all distinct d in (X/2,X], integer or cyclic M>2(k-1)X: if B=m/s>=1, H=Bk, tau=max divisor count, k>=8, H^2>=256tau and k^2 H^2>=2^18 m tau^2, then Q+HT>=k^4 H^4/24576. Removes linearity assumption with actual repeated-intersection and cross-clone budgets. Polynomial length/density alpha,beta with 4alpha+2beta>1 force Q>>X^(8alpha+4beta) or T>>X^(7alpha+3beta). Conditional all-period exponent saving; upper caps not proved.",
+    "root_proved": false
+  },
+  "latest_general_direction_publication": {
+    "date_utc": "2026-12-08",
+    "parent": {
+      "number": 220990,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "files": 1,
+      "reviews": 0
+    },
+    "comparison": "ReadTimeout; actual conflict not established",
+    "canonical_parent": 404,
+    "canonical_H1": 404,
+    "canonical_prerequisite_blob": "431f808d58515a343c98908540f2550285f11727",
+    "other_prs": {
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "priority": {
+      "run": 47803094931,
+      "job": 146573953681,
+      "status": "completed success",
+      "archive_commit": "783def77333227d10a581fc596920193e512c7c1",
+      "observed": "2026-12-08T10:03:37-38Z",
+      "result": "Both public exact-path views HTTP 200 earliest empty; GitHub pending view filtered by tharunekam; signed queue enabled live. Refresh after canonical landing."
+    },
+    "sparse_mod75": {
+      "failed_run": 47947636706,
+      "job": 147077151134,
+      "diagnosis": "setup failed, actions must be full SHA pinned; Lean not run",
+      "repair": "094e345399a8034e8c0f69622053a56b1ae28c33",
+      "new_run": 48045662691,
+      "status": "queued; no verdict"
+    },
+    "signed_spacing": {
+      "run": 48029225853,
+      "status": "queued; no verdict"
+    },
+    "lease": "not freshly established; preserve local claim",
+    "endpoint_replay": {
+      "checker_blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+      "receipt_blob": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+      "byte_identical": true,
+      "configurations": 375,
+      "progression_indices": 51375,
+      "proof_blob": "98bdb49eeaad08899e09254db4a767a10cfc3630",
+      "independent_blob": "b302669f4be1d73dc018a264c76fd910ce123298"
     },
     "root_proved": false
   }
