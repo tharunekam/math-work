@@ -10,15 +10,16 @@ function cluster(Z,ws,eq){const tests=new Map(),sites=[],radii=Array(8).fill(0);
  const count=Array(8).fill(0);function visit(ids,n){if(n>=12)return true;for(let j=0;j<ids.length&&n+ids.length-j>=12;j++){const a=ids[j],r=sites[a].r;if(count[r]>=(r<2?2:4))continue;count[r]++;const hit=visit(ids.slice(j+1).filter(k=>adj[k][a]),n+1);count[r]--;if(hit)return true;}return false;}
  return {tests,hit:visit(sites.map((_,i)=>i),0)};}
 function buildZ(z){const encode=z.s.free.length===2?V.encode:p=>B.P.nztrim(p.slice());return M.form(z.L.map(encode),z.s.D,encode(z.s.forms[0]),encode(z.s.forms[1]));}
-function solve(z,ws,bank,st,hits){const dim=z.s.free.length;if(dim>2)throw Error('unresolved three-dimensional spoke section');const Z=buildZ(z),origin=cluster(Z,ws,plain);if(origin.hit)hits.push({kind:'flat'});if(!dim)return;const done=new Set();
- for(const h of origin.tests.values()){if(dim===1){for(const t of bank.roots(h)){st.univariate++;const f=K.field(t,bank);if(M.grade(Z,f.eq,f.pos).hit)hits.push({kind:'scalar',p:t.p.map(String),I:t.I.map(String)});}continue;}onCurve(h);}
+function solve(z,ws,bank,st,hits){return classifyFace(buildZ(z),z.s.free.length,ws,bank,st,hits,cluster,M.grade);}
+function classifyFace(Z,dim,ws,bank,st,hits,component,at){if(dim>2)throw Error('unresolved three-dimensional spoke section');const origin=component(Z,ws,plain,possible);if(origin.hit)hits.push({kind:'flat'});if(!dim)return;const done=new Set();
+ for(const h of origin.tests.values()){if(dim===1){for(const t of bank.roots(h)){st.univariate++;const f=K.field(t,bank);if(at(Z,f.eq,f.pos).hit)hits.push({kind:'scalar',p:t.p.map(String),I:t.I.map(String)});}continue;}onCurve(h);}
  function onCurve(h){const key=h.join();if(done.has(key))return;done.add(key);const memo=new Map();function ident(p){if(!p.length)return true;if(p.length===1)return false;const id=p.join();if(memo.has(id))return memo.get(id);const g=D.gcd(h,p);if(g.length>1&&g.join()!==key){const e=Error('split curve');e.factor=g;throw e;}const b=g.length>1;memo.set(id,b);return b;}
-  try{const t=cluster(Z,ws,ident);if(t.hit)hits.push({kind:'curve',p:B.decode(h).map(a=>a.map(String))});st.curves++;
+  try{const t=component(Z,ws,ident,possible);if(t.hit)hits.push({kind:'curve',p:B.decode(h).map(a=>a.map(String))});st.curves++;
    for(const q of t.tests.values()){const u=Q.res(B.decode(h),B.decode(q)),v=Q.res(B.decode(D.swap(h)),B.decode(D.swap(q)));if(!u.length||!v.length)continue;
-    for(const a of bank.roots(u))for(const b of bank.roots(v)){st.products++;if(!zero(R.at(h,a.I,b.I))||!zero(R.at(q,a.I,b.I)))continue;st.pairs++;const f=E.evaluator(a,b),pos=p=>R.at(p,a.I,b.I)[1]>0n;if(M.grade(Z,f,pos).hit)hits.push({kind:'point',a:a.p.map(String),b:b.p.map(String),x:a.I.map(String),y:b.I.map(String)});}}
+    for(const a of bank.roots(u))for(const b of bank.roots(v)){st.products++;if(!zero(R.at(h,a.I,b.I))||!zero(R.at(q,a.I,b.I)))continue;st.pairs++;const f=E.evaluator(a,b),pos=p=>R.at(p,a.I,b.I)[1]>0n;if(at(Z,f,pos).hit)hits.push({kind:'point',a:a.p.map(String),b:b.p.map(String),x:a.I.map(String),y:b.I.map(String)});}}
   }catch(e){if(!e.factor)throw e;onCurve(e.factor);onCurve(B.P.primitiveZ(B.P.divZ(h,e.factor)));}}}
 function replay(start,end,onlyWeak=false){const bank=R.realBank(),st={charts:0,curves:0,products:0,pairs:0,univariate:0},hits=[];
  if(onlyWeak){const T=require('./rank-one.js').build();for(const [i,z] of T.rows.entries())if(start<=i&&i<end){st.charts++;const h=[];solve(z,z.w,bank,st,h);if(h.length)hits.push({i,h});}return {start,end:Math.min(end,T.rows.length),st,hits,weak:T.wide};}
  const {out}=A.first();for(let i=start;i<Math.min(end,out.length);i++){if(out[i].l.length!==2)continue;const c=X.chart(out[i]),w=X.words(c.flat);if(w.cap<12)continue;st.charts++;const h=[];solve(c.z,w.out,bank,st,h);if(h.length)hits.push({i,h});}
  return {start,end:Math.min(end,out.length),st,hits};}
-module.exports={cluster,buildZ,solve,replay};if(require.main===module)console.log(JSON.stringify(replay(+process.argv[2],+process.argv[3],process.argv[4]==='weak')));
+module.exports={cluster,buildZ,classifyFace,solve,replay};if(require.main===module)console.log(JSON.stringify(replay(+process.argv[2],+process.argv[3],process.argv[4]==='weak')));
