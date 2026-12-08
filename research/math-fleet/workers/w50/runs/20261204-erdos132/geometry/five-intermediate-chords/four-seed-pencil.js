@@ -5,9 +5,9 @@ const {primitiveMat}=require('../six-higher-model-nine-projection.js');
 const {pg,pd,pm,pl,modp}=require('../six-higher-eight-pin-curve-sieve.js');
 const {modularFactors}=require('../five-circular-seven-ap-supports.js');
 function fourSeedPencil(model,index,swap=false){
- if(model.h!==1||model.d!==1||model.H.length!==4)throw Error('rational AP5 only');
- const K=modelZeroPencil(),m=swap?(a,b)=>K.m(b,a):K.m,{add,sub,mul,one,rect}=K,cross=(a,b,c,d)=>sub(mul(a,d),mul(b,c));
- const pins=model.P.map(([a])=>[m(a,0),m(-a,0)]),old=[],axes=[],D0=(p,q)=>mul(sub(p[0],q[0]),sub(p[1],q[1]));
+ if(![1,3].includes(model.h)||model.d!==1||model.H.length!==4)throw Error('four-chord moving family required');
+ const K=model.h===1?modelZeroPencil():require("./eisenstein-pencil.js").eisensteinPencil(swap),m=swap&&model.h===1?(a,b)=>K.m(b,a):K.m,{add,sub,mul,one,rect}=K,cross=(a,b,c,d)=>sub(mul(a,d),mul(b,c));
+ const pins=model.P.map(([a,j])=>[m(a,0,j),m(-a,0,-j)]),old=[],axes=[],D0=(p,q)=>mul(sub(p[0],q[0]),sub(p[1],q[1]));
  for(let i=0;i<5;i++)for(let j=0;j<i;j++){const h=D0(pins[i],pins[j]);if(!old.some(q=>!sub(q.h,h).size))old.push({h,x:mul(pins[i][0],pins[j][1]),y:mul(pins[i][1],pins[j][0])});const t=mul(pins[i][0],pins[j][0]);if(!axes.some(s=>!sub(t,s).size))axes.push(t);}
  const i=Math.floor(index/4),j=index%4,v=m(0,1),iv=m(0,-1);
  const S=index<20?[add(pins[i][0],mul(v,mul(pins[i][0],sub(old[j].x,one)))),add(pins[i][1],mul(iv,mul(pins[i][1],sub(old[j].y,one))))]:[mul(axes[index-20],v),v];
@@ -33,7 +33,7 @@ function fourSeedPencil(model,index,swap=false){
 }
 function fourSeedRows(B,first,count,at=37){
  const P=65521n,x=BigInt(at),trim=p=>{while(p.length&&!p.at(-1))p.pop();return p;};
- function residue(m){return trim(m.map(q=>{let a=0n;for(let j=q.length-1;j>=0;j--)a=(a*x+q[j])%P;return modp(Number(a));}));}
+ function residue(m){if(B.K.residue)return B.K.residue(m,at);return trim(m.map(q=>{let a=0n;for(let j=q.length-1;j>=0;j--)a=(a*x+q[j])%P;return modp(Number(a));}));}
  const result=[];
  for(let id=first;id<Math.min(B.records.length,first+count);id++){
   const z=B.build(id);if(z.guards.some(q=>!q.size))continue;const groups=z.groups.filter(a=>a.every(x=>x.size)),seeds=z.norm.size?[z.norm]:groups[0];
@@ -41,7 +41,7 @@ function fourSeedRows(B,first,count,at=37){
   const G=groups.map(g=>g.map(t=>residue(B.K.rect(t)))),r=new Set();let wild=false;
   function meet(p){for(const opts of G){if(p.length<=1)break;let g=[1];for(const z of opts){g=pl(g,pg(p,z));if(g.length===p.length)break;}p=g;}return p;}
   for(const seed of seeds){let h=B.K.rect(seed);if(h.length<=1)continue;let m=residue(h);if(m.length===h.length&&meet(m).length<=1)continue;
-   h=onlyNondegenerate(h,z.guards.map(B.K.rect));if(h.length<=1)continue;h=primitiveMat(h).rows;if(h.length<=1)continue;m=residue(h);
+   h=B.K.strip?B.K.strip(h,z.guards.map(B.K.rect),at):onlyNondegenerate(h,z.guards.map(B.K.rect));if(h.length<=1)continue;h=B.K.primitive?B.K.primitive(h):primitiveMat(h).rows;if(h.length<=1)continue;m=residue(h);
    if(m.length!==h.length){wild=true;break;}
    const g=meet(m);if(g.length<=1)continue;for(const f of modularFactors(g.map(BigInt)))r.add(f);
   }
