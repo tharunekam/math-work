@@ -1,0 +1,34 @@
+name: Check exact Sierpinski unbounded-child ownership, prerequisite and signed order
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths:
+      - 'research/math-fleet/workers/w9061631/verification/unbounded-child-preflight.py'
+      - '.github/workflows/w9061631-unbounded-child-preflight.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [workers, fork, original, canonical]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/verification/unbounded-child-preflight.py
+          persist-credentials: false
+      - name: Read every relevant path and preserve immutable objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAGE: ${{ matrix.stage }}
+        run: python3 'research/math-fleet/workers/w9061631/verification/unbounded-child-preflight.py' "$STAGE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: unbounded-child-${{ matrix.stage }}-${{ github.run_id }}
+          path: result
+          retention-days: 30
