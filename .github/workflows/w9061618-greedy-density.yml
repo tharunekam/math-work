@@ -54,7 +54,9 @@ jobs:
           cp "evidence/$SOURCE/"{NormalizeDensity,DyadicDensity,GreedyProfile,CubicCounting,OrderedCoverage,GreedySetBridge}.lean stage/
           git -C evidence rev-parse HEAD >results/checked-commit.txt
           cd formal
-          export LEAN_PATH="$root/stage:$(lake env printenv LEAN_PATH)"
+          project_path="$(lake env printenv LEAN_PATH)"
+          project_path="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
+          export LEAN_PATH="$root/stage:$project_path"
           for m in NormalizeDensity DyadicDensity GreedyProfile CubicCounting OrderedCoverage GreedySetBridge; do
             (cd "$root/stage" && sha256sum "$m.lean") >"$root/results/$m.sha256"
             printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" >"$root/results/$m.command"
