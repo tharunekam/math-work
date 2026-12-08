@@ -1,0 +1,97 @@
+name: Verify exact least reverse multipliers on infinitely many registered masked primes
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-nested-exact-multiplier.yml]
+permissions:
+  contents: read
+jobs:
+  roots:
+    runs-on: macos-26
+    timeout-minutes: 100
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d74826c91c3b90fb09a026cf8f5876114ce6c9cf
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nested-sieve/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Replay independent Pocklington and exact least-witness certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C worker rev-parse HEAD)" = d74826c91c3b90fb09a026cf8f5876114ce6c9cf
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          cd worker/research/math-fleet/workers/w9061631/research/nested-sieve
+          node generate-finite-bank-primes.mjs "$GITHUB_WORKSPACE/evidence/finite-bank-primes.json"
+          cmp finite-bank-primes.json "$GITHUB_WORKSPACE/evidence/finite-bank-primes.json"
+          python3 -I verify-finite-bank-primes.py | tee "$GITHUB_WORKSPACE/evidence/bounded-examples.log"
+          node generate-exact-four.mjs "$GITHUB_WORKSPACE/evidence/exact-four-primes.json"
+          cmp exact-four-primes.json "$GITHUB_WORKSPACE/evidence/exact-four-primes.json"
+          python3 -I verify-exact-four.py | tee "$GITHUB_WORKSPACE/evidence/least-multiplier.log"
+      - name: Install exact Apple ARM Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin arm64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Compile all three exact Lean modules and audit the four conclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp worker/research/math-fleet/workers/w9061631/research/nested-sieve/Nested{FiniteBankEscape,ReverseFour,ExactMultiplier}.lean mathlib/
+          cd mathlib
+          lake exe cache get Mathlib/Tactic.lean Mathlib/NumberTheory/PrimesCongruentOne.lean Mathlib/NumberTheory/LSeries/PrimesInAP.lean Mathlib/NumberTheory/Wilson.lean
+          python3 -I - <<'PY'
+          import pathlib,subprocess,time,json
+          out=pathlib.Path("../evidence")
+          import os
+          base=pathlib.Path.cwd()
+          env=os.environ.copy()
+          env["LEAN_PATH"]=str(base)+os.pathsep+subprocess.check_output(["lake","env","printenv","LEAN_PATH"],text=True).strip()
+          def call(label,cmd):
+              start=time.monotonic()
+              r=subprocess.run(cmd,env=env,capture_output=True,timeout=2400)
+              (out/(label+".stdout")).write_bytes(r.stdout)
+              (out/(label+".stderr")).write_bytes(r.stderr)
+              z={"sourceCommit":"d74826c91c3b90fb09a026cf8f5876114ce6c9cf","command":cmd,"exit":r.returncode,"seconds":round(time.monotonic()-start,3)}
+              (out/(label+".json")).write_text(json.dumps(z,indent=2)+"\n")
+              print(z,(r.stdout+r.stderr).decode(errors="replace"),flush=True)
+              if r.returncode:raise SystemExit(r.returncode)
+              return (r.stdout+r.stderr).decode(errors="replace")
+          modules=[["NestedFiniteBankEscape.lean","f0340a0f45ed91753e15685e3a12a6ace587a99e"],["NestedReverseFour.lean","a55e24ace0fced5bb739ec95034b461f778f813f"],["NestedExactMultiplier.lean","590975e12bbc9c61457a68bcbd9e192fea0eaf4e"]]
+          for filename,digest in modules:
+              assert subprocess.check_output(["git","hash-object",filename],text=True).strip()==digest
+              call(filename[:-5],["lean","-DwarningAsError=true","-o",filename[:-5]+".olean",filename])
+          names=["SierpinskiNestedEscape."+x for x in ["arbitrarily_large_masked_primes_escape","second_at_four_in_neighborhood","unbounded_second_multiplier_for_four","exact_least_multipliers"]]
+          pathlib.Path("Audit.lean").write_text("import NestedReverseFour\nimport NestedExactMultiplier\n"+"".join("#print axioms "+n+"\n" for n in names))
+          txt=call("audit",["lean","-DwarningAsError=true","Audit.lean"])
+          assert all(n in txt for n in names) and not any(x in txt for x in ["sorryAx","Lean.trustCompiler","Lean.ofReduceBool"])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: nested-exact-multiplier-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
