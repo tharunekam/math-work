@@ -1,0 +1,73 @@
+name: Kernel-check 8,931 twelve-color certificates for Erdős 19
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-all-twelve.yml
+      - research/math-fleet/workers/w9061618/research/check-twelve-bank.py
+      - research/math-fleet/workers/w9061618/research/E19Packed.lean
+      - research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 46c2015a08067580d05b328a28c08d3a2b7054d9
+          path: corpus
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/support-twelve-exact-index/certificates
+      - name: Check the complete witness bank and compile this interval
+        env:
+          FIRST: ${{ matrix.first }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source-commit.txt
+          git -C corpus rev-parse HEAD > evidence/corpus-commit.txt
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee evidence/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' evidence/lean-version.txt
+          root="$PWD/research/math-fleet/workers/w9061618/research"
+          bank="$PWD/corpus/research/lefttosolve/Erdos19.erdos_19/support-twelve-exact-index/certificates"
+          cd evidence
+          for name in E19Packed E19FastPacked; do
+            cp "$root/$name.lean" .
+            printf '%s\n' "LEAN_PATH=. $lean -j1 -DwarningAsError=true -DElab.async=false --json -o $name.olean $name.lean" > "$name.command"
+            rc=0
+            LEAN_PATH=. "$lean" -j1 -DwarningAsError=true -DElab.async=false --json -o "$name.olean" "$name.lean" > "$name.stdout" 2> "$name.stderr" || rc=$?
+            echo "$rc" > "$name.exit"
+            cat "$name.stdout" "$name.stderr"
+            test "$rc" -eq 0
+          done
+          end=$(( FIRST+1000 ))
+          if (( end > 8931 )); then end=8931; fi
+          python3 -I "$root/check-twelve-bank.py" "$bank" "$lean" . "$FIRST" 20 --stop "$end"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-twelve-${{ matrix.first }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/*.lean
+            evidence/*.json
+            evidence/*.command
+            evidence/*.stdout
+            evidence/*.stderr
+            evidence/*.exit
+            evidence/*.txt
+          retention-days: 30

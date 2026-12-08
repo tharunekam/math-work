@@ -53,19 +53,10 @@ def make_module(rows, start, size):
              '  Fast.all_good 12 rows (by decide +kernel)', '#print axioms certified','end '+name,'']
     return name, '\n'.join(body), sum(s for _,_,s in selected)
 
-if __name__ == '__main__':
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('folder', type=Path)
-    ap.add_argument('lean', type=Path)
-    ap.add_argument('stage', type=Path)
-    ap.add_argument('start', type=int)
-    ap.add_argument('size', type=int)
-    args = ap.parse_args()
-    rows = convert(args.folder)
-    name, source, count = make_module(rows, args.start, args.size)
-    stage = args.stage.resolve()
+def check_module(rows, lean, stage, start, size):
+    name, source, count = make_module(rows, start, size)
     (stage/(name+'.lean')).write_text(source)
-    command = [str(args.lean.resolve()), '-j1', '-DwarningAsError=true', '-DElab.async=false',
+    command = [str(lean.resolve()), '-j1', '-DwarningAsError=true', '-DElab.async=false',
                '--json', '-o', name+'.olean', name+'.lean']
     result = subprocess.run(command, cwd=stage, env={**os.environ,'LEAN_PATH':'.'}, capture_output=True)
     expected = "'"+name+".certified' depends on axioms: [propext, Classical.choice, Quot.sound]"
@@ -73,9 +64,36 @@ if __name__ == '__main__':
     verified = (result.returncode == 0 and not result.stderr and len(records) == 1
                 and records[0]['severity'] == 'information' and records[0]['data'] == expected)
     receipt = dict(command=command, exit_status=result.returncode, stdout=result.stdout.decode(),
-                   stderr=result.stderr.decode(), verified=verified, first=args.start,
-                   cases=min(len(rows)-args.start,args.size), assignments=count,
+                   stderr=result.stderr.decode(), verified=verified, first=start,
+                   cases=min(len(rows)-start,size), assignments=count,
                    source_sha256=hashlib.sha256(source.encode()).hexdigest(), bank_sha256=PIN)
     (stage/(name+'.json')).write_text(json.dumps(receipt,indent=2)+'\n')
     print(json.dumps(receipt),flush=True)
-    raise SystemExit(0 if verified else 1)
+    if not verified:
+        raise SystemExit(1)
+    return receipt
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('folder', type=Path)
+    ap.add_argument('lean', type=Path)
+    ap.add_argument('stage', type=Path)
+    ap.add_argument('start', type=int)
+    ap.add_argument('size', type=int)
+    ap.add_argument('--stop', type=int, help='Exclusive end of a contiguous interval, in bank order.')
+    args = ap.parse_args()
+    rows = convert(args.folder)
+    stop = min(args.start + args.size, len(rows)) if args.stop is None else args.stop
+    if not (0 <= args.start < stop <= len(rows) and args.size > 0):
+        ap.error('expected a nonempty interval within the 8,931 models and a positive chunk size')
+    stage = args.stage.resolve()
+    manifest = []
+    for start in range(args.start, stop, args.size):
+        manifest.append(check_module(rows, args.lean, stage, start, min(args.size, stop-start)))
+    assert sum(r['cases'] for r in manifest) == stop-args.start
+    assert sum(r['assignments'] for r in manifest) == sum(n for _,_,n in rows[args.start:stop])
+    (stage/f'interval-{args.start}-{stop}.json').write_text(json.dumps({
+        'first':args.start, 'stop':stop,
+        'models':stop-args.start, 'assignments':sum(r['assignments'] for r in manifest),
+        'bank_sha256':PIN, 'chunks':[r['source_sha256'] for r in manifest]
+    },indent=2)+'\n')
