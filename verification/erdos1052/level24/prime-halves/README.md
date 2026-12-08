@@ -42,3 +42,10 @@ where $C_{r^j}(Z)=(1+Z^{r^j})/(1+Z^{r^{j-1}})$ and $C_{r^j}(1)=1$. For $j=0$, $C
 Let $P=s+1$ and let $G$ count the pairs in which every seed has seven prime halves. Each such pair contributes at least 80 distinct large primes. Each other pair contributes at least its two distinct seeds and exhibits a composite by depth seven. It follows that $a\ge3+2P+78G$. In particular, when $G=P$, $a\ge80(s+1)+6$. These estimates leave the uniform upper bound on the binary valuation open.
 
 [Finite residue and factor checks](verify_prime_halves.py)
+
+## Extensions and verification
+
+- [Component residues for every odd index](ComponentSpectrum.md) and [the direct residue check](verify_component_spectrum.py).
+- [Uniform exclusion of pure 53-power halves at depths one through nine](alllevels/README.md), with complete finite receipts for every remaining level.
+- [Level-24 restrictions on the possible mixed cofactor](powers.md) and [primality certificates for the local examples](verify_powers.py).
+- [Lean source for the finite modulo 11 and conditional prime-prefix arguments](../../../../../lemmas/Level24PrimeHalves.lean). The separate kernel job targets the ten named declarations in this module. The broader unitary-perfect and cyclotomic deductions above are mathematical arguments.
