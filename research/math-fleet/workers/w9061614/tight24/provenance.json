@@ -1,0 +1,38 @@
+{
+  "problem": "Erdos142, 90-site finite interval, left population 24",
+  "status": "EXACT_NUMERICAL_REPLAY; LEAN_SPECIALIZATION_PENDING",
+  "dependencies": {
+    "physical24": {
+      "run": 47702718476,
+      "artifact": 16017816960,
+      "zip_sha256": "7f5fb11621fbbe1eb72f9288de01ecd56a825ee6a80288047ccf9c37b323f22f",
+      "catalogue_object_sha256": "c42b84c2b43a1e47e8c862dac11b57a42b0eca5a10f8e6e06712a0fcb2552ddb"
+    },
+    "right_caps": {
+      "module": "DenseRightPage2880",
+      "object_sha256": "de25619315eb9c25522278e3e606e5a33e83c25eb2833e39e2faa2005c2f978d"
+    },
+    "right_fibres": "127dbd0a9ba61dbcc064886b44bec01b55246a91"
+  },
+  "commands": [
+    "python3 replay_fibres.py ../right-fibres/check.py",
+    "lean -j1 -o TightDense24.olean TightDense24.lean"
+  ],
+  "results": {
+    "exact_left_population": 24,
+    "right_caps": [
+      15,
+      14
+    ],
+    "attainers_per_left": [
+      1,
+      77
+    ],
+    "verified_tight_bound_for_either_left": 15
+  },
+  "files": {
+    "TightDense24.lean": "fd1f20d3b44fbec79dd26bc2717a49a35ba1af9366ec75efe16f11f1e0c38699",
+    "replay_fibres.py": "04948cb2f58e44dee59656a608b54f979bf47e7b6f6160a6218bac6d788bd77c",
+    "fibres.json": "481976b8b98d26de9d9cfbeae1594684cda1d8ae11250ecfaea7a3b9a22c5a13"
+  }
+}
