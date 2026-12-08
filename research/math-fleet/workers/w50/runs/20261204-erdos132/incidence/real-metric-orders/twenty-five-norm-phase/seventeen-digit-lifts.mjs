@@ -16,7 +16,7 @@ function build(mode) {
   }
   return points.map(i => Uint8Array.from(points, j => label(i,j)));
 }
-function search(table, mode, palette, condition, stats, size, uniqueCodes=null, support=null) {
+function search(table, mode, palette, condition, stats, size, uniqueCodes=null, support=null, onClique=null) {
   const allowed = new Set(palette);
   const split = new Set([1,2,3,4].filter(h => palette.filter(x => x%5===h).length===2));
   const v = points.filter(x => (!support || support.has(decoded[x][0]+5*decoded[x][1])) &&
@@ -37,7 +37,10 @@ function search(table, mode, palette, condition, stats, size, uniqueCodes=null, 
   }
   function complete(mask, need) {
     stats.nodes++;
-    if (!need) return [...chosen];
+    if (!need) {
+      if(onClique){onClique([...chosen]);return null;}
+      return [...chosen];
+    }
     const order=[], bounds=[];
     let rest=mask, colors=0;
     while (rest) {

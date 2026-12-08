@@ -1,0 +1,24 @@
+# Nineteen distinct digits need eleven lengths if no bank exceeds three
+
+Let nineteen sites have distinct digits at an equilateral-free stable F₂₅ place, with at most three actual true lengths in each residue norm. Then at least eleven true lengths occur. This hypothesis on individual norms is supplied at the first new grade above old diameters by TWELVE-HUES.md. The two-step local reduction uses arbitrary absolute ramification as in SEVENTEEN-DIGIT-LIFTS.md.
+
+Nine lengths on nineteen digits are already impossible. For ten, each norm needs at least two hues because the support has more than fifteen digits. Exactly two norms have three hues. Normalize the endpoints of an edge in one of these triple banks to 0 and 1. The ratio of the other triple norm to its norm is 2, 3 or 4. Swapping the two banks inverts that ratio; 2 and 3 are inverses. It suffices to test the two ordered budget vectors in the table.
+
+| Norm budgets 1–4 | Full ring palettes | After the ring slot and triangle test | Full tangent palettes | Palettes with nonaffine tangents | Nonaffine normalized cliques |
+|---|---:|---:|---:|---:|---:|
+| 3,3,2,2 | 76 of 6,000 | 0 of 16,324 refinements | 72 of 6,000 | 0 | 0 |
+| 3,2,2,3 | 75 of 6,000 | 0 of 16,250 refinements | 82 of 6,000 | 12 | 720 |
+
+The graph and refinement tests are those of EIGHTEEN-DIGIT-LIFTS.md. When m first codes are observed among b actual hues, at least max(0,2m−b) codes determine unique actual hues. Enumerate every subset of that many codes and forbid monochromatic triangles there. For nonaffinity the first moved digit either lies on y=0, or uniquely specifies the candidate slopes for both corrections; branch on the first digit breaking either slope. The nineteen-site lists are enumerated to exhaustion for all twelve surviving nonaffine palettes. Each such list uses all ten distinct codes, so all determine unique actual hues.
+
+For affine corrections every difference occurs since 2·19>25. In either budget exactly twelve nonzero slopes are possible, and each splits all four banks into two codes. Both codes in each two-hue bank therefore identify individual true lengths. For each step a of a known norm consider the graph on its basepoints. Two bases are joined when their difference is independent of a and has known norm. Each such edge equates the two directed physical a-increments by the opposite-side parallelogram argument. If a complete five-point line lies in one connected component, summing around it gives 5d=0 for a nonzero real vector d. If the graphs for a and 2a are both connected and both their norms known, a line with at least four points gives the same contradiction by doubling twice.
+
+There are C(24,5)=42,504 omitted six-sets after translation of one missing digit to zero. The graph test resolves all for the first budget, and all but 12 for the second. For each of those 12 use all twelve possible affine slopes. In each triple bank at least one of its two codes identifies a unique actual hue; all four choices of one such code in each triple bank are retained. This leaves 576 exact labeled tests.
+
+## Rational coordinate and Gram constraints
+
+For each remaining support list the opposite-side equalities whose physical lengths are identified by their codes. If residue digits form a nondegenerate parallelogram and both pairs of opposite physical sides agree, then the physical position vectors satisfy Pₐ+P_d=P_b+P_c. The proof by independent diagonals is in SEVENTEEN-DIGIT-LIFTS.md. The program imposes only these necessary linear equations, translates P₀ to zero, and computes their rational nullspace by fraction-free integer elimination with greatest-common-divisor normalization. If the nullity is at most one, every physical point is collinear. The residue set spans a plane, making this impossible. This excludes all 576 residual affine tests.
+
+For each of the 720 nonaffine lists the nullity is two. Integer basis vectors for these two directions express Pᵢ=Cᵢ₁V+Cᵢ₂W with unknown physical vectors V,W. The three entries of their Gram matrix then occur linearly in every known squared-length equality. The exact integer solver solves those homogeneous equations, checks positive definiteness when the resulting Gram ray is one dimensional, and computes every squared distance on that ray. All 720 lists force a zero distance between two sites with different residue digits. Hence none lifts physically. The script also rejects collinearity, indefinite Gram forms and forced equilateral triangles when encountered; the archived counts identify the actual branches used here.
+
+Run `node nineteen-digit-ten-lifts.mjs` with its two companion modules. The saved output includes broad positive-control samples, complete surviving nonaffine palette lists, both geometry classification counts, and the twelve residual affine supports. The conclusion is a conventional exact-computation theorem for this local field class.
