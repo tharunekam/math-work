@@ -136,7 +136,7 @@ theorem forces_palette {A : Finset Plane} {x : ℕ→Plane} {R : ℕ→ℝ}
     have lo := ctx.positive _ bound
     have squares : (R (spoke m.val t j.val))^2<(R 4)^2 := by nlinarith [mul_pos (sub_pos.mpr lt) (by linarith : 0<R 4+R (spoke m.val t j.val))]
     rw [row j,hm] at squares
-    have result := (mul_lt_mul_left sp).mp squares
+    have result := (mul_lt_mul_left₀ sp).mp squares
     exact_mod_cast result
   obtain ⟨nine,j,seven⟩ := ElevenHexTrials.fresh k m strict
   have eq9 : (R 4)^2=s*9 := by simpa only [nine,Int.cast_ofNat] using hm
