@@ -74,8 +74,7 @@ theorem main : H1 → H2 → OMA.R_Erdos138_erdos_138_variants_upper_R2_H2_R1.H2
   classical
   intro signed select k hk
   dsimp only
-  intro M P floor reserve prime lower upper ψ
-  intro energy
+  intro M P floor reserve prime lower upper ψ energy
   let θ : ℝ := ((2:ℝ)^(2^(3*2^(k+7)):ℕ))⁻¹
   let δ : ℝ := (((Icc 1 M).filter fun t=>ψ t=0).card:ℝ)/M
   have hM : 0<M := by
