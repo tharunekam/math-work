@@ -38,3 +38,7 @@ Problem ID `Erdos1052.erdos_1052`. [Problem statement](https://www.erdosproblems
 The repaired unary, recovery and range modules compiled with zero warnings and zero placeholders. The root proof is missing. The placeholder count in commits refers to the owned Lean files. No upstream publishing claim is open.
 
 Pinned receipt for the three PROVED rows: [50 named axiom reports, full stdout, commands and source digests](verification/erdos1052/unary-path-50.json). The independent native replay used Lean 4.33.1 at compiler commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. Both checker steps exited 0. The assembly includes 39 previously clean declarations from ten related modules.
+
+### Modulo-three rigidity and successor valuations
+
+CLAIMED(sess-20261208-0528-208f, 2026-12-08T05:32:00Z). Prove that distinct ordinary prime divisors congruent to 2 modulo 3 cannot coexist. Apply the resulting squarefree-divisor restriction to the odd component of 53^e+1 for even e. For ordinary primes p congruent to 1 modulo 3, derive a parity restriction on v₂(p+1)+v₅₃(p+1), including the case where 5 already divides the binary component. Owned files: lemmas/ModThreeRigidity.lean, lemmas/ModThreeComponents.lean and lemmas/SuccessorParity.lean.
