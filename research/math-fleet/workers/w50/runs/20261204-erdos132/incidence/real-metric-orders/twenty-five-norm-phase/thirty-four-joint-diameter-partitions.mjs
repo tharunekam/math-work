@@ -2,10 +2,10 @@ import {pathToFileURL} from "node:url";
 import {localShapes,aggregate,unit} from "./two-large-digit-joint-partitions.mjs";
 import {binaryRow} from "./thirty-three-joint-diameter-matching.mjs";
 function solve34(B,A,tiny,n){
- const da=A-13,db=B-13,L=n+1,total=[tiny,A,B].reduce((z,m)=>z+m*(m-1)/2,0),max=total-7*L,dmin=da+db,slack=max-dmin,full=slack===0;
+ const small=Array.isArray(tiny)?tiny:[tiny];const da=A-13,db=B-13,L=n+1,total=[...small,A,B].reduce((z,m)=>z+m*(m-1)/2,0),max=total-7*L,dmin=da+db,slack=max-dmin,full=slack===0;
  if(slack<0)return {B,A,tiny,n,L,max,dmin,slack,scalar:0,rows:[]};
  const b=localShapes(B,db,full),a=localShapes(A,da,full);a.push({w:[A],k:7,c:1,alloc:[[da]]});
- const tp=[];function part(w,v,m){if(v===0){tp.push(w);return;}for(let z=m;z<=v;z++)part([...w,z],v-z,z);}part([],tiny,1);
+ let tp=[[]];for(const size of small){const next=[];function part(w,v,m){if(v===0){next.push(w);return;}for(let z=m;z<=v;z++)part([...w,z],v-z,z);}for(const w of tp)part(w,size,1);tp=next;}
  const received=[];let scalar=0;for(const z of b)for(const y of a)if(z.k===y.k)for(const tinyW of tp){const k=z.k,c=z.c;if(k===1&&tinyW.some(x=>x>2))continue;
  const rows=[...y.w,...z.w,...tinyW].sort((a,b)=>a-b),E=rows.reduce((s,m)=>s+m*(m-1)/2,0);
  if(E<L*(k-1)+dmin||total-E<L*c||total-E>L*c+slack)continue;
