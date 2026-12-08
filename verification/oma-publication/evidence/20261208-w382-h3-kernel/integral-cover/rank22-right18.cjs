@@ -67,7 +67,48 @@ function dynamicRightHalf(word, caps, options={}) {
   return {word,feasible,nodes,branches,rootBound};
 }
 
-const spanCaps = [0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,17,17,18,18,18,19,20,20,20,21,21,21,22,22,22,23,23,24];
+function exactCaps(end, supplied=[]) {
+  const rows=supplied.length?supplied.slice():[{n:0,cap:0,witness:0,states:0}];
+  for(let n=rows.length;n<=end;n++) {
+    const target=rows[n-1].cap+1;
+    const blockers=Array.from({length:n},(_,i)=>{
+      const low=[],high=[];
+      for(let d=1;3*d<=i;d++){
+        let l=0,h=0;for(let t=1;t<=3;t++){let j=i-t*d;if(j<32)l|=1<<j;else h|=1<<(j-32);}
+        low.push(l);high.push(h);
+      }
+      return[low,high];
+    });
+    let states=0,hit=null;
+    function visit(i,need,low,high) {
+      states++;
+      if(need===0){hit=(low>>>0)+(high>>>0)*2**32;return true;}
+      if(i>=n||(i>0&&rows[n-i].cap<need))return false;
+      const [lm,hm]=blockers[i];
+      let ok=true;
+      for(let j=0;j<lm.length;j++)if((low&lm[j])===lm[j]&&(high&hm[j])===hm[j]){ok=false;break;}
+      if(ok&&visit(i+1,need-1,i<32?low|(1<<i):low,i<32?high:high|(1<<(i-32))))return true;
+      return visit(i+1,need,low,high);
+    }
+    const yes=visit(0,target,0,0);
+    rows.push({n,cap:yes?target:target-1,witness:yes?hit:rows[n-1].witness,states});
+  }
+  return rows;
+}
+
+// A one-point extension can raise the extremal capacity by at most one. Inductively
+// decide that one possible increase, with all shorter suffixes already proved.
+const rankCaps = exactCaps(45);
+for (const {n, cap, witness} of rankCaps) {
+  const sites = Array.from({length: n}, (_, i) => Math.floor(witness / 2**i) % 2);
+  if (sites.reduce((a, b) => a+b, 0) !== cap) throw Error('invalid extremal witness');
+  for (let step = 1; 3*step < n; step++) {
+    for (let start = 0; start+3*step < n; start++) {
+      if ([0,1,2,3].every(j => sites[start+j*step])) throw Error('progression in witness');
+    }
+  }
+}
+const spanCaps = rankCaps.map(row => row.cap);
 const simpleWindows = Array.from({length: 90}, (_, i) => {
   const rules = [];
   for (let d = 1; 2*d <= i && i+d < 90; d++) rules.push([i+d, i-d, i-2*d]);
