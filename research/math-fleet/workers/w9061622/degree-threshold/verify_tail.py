@@ -94,8 +94,13 @@ def main():
         hn = r-(d-1)*k-(d+k)*b0-t
         assert hp == Fraction(d+14,4) and hn >= Fraction(d-11,4) > 0
         assert (b0-k)*hp**2 > (J-k)*K*Fraction(J**2,4)
+    d, n, s, t, r, K, D, B = 7, 49, 15, 34, 6, 12, 8, 0
+    assert d*n+s == 358 and n*r-2*d*s == 84
+    old = (max(0, s*D-n*B)**2, K*n*t)
+    signed = (max(0,n*s*D+s*t-n*n*B)**2, K*(n*t)**2)
+    assert old == (14400,19992) and signed == (40832100,33306672)
     print(json.dumps(dict(all_labelled_orders=by_order,small_totals=totals,
-        orthogonal_polarity_graphs=polarity,specialization_check=[1200,10000]),indent=2))
+        orthogonal_polarity_graphs=polarity,obstructed_histogram=dict(order=n,high=s,low=t,weighted_test=old,signed_test=signed),specialization_check=[1200,10000]),indent=2))
 
 if __name__ == '__main__':
     main()
