@@ -81,7 +81,23 @@ for spec in sources:
         assert len(axiom_lists) == len(expected), entry
         for theorem in expected:
             assert f"'Erickson.EnumeratedPalette.{theorem}' depends on axioms:" in entry["stdout"], theorem
+    if name == "RegisteredPrimeProducts":
+        expected = {"primeRow_max_divisor", "registered_prime_products_1350697", "registered_prime_family_1350697"}
+        for theorem in expected:
+            assert (f"'Erickson.EnumeratedPalette.{theorem}' depends on axioms:" in entry["stdout"]
+                    or f"'Erickson.EnumeratedPalette.{theorem}' does not depend on any axioms" in entry["stdout"]), theorem
+        assert len(axiom_lists) + entry["stdout"].count("does not depend on any axioms") == 3
     entry["olean_sha256"] = digest((PROJECT / (name + ".olean")).read_bytes())
+# A separate fresh import of the just-built module, with the same axiom checks.
+audit_source = "import RegisteredPrimeProducts\n" + "".join(
+    "#print axioms Erickson.EnumeratedPalette." + n + "\n"
+    for n in ("primeRow_max_divisor", "registered_prime_products_1350697", "registered_prime_family_1350697"))
+(PROJECT / "FreshPrimeProducts.lean").write_bytes(audit_source.encode())
+audit_entry = dict(module="FreshPrimeProducts", sha256=digest(audit_source.encode()))
+receipt["fresh_import"] = audit_entry
+lean = Path(os.environ["W842_NATIVE_LEAN"])
+check([str(lean), "-j2", "--root=.", "FreshPrimeProducts.lean"], audit_entry)
+assert audit_entry["stdout"] == receipt["modules"][-1]["stdout"], audit_entry
 receipt["passed"] = True
 (RESULT / "replay.json").write_text(json.dumps(receipt, indent=2) + "\n")
 print("W842_REPLAY_JSON=" + json.dumps(receipt, separators=(",", ":")), flush=True)
