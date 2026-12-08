@@ -1,0 +1,86 @@
+name: Verify the registered Erdos 1052 H3 prime rank and mask
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - lemmas/WitegRankScan.lean
+      - lemmas/WitegMaskTables.lean
+      - lemmas/WitegPrimeMask.lean
+      - .github/workflows/erdos1052-h3-mask.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: lemmas
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install official Lean and record the inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          git -C candidate rev-parse HEAD > result/research-commit
+          test "$(cat result/research-commit)" = "$GITHUB_SHA"
+          git -C formal rev-parse HEAD > result/formal-commit
+          test "$(cat result/formal-commit)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          sha256sum candidate/lemmas/{WitegRankScan,WitegMaskTables,WitegPrimeMask}.lean > result/sources.sha256
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 --output lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the dependencies and audit every new theorem
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee ../result/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          roots=$(awk '$1=="import" {print $2} $1=="public" && $2=="import" {print $3}' ../candidate/lemmas/{WitegRankScan,WitegMaskTables,WitegPrimeMask}.lean | grep '^Mathlib\.' | sort -u)
+          lake exe cache get $roots > ../result/cache.log 2>&1 || { tail -50 ../result/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD > ../result/mathlib-commit
+          test "$(cat ../result/mathlib-commit)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mkdir -p .lake/build/lib/lean
+          for module in WitegRankScan WitegMaskTables WitegPrimeMask; do
+            cp "../candidate/lemmas/$module.lean" "$module.lean"
+            echo "lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/$module.olean $module.lean" >> ../result/commands.txt
+            lake env lean -j1 -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean" 2>&1 | tee "../result/$module.log"
+          done
+          cat > RankAudit.lean <<'LEAN'
+          import WitegPrimeMask
+          #print axioms WitegRankScan.sound
+          #print axioms WitegMaskTables.mask_eq_kept
+          #print axioms WitegMaskTables.surviving_bit
+          #print axioms WitegPrimeMask.registered_rank
+          LEAN
+          lake env lean -j1 -DwarningAsError=true RankAudit.lean | tee ../result/axioms.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          text = Path('../result/axioms.txt').read_text()
+          for name in ('WitegRankScan.sound', 'WitegMaskTables.mask_eq_kept',
+                       'WitegMaskTables.surviving_bit', 'WitegPrimeMask.registered_rank'):
+              match = re.search(r"'"+re.escape(name)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", text)
+              assert match, (name, text)
+              assert {s.strip() for s in (match[1] or '').split(',') if s.strip()} <= {'propext','Classical.choice','Quot.sound'}
+          PY
+          echo 0 > ../result/exit-code
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos1052-h3-mask-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error

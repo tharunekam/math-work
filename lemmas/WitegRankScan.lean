@@ -1,4 +1,13 @@
-import Init
+module
+prelude
+public import Init.Data.List.Count
+public import Init.Data.List.Range
+public import Init.ByCases
+public import Init.Data.Nat.Bitwise
+public import Init.WFTactics
+public import Init.Omega
+
+@[expose] public section
 
 /-! Check a mask indexed by the number of eligible integers strictly below
 the queried value. Separate contiguous intervals can be certified independently. -/

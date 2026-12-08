@@ -1,0 +1,51 @@
+{
+  "session": "sess-20261208-0554-b0c4",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "scope": "Pending-first payment and exact least-tag six-slab upper-bound input from the residual product, irreducible pool, and genuine successor decomposition. The full H3 search tree is separate.",
+  "source": {
+    "path": "lemmas/WitegLeastDonor.lean",
+    "git_blob": "b229061981f9422860c88e2ffbdf8fe1975978b9",
+    "sha256": "9dda6be5a69bb931b5220adba0eac60fafa8307c8348c038bf5683d6ecd750c0",
+    "bytes": 10706
+  },
+  "dependencies": [
+    {
+      "path": "lemmas/WitegResidualDonors.lean",
+      "git_blob": "128596f32fc31e91a00e617077ed3434ee441b13",
+      "sha256": "5f97523740b8f38e3c3800ce876a9eac4f6f6be0da478613701333752c7af4d2",
+      "bytes": 7113
+    },
+    {
+      "path": "lemmas/WitegFiniteAbundance.lean",
+      "git_blob": "351aa65498d0a0fcab3afaf71dd9672582e8097e",
+      "sha256": "450e72c85e9a05db1e578d968c86e92a259b9af6018c4629438c42e15edcd800",
+      "bytes": 11853
+    },
+    {
+      "path": "lemmas/WitegSixSlabFloor.lean",
+      "git_blob": "3073cde96be749f66a0847c9034c116c12d426ef",
+      "sha256": "50ab222d6d7559ba079cbee7b3a8c6fae3858ed31a00a797b3190d524a7e3b24",
+      "bytes": 7446
+    }
+  ],
+  "audit_source": "import WitegLeastDonor\n\n#print axioms WitegLeastDonor.priority_allocation\n#print axioms WitegLeastDonor.capacity_allocation\n\nexample : WitegLeastDonor.pick [223,607] [31,223,5] = some 223 := by decide\nexample : WitegLeastDonor.pick [223,607] [31,7,5] = some 5 := by decide\nexample : WitegLeastDonor.pick [223,607] [] = none := by decide\n",
+  "checks": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegSixSlabFloor.olean WitegSixSlabFloor.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true -o WitegLeastDonor.olean WitegLeastDonor.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true LeastAudit.lean",
+      "exit_code": 0,
+      "output": "'WitegLeastDonor.priority_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegLeastDonor.capacity_allocation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "recorded_utc": "2026-12-08T06:17:38.316429+00:00"
+}
