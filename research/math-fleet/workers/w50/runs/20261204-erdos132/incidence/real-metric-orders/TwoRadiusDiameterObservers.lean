@@ -1078,7 +1078,8 @@ private theorem frame_near (right lower : Bool) : spokeFrame right lower (nearPi
 private theorem frame_far (right lower : Bool) : spokeFrame right lower (farPin right) = (1,0) := by
   cases right <;> cases lower <;> apply Prod.ext <;> norm_num [spokeFrame,farPin,leftPin,rightPin]
 
-private theorem oriented_indices {ι : Type*} (S : Finset Point) (Pmem : leftPin ∈ S)
+/-- Choose the positive-ordinate endpoint of every further diameter in the normalized chart. -/
+theorem oriented_indices {ι : Type*} (S : Finset Point) (Pmem : leftPin ∈ S)
     (Qmem : rightPin ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, squareDist p q ≤ 1)
     (a : (ι × Bool) ↪ Point) (inside : ∀ k, a k ∈ S)
     (pins : ∀ k, a k ≠ leftPin ∧ a k ≠ rightPin)
@@ -1141,7 +1142,8 @@ private theorem selected_spokes_injective {ι : Type*} (S : Finset Point) (Pmem 
   rw [spoke,spoke]
   exact h
 
-private theorem native_chart (P Q : Plane) (distinct : P ≠ Q) :
+/-- Normalize any two distinct Euclidean pins and preserve squared distances up to their common scale. -/
+theorem native_chart (P Q : Plane) (distinct : P ≠ Q) :
     ∃ f : Plane → Point, Function.Injective f ∧ f P = leftPin ∧ f Q = rightPin ∧
       (∀ x y, squareDist (f x) (f y) = dist x y^2 / dist P Q^2) ∧
       ∀ y, f (P+Q-y) = -f y := by
@@ -1368,6 +1370,8 @@ theorem six_axes_of_three_projections (k : ℕ) (z : Point) (nz : z ≠ 0)
 #print axioms two_oriented_rigidity
 #print axioms two_at_diameter_pins
 #print axioms upper_spoke_injective
+#print axioms native_chart
+#print axioms oriented_indices
 #print axioms diameter_spokes_injective
 #print axioms diameter_matching_le_spoke_palette
 #print axioms saturated_spoke_differences
