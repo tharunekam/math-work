@@ -3,7 +3,7 @@ const parsed=new Map();
 for(const line of readFileSync(process.argv[2],"utf8").split(/\r?\n/)){
  if(!line.startsWith("profile "))continue;
  const [_,tt,ss,sh]=line.split(" "),t=Number(tt),s=Number(ss);
- if(s>11)throw Error("this low-support verifier covers at most eleven occupied digits");
+ if(s>14)throw Error("this low-support verifier covers at most fourteen occupied digits");
  if(!parsed.has(t))parsed.set(t,new Map());const m=parsed.get(t);if(!m.has(s))m.set(s,[]);
  m.get(s).push(sh.split(",").map(Number));
 }
@@ -97,7 +97,7 @@ function classify(U,w,t,initialRare){
    if(innerMax===2 && w.some(m=>m>=4)){
     if(!rareBank && w.includes(5)&&w.filter(m=>m>=4).length>=2)continue;
     const yes=[1,2].some(f=>w.reduce((tot,m,i)=>{
-     const actual=m===5?5:sharpUnit[m];
+     const actual=m===5?5:unit(m);
      const triple=m>=3&&m!==5&&dir.filter(v=>{const h=mod((v%5)**2+2*(v/5|0)**2);return (h===1||h===4?1:2)===f;}).every(v=>choices[i].includes(v));
      return tot+(triple?actual:Math.min(actual,Math.floor(m*m/4)));
     },0)>=n+1);
@@ -109,13 +109,22 @@ function classify(U,w,t,initialRare){
  return true;
 }
 const sharpUnit=[0,0,1,3,5,7,9,12,14,18,20,23,27,30,33,37,41,43,46,50,54,57];
+// Every two distinct centers have at most two common neighbors at a fixed distance.
+function unit(m){
+ if(m<sharpUnit.length)return sharpUnit[m];let best=0;
+ for(let e=0;e<=m*(m-1)/2;e++){
+  const d=Math.floor(2*e/m),b=2*e-d*m;
+  if((m-b)*d*(d-1)+b*d*(d+1)<=2*m*(m-1))best=e;
+ }
+ return best;
+}
 const small=m=>m<4?1:m<6?2:m<8?3:m<10?4:m<13?5:m<14?6:7;
 const out=[];
 for(const r of input)for(const [s,shapes] of r.modes[0].raw){
  let checked=0,unresolved=0,samples=[];
  for(const shape of shapes){
-  const t=r.t,n=t+s,p=shape.length,d=small(shape.at(-1)),E=shape.reduce((z,m)=>z+two(m),0),U=shape.reduce((z,m)=>z+sharpUnit[m],0);
-  const initial=Math.max(0,d-Math.floor((E-d)/n),shape.some(m=>m+U-sharpUnit[m]<=n)?1:0);
+  const t=r.t,n=t+s,p=shape.length,d=small(shape.at(-1)),E=shape.reduce((z,m)=>z+two(m),0),U=shape.reduce((z,m)=>z+unit(m),0);
+  const initial=Math.max(0,d-Math.floor((E-d)/n),shape.some(m=>m+U-unit(m)<=n)?1:0);
   const weights=[...shape,...Array(s-p).fill(1)].sort((a,b)=>a-b),used=Array(s).fill(false),order=[];
   function go(){
    if(order.length===s){for(const V of all[s]){
