@@ -5,7 +5,6 @@ import json
 import os
 import re
 import subprocess
-import urllib.request
 
 HERE = Path(__file__).resolve().parent
 PROJECT = Path("formal").resolve()
@@ -34,15 +33,33 @@ def check(command, entry):
 sources = json.loads((HERE / "native-sources.json").read_text())
 receipt = dict(worker_commit=os.environ["GITHUB_SHA"], canonical=os.environ["CANONICAL"],
                formal=os.environ["FORMAL"], mathlib=os.environ["MATHLIB"], modules=[])
+# Resolve sources by their original Git blob even when the same verified file
+# moved inside the later geometry snapshot. No source is downloaded per module.
+root = Path.cwd().resolve()
+source_dirs = {
+    "evidence": (HERE, os.environ["GITHUB_SHA"]),
+    "geometry": (root/"geometry"/"research/math-fleet/workers/w842/paired/affine-grid/lean", os.environ["GEOMETRY"]),
+    "arithmetic": (root/"arithmetic"/"research/math-fleet/workers/w842/support/affine-kernel-20261208/lean", os.environ["ARITHMETIC"]),
+}
+wanted = {(s["module"], s["blob"]) for s in sources}
+checkouts = {}
+for checkout, (directory, revision) in source_dirs.items():
+    actual = subprocess.check_output(["git", "-C", str(root/checkout), "rev-parse", "HEAD"], text=True).strip()
+    assert actual == revision, (checkout, revision, actual)
+    for candidate in sorted(directory.rglob("*.lean")):
+        key = (candidate.stem, git_blob(candidate.read_bytes()))
+        if key in wanted:
+            checkouts[key] = (candidate, checkout, revision)
+assert set(checkouts) == wanted, sorted(wanted - set(checkouts))
 for spec in sources:
     name, rev, path = spec["module"], spec["revision"], spec["path"]
-    url = f"https://raw.githubusercontent.com/tharunekam/math-work/{rev}/{path}"
-    with urllib.request.urlopen(url, timeout=90) as response:
-        data = response.read()
+    candidate, checkout, revision = checkouts[(name, spec["blob"])]
+    data = candidate.read_bytes()
     assert git_blob(data) == spec["blob"], (rev, path, git_blob(data))
     assert not re.search(rb"\b(?:sorry|admit|axiom|implemented_by|unsafe|native_decide)\b", data), path
     (PROJECT / (name + ".lean")).write_bytes(data)
-    entry = dict(spec, sha256=digest(data))
+    entry = dict(spec, sha256=digest(data), checkout=checkout, checkout_revision=revision,
+                 checkout_path=candidate.relative_to(root/checkout).as_posix())
     receipt["modules"].append(entry)
     if "W842_NATIVE_LEAN" in os.environ:
         lean = Path(os.environ["W842_NATIVE_LEAN"])

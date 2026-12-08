@@ -17,6 +17,8 @@ jobs:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       CANONICAL: f375e8523687d2cdeed653cba81a10d9228a38b9
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      GEOMETRY: 4f70a7da372f4576cdf521bda400fc7b29e12113
+      ARITHMETIC: 5f5cdb83481117a5dfc3a18be8d0c174441233e4
       PACKAGE: research/math-fleet/workers/w842/support/natural-palette
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
@@ -43,6 +45,32 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Check out the pinned catalog statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/opg-exact-colorings-of-graphs.lean
+      - name: Check out the recorded geometry source blobs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.GEOMETRY }}
+          path: geometry
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w842/paired/affine-grid/lean/directions
+            research/math-fleet/workers/w842/paired/affine-grid/lean/finite-anchors
+            research/math-fleet/workers/w842/paired/affine-grid/lean/rectangular
+      - name: Check out the recorded divisor source blobs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ARITHMETIC }}
+          path: arithmetic
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/support/affine-kernel-20261208/lean
       - name: Authenticate the Windows compiler, pinned Mathlib and registered statement
         run: python -X utf8 -I evidence/research/math-fleet/workers/w842/support/natural-palette/windows_runtime.py
       - name: Compile the native support, canonical family and both exceptional witnesses

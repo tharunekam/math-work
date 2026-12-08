@@ -6,7 +6,6 @@ import os
 import runpy
 import subprocess
 import sys
-import urllib.request
 
 ROOT = Path.cwd().resolve()
 FORMAL = ROOT / "formal"
@@ -50,9 +49,8 @@ default = subprocess.check_output(
 paths = [str(FORMAL), *(str((FORMAL / p).resolve()) for p in default.split(os.pathsep) if p)]
 os.environ["LEAN_PATH"] = os.pathsep.join(paths)
 srcpath = "statements/opg-exact-colorings-of-graphs.lean"
-url = f"https://raw.githubusercontent.com/lefttosolve2/open-math-agents/{os.environ['CANONICAL']}/{srcpath}"
-with urllib.request.urlopen(url, timeout=60) as response:
-    statement = response.read()
+assert git(ROOT / "canonical", "rev-parse", "HEAD") == os.environ["CANONICAL"]
+statement = (ROOT / "canonical" / srcpath).read_bytes()
 assert git_blob(statement) == "9eaebb11215b51e094fb28ad5d06538766b06780"
 source = Path("OMAStatements/S_opg_exact_colorings_of_graphs.lean")
 (FORMAL / source).parent.mkdir(exist_ok=True)
