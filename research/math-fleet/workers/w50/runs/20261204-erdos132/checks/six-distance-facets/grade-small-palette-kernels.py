@@ -35,14 +35,17 @@ ds={
     "TwelveHexagramPalette":["RhombusPolarization"], "PlanarGram":[],
     "NonlinearSmallGrams":["PlanarGram"],
     "FixedSixPaletteCensus":[], "FixedSixPalettePhysical":["FixedSixPaletteCensus","PlanarGram"],
+    "SmallWordPolarization":["RhombusPolarization"],
+    "LinearSmallPalettes":["SmallWordPolarization"],
+    "CompleteSmallGrams":["LinearSmallPalettes","NonlinearSmallGrams"],
 }
 record={"lean":version,"mathlib":mathlib,"formal":formal,"worker_head":git(packet,"rev-parse","HEAD"),"modules":{}}
 okay=set()
 for name,deps in ds.items():
     directory,pin=orig.get(name,(packet,None))
     src=directory/(name+".lean")
-    raw=src.read_bytes()
     expected=git(directory,"rev-parse","HEAD:./"+src.name)
+    raw=subprocess.check_output(["git","-C",str(directory),"cat-file","blob",expected])
     assert blob(raw)==expected and (pin is None or pin==expected)
     target=work/src.name
     target.write_bytes(raw)
