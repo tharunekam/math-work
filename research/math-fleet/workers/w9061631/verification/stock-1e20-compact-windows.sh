@@ -10,7 +10,7 @@ reduction='reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_f
 child='proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean'
 parent_blob=2150a04f5e8de94335121fa6b1e97b2f2e2515d3
 reduction_blob=0157684385578417e6d6891a8e007ca78f0be708
-child_blob=35c7f646f421471bd032201a0ca67e84f782b863
+child_blob=3b6c9a5474c3c0334c026d67efacfc381fffc454
 module='OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2'
 newmodule="${module}_H2_R1"
 mkdir -p "$result"
@@ -23,10 +23,10 @@ test "$(git rev-parse HEAD)" = aedab38309906832255ea02bb250d0b7dc4a82fe
 test "$(git rev-parse HEAD^{tree})" = 891763fa3f2ad43dfd10412ccda2fb995bd0cd4e
 test "$(git hash-object "$child")" = 9c78093bf412e4fa2a8687225d213d55b94c8525
 source_file="$workspace/source/research/math-fleet/workers/w9061631/research/finite-1e20/compact/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean"
-test "$(git -C "$workspace/source" rev-parse HEAD)" = 8fe49f43fcbc95452542e4892150695201fbc5d0
+test "$(git -C "$workspace/source" rev-parse HEAD)" = a0385c35b7cbd7c7146e2477dd4b71b98f31ba0f
 test "$(git hash-object "$source_file")" = "$child_blob"
-echo "f709dfb13681deea868153358bdaff6bd1c50cc356fd69236f74f03a022804cc  $source_file" | sha256sum -c -
-test "$(wc -c < "$source_file")" -eq 310345
+echo "6fba17d8b3b378305f3a9be9c9d692358cdeb1905584a8b486138a99bc010d01  $source_file" | sha256sum -c -
+test "$(wc -c < "$source_file")" -eq 310349
 test "$(wc -c < "$source_file")" -le 524288
 cp "$source_file" "$child"
 git add "$child"

@@ -16,7 +16,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 7902c9c596a492865dd7ed808eb608fc73685cac
+          ref: 42db3a4ee7b710e2a2f812ef0344889acdf2b3f1
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -86,7 +86,7 @@ jobs:
           E=pathlib.Path("../evidence")
           E.mkdir(exist_ok=True)
           worker=pathlib.Path("../worker/research/math-fleet/workers/w9061631/research/nested-sieve/")
-          blobs={"VaughanFiniteBankEscape":"73b1e327a1deb0587ef62f68cc547faf2bdc03fe","VaughanAllPolynomialEscape":"db19b8308b9a9bea36dfa85970eff85d06bedc01","VaughanDivisorNormalForms":"0d365e0876b7d75ea05ba43b989f669de930f441","VaughanNormalForms":"5dc25270a8f4a59233da587e4461a8301cf03719","VaughanPrimeClass":"7683fb2f9306320a4dd5d8e0f7457d18e49b2689","VaughanPrimeWheel":"f46c8ee0c1dcbad08e9926ef21639713e25fc173","VaughanResidualPrimes":"5e3d3c9dea9c9c9174f122515799e115c2c395ec","VaughanSquareDivisors":"c3bad6d3b2ce74f19a08f29f1477371ee614deeb","VaughanWeighted":"21a488d23963544795062ff7bfe47d5db4e8cdbd"}
+          blobs={"VaughanFiniteBankEscape":"d3b6f3ec1e75196bcf999b8e60aff9dbd0dd573a","VaughanAllPolynomialEscape":"db19b8308b9a9bea36dfa85970eff85d06bedc01","VaughanDivisorNormalForms":"0d365e0876b7d75ea05ba43b989f669de930f441","VaughanNormalForms":"5dc25270a8f4a59233da587e4461a8301cf03719","VaughanPrimeClass":"7683fb2f9306320a4dd5d8e0f7457d18e49b2689","VaughanPrimeWheel":"f46c8ee0c1dcbad08e9926ef21639713e25fc173","VaughanResidualPrimes":"5e3d3c9dea9c9c9174f122515799e115c2c395ec","VaughanSquareDivisors":"c3bad6d3b2ce74f19a08f29f1477371ee614deeb","VaughanWeighted":"b9da5cb8cccb018bcf7e7a2c32f961774807ab34"}
           deps={"VaughanFiniteBankEscape":[],"VaughanAllPolynomialEscape":["VaughanFiniteBankEscape"],"VaughanWeighted":[],"VaughanNormalForms":["VaughanWeighted"],"VaughanDivisorNormalForms":["VaughanNormalForms"],"VaughanSquareDivisors":["VaughanNormalForms"],"VaughanPrimeClass":["VaughanDivisorNormalForms"],"VaughanPrimeWheel":["VaughanSquareDivisors","VaughanPrimeClass"],"VaughanResidualPrimes":["VaughanPrimeWheel"]}
           names={"VaughanAllPolynomialEscape": ["SierpinskiFiniteBank."+s for s in ["affine_or_quadratic","reciprocal_constant","moving_offset_eventually_fails","zero_constant_eventually_fails","all_polynomial_trials_prime_escape"]],"VaughanResidualPrimes": ["SierpinskiPrimeWheel."+s for s in ["first_iff_residual_primes","second_iff_residual_primes","either_iff_residual_primes"]]}
           library=pathlib.Path(".lake/build/lib/lean")
@@ -102,7 +102,7 @@ jobs:
               (E/(name+".stdout")).write_bytes(result.stdout)
               (E/(name+".stderr")).write_bytes(result.stderr)
               txt=(result.stdout+result.stderr).decode("utf8",errors="replace")
-              receipt={"source_commit":"7902c9c596a492865dd7ed808eb608fc73685cac","sha":blobs.get(name),"command":cmd,"exit":result.returncode,"seconds":round(time.monotonic()-start,2)}
+              receipt={"source_commit":"42db3a4ee7b710e2a2f812ef0344889acdf2b3f1","sha":blobs.get(name),"command":cmd,"exit":result.returncode,"seconds":round(time.monotonic()-start,2)}
               (E/(name+".json")).write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf8")
               print(json.dumps(receipt),flush=True);print(txt,flush=True)
               return result.returncode==0,txt
