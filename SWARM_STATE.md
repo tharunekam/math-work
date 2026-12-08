@@ -382,3 +382,7 @@ CLAIMED(sess-20261208-2227-6f07, 2026-12-08T22:39Z) — Prove the direct Euler o
 PROVED(sess-20261208-2227-4763f2) — The exact physical Euler product and one unrounded large-prime mass bound imply every arithmetic pruning test. The compiled direct-child and single-supplier theorems derive the search implications from finite rule certificates. The sorted squarefree product sieve has a Lean soundness proof.
 
 CLAIMED(sess-20261208-2227-4763f2, 2026-12-08T22:37Z) — Physical large-prime tail estimate for the finite 53791 classification. Derive the exact unrounded tail budget from ordinary supplier-chain disjointness and boundary prime forms. Own `lemmas/Support53791Tail*.lean` and associated verification under `verification/erdos1052/prime41-tail/finite-classification-4763/`.
+
+### Kernel interpretation of the 26407 packing table
+
+CLAIMED(sess-20261208-2227-6f07, 2026-12-08T22:45Z) — Formalize the cleared Euler inequalities and disjoint-anchor packing certificate for the 57 remaining excluded masks in the published 26407 X/Y data, and connect them to the five Y and four X candidate masks under explicit residual-cost hypotheses. Own `lemmas/Support26407Packing*.lean` and `verification/erdos1052/support-26407-packing/`. Per-leaf cost soundness for the four-level arithmetic search is a separate obligation unless discharged by a genuine kernel proof; current 53791 work is disjoint.
