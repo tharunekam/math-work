@@ -25,7 +25,9 @@ def certify_blocks(data):
         if os.environ.get("GH_TOKEN"):
             persist(dest)
 
-def persist(path):
+def persist(path, folder="whole-shell-B16"):
+    if folder not in ("whole-shell-B16", "whole-shell-B32"):
+        raise ValueError("unknown shell")
     from base64 import b64encode
     from hashlib import sha1
     from urllib.error import HTTPError
@@ -33,7 +35,7 @@ def persist(path):
     from urllib.request import Request,urlopen
     from time import sleep
     branch="research/math-fleet/w47"
-    base="https://api.github.com/repos/tharunekam/math-work/contents/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-shell-B16/"
+    base="https://api.github.com/repos/tharunekam/math-work/contents/research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/"+folder+"/"
     headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
     url=base+path.name;buf=path.read_bytes()
     blob=sha1(b"blob "+str(len(buf)).encode()+b"\0"+buf).hexdigest()
@@ -60,9 +62,11 @@ def replay(data,directory):
     root=data["root"];m=int(root["m"]);k=int(root["k"]);power=2**root["a"]
     assert k*power+1==m and 0<k<power and k%2 and pow(root["w"],(m-1)//2,m)==m-1
     ds=[int(g["D"]) for g in data["groups"]]
-    assert len(ds)==len(set(ds))==650 and all(D%2==0 and D!=0 for D in ds)
+    dimensions = {16: (650, 16349), 32: (1433, 55279)}
+    expected_groups, expected_domain = dimensions[root["B"]]
+    assert len(ds)==len(set(ds))==expected_groups and all(D%2==0 and D!=0 for D in ds)
     hashes=[];checked=set();links=0
-    for path in sorted(directory.glob("shell-B16-block-*.json")):
+    for path in sorted(directory.glob(f"shell-B{root['B']}-block-*.json")):
         buf=path.read_bytes(); hashes.append([path.name,sha256(buf).hexdigest()])
         for row in json.loads(buf):
             idx=row["index"];cert=row["cert"];D=ds[idx];p=m*m-D
@@ -100,7 +104,7 @@ def replay(data,directory):
             assert p+f[s]+f[t]**2==n and (f[s]%2 or f[t]%2)
             witness[u]=(i,j,s,t,idx);remain.remove(u);count+=1
         assert count==data["groups"][idx]["count"]
-    assert not remain and len(domain)==len(witness)==16349
+    assert not remain and len(domain)==len(witness)==expected_domain
     h=sha256()
     for u in sorted(witness):h.update((",".join(map(str,(u,*witness[u])))+"\n").encode())
     return {"root":str(m),"given_offsets_inclusive":[2,str(2*m)],"entire_eligible_domain":len(domain),
