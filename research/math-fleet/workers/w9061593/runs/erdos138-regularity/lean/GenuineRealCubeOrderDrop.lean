@@ -32,7 +32,7 @@ theorem opposite_real_coefficients (g : G → ℝ) (χ : AddChar G ℂ) :
   rw [complex_conj_expect]
   apply Finset.expect_congr rfl
   intro x _
-  rw [AddChar.inv_apply_eq_conj, map_mul]
+  rw [AddChar.inv_apply, AddChar.map_neg_eq_conj, map_mul]
   simp
 
 /-- Pointwise all-frequency fourth moment, including the sharp half-Parseval bound
