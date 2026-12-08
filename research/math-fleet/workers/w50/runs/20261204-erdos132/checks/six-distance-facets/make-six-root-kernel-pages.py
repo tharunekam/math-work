@@ -72,12 +72,12 @@ result+=r'''
 theorem seven_from_six (r : Root) (hr : r∈allSix) {s : Nat} (under : s<4096)
     (erasures : ∀ i<6,∃ b∈allSix,∃ p∈orders,
       subSignature r.word i (projection s i)=permSignature b.word p) :
-    ∃ t∈r.lifts, t.star=s ∧
+    ∃ t∈r.lifts, t.star=s ∧ t.target<37 ∧
       Erdos132.PackedSubword.accepts 7 4 7 (target t.target).1 (extendedWord r.word s)
         (target t.target).2 t.sites t.colors=true := by
   obtain ⟨t,ht,hs⟩ := lift_from_erasures allSix orders headerMask allOrbit r
     (List.all_eq_true.mp allMask r hr) (List.all_eq_true.mp allCover r hr) under erasures
-  refine ⟨t,ht,hs,?_⟩
+  refine ⟨t,ht,hs,target_bound r target (List.all_eq_true.mp allLift r hr) ht,?_⟩
   rw [←hs]
   exact exact_lift r target (List.all_eq_true.mp allLift r hr) ht
 
