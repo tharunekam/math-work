@@ -1,8 +1,10 @@
-name: Check geometric impossibility of every fifth-distance extension of nine-site root 5523
+name: Check the canonical nine-point root exclusions for eleven sites
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
     paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core/nine-root-join-sources.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenNineRoots.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenRootExtension.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/ElevenRoot5523Star.lean
       - .github/workflows/w50-star-geometric-closure.yml
@@ -41,7 +43,18 @@ jobs:
         with:
           path: bridge
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/eleven-core
+      - name: Obtain exact external spectrum and reflected-colour modules
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          path: spectrum
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/nine-projective
       - name: Read the pinned formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -70,9 +83,35 @@ jobs:
           set -euo pipefail
           cd formal
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
-          for module in ElevenRootExtension ElevenRoot5523Star; do
-            cp "$GITHUB_WORKSPACE/bridge/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/$module.lean" "$packet/certificates/integration/$module.lean"
-          done
+          python - <<'PY'
+          import hashlib, json, shutil, subprocess
+          from pathlib import Path
+          root = Path('research/math-fleet/workers/w50/runs/20261204-erdos132/')
+          workspace = Path('..').resolve()
+          bridge = workspace / 'bridge' / root
+          proof = workspace / 'evidence' / root
+          spec = json.loads((bridge / 'certificates/eleven-core/nine-root-join-sources.json').read_text())
+          target = proof / 'certificates/integration'
+          checked_dirs = {'finite', 'incidence', 'diameter', 'lines', 'rings', 'certificates/integration'}
+          sources = {}
+          for folder,key,commit in [('evidence','original',spec['base']),('spectrum','external',spec['peer'])]:
+              repo = workspace / folder
+              assert subprocess.check_output(['git','rev-parse','HEAD'], cwd=repo,text=True).strip() == commit
+              for name,relative in spec[key].items():
+                  path = repo / root / relative
+                  sources[name] = [commit,relative,hashlib.sha256(path.read_bytes()).hexdigest()]
+                  if key=='original' and str(Path(relative).parent) in checked_dirs:
+                      continue
+                  out = target/(name+'.lean')
+                  if out.exists() and out.read_bytes()!=path.read_bytes():
+                      raise RuntimeError(f'conflicting canonical source for {name}')
+                  shutil.copyfile(path,out)
+          for name in spec['own']:
+              path = bridge / 'certificates/integration' / (name+'.lean')
+              sources[name] = [subprocess.check_output(['git','rev-parse','HEAD'],cwd=workspace/'bridge',text=True).strip(),str(path.relative_to(bridge)),hashlib.sha256(path.read_bytes()).hexdigest()]
+              shutil.copyfile(path,target/path.name)
+          (workspace/'source-digests.json').write_text(json.dumps(sources,indent=2)+'\n')
+          PY
           git -C ../bridge rev-parse HEAD
           git -C ../evidence rev-parse HEAD
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
@@ -81,12 +120,13 @@ jobs:
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
           python "$packet/certificates/eleven-core/check_single_star.py" "$packet/certificates/models.tsv" "$packet/certificates/eleven-core/5523-one-fresh-distance-certificate.json" --lean-output "$packet/certificates/integration"
           python "$packet/certificates/eleven-core/generate_star_geometric_leaves.py" "$packet/certificates/eleven-core/5523-one-fresh-distance-certificate.json" "$packet/certificates/integration"
-          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --target ElevenRootExtension --target ElevenRoot5523Star | tee "$GITHUB_WORKSPACE/assembly.log"
+          python "$packet/certificates/assemble_nine_ten.py" "$packet/certificates/nine-ten-checked-release.json" "$RUNNER_TEMP/nine-ten" "$packet" --target Eleven5521Circumcenters --target ElevenNineCircumradius --target ElevenRoot5524Spokes --target ElevenRoot5521Spokes --target ElevenRoot5522Chart --target ElevenRoot5523Star --target ElevenNineRoots | tee "$GITHUB_WORKSPACE/assembly.log"
           mkdir "$GITHUB_WORKSPACE/verified"
-          for mod in ElevenRootExtension ElevenRoot5523Star; do
+          for mod in ElevenNineRoots ElevenRootExtension ElevenRoot5523Star ElevenRoot5524Spokes ElevenRoot5521Spokes ElevenRoot5522Chart ElevenNineSpokeFrequency ElevenNineFrequencyJoin; do
             cp "$RUNNER_TEMP/nine-ten/$mod."* "$GITHUB_WORKSPACE/verified/"
           done
-          grep -F "'Erdos132.ElevenRootExtension.excluded_5523' depends on axioms:" "$RUNNER_TEMP/nine-ten/ElevenRoot5523Star.log"
+          grep -F "'Erdos132.ElevenNineRoots.all_nine' depends on axioms:" "$RUNNER_TEMP/nine-ten/ElevenNineRoots.log"
+          cp "$GITHUB_WORKSPACE/source-digests.json" "$GITHUB_WORKSPACE/verified/"
           git -C ../bridge rev-parse HEAD > "$GITHUB_WORKSPACE/verified/bridge-commit.txt"
           cp "$RUNNER_TEMP/nine-ten/StarPhysicalComplete."* "$RUNNER_TEMP/nine-ten/PhysicalStarRules."* "$RUNNER_TEMP/nine-ten/StarRoot5523."* "$GITHUB_WORKSPACE/verified/"
           cp "$packet/certificates/nine-ten-checked-release.json" "$GITHUB_WORKSPACE/verified/"
@@ -95,6 +135,6 @@ jobs:
           git -C ../evidence rev-parse HEAD > "$GITHUB_WORKSPACE/verified/worker-source.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w50-star-geometric-closure
+          name: w50-nine-root-canonical-exclusions
           path: verified
           if-no-files-found: error
