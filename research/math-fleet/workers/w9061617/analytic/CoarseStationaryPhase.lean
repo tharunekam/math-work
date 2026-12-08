@@ -62,9 +62,11 @@ theorem quadratic_cubic_error (f : ℝ → ℝ) {z x r M : ℝ} (hr : 0 ≤ r) (
   have dist : |x-z| ≤ r := abs_le.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩
   have m := mul_le_mul (third w (sub hw')) (pow_le_pow_left₀ (abs_nonneg _) dist 3)
     (by positivity) hM
-  rw [rem]
-  convert (div_le_div_of_nonneg_right m (by norm_num : (0:ℝ) ≤ 6)) using 1 <;>
-    norm_num [abs_div,abs_mul,abs_pow,Nat.factorial]
+  calc
+    _ = |iteratedDeriv 3 f w|*|x-z|^3/6 := by
+      rw [rem]
+      norm_num [abs_div,abs_mul,abs_pow,Nat.factorial]
+    _ ≤ _ := div_le_div_of_nonneg_right m (by norm_num)
 
 theorem local_quadratic_integral (f : ℝ → ℝ) {U z r M : ℝ}
     (hU : 0 ≤ U) (hr : 0 ≤ r) (hM : 0 ≤ M)

@@ -23,11 +23,14 @@ theorem dualWeight_hasDerivAt (m : ℕ) (p q : ℝ) {a v : ℝ} (ha : 0 ≤ a) (
     have linear : HasDerivAt (fun w : ℝ ↦ 4+a*w) a v := by
       simpa using ((hasDerivAt_id v).const_mul a).const_add 4
     have pow2 := linear.rpow_const (p := -q) (Or.inl hs.ne')
-    convert pow1.mul pow2 using 1 <;>
-      simp only [dualWeight, show -(p+1) = -p-1 by ring, show -(q+1) = -q-1 by ring] <;> ring
+    apply (pow1.mul pow2).congr_deriv
+    simp only [dualWeight, show -(p+1) = -p-1 by ring, show -(q+1) = -q-1 by ring]
+    ring
   | succ m ih =>
     have d := ((ih (p+1) q).const_mul p).add ((ih p (q+1)).const_mul (a*q))
-    convert d using 1 <;> simp only [dualWeight] <;> ring
+    apply d.congr_deriv
+    simp only [dualWeight]
+    ring
 
 theorem curvature_weight {h v : ℝ} (hv : 0<v) :
     1/(v^2*Real.sqrt (h^2+4/v)) = dualWeight 0 (3/2) (1/2) (h^2) v := by

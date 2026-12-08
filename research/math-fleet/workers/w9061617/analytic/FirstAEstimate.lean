@@ -41,8 +41,9 @@ theorem log_dyadic_one_sixth {P a b : ℕ} (hP : 1 ≤ P) (ha : P ≤ a) (hb : b
   have pp : 0 < (P:ℝ) := by linarith
   have t1 : 1 ≤ t := by
     by_contra! hl
-    have hpow := pow_lt_pow_left₀ ht.le hl (by decide : 3 ≠ 0)
-    nlinarith [sq_nonneg ((P:ℝ)-1)]
+    have cube := mul_pos (sub_pos.mpr hl) (show 0 < t^2+t+1 by positivity)
+    have square := mul_nonneg (sub_nonneg.mpr p1) (show 0 ≤ (P:ℝ)+1 by positivity)
+    nlinarith
   by_cases big : (P:ℝ) ≤ t
   · have card : ((Icc a b).card:ℝ) ≤ 2*(P:ℝ) := by
       exact_mod_cast (show (Icc a b).card ≤ 2*P by rw [Nat.card_Icc]; omega)
@@ -88,7 +89,7 @@ theorem log_dyadic_one_sixth {P a b : ℕ} (hP : 1 ≤ P) (ha : P ≤ a) (hb : b
     (show 0 ≤ 56*t by positivity) corr
   calc
     _ ≤ 2*(P:ℝ)*(2*(P:ℝ)/(H:ℝ)+56*t) := raw
-    _ ≤ 2*(P:ℝ)*(2*t+56*t) := mul_le_mul_of_nonneg_left (add_le_add_right inv _) (by positivity)
+    _ ≤ 2*(P:ℝ)*(2*t+56*t) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     _ = _ := by ring
 
 #print axioms log_dyadic_one_sixth

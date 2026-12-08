@@ -48,18 +48,19 @@ theorem shiftedLog_hasDerivAt {h x : ℝ} (hh : 0<h) (hx : 0<x) :
   have hxh : 0 < x+h := by positivity
   have d := (Real.hasDerivAt_log hxh.ne').comp x ((hasDerivAt_id x).add_const h)
   have base := ((Real.hasDerivAt_log hx.ne').sub d).div_const h
-  convert base using 1 <;> simp [shiftedLog, Function.comp_def] <;>
-    field_simp [hh.ne',hx.ne',hxh.ne'] <;> ring
+  apply base.congr_deriv
+  field_simp [hh.ne',hx.ne',hxh.ne'] <;> ring
 
 theorem stationaryX_hasDerivAt {h v : ℝ} (hv : 0<v) :
     HasDerivAt (stationaryX h) (-1/(v^2*Real.sqrt (h^2+4/v))) v := by
   have hd : 0 < h^2+4/v := by positivity
   have inside : HasDerivAt (fun w : ℝ ↦ h^2+4/w) (-4/v^2) v := by
-    convert (((hasDerivAt_const v (4:ℝ)).div (hasDerivAt_id v) hv.ne').const_add (h^2)) using 1 <;>
-      simp [id_eq] <;> ring
+    apply (((hasDerivAt_const v (4:ℝ)).div (hasDerivAt_id v) hv.ne').const_add (h^2)).congr_deriv
+    change (0*v-4*1)/v^2 = -4/v^2
+    ring
   have base := ((inside.sqrt hd.ne').sub_const h).div_const 2
-  convert base using 1 <;> simp [stationaryX] <;>
-    field_simp [hv.ne',(Real.sqrt_pos.2 hd).ne'] <;> ring
+  apply base.congr_deriv
+  field_simp [hv.ne',(Real.sqrt_pos.2 hd).ne'] <;> ring
 
 theorem shiftedLegendre_hasDerivAt {h v : ℝ} (hh : 0<h) (hv : 0<v) :
     HasDerivAt (shiftedLegendre h) (-stationaryX h v) v := by
@@ -70,7 +71,9 @@ theorem shiftedLegendre_hasDerivAt {h v : ℝ} (hh : 0<h) (hv : 0<v) :
     field_simp [hv.ne']
   rw [denom] at derivative
   have base := derivative.sub ((hasDerivAt_id v).mul hs)
-  convert base using 1 <;> simp [shiftedLegendre, Function.comp_def] <;> ring
+  apply base.congr_deriv
+  try simp only [id_eq]
+  ring
 
 theorem shiftedLegendre_curvature {h v : ℝ} (hh : 0<h) (hv : 0<v) :
     HasDerivAt (deriv (shiftedLegendre h)) (1/(v^2*Real.sqrt (h^2+4/v))) v := by
@@ -78,7 +81,7 @@ theorem shiftedLegendre_curvature {h v : ℝ} (hh : 0<h) (hv : 0<v) :
     filter_upwards [Ioi_mem_nhds hv] with w hw
     exact (shiftedLegendre_hasDerivAt hh hw).deriv
   have result := (stationaryX_hasDerivAt (h:=h) hv).neg.congr_of_eventuallyEq same
-  convert result using 1 <;> ring
+  exact result.congr_deriv (by ring)
 
 #print axioms shiftedLegendre_curvature
 end Fleet687.ClassicalPairs
