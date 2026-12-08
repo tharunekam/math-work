@@ -9,6 +9,7 @@ result="$PWD/result"
 contract="$PWD/harness/research/math-fleet/workers/w9061608/checker/inputs.json"
 module=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["target_module"])' "$contract")
 file=$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["proof"])' "$contract")
+if [[ "${1:-}" == warm ]]; then
 cd "$formal"
 # Prime only the accepted ancestor chain on the pinned formal project.
 mkdir -p OMAReductions
@@ -23,6 +24,9 @@ PY
 lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" > "$result/stage.log" 2>&1
 lake build "$module" > "$result/prerequisite-build.log" 2>&1 || { tail -100 "$result/prerequisite-build.log"; exit 2; }
 lean --version > "$result/lean-version.txt"
+exit 0
+fi
+[[ "${1:-}" == verify ]]
 cd "$canonical"
 git diff --exit-code HEAD
 git rev-parse HEAD > "$result/checked-commit.txt"

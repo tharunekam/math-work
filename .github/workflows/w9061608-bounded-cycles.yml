@@ -1,7 +1,7 @@
-name: Check the Erdős 64 two-defect proof against its canonical reduction
+name: Check the optimized Erdős 64 two-defect proof
 on:
   push:
-    branches: [research/math-fleet/w9061608]
+    branches: [research/w9061608-stock-window-pruned-20261208]
     paths:
       - '.github/workflows/w9061608-bounded-cycles.yml'
       - 'research/math-fleet/workers/w9061608/checker/**'
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 3dca1465e820a146108572bfeefdb18ebc642469
+          ref: 688c48fe95ba7b37479061ef2a411c9549fb66c4
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -57,11 +57,17 @@ jobs:
           $env:CHERE_INVOKING = '1'
           & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils; /usr/bin/python3 --version'
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Build the canonical prerequisites and run the stock proof checker
+      - name: Build the five canonical graph prerequisites
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
-          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/checker/check.sh
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/checker/check.sh warm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Check the optimized graph submission with the official verifier
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061608/checker/check.sh verify
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
