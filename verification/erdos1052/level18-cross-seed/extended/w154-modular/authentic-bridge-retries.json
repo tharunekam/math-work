@@ -1,0 +1,71 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "canonical_lean": "4.33.1 @ 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "scope": "Compilation attempts of a direct conversion from the real 833-certificate finite proof predicate to Nat.Prime via the pinned Mathlib theorem. No acceptance is claimed on resource termination.",
+  "archive_commit_markers": {
+    "mathlib4@0df444a360eaa60ab8c11dca51a86af692955474": 512
+  },
+  "archive_binding_schema": "SHA256 of UTF-8 JSON map Module:[archive_name,sha256], keys sorted, no spaces",
+  "archive_bindings_sha256": "7c48560cba4a260c1265bc2e1381f30c8d4e27e4274b56f0db8f2e00a4791b84",
+  "archive_count": 512,
+  "extraction": {
+    "archive_count": 512,
+    "exit": 0,
+    "seconds": 34.47636290100036,
+    "stdout": "",
+    "stderr": ""
+  },
+  "runs": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "MathlibOrdinaryBridge.olean",
+        "MathlibOrdinaryBridge.lean"
+      ],
+      "source_sha256": "841d5e9f2ea76d2b2fd8b5b4ab3d6eec30dc4e9c74e164a4a997057333bcc95a",
+      "duration_seconds": 78.00069477000034,
+      "exit": 137,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "MathlibOrdinaryBridge.olean",
+        "MathlibOrdinaryBridge.lean"
+      ],
+      "source_sha256": "841d5e9f2ea76d2b2fd8b5b4ab3d6eec30dc4e9c74e164a4a997057333bcc95a",
+      "duration_seconds": 22.198699717000636,
+      "exit": -9,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ModernMathlibOrdinaryBridge.olean",
+        "ModernMathlibOrdinaryBridge.lean"
+      ],
+      "source_sha256": "fbd2ddf12e6f2fe5eb761d745257a6e328a52d41c45414ef27427d8f5d5236e1",
+      "duration_seconds": 23.495359903999997,
+      "exit": -9,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "modern_source": "module\nprelude\npublic import Mathlib.Data.Nat.Prime.Defs\npublic import Extended53RoutePrimeSupport\n\n/-! Transport the kernel-certified divisor condition to Mathlib's natural-number primality. -/\nnamespace Level18MathlibBridge\n\n/-- Convert the divisor certificate of an ordinary path vertex into the exact W154 hypothesis. -/\npublic theorem ordinary {p : Nat} (hp : Extended53RoutePrimeSupport.Ordinary p) :\n    Nat.Prime p \u2227 p \u2260 2 \u2227 p \u2260 53 :=\n  \u27e8Nat.prime_def.mpr hp.1, hp.2\u27e9\n\nend Level18MathlibBridge\n"
+}

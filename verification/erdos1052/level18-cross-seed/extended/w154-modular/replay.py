@@ -20,10 +20,24 @@ W154 = {
 NAMES = [
     "Level18W154Bindings.equations", "Level18W154Bindings.laws", "Level18MathlibBridge.ordinary",
     "Level18AllUnitaryExclusions.exclusions", "Level18AllUnitaryExclusions.forbidden",
+    "Level18AllUnitaryExclusions.original_exclusions",
 ]
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def register_libraries(formal):
+    """Register staged OMA libraries in this disposable Formal Conjectures checkout."""
+    import tomllib
+    config = formal / "lakefile.toml"
+    data = tomllib.loads(config.read_text())
+    existing = {item["name"] for item in data.get("lean_lib", [])}
+    with config.open("a") as file:
+        for name in ["OMAStatements", "OMAReductions"]:
+            (formal / name).mkdir(exist_ok=True)
+            if name not in existing:
+                file.write(f'\n[[lean_lib]]\nname = "{name}"\nglobs = ["{name}.+"]\n'
+                           'leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -53,6 +67,7 @@ def main():
         raise ValueError("The Formal Conjectures or Mathlib revision differs from the registered toolchain")
     if LEAN not in run(["lean", "--version"], formal):
         raise ValueError("The Lean release differs from the registered toolchain")
+    register_libraries(formal)
     run(["lean", "--run", str(canonical/"tools/oma_stage.lean"), str(canonical),
          CANONICAL_MODULE, "--git"], formal)
     run(["lake", "build", CANONICAL_MODULE], formal)

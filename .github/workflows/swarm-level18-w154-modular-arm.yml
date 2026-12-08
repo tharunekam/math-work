@@ -1,0 +1,87 @@
+name: Check the compact 263-case unitary proof on native ARM64
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/swarm-level18-w154-modular-arm.yml'
+      - 'verification/erdos1052/level18-cross-seed/extended/w154-modular/*.lean'
+      - 'verification/erdos1052/level18-cross-seed/extended/w154-modular/replay.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    env:
+      CANONICAL: ccc9c7a6cbfcce8d39521068a2d19fa2ecb7dbff
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            research/math-fleet/workers/w154/valuation53
+            verification/erdos1052/level18-cross-seed
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma_stage.lean
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052*.lean
+            /statements/Erdos1052.erdos_1052*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned ARM64 Lean release and its Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../checker rev-parse HEAD)" = "$CANONICAL"
+          test "$(jq -r .meta.upstreamCommit ../checker/data/catalog.json)" = "$FORMAL"
+          test "$(uname -m)" = aarch64
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          pkg=lean-4.33.1-linux_aarch64
+          curl --fail --location --show-error --silent --retry 3 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$pkg.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/$pkg/bin:$PATH"
+          echo "$RUNNER_TEMP/$pkg/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F "$LEAN_COMMIT" ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Verify the compact theorem on the canonical W154 declarations
+        run: |
+          set -euo pipefail
+          base=evidence/verification/erdos1052/level18-cross-seed/extended
+          python3 -I -u "$base/w154-modular/replay.py" \
+            --evidence evidence --formal formal --canonical checker \
+            --prime-replay "$base/ordinary/replay.py" --stage stage \
+            --receipt results/compact-w154.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: compact-level18-arm-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            stage/replay.json
+            stage/OrdinaryAudit.lean
+            stage/Level18AllAudit.lean
+          if-no-files-found: warn
