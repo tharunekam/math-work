@@ -1,6 +1,6 @@
 'use strict';
 function compareComplete(wide, cone, extra) {
-  if(wide.width!==160 || cone.width!==100 || wide.time!==2**37 || cone.time!==wide.time) throw Error('unexpected archive');
+  if(wide.width!==160 || cone.width!==100 || ![2**37,2**38].includes(wide.time) || cone.time!==wide.time) throw Error('unexpected archive');
   const mask=(1n<<100n)-1n, rows=new Map(wide.samples.map(row=>[row.time,row]));
   const checked=new Set();
   function compare(time,bits) {
@@ -26,7 +26,7 @@ function compareComplete(wide, cone, extra) {
     }
     compare(s.time,x);
   }
-  if(checked.size!==rows.size || rows.size!==143 || cone.samples.length!==125) throw Error('coverage');
+  if(checked.size!==rows.size || rows.size!==(wide.time===2**37?143:178) || cone.samples.length!==(wide.time===2**37?125:160)) throw Error('coverage');
   function nextGate(x) {
     for(let t=0;t<4;t++) x^=(x<<1n)|(x<<2n);
     for(let j=0;j<50;j++) {
@@ -37,7 +37,7 @@ function compareComplete(wide, cone, extra) {
   }
   for(const ss of [wide.samples,cone.samples])
     if(nextGate(BigInt('0x'+ss.find(s=>s.time===2**37).state))!==48) throw Error('endpoint plus four');
-  return {width:100,ticks:2**37,ordinary_snapshots:cone.samples.length,independent_checkpoint_snapshots:checked.size-cone.samples.length,all_snapshots:checked.size,first_failed_test_at_endpoint_plus_four:48};
+  return {width:100,ticks:wide.time,ordinary_snapshots:cone.samples.length,independent_checkpoint_snapshots:checked.size-cone.samples.length,all_snapshots:checked.size,first_failed_test_at_endpoint_plus_four:48};
 }
 if(typeof module!=='undefined'&&require.main===module){
   const fs=require('node:fs'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
