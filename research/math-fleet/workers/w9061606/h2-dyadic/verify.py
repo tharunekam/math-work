@@ -29,6 +29,21 @@ def inspect(marks):
             assert all(abs(rows[x]-len(E))<=D for x in E if x<=limit)
             assert abs(S-len(E)*W) <= D*small + len(G)*(W-small)
             checks += 1
+    D = []
+    P = 0
+    for k in range(9):
+        N = 4**k
+        F = sum(x<=N for x in marks)
+        S = sum(isqrt(N//base) for i,base in b.items() if i<=N)
+        current = sum((2**t)*sum(x<=4**(k-t) for x in marks) for t in range(k+1))
+        W = sum(isqrt(N//x) for x in marks if x<=N)
+        assert W <= current <= 2*W
+        assert not D or current == 2*D[-1]+F
+        D.append(current)
+        P = 4*P+S
+        following = 2*current+sum(x<=4*N for x in marks)
+        assert current**2+(4*k+12)*2**k <= 8*P+16*N
+        assert 4*P <= following**2
     return checks
 
 
@@ -40,4 +55,4 @@ if __name__ == '__main__':
             count += 1
             checks += r
     print(json.dumps({'ground_set':[1,14], 'rulers':count, 'horizons':[1,16],
-        'localized_checks':checks, 'all_exact_integer_checks_passed':True},indent=2))
+        'localized_checks':checks,'dyadic_scales_checked':9*count,'largest_geometric_horizon':4**8, 'all_exact_integer_checks_passed':True},indent=2))
