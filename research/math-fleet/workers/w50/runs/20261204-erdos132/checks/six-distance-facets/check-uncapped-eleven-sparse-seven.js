@@ -1,5 +1,5 @@
 'use strict';
-function anchoredStarTables(five,six,seven) {
+function anchoredStarTables(five,six,seven,fiveSiteHueLimit=5) {
   function perms(A){
     if(!A.length)return [[]];return A.flatMap((x,i)=>perms(A.filter((_,j)=>i!==j)).map(s=>[x,...s]));}
   const ix=(n,i,j)=>{if(i>j)[i,j]=[j,i];return i*(2*n-1-i)/2+j-i-1;};
@@ -15,7 +15,7 @@ function anchoredStarTables(five,six,seven) {
     const tests=[];for(let m=0;m<128;m++){const vs=[0,1,2,3,4,5,6].filter(i=>(m>>i)&1);
       if(vs.length<4||vs.length>6)continue;
       const base=codec(induce(w,7,vs));
-      tests.push({vs,...base,ub:vs.length===4?5:4,dict:tables[vs.length+1]});}
+      tests.push({vs,...base,ub:vs.length===4?fiveSiteHueLimit:4,dict:tables[vs.length+1]});}
     tests.sort((a,b)=>a.vs.length-b.vs.length);
     let hits=[],kroot=Math.max(...w)+1,star=Array(7).fill(0);
     for(let raw=0;raw<78125;raw++){let u=raw;for(let i=0;i<7;i++){star[i]=u%5;u=Math.floor(u/5);}
