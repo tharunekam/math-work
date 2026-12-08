@@ -1,0 +1,76 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "Six verified declarations establish the two degree-uniform Bernoulli estimates, true integer and real cyclotomic evaluation bounds, the discrete dyadic gap under a strict Euler improvement and its specialization for odd divisor indices up to 1000.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Pinned Mathlib, the stated Lean version, and the local Lean source imports listed below",
+  "git_blob": "8bad300022b3738a7edf05c69dcca4c9eba69211",
+  "sha256": "5b0b56e34614052d9306dfde88c2dbbd64de53a8a4dbe7be081cbf23c10d7ac7",
+  "bytes": 5724,
+  "audit_source": "import SplitForestCyclotomicCoefficient\n#print axioms Erdos1052.SplitForestDyadic.coefficientPowers\n#print axioms Erdos1052.SplitForestDyadic.degreeBoundedPowers\n#print axioms Erdos1052.SplitForestDyadic.cyclotomicCoefficientLower\n#print axioms Erdos1052.SplitForestDyadic.cyclotomicCoefficientBounds\n#print axioms Erdos1052.SplitForestDyadic.actualCyclotomicGap\n#print axioms Erdos1052.SplitForestDyadic.oddDivisorSectorGap\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.09
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-math-1409/SplitForestCyclotomicCoefficient.olean",
+        "SplitForestCyclotomicCoefficient.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1490.051
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestCyclotomicCoefficient"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestCyclotomicCoefficient\n",
+      "stderr": "",
+      "seconds": 527.388
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestCyclotomicCoefficientAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-math-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.coefficientPowers' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.degreeBoundedPowers' depends on axioms: [propext, Quot.sound]\n'Erdos1052.SplitForestDyadic.cyclotomicCoefficientLower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.cyclotomicCoefficientBounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.actualCyclotomicGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.oddDivisorSectorGap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 753.309
+    }
+  ],
+  "source_imports": {
+    "SplitForestSectorDiscreteness": "c439f51c9512d12477574680c0526ce6a41277a0"
+  },
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "verified_at": "2026-12-08T16:43:44.672192+00:00",
+  "source_commit": "205eedaa3cec7e177c4e9fd50b1a3e8608f07f64"
+}
