@@ -38,7 +38,7 @@ theorem exclude : RootExcluded 8 (word 8 (5517:Id)) := by
   classical
   have norm := Erdos132.FieldReparam.Gram.physical_5517 x (fun k=>(R k.val)^2)
     ctx.square_injective ctx.square_positive old
-  obtain ⟨s,t,sp,ch,ext,inj,rec⟩ := Erdos132.ElevenOutsideWords.measured
+  obtain ⟨s,t,sp,ch,ext,inj,rec,_⟩ := Erdos132.ElevenOutsideWords.measured
     (m:=r5517_0) ctx model_5517_0 (by decide) (by decide) norm
   let O := A\physicalCore 8 x
   let w := physicalWord r5517_0 s t x

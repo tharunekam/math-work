@@ -21,7 +21,8 @@ theorem measured {A : Finset Plane} {x : ℕ→Plane} {R : ℕ→ℝ}
     ∃ s t : ℝ, 0<s ∧ Chart m s t x ∧
       (∀p∈A\physicalCore m.n x,Exterior m s t ((R 4)^2/s) x p) ∧
       Set.InjOn (physicalWord m s t x) (↑(A\physicalCore m.n x) : Set Plane) ∧
-      (∀p∈A\physicalCore m.n x,InMeasuredGroup m s t ((R 4)^2/s) x p) := by
+      (∀p∈A\physicalCore m.n x,InMeasuredGroup m s t ((R 4)^2/s) x p) ∧
+      (∀ i : Fin 4, (R i.val)^2=s*eval (m.palette.getD i.val Erdos132.FieldSpoke.zero) t) := by
   classical
   obtain ⟨s,t,sp,root,real,scale⟩ := norm
   obtain ⟨fieldOK,_,_,irr,_,special,cover,bind⟩ := reg
@@ -74,7 +75,7 @@ theorem measured {A : Finset Plane} {x : ℕ→Plane} {R : ℕ→ℝ}
         apply (values _).mpr
         exact ⟨⟨k,by omega⟩,by simp only [length,sqDist,ds]⟩
   exact ⟨s,t,sp,ch,exterior,word_injective_from_certificate sites sp ch plen exterior size cover bind,
-    fun p hp=>every_exterior_recognized sp ch (exterior p hp) ctx.distinct special cover bind⟩
+    (fun p hp=>every_exterior_recognized sp ch (exterior p hp) ctx.distinct special cover bind),scale⟩
 
 end Erdos132.ElevenOutsideWords
 #print axioms Erdos132.ElevenOutsideWords.measured
