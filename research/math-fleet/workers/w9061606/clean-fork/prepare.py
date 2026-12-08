@@ -39,7 +39,9 @@ def verify_tree(pins):
         raw = (repo / path).read_bytes()
         (result / Path(path).name).write_bytes(raw)
         material[path] = {"blob": expected, "sha256": sha256(raw).hexdigest(), "bytes": len(raw)}
-    assert (repo / proof).read_bytes() == (loader["HARNESS"] / loader["WORKER"] / proof).read_bytes()
+    worker_source = pins.get("worker_source", proof)
+    assert worker_source in (proof, "verification/warning-free/" + proof)
+    assert (repo / proof).read_bytes() == (loader["HARNESS"] / loader["WORKER"] / worker_source).read_bytes()
     loader["save"]("clean-tree.json", dict(pins, worker_commit=os.environ["GITHUB_SHA"],
                                          files=material, delta=delta, parents=parents))
 
