@@ -58,9 +58,7 @@ theorem of_congruence {n r s t : ℕ} (hr : 0<r) (hs : 0<s) (ht : 0<t)
 
 private theorem zero_iff {q n r s : ℕ} :
     q∣r*n+s ↔ (r:ZMod q)*n+s=0 := by
-  rw [←ZMod.natCast_eq_zero_iff]
-  push_cast
-  rfl
+  simpa only [Nat.cast_add,Nat.cast_mul] using (ZMod.natCast_eq_zero_iff (r*n+s) q).symm
 
 /-- A single n cannot satisfy two different reduced slopes with small
 cross-products modulo the same q. This argument also works for composite q. -/
@@ -79,10 +77,7 @@ theorem unique_small_slope {n q r s u v : ℕ}
   have du : u∣r := huv.dvd_of_dvd_mul_left (by rw [←eqn]; exact dvd_mul_left _ _)
   have same : r=u := Nat.dvd_antisymm dr du
   subst u
-  refine ⟨rfl,?_⟩
-  exact Nat.le_antisymm
-    (Nat.le_of_mul_le_mul_left (by simpa only [Nat.mul_comm r s,Nat.mul_comm r v] using eqn.le) hr)
-    (Nat.le_of_mul_le_mul_left (by simpa only [Nat.mul_comm r s,Nat.mul_comm r v] using eqn.ge) hr)
+  exact ⟨rfl,Nat.eq_of_mul_eq_mul_right hr eqn⟩
 
 /-- Every displayed reduced slope at a prime has a residue representative. -/
 theorem slope_exists {q r s : ℕ} [Fact q.Prime] (hr : 0<r) (small : r<q) :
