@@ -30,7 +30,7 @@ theorem transport {left right : List Nat} (equivalent : Equivalent 12 left right
     invFun := fun v => ⟨g v.val,gb v⟩
     left_inv := fun v => Fin.ext (gf v.val)
     right_inv := fun v => Fin.ext (fg v.val) }
-  have image_eq {m n : Nat} (agree : matches f m n) :
+  have image_eq {m n : Nat} (agree : sameIncidence f m n) :
       (decode m).map e.toEmbedding = decode n := by
     ext y
     obtain ⟨x,rfl⟩ := e.surjective y

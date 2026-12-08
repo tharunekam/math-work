@@ -34,7 +34,12 @@ theorem withFresh_spec (width size : Nat) (chosen : List Site) (x : Nat) :
   rw [withFresh,Nat.testBit_or,Bool.or_eq_true_iff,old_spec,Nat.testBit_shiftLeft,
     Bool.and_eq_true_iff,Nat.testBit_two_pow_sub_one]
   simp only [decide_eq_true_eq]
-  omega
+  apply or_congr Iff.rfl
+  constructor
+  · rintro ⟨lo,hi⟩
+    exact ⟨lo,by omega⟩
+  · rintro ⟨lo,hi⟩
+    exact ⟨lo,by omega⟩
 
 /-- If the point bijection sends a new block to the prescribed representatives
 and initial interval of unused points, reconstruction gives exactly the census

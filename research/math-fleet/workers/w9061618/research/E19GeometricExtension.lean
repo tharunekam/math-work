@@ -59,7 +59,7 @@ theorem capture (rows : List Nat) (newMask width size minimum cost : Nat)
     · intro hx
       have hy := ((targetSpec x).mp hx).2
       omega
-  have newMatch : matches f newMask (withFresh width size chosen) := by
+  have newMatch : sameIncidence f newMask (withFresh width size chosen) := by
     intro x
     apply Bool.eq_iff_iff.mpr
     have geometric : newMask.testBit x = true ↔ ∃ z, newMask.testBit z = true ∧ f z = f x := by
@@ -71,7 +71,7 @@ theorem capture (rows : List Nat) (newMask width size minimum cost : Nat)
     rw [E19FreshMask.withFresh_spec,freshCount]
     exact geometric.trans ((transport (f x)).trans
       (or_congr (representatives (f x)).symm (targetSpec (f x))))
-  have oldMatch (m : Nat) (hm : m ∈ rows) : matches f m m := by
+  have oldMatch (m : Nat) (hm : m ∈ rows) : sameIncidence f m m := by
     obtain ⟨i,hi,rfl⟩ := List.getElem_of_mem hm
     intro x
     have invariant := (preserve i x).symm

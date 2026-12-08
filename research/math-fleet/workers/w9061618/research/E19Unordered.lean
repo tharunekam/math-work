@@ -3,19 +3,19 @@ import E19Transpose
 namespace E19Unordered
 open E19MaskKey E19Transpose
 
-def matches (f : Nat → Nat) (m n : Nat) := ∀ x, m.testBit x = n.testBit (f x)
+def sameIncidence (f : Nat → Nat) (m n : Nat) := ∀ x, m.testBit x = n.testBit (f x)
 
 def Equivalent (w : Nat) (left right : List Nat) : Prop :=
   ∃ f g : Nat → Nat, (∀ x, g (f x) = x) ∧ (∀ x, f (g x) = x) ∧
     (∀ x, w ≤ x → f x = x) ∧
-    (∀ m ∈ left, ∃ n ∈ right, matches f m n) ∧
-    (∀ n ∈ right, ∃ m ∈ left, matches f m n)
+    (∀ m ∈ left, ∃ n ∈ right, sameIncidence f m n) ∧
+    (∀ n ∈ right, ∃ m ∈ left, sameIncidence f m n)
 
 theorem trans {w : Nat} {a b c : List Nat} (ab : Equivalent w a b) (bc : Equivalent w b c) :
     Equivalent w a c := by
   obtain ⟨f,g,gf,fg,fixf,forward,backward⟩ := ab
   obtain ⟨u,v,vu,uv,fixu,next,prev⟩ := bc
-  have merge {i j k} (ij : matches f i j) (jk : matches u j k) : matches (u ∘ f) i k :=
+  have merge {i j k} (ij : sameIncidence f i j) (jk : sameIncidence u j k) : sameIncidence (u ∘ f) i k :=
     fun x => (ij x).trans (jk (f x))
   refine ⟨u ∘ f,g ∘ v,?_,?_,?_,?_,?_⟩
   · intro x; simp [Function.comp_apply,vu,gf]
@@ -42,7 +42,7 @@ theorem normalize (w : Nat) (original rows columns : List Nat) (row_order : orig
   let model := transpose rows.length columns
   have same : model.length = rows.length := by simp [model,transpose]
   have modelBound (i) (h : i < rows.length) : i < model.length := by simpa only [same] using h
-  have row (i) (hi : i < rows.length) : matches f rows[i] (model[i]'(modelBound i hi)) := by
+  have row (i) (hi : i < rows.length) : sameIncidence f rows[i] (model[i]'(modelBound i hi)) := by
     intro x
     have e := (inc i x)
     have hm : i < model.length := modelBound i hi
