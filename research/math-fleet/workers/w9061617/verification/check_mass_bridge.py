@@ -54,6 +54,7 @@ try:
         (formal / category).mkdir(exist_ok=True)
         with (formal / "lakefile.toml").open("a", encoding="utf-8") as f:
             f.write('\n[[lean_lib]]\nname = "' + category + '"\n')
+            f.write('globs = ["' + category + '.+"]\n')
             f.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
         for path in (upstream / directory).glob("*.lean"):
             stem = re.sub(r"[^A-Za-z0-9_]", "_", path.stem)
