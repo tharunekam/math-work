@@ -8,7 +8,11 @@ import shutil
 import subprocess
 import sys
 
-workspace, work, receipt = [Path(arg).resolve() for arg in sys.argv[1:]]
+workspace, work, receipt = [Path(arg).resolve() for arg in sys.argv[1:4]]
+scope=sys.argv[4] if len(sys.argv)>4 else "general"
+if scope not in {"general","preflight","cycle","twelve"}:
+    raise ValueError("unknown proof scope: "+scope)
+full=scope in {"general","twelve"}
 root = Path("research/math-fleet/workers/w50/runs/20261204-erdos132")
 own, evidence, peer = [workspace / k / root for k in ("own","evidence","peer")]
 work.mkdir(parents=True, exist_ok=True)
@@ -28,24 +32,28 @@ assert git(proj/".lake/packages/mathlib","rev-parse","HEAD") == "0df444a360eaa60
 statement = workspace/"upstream/statements/erdos-132.lean"
 assert git(workspace/"upstream","hash-object",str(statement)) == "dbd51d6176978b2a6a89be618e5deb0843295f57"
 sys.path[:0] = [str(evidence/"certificates"),str(evidence/"checks")]
-from assemble_nine_ten import main as assemble
-release=evidence/"certificates/nine-ten-checked-release.json"
-assert sha(release) == "e9004b9eb6299d1250ffefe9bd3955d204e9702eaee84a1d48868c706a33cf89"
-locations=assemble(release,work/"nine-ten",evidence)
-records=json.loads(release.read_text())["artifacts"]
-import importlib.util
-aggregate=evidence/"certificates/cocircular-two-thirds/aggregate"
-loader=importlib.util.spec_from_file_location("circle_aggregate",aggregate/"grade.py")
-circle=importlib.util.module_from_spec(loader)
-loader.loader.exec_module(circle)
-circle.prepare()
-sources={name:circle.source(name) for name in circle.MOD}
-# The aggregate inventory also proves a statement-only canonical projection.
-# Compile the unchanged upstream reductions here with their original upstream statement.
-major="OMAReductions.R_erdos_132_R1"
-sources[major]=circle.DATA/"upstream-originals"/circle.local(major).with_suffix(".lean")
-sources["OMAStatements.S_erdos_132"]=statement
-assert sha(sources[major]) == circle.MOD[major]["sha256"]
+sources={}
+locations=[]
+records=[]
+if full:
+    from assemble_nine_ten import main as assemble
+    release=evidence/"certificates/nine-ten-checked-release.json"
+    assert sha(release) == "e9004b9eb6299d1250ffefe9bd3955d204e9702eaee84a1d48868c706a33cf89"
+    locations=assemble(release,work/"nine-ten",evidence)
+    records=json.loads(release.read_text())["artifacts"]
+    import importlib.util
+    aggregate=evidence/"certificates/cocircular-two-thirds/aggregate"
+    loader=importlib.util.spec_from_file_location("circle_aggregate",aggregate/"grade.py")
+    circle=importlib.util.module_from_spec(loader)
+    loader.loader.exec_module(circle)
+    circle.prepare()
+    sources={name:circle.source(name) for name in circle.MOD}
+    # The aggregate inventory also proves a statement-only canonical projection.
+    # Compile the unchanged upstream reductions here with their original upstream statement.
+    major="OMAReductions.R_erdos_132_R1"
+    sources[major]=circle.DATA/"upstream-originals"/circle.local(major).with_suffix(".lean")
+    sources["OMAStatements.S_erdos_132"]=statement
+    assert sha(sources[major]) == circle.MOD[major]["sha256"]
 from collections import defaultdict
 fallback=defaultdict(list)
 for path in evidence.rglob("*.lean"):
@@ -58,22 +66,59 @@ for item in json.loads(odd.read_text())["modules"]:
         if sha(path)!=item["sha256"]:
             raise ValueError("odd-diameter source mismatch: "+item["name"])
         sources[item["name"]]=path
-new=["RareDiameterAvoidance","RareDiameterMajority","RareDiameterEvenBoundary"]
-for name in new:
+general=["RareDiameterAvoidance","RareDiameterMajority","RareDiameterEvenBoundary"]
+geometry=["NonagonCubicSound","NonagonRowRecovery","NonagonMeasured"]
+joined=["NonagonArchive","NonagonPhysical"]
+new={"general":general,"preflight":geometry,"cycle":geometry+joined,
+     "twelve":general+geometry+joined+["RareDiameterTwelve"]}[scope]
+for name in general+["RareDiameterTwelve"]:
     sources[name]=own/"certificates/integration"/(name+".lean")
+nonagon=own/"certificates/diameter-avoidance/nonagon/lean"
+for path in nonagon.glob("*.lean"):
+    sources[path.stem]=path
+if scope in {"cycle","twelve"}:
+    expected={f"NonagonGramPage{i:02}" for i in range(40)}|{f"NonagonOrbitPage{i:02}" for i in range(64)}
+    found=set()
+    shards=sorted((workspace/"arithmetic").glob("nonagon-stock-shard-*"))
+    if len(shards)!=8:
+        raise ValueError("eight matching native arithmetic shard receipts required")
+    for shard in shards:
+        if (shard/"research-commit.txt").read_text().strip()!=os.environ["GITHUB_SHA"]:
+            raise ValueError("arithmetic proof built from a different commit")
+        if (shard/"exit-status.txt").read_text().strip()!="0":
+            raise ValueError("incomplete arithmetic proof shard")
+        subprocess.run(["sha256sum","--strict","--quiet","-c","SHA256SUMS"],cwd=shard,check=True)
+        for source in shard.glob("Nonagon*.lean"):
+            if sha(source)!=sha(nonagon/source.name) or not (shard/(source.stem+".olean")).is_file():
+                raise ValueError("wrong arithmetic source or missing object: "+source.name)
+            if source.stem not in expected:
+                continue
+            if source.stem in found:
+                raise ValueError("duplicate graded page "+source.stem)
+            found.add(source.stem)
+            decl=("checked" if "GramPage" in source.stem else "covered")+source.stem[-2:]
+            log=(shard/(source.stem+".log")).read_text()
+            if "'Erdos132.NonagonGram."+decl+"'" not in log:
+                raise ValueError("missing exact arithmetic declaration "+decl)
+            subprocess.run([sys.executable,str(evidence/"checks/audit_lean_log.py"),str(source),
+                            str(shard/(source.stem+".log"))],check=True)
+    if found!=expected:
+        raise ValueError("missing arithmetic declarations: "+str(expected-found))
+    locations=shards+locations
 upstream = "f4d47a3d6b2669d176ee3e05ba47c4559a953984"
-provider_dir = work / "fishburn-provider"
-provider_dir.mkdir()
-original = provider_dir / "upstream.lean"
-published = provider_dir / "ConvexRigidityPublished.lean"
-endpoint = f"repos/lefttosolve2/open-math-agents/contents/proofs/erdos-132.R1.H1.R1.H3.lean?ref={upstream}"
-with original.open("wb") as destination:
-    subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", endpoint], stdout=destination, check=True)
-subprocess.run([sys.executable, str(evidence / "certificates/near-convex/prepare_provider.py"),
-                str(original), str(published)], check=True)
-if hashlib.sha256(published.read_bytes()).hexdigest() != "19fed62a92383e535b6237c97ab66aa61ca126197523f29d0040f150317c7c72":
-    raise ValueError("canonical Fishburn provider mismatch")
-sources["ConvexRigidityPublished"]=published
+if full:
+    provider_dir = work / "fishburn-provider"
+    provider_dir.mkdir()
+    original = provider_dir / "upstream.lean"
+    published = provider_dir / "ConvexRigidityPublished.lean"
+    endpoint = f"repos/lefttosolve2/open-math-agents/contents/proofs/erdos-132.R1.H1.R1.H3.lean?ref={upstream}"
+    with original.open("wb") as destination:
+        subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", endpoint], stdout=destination, check=True)
+    subprocess.run([sys.executable, str(evidence / "certificates/near-convex/prepare_provider.py"),
+                    str(original), str(published)], check=True)
+    if hashlib.sha256(published.read_bytes()).hexdigest() != "19fed62a92383e535b6237c97ab66aa61ca126197523f29d0040f150317c7c72":
+        raise ValueError("canonical Fishburn provider mismatch")
+    sources["ConvexRigidityPublished"]=published
 kernel=work/"local"
 kernel.mkdir()
 search = [str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep) if p]
@@ -137,4 +182,4 @@ for name in new:
 (receipt/"grade.json").write_text(json.dumps({"stock_kernel":leanver,"sources":pins,
     "candidate":git(workspace/"own","rev-parse","HEAD"),"nine_ten_providers":records,
     "modules_checked_or_restored":len(reports),"targets":new,"statement_blob":"dbd51d6176978b2a6a89be618e5deb0843295f57",
-    "fishburn_commit":upstream},indent=2)+"\n")
+    "scope":scope,"fishburn_commit":upstream if full else None},indent=2)+"\n")
