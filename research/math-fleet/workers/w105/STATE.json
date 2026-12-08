@@ -7,10 +7,10 @@
   ],
   "worker": "w105",
   "status": "IN_PROGRESS",
-  "run_id": "w105-sun-hourly-20261205t0834z",
-  "operations_claim": "dbdb7419d12c91942a038d1cdd45a731ae718273",
-  "generation": 15,
-  "prior_checkpoint": "2c120e0b3ee77be74c7890792227e08e524bf6bc",
+  "run_id": "w105-sun-20261208-primitive",
+  "operations_claim": "92c581cc9ab23c56062f2b62a7d64402e4010333",
+  "generation": 16,
+  "prior_checkpoint": "22ba9b55f4c3bd4c92f6f13f2fe751698b636e6d",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean": "4.33.1",
   "root_verified": false,
@@ -36,14 +36,16 @@
       "primitive": "For every maximal selector depth k≥4, there are primitive represented inputs equal to 1 modulo 8 whose selected first root is 1 but whose ternary core and first three pure slices all fail. The fourth pure slice always succeeds.",
       "imprimitive": "At every maximal depth k≥1, there is a power of four with an exact Sun representation where no representation can use the selected first root 1.",
       "verification": "Paper proof for order, maximal depth and failing layers. Independent exact finite valuations and order checks are in persistent-selector.py. Pinned Lean 4.33.1 and an independent leanchecker replay certify every scaled positive witness, the equal-roots witnesses and the general first-root exclusion for multiples of eight."
+    },
+    "generation_16": {
+      "whole_selected_branch": "At each maximal 5-adic depth k≥1 there are primitive represented integers congruent to seven modulo eight for which no representation has first restricted root 1. The alternative restricted roots 3 and 1 work. This is an independently reviewed paper proof. The 239-digit depth-two instance is kernel-checked.",
+      "positive_selection_delay": "For every sufficiently large depth there are also represented inputs where first root 1 works but its least second exponent grows on the order of log(n)/log log(n). There is a separate checked example with least exponent exactly five."
     }
   },
-  "remaining": "For each specific n>1 construct an allowed restricted offset whose residual is a nonnegative sum of two squares, or give one certified counterexample. The density and congruence theorems allow individual integer exceptions. The error bound allows positive error.",
+  "remaining": "Prove representability for each n>1, or a certified counterexample. The whole selected first-root branch can fail at every depth even for primitive inputs congruent to 7 modulo 8. The all-depth family is established in the research paper; the public Lean modules prove two finite certificates and supporting local steps.",
   "next_research": [
-    "Prove individual representability for every n>1, or verify a genuine counterexample. In the unresolved primitive case n ≡ 7 mod 8, find a rule that varies the first root whenever the fixed-root ternary and every allowed pure alternative fail. An arbitrarily deep failure in that particular class is unproved.",
-    "Exploit the exact decomposition n−(2^a3^b)^2=25^k m. For inputs congruent to 1 or 4 modulo 5 use the selector to shrink a ternary target, then prove that at least one resulting core or pure dyadic slice works for each individual n. At n=3486794951 the entire chosen first-root branch fails. A selection rule must choose a different first root in such cases.",
-    "Try a genuinely pointwise lower bound for the number of binary-norm residuals across both unrestricted exponent ranges, particularly the 7 modulo 8 class. The existing progression second moment counts integers across an interval and cannot be directly specialized to a single n.",
-    "Before any root filing, check current claims and earlier signed or pending proof paths. Run the unmodified official checker on the exact upstream goal and file a verified complete proof or counterexample only."
+    "Respect pointwise_representability ownership on the shared swarm branch. Seek a genuinely varying first-root argument.",
+    "Finish the general Lean prime-chain construction and CRT size bounds from the paper, reusing the verified source modules."
   ],
   "upstream_target_path": "proofs/OeisA308734.conjecture.lean",
   "verified_source_commits": {
@@ -99,7 +101,19 @@
     "branch": "agent-operations",
     "path": "research/agent-operations/CONTROL.json",
     "task": "lefttosolve:OeisA308734.conjecture",
-    "generation": 15
+    "generation": 16
   },
-  "latest_continuation": "runs/20261205T0834Z/STATE.json"
+  "latest_continuation": "runs/20261205T0834Z/STATE.json",
+  "current_swarm": {
+    "branch": "swarm/problem-OeisA308734.conjecture",
+    "session_id": "sess-20261208-0415-540d",
+    "state_commit": "8287b18656c1e722dcc701096cb1436ad921817b",
+    "state_path": "SWARM_STATE.md",
+    "full_branch_exclusion_paper": "a7662dc11abc4001b38b6f33cafca9fed7d67d7b",
+    "positive_delay_paper": "f49e8d0ec4f18a5dc6353548073bfd856ab47929",
+    "finite_depth_two_commit": "a6f000d6083c03b452465f3d05850e16705f3e60",
+    "finite_depth_one_commit": "a59d38fd7595ae09f001b7d8cfcd97a4eaca5ee9",
+    "four_module_receipt": "7f4336f706b3ecf8065c4db7a9b851b3ff6b209b",
+    "remaining": "The all-input original has one unproved obligation. Read the shared ledger for current root ownership and for formalizing the prime-chain family."
+  }
 }
