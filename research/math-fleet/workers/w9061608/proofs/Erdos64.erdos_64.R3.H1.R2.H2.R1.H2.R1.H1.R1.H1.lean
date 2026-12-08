@@ -2508,7 +2508,7 @@ private def coordinateTable (n : Nat) (f : Nat → Nat) : Nat → Nat :=
 
 private theorem coordinateTable_eq (n : Nat) (f : Nat → Nat) : coordinateTable n f = f := by
   funext i
-  by_cases h : i < n <;> simp [coordinateTable, h]
+  by_cases h : i < n <;> simp_all [coordinateTable]
 
 def PackedBoard.positiveEmbedding (s t : PackedBoard) (image : Nat → Nat) : Bool :=
   let image := coordinateTable s.size image
@@ -2803,7 +2803,7 @@ private def degreeTable {n : Nat} (f : Fin n → Nat) : Fin n → Nat :=
 
 private theorem degreeTable_eq {n : Nat} (f : Fin n → Nat) : degreeTable f = f := by
   funext i
-  simp [degreeTable, Array.getElem?_ofFn, i.isLt]
+  simp [degreeTable]
 
 private theorem flag_iff_inside (n i : Nat) (test : Nat → Bool) :
     (flags n test).testBit i = true ↔ i < n ∧ test i = true := by
@@ -2812,7 +2812,7 @@ private theorem flag_iff_inside (n i : Nat) (test : Nat → Bool) :
   apply (W402.EndpointMasks.member_unionMasks _ _).mpr
   refine ⟨2^i, List.mem_map.mpr ⟨i, List.mem_range.mpr hi, ?_⟩, ?_⟩
   · simp [active]
-  · simp [Nat.testBit_two_pow]
+  · simp
 
 private def PackedBoard.hazard (b : PackedBoard) (deg : Fin b.size → Nat) (i : Nat) : Bool :=
   if h : i < b.size then decide (b.diagram.marked i = true ∨ 4 ≤ deg ⟨i,h⟩) else false
@@ -2829,7 +2829,10 @@ private theorem PackedBoard.meets_hazard (b : PackedBoard) (deg : Fin b.size →
     obtain ⟨r, m⟩ := Bool.and_eq_true_iff.mp live
     have edge := Diagram.mem_neighbors.mp ((b.rowBits_mem v j).mp r)
     have mark := ((flag_iff_inside _ _ _).mp m).2
-    exact ⟨⟨j,edge.2.1⟩, edge.2.2, by simpa [PackedBoard.hazard, edge.2.1] using mark⟩
+    have inside : j < b.size := edge.2.1
+    unfold PackedBoard.hazard at mark
+    rw [dif_pos inside] at mark
+    exact ⟨⟨j,inside⟩, edge.2.2, of_decide_eq_true mark⟩
   · rintro ⟨w, edge, mark⟩ empty
     have r := (b.rowBits_mem v w).mpr (Diagram.mem_neighbors.mpr ⟨v.isLt, w.isLt, edge⟩)
     have m := (flag_iff_inside b.size w (b.hazard deg)).mpr
@@ -2855,7 +2858,10 @@ private def PackedBoard.quickReject (b : PackedBoard) : Fin b.size → Fin b.siz
 
 private theorem PackedBoard.quickReject_eq (b : PackedBoard) : b.quickReject = b.diagram.quotaRejects := by
   funext u v
-  simp only [PackedBoard.quickReject, degreeTable_eq, PackedBoard.meets_hazard, PackedBoard.weight_eq, Diagram.quotaRejects]
+  suffices both : b.quickReject u v = true ↔ b.diagram.quotaRejects u v = true by
+    cases l : b.quickReject u v <;> cases r : b.diagram.quotaRejects u v <;> simp_all
+  simp only [PackedBoard.quickReject, degreeTable_eq, PackedBoard.meets_hazard,
+    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq]
 
 /-- Test the side of the longest path before asking for an endpoint witness. -/
 private def Diagram.guardedPre (d : Diagram) (reject : Fin d.size → Fin d.size → Bool) (order : Nat) (u : Fin d.size)
