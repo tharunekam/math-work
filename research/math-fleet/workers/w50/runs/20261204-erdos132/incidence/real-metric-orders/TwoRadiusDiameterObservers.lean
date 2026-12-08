@@ -964,6 +964,97 @@ theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
       adapt_reflect hd.ne' len (xy (a (i,true)))
     exact eq_sub_iff_add_eq.mp (inj (eq.trans opposite.symm))
 
+
+private theorem norm_pos_of_nonzero {p : Point} (ne : p ≠ 0) : 0 < normSq p := by
+  by_contra! small
+  unfold normSq at small
+  have xx : p.1^2 = 0 := by nlinarith [sq_nonneg p.1,sq_nonneg p.2]
+  have yy : p.2^2 = 0 := by nlinarith [sq_nonneg p.1,sq_nonneg p.2]
+  exact ne (Prod.ext (by simpa using xx) (by simpa using yy))
+
+private theorem same_circle_shadow {u v c : Point} {r : ℝ}
+    (r0 : 0 ≤ r) (r1 : r ≤ 1) (ur : normSq u = r^2) (vr : normSq v = r^2)
+    (vx : 0 ≤ v.1) (vy : 0 < v.2) (order : v.2 < u.2)
+    (c0 : normSq c ≤ 1) (c1 : squareDist c (1,0) ≤ 1) (ne : c ≠ 0)
+    (cu : squareDist c u ≤ 1) : squareDist c v < 1 := by
+  have cpos := norm_pos_of_nonzero ne
+  unfold normSq at c0 cpos
+  change (c.1-1)^2 + (c.2-0)^2 ≤ 1 at c1
+  have cx : 0 < c.1 := by nlinarith only [cpos,c1]
+  have rcap : (c.1-r)^2+c.2^2 ≤ 1 := by
+    have atP := mul_nonneg (sub_nonneg.mpr r1) (sub_nonneg.mpr c0)
+    have atQ := mul_nonneg r0 (sub_nonneg.mpr c1)
+    have bound := mul_nonneg r0 (sub_nonneg.mpr r1)
+    nlinarith only [atP,atQ,bound]
+  have uy : 0 < u.2 := by linarith
+  let t := v.2/u.2
+  have t0 : 0 < t := div_pos vy uy
+  have t1 : t < 1 := (div_lt_one uy).mpr order
+  have ty : t*u.2 = v.2 := (eq_div_iff uy.ne').mp (rfl : t = v.2/u.2)
+  let z := (1-t)*r+t*u.1
+  have chord : z^2 + (t*u.2)^2 =
+      (1-t)*r^2+t*normSq u-t*(1-t)*((r-u.1)^2+u.2^2) := by
+    dsimp only [z,normSq]
+    ring
+  rw [ur,ty] at chord
+  have up : 0 < u.2^2 := by positivity
+  have cpos' : 0 < (r-u.1)^2+u.2^2 := by nlinarith only [sq_nonneg (r-u.1),up]
+  have inner : z^2+v.2^2 < r^2 := by
+    nlinarith only [chord,mul_pos (mul_pos t0 (sub_pos.mpr t1)) cpos']
+  unfold normSq at ur vr
+  have beyond : z < v.1 := by
+    by_contra! le
+    nlinarith only [sq_monotone vx le,inner,vr]
+  have identity : squareDist c v = (1-t)*((c.1-r)^2+c.2^2) +
+      t*squareDist c u - 2*c.1*(v.1-z) := by
+    dsimp only [z,squareDist]
+    linear_combination vr - t*ur + 2*c.2*ty
+  have average : (1-t)*((c.1-r)^2+c.2^2)+t*squareDist c u ≤ 1 := by
+    nlinarith only [mul_nonneg (sub_nonneg.mpr t1.le) (sub_nonneg.mpr rcap),
+      mul_nonneg t0.le (sub_nonneg.mpr cu)]
+  nlinarith only [identity,average,mul_pos cx (sub_pos.mpr beyond)]
+
+/-- In coordinates P=(0,0), Q=(1,0), all upper endpoints of diameters with partners
+    distinct from P have different squared distances to P. -/
+theorem upper_spoke_injective {ι : Type*} (S : Finset Point) (Pmem : (0:Point) ∈ S)
+    (Qmem : (1,0) ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, squareDist p q ≤ 1)
+    (u c : ι → Point) (ui : Function.Injective u)
+    (us : ∀ i, u i ∈ S) (cs : ∀ i, c i ∈ S) (upper : ∀ i, 0 < (u i).2)
+    (other : ∀ i, c i ≠ 0) (edges : ∀ i, squareDist (c i) (u i) = 1) :
+    Function.Injective (fun i => normSq (u i)) := by
+  have atOrigin (p : Point) : squareDist p 0 = normSq p := by simp [squareDist,normSq]
+  have lens (i : ι) : 0 ≤ (u i).1 := by
+    have ld := diam (u i) (us i) (1,0) Qmem
+    change ((u i).1-1)^2 + ((u i).2-0)^2 ≤ 1 at ld
+    nlinarith only [ld,sq_nonneg (u i).1,sq_nonneg (u i).2]
+  intro i j eq
+  change normSq (u i) = normSq (u j) at eq
+  let r := Real.sqrt (normSq (u i))
+  have rr : r^2 = normSq (u i) := Real.sq_sqrt (by
+    unfold normSq
+    exact add_nonneg (sq_nonneg _) (sq_nonneg _))
+  have rs : r^2 = normSq (u j) := rr.trans eq
+  have r0 : 0 ≤ r := Real.sqrt_nonneg _
+  have r1 : r ≤ 1 := by
+    apply sq_bound zero_le_one
+    have cap := diam (u i) (us i) 0 Pmem
+    rw [atOrigin] at cap
+    nlinarith only [rr,cap]
+  have capC (k : ι) : normSq (c k) ≤ 1 := (atOrigin (c k)).ge.trans (diam (c k) (cs k) 0 Pmem)
+  rcases lt_trichotomy (u i).2 (u j).2 with h|h|h
+  · have below := same_circle_shadow r0 r1 rs.symm rr.symm (lens i) (upper i) h
+      (capC i) (diam _ (cs i) _ Qmem) (other i) (diam _ (cs i) _ (us j))
+    exact (ne_of_lt below (edges i)).elim
+  · apply ui
+    refine Prod.ext ?_ h
+    unfold normSq at eq
+    rw [h] at eq
+    have sameX : (u i).1^2 = (u j).1^2 := by linarith
+    rcases sq_equal sameX with e|e <;> linarith [lens i,lens j]
+  · have below := same_circle_shadow r0 r1 rr.symm rs.symm (lens j) (upper j) h
+      (capC j) (diam _ (cs j) _ Qmem) (other j) (diam _ (cs j) _ (us i))
+    exact (ne_of_lt below (edges j)).elim
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -977,5 +1068,6 @@ theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
 #print axioms common_midpoint_of_diametral_cross_distances
 #print axioms two_oriented_rigidity
 #print axioms two_at_diameter_pins
+#print axioms upper_spoke_injective
 
 end Erdos132.TwoRadiusDiameterObservers
