@@ -1,0 +1,7 @@
+# Transposing the extra row of Egense's five-column example
+
+Thomas Egense publishes a four-by-five square-additive rectangle with squared column roots 420, 2760, 4520, 7320, 16212. A signed four-cycle search found an additional rational offset $13714747200/3721$ on four of those columns after dividing the roots by four. The affected zero-based column indices are 0, 2, 3 and 4. [Published example](https://www.thomas-egense.dk/math/constructing_magic_squares_of_squares_from_mols.html) · [Four-cycle receipt](../square-additive/four-cycle/egense-five.json)
+
+Transposition gives primitive column roots $(8540,52765,74908,89060,156380)$ with offsets $0$, $75365134000/9$, $22080414000$, $108592235136$. The normalization adds the anchor 11025 before multiplication by the square $59536/9$. The five-label shape is distinct from all 454 earlier shapes and the nine external shapes in the [follow-up receipt](egense-transposed-result.json).
+
+On this new grid all 315,160 signed divisor ratios and 140,688 paired-product divisors were searched. The signed calculation matched 189 independently enumerated control points at denominators through 40. The product search had 59,832 factor pairs and 56 square-test survivors. The union produced 111 further three-cell rows and one four-cell row. The four-cell offset 3,076,522,800 meets columns 0 through 3 and transposes back to the original Egense grid. No additional row met all five columns in these searches.

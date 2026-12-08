@@ -1,10 +1,11 @@
 """Exact signed four-cycle test for rational square-additive rows."""
 from collections import Counter
 from fractions import Fraction as F
+from functools import cache
 from itertools import combinations, product
 from math import gcd,isqrt,prod
 from pathlib import Path
-import argparse,hashlib,json,subprocess
+import argparse,hashlib,json,subprocess,sys
 
 def qroot(x):
     x=F(x)
@@ -45,6 +46,7 @@ def offsets(columns,m,n):
     # negating C,D. The inverse depends only on T squared.
     return solve_square_parameter(a,b,c,d,m*s)
 
+@cache
 def factor(n):
     n=abs(n);p=2;f=Counter()
     if n==0:raise ValueError("columns must be distinct")
@@ -104,7 +106,8 @@ def run(seeds,number,engine,only,selected=None):
         configs.append((I,L,H,fs,count))
     assert configs
     data="".join(" ".join(map(str,[j,L,H,len(fs),*(v for block in fs for v in block)]))+"\n" for j,(I,L,H,fs,w) in enumerate(configs))
-    proc=subprocess.run([str(engine.resolve())],input=data,capture_output=True,text=True,check=True)
+    command=[str(engine.resolve())] if engine.suffix!=".py" else [sys.executable,str(engine.resolve())]
+    proc=subprocess.run(command,input=data,capture_output=True,text=True,check=True)
     receipts=[list(map(int,line.split())) for line in proc.stderr.splitlines()]
     assert [r[:2] for r in receipts]==[[j,p[-1]] for j,p in enumerate(configs)]
     found={}; seen=Counter()

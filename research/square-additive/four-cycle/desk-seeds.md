@@ -12,3 +12,11 @@ The first row parameter is itself a rational square, because one column is zero.
     g++ -std=c++17 -O3 -Wall -Wextra -Werror wide_ratios.cpp -lgmpxx -lgmp -o wide-ratios
     python3 cycle_ratios.py --seeds desk-seeds.json --table 1 --engine ./wide-ratios --output incredible-four-legs.json
     python3 cycle_ratios.py --seeds desk-seeds.json --table 2 --engine ./wide-ratios --output sunidhi-five-labels.json
+
+## The reciprocal exclusion for Incrediblez7's four legs
+
+Set L = 1,154,651,097,600. The four reciprocal legs L/a are 292168800, 142990848, 72747675 and 52067600 in the original order. Their 15 signed four-cycle searches enumerated 111,461,806,240 unsigned ratios, and 1,320 signed ratios passed the square test. Exact rational inversion recovered precisely the four supplied rows. The three known positive legs map to the reciprocal set {92077440, 194431380, 112972860} under x ↦ L/x.
+
+For any positive coprime n,q giving a new common leg x=n/q, the identity (L/x)² + (L/a)² = (L/(xa))² (x² + a²) makes L/x a new leg on the reciprocal tetrad. Its reduced denominator is n/gcd(n,L). The complete eight-prime searches now apply on both tetrads. Consequently q and n/gcd(n,L) each have at least nine effective prime factors, and the two are coprime. At least 18 distinct primes divide nq. The compound restriction holds at every height. The original discovery of the tetrad and the earlier bounds on individual rank branches are credited above.
+
+The exact input, the 15 individual divisor counts and the cross-check of the three known reciprocal legs are in incredible-reciprocal-seed.json, reciprocal-incredible.json and incredible-reciprocal-implication.json.

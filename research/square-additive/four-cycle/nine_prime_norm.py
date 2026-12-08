@@ -26,8 +26,8 @@ def find_relation(patterns,k):
             if set(group).isdisjoint(old):return old,group
         previous.append(group)
     return None
-def norm_poly(columns,positive,negative,m,n):
-    """Return the exact Q(t)-norm of n·∏Y_pos−m·∏Y_neg as a ZZ polynomial."""
+def radical_norm(columns,build):
+    """Take the exact norm of an element constructed in the square-root basis."""
     from sympy import Poly,Symbol
     t=Symbol("t")
     one,zero=Poly(1,t,domain="ZZ"),Poly(0,t,domain="ZZ")
@@ -41,14 +41,7 @@ def norm_poly(columns,positive,negative,m,n):
                 mask=s^v
                 out[mask]=out.get(mask,zero)+(x*y)*solids[s&v]
         return {s:x for s,x in out.items() if x}
-    def edge_product(which,scale):
-        a={0:one.mul_ground(scale)}
-        for k in which:
-            i,j=EDGES[k];a=times(a,{1<<i:one,1<<j:one})
-        return a
-    z=edge_product(positive,n)
-    for s,x in edge_product(negative,m).items():z[s]=z.get(s,zero)-x
-    z={s:x for s,x in z.items() if x}
+    z=build(t,one,zero,times)
     for i in range(5):
         b=1<<i
         # Multiply by the conjugate; compute A²−(t+c_i)B² directly.
@@ -59,6 +52,19 @@ def norm_poly(columns,positive,negative,m,n):
         z={s:x for s,x in z.items() if x}
     assert list(z)==[0]
     return z[0]
+def norm_poly(columns,positive,negative,m,n):
+    """Return the exact norm of n·∏Y_pos−m·∏Y_neg as a ZZ polynomial."""
+    def builder(t,one,zero,times):
+        def edge_product(which,scale):
+            a={0:one.mul_ground(scale)}
+            for k in which:
+                i,j=EDGES[k];a=times(a,{1<<i:one,1<<j:one})
+            return a
+        z=edge_product(positive,n)
+        for s,x in edge_product(negative,m).items():z[s]=z.get(s,zero)-x
+        return {s:x for s,x in z.items() if x}
+    return radical_norm(columns,builder)
+
 def known_fraction(roots,edge_lists):
     vals=[prod(roots[i]+roots[j] for i,j in (EDGES[k] for k in v)) for v in edge_lists]
     return Fraction(vals[0],vals[1])

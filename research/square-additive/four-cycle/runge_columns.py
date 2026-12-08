@@ -84,3 +84,40 @@ def checks():
 if __name__=='__main__':
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('--output',type=Path,required=True);args=a.parse_args()
     result=checks();args.output.write_text(json.dumps(result,indent=2)+"\n");print(result)
+
+def fiber(columns,coefficients,pole,j):
+    """Find all rational rows in the specified auxiliary-value fiber."""
+    from sympy import Poly
+    from cycle_ratios import qroot
+    from nine_prime_norm import radical_norm
+    shifted=[c-columns[0] for c in columns]
+    def builder(t,one,zero,times):
+        out={}
+        for mask,cs in coefficients.items():
+            z=Poly.from_list(list(reversed(cs)),t,domain="ZZ")
+            z=z.mul_ground(2**(2*D)*signature(mask,pole))
+            if z:out[mask]=z
+        out[0]=out.get(0,zero)-one.mul_ground(j)
+        return {k:v for k,v in out.items() if v}
+    norm=radical_norm(shifted,builder).sqf_part()
+    rows=set()
+    for value in norm.ground_roots():
+        x=F(value)
+        roots=[qroot(x+c) for c in shifted]
+        if all(v is not None for v in roots):
+            rows.add(x-columns[0])
+    return rows,norm
+
+def enumerate_rows(columns,integer_window=None):
+    """Enumerate the certified finite interval, or a specified subinterval."""
+    coefficients,bound,_=construct(columns)
+    limit=2**(2*D)*bound
+    lo,hi=(-limit,limit) if integer_window is None else integer_window
+    if not -limit<=lo<=hi<=limit:raise ValueError("window outside certified interval")
+    seen=set()
+    for pole in range(1,16):
+        for j in range(lo,hi+1):
+            rows,_=fiber(columns,coefficients,pole,j)
+            for row in sorted(rows-seen):
+                seen.add(row)
+                yield row
