@@ -5,6 +5,7 @@ A template records the affine line, its norm constraint, and its three named
 fresh spokes as affine functions of one signed coordinate.
 """
 from itertools import combinations,product,permutations
+from functools import lru_cache
 from pathlib import Path
 import argparse,json,runpy
 from flint import fmpz_poly
@@ -13,8 +14,17 @@ boundary=runpy.run_path(str(Path(__file__).with_name("triangle-real-boundary.py"
 ONE=fmpz_poly([1])
 
 
+@lru_cache(maxsize=None)
+def geometry_model(model):
+    if isinstance(model,int):
+        five=runpy.run_path(str(Path(__file__).with_name("five-chord-models.py")))
+        return five['geometry'](model)[:5]
+    return core["geometry"](model)
+
+
+@lru_cache(maxsize=None)
 def templates(model):
-    pins,D,old,k,norm=core["geometry"](model)
+    pins,D,old,k,norm=geometry_model(model)
     def make(i,h,j,l,rhs,fresh,tag):
         # The line is lx*x+ly*y=rhs. Its signed coordinate is lx*y-ly*x.
         lx,ly=2*(pins[l][0]-pins[j][0]),2*k*(pins[l][1]-pins[j][1])
@@ -29,13 +39,13 @@ def templates(model):
         return dict(tag=tag,L=L,X=X,Y=Y,Q=Q,hues=hues)
     ans=[]
     for i,j in combinations(range(5),2):
-        for h,b in product(range(4),repeat=2):
+        for h,b in product(range(len(old)),repeat=2):
             ans.append(make(i,h,i,j,old[h]-old[b],[t for t in range(5) if t not in (i,j)],["two",i,h,j,b]))
     for i in range(5):
-        for h in range(4):
+        for h in range(len(old)):
             for j,l in combinations((t for t in range(5) if t!=i),2):
                 ans.append(make(i,h,j,l,0*D,[t for t in range(5) if t not in (i,l)],["axis",i,h,j,l]))
-    assert len(ans)==280
+    assert len(ans)==10*len(old)**2+30*len(old)
     return ans
 
 
@@ -77,8 +87,9 @@ def pair_polynomial(S,T,match,old):
     return (resultant,False) if resultant else (None,True)
 
 
+@lru_cache(maxsize=None)
 def excluded_phase(model):
-    pins,D,old,k,norm=core["geometry"](model)
+    pins,D,old,k,norm=geometry_model(model)
     h=D
     for d in old: h*=d
     for a,b in combinations(old,2): h*=a-b
