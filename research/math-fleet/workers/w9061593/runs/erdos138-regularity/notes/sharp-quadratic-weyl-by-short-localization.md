@@ -1,17 +1,14 @@
 # A short-interval amplification for a large quadratic Weyl sum
 
-Let (0<δ≤1), (δ^6N≥2^{19}), and let (lvertsum_{j=0}^{N-1}e(θj²+bj+c)vert≥δN), where (e(t)=exp(2πit)). Then there are integers (1≤q≤80δ^{-2}) and (z) for which
+Let $0<\delta\le1$, $\delta^6N\ge2^{19}$, and suppose
+$$\left|\sum_{j=0}^{N-1}e(\theta j^2+bj+c)\right|\ge\delta N,$$
+where $e(t)=\exp(2\pi it)$. There are integers $1\le q\le80\delta^{-2}$ and $z$ for which
+$$\delta^8N^2\,|q\theta-z|\le2^{23}.$$
 
-[
-  δ^8N²,|qθ-z|≤2^{23}.
-]
+1. Expand the squared sum into its diagonal and the real parts of the original positive-shift overlaps. Each overlap at $h$ has norm at most $N-h$. The shifts with norm at least $\delta^2N/8$ form a set $S$ of at least $\delta^2N/4$ distinct integers in $[1,N)$. For each such $h$, the complex overlap is a unit scalar times a geometric sum of frequency $2h\theta$. Writing $\|x\|$ for the distance to the nearest integer, the geometric-sum bound gives $\|2h\theta\|\le4/(\delta^2N)$. The same conclusion holds immediately at integral frequencies.
+2. Set $L=\lfloor\delta^2N/128\rfloor$. The size assumption gives $\delta^2N/256\le L\le\delta^2N/128$ and $1\le L\le N$. Partition $[0,N)$ into at most $2N/L$ consecutive intervals of length at most $L$. One contains at least $\delta^2L/8$ actual elements of $S$. Subtract its smallest hit from every hit in that interval. The resulting set $R\subset[0,L)$ has density at least $\sigma=\delta^2/8$, and every $r\in R$ satisfies $\|2r\theta\|\le\varepsilon=8/(\delta^2N)$.
+3. Apply the original hit-pair amplification at worker commit 89d0cbc0. The two numerical hypotheses are $\sigma^2L\ge\delta^6N/16384\ge20$ and $2L\varepsilon\le1/8$. It supplies $1\le t\le5/\sigma$ with $\sigma^2 L\|t(2\theta)\|\le40\varepsilon$. Set $q=2t$. Then $q\delta^2\le80$ and $\delta^8N^2\|q\theta\|\le40\cdot8\cdot16384=5242880<2^{23}$.
 
-No logarithmic factor or rational-approximation alternative is needed in this base case.
+For the hit-pair amplification, a collision in ordinary blocks gives a short separation $t$. A collision modulo $tK$ yields a second pair of genuine hits whose separation is $kt$ for $k\ge K$. The short residual multiplied by $k$ stays within one half of zero, so its error is at most $2\varepsilon/k$. The argument applies on every translated interval and is uniform in the original linear and constant coefficients.
 
-1. Expand the squared sum into its diagonal and the real parts of the original positive-shift overlaps. Each overlap at (h) has norm at most (N-h). The shifts with norm at least (δ²N/8) therefore form a set (S) of at least (δ²N/4) distinct integers in ([1,N)). For such an (h) the complex overlap is a unit scalar times a linear geometric sum at frequency (2hθ). The elementary geometric-sum bound (1/(2|2hθ|)) gives (|2hθ|≤4/(δ²N)), including exact integral frequencies by direct inspection.
-2. Set (L=lfloor δ²N/128floor). The assumption implies (δ²N/256≤L≤δ²N/128), (1≤L≤N). Partition ([0,N)) into at most (2N/L) consecutive intervals of length at most (L). One contains at least (δ²L/8) actual elements of (S). Subtract its smallest hit (h₀) from all its hits. The resulting set (Rsubset[0,L)) has density at least (σ=δ²/8), and every (rin R) satisfies (|r(2θ)|≤ε=8/(δ²N)).
-3. Use the original pair amplification of worker 89d0cbc0. Here (σ²L≥δ^6N/16384≥20) and (2Lε≤1/8<1/2). It supplies (1≤t≤5/σ) with (σ²L|t(2θ)|≤40ε). Take (q=2t). Then (qδ²≤80) and (δ^8N²|qθ|≤40·8·16384=5242880<2^{23}).
-
-For the pair amplification itself, collision in ordinary blocks gives a short separation (t). Collision modulo (tK) yields a second pair of genuine hits whose separation is (kt), (k≥K). The short residual multiplied by (k) cannot cross a half-integer. Hence its error is at most (2ε/k). This uses the same two-pair argument in every translated interval, independent of the original linear and constant coefficients.
-
-The actual original overlap identity and dense proper-shift extraction have Lean source at e40e50be. The finite pair and varying-denominator arguments have source at 89d0cbc0 and their separate exact-source checker is run 48036018435. The full statement above still requires native verification of all connected source.
+The exact overlap identity and dense proper-shift extraction have Lean source at e40e50be. The pair and varying-denominator arguments have source at 89d0cbc0 and their exact-source checker is run 48036018435. A native check of the combined Lean result is still pending.
