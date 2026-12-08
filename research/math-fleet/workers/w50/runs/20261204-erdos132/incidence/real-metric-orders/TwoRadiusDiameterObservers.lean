@@ -291,9 +291,121 @@ theorem no_three_oriented {r s : ℝ} {u v : Fin 3 → Point}
   simpa using zero
 
 
+private theorem turn_injective : Function.Injective turn := by
+  intro p q h
+  have x := congrArg Prod.fst h
+  have y := congrArg Prod.snd h
+  dsimp [turn] at x y
+  exact Prod.ext (by linarith) (by linarith)
+
+private theorem sumSq_turn (p q : Point) : sumSq p (turn q) = squareDist p q := by
+  dsimp [sumSq,turn,squareDist]
+  ring
+
+/-- The six endpoints are encoded by an embedding, so the three edges are pairwise disjoint. -/
+theorem no_three_coordinate (S : Finset Point) (Pmem : leftPin ∈ S) (Qmem : rightPin ∈ S)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, squareDist p q ≤ 1) (r s : ℝ)
+    (a : (Fin 3 × Bool) ↪ Point) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ leftPin ∧ a k ≠ rightPin)
+    (pal : ∀ k, Palette r s (a k))
+    (edge : ∀ i, squareDist (a (i,false)) (a (i,true)) = 1) : False := by
+  have L (k) := diam (a k) (inside k) leftPin Pmem
+  have R (k) := diam (a k) (inside k) rightPin Qmem
+  have x (k) := interior (pins k).1 (pins k).2 (L k) (R k)
+  have orient : ∀ i, ∃ b : Bool, 0 < (a (i,b)).2 ∧ (a (i,!b)).2 < 0 := by
+    intro i
+    rcases opposite_ordinates (x (i,false)) (x (i,true))
+      (L (i,false)) (R (i,false)) (L (i,true)) (R (i,true)) (edge i) with h|h
+    · exact ⟨false,h.1,h.2⟩
+    · exact ⟨true,h.2,h.1⟩
+  choose b upper lower using orient
+  let u : Fin 3 → Point := fun i => a (i,b i)
+  let v : Fin 3 → Point := fun i => turn (a (i,!(b i)))
+  apply no_three_oriented (u := u) (v := v) (r := r) (s := s)
+  · intro i j h
+    exact congrArg Prod.fst (a.injective h)
+  · intro i j h
+    exact congrArg Prod.fst (a.injective (turn_injective h))
+  · exact upper
+  · intro i
+    exact neg_pos.mpr (lower i)
+  · exact fun i => pal (i,b i)
+  · exact fun i => palette_turn (pal (i,!(b i)))
+  · intro i
+    change sumSq (a (i,b i)) (turn (a (i,!(b i)))) = 1
+    rw [sumSq_turn]
+    cases h : b i with
+    | false => exact edge i
+    | true => exact (squareDist_comm _ _).trans (edge i)
+  · intro i j
+    change sumSq (a (i,b i)) (turn (a (j,!(b j)))) ≤ 1
+    rw [sumSq_turn]
+    exact diam _ (inside _) _ (inside _)
+
+abbrev Plane := EuclideanSpace ℝ (Fin 2)
+
+private def xy (p : Plane) : Point := (p 0,p 1)
+
+private theorem xy_injective : Function.Injective xy := by
+  intro p q h
+  ext i
+  fin_cases i
+  · exact congrArg Prod.fst h
+  · exact congrArg Prod.snd h
+
+private theorem squareDist_xy (p q : Plane) : squareDist (xy p) (xy q) = dist p q ^ 2 := by
+  simp [squareDist,xy,EuclideanSpace.dist_sq_eq,Fin.sum_univ_two,Real.dist_eq,sq_abs]
+
+private theorem squared_options {x r s : ℝ} (h : x = r ∨ x = s) :
+    x^2 = r^2 ∨ x^2 = s^2 := h.imp (congrArg (fun z : ℝ => z^2)) (congrArg (fun z : ℝ => z^2))
+
+/-- In a unit-diameter Euclidean set with the two normalized diameter pins, neighbors
+    observing one common pair of radii admit no matching of three further diameter edges. -/
+theorem no_three_two_radius_diameters (S : Finset Plane) (P Q : Plane)
+    (Px : P 0 = -1/2) (Py : P 1 = 0) (Qx : Q 0 = 1/2) (Qy : Q 1 = 0)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ 1)
+    (r s : ℝ) (a : (Fin 3 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
+      (dist (a k) Q = r ∨ dist (a k) Q = s))
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = 1) : False := by
+  classical
+  let T := S.image xy
+  let A : (Fin 3 × Bool) ↪ Point := a.trans ⟨xy,xy_injective⟩
+  have pxy : xy P = leftPin := Prod.ext Px Py
+  have qxy : xy Q = rightPin := Prod.ext Qx Qy
+  have mem {p : Plane} (hp : p ∈ S) : xy p ∈ T := Finset.mem_image.mpr ⟨p,hp,rfl⟩
+  have bounded : ∀ p ∈ T, ∀ q ∈ T, squareDist p q ≤ 1 := by
+    intro p hp q hq
+    obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hp
+    obtain ⟨y,hy,rfl⟩ := Finset.mem_image.mp hq
+    rw [squareDist_xy]
+    have d := diam x hx y hy
+    nlinarith [mul_nonneg (sub_nonneg.mpr d) (show 0 ≤ 1+dist x y by positivity)]
+  apply no_three_coordinate T (r := r^2) (s := s^2) (a := A)
+  · rw [← pxy]; exact mem Pmem
+  · rw [← qxy]; exact mem Qmem
+  · exact bounded
+  · exact fun k => mem (inside k)
+  · intro k
+    exact ⟨fun h => (pins k).1 (xy_injective (h.trans pxy.symm)),
+      fun h => (pins k).2 (xy_injective (h.trans qxy.symm))⟩
+  · intro k
+    change Palette (r^2) (s^2) (xy (a k))
+    unfold Palette
+    simp only [← pxy,← qxy,squareDist_xy]
+    exact ⟨squared_options (pal k).1,squared_options (pal k).2⟩
+  · intro i
+    change squareDist (xy (a (i,false))) (xy (a (i,true))) = 1
+    rw [squareDist_xy,edge i]
+    norm_num
+
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
 #print axioms no_three_oriented
+#print axioms no_three_coordinate
+#print axioms no_three_two_radius_diameters
 
 end Erdos132.TwoRadiusDiameterObservers
