@@ -22,6 +22,15 @@ theorem centered_original_plane_value_at_index {p P W H J : ℕ} [NeZero P]
   fin_cases i <;> simp [centeredOriginalPlaneValue,centeredOriginalPlaneIndex,
     ZMod.val_natCast_of_lt lx,ZMod.val_natCast_of_lt ly,add_nsmul] <;> abel
 
+theorem centered_original_plane_index_values {P W H J : ℕ} [NeZero P]
+    (jp : 0<J) (lo : 24*J≤P) (wcap : W≤2*J) (hcap : H≤2*J)
+    (z : Fin W × Fin H) : ∀ i : Fin 2,
+      ((centeredOriginalPlaneIndex (P:=P) J z) i).val=2*J+(![z.1.val,z.2.val] : Fin 2 → ℕ) i := by
+  intro i
+  have lx : 2*J+z.1.val<P := by have := z.1.isLt; omega
+  have ly : 2*J+z.2.val<P := by have := z.2.isLt; omega
+  fin_cases i <;> simp [centeredOriginalPlaneIndex,ZMod.val_natCast_of_lt lx,ZMod.val_natCast_of_lt ly]
+
 /-- Rebase a short original marked plane at the offset 2J in the
 auxiliary prime. The cardinality and all six-term coordinate laws refer
 to exactly the original marked directions. The two references use
@@ -40,12 +49,7 @@ theorem centered_original_plane_rebase {p P W H J : ℕ} [NeZero P]
       (fun v => F (centeredOriginalPlaneValue J a q (Function.update w i v))) := by
   classical
   intro A
-  have vals (z : Fin W × Fin H) : ∀ i : Fin 2,
-      ((centeredOriginalPlaneIndex (P:=P) J z) i).val=2*J+(![z.1.val,z.2.val] : Fin 2 → ℕ) i := by
-    intro i
-    have lx : 2*J+z.1.val<P := by have := z.1.isLt; omega
-    have ly : 2*J+z.2.val<P := by have := z.2.isLt; omega
-    fin_cases i <;> simp [centeredOriginalPlaneIndex,ZMod.val_natCast_of_lt lx,ZMod.val_natCast_of_lt ly]
+  have vals := centered_original_plane_index_values jp lo wcap hcap
   have inj : Function.Injective (centeredOriginalPlaneIndex (P:=P) (W:=W) (H:=H) J) := by
     intro z t eq
     have e (i : Fin 2) := congrArg (fun x : Fin 2 → ZMod P => (x i).val) eq
