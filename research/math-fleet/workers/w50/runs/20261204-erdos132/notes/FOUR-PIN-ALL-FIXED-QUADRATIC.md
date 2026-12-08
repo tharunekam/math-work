@@ -1,0 +1,9 @@
+# The all-fixed four-pin case is quadratic
+
+In the setting of 1f61e42adc7a1b12555e58ba6231a830479bc2d3, if every outsider has at most two distinct fresh spokes to the five-length quadrilateral, then the full metric field has degree at most **two** over its normalized pin field F. This excludes the former 2+1 exception and leaves a quadratic or base-field description of every actual all-fixed configuration.
+
+Suppose the 2+1 pattern occurred, with independent quadratic fields U and V, where V has just one non-F label β. There is no further positive squared distance outside F∪U∪{β}. Take a V-site Q and write Q' for its conjugate over F. Its two β-spoke pins C and D determine one base of the trapezoid; the other two pins lie on the perpendicular bisector H of Q and Q'. There are at most two V-sites by the uniqueness-per-base argument of the preceding note.
+
+Every remaining site X, apart from V-sites, has coordinates in U, including all F-sites. Extend the nontrivial automorphism of V to the biquadratic compositum UV by fixing U. If |X-Q|² belongs to U, conjugating gives |X-Q|²=|X-Q'|², so X belongs to H. Otherwise |X-Q|²=β. Subtract the two identities |X-Q|²=|C-Q|² and |X-Q'|²=|C-Q'|² to see that X lies on the line through C perpendicular to Q-Q'. This is the line CD, since C and D have the same β-spoke. The line meets the circle about Q of squared radius β in exactly the two known pins C,D. Thus every site apart from the V-sites and C,D is on H. A line containing k sites determines at least k-1 positive distances, measured from its extreme site. With only eight distances, H contains at most nine sites. The entire set has at most 9+2+2=13 sites, a contradiction.
+
+In summary, for at least seventeen sites the full field has degree at most two when all sites have at most two fresh pin spokes. If some site has all three fresh spokes, the preceding general two-step tower still permits degree four. All four-pin conclusions are ordinary proofs.
