@@ -63,6 +63,9 @@ class Residue:
     def scale(self,x,a):
         p=self.p
         return self.make(a*(x%p),a*(x//p))
+    def mul(self,x,y):
+        p=self.p;a,b=x%p,x//p;c,d=y%p,y//p
+        return self.make(a*c+self.delta*b*d,a*d+b*c)
     def square(self,x):
         p=self.p; a=x%p; b=x//p
         return self.make(a*a+self.delta*b*b,2*a*b)
