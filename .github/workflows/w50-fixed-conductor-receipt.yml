@@ -1,0 +1,63 @@
+name: Recover the original W50 PrimePowerChart Lean receipt
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: ['.github/workflows/w50-fixed-conductor-receipt.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read-original:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 8
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate the archived native Lean output from the interrupted fixed-conductor run
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16126731684" > recovered/artifact.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16126731684/zip" > "$RUNNER_TEMP/partial.zip"
+          python3 - "$RUNNER_TEMP/partial.zip" <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import sys
+          import zipfile
+
+          out = Path("recovered")
+          payload = Path(sys.argv[1]).read_bytes()
+          expected = "3317114070e58f7dfe7665451c75032ed592ec7cb51783e2f85ef39fcebe716f"
+          source = "59a74af0a9a88badf2fd72f7a12635d64e71f22f"
+          meta = json.loads((out / "artifact.json").read_text())
+          assert (meta["id"], meta["workflow_run"]["id"], meta["workflow_run"]["head_sha"]) == (16126731684, 47892425670, source)
+          assert len(payload) == meta["size_in_bytes"] == 120562
+          assert hashlib.sha256(payload).hexdigest() == expected and meta["digest"] == "sha256:"+expected
+          print("Archived native producer job 146885934271; run 47892425670; commit", source, flush=True)
+          with zipfile.ZipFile(sys.argv[1]) as archive:
+              print("Archive files:", sorted(archive.namelist()), flush=True)
+              for name in ("receipt.json", "PrimePowerChart.log"):
+                  (out / name).write_bytes(archive.read("shape-receipts/" + name))
+          receipt = json.loads((out / "receipt.json").read_text())
+          print((out / "receipt.json").read_text(), flush=True)
+          print((out / "PrimePowerChart.log").read_text(), flush=True)
+          assert receipt["git_sha"] == source and "4.33.1" in receipt["version"]
+          assert receipt["mathlib"] == "0df444a360eaa60ab8c11dca51a86af692955474"
+          item, = receipt["modules"]
+          assert item["module"] == "PrimePowerChart" and item["verified"] and item["exit_status"] == 0
+          assert item["source_sha256"] == "39f2ac77fab2c9e8a9ffeac0df862e5e50fc2f4281494b320309b970af90ce59"
+          assert item["command"] == ["lean", "-j1", "-o", "PrimePowerChart.olean", "PrimePowerChart.lean"]
+          names = {name.rsplit(".", 1)[-1] for name in item["axioms"]}
+          assert {"power_descent", "real_projection", "cubic_card", "six_outliers"} <= names
+          assert all(set(xs) <= {"Classical.choice", "propext", "Quot.sound"} for xs in item["axioms"].values())
+          print("Original PrimePowerChart native receipt recovered and verified.", flush=True)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: recovered-prime-power-chart-original-native-receipt
+          path: recovered/
+          retention-days: 30
