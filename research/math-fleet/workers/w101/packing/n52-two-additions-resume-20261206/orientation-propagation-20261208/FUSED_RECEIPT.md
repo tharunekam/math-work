@@ -1,0 +1,8 @@
+# W101 cross-axis filter: fused traversal experiment
+Session sess-20261208-2135-8d4c, continuing the exact orientation-propagation checkpoint f1f892b8184d23c9ec52a49d2d0e91785a3596a3. No new reservation.
+
+The preceding filter separately collects each maximal free interval's union-length constraints, checks simultaneous disjoint-label allocation, and collects the orientation requirements. All three computations consume the same exact run lengths on the same distinct scanlines. Fusing them in one traversal computes their conjunction and exactly the same requirement bitsets; reordering independent necessary tests cannot change their truth. The final orientation closure is unchanged. No new pruning or new geometric assumption.
+
+Reproduce using prior inputs and the generated orientation-base.cpp, orientation-driver.cpp: python make-fused.py; g++ -O3 -std=c++17 fused-driver.cpp -o fused; g++ -O3 -std=c++17 fused-control.cpp -o fused-control; ./fused-control; ./fused control; for i in 3310 3313 3317 3329 3333 3335; do ./fused "$i" 5000; done.
+
+2000 comparison controls match (1035 accepted, 965 rejected). Standard positive control output byte-identical. All six candidate final lines match exactly, 59584 previously excluded frames, 16708 initial exclusions, 1803916 recursive visits, zero unknown or solved. All executions exit 0. Measured total fused wall time 17.452 s vs 17.113 s unfused and 12.623 s earlier disjoint baseline. Fusing traversals did not recover the measured overhead on this benchmark. This is a completed negative optimization experiment, not a speedup claim. Retain the mathematical orientation closure as a research option for more difficult frames. Original solver unchanged; no new physical domain coverage or Lean kernel verdict.
