@@ -32,7 +32,8 @@ theorem base_nonsquare {p : ℕ} (prime : p.Prime) (seed : p ∣ 53^(2^18) + 1)
       rw [Nat.cast_pow, ZMod.natCast_zmod_val, Nat.cast_one]
       exact ZMod.pow_card_sub_one_eq_one xn
     simpa only [Nat.mod_eq_of_lt (Nat.lt_trans (by decide : 1 < 53) bound)] using f
-  exact NonDonorCore.no_fermat_square seed res square fermat
+  set_option exponentiation.threshold 262144 in
+    exact NonDonorCore.no_fermat_square (p := p) (a := x.val) seed res square fermat
 
 /-- Reciprocity at the prime 53 shows that p is a quadratic nonresidue mod 53. -/
 theorem prime_nonsquare_mod53 {p : ℕ} (prime : p.Prime) (seed : p ∣ 53^(2^18) + 1)

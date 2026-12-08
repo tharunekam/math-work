@@ -14,7 +14,7 @@ EXPECTED = {
     "SeedExponent": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144",
     "SeedOrder": "91fb9269d5c499a96909d4d4a9608b738ea1fd239e2a741ae9b191439612caac",
     "NonDonorCore": "3ef1a5f4c97f61bd1a7f7949150a5e62042cacae3c9b05ed7382c95caf9a760c",
-    "NonDonorPrime": "798ebd240e5767ba0dccc7a6924e05af5a4dc1528cade2861708f30b18d33d3e",
+    "NonDonorPrime": "3356b33f8b2436fd2e7b5d4c73cc8219c06f21ef4b8fa69438378ee78eee9e7c",
 }
 THEOREMS = ("base_nonsquare", "prime_nonsquare_mod53", "successor_not_dvd", "valuation_zero")
 EXPECTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
