@@ -16,6 +16,10 @@ def delta (j : Fin 4) : ℕ :=
   | 2 => 9
   | _ => 25
 
+private instance (s t : ℕ) : Decidable (Eligible s t) := by
+  unfold Eligible
+  infer_instance
+
 def Realizes (h : ℕ) : Prop :=
   ∀ j : Fin 4, ∃ s t, Eligible s t ∧ shift s t = h + delta j
 
@@ -82,6 +86,7 @@ theorem exact_deficits {h : ℕ} : Realizes h ↔ h=2 ∨ h=3 ∨ h=5 := by
   constructor
   · intro realizations
     classical
+    unfold Realizes at realizations
     choose s t ok eq using realizations
     obtain ⟨row,_,rm⟩ := Finset.exists_max_image Finset.univ s Finset.univ_nonempty
     obtain ⟨col,_,cm⟩ := Finset.exists_max_image Finset.univ t Finset.univ_nonempty
@@ -168,8 +173,7 @@ theorem no_common_at_odd_square (m p : ℕ) (odd : Odd m) : ¬Common (m^2+2) p :
 
 theorem all_even_squares {m p : ℕ} (lo : 4 ≤ m) (even : Even m) :
     Common (m^2+2) p ↔ p.Prime ∧ p+3=m^2 := by
-  obtain ⟨k,hk⟩ := even
-  have parity : m^2 % 2 = 0 := by rw [hk]; simp [pow_two,Nat.add_mod,Nat.mul_mod] <;> omega
+  have parity : m^2 % 2 = 0 := Nat.even_iff.mp (even.pow_of_ne_zero (by decide : 2 ≠ 0))
   constructor
   · intro com
     obtain ⟨prime,odd,alt⟩ := (common_iff _ _).mp com
