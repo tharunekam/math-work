@@ -1,0 +1,64 @@
+name: Compare original and accelerated Sierpiński leaf proofs on the same release kernel
+on:
+  push:
+    branches: [research/math-fleet/w9061631]
+    paths: [.github/workflows/w9061631-matched-kernel-blocks.yml, research/math-fleet/workers/w9061631/research/grouped-dispatch/matched-kernel-blocks.py, research/math-fleet/workers/w9061631/research/grouped-dispatch/BitWalk.lean]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061631/proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean
+            /research/math-fleet/workers/w9061631/research/grouped-dispatch/
+      - name: Derive the three matched native input modules
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I research/math-fleet/workers/w9061631/research/grouped-dispatch/matched-kernel-blocks.py research/math-fleet/workers/w9061631/proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean research/math-fleet/workers/w9061631/research/grouped-dispatch/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean research/math-fleet/workers/w9061631/research/grouped-dispatch/BitWalk.lean samples | tee result/module-digests.txt
+          git rev-parse HEAD >result/worker-commit.txt
+      - name: Install the exact Linux release
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/toolchain.txt
+          echo "$native" >>"$GITHUB_PATH"
+      - name: Check the generic one-pass lemma and all three matched numerical theorems in each implementation
+        run: |
+          python3 -I - <<'PY'
+          import json,pathlib,subprocess,time
+          out=pathlib.Path("result")
+          status=0
+          for name,path in [("bitwalk","research/math-fleet/workers/w9061631/research/grouped-dispatch/BitWalk.lean"),("original","samples/original.lean"),("grouped","samples/grouped.lean"),("onepass","samples/onepass.lean")]:
+              command=["lean","-DwarningAsError=true",path]
+              begin=time.monotonic()
+              with (out/(name+".stdout")).open("wb") as so,(out/(name+".stderr")).open("wb") as se:
+                  run=subprocess.run(command,stdout=so,stderr=se)
+              record={"name":name,"command":command,"exit":run.returncode,"seconds":round(time.monotonic()-begin,3)}
+              print("MATCHED_NATIVE_KERNEL",json.dumps(record),flush=True)
+              (out/(name+".json")).write_text(json.dumps(record,indent=2)+"\n")
+              text=(out/(name+".stdout")).read_text()+(out/(name+".stderr")).read_text()
+              print(text,flush=True)
+              if run.returncode or "sorryAx" in text or "Lean.trustCompiler" in text or "Lean.ofReduceBool" in text:
+                  status=1
+              if name!="bitwalk" and any("checkedPart"+str(i) not in text for i in (0,59,119)): status=1
+          raise SystemExit(status)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: matched-kernel-blocks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
