@@ -1,11 +1,11 @@
-name: W58 exact vacancy support window replay
+name: W58 exact balanced-slice debt replay
 on:
   push:
     branches: [verify/w58-support-window-20261208]
     paths:
       - .github/workflows/w58-support-window-replay.yml
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_support_window_replay.js
-      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_support_window_replay.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/balanced_slice_debt_replay.js
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/balanced_slice_debt_replay.json
 permissions:
   contents: read
 jobs:
@@ -26,12 +26,12 @@ jobs:
       - name: Check pins and replay exact integer arithmetic
         shell: pwsh
         run: |
-          $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_support_window_replay.js'
-          $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/vacancy_support_window_replay.json'
-          if ((git hash-object $source) -ne 'ef59b46315ad24ae3269bf55017c307ec36cd782') { throw 'source pin mismatch' }
-          if ((git hash-object $expected) -ne '8931249b180e57e74711a347201f85fdabd027f5') { throw 'expected pin mismatch' }
+          $source = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/balanced_slice_debt_replay.js'
+          $expected = 'research/lefttosolve/Erdos86.erdos_86/continuations/w58/balanced_slice_debt_replay.json'
+          if ((git hash-object $source) -ne '8c9382169b2ae20bd7434928fcddeca710f59e35') { throw 'source pin mismatch' }
+          if ((git hash-object $expected) -ne '610317d751b34478c72aa49df149dc0eeb13fa49') { throw 'expected pin mismatch' }
           node --version
-          $receipt = Join-Path $env:RUNNER_TEMP 'w58-support-window'
+          $receipt = Join-Path $env:RUNNER_TEMP 'w58-balanced-slice'
           New-Item -Type Directory $receipt | Out-Null
           node -e "const fs=require('fs'),cp=require('child_process'),crypto=require('crypto'),path=require('path');const [source,expected,dir]=process.argv.slice(1);const result=cp.spawnSync(process.execPath,[source]);const sha=b=>crypto.createHash('sha256').update(b).digest('hex');const actual=result.stdout||Buffer.alloc(0),want=fs.readFileSync(expected);fs.writeFileSync(path.join(dir,'actual.json'),actual);fs.writeFileSync(path.join(dir,'stderr.log'),result.stderr||Buffer.alloc(0));const report={commit:process.env.GITHUB_SHA,run_id:process.env.GITHUB_RUN_ID,source_sha256:sha(fs.readFileSync(source)),actual_sha256:sha(actual),expected_sha256:sha(want),exit_status:result.status,stdout_matches:actual.equals(want),root_verified:false};fs.writeFileSync(path.join(dir,'receipt.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));console.log(actual.toString());if(result.status!==0||!actual.equals(want))process.exit(1)" $source $expected $receipt
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -39,7 +39,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w58-support-window-${{ github.sha }}
-          path: ${{ runner.temp }}/w58-support-window/
+          name: w58-balanced-slice-${{ github.sha }}
+          path: ${{ runner.temp }}/w58-balanced-slice/
           if-no-files-found: warn
           retention-days: 30
