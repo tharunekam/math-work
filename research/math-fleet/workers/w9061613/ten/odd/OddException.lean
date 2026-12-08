@@ -40,7 +40,7 @@ theorem excluded (front : Nat→Nat) (initial : front 0=0)
     (step : ∀ k<22, front (k+1)∈successors 15 (front k) (holes k)) : False := by
   have bad := follows initial step 22 (Nat.le_refl _)
   rw [empty22] at bad
-  exact List.not_mem_nil bad
+  cases bad
 
 end PentominoOddException
 #print axioms PentominoOddException.empty22

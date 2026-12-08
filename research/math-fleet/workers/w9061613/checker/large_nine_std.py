@@ -61,6 +61,13 @@ elif stage == "direct":
     mods.extend((branch, name) for name in ["DoubleData","DoubleShapes"])
     mods.extend((branch, f"DoubleRows{i}") for i in range(9))
     mods.append((branch, "DoubleAll"))
+elif stage == "odd_diagonal":
+    mods.extend((worker / "nine", n) for n in ["RowScan", "LabelledFrontier"])
+    mods.append((worker / "nine/envelope", "FrontierSeams"))
+    odd = worker / "ten/odd"
+    mods.extend((odd, n) for n in ["OddException","ShallowData","ShallowDiagonal","DiagonalFilter"])
+    mods.extend((odd / "checks", f"ShallowChecks{i:02d}") for i in range(17))
+    mods.append((odd, "ShallowAll"))
 elif stage == "triple_base":
     external = repo / "sector/research/math-fleet/workers/w9061613/signed-colors/finite18"
     direct = worker / "nine/direct"
