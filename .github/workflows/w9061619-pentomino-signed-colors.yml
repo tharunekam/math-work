@@ -1,0 +1,73 @@
+name: Check A214294 signed residue and hole counts
+on:
+  push:
+    branches: [research/math-fleet/w9061619]
+    paths:
+      - 'research/math-fleet/workers/w9061619/*.lean'
+      - 'research/math-fleet/workers/w9061619/check_signed.py'
+      - '.github/workflows/w9061619-pentomino-signed-colors.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w9061619-pentomino-signed-colors
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061619/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 14ebec77f56fa7c0ff364ff67653f77ea794cd93
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/oeis-a214294.lean
+      - name: Install and verify the pinned compiler and mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          git -C evidence rev-parse HEAD > receipt/source-commit
+          test "$(cat receipt/source-commit)" = "$GITHUB_SHA"
+          test "$(git -C upstream rev-parse HEAD:statements/oeis-a214294.lean)" = 8e6f47db25dce111b34a67c5e5c0c7e474202d37
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh" | sha256sum -c -
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum -c -
+          bash evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee receipt/lean-version
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' receipt/lean-version
+          (cd formal && lake exe cache get) > receipt/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the original tile statement and the new theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir -p formal/OMAStatements
+          cp upstream/statements/oeis-a214294.lean formal/OMAStatements/S_oeis_a214294.lean
+          export LEAN_PATH="$GITHUB_WORKSPACE/formal${LEAN_PATH:+:$LEAN_PATH}"
+          (cd formal && lake env lean -o OMAStatements/S_oeis_a214294.olean OMAStatements/S_oeis_a214294.lean) > receipt/statement.log 2>&1
+          python3 evidence/research/math-fleet/workers/w9061619/check_signed.py evidence/research/math-fleet/workers/w9061619 formal receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061619-signed-residue-receipt
+          path: receipt/
