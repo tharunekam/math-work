@@ -142,10 +142,9 @@ theorem prime_count_lower {n : ℕ} (hn : 100 ≤ n) :
   have hden : 0 < Real.log ((n : ℝ)^52) := by
     rw [Real.log_pow]
     exact mul_pos (by norm_num) (Real.log_pos (by linarith))
-  have hlog : Real.log ((n : ℝ)^52) ≤ 52 * (n : ℝ) := by
-    rw [Real.log_pow]
-    norm_num only [Nat.cast_ofNat] at *
-    linarith
+  have hlog : Real.log ((n : ℝ)^52) ≤ 52 * (n : ℝ) := calc
+    _ = 52 * Real.log (n : ℝ) := by norm_num [Real.log_pow]
+    _ ≤ _ := by linarith
   have hprod : 2 * (n : ℝ)^49 * Real.log ((n : ℝ)^52) ≤ 104 * (n : ℝ)^50 := calc
     _ ≤ 2 * (n : ℝ)^49 * (52 * (n : ℝ)) :=
       mul_le_mul_of_nonneg_left hlog (by positivity)
@@ -154,7 +153,7 @@ theorem prime_count_lower {n : ℕ} (hn : 100 ≤ n) :
   have hmain : 2 * (n : ℝ)^49 ≤
       ((n : ℝ)^52 * Real.log 2 - Real.log ((n : ℝ)^52 + 1)) / Real.log ((n : ℝ)^52) := by
     apply (le_div_iff₀ hden).2
-    linarith only [hhalf,hprod,hbig,hsmalllog,hsmall]
+    linarith only [hhalf,hprod,hbig,hsmalllog,hsmall,hr]
   have hcheb : ((n : ℝ)^52 * Real.log 2 - Real.log ((n : ℝ)^52 + 1)) /
         Real.log ((n : ℝ)^52) ≤ (Nat.primeCounting (n^52) : ℝ) := by
     simpa only [Nat.cast_pow, Nat.cast_add, Nat.cast_one] using Chebyshev.pi_ge (n^52)
