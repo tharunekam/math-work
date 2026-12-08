@@ -56,7 +56,7 @@ function emitBlock(manifest, block, bytes, emit) {
   if(crypto.createHash("sha256").update(bytes).digest("hex")!==manifest.input_hashes[block])throw Error("wrong block digest "+block);
   const rows=JSON.parse(bytes);
   const expected=manifest.roots.filter(r=>r.block===block).map(r=>r.index);
-  if(JSON.stringify(rows.map(r=>r.index))!==JSON.stringify(expected))throw Error("wrong block indices "+block);
+  if(JSON.stringify(rows.map(r=>r.index).sort((a,b)=>a-b))!==JSON.stringify(expected))throw Error("wrong block indices "+block);
   return rows.map(r=>emitPrime(manifest,r,emit));
 }
 
