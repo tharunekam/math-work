@@ -1,10 +1,12 @@
 import Mathlib
 
-/-! Both registered divisor alternatives fail on every large moving offset
-for p = 278460 q + 1 when q is prime. -/
+/-! Both registered divisor alternatives fail for endpoint divisors of every
+large moving offset. For prime indices this includes all divisors. -/
 namespace Sierpinski.MovingOffsets
 
-private theorem divisor_split {q C a : ℕ} (hq : q.Prime) (ha : a∣C*q) :
+def Endpoint (C k a : ℕ) : Prop := a∣C ∨ ∃ d : ℕ, d∣C ∧ a=k*d
+
+theorem divisor_split {q C a : ℕ} (hq : q.Prime) (ha : a∣C*q) :
     a∣C ∨ ∃ d : ℕ, d∣C ∧ a=q*d := by
   obtain ⟨b,hb⟩ := ha
   have qdiv : q∣a*b := by rw [←hb]; exact dvd_mul_left _ _
@@ -16,14 +18,14 @@ private theorem divisor_split {q C a : ℕ} (hq : q.Prime) (ha : a∣C*q) :
     have eq : C*q=(a*e)*q := by rw [hb,he]; ring
     exact Or.inl ⟨e,Nat.mul_right_cancel hq.pos eq⟩
 
-private theorem q_class {m s q : ℕ} (eq : s*q=m+1) : s*q ≡ 1 [MOD m] := by
+theorem q_class {m s q : ℕ} (eq : s*q=m+1) : s*q ≡ 1 [MOD m] := by
   show (s*q)%m=1%m
   rw [eq,Nat.add_comm m 1,Nat.add_mod_right]
 
-private theorem scaled_divisor {q s C m a : ℕ} (hq : q.Prime) (hs : 0<s) (hC : 0<C)
-    (eq : s*q=m+1) (ha : a∣C*q) :
+private theorem scaled_divisor {q s C m a : ℕ} (hs : 0<s) (hC : 0<C)
+    (eq : s*q=m+1) (ha : Endpoint C q a) :
     ∃ A : ℕ, 0<A ∧ A≤s*C ∧ s*a ≡ A [MOD m] := by
-  rcases divisor_split hq ha with d | ⟨d,hd,rfl⟩
+  rcases ha with d | ⟨d,hd,rfl⟩
   · exact ⟨s*a,Nat.mul_pos hs (Nat.pos_of_dvd_of_pos d hC),
       Nat.mul_le_mul_left s (Nat.le_of_dvd hC d),Nat.ModEq.refl _⟩
   · have bound : d≤s*C := by
@@ -33,12 +35,12 @@ private theorem scaled_divisor {q s C m a : ℕ} (hq : q.Prime) (hs : 0<s) (hC :
     exact ⟨d,Nat.pos_of_dvd_of_pos hd hC,bound,
       by simpa only [Nat.mul_assoc,Nat.one_mul] using (q_class eq).mul_right d⟩
 
-private theorem no_pair {m p q s C t : ℕ} (hq : q.Prime) (hs : 0<s) (hC : 0<C)
+private theorem no_pair {m p q s C t : ℕ} (hs : 0<s) (hC : 0<C)
     (eq : s*q=m+1) (hp : p≡t [MOD m]) (ht : 1≤t) (gap : (t+1)*(s*C)<m)
-    {a b : ℕ} (ha : a∣C*q) (hb : b∣C*q) :
+    {a b : ℕ} (ha : Endpoint C q a) (hb : Endpoint C q b) :
     ¬(m∣a+b ∨ m∣a+p*b) := by
-  obtain ⟨A,hA,Ale,ra⟩ := scaled_divisor hq hs hC eq ha
-  obtain ⟨B,_,Ble,rb⟩ := scaled_divisor hq hs hC eq hb
+  obtain ⟨A,hA,Ale,ra⟩ := scaled_divisor hs hC eq ha
+  obtain ⟨B,_,Ble,rb⟩ := scaled_divisor hs hC eq hb
   have exclude (u v : ℕ) (hv : v≤t) (uv : u≡v [MOD m]) (hd : m∣a+u*b) : False := by
     have multiple : m∣s*(a+u*b) := dvd_mul_of_dvd_right hd s
     have congr : s*(a+u*b) ≡ A+v*B [MOD m] := calc
@@ -70,13 +72,14 @@ private theorem max_rep {s u C : ℕ} (hs : 5≤s) (hu : 0<u)
   nlinarith only [aux,factor,scale,scaled]
 
 /-- A moving shift has a valid bounded x, but neither allowed divisibility
-holds for any two divisors of this x, once q reaches the explicit threshold. -/
-theorem moving_shift_fails {s q : ℕ} (hq : q.Prime) (large : 3101765943≤q)
+holds for any two endpoint divisors, once q reaches the explicit threshold. -/
+theorem moving_endpoints_fail {s q : ℕ} (large : 3101765943≤q)
     (sdiv : s∣278460) (five : 5∣s) :
     let p := 278460*q+1
     let x := ((278460+s)/5)*q
     p<5*x ∧ 5*x≤3*p ∧
-      ∀ a b : ℕ, a∣x → b∣x → ¬((5*x-p)∣a+b ∨ (5*x-p)∣a+p*b) := by
+      ∀ a b : ℕ, Endpoint ((278460+s)/5) q a → Endpoint ((278460+s)/5) q b →
+        ¬((5*x-p)∣a+b ∨ (5*x-p)∣a+p*b) := by
   let u := 278460/s
   let C := (278460+s)/5
   let m := s*q-1
@@ -111,7 +114,28 @@ theorem moving_shift_fails {s q : ℕ} (hq : q.Prime) (large : 3101765943≤q)
   refine ⟨by omega,by omega,?_⟩
   intro a b ha hb
   rw [show 5*((278460+s)/5*q)-(278460*q+1)=m from off]
-  exact no_pair hq sp cp sqm pm (by omega) gap ha hb
+  exact no_pair sp cp sqm pm (by omega) gap ha hb
+
+/-- When the index is prime every divisor is an endpoint divisor. -/
+theorem moving_shift_fails {s q : ℕ} (hq : q.Prime) (large : 3101765943≤q)
+    (sdiv : s∣278460) (five : 5∣s) :
+    let p := 278460*q+1
+    let x := ((278460+s)/5)*q
+    p<5*x ∧ 5*x≤3*p ∧
+      ∀ a b : ℕ, a∣x → b∣x → ¬((5*x-p)∣a+b ∨ (5*x-p)∣a+p*b) := by
+  obtain ⟨h1,h2,h3⟩ := moving_endpoints_fail large sdiv five
+  exact ⟨h1,h2,fun a b ha hb => h3 a b (divisor_split hq ha) (divisor_split hq hb)⟩
+
+/-- Applies directly at the public unbounded child's cutoff, including
+composite indices if both selected divisors are endpoint divisors. -/
+theorem registered_unbounded_endpoint_obstruction {p k s : ℕ} (index : p=278460*k+1)
+    (tail : 100000000000000000<p) (sdiv : s∣278460) (five : 5∣s) :
+    let x := ((278460+s)/5)*k
+    p<5*x ∧ 5*x≤3*p ∧
+      ∀ a b : ℕ, Endpoint ((278460+s)/5) k a → Endpoint ((278460+s)/5) k b →
+        ¬((5*x-p)∣a+b ∨ (5*x-p)∣a+p*b) := by
+  have large : 3101765943≤k := by omega
+  simpa only [index] using moving_endpoints_fail large sdiv five
 
 /-- Classification of eligible scale divisors for a prime index. -/
 theorem fixed_or_moving {d q : ℕ} (hq : q.Prime) (large : 5<q)
