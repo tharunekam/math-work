@@ -18,7 +18,8 @@ function field(swap=false){
   const a=items[i],b=items[j];if((a.p.length===a.mod.length||b.p.length===b.mod.length)&&pg(a.mod,b.mod).length===1)return one;
   const k=i*1048576+j;if(i>=1048576||j>=1048576)throw Error('gcd key range');if(cache.has(k))return cache.get(k);const d=get(gcdZ(a.p,b.p));cache.set(k,d);return d;}
  const divide=(a,b)=>get(divZ(items[a].p,items[b].p)),squarefree=a=>{const p=items[a].p;if(p.length<2)return a;return divide(a,gcd(a,get(p.slice(1).map((v,i)=>v*BigInt(i+1)))));};
- return {rows:src.rows.map(r=>r.e),get,items,diff,gcd,divide,squarefree,one,zero};
+ const lookup=new Map(src.forms.map((v,i)=>[v.k,i])),geom=src.rows.map(r=>({X:B.slice(r.X,M,swap),D:B.slice(r.D,M,swap),H:B.slice(r.H,M,swap),sp:r.spokes.map(v=>lookup.get(v.k))}));
+ return {rows:src.rows.map(r=>r.e),geom,f,get,items,diff,gcd,divide,squarefree,one,zero};
 }
 function atoms(ctx,rows,minimum,forbid){
  const {gcd,divide,squarefree,one,zero}=ctx,parts=[],free=[];
