@@ -1,0 +1,40 @@
+name: Reconstruct fourth-shell exact equations and check all 1.62 billion candidate pairs
+on:
+  push:
+    branches: [verification/w47-native-next-prime-shells]
+    paths: ['.github/workflows/w47-fourth-palette-equations.yml']
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 76e7400f034651cf3b1946e3289bdacea805cf90
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/proth-simultaneous.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/partial-B128-two-coordinate/complete-one-coordinate-screens.json
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/fourth-shell-through350/*.cpp
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/fourth-shell-through350/*.py
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/fourth-shell-through350/B128-through350-primes.txt
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/fourth-shell-through350/B128-through350-full-search.json
+      - name: Install the native arbitrary-precision integer library
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update -qq
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends libgmp-dev g++
+      - name: Prove all exact finite equations and reproduce the original archive
+        run: python -I research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/fourth-shell-through350/rebuild-whole-palette-equations.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fourth-shell-full-equations
+          path: |
+            result/*.json
+            result/*.log
+            result/*-equations.tsv
+            result/exact-archive/
+          retention-days: 60
