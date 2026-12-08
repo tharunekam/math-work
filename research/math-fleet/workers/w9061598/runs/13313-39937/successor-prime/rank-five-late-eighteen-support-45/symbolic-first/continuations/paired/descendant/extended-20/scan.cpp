@@ -58,9 +58,12 @@ struct Sieve{
         auto start=std::lower_bound(B.begin(),B.end(),l),end=std::lower_bound(B.begin(),B.end(),r);count[0]+=end-start;
         for(auto it=start;it!=end;++it){
           const U64 k=a+ma*(U64(*it)+phase-delta);if(k<lo||k>hi)throw std::runtime_error("range endpoint");
-          if(!zero[k%G0])continue;count[1]++;
-          if(!one[k%G1])continue;count[2]++;
-          if(!two[k%G2])continue;count[3]++;
+          if(!zero[k%G0])continue;
+          count[1]++;
+          if(!one[k%G1])continue;
+          count[2]++;
+          if(!two[k%G2])continue;
+          count[3]++;
           n=integer(k);n*=39936;n+=13313;
           mpz_tdiv_r(rem.get_mpz_t(),C.get_mpz_t(),n.get_mpz_t());
           if(rem==0)throw std::runtime_error("actual factor at k="+std::to_string(k)+" r="+n.get_str());
