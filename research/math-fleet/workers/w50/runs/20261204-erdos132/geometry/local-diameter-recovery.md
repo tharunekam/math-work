@@ -1,0 +1,14 @@
+# Local reconstruction of the missing diameter and an integer denominator bound
+
+For every n≥11 planar one-rare configuration, its diameter squared D² admits a rational expression using at most nine measured frequent squared lengths and at most five sites. The numerator is homogeneous cubic and the nonzero denominator homogeneous quadratic. This strengthens the field inclusion to a local formula and applies to arbitrary real coordinates.
+
+In the [diameter graph proof](https://github.com/tharunekam/math-work/commit/e6f2bc93352e8c81ffebf6b778651a85d94a7560), the two geometric alternatives can be made before any field is chosen. If some vertex has three diameter neighbors with all three mutual edges shorter, they form a noncollinear triangle with circumradius D. Otherwise every degree is at most three (four neighbors would contain such a triple). A degree-three vertex forces an equilateral diameter triangle. Deleting its three corners and the possible extra diameter neighbors of two corners leaves at least n−5 sites having only shorter edges among themselves and to those two corners. They cannot all be collinear by the line-plus-point bound. Three noncollinear survivors are the needed anchors. If every degree is at most two, the [low-degree independent-triple lemma](https://github.com/tharunekam/math-work/commit/6fd24b93c22d6efa3c2a5b22d4ea4e74feadc4b9) gives the same outcome. All shorter edges are frequent.
+
+For the three anchors p,q,r let u=|p−q|², v=|p−r|², w=|q−r|², and put T=4uv−(u+v−w)². This equals four times the square of the determinant of the two anchor vectors, and is positive. In the circumradius alternative D²=uvw/T. In the trilateration alternative take diameter endpoints a,b, and put
+
+    L = |a−p|²−|a−q|²−|b−p|²+|b−q|²,
+    M = |a−p|²−|a−r|²−|b−p|²+|b−r|².
+
+Then D² = (v L²−(u+v−w)LM+u M²)/T. The two formulas and the determinant identity were kernel-verified over any field for the two-coordinate quadratic metric. The geometric existence argument above is ordinary mathematics. [Lean source](https://github.com/tharunekam/math-work/commit/5bb09c367ab7306467c157a43981dcdce31964ce) · [Stock Lean checker receipt](https://github.com/tharunekam/math-work/commit/31038f0856473a08ed05f84e61dd6d3c03bb1ecb).
+
+In particular, if a single positive normalization makes every frequent squared length a positive integer ≤H, then one integer T with 1≤T≤4H² clears all squared-length denominators. After that additional scaling each positive squared length is at most 16H³. Indeed |L|,|M|≤2H and |u+v−w|≤2H, so the Gram numerator has absolute value at most 16H³. The circumradius numerator is at most H³. The originally frequent integers multiply to at most 4H³. Thus polynomial height of just the frequent part suffices for a polynomial-height normalization of the complete distance table, without any assumption about the omitted diameter.
