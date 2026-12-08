@@ -1,0 +1,12 @@
+# Size of the exact prime-square exception in the original reduction
+
+Let E(X) count distinct integers n≤X for which the submitted reduction's exceptional square m² is the residual of an eligible pair, with m an odd prime and m²≤n<(m+1)². Restricting to n>450 subtracts exactly 92 for X≥450. Write E_idx(X) when each admissible original index pair is counted separately. With φ=(1+√5)/2,
+
+    E(X) = [2/(9(log φ)²)] √X log X + O(√X),
+    E_idx(X) − E(X) = [2/(3 log φ)] √X + O(√X/log X).
+
+Each parity contributes half of both displayed leading terms with the same error orders. These estimates concern the possible inputs of H2. They do not say that a single one of these integers lacks a true prime witness.
+
+For each complete prime shell m the first count contributes |S(2m)|=(4/9)(log(2m)/log φ)²+O(log m), proved in the complete offset classification. At most one prime m≤√X can have its upper square beyond X; replacing that clipped shell costs O(log² X). Apply the prime number theorem with its classical error π(y)=Li(y)+O(y/(log y)^3), partial summation and y=√X. In detail, Σ_(p≤y) log²(2p) = y log y+O(y), while Σ log p~y; the sum of all the O(log p) error terms is O(y). Substituting y=√X proves the first formula. The per-shell duplicate count equals (2/3)log(2m)/log φ+O(1) by the two exact parity-compatible collision families. Summing this and using Σ_(p≤y)log p = y+O(y/log y) yields the second formula. Each parity has (2/9)log_φ² H + O(log H) shifts and (1/3)log_φ H+O(1) duplicates. Thus the leading constant previously conditional on a conjectured shift asymptotic in SIEVE-REDUCTION.md is now unconditional.
+
+A separate exact formula interchanges the order of counting. For each u in S(2 floor(√X)), an eligible odd prime m must lie in the integer interval [max(3,ceil(u/2)), floor(√(X−u))]. Count primes in this interval, treating negative radicands and empty intervals as zero. No n occurs in two prime shells, since consecutive integer squares partition the domain. The parity of n is opposite to the parity of u for odd roots. Counting each u once yields E(X), while multiplying by the fiber size gives E_idx(X). exact-prime-square-count.js uses exact integer radicands and prime counting by Lehmer recursion. At 2,000,000 it gives 17,868; at 10^12, 26,053,637; at 10^16, 3,510,739,078; at 10^18, 39,480,055,027; and at 10^20, 439,813,260,843 different exceptional inputs. At 10^20 there are 14,280,853,351 duplicate index labels. The prime sizes here differ from the sizes for which all representation proofs have been verified.
