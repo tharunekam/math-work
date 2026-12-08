@@ -54,3 +54,20 @@ class WorkerHandoffs(TestCase):
                 self.assertEqual(collect(), [])
             opted_in.return_value = False
             self.assertEqual(collect(), [])
+
+    def test_ready_archive_is_consumable_from_the_working_tree(self):
+        repository = Path(__file__).resolve().parents[1]
+        manifest = json.loads((repository / publisher.READY).read_bytes())
+
+        def read_blob(repo, _revision, path):
+            return (repo / path).read_bytes()
+
+        with (mock.patch.object(publisher, "tree", return_value={publisher.READY: "present"}),
+              mock.patch.object(publisher, "repo_json", return_value=manifest),
+              mock.patch.object(publisher, "git_blob", side_effect=read_blob)):
+            rows = list(publisher.archived_ready(repository, "working-tree"))
+
+        self.assertEqual([row["path"] for row in rows], [entry["path"] for entry in manifest["files"]])
+        grouped = {path: group for field in ("paired_submissions", "submission_groups")
+                   for group in manifest.get(field, []) for path in group}
+        self.assertEqual({row["path"]: row["paired_paths"] for row in rows if "paired_paths" in row}, grouped)
