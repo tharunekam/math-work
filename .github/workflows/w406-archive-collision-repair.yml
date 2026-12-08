@@ -1,0 +1,45 @@
+name: Reproduce the real publisher intake failure and verify every enrolled proof
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w406-archive-collision-repair.yml]
+permissions:
+  contents: read
+jobs:
+  production-reader:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-ready-intake-repair/read.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: 879a25a5cd221b713b74b6826c0a7e5de607cc73
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /tests/
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/proofs/
+            /verification/oma-publication/reductions/
+            /verification/oma-publication/receipts/
+      - name: Run the unmodified production reader on the rejected parent and repaired archive
+        run: python3 -I harness/verification/oma-publication/evidence/20261208-ready-intake-repair/read.py
+      - name: Run the publisher regression suite on the PR head
+        working-directory: registry
+        run: python3 -m unittest discover -s tests -p 'test_oma_publish*.py' -v
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: verified-publisher-registry-643
+          path: registered-archive-verdict.json
+          if-no-files-found: warn
+          retention-days: 30
