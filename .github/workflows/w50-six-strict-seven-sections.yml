@@ -1,0 +1,31 @@
+name: W50 strict-seven finite and moving six-pin sections
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-six-strict-seven-sections.yml]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ff08dd7d18313505271d1424e2ff8867b5f6b61f
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Replay all additional strict angular hosts
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/strict-seven"
+          node --version > "$RUNNER_TEMP/strict-seven/node.txt"
+          git rev-parse HEAD > "$RUNNER_TEMP/strict-seven/source.txt"
+          node verify_six_strict_high_hosts.js > "$RUNNER_TEMP/strict-seven/finite.json"
+          node verify_six_joint_coordinates.js --precheck --seven-cutoff 16 17 27 28 > "$RUNNER_TEMP/strict-seven/moving.jsonl"
+          diff -u six-strict-seven-moving-receipt.jsonl "$RUNNER_TEMP/strict-seven/moving.jsonl"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: strict-seven-angular-${{ github.run_id }}
+          path: ${{ runner.temp }}/strict-seven
