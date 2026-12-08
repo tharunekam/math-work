@@ -3,6 +3,9 @@
 import {I,add,sub,mul,div,sqrt} from "./matched-small-fixed-spectra.mjs";
 const mode=process.argv[2],limit=Number(process.argv[3]||14),maxD=Number(process.argv[4]||11);
 if(!["regular","hexagon"].includes(mode))throw Error("expected regular or hexagon");
+const combined=process.argv[5]==="--combined";
+if(combined&&mode!=="hexagon")throw Error("combined mass uses the full fixed eight-colour palette");
+const weight=k=>Number(k===0||combined&&k===7);
 const sq=x=>(x[0]<=0n&&x[1]>=0n?[0n,mul(x,x)[1]]:mul(x,x)),neg=x=>[-x[1],-x[0]],intersects=(a,b)=>a[0]<=b[1]&&b[0]<=a[1];
 let palette;
 if(mode==="regular"){
@@ -16,13 +19,13 @@ function expose(ai){
  const A=palette[ai],den=mul(I(4),A),X=[];
  for(let b=0;b<palette.length;b++)for(let c=0;c<palette.length;c++){
   const x=add(A,sub(palette[b],palette[c])),y=sqrt(sub(mul(den,palette[b]),sq(x)));if(!y)continue;
-  X.push({x,y,short:Number(!b)+Number(!c)});if(y[1]>0n)X.push({x,y:neg(y),short:Number(!b)+Number(!c)});
+  X.push({x,y,short:weight(b)+weight(c)});if(y[1]>0n)X.push({x,y:neg(y),short:weight(b)+weight(c)});
  }
  const n=X.length,E=Array.from({length:n},()=>Array(n).fill(null)),groups=[];
  for(let i=0;i<n;i++)for(let j=0;j<i;j++){
   const d=div(add(sq(sub(X[i].x,X[j].x)),sq(sub(X[i].y,X[j].y))),den),which=palette.flatMap((p,k)=>intersects(p,d)?[k]:[]);
   if(which.length>1)throw Error("ordinary palette values overlap");
-  if(which.length)E[i][j]=E[j][i]={short:which[0]===0,ordinary:true};
+  if(which.length)E[i][j]=E[j][i]={short:weight(which[0]),ordinary:true};
   else if(mode==="regular"&&d[1]>palette.at(-1)[0]){E[i][j]=E[j][i]={d};groups.push([j,i]);}
  }
  function search(seed,D){
@@ -37,9 +40,9 @@ function expose(ai){
     visit([...path,v],P.slice(a+1).filter(u=>allow(u,v)),short+k,diam+delta);
    }
   }
-  visit(seed,pool,Number(ai===0)+seed.reduce((a,j)=>a+X[j].short,0),D?1:0);
+  visit(seed,pool,weight(ai)+seed.reduce((a,j)=>a+X[j].short,0),D?1:0);
  }
  search([],null);for(const [a,b]of groups)search([a,b],E[a][b].d);
 }
 for(let a=0;a<palette.length;a++)expose(a);
-console.log(JSON.stringify({mode,limit,maxD,minimumShortest:results},null,2));
+console.log(JSON.stringify({mode,limit,maxD,[combined?"minimumShortestPlusDiameter":"minimumShortest"]:results},null,2));
