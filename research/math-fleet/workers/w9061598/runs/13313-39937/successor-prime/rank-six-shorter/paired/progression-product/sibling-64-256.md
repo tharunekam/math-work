@@ -1,0 +1,5 @@
+# The (64,256) sibling family has no eligible r
+
+For (q,Q)=(64r−1,256r−1), the required progression r=13313+39936k has exactly 56,385,211,681 consecutive possible indices from 56385211681 through 112770423361, inclusive. The full product of the r values is coprime to C. This excludes the whole sibling family independently of the primality of q and Q. It is the sixth of the ten paired alternatives eliminated at support 63 by completed calculations.
+
+Each of the sixteen rows computes the product modulo the original 917-digit cofactor by polynomial interpolation in blocks and carries the complete residue. The first range also has an independent split at a different block size. The combined verifier checks immutable file hashes, the closed range endpoints, and all sixteen unit gcds, then multiplies all residues and retests the gcd. Use `node replay-sibling-64-256.cjs --full` to recompute every progression product from its original parameters. Four sibling families remain outside this combined proof. The direct eight-shard native sieve is a separate computation.
