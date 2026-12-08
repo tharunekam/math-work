@@ -1,18 +1,39 @@
-name: Check the twelve incoming Erdos1052 paths at missing immutable head trees
+name: Check partial Git inventory records and current signed dispositions
 on:
   push:
     branches: [verification/fleet-pr-metadata-20261207]
     paths:
       - .github/workflows/e1052-incoming-heads.yml
       - verification/oma-publication/evidence/20261208-batch-priority-refresh/e1052_heads.py
+      - verification/oma-publication/evidence/20261208-batch-priority-refresh/test_e1052_heads.py
 permissions:
-  actions: read
   contents: read
-  pull-requests: read
 jobs:
-  head-trees:
-    runs-on: ubuntu-26.04-arm
-    timeout-minutes: 68
+  retire-superseded-run:
+    if: github.event.head_commit.message == 'Run the incoming-head expiry regression and retire the inventory after signed receipt 64044'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Retire the already signed candidate's superseded full scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OLD_RUN: '48042155826'
+          OLD_SHA: cd5e1fd9da5c5a99d5814de2f60caa003c1d3192
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$OLD_RUN"
+          state=$(gh api "$endpoint" --jq '.status')
+          if [[ "$state" == queued || "$state" == in_progress ]]; then
+            test "$(gh api "$endpoint" --jq '.head_sha')" = "$OLD_SHA"
+            test "$(gh api "$endpoint" --jq '.head_branch')" = 'verification/fleet-pr-metadata-20261207'
+            test "$(gh api "$endpoint" --jq '.path')" = '.github/workflows/e1052-incoming-heads.yml'
+            gh api --method POST "$endpoint/cancel" || test "$(gh api "$endpoint" --jq '.status')" = completed
+          fi
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - name: Read the source-bound clearance implementation
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -22,7 +43,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /verification/oma-publication/evidence/20261208-batch-priority-refresh/
-            /verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/read-receipts.py
       - name: Read the exact W68 publisher, path-cache schema and Git routines
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -32,35 +53,15 @@ jobs:
           sparse-checkout: |
             tools
             research/math-fleet/workers/w68/open-batch-index
-      - name: Read the original immutable signed and native receipts
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          gh api repos/tharunekam/math-work/actions/artifacts/16129549664/zip > seed.zip
-          echo '7b166419546de7af7dbad0b2cb2ab5ebebc52761391e478cd7a873485db7f9c4  seed.zip' | sha256sum --check
-          mkdir seed
-          python3 -I -m zipfile -e seed.zip seed
-      - name: Exercise an incoming addition, a deletion and unchanged unrelated files
-        run: |
-          set -euo pipefail
-          python3 -I release/verification/oma-publication/evidence/20261208-batch-priority-refresh/test_e1052_heads.py index/research/math-fleet/workers/w68/open-batch-index/audit.py
-      - name: Check outstanding PRs and current terminal membership for exact attached source
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          python3 -I release/verification/oma-publication/evidence/20261208-batch-priority-refresh/e1052_heads.py index/research/math-fleet/workers/w68/open-batch-index/audit.py seed/live outgoing
-      - name: Read the first-party signed and two pending views after the Git proof
+      - name: Exercise added and removed sources and a deadline with checked and unchecked heads
+        run: python3 -I release/verification/oma-publication/evidence/20261208-batch-priority-refresh/test_e1052_heads.py index/research/math-fleet/workers/w68/open-batch-index/audit.py
+      - name: Read the current signed proof dispositions
         if: always()
-        run: python3 -I release/verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py release/verification/oma-publication/evidence/20261208-batch-priority-refresh/pending-targets.json site
-      - name: Save revision receipts, inventory windows, and first-party site bodies
+        run: python3 -I release/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/read-receipts.py
+      - name: Preserve the original public response bodies and statuses
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: e1052-twelve-immutable-incoming-source-reconciliation
+          name: signed-proof-dispositions
           retention-days: 30
-          path: |
-            outgoing/*.json
-            outgoing/*.jsonl.gz
-            site/
+          path: signed-receipt-readback/
