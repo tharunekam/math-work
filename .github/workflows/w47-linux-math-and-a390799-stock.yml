@@ -1,0 +1,218 @@
+name: Verify A390799 clean stock and five pinned research modules on Linux 26
+on:
+  push:
+    branches: [verification/w47-linux-math-and-a390799-stock-20261208]
+    paths:
+      - .github/workflows/w47-linux-math-and-a390799-stock.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stock:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 190
+    env:
+      FILE: proofs/oeis-a390799.R1.H1.lean
+      BASE: b9f059b7bbe3864a95e14378ec88768da2ba2db6
+      CANDIDATE: 46f59dbb153337570da9faf83f455fb20d9530e6
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Read the immutable audit files and installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 369b02db9bef5ebf9da3d38e0c13d4d6be04a42f
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+            /verification/oma-publication/evidence/20261208-a390799-shorter/
+            /verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py
+      - name: Read the exact public signed queue and both earlier PR views
+        id: priority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        shell: bash
+        run: python3 -I harness/verification/oma-publication/evidence/20261208-signed-priority/signed_priority.py harness/verification/oma-publication/evidence/20261208-a390799-shorter/READY_FOR_PUBLISH.json priority
+      - name: Save raw public priority evidence before restoring Lean
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a390799-public-priority
+          path: priority/
+      - name: Read the exact clean proof and canonical stock tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 46f59dbb153337570da9faf83f455fb20d9530e6
+          path: canonical
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /proofs/oeis-a390799.R1.H1.lean
+            /reductions/oeis-a390799.R1.lean
+            /statements/oeis-a390799.lean
+      - name: Obtain the locked Formal Conjectures tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e6d3dab9bab7a3a70e93000e7cec701b1fa76d75
+          path: modules
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/linux-exact-modules.py
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/earlier-shorter-receipt.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1751d494d441625fa3f6a5d42b53e06d06ceaee3
+          path: sampled
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/SampledWitnessMatching.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a162c8e3ea9e29b03da89f09031f5972914cac62
+          path: sibling
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/sibling-source/SiblingSource.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1eba86b95a0c6987c8c32e6bd05d56b2a0c9e52c
+          path: spokes
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/SpokeCoverCertificate.lean
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/all-free-six-cover.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/all-seven-eight-cover.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 083b1360dad503f91556ab29c6a3559f1a82bf77
+          path: symbolic
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-directed/symbolic/SymbolicResidual.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f7644df163d39aae65852a1f08e97097b401fb25
+          path: split
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/SplitEventPrimes.lean
+      - name: Bind the source, original prerequisite, current checker and normalized lengths
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          test "$(git -C canonical rev-parse 'HEAD^{tree}')" = bc817776d06a8ad2876976de6413889e9ba34551
+          test "$(git -C canonical diff --name-status "$BASE" HEAD)" = "$(printf 'M\t%s\n' "$FILE")"
+          test "$(git -C canonical rev-parse "HEAD:$FILE")" = 3dfdfc9d76798c91afe333d7fe6e9fbb40cce390
+          test "$(git -C canonical rev-parse "HEAD^:$FILE")" = dfe8d7260bf6fa1db7f376b98d583c49a8cc92c0
+          test "$(git -C canonical rev-parse HEAD:reductions/oeis-a390799.R1.lean)" = ad60a7489dacdfd5cac1f0e9c211c1250fbfe161
+          test "$(git -C canonical rev-parse HEAD:statements/oeis-a390799.lean)" = dbcfdfc59bdd14830120e34e4a70a0298f4d660f
+          test "$(git -C canonical rev-parse HEAD:tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
+          test "$(git -C canonical rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          test "$(git -C canonical rev-parse HEAD:tools/prooflen.py)" = 989a33b2cd9cbda33b76a0ce6d33d7b39129a264
+          git -C canonical show "HEAD^:$FILE" > result/incumbent.lean
+          python3 -I canonical/tools/prooflen.py result/incumbent.lean "canonical/$FILE" | tee result/proof-length.txt
+          grep -Fx 'shorter 141 200' result/proof-length.txt
+          printf '%s  %s\n' 0658e3a7c4bdbeaa1aa4c41e24a1d2b3ab7afd93c566edf2ae4f1fb4f6939f0e "canonical/$FILE" | sha256sum --check | tee result/sha256.txt
+          git -C canonical log -1 --format='%H %P %T' > result/head.txt
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' formal/lake-manifest.json)" = "$MATHLIB"
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Read the exact paired acceptance before any repeated stock run
+        id: prior
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I modules/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/earlier-shorter-receipt.py
+      - name: Run the canonical checker on the clean submission head, offline
+        if: steps.prior.outputs.accepted != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/a390799-rootfs"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - a390799-rootfs:local >/dev/null
+          printf '%s\n' "bash /repo/tools/check.sh $FILE /out/verdict.json" > result/command.txt
+          rc=0
+          timeout -k 20 2400 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/result:/out:rw" \
+            -e OMA_CHECK_GIT_SOURCE=1 -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
+            -e OMA_FC="$PWD/formal" -w /repo a390799-rootfs:local bash /repo/tools/check.sh "$FILE" /out/verdict.json \
+            > result/checker.log 2>&1 || rc=$?
+          printf '%s\n' "$rc" > result/exit.txt
+          cat result/checker.log
+          test "$rc" -eq 0
+          jq -e --arg file "$FILE" '.file == $file and .target == "OMA.R_oeis_a390799_R1.H1" and .ok and .verdict == "accepted" and .errors == []' result/verdict.json
+      - name: Save current native stock evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: a390799-current-stock
+          path: |
+            result/
+            !result/objects/
+          retention-days: 30
+      - name: Compile all five native modules and import each object to check its declared axioms
+        if: always() && steps.restore.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export FIBONACCI_NATIVE_LAKE="$(cd formal && "$HOME/.elan/bin/elan" which lake)"
+          rc=0
+          for entry in split spokes sampled sibling symbolic; do
+            python3 -I modules/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/linux-exact-modules.py "$entry" || rc=1
+          done
+          exit "$rc"
+      - name: Preserve all five native compiler transcripts and export audits
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-five-linux-math-receipts
+          path: |
+            result/modules/
+            result/lean-version.txt
+          retention-days: 30
