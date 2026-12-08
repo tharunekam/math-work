@@ -65,8 +65,8 @@ def checked (b : Bank) : Bool := wellFormed b && decide (frontier b 7=b.finalSta
 theorem final_of_checked (b : Bank) (ok : checked b=true) (labels : Nat → Nat)
     (bound : ∀ i,labels i<5) (possible : ∀ j<7,pass b (j+1) (path b labels (j+1))
       (labels (b.order[j]?.getD 0))=true) : path b labels 7∈b.finalStars := by
-  have exact := of_decide_eq_true (Bool.and_eq_true_iff.mp ok).2
-  rw [←exact]
+  have equality := of_decide_eq_true (Bool.and_eq_true_iff.mp ok).2
+  rw [←equality]
   exact mem_frontier b labels bound 7 possible
 
 end Erdos132.SingleStarPrefix
