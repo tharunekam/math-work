@@ -1,0 +1,9 @@
+# Private edges from auxiliary vertices to both classes
+
+Retain the rectangle background coloring with h colors. Add k auxiliary vertices. Give every edge from an auxiliary vertex to a primary anchor a private color, distinct even across different auxiliary vertices. Edges from each auxiliary vertex to the infinite tail may use one further color unique to that vertex. Edges between auxiliary vertices may use the common background, one extra shared color, or individual colors. All other edge rules are the ones in the neighboring rectangle construction.
+
+If x and y primary anchors and t auxiliary vertices are selected and x,y≥2, the palette has size F(t)+xy+t(x+y). Here F(t) counts the h backgrounds, chosen tail colors and colors used between auxiliary vertices. Equivalently the target would require (x+t)(y+t)=m−F(t)+t², where these two factors must lie in [2+t,a+t] and [2+t,b+t]. When either primary side has at most one vertex, at most (k+1)b+k+F(k) colors can occur. This provides an exact factorization test involving only k+1 integers.
+
+For the next missing pair m=780953,g=389655420 choose a=3269,b=119361,h=2,k=2, a private tail color per auxiliary vertex and the background on their mutual edge. The required products for t=0,1,2 are 780951,780951,780953. The only possible divisor in the first factor range in the first two cases is 3, whose complementary factor exceeds 119362. The third case has no divisor in its first factor range. The complete graph uses 390436373 colors. The attached program also produces explicit witnesses for the previously missed pairs (m,g)=(1568,37806) and (1565,37563).
+
+These isolated repairs and finite runs are research results. The full one-special-vertex sweep reached 780954, then correctly returned a missing gap. All successful rows from this prefix and their original exit status are preserved.
