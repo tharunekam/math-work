@@ -35,7 +35,7 @@ echo '43b87b0772c80346bd0e02d37824616acd059b6a7f9a7c4c391b8022e22a1631  reductio
 test "$(git hash-object 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean')" = 036a931a7c31510833fc55f4ac15a7d398927fcb
 echo '1c9d9f4932784037786c539727c20ec605bdec7d6281ab00bc39c999ca93e4f1  reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean' | sha256sum -c -
 test "$(git hash-object 'reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean')" = d104bff24b8684e6b5344174f1fa2290ca6775ef
-echo '754ac12876d8cd17ae5c7eed413b53f0e0a227eed7b0c21e236a211748aa9422  reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean' | sha256sum -c -
+echo '946fe67393e0487f083f0dad3bb47b72139247305d9ac8669ef2898e26badb5f  reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean' | sha256sum -c -
 test "$(git hash-object 'proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean')" = af73c91b745c87606e993b761dea032d8a11ce73
 echo '3c888480e77a92c7817d029ac334e57bdd58be6e68f2c5a64d209ac97bc8bc2a  proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean' | sha256sum -c -
 sha256sum "${files[@]}" >"$out/source-digests.txt"
