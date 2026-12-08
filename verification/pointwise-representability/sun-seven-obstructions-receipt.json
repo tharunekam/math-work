@@ -1,0 +1,148 @@
+{
+  "source": "SunSevenObstructions.lean",
+  "source_sha256": "97137f0ff92b28f16739d0b6b801aa874b8d944e7be0c17a79cf595e05b8e782",
+  "description": "Original companion-prime theorem applied to actual odd valuations. No obstruction hypothesis is required by the final disjunction. Exact prime lists give obstruction records from odd multiplicity.",
+  "session_id": "sess-20261208-1409-cf2b",
+  "source_imports": [
+    "SunSevenRays",
+    "lemmas.SunInertCompanion"
+  ],
+  "SunSevenRays_source_sha256": "57df4db482b21b82dae121eb0f0b5c0cdd94323d2ae1698bfd3ae2858ffb3fb0",
+  "unmodified_swarm_imports": {
+    "remote_source_commit": "40062f14805a8591f7a140aeaae4d940da448bd3",
+    "source_hashes": {
+      "lemmas/PrimitiveInertFactor.lean": "1778b88d60454023aeb17026cf6edf3424d02c1e08a86f37740f9270a7ff1755",
+      "lemmas/PrimitiveInertPrime.lean": "58686bdf5d15146deae80f36caff3e64b764509358accf28eed52729194bb1f4",
+      "lemmas/PrimitiveBinaryNorm.lean": "f87b6ee0afdacb56bb00a068bba214ec01a4373e6faede39b820cddb12b44983",
+      "lemmas/PrimitiveFermat.lean": "5ef5f9f2fccc898ab759416503f3990bfdd2ce6c18b6d065bab16a4ea58d2e63",
+      "lemmas/SunInertCompanion.lean": "3e5887bc3edfcdfac1bed3d241cdcc56df3fb1f630880238f72eec532ba73274"
+    },
+    "commands": [
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertFactor.olean",
+          "lemmas/PrimitiveInertFactor.lean"
+        ],
+        "utc": "2026-12-08T14:35:55.480591+00:00",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveInertPrime.olean",
+          "lemmas/PrimitiveInertPrime.lean"
+        ],
+        "utc": "2026-12-08T14:36:02.647283+00:00",
+        "exit_code": 0,
+        "stdout": "'PrimitiveSelector.inertPrimeAnisotropy' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveBinaryNorm.olean",
+          "lemmas/PrimitiveBinaryNorm.lean"
+        ],
+        "utc": "2026-12-08T14:36:15.893866+00:00",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/PrimitiveFermat.olean",
+          "lemmas/PrimitiveFermat.lean"
+        ],
+        "utc": "2026-12-08T14:36:27.097123+00:00",
+        "exit_code": 0,
+        "stdout": "'PrimitiveSelector.fermatPrimeByDivisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PrimitiveSelector.primeBinaryNormCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "-o",
+          "lemmas/SunInertCompanion.olean",
+          "lemmas/SunInertCompanion.lean"
+        ],
+        "utc": "2026-12-08T14:36:39.222824+00:00",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ]
+  },
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "runtime_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SunSevenObstructions\n#print axioms SunSevenObstructions.not_clear_iff\n#print axioms SunSevenObstructions.odd_count_obstructs\n#print axioms SunSevenObstructions.companion_from_list\n#print axioms SunSevenObstructions.alternative\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start_utc": "2026-12-08T14:37:53.953834+00:00",
+      "seconds_including_queue": 11.55,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunSevenObstructions.olean",
+        "SunSevenObstructions.lean"
+      ],
+      "start_utc": "2026-12-08T14:38:05.504477+00:00",
+      "seconds_including_queue": 12.577,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunSevenObstructions"
+      ],
+      "start_utc": "2026-12-08T14:38:18.081941+00:00",
+      "seconds_including_queue": 12.974,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "start_utc": "2026-12-08T14:38:31.056041+00:00",
+      "seconds_including_queue": 19.807,
+      "exit_code": 0,
+      "stdout": "'SunSevenObstructions.not_clear_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSevenObstructions.odd_count_obstructs' depends on axioms: [propext, Quot.sound]\n'SunSevenObstructions.companion_from_list' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSevenObstructions.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "object_sha256": "327a6b317928695d78880518f0308f52d2e70a91c66e2015f35356a917bbae54"
+}

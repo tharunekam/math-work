@@ -1,0 +1,59 @@
+{
+  "module": "SunMinimumExample",
+  "source_sha256": "adc6be59251e2d64342e66656d0918d880ee5fc6e3228d4ccb48b81a76ee3c4d",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:37:52.703602+00:00",
+  "imports_sha256": {
+    "lemmas.SunMinimum250": "ed1e90a8f17ae32d11aea555628df0c7fb4375fa41bfc49b4c3a1a9a250c359f"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunMinimumExample\n#print axioms SunMinimumExample.on_channel\n#print axioms SunMinimumExample.exact_minimum\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 7.43
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunMinimumExample.olean",
+        "SunMinimumExample.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 10.96
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunMinimumExample"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 13.13
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunMinimumExample.on_channel' does not depend on any axioms\n'SunMinimumExample.exact_minimum' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 20.56
+    }
+  ],
+  "olean_sha256": "6547f238c5f95f710f9af222da643a5e92958e32559ce938939708a26a396877"
+}

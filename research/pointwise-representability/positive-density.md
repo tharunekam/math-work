@@ -15,6 +15,22 @@ Let $S'$ consist of 1 and the integers all of whose prime factors are 1 modulo 4
 
 For any fixed $L$ divisible by 4 and any unit class $\delta\bmod L$ with $\delta\equiv1\bmod4$, the subset $S'_\delta$ satisfies the same hypotheses. Removing the prime divisors of $L$ leaves a positive constant times $X/\sqrt{\log X}$ elements of $S'$. Indeed, inclusion-exclusion in the asymptotic multiplies the leading constant by $\prod_{q\mid L,\ q\equiv1\bmod4}(1-1/q)$, since divisibility by a product $d$ of those primes gives precisely $dS'$. For each surviving residue $w$, Dirichlet's theorem supplies a fixed prime $\ell_w\equiv\delta w^{-1}\bmod L$. It is 1 modulo 4. Multiplication by $\ell_w$ sends that entire class into $S'_\delta$. If $K=\max\ell_w$, elements up to $X/K$ give elements up to $X$, with at most $\varphi(L)$ preimages. This proves the required lower order. The upper bound and pair bound follow by inclusion in $S'$. The two-sided counting bounds imply $S'_\delta(X/2)\gg S'_\delta(X)$. [Dirichlet's theorem, MIT 18.785, Theorem 18.1](https://math.mit.edu/classes/18.785/2021fa/LectureNotes18.pdf)
 
+### Second-moment derivation for the linear exponent
+
+The consequence of Theorem 1.2 used here can also be obtained directly from the two estimates on $A$ and Romanoff's convergence lemma. Fix $G\ge2$, take $H=\lfloor\log_G(X/2)\rfloor$, and count representations $m=a+G^j$ with $a\le X/2$ and $1\le j\le H$. Write $R(m)$ for their number. Their total is $HA(X/2)\gg X\sqrt{\log X}$. The diagonal contribution to $\sum_{m\le X}R(m)^2$ is this same total. Off-diagonal pairs with indices $i<j$ give a shift $G^i(G^{j-i}-1)$. Its totient ratio is at most $G/\varphi(G)$ times the ratio for $G^{j-i}-1$.
+
+For an integer $v\ge1$, the product formula for the totient gives
+\[
+ \frac v{\varphi(v)}\le\zeta(2)\sum_{d\mid v}\frac{\mu^2(d)}d .
+\]
+Indeed the ratio of the corresponding factors at a prime $p$ is $(1-p^{-2})^{-1}$. For $d>1$ coprime to $G$, the condition $d\mid G^h-1$ amounts to $\operatorname{ord}_d(G)\mid h$. Romanoff's convergence lemma thus gives
+\[
+ \sum_{h\le H}\frac{G^h-1}{\varphi(G^h-1)}
+ \ \ll\ H\left(1+\sum_{\substack{d>1\\(d,G)=1}}
+ \frac{\mu^2(d)}{d\,\operatorname{ord}_d(G)}\right)\ll_G H .
+\]
+There are at most $H$ pairs of indices for each difference $h$. The pair-count bound for $A$ therefore gives $\sum R(m)^2\ll_G X\log X$. For a sufficiently small fixed $\epsilon>0$, terms with $R(m)<\epsilon\sqrt{\log X}$ contribute at most half the first moment. Cauchy–Schwarz on the remaining terms gives at least $cX$ distinct integers with the stated multiplicity. [Gugg and Ledoan, Lemma 1 and its use in Theorem 1](https://math.colgate.edu/~integers/u63/u63.pdf) · [Primitive-norm counting and shift bounds](https://arxiv.org/pdf/2504.09954v7)
+
 ## Every primitive class modulo a power of two and an odd prime power
 
 If $h\equiv1$ or $2\bmod4$, use variable second root $2^{Tj}$. If $h\equiv3\bmod4$, use $5^{Tj}$. Put $G=4^T$ or $25^T$ accordingly. Choose $T>0$ so that $G^2\equiv G\bmod L$. Such a $T$ always exists: the finite sequence of power residues is eventually periodic, so a multiple of its period beyond the preperiod is an idempotent exponent. Consequently $G^j\equiv G\bmod L$ for every $j\ge1$.
@@ -42,6 +58,8 @@ Radomskii now gives many $m=Dk+G^j$ with many such indices $j$. Send each $m$ to
  n=C+81(m-1)=250^2+81G^j+18(r+Qk).
 \]
 This injective affine map preserves positive lower density, with constants allowed to change. Because $m\equiv1\bmod D$, its output lies in the required progression $C+M\mathbb N$. If $r+Qk=x^2+y^2$, the identity $18(x^2+y^2)=[3(x+y)]^2+[3|x-y|]^2$ produces the two free coordinates. The first root is $3^{2+Tj}$ and the second is 250. Distinct $j$ give distinct first roots, while the uniform exclusion proves minimality of 250. Applying the source estimate at $X/162$ for all sufficiently large $X$ keeps the constructed $n$ below $X$ and preserves the order $\sqrt{\log X}$.
+
+At $k=35$ and $j=0$, $n=C+35M$ is an explicit 179-digit member. Its two free coordinates and the lower bound 250 are checked directly in [SunMinimumExample](../../lemmas/SunMinimumExample.lean). [Exact-minimum transfer](../../lemmas/SunMinimum250.lean) · [Distinct roots and density transfer](../../lemmas/SunMinimumMultiplicity.lean) · [Arithmetic for the pair bound](../../lemmas/SunNormSequence.lean)
 
 The analytic estimates in this argument come from the cited literature. The Lean files and kernel receipts in the branch record which finite arithmetic and witness implications have been checked.
 
