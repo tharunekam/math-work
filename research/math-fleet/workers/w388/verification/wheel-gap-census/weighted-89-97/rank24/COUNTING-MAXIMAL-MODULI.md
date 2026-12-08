@@ -23,6 +23,26 @@ Every maximal support contains $S$. When exactly two primes exceed 116, the theo
 
 The actual published example uses all primes through 89 except 71 and adds 101. Its full modulus is $33811872275083107434305694334326610$. The CRT left endpoint in this certificate is $33669069844017130612219736723151917$. The adjacent Lean source encodes this interval against the registered Erdos970.IsJacobsthalBound. The integer certificates and any native Lean verdict have separate receipts.
 
+## All moduli and their prime exponents
+
+Write $R=79D=6080178434649003314926397111010$. Let $N(X)$ count all positive integers $n\le X$ with $\omega(n)=24$ and $j(n)=236$, allowing repeated prime factors. Then
+$
+ N(X)\sim\frac{X\log\log X}{\varphi(R)\log X},
+ \qquad\varphi(R)=762744195075036734816256000000.
+$
+Among these maximizers, the limiting fraction that is squarefree equals $\varphi(R)/R\approx0.1254476663$. The valuations at primes dividing $R$ have the joint limiting distribution
+$
+ \Pr\big(v_p(n)=a_p\text{ for every }p\mid R\big)
+ \longrightarrow \prod_{p\mid R}\frac{p-1}{p^{a_p}}\qquad(a_p\ge1).
+$
+The remaining two prime factors exceed 116 and both occur to the first power with probability tending to one.
+
+To see this, write $\mathcal C=\{c:\operatorname{rad}(c)=R\}$. The reduced residues depend only on the radical. Each member of the main family has exactly one representation $c\,p^a q^b$ with $c\in\mathcal C$, $116<p<q$ and $a,b\ge1$. Let $B(Y)$ count the admissible products $p^a q^b\le Y$. The distinct-prime semiprimes contribute $(1+o(1))Y\log\log Y/\log Y$ by Landau's theorem. Excluding the finitely many primes through 116 costs $O(Y/\log Y)$. [E. M. Wright, *A simple proof of a theorem of Landau*](https://doi.org/10.1017/S0013091500021349)
+
+Products with at least one exponent exceeding one cost $O(Y/\log Y)$. In fact there are $O(t/\log t)$ prime powers through $t$, by the prime number theorem and the elementary $O(\sqrt t\log t)$ bound on higher powers. For a repeated prime power $w=p^a\le\sqrt Y$, sum the resulting $O(Y/(w\log Y))$ bound. When $w>\sqrt Y$, use $Y\sum_{w>\sqrt Y}1/w=O(Y^{7/8})$, since $\sum_{p,a\ge2}(p^a)^{-3/4}<\infty$. This argument includes the cases where both exponents exceed one.
+
+For $\mathcal C$, the two Euler products give $\sum_{c\in\mathcal C}c^{-1}=1/\varphi(R)$ and $\sum_{c\in\mathcal C}c^{-1/2}<\infty$. Summing $B(X/c)$ over $c>\sqrt X$ costs at most $X\sum_{c>\sqrt X}c^{-1}=O(X^{3/4})$. For $c\le\sqrt X$ the function $B(X/c)/(X\log\log X/\log X)$ is bounded above by a constant times $1/c$. At every fixed $c$ it tends to $1/c$. Summation by dominated convergence supplies the constant and gives each individual core $c$ limiting mass $\varphi(R)/c$. The maximizers outside this family have at most one prime factor exceeding 116. For each of the finitely many possible small supports, the same smooth-factor sum with a single prime power in place of $B$ gives $O(X/\log X)$. If all factors are small, the integers are smooth on a fixed finite prime set and contribute $O(\sqrt X)$ via their $s=1/2$ Euler product.
+
 ## Reproduction
 
 Run **python3 verify.py** in this directory. The standard-library checker reconstructs all 105 initial cases for every tree, visits both children of each branch and verifies each integral inequality. It also checks all 237 positions of the published sample by gcd. The single-prime case index records the tree hashes, margins and sizes.
