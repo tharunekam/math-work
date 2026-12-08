@@ -29,8 +29,11 @@ function feasibleLocal(m,n,E,U,sharp){
  return false;
 }
 
+const dump=process.argv[2]==="--profiles";
+const first=dump?Number(process.argv[3]||3):3,last=dump?Number(process.argv[4]||45):45;
+if(first<3||last>45||first>last)throw Error("profile range must lie in 3 through 45");
 const results=[];
-for(let t=3;t<=45;t++){
+for(let t=first;t<=last;t++){
  const row={t,modes:[]};
  for(const sharp of [false,true]){
   const supports=Array.from({length:26},(_,s)=>({s,partitions:0,remaining:0,example:null}));
@@ -52,7 +55,7 @@ for(let t=3;t<=45;t++){
      if(E>=reserve+(k-1)*(n+1)){possibleCount=true;break;}
     }
     if(!possibleCount || shape.some(m=>!feasibleLocal(m,n,E,U,sharp)))continue;
-    r.remaining++;if(!r.example)r.example=shape;
+    r.remaining++;if(dump&&sharp)console.log("profile "+t+" "+s+" "+shape.join(","));if(!r.example)r.example=shape;
    }
   }
   visit([],1,t);
