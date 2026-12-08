@@ -117,18 +117,16 @@ try:
         imported = {}
         permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "CriticalLine", "Expdb.ExponentialSums.ExponentPairs"},
                      4: {"CanonicalPhases"}}
-        directory = output / f"C{component}"
-        directory.mkdir(exist_ok=True)
-        candidate_namespace = f"W843Replay.Source{component}"
-        if component == 4:
-            candidate_namespace += ".Fleet687.ZeroFreeRegion"
+        def name_space(index):
+            ns = f"W843Replay.Source{index}"
+            return ns + ".Fleet687.ZeroFreeRegion" if index == 4 else ns
 
+        staged = {}
         def stage_module(module, ancestry=()):
             if module in ancestry:
                 raise ValueError("Local Lean import cycle: " + " -> ".join((*ancestry, module)))
-            destination = directory / (module + ".lean")
-            if module in imported:
-                return destination
+            if module in staged:
+                return staged[module]
             source_bytes = (here / (module + ".lean")).read_bytes()
             header, lines = [], source_bytes.decode().splitlines(keepends=True)
             while lines and lines[0].startswith("import "):
@@ -136,26 +134,37 @@ try:
             if module == name:
                 expected = original_module if isinstance(original_module, tuple) else (original_module,)
                 assert tuple(header) == expected, (module, header, expected)
-            imports = [f"import W843Replay.Component{component}" if component else "import Mathlib"]
+            local_imports, original, shared = [], False, False
             for dep in header:
                 if (here / (dep + ".lean")).is_file():
-                    stage_module(dep, (*ancestry, module))
-                    imports.append(f"import W843Replay.C{component}.{dep}")
-                elif dep != "Mathlib" and dep not in permitted[component]:
-                    raise ValueError(f"Unexpected external Lean import {dep} in {module}")
+                    _, index, has_shared = stage_module(dep, (*ancestry, module))
+                    original |= index != 0
+                    shared |= index == 0 or has_shared
+                    local_imports.append(f"import W843Replay.C{index}.{dep}")
+                elif dep != "Mathlib":
+                    if dep not in permitted[component]:
+                        raise ValueError(f"Unexpected external Lean import {dep} in {module}")
+                    original = True
+            index = component if original else 0
+            directory = output / f"C{index}"
+            directory.mkdir(exist_ok=True)
+            destination = directory / (module + ".lean")
+            imports = [f"import W843Replay.Component{index}" if original else "import Mathlib", *local_imports]
             imported[module] = hashlib.sha256(source_bytes).hexdigest()
             preamble = "\n".join([*imports, "set_option autoImplicit false", "set_option relaxedAutoImplicit false"]) + "\n"
             body = "".join(lines)
-            if component:
-                body = f"namespace {candidate_namespace}\n" + body + f"\nend {candidate_namespace}\n"
+            if original:
+                opened = "open _root_.Fleet687.ClassicalPairs\n" if shared else ""
+                body = f"namespace {name_space(index)}\n" + opened + body + f"\nend {name_space(index)}\n"
             data = (preamble + body).encode()
             if not destination.exists() or destination.read_bytes() != data:
                 destination.write_bytes(data)
-            return destination
+            staged[module] = destination, index, shared
+            return staged[module]
 
-        trial = stage_module(name)
-        full_name = f"{candidate_namespace}.{theorem}" if component else theorem
-        module_name = f"W843Replay.C{component}.{name}"
+        trial, actual, _ = stage_module(name)
+        full_name = f"{name_space(actual)}.{theorem}" if actual else theorem
+        module_name = f"W843Replay.C{actual}.{name}"
         entry = {"sha256": hashlib.sha256(candidate.encode()).hexdigest(), "theorem": theorem,
                  "local_module_sha256": imported,
                  "compiled_source_sha256": hashlib.sha256(trial.read_bytes()).hexdigest()}
