@@ -53,14 +53,15 @@ def audit(source, label, declarations, source_commit):
                     for used in receipt["axioms"].values())
     receipt["passed"] = clean
     (result / (label + ".json")).write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps(receipt, ensure_ascii=True), flush=True)
     return clean
 
 
 thresholds = ["W402.DegreeThresholds." + x for x in ["card_bits", "enough_iff_card", "intersects_iff"]]
 threshold_ok = audit(area / "DegreeThresholds.lean", "DegreeThresholds", thresholds, os.environ["GITHUB_SHA"])
-source = work / "coordinate-tables/Candidate.lean"
+source = work / "cache-repair/Cached.lean"
 candidate = source.read_bytes()
-if sha256(candidate).hexdigest() != "2f035ac6e1b5304c540a42a5f7cb24576c520cdaa2a502ae43f45f8b1670f074":
+if sha256(candidate).hexdigest() != "476838a61c337914d42dfdbb212cbe1bb46efff2c2041699ea65062b15ecbf6f":
     raise ValueError("unexpected cache-integrated graph proof")
 prefix, separator, _ = candidate.partition(b"namespace W402.LongestPath.Fixed.P03\n")
 first, rest = prefix.split(b"\n", 1)
