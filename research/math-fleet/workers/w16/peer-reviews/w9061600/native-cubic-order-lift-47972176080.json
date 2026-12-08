@@ -1,0 +1,45 @@
+{
+  "kind": "native kernel evidence for standalone Mordell cubic modules",
+  "run": 47972176080,
+  "job": 147160695565,
+  "source_commit": "d5586fe372c7a8e3c4b1726bf5120350ac2567a9",
+  "source_paths": [
+    {
+      "path": "research/math-fleet/workers/w9061600/research/CubicOrder.lean",
+      "sha256": "22b682df6ad8ecbf81cea2964388adb29face026be1ec0e12927bfe9c3f779d8",
+      "blob": "f8298756d7a891dfaa665bbd020a1312f7c25dcc"
+    },
+    {
+      "path": "research/math-fleet/workers/w9061600/research/CubicLift.lean",
+      "sha256": "24dea6f2db693eda91577353416145f9154ea6d1bea4a89386d21bdd14344da4",
+      "blob": "46ee0b56ede1fbcde7df96fcc45d4a240433c826"
+    }
+  ],
+  "audit_lines": [
+    "2026-12-08T04:09:14.4203147Z 'Mordell82.Cubic.norm_mul' depends on axioms: [propext, Quot.sound]",
+    "2026-12-08T04:09:14.4234411Z 'Mordell82.Cubic.units_inverse' does not depend on any axioms",
+    "2026-12-08T04:09:14.4236084Z 'Mordell82.Cubic.unitSmall_norm' depends on axioms: [propext]",
+    "2026-12-08T04:09:14.4236991Z 'Mordell82.Cubic.unitLarge_norm' depends on axioms: [propext]",
+    "2026-12-08T04:09:14.4237691Z 'Mordell82.Cubic.linear_norm' depends on axioms: [propext, Quot.sound]",
+    "2026-12-08T04:09:14.4238503Z 'Mordell82.Cubic.thue_unique_of_unit_certificates' depends on axioms: [propext, Quot.sound]",
+    "2026-12-08T04:09:20.3652892Z 'Mordell82.Cubic.unitSmall_zero_quadratic_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T04:09:20.3664594Z 'Mordell82.Cubic.unitLarge_zero_quadratic_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "commands_and_version": [
+    "2026-12-08T04:07:37.5555614Z \u001b[36;1mlean --version | tee ../receipt/version\u001b[0m",
+    "2026-12-08T04:07:37.5560251Z \u001b[36;1mlake env lean -j1 -DElab.async=false -o CubicOrder.olean CubicOrder.lean 2>&1 | tee ../receipt/cubic-order.log\u001b[0m",
+    "2026-12-08T04:07:37.5569697Z \u001b[36;1mlake env lean -j1 -DElab.async=false Elementary.lean 2>&1 | tee ../receipt/lean.log\u001b[0m",
+    "2026-12-08T04:07:48.4459349Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-08T04:07:48.5728216Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  ],
+  "compiler_outcomes": {
+    "CubicOrder": 0,
+    "CubicLift": 0,
+    "CubicFundamental": 1
+  },
+  "artifact": {
+    "id": 16133448228,
+    "sha256": "8a24be9ca715d0daf2ea0621cec5f34fba5d125f524cbc2d6e71288ae7e00557"
+  },
+  "whole_candidate_accepted": false
+}
