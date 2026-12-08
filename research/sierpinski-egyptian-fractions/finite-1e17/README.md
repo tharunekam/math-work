@@ -9,3 +9,7 @@ The compact Lean file recomputes the occupied positions of each residue bitmap a
 Run `node replay.mjs registered-R2.lean RangeSeventeen.lean` with the canonical prerequisite at Git blob `2150a04f5e8de94335121fa6b1e97b2f2e2515d3`. The script authenticates both input files before checking them. The verified lower bound through 10^16 is available in math-work PR #614.
 
 [Compact native checker](https://github.com/tharunekam/math-work/actions/runs/48068598976) · [Independent table-based native checker](https://github.com/tharunekam/math-work/actions/runs/48067830928) · [Blind second sieve](https://github.com/tharunekam/math-work/commit/50b4a7a29682de969b886feebc3c279a2ce5da02) · [Full positive witness table](https://github.com/tharunekam/math-work/commit/2a92c9c923f0f5ab1c6a300f4d362626d445d9c9)
+
+## Ordered triples and first-denominator divisors
+
+For each of the 136,896 nonunit survivors, the replay also checks that the three displayed denominators are strictly increasing in the order `avd < hvd < ahdp`. With first denominator X = avd, it checks p < 5X ≤ 3p, 5X − p = f, v ∣ X, a ∣ X, and v + pa = fh. The largest selected offset f is 491,934. These integer checks apply to every such survivor, including composites. The least one is 1,054,171,591,201.

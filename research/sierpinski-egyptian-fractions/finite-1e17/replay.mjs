@@ -63,7 +63,8 @@ function checkFamilies(parentSource,leanSource) {
     return {a,d,f,M,e:F/f};
   });
   const {indices,metadata}=canonicalSurvivors(parentSource,100000000000000000n);
-  let covered=0, probes=0;
+  let covered=0, probes=0, weighted=0, ordered=0;
+  let minP=null, minGap=null, maxOffset=0n;
   const occupied=new Map();
   for(const k of indices){
     const p=278460n*BigInt(k)+1n, residue=p%8952879122460n;
@@ -76,6 +77,17 @@ function checkFamilies(parentSource,leanSource) {
       const v=(p+f)/M,h=v*e-a;
       const x=a*h*d*p,y=a*v*d,z=h*v*d;
       if(x<=0n||y<=0n||z<=0n||5n*x*y*z!==p*(x*y+x*z+y*z))throw Error("Failed positive fraction at "+p);
+      // Put the three actual denominators in increasing order, using Y as the first.
+      // Check the two divisors of Y and the weighted multiple as integer equalities.
+      if(!(y<z && z<x)) throw Error("Unordered denominators at "+p);
+      if(!(p<5n*y && 5n*y<=3n*p && 5n*y-p===f &&
+           y%v===0n && y%a===0n && v+p*a===f*h))
+        throw Error("Invalid bounded weighted-divisor certificate at "+p);
+      minP=minP===null || p<minP?p:minP;
+      const gap=z-y;
+      minGap=minGap===null || gap<minGap?gap:minGap;
+      if(f>maxOffset)maxOffset=f;
+      ordered++;weighted++;
       covered++;found=true;break;
     }
     if(!found)throw Error("Uncovered denominator "+p);
@@ -84,6 +96,9 @@ function checkFamilies(parentSource,leanSource) {
   if(maxMultiplicity>32)throw Error("Exceeded the Lean set-bit enumerator bound");
   return {sieve:metadata,nonunit_fractions:covered,unit:indices.includes(0)?1:0,positive_families:rules.length,
           tested_divisibilities:probes,occupied_remainders:occupied.size,max_positions_per_remainder:maxMultiplicity,
+          ordered_triples:ordered,bounded_weighted_divisor_certificates:weighted,
+          least_nonunit:String(minP),largest_selected_offset:String(maxOffset),
+          least_gap_between_first_two:String(minGap),
           index_lines:indices.join("\n")+"\n"};
 }
 
