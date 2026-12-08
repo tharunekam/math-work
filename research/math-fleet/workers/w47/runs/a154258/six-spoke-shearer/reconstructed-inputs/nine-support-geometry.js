@@ -15,7 +15,7 @@ function unseen(D,phi,m,B,hits){
  return Number(lo);
 }
 function tighten(z,mat,parity){if(!mat)return z;const phases=[0,1,2,3,4,5].filter(j=>(j%3===0?0:1)===parity);
- return {side:Math.min(z.side,...[Math.max(...phases.flatMap(j=>[mat[0][j],mat[1][j]]))]),
+ return {side:Math.min(z.side,Math.max(...phases.flatMap(j=>[mat[0][j],mat[1][j]]))),
  joint:Math.min(z.joint,Math.max(...phases.map(j=>mat[0][j]+mat[1][j])))};
 }
 function makeNine(read){
