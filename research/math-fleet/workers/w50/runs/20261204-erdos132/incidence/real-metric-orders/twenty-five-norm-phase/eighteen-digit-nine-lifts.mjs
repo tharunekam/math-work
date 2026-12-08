@@ -1,7 +1,7 @@
 import {build,search} from './seventeen-digit-lifts.mjs';
 
 // Normalize a side of the three-hue bank to have squared length one.
-function nineLifts(mode) {
+function nineLifts(mode,size) {
   const table=build(mode), options=[[]], broad={palettes:0,nodes:0}, feasible=[];
   for(let a=1;a<5;a++) for(let b=a+1;b<5;b++) options[0].push([1,1+5*a,1+5*b]);
   for(let h=2;h<=4;h++){
@@ -12,9 +12,9 @@ function nineLifts(mode) {
   for(const a of options[0]) for(const b of options[1])
     for(const c of options[2]) for(const d of options[3]) {
       const palette=[...a,...b,...c,...d];broad.palettes++;
-      const points=search(table,mode,palette,'any',broad,18);
+      const points=search(table,mode,palette,'any',broad,size);
       if(points){
-        if(points.length!==18)throw Error('bad witness size');
+        if(points.length!==size)throw Error('bad witness size');
         for(let i=0;i<points.length;i++)for(let j=0;j<i;j++)
           if(!palette.includes(table[points[i]][points[j]]))throw Error('bad witnessed edge');
         feasible.push({palette,points});
@@ -24,7 +24,7 @@ function nineLifts(mode) {
   for(const {palette} of feasible) {
     if(mode==='tangent') {
       refined.palettes++;
-      if(search(table,mode,palette,'nonaffine',refined,18))refined.survivors++;
+      if(search(table,mode,palette,'nonaffine',refined,size))refined.survivors++;
       continue;
     }
     const bank=[1,2,3,4].map(h=>palette.filter(x=>x%5===h));
@@ -36,11 +36,11 @@ function nineLifts(mode) {
         for(const first of choices) {
           const unique=[...first,...base],key=actual.join(',')+';'+unique.join(',');
           if(checked.has(key))continue;checked.add(key);refined.palettes++;
-          if(search(table,mode,actual,'noTriangle',refined,18,new Set(unique)))refined.survivors++;
+          if(search(table,mode,actual,'noTriangle',refined,size,new Set(unique)))refined.survivors++;
         }
       }
   }
-  if(broad.palettes!==6000||feasible.length!==(mode==='ring'?26:24)||refined.survivors)
+  if(broad.palettes!==6000||feasible.length!==(mode==='ring'?(size===18?26:27):24)||refined.survivors)
     throw Error('unexpected lift census');
   return {mode,broad,feasible,refined};
 }
@@ -57,7 +57,7 @@ function slopes() {
   }
   return result;
 }
-function connectivity() {
+function connectivity(size) {
   const V=Array.from({length:25},(_,i)=>i),full=(1<<25)-1,bit=x=>1<<x;
   const add=(a,b)=>((a%5+b%5)%5)+5*(((a/5|0)+(b/5|0))%5);
   const neg=a=>(5-a%5)%5+5*((5-(a/5|0))%5);
@@ -91,11 +91,13 @@ function connectivity() {
     stats.failures++;
   }
   function complements(k,next,U) {
-    if(k===7){examine(U);return;}
-    for(let i=next;i<=25-(7-k);i++)complements(k+1,i+1,U|bit(i));
+    if(k===25-size){examine(U);return;}
+    for(let i=next;i<=size+k;i++)complements(k+1,i+1,U|bit(i));
   }
   complements(1,1,1);
-  if(stats.supports!==134596||stats.failures)throw Error('no usable direction');
+  if(stats.supports!==(size===18?134596:346104)||stats.failures)throw Error('no usable direction');
   return stats;
 }
-console.log(JSON.stringify({lifts:['ring','tangent'].map(nineLifts),slopes:slopes(),directions:connectivity()},null,2));
+const size=Number(process.argv[2] || 18);
+if(size!==17 && size!==18)throw Error('size must be 17 or 18');
+console.log(JSON.stringify({lifts:['ring','tangent'].map(mode=>nineLifts(mode,size)),slopes:slopes(),directions:connectivity(size)},null,2));
