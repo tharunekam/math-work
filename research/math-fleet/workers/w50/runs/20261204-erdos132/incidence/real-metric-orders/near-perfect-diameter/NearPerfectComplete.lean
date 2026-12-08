@@ -53,6 +53,35 @@ theorem two_unmatched (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2) (many :
   · exact Erdos132.SmallCardinalities.five_through_eight S many small
   · exact (Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)).2
 
+/-- An odd near-perfect matching also follows from the external convex classification,
+    independently of the saturated-star proof. -/
+theorem odd_matching_via_extremal_circle (S : Finset Plane) (m : ℕ) (large : 5≤m)
+    (size : S.card=2*m+1) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D) : 2≤(rareDistances S).card := by
+  by_contra! fail
+  have scarce : (rareDistances S).card≤1 := by omega
+  obtain ⟨budget,_⟩ := odd_budget large size D a inside pairs upper scarce
+  let i : Fin m := ⟨0,by omega⟩
+  have ne : a (i,false)≠a (i,true) := fun e => Bool.false_ne_true (congrArg Prod.snd (a.injective e))
+  have dmem : D∈spectrum S := Finset.mem_image.mpr
+    ⟨(a (i,false),a (i,true)),Finset.mem_offDiag.mpr ⟨inside _,inside _,ne⟩,pairs i⟩
+  have drop := Finset.card_erase_of_mem dmem
+  have sub := ends_subset inside
+  have cap : ∀ p∈ends a, ∀ q∈ends a, dist p q≤D := fun p hp q hq => upper p (sub hp) q (sub hq)
+  have cov := covered_ends pairs
+  have lower := Erdos132.DiametralSites.linear_bound cap cov
+  rw [Erdos132.DiametralSites.rare_eq_spectrum cap cov,ends_card] at lower
+  have inc : spectrum (ends a)⊆spectrum S := by
+    intro c hc
+    obtain ⟨⟨p,q⟩,off,rfl⟩ := Finset.mem_image.mp hc
+    obtain ⟨pt,qt,sep⟩ := Finset.mem_offDiag.mp off
+    exact Finset.mem_image.mpr ⟨(p,q),Finset.mem_offDiag.mpr ⟨sub pt,sub qt,sep⟩,rfl⟩
+  have higher := Finset.card_le_card inc
+  obtain ⟨O,R,circle⟩ := extremal_even_circle (by omega) (ends a) (ends_card a)
+    (covered_convexIndependent cap cov) (by omega)
+  exact concyclic_short_budget S m large (by omega) D a inside pairs upper O R circle budget scarce
+
 /-- A diameter matching covering all but at most two sites suffices, with either parity. -/
 theorem matching_covers_all_but_two (S : Finset Plane) (m : ℕ) (many : 5≤S.card)
     (cover : S.card≤2*m+2) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
@@ -62,12 +91,18 @@ theorem matching_covers_all_but_two (S : Finset Plane) (m : ℕ) (many : 5≤S.c
   rw [ends_card] at lower
   by_cases zero : S.card=2*m
   · exact even_matching S m zero many D a inside pairs upper
-  by_cases one : S.card=2*m+1
-  · exact odd_matching S m one many D a inside pairs upper
-  exact two_unmatched S m (by omega) many D a inside pairs upper
+  by_cases two : S.card=2*m+2
+  · exact two_unmatched S m two many D a inside pairs upper
+  have one : S.card=2*m+1 := by omega
+  by_cases large : 5≤m
+  · exact odd_matching_via_extremal_circle S m large one D a inside pairs upper
+  by_cases small : S.card≤8
+  · exact Erdos132.SmallCardinalities.five_through_eight S many small
+  · exact Erdos132.NineTenComplete.nine_and_ten.1 S (by omega)
 
 end Erdos132.NearPerfectMatching
 #print axioms E133.rEven
 #print axioms Erdos132.NearPerfectMatching.extremal_even_circle
 #print axioms Erdos132.NearPerfectMatching.two_unmatched
+#print axioms Erdos132.NearPerfectMatching.odd_matching_via_extremal_circle
 #print axioms Erdos132.NearPerfectMatching.matching_covers_all_but_two

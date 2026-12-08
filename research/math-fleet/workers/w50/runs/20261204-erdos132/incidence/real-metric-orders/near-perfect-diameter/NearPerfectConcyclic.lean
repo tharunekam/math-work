@@ -1,4 +1,7 @@
-import NearPerfectMatching
+import RareDistanceDeletion
+import NearPerfectCapacity
+import SmallCardinalities
+import NineTenComplete
 import TwoUnmatchedBudget
 
 noncomputable section
@@ -33,19 +36,15 @@ theorem uncovered_is_center {S T : Finset Plane} {D R : ℝ} {O : Plane}
   change 2*B.card<T.card at many
   omega
 
-/-- Two unmatched sites force the canonical rare-distance conclusion if the matched
-    endpoints are concyclic. Their circle is allowed any center and radius, and
-    the graph may have arbitrarily many other diameter edges. -/
-theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m) (size : S.card=2*m+2)
+/-- If a circle contains all 2m matched sites and there are m−1 short
+    distances, at most two outside sites cannot sustain a one-rare configuration. -/
+theorem concyclic_short_budget (S : Finset Plane) (m : ℕ) (many : 5≤m) (cover : S.card≤2*m+2)
     (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
     (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
-    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D)
-    (O : Plane) (R : ℝ) (circle : ∀ p∈ends a, dist p O=R) :
-    2≤(rareDistances S).card := by
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D) (O : Plane) (R : ℝ)
+    (circle : ∀ p∈ends a, dist p O=R) (budget : ((spectrum S).erase D).card=m-1)
+    (scarce : (rareDistances S).card≤1) : False := by
   classical
-  by_contra! fail
-  have scarce : (rareDistances S).card≤1 := by omega
-  obtain ⟨budget,_,dp⟩ := two_extra_budget (by omega) size D a inside pairs upper scarce
   let T := ends a
   let B := (spectrum S).erase D
   have sub : T⊆S := ends_subset inside
@@ -53,6 +52,7 @@ theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m
   have bsize : B.card=m-1 := budget
   have tcovered : ∀ p∈T, ∃ q∈T, dist p q=D := covered_ends pairs
   have strict : 2*B.card<T.card := by omega
+  have cardLow := Finset.card_le_card sub
   by_cases all : ∀ x∈S, ∃ y∈S, dist x y=D
   · have low := Erdos132.DiametralSites.linear_bound upper all
     omega
@@ -76,14 +76,21 @@ theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m
       exact none z zS ((dist_comm _ _).trans edge)
     exact ⟨v,Finset.mem_erase.mpr ⟨nv,vs⟩,edge⟩
   have xdiff : X∈S\T := Finset.mem_sdiff.mpr ⟨xS,xT⟩
-  have unique : ((S\T).erase X).card=1 := by
-    rw [Finset.card_erase_of_mem xdiff,Finset.card_sdiff_of_subset sub,size,tsize]
+  let W := (S\T).erase X
+  have fewLeft : W.card≤1 := by
+    dsimp [W]
+    rw [Finset.card_erase_of_mem xdiff,Finset.card_sdiff_of_subset sub,tsize]
     omega
-  obtain ⟨Y,one⟩ := Finset.card_eq_one.mp unique
-  have alt : ∃ c∈B, c∉({R,dist Y X} : Finset ℝ) := by
+  let F := insert R (W.image (fun p => dist p X))
+  have fewSpokes : F.card≤2 := by
+    have ins := Finset.card_insert_le R (W.image (fun p => dist p X))
+    have im : (W.image (fun p => dist p X)).card≤W.card := Finset.card_image_le
+    change (insert R (W.image (fun p => dist p X))).card≤2
+    omega
+  have alt : ∃ c∈B, c∉F := by
     by_contra! every
-    have subset : B⊆{R,dist Y X} := fun c hc => every c hc
-    have low := (Finset.card_le_card subset).trans Finset.card_le_two
+    have subset : B⊆F := fun c hc => every c hc
+    have low := Finset.card_le_card subset
     omega
   obtain ⟨c,hc,other⟩ := alt
   obtain ⟨cd,old⟩ := Finset.mem_erase.mp hc
@@ -95,9 +102,8 @@ theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m
     · apply Finset.mem_insert.mpr
       left
       exact hit.symm.trans (xO.symm ▸ circle p pt)
-    · have pother : p∈(S\T).erase X := Finset.mem_erase.mpr ⟨px,Finset.mem_sdiff.mpr ⟨pS,pt⟩⟩
-      rw [one,Finset.mem_singleton] at pother
-      exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr (by simpa only [pother] using hit.symm)))
+    · have pother : p∈W := Finset.mem_erase.mpr ⟨px,Finset.mem_sdiff.mpr ⟨pS,pt⟩⟩
+      exact Finset.mem_insert.mpr (Or.inr (Finset.mem_image.mpr ⟨p,pother,hit⟩))
   have split (z : Plane) (zs : z∈S) : z∈U ∨ z=X := by
     by_cases eq : z=X
     · exact Or.inr eq
@@ -106,10 +112,24 @@ theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m
     (fun p hp q hq => upper p (uS hp) q (uS hq)) old
   let i : Fin m := ⟨0,by omega⟩
   have ne : a (i,false)≠a (i,true) := fun eq => Bool.false_ne_true (congrArg Prod.snd (a.injective eq))
+  have dp : 0<D := (pairs i) ▸ dist_pos.mpr ne
   have rd : D∈rareDistances S := Finset.mem_filter.mpr ⟨Finset.mem_image.mpr
     ⟨(a (i,false),a (i,true)),Finset.mem_offDiag.mpr ⟨inside _,inside _,ne⟩,pairs i⟩,dp,
     Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges S D dp upper)⟩
   exact cd ((Finset.card_le_one.mp scarce) c rc D rd)
+
+/-- Two unmatched sites force the canonical rare-distance conclusion if the
+    matched endpoints are concyclic. No other diameter edges are restricted. -/
+theorem two_unmatched_concyclic_large (S : Finset Plane) (m : ℕ) (many : 5≤m) (size : S.card=2*m+2)
+    (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D)
+    (O : Plane) (R : ℝ) (circle : ∀ p∈ends a, dist p O=R) :
+    2≤(rareDistances S).card := by
+  by_contra! fail
+  have scarce : (rareDistances S).card≤1 := by omega
+  obtain ⟨budget,_,_⟩ := two_extra_budget (by omega) size D a inside pairs upper scarce
+  exact concyclic_short_budget S m many size.le D a inside pairs upper O R circle budget scarce
 
 theorem two_unmatched_concyclic (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2) (many : 5≤S.card)
     (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
@@ -124,5 +144,6 @@ theorem two_unmatched_concyclic (S : Finset Plane) (m : ℕ) (size : S.card=2*m+
 
 end Erdos132.NearPerfectMatching
 #print axioms Erdos132.NearPerfectMatching.uncovered_is_center
+#print axioms Erdos132.NearPerfectMatching.concyclic_short_budget
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_concyclic_large
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_concyclic

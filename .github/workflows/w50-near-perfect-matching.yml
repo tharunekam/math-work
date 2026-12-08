@@ -47,7 +47,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/formal"
           set +e
           outcome=0
-          for module in NearPerfectGeometry NearPerfectCircle; do
+          for module in NearPerfectGeometry NearPerfectCapacity NearPerfectCircle; do
             cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/near-perfect-diameter/$module.lean" "$module.lean" || exit 1
             sha256sum "$module.lean" | tee "../receipts/$module.sha256"
             echo "lean -j1 -o $module.olean $module.lean" | tee "../receipts/$module.command.txt"
@@ -70,7 +70,16 @@ jobs:
           path: receipts/
 
   canonical:
-    runs-on: ubuntu-26.04-arm
+    name: canonical / ${{ matrix.scope }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - scope: direct
+            runner: ubuntu-26.04
+          - scope: all
+            runner: ubuntu-26.04-arm
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 210
     permissions:
       contents: read
@@ -84,6 +93,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132
             cleanup/issue84-divisor-density-proof-review/checker
       - name: Read the pinned saturated-star proof
+        if: matrix.scope == 'all'
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: saturated
@@ -116,9 +126,9 @@ jobs:
           export LEAN_PATH="$(lake env printenv LEAN_PATH)"
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
           stars="$GITHUB_WORKSPACE/saturated/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/five-roots-sixteen"
-          python3 "$packet/incidence/real-metric-orders/near-perfect-diameter/grade.py" "$packet" "$stars" "$RUNNER_TEMP/near-perfect" "$GITHUB_WORKSPACE/matching-receipts" | tee "$GITHUB_WORKSPACE/matching-receipts/assembly.log"
+          python3 "$packet/incidence/real-metric-orders/near-perfect-diameter/grade.py" "$packet" "$stars" "$RUNNER_TEMP/near-perfect" "$GITHUB_WORKSPACE/matching-receipts" "${{ matrix.scope }}" | tee "$GITHUB_WORKSPACE/matching-receipts/assembly.log"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: canonical-near-perfect-matching
+          name: canonical-near-perfect-matching-${{ matrix.scope }}
           path: matching-receipts/

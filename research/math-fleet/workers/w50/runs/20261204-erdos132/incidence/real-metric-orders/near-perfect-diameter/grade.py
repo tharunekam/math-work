@@ -12,6 +12,9 @@ packet = Path(sys.argv[1]).resolve()
 stars = Path(sys.argv[2]).resolve()
 build = Path(sys.argv[3]).resolve()
 receipts = Path(sys.argv[4]).resolve()
+mode = sys.argv[5] if len(sys.argv) == 6 else "all"
+if mode not in {"all", "direct"}:
+    raise ValueError("unknown grade scope")
 receipts.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(packet / "certificates"))
 from assemble_nine_ten import main as assemble
@@ -30,11 +33,12 @@ local = {}
 for folder in source_dirs:
     for path in (packet / folder).glob("*.lean"):
         local.setdefault(path.stem, []).append(path)
-for path in stars.glob("SaturatedStar*.lean"):
-    local[path.stem] = [path]
-for name in ("SaturatedStarOrder", "SaturatedStarRanks", "SaturatedStarMidpoints", "SaturatedStarPhysical"):
-    if name not in local:
-        raise ValueError(f"missing pinned physical source {name}")
+if mode == "all":
+    for path in stars.glob("SaturatedStar*.lean"):
+        local[path.stem] = [path]
+    for name in ("SaturatedStarOrder", "SaturatedStarRanks", "SaturatedStarMidpoints", "SaturatedStarPhysical"):
+        if name not in local:
+            raise ValueError(f"missing pinned physical source {name}")
 # Small-cardinality sources and certificates can use older standalone names.
 fallback = {}
 for path in packet.rglob("*.lean"):
@@ -72,10 +76,12 @@ def visit(name):
     visited.add(name)
     ordered.append((name, path))
 
-visit("TwoUnmatched")
+targets = {"NearPerfectCapacity", "NearPerfectBudget", "RareDistanceDeletion", "TwoUnmatchedBudget",
+           "NearPerfectConcyclic", "NearPerfectConvex", "NearPerfectComplete"}
+if mode == "all":
+    visit("TwoUnmatched")
+    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched"})
 visit("NearPerfectComplete")
-targets = {"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectBudget", "NearPerfectCenter", "NearPerfectMatching",
-           "TwoUnmatchedBudget", "TwoUnmatched", "NearPerfectConcyclic", "NearPerfectConvex", "NearPerfectComplete"}
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
 records = []
@@ -96,7 +102,8 @@ for name, path in ordered:
     print(check.stdout, end="", flush=True)
     records.append(dict(module=name, command=command, source_sha256=sha, exit_status=check.returncode))
     (receipts / "receipt.json").write_text(json.dumps(dict(commit=env["GITHUB_SHA"], lean=version, mathlib=mathlib_sha,
-        saturated_star_commit="421003f6443f24b2442f0a5653933256d8d60c60", fishburn_upstream_commit=upstream, modules=records), indent=2) + "\n")
+        scope=mode, saturated_star_commit="421003f6443f24b2442f0a5653933256d8d60c60" if mode == "all" else None,
+        fishburn_upstream_commit=upstream, modules=records), indent=2) + "\n")
     check.check_returncode()
     subprocess.run(["python3", str(packet / "checks/audit_lean_log.py"), str(dest), str(log)], check=True)
     if name in targets:
