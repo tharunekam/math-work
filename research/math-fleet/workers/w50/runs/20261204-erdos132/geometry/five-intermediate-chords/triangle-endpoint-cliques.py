@@ -15,38 +15,73 @@ dist=geometry["pair_distance"]
 def rational_grade(chart, sign, poly):
     assert len(poly)==2 and poly[1]!=0
     u=Fraction(-poly[0],poly[1])
+    return fixed_grade(chart,u,sign=sign)
+
+
+def fixed_grade(chart, u, sign=None, v=None):
     pins,old,vectors,axes,D=pin_data(u)
-    i,j=divmod(chart,4)
-    a,b=vectors[j]
-    seed=(pins[i][0]+sign*a,pins[i][1]+sign*b)
+    if chart<20:
+        i,j=divmod(chart,4)
+        a,b=vectors[j]
+        if sign is not None:
+            offset=(sign*a,sign*b)
+        else:
+            rot=(1-3*v*v,2*v)
+            divisor=1+3*v*v
+            offset=((rot[0]*a-3*rot[1]*b)/divisor,(rot[1]*a+rot[0]*b)/divisor)
+        seed=(pins[i][0]+offset[0],pins[i][1]+offset[1])
+    else:
+        a,b=axes[chart-20]
+        seed=(v*a,v*b)
     marked=pins+[seed]
     palette=set(dist(p,q) for p,q in combinations(marked,2))
-    assert 0 not in palette and len(palette)==8 and norm(*seed)!=D*D
-    p,q,r=pins[:3]
-    A,B=2*(q[0]-p[0]),6*(q[1]-p[1])
-    C,F=2*(r[0]-p[0]),6*(r[1]-p[1])
-    det=A*F-B*C
-    assert det
+    assert 0 not in palette and len(palette) in (7,8) and norm(*seed)!=D*D
+    frames=[pins[:3]] if len(palette)==8 else combinations(pins,3)
     extra=set()
-    for a,b,c in product(palette,repeat=3):
-        X=((a-b)*F-B*(a-c))/det
-        Y=(A*(a-c)-(a-b)*C)/det
-        site=(X,Y)
-        if norm(X,Y)!=D*D and site not in marked and all(dist(site,t) in palette for t in marked):
-            extra.add(site)
+    for p,q,r in frames:
+        A,B=2*(q[0]-p[0]),6*(q[1]-p[1])
+        C,F=2*(r[0]-p[0]),6*(r[1]-p[1])
+        det=A*F-B*C
+        assert det
+        for a,b,c in product(palette,repeat=3):
+            X=((a-b)*F-B*(a-c))/det
+            Y=(A*(a-c)-(a-b)*C)/det
+            site=(X,Y)
+            if norm(X,Y)!=D*D and site not in marked and len(palette|{dist(site,t) for t in marked})<=8:
+                extra.add(site)
+    # A central site is the sole possible exception to three named spokes.
+    center=(Fraction(0),Fraction(0))
+    if center not in marked and len(palette|{dist(center,t) for t in marked})<=8:
+        extra.add(center)
     pts=sorted(extra)
-    edges={i:{j for j in range(len(pts)) if j!=i and dist(pts[i],pts[j]) in palette} for i in range(len(pts))}
     best=[]
-    def clique(chosen,candidates):
-        nonlocal best
-        if len(chosen)>len(best):
-            best=chosen
-        while len(chosen)+len(candidates)>len(best):
-            v=min(candidates)
-            candidates.remove(v)
-            clique(chosen+[v],candidates & edges[v])
-    clique([],set(edges))
-    return dict(chart=chart,sign=sign,u=str(u),positions=len(pts),maximum=6+len(best),
+    if len(palette)==8:
+        edges={i:{j for j in range(len(pts)) if j!=i and dist(pts[i],pts[j]) in palette} for i in range(len(pts))}
+        def clique(chosen,candidates):
+            nonlocal best
+            if len(chosen)>len(best):
+                best=chosen
+            while len(chosen)+len(candidates)>len(best):
+                i=min(candidates)
+                candidates.remove(i)
+                clique(chosen+[i],candidates & edges[i])
+        clique([],set(edges))
+    else:
+        fresh=[{dist(p,t) for t in marked}-palette for p in pts]
+        edges=[[dist(p,q) for q in pts[:i]] for i,p in enumerate(pts)]
+        def visit(chosen,start,added):
+            nonlocal best
+            if len(chosen)>len(best):
+                best=chosen
+            for i in range(start,len(pts)):
+                if len(chosen)+len(pts)-i<=len(best):
+                    break
+                more=added|fresh[i]|({edges[i][j] for j in chosen}-palette)
+                if len(more)<=1:
+                    visit(chosen+[i],i+1,more)
+        visit([],0,set())
+    return dict(chart=chart,**({"sign":sign} if sign is not None else {"v":str(v)}),
+                u=str(u),positions=len(pts),maximum=6+len(best),
                 witnesses=[[str(x),str(y)] for i in best for x,y in [pts[i]]])
 
 
@@ -60,3 +95,4 @@ if __name__=="__main__":
     results=[rational_grade(q["chart"],q["sign"],a["phasePolynomial"]) for q in data for a in q["eligible"]]
     assert all(r["maximum"]<17 for r in results)
     print(json.dumps(results,separators=(",",":")))
+
