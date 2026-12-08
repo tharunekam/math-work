@@ -1,0 +1,25 @@
+# An elementary cyclic-order proof for one non-diameter site
+
+The established result NearConvexDiameterSites.two_rare_one_diameter_free uses the Altman–Fishburn classification. The argument below supplies an independent geometric proof for odd n≥11 when exactly one site is outside the diameter graph. It uses the planar diameter-edge theorem, finite point geometry, and the strict order of chord lengths on two hull arcs.
+
+Let n=2t+1≥11 and let V be the M=2t diameter endpoints. Write X for the remaining site. Suppose the diameter D is the only rare distance. As in ONE-EXCEPTION-ODD-SEVENTEEN.md, each non-diameter hue has maximum degree two in V, the diameter has at most M edges, the number of non-diameter hues is H=t−1, and the number of diameter edges satisfies t≤e_D≤t+2. In detail, e_D≥t gives H≤t−1 by counting all pairs against the threshold 2t+2. If H≤t−2 every point of V has at least three diameter neighbors, contradicting e_D≤M. The inequality H(2t+2)≤binom(2t+1,2)−e_D then gives e_D≤t+2.
+
+Call a point of V regular if its diameter degree is one. The number c of other points of V is at most 2(e_D−t)≤4. At any regular point every non-diameter hue occurs twice among the other points of V. These are exactly the 2H=M−2 neighbors besides its mate. In centroid coordinates the formula Σ_(w∈V)|z−w|²=M|z|²+Σ_(w∈V)|w|² shows that every regular point has the same radius ρ. Every nonregular point has strictly larger radius: its self-distance is zero, its degree in each non-diameter hue is at most two, and its higher diameter degree replaces at least one smaller squared distance from the common regular multiset by D².
+
+## All regular rows agree in cyclic order
+
+The points of V are in strict convex position. Orient their convex hull cyclically and write it v_0,...,v_(M−1). Fix a regular site A and its mate A′. Place A at the origin, using A′ as the positive horizontal axis. All other sites have positive horizontal coordinate. Consider two vertices B,C with polar angles π/2>θ_B>θ_C>0. A diameter mate C′ of C cannot be A, since A has the unique mate A′. If C′ is not A′, then CC′ crosses AA′, by the elementary quadrilateral argument in MATCHED-CYCLIC-ORDERS.md. Thus θ_(C′)≤0, including the case C′=A′. If |B|≥|C|, take W∈AB with |W|=|C|. The strict decrease of cosine on [0,π] gives W·C′<C·C′ and hence |W−C′|>|C−C′|=D, contradicting convexity of the radius-D disk centered at C′ containing A and B. The same argument works on the other side by reflection.
+
+The non-diameter lengths therefore occur in strictly increasing order along each of the two hull arcs from A to A′. Every one of the t−1 hues occurs twice altogether, so each hue occurs once on both arcs. Hence the mate of every regular v_i is v_(i+t), and |v_i−v_(i±k)| equals the kth smallest non-diameter length when 1≤k<t. All indices are taken modulo M.
+
+Let both consecutive pairs (v_i,v_(i+1)) and (v_j,v_(j+1)) consist of regular vertices. Their lengths agree by the ordered rows. Take the orientation-preserving Euclidean isometry mapping the first ordered pair into the second. For every other v_k, its distances to v_i and v_(i+1) are the same as those of v_(j+k−i) to v_j and v_(j+1), respectively. All the other vertices lie strictly on the same interior side of their respective oriented hull edge. Two distances to the ends of an edge uniquely determine a point on that side. Thus the cyclic shift j−i is a Euclidean symmetry of the entire set V.
+
+## The even rotation
+
+There are at least M−2c≥2 starting indices of consecutive regular pairs, since a nonregular vertex can spoil at most two starting indices. If c>0 and M>3c, some three regular vertices occur consecutively; otherwise every run of regular vertices would have length at most two. The two consecutive regular pairs of this triple give shift one as a symmetry. This makes all the diameter degrees equal and contradicts c>0. For c≤3 we have M≥10>3c. For c=4 the only remaining possibilities are M=10,12.
+
+In those remaining cases the group of cyclic shifts that are symmetries of V is nontrivial, by the two distinct starting indices. Its order divides M and also divides four, since it acts freely on the invariant set of four nonregular indices. Its order is therefore even. The shift by M/2 is a symmetry; it acts by an orientation-preserving involution fixing the centroid, hence by central inversion in that centroid. If R is the largest radius of a vertex of V, a pair of radius-R antipodes belongs to V. Thus D=2R. Yet R>ρ since c>0, so a regular site is at distance at most ρ+R<2R from all of V. This contradicts its being a diameter endpoint. We have proved c=0, and V lies on its centroidal circle.
+
+If X is not the circle center, each of its distances to V occurs at most twice by circle intersection. It therefore sees at least t distinct distances, all non-diametral, contradicting H=t−1. If X is the center, it adds edges of only one hue. There are H≥4 non-diameter hues, so another hue occurs only within V, at most M times, contradicting abundance.
+
+This is an ordinary independent proof. The existing classification-based statement retains its own verification status.
