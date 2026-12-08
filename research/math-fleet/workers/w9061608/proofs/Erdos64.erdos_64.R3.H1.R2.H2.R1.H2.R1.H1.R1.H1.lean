@@ -780,7 +780,7 @@ private def extendNames {V : Type*} {n : Nat} (names : Fin n ↪ V)
     · by_cases hj : j.val < n
       · have eq : names ⟨i.val, hi⟩ = names ⟨j.val, hj⟩ := by
           simpa only [extendValue, dif_pos hi, dif_pos hj] using same
-        exact congrArg Fin.val (names.injective eq)
+        exact congrArg (fun z : Fin n => z.val) (names.injective eq)
       · have eq : names ⟨i.val, hi⟩ = w := by
           simpa only [extendValue, dif_pos hi, dif_neg hj] using same
         exact (fresh _ eq).elim
@@ -813,16 +813,15 @@ theorem Diagram.real_addFresh {V : Type*} {R : V → V → Prop} {degree : V →
     rcases Bool.or_eq_true_iff.mp h with old | newEdge
     · obtain ⟨inside, known⟩ := Bool.and_eq_true_iff.mp old
       obtain ⟨hi, hj⟩ := of_decide_eq_true inside
-      rw [oldValue i hi, oldValue j hj]
-      exact real.holds ⟨i.val, hi⟩ ⟨j.val, hj⟩ known
+      exact (congr (congrArg R (oldValue i hi)) (oldValue j hj)).mpr
+        (real.holds ⟨i.val, hi⟩ ⟨j.val, hj⟩ known)
     · rcases of_decide_eq_true newEdge with h | h
       · exact forward i j h.1 h.2
       · exact symm (forward j i h.2 h.1)
   · intro i h
     obtain ⟨inside, known⟩ := Bool.and_eq_true_iff.mp h
     have hi : i.val < d.size := of_decide_eq_true inside
-    rw [oldValue i hi]
-    exact real.two ⟨i.val, hi⟩ known
+    exact (congrArg degree (oldValue i hi)).trans (real.two ⟨i.val, hi⟩ known)
 
 end W402.LongestPath
 
@@ -836,7 +835,7 @@ def Diagram.children (d : Diagram) (u : Nat) (markAllowed freshAllowed : Bool)
       (if freshAllowed then [d.addFresh u] else []))
 
 theorem Diagram.children_cover {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj G.degree)
+    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v))
     (u : Fin d.size) (markAllowed freshAllowed : Bool) (oldAllowed : Nat → Bool)
     (floor : 2 ≤ G.degree (real.name u)) (short : (d.knownRow u).card < 3)
     (cap : Fintype.card V ≤ 21)
@@ -846,7 +845,7 @@ theorem Diagram.children_cover {V : Type*} [Fintype V] (G : SimpleGraph V)
     (freshOK : d.size < 21 → ∀ w : V, G.Adj (real.name u) w →
       (∀ i, real.name i ≠ w) → freshAllowed = true) :
     ∃ child ∈ d.children u.val markAllowed freshAllowed oldAllowed,
-      Nonempty (child.Real G.Adj G.degree) := by
+      Nonempty (child.Real G.Adj (fun v => G.degree v)) := by
   have alternatives := deficient_alternatives real.name (d.knownRow u) (G.neighborFinset (real.name u))
     (Diagram.known_subset_neighbors G real u) (by simpa only [card_neighborFinset_eq_degree] using floor) short cap
   rcases alternatives with two | older | newer
@@ -928,14 +927,14 @@ def Diagram.quotaRejects (d : Diagram) (u v : Fin d.size) : Bool :=
         d.edge v.val w.val = true ∧ (d.marked w.val = true ∨ 4 ≤ (d.knownRow w).card))))
 
 theorem Diagram.known_degree_le {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj G.degree) (u : Fin d.size) :
+    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v)) (u : Fin d.size) :
     (d.knownRow u).card ≤ G.degree (real.name u) := by
   have h := Finset.card_le_card (Diagram.known_subset_neighbors G real u)
   rw [Finset.card_map, card_neighborFinset_eq_degree] at h
   exact h
 
 theorem Diagram.markTest_of_two {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj G.degree) (u : Fin d.size)
+    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v)) (u : Fin d.size)
     (a b : V) (exceptions : ∀ v, G.degree v = 2 → v = a ∨ v = b)
     (separated : ∀ x y, G.degree x = 2 → G.degree y = 2 → ¬ G.Adj x y)
     (near : ∀ x y, G.degree x = 2 → G.Adj x y → G.degree y ≤ 3)
@@ -960,7 +959,7 @@ theorem Diagram.markTest_of_two {V : Type*} [Fintype V] (G : SimpleGraph V)
   | true => exact ((separated _ _ two (real.two v h)) edge).elim
 
 theorem Diagram.no_quota_reject_of_adj {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj G.degree)
+    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v))
     (u v : Fin d.size) (actual : G.Adj (real.name u) (real.name v))
     (near : ∀ x y, G.degree x = 2 → G.Adj x y → G.degree y ≤ 3)
     (independent : ∀ x y, 4 ≤ G.degree x → 4 ≤ G.degree y → ¬ G.Adj x y) :
@@ -986,10 +985,10 @@ theorem contradiction_of_checked_roots {V : Type*} [Fintype V] (G : SimpleGraph 
     [DecidableRel G.Adj] (vertex : V) (floor : 2 ≤ G.degree vertex) (cap : Fintype.card V ≤ 21)
     (closed : ∀ order : Nat, 3 ≤ order → order ≤ 21 →
       (∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ order) →
-      ¬ Nonempty ((pathDiagram order).Real G.Adj G.degree)) : False := by
+      ¬ Nonempty ((pathDiagram order).Real G.Adj (fun v => G.degree v))) : False := by
   obtain ⟨xs, longest, lower, upper⟩ := exists_bounded_longest G vertex floor cap
   exact closed xs.length lower upper longest.maximal
-    (real_pathDiagram G.degree (fun h => h.symm) longest)
+    (real_pathDiagram (fun v => G.degree v) (fun h => h.symm) longest)
 
 end W402.LongestPath
 
@@ -1121,7 +1120,7 @@ def Diagram.geometricOld (d : Diagram) (order : Nat) (u v : Fin d.size) (endFlag
     (endFlag u.val = true → v.val < order) ∧ (endFlag v.val = true → u.val < order))
 
 theorem Diagram.geometric_of_actual {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj G.degree)
+    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v))
     (order : Nat) (u v : Fin d.size) (endFlag : Nat → Bool)
     (covers : ∀ i : Fin d.size, endFlag i.val = true → ∀ w : V, G.Adj (real.name i) w →
       ∃ j : Fin d.size, j.val < order ∧ real.name j = w)
@@ -1132,7 +1131,9 @@ theorem Diagram.geometric_of_actual {V : Type*} [Fintype V] (G : SimpleGraph V)
   have support (i j : Fin d.size) (edge : G.Adj (real.name i) (real.name j)) (yes : endFlag i.val = true) :
       j.val < order := by
     obtain ⟨k, bound, same⟩ := covers i yes _ edge
-    simpa only [real.name.injective same] using bound
+    have hk : k = j := real.name.injective same
+    cases hk
+    exact bound
   apply decide_eq_true
   exact ⟨fun same => actual.ne (congrArg real.name same), missing,
     Diagram.no_quota_reject_of_adj G real u v actual near independent,
@@ -1161,7 +1162,7 @@ def Diagram.expansion (d : Diagram) (order : Nat) (u : Fin d.size) (fronts : Nat
   d.children u.val (d.markTest u) (decide (d.size < 21 ∧ flag u.val = false)) (fun j => keep.testBit j)
 
 theorem Diagram.expansion_covers {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj G.degree)
+    [DecidableRel G.Adj] {d : Diagram} (real : d.Real G.Adj (fun v => G.degree v))
     (order : Nat) (u : Fin d.size) (fronts : Nat → List (List Nat))
     (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ order)
     (floor : 2 ≤ G.degree (real.name u)) (short : (d.knownRow u).card < 3)
@@ -1171,7 +1172,7 @@ theorem Diagram.expansion_covers {V : Type*} [Fintype V] (G : SimpleGraph V)
     (near : ∀ x y, G.degree x = 2 → G.Adj x y → G.degree y ≤ 3)
     (independent : ∀ x y, 4 ≤ G.degree x → 4 ≤ G.degree y → ¬ G.Adj x y)
     (free : ∀ e : Nat, 2 ≤ e → ¬ cycleGraph (2^e) ⊑ G) :
-    ∃ child ∈ d.expansion order u fronts, Nonempty (child.Real G.Adj G.degree) := by
+    ∃ child ∈ d.expansion order u fronts, Nonempty (child.Real G.Adj (fun v => G.degree v)) := by
   let flag := fun j => d.exposed order j (fronts j)
   have covers (i : Fin d.size) (yes : flag i.val = true) (w : V) (edge : G.Adj (real.name i) w) :
       ∃ j : Fin d.size, j.val < order ∧ real.name j = w :=
@@ -1311,26 +1312,6 @@ theorem missing_neighbor {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableR
   rw [SimpleGraph.card_neighborFinset_eq_degree] at bound
   omega
 
-theorem grow_one {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (v : V) (xs excluded : List V) (names : xs.Nodup)
-    (short : excluded.length < G.degree v) :
-    (∃ w ∈ xs, G.Adj v w ∧ w ∉ excluded) ∨
-    (∃ w, w ∉ xs ∧ G.Adj v w ∧ w ∉ excluded ∧
-      (xs ++ [w]).Nodup ∧ xs.length < Fintype.card V) := by
-  classical
-  obtain ⟨w, edge, unused⟩ := missing_neighbor G v excluded short
-  by_cases old : w ∈ xs
-  · exact Or.inl ⟨w, old, edge, unused⟩
-  · have fresh : (xs ++ [w]).Nodup := by
-      rw [List.nodup_append]
-      refine ⟨names, by simp, ?_⟩
-      intro a ha b hb eq
-      have bw : b = w := List.mem_singleton.mp hb
-      exact old (eq.trans bw ▸ ha)
-    have bound := Finset.card_le_univ (xs ++ [w]).toFinset
-    rw [List.toFinset_card_of_nodup fresh, List.length_append] at bound
-    change xs.length + 1 ≤ Fintype.card V at bound
-    exact Or.inr ⟨w, old, edge, unused, fresh, by omega⟩
 
 end W402
 
@@ -1468,22 +1449,6 @@ end W402
 namespace W402
 
 open SimpleGraph
-
-theorem one_sparse_side {V : Type*} [DecidableEq V] (M A B : Finset V)
-    (few : M.card ≤ 2) (disjoint : Disjoint A B) :
-    (M ∩ A).card ≤ 1 ∨ (M ∩ B).card ≤ 1 := by
-  have sep : Disjoint (M ∩ A) (M ∩ B) := by
-    apply Finset.disjoint_left.mpr
-    intro v va vb
-    exact Finset.disjoint_left.mp disjoint (Finset.mem_inter.mp va).2 (Finset.mem_inter.mp vb).2
-  have incl : (M ∩ A) ∪ (M ∩ B) ⊆ M := by
-    intro v hv
-    rcases Finset.mem_union.mp hv with left | right
-    · exact (Finset.mem_inter.mp left).1
-    · exact (Finset.mem_inter.mp right).1
-  have total := (Finset.card_le_card incl).trans few
-  rw [Finset.card_union_of_disjoint sep] at total
-  omega
 
 theorem one_boundary_reduction
     (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset V)
@@ -2027,8 +1992,7 @@ def Diagram.cachedExpansion (d : Diagram) (order : Nat) (u : Fin d.size) (fronts
 
 theorem Diagram.cachedExpansion_eq (d : Diagram) (order : Nat) (u : Fin d.size)
     (fronts : Nat → List (List Nat)) : d.cachedExpansion order u fronts = d.expansion order u fronts := by
-  unfold Diagram.cachedExpansion Diagram.expansion
-  rw [d.cachedSurvivors_eq]
+  simp only [Diagram.cachedExpansion, Diagram.expansion, Diagram.cachedSurvivors_eq]
 
 end W402.LongestPath
 
@@ -2233,8 +2197,8 @@ theorem PackedBoard.real_fresh {V : Type*} {R : V → V → Prop} {degree : V �
       · obtain ⟨edge,mask⟩ := Bool.and_eq_true_iff.mp saved
         obtain ⟨hi,hj,_⟩ := edgeFlags_true (by omega : b.size ≤ 21) hj mask
         exact Or.inl (Bool.and_eq_true_iff.mpr ⟨decide_eq_true ⟨hi,hj⟩,edge⟩)
-      · exact Or.inr (decide_eq_true (Or.inl (bit_coordinate hj (by omega) forward)))
-    · exact Or.inr (decide_eq_true (Or.inr (bit_coordinate hj (by omega) backward)))
+      · exact Or.inr (decide_eq_true (Or.inl (bit_coordinate (u := u.val) (v := b.size) hj (by omega) forward)))
+    · exact Or.inr (decide_eq_true (Or.inr (bit_coordinate (u := b.size) (v := u.val) hj (by omega) backward)))
   · intro i hit
     change (b.marks &&& flags b.size (fun _ => true)).testBit i.val = true at hit
     rw [Nat.testBit_and] at hit
@@ -2306,11 +2270,14 @@ def PackedBoard.children (b : PackedBoard) (order : Nat) (u : Fin b.size)
 theorem PackedBoard.original_children (b : PackedBoard) (order : Nat) (u : Fin b.size)
     (fronts : Nat → List (List Nat)) :
     (b.choices order u fronts).map (BoardEdit.diagram b.diagram u.val) = b.diagram.expansion order u fronts := by
-  unfold PackedBoard.choices
-  rw [BoardEdit.choices_diagram, ← Diagram.cachedExpansion_eq]
+  let flag : Nat → Bool := fun j => b.diagram.exposed order j (fronts j)
+  exact (BoardEdit.choices_diagram b.diagram u.val (b.diagram.markTest u)
+    (decide (b.size < 21 ∧ flag u.val = false))
+    (fun j => (b.diagram.cachedSurvivors order u flag).testBit j)).trans
+      (b.diagram.cachedExpansion_eq order u fronts)
 
 theorem PackedBoard.covers {V : Type*} [Fintype V] (G : SimpleGraph V)
-    [DecidableRel G.Adj] (b : PackedBoard) (real : b.diagram.Real G.Adj G.degree)
+    [DecidableRel G.Adj] (b : PackedBoard) (real : b.diagram.Real G.Adj (fun v => G.degree v))
     (order : Nat) (u : Fin b.size) (fronts : Nat → List (List Nat))
     (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ order)
     (floor : 2 ≤ G.degree (real.name u)) (short : (b.diagram.knownRow u).card < 3)
@@ -2320,7 +2287,7 @@ theorem PackedBoard.covers {V : Type*} [Fintype V] (G : SimpleGraph V)
     (near : ∀ x y, G.degree x=2 → G.Adj x y → G.degree y≤3)
     (independent : ∀ x y, 4≤G.degree x → 4≤G.degree y → ¬G.Adj x y)
     (free : ∀ e : Nat, 2≤e → ¬ cycleGraph (2^e) ⊑ G) :
-    ∃ child ∈ b.children order u fronts, Nonempty (child.diagram.Real G.Adj G.degree) := by
+    ∃ child ∈ b.children order u fronts, Nonempty (child.diagram.Real G.Adj (fun v => G.degree v)) := by
   obtain ⟨d,member,⟨placed⟩⟩ := Diagram.expansion_covers G real order u fronts maximal
     floor short cap unmarked a c exceptions separated near independent free
   rw [← b.original_children order u fronts] at member
@@ -2418,7 +2385,8 @@ theorem PackedBoard.embedding_of_positive (s t : PackedBoard) (image : Nat → N
   apply Bool.and_eq_true_iff.mpr
   refine ⟨row.1, List.all_eq_true.mpr ?_⟩
   intro j member
-  exact allBits_hit _ _ _ _ row.2 ((s.rowBits_mem i j).mpr member)
+  exact allBits_hit (fun k => t.diagram.edge (image i) (image k)) 22 (s.rowBits i) j
+    row.2 ((s.rowBits_mem i j).mpr member)
 
 def PackedBoard.included (s t : PackedBoard) : Bool :=
   decide (s.size ≤ t.size ∧ s.edges &&& t.edges = s.edges ∧ s.marks &&& t.marks = s.marks)
@@ -2438,7 +2406,7 @@ theorem PackedBoard.real_included {V : Type*} {R : V → V → Prop} {degree : V
   let idx (i : Fin s.size) : Fin t.size := ⟨i.val, lt_of_lt_of_le i.isLt part.1⟩
   refine ⟨⟨⟨fun i => placed.name (idx i), ?_⟩, ?_, ?_⟩⟩
   · intro i j same
-    exact Fin.ext (congrArg Fin.val (placed.name.injective same))
+    exact Fin.ext (congrArg (fun z : Fin t.size => z.val) (placed.name.injective same))
   · intro i j edge
     exact placed.holds (idx i) (idx j) (bit_of_inclusion part.2.1 edge)
   · intro i marked
@@ -2477,6 +2445,7 @@ private theorem fold_remove_bit (used t : Nat) (xs : List Nat) (active : Nat) :
     rw [List.foldl_cons, ih, removeOne_bit]
     by_cases eq : head=t <;> by_cases contains : t ∈ tail <;>
       cases flag : used.testBit t <;> simp_all
+    omega
 
 private theorem last_eq (neighbors : Nat → List Nat) (masks : Nat → Nat)
     (rows : ∀ v t, (masks v).testBit t = true ↔ t ∈ neighbors v)
@@ -2678,8 +2647,10 @@ def PackedBoard.fastChildren (b : PackedBoard) (order : Nat) (u : Fin b.size)
 
 theorem PackedBoard.fastChildren_eq (b : PackedBoard) (order : Nat) (u : Fin b.size)
     (fronts : Nat → List (List Nat)) : b.fastChildren order u fronts = b.children order u fronts := by
-  unfold PackedBoard.fastChildren PackedBoard.children PackedBoard.fastChoices PackedBoard.choices
-  rw [b.bitSurvivors_eq]
+  let flag : Nat → Bool := fun j => b.diagram.exposed order j (fronts j)
+  exact congrArg (fun keep : Nat => (BoardEdit.choices b.size (b.diagram.markTest u)
+    (decide (b.size < 21 ∧ flag u.val = false)) (fun j => keep.testBit j)).map
+      (BoardEdit.packed b u.val)) (b.bitSurvivors_eq order u flag)
 
 end W402.LongestPath
 
@@ -2722,14 +2693,13 @@ theorem split_shape (order : Nat) (read : Read) (d : PackedBoard) (position offs
     | reference earlier image => simp [decode, data] at found
     | pivot label fronts =>
       by_cases inside : label < d.size
-      · let u : Fin d.size := ⟨label, inside⟩
-        by_cases good : d.diagram.marked label = false ∧ (d.diagram.knownRow u).card < 3
-        · have pair : ((SlotMemo.Action.split (d.fastChildren order u fronts) : SlotMemo.Action PackedBoard (PackedBoard → PackedBoard → Nat → Nat)), next) =
-              (SlotMemo.Action.split children, after) := Option.some.inj (by
-              simpa only [decode, data, dif_pos inside, if_pos good] using found)
-          have same : d.fastChildren order u fronts = children := by cases pair; rfl
-          exact ⟨u, fronts, good.1, good.2, same.symm⟩
-        · simp only [decode, data, dif_pos inside, if_neg good, reduceCtorEq] at found
+      · simp only [decode, data, dif_pos inside] at found
+        split at found
+        · rename_i good
+          have pair := Option.some.inj found
+          have same : d.fastChildren order ⟨label, inside⟩ fronts = children := by cases pair; rfl
+          exact ⟨⟨label, inside⟩, fronts, good.1, good.2, same.symm⟩
+        · cases found
       · simp [decode, data, inside] at found
 
 structure Restrictions {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (a b : V) : Prop where
@@ -2746,9 +2716,9 @@ theorem not_real_of_visit {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableR
     (maximal : ∀ ys : List V, ys.Nodup → ys.IsChain G.Adj → ys.length ≤ order)
     (fuel : Nat) (root : PackedBoard) (out : SlotMemo.State PackedBoard)
     (checked : (program order depth storeAt read).visit fuel root ⟨0, 0, .empty⟩ = some out) :
-    ¬ Nonempty (root.diagram.Real G.Adj G.degree) := by
+    ¬ Nonempty (root.diagram.Real G.Adj (fun v => G.degree v)) := by
   let prog := program order depth storeAt read
-  let real := fun d : PackedBoard => Nonempty (d.diagram.Real G.Adj G.degree)
+  let real := fun d : PackedBoard => Nonempty (d.diagram.Real G.Adj (fun v => G.degree v))
   have covers (d : PackedBoard) (pos off : Nat) (xs : List PackedBoard) (next : Nat)
       (found : prog.decode d pos off = some (.split xs, next)) (live : real d) : ∃ x ∈ xs, real x := by
     obtain ⟨u, fronts, unmarked, short, rfl⟩ := split_shape order read d pos off next xs found
@@ -2965,6 +2935,7 @@ structure Domain where
   vertex : Nat
   degree : Nat
   mask : Nat
+  width : Nat
 
 def SmallGraph.domains (s t : SmallGraph) (order : Nat) : List Domain :=
   let sd := s.degrees
@@ -2979,12 +2950,10 @@ def SmallGraph.domains (s t : SmallGraph) (order : Nat) : List Domain :=
       if decide ((i < order ↔ j < order) ∧ degree ≤ td[j]?.getD 0) &&
           (!s.marks.testBit i || t.marks.testBit j) && fits (ss[i]?.getD 0) (ts[j]?.getD 0)
       then acc ||| 2^j else acc) 0
-    ⟨i, degree, mask⟩
+    ⟨i, degree, mask, countBits 21 mask⟩
 
 private def narrower (a b : Domain) : Domain :=
-  let m := countBits 21 a.mask
-  let n := countBits 21 b.mask
-  if n < m ∨ (n = m ∧ a.degree < b.degree) then b else a
+  if b.width < a.width ∨ (b.width = a.width ∧ a.degree < b.degree) then b else a
 
 private def nthBit : Nat → Nat → Nat → Nat → Nat
   | 0, _, _, _ => 0
@@ -2998,13 +2967,16 @@ def assignMap (s t : SmallGraph) : Nat → List Domain → Nat → Nat → Nat
   | _+1, [], _, acc => acc
   | fuel+1, a::as, code, acc =>
     let chosen := as.foldl narrower a
-    let width := countBits 21 chosen.mask
+    let width := chosen.width
     let j := nthBit 21 chosen.mask (code%width) 0
     let targets := (a::as).filterMap fun d =>
       if d.vertex = chosen.vertex then none else
-        let available := d.mask - (if d.mask.testBit j then 2^j else 0)
+        let occupied := d.mask.testBit j
+        let available := d.mask - (if occupied then 2^j else 0)
         let neighbors := if (s.row chosen.vertex).testBit d.vertex then available &&& t.row j else available
-        some {d with mask := neighbors}
+        let width := if neighbors = available then d.width - (if occupied then 1 else 0)
+          else countBits 21 neighbors
+        some {d with mask := neighbors, width := width}
     assignMap s t fuel targets (code/width) (acc ||| (j <<< (5*chosen.vertex)))
 
 def imageWord (s t : SmallGraph) (order code : Nat) : Nat :=
