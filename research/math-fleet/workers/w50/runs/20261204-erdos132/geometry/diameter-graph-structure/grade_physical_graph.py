@@ -31,14 +31,17 @@ def main():
            "FourDiskMatching":"8b0d84228b347b638364ee24eabe4f97c19aa545",
            "ThirteenRankGaps":"60de5b7307610be53e68794e2935d6eab7a64b9a",
            "FourDiskEquality":"1e7fe00c5e435dcc7dd976c2393dc1658a3a485f",
-           "SmallProjectionGrid":"5ab840d51c16e594dcf9c77b3a256e550cc9ec3e"}
+           "SmallProjectionGrid":"5ab840d51c16e594dcf9c77b3a256e550cc9ec3e",
+           "DiameterRingIncidence":"988908fc30ea58ff9231d667ec440494a05ed743",
+           "PolygonPaletteWitness":"7f120dc768f546b2108299f8b758526f47dba2b0"}
     expected={}
     for name,wanted in names.items():
         file=name+".lean"
         source_dir={"PlanarGram":src.parent.parent/"finite",
                     "DiameterGoldenPhysical":src.parent/"diameter-gap-star",
                     "ThirteenRankGaps":src.parent,
-                    "SmallProjectionGrid":src.parent}.get(name,src)
+                    "SmallProjectionGrid":src.parent,
+                    "DiameterRingIncidence":src.parent/"diameter-gap-star"}.get(name,src)
         data=git(source_dir,"show","HEAD:./"+file)
         assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==wanted
         text=data.decode()
@@ -48,10 +51,10 @@ def main():
             assert expected[name]==["positive_chart","larger_angle_and_radius"]
             expected[name]=["Erdos132.ThirteenRankGaps."+item for item in expected[name]]
         (build/file).write_bytes(data)
-    assert [len(v) for v in expected.values()]==[3,5,2,4,6,2,4,2,2,3,1]
+    assert [len(v) for v in expected.values()]==[3,5,2,4,6,2,4,2,2,3,1,5,8]
     (receipt/"source.txt").write_bytes(git(src,"rev-parse","HEAD"))
     if "--sources-only" in sys.argv:
-        print("Authenticated thirty-four declarations for diameter geometry, matching, frequent projections and the thirteen-site rank gaps.")
+        print("Authenticated forty-seven declarations for diameter geometry, matching, frequent projections and the thirteen-site rank gaps.")
         return
     revision=git(formal,"rev-parse","HEAD").decode().strip()
     assert revision=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
