@@ -10,7 +10,7 @@ import sys
 case = sys.argv[1]
 cfg = {
   "orbit": {
-    "head": "67a6986d186d4334ab43df1703b232909ef6ea28",
+    "head": "2c8ef457ecd974e9bf72f012cacbce7d2233002d",
     "relative": "research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/FrobeniusOrbitDescent.lean",
     "checkout": "proofs",
     "blob": "cf2b093de549ba3648daf29971a7550ba0b97606",
@@ -24,7 +24,7 @@ cfg = {
     ]
   },
   "diagonal": {
-    "head": "67a6986d186d4334ab43df1703b232909ef6ea28",
+    "head": "2c8ef457ecd974e9bf72f012cacbce7d2233002d",
     "relative": "research/math-fleet/workers/w47/runs/a154258/local-density-height/DiagonalFibonacciConic.lean",
     "checkout": "proofs",
     "blob": "51afca5e633e056cd655ecb29067b2c1db7a22ae",
@@ -46,7 +46,7 @@ cfg = {
     ]
   },
   "gap": {
-    "head": "67a6986d186d4334ab43df1703b232909ef6ea28",
+    "head": "2c8ef457ecd974e9bf72f012cacbce7d2233002d",
     "relative": "research/math-fleet/workers/w47/runs/a154258/local-density-height/PellConicGap.lean",
     "checkout": "proofs",
     "blob": "e869670f178d45e4b800832aa050b9f99ce0073f",
@@ -60,10 +60,10 @@ cfg = {
     ]
   },
   "bridge": {
-    "head": "67a6986d186d4334ab43df1703b232909ef6ea28",
+    "head": "2c8ef457ecd974e9bf72f012cacbce7d2233002d",
     "relative": "research/math-fleet/workers/w47/runs/a154258/local-density-height/DiagonalModularGap.lean",
     "checkout": "proofs",
-    "blob": "508c667fe475abcdacd689e7253c7c9b1bc193ca",
+    "blob": "20c661474dc5905f633a34ff589a2b83b49bbd59",
     "module": "DiagonalModularGap",
     "ns": "A154258.Diagonal.",
     "exports": [
@@ -71,7 +71,7 @@ cfg = {
     ]
   },
   "rank": {
-    "head": "67a6986d186d4334ab43df1703b232909ef6ea28",
+    "head": "2c8ef457ecd974e9bf72f012cacbce7d2233002d",
     "relative": "research/math-fleet/workers/w47/runs/a154258/local-density-height/FibonacciRecurrenceRanks.lean",
     "checkout": "proofs",
     "blob": "38d8fbbeb3f3ad138a6b63f54a77dbfe335c5475",
