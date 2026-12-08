@@ -47,7 +47,7 @@ jobs:
           lake env lean -j1 -DElab.async=false -o CubicOrder.olean CubicOrder.lean 2>&1 | tee ../receipt/cubic-order.log
           if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' ../receipt/cubic-order.log; then exit 1; fi
           sha256sum "$cub" >../receipt/cubic-order-sha256
-          for mod in CubicLift CubicFundamental Thue82 ReducedFormBox Gauss82 QuadraticBridge Coprime82; do
+          for mod in CubicLift CubicFundamental Thue82 ReducedFormBox Gauss82 QuadraticBridge QuadraticUnits SmallNormDescent Coprime82; do
             cp "../work/research/math-fleet/workers/w9061600/research/$mod.lean" "$mod.lean"
             LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" "$(elan which lean)" -j1 -DElab.async=false -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipt/$mod.log"
             if grep -E 'sorryAx|declaration uses .sorry.|error:|Lean.ofReduceBool' "../receipt/$mod.log"; then exit 1; fi
