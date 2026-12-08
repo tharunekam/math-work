@@ -1,0 +1,46 @@
+{
+  "root_solved": false,
+  "kernel_checked": false,
+  "artifact_parent": "dd82d750404379b1c70d5d867dcb2620dff16d4e",
+  "local_source_sha256": {
+    "replay.py": "37d944892c23647561caea727749a05b1dd6eca8cceed96e26edd60dddf2ae31",
+    "python.stdout.json": "dbb40f19c4f63140c4611aa0f02576787fa0222334d1c0fee77c43d27ff56f94",
+    "independent.js": "9204356baced5f4b637132d0950e0ef65cbb164366b42f965f1ff4f6a0022ed7",
+    "javascript.stdout.json": "ea76c9c0d16204180896eb530534717f4b189c54d72905dfb99305e2014b923b",
+    "IntervalCapacity.lean": "6a9df8549dbf553820ac9538c1b37edad2024994437adbd920a5952185e8fa18"
+  },
+  "expected_git_blobs": {
+    "replay.py": "9f9a4f8a819e863cbcfab496a7c24f2e30be44f4",
+    "python.stdout.json": "dcc42d9ea0fa031730c78ad0da22663b51349b1c",
+    "independent.js": "bb292434e2bde3586d43bc7d743aed3151a91a93",
+    "javascript.stdout.json": "ba3d3d2762534d07a37140120035f383b7b3a299",
+    "IntervalCapacity.lean": "e1ec5badc10b9a7fdce6131ee3b80e904d54e00d"
+  },
+  "python": {
+    "command": "python replay.py > python.stdout.json",
+    "version": "Python 3.13.5",
+    "exit_code": 0,
+    "stdout": "python.stdout.json",
+    "greedy_vs_brute_tests": 400
+  },
+  "javascript": {
+    "command": "node independent.js",
+    "version": "v22.16.0",
+    "exit_code": 0,
+    "stdout": "javascript.stdout.json",
+    "exact_counts_match": true
+  },
+  "lean": {
+    "command": "lake env lean IntervalCapacity.lean",
+    "exit_code": 127,
+    "output": "bash: line 52: lake: command not found",
+    "current_pins": "not refreshed: upstream Git DNS failure and connector HTTP 429",
+    "archive_pins": {
+      "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    }
+  },
+  "proof_status": "Ordinary proof and exact computations; Lean draft abstract bridge, not kernel accepted",
+  "subagents": "No callable subagent; independent computational check"
+}
