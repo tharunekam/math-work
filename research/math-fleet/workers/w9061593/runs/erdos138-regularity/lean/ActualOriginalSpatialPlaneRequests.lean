@@ -4,7 +4,7 @@ import ThreePositiveOriginalSpatialPlanes
 namespace E138Regularity.PhysicalProbeSampling
 open OMA.MixedDifferenceFaces
 
-def originalLiveCorners {G V : Type*} [DecidableEq (Fin 2)] (A : Set ((Fin 2 → G) × V))
+def originalLiveCorners {G V : Type*} (A : Set ((Fin 2 → G) × V))
     (o x : Fin 2 → G) (z : V) : Prop :=
   ∀ U : Finset (Fin 2), (vertex U o x,z) ∈ A
 
@@ -28,7 +28,7 @@ def originalPairProjection {p : ℕ} (I : Type) :
   map_zero' := by funext j; cases j with | mk b i => cases b <;> rfl
   map_add' := by intro x y; funext j; cases j with | mk b i => cases b <;> rfl
 
-def originalPairedSliceRequest {I : Type} {p : ℕ}
+noncomputable def originalPairedSliceRequest {I : Type} {p : ℕ}
     (A : Set ((Fin 2 → ZMod p) × ZMod p)) (F : (Fin 2 → ZMod p) → ZMod p → I → ZMod p)
     (o : Fin 2 → ZMod p) (s t : ZMod p)
     (hor : ∀ z i w, IsAddFreimanHom 6 {u | (Function.update w i u,z) ∈ A} Set.univ
@@ -59,7 +59,7 @@ def originalBivariatePlaneRequest {p : ℕ} {I : Type} (D : ZMod p → ZMod p �
     · have upd (u : ZMod p) : Function.update w 1 u=![w 0,u] := by funext j; fin_cases j <;> simp
       simpa only [upd] using vertical (w 0)
 
-def originalYZFaceRequest {I : Type} {p : ℕ}
+noncomputable def originalYZFaceRequest {I : Type} {p : ℕ}
     (A : Set ((Fin 2 → ZMod p) × ZMod p)) (F : (Fin 2 → ZMod p) → ZMod p → I → ZMod p)
     (o : Fin 2 → ZMod p)
     (hor : ∀ z i w, IsAddFreimanHom 6 {u | (Function.update w i u,z) ∈ A} Set.univ
@@ -76,7 +76,7 @@ def originalYZFaceRequest {I : Type} {p : ℕ}
       simpa only [upd] using L) (fun y => (original_vertical_face_laws A F ver
         {z | originalLiveCorners A o ![o 0,y] z} o ![o 0,y] (fun z hz => hz)).2 0)
 
-def originalZXFaceRequest {I : Type} {p : ℕ}
+noncomputable def originalZXFaceRequest {I : Type} {p : ℕ}
     (A : Set ((Fin 2 → ZMod p) × ZMod p)) (F : (Fin 2 → ZMod p) → ZMod p → I → ZMod p)
     (o : Fin 2 → ZMod p)
     (hor : ∀ z i w, IsAddFreimanHom 6 {u | (Function.update w i u,z) ∈ A} Set.univ
