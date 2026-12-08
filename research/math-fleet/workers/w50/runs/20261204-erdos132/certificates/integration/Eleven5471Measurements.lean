@@ -26,7 +26,7 @@ theorem old_scale {A : Finset Plane} {x : ℕ→Plane} {R : ℕ→ℝ} (ctx : El
   have e2 : old word5471 (1:Fin 7) (3:Fin 7)=2 := by decide +kernel
   simp only [sqDist,edge (1:Fin 7) 2 (by decide),e1] at h1
   simp only [sqDist,edge (1:Fin 7) 3 (by decide),e2] at h2
-  fin_cases k <;> norm_num [Erdos132.ElevenHexTrials.old,core,delta,vertex,List.getD] at * <;> assumption
+  fin_cases k <;> norm_num [Erdos132.ElevenHexTrials.old,core,delta,vertex,List.getD] at h1 h2 ⊢ <;> first | exact h1 | exact h2 | ring
 
 /-- A nonzero triangle Gram factor and three measured integer spoke squares
 determine all seven actual squared distances from the observer. -/
@@ -44,6 +44,31 @@ theorem projected {x : ℕ→Plane} {s : ℝ} (sp : 0<s)
     push_cast
     linear_combination g
   exact sub_eq_zero.mp ((mul_eq_zero.mp eq).resolve_left (pow_ne_zero 2 sp.ne'))
+
+/-- Cancel a measured real Gram factor without rounding the certified
+integer residuals. Both scale factors are strictly positive. -/
+theorem scaled_iff {G D : ℤ} {s Z : ℝ} (g : 0<G) (sp : 0<s)
+    (project : (G:ℝ)*Z=s*(D:ℝ)) (k : ℤ) : Z=s*(k:ℝ) ↔ D=G*k := by
+  have gp : 0<(G:ℝ) := by exact_mod_cast g
+  constructor
+  · intro h
+    have eq : s*(D:ℝ)=s*((G:ℝ)*(k:ℝ)) := by rw [←project,h]; ring
+    have e := mul_left_cancel₀ sp.ne' eq
+    exact_mod_cast e
+  · intro h
+    rw [h,Int.cast_mul] at project
+    apply mul_left_cancel₀ gp.ne'
+    calc (G:ℝ)*Z = s*((G:ℝ)*(k:ℝ)) := project
+      _ = _ := by ring
+
+theorem scaled_pos {G D : ℤ} {s Z : ℝ} (g : 0<G) (sp : 0<s)
+    (project : (G:ℝ)*Z=s*(D:ℝ)) (zp : 0<Z) : 0<D := by
+  have gp : 0<(G:ℝ) := by exact_mod_cast g
+  by_contra! nonpos
+  have le : (D:ℝ)≤0 := by exact_mod_cast nonpos
+  have neg := mul_nonpos_of_nonneg_of_nonpos sp.le le
+  rw [←project] at neg
+  exact (mul_pos gp zp).not_ge neg
 
 /-- The measured three-anchor profile agrees with the explicit integer
 point in the original equilateral frame. Equality of ranges at three

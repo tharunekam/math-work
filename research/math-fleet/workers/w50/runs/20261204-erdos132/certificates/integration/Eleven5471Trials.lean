@@ -58,11 +58,11 @@ def trial (a b c : Fin 6) (u v w : Fin 3) : Prop :=
   D i=G*old u → D j=G*old v → D k=G*old w →
     (∀ z : Fin 7,0<D z.val) → ∃ t : Fin 12,∀ z : Fin 7,D z.val=G*d t.val z.val
 
-theorem singleton (a b c : Fin 6) (u v w : Fin 3) (ab : a<b) (bc : b<c) : trial a b c u v w := by
-  have check : ∀a b c : Fin 6,a<b → b<c → ∀u v w : Fin 3,trial a b c u v w := by
+theorem singleton (a b c : Fin 6) (u v w : Fin 3) (ab : a≠b) (ac : a≠c) (bc : b≠c) : trial a b c u v w := by
+  have check : ∀a b c : Fin 6,a≠b → a≠c → b≠c → ∀u v w : Fin 3,trial a b c u v w := by
     unfold trial
     decide +kernel
-  exact check a b c ab bc u v w
+  exact check a b c ab ac bc u v w
 
 theorem fresh (k : Fin 12) (m : Fin 7)
     (unique : ∀j : Fin 7,j≠m → d k.val j.val<d k.val m.val) :
