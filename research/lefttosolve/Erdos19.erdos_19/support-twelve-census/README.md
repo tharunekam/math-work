@@ -29,3 +29,11 @@ Run `bash rank11-run/run.sh` for the disk-backed enumeration and `python3 verify
 ## Exact criticality of the listed families
 
 Lean 4.33.1 rejected five-colorings on all 224 listed families. On the same masks it verified a proper five-coloring after each of the 2,254 individual line deletions. The 28 negative and 28 positive modules use `decide +kernel` and include axiom audits. The modules certify each example individually. Run `python3 core-obstruction-audit/replay.py` to rebuild them with the pinned Lean release. The two JSON receipts in that directory record the hashes and axiom reports of the actual native builds.
+
+## Cyclic colorings
+
+Label the thirteen points by distinct residues modulo 13. Give each uncovered two-point line the sum of its two labels. Distinct pairs through the same point have distinct colors by cancellation. To assign color `c` to a large line through a vertex labeled `v`, check the vertex labeled `c − v`. It must be the vertex itself or form a pair with it that lies on a large line. Large lines given the same color must be disjoint. `E19Cyclic.proper` proves that these conditions suffice for a proper coloring of the entire completion. Lean 4.33.1 checked its proof with axioms `propext` and `Quot.sound`.
+
+Twenty fixed permutations suffice for all 8,931 listed geometries. The first permutation in the published menu suffices for 4,504. The certificates record one permutation index and one hexadecimal color per large line. Run `python3 cyclic/certificates/verify-shards.py` to reconstruct and check all 496,692 line colors directly. The checksum of the compact color choices is `fff9c82c1e37f6fc727ca3e3ca2d3ee3dddf6e8bf90ad99a8d3fb249d0928ac1`.
+
+Across all 338,731 eleven-triple geometries with support twelve, including the five-colorable ones, a separately ordered menu of thirty permutations suffices. An independent verifier checked all 18,968,936 line assignments. To regenerate them, run `bash rank11-run/run.sh`, compile `cyclic/cyclic-portable.cpp` with a C++20 compiler, and pass `cyclic/cyclic-menu-broad.txt` as the argument with `rank11-run/families-11` as standard input. Feed the resulting text, the geometry file, and that permutation menu to `cyclic/verify-cyclic.py` in the order `geometry output menu`.
