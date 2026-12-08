@@ -97,7 +97,7 @@ theorem odd_budget {S : Finset Plane} {m : ℕ} (many : 5≤m) (size : S.card=2*
     have h := short_abundant c hc
     omega
   have sum := Finset.sum_le_sum per
-  have split := Finset.sum_erase_add (fun c => (edges S c).card) dmem
+  have split := Finset.sum_erase_add (spectrum S) (fun c => (edges S c).card) dmem
   rw [← all,twice_multiplicity S D] at split
   have constsum : ((spectrum S).erase D).card * (2*(S.card+1)) ≤
       ∑ c∈(spectrum S).erase D, (edges S c).card := by

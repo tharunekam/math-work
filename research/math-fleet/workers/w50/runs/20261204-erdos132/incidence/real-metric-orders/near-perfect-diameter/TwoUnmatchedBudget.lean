@@ -66,7 +66,7 @@ theorem two_extra_budget {S : Finset Plane} {m : ℕ} (many : 2≤m) (size : S.c
     have sum : ((spectrum S).erase D).card*(2*(S.card+1)) ≤
         ∑ c∈(spectrum S).erase D, (edges S c).card := by
       simpa only [Finset.sum_const,nsmul_eq_mul] using Finset.sum_le_sum per
-    have split := Finset.sum_erase_add (fun c => (edges S c).card) dmem
+    have split := Finset.sum_erase_add (spectrum S) (fun c => (edges S c).card) dmem
     rw [← all,twice_multiplicity S D] at split
     have enough := Nat.mul_le_mul_right (2*(S.card+1)) tooMany
     have diameter := matching_le_multiplicity a inside pairs dp

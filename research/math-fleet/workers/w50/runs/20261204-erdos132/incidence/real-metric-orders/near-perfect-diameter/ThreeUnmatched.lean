@@ -83,7 +83,7 @@ theorem three_unmatched_surplus (S : Finset Plane) (m : ℕ) (many : 5≤m) (siz
         ring
   have all : S.offDiag.card=∑ c∈spectrum S, (edges S c).card :=
     Finset.card_eq_sum_card_fiberwise (fun e he => Finset.mem_image_of_mem _ he)
-  have split := Finset.sum_erase_add (fun c => (edges S c).card) dmem
+  have split := Finset.sum_erase_add (spectrum S) (fun c => (edges S c).card) dmem
   change (∑ c∈B, (edges S c).card)+(edges S D).card=∑ c∈spectrum S, (edges S c).card at split
   rw [sum,twice_multiplicity S D,← all,bsize] at split
   have total : S.offDiag.card=(2*m+3)*(2*m+2) := by

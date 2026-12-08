@@ -37,7 +37,7 @@ theorem one_missing_square_sum {k : ℕ} (B : Finset ℝ) (size : B.card=k+1)
       exact mem_erase.mpr ⟨fun h=>cI (h ▸ hx),sub hx⟩
     · rw [card_erase_of_mem cB,size,cardI]
       omega
-  have total := sum_erase_add (fun x : ℝ=>x^2) cB
+  have total := sum_erase_add B (fun x : ℝ=>x^2) cB
   rw [←eq] at total
   change (∑ x∈univ.image f,x^2)+c^2=∑x∈B,x^2 at total
   rw [sum_image inj.injOn] at total
@@ -67,7 +67,7 @@ theorem diameter_star_energy {k : ℕ} (S : Finset Plane) (P Q : Plane)
     have h := four_cross_energy (a (i,false)) (a (i,true)) P Q
     rw [edge i] at h
     cases hb : b i <;> simp only [Bool.not_true,Bool.not_false] <;> linarith only [h]
-  have total := Finset.sum_congr (s:=Finset.univ) rfl (fun i _=>row i)
+  have total := Finset.sum_congr (s₁:=Finset.univ) rfl (fun i _=>row i)
   simp only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] at total
   refine ⟨e₁,h₁,e₂,h₂,e₃,h₃,e₄,h₄,?_⟩
   linarith only [s₁,s₂,s₃,s₄,total]
