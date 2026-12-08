@@ -12,6 +12,7 @@ def translate (g : G) : Bool → G ≃ G
 
 def shift (e : G ≃ G) (μ : G → ℝ) : G → ℝ := fun x ↦ μ (e x)
 
+omit [Group G] in
 theorem tv_shift (e : G ≃ G) (f h : G → ℝ) :
     tv (shift e f) (shift e h) = tv f h :=
   congrArg (fun z : ℝ ↦ z / 2) (Equiv.sum_comp e (fun x ↦ |f x - h x|))
@@ -27,6 +28,7 @@ private theorem haar_sum (H : Subgroup G) : ∑ x : G, unifOn H x = 1 := by
   have hp : (0 : ℝ) < Nat.card H := by exact_mod_cast Nat.card_pos
   field_simp
 
+omit [Fintype G] in
 private theorem translate_membership (H : Subgroup G) (g x : G) (side : Bool)
     (hg : g ∈ H) : translate g side x ∈ H ↔ x ∈ H := by
   cases side
@@ -42,6 +44,7 @@ private theorem translate_membership (H : Subgroup G) (g x : G) (side : Bool)
     · intro h
       exact H.mul_mem h hg
 
+omit [Fintype G] in
 private theorem translate_outside (H : Subgroup G) (g x : G) (side : Bool)
     (hg : g ∉ H) (hx : x ∈ H) : translate g side x ∉ H := by
   intro h

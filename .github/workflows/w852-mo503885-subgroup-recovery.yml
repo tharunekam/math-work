@@ -1,7 +1,11 @@
 name: Verify unique subgroup recovery from the accepted finite-group proof
 on:
+  pull_request:
+    paths:
+      - research/math-fleet/workers/w852/research/mo503885-recovery/**
+      - .github/workflows/w852-mo503885-subgroup-recovery.yml
   push:
-    branches: [research/math-fleet/w852]
+    branches: [main, research/math-fleet/w852]
     paths: [.github/workflows/w852-mo503885-subgroup-recovery.yml]
 permissions:
   contents: read
@@ -14,7 +18,7 @@ jobs:
       - name: Check out the frozen research files
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 66b974efcb2dbb2682bba33564499958c3674d6a
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           path: sources
           sparse-checkout: research/math-fleet/workers/w852/research/mo503885-recovery
           persist-credentials: false
@@ -44,13 +48,13 @@ jobs:
           target=sources/research/math-fleet/workers/w852/research/mo503885-recovery
           git -C sources rev-parse HEAD | tee receipts/source-commit.txt
           git -C formal rev-parse HEAD | tee receipts/formal-conjectures.txt
-          test "$(cat receipts/source-commit.txt)" = "66b974efcb2dbb2682bba33564499958c3674d6a"
+          test "$(cat receipts/source-commit.txt)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           test "$(cat receipts/formal-conjectures.txt)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           test "$(cat formal/lean-toolchain)" = "leanprover/lean4:v4.33.1"
           test "$(git -C canonical rev-parse HEAD)" = "1789ce62c01b9e126bdc1332eda9fa4dd79173a1"
           test "$(git hash-object canonical/statements/mo-503885.lean)" = "766d846a1bee1d8243bebf7234a2685affe18723"
           test "$(git hash-object canonical/proofs/mo-503885.lean)" = "6182ecee0a8841732843a756b59befad1ba12d0e"
-          test "$(git hash-object "$target/SubgroupRecovery.lean")" = "3ba6a47ea419779fa8d59362fc714e93bf480f0a"
+          test "$(git hash-object "$target/SubgroupRecovery.lean")" = "783e454799bd44171882821605eb96d8a7f24992"
           node "$target/recover.mjs" > receipts/rational-checks.json
           cmp "$target/rational-checks.json" receipts/rational-checks.json
           mkdir -p formal/OMAStatements
