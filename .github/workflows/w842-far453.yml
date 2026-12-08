@@ -5,6 +5,8 @@ on:
     paths:
       - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio/far476.mjs'
       - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio/result-453.json'
+      - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio/positive-453.mjs'
+      - 'research/math-fleet/workers/w842/support/affine-kernel-20261208/far-ratio/positive-453.json'
       - '.github/workflows/w842-far453.yml'
 permissions:
   contents: read
@@ -28,3 +30,6 @@ jobs:
           node --max-old-space-size=64 far476.mjs 453 > "$RUNNER_TEMP/result-453.json"
           cat "$RUNNER_TEMP/result-453.json"
           diff -u result-453.json "$RUNNER_TEMP/result-453.json"
+          node --max-old-space-size=96 positive-453.mjs > "$RUNNER_TEMP/positive-453.json"
+          cat "$RUNNER_TEMP/positive-453.json"
+          diff -u positive-453.json "$RUNNER_TEMP/positive-453.json"
