@@ -114,9 +114,9 @@ def audit_shard(filename, binary, require_full):
         assert cert["phase"] == phase
         branches = dict(cert["branches"])
         assert len(branches) == len(cert["branches"])
-        if cert["unfinished"]:
-            continue
-        assert sorted(branches) == [phase + t*PERIOD for t in range(23)]
+        undecided = set(cert["unfinished"])
+        assert len(undecided)==len(cert["unfinished"]) and not undecided.intersection(branches)
+        assert sorted(set(branches) | undecided) == [phase + t*PERIOD for t in range(23)]
         # The root splits into exactly 23 different residues of the mandatory prime.
         for a, nodes in branches.items():
             if binary:
@@ -125,8 +125,18 @@ def audit_shard(filename, binary, require_full):
                 assert list(map(int, run.stdout.split())) == [0, nodes]
             else:
                 assert not require_full, "use --native for the complete lift audit"
+        open_lifts = set(undecided)
+        for a in undecided:
+            weight_file = HERE / "lift-weights" / f"{a}.json"
+            if weight_file.is_file():
+                row = json.loads(weight_file.read_text())
+                assert row["phase"] == a
+                if check_weights(a, row["certificate"], (*BASE,23)):
+                    open_lifts.remove(a)
+        if open_lifts:
+            continue
         waiting.remove(phase)
-        lift_states[phase] = 1 + sum(branches.values())
+        lift_states[phase] = 1 + sum(branches.values()) + len(undecided)
     if require_full:
         assert not waiting, f"unresolved {sorted(waiting)}"
     assert data["representatives"] == data["rootRejected"] + data["completeDirectPhases"] + len(unknown)
