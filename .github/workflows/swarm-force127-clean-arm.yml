@@ -1,0 +1,144 @@
+name: Check the clean forced-127 branch on native Linux ARM64
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/swarm-force127-clean-arm.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 240
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      TARGET: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.lean
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - name: Get the verified source bindings
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: db09451fd64ea4c7dfe28d4d901539de55b4c6b7
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/force127/windows-named-fork-1407
+      - name: Get the exact one-file fork commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 78d5f36c888d0d57afb12e9c9e76d28c08ab8dff
+          path: checker
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.H1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+
+      - name: Get the canonical Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Check the source, parent, checker and all imported reductions
+        shell: python3 {0}
+        run: |
+          import hashlib, json, os, subprocess
+          from pathlib import Path
+          results = Path('results')
+          results.mkdir()
+          bindings = Path('evidence/verification/erdos1052/force127/windows-named-fork-1407/source-bindings.json').read_bytes()
+          (results / 'source-bindings.json').write_bytes(bindings)
+          b = json.loads(bindings)
+          root = Path('checker')
+          def git(*args):
+              return subprocess.check_output(['git', '-C', root, *args], text=True).strip()
+          assert git('rev-parse', 'HEAD') == b['candidate']
+          assert git('rev-parse', 'HEAD^') == b['base']
+          assert git('rev-parse', 'HEAD^{tree}') == b['tree']
+          assert git('diff', '--name-status', 'HEAD^', 'HEAD') == 'A\t' + b['proof_path']
+          for path, expected in {**b['checker_blobs'], **b['ancestors']}.items():
+              assert git('rev-parse', 'HEAD:' + path) == git('rev-parse', 'HEAD^:' + path) == expected, path
+              assert git('hash-object', path) == expected, path
+          assert git('hash-object', b['proof_path']) == b['proof_blob']
+          assert hashlib.sha256((root / b['proof_path']).read_bytes()).hexdigest() == b['sha256']
+          assert json.loads((root / 'data/catalog.json').read_bytes())['meta']['upstreamCommit'] == os.environ['FORMAL']
+          lint = subprocess.check_output(['python3', '-I', 'tools/lint.py', b['proof_path'], 'data/catalog.json'], cwd=root)
+          (results / 'lint.json').write_bytes(lint)
+          l = json.loads(lint)
+          assert l['ok'] and l['target'] == b['target'] and l['theorem'] == 'OMA.solution'
+      - name: Install the pinned ARM64 Lean release and its Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          pkg=lean-4.33.1-linux_aarch64
+          curl --fail --location --show-error --silent --retry 3 --retry-all-errors "https://github.com/leanprover/lean4/releases/download/v4.33.1/$pkg.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/$pkg/bin:$PATH"
+          echo "$RUNNER_TEMP/$pkg/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F "$LEAN_COMMIT" ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Prebuild the twelve canonical imports outside the checker's prerequisite timeout
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/checker"
+          mkdir -p OMAStatements OMAReductions
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('lakefile.toml')
+          text = p.read_text()
+          for name in ('OMAStatements','OMAReductions'):
+              assert f'name = "{name}"' not in text
+              text += f'\n[[lean_lib]]\nname = "{name}"\nglobs = ["{name}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n'
+          p.write_text(text)
+          PY
+          module=$(jq -er '.imports' ../results/lint.json)
+          lake build '+FormalConjectures.ErdosProblems.«1052»' 2>&1 | tee ../results/formal-build.log
+          lean --run "$root/tools/oma_stage.lean" "$root" "$module" --git
+          lake build "$module" 2>&1 | tee ../results/ancestors.log
+      - name: Run the unmodified checker and validate its exact verdict
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/results"
+          code=0
+          bash tools/check.sh "$TARGET" "$out/verdict.json" > "$out/check.log" 2>&1 || code=$?
+          echo "$code" > "$out/exit-code.txt"
+          cat "$out/check.log"
+          cat "$out/verdict.json"
+          test "$code" = 0
+          target=$(jq -r .target "$out/source-bindings.json")
+          jq -e --arg target "$target" '.ok and .verdict == "accepted" and .theorem == "OMA.solution" and .target == $target and (.errors == []) and (.reason == "kernel accepted; axioms within propext, Classical.choice, Quot.sound")' "$out/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: forced-127-clean-arm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
