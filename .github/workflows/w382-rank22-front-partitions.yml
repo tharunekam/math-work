@@ -1,0 +1,67 @@
+name: W382 forced-prefix and partition theorems
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - '.github/workflows/w382-rank22-front-partitions.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 18d0b727e3dff72db947972a5225fd3c4e327a70
+          path: evidence
+          sparse-checkout: verification/oma-publication/evidence/20261208-w382-h3-kernel
+          persist-credentials: false
+      - name: Recompute the whole rank-22 coverage from all 265779 physical masks
+        run: |
+          set -eu
+          mkdir -p partition-kernel-results
+          node evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/replay-front-partitions.cjs > partition-kernel-results/coverage.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          fresh = json.loads(Path("partition-kernel-results/coverage.json").read_text())
+          stock = json.loads(Path("evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/front-partition-summary.json").read_text())
+          assert fresh["enumeration"]["count"] == stock["rank22_masks"] == 265779
+          assert fresh["front"] == stock["right_cap_histogram"]
+          assert fresh["chunks"] == stock["partition_histogram"]
+          assert fresh["cuts"] == stock["winning_cut_for_cap_at_most_18"]
+          assert sorted(fresh["strongest"]) == sorted(stock["cap14_masks"])
+          assert sum(n for k, n in fresh["front"].items() if int(k) <= 18) == 61317
+          assert sum(n for k, n in fresh["chunks"].items() if int(k) <= 18) == 62361
+          PY
+      - name: Read pending signed proof states from the public authority
+        run: python -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/read-receipts.py
+      - name: Preserve the current public authority responses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-linux-signed-status-${{ github.run_id }}
+          path: signed-receipt-readback/
+          if-no-files-found: warn
+      - name: Install the digest-pinned official Linux release
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --show-error --location --retry 3 --output lean-4.33.1-linux.tar.zst 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst'
+          test "$(stat --format=%s lean-4.33.1-linux.tar.zst)" = '570405234'
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-4.33.1-linux.tar.zst' | sha256sum --check
+          tar --zstd -xf lean-4.33.1-linux.tar.zst
+          echo "LEAN_BINARY=$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" >> "$GITHUB_ENV"
+      - name: Kernel-check the forced-prefix inequality and eighteen 14-site bounds
+        run: python -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/verify-partitions-linux.py
+      - name: Save the coverage, native import cache, diagnostics and exact axiom lists
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-partition-kernel-${{ github.run_id }}
+          path: partition-kernel-results/
+          if-no-files-found: warn
