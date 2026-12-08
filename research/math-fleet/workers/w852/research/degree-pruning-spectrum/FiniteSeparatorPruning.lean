@@ -16,7 +16,7 @@ variable {V : Type}
 /-- Every layer stays inside its initial vertex set. -/
 theorem layer_subset_start (κ : Cardinal) (N : V → Set V) (S : Set V) (a : Ordinal) :
     layer κ N S a ⊆ S := by
-  simpa only [zero_layer] using (antitone_layer κ N S (show 0 ≤ a from zero_le a))
+  simpa only [zero_layer] using (antitone_layer κ N S (show 0 ≤ a from zero_le))
 
 /-- An arbitrary finite separator may be discarded when following one of the
 remaining pieces, at every ordinal stage and every infinite threshold. -/
@@ -104,7 +104,8 @@ theorem separator_exhausts {κ : Cardinal} (hi : ℵ₀ ≤ κ) (N : V → Set V
     by_contra miss
     let u : ↥(S \ K) := ⟨v,layer_subset_start κ N S a hv,miss⟩
     have inPiece := survives_in_piece hi N S (piece u) K small (boundary u) a v (contains u) hv
-    have earlier := antitone_layer κ N (piece u) (Order.succ_le_of_lt (below u)) inPiece
+    have earlier : v ∈ layer κ N (piece u) (rank u + 1) :=
+      antitone_layer κ N (piece u) (Order.succ_le_of_lt (below u)) inPiece
     rw [ih u] at earlier
     exact earlier
 
