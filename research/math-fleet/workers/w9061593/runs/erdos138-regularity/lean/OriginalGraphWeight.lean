@@ -31,8 +31,9 @@ theorem modal_graph_energy {Z V : Type*} [Fintype Z] [AddCommGroup Z] [Decidable
     exact mem_filter.mpr ⟨mem_product.mpr ⟨mem_product.mpr ⟨lift _ h1,lift _ h2⟩,
       mem_product.mpr ⟨lift _ h3,lift _ h4⟩⟩,Prod.ext bal (law.add_eq_add h1 h2 h3 h4 bal)⟩
   rw [addEnergy_eq_card_filter]
-  exact (card_image_of_injective (balancedHeights B) inj).ge.trans (by
-    simpa only [card_image_of_injective _ inj] using card_le_card sub)
+  calc
+    _ = ((balancedHeights B).image f).card := (card_image_of_injective _ inj).symm
+    _ ≤ _ := card_le_card sub
 
 variable {G Z V : Type*} [Fintype G] [AddCommGroup G] [AddCommGroup Z] [AddCommGroup V]
   {m : ℕ}
@@ -101,5 +102,59 @@ theorem weight_on_modal_fiber (A : Finset ((Fin m → G) × Z)) (F : (Fin m → 
   apply mass.trans
   exact_mod_cast Finset.card_le_card (fun x hx => Finset.mem_filter.mpr
     ⟨bool_mask_of_registration A x h z (realizes x hx).1,(realizes x hx).2⟩)
+
+/-- Direct interface to the shared physical probe argument. At every selected
+direction all quantities in the neighborhood are constructed from the original F,
+including the left cutoff and both right copies of its empirical output weight. -/
+theorem original_visible_probe_neighborhood [Fintype Z] [Fintype V] [DecidableEq Z]
+    [DecidableEq G] [DecidableEq V] (hm : 0 < m)
+    (A : Finset ((Fin m → G) × Z)) (F : (Fin m → G) → Z → V) {d : ℝ} (hd : 0 < d)
+    (density : d ≤ 𝔼 z : Z, 𝔼 w : Fin m → G, if (w,z) ∈ A then (1:ℝ) else 0)
+    (horizontal : ∀ z i w, IsAddFreimanHom 2 {u | (Function.update w i u,z) ∈ A}
+      Set.univ (fun u => F (Function.update w i u) z))
+    (vertical : ∀ w, IsAddFreimanHom 2 {z | (w,z) ∈ A} Set.univ (F w)) :
+    let μ₀ := d^(2^m)
+    let α := μ₀/4
+    let η := (α/(m:ℝ))^m
+    let e := α^4*η^4
+    let p := (Fintype.card Z:ℝ)
+    ∃ T : Finset (Fin m → G), μ₀/2*(Fintype.card (Fin m → G):ℝ) ≤ T.card ∧
+      ∀ h ∈ T, let μ := originalMarkWeight A F h
+        let L (i : Z × V) := if e/16 ≤ μ i then μ i else 0
+        (e^2/32)*p^2 ≤ interaction L (fun x => (μ x)^2) (normalizedPairSums p μ) := by
+  classical
+  intro μ₀ α η e p
+  have hp : 0 < p := by exact_mod_cast Fintype.card_pos
+  have hα : 0 ≤ α := div_nonneg (pow_nonneg hd.le _) (by norm_num)
+  have hη : 0 ≤ η := pow_nonneg (div_nonneg hα (by positivity)) _
+  have he : 0 ≤ e := mul_nonneg (pow_nonneg hα _) (pow_nonneg hη _)
+  obtain ⟨T,many,models⟩ := frequent_original_modal_vertical_models m hm A F hd density horizontal vertical
+  refine ⟨T,many,?_⟩
+  intro h hh
+  obtain ⟨_,B,tag,C,rows,law,all⟩ := models h hh
+  let μ := originalMarkWeight A F h
+  let E := B.image fun z => (z,tag z)
+  have caps := original_weight_caps A F h
+  have heavy : ∀ i ∈ E, η ≤ μ i := by
+    intro i hi
+    obtain ⟨z,hz,rfl⟩ := mem_image.mp hi
+    exact weight_on_modal_fiber A F h z (tag z) (C z) (all z hz).2.1 (all z hz).2.2
+  have graph : α^4*p^3 ≤ E.addEnergy E := by
+    have q : α^4*p^3 ≤ (balancedHeights B).card := by
+      apply (mul_le_mul_iff_left₀ hp).mp
+      calc
+        _ = (α*p)^4 := by ring
+        _ ≤ (B.card:ℝ)^4 := pow_le_pow_left₀ (mul_nonneg hα hp.le) rows 4
+        _ ≤ _ := by exact_mod_cast balanced_heights_size B
+    exact q.trans (by exact_mod_cast modal_graph_energy B tag law)
+  have emp := heavy_subset_supplies_weighted_energy hp hη μ (fun i => (caps.1 i).1) E heavy
+  have genuine : e*p^2 ≤ interaction μ μ (normalizedPairSums p μ) := by
+    apply (mul_le_mul_iff_left₀ hp).mp
+    calc
+      _ = η^4*(α^4*p^3) := by dsimp only [e]; ring
+      _ ≤ η^4*(E.addEnergy E:ℝ) := mul_le_mul_of_nonneg_left graph (pow_nonneg hη _)
+      _ ≤ _ := emp
+  exact visible_neighborhood_from_original_energy hp he μ
+    (fun i => (caps.1 i).1) (fun i => (caps.1 i).2) caps.2 genuine
 
 end E138Regularity.OriginalMixedMark
