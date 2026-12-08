@@ -7,6 +7,8 @@ on:
 permissions:
   contents: read
   actions: read
+env:
+  ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
 jobs:
   proof:
     if: github.repository == 'tharunekam/math-work'
@@ -50,7 +52,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           cd formal
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-          lean --version
+          (cd "$RUNNER_TEMP" && lean --version)
           lake exe cache get
       - name: Check every anchor, terminal embedding and global geometric induction step
         shell: bash
