@@ -13,7 +13,7 @@ function rref(input){
   rows.push([j,v]);rows.sort((a,b)=>a[0]-b[0]);}
  return rows;
 }
-function affine(seed,word){const q=add(sc(seed[word.r],2),f(2));return word.p.map(([i,j])=>sub(add(seed[i],seed[j]),q));}
+function affine(seed,word){const q=add(sc(seed[word.r],2),seed[0].map((_,i)=>i?0n:2n));return word.p.map(([i,j])=>sub(add(seed[i],seed[j]),q));}
 function section(rows){const vars=rows[0]?.[1].length-1||3,free=Array.from({length:vars},(_,i)=>i+1).filter(j=>!rows.some(q=>q[0]===j)),D=rows.reduce((a,v)=>a*v[1][v[0]]/gcd(a,v[1][v[0]]),1n);
  const forms=Array.from({length:vars},(_,i)=>{const j=i+1,q=rows.find(v=>v[0]===j);if(q)return [-q[1][0],...free.map(k=>-q[1][k])].map(x=>x*(D/q[1][j]));return [0n,...free.map(k=>k===j?D:0n)];});return {free,D,forms};}
 function pull(e,s){const v=s.free.map(()=>0n);v.unshift(s.D*e[0]);for(let j=0;j<s.forms.length;j++)for(let i=0;i<v.length;i++)v[i]+=e[j+1]*s.forms[j][i];return v;}
