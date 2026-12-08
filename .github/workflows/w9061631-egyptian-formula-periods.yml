@@ -16,7 +16,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 8e05766bd40a5788b028332b1e41335ab786dbab
+          ref: 42db3a4ee7b710e2a2f812ef0344889acdf2b3f1
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -79,7 +79,7 @@ jobs:
           output=pathlib.Path(".lake/build/lib/lean")
           output.mkdir(parents=True,exist_ok=True)
           modules=["EgyptianPrimeCoverage","EgyptianPolynomialRigidity","EgyptianRationalPolynomial","EgyptianRationalFunctionEscape","EgyptianFormulaPeriodicity"]
-          blobs={"EgyptianPrimeCoverage":"b0f974d6ea2753160f7e31a1d7403b215e8d3227","EgyptianPolynomialRigidity":"4f121d0f4b32165544aebeb9522ef87bd05828c2","EgyptianRationalPolynomial":"f4c1fa37790ad01f6413c1ea53315a7b5a7305a1","EgyptianRationalFunctionEscape":"3bf406caeeb1ffe175f51a98c37f78ba2e210f8e","EgyptianFormulaPeriodicity":"1208bbe08f45570d86e8c1ff29a5c8d0b8a3273c"}
+          blobs={"EgyptianPrimeCoverage":"b0f974d6ea2753160f7e31a1d7403b215e8d3227","EgyptianPolynomialRigidity":"fd95493fdaa85b2df9e9f1ba31d4b8da46c05081","EgyptianRationalPolynomial":"f4c1fa37790ad01f6413c1ea53315a7b5a7305a1","EgyptianRationalFunctionEscape":"28256ebf8510b421db564c8d0093c8a4b1a39569","EgyptianFormulaPeriodicity":"1208bbe08f45570d86e8c1ff29a5c8d0b8a3273c"}
           names=["EgyptianPolynomialRigidity."+n for n in ["hits_iff_defect","rational_function_bank_escape_progression","rational_evaluation_congr","rational_integrality_periodic","nonpolynomial_integral_bounded","rational_formula_hits_periodic","rational_function_bank_hits_periodic"]]+["EgyptianPrimeCoverage.two_terms_iff","EgyptianPrimeCoverage.three_term_class"]
           for mod in modules:
               file=worker/(mod+".lean")
@@ -95,7 +95,7 @@ jobs:
               (evidence/(mod+".stdout")).write_bytes(run.stdout)
               (evidence/(mod+".stderr")).write_bytes(run.stderr)
               combined=(run.stdout+run.stderr).decode("utf8",errors="replace")
-              record={"commit":"8e05766bd40a5788b028332b1e41335ab786dbab","blob":blobs.get(mod),"command":cmd,"seconds":round(time.monotonic()-start,2),"exit":run.returncode}
+              record={"commit":"42db3a4ee7b710e2a2f812ef0344889acdf2b3f1","blob":blobs.get(mod),"command":cmd,"seconds":round(time.monotonic()-start,2),"exit":run.returncode}
               (evidence/(mod+".json")).write_text(json.dumps(record,indent=2)+"\n",encoding="utf8")
               print(json.dumps(record),flush=True);print(combined,flush=True)
               if run.returncode:raise SystemExit(run.returncode)
