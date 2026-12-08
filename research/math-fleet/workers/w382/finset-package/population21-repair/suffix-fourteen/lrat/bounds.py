@@ -6,8 +6,9 @@ import json
 import subprocess
 import time
 
-def make_cnf(suffix, target):
-    fixed = suffix << 22
+def make_cnf(suffix, target, front=0):
+    assert 0 <= front < (1 << 22)
+    fixed = (suffix << 22) | front
     clauses = []
     edges = set()
     for d in range(1,30):

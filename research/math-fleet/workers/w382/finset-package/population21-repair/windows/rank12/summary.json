@@ -1,0 +1,46 @@
+{
+  "size": 15584,
+  "by_arity": {
+    "0": 15125,
+    "1": 458,
+    "2": 1
+  },
+  "total_extra_full_fronts": 5,
+  "unresolved": 0,
+  "pairs": 3,
+  "verified_distinct_inputs": 23039,
+  "bare_counterexamples": 459,
+  "sha256": "154d9c8eec326194e743612bcfed94968a2dcfa44964f72d201850613cf462dd",
+  "max_bad_singleton_count": 17,
+  "sample_nontrivial": {
+    "suffix": 749931,
+    "bare": 0,
+    "pairs": 3,
+    "tried": 22,
+    "max_front": 2,
+    "leftover": 0,
+    "failed_singletons": 145887,
+    "residual_fronts": 5,
+    "physical_right20": 32645712820224
+  },
+  "problem": "Erdős 142 population-21 H1, any 12 occupied sites in the 23-site suffix",
+  "coordinates": "The left prefix is 0–21, the suffix is 22–44, and the opposite half is 45–89.",
+  "result": "Every legal 21-point left board in rank 12 has a known subset for which the numerical H1 continuation predicate passes. A physical 20-point opposite witness exists for each of the 459 naked suffix exceptions. Five physical fronts remain after all singleton choices, all with suffix 749931. Each has sites 11 and 13. This pair suffices for all five.",
+  "witness_pair": {
+    "suffix": 749931,
+    "required_front": 10240,
+    "front_sites": [
+      11,
+      13
+    ],
+    "maximum_right": 19,
+    "right_witness": 32010055740016,
+    "cnf_sha256": "a195d6b7cf72450313aed4d87df0f33711186589e66ef2364ada2e63a79a02ff",
+    "proof_sha256": "80478bfb6bbd8540602bc8a11119f6d21964ce33c75926226766f9485010ae51",
+    "proof_bytes": 3861248,
+    "derived": 10847,
+    "references": 664868
+  },
+  "scope": "The exhaustive numerical search covers rank 12. The shared predicates have formally checked soundness. The aggregate rank-12 statement has no recorded Lean kernel verdict here.",
+  "replay": "Run python3 verify.py from any directory, with Python assertions enabled and a C++20 compiler on PATH. The verifier recomputes every row using the pinned rank-13 engine and tests all physical counterexamples."
+}
