@@ -25,6 +25,71 @@ stack = set()
 import_re = re.compile(r"^(?:public\s+)?import\s+(\S+)", re.M)
 audit_re = re.compile(r"^#print axioms ([\w.]+)\s*$", re.M)
 
+def lean_source_text(s):
+    """Strip nested comments while retaining line numbers, strings and quoted identifiers.
+
+    Adapted from tools/lint.py at upstream 435c875f05b72b1a36e73b46b707a7caa3372a34.
+    """
+    res, i, n, depth = [], 0, len(s), 0
+    while i < n:
+        if depth == 0 and s[i] == "\u00ab":
+            j = s.find("\u00bb", i + 1)
+            if j < 0:
+                raise ValueError("unterminated \u00ab...\u00bb identifier")
+            res.append(s[i:j + 1])
+            i = j + 1
+            continue
+        if depth == 0 and s[i] == '"':
+            j = i + 1
+            while j < n and s[j] != '"':
+                j += 2 if s[j] == "\\" else 1
+            if j >= n:
+                raise ValueError("unterminated string literal")
+            res.append(s[i:j + 1])
+            i = j + 1
+            continue
+        if depth == 0 and s.startswith("--", i):
+            j = s.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        if s.startswith("/-", i):
+            res.append(" ")
+            depth += 1
+            i += 2
+            continue
+        if depth and s.startswith("-/", i):
+            depth -= 1
+            i += 2
+            continue
+        if depth == 0 or s[i] == "\n":
+            res.append(s[i])
+        i += 1
+    if depth:
+        raise ValueError("unterminated block comment")
+    return "".join(res)
+
+
+def checked_sources():
+    forbidden = re.compile(r"\b(?:sorry|admit|axiom|unsafe|native_decide)\b")
+    texts = {}
+    for src in sorted(stage.glob("*.lean")):
+        try:
+            code = lean_source_text(src.read_text(encoding="utf-8"))
+        except ValueError as error:
+            raise ValueError(f"{src}: {error}") from error
+        match = forbidden.search(code)
+        if match:
+            line = code.count("\n", 0, match.start()) + 1
+            raise ValueError(f"{src}:{line}: forbidden Lean token {match[0]!r}")
+        texts[src.stem] = code
+    if not texts:
+        raise ValueError("the staging directory contains no Lean sources")
+    return texts
+
+
+source_texts = checked_sources()
+
+
 def compile_module(name):
     if name in state:
         return state[name]["accepted"]
@@ -32,7 +97,7 @@ def compile_module(name):
         raise ValueError("cyclic module import: " + name)
     stack.add(name)
     src = stage / (name + ".lean")
-    data = src.read_text(encoding="utf-8")
+    data = source_texts[name]
     deps = [i for i in import_re.findall(data) if (stage / (i + ".lean")).is_file()]
     parents = [compile_module(i) for i in deps]
     stack.remove(name)
