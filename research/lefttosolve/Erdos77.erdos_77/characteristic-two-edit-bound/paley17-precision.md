@@ -4,6 +4,8 @@ Let P(17) have vertices ℤ/17, with adjacency exactly at nonzero square differe
 
 This result is distinct from the already kernel-verified rank-one edit distance 60 on the same graph in [PR 467](https://github.com/tharunekam/math-work/pull/467). The Smith groups of the *fixed* Paley adjacency and Laplacian were computed by Chandler, Sin and Xiang, [The Smith and critical groups of Paley graphs](https://arxiv.org/abs/1401.8260). Here every vertex diagonal may vary independently. The two bordered minors eliminate it.
 
+The original [W16 fixed-diagonal packet](https://github.com/tharunekam/math-work/tree/13ff375d26709ba8ee92c6c9354f9c6a834b3829/research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/induced-rank-edits) previously established the integral unimodular cross-minor, characteristic-zero and odd-field lower bound nine, explicit quadratic-root construction, unique binary optimum, and exhaustive ternary minimum 13. The contributions here are the two determinant pencils, exact dyadic transition and its modular sharpness, and the higher ternary lifting and enumeration in [the separate proof](paley17-ternary-precision.md).
+
 ## Two small integer witnesses
 
 Take I=(1,2,3,4,5,6,7,8), J=(9,10,11,12,13,14,15,16). Take I′,J′ by exchanging 8 and 9 in those ordered lists. The disjoint 8×8 adjacency blocks have determinants −3 and −7. When each block is bordered by vertex 0 as the first row and first column, the only free entry is its diagonal x. The determinants are respectively
