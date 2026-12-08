@@ -6,7 +6,7 @@ set_option maxRecDepth 60000
 set_option maxHeartbeats 3000000
 
 def squareRoot (q : Rat) : Rat :=
-  if q.num<0 then 0 else mkRat (Int.ofNat q.num.natAbs.sqrt) q.den.sqrt
+  mkRat (Int.ofNat q.num.toNat.sqrt) q.den.sqrt
 
 abbrev Row := Rat × Rat
 
