@@ -1,0 +1,5 @@
+All eight exceptional post-symbol profiles have q=26626r−1. Seven already end at or below 555135766951. The only longer interval ends at 595658280224. The prior direct divisibility and primality-conditioned checks cover [112770423362,555135766951] and [571052703218,572164370962]. The two exact missing intervals are therefore [555135766952,571052703217] and [572164370963,595658280224].
+
+Modulo 35, exactly fifteen of the thirty-five residue classes allow r=13313+39936k and q=26626r−1 to both be prime. Every omitted class has an explicit divisor 5 or 7 of r or q, smaller than both candidates. For each permitted class on each gap the complete progression product modulo C is coprime to C. The thirty exact products cover 16,890,362,368 parameter values. Thus no r dividing C with q prime exists anywhere in the eight intervals. This excludes all eight profiles independently of any fixed or variable high-column overlap.
+
+Run `node replay.cjs i` to verify the contiguous coverage, every rejected residue, and exact progression product number i from zero through 29.
