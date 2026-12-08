@@ -1,21 +1,22 @@
-import Mathlib.Tactic
-import MixedRadixSidon
+prelude
+import Init.Omega
+import Init.Data.Nat.Lemmas
 
 /-! Recover unordered pairs of block lengths using three binary columns at each
 power of two. Pair addition takes place independently in each radix-three column. -/
 
 namespace DenseSidon.MixedRadix.HeightTags
 
-def bit (x : ℕ) : ℕ → ℕ
+def bit (x : Nat) : Nat → Nat
   | 0 => x % 2
   | t+1 => bit (x/2) t
 
-theorem bit_lt (x t : ℕ) : bit x t < 2 := by
+theorem bit_lt (x t : Nat) : bit x t < 2 := by
   induction t generalizing x with
   | zero => exact Nat.mod_lt _ (by decide)
   | succ t ih => exact ih (x/2)
 
-theorem bit_eq_zero {x t : ℕ} (h : x < 2^t) : bit x t = 0 := by
+theorem bit_eq_zero {x t : Nat} (h : x < 2^t) : bit x t = 0 := by
   induction t generalizing x with
   | zero => simp at h; simp [h,bit]
   | succ t ih =>
@@ -24,23 +25,23 @@ theorem bit_eq_zero {x t : ℕ} (h : x < 2^t) : bit x t = 0 := by
     rw [Nat.div_lt_iff_lt_mul (by decide : 0<2)]
     simpa [Nat.pow_succ] using h
 
-def tag (h t : ℕ) : ℕ :=
+def tag (h t : Nat) : Nat :=
   bit h t + 3*bit (h*h) (2*t) + 9*bit (h*h) (2*t+1)
 
-theorem tag_small (h t : ℕ) : tag h t ≤ 13 := by
+theorem tag_small (h t : Nat) : tag h t ≤ 13 := by
   have a := bit_lt h t
   have b := bit_lt (h*h) (2*t)
   have c := bit_lt (h*h) (2*t+1)
   unfold tag; omega
 
-theorem tag_expired {h t : ℕ} (hh : h<2^t) : tag h t=0 := by
+theorem tag_expired {h t : Nat} (hh : h<2^t) : tag h t=0 := by
   have sq : h*h < 2^(2*t) := by
     rw [two_mul,Nat.pow_add]
-    exact (Nat.mul_le_mul_left h hh.le).trans_lt (Nat.mul_lt_mul_of_pos_right hh (by positivity))
+    exact (Nat.mul_le_mul_left h hh.le).trans_lt (Nat.mul_lt_mul_of_pos_right hh (Nat.pow_pos (by decide : 0<2)))
   have sq' : h*h < 2^(2*t+1) := sq.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
   simp [tag,bit_eq_zero hh,bit_eq_zero sq,bit_eq_zero sq']
 
-theorem tag_columns {a b c d t : ℕ} (h : tag a t+tag b t=tag c t+tag d t) :
+theorem tag_columns {a b c d t : Nat} (h : tag a t+tag b t=tag c t+tag d t) :
     bit a t+bit b t=bit c t+bit d t ∧
     bit (a*a) (2*t)+bit (b*b) (2*t)=bit (c*c) (2*t)+bit (d*d) (2*t) ∧
     bit (a*a) (2*t+1)+bit (b*b) (2*t+1)=bit (c*c) (2*t+1)+bit (d*d) (2*t+1) := by
@@ -55,13 +56,13 @@ theorem tag_columns {a b c d t : ℕ} (h : tag a t+tag b t=tag c t+tag d t) :
   unfold tag at h
   omega
 
-private theorem sum_of_columns (n a b c d : ℕ)
+private theorem sum_of_columns (n a b c d : Nat)
     (ha : a<2^n) (hb : b<2^n) (hc : c<2^n) (hd : d<2^n)
     (same : ∀ t, t<n → bit a t+bit b t=bit c t+bit d t) : a+b=c+d := by
   induction n generalizing a b c d with
   | zero => simp at ha hb hc hd; omega
   | succ n ih =>
-    have half (z : ℕ) (hz : z<2^(n+1)) : z/2<2^n := by
+    have half (z : Nat) (hz : z<2^(n+1)) : z/2<2^n := by
       rw [Nat.div_lt_iff_lt_mul (by decide : 0<2)]
       simpa [Nat.pow_succ] using hz
     have high := ih (a/2) (b/2) (c/2) (d/2) (half _ ha) (half _ hb) (half _ hc) (half _ hd)
@@ -71,27 +72,46 @@ private theorem sum_of_columns (n a b c d : ℕ)
     omega
 
 /-- The integer sum and quadratic moment determine an unordered pair. -/
-theorem unordered_of_moments {a b c d : ℕ} (hs : a+b=c+d)
+theorem unordered_of_moments {a b c d : Nat} (hs : a+b=c+d)
     (hq : a*a+b*b=c*c+d*d) : (a=c ∧ b=d) ∨ (a=d ∧ b=c) := by
-  have p : (a:ℤ)+(b:ℤ)=(c:ℤ)+(d:ℤ) := by exact_mod_cast hs
-  have q : (a:ℤ)*a+(b:ℤ)*b=(c:ℤ)*c+(d:ℤ)*d := by exact_mod_cast hq
-  have e : ((a:ℤ)-c)*((a:ℤ)-d)=0 := by
-    have replace : (b:ℤ)=c+d-a := by omega
-    rw [replace] at q
-    nlinarith only [q]
-  rcases mul_eq_zero.mp e with h|h
-  · left; constructor <;> omega
-  · right; constructor <;> omega
+  have separate (x y u v : Nat) (xu : x<u) (uv : u≤v)
+      (sum : x+y=u+v) (sq : x*x+y*y=u*u+v*v) : False := by
+    let t:=u-x
+    have ht : 0<t := by dsimp [t]; omega
+    have vx : x<v := by omega
+    have inc := Nat.mul_lt_mul_of_pos_right vx ht
+    have inc' := Nat.mul_lt_mul_of_pos_left vx ht
+    have eu : u=x+t := by dsimp [t]; omega
+    have ey : y=t+v := by omega
+    rw [eu,ey] at sq
+    simp only [Nat.add_mul,Nat.mul_add] at sq
+    omega
+  have ordered (x y u v : Nat) (xy : x≤y) (uv : u≤v)
+      (sum : x+y=u+v) (sq : x*x+y*y=u*u+v*v) : x=u ∧ y=v := by
+    by_cases l : x<u
+    · exact False.elim (separate x y u v l uv sum sq)
+    · by_cases r : u<x
+      · exact False.elim (separate u v x y r xy sum.symm sq.symm)
+      · omega
+  by_cases ab : a≤b
+  · by_cases cd : c≤d
+    · exact Or.inl (ordered a b c d ab cd hs hq)
+    · exact Or.inr (ordered a b d c ab (by omega) (by omega) (by omega))
+  · by_cases cd : c≤d
+    · have h:=ordered b a c d (by omega) cd (by omega) (by omega)
+      exact Or.inr ⟨h.2,h.1⟩
+    · have h:=ordered b a d c (by omega) (by omega) (by omega) (by omega)
+      exact Or.inl ⟨h.2,h.1⟩
 
 /-- A pair has the same tag sums at all dyadic marker slots exactly when its
 two heights agree up to permutation. -/
-theorem unordered_of_tags {a b c d : ℕ} (same : ∀ t, tag a t+tag b t=tag c t+tag d t) :
+theorem unordered_of_tags {a b c d : Nat} (same : ∀ t, tag a t+tag b t=tag c t+tag d t) :
     (a=c ∧ b=d) ∨ (a=d ∧ b=c) := by
   let n := a*a+b*b+c*c+d*d+a+b+c+d+1
-  have grow (m : ℕ) : m<2^m := by
+  have grow (m : Nat) : m<2^m := by
     induction m with
     | zero => decide
-    | succ m ih => rw [Nat.pow_succ]; have pos : 0 < (2:ℕ)^m := by positivity; omega
+    | succ m ih => rw [Nat.pow_succ]; have pos : 0 < (2:Nat)^m := Nat.pow_pos (by decide : 0<2); omega
   have big := grow n
   have col := fun t => tag_columns (same t)
   apply unordered_of_moments
@@ -102,13 +122,13 @@ theorem unordered_of_tags {a b c d : ℕ} (same : ∀ t, tag a t+tag b t=tag c t
     · simpa [show 2*(t/2)=t by omega] using (col (t/2)).2.1
     · simpa [show 2*(t/2)+1=t by omega] using (col (t/2)).2.2
 
-def marker (j : ℕ) : Prop := 2^(j+1).log2=j+1
-instance (j : ℕ) : Decidable (marker j) := inferInstanceAs (Decidable (2^(j+1).log2=j+1))
-def slot (h j : ℕ) : ℕ := if marker j then tag h (j+1).log2 else 0
-def radix (q j : ℕ) : ℕ := 2*q*(if marker j then 27 else 1)
-def digit (q u h j : ℕ) : ℕ := u + 2*q*slot h j
+def marker (j : Nat) : Prop := 2^(j+1).log2=j+1
+instance (j : Nat) : Decidable (marker j) := inferInstanceAs (Decidable (2^(j+1).log2=j+1))
+def slot (h j : Nat) : Nat := if marker j then tag h (j+1).log2 else 0
+def radix (q j : Nat) : Nat := 2*q*(if marker j then 27 else 1)
+def digit (q u h j : Nat) : Nat := u + 2*q*slot h j
 
-theorem packed_pair_lt {q u v : ℕ} (hu : u<q) (hv : v<q) (a b j : ℕ) :
+theorem packed_pair_lt {q u v : Nat} (hu : u<q) (hv : v<q) (a b j : Nat) :
     digit q u a j+digit q v b j<radix q j := by
   by_cases m : marker j
   · have t : slot a j+slot b j+1≤27 := by
@@ -121,7 +141,7 @@ theorem packed_pair_lt {q u v : ℕ} (hu : u<q) (hv : v<q) (a b j : ℕ) :
     omega
   · simp [digit,slot,radix,m] <;> omega
 
-theorem decode_pair {q u v w x a b c d j : ℕ} (hu : u<q) (hv : v<q)
+theorem decode_pair {q u v w x a b c d j : Nat} (hu : u<q) (hv : v<q)
     (hw : w<q) (hx : x<q) (eq : digit q u a j+digit q v b j=digit q w c j+digit q x d j) :
     u+v=w+x ∧ slot a j+slot b j=slot c j+slot d j := by
   let k:=slot a j+slot b j

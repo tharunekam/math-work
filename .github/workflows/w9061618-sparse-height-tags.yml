@@ -1,86 +1,59 @@
-name: Check the dyadic height and square tags for the compressed Sidon words
+name: Verify the prime-word tag decoder in the unextended Lean core
 on:
   push:
     branches: [research/math-fleet/w9061618]
     paths:
-      - '.github/workflows/w9061618-sparse-height-tags.yml'
-      - 'research/math-fleet/workers/w9061618/research/SparseHeightTags.lean'
+      - .github/workflows/w9061618-sparse-height-tags.yml
+      - research/math-fleet/workers/w9061618/research/SparseHeightTags.lean
 permissions:
   contents: read
 jobs:
-  check:
-    runs-on: macos-15-intel
-    timeout-minutes: 225
-    env:
-      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
-      SOURCE: research/math-fleet/workers/w9061618/research
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          path: evidence
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w9061618/research/
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: google-deepmind/formal-conjectures
-          ref: ${{ env.FORMAL }}
-          persist-credentials: false
-          path: formal
-      - name: Restore the exact compiler and project
-        shell: bash
+            /research/math-fleet/workers/w9061618/research/SparseHeightTags.lean
+            /research/math-fleet/workers/w9061618/publication/registry-audit/signed-current-groups.py
+      - name: Read the official live Sierpiński and Erdős 1052 group filing priority
+        run: python -I research/math-fleet/workers/w9061618/publication/registry-audit/signed-current-groups.py
+      - name: Install pinned Lean, verify the exact core-only source and check its theorems
+        shell: pwsh
         run: |
-          set -euo pipefail
-          mkdir -p results stage
-          test "$(uname -sm)" = "Darwin x86_64"
-          command -v zstd >/dev/null || brew install zstd
-          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
-          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
-          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
-          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
-          rm "$archive"
-          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
-          echo "$native" >> "$GITHUB_PATH"
-          export PATH="$native:$PATH"
-          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
-          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
-          lean --version | tee results/compiler.txt
-          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/compiler.txt
-          (cd formal && lake exe cache get Mathlib.Tactic)
-          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Check carry separation, injectivity of unordered height moments and all declared axioms
-        shell: bash
-        run: |
-          set -euo pipefail
-          root="$PWD"
-          cp "evidence/$SOURCE/"{MixedRadixSidon,SparseHeightTags}.lean stage/
-          git -C evidence rev-parse HEAD >results/checked-commit.txt
-          cd formal
-          project_path="$(lake env printenv LEAN_PATH)"
-          project_path="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
-          export LEAN_PATH="$root/stage:$project_path"
-          for m in MixedRadixSidon SparseHeightTags; do
-            (cd "$root/stage" && shasum -a 256 "$m.lean") >"$root/results/$m.sha256"
-            printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" >"$root/results/$m.command"
-            (cd "$root/stage" && lean -j2 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean") >"$root/results/$m.jsonl" 2>&1 || { cat "$root/results/$m.jsonl"; exit 1; }
-            cat "$root/results/$m.jsonl"
-            if grep -F 'sorryAx' "$root/results/$m.jsonl"; then exit 1; fi
-            echo 0 >"$root/results/$m.exit"
-          done
-          python3 -I - <<'PY'
-          import json, pathlib, re
-          for name in ("unordered_of_tags","decode_pair"):
-              rows=[json.loads(l)["data"] for l in pathlib.Path("../results/SparseHeightTags.jsonl").read_text().splitlines() if l.strip()]
-              hits=[r for r in rows if "HeightTags."+name+"'" in r]
-              assert len(hits)==1,(name,hits)
-              ax=re.search(r"depends on axioms: \[(.*?)\]", hits[0])
-              assert "does not depend on any axioms" in hits[0] or (ax and set(map(str.strip,ax.group(1).split(","))) <= {"propext","Classical.choice","Quot.sound"})
-          PY
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force evidence | Out-Null
+          $asset = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 4 --silent --show-error -o $asset 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0) { throw 'Lean release download failed' }
+          if ((Get-FileHash $asset -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Release checksum mismatch' }
+          7z x -y "-o$env:RUNNER_TEMP" $asset | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Lean release extraction failed' }
+          $lean = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          $version = & $lean --version
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '819816b2e0a3bf405af45ae5c7af2491d8f5bee6') { throw 'Incorrect kernel version' }
+          $version | Tee-Object -FilePath evidence/lean-version.txt
+          $src = 'research/math-fleet/workers/w9061618/research/SparseHeightTags.lean'
+          python -I -c "import hashlib,pathlib,subprocess; p='$src'; s=subprocess.check_output(['git','show','HEAD:'+p]); assert hashlib.sha256(s).hexdigest()=='5ad540f5f69192a6bbfff6569df8279072f9708fec88b099b328ab7c9da27e4d'; assert hashlib.sha1(b'blob '+str(len(s)).encode()+bytes([0])+s).hexdigest()=='2bbdf970976e5fb0d03201bded496ecf23bee97b'; pathlib.Path('evidence/SparseHeightTags.lean').write_bytes(s)"
+          if ($LASTEXITCODE -ne 0) { throw 'Source mismatch' }
+          git rev-parse HEAD | Out-File evidence/commit.txt
+          'lean -DwarningAsError=true evidence/SparseHeightTags.lean' | Out-File evidence/command.txt
+          & $lean -DwarningAsError=true evidence/SparseHeightTags.lean 1>evidence/stdout.txt 2>evidence/stderr.txt
+          $code = $LASTEXITCODE
+          $code | Out-File evidence/exit.txt
+          Get-Content evidence/stdout.txt
+          Get-Content evidence/stderr.txt
+          if ($code -ne 0) { throw "Lean exited $code" }
+          python -I -c "import re,pathlib; t=pathlib.Path('evidence/stdout.txt').read_text(encoding='utf-8-sig'); lines=t.splitlines(); names=['unordered_of_tags','decode_pair']; assert all(any('HeightTags.'+n+chr(39) in l and 'axioms' in l for l in lines) for n in names); ax=re.findall(r'depends on axioms: \[(.*?)\]',t); assert all(set(x.strip() for x in a.split(',')) <= {'propext','Classical.choice','Quot.sound'} for a in ax)"
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected axiom audit' }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: sidon-dyadic-tags-${{ github.run_id }}
-          path: results/
+          name: original-core-pair-sum-decoder-${{ github.run_id }}
+          path: |
+            evidence/
+            filing/
           retention-days: 30
