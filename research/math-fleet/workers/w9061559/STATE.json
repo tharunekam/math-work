@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Extend the phase-free triple-gcd moment estimate to dense label families by avoiding the R loss in marked paths, or obtain genuinely stronger bounds for prime and rough residual directions. Keep root IN_PROGRESS. Monitor exact parent landing and queued signed-spacing/mod75 native jobs, then recheck priority and stage H1 only after its prerequisite lands.",
+  "next_mathematical_goal": "Continue unrestricted polynomial exponent improvement, especially dense prime labels and rough directions; cyclic order relaxation only addresses near-saturation, not unrestricted growing length. Explore combining actual progression constraints with divisor-lattice relaxation at composite moduli. Monitor exact parent landing and queued native jobs; recheck priority and file H1 only after prerequisite lands.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -2713,6 +2713,116 @@
     },
     "priority": "Not freshly established; canonical parent absent; no H1 filing.",
     "local_lean": "lean/lake/elan absent",
+    "root_proved": false
+  },
+  "cyclic_order_compression": {
+    "status": "WRITTEN_PROOF_EXACT_FINITE_JS_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/CyclicOrderCompression.md",
+    "proof_commit": "bc4d310c042752f3121cc157816173b503cdfe84",
+    "checker": "erdos711/kakeya/check_cyclic_order_compression.js",
+    "checker_commit": "afd104afe53e95792583d6067fd2f4f1ca8ed89c",
+    "receipt": "erdos711/kakeya/cyclic-order-compression-receipt.json",
+    "receipt_commit": "173bf856dc5c05a819bbe5e1fb72d49cd6a6853c",
+    "counts": {
+      "scope": "Exact finite JavaScript audit; not Lean or stock acceptance",
+      "source_commit": "afd104afe53e95792583d6067fd2f4f1ca8ed89c",
+      "source_blob": "2adb40f0684a0d8418f5374ef274ca9fecabd214",
+      "immutable_replays_equal": true,
+      "moduliExhaustiveCosets": 20,
+      "cosetFamilies": 91614,
+      "alignedEqualityChecks": 354,
+      "moduliExhaustiveSupports": 15,
+      "supports": 65534,
+      "compressionSteps": 122508,
+      "boxOccupancyChecks": 248970,
+      "orderLengthChecks": 917506,
+      "actualAPFamilies": 960,
+      "actualAPRows": 17809,
+      "nearFullChecks": 917386,
+      "negativeControls": 1,
+      "failures": 0
+    },
+    "theorem": "For any cyclic modulus M, a simultaneous CRT fibre compression aligns every coset occupancy to H_t without losing points. Exact divisor-lattice integer program for relaxed occupancy, tau(M) variables; sharp union minimum for fully saturated rows is the union of the represented order subgroups, hence SDR. Arbitrary truncated rows: |D|<=|A|+sum_t min(m_t,(t-k)_+); order range t<=B k implies b<=B tau(M).",
+    "root_proved": false
+  },
+  "cyclic_order_complement": {
+    "status": "WRITTEN_PROOF_EXACT_FINITE_JS_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/CyclicOrderComplementBounds.md",
+    "proof_commit": "70887b7f41f2d8d9c21364eda75c2f82bb7525e7",
+    "checker": "erdos711/kakeya/check_cyclic_order_complement.js",
+    "checker_commit": "669219d82397a5792e9451fd13dafa04dba29a5a",
+    "receipt": "erdos711/kakeya/cyclic-order-complement-receipt.json",
+    "receipt_commit": "08db6c7386c365b8897d27dadcf3236243768214",
+    "counts": {
+      "scope": "Exact finite JavaScript audit, not Lean or stock acceptance",
+      "source_commit": "669219d82397a5792e9451fd13dafa04dba29a5a",
+      "source_blob": "177f9fd15feaafbca6a28ffd5d398735f37fb76b",
+      "immutable_replays_equal": true,
+      "moduli": 12,
+      "supports": 16380,
+      "lengthSupportPairs": 196608,
+      "cosetMissingPairChecks": 274742,
+      "positiveGeneratorCounts": 107967,
+      "fullOrderThresholdChecks": 107752,
+      "mixedOrderThresholdChecks": 78360,
+      "nearSaturationChecks": 196608,
+      "failures": 0
+    },
+    "theorem": "For nonzero distinct cyclic directions of order t<=k+1, actual AP SDR and exact divisor-lattice relaxation. In any order-t coset with two missing sites, at most 2(t-k-1) generator directions support a k-term AP there. Sufficient k>=min(phi(M),ceil((2M-2)/3)) for full-order families, k>=max(1,ceil(M-1-phi(M)/3)) for mixed nonzero orders.",
+    "root_proved": false
+  },
+  "latest_cyclic_order_publication": {
+    "date_utc": "2026-12-08",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "base": "c2a18ba91b0b5a5b4b354488920730b9a2978a91",
+      "files": 1,
+      "reviews": 0,
+      "comments": 0,
+      "comparison": "failed internally; no source conflict established"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "open unmerged",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48029225853": "queued job 147349618042",
+      "48045662691": "queued job 147406043979",
+      "47731977092": "completed failure, finite elaboration step; prior partial receipt unchanged"
+    },
+    "endpoint_replays": {
+      "primary": {
+        "blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+        "byte_equal": true,
+        "configurations": 375,
+        "progression_indices": 51375
+      },
+      "designated": {
+        "blob": "83bd19782f111323437bc12f09aa8c6cdaa2672c",
+        "byte_equal": true,
+        "markedPaths": 12784,
+        "fibreChecks": 25901
+      },
+      "folded": {
+        "blob": "d2089f96faf34c9c1168f71086186d99589e2001",
+        "byte_equal": true,
+        "markedPaths": 57225,
+        "leftDecodedFibres": 141815
+      }
+    },
+    "lease": "not freshly established, local claim preserved",
+    "priority": "not freshly established; canonical parent absent",
+    "local_lean": "not installed",
     "root_proved": false
   }
 }
