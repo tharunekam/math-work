@@ -4,8 +4,9 @@ namespace E138Regularity.PhysicalProbeSampling
 open Finset Classical
 
 noncomputable def originalContextDomain {I G : Type*} [DecidableEq I] [Fintype G] [DecidableEq G]
-    (S : Finset (I→G)) (u : I→G) (i : I) : Finset G :=
-  univ.filter (fun z => Function.update u i z∈S)
+    (S : Finset (I→G)) (u : I→G) (i : I) : Finset G := by
+  classical
+  exact univ.filter (fun z => Function.update u i z∈S)
 
 theorem mem_originalContextDomain {I G : Type*} [DecidableEq I] [Fintype G] [DecidableEq G]
     (S : Finset (I→G)) (u : I→G) (i : I) (z : G) :
