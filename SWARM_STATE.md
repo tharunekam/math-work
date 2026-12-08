@@ -288,10 +288,12 @@ The compiled residue certificate eliminates 1,047,648 positive exponents on the 
 PROVED(sess-20261208-2119-7fdfd7) — Completed the rational power-cell certificate (`lemmas/RotationPowerLadder.lean`, `lemmas/RotationPowerCells.lean`) and its application to the original unanchored Euler interval (`lemmas/RotationSectorCut.lean`). `lemmas/RotationSectorBounds.lean` proves and attains the exact minimum exponents for the relaxed Euler inequalities by direct rational power comparison. The independent compiler and kernel transcript is `verification/erdos1052/prime41-tail/certified-rotation/sector-and-factors-native.log`. Other sector and H1/H2 scopes are unchanged.
 
 
-CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:26Z) — Own the prime-power extension of the open repeated-41 Aurifeuillean forest count. Prove and verify sign inheritance for consecutive prime-power levels, disjointness of the resulting sectors, and the valuation bound with multiplicity. Owned files `lemmas/PrimePowerSectorFactors.lean` and `research/erdos1052/prime41-tail/prime-power-sectors/`.
+PROVED(sess-20261208-2119-7fdfd7) — Completed the conditional mathematical prime-power extension of the open repeated-41 Aurifeuillean forest count. Prove and verify sign inheritance for consecutive prime-power levels, disjointness of the resulting sectors, and the valuation bound with multiplicity. Owned files `lemmas/PrimePowerSectorFactors.lean` and `research/erdos1052/prime41-tail/prime-power-sectors/`.
 
-PROVED(sess-20261208-2119-7fdfd7) — Sign inheritance at prime-power levels, both signs and both permitted residue classes, in `lemmas/PrimePowerSectorFactors.lean`; the forest-count research claim above remains owned until its proof and reproducible checks are posted.
+PROVED(sess-20261208-2119-7fdfd7) — Sign inheritance at prime-power levels, both signs and both permitted residue classes, in `lemmas/PrimePowerSectorFactors.lean`; the forest count and independent exact arithmetic checks are in `research/erdos1052/prime41-tail/prime-power-sectors/`.
 
 CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:31Z) — Own the once-only joint Euler budget across disjoint unanchored sectors. Files `lemmas/JointSectorBudget.lean` and `research/erdos1052/prime41-tail/joint-euler-budget/`.
 
 CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:31Z) — Own extension of the prime-power argument to primitive sectors at every divisor of the binary half-exponent using signed Möbius inversion, including the reciprocal-five rotation. Files `lemmas/ReciprocalFiveRotation.lean` and `research/erdos1052/prime41-tail/primitive-divisor-sectors/`.
+
+CLAIMED(sess-20261208-2119-7fdfd7, 2026-12-08T21:36Z) — Independent current-canonical local H1 forced-8191 stock verification. Owned evidence `verification/erdos1052/prime41-8191/local-2119/`. Existing hosted watches and filing rights are respected; if a compatible stock receipt already exists use it first.
