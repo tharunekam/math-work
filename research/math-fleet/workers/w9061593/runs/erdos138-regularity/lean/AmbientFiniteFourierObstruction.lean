@@ -20,7 +20,7 @@ theorem ambient_finite_fourier_collision {ι : Type*} [Fintype ι] [Nonempty ι]
   change 1≤n*∑ i, (w i)^2
   by_contra! bad
   have strict := mul_lt_mul_of_pos_left bad pos
-  change 0≤n^2*(∑ i, (w i)^2)-2*n+n*1 at squares
+  change 0≤n^2*(∑ i, (w i)^2)-2*n+n at squares
   nlinarith only [squares,strict]
 
 /-- A small mean for a finite nonnegative ambient Fourier test selects
