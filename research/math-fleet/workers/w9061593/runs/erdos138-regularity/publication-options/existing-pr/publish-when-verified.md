@@ -2,12 +2,12 @@
 
 This batch refines the local regularity hypothesis in @Katsurado’s #110061. It gives the regularity conclusion for three terms, proves the density increment needed for four and five terms, and supplies the iteration schedule. The complementary counting result is in #221460. The remaining higher-order child concerns k ≥ 6.
 
-| Child | Result |
-| --- | --- |
-| H1 | The three-term case follows from the strict cyclic U² estimate and a Fourier density increment. |
-| H2 | For k ≥ 6, the reduction isolates the one-step density increment on an arithmetic progression contained in the given interval. This child remains open. |
-| H3 | The explicit tower schedule covers the number of successive increments, the prime modulus requirement, and the loss of an endpoint. |
-| H4 | For both k = 4 and k = 5, failure of the registered U³ bound gives correlation with a quadratic phase on long cyclic orbits. The proof freezes that phase on shorter progressions, transfers their discrepancy to the host interval, and extracts a progression meeting the prescribed density gain and length floor. |
+| File | Result | Git blob |
+| --- | --- | --- |
+| `reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean` | The iteration reduction separates the three-, four-, five- and higher-order cases and composes positive-step affine restrictions. | `8b86cfaada4250575c18bb502921ed79ab307858` |
+| `proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H1.lean` | The three-term case follows from the strict cyclic U² estimate and a Fourier density increment. | `50910431442fa47c2521a290a18c60cf9b357f02` |
+| `proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H3.lean` | The explicit tower schedule covers the number of increments, the prime modulus requirement and the loss of an endpoint. | `688b5a04ca3f326c258c66fd3fe7814b554d219e` |
+| `proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H4.lean` | For k = 4 and k = 5, a quadratic orbit approximation and a common progression step supply the required density increment and length floor. | `3e532310b69a428921f6edeb9e2ce1abd1f505e2` |
 
 The reduction composes positive-step affine restrictions. Each unsuccessful restriction raises the empirical density of the first colour by a fixed positive amount. The density is bounded by one, so iteration reaches a uniform restriction inside the five-level tower.
 
