@@ -35,6 +35,8 @@ modules = [
     ("Resolution", "resolution", []),
     ("ResolutionPages", "resolution", ["PentominoResolution.page"]),
     ("MaskBridge", "nine", ["PentominoResolution.sat_mask", "PentominoResolution.horn_clause"]),
+    ("RowScan", "nine", ["PentominoRowScan.execute_mem", "PentominoRowScan.successor_mem"]),
+    ("LabelledFrontier", "nine", ["PentominoOrdinaryFrontier.step_phase", "PentominoOrdinaryFrontier.closed_step"]),
 ]
 for module, folder, declarations in modules:
     basename = module + ".lean"
