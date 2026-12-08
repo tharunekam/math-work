@@ -1,0 +1,36 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "module": "MultiSectorCoefficientIdentity",
+  "scope": "Exact odd-divisor Mobius inversion, positive distinct divisors, and Euler-totient balance for each of the 500 odd n from 1 through 999.",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_git_blob": "a22a9131329e5f75406f170203fdc40c5c291bf1",
+  "source_sha256": "322220093860683d408c22e8544b025c0a2b8df4c1fceac2aa5d5b853705bf8f",
+  "olean_sha256": "5e62e6c5c0b85456551fac0f676a86dc36bc1373414f62d2e98ffedf401cd075",
+  "pinned_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "command": "flock ../lean-runtime/f99c-lean.lock python ../lean-runtime/once.py lean -j1 -DElab.async=false -DwarningAsError=true -o MultiSectorCoefficientIdentity.olean MultiSectorCoefficientIdentity.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "taskset -c 0 leanchecker -v MultiSectorCoefficientIdentity",
+      "launcher": "flock ../lean-runtime/f99c-lean.lock taskset -c 0 python replay-core-kernel.py leanchecker -v MultiSectorCoefficientIdentity",
+      "launcher_sha256": "7263dc404de78def0ed70ab9de9a639173e928c76ee666024de0e5365c33f02f",
+      "environment": "MALLOC_ARENA_MAX=1, LEAN_NUM_THREADS=1. The local extractor uses the unchanged Lean binary and kernel objects from the pinned archive and skips compiler IR files.",
+      "exit_code": 0,
+      "stdout": "replaying MultiSectorCoefficientIdentity\n",
+      "stderr": ""
+    },
+    {
+      "command": "flock ../lean-runtime/f99c-lean.lock python ../lean-runtime/once.py lean -j1 -DwarningAsError=true --stdin",
+      "stdin": "import MultiSectorCoefficientIdentity\n#print axioms MultiSectorCoefficientIdentity.divisors_eq\n#print axioms MultiSectorCoefficientIdentity.indices_spec\n#print axioms MultiSectorCoefficientIdentity.degree_balance\n#print axioms MultiSectorCoefficientIdentity.inverse_product\n#print axioms MultiSectorCoefficientIdentity.factor_identity\n",
+      "exit_code": 0,
+      "stdout": "'MultiSectorCoefficientIdentity.divisors_eq' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficientIdentity.indices_spec' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficientIdentity.degree_balance' depends on axioms: [propext, Quot.sound]\n'MultiSectorCoefficientIdentity.inverse_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientIdentity.factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "verification": "Warnings-as-errors compilation, a separate full kernel replay, and all five standard-axiom audits passed.",
+  "verified_at": "2026-12-08T16:17:00.408940+00:00"
+}

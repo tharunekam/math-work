@@ -1,0 +1,72 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:38:52.456247+00:00",
+  "source_sha256": "f0c84f5cdbd6aa4a6d3d8b6e977d11b6b1b4bcfcc083f642ba0ad24f9bcdf44b",
+  "source_git_blob": "d6a942b9b610768a866edc004f5cc53f4769be95",
+  "imports": {
+    "MultiSectorCoefficientSign": "b45524230335ebb5410e757c66aebc42ec21d0f910c360d8907a87fe35eac6c8",
+    "MultiSectorCoefficientTail": "561cc0da4daff9c44cc0a2470df718a272d5ef490b73dbfd78993ed821670b5a",
+    "MultiSectorCoefficientIdentity": "322220093860683d408c22e8544b025c0a2b8df4c1fceac2aa5d5b853705bf8f"
+  },
+  "pinned_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 5.81
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorCoefficientClasses.olean",
+        "MultiSectorCoefficientClasses.lean"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 87.13
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "MultiSectorCoefficientClasses"
+      ],
+      "launcher": "replay-core-kernel.py",
+      "stdin": "",
+      "stdout": "replaying MultiSectorCoefficientClasses\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 78.16
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "launcher": "once.py",
+      "stdin": "import MultiSectorCoefficientClasses\n#print axioms MultiSectorCoefficientClasses.parity_sign\n#print axioms MultiSectorCoefficientClasses.radical_lower\n",
+      "stdout": "'MultiSectorCoefficientClasses.parity_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientClasses.radical_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 20.66
+    }
+  ],
+  "object_sha256": "0f2427476542c4c7fbcb130e8b9d90eaff749e575b9c6e006916d7ecb6e699a2"
+}

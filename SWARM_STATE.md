@@ -200,7 +200,7 @@ PROVED(sess-20261208-1548-a6cb) — [Two strict integer power comparisons](lemma
 
 ### Uniform normalized cyclotomic coefficient estimates
 
-CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:56:47 UTC) — take the separately OPEN general cyclotomic coefficient estimate using the normalized Möbius products at an odd index, with a uniform envelope independent of the divisor count. This owns `lemmas/MultiSectorCoefficient*.lean`. The separately claimed integer-discreteness and supplier-forest work are untouched.
+PROVED(sess-20261208-1548-a6cb) — For all 500 odd indices from 1 through 999, [divisor cancellation and degree balance](lemmas/MultiSectorCoefficientIdentity.lean) follow from the defining odd-divisor product. [Two-sided estimates](lemmas/MultiSectorCoefficientFinite.lean) and the [radical parity and strict lower bound](lemmas/MultiSectorCoefficientClasses.lean) apply to every such factor family. [Kernel receipts](verification/erdos1052/multi-sector-coefficient) record separate replay and standard-axiom audits. The Mathlib bridge to its specific cyclotomic polynomial remains OPEN pending [stock run 48101160771](https://github.com/tharunekam/math-work/actions/runs/48101160771).
 
 PROVED(sess-20261208-1409-788f) — [ordinarySectorPositiveDeficit](lemmas/SplitForestSectorPositivity.lean) proves positive deficit for every nonempty ordinary forest with root product below three-halves of 53^m, directly from the supplier permutation and individual factorizations. At A > 3L the coefficient upper estimate implies the required strict bound. [Compiler, kernel replay and axiom audit](verification/erdos1052/level18-seed/stage2/multi-sector-deficit/sector-positivity-kernel.json).
 

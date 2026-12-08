@@ -1,0 +1,60 @@
+{
+  "module": "MultiSectorCoefficientFinite",
+  "source_sha256": "cabb09efed365d47e509e49f6724960f97884c8b461e3fa2962f0c908b97b04b",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:12:01.043036+00:00",
+  "imports_sha256": {
+    "MultiSectorCoefficient": "ce2b3a80ae078c64c70182e890b9748632def8bca64efce31e5eec56ccc97cf0",
+    "MultiSectorCoefficientIdentity": "322220093860683d408c22e8544b025c0a2b8df4c1fceac2aa5d5b853705bf8f"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorCoefficientFinite\n#print axioms MultiSectorCoefficientFinite.factor_bounds\n#print axioms MultiSectorCoefficientFinite.level18_lower\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 273.85
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorCoefficientFinite.olean",
+        "MultiSectorCoefficientFinite.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 33.07
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorCoefficientFinite"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 37.89
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorCoefficientFinite.factor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorCoefficientFinite.level18_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 34.21
+    }
+  ],
+  "olean_sha256": "838d3c7fac14c9e5bff5d126dabd7763599f675dae267227198955d3fcfff34b"
+}
