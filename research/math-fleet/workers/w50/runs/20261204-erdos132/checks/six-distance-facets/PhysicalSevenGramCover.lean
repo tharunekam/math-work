@@ -62,5 +62,23 @@ theorem covers_every_realization (g : PositiveGramPacket.Packet) (r : RealRootCo
     have bound := ranges (digit 7 P.word i j) (digitBound i j hi hj eq)
     simpa only [distance,if_neg eq,ν,div_eq_mul_inv,mul_comm] using bound
 
+/-- Complete realization coverage for a fixed original word, with the exact
+allowed normalized coordinate boxes recorded in its projection packet. -/
+def CoversWord (P : Packet) : Prop :=
+  ∀ (sites : Nat → Plane) (ratio : Nat → ℝ) (pos : ∀ i, i<P.k → 0<ratio i)
+    (distinct : ∀ i j, i<P.k → j<P.k → i≠j → ratio i≠ratio j)
+    (edge : ∀ i j, i<7 → j<7 → i≠j → sqDist (sites i) (sites j)=ratio (digit 7 P.word i j)),
+    ∃ X Y : Nat → ℝ, X 0=0 ∧ Y 0=0 ∧ X 1=1 ∧ Y 1=0 ∧
+      (∀ i j, (X i-X j)^2+(Y i-Y j)^2=sqDist (sites i) (sites j)/sqDist (sites 0) (sites 1)) ∧
+      ∃ c : Nat → Int × Int, indices.map c ∈ P.centers ∧
+        ∀ i, i<7 → ((c i).1:ℝ)-3≤10000000000*X i ∧ 10000000000*X i≤((c i).1:ℝ)+3 ∧
+          ((c i).2:ℝ)-3≤10000000000*Y i ∧ 10000000000*Y i≤((c i).2:ℝ)+3
+
+theorem coversWord_of_certificates (g : PositiveGramPacket.Packet) (r : RealRootCover.Packet)
+    (P : Packet) (agree : aligned g r P) (gg : PositiveGramPacket.valid g=true)
+    (rg : RealRootCover.valid r=true) (pg : valid P=true) : CoversWord P :=
+  covers_every_realization g r P agree gg rg pg
+
 end Erdos132.GramProjection
 #print axioms Erdos132.GramProjection.covers_every_realization
+#print axioms Erdos132.GramProjection.coversWord_of_certificates
