@@ -162,4 +162,78 @@ theorem costs_coprime_vertices {L : Nat} {costs vertices : List Nat}
       (ih (fun r hr => small r (List.mem_cons_of_mem _ hr))
           (fun r hr => single r (List.mem_cons_of_mem _ hr)))
 
+/-- Enumerate all slab donors for a tag product d, with any admissible power
+of w and the only possible binary multiplier. The caller supplies a filter
+whose necessary conditions (for example, Fermat compositeness tests) it has
+already proved for the underlying primes. -/
+def slabCandidates (L w : Nat) (tags : List Nat) (permit : Nat → Bool) : List (Nat × Nat) :=
+  (tagProducts L tags).flatMap fun d =>
+    (List.range (L.log2 + 1)).filterMap fun i =>
+      let v := w ^ i * d
+      let p := 2 ^ slabExponent L v * v - 1
+      if v < L ∧ L ≤ p ∧ p < 2*L ∧ permit p then some (p,d) else none
+
+/-- Completeness for one slab. Every supplier with the stipulated decomposition
+appears paired with precisely the tag cost used in that decomposition. -/
+theorem slabCandidates_complete {L w d i p k : Nat} {tags : List Nat} {permit : Nat → Bool}
+    (evenL : L % 2 = 0) (hw : 2 ≤ w) (hd : 0 < d) (hk : 0 < k)
+    (oddPart : (w^i*d) % 2 = 1) (form : p+1 = 2^k * (w^i*d))
+    (lo : L ≤ p) (hi : p < 2*L) (allowed : permit p = true)
+    (positive : ∀ t ∈ tags, 0 < t)
+    (prime : ∀ t ∈ tags, ∀ a, a ∣ t → a=1 ∨ a=t) (paid : d ∣ tags.prod) :
+    (p,d) ∈ slabCandidates L w tags permit := by
+  have pw : 0 < w^i := Nat.pow_pos (by omega)
+  have pv : 0 < w^i*d := Nat.mul_pos pw hd
+  have vs := odd_part_lt_slab hk evenL oddPart form hi
+  have dz : d ≤ w^i*d := by simpa using Nat.mul_le_mul_right d pw
+  have idx : i < L.log2 + 1 := by
+    have step : w^i ≤ w^i*d := by simpa using Nat.mul_le_mul_left (w^i) hd
+    have low := Nat.pow_le_pow_left hw i
+    have logs : i ≤ L.log2 := (Nat.le_log2 (by omega)).2 (by omega)
+    omega
+  have candidate := recover_slab_candidate pv hk form lo hi
+  apply List.mem_flatMap.mpr
+  refine ⟨d, divisor_mem_tagProducts positive prime paid (by omega), ?_⟩
+  apply List.mem_filterMap.mpr
+  exact ⟨i, List.mem_range.mpr idx, by simp [candidate,vs,lo,hi,allowed]⟩
+
+/-- Enumerate every subset in candidate order. If different decompositions
+produce identical candidates, keeping the additional choices is harmless for completeness. -/
+def selections {α : Type} : List α → List (List α)
+  | [] => [[]]
+  | x :: xs =>
+    let tail := selections xs
+    tail ++ tail.map (x :: ·)
+
+private theorem sublist_mem_selections {α : Type} {xs ys : List α} (h : xs.Sublist ys) :
+    xs ∈ selections ys := by
+  induction h with
+  | slnil => simp [selections]
+  | cons x _ ih => exact List.mem_append_left _ ih
+  | cons_cons x _ ih => exact List.mem_append_right _ (List.mem_map.mpr ⟨_, ih, rfl⟩)
+
+/-- Only selections whose combined tag cost divides the current pool are visited. -/
+def admissibleChoices (pool : Nat) (candidates : List (Nat × Nat)) : List (List (Nat × Nat)) :=
+  (selections candidates).filter (fun xs => decide ((xs.map Prod.snd).prod ∣ pool))
+
+/-- Every genuine selection survives the pool filter, and the divisibility
+invariant holds at its child state. The first coordinate of each pair is a
+newly visited prime, the second its stripped tag cost. -/
+theorem selection_preserves_ledger {pool L remainingCost : Nat}
+    {candidates chosen : List (Nat × Nat)} {later : List Nat}
+    (selection : chosen.Sublist candidates)
+    (small : ∀ d ∈ chosen.map Prod.snd, 0 < d ∧ d < L)
+    (large : ∀ q ∈ chosen.map Prod.fst ++ later, L ≤ q)
+    (prime : ∀ q ∈ chosen.map Prod.fst ++ later, ∀ d, d ∣ q → d = 1 ∨ d = q)
+    (ledger : (chosen.map Prod.snd).prod * remainingCost ∣
+      pool * ((chosen.map Prod.fst).prod * later.prod)) :
+    chosen ∈ admissibleChoices pool candidates ∧
+    remainingCost ∣ ((pool / (chosen.map Prod.snd).prod) * (chosen.map Prod.fst).prod) * later.prod := by
+  have disjoint := costs_coprime_vertices small large prime
+  rw [List.prod_append] at disjoint
+  have pos : 0 < (chosen.map Prod.snd).prod :=
+    List.prod_pos_iff_forall_pos_nat.mpr (fun d hd => (small d hd).1)
+  obtain ⟨paid, follows⟩ := advance_tag_ledger pos disjoint ledger
+  exact ⟨List.mem_filter.mpr ⟨sublist_mem_selections selection, decide_eq_true paid⟩, follows⟩
+
 end WitegFiniteAbundance
