@@ -2,7 +2,7 @@
 
 const fs = require('node:fs');
 const { fourSeedPencil } = require('./four-seed-pencil.js');
-const { modelThreeMasks, concurrentMasks } = require('../six-higher-model-three-number-field.js');
+const { modelThreeMasks, concurrentMasks, finiteFieldOfSteps } = require('../six-higher-model-three-number-field.js');
 
 function gradeFourPhase(B, support) {
   const rectangles = new WeakMap();
@@ -11,6 +11,17 @@ function gradeFourPhase(B, support) {
     return rectangles.get(poly);
   };
   const K = { ...B.K, D: [], rect };
+  const coefficients = support.phasePolynomial.map(BigInt);
+  const degree = coefficients.length - 1;
+  const lead = coefficients[degree];
+  const minpoly = coefficients.map((c, i) => i === degree ? 1n : c * lead ** BigInt(degree - 1 - i));
+  const numberField = finiteFieldOfSteps(minpoly, lead);
+  const first = B.build(support.ids[0]);
+  const shared = first.guards.slice(0, 1 + B.n + B.n * (B.n - 1) / 2);
+  if (shared.some(g => !numberField.cast(rect(g)).length)) {
+    return { phasePolynomial: support.phasePolynomial, recordCount: support.ids.length,
+      scale: lead.toString(), fields: 1, eligible: [] };
+  }
   const kernel = {
     K, records: B.records.map((_, i) => ({ word: i })),
     build(i) {
@@ -47,3 +58,4 @@ if (require.main === module) {
   const results = data.supports.slice(first, end).map(s => gradeFourPhase(B, s));
   console.log(JSON.stringify({ chart: data.chart, first, end, results }));
 }
+
