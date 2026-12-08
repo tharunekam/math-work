@@ -3,7 +3,7 @@ const parsed=new Map();
 for(const line of readFileSync(process.argv[2],"utf8").split(/\r?\n/)){
  if(!line.startsWith("profile "))continue;
  const [_,tt,ss,sh]=line.split(" "),t=Number(tt),s=Number(ss);
- if(s>8)throw Error("this low-support verifier requires at most eight occupied digits");
+ if(s>9)throw Error("this low-support verifier requires at most nine occupied digits");
  if(!parsed.has(t))parsed.set(t,new Map());const m=parsed.get(t);if(!m.has(s))m.set(s,[]);
  m.get(s).push(sh.split(",").map(Number));
 }
@@ -23,9 +23,9 @@ for(const shift of V)for(const scale of V.slice(1))for(const sign of [1,-1]){
  maps.push(table);
 }
 
-const pop=bits,all=Array.from({length:9},()=>[]),seen=new Uint8Array(1<<22);
+const pop=bits,all=Array.from({length:10},()=>[]),seen=new Uint8Array(1<<22);
 for(let mask=3;mask<1<<25;mask+=4){
- const s=pop(mask);if(s>8||seen[mask>>>3]&(1<<(mask&7)))continue;
+ const s=pop(mask);if(s>9||seen[mask>>>3]&(1<<(mask&7)))continue;
  for(const p of maps){const x=p[mask&31]|p[32+(mask>>>5&31)]|p[64+(mask>>>10&31)]|p[96+(mask>>>15&31)]|p[128+(mask>>>20)];seen[x>>>3]|=1<<(x&7);}
  all[s].push(V.filter(z=>mask&(1<<z)));
 }
