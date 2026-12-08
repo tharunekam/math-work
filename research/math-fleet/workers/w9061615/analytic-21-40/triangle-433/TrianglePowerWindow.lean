@@ -59,9 +59,10 @@ theorem natural_gap (hRH : RiemannHypothesis) :
   let m := (n : ℝ) ^ ((80 : ℝ)⁻¹)
   have hm0 : 0 ≤ m := rpow_nonneg (Nat.cast_nonneg n) _
   have power : m ^ 80 = (n : ℝ) := by
-    dsimp [m]
-    rw [← rpow_natCast, ← rpow_mul (Nat.cast_nonneg n)]
-    norm_num
+    calc
+      m ^ 80 = ((n : ℝ) ^ ((80 : ℝ)⁻¹)) ^ (80 : ℝ) := (rpow_natCast _ 80).symm
+      _ = (n : ℝ) ^ (((80 : ℝ)⁻¹) * 80) := (rpow_mul (Nat.cast_nonneg n) _ _).symm
+      _ = n := by norm_num
   have hm : 100000 ≤ m := by
     by_contra! hlt
     have lt := pow_lt_pow_left₀ hlt hm0 (by decide : 80 ≠ 0)

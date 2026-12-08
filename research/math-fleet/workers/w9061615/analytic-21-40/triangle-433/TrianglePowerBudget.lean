@@ -18,9 +18,9 @@ namespace Fleet687.Triangle
 
 open Real
 
+set_option maxHeartbeats 4000000 in
 /-- The combined zero, prime-power, and contour losses are smaller than the
 triangular main term, uniformly from the displayed explicit threshold. -/
-set_option maxHeartbeats 4000000 in
 theorem budget {m b h T : ℝ} (hm : 100000 ≤ m) (hb : b = m ^ 80 + m ^ 42)
     (hh : h = m ^ 42 / 2) (ht : T = m ^ 38) :
     (h ^ 2 / sqrt (m ^ 80)) * ((16 / 5) * T * log T + (11 / 5) * T) +
@@ -46,12 +46,12 @@ theorem budget {m b h T : ℝ} (hm : 100000 ≤ m) (hb : b = m ^ 80 + m ^ 42)
   have hlogb : log b ≤ 81 * m := by
     calc
       _ ≤ log (2 * m ^ 80) := log_le_log hb0 hbhi
-      _ = log 2 + 80 * log m := by rw [log_mul (by norm_num) (by positivity), log_pow]; norm_num
+      _ = log 2 + 80 * log m := by rw [log_mul (by norm_num : (2 : ℝ) ≠ 0) (pow_ne_zero 80 hm0.ne'), log_pow]; norm_num
       _ ≤ _ := by linarith only [hlogm, hm1, log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)]
   have hloga : 0 ≤ log T := log_nonneg hT1
   have hlogb0 : 0 ≤ log b := log_nonneg hb1
   have hroot : sqrt (m ^ 80) = m ^ 40 := by
-    rw [show m ^ 80 = (m ^ 40) ^ 2 by ring, sqrt_sq (by positivity)]
+    rw [show m ^ 80 = (m ^ 40) ^ 2 by ring, sqrt_sq (by positivity : 0 ≤ m ^ 40)]
   have hrootb : sqrt b ≤ 2 * m ^ 40 := by
     rw [← sqrt_sq (show 0 ≤ 2 * m ^ 40 by positivity)]
     exact sqrt_le_sqrt (by nlinarith only [hbhi, show 0 ≤ m ^ 80 by positivity])
