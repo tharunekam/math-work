@@ -1,5 +1,6 @@
 import GramConsequenceTrace
 import ReflectedSparseSoundness
+import Mathlib.Tactic.NormNum
 
 namespace Erdos132.GramConsequence
 open Erdos132.ReflectedSparse

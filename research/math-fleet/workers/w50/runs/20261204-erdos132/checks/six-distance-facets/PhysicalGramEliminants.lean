@@ -12,26 +12,20 @@ noncomputable def variables (r : Nat → ℝ) (k : Nat) : ℝ :=
 
 theorem eval_hue_of_lt_six (r : Nat → ℝ) (unit : r 0=1) (c : Nat) (hc : c<6) :
     eval (variables r) (hue c)=r c := by
-  have cases : c=0 ∨ c=1 ∨ c=2 ∨ c=3 ∨ c=4 ∨ c=5 := by omega
-  rcases cases with rfl | rfl | rfl | rfl | rfl | rfl
+  have poss : c=0 ∨ c=1 ∨ c=2 ∨ c=3 ∨ c=4 ∨ c=5 := by omega
+  rcases poss with rfl | rfl | rfl | rfl | rfl | rfl
   · change eval (variables r) (constant 1) = r 0
-    rw [eval_constant,unit]
-    norm_num
+    simpa only [eval_constant,Int.cast_one] using unit.symm
   · change eval (variables r) (indeterminate 2) = r 1
-    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 2)]
-    simp [variables]
+    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 2)] <;> simp [variables]
   · change eval (variables r) (indeterminate 3) = r 2
-    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 3)]
-    simp [variables]
+    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 3)] <;> simp [variables]
   · change eval (variables r) (indeterminate 5) = r 3
-    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 5)]
-    simp [variables]
+    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 5)] <;> simp [variables]
   · change eval (variables r) (indeterminate 7) = r 4
-    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 7)]
-    simp [variables]
+    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 7)] <;> simp [variables]
   · change eval (variables r) (indeterminate 11) = r 5
-    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 11)]
-    simp [variables]
+    rw [eval_variable,monomial_prime _ (by decide : Nat.Prime 11)] <;> simp [variables]
 
 /-- An ordinary unnormalized real planar equality word satisfies every
 univariate constraint emitted by its accepted positive Gram packet. -/
