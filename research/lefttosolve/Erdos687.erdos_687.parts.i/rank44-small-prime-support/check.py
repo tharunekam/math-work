@@ -23,3 +23,22 @@ assert [q for q, r in pairs] == [n for n in range(3,194,2) if all(n%d for d in r
 holes=[x for x in range(1,308) if all(x%q != r for q,r in pairs if q not in {149,179})]
 assert holes==[140,158]
 print(f"{totals[0]} root phases; {totals[1]} exact branches; {totals[2]} nodes; holes {holes}")
+
+family=json.loads((here/"four-large-prime-family.json").read_text())
+half=family["half_rows"]
+ps=[p for p,r in half]
+assert len(ps)==len(set(ps))==39 and all(2<p<307 for p in ps)
+assert all(all(p%d for d in range(2,int(p**0.5)+1)) and 0<=r<p for p,r in half)
+unmarked=[x for x in range(309) if all(x%p!=r for p,r in half)]
+assert unmarked==[0,134,153,168,194,308]
+missing=unmarked[1:-1]
+for x in missing:
+    assert 0<x<307 and 0<308-x<307
+extra=family["example_extra"]
+assert extra==[307,311,313,317] and all(all(p%d for d in range(2,int(p**0.5)+1)) for p in extra)
+rows=[[2,1]]+[[p,2*r%p] for p,r in half+list(map(list,zip(extra,missing)))]
+assert rows==family["ordinary_rows"]
+hits=[sum(x%p==r for p,r in rows) for x in range(617)]
+assert [x for x,v in enumerate(hits) if not v]==[0,616]
+assert sum(hits)==1184
+print("Four arbitrary distinct primes >=307 complete the prescribed four holes.")
