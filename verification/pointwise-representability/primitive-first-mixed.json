@@ -1,0 +1,62 @@
+{
+  "scope": "Exact earliest normalized residual failures for the seven-mod-eight stratum",
+  "session_id": "sess-20261208-0538-137e",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "core_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "source_files": {
+    "lemmas/SunTerminalInterval.lean": {
+      "sha256": "b1c90930de00fe62347f5520ae39a575d090d811e4d4588245fd7d83e10e28a5",
+      "git_blob": "23b293281991569cb3234fe52b14dd113c3ed2df"
+    },
+    "lemmas/SunPowerOrbits.lean": {
+      "sha256": "979cf6a5052eb17b6405f75398c3c3347e6a45ca3e585bcf5ab548e2cf5cc9e7",
+      "git_blob": "848f612f334bf7cc40d6e9040d17540cb86cb656"
+    },
+    "lemmas/PrimitiveFinite.lean": {
+      "sha256": "2746fa212e04ea8be2c9ad7b2e565cba035dc1b874e57651b05f1351077c7a9f",
+      "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c"
+    },
+    "lemmas/SunPrimitiveTerminals.lean": {
+      "sha256": "9c3c07a7787de4b49398a85f585a1be8110465152f044e971e522e62ad9eea67",
+      "git_blob": "cd490e13c725bf308ce9e59d375d8b3848a41058"
+    }
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPrimitiveTerminals.olean",
+        "lemmas/SunPrimitiveTerminals.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunPrimitiveTerminals"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "replaying lemmas.SunPrimitiveTerminals\n",
+      "seconds": 3.586
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout_stderr": "'SunPrimitiveTerminals.MixedNine.terminal' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveTerminals.MixedNine.endpoint' depends on axioms: [propext, Quot.sound]\n",
+      "seconds": 14.016
+    }
+  ],
+  "audit_source": "import lemmas.SunPrimitiveTerminals\n#print axioms SunPrimitiveTerminals.MixedNine.terminal\n#print axioms SunPrimitiveTerminals.MixedNine.endpoint\n",
+  "finished_utc": "2026-12-08T06:15:01.081260+00:00",
+  "status": "passed"
+}
