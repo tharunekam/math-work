@@ -56,7 +56,7 @@ theorem three_unmatched_concentric_five_up (S : Finset Plane) (m : ℕ) (many : 
   have old (c : ℝ) (hc : c∈A) : (2*R)^2-c∈A := by
     have u (x : Plane) (hx : x∈T) (y : Plane) (hy : y∈T) : dist x y≤2*R := by
       rw [dR];exact upper x (sub hx) y (sub hy)
-    have cs : c∈shortSquares T (2*R) := dR.symm ▸ hc
+    have cs : c∈shortSquares T (2*R) := by rw [dR];exact hc
     have result := complementary_internal_chords T O R pos circle anti u c cs
     rw [dR] at result ⊢
     exact result
