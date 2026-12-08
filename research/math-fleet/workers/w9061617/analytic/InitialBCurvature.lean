@@ -50,5 +50,54 @@ theorem sqrt_height_of_second_difference (φ : ℕ → ℝ) {a b : ℕ} (hab : a
     _ = ((A+2)*(6+4/Real.sqrt c)) * (u*v) := by ring
     _ = _ := by rw [huv]
 
+/-- The first B step for the logarithmic phase, with one uniform constant on every dyadic interval. -/
+theorem log_dyadic_half_half {P a b : ℕ} (hP : 1 ≤ P) (ha : P ≤ a) (hb : b ≤ 2*P)
+    {T : ℝ} (hPT : (P:ℝ) ≤ T) :
+    ‖∑ n ∈ Icc a b, É.æ (-É.Ý T n)‖ ≤ 42 * Real.sqrt T := by
+  have hP1 : (1:ℝ) ≤ P := by exact_mod_cast hP
+  have hPpos : 0 < (P:ℝ) := by linarith
+  have hT : 0 < T := hPpos.trans_le hPT
+  have hroot : 1 ≤ Real.sqrt T := by
+    simpa using Real.sqrt_le_sqrt (hP1.trans hPT)
+  have triangle : ‖∑ n ∈ Icc a b, É.æ (-É.Ý T n)‖ ≤ ((Icc a b).card : ℝ) := by
+    simpa [É.Η] using norm_sum_le (Icc a b) (fun n ↦ É.æ (-É.Ý T n))
+  by_cases hlen : a+1 ≤ b
+  · by_cases hlarge : Real.sqrt T ≤ P
+    · have curve : ∀ n, a ≤ n → n+2 ≤ b →
+          (1/4:ℝ)*T/(P:ℝ)^2 ≤
+            É.Ă (fun k ↦ -É.Ý T k) (n+1) - É.Ă (fun k ↦ -É.Ý T k) n := by
+        intro n hn hn'
+        have hnp : (n:ℝ)+1 ≤ 2*(P:ℝ) := by
+          exact_mod_cast (show n+1 ≤ 2*P by omega)
+        calc
+          _ = T / (2*(P:ℝ))^2 := by ring
+          _ ≤ T / ((n:ℝ)+1)^2 := div_le_div_of_nonneg_left hT.le (by positivity)
+            (pow_le_pow_left₀ (by positivity) hnp 2)
+          _ ≤ _ := É.ap2 hT.le (show 1 ≤ n by omega)
+      have neg (n : ℕ) : É.Ă (fun k ↦ -É.Ý T k) n = -É.Ă (É.Ý T) n := by
+        simp only [É.Ă]
+        ring
+      have lower : 0 ≤ É.Ă (É.Ý T) (b-1) :=
+        (div_nonneg hT.le (by positivity)).trans (É.ᾗ hT.le (show 1 ≤ b-1 by omega)).1
+      have upper := (É.ᾗ hT.le (show 1 ≤ a by omega)).2
+      have hden : T/(a:ℝ) ≤ T/(P:ℝ) :=
+        div_le_div_of_nonneg_left hT.le hPpos (by exact_mod_cast ha)
+      have range : É.Ă (fun k ↦ -É.Ý T k) (b-1) - É.Ă (fun k ↦ -É.Ý T k) a ≤
+          1*(T/(P:ℝ)) := by
+        rw [neg, neg, one_mul]
+        linarith
+      have h := sqrt_height_of_second_difference (fun k ↦ -É.Ý T k) hlen
+        hPpos hT (show 0 ≤ (1:ℝ) by norm_num) (show 0 < (1/4:ℝ) by norm_num)
+        hlarge hPT curve range
+      norm_num at h ⊢
+      exact h
+    · have card : (Icc a b).card ≤ 3*P := by rw [Nat.card_Icc]; omega
+      have hc : ((Icc a b).card:ℝ) ≤ 3*(P:ℝ) := by exact_mod_cast card
+      linarith
+  · have card : (Icc a b).card ≤ 1 := by rw [Nat.card_Icc]; omega
+    have hc : ((Icc a b).card:ℝ) ≤ 1 := by exact_mod_cast card
+    linarith
+
 #print axioms sqrt_height_of_second_difference
+#print axioms log_dyadic_half_half
 end Fleet687.ClassicalPairs
