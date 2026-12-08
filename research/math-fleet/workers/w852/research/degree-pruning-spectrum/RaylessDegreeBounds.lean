@@ -63,7 +63,7 @@ theorem exhaustion_bounds {κ μ : Cardinal} (hi : ℵ₀ ≤ κ) (hm : ℵ₀ �
     {δ : Ordinal} (hδ : ExhaustsAt κ G.neighborSet δ) :
     0 < δ ∧ δ ≤ (Order.succ μ).ord ∧ δ.card ≤ #V := by
   refine ⟨?_,?_,vertex_bound hi G hr hδ⟩
-  · apply lt_of_le_of_ne (zero_le δ)
+  · apply lt_of_le_of_ne bot_le
     intro z
     have gone := hδ.1
     rw [← z,zero_layer] at gone
@@ -91,7 +91,7 @@ theorem word_degree {L B : Type} (μ : Cardinal) (hm : ℵ₀ ≤ μ) (hb : #B �
       exact Or.inr (Set.mem_singleton_iff.mpr (congrArg List.tail e).symm)
   have sz : #(I × B) ≤ μ := by
     rw [Cardinal.mk_prod]
-    exact (mul_le_mul (small (label root v)) hb (zero_le _) (zero_le _)).trans_eq (Cardinal.mul_eq_self hm)
+    exact (mul_le_mul (small (label root v)) hb bot_le bot_le).trans_eq (Cardinal.mul_eq_self hm)
   have left : #(Set.range extend) ≤ μ := Cardinal.mk_range_le.trans sz
   have one : (1 : Cardinal) ≤ μ := (Cardinal.one_lt_aleph0.trans_le hm).le
   calc
