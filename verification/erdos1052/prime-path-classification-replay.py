@@ -87,7 +87,17 @@ def main():
         x = 2**exponent
         value = target(x, q)
         exceptions[f"L={exponent},q={q}"] = dict(ratio=str(value), **certify_tree(2*x-1, value, equality=True))
+    # The odd-exponent hypothesis matters at L=1. Check the two additional
+    # even-exponent witnesses and the other unfiltered small even cases.
+    even_checks = {}
+    for exponent, q in [(1, 4), (1, 6), (1, 8), (2, 4)]:
+        x = 2**exponent
+        value = target(x, q)
+        tree = certify_tree(2*x-1, value, equality=True)
+        even_checks[f"L={exponent},q={q}"] = dict(ratio=str(value), nodes=tree["nodes"],
+                                                  equality_vertices=tree["equality_vertices"])
     print(json.dumps(dict(exceptions=exceptions,
+                          even_exponent_comparison=even_checks,
                           small_scale_gaps={"L=1": certify_tree(3, target(2, 9), Fraction(3, 2)),
                                             "L=2": certify_tree(7, target(4, 5))},
                           large_scales=large_scale_checks()), indent=2))
