@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "scope": "Read-only review of possible direct registered Erdos1052 solution applications",
+  "upstream": "lefttosolve2/open-math-agents",
+  "upstream_main": "0713bc96359920415ddf58ac8dbcca6010e85029",
+  "verdict": "No exact registered solution match found for either working theorem.",
+  "population": {
+    "reduction_files": 5456,
+    "registered_named_H_declarations": 13998,
+    "unique_names": 13998,
+    "git_tree_manifest_sha256": "4182e1a9e655ef40637b9632786e0326dc805cf3b815244f7f28e596943e884e",
+    "working_corpus_upstream_snapshot": "13db777727d39a402254fca6eb545dcb5d07f4aa",
+    "all_covered_reduction_paths_and_blob_ids_match_current_tree": true
+  },
+  "method": [
+    "Read the live main ref and list all tracked reductions/Erdos1052.erdos_1052*.lean paths and Git blobs. Their complete tree manifest exactly matched the available full source corpus.",
+    "Independently extract top-level def/abbrev H<number> declarations by declaration boundary and by blank-line boundary, obtaining the same list of obligation names. Search those declarations for the working names, path lists and ratio/prime-path terminology, and dyadic/cofactor formulae. Inspect the closest parent reductions.",
+    "Parse all 263 integer table entries. For literal congruences of the form factorization 53 % M = R or ≠ R, check M=2R, that R is positive and divisible by 262144, and whether R/262144 appears in the forbidden table. Also inspect variable-multiplier forms."
+  ],
+  "checked_signatures": {
+    "Extended53.exclusions": {
+      "source_file": "lemmas/Level18ExtendedExclusions.lean",
+      "source_sha256": "96529a479352cbe15f25798ca7f36ab097c505434cb41f1b365675bda54bd6df",
+      "hypotheses": "IsUnitaryPerfect n; 53 is the unique odd prime whose square divides n.",
+      "conclusion": "For every d in forbidden, n.factorization 53 % (2 * (262144 * d)) ≠ 262144 * d.",
+      "forbidden_list_size": 263,
+      "smallest_d": 9,
+      "observed_literal_half_modulus_factors": [
+        1,
+        16
+      ],
+      "literal_candidate_matches": [],
+      "variable_modulus_surface_candidates": []
+    },
+    "PrimePathThreeVertices.all_multiplier_words_iff / all_vertex_lists": {
+      "source_file": "lemmas/PrimePathThreeVertices.lean",
+      "source_sha256": "dae3b68c96a2a224fd3df519f462e139464a3ce518f06c0d88ad0772df92ee15",
+      "hypotheses": "L≥1, q≥3 odd, an all-prime path starting at 2*(2^L)-1; its Euler identity is assumed for the vertex-list implication.",
+      "conclusion": "The Euler identity is equivalent to one of four full parameter/word choices. The ordered vertex lists are [3], [3,11], [3,11,43], [7,13].",
+      "working_name_or_distinguishing_list_matches": []
+    }
+  },
+  "nearest_registered": [
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.lean",
+      "line": 19,
+      "obligation": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2",
+      "source_sha256": "9124e1e21be0acf5a417d42c1af1fbaec22bab5509036b7d13e9720ec2ea20fc",
+      "reason": "Requires existence of a uniform upper bound on padicValNat 2 n on the surviving dyadic levels, including level 18. The 263 v53 exclusions do not bound v2. Sibling H1 at line 11 covers specified dyadic levels other than 18."
+    },
+    {
+      "path": "reductions/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R1.H1.R2.lean",
+      "line": 29,
+      "obligation": "Erdos1052.erdos_1052.R2.H2.R1.H3.R1.H1.R1.H1.R2.H2",
+      "source_sha256": "65c59970f8528e8a6397a57554a8ec6e836cba6cc3842fc6f0163432a5a72401",
+      "reason": "Requires a uniform upper bound for certain Cunningham runs in arbitrary admissible finite prime sets T. The classified single path assumes its own exact Euler identity; the universal transfer from those sets is missing."
+    }
+  ],
+  "limitations": [
+    "This is a declaration-text, Git-tree, and mathematical scope audit, not exhaustive Lean proof search for all conceivable combinations or for arbitrary definitional equivalences through helper aliases.",
+    "It covers named Erdos1052 H obligations in the upstream main snapshot. Unmerged reductions, future registry changes, root problems outside this family, and independently owned filings are outside this direct-match audit."
+  ],
+  "fleet_path_delta": {
+    "from_main": "240d9645938f397591611abef71160bea827a7bf",
+    "to_main": "0713bc96359920415ddf58ac8dbcca6010e85029",
+    "changed_paths_count": 45,
+    "distinct_audited_paths": 80,
+    "audited_path_changes": 80,
+    "pull_requests": 29,
+    "intersecting_path_pairs": [],
+    "method": "Read the two local Git commit trees with git --no-lazy-fetch diff-tree --no-renames -r --name-only -z; compare exact paths and ancestor/descendant path components against the original 80 effective PR path changes.",
+    "changed_path_list_sha256": "b30995c6bd98dbb15fb50de07802979a6c57be96de39bfcb0e8d16987ec3c96e"
+  }
+}
