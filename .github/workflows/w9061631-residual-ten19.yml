@@ -1,0 +1,34 @@
+name: Check the full registered nested and adaptive antecedents above 10^18
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths:
+      - 'research/math-fleet/workers/w9061631/research/nested-finite-exclusion/verify-shards.mjs'
+      - 'research/math-fleet/workers/w9061631/research/nested-finite-exclusion/screened-interval.mjs'
+      - '.github/workflows/w9061631-residual-ten19.yml'
+permissions:
+  contents: read
+jobs:
+  reconstruct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nested-finite-exclusion/
+      - name: Authenticate the registered reduction and replay each of the 90 disjoint intervals
+        shell: bash
+        run: |
+          set -euo pipefail
+          p='reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean'
+          curl -fsSL --retry 4 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6b5c4e877143714912d1cee0a861d330ae266d66/$p" -o canonical.lean
+          test "$(git hash-object canonical.lean)" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          node research/math-fleet/workers/w9061631/research/nested-finite-exclusion/verify-shards.mjs canonical.lean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: all-nested-cofactor-exclusions-${{ github.run_id }}
+          path: residual-evidence
+          retention-days: 30
