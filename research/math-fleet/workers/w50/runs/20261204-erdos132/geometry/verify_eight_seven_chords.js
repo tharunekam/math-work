@@ -154,14 +154,14 @@ function matchOutside(R,s,old,proj,bad,holes){
   }
   return {seeds,records:[...verdict.values()]};
 }
-function axialCircleFamily(order,layers,omitted,axis,phase,R){
+function axialCircleFamily(order,layers,omitted,axis,phase,R,pinnedCount=8){
   const {one,root,plus,minus,times,shift,pack}=R;
   const exponent=2*(layers-1),s=shift([one],exponent);
   const mono=(k,j)=>shift([root(j)],k);
   const traced=(k,j)=>plus(mono(exponent+k,j),mono(exponent-k,-j));
   const pins=[];
   for(let l=0;l<layers;l++)for(let j=0;j<order;j++)if(!omitted.includes(l*order+j))pins.push([l,j]);
-  if(pins.length!==8)throw Error("eight pins required");
+  if(pins.length!==pinnedCount)throw Error("incorrect pin count");
   if(!pins.some(([a,b],i)=>pins.slice(i+1).some(([c,d])=>a+c===axis&&(b+d)%order===phase)))return null;
   const old=[],proj=[];
   const include=(array,x)=>{if(!array.some(P=>pack(P)===pack(x)))array.push(x)};
@@ -173,14 +173,14 @@ function axialCircleFamily(order,layers,omitted,axis,phase,R){
   for(let d=1;d<=2*(layers-1);d++)bad=times(bad,minus(shift([one],2*order*d),[one]));
   return matchOutside(R,s,old,proj,bad,8-old.length);
 }
-function offaxisCircleFamily(order,layers,omitted,R) {
+function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8) {
   const {one,zero,root,plus,minus,times,shift,gcd,without,pack}=R;
   const scale=layers-1,S=shift([one],scale),A=[],B=[],coords=[],old=[];
   for(let a=0;a<layers;a++)for(let j=0;j<order;j++)if(!omitted.includes(a*order+j)){
     coords.push([a,j]);A.push(shift([root(j)],scale+a));B.push(shift([root(-j)],scale-a));
   }
   const diffs=[];
-  for(let i=0;i<8;i++)for(let j=0;j<i;j++){
+  for(let i=0;i<pinnedCount;i++)for(let j=0;j<i;j++){
     const [a,b]=coords[i],[c,d]=coords[j];
     const value=minus(plus(S,S),plus(shift([root(b-d)],scale+a-c),shift([root(d-b)],scale+c-a)));
     if(!old.some(v=>pack(v)===pack(value)))old.push(value);
@@ -188,7 +188,7 @@ function offaxisCircleFamily(order,layers,omitted,R) {
   }
   const holes=8-old.length,anchorCount=3+holes,output=new Set();let total=0;
   let bad=shift([one],1);for(let k=1;k<=2*(layers-1);k++)bad=times(bad,minus(shift([one],k*order),[one]));
-  const ix=[0,1,2,3,4,5,6,7];
+  const ix=Array.from({length:pinnedCount},(_,i)=>i);
   for(let a=0;a<anchorCount;a++)for(let b=a+1;b<anchorCount;b++)for(let c=b+1;c<anchorCount;c++){
     const T=minus(B[b],B[a]),U=minus(A[b],A[a]),V=minus(B[c],B[a]),W=minus(A[c],A[a]);
     const D=minus(times(T,W),times(U,V)),DD=times(D,D);
@@ -196,7 +196,7 @@ function offaxisCircleFamily(order,layers,omitted,R) {
     const tests=[];
     for(let omit=0;omit<1<<others.length;omit++){
       let s=others.filter((_,i)=>!(omit>>i&1));
-      if(s.length===5-holes)tests.push(s);
+      if(s.length===pinnedCount-3-holes)tests.push(s);
     }
     for(let l=0;l<old.length;l++)for(let m=0;m<old.length;m++)for(let n=0;n<old.length;n++){
       if(l===m||m===n||l===n)continue;total++;
@@ -274,7 +274,8 @@ function extendRootAtoms(data,R){
   const mono=(k,j)=>shift([root(j)],k);
   for(let l=0;l<data.k;l++)for(let j=0;j<data.h;j++)if(!data.miss.includes(l*data.h+j))
     rows.push([mono(degree+2*l,2*j),mono(degree-2*l,-2*j),S]);
-  if(rows.length!==8)throw Error("expected eight anchors");
+  const pinnedCount=data.pinnedCount??8;
+  if(rows.length!==pinnedCount)throw Error("incorrect pin count");
   function difference(a,b){
     const D=times(a[2],b[2]);
     return [times(minus(times(a[0],b[2]),times(b[0],a[2])),
@@ -320,15 +321,15 @@ function extendRootAtoms(data,R){
     }
     const union=(a,b)=>[...new Set([...a,...b])];
     try{
-      const host=[];for(let i=0;i<8;i++)for(let j=0;j<i;j++)host.push(label(i,j));
+      const host=[];for(let i=0;i<pinnedCount;i++)for(let j=0;j<i;j++)host.push(label(i,j));
       const base=[...new Set(host)];
-      if(base.length>8){leaves.push({p:pack(P),max:8,wide:true});return}
-      const extra=points.map((_,i)=>i).slice(8);
+      if(base.length>8){leaves.push({p:pack(P),maximum:pinnedCount,wide:true});return}
+      const extra=points.map((_,i)=>i).slice(pinnedCount);
       const banks=new Map();
-      for(const x of extra)banks.set(x,union(base,Array.from({length:8},(_,i)=>label(x,i))));
-      let maximum=8,visits=0;
+      for(const x of extra)banks.set(x,union(base,Array.from({length:pinnedCount},(_,i)=>label(x,i))));
+      let maximum=pinnedCount,visits=0;
       function expand(picked,remaining,colors){
-        maximum=Math.max(maximum,8+picked.length);visits++;
+        maximum=Math.max(maximum,pinnedCount+picked.length);visits++;
         for(let j=0;j<remaining.length;j++){
           const x=remaining[j],vals=union(union(colors,banks.get(x)),picked.map(y=>label(x,y)));
           if(vals.length<=8)expand([...picked,x],remaining.slice(j+1),vals);
@@ -342,11 +343,22 @@ function extendRootAtoms(data,R){
     }
   }
   for(const atom of data.a){
-    if(atom.sites.length<8){leaves.push({p:atom.polynomial,candidates:atom.sites.length,maximum:9+atom.sites.length,short:true});continue}
+    if(atom.sites.length<16-pinnedCount){leaves.push({p:atom.polynomial,candidates:atom.sites.length,maximum:pinnedCount+1+atom.sites.length,short:true});continue}
     run(parse(atom.polynomial),atom.sites);
   }
   return leaves;
 }
+
+function rationalCircleField(order){
+ if(order!==1&&order!==2)throw Error("rational roots only");
+ const P=integerPolynomials();
+ return {one:1n,zero:0n,root:j=>order===1||j%2===0?1n:-1n,
+   scale:(a,n)=>a*n,multiply:(a,b)=>a*b,plus:P.add,minus:P.sub,times:P.mul,shift:P.shift,
+   primitive:P.prim,gcd:P.gcd,quo:P.quo,without:P.without,constPoly:n=>[BigInt(n)],pack:p=>p.map(String).join(";")};
+}
+
+module.exports={integerPolynomials,circleField,rationalCircleField,offaxisCircleFamily,axialCircleFamily,candidatesAtAtoms,extendRootAtoms};
+if(require.main===module){
 const families = [[2,4,[]],[3,3,[0]],[3,3,[3]],[5,2,[0,1]],[5,2,[0,2]],[5,2,[0,5]],[4,2,[]]];
 const expectedBounds=[11,9,10,9,9,9,14];
 for(const [index,[h,k,miss]] of families.entries()){
@@ -364,4 +376,6 @@ for(const [index,[h,k,miss]] of families.entries()){
   if(maximum!==expectedBounds[index])throw Error("population mismatch");
   const histogram={};for(const row of end)histogram[row.maximum]=(histogram[row.maximum]||0)+1;
   console.log(JSON.stringify({h,k,miss,old:off.old,offAxisSeeds:off.total,axialSeeds:seeds,axialRecords:results.length,atoms:atoms.length,finalAtoms:end.length,histogram,maximum}));
+}
+
 }

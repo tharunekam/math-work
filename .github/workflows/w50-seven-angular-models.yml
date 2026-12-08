@@ -1,0 +1,38 @@
+name: W50 seven-pin exact angular extensions
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-seven-angular-models.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_seven_generic_models.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_eight_seven_chords.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/seven-angular-charts.json
+permissions:
+  contents: read
+jobs:
+  extensions:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - name: Enumerate exact old-spoke assignments and algebraic parameter strata
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            git rev-parse HEAD
+            node --version
+            node verify_seven_generic_models.js "${{ matrix.shard }}" 4
+          } | tee "$RUNNER_TEMP/seven-angular-extensions.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-seven-angular-extensions-${{ matrix.shard }}
+          path: ${{ runner.temp }}/seven-angular-extensions.log
