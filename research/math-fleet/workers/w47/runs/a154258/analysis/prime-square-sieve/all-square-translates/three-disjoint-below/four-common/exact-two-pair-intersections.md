@@ -1,0 +1,7 @@
+# Exact intersections for gaps 9 and 25 at every odd square
+
+For an odd m and the full original witness sets W_h(m) of m²+h, the intersection W₂∩W₁₁ consists exactly of the primes p satisfying p+24=m² or p+54=m². The intersection W₂∩W₂₇ consists exactly of the prime p satisfying p+8=m², if it exists. The triple intersection W₂∩W₁₁∩W₂₇ is therefore empty for every odd m. These results use unrestricted original Fibonacci indices.
+
+At distance 9 the complete list of common eligible deficits at the smaller input is 2,3,5,17,26,56. At distance 25 it is 2,3,5,10,65,145. In either pair, an odd square plus two and an odd prime require an even deficit; deficit two would give the composite m². All remaining possibilities have the displayed original representations. At displacement 24 the corresponding shifts are 26=F₂+F₅² and 35=F₉+F₂². At displacement 54 they are 56=F₁₀+F₂² and 65=F₂+F₆². At displacement 8 they are 10=F₂+F₄² and 35=F₉+F₂².
+
+For either gap, an embedding into two Fibonacci values is impossible: for larger index ≥11 the immediately preceding gap is at least F₉=34. A difference ≤25 between two positive squares bounds the larger square root by 13. Direct exact tests at the remaining bounded indices exclude both gaps. The simultaneous W47 index reduction then confines both shifts to ordinary indices ≤24 and squared indices ≤12. The finite tables in the Lean source classify all possibilities and the displayed converse witnesses establish the full equivalences. This is a statement about common primes; the single-input conjecture remains open.
