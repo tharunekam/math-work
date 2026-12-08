@@ -17,7 +17,7 @@ mod=runpy.run_path(str(here/'five-chord-models.py'))
 grade=runpy.run_path(str(here/'three-old-grade.py'))
 P=fmpz_poly
 
-def project(i, refine_generic=False):
+def project(i, refine_generic=False, return_records=False):
     pins,D,old,k,norm,axes=mod['geometry'](i);ban=mod['guard'](i)
     def pos():
         for a,b,c in combinations(range(5),3):
@@ -38,6 +38,7 @@ def project(i, refine_generic=False):
                     yield X,Y,d,norm(X-x*d,Y-y*d)-h*d*d
     def coeff(f):return tuple(map(int,f))
     records=list(pos())
+    if return_records:return records
     generic=[];table=defaultdict(set)
     @lru_cache(maxsize=None)
     def factors(c):
