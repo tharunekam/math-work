@@ -1,0 +1,9 @@
+# Every exceptional 10321 six-repeat configuration has at least 65 distinct primes
+
+Let n satisfy the registered simultaneous 13313 and 39937 valuation-six assumptions and the exceptional six-repeat classification with repeated odd primes 13313, 39937, F, P, r and 10321. Then ω(n) ≥ 65. The earlier established lower bound is 63 and ω(n) is odd.
+
+At support 63 the directed abundance forest, the named continuation checks and the symbolic one-prime exclusions are recorded in rank-six-shorter/. The last 35-low family has two symbolic low primes after the common named prefix. In rank-six-shorter/paired/complete-lift.md and descendant.md, the twenty lifted trace characters and fixed-source estimates exclude the five descendant families. For the five sibling families the (64,256) and (16,256) intervals are covered by prior full arithmetic receipts. The final three pairs have multipliers (4,16), (4,64) and (16,64). Their two low primes must simultaneously be jr−1 and mr−1, with the same prime r dividing C.
+
+Rank-five-shorter/symbolic/early/gmp-manifest.cjs reconstructs the complete closed intervals for these three families. It deducts only the originally verified even sectors, complete unconditional progression cuts and any separately concluded case. Across both support computations the remaining predicates account for 2,528,187,975,514 case-parameter pairs, consolidated into 1,404,692,710,901 distinct progression parameters. Every viable prime triple in them would satisfy 2^3328 ≡ −1 mod r. The full positive-exponent check found zero hits across 84 records and all four disjoint partitions. The independent native join and local Python replay agree, and each raw record is archived at 7dadfd48f887d806be91bfb1029577f6d7da66bf.
+
+All support-63 alternatives are therefore excluded. The deduction concerns the indicated six-repeat branch. It supplies a stronger lower bound while the original uniform-exponent children remain open.
