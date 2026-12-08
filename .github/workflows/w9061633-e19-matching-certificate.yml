@@ -1,0 +1,63 @@
+name: Prove the registered Erdős 19 matching certificate from every sub-13 coloring
+on:
+  push:
+    branches: [research/math-fleet/w9061633]
+    paths: [.github/workflows/w9061633-e19-matching-certificate.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 260
+    env:
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REVISION: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: b558ab25ea08a4a93b871e8b349518481badba96
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061633/formal/MatchingCertificate.lean
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: mathlib
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          persist-credentials: false
+      - run: mkdir -p evidence
+      - name: Install exact Intel Lean 4.33.1 and the registered Mathlib version
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee evidence/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/lean-version.txt
+          grep -F "$LEAN_REVISION" evidence/lean-version.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Check all five registered matching conditions
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "0df444a360eaa60ab8c11dca51a86af692955474"
+          test "$(git -C ../worker rev-parse HEAD)" = "b558ab25ea08a4a93b871e8b349518481badba96"
+          lake exe cache get Mathlib.Data.Finset.Lattice.Union Mathlib.Data.Finset.Card
+          cp ../worker/research/math-fleet/workers/w9061633/formal/MatchingCertificate.lean .
+          shasum -a 256 MatchingCertificate.lean | tee ../evidence/source-sha256
+          lake env lean -j1 -DElab.async=false -DwarningAsError=true MatchingCertificate.lean 2>&1 | tee ../evidence/checker.txt
+          grep -F "E19MatchingCertificate.of_coloring" ../evidence/checker.txt
+          if grep -Es 'sorryAx|error:|warning:' ../evidence/checker.txt; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos19-registered-matching-witness
+          path: evidence/
+          retention-days: 30
