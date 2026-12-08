@@ -3,11 +3,12 @@ const parsed=new Map();
 for(const line of readFileSync(process.argv[2],"utf8").split(/\r?\n/)){
  if(!line.startsWith("profile "))continue;
  const [_,tt,ss,sh]=line.split(" "),t=Number(tt),s=Number(ss);
- if(s>9)throw Error("this low-support verifier requires at most nine occupied digits");
+ if(s>11)throw Error("this low-support verifier covers at most eleven occupied digits");
  if(!parsed.has(t))parsed.set(t,new Map());const m=parsed.get(t);if(!m.has(s))m.set(s,[]);
  m.get(s).push(sh.split(",").map(Number));
 }
 const input=[...parsed].map(([t,m])=>({t,modes:[{raw:[...m]}]}));
+const maxSupport=Math.max(2,...[...parsed.values()].flatMap(v=>[...v.keys()]));
 // Lower bounds from non-diameter distance graphs on the marked endpoints.
 const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
 const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
@@ -23,9 +24,9 @@ for(const shift of V)for(const scale of V.slice(1))for(const sign of [1,-1]){
  maps.push(table);
 }
 
-const pop=bits,all=Array.from({length:10},()=>[]),seen=new Uint8Array(1<<22);
+const pop=bits,all=Array.from({length:maxSupport+1},()=>[]),seen=new Uint8Array(1<<22);
 for(let mask=3;mask<1<<25;mask+=4){
- const s=pop(mask);if(s>9||seen[mask>>>3]&(1<<(mask&7)))continue;
+ const s=pop(mask);if(s>maxSupport||seen[mask>>>3]&(1<<(mask&7)))continue;
  for(const p of maps){const x=p[mask&31]|p[32+(mask>>>5&31)]|p[64+(mask>>>10&31)]|p[96+(mask>>>15&31)]|p[128+(mask>>>20)];seen[x>>>3]|=1<<(x&7);}
  all[s].push(V.filter(z=>mask&(1<<z)));
 }
@@ -87,6 +88,8 @@ function classify(U,w,t,initialRare){
   for(let i=0;i<s;i++)for(let j=0;j<s;j++)if(i!==j&&w[i]>=2){
    const dx=U[i]%5-U[j]%5,dy=(U[i]/5|0)-(U[j]/5|0);
    const alwaysNonparallel=choices[i].every(v=>mod(dx*(v/5|0)-dy*(v%5))!==0);
+   const noPerpendicular=choices[i].every(v=>mod(dx*(v%5)+2*dy*(v/5|0))!==0);
+   if(noPerpendicular && w[i]>Q[norm(U[i],U[j])])possible=false;
    if(alwaysNonparallel&&w[i]*forks(Q[norm(U[i],U[j])],w[j])>two(w[j]))possible=false;
   }
   if(possible){
@@ -116,7 +119,7 @@ for(const r of input)for(const [s,shapes] of r.modes[0].raw){
   const weights=[...shape,...Array(s-p).fill(1)].sort((a,b)=>a-b),used=Array(s).fill(false),order=[];
   function go(){
    if(order.length===s){for(const V of all[s]){
-    checked++;if(!classify(V,order,t,initial)){unresolved++;if(samples.length<2)samples.push({digits:V,weights:[...order]});}
+    checked++;if(!classify(V,order,t,initial)){unresolved++;if(samples.length<Number(process.argv[3]||2))samples.push({digits:V,weights:[...order]});}
    }return;}
    for(let i=0;i<s;i++)if(!used[i]&&!(i&&weights[i]===weights[i-1]&&!used[i-1])){
     used[i]=true;order.push(weights[i]);go();order.pop();used[i]=false;
