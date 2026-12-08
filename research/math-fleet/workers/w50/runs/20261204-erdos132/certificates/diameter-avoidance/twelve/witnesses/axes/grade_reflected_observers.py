@@ -27,27 +27,28 @@ def save(p,d): p.write_bytes((json.dumps(d,indent=2)+"\n").encode())
 
 def prepare(args,lock,here,work):
     repositories={}
-    for name,provider in lock["providers"].items():
-        if name=="generated":continue
-        repo=(args.workspace/name)
-        if not repo.is_dir():
-            repo=args.upstream_repo if name=="upstream" else args.research_repo
-        if repo is None:raise ValueError("missing source repository for "+name)
-        data=git(repo,"ls-tree","-z","-r",provider["commit"])
-        tree={}
-        for item in data.split(b"\0"):
-            if item:
-                meta,path=item.split(b"\t",1)
-                tree[path.decode("utf-8")]=meta.split()[2].decode()
-        repositories[name]=(repo,tree)
-
-    def get(provider,path,expected=None):
+    def get(provider,path,expected):
+        if args.blobs:
+            cached=args.blobs/expected
+            if cached.is_file():
+                data=cached.read_bytes()
+                assert blob(data)==expected,(path,expected)
+                return data
+        if provider not in repositories:
+            repo=(args.workspace/provider)
+            if not repo.is_dir():repo=args.upstream_repo if provider=="upstream" else args.research_repo
+            if repo is None:raise ValueError("missing source repository for "+provider)
+            data=git(repo,"ls-tree","-z","-r",lock["providers"][provider]["commit"])
+            tree={}
+            for item in data.split(b"\0"):
+                if item:
+                    meta,name=item.split(b"\t",1)
+                    tree[name.decode("utf-8")]=meta.split()[2].decode()
+            repositories[provider]=(repo,tree)
         repo,tree=repositories[provider]
-        name=PurePosixPath(path).as_posix()
-        actual=tree[name]
-        if expected:assert actual==expected,(name,actual,expected)
-        data=git(repo,"cat-file","blob",actual)
-        assert blob(data)==actual
+        assert tree[PurePosixPath(path).as_posix()]==expected
+        data=git(repo,"cat-file","blob",expected)
+        assert blob(data)==expected
         return data
 
     inputs=work/"generator-inputs"
@@ -60,7 +61,8 @@ def prepare(args,lock,here,work):
     for name in materials:
         path=inputs/name
         path.parent.mkdir(exist_ok=True,parents=True)
-        path.write_bytes(get("own",(ROOT/name).as_posix()))
+        key=(ROOT/name).as_posix()
+        path.write_bytes(get("own",key,lock["generator_inputs"][key]))
     witnesses=inputs/"witnesses"
     subprocess.run([sys.executable,"-X","utf8","-I",witnesses/"axes/generate_coverage.py",generated],check=True)
     spec=importlib.util.spec_from_file_location("axis_render",witnesses/"check_lean_witnesses.py")
@@ -83,6 +85,10 @@ def prepare(args,lock,here,work):
             assert used_blob in {oid,lock["windows_generated_blobs"].get(name)},name
         else:assert used_blob==oid,(name,oid,used_blob)
         text=raw.decode("utf-8")
+        tokens=re.findall(r"\b(?:sorry|admit|sorryAx|axiom|native_decide)\b",text)
+        if provider=="upstream":
+            assert name=="OMAStatements.S_erdos_132" and used_blob=="dbd51d6176978b2a6a89be618e5deb0843295f57" and tokens==["sorry"]
+        else:assert not tokens,(name,tokens)
         extracted=[word for group in re.findall(r"^(?:(?:public|meta)\s+)*import\s+([^\n]+)",text,re.M)
                    for word in group.split("--")[0].split()
                    if word.split(".")[0] not in {"Mathlib","Init","Lean","Std","Batteries","Aesop","Qq"}]
@@ -98,6 +104,7 @@ def prepare(args,lock,here,work):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--workspace",type=Path,default=Path.cwd())
+    parser.add_argument("--blobs",type=Path,help="Optional exact Git blobs, named by their locked SHA-1")
     parser.add_argument("--research-repo",type=Path)
     parser.add_argument("--upstream-repo",type=Path)
     parser.add_argument("--output",type=Path,required=True)
