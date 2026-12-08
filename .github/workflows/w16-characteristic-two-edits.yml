@@ -57,6 +57,10 @@ jobs:
         working-directory: patch/research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/
         run: |
           set -euo pipefail
+          node paley17_ternary_lift.js > "$RUNNER_TEMP/p17-ternary-lift.json"
+          diff --strip-trailing-cr -u paley17-ternary-lift.json "$RUNNER_TEMP/p17-ternary-lift.json"
+          node paley17_ternary_orbits.js > "$RUNNER_TEMP/p17-ternary-orbits.json"
+          diff --strip-trailing-cr -u paley17-ternary-orbits.json "$RUNNER_TEMP/p17-ternary-orbits.json"
           node paley17_precision_audit.js > "$RUNNER_TEMP/p17-precision.json"
           diff --strip-trailing-cr -u paley17-precision-audit.json "$RUNNER_TEMP/p17-precision.json"
           node paley17_binary_diagonals.js > "$RUNNER_TEMP/p17-diagonals.json"
@@ -95,7 +99,7 @@ jobs:
           lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
-      - name: Compile twelve modules and audit every named declaration
+      - name: Compile thirteen modules and audit every named declaration
         working-directory: formal
         run: |
           set -euo pipefail
@@ -112,6 +116,7 @@ jobs:
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseySymmetricLift.lean > ../staged/RamseySymmetricLift.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPrecisionBudget.lean > ../staged/RamseyPrecisionBudget.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseySaturatedLift.lean > ../staged/RamseySaturatedLift.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPaleyTernary.lean > ../staged/RamseyPaleyTernary.lean
           git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/sources.json > ../staged/spencer-sources.json
           python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
