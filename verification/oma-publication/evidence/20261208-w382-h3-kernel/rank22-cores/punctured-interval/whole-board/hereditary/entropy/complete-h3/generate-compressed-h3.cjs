@@ -53,7 +53,7 @@ function buildCompressed(donor,physical,inherit,compressed,selection,codec,entro
   const catalogueStart=donor.indexOf("namespace OMA.Erdos142.Omission\n\ndef readAPs");
   if(catalogueStart<0)throw Error("core catalogue declarations absent");
   const small=stats.slice().sort((a,b)=>a[2]-b[2]),pick=[small[0],small.find(x=>x[0]!==small[0][0]&&x[3]>=4),small.find(x=>x[0]!==small[0][0]&&x[3]>=7)];
-  const smoke=physical+"\n"+donor.slice(catalogueStart,lo)+section+pick.map(x=>proofs[x[0]]+"\n#print axioms core"+x[0]).join("\n")+"\nend OMA.Erdos142.Omission\n";
+  const smoke=physical+"\n"+donor.slice(catalogueStart,lo)+section+pick.map(x=>proofs[x[0]].replace("private def core"+x[0],"def exampleCore"+x[0])+"\n#print axioms OMA.Erdos142.Omission.exampleCore"+x[0]).join("\n")+"\nend OMA.Erdos142.Omission\n";
   return {source:all,smoke,report:{word_count:words.length,physical_cores:pairs.length,leaves:nLeaves,
     shared_words:words.filter(([w,c])=>w!==c).length,model_symbols:model.ids.length,encoded_bits:bits,hex_digits:digits,
     max_fuel:fuel,smoke_examples:pick,source_characters:all.length}};
