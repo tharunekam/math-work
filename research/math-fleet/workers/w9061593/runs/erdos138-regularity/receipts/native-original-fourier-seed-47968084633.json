@@ -1,0 +1,60 @@
+{
+  "problem": "Erdos138.erdos_138.variants.upper.R2.H2",
+  "criterion": "Native source compilation and independent axiom audit of the original finite Fourier seed",
+  "worker": "ref: ee8ce4d6d8131f938fe70ce2b9e7732cafed1c52",
+  "workflow_head": "0ac7281291cfcd74af3d272f2324b90e21c6c024",
+  "workflow_run": 47968084633,
+  "job": 147146844508,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47968084633/job/147146844508",
+  "completed_at": "2026-12-08T02:19:15Z",
+  "job_conclusion": "success",
+  "source_path": "research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean/FiniteFourierCubeSeed.lean",
+  "git_blob": "d54a46c0fed07c15dcd5cfac4d1b21bb9c94a11e",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "commands": [
+    {
+      "directory": "worker/research/math-fleet/workers/w9061593/runs/erdos138-regularity/lean",
+      "args": [
+        "lean",
+        "-j1",
+        "--root=.",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-o",
+        "${GITHUB_WORKSPACE}/results/modules/FiniteFourierCubeSeed.olean",
+        "FiniteFourierCubeSeed.lean"
+      ],
+      "exit": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "directory": "results",
+      "args": [
+        "lean",
+        "-j1",
+        "--root=.",
+        "-DwarningAsError=true",
+        "ReportAxioms.lean"
+      ],
+      "exit": 0,
+      "audited": [
+        "OMA.FiniteFourierCubes.cube_fourier_fourth_moment",
+        "OMA.FiniteFourierCubes.cube_direct_frequency_seed"
+      ]
+    }
+  ],
+  "official_artifact": {
+    "id": 16126783380,
+    "digest": "sha256:e9ad8ca116ac51f73e7f3cdf5432446974072dd5e541abb72c405ff6cacbfdfa",
+    "contains": "Full command paths and native stdout and stderr in module-receipts.json, check-summary.json, compiler products, Lean version and dependency pins"
+  },
+  "native_log": [
+    "2026-12-08T02:07:18.9985145Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-08T02:07:19.0430126Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-08T02:16:09.4440459Z FiniteFourierCubeSeed 0 ",
+    "2026-12-08T02:19:11.1779983Z ReportAxioms 0 'OMA.FiniteFourierCubes.cube_fourier_fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T02:19:11.1786049Z 'OMA.FiniteFourierCubes.cube_direct_frequency_seed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T02:19:12.6249511Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47968084633/artifacts/16126783380"
+  ]
+}
