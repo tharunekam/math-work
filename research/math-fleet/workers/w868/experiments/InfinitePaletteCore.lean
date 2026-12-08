@@ -82,7 +82,7 @@ theorem decompose (G : SimpleGraph V) (c : V → V → C) (sym : ∀ x y, c x y 
     exact hx bad
   let mark (x : V) := if h : x ∉ S then (marked x h).choose else ∅
   have spec (x : V) (h : x ∉ S) : (x,mark x) ∈ s := by
-    simpa only [mark, dite_eq_left h] using (marked x h).choose_spec
+    simpa only [mark, dif_pos h] using (marked x h).choose_spec
   refine ⟨S, ?_, mark, ?_⟩
   · intro x live p
     by_contra no

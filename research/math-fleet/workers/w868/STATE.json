@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-07T23:44:00Z",
+    "updated_at": "2026-12-08T00:38:22Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -1193,7 +1193,7 @@
       "countable_partition_deletion_source": "b3b26f79f093ce449198f7e283b9cd18a05153a2",
       "stronger_receipt": "0e0d5082f462de55c0a8c9247694b1bfabd6894e",
       "canonical_run": "https://github.com/tharunekam/math-work/actions/runs/47843546887",
-      "canonical_status": "Queued when checked 14:56 UTC"
+      "canonical_status": "FAILED 1/10 modules; 2 clean audits. Exact log archived; source repairs pending rerun."
     },
     "simultaneous_local_erosion": {
       "path": "research/lefttosolve/Erdos595.erdos_595/w868/SimultaneousLocalErosion.md",
@@ -1275,13 +1275,13 @@
         "native_job": 146760276199,
         "expected_modules": 18,
         "expected_audits": 57,
-        "native_outcome": "QUEUED",
+        "native_outcome": "FAILED 2/18 modules; 4 clean audits; common dependency TracePrecolouring failed",
         "recipe": "25dbc3b1329ece6dce0eca75f814c5280be29b41"
       },
       "resilient_folkman_native": {
         "run": 47843546887,
         "job": 146713220365,
-        "outcome": "QUEUED"
+        "outcome": "FAILED 1/10 modules; see native_host_and_online_failure_recovery"
       },
       "hilbert_and_link_packing": {
         "scope": "Every real Hilbert-space representation with strictly negative adjacent inner products gives a countable triangle-free edge cover. An uncovered graph has continuum many disjoint uncountably chromatic pieces inside one retained link for every left test.",
@@ -1825,6 +1825,129 @@
       ],
       "production": "NOT_DISPATCHED; corrected canary producers queued",
       "independent_agents": "No agent-spawn tool available"
+    },
+    "native_host_and_online_failure_recovery": {
+      "status": "SOURCE_REPAIRS_UNVERIFIED",
+      "receipts": [
+        {
+          "run": 47843546887,
+          "job": 146713220365,
+          "summary": {
+            "git_head": "7e7398c5be29ba5a3b1128bc479c28b8922c601c",
+            "compiler": {
+              "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+              "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+              "toolchain": "leanprover/lean4:v4.33.1"
+            },
+            "platform": {
+              "machine": "x86_64",
+              "system": "Darwin"
+            },
+            "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "canonical_base": "f3d9fe87a52ced8cdea062c2e1f9ffda7214fc4b",
+            "mathlib_used": true,
+            "mathlib_preflight_sha256": "1a1df3042fe9305ed7d1ed8d9d98e4aa626f8cff4bde4a7e69542d8f5bc4f93b",
+            "manifest_sha256": "1e86278fbcb62d1767f8e2252fe0fe27956ed79bb79b36a4d179ce95a5ab01d3",
+            "driver_sha256": "4841f6fa2b9b159e478ca7565cf439eeb0afe784e96dee02b688179ebbf9a4db",
+            "passed": false,
+            "expected_modules": 10,
+            "passed_modules": 1,
+            "expected_axiom_reports": 23,
+            "modules": {
+              "W868Draft.TracePrecolouring": "FAILED",
+              "W868Draft.CountableHKHost": "BLOCKED",
+              "W868Draft.InfinitePaletteCore": "FAILED",
+              "W868Draft.CanonicalPaletteCore": "BLOCKED",
+              "W868Draft.FullChromaticLayers": "FAILED",
+              "W868Draft.FiniteColourBlocks": "BLOCKED",
+              "W868Draft.FolkmanExact": "FAILED",
+              "W868Draft.CountableHKSeed": "BLOCKED",
+              "W868Draft.EarlierColouring": "PASSED",
+              "W868Draft.ResilientCoreHost": "BLOCKED"
+            }
+          },
+          "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/job-146713220365.raw.log",
+          "receipts": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-47843546887-extracted.json",
+          "artifacts": [
+            {
+              "id": 16120505624,
+              "digest": "sha256:8b2037cee78c71226ee6141de17cf337359e62b23b3f79d1a50daaba76c05a15",
+              "name": "w868-resilient-core-eb9ed37a3a02e6a073cfb5f3b21bb2ae93e77e94-1"
+            }
+          ],
+          "passed_audits": 2
+        },
+        {
+          "run": 47856921709,
+          "job": 146760276199,
+          "summary": {
+            "git_head": "7a201f2493d6bc15d7b9dadaaf1d17912e04aa6b",
+            "compiler": {
+              "version": "info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-darwin.tar.zst\ninfo: installing /Users/runner/.elan/toolchains/leanprover--lean4---v4.33.1\nLean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+              "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+              "toolchain": "leanprover/lean4:v4.33.1"
+            },
+            "platform": {
+              "machine": "x86_64",
+              "system": "Darwin"
+            },
+            "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "canonical_base": "f3d9fe87a52ced8cdea062c2e1f9ffda7214fc4b",
+            "mathlib_used": true,
+            "mathlib_preflight_sha256": "ad1b6a94399c362d7da37434808ef20989079642a11a7ca6eebbc9506c78c980",
+            "manifest_sha256": "e141467bf1b189b3f786401c4a30663c2a1fe6e52adc918f1a90c1c4cc24dde6",
+            "driver_sha256": "c9efcd7fa5875f5a7a904de0567c44e29339ed51a22835bb02d942bce9973abb",
+            "passed": false,
+            "expected_modules": 18,
+            "passed_modules": 2,
+            "expected_axiom_reports": 57,
+            "modules": {
+              "W868Draft.TracePrecolouring": "FAILED",
+              "W868Draft.OnlineHistories": "BLOCKED",
+              "W868Draft.RootedAtlas": "PASSED",
+              "W868Draft.TwoClosedLinks": "BLOCKED",
+              "W868Draft.ThreeLinkCover": "PASSED",
+              "W868Draft.ExactLinkAtlas": "BLOCKED",
+              "W868Draft.ExactLinkRules": "BLOCKED",
+              "W868Draft.TriangleSplitting": "BLOCKED",
+              "W868Draft.RegressiveKernels": "BLOCKED",
+              "W868Draft.HistoryEdgeLists": "BLOCKED",
+              "W868Draft.FixedBadRim": "BLOCKED",
+              "W868Draft.HistoryListHost": "BLOCKED",
+              "W868Draft.UnconditionalHistory": "BLOCKED",
+              "W868Draft.HorizonDeterminacy": "BLOCKED",
+              "W868Draft.RowSensitivity": "BLOCKED",
+              "W868Draft.CompletePalette": "BLOCKED",
+              "W868Draft.CountablePairPartition": "BLOCKED",
+              "W868Draft.SensitivityClique": "BLOCKED"
+            }
+          },
+          "raw_log": "research/lefttosolve/Erdos595.erdos_595/w868/native/job-146760276199.raw.log",
+          "receipts": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-47856921709-extracted.json",
+          "artifacts": [
+            {
+              "id": 16120605884,
+              "digest": "sha256:12885294e41942f1ea46d94a06344d6e3fe56c4cf15cd7fe45d4222de2b6b4ae",
+              "name": "w868-online-reformulations-189cada6f2121ba8e11edf45653cd1cd02cdb5d9-1"
+            }
+          ],
+          "passed_audits": 4
+        }
+      ],
+      "repairs": {
+        "TracePrecolouring": "research/math-fleet/workers/w868/experiments/TracePrecolouring.lean",
+        "InfinitePaletteCore": "research/math-fleet/workers/w868/experiments/InfinitePaletteCore.lean",
+        "FullChromaticLayers": "research/math-fleet/workers/w868/experiments/FullChromaticLayers.lean",
+        "FolkmanExact": "research/lefttosolve/Erdos595.erdos_595/w868/finite-ramsey-layers/FolkmanExact.lean"
+      },
+      "details": "Replace unavailable Lean 4.37 conditional simplification aliases by stable if_pos/if_neg/dif_pos/dif_neg; add missing module docstring, locally disable only the existsImplication style linter throwing an internal type error on the dependent existential (no theorem/axiom changes); FolkmanExact documentation-only normalization requires updating exact generation preflight before retry. No root proof.",
+      "upstream_main": "b860d34e9350aa485bc5a89256b3afe39d805d3e",
+      "root_path": "404",
+      "coin_PR": "193210 open mergeable, unchanged head bd332363295700b0587aa050c96aaf824f571b6c",
+      "earlier_Erdos13_PR": "218838 open, connector mergeable=false, no reviewer requests",
+      "public_credit": "Current profile and signed priority not retrieved; retain last verified 584/132",
+      "cycle_suite": "47870518205 in progress",
+      "production": "NOT_DISPATCHED; corrected join producers queued"
     }
   },
   "upstream_submission": null

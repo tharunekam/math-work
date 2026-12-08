@@ -1,6 +1,8 @@
 import Mathlib
 import FormalConjectures.ErdosProblems.«595»
 
+/-! Countable covers with chromatic resistance and cardinal product bounds. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 
@@ -59,6 +61,7 @@ theorem resistant_of_ramsey (bound : Cardinal.{u}) (G : SimpleGraph X)
   obtain ⟨a,b,ab,miss⟩ := arrows (fun i => (T i).comap f) (fun i => pull_triangle _ f (free i))
   exact ⟨f a,f b,hom a b ab,mono a b,miss⟩
 
+set_option linter.style.existsImplication false in
 theorem infinitely_many_full {bound : Cardinal.{u}} (one : 1 < bound) (product : ProductBound bound)
     (G : SimpleGraph X) (resist : Resistant bound G) (H : ℕ → SimpleGraph X)
     (cover : ExactCover G H) : {n | ¬ SmallColourable bound (H n)}.Infinite := by

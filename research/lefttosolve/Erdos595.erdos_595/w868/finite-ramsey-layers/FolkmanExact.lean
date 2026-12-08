@@ -2,6 +2,8 @@ import FormalConjectures.ErdosProblems.«595»
 import Mathlib.Combinatorics.HalesJewett
 import Mathlib.Combinatorics.Pigeonhole
 
+/-! Finite Folkman construction and its application to triangle-free covers. -/
+
 namespace OMA.Folkman
 
 open Finset
@@ -49,7 +51,7 @@ theorem triangle_ramsey {n : ℕ} (hn : 0 < n) : ∃ m : ℕ, ∀ C : Fin m × F
 
 end OMA.Folkman
 
-/-! The Nešetřil–Rödl partite construction for Folkman's edge-triangle theorem. -/
+/- The Nešetřil–Rödl partite construction for Folkman's edge-triangle theorem. -/
 
 namespace OMA.Folkman
 open SimpleGraph Combinatorics
@@ -294,7 +296,7 @@ private theorem folkman_of_indices {n : ℕ} (hn : 0 < n) {m : ℕ}
 
 end OMA.Folkman
 
-/-!
+/-
 This suffix is appended to the accepted source of OMA PR 2517, credited to
 JaviSoto, after importing FormalConjectures.ErdosProblems.«595». The original
 finite construction stays in its own namespace and is reused in the same
