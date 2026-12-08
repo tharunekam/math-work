@@ -1,0 +1,64 @@
+name: Check the actual publisher's six-file selection and its current canonical inputs
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-publisher-canonical-inputs.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/physical-groups.json
+      - research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-selection.py
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - name: Preserve exact repository bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/registry-audit/physical-groups.json
+            /research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-selection.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/check.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: af8567f15395bf1d5cfdbf25a1a21c1a3220ede3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/oma_publish.py
+            /verification/oma-publication/proofs/
+            /verification/oma-publication/reductions/
+            /verification/oma-publication/receipts/
+            /verification/oma-publication/ready.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          ref: math-fleet-control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/CONTROL.json
+      - name: Run the exact POSIX publisher functions in read-only mode
+        run: |
+          $env:MSYSTEM = 'MSYS'
+          $env:CHERE_INVOKING = '1'
+          & 'C:\msys64\usr\bin\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python git; /usr/bin/python3 -I evidence/research/math-fleet/workers/w9061618/publication/registry-audit/real-publisher-selection.py'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-publisher-six-files-${{ github.run_id }}
+          path: publish-check/
+          retention-days: 30
