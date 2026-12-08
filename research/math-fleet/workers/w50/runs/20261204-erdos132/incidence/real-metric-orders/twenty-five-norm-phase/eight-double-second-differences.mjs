@@ -1,4 +1,4 @@
-// Enumerate rich seven-hue supports with one designated monochromatic norm.
+// Test doubled digit supports against compatible first and mixed physical differences.
 const q=5, mod=x=>(x%5+5)%5, V=Array.from({length:25},(_,i)=>i);
 const pack=(x,y)=>mod(x)+5*mod(y), sub=(a,b)=>pack(a%5-b%5,(a/5|0)-(b/5|0));
 const mul=(a,b)=>pack((a%5)*(b%5)-2*(a/5|0)*(b/5|0),(a%5)*(b/5|0)+(b%5)*(a/5|0));
@@ -100,7 +100,7 @@ function geometricBank(T,A,h,size,idx){
 
 const result=[];
 function run(thin,t){
- const B=[0,4,4,4,4];B[thin]=3;const cap=h=>B[h]===3?2:([1,4].includes(h)?2:3);
+ const B=thin ? [0,4,4,4,4] : [0,3,3,3,3];if(thin)B[thin]=3;const cap=h=>B[h]===3?2:([1,4].includes(h)?2:3);
  const stats={thin,t,supports:0,orbits:0,afterIndividual:0,partial:0,complete:0,fullStars:0,examples:[]},seen=new Set();
  function examine(T){
   stats.supports++;let m=T.reduce((n,y)=>n|b(y),0);
@@ -155,5 +155,9 @@ function run(thin,t){
  }
  collect([0],1);return stats;
 }
-for(const h of [1,2])for(const t of [8])result.push(run(h,t));
+if(process.argv[2]==='all-three'){
+ for(const t of [5,6,7])result.push(run(0,t));
+}else{
+ for(const h of [1,2])result.push(run(h,8));
+}
 console.log(JSON.stringify(result,null,2));
