@@ -9,10 +9,10 @@ function terminal(labels){
  }
  const pts=[...bank.values()],edges=pts.map((p,i)=>pts.slice(0,i).map(q=>A.dist(p,q)));
  const initial={};for(const n of [1,1,1,4,4,9]){const k=A.key(A.R(n));initial[k]=(initial[k]||0)+1;}
- let big=0,fail=0,peak=0,minmax=0;const byOrder={};
+ let big=0,fail=0,peak=0,minmax=0,secondMax=0;const byOrder={};
  function visit(S,pool,P,C){
   peak=Math.max(peak,S.length);
-  if(S.length>=13){big++;const n=S.length+4,m=Math.min(...Object.values(C));minmax=Math.max(minmax,m);if(m>n)fail++;byOrder[n]=(byOrder[n]||0)+1;}
+  if(S.length>=13){big++;const n=S.length+4,counts=Object.values(C).sort((a,b)=>a-b),m=counts[0],second=counts[1];minmax=Math.max(minmax,m);secondMax=Math.max(secondMax,second);if(second===undefined||second>n)fail++;byOrder[n]=(byOrder[n]||0)+1;}
   for(let j=0;j<pool.length&&S.length+pool.length-j>=13;j++){
    const w=pool[j],newColours=[...pts[w].v,...S.map(i=>edges[w][i])],allowed=new Set([...P,...newColours]);
    if(allowed.size>8)continue;
@@ -21,6 +21,6 @@ function terminal(labels){
    visit([...S,w],next,allowed,freq);
   }
  }
- visit([],pts.map((_,i)=>i),known,initial);return {labels,pool:pts.length,big,fail,peak,minmax,byOrder};
+ visit([],pts.map((_,i)=>i),known,initial);return {labels,pool:pts.length,big,fail,peak,minmax,secondMax,byOrder};
 }
 module.exports={terminal};
