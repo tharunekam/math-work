@@ -1,0 +1,95 @@
+name: Check W382's AP endpoint classifications on the official Intel kernel
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/w382-directional-geometry-intel.yml
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read the immutable W382 proof and reproduction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2b0272e62ff09dc8e800962af00c254febdf9d02
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit
+            verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores
+      - name: Read W852's exact released terminal filings and its public read-only procedure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b80d968a6f7d8bc82c52c72cc82cf79a551a8cbb
+          path: original-83
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/registered83-5382
+      - name: Collect W852's signed and pending views and source desks
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          p=original-83/research/math-fleet/workers/w852/publication/registered83-5382
+          python3 -I "$p/filings.py" "$p/sources.json"
+      - name: Save the public divisor-83 bodies before the native work
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w852-divisor83-signed-and-pending
+          path: publication-priorities/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Read W9061598's original candidate manifest and both source blobs
+        if: ${{ !cancelled() }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a51d27bd3bf25a8b70465e68b928607e5e24fa37
+          path: original-children
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061598/runs/13313-39937/verification/child-residue-windows
+            research/math-fleet/workers/w9061598/runs/13313-39937/follow-on-fresh-repeated
+            research/math-fleet/workers/w9061598/runs/13313-39937/follow-on-five-simple
+      - name: Rebuild the fork's two-reduction tree and its exact Git object pack
+        if: ${{ !cancelled() }}
+        run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/recover-child-trees.py
+      - name: Preserve both tree manifests and the independently reconstructible objects
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061598-fork-reduction-trees
+          path: child-tree-objects/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Compare every possible four-term-progression orientation at the queried sites
+        if: ${{ !cancelled() }}
+        run: node evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/check-directional-triples.cjs
+      - name: Get the digest-pinned official x86_64 Lean 4.33.1 release
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst'
+          test "$(stat -f %z "$archive")" = '559073951'
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -x -f - -C "$RUNNER_TEMP"
+      - name: Verify the general support, prefix orientation and right orientation theorems
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/check-native-directional.py "$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean"
+      - name: Preserve the kernel receipt and compiled module
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-ordinary-directional-geometry
+          path: directional-lean-results/
+          retention-days: 30
+          if-no-files-found: warn
