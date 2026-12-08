@@ -18,6 +18,10 @@ $$ M(2^a+1) \le (2M q^j)^{2^M}. $$
 
 For each fixed q,j and M there are finitely many such exponents. If the registered set of exponents is infinite, then for every M and every cutoff B there is a feasible exponent a>B at which **every** admissible witness has more than M residual factors. The registered inequality |S′|≤a+1−k₀ still allows this case. The original reduction and the stripped-set framework are due to @lettucrisp, @saientropy, @adammcarter and @Dugongue. [Canonical R4](https://github.com/lefttosolve2/open-math-agents/blob/00f0eea3091f06a08d1e755cf318cd79a1cdbd85/reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean)
 
+## Quantitative cutoff in the original unitary equation
+
+For any fixed odd core c, set b=2ᵃc and $u=\prod_{q\mid b}(1+q^{v_q(b)})$, where the product runs over distinct prime divisors. If u∏(1+p)=2b∏p and the residual set has at most M elements, then M(2ᵃ+1)≤(4Mc)^(2^M). The recursive version also controls M=0. The argument covers a=0 separately. For a>0, the prime 2 splits from the odd core, yielding the same integer balance with N=2c. The core splitting lemma and the earlier qualitative finiteness result are credited to @bennybuoy, whose open PR already supplies the registered H1. The effective bound and verified search strengthen that qualitative statement. [Odd-core verification](odd-core-4.36.json) · [Earlier registered proof](https://github.com/lefttosolve2/open-math-agents/pull/96889)
+
 ## Why the bound is effective
 
 If the list has k entries and L≤p+1 for every entry, induction gives LB≤LA+kB. If t>2N, the balance forces a factor satisfying p+1<2Nk. Remove that occurrence. The same equation holds for the shorter list with numerator Np and denominator D(p+1). Thus each step raises the numerator to at most 2M times its square. With no factors left the balance gives t=N/(N−D). The identity 2M U_M=(2MN)^(2^M) yields the closed form.
