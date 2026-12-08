@@ -83,4 +83,83 @@ theorem abundance_gap_minimum {x y p : Nat} (below : x < y)
     omega
   exact (Nat.div_lt_iff_lt_mul (by omega : 0 < y - x)).2 strict
 
+/-- Every divisor of a product of prime tags is the product of a sublist,
+including repeated tags. The divisor characterization is supplied by primality. -/
+theorem divisor_sublist {tags : List Nat} (positive : ∀ t ∈ tags, 0 < t)
+    (prime : ∀ t ∈ tags, ∀ d, d ∣ t → d = 1 ∨ d = t) {m : Nat}
+    (divides : m ∣ tags.prod) : ∃ xs : List Nat, xs.Sublist tags ∧ xs.prod = m := by
+  induction tags generalizing m with
+  | nil =>
+    have one : m = 1 := Nat.eq_one_of_dvd_one divides
+    exact ⟨[], .slnil, one.symm⟩
+  | cons q qs ih =>
+    have hq := positive q (by simp)
+    have pos' : ∀ t ∈ qs, 0 < t := fun t ht => positive t (List.mem_cons_of_mem _ ht)
+    have pr' : ∀ t ∈ qs, ∀ d, d ∣ t → d = 1 ∨ d = t :=
+      fun t ht => prime t (List.mem_cons_of_mem _ ht)
+    rcases prime q (by simp) _ (Nat.gcd_dvd_right m q) with hc | hg
+    · have cop : Nat.Coprime m q := hc
+      obtain ⟨xs,sub,eq⟩ := ih pos' pr' (cop.dvd_of_dvd_mul_left divides)
+      exact ⟨xs, .cons _ sub, eq⟩
+    · have hqm := Nat.gcd_dvd_left m q
+      rw [hg] at hqm
+      obtain ⟨k, rfl⟩ := hqm
+      obtain ⟨xs,sub,eq⟩ := ih pos' pr' ((Nat.mul_dvd_mul_iff_left hq).mp divides)
+      exact ⟨q :: xs, .cons_cons _ sub, by rw [List.prod_cons,eq]⟩
+
+/-- The bounded tag enumeration therefore misses no admissible divisor. -/
+theorem divisor_mem_tagProducts {tags : List Nat} (positive : ∀ t ∈ tags, 0 < t)
+    (prime : ∀ t ∈ tags, ∀ d, d ∣ t → d = 1 ∨ d = t) {m L : Nat}
+    (divides : m ∣ tags.prod) (small : m < L) : m ∈ tagProducts L tags := by
+  obtain ⟨xs,sub,rfl⟩ := divisor_sublist positive prime divides
+  exact sublist_product_mem sub positive small
+
+/-- The costs stripped from a single slab can only consume available tags.
+After charging them and adding the new vertices, the same product-divisibility
+invariant holds on the remaining vertices. -/
+theorem advance_tag_ledger {pool used remaining newVertices later : Nat}
+    (used_pos : 0 < used) (disjoint : Nat.Coprime used (newVertices * later))
+    (ledger : used * remaining ∣ pool * (newVertices * later)) :
+    used ∣ pool ∧ remaining ∣ ((pool / used) * newVertices) * later := by
+  have can_pay : used ∣ pool := disjoint.dvd_of_dvd_mul_right
+    (Nat.dvd_trans (Nat.dvd_mul_right _ _) ledger)
+  refine ⟨can_pay, ?_⟩
+  apply (Nat.mul_dvd_mul_iff_left used_pos).mp
+  calc
+    used * remaining ∣ pool * (newVertices * later) := ledger
+    _ = (used * (pool / used)) * (newVertices * later) := by rw [Nat.mul_div_cancel' can_pay]
+    _ = used * (((pool / used) * newVertices) * later) := by ac_rfl
+
+/-- All stripped costs in the current slab are coprime to the outstanding
+ordinary primes because each cost is strictly below their common lower bound. -/
+theorem costs_coprime_vertices {L : Nat} {costs vertices : List Nat}
+    (small : ∀ d ∈ costs, 0 < d ∧ d < L)
+    (large : ∀ q ∈ vertices, L ≤ q)
+    (prime : ∀ q ∈ vertices, ∀ d, d ∣ q → d = 1 ∨ d = q) :
+    Nat.Coprime costs.prod vertices.prod := by
+  have single (d : Nat) (hd : d ∈ costs) : Nat.Coprime d vertices.prod := by
+    induction vertices with
+    | nil => simp
+    | cons q qs ih =>
+      have gd := Nat.gcd_dvd_right d q
+      have hp := prime q (by simp) _ gd
+      have hqd : ¬ q ∣ d := by
+        intro h
+        have := Nat.le_of_dvd (small d hd).1 h
+        have := large q (by simp)
+        have := (small d hd).2
+        omega
+      have cop : Nat.Coprime d q := by
+        rcases hp with h|h
+        · exact h
+        · exact False.elim (hqd (h ▸ Nat.gcd_dvd_left d q))
+      exact cop.mul_right (ih (fun r hr => large r (List.mem_cons_of_mem _ hr))
+        (fun r hr => prime r (List.mem_cons_of_mem _ hr)))
+  induction costs with
+  | nil => simp
+  | cons d ds ih =>
+    exact (single d (by simp)).mul_left
+      (ih (fun r hr => small r (List.mem_cons_of_mem _ hr))
+          (fun r hr => single r (List.mem_cons_of_mem _ hr)))
+
 end WitegFiniteAbundance
