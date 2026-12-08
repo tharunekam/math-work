@@ -1,0 +1,29 @@
+name: Complete all ranks in the support-twelve Erdős 19 census
+on:
+  push:
+    branches: [research/math-fleet/w9061632]
+    paths:
+      - '.github/workflows/w9061632-census.yml'
+      - 'research/math-fleet/workers/w9061632/verification/census/enumerate.mjs'
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061632/verification/census
+      - name: Enumerate and directly check all witnesses
+        run: |
+          set -euo pipefail
+          node --version
+          node --max-old-space-size=10000 research/math-fleet/workers/w9061632/verification/census/enumerate.mjs 11 | tee census.jsonl
+          test "$(wc -l < census.jsonl)" = 11
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos19-all-eleven-ranks
+          path: census.jsonl
