@@ -9,9 +9,10 @@ function genericHigh(){
   if(a.free.length>=3||strongLines.length)throw Error('generic rank-deficient host');
   let eligible=0,maxInternal=0,checks=0;
   for(const p of a.points){const r=G.paletteGrade(z,p);if(r.orbits>=3)eligible++;maxInternal=Math.max(maxInternal,r.internal);if(r.internal>=9)checks++;if(r.hit)throw Error('unresolved generic nine-site graph');}
+  if(checks!==0)throw Error("a higher-degree cross-pair test is needed");
   rows.push({name:z.name,free:a.free.length,lines:a.lines.length,points:a.points.length,eligible,maxInternal,checks});
  }
- return {T:String(T),degreeBound:32,rows};
+ return {T:String(T),degreeBound:16,rows};
 }
 if(require.main===module)console.log(JSON.stringify(genericHigh(),null,2));
 module.exports={genericHigh};
