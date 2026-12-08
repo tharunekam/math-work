@@ -1,0 +1,7 @@
+# Two dense physical cosets in a first-order chart
+
+Consider two distinct parallel residue lines over Fp, p odd. Their two chart supports are subsets of cosets of the very same order-p subgroup of the additive lifted chart, which projects injectively on this direction. Suppose each observed displacement code used in a cross-line parallelogram identifies a single physical length. Let A,B⊂Fp index the two occupancies. If 3|A|>2p and 2|B|>p, no Euclidean realization exists.
+
+For each d≠0, B and B−d intersect. Choose its one comparison step for that d. Any oriented d-step on A forms a nondegenerate digit parallelogram with the comparison step. Opposite pairs have equal codes in the lifted chart, hence equal true lengths, and their physical parallelogram forces their oriented steps to agree. Every d-step on A thus equals a single true vector v_d, which exists since 2|A|>p. Set v_0=0. For any d,e the three translates A, A−d and A−d−e intersect by the union bound on their complements. Telescoping on such a triple gives v_{d+e}=v_d+v_e. In particular p·v_1=v_0=0 in characteristic zero, contrary to distinct sites.
+
+In F7, five sites on A and four on B suffice. Every subset of at least fourteen of three parallel seven-cosets has two lines meeting the criterion, provided full color identification on the physical subset is established. ThreeParallelCosets.lean checks the two finite intersection statements and the additive seven-cycle implication. At p=5 the corresponding occupancy bounds are four and three.

@@ -1,0 +1,231 @@
+name: Verify twelve-site five-distance exclusions and the physical nonagon
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/grade.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/RareDiameterTwelve.lean
+      - .github/workflows/w50-nonagon-twelve.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integers:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
+      - name: Verify the certificate identities with stock Lean
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          installer=bootstrap/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          mkdir grade
+          cd grade
+          export LEAN_PATH="$PWD"
+          lean --version | tee lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' lean-version.txt
+          git rev-parse HEAD | tee research-commit.txt
+          cp "../research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/NonagonCubicData.lean" .
+          (set -x; lean -j1 -s 65536 -o NonagonCubicData.olean NonagonCubicData.lean) 2>&1 | tee NonagonCubicData.log
+          cp "../research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/NonagonOrbitData.lean" .
+          (set -x; lean -j1 -s 65536 -o NonagonOrbitData.olean NonagonOrbitData.lean) 2>&1 | tee NonagonOrbitData.log
+          for kind in Gram Orbit; do
+            if [[ "$kind" = Gram ]]; then count=5; decl=checked; else count=8; decl=covered; fi
+            for ((i=SHARD*count; i<(SHARD+1)*count; i++)); do
+              suffix=$(printf '%02d' "$i")
+              module="Nonagon${kind}Page$suffix"
+              cp "../research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean/$module.lean" .
+              (set -x; lean -j1 -s 65536 -o "$module.olean" "$module.lean") 2>&1 | tee "$module.log"
+              grep -F "'Erdos132.NonagonGram.$decl$suffix'" "$module.log"
+              if grep -E 'warning:|sorryAx|Lean.ofReduceBool|Lean.trustCompiler|error:' "$module.log"; then exit 1; fi
+            done
+          done
+          sha256sum *.lean *.olean > SHA256SUMS
+          echo 0 > exit-status.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nonagon-stock-shard-${{ matrix.shard }}
+          path: grade/
+  geometric-reduction:
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [preflight, models]
+    env:
+      SCOPE: ${{ matrix.scope }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a86523e635e106a995ea5c41a8dad65e30060727
+          path: peer
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Recover original providers and grade the source dependency closure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          if [[ "$SCOPE" = five || "$SCOPE" = twelve || "$SCOPE" = cycle ]]; then
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'nonagon-stock-shard-*' --dir "$GITHUB_WORKSPACE/arithmetic"
+          fi
+          worker="$GITHUB_WORKSPACE/own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          python "$worker/grade.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/diameter" "$GITHUB_WORKSPACE/results" "$SCOPE" | tee "$GITHUB_WORKSPACE/results/assembly.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nonagon-${{ env.SCOPE }}-kernel
+          path: results/
+          if-no-files-found: error
+  theorem:
+    needs: [integers]
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [five, cycle, twelve]
+    env:
+      SCOPE: ${{ matrix.scope }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a86523e635e106a995ea5c41a8dad65e30060727
+          path: peer
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/hereditary/two-anchors
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6e8fa2541f4853486857130c5bc82f5bd4694909
+          path: primary
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: dc65c2b4647c2d9499a95f19e8661699111293bc
+          path: provider
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/four-colour-amalgamation
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/five-colour/dense-nine
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Recover original providers and grade the source dependency closure
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib
+          export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+          if [[ "$SCOPE" = five || "$SCOPE" = twelve || "$SCOPE" = cycle ]]; then
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'nonagon-stock-shard-*' --dir "$GITHUB_WORKSPACE/arithmetic"
+          fi
+          worker="$GITHUB_WORKSPACE/own/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance"
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          python "$worker/grade.py" "$GITHUB_WORKSPACE" "$RUNNER_TEMP/diameter" "$GITHUB_WORKSPACE/results" "$SCOPE" | tee "$GITHUB_WORKSPACE/results/assembly.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-nonagon-${{ env.SCOPE }}-kernel
+          path: results/
+          if-no-files-found: error
