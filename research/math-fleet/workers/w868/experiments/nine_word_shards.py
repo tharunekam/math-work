@@ -349,6 +349,30 @@ def build_shard(args) -> dict:
             and {i["sha256"] for i in generation["inputs"]} == {CERTIFICATE, TABLE}, "Input drift")
     if plan_sha is not None:
         require(generation["interval_plan"]["sha256"] == plan_sha, "Different schedule used by generator")
+    # Second production wave: use the exact successful Q0/Q1 synthesis repair.
+    # Preserve original generation metadata and authenticate the changed source bytes
+    # in the actual compilation manifest. No mathematical proof terms are altered.
+    if args.preset == "production-four" and args.side in ("q2", "q3"):
+        repaired = []
+        targets = set(numeric["target_modules"])
+        for row in numeric["modules"]:
+            if row["module"] not in targets:
+                continue
+            require(re.fullmatch(r"W868Draft\.NineWordBatch\d+To\d+", row["module"]) is not None,
+                    "Unexpected second-wave numerical leaf")
+            path = base / row["source_path"]
+            raw = path.read_bytes()
+            anchor = b"set_option maxRecDepth 8192\n"
+            require(file_sha(path) == row["sha256"] and raw.count(anchor) == 1
+                    and b"set_option synthInstance." not in raw, "Unexpected generated leaf")
+            new = raw.replace(anchor, anchor + b"set_option synthInstance.maxSize 2048\nset_option synthInstance.maxHeartbeats 200000\n")
+            path.write_bytes(new)
+            repaired.append({"module": row["module"], "original_sha256": row["sha256"],
+                             "repaired_sha256": file_sha(path)})
+            row["sha256"] = file_sha(path)
+        require(len(repaired) == len(targets) == (138 if args.side == "q2" else 135),
+                "Second-wave leaf inventory differs")
+        write_json(base / "second-wave-option-repairs.json", repaired)
     manifest, root = add_ranges(numeric, base, start, stop, head)
     mp = base / "shard-manifest.json"
     write_json(mp, manifest)
