@@ -55,7 +55,11 @@ theorem local_alternative (b : Bank) (i : Nat) (green : checked b i=true)
   · exact Or.inl (by omega)
   · have cut : (List.range 5).all (fun j=>decide (total+charge c j≤13) ||
         (special i s t j || (List.range 5).any (fun d=>!(deleteZero b s t j).contains d)))=true := by
-      simpa only [cases,if_pos order,if_neg already] using yes
+      change (if s<t then if total+1≤13 then true else
+        (List.range 5).all (fun j=>decide (total+charge c j≤13) ||
+          (special i s t j || (List.range 5).any (fun d=>!(deleteZero b s t j).contains d))) else true)=true at yes
+      rw [if_pos order,if_neg already] at yes
+      exact yes
     have row:=List.all_eq_true.mp cut hue (List.mem_range.mpr hueBound)
     rcases or_cases row with light|other
     · exact Or.inl (of_decide_eq_true light)
@@ -63,6 +67,7 @@ theorem local_alternative (b : Bank) (i : Nat) (green : checked b i=true)
     · exact Or.inr fixed
     obtain ⟨d,hd,absent⟩:=List.any_eq_true.mp missing
     have occurs:=List.contains_iff_mem.mpr (live d (List.mem_range.mp hd))
-    simp [occurs] at absent
+    rw [occurs] at absent
+    cases absent
 end Erdos132.UncappedPairBound
 #print axioms Erdos132.UncappedPairBound.local_alternative
