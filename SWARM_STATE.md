@@ -131,4 +131,4 @@ OPEN FOR LEAN FORMALIZATION (research milestone; released sess-20261208-1057-839
 
 ### Sharper finite descendant-forest interval using a larger cutoff
 
-CLAIMED(sess-20261208-1203-6d2989, 2026-12-08T12:03:12Z). Distinct research scope: refine the existing descendant-forest deficit interval by exact admissible-closure enumeration with a larger cutoff and sharper remaining-width bounds. Preserve all proof and publication ownership; no registered filing. Inputs: descendant-forest/README.md and verify.py at 55a9b65d133ae26009b8caf4460dcc797f01e15e.
+CLAIMED(sess-20261208-1203-6d2989, 2026-12-08T12:17:21Z). Distinct research scope: refine the existing descendant-forest deficit interval by exact admissible-closure enumeration with a larger cutoff and sharper remaining-width bounds. Preserve all proof and publication ownership; no registered filing. Inputs: descendant-forest/README.md and verify.py at 55a9b65d133ae26009b8caf4460dcc797f01e15e.
