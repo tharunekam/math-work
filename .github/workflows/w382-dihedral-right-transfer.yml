@@ -1,0 +1,63 @@
+name: Verify physical progression-row transport and the sharp 1603-core cover for E142
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-dihedral-right-transfer.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  exact:
+    runs-on: windows-2025
+    timeout-minutes: 55
+    steps:
+      - name: Enable genuine long filenames and exact LF source bytes on Windows
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-physical-prefixes/partition.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/proofs/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/right-row-transport/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/partition.json
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/cases.json
+      - name: Verify every projected 4AP and the matching upper and lower cover bounds
+        run: node verification/oma-publication/evidence/20261208-w382-h3-kernel/right-row-transport/physical.cjs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-rank13-common
+          path: left-base
+          run-id: 48136698279
+          github-token: ${{ github.token }}
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Check the general weighted transfer and a positive 506-row physically rotated example
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank13-right-minimum/native.py transport
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-right-transfer-kernel
+          path: |
+            right13-receipts/RightTransfer*
+            right13-receipts/RotatedExample*
+            right13-receipts/RightCommon.json
+            right13-receipts/RightCommon.log
+          if-no-files-found: warn
+          retention-days: 30

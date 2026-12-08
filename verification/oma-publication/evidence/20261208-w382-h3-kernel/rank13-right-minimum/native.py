@@ -33,8 +33,8 @@ def restore(folder):
         stored.write_bytes(raw)
         (out / record.name).write_bytes(record.read_bytes())
 
-def compile_module(name, timeout):
-    relative = (directory / (name + ".lean")).relative_to(Path.cwd()).as_posix()
+def compile_module(name, timeout, source_directory=directory):
+    relative = (source_directory / (name + ".lean")).relative_to(Path.cwd()).as_posix()
     source = subprocess.check_output(["git", "cat-file", "blob", "HEAD:" + relative])
     checks = re.findall(r"^#print axioms ([\w.]+)$", source.decode(), re.M)
     assert checks
@@ -83,5 +83,12 @@ elif mode == "complete":
     for location in ("right-base", "right-banks", "left-prefixes", "left-join"):
         restore(location)
     compile_module("CompleteRight13", 1800)
+elif mode == "transport":
+    restore("left-base")
+    assert digest((out / "DescendingOpen.olean").read_bytes()) == "88c2c7673a4edc2d9db9cc7bccfd5dc34e6df751389f4c038eaa8da1910b82e8"
+    compile_module("RightCommon", 500)
+    target_dir = directory.parent / "right-row-transport"
+    compile_module("RightTransfer", 600, target_dir)
+    compile_module("RotatedExample", 1400, target_dir)
 else:
     raise ValueError(mode)
