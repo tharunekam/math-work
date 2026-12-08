@@ -18,9 +18,9 @@ def witness : Matrix (Fin 17) (Fin 17) F := fun i j =>
   if i = j then ((#[132, 0, 34, 6, 10, 134, 37, 115, 65, 65, 115, 37, 134, 10, 6, 34, 0] : Array ℕ).getD i.val 0 : ℕ)
   else adjacency i j
 
-def prefix (i : Fin 12) : Fin 17 := ⟨i.val, Nat.lt_trans i.isLt (by decide)⟩
+def rowPrefix (i : Fin 12) : Fin 17 := ⟨i.val, Nat.lt_trans i.isLt (by decide)⟩
 
-def columns : Matrix (Fin 17) (Fin 12) F := fun i j => witness i (prefix j)
+def columns : Matrix (Fin 17) (Fin 12) F := fun i j => witness i (rowPrefix j)
 
 def coefficients : Matrix (Fin 12) (Fin 17) F := fun i j =>
   ((#[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 30, 138, 18, 17,
@@ -36,7 +36,7 @@ def coefficients : Matrix (Fin 12) (Fin 17) F := fun i j =>
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 85, 41, 81, 104, 9,
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 109, 114, 100, 81, 69] : Array ℕ).getD (i.val * 17 + j.val) 0 : ℕ)
 
-def pivot : Matrix (Fin 12) (Fin 12) F := witness.submatrix prefix prefix
+def pivot : Matrix (Fin 12) (Fin 12) F := witness.submatrix rowPrefix rowPrefix
 
 def pivotInverse : Matrix (Fin 12) (Fin 12) F := fun i j =>
   ((#[0, 126, 47, 39, 95, 106, 23, 44, 86, 64, 22, 43,
@@ -78,7 +78,7 @@ theorem witness_rank : witness.rank = 12 := by
     exact (Matrix.rank_mul_le_left columns coefficients).trans columns.rank_le_width
   · have h := Matrix.rank_mul_le_left pivot pivotInverse
     rw [pivot_right_inverse, Matrix.rank_one, Fintype.card_fin] at h
-    exact h.trans (Matrix.rank_submatrix_le witness prefix prefix)
+    exact h.trans (Matrix.rank_submatrix_le witness rowPrefix rowPrefix)
 
 theorem no_spectral_root (x : F) : x ^ 2 - x - 4 ≠ 0 :=
   (by decide +kernel : ∀ y : ZMod 139, y ^ 2 - y - 4 ≠ 0) x
