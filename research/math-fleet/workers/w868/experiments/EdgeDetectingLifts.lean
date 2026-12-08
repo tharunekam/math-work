@@ -1,6 +1,10 @@
 import FormalConjectures.ErdosProblems.«595»
 import Mathlib.Data.Nat.Pairing
 
+/-!
+# Countable edge-detecting maps and pullback of triangle-free covers.
+-/
+
 namespace W868.EdgeDetectingLifts
 
 open SimpleGraph

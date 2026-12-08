@@ -1,5 +1,9 @@
 import W868Draft.ActualPatchCover
 
+/-!
+# Conditioned finite-patch lifts and countable families of detecting graphs.
+-/
+
 set_option autoImplicit false
 set_option warningAsError true
 

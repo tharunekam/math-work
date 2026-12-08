@@ -2,6 +2,10 @@ import W868Draft.FinitePatchLift
 import W868Draft.VertexSupports
 import W868Draft.EdgeDetectingLifts
 
+/-!
+# Pullback of triangle-free covers along actual-edge finite-patch lifts.
+-/
+
 set_option autoImplicit false
 set_option warningAsError true
 
