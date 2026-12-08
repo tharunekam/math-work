@@ -22,7 +22,7 @@
     "quotient_source": "lean/W872QuotientCollision.lean",
     "quotient_run_id": "47707916515",
     "quotient_run": "https://github.com/tharunekam/math-work/actions/runs/47707916515",
-    "quotient_check_status": "queued at last observation",
+    "quotient_check_status": "completed: check job failed during compilation and audit",
     "turnpike_notes": "turnpike/STABILITY.md",
     "turnpike_reference": "08d979737443e414635bb24b2f581af083f26be0",
     "independent_finite_checks": {
@@ -84,7 +84,7 @@
       "id": "47714799993",
       "source_commit": "37e9210614de1183166502d9b3113f649b18b71e",
       "url": "https://github.com/tharunekam/math-work/actions/runs/47714799993",
-      "status_at_observation": "pending behind first helper check",
+      "status_at_observation": "completed: cancelled",
       "checked_source_hashes": 41,
       "requested_worker_declarations": 54,
       "worker_lean_files": 15,
@@ -114,7 +114,7 @@
       "id": "47716898849",
       "source_commit": "3299e59fe56c8699c1ac00fe66109a32c0c96ebb",
       "url": "https://github.com/tharunekam/math-work/actions/runs/47716898849",
-      "status_at_observation": "pending",
+      "status_at_observation": "completed: cancelled",
       "archive_on_success": "checker/archive_development.py"
     },
     "three_short_gaps": {
@@ -215,9 +215,54 @@
         "finite_lean_theorem": "W872FiniteFourRigidity.affine_of_preserves_simple_four",
         "finite_lean_source_sha256": "94238049d6dfd2b866b383e02600570b68f30336a98dd37225ee8fb2208e7391",
         "exact_source_validation": "turnpike/generate_finite_four_rigidity.py",
-        "lean_status": "source certificate checked by integer arithmetic; pinned compiler receipt pending"
+        "lean_status": "compiled and audited by the pinned development checker; module compile and axiom audit both exited 0",
+        "lean_receipt": "checker/receipts/run-47722942329/attempt-1/development-receipt.json",
+        "audited_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
       }
+    },
+    "pinned_checker_verdict": {
+      "recording_session": "sess-20261208-0650-5382",
+      "run_id": 47722942329,
+      "run_url": "https://github.com/tharunekam/math-work/actions/runs/47722942329",
+      "source_commit": "acc90a2b7239c30885aaa056573541cc3e9b211b",
+      "status": "development_failed",
+      "checker_exit": 1,
+      "official_checked": false,
+      "requested_modules": 42,
+      "compiled_and_audited_modules": 34,
+      "audited_declarations": 56,
+      "compiled_and_audited_prerequisite_modules": 26,
+      "compiled_and_audited_worker_modules": [
+        "StabilityQuadratic",
+        "StabilityAveraging",
+        "W872TerminalUpper",
+        "W872CenteredExchange",
+        "W872AugmentationUpper",
+        "W872OneForTwo",
+        "W872SeedTemplates",
+        "W872FiniteFourRigidity"
+      ],
+      "audited_worker_declarations": 30,
+      "direct_compile_failures": [
+        "W872QuotientCollision",
+        "Turnpike",
+        "OutsideNeighbors"
+      ],
+      "blocked_on_missing_compiled_imports": [
+        "StabilityGeometry",
+        "AnchorCoverCount",
+        "StabilityReconstruction",
+        "UnorderedMissingPairs",
+        "SpectralGapAllSizes"
+      ],
+      "development_receipt": "checker/receipts/run-47722942329/attempt-1/development-receipt.json",
+      "provenance": "checker/receipts/run-47722942329/attempt-1/provenance.json",
+      "repair_handoff": "checker/receipts/run-47722942329/attempt-1/HANDOFF.md"
     }
   },
-  "next_action": "Collect the real compiler result for the 42-module development request and repair any failure. On the general coefficient-one upper goal, test whether a supercritical extremizer must either have a large Fourier coefficient or admit a nonaffine map preserving its four-sum equalities. Fourier-uniform families of positive cubic density already have sharp four-sum rigidity."
+  "next_action": "Repair the three direct Lean compilation failures and recheck the five dependent modules using the pinned configuration recorded in checker/receipts/run-47722942329/attempt-1/HANDOFF.md. On the general coefficient-one upper goal, test whether a supercritical extremizer must either have a large Fourier coefficient or admit a nonaffine map preserving its four-sum equalities. Fourier-uniform families of positive cubic density already have sharp four-sum rigidity."
 }
