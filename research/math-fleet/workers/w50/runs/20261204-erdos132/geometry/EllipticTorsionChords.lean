@@ -37,13 +37,17 @@ theorem pencil_is_monic {K : Type*} [Field K] (C E G L X Y : K)
   change q*(C+E*Y+G*Y⁻¹)-L = 0 ↔ Y^2+((C-L/q)/E)*Y+G/E=0
   have hq : q ≠ 0 := hx
   have hunit : q*E ≠ 0 := mul_ne_zero hq hE
+  have eq : (q*(C+E*Y+G*Y⁻¹)-L)*Y =
+      (q*E)*(Y^2+((C-L/q)/E)*Y+G/E) := by
+    field_simp [hE,hq,hy]
+    <;> ring
   constructor
   · intro h
-    field_simp [hE,hq,hy] at h ⊢
-    linear_combination h
+    rw [h,zero_mul] at eq
+    exact (mul_eq_zero.mp eq.symm).resolve_left hunit
   · intro h
-    field_simp [hE,hq,hy] at h ⊢
-    linear_combination h
+    rw [h,mul_zero] at eq
+    exact (mul_eq_zero.mp eq).resolve_right hy
 
 /-- Any equality of two different Euclidean displacement dyads has negative
 determinant unless their vectors are parallel. -/
@@ -54,7 +58,9 @@ theorem dyad_difference_det (x y u v : ℝ) :
 theorem parallel_diameter_unique (x y u v : ℝ)
     (plus : (x+u)^2+(y+v)^2 ≤ x^2+y^2)
     (minus : (x-u)^2+(y-v)^2 ≤ x^2+y^2) : u=0 ∧ v=0 := by
-  constructor <;> nlinarith only [plus,minus,sq_nonneg u,sq_nonneg v]
+  have h₁ : u*u=0 := by nlinarith only [plus,minus,sq_nonneg u,sq_nonneg v]
+  have h₂ : v*v=0 := by nlinarith only [plus,minus,sq_nonneg u,sq_nonneg v]
+  exact ⟨(mul_eq_zero.mp h₁).elim id id,(mul_eq_zero.mp h₂).elim id id⟩
 
 /-- Convert any uniform hull multiplicity bound into the large-hull case. -/
 theorem uniform_hull_cut {h a t B : ℕ} (tbound : t≤B) (abound : a≤2*B)

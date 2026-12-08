@@ -31,17 +31,15 @@ theorem reflected_coordinates (A : Finset Plane) (X Y : Plane → ℝ)
   have pos : 0<T := Finset.prod_pos (fun q _ => q.den_pos)
   have tne : (T : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr pos.ne'
   have lift (q : ℚ) (hq : q ∈ Q) : ∃ z : ℤ, (z : ℚ)=(T : ℚ)*q := by
-    obtain ⟨m,hm⟩ := dvd_prod_of_mem Rat.den hq
+    have div : q.den ∣ T := dvd_prod_of_mem Rat.den hq
+    obtain ⟨m,hm⟩ := div
     refine ⟨q.num*(m : ℤ),?_⟩
-    calc
-      ((q.num*(m : ℤ) : ℤ) : ℚ) = (m : ℚ)*q.num := by push_cast; ring
-      _ = ((q.den*m : ℕ) : ℚ)*q := by
-        have e : (q.num : ℚ) = (q.den : ℚ)*q := by
-          rw [mul_comm,Rat.mul_den_eq_num]
-        rw [e]
-        push_cast
-        ring
-      _ = (T : ℚ)*q := by rw [hm]
+    have real_eq : ((q.num*(m : ℤ) : ℤ) : ℝ)=(T : ℝ)*(q : ℝ) := by
+      rw [Rat.cast_def,hm]
+      push_cast
+      have nz : (q.den : ℝ)≠0 := Nat.cast_ne_zero.mpr q.den_ne_zero
+      field_simp [nz]
+    exact_mod_cast real_eq
   let Z (x : ℝ) : ℤ := if hx : f x∈Q then (lift (f x) hx).choose else 0
   have ez (x : ℝ) (hx : x∈S) : (Z x : ℚ)=(T : ℚ)*f x := by
     have hh : f x∈Q := mem_image_of_mem _ hx
@@ -80,14 +78,14 @@ theorem horizontal_gap (A : Finset Plane)
   apply reflected_coordinates A (fun p => p 0) (fun p => p 1)
   · intro p _ q _ ex ey
     apply dist_eq_zero.mp
-    have z := PlanarGram.sqDist_coords p q
+    have z : dist p q^2=(p 0-q 0)^2+(p 1-q 1)^2 := PlanarGram.sqDist_coords p q
     rw [ex,ey] at z
     have zz : dist p q*dist p q=0 := by simpa [pow_two] using z
     rcases mul_eq_zero.mp zz with h|h <;> exact h
   · intro p hp q hq u hu v hv e
     have ex := fixed p hp q hq u hu v hv e
-    have h₁ := PlanarGram.sqDist_coords p q
-    have h₂ := PlanarGram.sqDist_coords u v
+    have h₁ : dist p q^2=(p 0-q 0)^2+(p 1-q 1)^2 := PlanarGram.sqDist_coords p q
+    have h₂ : dist u v^2=(u 0-v 0)^2+(u 1-v 1)^2 := PlanarGram.sqDist_coords u v
     rw [e] at h₁
     exact ⟨ex,by linarith only [h₁,h₂,ex]⟩
 
