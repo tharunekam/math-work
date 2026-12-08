@@ -1,0 +1,33 @@
+name: W50 moving six-chord angular models and exact algebraicity
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths: [.github/workflows/w50-moving-six-chord-fibers.yml]
+permissions: {contents: read}
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        arguments: ['rank 0 0', 'rank 0 1', 'rank 1 0', 'rank 1 1', 'sharp 4', 'sharp 15', 'sharp 17', 'singular 4 0', 'singular 4 1', 'singular 5', 'singular 6']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4d0d7838eac9578fe4cd53eb072885fa9a63c0e2
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+          persist-credentials: false
+      - working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/five-intermediate-chords
+        env:
+          ARGS: ${{ matrix.arguments }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          read -ra args <<< "$ARGS"
+          if [[ "${args[0]}" == singular ]]; then
+            node check-singular.js "${args[@]:1}"
+          else
+            node check-six-degenerations.js "${args[@]}" --precheck
+          fi
