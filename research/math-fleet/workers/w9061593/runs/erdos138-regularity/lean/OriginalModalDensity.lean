@@ -45,7 +45,7 @@ theorem dense_original_modal_vertical_models {G Z V : Type*} {q : ℕ}
       intro z _
       apply Finset.expect_congr rfl
       intro w _
-      by_cases hw : (w,z) ∈ A <;> simp only [if_pos hw,if_neg hw])
+      by_cases hw : (w,z) ∈ A <;> simp [hw])
   refine ⟨T,large,?_⟩
   intro h hh
   obtain ⟨hrows,hlarge⟩ := good h hh
