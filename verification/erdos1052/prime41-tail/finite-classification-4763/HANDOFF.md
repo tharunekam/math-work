@@ -1,0 +1,25 @@
+# Erdős 1052, repeated 41, ordinary divisor 53791 and no 41983
+
+Session `sess-20261208-2227-4763f2`, 2026-12-08. The [registered H2 problem](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H2) asks for a uniform upper bound on the exponent of 2. That problem is open. The intermediate results below have no official filing by this session.
+
+## Arithmetic result
+
+Write $a=v_2(n)$ and $e=v_{41}(n)$. Over ordinary prime divisors $q>10^{12}$ the sum of $v_2(q+1)$ is at least $a-338\ge2708$, and the sum of $v_{41}(q+1)$ is at least $e-38\ge1{,}048{,}538$. The proof uses the nine low-support cases, the exact Euler valuation identities, and the prior exponent lower bounds. Two independent calculations agree on all 18 finite optima. A standard-library verifier checks 18 nonnegative integer dual certificates and 18 attaining binary assignments against 497 inequalities on 305 variables. The attaining assignments need only satisfy the finite supplier conditions.
+
+[Proof, all nine pairs of bounds, witness sets and reproducible verifier](../../../../research/erdos1052/prime41-tail/support-valuations-4763/README.md).
+
+## Lean verification
+
+| Component | Verified locally | Outstanding |
+| --- | --- | --- |
+| Finite decision tree | `Tree.classifies`, the actual 139-node tree, the nine decoded low patterns, and `Instance.numerical_of_rules` compiled. The tree has 69 splits, 18 overshoots and 43 shortfalls. | Instantiate its physical and table hypotheses. |
+| Ordinary supplier factors | All 305 successor factorizations and `supplierLaws_of_divisibility` compiled. The Lean executable passed all 1,220 direct mask comparisons in the separate exclusion table. Its root and 16 individual cells have closed kernel proofs. | Finish the 289 outstanding exclusion cells, their ten-band assembly and `Instance.supplierRules`. [Portable source and verification archive](supplier-checkpoint.tar.gz), [index-by-index coverage](supplier-coverage.json). |
+| Catalogue coverage | The strong-induction transfer and sieve theorem compiled. Lean accepted all concrete exponent bands from 16 through 40. Separate exact arithmetic enumerated all 5,072 forms and checked all 4,777 proper divisors. | Compile bands 0–2 (binary exponents 1–15) and the final assembly, then instantiate physical successor hypotheses. |
+| Tail mass | The geometric estimate, chain mass estimate, `Tail.unrounded`, and `physical_of_partition` passed standalone kernel replay. All five audited declarations report only `propext` and `Quot.sound`. The additional `Forest.Core.decompose` proof compiled under strict Lean 4.33.1 and covers any ordering of a finite, distinct list with an injective decreasing choice of children. | Connect the actual ordinary support to charged small-child leaves and distinct pure-boundary forms. Complete the tail budget inputs. See [replay receipt](tail-native-receipt.json). |
+| Physical list of ordinary primes | The conditional numerical theorem already compiles. Extra source files express the low conclusion by filtering the physical list of primes. | The corrected generic projection's local retries exited 137 before producing an object or diagnostic. Compile Projection, Numerical and then Physical once the concrete supplier theorem is available. |
+
+The [51-module macOS verification](https://github.com/tharunekam/math-work/actions/runs/48183525817) targets frozen commit `9322cd0f539cef7675fccc5ddea5eb2146c7438e`. It was queued during handoff. The existing Erdős 1052 watch now collects that job's six groups of receipts. The [source request](request.json) gives exact file hashes and dependency order. Source and replay instructions appear in the [verification overview](README.md).
+
+The [additional sources](additional-sources) are separate from the 51-module job. For the supplier forest, build `Support53791TailForestCore`, then `Support53791TailForest`, then `Support53791TailSelection`. The strict compilation of the first produced a 41,144-byte public object, SHA-256 `db8724ca8570b0dfe5cfdac21e5203d9fbc96da877d41f597fc8ebde5227b6ba`, from source SHA-256 `bd0cd8c729e223a1682b98e2a522a7e937b05eccdb6e09788b44efed26db6133`. The typed adapter `Forest.decompose_suppliers` and its boundary theorem also passed strict compilation (86,016-byte public object). The selection module exited 137 before producing a diagnostic or object. The sequential command therefore stopped before the separate forest axiom audit and kernel replay. The [forest build record](forest-build.json) identifies the exact source and object hashes. For the list bridge, compile `Support53791Projection` and `Support53791Numerical`, followed by `Support53791Physical` after `Support53791RuleProof` passes.
+
+The four previous registered candidates have separate owners and stock checks. Their [Windows](https://github.com/tharunekam/math-work/actions/runs/48174575003) and [Ubuntu](https://github.com/tharunekam/math-work/actions/runs/48170843549) runs were queued during handoff. Their official verdicts and publication decisions are independent of the 53791 proof files.
