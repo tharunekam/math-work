@@ -17,6 +17,52 @@ def valid (g : Group) : Bool :=
   g.roots.all (fun a => decide (0<a.1 ∧ a.1<g.q ∧ 0<a.2 ∧
     278460%(5*a.2)=0 ∧ (g.q+1)%(5*a.2)=0 ∧ (a.1^2+5*a.2)%g.q=0))
 
+
+private def sieveMultiple : Nat := 8337245403447921335829504375888192675135162254454825924977726845769444687965016467695833282339504042669808000
+
+private theorem trial_moduli :
+    (List.range 253).all (fun j => decide (sieveMultiple % (j+2) = 0)) = true := by
+  decide +kernel
+
+private def trial (q : Nat) : Bool :=
+  if q ≤ 254 then (List.range 253).all (fun j => decide (q = j+2 ∨ q%(j+2)≠0))
+  else decide (Nat.gcd q sieveMultiple = 1)
+
+private theorem trial_sound {q : Nat} (ht : trial q = true) :
+    (List.range 253).all (fun j => decide (q = j+2 ∨ q%(j+2)≠0)) = true := by
+  by_cases h : q ≤ 254
+  · simpa only [trial, if_pos h] using ht
+  · have hgcd : Nat.gcd q sieveMultiple = 1 := by simpa [trial,h] using ht
+    apply List.all_eq_true.mpr
+    intro j hj
+    apply decide_eq_true
+    right
+    intro hz
+    have hm := of_decide_eq_true (List.all_eq_true.mp trial_moduli j hj)
+    have hd := Nat.dvd_gcd (Nat.dvd_of_mod_eq_zero hz) (Nat.dvd_of_mod_eq_zero hm)
+    rw [hgcd] at hd
+    have hle := Nat.le_of_dvd (by decide : 0 < 1) hd
+    omega
+
+private def checked (g : Group) : Bool :=
+  decide (127 < g.q ∧ g.q ≤ 64609 ∧ g.q ≠ 193 ∧ g.q ≠ 199 ∧ g.q ≠ 509) &&
+  trial g.q &&
+  decide ((g.roots.map Prod.fst).Pairwise (· < ·)) &&
+  g.roots.all (fun a => decide (0<a.1 ∧ a.1<g.q ∧ 0<a.2 ∧
+    278460%(5*a.2)=0 ∧ (g.q+1)%(5*a.2)=0 ∧ (a.1^2+5*a.2)%g.q=0))
+
+private theorem checked_implies_valid (g : Group) (hc : checked g = true) :
+    valid g = true := by
+  simp only [checked, Bool.and_eq_true] at hc
+  simp only [valid, Bool.and_eq_true]
+  exact ⟨⟨⟨hc.1.1.1, trial_sound hc.1.1.2⟩, hc.1.2⟩, hc.2⟩
+
+private theorem all_valid_of_checked {xs : List Group} (h : xs.all checked = true) :
+    xs.all valid = true := by
+  apply List.all_eq_true.mpr
+  intro x hx
+  exact checked_implies_valid x (List.all_eq_true.mp h x hx)
+
 def chunk01 : List Group := [
   ⟨139, [(25,14), (44,2), (95,2), (114,14)]⟩,
   ⟨149, [(12,1), (62,6), (87,6), (137,1)]⟩,
@@ -42,7 +88,8 @@ def chunk01 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk01 : chunk01.all valid = true := by decide +kernel
+theorem valid_chunk01 : chunk01.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk02 : List Group := [
   ⟨859, [(381,2), (478,2)]⟩,
@@ -69,7 +116,8 @@ def chunk02 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk02 : chunk02.all valid = true := by decide +kernel
+theorem valid_chunk02 : chunk02.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk03 : List Group := [
   ⟨1619, [(346,18), (655,2), (743,6), (876,6), (964,2), (1273,18)]⟩,
@@ -96,7 +144,8 @@ def chunk03 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk03 : chunk03.all valid = true := by decide +kernel
+theorem valid_chunk03 : chunk03.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk04 : List Group := [
   ⟨2549, [(371,1), (584,102), (705,6), (1251,17), (1298,17), (1844,6), (1965,102), (2178,1)]⟩,
@@ -123,7 +172,8 @@ def chunk04 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk04 : chunk04.all valid = true := by decide +kernel
+theorem valid_chunk04 : chunk04.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk05 : List Group := [
   ⟨3259, [(57,2), (3202,2)]⟩,
@@ -150,7 +200,8 @@ def chunk05 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk05 : chunk05.all valid = true := by decide +kernel
+theorem valid_chunk05 : chunk05.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk06 : List Group := [
   ⟨4129, [(1048,2), (1683,1), (2446,1), (3081,2)]⟩,
@@ -177,7 +228,8 @@ def chunk06 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk06 : chunk06.all valid = true := by decide +kernel
+theorem valid_chunk06 : chunk06.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk07 : List Group := [
   ⟨5189, [(72,1), (668,6), (4521,6), (5117,1)]⟩,
@@ -204,7 +256,8 @@ def chunk07 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk07 : chunk07.all valid = true := by decide +kernel
+theorem valid_chunk07 : chunk07.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk08 : List Group := [
   ⟨6379, [(1940,2), (4439,2)]⟩,
@@ -231,7 +284,8 @@ def chunk08 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk08 : chunk08.all valid = true := by decide +kernel
+theorem valid_chunk08 : chunk08.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk09 : List Group := [
   ⟨7229, [(2473,1), (2734,6), (4495,6), (4756,1)]⟩,
@@ -258,7 +312,8 @@ def chunk09 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk09 : chunk09.all valid = true := by decide +kernel
+theorem valid_chunk09 : chunk09.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk10 : List Group := [
   ⟨8179, [(3822,2), (4357,2)]⟩,
@@ -285,7 +340,8 @@ def chunk10 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk10 : chunk10.all valid = true := by decide +kernel
+theorem valid_chunk10 : chunk10.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk11 : List Group := [
   ⟨9029, [(554,14), (795,1), (2060,6), (3841,21), (5188,21), (6969,6), (8234,1), (8475,14)]⟩,
@@ -312,7 +368,8 @@ def chunk11 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk11 : chunk11.all valid = true := by decide +kernel
+theorem valid_chunk11 : chunk11.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk12 : List Group := [
   ⟨10069, [(4884,1), (5185,1)]⟩,
@@ -339,7 +396,8 @@ def chunk12 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk12 : chunk12.all valid = true := by decide +kernel
+theorem valid_chunk12 : chunk12.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk13 : List Group := [
   ⟨10949, [(347,6), (1260,1), (9689,1), (10602,6)]⟩,
@@ -366,7 +424,8 @@ def chunk13 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk13 : chunk13.all valid = true := by decide +kernel
+theorem valid_chunk13 : chunk13.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk14 : List Group := [
   ⟨12149, [(562,6), (992,1), (2976,9), (9173,9), (11157,1), (11587,6)]⟩,
@@ -393,7 +452,8 @@ def chunk14 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk14 : chunk14.all valid = true := by decide +kernel
+theorem valid_chunk14 : chunk14.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk15 : List Group := [
   ⟨13099, [(2780,2), (10319,2)]⟩,
@@ -420,7 +480,8 @@ def chunk15 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk15 : chunk15.all valid = true := by decide +kernel
+theorem valid_chunk15 : chunk15.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk16 : List Group := [
   ⟨14149, [(6399,1), (7750,1)]⟩,
@@ -447,7 +508,8 @@ def chunk16 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk16 : chunk16.all valid = true := by decide +kernel
+theorem valid_chunk16 : chunk16.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk17 : List Group := [
   ⟨15289, [(3384,1), (3853,2), (11436,2), (11905,1)]⟩,
@@ -474,7 +536,8 @@ def chunk17 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk17 : chunk17.all valid = true := by decide +kernel
+theorem valid_chunk17 : chunk17.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk18 : List Group := [
   ⟨16369, [(4770,2), (7060,1), (9309,1), (11599,2)]⟩,
@@ -501,7 +564,8 @@ def chunk18 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk18 : chunk18.all valid = true := by decide +kernel
+theorem valid_chunk18 : chunk18.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk19 : List Group := [
   ⟨17569, [(5210,1), (7331,2), (10238,2), (12359,1)]⟩,
@@ -528,7 +592,8 @@ def chunk19 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk19 : chunk19.all valid = true := by decide +kernel
+theorem valid_chunk19 : chunk19.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk20 : List Group := [
   ⟨18329, [(2241,13), (3747,1), (5506,26), (6890,2), (11439,2), (12823,26), (14582,1), (16088,13)]⟩,
@@ -555,7 +620,8 @@ def chunk20 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk20 : chunk20.all valid = true := by decide +kernel
+theorem valid_chunk20 : chunk20.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk21 : List Group := [
   ⟨19609, [(343,1), (4572,2), (15037,2), (19266,1)]⟩,
@@ -582,7 +648,8 @@ def chunk21 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk21 : chunk21.all valid = true := by decide +kernel
+theorem valid_chunk21 : chunk21.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk22 : List Group := [
   ⟨20789, [(1742,126), (3946,9), (6349,14), (7528,6), (8245,1), (9933,21), (10856,21), (12544,1), (13261,6), (14440,14), (16843,9), (19047,126)]⟩,
@@ -609,7 +676,8 @@ def chunk22 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk22 : chunk22.all valid = true := by decide +kernel
+theorem valid_chunk22 : chunk22.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk23 : List Group := [
   ⟨21649, [(6320,1), (10751,2), (10898,2), (15329,1)]⟩,
@@ -636,7 +704,8 @@ def chunk23 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk23 : chunk23.all valid = true := by decide +kernel
+theorem valid_chunk23 : chunk23.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk24 : List Group := [
   ⟨22859, [(8087,6), (10441,18), (11100,2), (11759,2), (12418,18), (14772,6)]⟩,
@@ -663,7 +732,8 @@ def chunk24 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk24 : chunk24.all valid = true := by decide +kernel
+theorem valid_chunk24 : chunk24.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk25 : List Group := [
   ⟨23899, [(3436,2), (20463,2)]⟩,
@@ -690,7 +760,8 @@ def chunk25 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk25 : chunk25.all valid = true := by decide +kernel
+theorem valid_chunk25 : chunk25.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk26 : List Group := [
   ⟨24859, [(5912,2), (18947,2)]⟩,
@@ -717,7 +788,8 @@ def chunk26 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk26 : chunk26.all valid = true := by decide +kernel
+theorem valid_chunk26 : chunk26.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk27 : List Group := [
   ⟨25969, [(11181,1), (11371,2), (14598,2), (14788,1)]⟩,
@@ -744,7 +816,8 @@ def chunk27 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk27 : chunk27.all valid = true := by decide +kernel
+theorem valid_chunk27 : chunk27.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk28 : List Group := [
   ⟨27299, [(616,546), (1764,78), (4641,6), (6160,2), (7479,42), (8035,182), (10494,26), (13015,14), (14284,14), (16805,26), (19264,182), (19820,42), (21139,2), (22658,6), (25535,78), (26683,546)]⟩,
@@ -771,7 +844,8 @@ def chunk28 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk28 : chunk28.all valid = true := by decide +kernel
+theorem valid_chunk28 : chunk28.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk29 : List Group := [
   ⟨28349, [(5569,9), (6806,126), (7181,14), (11306,1), (11511,21), (12923,6), (15426,6), (16838,21), (17043,1), (21168,14), (21543,126), (22780,9)]⟩,
@@ -798,7 +872,8 @@ def chunk29 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk29 : chunk29.all valid = true := by decide +kernel
+theorem valid_chunk29 : chunk29.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk30 : List Group := [
   ⟨29269, [(3481,1), (25788,1)]⟩,
@@ -825,7 +900,8 @@ def chunk30 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk30 : chunk30.all valid = true := by decide +kernel
+theorem valid_chunk30 : chunk30.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk31 : List Group := [
   ⟨30469, [(4297,1), (26172,1)]⟩,
@@ -852,7 +928,8 @@ def chunk31 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk31 : chunk31.all valid = true := by decide +kernel
+theorem valid_chunk31 : chunk31.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk32 : List Group := [
   ⟨31489, [(7828,2), (9236,1), (22253,1), (23661,2)]⟩,
@@ -879,7 +956,8 @@ def chunk32 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk32 : chunk32.all valid = true := by decide +kernel
+theorem valid_chunk32 : chunk32.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk33 : List Group := [
   ⟨32609, [(2027,1), (2129,2), (30480,2), (30582,1)]⟩,
@@ -906,7 +984,8 @@ def chunk33 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk33 : chunk33.all valid = true := by decide +kernel
+theorem valid_chunk33 : chunk33.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk34 : List Group := [
   ⟨33619, [(5470,2), (28149,2)]⟩,
@@ -933,7 +1012,8 @@ def chunk34 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk34 : chunk34.all valid = true := by decide +kernel
+theorem valid_chunk34 : chunk34.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk35 : List Group := [
   ⟨34819, [(11803,2), (23016,2)]⟩,
@@ -960,7 +1040,8 @@ def chunk35 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk35 : chunk35.all valid = true := by decide +kernel
+theorem valid_chunk35 : chunk35.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk36 : List Group := [
   ⟨36109, [(711,1), (35398,1)]⟩,
@@ -987,7 +1068,8 @@ def chunk36 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk36 : chunk36.all valid = true := by decide +kernel
+theorem valid_chunk36 : chunk36.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk37 : List Group := [
   ⟨37189, [(16215,1), (20974,1)]⟩,
@@ -1014,7 +1096,8 @@ def chunk37 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk37 : chunk37.all valid = true := by decide +kernel
+theorem valid_chunk37 : chunk37.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk38 : List Group := [
   ⟨38329, [(1762,1), (5235,2), (33094,2), (36567,1)]⟩,
@@ -1041,7 +1124,8 @@ def chunk38 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk38 : chunk38.all valid = true := by decide +kernel
+theorem valid_chunk38 : chunk38.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk39 : List Group := [
   ⟨39619, [(445,14), (4424,2), (35195,2), (39174,14)]⟩,
@@ -1068,7 +1152,8 @@ def chunk39 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk39 : chunk39.all valid = true := by decide +kernel
+theorem valid_chunk39 : chunk39.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk40 : List Group := [
   ⟨40529, [(2804,42), (4890,2), (15555,21), (16113,1), (24416,1), (24974,21), (35639,2), (37725,42)]⟩,
@@ -1095,7 +1180,8 @@ def chunk40 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk40 : chunk40.all valid = true := by decide +kernel
+theorem valid_chunk40 : chunk40.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk41 : List Group := [
   ⟨41659, [(9928,2), (31731,2)]⟩,
@@ -1122,7 +1208,8 @@ def chunk41 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk41 : chunk41.all valid = true := by decide +kernel
+theorem valid_chunk41 : chunk41.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk42 : List Group := [
   ⟨42649, [(3571,2), (9238,1), (33411,1), (39078,2)]⟩,
@@ -1149,7 +1236,8 @@ def chunk42 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk42 : chunk42.all valid = true := by decide +kernel
+theorem valid_chunk42 : chunk42.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk43 : List Group := [
   ⟨44029, [(4734,1), (8649,14), (14607,17), (16726,238), (27303,238), (29422,17), (35380,14), (39295,1)]⟩,
@@ -1176,7 +1264,8 @@ def chunk43 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk43 : chunk43.all valid = true := by decide +kernel
+theorem valid_chunk43 : chunk43.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk44 : List Group := [
   ⟨45179, [(2697,2), (8091,18), (15218,6), (29961,6), (37088,18), (42482,2)]⟩,
@@ -1203,7 +1292,8 @@ def chunk44 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk44 : chunk44.all valid = true := by decide +kernel
+theorem valid_chunk44 : chunk44.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk45 : List Group := [
   ⟨46499, [(9658,6), (12139,2), (34360,2), (36841,6)]⟩,
@@ -1230,7 +1320,8 @@ def chunk45 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk45 : chunk45.all valid = true := by decide +kernel
+theorem valid_chunk45 : chunk45.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk46 : List Group := [
   ⟨47609, [(6972,1), (7702,2), (20916,9), (23106,18), (24503,18), (26693,9), (39907,2), (40637,1)]⟩,
@@ -1257,7 +1348,8 @@ def chunk46 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk46 : chunk46.all valid = true := by decide +kernel
+theorem valid_chunk46 : chunk46.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk47 : List Group := [
   ⟨48619, [(6666,442), (16134,34), (18763,2), (19405,26), (29214,26), (29856,2), (32485,34), (41953,442)]⟩,
@@ -1284,7 +1376,8 @@ def chunk47 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk47 : chunk47.all valid = true := by decide +kernel
+theorem valid_chunk47 : chunk47.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk48 : List Group := [
   ⟨49529, [(2123,2), (18548,26), (18600,13), (21195,1), (28334,1), (30929,13), (30981,26), (47406,2)]⟩,
@@ -1311,7 +1404,8 @@ def chunk48 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk48 : chunk48.all valid = true := by decide +kernel
+theorem valid_chunk48 : chunk48.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk49 : List Group := [
   ⟨51169, [(2134,17), (21339,2), (22633,34), (24645,1), (26524,1), (28536,34), (29830,2), (49035,17)]⟩,
@@ -1338,7 +1432,8 @@ def chunk49 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk49 : chunk49.all valid = true := by decide +kernel
+theorem valid_chunk49 : chunk49.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk50 : List Group := [
   ⟨52259, [(3184,78), (16499,26), (24025,6), (24290,2), (27969,2), (28234,6), (35760,26), (49075,78)]⟩,
@@ -1365,7 +1460,8 @@ def chunk50 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk50 : chunk50.all valid = true := by decide +kernel
+theorem valid_chunk50 : chunk50.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk51 : List Group := [
   ⟨53419, [(19318,2), (34101,2)]⟩,
@@ -1392,7 +1488,8 @@ def chunk51 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk51 : chunk51.all valid = true := by decide +kernel
+theorem valid_chunk51 : chunk51.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk52 : List Group := [
   ⟨54629, [(6586,6), (23722,9), (26117,1), (28512,1), (30907,9), (48043,6)]⟩,
@@ -1419,7 +1516,8 @@ def chunk52 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk52 : chunk52.all valid = true := by decide +kernel
+theorem valid_chunk52 : chunk52.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk53 : List Group := [
   ⟨55619, [(1959,6), (6778,2), (20334,18), (35285,18), (48841,2), (53660,6)]⟩,
@@ -1446,7 +1544,8 @@ def chunk53 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk53 : chunk53.all valid = true := by decide +kernel
+theorem valid_chunk53 : chunk53.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk54 : List Group := [
   ⟨56779, [(8010,34), (9842,2), (46937,2), (48769,34)]⟩,
@@ -1473,7 +1572,8 @@ def chunk54 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk54 : chunk54.all valid = true := by decide +kernel
+theorem valid_chunk54 : chunk54.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk55 : List Group := [
   ⟨57829, [(1102,1), (56727,1)]⟩,
@@ -1500,7 +1600,8 @@ def chunk55 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk55 : chunk55.all valid = true := by decide +kernel
+theorem valid_chunk55 : chunk55.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk56 : List Group := [
   ⟨59009, [(2605,2), (9576,42), (15442,1), (28948,21), (30061,21), (43567,1), (49433,42), (56404,2)]⟩,
@@ -1527,7 +1628,8 @@ def chunk56 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk56 : chunk56.all valid = true := by decide +kernel
+theorem valid_chunk56 : chunk56.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk57 : List Group := [
   ⟨60139, [(24817,2), (35322,2)]⟩,
@@ -1554,7 +1656,8 @@ def chunk57 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk57 : chunk57.all valid = true := by decide +kernel
+theorem valid_chunk57 : chunk57.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk58 : List Group := [
   ⟨61169, [(7295,1), (15354,2), (45815,2), (53874,1)]⟩,
@@ -1581,7 +1684,8 @@ def chunk58 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk58 : chunk58.all valid = true := by decide +kernel
+theorem valid_chunk58 : chunk58.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk59 : List Group := [
   ⟨62819, [(1278,2), (3834,18), (20221,6), (42598,6), (58985,18), (61541,2)]⟩,
@@ -1608,7 +1712,8 @@ def chunk59 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk59 : chunk59.all valid = true := by decide +kernel
+theorem valid_chunk59 : chunk59.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def chunk60 : List Group := [
   ⟨63709, [(15157,1), (48552,1)]⟩,
@@ -1626,7 +1731,8 @@ def chunk60 : List Group := [
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-theorem valid_chunk60 : chunk60.all valid = true := by decide +kernel
+theorem valid_chunk60 : chunk60.all valid = true :=
+  all_valid_of_checked (by decide +kernel)
 
 def groups : List Group := chunk01 ++ chunk02 ++ chunk03 ++ chunk04 ++ chunk05 ++ chunk06 ++ chunk07 ++ chunk08 ++ chunk09 ++ chunk10 ++ chunk11 ++ chunk12 ++ chunk13 ++ chunk14 ++ chunk15 ++ chunk16 ++ chunk17 ++ chunk18 ++ chunk19 ++ chunk20 ++ chunk21 ++ chunk22 ++ chunk23 ++ chunk24 ++ chunk25 ++ chunk26 ++ chunk27 ++ chunk28 ++ chunk29 ++ chunk30 ++ chunk31 ++ chunk32 ++ chunk33 ++ chunk34 ++ chunk35 ++ chunk36 ++ chunk37 ++ chunk38 ++ chunk39 ++ chunk40 ++ chunk41 ++ chunk42 ++ chunk43 ++ chunk44 ++ chunk45 ++ chunk46 ++ chunk47 ++ chunk48 ++ chunk49 ++ chunk50 ++ chunk51 ++ chunk52 ++ chunk53 ++ chunk54 ++ chunk55 ++ chunk56 ++ chunk57 ++ chunk58 ++ chunk59 ++ chunk60
 
@@ -1635,10 +1741,35 @@ theorem roots_and_trial_division : groups.all valid=true := by
 
 def products : Nat × Nat := groups.foldl (fun z g => (z.1*g.q,z.2*(g.q-g.roots.length))) (1,1)
 
+private def increasingFrom (lo : Nat) : List Nat → Bool
+  | [] => true
+  | x :: xs => decide (lo < x) && increasingFrom x xs
+
+private theorem lower_of_increasing {lo : Nat} {xs : List Nat} (h : increasingFrom lo xs = true) :
+    ∀ y ∈ xs, lo < y := by
+  induction xs generalizing lo with
+  | nil => simp
+  | cons x xs ih =>
+    simp [increasingFrom] at h
+    intro y hy
+    rcases List.mem_cons.mp hy with rfl | hy
+    · exact h.1
+    · exact Nat.lt_trans h.1 (ih h.2 y hy)
+
+private theorem pairwise_of_increasing {lo : Nat} {xs : List Nat} (h : increasingFrom lo xs = true) :
+    xs.Pairwise (· < ·) := by
+  induction xs generalizing lo with
+  | nil => exact .nil
+  | cons x xs ih =>
+    simp [increasingFrom] at h
+    exact .cons (lower_of_increasing h.2) (ih h.2)
+
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 10000000 in
 theorem majority_and_counts : 2*products.2 < products.1 ∧
     groups.length=1191 ∧ (groups.map (fun g => g.roots.length)).sum=5858 ∧
-    (groups.map Group.q).Pairwise (· < ·) := by decide +kernel
+    (groups.map Group.q).Pairwise (· < ·) := by
+  exact ⟨by decide +kernel, by decide +kernel, by decide +kernel,
+    pairwise_of_increasing (lo := 0) (by decide +kernel)⟩
 
 end SierpinskiMajority
