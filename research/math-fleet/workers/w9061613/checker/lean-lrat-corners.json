@@ -1,0 +1,34 @@
+{
+  "scope": "Executable standard Lean LRAT checker on the concrete nine- and fifteen-deep open-corner classifications",
+  "lean": "4.33.1",
+  "commit": "98582d90f2cd80e60489da417afb7fb03f087174",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "solver": "CaDiCaL 2.1.3 --plain --lrat --no-binary",
+  "trimmer_commit": "423194927df747528d5b7364806b5b77b2660c12",
+  "runs": [
+    {
+      "side": 9,
+      "clauses": 13789,
+      "parsed_actions": 1122,
+      "binary_lrat_bytes": 102476,
+      "cnf_sha256": "d04cd40c6bc44ab7fd4bfc6ac5fbc580c12f87598a773fd33e2631a94b08cf84",
+      "trimmed_lrat_sha256": "afb45e6f6987cbfea842e64d806f56b66a6b7388d29a62bb039803cc29799b52",
+      "command": "lean --run LRATReplay.lean corner9.cnf corner9.trim",
+      "exit": 0,
+      "stdout": "all DIMACS clauses round-tripped, 13789 clauses\nparsed 1122 LRAT actions\nStd.Tactic.BVDecide.LRAT.check = true\n"
+    },
+    {
+      "side": 15,
+      "clauses": 39028,
+      "parsed_actions": 2976,
+      "binary_lrat_bytes": 353976,
+      "cnf_sha256": "c7f151607c3b4ec1b26d6c2d195e6afd1cc639d9d79cccb7d354c93d0871006a",
+      "trimmed_lrat_sha256": "a20269905e17f9c8d20b13e7a69d8e2506faae47e27216e26e9f8bd851a2cbe2",
+      "command": "lean --run LRATReplay.lean corner15.cnf corner15.trim",
+      "exit": 0,
+      "stdout": "all DIMACS clauses round-tripped, 39028 clauses\nparsed 2976 LRAT actions\nStd.Tactic.BVDecide.LRAT.check = true\n"
+    }
+  ],
+  "kernel_equality_for_concrete_inputs": false,
+  "physical_CNF_soundness_complete": false
+}
