@@ -1,0 +1,75 @@
+name: A214294 five-row edge certificate
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - '.github/workflows/w9061613-shallow-strip.yml'
+      - 'research/math-fleet/workers/w9061613/nine/shallow/*.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613/nine
+      - name: Rebuild and check the exact shallow profile tables
+        run: |
+          set -euxo pipefail
+          mkdir -p results
+          source_dir="$GITHUB_WORKSPACE/research/math-fleet/workers/w9061613/nine"
+          python3 "$source_dir/shallow_frontiers.py" > results/reproduced.json
+          jq -S . results/reproduced.json > results/sorted.json
+          jq -S .runs "$source_dir/shallow-frontier-results.json" > results/expected.json
+          diff -u results/expected.json results/sorted.json
+          echo "$GITHUB_SHA" > results/commit.txt
+      - name: Check the three Lean modules with the pinned kernel
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check
+          tar --zstd -xf lean.tar.zst --wildcards '*/bin/lean' '*/lib/lean/*.so*' '*/lib/lean/Init*.olean*' '*/lib/lean/Std*.olean*' '*/lib/libc++*' '*/lib/libunwind*'
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd "$GITHUB_WORKSPACE/research/math-fleet/workers/w9061613/nine/shallow"
+          export LEAN_PATH="$PWD"
+          out="$GITHUB_WORKSPACE/results"
+          lean --version | tee "$out/lean-version.txt"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$out/lean-version.txt"
+          sha256sum *.lean > "$out/source.sha256"
+          for module in ShallowStrip ShallowTables ShallowPeriod; do
+            cmd=(lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean")
+            printf '%q ' "${cmd[@]}" >> "$out/commands.txt"
+            printf '\n' >> "$out/commands.txt"
+            rc=0
+            "${cmd[@]}" > "$out/$module.log" 2>&1 || rc=$?
+            echo "$rc" > "$out/$module.exit"
+            cat "$out/$module.log"
+            test "$rc" = 0
+            test -s "$module.olean"
+          done
+          python3 - "$out" <<'PY'
+          import pathlib, re, sys
+          out = pathlib.Path(sys.argv[1])
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for module, declarations in [('ShallowTables', ['prefix_cycle_seed', 'finite_exclusions']), ('ShallowPeriod', ['all_nonzero'])]:
+              lines = (out / (module + '.log')).read_text().splitlines()
+              for decl in declarations:
+                  key = "'PentominoShallow." + decl + "' "
+                  [result] = [line[len(key):] for line in lines if line.startswith(key)]
+                  if result == 'does not depend on any axioms':
+                      continue
+                  match = re.fullmatch(r'depends on axioms: \[([^\]]+)\]', result)
+                  assert match and set(match[1].split(', ')) <= allowed, (decl,result)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pentomino-five-row-${{ github.sha }}
+          path: results/
+          retention-days: 30
