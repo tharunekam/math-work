@@ -1,6 +1,4 @@
-#define main original_single_sweep_main
-#include "sweep.cpp"
-#undef main
+#include "paired-wheel.hpp"
 #include <gmpxx.h>
 #include <sstream>
 
