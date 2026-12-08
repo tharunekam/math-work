@@ -4,7 +4,9 @@ on:
     branches: [research/math-fleet/w9061617]
     paths:
       - '.github/workflows/w9061617-analytic-review.yml'
-      - 'research/math-fleet/workers/w9061617/verification/*.py'
+      - 'research/math-fleet/workers/w9061617/verification/proof_cuts.py'
+      - 'research/math-fleet/workers/w9061617/verification/inspect_lineage.py'
+      - 'research/math-fleet/workers/w9061617/verification/measure_signed_components.py'
 permissions:
   contents: read
 jobs:
@@ -42,6 +44,15 @@ jobs:
             /reductions/Erdos687.erdos_687.parts.iii.R3.H1*.lean
             /proofs/Erdos687.erdos_687.parts.iii.R3.H1*.lean
             /proofs/oeis-a075788.R1.H3.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: signed
+          repository: tharunekam/open-math-agents
+          ref: ff993226cdfcdc5ee5390c16a973e897a2eb673d
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H*.lean
       - name: Reproduce the declaration and line counts
         shell: bash
         run: |
@@ -50,6 +61,8 @@ jobs:
           base=original/research/math-fleet/workers/w843/verification
           python -I work/research/math-fleet/workers/w9061617/verification/proof_cuts.py "$base/analytic-complete-47722743205/reconstruction/full-sources.zip" "$base/analytic-source-closure/object-analysis.zip" > evidence/dependency-cuts.json
           cat evidence/dependency-cuts.json
+          python -I work/research/math-fleet/workers/w9061617/verification/measure_signed_components.py signed > evidence/signed-component-cost.json
+          cat evidence/signed-component-cost.json
       - name: Inspect the canonical cuts and current signed records
         if: always()
         run: python -I work/research/math-fleet/workers/w9061617/verification/inspect_lineage.py
