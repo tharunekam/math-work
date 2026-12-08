@@ -50,7 +50,7 @@ private theorem no_two (h K : ℤ) (hK₀ : 0 ≤ K) (hK₆ : K ≤ 6)
     (e : h ^ 2 = 82 * K ^ 2 + 8 ∨ h ^ 2 = 82 * K ^ 2 - 8) : False := by
   interval_cases K <;> rcases e with e | e
   · exact no_square_mod 3 (8) h (by decide +kernel) e
-  · exact no_square_mod 5 (-8) h (by decide +kernel) (e.trans (by norm_num))
+  · exact no_square_mod 5 (-8) h (by decide +kernel) (by norm_num at e; exact e)
   · exact no_square_mod 4 (90) h (by decide +kernel) e
   · exact no_square_mod 3 (74) h (by decide +kernel) e
   · exact no_square_mod 9 (336) h (by decide +kernel) e
@@ -69,11 +69,11 @@ private theorem nine_norm (h K : ℤ) (hK₀ : 0 ≤ K) (hK₆ : K ≤ 6)
     (K = 0 ∧ h ^ 2 = 729) ∨ (K = 3 ∧ h ^ 2 = 9) := by
   interval_cases K <;> rcases e with e | e
   · exact Or.inl ⟨rfl, e⟩
-  · exfalso; exact no_square_mod 4 (-729) h (by decide +kernel) (e.trans (by norm_num))
+  · exfalso; exact no_square_mod 4 (-729) h (by decide +kernel) (by norm_num at e; exact e)
   · exfalso; exact no_square_mod 4 (811) h (by decide +kernel) e
-  · exfalso; exact no_square_mod 5 (-647) h (by decide +kernel) (e.trans (by norm_num))
+  · exfalso; exact no_square_mod 5 (-647) h (by decide +kernel) (by norm_num at e; exact e)
   · exfalso; exact no_square_mod 5 (1057) h (by decide +kernel) e
-  · exfalso; exact no_square_mod 4 (-401) h (by decide +kernel) (e.trans (by norm_num))
+  · exfalso; exact no_square_mod 4 (-401) h (by decide +kernel) (by norm_num at e; exact e)
   · exfalso; exact no_square_mod 4 (1467) h (by decide +kernel) e
   · exact Or.inr ⟨rfl, e⟩
   · exfalso; exact no_square_mod 11 (2041) h (by decide +kernel) e

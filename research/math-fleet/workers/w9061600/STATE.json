@@ -72,11 +72,35 @@
       "refs_changed_during_fork_read": []
     }
   },
-  "phase": "Complete revised formal candidate under stock verification",
-  "verified_lean": false,
+  "phase": "Full source kernel-accepted. Preparing official publication and clean-fork replay",
+  "verified_lean": true,
   "upstream_pr": null,
   "proof_method": "Gauss reduction and an integral cubic divisibility constraint on 16 small quadratic forms. The three quadratic unit classes reduce to one cubic Thue equation; the real unit window and the 29-adic lift resolve it.",
-  "kernel_verdict": null,
+  "kernel_verdict": {
+    "ok": true,
+    "exit": 0,
+    "target": "OMA.R_oeis_a075788_R1_H3_R1.H2",
+    "theorem": "OMA.solution",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source": {
+      "sha256": "7b484da9548b4d3a921bc58b9710eaa4bcb5a55893deeff8e5f770eb0659d04f",
+      "blob": "349c3a6e06fb6adca20d0a4753ac00104240dd35",
+      "bytes": 52301
+    },
+    "checker_base": "3631d249884d7a850448a8bce812991e15ab9f21",
+    "receipt_dir": "research/math-fleet/workers/w9061600/verification/accepted-stock/",
+    "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "verdict_sha256": "5f73c2f2f44f2f994f88f86572e8ebed8423497dbe0b2e829a6c3d0d628eb180",
+    "command": "tools/check.sh proofs/oeis-a075788.R1.H3.R1.H2.lean ../results/verdict.json",
+    "finished": "2026-12-08T04:18:25Z",
+    "source_review_pr": 545,
+    "merged_source_commit": "ce9cfdaef48155edae04236c4f8a629992586f40",
+    "independent_receipt": "1be87d4fab1c464fb2d25666b474b261bce0c68a"
+  },
   "source_workflow": 47971885949,
   "owner_guard": {
     "operations": "aaa5b8e021126b90cab8e08c8e239df8d698baa7",
@@ -107,13 +131,13 @@
     "cubic_real": "fb45b52d1648d2549420d30c5a38ef5ee01381eb"
   },
   "formal_source": {
-    "worker_commit": "b388366042f08ad2a74e6121d77f798529039d5c",
+    "worker_commit": "ce9cfdaef48155edae04236c4f8a629992586f40",
     "path": "research/math-fleet/workers/w9061600/submission/oeis-a075788.R1.H3.R1.H2.lean",
-    "sha256": "859be4cf1bbcbc8c056506ef17fb3393c50b040f7f2cb24531e8cae7326765b2",
-    "blob": "b2d18bcd910382337a1ceaed9872c83b43d9eb51",
-    "bytes": 52270,
+    "sha256": "7b484da9548b4d3a921bc58b9710eaa4bcb5a55893deeff8e5f770eb0659d04f",
+    "blob": "349c3a6e06fb6adca20d0a4753ac00104240dd35",
+    "bytes": 52301,
     "canonical_base": "3631d249884d7a850448a8bce812991e15ab9f21",
-    "kernel_status": "Awaiting pinned stock checker for the four negative-literal fixes",
+    "kernel_status": "accepted",
     "exact_target": "OMA.R_oeis_a075788_R1_H3_R1.H2",
     "theorem": "OMA.solution",
     "holes": 0,
@@ -122,7 +146,7 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "previous_complete_source": "75a755e2959444fd20eaf2644641db3ec844a471",
+    "previous_complete_source": "b388366042f08ad2a74e6121d77f798529039d5c",
     "previous_job": {
       "job": 147167400871,
       "conclusion": "runner time limit after setup and accepted lint; no kernel verdict"
@@ -209,7 +233,7 @@
     },
     "stock_result": "pending"
   },
-  "clean_fork": {
+  "previous_staging": {
     "status": "CLEAN_FORK_CHECKING",
     "source_commit": "b388366042f08ad2a74e6121d77f798529039d5c",
     "branch": "oma/w9061600-mordell-82",
