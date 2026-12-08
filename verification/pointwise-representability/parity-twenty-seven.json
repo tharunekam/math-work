@@ -1,0 +1,89 @@
+{
+  "session": "sess-20261208-0538-137e",
+  "time": "2026-12-08T07:13:47.358340+00:00",
+  "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "SunParitySieveEveryColumn.lean": "5188683c2a48630f9404af78306dc64e8c06b19465007ba6fbcf474be4351529",
+    "SunParitySieveMany.lean": "17d1be5a642305f36dcc5f97a1297663c5307637f3114270aa21f3792fdb567a",
+    "SunParitySieveCount.lean": "0f060037bf4826e3cfa469465ee33113b4afe5ac4d732af40dac2f6c7513b6f0",
+    "SunParitySieveCell.lean": "46dad615f3b69118332ebf5058a68a263de798e4b1d6f390654c0d88a60acfb3"
+  },
+  "original_dependencies": [
+    {
+      "path": "lemmas/SunSieveWindows.lean",
+      "sha256": "cfebf7485fbfb636b3e8b9d2006336b074fa5da8b14c2a64063c14d5277f47c7",
+      "git_blob": "d4e0c251e8e6bee833b93343e5ede42f9a966523",
+      "olean_sha256": "f60f09622c050e6ed45379d485303394b8bb420e70a565f65d6787d82d16c940"
+    },
+    {
+      "path": "lemmas/SunSieveCapacity.lean",
+      "sha256": "7d49930f7253ceb515c1bc24e050e219f45e9063ae7e05737ee663e58908b7b1",
+      "git_blob": "d5a2a454b078aca56f7edc769b929923babef51f",
+      "olean_sha256": "19215d71609f89f046cbb952f32f34618221b4711620bd287cb2ab1780cfbb45"
+    },
+    {
+      "path": "lemmas/SunGlobalOffsetInjection.lean",
+      "sha256": "700a70d8d0f856fac4df390f4e021da4741e6ed84e1b21aeb588ed591439e814",
+      "git_blob": "6ed20806de1fd8fb9180163f104589c9045148ea",
+      "olean_sha256": "df592a249a8ca650052c228c1d2e6b8833193f7cc0082effa902a2a04004ae56"
+    },
+    {
+      "path": "lemmas/PrimitiveOrderStep.lean",
+      "sha256": "457e5cfde00089162b94a52aa3ba079bdf1c108d83757c42b3e5e9270105180c",
+      "git_blob": "fe959b326443952305311bcb8e18db9ff9e98589",
+      "olean_sha256": "281161b2845143daff53a2fae540346be3ba9bee230acf204c8abddedabad5c4"
+    }
+  ],
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M525",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunParitySieveMany.olean",
+        "lemmas/SunParitySieveMany.lean"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.SunParitySieveCell",
+        "lemmas.SunParitySieveCount",
+        "lemmas.SunParitySieveEveryColumn",
+        "lemmas.SunParitySieveMany"
+      ],
+      "exit_code": 0,
+      "output": "replaying lemmas.SunParitySieveMany\nreplaying lemmas.SunParitySieveEveryColumn\nreplaying lemmas.SunParitySieveCount\nreplaying lemmas.SunParitySieveCell\n"
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M525",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunParitySieve.scaled_escape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.scaled_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.count_of_injective_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.parity_six_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.many_at_shape' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.parity_many_of_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunParitySieve.parity_twenty_seven_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "source_blobs": {
+    "SunParitySieveEveryColumn.lean": "8034c865d59e02ea78fcb5815b9ecba42b03e6e8",
+    "SunParitySieveMany.lean": "f130ed0e6daafab47bf25bd18739c84cca2eabe3",
+    "SunParitySieveCount.lean": "cfd74f3439ee47f6d2251f5c50b3e8ff667cfd6f",
+    "SunParitySieveCell.lean": "f7424bccfea611ed001d7f9fcb81f791bae848fd"
+  },
+  "object_sha256": {
+    "SunParitySieveEveryColumn.lean": "6a288621608984ac4bacc9b8c4d8c0584aa375487d7a41a4076da4f113e99a56",
+    "SunParitySieveMany.lean": "2170204f3a0cf34ae321a08e1529c418d7c60909a7399d0e9601b17824029055",
+    "SunParitySieveCount.lean": "b4634658fd288fdba0b27047240ddbf89526a938850ea3da781671af0f3cfdd4",
+    "SunParitySieveCell.lean": "c19ea808d50f8fb45f4907d727a8c17cf04dd38f217d60feb82496cbc8afbdb3"
+  },
+  "audit_source": "prelude\nimport lemmas.SunParitySieveMany\n#print axioms SunParitySieve.scaled_escape\n#print axioms SunParitySieve.two_columns\n#print axioms SunParitySieve.scaled_injective\n#print axioms SunParitySieve.count_of_injective_offsets\n#print axioms SunParitySieve.parity_six_square\n#print axioms SunParitySieve.many_at_shape\n#print axioms SunParitySieve.parity_many_of_injective\n#print axioms SunParitySieve.parity_twenty_seven_square\n",
+  "status": "passed"
+}

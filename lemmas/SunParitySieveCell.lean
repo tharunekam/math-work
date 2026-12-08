@@ -32,7 +32,7 @@ private theorem three_digits (n B : Nat) (hB : B=1 ∨ B=4) :
   simpa [clearsThree,Nat.dvd_iff_mod_eq_zero] using h
 
 
-private theorem scaled_escape (n a start : Nat) (ha : a=1 ∨ a=4) :
+theorem scaled_escape (n a start : Nat) (ha : a=1 ∨ a=4) :
     ∃ i < 42, ∀ pc ∈ primeCaps, (a*9^(start+i))%pc.1 ≠ n%pc.1 := by
   let inv := if a=1 then 1 else 93285349831
   have valid : primeCaps.all (fun pc => decide (1<pc.1) && (a*inv % pc.1 == 1))=true := by

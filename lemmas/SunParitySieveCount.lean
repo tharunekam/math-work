@@ -89,7 +89,7 @@ private theorem mixed_injective {k b b' d d' : Nat}
   exact ⟨(Nat.pow_right_inj (by decide : 1<9)).mp bp,rfl⟩
 
 
-private theorem scaled_injective {k b b' d d' α β : Nat}
+theorem scaled_injective {k b b' d d' α β : Nat}
     (shape : (α=4 ∧ β=4) ∨ (α=4 ∧ β=1) ∨ (α=1 ∧ β=1))
     (hb : k+1≤2*b) (hb' : k+1≤2*b') (hd : d<3^k) (hd' : d'<3^k)
     (h : α*9^b+β*25^d=α*9^b'+β*25^d') : b=b' ∧ d=d' := by

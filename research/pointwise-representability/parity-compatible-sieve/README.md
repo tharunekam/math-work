@@ -1,5 +1,7 @@
 # A fixed-input sieve with residual 1 modulo 4
 
+**Formal verification.** Both counts are now checked at the given input: [6t²](../../../lemmas/SunParitySieveCount.lean) and [27t²](../../../lemmas/SunParitySieveMany.lean). The [final independent receipt](../../../verification/pointwise-representability/parity-twenty-seven.json) checks the original dependency objects and eight public declarations.
+
 Let n>1 with 4∤n. Write the restricted offset as α9ᵇ+β25ᵈ and choose the coefficients below. Each coefficient is the square of an allowed binary factor.
 
 | n modulo 4 | α | β |
