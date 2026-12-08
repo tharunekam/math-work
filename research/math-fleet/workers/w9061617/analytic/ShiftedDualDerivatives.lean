@@ -14,7 +14,7 @@ noncomputable def dualWeight : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ
   | 0, p, q, a, v => v^(-p) * (4+a*v)^(-q)
   | m+1, p, q, a, v => p*dualWeight m (p+1) q a v + a*q*dualWeight m p (q+1) a v
 
-private theorem dualWeight_hasDerivAt (m : ℕ) (p q : ℝ) {a v : ℝ} (ha : 0 ≤ a) (hv : 0<v) :
+theorem dualWeight_hasDerivAt (m : ℕ) (p q : ℝ) {a v : ℝ} (ha : 0 ≤ a) (hv : 0<v) :
     HasDerivAt (dualWeight m p q a) (-dualWeight (m+1) p q a v) v := by
   induction m generalizing p q with
   | zero =>
@@ -63,7 +63,7 @@ theorem shiftedLegendre_iteratedDeriv (m : ℕ) {h v : ℝ} (hh : 0<h) (hv : 0<v
     rw [d.deriv, pow_succ]
     ring
 
-private theorem dualWeight_bounds (m : ℕ) {p q : ℝ} (hp : 0<p) (hq : 0<q) :
+theorem dualWeight_bounds (m : ℕ) {p q : ℝ} (hp : 0<p) (hq : 0<q) :
     ∃ c C : ℝ, 0<c ∧ 0<C ∧ ∀ a v : ℝ, 0 ≤ a → a ≤ 1 → 1/6 ≤ v → v ≤ 1 →
       c ≤ dualWeight m p q a v ∧ dualWeight m p q a v ≤ C := by
   induction m generalizing p q with
