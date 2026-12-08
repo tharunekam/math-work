@@ -1,3 +1,4 @@
+import {compatibleOrdinaryComponents} from "./ordinary-five-component-contacts.mjs";
 import {compatibleCalibratedComponents} from "./calibrated-five-component-lattice.mjs";
 import {paysOrdinaryFive} from "./ordinary-five-weighted-cuts.mjs";
 import {paysCalibratedFive} from "./calibrated-five-weighted-cuts.mjs";
@@ -138,20 +139,20 @@ for(let h=1;h<=4;h++)if(W[h]<7*L&&(reach[h]&R)){
 }
 let impossibleNonmedian=0;
 for(let h=1;h<=4;h++){
- let thin=0,tag=0,freeEdges=0,pairedShapes=0;const bonus=Array.from({length:s},()=>new Int16Array(6));
+ let thin=0,tag=0,freeEdges=0,pairedShapes=0,weighted=0;const bonus=Array.from({length:s},()=>new Int16Array(6));
  for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){const ai=1<<i,aj=1<<j,wi=R&ai?4:triples&ai?3:T2&ai?2:1,wj=R&aj?4:triples&aj?3:T2&aj?2:1;
-  if((marked&ai)&&(marked&aj)){thin++;tag+=3;pairedShapes++;}
-  else if((R&ai)&&(R&aj)){thin+=16;tag+=4;pairedShapes++;bonus[i][dir[i][j]]++;bonus[j][dir[i][j]]++;}
-  else if(((marked&ai)&&(R&aj))||((R&ai)&&(marked&aj))){thin+=2;tag+=3;pairedShapes++;bonus[(R&ai)?i:j][dir[i][j]]++;}
-  else if(marked&ai){thin+=Math.min(2,wj);tag+=wj;}else if(marked&aj){thin+=Math.min(2,wi);tag+=wi;}
-  else if(R&ai){thin+=Math.min(4,2*wj);tag+=wj;bonus[i][dir[i][j]]+=wj;}
-  else if(R&aj){thin+=Math.min(4,2*wi);tag+=wi;bonus[j][dir[i][j]]+=wi;}else{thin+=wi*wj;tag+=wi*wj;freeEdges+=wi*wj;}
+  if((marked&ai)&&(marked&aj)){thin++;tag+=3;pairedShapes++;weighted+=8;}
+  else if((R&ai)&&(R&aj)){thin+=16;tag+=4;pairedShapes++;weighted+=14;bonus[i][dir[i][j]]++;bonus[j][dir[i][j]]++;}
+  else if(((marked&ai)&&(R&aj))||((R&ai)&&(marked&aj))){thin+=2;tag+=3;pairedShapes++;weighted+=10;bonus[(R&ai)?i:j][dir[i][j]]++;}
+  else if(marked&ai){thin+=Math.min(2,wj);tag+=wj;weighted+=3*wj;}else if(marked&aj){thin+=Math.min(2,wi);tag+=wi;weighted+=3*wi;}
+  else if(R&ai){thin+=Math.min(4,2*wj);tag+=wj;weighted+=4*wj;bonus[i][dir[i][j]]+=wj;}
+  else if(R&aj){thin+=Math.min(4,2*wi);tag+=wi;weighted+=4*wi;bonus[j][dir[i][j]]+=wi;}else{thin+=wi*wj;tag+=wi*wj;freeEdges+=wi*wj;weighted+=2*wi*wj;}
  }
  const forceSix=Boolean(reach[h]&R)||Boolean(reach[h]&marked)&&thin<L;
  if(forceSix&&W[h]<6*L)return false;
  if(forceSix&&pairedShapes&&(W[h]<8*L&&freeEdges<L||!(all&~mask)&&W[h]<10*L)){
   for(let m=R;m;m&=m-1)tag+=Math.max(...bonus[31-Math.clz32(m&-m)]);
-  if(tag<2*L)impossibleNonmedian|=1<<h;
+  if(tag<2*L||weighted<6*L)impossibleNonmedian|=1<<h;
  }
 }if(impossibleNonmedian&12)allowed&=~31;if(impossibleNonmedian&18)allowed&=31;if(!allowed)return false;
 
@@ -168,7 +169,7 @@ for(let h=1;h<=4;h++)if(W[h]<6*L&&(reach[h]&marked)){
   else{const w=ti?wj:wi;key=(ti||tj)+(w===2&&delta===0?"2s":String(w));}
   pairs[key]=(pairs[key]||0)+1;
  }
- if((allowed&ordinaryBits)&&!paysOrdinaryFive(pairs,free,L))allowed&=~ordinaryBits;
+ if((allowed&ordinaryBits)&&(!paysOrdinaryFive(pairs,free,L)||!compatibleOrdinaryComponents(U,h,R,marked,near)))allowed&=~ordinaryBits;
  const calibratedBits=frameBits&~ordinaryBits;
  if((allowed&calibratedBits)&&(!paysCalibratedFive(pairs,free,L)||!compatibleCalibratedComponents(U,h,R,marked,near)))allowed&=~calibratedBits;
  if(!allowed)return false;
