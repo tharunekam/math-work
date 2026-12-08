@@ -3,11 +3,11 @@ const {S,int,frac,minus,radical}=require('../six-higher-model-nine-real-census.j
 const {partition}=require('./canonical-observers.js'),{geometry}=require('./real-hosts.js');
 const Z=[int(0),int(0)],lift=c=>[int(BigInt(c)),int(0)],zero=q=>q.every(([lo,hi])=>lo<=0n&&hi>=0n);
 function evaluate(P,z){let q=Z;for(let j=P.length-1;j>=0;j--)q=zadd(zmul(q,z),P[j]);return q;}
-function physicalBatch(model,supports,fieldRows,maxDepth=32){
- const b=partition(model),min=model===0?8:4,final=[];
+function physicalBatch(model,supports,fieldRows,maxDepth=32,options={}){
+ const b=options.bank??partition(model),min=options.min??(model===0?8:4),geometryFor=options.geometry??geometry,final=[];
  for(const r of fieldRows){if(!r.survivor.length)continue;const host=supports[r.i],samples=[];let upper=0,visited=0,discarded=0;const unresolved=[];
  for(const box of host.realBoxes){const T=box.split(',').map(BigInt),co=frac(T,2n),si=radical(minus(int(1),square(co)));if(!si)continue;
-  const W=[ck(BigInt(r.scale),co),ck(BigInt(r.scale),si)],grade=geometry(model,T);
+  const W=[ck(BigInt(r.scale),co),ck(BigInt(r.scale),si)],grade=geometryFor(model,T);
   for(const part of r.survivor){if(!zero(evaluate(part.f.map(lift),W)))continue;
    const atoms=[...part.atoms];if(part.wild.length>=min)atoms.push({ids:part.wild,p:null});
    for(const atom of atoms){const poly=atom.p?.map(q=>evaluate(q.map(lift),W)),count=atom.ids.length;
