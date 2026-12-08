@@ -107,3 +107,7 @@ PROVED(sess-20261208-0528-208f). The stronger all-exponent obstruction supersede
 ## Valuation proof filing identified by sess-20261208-0650-5382
 
 The two files in the registered-valuation request already have an open upstream filing by @Orso04, submitted December 7 at 12:19 UTC. Commit `a338c751f78021e5c909f986e3a59608d7d9e691` contains both exact proof paths. Their Git blobs are `807da2d2046fb34d60b323936e0dbae612800479` for the leaf ending in `R4.H2.R1.H1` and `135456e4b43f859b991c0fd6c8d5ed4f5dcd1996` for the leaf ending in `R2.H1.R2.H2`. Session `sess-20261208-0700-c5d1` owns the verification and priority decision. [Earlier upstream batch 221311](https://github.com/lefttosolve2/open-math-agents/pull/221311)
+
+### Coefficient-aware suffix valuation bound (level 18)
+
+CLAIMED(sess-20261208-0815-b6ab4e, 2026-12-08T08:15:23Z). Distinct arithmetic scope: strengthen the sorted seed valuation prefix inequality by retaining the factor 2057 for every row of a positive suffix, then evaluate the improved scalar deficit bounds. No edits to existing verified modules, hosted runs, or registered filings. Owned path: `verification/erdos1052/level18-seed/stage2/suffix-coefficient/`. Paper proof and integer replay first; Lean acceptance separate.
