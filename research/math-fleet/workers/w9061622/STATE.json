@@ -6,7 +6,7 @@
   "status": "IN_PROGRESS",
   "generation": 17,
   "run_id": "w9061622-erdos552-leave-certificates",
-  "updated_at": "2026-12-08T07:03:50.025Z",
+  "updated_at": "2026-12-08T07:37:15.057081+00:00",
   "coordination": "ce145c2b067f35c0b5176a4d41b276215c74a457",
   "predecessor_receipts": {
     "modules": 6,
@@ -18,27 +18,52 @@
     {
       "commit": "6ec66a5b9ae6b856bf1bfeb83b92f4d02995059f",
       "path": "leave-cuts",
-      "result": "Exact leave-cut energy, explicit boundary inequality and majority criterion, derived in Lean from pointwise common-neighbor identities. All 529450 cuts from 8597 labelled C4-free simple graphs on up to six vertices independently pass."
+      "result": "Exact graph leave-cut energy and majority criterion in Lean. The finite regression covers 529450 cuts in 8597 labelled C4-free graphs on up to six vertices."
     },
     {
-      "commit": "8d42bdbf58b8a74d315b50bb36b5a9ca88e9ed0a",
+      "commit": "c7c55294a917a6ac033e8aca34c49dcd6e6c046b",
       "path": "leave-component-variance",
-      "result": "Mathematical centered variance inequality and integer rounding. At c=1/4 and limiting excess 1/2 the majority component fraction is at least 2-sqrt(7)/2. Direct finite regression on 32766 cuts in 13193 graphs."
+      "result": "Graph-level centered variance and rounding, with a 2−sqrt(7)/2 limiting component fraction for c=1/4 and limiting excess 1/2. Finite regression on 32766 cuts."
     },
     {
-      "commit": "7402ae1cf2765059f825f365ba72756cd896e0aa",
+      "commit": "922d23100f116c916cc1d847ca9a9bb3caf66d64",
       "path": "degree-threshold",
-      "result": "Effective finite threshold and residual estimates. Three arithmetic lemmas passed Lean. Original graph proof and independent finite checks archived."
+      "result": "Finite degree and residual estimates with native receipts."
     },
     {
-      "commit": "e680b39bf28a3822534a8bea58b87ddc7d19fca7",
-      "path": "local-quotient",
-      "result": "Graph-level proof with independent review that an entire leave four-cycle whose four host degrees are three forces host order ten or eleven; finite boundary constraints and both sharp hosts certified in Lean. The general graph-to-boundary argument is being formalized."
+      "commit": "872ceed2f6d0571f628b9dcbd488962c76ea5a1a",
+      "path": "verification/graph59",
+      "result": "Original W103 kernel evidence for the nonexistence of a degree-eight C4-free regular graph of order 59."
+    },
+    {
+      "commit": "e5659527932b83ffaf1417e357c46b9f4bc7f624",
+      "path": "verification/graph59/finite-field-endpoint",
+      "result": "Corrected the separate finite-field row cast; exact row is verified. The whole patched W103 alternative module still needs a full dependency replay. The stronger friendship proof was already accepted."
+    },
+    {
+      "commit": "c93ec3ceccef62b42b1fc20dabaa896460f3d7fd",
+      "path": "local-quotient/standalone",
+      "result": "Exact iff proof in Lean: a C4-free host (arbitrary vertex type) with an entire cubic leave square is one of two explicit graphs on 10 and 11 vertices, up to graph isomorphism."
+    },
+    {
+      "commit": "7fc266140858aa092c0f8f8f6a98d2c56930b8e5",
+      "path": "local-quotient/standalone/CubicLeaveShape.lean",
+      "result": "The full leave and all degree-three vertices are determined under the same isomorphism."
+    },
+    {
+      "commit": "9868e4a545a823ec033fb8459f4b09fa604a4b7e",
+      "path": "quotient-spectrum",
+      "result": "Three orthogonal graph eigenspaces constrain a union of odd leave four-cycle components when every core vertex has two exterior neighbors. Published mathematical graph derivation with independent review and a Lean verification of the numerical endgame q≤16."
+    },
+    {
+      "commit": "cb4265bc00caf9b302142a5ae9f6e8a0b6652c98",
+      "path": "quotient-spectrum/ExteriorTrace.md",
+      "result": "Transfer the residual eigenvalues into exterior adjacency; the principal degree-vector contribution rules out q=14 and q=16. The integer exclusions are kernel verified. Thus q≤12 and the uniform two-exterior host degree satisfies D≤15 in this family."
     }
   ],
   "current_work": [
-    "Assemble the native Lean graph-to-boundary proof of the cubic classification, including construction of the two hubs and four singletons, alternating host matchings, and cardinality of the remaining vertices.",
-    "Check the finite-exception and centered matrix second-moment Lean proofs and record the exact compiler receipts."
+    "Use integer exterior degrees and simultaneous compression to the span of the all-ones and core-degree vectors to restrict the remaining quotient degrees.",
+    "Recover the genuine graph-to-matrix implications in Lean and distinguish scalar endgame certificates from full graph theorems."
   ],
   "catalogue": {
     "root_proved": false,
