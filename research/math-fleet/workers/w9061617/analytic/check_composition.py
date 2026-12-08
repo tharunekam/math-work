@@ -64,6 +64,7 @@ try:
         ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("CoarseLargeLog", 0, ("DiscreteCurvatureTest", "LogWindowPhase"), "Fleet687.ClassicalPairs.coarse_large_log"),
         ("CoarseCanonicalLog", 3, ("CanonicalPhases", "CoarseLargeLog"), "Fleet687.ClassicalPairs.coarse_large_log_in_original_phase"),
+        ("CorrelationCurvature", 4, ("FiniteAIteration", "MixedCurvature"), "Fleet687.ClassicalPairs.correlationRatio_curvature"),
         ("ShiftBoxWeights", 4, ("FiniteAIteration", "ShiftPowerAverage"), "Fleet687.ClassicalPairs.average_terminal_halves"),
         ("FiniteAIteration", 4, ("AveragedCorrelation", "FiniteACorrelation"), "Fleet687.ClassicalPairs.iterate_finite_A"),
         ("MixedCurvature", 0, ("MixedDifferenceMVT", "DiscreteCurvatureTest"), "Fleet687.ClassicalPairs.mixed_correlation_curvature"),
