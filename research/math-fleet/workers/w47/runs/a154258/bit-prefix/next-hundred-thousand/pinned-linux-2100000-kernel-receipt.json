@@ -1,0 +1,2955 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_branch_commit": "4420c2b4ee5ff997e51b1ebce22e0e862f11af4e",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "open_math_agents_checkout": "bcd226ac2a0961b3ed6bb53a76fd9364398260ce",
+  "upstream_statement_blob": "33fca29d443114e8d288877b7fe346463c0fdd16",
+  "status": "passed",
+  "verified_modules": 142,
+  "expected_modules": 142,
+  "statement": "For all natural n between 5 and 2100000 inclusive, the original Sun A154258 odd-prime/Fibonacci representation exists.",
+  "target": "A154258.NextHundredThousand.original_through_2100000",
+  "checker_scope": "Direct local Lean kernel elaboration of each module, with warnings as errors. The global unrestricted conjecture is a separate open question.",
+  "modules": [
+    {
+      "module": "ShiftBits",
+      "start_utc": "2026-12-08T21:30:21.365109+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "ShiftBits.olean",
+        "ShiftBits.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "49f3569533605cad30e994e25704cb78663affd42e6db048dce8ad97e8f16865",
+      "elapsed_seconds": 0.86,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.witness_of_shiftedUnion' depends on axioms: [propext, Quot.sound]\n'A154258.Bits.interval_bits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.Bits.only_factor_bit' depends on axioms: [propext, Quot.sound]\n",
+      "git_blob": "c8430bbd313d118990e91e93f5be92a386904c23",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/ShiftBits.lean"
+    },
+    {
+      "module": "PeriodicMask",
+      "start_utc": "2026-12-08T21:30:22.229342+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "PeriodicMask.olean",
+        "PeriodicMask.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "34aca0c6e30524f20177e41d31deab0a2754042eb1658946cca128ce5a4ee1eb",
+      "elapsed_seconds": 0.37,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.PrimeMask.testBit_mask' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.PrimeMask.testBit_mask_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.PrimeMask.testBit_mask_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "3801549599db98f11ca226a89409fbb7a950c0d8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/PeriodicMask.lean"
+    },
+    {
+      "module": "BitSieveData",
+      "start_utc": "2026-12-08T21:30:22.599768+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "BitSieveData.olean",
+        "BitSieveData.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "43356b0c772f49ba4a977ec24b271b3f6364eade4ffd1f9d18a0ec5e9e435050",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "8e0c455796eb908fbaf2705d3011671bfb120af4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/BitSieveData.lean"
+    },
+    {
+      "module": "BitFactors",
+      "start_utc": "2026-12-08T21:30:22.764953+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "BitFactors.olean",
+        "BitFactors.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "ed84dbe658d70ca6bf064aabf49d5e518276e99f7eb3b5d2332d2705c7a9fceb",
+      "elapsed_seconds": 0.27,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.tested_divisor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.Bits.unit_factor_of_mark' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "ddfb832fe2666561d8e36eebcded82726b27fc17",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/BitFactors.lean"
+    },
+    {
+      "module": "CorePrefix",
+      "start_utc": "2026-12-08T21:30:23.037441+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "CorePrefix.olean",
+        "CorePrefix.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "92b5316e659b0dc11cf437285a51dbeb597cec60bcf082af91bc7fa4c9e4d7cb",
+      "elapsed_seconds": 0.46,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Core.represents_of_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "c76e0f6e2a08ae534fd21958a787f4cc39756ff8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/CorePrefix.lean"
+    },
+    {
+      "module": "GeometricMask",
+      "start_utc": "2026-12-08T21:30:23.492787+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "GeometricMask.olean",
+        "GeometricMask.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "ce57774e408a938e718223e519e66675aed4c85cb342f7c323d3aa7aaf0aaa34",
+      "elapsed_seconds": 0.34,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.PrimeMask.mask_eq_div' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "db95ff2d094d44b328e4b095e67ecf1ea3e83135",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/prime-mask/GeometricMask.lean"
+    },
+    {
+      "module": "DivisorBasis",
+      "start_utc": "2026-12-08T21:30:23.840716+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "DivisorBasis.olean",
+        "DivisorBasis.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "470c8212fa368f0e5d8d8598a658d332137b003caf4df8f8a61c4cbf1fdd6652",
+      "elapsed_seconds": 0.28,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.all_factors_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "05e2c8c173ebf7b4ee075cdb996542b35451f1dd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/DivisorBasis.lean"
+    },
+    {
+      "module": "TwoMBasis",
+      "start_utc": "2026-12-08T21:30:24.170370+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMBasis.olean",
+        "TwoMBasis.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "325d3f4f45462ea27e3a909613baf54ae44f08def3fe4191adb478550c547018",
+      "elapsed_seconds": 0.23,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.join' depends on axioms: [propext]\n",
+      "git_blob": "e457e49718b9803bb171a2288cd306614cc2ca12",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMBasis.lean"
+    },
+    {
+      "module": "TwoMWord00",
+      "start_utc": "2026-12-08T21:30:24.406489+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord00.olean",
+        "TwoMWord00.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "abf9cb823049109e9c3a1750c48779baf3faccf386fb8456ac8b8ab3ed6ba2d4",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "b184a2c5a3d647f948eacafa7792c4a7864fc67a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord00.lean"
+    },
+    {
+      "module": "TwoMWord01",
+      "start_utc": "2026-12-08T21:30:24.580727+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord01.olean",
+        "TwoMWord01.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "dcde1b9695d317bc83470377ac782c9b8f95891396f0cbec7a1ff5752e41c559",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "7a24f01607d0027f19acd70a174d2f68c4c840f2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord01.lean"
+    },
+    {
+      "module": "TwoMWord02",
+      "start_utc": "2026-12-08T21:30:24.747504+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord02.olean",
+        "TwoMWord02.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "3052bdb8bacd0e71c4b2f5790eea0087ef85a5ac328d53f394e51cfd2c082f7e",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "892c23b6fc1935dcc5caf89ff79444dc2029ed86",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord02.lean"
+    },
+    {
+      "module": "TwoMWord03",
+      "start_utc": "2026-12-08T21:30:24.901516+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord03.olean",
+        "TwoMWord03.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d043ffc97ceb62f32644f49f452403491cfe8ad7478c88b9343bfa175add029e",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "71b717ddd28eee17ef2f975abb17726004c172c0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord03.lean"
+    },
+    {
+      "module": "TwoMWord04",
+      "start_utc": "2026-12-08T21:30:25.073079+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord04.olean",
+        "TwoMWord04.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "e8ab526834df152209745789b0bbd44ffadbb102e3d26cba5f14e774e1be5e4f",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "681c012a4567e7287b4f8b746359540967c45ac2",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord04.lean"
+    },
+    {
+      "module": "TwoMWord05",
+      "start_utc": "2026-12-08T21:30:25.204009+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord05.olean",
+        "TwoMWord05.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "e14f75a32b23cf208899fdd054f9d4f5ada18d3cb69c33c7499673c503a301ad",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "b5588610624fc4897d5ff0f8cc23d58ce13192e1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord05.lean"
+    },
+    {
+      "module": "TwoMWord06",
+      "start_utc": "2026-12-08T21:30:25.328269+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord06.olean",
+        "TwoMWord06.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "166b0832b1f9cc621f08a622c9cbcd7d65ec387ebdbd723573583b6261b719da",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "e7e6177d70dc7dc48cf76eac77f6745aa5b542cd",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord06.lean"
+    },
+    {
+      "module": "TwoMWord07",
+      "start_utc": "2026-12-08T21:30:25.489652+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord07.olean",
+        "TwoMWord07.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "9f739a1189f451272a43f8c565695e56bfb4ad787f27c06e4330b45c35430727",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "5c80d58b5ee7cf24d701585fa9c0f8306d275581",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord07.lean"
+    },
+    {
+      "module": "TwoMWord08",
+      "start_utc": "2026-12-08T21:30:25.645452+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord08.olean",
+        "TwoMWord08.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "387f7c1c79a1fa16f4ebf583543bda1f8f2757a6e036327310f2b4f2df8a06ec",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "2d92969d927ff1130f0e35707fd516d2c69397e0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord08.lean"
+    },
+    {
+      "module": "TwoMWord09",
+      "start_utc": "2026-12-08T21:30:25.813325+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord09.olean",
+        "TwoMWord09.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "b50861ce9676eda025ff1a44ee50b5668f2eff5d9fbf6bff5cce0e818108ce5d",
+      "elapsed_seconds": 0.29,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "3eb585ba321118641f5a1fbe84410b6dadd3041c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord09.lean"
+    },
+    {
+      "module": "TwoMWord10",
+      "start_utc": "2026-12-08T21:30:26.106478+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord10.olean",
+        "TwoMWord10.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "44bc65cc765963e560fd4072faa4bd89a78c32d9a6584f34c5b54dba7dbad936",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "2eeebdefc25b73d6448069c8bd90b8ddc794ff4a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord10.lean"
+    },
+    {
+      "module": "TwoMWord11",
+      "start_utc": "2026-12-08T21:30:26.251836+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord11.olean",
+        "TwoMWord11.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "bee15d2e292d70293165b58ffced3d9eebca07667331abea178d623ba2d21705",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "e7326800a03f14d14fd7bdccc864983721685312",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord11.lean"
+    },
+    {
+      "module": "TwoMWord12",
+      "start_utc": "2026-12-08T21:30:26.398220+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord12.olean",
+        "TwoMWord12.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "aa0a44458d4771b79b2cb7bf5a59b30a38a9f149466cf2b16d0ea224999205a5",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "6663f3c78373572a703e5b2ea6c067f85eff7e9f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord12.lean"
+    },
+    {
+      "module": "TwoMWord13",
+      "start_utc": "2026-12-08T21:30:26.542584+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord13.olean",
+        "TwoMWord13.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d7bdc0126db884faa366f4a0953c7cbe84a53c379fab979fda9c55f16d90a042",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "a4120cdf526c673c27a4477b11f8d78e58bf987b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord13.lean"
+    },
+    {
+      "module": "TwoMWord14",
+      "start_utc": "2026-12-08T21:30:26.707173+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord14.olean",
+        "TwoMWord14.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "e273327c69487c3bd7326aad67d67bab726e7dcc5a4e07f8f2ab68f0d4708a22",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "579c661b256c68e9accd3802eb04a600140078db",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord14.lean"
+    },
+    {
+      "module": "TwoMWord15",
+      "start_utc": "2026-12-08T21:30:26.856523+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord15.olean",
+        "TwoMWord15.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "453351eba17296069c7f9eab83e4fd6314de7caa90b59267d6cae588e2b2e894",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "c27cca4a2dd44c45c6f0411d569c484b2a252337",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord15.lean"
+    },
+    {
+      "module": "TwoMWord16",
+      "start_utc": "2026-12-08T21:30:26.977908+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord16.olean",
+        "TwoMWord16.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "be8410f4ecd0ca7f143abb98984acbfc5783789e1b468bb123291cb8ef553b7a",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "9ee27bf7c3fc07a5d36044c8796d27afb8ee2249",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord16.lean"
+    },
+    {
+      "module": "TwoMWord17",
+      "start_utc": "2026-12-08T21:30:27.130334+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord17.olean",
+        "TwoMWord17.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "03ef1997520e5ff5c2116bc47ee1ff65269ff142498fad8041ae32dfd901f713",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "83f66948853c98f2c13ad51ea5ebfc7a8179bfa6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord17.lean"
+    },
+    {
+      "module": "TwoMWord18",
+      "start_utc": "2026-12-08T21:30:27.252333+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord18.olean",
+        "TwoMWord18.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "6af90a07445230985689df6d104c1ddeffc769efaea01ea17a63440ba7a8ca24",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "e41f5d8d9b0c1bd550bd2cca6c8573015e59dbf4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord18.lean"
+    },
+    {
+      "module": "TwoMWord19",
+      "start_utc": "2026-12-08T21:30:27.393690+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord19.olean",
+        "TwoMWord19.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "1537b7e765fe0a9179be0944667de054b7c31c2819109b2991053340648fb89c",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "d5d9de7a737bc0427c992e29c746f7e671248965",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord19.lean"
+    },
+    {
+      "module": "TwoMWord20",
+      "start_utc": "2026-12-08T21:30:27.520383+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord20.olean",
+        "TwoMWord20.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "840eaeff385c0243422db7ac9028d23b7849e4d4ce8ff97650e5c30e3885561a",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "a6d0e636280a14ea8fb6b676af66ef43b7eccd09",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord20.lean"
+    },
+    {
+      "module": "TwoMWord21",
+      "start_utc": "2026-12-08T21:30:27.659753+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord21.olean",
+        "TwoMWord21.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "a59a36f3186765f22bc6ba7f28e120d19ea47b0a6330fe19b835f9fcacbda648",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "74e9ff38da633170810eb4cb2c067c0065962a97",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord21.lean"
+    },
+    {
+      "module": "TwoMWord22",
+      "start_utc": "2026-12-08T21:30:27.788025+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord22.olean",
+        "TwoMWord22.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "e4107f7f370d6540c1996c722e6b1d153567b946005a9bec8da2b81b04067483",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "906d5365cfec3b7466933efe6632418429daba0b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord22.lean"
+    },
+    {
+      "module": "TwoMWord23",
+      "start_utc": "2026-12-08T21:30:27.936135+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord23.olean",
+        "TwoMWord23.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "f807bedd584df068cdbfbcf2a6b93765de7f2ff67f1d998d35026f6afca2572d",
+      "elapsed_seconds": 0.25,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "1740a748b1da2a98b740ba3c1ef6f432148855b1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord23.lean"
+    },
+    {
+      "module": "TwoMWord24",
+      "start_utc": "2026-12-08T21:30:28.188393+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord24.olean",
+        "TwoMWord24.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "bde5658806299b28506f14e37d9df345d5b43a99f3f8bf5b52d8c3ccce1816e2",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "01a859993da1d283052aeaca11f8fa40f3f5ccd3",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord24.lean"
+    },
+    {
+      "module": "TwoMWord25",
+      "start_utc": "2026-12-08T21:30:28.341991+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord25.olean",
+        "TwoMWord25.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "073b5d7329278354fa6e6a7b62e013a74891bd449b8b82e41652b8705d2f6715",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "8c9bc93f24845940f40826248c8ae6bd5ba9e893",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord25.lean"
+    },
+    {
+      "module": "TwoMWord26",
+      "start_utc": "2026-12-08T21:30:28.505791+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord26.olean",
+        "TwoMWord26.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "e45cc18816368755d6e55b4451c17ebd391e6741f1e49ba1bf663cbf6cbc2358",
+      "elapsed_seconds": 0.21,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "90bac6f36dc233ec069bf07f7d5c9480a3e552ce",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord26.lean"
+    },
+    {
+      "module": "TwoMWord27",
+      "start_utc": "2026-12-08T21:30:28.730544+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord27.olean",
+        "TwoMWord27.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "9f5ada24d857a0d5eb32bca858077fb5551c877c6d8ffda6c0c9e69f2da3386e",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "d8a179145a0d6d4129c30aa973c9a0157b7d4005",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord27.lean"
+    },
+    {
+      "module": "TwoMWord28",
+      "start_utc": "2026-12-08T21:30:28.870911+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord28.olean",
+        "TwoMWord28.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "5dccb6dcc254f7a6fa7ff49174972c5bc956cc039b75c9b6454b6e6d56c4acc2",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "dfcc8d7c6ffa4802f6409219c36f9cae1591b2f0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord28.lean"
+    },
+    {
+      "module": "TwoMWord29",
+      "start_utc": "2026-12-08T21:30:28.994865+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord29.olean",
+        "TwoMWord29.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "7d8212ae54f2a9d82793d3199d994bd4f44be56c3f5f46526423f27369dfd613",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "de5693ba12ddb0f8a8e592e15be136903340cf30",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord29.lean"
+    },
+    {
+      "module": "TwoMWord30",
+      "start_utc": "2026-12-08T21:30:29.120149+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMWord30.olean",
+        "TwoMWord30.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "4803599df15cd14d8cf3e1bd2f43a359c871260c354f8b3fd3dfc837fcea6482",
+      "elapsed_seconds": 0.1,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "6c6a6a5d0f4cb99d0e44132a521bf55fc27df5ee",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMWord30.lean"
+    },
+    {
+      "module": "TwoMillionWords",
+      "start_utc": "2026-12-08T21:30:29.221244+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMillionWords.olean",
+        "TwoMillionWords.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "a7e016f750dde85c1a44438f00fcc9ef559f4d5d27e2cd9d57a1128eb3a3fcd7",
+      "elapsed_seconds": 0.34,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "5aab52151d6c8910a2daeb8a926253751919fe06",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMillionWords.lean"
+    },
+    {
+      "module": "TwoMTrial00",
+      "start_utc": "2026-12-08T21:30:29.559258+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial00.olean",
+        "TwoMTrial00.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "3f5b888d0f3635d66564d4cbfa1171f360b98c6667f1f5b5144c383cf07851a8",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified0' depends on axioms: [propext]\n",
+      "git_blob": "e3d74f1482c46e4a9758823ef08cce0d662503d0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial00.lean"
+    },
+    {
+      "module": "TwoMTrial01",
+      "start_utc": "2026-12-08T21:30:29.694436+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial01.olean",
+        "TwoMTrial01.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "de54d28cf413c4f1a2055059011accbf9b21aac5bbbf328a1cbcc1a87c0041d3",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified1' depends on axioms: [propext]\n",
+      "git_blob": "cc03e3d62378d429a3266f43a4444206c9b9f14d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial01.lean"
+    },
+    {
+      "module": "TwoMTrial02",
+      "start_utc": "2026-12-08T21:30:29.841072+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial02.olean",
+        "TwoMTrial02.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "999fd741189919bb63b235c93a987b0009b1efe6fa6cd3796715be020e6c0223",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified2' depends on axioms: [propext]\n",
+      "git_blob": "8b8e5b7963db0165702a05d1836e89766f96d895",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial02.lean"
+    },
+    {
+      "module": "TwoMTrial03",
+      "start_utc": "2026-12-08T21:30:30.000503+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial03.olean",
+        "TwoMTrial03.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "040d7325bbbab748a3af2f7579a6b56856001a70c8009f8e864b7a3c30a74962",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified3' depends on axioms: [propext]\n",
+      "git_blob": "92c88dd42207b6fdcccffc9d9e07ceace13bd0cc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial03.lean"
+    },
+    {
+      "module": "TwoMTrial04",
+      "start_utc": "2026-12-08T21:30:30.119891+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial04.olean",
+        "TwoMTrial04.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "43ffd9a167f534ab2be3f64df2da8f7259e56cd06c0c747b58cfce7d4271ae38",
+      "elapsed_seconds": 0.26,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified4' depends on axioms: [propext]\n",
+      "git_blob": "41db2179694008cd637e1d3bee736d3673d69eb0",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial04.lean"
+    },
+    {
+      "module": "TwoMTrial05",
+      "start_utc": "2026-12-08T21:30:30.384133+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial05.olean",
+        "TwoMTrial05.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "516cbb05528e6ec4eb9f911e4b1ca1103da92465ff86c5760c9b5e50ea976e3f",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified5' depends on axioms: [propext]\n",
+      "git_blob": "900d3bf047769d3d9be5258ca9da233651f67bd4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial05.lean"
+    },
+    {
+      "module": "TwoMTrial06",
+      "start_utc": "2026-12-08T21:30:30.553371+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial06.olean",
+        "TwoMTrial06.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "a4a25ed89160f7d086a3624b43fb3d18e45d40af307381809252f6f56a9ce9a7",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified6' depends on axioms: [propext]\n",
+      "git_blob": "1f441daa6187d7781ae78686b6ef4fec1a464778",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial06.lean"
+    },
+    {
+      "module": "TwoMTrial07",
+      "start_utc": "2026-12-08T21:30:30.693553+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial07.olean",
+        "TwoMTrial07.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "421c9660ec65bee387e9e144c8df48ab4315cf06765fd177ebac4b4cad46c9ab",
+      "elapsed_seconds": 0.11,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified7' depends on axioms: [propext]\n",
+      "git_blob": "01470b88c2483df1be47a24ab0fc8ee4843e8991",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial07.lean"
+    },
+    {
+      "module": "TwoMTrial08",
+      "start_utc": "2026-12-08T21:30:30.806516+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial08.olean",
+        "TwoMTrial08.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "448e8ba4aebcba5be6619bb2facecce2205bd11b625a6d63f7f6c5bad81c7fb3",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified8' depends on axioms: [propext]\n",
+      "git_blob": "76ca5b4fa7000821474838051e43c5a14a54d7df",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial08.lean"
+    },
+    {
+      "module": "TwoMTrial09",
+      "start_utc": "2026-12-08T21:30:30.959988+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial09.olean",
+        "TwoMTrial09.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "96820dc16713c4841ec36aa439d31fd993c99c4f03d587120ee76802b297b56f",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified9' depends on axioms: [propext]\n",
+      "git_blob": "bacd0fbac142c4442a04462dbbf34edfc23e515c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial09.lean"
+    },
+    {
+      "module": "TwoMTrial10",
+      "start_utc": "2026-12-08T21:30:31.110161+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial10.olean",
+        "TwoMTrial10.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "0be730711b435839e570975cad729e11b58e94e373a9d8053d815cecd21ef0c7",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified10' depends on axioms: [propext]\n",
+      "git_blob": "cadf68a502b6250bfee1f87ea0bc33ce284135db",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial10.lean"
+    },
+    {
+      "module": "TwoMTrial11",
+      "start_utc": "2026-12-08T21:30:31.279346+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial11.olean",
+        "TwoMTrial11.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "e079865fc2a35341d6728673571d85edc1a3a80f71d93148716c95913cd59a79",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified11' depends on axioms: [propext]\n",
+      "git_blob": "0278550a03b7cef7c5ff49047ea6074873e555ac",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial11.lean"
+    },
+    {
+      "module": "TwoMTrial12",
+      "start_utc": "2026-12-08T21:30:31.431087+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial12.olean",
+        "TwoMTrial12.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "09d087dcc769d8b8903ad20a1bf1814e18800d8e2b346097f3b3c952061e9853",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified12' depends on axioms: [propext]\n",
+      "git_blob": "b884fc69a774a8e2fa93c8729f54bf4376959d39",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial12.lean"
+    },
+    {
+      "module": "TwoMTrial13",
+      "start_utc": "2026-12-08T21:30:31.578315+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial13.olean",
+        "TwoMTrial13.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "3842a56f3d855ccece3266ab6885d9c817a477c9a8ad44636c19bf1800ce29d5",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified13' depends on axioms: [propext]\n",
+      "git_blob": "30507ba563215c817d41d4b048bcc2bda39c9984",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial13.lean"
+    },
+    {
+      "module": "TwoMTrial14",
+      "start_utc": "2026-12-08T21:30:31.737188+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial14.olean",
+        "TwoMTrial14.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "f66574f4a44654d1e006b9ddd6f059c410f86ac0ad23aaee93441ee45164e891",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified14' depends on axioms: [propext]\n",
+      "git_blob": "844a140140538a7e3fbe4a3eba933165b8bb71b4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial14.lean"
+    },
+    {
+      "module": "TwoMTrial15",
+      "start_utc": "2026-12-08T21:30:31.867862+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial15.olean",
+        "TwoMTrial15.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "6cea99b8330d69d9f13ebacab85e531841fc3a9cfe34b3339c2e4b836f97e824",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified15' depends on axioms: [propext]\n",
+      "git_blob": "890577171a956577e461b813179378fd3ea130be",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial15.lean"
+    },
+    {
+      "module": "TwoMTrial16",
+      "start_utc": "2026-12-08T21:30:31.999503+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial16.olean",
+        "TwoMTrial16.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "df88f1f4dff5bf421a5fb119658e7f7be13aa9e1140fd37405657f78a578b8ba",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified16' depends on axioms: [propext]\n",
+      "git_blob": "b1385e4301a5326e009bddbd7dea217fed34a9f6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial16.lean"
+    },
+    {
+      "module": "TwoMTrial17",
+      "start_utc": "2026-12-08T21:30:32.132111+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial17.olean",
+        "TwoMTrial17.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "7c36999c09a534edf715018f219d6a3d2e636e96243d37c22bee2b25f1c53293",
+      "elapsed_seconds": 0.22,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified17' depends on axioms: [propext]\n",
+      "git_blob": "b2e0b3ada532b616f9b03b8fcbb75efbbe3cb4ed",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial17.lean"
+    },
+    {
+      "module": "TwoMTrial18",
+      "start_utc": "2026-12-08T21:30:32.350281+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial18.olean",
+        "TwoMTrial18.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "50828422db897cec0caff695d81e3e429f3d800ac676e3d39c8d9dfe06b16c86",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified18' depends on axioms: [propext]\n",
+      "git_blob": "3ecbb57665eda7445b523167489b1ff757f02e59",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial18.lean"
+    },
+    {
+      "module": "TwoMTrial19",
+      "start_utc": "2026-12-08T21:30:32.494387+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial19.olean",
+        "TwoMTrial19.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "5827521ed1cf76e72491ec49ed80123a47943453dea23a61867c537d634fbafb",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified19' depends on axioms: [propext]\n",
+      "git_blob": "8abde1a23175d680d456f99be097f69c086d19ac",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial19.lean"
+    },
+    {
+      "module": "TwoMTrial20",
+      "start_utc": "2026-12-08T21:30:32.636480+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial20.olean",
+        "TwoMTrial20.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "b2b7b5e5aab432c3a3f0b3c8dbca90c87fc664561e3024d781e1edbf107df1fd",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified20' depends on axioms: [propext]\n",
+      "git_blob": "ec10162711f34bd1690ce440485aede7b45c9713",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial20.lean"
+    },
+    {
+      "module": "TwoMTrial21",
+      "start_utc": "2026-12-08T21:30:32.767938+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial21.olean",
+        "TwoMTrial21.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "2f0111d51065ca2fcf6dd2dd467fc46bd01b204bf88a7e16c4e8be5f19ad4470",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified21' depends on axioms: [propext]\n",
+      "git_blob": "a4d34a41e57c630c6b9fad3ff9341650dfc3bdfe",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial21.lean"
+    },
+    {
+      "module": "TwoMTrial22",
+      "start_utc": "2026-12-08T21:30:32.892838+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial22.olean",
+        "TwoMTrial22.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "5872a4c3fc536b7d874023d27daa68949c12d7c77c9b1622d83ca6c3c6d01a71",
+      "elapsed_seconds": 0.11,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified22' depends on axioms: [propext]\n",
+      "git_blob": "df05d3967e752000db5af7e916ebfe2dc7b08757",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial22.lean"
+    },
+    {
+      "module": "TwoMTrial23",
+      "start_utc": "2026-12-08T21:30:33.007970+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial23.olean",
+        "TwoMTrial23.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "0527231a2d255780171679db4e96a3e052973462753e38dacaa18ce2ed023183",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified23' depends on axioms: [propext]\n",
+      "git_blob": "a18505e71fdbde211e6e5819eb5ea940f4126259",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial23.lean"
+    },
+    {
+      "module": "TwoMTrial24",
+      "start_utc": "2026-12-08T21:30:33.123427+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial24.olean",
+        "TwoMTrial24.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "beb5ddd0dfefd1ee568992691730a93ba7c045c7ae15871b2bc5b8564f532585",
+      "elapsed_seconds": 0.11,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified24' depends on axioms: [propext]\n",
+      "git_blob": "18b99fd2e8ef01c627f07293409b0f28a7b81d7b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial24.lean"
+    },
+    {
+      "module": "TwoMTrial25",
+      "start_utc": "2026-12-08T21:30:33.238646+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial25.olean",
+        "TwoMTrial25.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d7bef0647f8fc2bb72f1a89ae6006ae80b4e5b284654d0aeb4be2e5b55763595",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified25' depends on axioms: [propext]\n",
+      "git_blob": "ded7cbdbc05bf220b7859c0ec2b1eab38d812329",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial25.lean"
+    },
+    {
+      "module": "TwoMTrial26",
+      "start_utc": "2026-12-08T21:30:33.376273+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial26.olean",
+        "TwoMTrial26.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "7a3e2c9f404657c8c218b8bd6cb516957e0762d1a0ff1998834a6af8061b1db0",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified26' depends on axioms: [propext]\n",
+      "git_blob": "50bc9f592171d75a18ad62b7aeb85af3d21d8850",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial26.lean"
+    },
+    {
+      "module": "TwoMTrial27",
+      "start_utc": "2026-12-08T21:30:33.503013+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMTrial27.olean",
+        "TwoMTrial27.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "bfe2cd8851bd45e2c6803fd4d1f770297ba1871c074d25d468daa76b22dc9597",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.verified27' depends on axioms: [propext]\n",
+      "git_blob": "8d53144c8a52d1439003ab452b409cd939f2fc6c",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMTrial27.lean"
+    },
+    {
+      "module": "TwoMAggregate",
+      "start_utc": "2026-12-08T21:30:33.621246+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMAggregate.olean",
+        "TwoMAggregate.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "db9f9b25ebdcf3cf713c78ee5af5b14e7a4f3a176a5b417496fd48eb758236c5",
+      "elapsed_seconds": 0.18,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.tests' depends on axioms: [propext]\n",
+      "git_blob": "e2d13d517b0dc22444fae542812089d3e646af4f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMAggregate.lean"
+    },
+    {
+      "module": "TwoMRange00",
+      "start_utc": "2026-12-08T21:30:33.797036+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange00.olean",
+        "TwoMRange00.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "56099e3c6a951399b94dee222957fbf893b04b84ff1387f9ef76198278c6971a",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit0' depends on axioms: [propext]\n",
+      "git_blob": "46767bb1718e9243bf28162c5098f95aec9e1b30",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange00.lean"
+    },
+    {
+      "module": "TwoMRange01",
+      "start_utc": "2026-12-08T21:30:33.917389+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange01.olean",
+        "TwoMRange01.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "96adbe957d1e00425c196e8cadc9de0cc1d8355eed9ecf1e066d0adf5241ee09",
+      "elapsed_seconds": 0.11,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit1' depends on axioms: [propext]\n",
+      "git_blob": "d686fff5d552d3c8d1245c505d013191dc1aacb1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange01.lean"
+    },
+    {
+      "module": "TwoMRange02",
+      "start_utc": "2026-12-08T21:30:34.030805+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange02.olean",
+        "TwoMRange02.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "ebfa5dd5279915b00ff094651ca09f8cd3dbb33420b0d0cd18ed1158dd96630b",
+      "elapsed_seconds": 0.11,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit2' depends on axioms: [propext]\n",
+      "git_blob": "609a15c107e9df10397ca4de86e495fb6667557f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange02.lean"
+    },
+    {
+      "module": "TwoMRange03",
+      "start_utc": "2026-12-08T21:30:34.138744+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange03.olean",
+        "TwoMRange03.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "a6d4f1ab6a0cbf7a388b6d1b1f977bb3aadce1af38a6859107a6959bc79a5a51",
+      "elapsed_seconds": 0.12,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit3' depends on axioms: [propext]\n",
+      "git_blob": "831c1f0ecec8e42282fbd9fac01f466a2787e382",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange03.lean"
+    },
+    {
+      "module": "TwoMRange04",
+      "start_utc": "2026-12-08T21:30:34.254472+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange04.olean",
+        "TwoMRange04.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "b682b4ce971829bff9d9dbe297083cedb920f63ad936f7599d0c524e38d97387",
+      "elapsed_seconds": 0.34,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit4' depends on axioms: [propext]\n",
+      "git_blob": "a6cc8d52aa6df926b1eb324479f8dee4f7379b53",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange04.lean"
+    },
+    {
+      "module": "TwoMRange05",
+      "start_utc": "2026-12-08T21:30:34.595587+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange05.olean",
+        "TwoMRange05.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "dffbd86cbdc291406939de0e9dcd5b3ac7852b6989a93b91ae47ce1c1529326d",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit5' depends on axioms: [propext]\n",
+      "git_blob": "04e33a600213485c05c942b30cbbca0f99f85e97",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange05.lean"
+    },
+    {
+      "module": "TwoMRange06",
+      "start_utc": "2026-12-08T21:30:34.747767+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange06.olean",
+        "TwoMRange06.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "4d83f0349cb9747b52a10418d328879e54bd0784d2c5dd3edf7aef3cae82d814",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit6' depends on axioms: [propext]\n",
+      "git_blob": "0f9f83c3751db12817038150b26fb7cd1c719ecf",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange06.lean"
+    },
+    {
+      "module": "TwoMRange07",
+      "start_utc": "2026-12-08T21:30:34.914373+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange07.olean",
+        "TwoMRange07.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "3619add7f07e389a1828b8feefd780650322a72b97014105090c7b88fb28a2bc",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit7' depends on axioms: [propext]\n",
+      "git_blob": "291e24532dfbc411dd9955f016b82ba1e6cd8439",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange07.lean"
+    },
+    {
+      "module": "TwoMRange08",
+      "start_utc": "2026-12-08T21:30:35.082322+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange08.olean",
+        "TwoMRange08.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "5f9185913b346d24403af6fcd18ec10ffc8f27afcafbbf112cf27cd22f7ed136",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit8' depends on axioms: [propext]\n",
+      "git_blob": "d3134b7b1ef8a3baf84ce5af18623fffa5031fd4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange08.lean"
+    },
+    {
+      "module": "TwoMRange09",
+      "start_utc": "2026-12-08T21:30:35.242485+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange09.olean",
+        "TwoMRange09.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "21afe750276b72ddeaa1489e161dbe737498ec4e70f5204082f96c3f529f1cd6",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit9' depends on axioms: [propext]\n",
+      "git_blob": "b19b7bdde10ee4ea703bd6c3d5cf490a1f862be1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange09.lean"
+    },
+    {
+      "module": "TwoMRange10",
+      "start_utc": "2026-12-08T21:30:35.372198+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange10.olean",
+        "TwoMRange10.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "5028736cfc7a6388e30132d29ed6515c0a63e38be560f829ff930e0abb750eb2",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit10' depends on axioms: [propext]\n",
+      "git_blob": "498f4d77dc5bd0fcba51151ca5b6ae0b29c2050d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange10.lean"
+    },
+    {
+      "module": "TwoMRange11",
+      "start_utc": "2026-12-08T21:30:35.514634+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange11.olean",
+        "TwoMRange11.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "37a293079ed34ae380341835d5f2b47dbfd929b92b5fd2361749b83ad65075b9",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit11' depends on axioms: [propext]\n",
+      "git_blob": "57d22866963f971f737c1c28e74d6560bd7ea981",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange11.lean"
+    },
+    {
+      "module": "TwoMRange12",
+      "start_utc": "2026-12-08T21:30:35.663562+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange12.olean",
+        "TwoMRange12.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "40ec330ff2d28a633fdd583ae2da197679c4cbd2c05c7b8f3d8d5a53d7907576",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit12' depends on axioms: [propext]\n",
+      "git_blob": "01cefd3c3409ed7dbcb371d373d0595364fa40e1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange12.lean"
+    },
+    {
+      "module": "TwoMRange13",
+      "start_utc": "2026-12-08T21:30:35.794766+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange13.olean",
+        "TwoMRange13.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d78d760255c21a732ea6e514e8d971a48c3322710485f0f1b69cb3f90a9dd826",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit13' depends on axioms: [propext]\n",
+      "git_blob": "a380fd6ab71197e1173694043044112017df1c55",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange13.lean"
+    },
+    {
+      "module": "TwoMRange14",
+      "start_utc": "2026-12-08T21:30:35.929265+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange14.olean",
+        "TwoMRange14.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "756ea155240aa7aa6d20c87024fe952749041b913b0fd694ecb4e6733eee2202",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit14' depends on axioms: [propext]\n",
+      "git_blob": "d6ab3974bf1ffd33618aad489d2bd511ba9d7635",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange14.lean"
+    },
+    {
+      "module": "TwoMRange15",
+      "start_utc": "2026-12-08T21:30:36.084588+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange15.olean",
+        "TwoMRange15.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "18ef056046d828e68a93d83170fbce1a31d81ba0fd5a5477a45d692f5c7f44b8",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit15' depends on axioms: [propext]\n",
+      "git_blob": "6f9a22b2844ae74bf029b522fbf78d475e12e683",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange15.lean"
+    },
+    {
+      "module": "TwoMRange16",
+      "start_utc": "2026-12-08T21:30:36.230335+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange16.olean",
+        "TwoMRange16.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "09af23bf9063f6bfd10fa7955bdf5e51af05ed5efcfbd974760700e41b731c24",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit16' depends on axioms: [propext]\n",
+      "git_blob": "9badf9b8a2ff6ac4ae448c0f32ae0f3d3bfe6a8b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange16.lean"
+    },
+    {
+      "module": "TwoMRange17",
+      "start_utc": "2026-12-08T21:30:36.360418+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange17.olean",
+        "TwoMRange17.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "6243cc023aada9bde8da9f1e24941ad75eaea64664819faee935701bb3d2b09f",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit17' depends on axioms: [propext]\n",
+      "git_blob": "f2681d39fcc5ada209c1bf06f3bb65451e052702",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange17.lean"
+    },
+    {
+      "module": "TwoMRange18",
+      "start_utc": "2026-12-08T21:30:36.495299+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange18.olean",
+        "TwoMRange18.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "f8b8611667292bd4816550662c5e60774b37dbf300deec11431c03e7f66363ac",
+      "elapsed_seconds": 0.33,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit18' depends on axioms: [propext]\n",
+      "git_blob": "ebe34a846209ea8147b4587fddbdca5028328bab",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange18.lean"
+    },
+    {
+      "module": "TwoMRange19",
+      "start_utc": "2026-12-08T21:30:36.826435+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange19.olean",
+        "TwoMRange19.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "cfcc8967ccbd2043eb44bd4a58a149029e9860edb8e9334dab6e1b5a6f8e6243",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit19' depends on axioms: [propext]\n",
+      "git_blob": "88816f61dfecae0b858ee966863b4c8c468b8e8f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange19.lean"
+    },
+    {
+      "module": "TwoMRange20",
+      "start_utc": "2026-12-08T21:30:36.965636+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange20.olean",
+        "TwoMRange20.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "142a8a8af5eb2c5e694bd9f1ae5f838770d24dfecdd0da44648688fb74a72137",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit20' depends on axioms: [propext]\n",
+      "git_blob": "cec404e30553a86019da6a77552ab4f7166da723",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange20.lean"
+    },
+    {
+      "module": "TwoMRange21",
+      "start_utc": "2026-12-08T21:30:37.120769+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange21.olean",
+        "TwoMRange21.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "bf7ec4ae543a72d18c51884f210a91026b4e8fb1a072a63a97bec83220b9cf14",
+      "elapsed_seconds": 0.13,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit21' depends on axioms: [propext]\n",
+      "git_blob": "98f853d188408b71bd0b925fb97630b9b83ed648",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange21.lean"
+    },
+    {
+      "module": "TwoMRange22",
+      "start_utc": "2026-12-08T21:30:37.255319+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange22.olean",
+        "TwoMRange22.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d94fac2da8bfabb8cb61352ae8a78b66b71cab3573c4a6b6a7477aea495332d7",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit22' depends on axioms: [propext]\n",
+      "git_blob": "f4497b9be7669aa3df5a51e0c47cdb8184817d5f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange22.lean"
+    },
+    {
+      "module": "TwoMRange23",
+      "start_utc": "2026-12-08T21:30:37.391806+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange23.olean",
+        "TwoMRange23.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "8231296fa74d1511369a6df98fc30972d5229a4f3b259c4efe481feefde4181f",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit23' depends on axioms: [propext]\n",
+      "git_blob": "2594612ae49b5456c06f86c86a52e18f3850dfd1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange23.lean"
+    },
+    {
+      "module": "TwoMRange24",
+      "start_utc": "2026-12-08T21:30:37.539491+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange24.olean",
+        "TwoMRange24.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "22bbb785aaf7688fc503c036f9b352c5567095f73fd02dfd7f7be31671209c3f",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit24' depends on axioms: [propext]\n",
+      "git_blob": "c414d82e582af216dece694e348b548188d3f3c6",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange24.lean"
+    },
+    {
+      "module": "TwoMRange25",
+      "start_utc": "2026-12-08T21:30:37.698653+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange25.olean",
+        "TwoMRange25.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "8ccf9b4cd137c66f44b78d10e5e0c57518646b5ffca0bb1627d777abe092ae12",
+      "elapsed_seconds": 0.18,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit25' depends on axioms: [propext]\n",
+      "git_blob": "836410d8442b9725597640bc66fdf587c364ea43",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange25.lean"
+    },
+    {
+      "module": "TwoMRange26",
+      "start_utc": "2026-12-08T21:30:37.880650+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange26.olean",
+        "TwoMRange26.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "0826fe3ef6faa230d168aa17ab437058adb423ac320f89b33471d97813add6c9",
+      "elapsed_seconds": 0.18,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit26' depends on axioms: [propext]\n",
+      "git_blob": "0132ac7b2591c7a8d2e23d3c88f3d7d7b2b90710",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange26.lean"
+    },
+    {
+      "module": "TwoMRange27",
+      "start_utc": "2026-12-08T21:30:38.063963+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange27.olean",
+        "TwoMRange27.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "65691dab993e8d13417176f7297bffc3ba48480679a2223c31dd2154ec976d1e",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit27' depends on axioms: [propext]\n",
+      "git_blob": "e5941be9ae0e4b1ea4d5437a5df8baf32d83545f",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange27.lean"
+    },
+    {
+      "module": "TwoMRange28",
+      "start_utc": "2026-12-08T21:30:38.221746+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange28.olean",
+        "TwoMRange28.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "884b594f60f39aeffb46b79073013936cf3668cf748a30a7811b95a2e20415b2",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit28' depends on axioms: [propext]\n",
+      "git_blob": "fb8aedb2cfa9b307c12b85eacd24d8b8eb593c10",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange28.lean"
+    },
+    {
+      "module": "TwoMRange29",
+      "start_utc": "2026-12-08T21:30:38.363593+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange29.olean",
+        "TwoMRange29.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "5338d1348b8757dde6428bd5939904f4fcbbc83fbdef4cff06c8dc605d28e42e",
+      "elapsed_seconds": 0.18,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit29' depends on axioms: [propext]\n",
+      "git_blob": "3ad2d0ffba82cb72257d2c1311dd22ff04ede816",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange29.lean"
+    },
+    {
+      "module": "TwoMRange30",
+      "start_utc": "2026-12-08T21:30:38.539733+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange30.olean",
+        "TwoMRange30.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "0136b0ef0250f116e6b709868b3d88fac8b3d713f507c8ae46c5ce068132e400",
+      "elapsed_seconds": 0.19,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit30' depends on axioms: [propext]\n",
+      "git_blob": "6a67c9124d2b91d4b4e3c795af5d3d4a7daf815a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange30.lean"
+    },
+    {
+      "module": "TwoMRange31",
+      "start_utc": "2026-12-08T21:30:38.743908+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange31.olean",
+        "TwoMRange31.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "f1fe3ccec652b578d7cfef4615ce8bf609a364c4c9fdd0ccda742ad36b5de81f",
+      "elapsed_seconds": 0.23,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit31' depends on axioms: [propext]\n",
+      "git_blob": "f5349d86a873a8c2fde611eb33e017af811c7852",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange31.lean"
+    },
+    {
+      "module": "TwoMRange32",
+      "start_utc": "2026-12-08T21:30:38.977465+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange32.olean",
+        "TwoMRange32.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "b2be39858aaf6cc13f7d57d1ff8440da6d91584f014c2bf82c6e2be045633d74",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit32' depends on axioms: [propext]\n",
+      "git_blob": "11051cc276b8d8dc978fc02e33f40532f3228660",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange32.lean"
+    },
+    {
+      "module": "TwoMRange33",
+      "start_utc": "2026-12-08T21:30:39.145323+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange33.olean",
+        "TwoMRange33.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "386be8f49a2f94d80b532cd96d1ee8a5e20d46ac4d949c5415d8e850431dee42",
+      "elapsed_seconds": 0.17,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit33' depends on axioms: [propext]\n",
+      "git_blob": "751800b62b2aeea9bde08c70584a84d8a1c09195",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange33.lean"
+    },
+    {
+      "module": "TwoMRange34",
+      "start_utc": "2026-12-08T21:30:39.314593+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange34.olean",
+        "TwoMRange34.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "2fbaf4ec14f81a2b8f343ebcd4ffae3cc75d26f951324d63235195112ed057a8",
+      "elapsed_seconds": 0.22,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit34' depends on axioms: [propext]\n",
+      "git_blob": "1e269a5a1dd44ef4aac24e23ae351086c319e7da",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange34.lean"
+    },
+    {
+      "module": "TwoMRange35",
+      "start_utc": "2026-12-08T21:30:39.532378+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange35.olean",
+        "TwoMRange35.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "4f4efe58ddca86d6c02247562509cafa062bd9eac91686260f95175f3e40dffc",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit35' depends on axioms: [propext]\n",
+      "git_blob": "1c557d3eb12ca773fc835b266b02a9e791068336",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange35.lean"
+    },
+    {
+      "module": "TwoMRange36",
+      "start_utc": "2026-12-08T21:30:39.685258+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange36.olean",
+        "TwoMRange36.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "9e908672db7cb2da1ed79636beba5cae0a728a8073eea6559d644966983569b9",
+      "elapsed_seconds": 0.21,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit36' depends on axioms: [propext]\n",
+      "git_blob": "bc6f73016520f9edd5dfd5c0746512adbb71ac24",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange36.lean"
+    },
+    {
+      "module": "TwoMRange37",
+      "start_utc": "2026-12-08T21:30:39.894517+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange37.olean",
+        "TwoMRange37.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "bd223c3b4d15c14563d8768e441f2c4da41a862f6267888335c07af5c79d80c7",
+      "elapsed_seconds": 0.18,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit37' depends on axioms: [propext]\n",
+      "git_blob": "443052a758a491375fe236f0ce0b4a217961807b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange37.lean"
+    },
+    {
+      "module": "TwoMRange38",
+      "start_utc": "2026-12-08T21:30:40.073257+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange38.olean",
+        "TwoMRange38.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "940e35b729ee14e5e0b9e652cad55e19252bc5a2e911a8a320a941b0f33ecb4e",
+      "elapsed_seconds": 0.21,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit38' depends on axioms: [propext]\n",
+      "git_blob": "8d37aad98fb95c9724e0b7280e03d1e660e98e9d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange38.lean"
+    },
+    {
+      "module": "TwoMRange39",
+      "start_utc": "2026-12-08T21:30:40.280844+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange39.olean",
+        "TwoMRange39.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "781e30b4f37446b53bced1fd1c235dec0f6bc6f834c1724a468255b66051de61",
+      "elapsed_seconds": 0.19,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit39' depends on axioms: [propext]\n",
+      "git_blob": "b949b32d247a4251445b8f1eb5d6f8db0e71611b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange39.lean"
+    },
+    {
+      "module": "TwoMRange40",
+      "start_utc": "2026-12-08T21:30:40.473629+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange40.olean",
+        "TwoMRange40.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "247d765358f2b2be2bdf80cfb97e19138b2146d90e904ea2d07a54169acbe498",
+      "elapsed_seconds": 0.26,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit40' depends on axioms: [propext]\n",
+      "git_blob": "e081760c79fbbba680a778747439c92e0a4430fc",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange40.lean"
+    },
+    {
+      "module": "TwoMRange41",
+      "start_utc": "2026-12-08T21:30:40.734947+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange41.olean",
+        "TwoMRange41.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d311f71c2b3cbe54a5a9da8b9af38edbb2781ef73b57b4ad5f20c149b35975c0",
+      "elapsed_seconds": 0.28,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit41' depends on axioms: [propext]\n",
+      "git_blob": "f0442014dae7b23c67d9cc3a8a095e15a0615ae1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange41.lean"
+    },
+    {
+      "module": "TwoMRange42",
+      "start_utc": "2026-12-08T21:30:41.019047+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange42.olean",
+        "TwoMRange42.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "34875a6a3707331e0aa5354d5b042127e1a289a53ab168be7cfe2cf5fa77728a",
+      "elapsed_seconds": 0.19,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit42' depends on axioms: [propext]\n",
+      "git_blob": "b1f8bbdb7fc684f3f4ce3d3c48e025ad18ad7cab",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange42.lean"
+    },
+    {
+      "module": "TwoMRange43",
+      "start_utc": "2026-12-08T21:30:41.208201+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange43.olean",
+        "TwoMRange43.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "75714573cda09a7c0bc8cd26ab16c6bd1e7534168a7bcd53673c484fef7d5857",
+      "elapsed_seconds": 0.16,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit43' depends on axioms: [propext]\n",
+      "git_blob": "ebce960789df2f5e71aac809a93e87048af7c180",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange43.lean"
+    },
+    {
+      "module": "TwoMRange44",
+      "start_utc": "2026-12-08T21:30:41.366977+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMRange44.olean",
+        "TwoMRange44.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "f44b93c5babbfcf71a9dac4f9ad551ff0e0125d7a8faef404cd0e97badafaab1",
+      "elapsed_seconds": 0.14,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.hit44' depends on axioms: [propext]\n",
+      "git_blob": "000fd85c9df010aa5d307df4e0d98a330c34d4b8",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMRange44.lean"
+    },
+    {
+      "module": "TwoMFactorCheck",
+      "start_utc": "2026-12-08T21:30:41.511201+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMFactorCheck.olean",
+        "TwoMFactorCheck.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "ff3b1bf7cfcca8a7b05f6a06a6e0492e5bb4dd87347ac8b6823cbb8db5858bc2",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.checked_factors' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "4e84cd6af68ae4b336d4c0582673065a3248a64a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMFactorCheck.lean"
+    },
+    {
+      "module": "TwoMCover",
+      "start_utc": "2026-12-08T21:30:41.661178+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMCover.olean",
+        "TwoMCover.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "384a4a461005473bfab5b7a1adeb8cb506b36fc1e70bb4229e5fff8a8ad54a41",
+      "elapsed_seconds": 0.18,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.checked_cover' depends on axioms: [propext]\n",
+      "git_blob": "541fd32fc3dc8ed931443038f50948640737ab66",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMCover.lean"
+    },
+    {
+      "module": "TwoMCore",
+      "start_utc": "2026-12-08T21:30:41.843765+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMCore.olean",
+        "TwoMCore.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "4444459fcae206f154c0899917838740a7d353138ed05682a288b74c88e8ecf8",
+      "elapsed_seconds": 0.15,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.core_two_million' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "61f7f3de1d6a72a1055a6d2bd24964f2e71ac796",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMCore.lean"
+    },
+    {
+      "module": "CoreMathlib",
+      "start_utc": "2026-12-08T21:30:41.994658+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "CoreMathlib.olean",
+        "CoreMathlib.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "262e418111fbcd4d40b6e2cf65111a57315a24ab56c8c6bab683a737f2b321b8",
+      "elapsed_seconds": 14.37,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Core.fibPair_eq' depends on axioms: [propext, Quot.sound]\n'A154258.Bits.Core.prime_iff_unit_factors' depends on axioms: [propext]\n'A154258.Bits.Core.represents_iff_upstream' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "7904e74f1e3b90966f1de2cc464b26ce1f995c16",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/CoreMathlib.lean"
+    },
+    {
+      "module": "TwoMExact",
+      "start_utc": "2026-12-08T21:30:56.371277+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "TwoMExact.olean",
+        "TwoMExact.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "94bb6e8cec6610f9b14fd7bc6a0a84f0971fd0db4d54d705329efe556d9ad7dc",
+      "elapsed_seconds": 1.03,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.Bits.Cert2000000.Basis.exact_two_million' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "ab86627713a626c13ececcacd8d0e4adedd7b6ff",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/TwoMExact.lean"
+    },
+    {
+      "module": "NextHundredData",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredData.olean",
+        "NextHundredData.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "3a33e5072896bd021d2eb2eeac1af8ab129fb51cbd2b4f96f94315570f2abf8f",
+      "started_utc": "2026-12-08T21:29:13.421021+00:00",
+      "elapsed_seconds": 27.98,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.NextHundredThousand.selected_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A154258.NextHundredThousand.original_of_code' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "94742ceb9ab164ab4d4e2a1b55643c328542b33e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredData.lean"
+    },
+    {
+      "module": "NextHundredB00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB00.olean",
+        "NextHundredB00.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "7953883095530b6f0de9b1448900eb6dee485adcbfc422e91a04aa9c427cb715",
+      "started_utc": "2026-12-08T21:29:41.431081+00:00",
+      "elapsed_seconds": 73.04,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "de8a0f57064e388953726d51f107c2b12a84c5d7",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB00.lean"
+    },
+    {
+      "module": "NextHundredB01",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB01.olean",
+        "NextHundredB01.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "ab227b2ba84f347dce89b6ff5c7d8a0336c7d8aae86c5ac04a4ecdc1d946db88",
+      "started_utc": "2026-12-08T21:29:41.456824+00:00",
+      "elapsed_seconds": 73.01,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "69711595257339e4029537259f26f4d9026e0766",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB01.lean"
+    },
+    {
+      "module": "NextHundredB02",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB02.olean",
+        "NextHundredB02.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "cd2b7146fba0c140d1f3fbd4f9da2d159cf8e3757c10d7bd311ac2fac3e36158",
+      "started_utc": "2026-12-08T21:30:54.467307+00:00",
+      "elapsed_seconds": 50.79,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "27465d31edba01e5e33952ec8cedfc01c0e30ee3",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB02.lean"
+    },
+    {
+      "module": "NextHundredB03",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB03.olean",
+        "NextHundredB03.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "8b79dfae1a07c9fb138ca31cd1a2a40f990bc8d0c26e45bf3d2d8cf6474ee306",
+      "started_utc": "2026-12-08T21:30:54.467380+00:00",
+      "elapsed_seconds": 50.79,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "f4113b1a4f1a9fa177660c24eeb0328738468141",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB03.lean"
+    },
+    {
+      "module": "NextHundredB04",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB04.olean",
+        "NextHundredB04.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "10d3689707eeeeca02d150b883196f074e5bffb2cda82dbef35455390bebf24e",
+      "started_utc": "2026-12-08T21:31:45.263036+00:00",
+      "elapsed_seconds": 57.72,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "459790fa1f50e8627091e227d690509d3061a6d1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB04.lean"
+    },
+    {
+      "module": "NextHundredB05",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB05.olean",
+        "NextHundredB05.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "5a4ee3178c2a7d7068aef50e10319b0c4840a022d722524cf7603dd6c153dabd",
+      "started_utc": "2026-12-08T21:31:45.263477+00:00",
+      "elapsed_seconds": 57.72,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "87089b41beb7dd8823609cbde590da472aaf41c1",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB05.lean"
+    },
+    {
+      "module": "NextHundredB06",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB06.olean",
+        "NextHundredB06.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "90abff09faed43d4879040634aad4b98a3e7f156f576f0a0cc98e5cd9ac8b182",
+      "started_utc": "2026-12-08T21:32:42.991307+00:00",
+      "elapsed_seconds": 64.88,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "7071a60e4ada5896ff0a6cfc9c49a66bca674463",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB06.lean"
+    },
+    {
+      "module": "NextHundredB07",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB07.olean",
+        "NextHundredB07.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "b2a3e970235eaf3f1fcaf9bd95944216e6c6fd9caaa4d4946e3c8abf59e5ea40",
+      "started_utc": "2026-12-08T21:32:42.991723+00:00",
+      "elapsed_seconds": 64.93,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "554592cb45b548ac8d0dc33a1bb1806d4aea85f4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB07.lean"
+    },
+    {
+      "module": "NextHundredB08",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB08.olean",
+        "NextHundredB08.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "251c6b5828fc68611d4087f52bb59080ffe482825da1ada815ac8a623cae91e1",
+      "started_utc": "2026-12-08T21:33:47.871893+00:00",
+      "elapsed_seconds": 78.16,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "4bfd7e56af411e79781a3e6313dfd7269c9d12ef",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB08.lean"
+    },
+    {
+      "module": "NextHundredB09",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB09.olean",
+        "NextHundredB09.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "31a90df618117c56c6083d619da845cd3bfbffad8288f1973b6c55494b1167a0",
+      "started_utc": "2026-12-08T21:41:30.754175+00:00",
+      "elapsed_seconds": 60.06,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "c49462825c5bb2e2ab6b9c43fb6317c579f85785",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB09.lean"
+    },
+    {
+      "module": "NextHundredB10",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB10.olean",
+        "NextHundredB10.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "475f86874f5178d4a95808c2c1e4ba6dc26f66bc77fa8dc3682e53b35600edca",
+      "started_utc": "2026-12-08T21:34:28.120821+00:00",
+      "elapsed_seconds": 101.45,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "1ca695a57eb02b0a1147cff6a1694dfe8192fa19",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB10.lean"
+    },
+    {
+      "module": "NextHundredB11",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB11.olean",
+        "NextHundredB11.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "71e452c7f7eed6c34d9828c9f3f02a8eed42f648f0ac068f06d5691a96b44bfc",
+      "started_utc": "2026-12-08T21:35:06.053333+00:00",
+      "elapsed_seconds": 63.55,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "233550e200233f025636a300e411375c92408122",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB11.lean"
+    },
+    {
+      "module": "NextHundredB12",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB12.olean",
+        "NextHundredB12.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "6d2c7a105061f71c3f32623ab2d70f7193c77aa3bfe5b90e10fcc61e527a1c59",
+      "started_utc": "2026-12-08T21:36:09.570451+00:00",
+      "elapsed_seconds": 84.88,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "c461cb3aa5f3e0ca19b9be3a64cf8c5b67840a05",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB12.lean"
+    },
+    {
+      "module": "NextHundredB13",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB13.olean",
+        "NextHundredB13.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "98eac2cc942ecde46df570fcda41b81ef44d1db081f7b494a6b648613339b3de",
+      "started_utc": "2026-12-08T21:36:09.607905+00:00",
+      "elapsed_seconds": 84.86,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "f80a748daf8624aafde1d0adacea8362deb61577",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB13.lean"
+    },
+    {
+      "module": "NextHundredB14",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB14.olean",
+        "NextHundredB14.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "6d02b1b9cb7d10fe5d6330fd303b15eebd00085fef23105ffc5943c446e05769",
+      "started_utc": "2026-12-08T21:37:34.456728+00:00",
+      "elapsed_seconds": 84.36,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "c9cde49d26059bd0d6960940d005d0388cd57913",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB14.lean"
+    },
+    {
+      "module": "NextHundredB15",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB15.olean",
+        "NextHundredB15.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "4b1413257339fd9f2db00c844c57554fb976c0b75e6127c91dfbf3480b8ef035",
+      "started_utc": "2026-12-08T21:37:34.469171+00:00",
+      "elapsed_seconds": 84.39,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "77ec33b426596f3e96a79c640a9e91b776c98a02",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB15.lean"
+    },
+    {
+      "module": "NextHundredB16",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB16.olean",
+        "NextHundredB16.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "2296095138729eaaa2a2b180182a5c1e15a332c8fee0a99c9a9ce7d8a02b88d2",
+      "started_utc": "2026-12-08T21:38:58.915802+00:00",
+      "elapsed_seconds": 80.37,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "ebb48f1cd47eb45c501053b1ec463f617f30b56e",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB16.lean"
+    },
+    {
+      "module": "NextHundredB17",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB17.olean",
+        "NextHundredB17.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "0cd06e9f73100539a3276836f7c7b3b4b764a40f6da262be06a4435a2c9a1f00",
+      "started_utc": "2026-12-08T21:38:58.917348+00:00",
+      "elapsed_seconds": 80.37,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "d790c3484d227181f75d241ea86327b422df61b4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB17.lean"
+    },
+    {
+      "module": "NextHundredB18",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB18.olean",
+        "NextHundredB18.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "675d52a0d992ab2df139939f46af8059a6d9176328a61761ad2be7a9e171b5e2",
+      "started_utc": "2026-12-08T21:40:19.285415+00:00",
+      "elapsed_seconds": 68.62,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "47fed18daf8b3042cdb44bbd1418df66dfc48d8a",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB18.lean"
+    },
+    {
+      "module": "NextHundredB19",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB19.olean",
+        "NextHundredB19.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "f1d65ab3eecc0001e3700b9d48e254c8bef7b3b567c6cb84b1a0fd00c8709368",
+      "started_utc": "2026-12-08T21:40:19.285576+00:00",
+      "elapsed_seconds": 68.63,
+      "exit_status": 0,
+      "stdout_stderr": "",
+      "git_blob": "a1e5b379427da7c495579296446b01349937c46d",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredB19.lean"
+    },
+    {
+      "module": "NextHundredComplete",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredComplete.olean",
+        "NextHundredComplete.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "1f686501a64a52b22fd250efe7280a67b1440e8cd57a35bd3bbced708c4ea8eb",
+      "started_utc": "2026-12-08T21:42:30.817844+00:00",
+      "elapsed_seconds": 4.97,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.NextHundredThousand.exact_next_hundred_thousand' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "e682117d18075e7fed27f99368e478b484e111f4",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/NextHundredComplete.lean"
+    },
+    {
+      "module": "Original2100000",
+      "start_utc": "2026-12-08T21:42:37.984817+00:00",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "Original2100000.olean",
+        "Original2100000.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local",
+      "source_sha256": "d8b38568f323f6430e5ed1a8e7e71782188e15464ae44fcaef2c39247bcace86",
+      "elapsed_seconds": 6.56,
+      "exit_status": 0,
+      "stdout_stderr": "'A154258.NextHundredThousand.original_through_2100000' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "git_blob": "f1d5e0c30928aba615a4c1779df020a3165d660b",
+      "repository_path": "research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/Original2100000.lean"
+    }
+  ],
+  "source_audit_pin": "796591fcfb4aab0a3c4fffb76063489a8a6ddf08",
+  "source_audit": "All 142 input files exactly match Git blobs in the pinned W47 tree. Scanned Lean declarations contain no sorry, admit, axiom, unsafe, native_decide, implemented_by, extern, or run_tac.",
+  "original_upstream_statement": "∀ n : ℕ, 5 ≤ n → ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t ^ 2 = n",
+  "checked_finite_theorem": "(n : ℕ) (lo : 5≤n) (hi : n≤2100000) : Original n",
+  "original_predicate_definition": "∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1<s ∧ 1<t ∧\n  (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p+Nat.fib s+(Nat.fib t)^2=n",
+  "proof_source_pin": "9c23b2485883e90acd90f0e7cbf753071f73a9a8",
+  "formal_compiler_commands_match": "Each command processed exactly the recorded source Git blob. The catalog project and Mathlib pins matched, and source hashes also match the fixed native workflow source pin.",
+  "lean_path_by_workdir": {
+    "/workspace/scratch/619c7e5ce9e8/verification/local-lean": "/workspace/scratch/619c7e5ce9e8/verification/local-lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local": "/workspace/scratch/619c7e5ce9e8/verification/old-prefix-local:/workspace/scratch/619c7e5ce9e8/verification/local-lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/619c7e5ce9e8/formal/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  },
+  "previous_attempts": [
+    {
+      "module": "NextHundredB09",
+      "command": [
+        "/workspace/scratch/619c7e5ce9e8/e1052-20261208/kernel-complete/lean-4.33.1-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "NextHundredB09.olean",
+        "NextHundredB09.lean"
+      ],
+      "workdir": "/workspace/scratch/619c7e5ce9e8/verification/local-lean",
+      "source_sha256": "31a90df618117c56c6083d619da845cd3bfbffad8288f1973b6c55494b1167a0",
+      "started_utc": "2026-12-08T21:33:47.918066+00:00",
+      "elapsed_seconds": 40.2,
+      "exit_status": -9,
+      "stdout_stderr": ""
+    }
+  ],
+  "axiom_audit": {
+    "A154258.Bits.witness_of_shiftedUnion": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A154258.Bits.interval_bits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.only_factor_bit": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A154258.PrimeMask.testBit_mask": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.PrimeMask.testBit_mask_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.PrimeMask.testBit_mask_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.tested_divisor_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.unit_factor_of_mark": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.Core.represents_of_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.PrimeMask.mask_eq_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.all_factors_of_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.Cert2000000.Basis.join": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified0": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified1": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified2": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified3": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified4": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified5": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified6": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified7": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified8": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified9": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified10": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified11": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified12": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified13": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified14": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified15": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified16": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified17": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified18": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified19": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified20": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified21": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified22": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified23": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified24": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified25": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified26": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.verified27": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.tests": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit0": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit1": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit2": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit3": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit4": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit5": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit6": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit7": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit8": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit9": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit10": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit11": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit12": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit13": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit14": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit15": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit16": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit17": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit18": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit19": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit20": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit21": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit22": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit23": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit24": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit25": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit26": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit27": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit28": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit29": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit30": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit31": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit32": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit33": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit34": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit35": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit36": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit37": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit38": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit39": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit40": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit41": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit42": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit43": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.hit44": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.checked_factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.Cert2000000.Basis.checked_cover": [
+      "propext"
+    ],
+    "A154258.Bits.Cert2000000.Basis.core_two_million": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.Core.fibPair_eq": [
+      "propext",
+      "Quot.sound"
+    ],
+    "A154258.Bits.Core.prime_iff_unit_factors": [
+      "propext"
+    ],
+    "A154258.Bits.Core.represents_iff_upstream": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.Bits.Cert2000000.Basis.exact_two_million": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.NextHundredThousand.selected_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.NextHundredThousand.original_of_code": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.NextHundredThousand.exact_next_hundred_thousand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "A154258.NextHundredThousand.original_through_2100000": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "independent_integer_witness_replay": {
+    "command": [
+      "python",
+      "-I",
+      "-X",
+      "utf8",
+      "/workspace/scratch/619c7e5ce9e8/verification/math-work/research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/replay.py"
+    ],
+    "exit_status": 0,
+    "stdout_stderr": "Verified every actual witness for 2000001..2100000, 1726 distinct odd primes, 379 eligible coordinate rows.\n"
+  },
+  "verified_input_bounds": [
+    5,
+    2100000
+  ],
+  "new_input_bounds": [
+    2000001,
+    2100000
+  ],
+  "new_inputs": 100000,
+  "distinct_odd_primes_used_in_extension": 1726,
+  "admissible_shift_dictionary_size": 379
+}
