@@ -1,0 +1,90 @@
+name: W163 adaptive quadratic cut verification
+on:
+  push:
+    branches: [handoff/w163-adaptive-quadratic-cut-20261208]
+    paths:
+      - '.github/workflows/w163-adaptive-quadratic-cut.yml'
+      - 'research/math-fleet/workers/w163/affine/adaptive-quadratic-cut/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w163/affine/adaptive-quadratic-cut
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact Lean source and replay exact audit
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w163/affine/adaptive-quadratic-cut"
+          mkdir -p "$results"
+          git rev-parse HEAD > "$results/formal-commit.txt"
+          git -C ../evidence rev-parse HEAD > "$results/research-commit.txt"
+          lean --version | tee "$results/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$results/lean-version.txt"
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$results/mathlib-commit.txt"
+          grep -F '0df444a360eaa60ab8c11dca51a86af692955474' "$results/mathlib-commit.txt"
+          node --version > "$results/node-version.txt"
+          sha256sum "$src/"* > "$results/sources.sha256"
+          printf '%s\n' "lake env lean -j1 $src/AdaptiveQuadraticCut.lean" > "$results/commands.txt"
+          rc=0
+          timeout 900 lake env lean -j1 "$src/AdaptiveQuadraticCut.lean" > "$results/lean.stdout" 2> "$results/lean.stderr" || rc=$?
+          echo "$rc" > "$results/lean.exit"
+          cat "$results/lean.stdout" "$results/lean.stderr"
+          for name in audit; do
+            printf '%s\n' "node $src/$name.cjs" >> "$results/commands.txt"
+            rc=0
+            node "$src/$name.cjs" > "$results/$name.stdout" 2> "$results/$name.stderr" || rc=$?
+            echo "$rc" > "$results/$name.exit"
+            cat "$results/$name.stdout" "$results/$name.stderr"
+          done
+          export SRC="$src" RESULTS="$results"
+          python3 - <<'PY'
+          import os,re
+          from pathlib import Path
+          p=Path(os.environ["RESULTS"])
+          s=Path(os.environ["SRC"])
+          for n in ("lean","audit"):
+              assert (p/(n+".exit")).read_text().strip()=="0",n
+          allowed={"propext","Classical.choice","Quot.sound"}
+          seen=[]
+          for line in (p/"lean.stdout").read_text().splitlines():
+              if "does not depend on any axioms" in line: seen.append(line)
+              elif "depends on axioms:" in line:
+                  m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
+                  assert m and set(m.group(1).split(", "))<=allowed,line
+                  seen.append(line)
+          assert len(seen)==7,seen
+          for n in ("audit",):
+              assert (p/(n+".stdout")).read_bytes()==(s/(n+".stdout")).read_bytes(),n
+          print("Exact research helper and audit replay passed.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w163-adaptive-quadratic-cut-verification
+          path: results/
+          if-no-files-found: warn
