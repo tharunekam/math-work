@@ -1,0 +1,3 @@
+import SeedDyadicCoefficients
+#print axioms SeedDyadicCoefficients.row_bound
+#print axioms SeedDyadicCoefficients.complement_bound
