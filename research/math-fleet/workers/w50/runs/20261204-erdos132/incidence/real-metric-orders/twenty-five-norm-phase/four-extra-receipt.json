@@ -1,0 +1,386 @@
+{
+  "scope": "Stable F25 place, physical conjugation Frobenius, with four extra sites, all support sizes",
+  "sources": {
+    "low": "eaee95095209c26a320c0ea3948f69a697773a9f",
+    "middle": "85a18564a8f30ffe7558ad54697b888cbecabdd9",
+    "high": "4c59914b4bba3525515c456cfd960d810c28d05b",
+    "affine": "ef782038ca9d3011f32a798021c0f70d839f969b"
+  },
+  "low_receipt": "four-extra-projections.json",
+  "engine": "Local C++20 and Node/V8 for placement and size 21/22 scans; independent V8 execution of all high chart scans and the final size-22 tangent scan.",
+  "commands": [
+    "c++ -O2 -std=c++20 four-extra-projections.cpp -o four-extra",
+    "for s in 21 22; do ./four-extra \"$s\" --placements > \"surviving-$s.txt\" || exit; for m in ring tangent; do node four-extra-marked-charts.mjs \"$s\" \"$m\" \"surviving-$s.txt\" || exit; done; done",
+    "for s in 23 24 25; do for m in ring tangent; do node four-extra-graded.mjs \"$s\" \"$m\" || exit; done; done"
+  ],
+  "middle": [
+    {
+      "size": 21,
+      "mode": "ring",
+      "supportBudgetGroups": 2,
+      "portfolios": [
+        [
+          "0,2,3,3,2",
+          12
+        ]
+      ],
+      "visits": 1175,
+      "rejected": 1175,
+      "possible": 0,
+      "samples": []
+    },
+    {
+      "size": 21,
+      "mode": "tangent",
+      "supportBudgetGroups": 2,
+      "portfolios": [
+        [
+          "0,2,3,3,2",
+          68
+        ]
+      ],
+      "visits": 0,
+      "rejected": 0,
+      "possible": 0,
+      "samples": []
+    },
+    {
+      "size": 22,
+      "mode": "ring",
+      "supportBudgetGroups": 23,
+      "portfolios": [
+        [
+          "0,2,3,3,2",
+          4
+        ],
+        [
+          "0,2,3,3,3",
+          12
+        ]
+      ],
+      "visits": 82657,
+      "rejected": 82657,
+      "possible": 0,
+      "samples": []
+    },
+    {
+      "size": 22,
+      "mode": "tangent",
+      "supportBudgetGroups": 23,
+      "portfolios": [
+        [
+          "0,2,3,3,2",
+          68
+        ],
+        [
+          "0,2,3,3,3",
+          204
+        ]
+      ],
+      "visits": 0,
+      "rejected": 0,
+      "possible": 0,
+      "samples": []
+    }
+  ],
+  "high": [
+    {
+      "size": 23,
+      "mode": "ring",
+      "budget": [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorCover": [
+        {
+          "key": "10,13",
+          "matching": [
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              20,
+              22
+            ],
+            [
+              21,
+              24
+            ]
+          ]
+        },
+        {
+          "key": "3,4",
+          "matching": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "portfolios": 6000,
+      "feasiblePortfolios": 95,
+      "visits": 126538,
+      "deepCoarse": 0,
+      "deepPossible": 0,
+      "sameGradeCoarse": 112622,
+      "sameGradePossible": 0,
+      "possible": 0,
+      "samples": [],
+      "cliqueNodes": 1436765
+    },
+    {
+      "size": 23,
+      "mode": "tangent",
+      "budget": [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorCover": [
+        {
+          "key": "10,13",
+          "matching": [
+            [
+              5,
+              7
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              20,
+              22
+            ],
+            [
+              21,
+              24
+            ]
+          ]
+        },
+        {
+          "key": "3,4",
+          "matching": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "portfolios": 6000,
+      "feasiblePortfolios": 616,
+      "visits": 4224,
+      "deepCoarse": 40,
+      "deepPossible": 0,
+      "sameGradeCoarse": 2880,
+      "sameGradePossible": 0,
+      "possible": 0,
+      "samples": [],
+      "cliqueNodes": 10612434
+    },
+    {
+      "size": 24,
+      "mode": "ring",
+      "budget": [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorCover": [
+        {
+          "key": "4",
+          "matching": [
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              7,
+              14
+            ]
+          ]
+        }
+      ],
+      "portfolios": 6000,
+      "feasiblePortfolios": 94,
+      "visits": 70992,
+      "deepCoarse": 0,
+      "deepPossible": 0,
+      "sameGradeCoarse": 64094,
+      "sameGradePossible": 0,
+      "possible": 0,
+      "samples": [],
+      "cliqueNodes": 818478
+    },
+    {
+      "size": 24,
+      "mode": "tangent",
+      "budget": [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorCover": [
+        {
+          "key": "4",
+          "matching": [
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              7,
+              14
+            ]
+          ]
+        }
+      ],
+      "portfolios": 6000,
+      "feasiblePortfolios": 616,
+      "visits": 2216,
+      "deepCoarse": 8,
+      "deepPossible": 0,
+      "sameGradeCoarse": 1696,
+      "sameGradePossible": 0,
+      "possible": 0,
+      "samples": [],
+      "cliqueNodes": 5833425
+    },
+    {
+      "size": 25,
+      "mode": "ring",
+      "budget": [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorCover": [
+        {
+          "key": "",
+          "matching": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ]
+        }
+      ],
+      "portfolios": 6000,
+      "feasiblePortfolios": 94,
+      "visits": 79500,
+      "deepCoarse": 0,
+      "deepPossible": 0,
+      "sameGradeCoarse": 72850,
+      "sameGradePossible": 0,
+      "possible": 0,
+      "samples": [],
+      "cliqueNodes": 945428
+    },
+    {
+      "size": 25,
+      "mode": "tangent",
+      "budget": [
+        0,
+        3,
+        3,
+        3,
+        3
+      ],
+      "anchorCover": [
+        {
+          "key": "",
+          "matching": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              8,
+              9
+            ]
+          ]
+        }
+      ],
+      "portfolios": 6000,
+      "feasiblePortfolios": 616,
+      "visits": 2360,
+      "deepCoarse": 0,
+      "deepPossible": 0,
+      "sameGradeCoarse": 1856,
+      "sameGradePossible": 0,
+      "possible": 0,
+      "samples": [],
+      "cliqueNodes": 6091534
+    }
+  ]
+}
