@@ -1,0 +1,51 @@
+{
+  "module": "WitegConfigBudget",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "0997f352a1bb2547072ab5ce37f654ce6d108c703a626ba319af98bf1cd4aac9",
+  "olean_sha256": "91bbc7d43261e31f810f589ffb4058ad1e0ab91bae0c6d26ffcd15e17119cb54",
+  "olean_bytes": 204760,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegConfigBudget.olean",
+    "WitegConfigBudget.lean"
+  ],
+  "audit_source": "import WitegConfigBudget\n#print axioms WitegForest.ConfigBudget.valid_iff\n#print axioms WitegForest.ConfigBudget.corrected_budget\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegConfigBudgetCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegForest.ConfigBudget.valid_iff' depends on axioms: [propext]\n'WitegForest.ConfigBudget.corrected_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegConfigBudget"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegConfigBudget\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}

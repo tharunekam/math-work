@@ -1,0 +1,51 @@
+{
+  "module": "WitegBudgetArithmetic",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "28e647f63279bd49f33c08a1d58cc210d90298f5225bada2684fc5629250346c",
+  "olean_sha256": "706424cef8a0c78b72700438ebe117c0bb02fbf250d70e7db66c7e5d797e6b37",
+  "olean_bytes": 30760,
+  "source_build_command": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegBudgetArithmetic.olean",
+    "WitegBudgetArithmetic.lean"
+  ],
+  "audit_source": "module\nprelude\npublic import WitegBudgetArithmetic\n#print axioms WitegForest.Fraction.value_add\n#print axioms WitegForest.Fraction.value_sub\n#print axioms WitegForest.Fraction.inverse_fold\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "WitegBudgetArithmeticCertificateAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'WitegForest.Fraction.value_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegForest.Fraction.value_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegForest.Fraction.inverse_fold' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "WitegBudgetArithmetic"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying WitegBudgetArithmetic\n",
+      "stderr": ""
+    }
+  ],
+  "independent_replay_passed": true
+}

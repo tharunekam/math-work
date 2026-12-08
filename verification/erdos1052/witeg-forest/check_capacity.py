@@ -16,6 +16,8 @@ DECLARATIONS = {
     "WitegCapacityValue": ["WitegForest.capacity_value"],
     "WitegCapacityBound": ["WitegForest.pending_le_capacity"],
     "WitegTerminalProduct": ["WitegForest.terminalCap_value"],
+    "WitegBudgetArithmetic": [f"WitegForest.Fraction.{s}" for s in ["value_add", "value_sub", "inverse_fold"]],
+    "WitegConfigBudget": ["WitegForest.ConfigBudget.valid_iff", "WitegForest.ConfigBudget.corrected_budget"],
     "WitegBaseValue": ["WitegForest.factor_value", "WitegForest.target_value", "WitegForest.base_value"],
     "WitegTailFraction": ["WitegForest.Fraction.tailMultiplier_value"],
 }
