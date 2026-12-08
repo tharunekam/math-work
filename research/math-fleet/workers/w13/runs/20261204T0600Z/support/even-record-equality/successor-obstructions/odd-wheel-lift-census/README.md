@@ -26,7 +26,7 @@ The prime ell=88191605502001 (trial division through 9391038) satisfies ell=1 mo
 
 ## Additional actual prime chain for every large Good n divisible by L
 
-This does not require a prime-power attaining index. Suppose n>2^17+24, L|n and all actual shift budgets hold. Exact v2(n-8)=3, so n-8=8q with q odd, q>1 and tau(q)<=floor(10/4)=2; q is prime. Exact v2(n-24)=3 and v3(n-24)=1 (9|n), hence n-24=24s with gcd(s,6)=1, s>1 and tau(s)<=floor(26/8)=3. A square of a prime would give s^2=-1 mod7 when writing the odd cofactor as a square (equivalently if the cofactor is t^2 then t^2=-1 mod7), impossible; thus s is prime.
+This does not require a prime-power attaining index. Suppose n>2^17+24, L|n and all actual shift budgets hold. Exact v2(n-8)=3, so n-8=8q with q odd, q>1 and tau(q)<=floor(10/4)=2; q is prime. Exact v2(n-24)=3 and v3(n-24)=1 (9|n), hence n-24=24s with gcd(s,6)=1, s>1 and tau(s)<=floor(26/8)=3. If the cofactor were a prime square s=t^2, reduction modulo 7 would give t^2=-1 mod7, impossible; thus s is prime.
 
 Write n-16=2^a p0 with a>=4 and p0 odd. If p0=1, the budget implies a<=17, contradicting n>2^17+24. Otherwise tau(p0)>=2, so a<=8. If a>=6, tau(p0)<=2, giving p0 prime. If a=4 or 5, tau(p0)<=3, so p0 is a prime or prime square. The square possibility for a=4 gives a square equal to -1 mod3, and for a=5 gives a square equal to -1/2=2 mod5; both impossible. Thus p0=p prime. The resulting exact chain is n=8q+8=2^a p+16=24s+24, with q=3s+2 and 2^(a-3)p=3s+1, 4<=a<=8. The shift16 score ties n+2 iff a=8. This imposes actual primality, not just absence of tested prime factors.
 
