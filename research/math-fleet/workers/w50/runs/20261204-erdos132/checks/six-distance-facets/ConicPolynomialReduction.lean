@@ -1,4 +1,4 @@
-import ConicObserverPolynomials
+import RealRootCoverCore
 
 namespace Erdos132.ConicReduction
 open Erdos132.RealRootCover (Coeffs agree add scale mul)
