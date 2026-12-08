@@ -78,7 +78,7 @@ compile_one(upstream / "reductions/oeis-a214294.R2.lean", "OMAReductions/R_oeis_
 
 folders = [worker,worker/"official",worker/"nine",worker/"nine/direct",worker/"nine/envelope",
            worker/"nine/envelope/pages",worker/"ten/direct",worker/"ten/direct/triples/lean",
-           worker/"ten/odd",worker/"ten/odd/checks",external,external/"balance",external/"finite18",worker/"finite/side17",external/"finite17",external/"small-nine"]
+           worker/"ten/odd",worker/"ten/odd/checks",worker/"ten/odd/short",external,external/"balance",external/"finite18",worker/"finite/side17",external/"finite17",external/"small-nine"]
 imports = re.compile(r"^import\s+([^\n]+)$", re.MULTILINE)
 indexed = {}
 for folder in folders:
@@ -109,6 +109,7 @@ def build(name):
     completed.add(name)
 targets = {"nine":("RegisteredNineAll","PentominoPhysicalZones.registered_nine"),
            "side17":("SeventeenRegistered","PentominoSeventeen.Physical.registered_nine17"),
+           "ordinary10":("TenOrdinaryFamilies","PentominoPhysicalZones.ordinary_ten_families"),
            "odd":("OddTen","PentominoPhysicalZones.registered_ten_odd")}
 module,declaration=targets[sys.argv[1]]
 build(module)
