@@ -1,0 +1,26 @@
+[
+  [
+    "GuardedCandidate",
+    [
+      [
+        "(if 1 ≤ d then 1 else 0) + (if 2 ≤ d then 32 else 0) +\n        (if 3 ≤ d then 1024 else 0) + (if 4 ≤ d then 32768 else 0) +\n        (if g.marks.testBit v then 1048576 else 0)",
+        "(if 1 ≤ d then 1 else 0) + (if 2 ≤ d then 64 else 0) +\n        (if 3 ≤ d then 4096 else 0) + (if 4 ≤ d then 262144 else 0) +\n        (if g.marks.testBit v then 16777216 else 0)"
+      ],
+      [
+        "  (List.range 5).all fun k => decide ((lower >>> (5*k)) % 32 ≤ (upper >>> (5*k)) % 32)",
+        "  decide (((upper + 0x20820820 - lower) &&& 0x20820820) = 0x20820820)"
+      ]
+    ],
+    "418b75af005e04029f3bfdea2499280b4a934da572fbae7c14ae91f4b48e8200"
+  ],
+  [
+    "ColumnCandidate",
+    [
+      [
+        "def SmallGraph.domains (s t : SmallGraph) (order : Nat) : List Domain :=\n  let sd := s.degrees\n  let td := t.degrees\n  let xs := List.range s.rows.length\n  let ys := List.range t.rows.length\n  let ss := xs.map (s.signature sd)\n  let ts := ys.map (t.signature td)\n  xs.map fun i =>\n    let degree := sd[i]?.getD 0\n    let mask := ys.foldl (fun acc j =>\n      if decide ((i < order ↔ j < order) ∧ degree ≤ td[j]?.getD 0) &&\n          (!s.marks.testBit i || t.marks.testBit j) && fits (ss[i]?.getD 0) (ts[j]?.getD 0)\n      then acc ||| 2^j else acc) 0\n    ⟨i, degree, mask, countBits 21 mask⟩\n",
+        "structure Column where\n  vertex : Nat\n  degree : Nat\n  marked : Bool\n  signature : Nat\n  bit : Nat\n\ndef SmallGraph.domains (s t : SmallGraph) (order : Nat) : List Domain :=\n  let sd := s.degrees\n  let td := t.degrees\n  let xs := List.range s.rows.length\n  let ys := List.range t.rows.length\n  let ss := xs.map (s.signature sd)\n  let ts := ys.map (t.signature td)\n  let cols : List Column := ys.map fun j =>\n    ⟨j, td[j]?.getD 0, t.marks.testBit j, ts[j]?.getD 0, 2^j⟩\n  xs.map fun i =>\n    let degree := sd[i]?.getD 0\n    let marked := s.marks.testBit i\n    let sig := ss[i]?.getD 0\n    let mask := cols.foldl (fun acc col =>\n      if decide ((i < order ↔ col.vertex < order) ∧ degree ≤ col.degree) &&\n          (!marked || col.marked) && fits sig col.signature\n      then acc ||| col.bit else acc) 0\n    ⟨i, degree, mask, countBits 21 mask⟩\n"
+      ]
+    ],
+    "ebb7b175fc4474bddbf5456e03b8be7b37ab0f4a876a023c872d6c55037e2018"
+  ]
+]

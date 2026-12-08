@@ -4,13 +4,15 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const area = dirname(fileURLToPath(import.meta.url));
-const [w402, candidate] = process.argv.slice(2);
+const [w402, candidate, mode] = process.argv.slice(2);
+if (mode && mode !== '--guarded') throw Error('expected --guarded');
+const guarded = mode === '--guarded';
 if (!w402 || !candidate) throw Error('usage: node replay.mjs W402_WORKER CANDIDATE');
 const base = pathToFileURL(resolve(w402, 'longest-path/complete') + '/');
 const { verifyDirect } = await import(new URL('direct/verify.mjs', base));
 const { expandBank } = await import(new URL('direct/packed/permutations.mjs', base));
 const { unpackWire } = await import(new URL('direct/packed/wire.mjs', base));
-const codes = JSON.parse(execFileSync('python3', [join(area, 'physical_codes.py'), candidate],
+const codes = JSON.parse(execFileSync(process.env.PYTHON || 'python3', [join(area, 'physical_codes.py'), candidate],
   {maxBuffer: 16 * 1024 * 1024}));
 
 function popcount(mask) {
@@ -19,22 +21,23 @@ function popcount(mask) {
   return n;
 }
 
-function signatures(rows, marks, degrees) {
+function signatures(rows, marks, degrees, radix = 32) {
   return rows.map(mask => {
     let result = 0;
     for (let bits = mask; bits; bits &= bits - 1) {
       const v = 31 - Math.clz32(bits & -bits);
       const degree = degrees[v];
-      result += (degree >= 1 ? 1 : 0) + (degree >= 2 ? 32 : 0) +
-        (degree >= 3 ? 1024 : 0) + (degree >= 4 ? 32768 : 0) +
-        (((marks >>> v) & 1) * 1048576);
+      result += (degree >= 1 ? 1 : 0) + (degree >= 2 ? radix : 0) +
+        (degree >= 3 ? radix ** 2 : 0) + (degree >= 4 ? radix ** 3 : 0) +
+        (((marks >>> v) & 1) * radix ** 4);
     }
     return result;
   });
 }
 
-function fits(lower, upper) {
+function fits(lower, upper, score) {
   for (let k = 0; k < 5; k++) {
+    if (score) score.scalarFieldTests++;
     if (((lower >>> (5 * k)) & 31) > ((upper >>> (5 * k)) & 31)) return false;
   }
   return true;
@@ -57,6 +60,7 @@ function checkOrder(order, wire, bank) {
   const score = {order, embeddings: 0, identity: 0, reverse: 0, mixed: 0, placements: 0,
     domainComparisons: 0, baselinePop: 0, baselineBitIterations: 0,
     cachedPop: 0, cachedBitIterations: 0, retained: 0, identical: 0};
+  if (guarded) Object.assign(score, {guardedComparisons: 0, scalarFieldTests: 0});
   function count(mask, method) {
     const n = popcount(mask);
     score[method + 'Pop']++;
@@ -81,11 +85,22 @@ function checkOrder(order, wire, bank) {
     code -= 2n;
     const sd = oldRows.map(popcount), td = rows.map(popcount);
     const ss = signatures(oldRows, oldMarks, sd), ts = signatures(rows, marks, td);
+    const sourceGuarded = guarded && signatures(oldRows, oldMarks, sd, 64);
+    const targetGuarded = guarded && signatures(rows, marks, td, 64);
+    function accepts(v, w) {
+      const scalar = fits(ss[v], ts[w], guarded && score);
+      if (!guarded) return scalar;
+      const marker = 0x20820820;
+      const result = ((targetGuarded[w] + marker - sourceGuarded[v]) & marker) === marker;
+      score.guardedComparisons++;
+      if (result !== scalar) throw Error('six-bit signature disagrees with the five scalar tests');
+      return result;
+    }
     let domains = oldRows.map((_, v) => {
       let mask = 0;
       for (let w = 0; w < rows.length; w++) {
         if ((v < order) === (w < order) && sd[v] <= td[w] &&
-            (!(oldMarks & (1 << v)) || (marks & (1 << w))) && fits(ss[v], ts[w])) mask |= 1 << w;
+            (!(oldMarks & (1 << v)) || (marks & (1 << w))) && accepts(v, w)) mask |= 1 << w;
       }
       return {v, mask, degree: sd[v], width: count(mask, 'cached')};
     });
