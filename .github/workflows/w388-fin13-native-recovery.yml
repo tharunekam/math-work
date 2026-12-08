@@ -1,0 +1,27 @@
+name: Transfer wholly queued Fin-13 ownership reads to an available stock Windows runner
+on:
+  push:
+    branches: [verification/w388-fin13-native-recovery]
+    paths: ['.github/workflows/w388-fin13-native-recovery.yml','research/math-fleet/workers/w388/publication/fresh-cash-child-scout/windows-recovery.py']
+permissions:
+  contents: read
+  actions: write
+jobs:
+  recovery:
+    runs-on: windows-2025
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout'
+          persist-credentials: false
+      - name: Adopt only frozen unfinished queues from this scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: python -X utf8 -I 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout/windows-recovery.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fin13-original-and-submission-lineage
+          path: result/
