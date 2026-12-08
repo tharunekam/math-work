@@ -4,6 +4,7 @@ on:
     branches: [swarm/problem-Erdos1052.erdos_1052]
     paths:
       - 'lemmas/CoprimeCofactorObstructions.lean'
+      - 'lemmas/BinaryCofactorObstructions.lean'
       - 'verification/erdos1052/level18-cross-seed/replay.py'
       - '.github/workflows/swarm-coprime-cofactors.yml'
 permissions:
@@ -65,7 +66,7 @@ jobs:
           lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
       - name: Build canonical imports and replay every new public theorem
-        run: python3 -I -u evidence/verification/erdos1052/level18-cross-seed/replay.py CoprimeCofactorObstructions
+        run: python3 -I -u evidence/verification/erdos1052/level18-cross-seed/replay.py BinaryCofactorObstructions
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

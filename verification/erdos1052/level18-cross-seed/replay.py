@@ -27,8 +27,13 @@ audits = {
                                    'Uniform53.excludes_class', 'Uniform53.exists_coprime_obstruction',
                                    'Uniform53.arbitrary_progression_gaps'],
 }
+audits['BinaryCofactorObstructions'] = [
+    'BinaryCofactor53.forbidden_binary_divisor', 'BinaryCofactor53.fresh_binary_divisor',
+    'BinaryCofactor53.explicit_binary_divisors', 'BinaryCofactor53.arbitrary_binary_gaps',
+]
 assert target in audits
-modules = ['Repeated53Levels', 'UnitaryOrdinaryPaths', 'Unitary53OddPaths', target]
+owned = ['CoprimeCofactorObstructions', target] if target == 'BinaryCofactorObstructions' else [target]
+modules = ['Repeated53Levels', 'UnitaryOrdinaryPaths', 'Unitary53OddPaths', *owned]
 receipt = {'commands': [], 'sources': {}}
 
 
@@ -77,19 +82,19 @@ paths = [str((formal / p).resolve()) for p in search_path.split(os.pathsep) if p
 env = dict(os.environ, LEAN_PATH=os.pathsep.join([str(stage), *paths]))
 receipt['LEAN_PATH'] = env['LEAN_PATH']
 for name in modules:
-    path = (evidence / 'lemmas' if name == target else source_dir) / (name + '.lean')
+    path = (evidence / 'lemmas' if name in owned else source_dir) / (name + '.lean')
     shutil.copyfile(path, stage / path.name)
     receipt['sources'][str(path.relative_to(evidence))] = sha(path)
     (results / path.name).write_bytes(path.read_bytes())
     args = ['lean', '-j1']
-    if name == target:
+    if name in owned:
         args.append('-DwarningAsError=true')
     run('compile-' + name, [*args, '-o', name + '.olean', path.name], stage, env)
 run('kernel-replay', ['leanchecker', target], stage, env)
 
-source = (stage / (target + '.lean')).read_text()
+source = '\n'.join((stage / (module + '.lean')).read_text() for module in owned)
 public_names = re.findall(r'^(?:theorem|lemma) ([A-Za-z0-9_]+)', source, re.M)
-expected = set(audits[target])
+expected = {name for module in owned for name in audits[module]}
 assert sorted(public_names) == sorted(n.split('.')[-1] for n in expected)
 audit = 'import ' + target + '\n' + ''.join(f'#print axioms {n}\n' for n in sorted(expected))
 (stage / 'Audit.lean').write_text(audit)
