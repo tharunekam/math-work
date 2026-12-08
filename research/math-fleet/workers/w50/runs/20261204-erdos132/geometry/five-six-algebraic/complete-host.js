@@ -37,7 +37,11 @@ function verify(model,files){
   for(const z of terminal.flat()){
     const r=z.result;assert.equal(z.blob,blob(r));assert.equal(r.model,model);
     const t=trace(r.h);assert(q.has(t));assert(!checked.has(t));assert.equal(r.unresolved,0);
-    if(r.covered){
+    if(r.saturated){
+      const s=r.saturated;assert.equal(s.closed,true);assert.equal(trace(s.h),t);
+      assert(s.grades.length);assert(s.grades.at(-1).groups.every(g=>g.possible===false));
+      totals.saturatedFields=(totals.saturatedFields||0)+1;
+    }else if(r.covered){
       assert.equal(model,1);assert.equal(r.covered,'vertical-complete.json');
       const w=vertical.find(v=>trace(v.firstTrace)===t);assert(w);assert.equal(w.signedBindings,w.inadmissibleHosts+w.intervalExclusions+w.exactTailBindings);
       assert(w.fullPaletteMaxima.every(n=>n<17));totals.signedPairs+=w.signedBindings;totals.intervalExclusions+=w.intervalExclusions;
