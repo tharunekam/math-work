@@ -32,6 +32,6 @@ if(require.main===module){
   const fs=require('node:fs'),crypto=require('node:crypto'),path=require('node:path'),raw=fs.readFileSync(process.argv[2]);
   if(crypto.createHash('sha256').update(raw).digest('hex')!=='36f31cb3e30fa353c83a4a23b20cfed5846594d9983cd4f881ec7cf4cdc18625')throw Error('incorrect certificate');
   const read=x=>JSON.parse(fs.readFileSync(path.join(__dirname,x)));
-  const packets=fs.readdirSync(path.join(__dirname,'active-moments')).filter(x=>/^round-\d+\.json$/.test(x)).sort().map(x=>read('active-moments/'+x));
+  const packets=fs.readdirSync(path.join(__dirname,'active-moments')).filter(x=>/^round-\d+\.json$/.test(x)).map(x=>read('active-moments/'+x)).sort((a,b)=>a.round-b.round);
   console.log(JSON.stringify(replay(parseExact(raw.toString('utf8')),read('joint-pair-moments.json'),read('envelope-3.json'),Array.from({length:8},(_,i)=>read('dense-'+(i+16)+'.json')),Array.from({length:5},(_,i)=>read('pair-price-'+(i+19)+'.json')),packets),null,2));
 }

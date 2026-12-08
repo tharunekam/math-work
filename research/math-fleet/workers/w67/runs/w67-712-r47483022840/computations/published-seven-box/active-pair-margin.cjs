@@ -28,7 +28,7 @@ if(require.main===module){
   const raw=fs.readFileSync(process.argv[2]);
   if(crypto.createHash('sha256').update(raw).digest('hex')!=='36f31cb3e30fa353c83a4a23b20cfed5846594d9983cd4f881ec7cf4cdc18625')throw Error('incorrect release certificate');
   const cert=require('./price.cjs').parseExact(raw.toString('utf8')),read=n=>JSON.parse(fs.readFileSync(path.join(__dirname,n)));
-  const data=read('joint-pair-moments.json'),previous=process.argv.slice(3).map(n=>read(n));
+  const data=read('joint-pair-moments.json'),previous=process.argv.slice(3).map(n=>read(n)).sort((a,b)=>a.round-b.round);
   previous.forEach((v,i)=>{if(v.round!==i)throw Error('incomplete previous rounds')});
   const state=initialize(read('envelope-3.json'),Array.from({length:8},(_,i)=>read('dense-'+(16+i)+'.json')),
     Array.from({length:5},(_,i)=>read('pair-price-'+(19+i)+'.json')),previous);

@@ -27,8 +27,10 @@ function optimize(physical,table,refined,od,os,extra,rootTable=new Map(),splits=
     const root=rootTable.get(key),coarse=refined.get(key)??table.get(k)??U,split=splits.get(key);
     if(!split)return [{a:vars.map(v=>v.value(e,s,p0,p1,p2,root)),b:U-coarse,profile:[e,s,p0,p1]}];
     let mass=0;const expanded=Object.entries(split.bins).map(([v,b])=>{const h=Number(v);
-      if(!root||h<root.low[split.type]||h>root.high[split.type]||BigInt(b.maximum)>coarse)throw Error('rooted price outside previous bounds');
-      const local={low:root.low.slice(),high:root.high.slice()};local.low[split.type]=local.high[split.type]=h;mass+=b.labelled;
+      if(!root||BigInt(b.maximum)>coarse)throw Error('rooted conditional price outside the parent bound');
+      const types=split.types||[split.type],values=types.length===1?[h]:[h%841-420,Math.floor(h/841)-420];
+      if(types.length>2||types.some((type,i)=>values[i]<root.low[type]||values[i]>root.high[type]))throw Error('physical conditional root out of range');
+      const local={low:root.low.slice(),high:root.high.slice()};types.forEach((type,i)=>{local.low[type]=local.high[type]=values[i]});mass+=b.labelled;
       return {a:vars.map(m=>m.value(e,s,p0,p1,p2,local)),b:U-BigInt(b.maximum),profile:[e,s,p0,p1],root_stat:h};
     });if(mass!==split.labelled||mass<=0)throw Error('incomplete marked projection');return expanded;
   });
