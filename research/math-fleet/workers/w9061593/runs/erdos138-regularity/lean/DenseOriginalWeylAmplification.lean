@@ -27,8 +27,9 @@ theorem dense_original_weyl_amplification (S : Finset ℕ) (N : ℕ) (β ε δ :
     rw [add_mul,div_mul_cancel₀ _ dp.ne',one_mul] at h
     linarith only [h,du]
   have room : 4*(B:ℝ)≤δ*N := by
-    apply le_of_mul_le_mul_right (a:=δ) _ dp
-    nlinarith only [high,size]
+    by_contra! wrong
+    have strict := mul_lt_mul_of_pos_right wrong dp
+    nlinarith only [strict,high,size]
   have dy : 0<δ*(N:ℝ) := lt_of_lt_of_le (by positivity : 0<4*(B:ℝ)) room
   let W := δ*(N:ℝ)/(2*(B:ℝ))
   have wlarge : 2≤W := (le_div_iff₀ (by positivity)).mpr (by linarith only [room])
@@ -37,10 +38,10 @@ theorem dense_original_weyl_amplification (S : Finset ℕ) (N : ℕ) (β ε δ :
   have klow : W/2≤(K:ℝ) := by linarith only [Nat.lt_floor_add_one W,wlarge]
   have khigh : (K:ℝ)≤W := Nat.floor_le (by linarith only [wlarge])
   have rk : 4*(B:ℝ)*K≥δ*N := by
-    have h := mul_le_mul_of_nonneg_right klow (show 0≤4*(B:ℝ) by positivity)
-    dsimp only [W] at h
-    field_simp [bpos.ne'] at h
-    nlinarith only [h]
+    have h := (div_le_iff₀ (by norm_num : (0:ℝ)<2)).mp klow
+    change δ*(N:ℝ)/(2*(B:ℝ))≤(K:ℝ)*2 at h
+    have cap := (div_le_iff₀ (by positivity : 0<2*(B:ℝ))).mp h
+    nlinarith only [cap]
   have coarse : N/B+1<S.card := by
     have f : ((N/B:ℕ):ℝ)*(B:ℝ)≤N := by exact_mod_cast Nat.div_mul_le_self N B
     have paid := mul_le_mul_of_nonneg_right low (by positivity : 0≤((N/B:ℕ):ℝ))
