@@ -1,0 +1,99 @@
+name: Verify physical H2 continuations and read back all authored upstream batches
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-complete-h2-and-authored-readback.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    steps:
+      - name: Read the exact calculation, Lean lemma and authored release reader
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6df86e675fe8fee3eb98791e13831b9fc49cbdf1
+          path: math
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-width-mask/physical-half-census/
+            /verification/oma-publication/evidence/20261208-authored-batch-audit/
+      - name: Read the compiler installer by immutable hash
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b0d74516eff034d8c0d4d6e2247601add15e1863
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Match the complete authored proof roster to canonical blobs and reviews
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          python3 -I math/verification/oma-publication/evidence/20261208-authored-batch-audit/read.py | tee result/authored-audit.log
+      - name: Preserve the upstream readback independently of the formal checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: full-authored-batch-current-canonical-readback
+          path: |
+            result/authored-audit.json
+            result/authored-audit.log
+          retention-days: 30
+      - name: Elaborate the deletion-branching proof and its test examples
+        id: formal
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee result/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/compiler.txt
+          input="math/verification/oma-publication/evidence/20261208-w382-width-mask/physical-half-census/Hitting.lean"
+          printf '%s  %s\n' ea06e12c220b467d32d9bf1ce0d29c09d055a75ac95a52e98d0f8ca02cc0d8f9 "$input" | sha256sum --check
+          cp "$input" result/Hitting.lean
+          printf '\n#print axioms Erdős142.Hitting.reject_sound\n' >> result/Hitting.lean
+          elan run leanprover/lean4:v4.33.1 lean result/Hitting.lean 2>&1 | tee result/hitting-kernel.log
+          if grep -Ei 'sorryAx|declaration uses .sorry.|(^|: )(error|warning):' result/hitting-kernel.log; then exit 1; fi
+      - name: Reproduce every one of the 265779 physical right-half bounds
+        id: arithmetic
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          script="math/verification/oma-publication/evidence/20261208-w382-width-mask/physical-half-census/full-h2-continuations.mjs"
+          node "$script" > result/full-h2-continuations.json
+          diff -u "math/verification/oma-publication/evidence/20261208-w382-width-mask/physical-half-census/full-h2-continuations.json" result/full-h2-continuations.json
+          jq -c '[to_entries[] as $group | [$group.key, ([$group.value[].count]|add), ([$group.value[].nodes]|add)]]' result/full-h2-continuations.json
+      - name: Preserve native finite evidence and kernel diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-complete-h2-physical-and-hitting-lemma
+          path: |
+            result/Hitting.lean
+            result/hitting-kernel.log
+            result/compiler.txt
+            result/full-h2-continuations.json
+          retention-days: 30
+      - name: Require both the independent census and Lean proof to pass
+        if: always()
+        env:
+          KERNEL_OUTCOME: ${{ steps.formal.outcome }}
+          CENSUS_OUTCOME: ${{ steps.arithmetic.outcome }}
+        shell: bash
+        run: |
+          test "$KERNEL_OUTCOME" = success
+          test "$CENSUS_OUTCOME" = success
