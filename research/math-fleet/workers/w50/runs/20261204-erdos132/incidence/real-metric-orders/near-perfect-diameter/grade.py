@@ -92,7 +92,8 @@ if mode == "all":
     visit("ThreeUnmatchedShortRows")
     visit("DiameterStarMirrorRows")
     visit("ThreeUnmatchedTerminalTwins")
-    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched", "DiameterObserverReflection", "DiameterObserverWindows", "DiameterObserverEvenPolygon", "DiameterObserverOddPolygon", "DiameterObserverFootprint", "DiameterObserverSimilarity", "DiameterObserverRegularChart", "ThreeUnmatchedExtremalCore", "ThreeUnmatchedPinSpokes", "DiameterStarEnergy", "AntipodalObserverShell", "ThreeUnmatchedAntipodalObservers", "ThreeUnmatchedAntipodalSingle", "ThreeUnmatchedAntipodalDouble", "ThreeUnmatchedConcentric", "ThreeUnmatchedShortRows", "DiameterStarMirrorRows", "DiameterStarMirrorPhysical", "ThreeUnmatchedTerminalTwins"})
+    visit("ThreeUnmatchedConcyclicComplete")
+    targets.update({"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectCenter", "NearPerfectMatching", "TwoUnmatched", "ThreeUnmatched", "DiameterObserverReflection", "DiameterObserverWindows", "DiameterObserverEvenPolygon", "DiameterObserverOddPolygon", "DiameterObserverFootprint", "DiameterObserverSimilarity", "DiameterObserverRegularChart", "ThreeUnmatchedExtremalCore", "ThreeUnmatchedPinSpokes", "DiameterStarEnergy", "AntipodalObserverShell", "ThreeUnmatchedAntipodalObservers", "ThreeUnmatchedAntipodalSingle", "ThreeUnmatchedAntipodalDouble", "ThreeUnmatchedConcentric", "ThreeUnmatchedShortRows", "DiameterStarMirrorRows", "DiameterStarMirrorPhysical", "ThreeUnmatchedTerminalTwins", "ThreeUnmatchedConcyclicComplete"})
 visit("DiameterEndpointThreshold")
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
