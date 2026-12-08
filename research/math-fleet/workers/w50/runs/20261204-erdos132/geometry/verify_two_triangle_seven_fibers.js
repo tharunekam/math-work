@@ -28,6 +28,7 @@ function sevenTriangleFiber(F,ctx,rootBox,box,ysign){
  if(!sign(w))throw Error('nonhexagonal swapping line has repeated projection');const ev=e.map(at),wv=at(w);
  for(let l=0;l<7;l++)for(let m=0;m<7;m++){if(l===m)continue;
  const r=div(sub(K[l],K[m]),wv);record(ev.map(a=>mul(a,r)),()=>({x:e.map(a=>ctx.scale(ctx.sub(labels[l],labels[m]),a)),d:F.mul(G2,w)}));}}}
+ record([c(0),c(0)],()=>({x:[ctx.Q([]),ctx.Q([])],d:[1n]}));
  const V=[...orig,...poss.map(z=>z.v)],E=V.map((v,i)=>V.slice(0,i).map(p=>dist(v,p))),intervals=E.flat().slice().sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),ids=new Map();let r=null,id=-1;
  for(const v of intervals){if(r===null||v[0]>r){id++;r=v[1];}else if(v[1]>r)r=v[1];ids.set(v,id);}
  const M=E.map(row=>row.map(x=>ids.get(x))),base=[0,1,2,3,4,5,6],baseK=new Set(base.flatMap(i=>M[i])),hist={},rare={};let max=7,nodes=0;
