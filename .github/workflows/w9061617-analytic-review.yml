@@ -13,7 +13,7 @@ permissions:
   contents: read
 concurrency:
   group: w9061617-source-and-lineage
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   inspect:
     runs-on: ubuntu-24.04
@@ -64,14 +64,14 @@ jobs:
           set -euo pipefail
           mkdir -p evidence
           base=original/research/math-fleet/workers/w843/verification
-          python -I work/research/math-fleet/workers/w9061617/verification/proof_cuts.py "$base/analytic-complete-47722743205/reconstruction/full-sources.zip" "$base/analytic-source-closure/object-analysis.zip" > evidence/dependency-cuts.json
+          python -I -X utf8 work/research/math-fleet/workers/w9061617/verification/proof_cuts.py "$base/analytic-complete-47722743205/reconstruction/full-sources.zip" "$base/analytic-source-closure/object-analysis.zip" > evidence/dependency-cuts.json
           cat evidence/dependency-cuts.json
-          python -I work/research/math-fleet/workers/w9061617/verification/measure_signed_components.py signed > evidence/signed-component-cost.json
+          python -I -X utf8 work/research/math-fleet/workers/w9061617/verification/measure_signed_components.py signed > evidence/signed-component-cost.json
           cat evidence/signed-component-cost.json
-          python -I work/research/math-fleet/workers/w9061617/verification/joint_pair_cuts.py "$base/analytic-complete-47722743205/reconstruction/full-sources.zip" "$base/analytic-source-closure/object-analysis.zip" | tee evidence/joint-pair-cuts.txt
+          python -I -X utf8 work/research/math-fleet/workers/w9061617/verification/joint_pair_cuts.py "$base/analytic-complete-47722743205/reconstruction/full-sources.zip" "$base/analytic-source-closure/object-analysis.zip" | tee evidence/joint-pair-cuts.txt
       - name: Inspect the canonical cuts and current signed records
         if: always()
-        run: python -I work/research/math-fleet/workers/w9061617/verification/inspect_lineage.py
+        run: python -I -X utf8 work/research/math-fleet/workers/w9061617/verification/inspect_lineage.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

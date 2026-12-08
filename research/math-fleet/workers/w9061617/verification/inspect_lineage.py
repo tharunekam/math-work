@@ -10,6 +10,9 @@ import sys
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+sys.stdout.reconfigure(encoding="utf-8")
+sys.stderr.reconfigure(encoding="utf-8")
+
 canonical = Path("upstream")
 out = Path("evidence")
 out.mkdir(exist_ok=True)
@@ -56,9 +59,27 @@ stamp = datetime.now(timezone.utc).isoformat()
 save("signed-and-pending.json",{"time":stamp,"canonical":git("rev-parse","HEAD"),"mordell_tree_entry":git("ls-tree","HEAD","--",mordell) or None,"views":values})
 signed=values["signed"]
 row=next((x for x in signed.get("receipts",[]) if x.get("seq")==64043),None)
-if row:
-    assert row["gitBlob"]=="349c3a6e06fb6adca20d0a4753ac00104240dd35"
-    print("Mordell",row["seq"],row["state"],"canonical",git("ls-tree","HEAD","--",mordell) or "absent")
+tree_entry = git("ls-tree", "HEAD", "--", mordell)
+canonical_blob = tree_entry.split()[2] if tree_entry else None
+if row is None:
+    raise RuntimeError("Signed sequence 64043 is absent from the returned submission: "
+                       + json.dumps(signed, ensure_ascii=True)[:500])
+expected = "349c3a6e06fb6adca20d0a4753ac00104240dd35"
+if row.get("gitBlob") != expected or not row.get("state"):
+    raise ValueError("The signed Mordell receipt does not match its immutable proof")
+check = {
+    "checked_at": stamp,
+    "sequence": row["seq"],
+    "submission_id": receipt,
+    "signed_state": row["state"],
+    "expected_blob": expected,
+    "canonical_head": git("rev-parse", "HEAD"),
+    "canonical_path": mordell,
+    "canonical_blob": canonical_blob,
+    "same_proof_on_main": canonical_blob == expected,
+}
+save("mordell-64043.json", check)
+print("MORDELL_RECEIPT", json.dumps(check, ensure_ascii=True), flush=True)
 print("Canonical:",git("rev-parse","HEAD"))
 for path,data in targets.items():
     print(path,"present" if data["proof_blob"] else "absent",data["statement"].replace("\n"," ")[:210])
