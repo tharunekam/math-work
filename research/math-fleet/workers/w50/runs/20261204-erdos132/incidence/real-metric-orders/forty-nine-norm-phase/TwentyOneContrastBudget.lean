@@ -66,8 +66,13 @@ theorem all_energy_nonnegative (S : Finset Digit) (size : S.card = 21)
     · simp [off,hu]
   have separate : (∑ u : Band, weight t u * count S u) =
       (∑ u : Band, off t u * count S u) + weight t 0 * 21 := by
-    simp only [split,Finset.sum_add_distrib]
-    simp [diagonal]
+    calc
+      _ = ∑ u : Band, (off t u * count S u +
+          (if u=0 then weight t 0 * count S 0 else 0)) :=
+        Finset.sum_congr rfl (fun u _ => split u)
+      _ = _ := by
+        rw [Finset.sum_add_distrib]
+        simp [diagonal]
   have scans : (Finset.univ : Finset Scan).card = 56 := by decide
   rw [hsum,separate,scans,size] at h
   unfold energy
@@ -105,7 +110,7 @@ theorem excludes (S : Finset Digit) (size : S.card=21) (diagonal : count S 0=21)
   have each (h : Band) : coeff r h * count S h ≤
       coeff r h * lower r h + cap r * (count S h - lower r h) := by
     have v := mul_le_mul_of_nonneg_right (majorant r h) (sub_nonneg.mpr (quotas h))
-    linarith only [v]
+    nlinarith only [v]
   have sum := Finset.sum_le_sum (s:=Finset.univ) (fun h _ => each h)
   rw [Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_sub_distrib,allPairs] at sum
   linarith only [positive,sum,negative r]
