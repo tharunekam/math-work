@@ -1,0 +1,86 @@
+name: Verify the two-rotation graph decoder and the largest certificate
+on:
+  push:
+    branches: [research/math-fleet/w9061608]
+    paths:
+      - '.github/workflows/w9061608-rotation-benchmark.yml'
+      - 'research/math-fleet/workers/w9061608/rotation-images/bench-input.json'
+      - 'research/math-fleet/workers/w9061608/rotation-images/bench.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 100
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061608
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: reference
+          ref: 25234fbeb2169391cf595b16f03a057935e085fb
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/longest-path/complete/direct
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Rebuild both exact sources and independently reconstruct all their physical images
+        run: |
+          $work = 'harness/research/math-fleet/workers/w9061608'
+          $prior = 'reference/research/math-fleet/workers/w402'
+          node "$work/rotation-images/recode.mjs" $prior "$work/domain-width/Repaired.lean" comparison
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node "$work/rotation-images/recode.mjs" $prior "$work/domain-width/Repaired.lean" comparison --double
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -c "import pathlib as p; w=p.Path('$work/rotation-images'); out=p.Path('comparison'); assert all((w/n).read_bytes()==(out/n).read_bytes() for n in ['RotationCandidate.lean','TwoRotationCandidate.lean','replay.json','paired-replay.json'])"
+      - name: Restore the locked Mathlib environment and stage the exact selected proof declarations
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py setup
+      - name: Compile the common graph proof and decoder with seven audited exports
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py helpers
+      - name: Check the selected small and intermediate finite graph orders
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py small
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rotation-common-and-intermediate-${{ github.run_id }}
+          path: |
+            result/toolchain.json
+            result/manifest.json
+            result/paired-provenance.json
+            result/kernel/*.json
+            result/kernel/*.stdout
+            result/kernel/*.stderr
+            comparison/*.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Check the largest archived graph order with the pinned kernel
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/rotation-images/bench.py largest
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rotation-largest-${{ github.run_id }}
+          path: |
+            result/kernel/P21.json
+            result/kernel/P21.stdout
+            result/kernel/P21.stderr
+          if-no-files-found: warn
+          retention-days: 30
