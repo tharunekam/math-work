@@ -8,6 +8,7 @@ open Finset
 open scoped Classical
 open Erdos132.ScarceColourCover (Plane spectrum)
 open Erdos132.NearPerfectGeometry
+open Erdos132.DiametralSites (endpoints)
 open OMA.S_erdos_132 (rareDistances)
 
 /-- The remaining concentric subcase at five matched rods, and the same
