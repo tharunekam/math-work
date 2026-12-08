@@ -1,0 +1,45 @@
+name: W50 two-triangle full palettes
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-two-triangle-full.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_two_triangle_full_seed.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/verify_two_triangle_full_orbits.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two_triangle_seed_orbits.js
+permissions:
+  contents: read
+jobs:
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [0, 4, 8, 12, 16, 20, 24]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Check all full-palette descriptions in the assigned orbits
+        shell: bash
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+        env:
+          START: ${{ matrix.start }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/two-triangles"
+          git rev-parse HEAD
+          node --version
+          for (( i=START; i<START+4 && i<26; i++ )); do
+            node verify_two_triangle_full_orbits.js "$i" | tee "$RUNNER_TEMP/two-triangles/seed-$i.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: two-triangle-seed-${{ matrix.start }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/two-triangles
