@@ -3,6 +3,8 @@ import Mathlib
 noncomputable section
 namespace Erdos132.TwoRadiusDiameterObservers
 
+open scoped BigOperators
+
 abbrev Point := ℝ × ℝ
 
 def leftPin : Point := (-1/2, 0)
@@ -896,20 +898,12 @@ private theorem adapt_right {p q : Point} {d : ℝ} (d0 : d ≠ 0) (len : square
   exact h.trans (by apply Prod.ext <;> norm_num [leftPin,rightPin])
 
 
-/-- In the original Euclidean coordinates, any two disjoint further diameters in a common
-    two-radius observer bank share the midpoint of the pins. For ordinary spoke distances,
-    the sum of the two squared radii is the squared diameter of the set. -/
-theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
-    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
-    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q) (r s : ℝ)
-    (a : (Fin 2 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
-    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
-    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
-      (dist (a k) Q = r ∨ dist (a k) Q = s))
-    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q) :
-    r^2+s^2=dist P Q^2 ∧ ∀ i, a (i,false) + a (i,true) = P+Q := by
-  classical
-  let d := dist P Q ^ 2
+/-- Normalize any two distinct Euclidean pins and preserve squared distances up to their common scale. -/
+theorem native_chart (P Q : Plane) (distinct : P ≠ Q) :
+    ∃ f : Plane → Point, Function.Injective f ∧ f P = leftPin ∧ f Q = rightPin ∧
+      (∀ x y, squareDist (f x) (f y) = dist x y^2 / dist P Q^2) ∧
+      ∀ y, f (P+Q-y) = -f y := by
+  let d := dist P Q^2
   have hd : 0 < d := pow_pos (dist_pos.mpr distinct) 2
   have len : squareDist (xy P) (xy Q) = d := squareDist_xy P Q
   let f := fun x : Plane => adapt (xy P) (xy Q) d (xy x)
@@ -927,8 +921,26 @@ theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
     have z : dist x y^2/d = 0 := by simpa [squareDist] using eq.symm
     have zz := (div_eq_iff hd.ne').mp z
     exact dist_eq_zero.mp (by simpa using zz)
-  have fp : f P = leftPin := adapt_left _ _ _
-  have fq : f Q = rightPin := adapt_right hd.ne' len
+  exact ⟨f,inj,adapt_left _ _ _,adapt_right hd.ne' len,measure,
+    fun y => adapt_reflect hd.ne' len (xy y)⟩
+
+
+/-- In the original Euclidean coordinates, any two disjoint further diameters in a common
+    two-radius observer bank share the midpoint of the pins. For ordinary spoke distances,
+    the sum of the two squared radii is the squared diameter of the set. -/
+theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q) (r s : ℝ)
+    (a : (Fin 2 × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (pal : ∀ k, (dist (a k) P = r ∨ dist (a k) P = s) ∧
+      (dist (a k) Q = r ∨ dist (a k) Q = s))
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q) :
+    r^2+s^2=dist P Q^2 ∧ ∀ i, a (i,false) + a (i,true) = P+Q := by
+  classical
+  let d := dist P Q ^ 2
+  have hd : 0 < d := pow_pos (dist_pos.mpr distinct) 2
+  obtain ⟨f,inj,fp,fq,measure,reflect⟩ := native_chart P Q distinct
   let T := S.image f
   let A : (Fin 2 × Bool) ↪ Point := a.trans ⟨f,inj⟩
   have mem {x : Plane} (hx : x ∈ S) : f x ∈ T := Finset.mem_image.mpr ⟨x,hx,rfl⟩
@@ -960,8 +972,7 @@ theorem two_at_diameter_pins (S : Finset Plane) (P Q : Plane)
     simpa using eq
   · intro i
     have eq : f (a (i,false)) = -f (a (i,true)) := eq_neg_iff_add_eq_zero.mpr (oriented.2 i)
-    have opposite : f (P+Q-a (i,true)) = -f (a (i,true)) :=
-      adapt_reflect hd.ne' len (xy (a (i,true)))
+    have opposite := reflect (a (i,true))
     exact eq_sub_iff_add_eq.mp (inj (eq.trans opposite.symm))
 
 
@@ -1142,33 +1153,6 @@ private theorem selected_spokes_injective {ι : Type*} (S : Finset Point) (Pmem 
   rw [spoke,spoke]
   exact h
 
-/-- Normalize any two distinct Euclidean pins and preserve squared distances up to their common scale. -/
-theorem native_chart (P Q : Plane) (distinct : P ≠ Q) :
-    ∃ f : Plane → Point, Function.Injective f ∧ f P = leftPin ∧ f Q = rightPin ∧
-      (∀ x y, squareDist (f x) (f y) = dist x y^2 / dist P Q^2) ∧
-      ∀ y, f (P+Q-y) = -f y := by
-  let d := dist P Q^2
-  have hd : 0 < d := pow_pos (dist_pos.mpr distinct) 2
-  have len : squareDist (xy P) (xy Q) = d := squareDist_xy P Q
-  let f := fun x : Plane => adapt (xy P) (xy Q) d (xy x)
-  have measure (x y : Plane) : squareDist (f x) (f y) = dist x y^2/d := by
-    have eq := adapt_square hd.ne' (xy P) (xy Q) (xy x) (xy y)
-    rw [len,squareDist_xy] at eq
-    change squareDist (f x) (f y)*d^2 = d*dist x y^2 at eq
-    apply (eq_div_iff hd.ne').mpr
-    apply mul_right_cancel₀ hd.ne'
-    nlinarith only [eq]
-  have inj : Function.Injective f := by
-    intro x y h
-    have eq := measure x y
-    rw [h] at eq
-    have z : dist x y^2/d = 0 := by simpa [squareDist] using eq.symm
-    have zz := (div_eq_iff hd.ne').mp z
-    exact dist_eq_zero.mp (by simpa using zz)
-  exact ⟨f,inj,adapt_left _ _ _,adapt_right hd.ne' len,measure,
-    fun y => adapt_reflect hd.ne' len (xy y)⟩
-
-
 /-- For every matching of further diameters there is one common choice of endpoints, one
     from each edge, such that the distances to P are all different and the distances to Q
     are all different. Both assertions also hold for the complementary endpoints. -/
@@ -1245,8 +1229,7 @@ private theorem saturated_sum {k : ℕ} (palette : Finset ℝ) (size : palette.c
     · intro x hx
       obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
       exact mem i
-    · rw [Finset.card_image_of_injective _ inj,size]
-      simp
+    · rw [Finset.card_image_of_injective _ inj,size] <;> simp
   rw [← cover]
   exact (Finset.sum_image (f := fun x : ℝ => x^2) inj.injOn).symm
 
