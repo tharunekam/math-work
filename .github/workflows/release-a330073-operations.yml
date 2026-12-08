@@ -1,0 +1,30 @@
+name: Register merged A330073 replacement intake in the operations queue
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/release-a330073-operations.yml]
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: release
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/evidence/20261208-a330073-replacement
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 51ac54fcdd259db42f6efca2fd58279317f33795
+          path: planner
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: registry
+          sparse-checkout: research/agent-operations
+      - name: Plan the scoped claim and ready handoff and read back the immutable checkpoint
+        run: python3 -I release/verification/oma-publication/evidence/20261208-a330073-replacement/register-intake.py
