@@ -3,9 +3,9 @@
 import {I,add,sub,mul,div,sqrt} from "./matched-small-fixed-spectra.mjs";
 const mode=process.argv[2],limit=Number(process.argv[3]||14),maxD=Number(process.argv[4]||11);
 if(!["regular","hexagon"].includes(mode))throw Error("expected regular or hexagon");
-const combined=process.argv[5]==="--combined";
-if(combined&&mode!=="hexagon")throw Error("combined mass uses the full fixed eight-colour palette");
-const weight=k=>Number(k===0||combined&&k===7);
+const combined=process.argv[5]==="--combined",maxTwelve=process.argv[5]==="--max-twelve";
+if((combined||maxTwelve)&&mode!=="hexagon")throw Error("combined mass uses the full fixed eight-colour palette");
+const weight=k=>Number(maxTwelve?k===5:k===0||combined&&k===7);
 const sq=x=>(x[0]<=0n&&x[1]>=0n?[0n,mul(x,x)[1]]:mul(x,x)),neg=x=>[-x[1],-x[0]],intersects=(a,b)=>a[0]<=b[1]&&b[0]<=a[1];
 let palette;
 if(mode==="regular"){
@@ -32,7 +32,7 @@ function expose(ai){
   const allow=(i,j)=>{const e=E[i][j];return e&&(e.ordinary||(D&&intersects(e.d,D)));};
   const pool=[];for(let i=0;i<n;i++)if(!seed.includes(i)&&seed.every(j=>allow(i,j)))pool.push(i);
   function visit(path,P,short,diam){
-   const m=2+path.length;if(m>=limit){const key=m+","+diam;if(results[key]===undefined||results[key]>short)results[key]=short;}
+   const m=2+path.length;if(m>=limit){const key=m+","+diam;if(results[key]===undefined||(maxTwelve?results[key]<short:results[key]>short))results[key]=short;}
    for(let a=0;a<P.length;a++){
     if(m+P.length-a<limit)break;const v=P[a];let delta=0,k=X[v].short;
     for(const u of path){const e=E[u][v];if(e.short)k++;if(!e.ordinary)delta++;}
@@ -45,4 +45,4 @@ function expose(ai){
  search([],null);for(const [a,b]of groups)search([a,b],E[a][b].d);
 }
 for(let a=0;a<palette.length;a++)expose(a);
-console.log(JSON.stringify({mode,limit,maxD,[combined?"minimumShortestPlusDiameter":"minimumShortest"]:results},null,2));
+console.log(JSON.stringify({mode,limit,maxD,[maxTwelve?"maximumSquareTwelve":combined?"minimumShortestPlusDiameter":"minimumShortest"]:results},null,2));
