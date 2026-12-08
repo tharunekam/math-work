@@ -151,4 +151,80 @@ theorem avoid_of_marker {b q c m : ℕ}
       rw [sat _ large]
       simp
 
+
+/-- Assign a right-hand edge its unique colliding direction, with the
+background assigned when no direction collides. Values on loops are immaterial. -/
+noncomputable def direction {q : ℕ} (label : Fin r → B → Fin q) (x y : B) : Option (Fin r) :=
+  open Classical in
+  if same : ∃ h, label h x = label h y then some same.choose else none
+
+theorem direction_hit {q : ℕ} (label : Fin r → B → Fin q)
+    (unique : ∀ x y, x ≠ y → ∀ h k, label h x = label h y → label k x = label k y → h = k)
+    (h : Fin r) (x y : B) (ne : x ≠ y) (same : label h x = label h y) :
+    direction label x y = some h := by
+  classical
+  have ex : ∃ k, label k x = label k y := ⟨h, same⟩
+  simp only [direction, dif_pos ex, Option.some.injEq]
+  exact unique x y ne ex.choose h ex.choose_spec same
+
+theorem direction_symm {q : ℕ} (label : Fin r → B → Fin q)
+    (unique : ∀ x y, x ≠ y → ∀ h k, label h x = label h y → label k x = label k y → h = k)
+    (x y : B) : direction label x y = direction label y x := by
+  classical
+  by_cases samePoint : x = y
+  · subst y
+    rfl
+  by_cases ex : ∃ h, label h x = label h y
+  · obtain ⟨h, eq⟩ := ex
+    rw [direction_hit label unique h x y samePoint eq,
+        direction_hit label unique h y x samePoint.symm eq.symm]
+  · have rev : ¬ ∃ h, label h y = label h x := fun ⟨h, eq⟩ => ex ⟨h, eq.symm⟩
+    simp only [direction, dif_neg ex, dif_neg rev]
+
+/-- The geometry only has to supply q-valued labels such that two distinct
+right anchors collide in at most one direction. The budget follows from the
+positive sizes of both anchor classes. -/
+theorem avoid_of_labels {b q c m : ℕ} (hb : Fintype.card B = b) (ha : 0 < a)
+    (room : q < b) (colors : c = 1+a*b+r) (label : Fin r → B → Fin q)
+    (unique : ∀ x y, x ≠ y → ∀ h k, label h x = label h y → label k x = label k y → h = k)
+    (avoid : ∀ x y z : ℕ, x ≤ a → y ≤ b → z ≤ r → (q < y → z = r) → 1+x*y+z ≠ m) :
+    ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
+  have budget : a+b ≤ 2*c := by
+    have leftBound := Nat.le_mul_of_pos_right a (show 0 < b by omega)
+    have rightBound := Nat.le_mul_of_pos_left b ha
+    omega
+  have saturation := full_of_collision (direction label) label (direction_hit label unique)
+  apply avoid_of_marker hb budget colors (direction label) (direction_symm label unique) _ saturation avoid
+  apply saturation
+  simpa only [Finset.card_univ, hb] using room
+
+/-- The total-shade interface used by the finite prime-plane construction.
+Its full palette and its saturation witnesses translate directly to the infinite
+coloring, including subsets with zero or one right anchor. -/
+theorem avoid_of_shade {b q c m : ℕ} (ha : 0 < a) (room : q < b)
+    (colors : c = 1+a*b+r) (shade : Fin b → Fin b → Fin r)
+    (sym : ∀ x y, shade x y = shade y x)
+    (onto : ∀ h, ∃ x y, x ≠ y ∧ shade x y = h)
+    (saturation : ∀ T : Finset (Fin b), q < T.card → ∀ h,
+      ∃ x∈T, ∃ y∈T, x ≠ y ∧ shade x y = h)
+    (avoid : ∀ x y z : ℕ, x ≤ a → y ≤ b → z ≤ r → (q < y → z = r) → 1+x*y+z ≠ m) :
+    ¬ OMA.S_opg_exact_colorings_of_graphs.P c m := by
+  classical
+  let mark (x y : Fin b) := some (shade x y)
+  have budget : a+b ≤ 2*c := by
+    have leftBound := Nat.le_mul_of_pos_right a (show 0 < b by omega)
+    have rightBound := Nat.le_mul_of_pos_left b ha
+    omega
+  apply avoid_of_marker (B := Fin b) (Fintype.card_fin b) budget colors mark
+    (fun x y => congrArg some (sym x y)) _ _ avoid
+  · apply eq_univ_of_forall
+    intro h
+    obtain ⟨x,y,ne,hit⟩ := onto h
+    exact (mem_markersSeen mark univ h).mpr ⟨x,mem_univ _,y,mem_univ _,ne,congrArg some hit⟩
+  · intro T large
+    apply eq_univ_of_forall
+    intro h
+    obtain ⟨x,hx,y,hy,ne,hit⟩ := saturation T large h
+    exact (mem_markersSeen mark T h).mpr ⟨x,hx,y,hy,ne,congrArg some hit⟩
+
 end Erickson.AffinePalette
