@@ -1,0 +1,41 @@
+name: W50 exact real Gram cover of the five-hue rigid seven-pin words
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-seven-five-real-cover.yml']
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Install distribution's msolve and record version
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends msolve
+          dpkg-query -W msolve libmsolve-0.6.5
+          node --version
+      - name: Independently isolate each real length spectrum and exclude capped twelve-site lifts
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        run: |
+          set -euo pipefail
+          python3 -m py_compile isolate-seven-rigid-grams.py
+          python3 -u isolate-seven-rigid-grams.py "$RUNNER_TEMP/seven-real-grams" "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-seven-real-gram-${{ github.run_id }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/seven-real-grams
