@@ -1,0 +1,91 @@
+{
+  "status": "source and workflow development checks passed; no hosted result yet",
+  "research": "3aad9a519b0d91ac9f5b685cda8aba014e929059",
+  "canonical": "13db777727d39a402254fca6eb545dcb5d07f4aa",
+  "sources": {
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R2_H3_R1_H1_R1_H2_R1_H3_R1_H1_R1": {
+      "source_blob": "19b4569451a9d704fe319109650fa1925cc42fd3",
+      "staged_sha256": "68657e42b95a87bc5250330be379263ae5c4be23887a91c44992d1a051373937",
+      "staged_length": 2726
+    },
+    "R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R1_H2_R3": {
+      "source_blob": "3ea9628bb9873735edd53127c4c12ac8061d4bac",
+      "staged_sha256": "3d501fde4e7c9f61c6013e8a72b56597bbc6a40b1eb7f05e0e47a893b91ab65d",
+      "staged_length": 3156
+    },
+    "BinaryResidualTripleExclusions": {
+      "source_blob": "fae1ee6cc30ab4d73768ed909181ad7922bcb150",
+      "sha256": "3d030b2da48595cf31ee2f1e53aff885292e2a13f970ec4f4f2e930aaf36222d"
+    },
+    "BinarySmallResidues": {
+      "source_blob": "570dc8cb06f51bbab81e7f199e88c955c8ccbea7",
+      "sha256": "44f21b67cfd740aa47484ed2307987e7a376417bb579a7bd6f8b11d8e9dc3254"
+    },
+    "BinaryResidualCofactorGap": {
+      "source_blob": "6ec4aefc63c2088a00d8182a49b8265fb500d66e",
+      "sha256": "8a38968921bd442486f6d95b7bb614b168384098525eeec95d942e7e0890c2b9"
+    },
+    "BinaryDivisorResidues": {
+      "source_blob": "3332ef4f03b1ae003f921770b38d4a8cccfbead9",
+      "sha256": "1f373502113cf47668daf8da0fb5a85884325bbc74a0de459e46fdb276683673"
+    },
+    "UnitaryOrdinaryPaths": {
+      "source_blob": "855c2f0c7be3cdf31ec796dff1ef3de647ed7880",
+      "source_sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30",
+      "imports": [
+        "Repeated53Levels",
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1"
+      ]
+    },
+    "Unitary53OddPaths": {
+      "source_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b",
+      "source_sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+      "imports": [
+        "UnitaryOrdinaryPaths"
+      ]
+    },
+    "BinaryLeastPrimeCertificates": {
+      "source_blob": "a81d82b72efd6c2eb8ed1e816969b54fda714653",
+      "source_sha256": "bb910226fd4b72076337fe3e770babc1a218f6c1869fb1f5fb68d5224c9f2d27",
+      "imports": [
+        "Unitary53OddPaths"
+      ]
+    },
+    "BinaryResidualMultiplicities": {
+      "source_blob": "caeb64f6726327217ec5f12f60b6f9f4e29fe3d1",
+      "source_sha256": "3f174d807da3601fdfeccaf8ab193d3f4e3228d52384ade15ecd668b04d8654b",
+      "imports": [
+        "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1",
+        "Repeated53Levels"
+      ]
+    },
+    "BinaryResidualCofactorProfile": {
+      "source_blob": "5a834ab5b188e0981a59f6f0705e20781dfcded0",
+      "source_sha256": "f0ccbbd3099c07590b20c012bd20b25e889ccbdd7042006c6fb03205e544fb5b",
+      "imports": [
+        "BinaryDivisorResidues",
+        "BinaryResidualCofactorGap",
+        "BinaryResidualMultiplicities",
+        "BinaryLeastPrimeCertificates"
+      ]
+    }
+  },
+  "script_sha256": "4bc94d808e7399b3893e233052daa40d2f5fdb287aa89f4029e2c7e6624870fa",
+  "workflow_sha256": "50514389a8464f692f7fc400d94fc2bc60bea369c2c4851e3bd51d5fa9e01032",
+  "extra_mathlib_imports": [
+    "Mathlib.Data.Nat.Factorization.Induction",
+    "Mathlib.FieldTheory.Finite.Basic",
+    "Mathlib.Tactic.IntervalCases",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Push"
+  ],
+  "profile": "f508e2be79076e8323a43be98ddb75cacf163757",
+  "profile_order": [
+    "UnitaryOrdinaryPaths",
+    "Unitary53OddPaths",
+    "BinaryLeastPrimeCertificates",
+    "BinaryResidualMultiplicities",
+    "BinaryResidualCofactorProfile"
+  ]
+}
