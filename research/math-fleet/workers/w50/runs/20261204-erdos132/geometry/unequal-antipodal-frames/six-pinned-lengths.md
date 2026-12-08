@@ -1,24 +1,24 @@
 # Two arithmetic progressions with a common midpoint and six distinct pinned lengths
 
-Let a finite set of planar sites have at most eight positive distances, at most three sites on a line and at most four on a circle. Suppose it contains two distinct three-term arithmetic progressions with the same middle site and unequal step lengths. Write the five sites as (O,\pm u,\pm v), put \\( |u|^2=1,\ |v|^2=t<1\\), and select the sign of \\(v\\) so that \\(b=u\cdot v\ge0\\). The arms are independent, so \\(b^2<t\\).
+Let a finite set of planar sites have at most eight positive distances, at most three sites on a line and at most four on a circle. Suppose it contains two distinct three-term arithmetic progressions with the same middle site and unequal step lengths. Write the five sites as $O,\pm u,\pm v$, put $ |u|^2=1,\ |v|^2=t<1$, and select the sign of $v$ so that $b=u\cdot v\ge0$. The arms are independent, so $b^2<t$.
 
-Assume the six squared lengths \\(1,t,4,4t,1+t-2b,1+t+2b\\) are distinct. The set then has at most sixteen sites. The calculation is independent of the convex hull and of the multiplicity of every distance. It is an ordinary exact-computation proof for this subcase of Erdős 132.
+Assume the six squared lengths $1,t,4,4t,1+t-2b,1+t+2b$ are distinct. The set then has at most sixteen sites. The calculation is independent of the convex hull and of the multiplicity of every distance. It is an ordinary exact-computation proof for this subcase of Erdős 132.
 
 ## Radial measurements
 
-Complete the palette to eight distinct positive real entries by adding arbitrary unused lengths if necessary. Let \\(e,f\\) denote its last two entries. Every site outside the five pins lies off both pin lines. For such a site \\(p\\), its squared norm \\(r\\) belongs to the palette. Its two unordered opposite pairs of squared spokes \\(A,B\\) and \\(C,D\\) satisfy
+Complete the palette to eight distinct positive real entries by adding arbitrary unused lengths if necessary. Let $e,f$ denote its last two entries. Every site outside the five pins lies off both pin lines. For such a site $p$, its squared norm $r$ belongs to the palette. Its two unordered opposite pairs of squared spokes $A,B$ and $C,D$ satisfy
 
-\\[
+$$
  A+B=2(r+1),\qquad C+D=2(r+t).
-\\]
+$$
 
-Both are affine-linear equations in \\(t,b,e,f\\). Given an unordered word, the absolute scalar products of \\(p\\) with the arms are \\(|A-B|/4\\) and \\(|C-D|/4\\). They cannot both vanish. If both are nonzero, the mixed term in the following equation distinguishes the two relative signs since \\(b>0\\). In every case a word supports at most two sites. For \\(x=p\cdot u, y=p\cdot v\\) the equation is
+Both are affine-linear equations in $t,b,e,f$. Given an unordered word, the absolute scalar products of $p$ with the arms are $|A-B|/4$ and $|C-D|/4$. They cannot both vanish. If both are nonzero, the mixed term in the following equation distinguishes the two relative signs since $b>0$. In every case a word supports at most two sites. For $x=p\cdot u, y=p\cdot v$ the equation is
 
-\\[
+$$
  (t-b^2)r=t x^2+y^2-2bxy .
-\\]
+$$
 
-The same formula on differences computes all pair distances. At least twelve sites outside the pins would be required for order seventeen. A radial circle supports at most four exterior sites, and a circle of squared radius \\(1\\) or \\(t\\) at most two.
+The same formula on differences computes all pair distances. At least twelve sites outside the pins would be required for order seventeen. A radial circle supports at most four exterior sites, and a circle of squared radius $1$ or $t$ at most two.
 
 ## Proof by affine rank
 
