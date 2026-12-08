@@ -9,11 +9,11 @@ to m/(1+Pt) when m exceeds its number of terms. -/
 
 namespace EgyptianPolynomialRigidity
 
-def floorValue : List (ℝ → ℝ) → ℝ → ℝ
+noncomputable def floorValue : List (ℝ → ℝ) → ℝ → ℝ
   | [], _ => 1
   | g::gs, t => min (g t) (floorValue gs t)
 
-def reciprocalSum : List (ℝ → ℝ) → ℝ → ℝ
+noncomputable def reciprocalSum : List (ℝ → ℝ) → ℝ → ℝ
   | [], _ => 0
   | g::gs, t => (g t)⁻¹+reciprocalSum gs t
 
@@ -123,13 +123,13 @@ theorem no_continuous_identity {gs : List (ℝ → ℝ)} {m P T : ℝ}
   simp only [mul_zero,add_zero,div_one] at at0
   linarith
 
-def functions (ps : List (Polynomial ℝ)) : List (ℝ → ℝ) := ps.map (fun p t => p.eval t)
+noncomputable def functions (ps : List (Polynomial ℝ)) : List (ℝ → ℝ) := ps.map (fun p t => p.eval t)
 
-def denominatorProduct : List (Polynomial ℝ) → Polynomial ℝ
+noncomputable def denominatorProduct : List (Polynomial ℝ) → Polynomial ℝ
   | [] => 1
   | p::ps => p*denominatorProduct ps
 
-def clearedSum : List (Polynomial ℝ) → Polynomial ℝ
+noncomputable def clearedSum : List (Polynomial ℝ) → Polynomial ℝ
   | [] => 0
   | p::ps => denominatorProduct ps+p*clearedSum ps
 
@@ -156,11 +156,11 @@ private theorem sum_cleared (ps : List (Polynomial ℝ)) (t : ℝ) (h : ∀p∈p
           (p.eval t)*(reciprocalSum (functions ps) t*(denominatorProduct ps).eval t) := by ring
       _ = _ := by rw [inv_mul_cancel₀ nz,one_mul,old]
 
-def defect (ps : List (Polynomial ℝ)) (m P : ℝ) : Polynomial ℝ :=
+noncomputable def defect (ps : List (Polynomial ℝ)) (m P : ℝ) : Polynomial ℝ :=
   Polynomial.C m*denominatorProduct ps -
     (1+Polynomial.C P*Polynomial.X)*clearedSum ps
 
-def hits (ps : List (Polynomial ℝ)) (m P t : ℝ) : Prop :=
+noncomputable def hits (ps : List (Polynomial ℝ)) (m P t : ℝ) : Prop :=
   (∀p∈ps, 0<p.eval t) ∧ reciprocalSum (functions ps) t=m/(1+P*t)
 
 private theorem defect_at {ps : List (Polynomial ℝ)} {m P t : ℝ} (pt : 0≤P*t)

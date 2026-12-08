@@ -47,10 +47,10 @@ theorem of_congruence {n r s t : ℕ} (hr : 0<r) (hs : 0<s) (ht : 0<t)
     have z : k=0 := by omega
     simp only [z,Nat.mul_zero] at eqn
     omega
-  have rec : 5*r*s*t=(5*r*s*t-1)+1 := by omega
+  have lowering : 5*r*s*t=(5*r*s*t-1)+1 := by omega
   have identity : 5*r*s*t*k=r*n+s+k := by
     calc
-      5*r*s*t*k = ((5*r*s*t-1)+1)*k := congrArg (fun x : ℕ => x*k) rec
+      5*r*s*t*k = ((5*r*s*t-1)+1)*k := congrArg (fun x : ℕ => x*k) lowering
       _ = (5*r*s*t-1)*k+k := by ring
       _ = _ := by rw [←eqn]
   obtain ⟨hl,hu,sd,kd,last⟩ := explicit_weight hr hs ht hk identity
@@ -89,7 +89,8 @@ theorem slope_exists {q r s : ℕ} [Fact q.Prime] (hr : 0<r) (small : r<q) :
   refine ⟨z.val,z.val_lt,zero_iff.mpr ?_⟩
   rw [ZMod.natCast_zmod_val]
   dsimp [z]
-  field_simp [nz] <;> ring
+  field_simp [nz]
+  ring
 
 theorem prime_slope_certifies {n q r s : ℕ} (hr : 0<r) (hs : 0<s)
     (modulus : 5*r*s∣q+1) (fit : q∣r*n+s) : weighted n := by
