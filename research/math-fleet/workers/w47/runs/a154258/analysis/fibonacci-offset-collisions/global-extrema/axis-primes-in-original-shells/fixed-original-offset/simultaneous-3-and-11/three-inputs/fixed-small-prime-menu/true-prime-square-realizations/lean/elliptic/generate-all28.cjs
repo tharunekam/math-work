@@ -53,8 +53,8 @@ theorem residual_prime : Nat.Prime ${c.p} := prime_${c.p}
 
 /-- All admissible short-shift primes in the three exact original inputs, in both directions. -/
 theorem exact_actual_fiber (h p : ℕ) (offset : h=3 ∨ h=11 ∨ h=27) :
-    (p.Prime ∧ Odd p ∧ ∃ i j : ℕ, 1<i ∧ 1<j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧
-      Nat.fib i+(Nat.fib j)^2<9000 ∧ p+Nat.fib i+(Nat.fib j)^2=profile.root^2+h) ↔
+    (p.Prime ∧ Odd p ∧ ∃ i j : ℕ, 1 < i ∧ 1 < j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧
+      Nat.fib i+(Nat.fib j)^2 < 9000 ∧ p+Nat.fib i+(Nat.fib j)^2=profile.root^2+h) ↔
       (h=${c.h} ∧ p=${c.p}) := by
   constructor
   · rintro ⟨hp,odd,i,j,hi,hj,_,small,rep⟩

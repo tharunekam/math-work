@@ -198,14 +198,14 @@ def profile : ShortProfile.Profile where
 
 theorem checked : ShortProfile.Checked profile := by decide +kernel
 
-theorem complete {h i j n : ℕ} (hh : h=3 ∨ h=11 ∨ h=27) (hi : 1<i) (hj : 1<j)
+theorem complete {h i j n : ℕ} (hh : h=3 ∨ h=11 ∨ h=27) (hi : 1 < i) (hj : 1 < j)
     (prime : n.Prime) (odd : Odd n) (represented : n+Nat.fib i+(Nat.fib j)^2=profile.root^2+h)
-    (short : Nat.fib i+(Nat.fib j)^2<9000) : (n,h,i,j) ∈ profile.labels :=
+    (short : Nat.fib i+(Nat.fib j)^2 < 9000) : (n,h,i,j) ∈ profile.labels :=
   ShortProfile.exact_short_fiber profile checked (by decide +kernel) (by decide +kernel)
     hh hi hj prime odd represented short
 
 theorem positive_labels :
-    ∀ q ∈ profile.labels, Odd q.1 ∧ 1<q.2.2.1 ∧ 1<q.2.2.2 ∧
+    ∀ q ∈ profile.labels, Odd q.1 ∧ 1 < q.2.2.1 ∧ 1 < q.2.2.2 ∧
       (Odd (Nat.fib q.2.2.1) ∨ Odd (Nat.fib q.2.2.2)) ∧
       q.1+Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2=profile.root^2+q.2.1 := by
   have finite : profile.labels.all (fun q => decide (ShortProfile.Factual profile.root q)) = true := by decide +kernel
