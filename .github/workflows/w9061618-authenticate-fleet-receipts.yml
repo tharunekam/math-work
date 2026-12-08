@@ -1,0 +1,35 @@
+name: Validate 49 original signed entries against stock source hashes and recover their official dispositions
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-authenticate-fleet-receipts.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-fleet-receipts.py
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-fleet-receipts.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: 9051e712dde6033249c51b0131ad0f718852a832
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
+      - name: Verify each original ledger chain, signed manifest, and current credited source
+        working-directory: registry
+        run: python -I ../research/math-fleet/workers/w9061618/publication/registry-audit/authenticate-fleet-receipts.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-49-registered-signed-entries-${{ github.run_id }}
+          path: registry/registered-envelopes/
+          retention-days: 45
