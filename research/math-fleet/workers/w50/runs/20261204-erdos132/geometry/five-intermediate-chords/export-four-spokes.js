@@ -5,8 +5,9 @@ function emit(record){const bytes=Buffer.from(JSON.stringify(record)+'\n');let s
 const encode=p=>B.K.rect(p).map(r=>r.map(String));
 for(let i=0;i<B.records.length;i++){
  const z=B.build(i);
- if(B.forced){if(z.norm.size)z.groups.push([z.norm]);z.norm=B.forced;}
+ if(B.forced){if(z.norm.size)z.groups.unshift([z.norm]);z.norm=B.forced;}
  if(z.guards.some(p=>!p.size)){emit({i,excluded:true});continue;}
  emit({i,norm:encode(z.norm),guards:z.guards.map(encode),groups:z.groups.filter(g=>g.every(p=>p.size)).map(g=>g.map(encode))});
 }
+
 
