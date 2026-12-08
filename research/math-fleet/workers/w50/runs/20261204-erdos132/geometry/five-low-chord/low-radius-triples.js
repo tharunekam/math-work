@@ -1,4 +1,5 @@
 'use strict';
+const {groundOfLowBank}=require('./low-seed-positions.js');
 function lowRadiusTriples(order,gap,B,extend) {
  const G=groundOfLowBank(B),E=order===6?extend(G,G.C(3),B.A):G,lift=order===6?E.lift:x=>x,{O,I,C,add,sub,mul,sign}=E,k=lift(B.K.k);
  // Use a common denominator three for twelve directions; it is also harmless for fourteen.
