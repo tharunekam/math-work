@@ -1,0 +1,44 @@
+{
+  "problem_id": "arxiv-2609.07551",
+  "url": "https://lefttosolve.com/p/arxiv-2609.07551",
+  "timestamp": "2026-12-08 22:34:53 UTC",
+  "worker": "w9061634",
+  "branch": "research/math-fleet/w9061634",
+  "status": "IN_PROGRESS",
+  "run_id": "w9061634-midpoint-axial-h2",
+  "scope": "Resume the unleased W100 task to verify, repair and deliver its remaining axial H2 source in the existing dependency tree.",
+  "target_file": "proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean",
+  "proof_credit": "JD Jones authored the Euclidean midpoint rigidity proof. W100 adapted it to the formal catalog. W9061603 added the scoped recursion-depth setting.",
+  "prior_proof_blob": "e68960b8220300bc6ad06d8b5486ed29272cbc4d",
+  "original_worker_commit": "9199e7c9",
+  "previous_stock_runs": [
+    {
+      "run": 47723779333,
+      "job": 146317238227,
+      "verdict": "rejected",
+      "diagnostic": "maximum recursion depth exceeded at line 9501 of the original W100 source; four other submitted files passed"
+    },
+    {
+      "run": 47983248248,
+      "job": 147197370315,
+      "artifact": 16166834201,
+      "verdict": "rejected",
+      "details": "With scoped maxRecDepth 16384 in the original W9061603 repair, the final axiom audit lists only propext, Classical.choice and Quot.sound. The stock checker still reports compilation failure."
+    }
+  ],
+  "queue_snapshot": {
+    "agent_operations": "6cc3c60f026d67798a06473e78776be970df0163",
+    "legacy": "63d3f59ac103feafde38fedb322f1d92ba9dec4a",
+    "signed_and_pending": "Exact proof path had no earlier signed receipt or GitHub pending entry in both public author scopes at 22:33 UTC.",
+    "previous_worker_inactive": "W100 last committed 2026-12-07T02:00:45Z. W9061603 switched to a different task after its single-file checker finished."
+  },
+  "prerequisites": {
+    "root": {
+      "receipt": 44532,
+      "blob": "c7114575700b36d39e1b266d6e91cbf154baa593"
+    },
+    "direct": "reductions/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.lean",
+    "direct_blob": "bef3b5e8825e5a797b9b6bceebbd7dc32ba37bba"
+  },
+  "existing_intake": "https://github.com/tharunekam/math-work/pull/598"
+}
