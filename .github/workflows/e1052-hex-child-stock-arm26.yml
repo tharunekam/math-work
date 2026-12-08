@@ -1,0 +1,221 @@
+name: Stock checker on both E1052 child reductions with hexadecimal modular certificates
+on:
+  push:
+    branches: [verification/w9061598-hex-child-stock-arm26]
+    paths: ['.github/workflows/e1052-hex-child-stock-arm26.yml']
+permissions:
+  contents: read
+jobs:
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        child: [1, 2]
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 8d181d2a2d50083f9147b8d266a8f4d4c09c92c7
+          path: canonical
+          fetch-depth: 4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 369b02db9bef5ebf9da3d38e0c13d4d6be04a42f
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Verify the unmodified checkout, both exported statements and exact Git diff
+        shell: python
+        run: |
+          import hashlib,json,subprocess,sys
+          from pathlib import Path
+          out=Path("results");out.mkdir()
+          def git(*argv):
+              return subprocess.check_output(["git","-C","canonical",*argv],text=True).strip()
+          parent="reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean"
+          changes=[{"blob":"86772ad8b0f8ba244db7aa6a210a8e0c8a0fca25","path":"reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean","sha256":"bc6035afe331152c74972aac812cb4c61abecf6eb5fc23406ad3db68c1fcc3d1"},{"blob":"176561a6c5b6fbd01855472fb044d54f0be519c3","path":"reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean","sha256":"4701ca775c6d0dee55c074e8e8defd034acf8330cb50d1ac25473c515a48386e"}]
+          assert git("rev-parse","HEAD")=="8d181d2a2d50083f9147b8d266a8f4d4c09c92c7"
+          assert git("rev-parse","HEAD^")=="744cf382bc5f0284d96dc792a117d5e55590484f"
+          assert git("rev-parse","HEAD^^")=="88e7b147bd2843827482571ff9ade056993b7c25"
+          assert git("rev-parse","HEAD^^^")=="b2fb1ff9fe40c0a6b87e86968de64e89584449aa"
+          assert git("rev-parse","HEAD^{tree}")=="a7fd2a11e573719bd82fa802f5cfb4067b0011d5"
+          assert git("rev-parse","HEAD:reductions")=="4e7144944d3601d9aacabcbe9b206a7325ffe131"
+          assert git("rev-parse","HEAD:tools/check.sh")=="811104a5e4640936c6756b6af84cebb84c13f9bc"
+          assert not git("status","--porcelain")
+          actual=git("diff","--name-status","HEAD^^","HEAD").splitlines()
+          assert sorted(actual)==sorted("A\t"+x["path"] for x in changes),actual
+          assert git("rev-parse","HEAD:"+parent)=="f6c2aa198460da750ffae43ee95678a032c84ef5"
+          for _,path,digest in [["OMAReductions.R_Erdos1052_erdos_1052_R1","reductions/Erdos1052.erdos_1052.R1.lean","d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.lean","7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean","6976abc847d992b868eb04c6ec08f8b6918b1959843fa3ba1c9fd1a548ed23ef"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean","bf25d5c712ed8dee7115eb570e46a89879e9d7288b8ba4aeea1e76425bb392e6"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean","39fa14c262ea48d2ab7e52b28eed252c77dbfb40037d4b140a1631b91eddd847"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean","080072bb553096324ffb086160728b4ce687525f605d333e2f083eb34302902a"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.lean","ba4573dc66ceaa0fd044859d05ff26000f43325bd7ee26c598f2d41079be8dc0"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.lean","cc3b32eba812a3a15fbf05b8bf147357e66cae7c642d9aefd19a25096a5cf292"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.lean","256e6bed9405847f334e87fae7dc03172e834c9eb0fb3e1b39cdd938259b23ed"],["OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1","reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.lean","ec2751335c7bbbc643a01370d2d9bda0b367c76dc5fa1b3210b60457a1b819c9"]]:
+              assert hashlib.sha256((Path("canonical")/path).read_bytes()).hexdigest()==digest
+          def lint(path):
+              command=[sys.executable,"-I","-X","utf8","tools/lint.py",path,"data/catalog.json"]
+              result=subprocess.check_output(command,cwd="canonical")
+              (out/("lint-"+Path(path).stem+".json")).write_bytes(result)
+              obj=json.loads(result);assert obj["ok"],obj;return obj
+          original=lint(parent)
+          assert [hashlib.sha256(x.encode()).hexdigest() for x in original["hypotheses"]]==["3efb60e658a23743fc206e09143ef456b7f9ec9d29134c66bbcef81a66bfbe5f","b8a9be8b4ddac4e1e98fffc4918b7ee733bc8d1508bff1044ea1ba604ad42642"]
+          for x in changes:
+              path=x["path"]
+              assert git("rev-parse","HEAD:"+path)==x["blob"]
+              assert hashlib.sha256((Path("canonical")/path).read_bytes()).hexdigest()==x["sha256"]
+              obj=lint(path);assert obj["prerequisite"]==parent and len(obj["hypotheses"])==2
+              assert all("set_option" not in t for t in obj["hypotheses"])
+          assert not git("status","--porcelain")
+          (out/"paths.txt").write_text("".join(x["path"]+"\n" for x in changes))
+          (out/"clean-fork.json").write_text(json.dumps({"commit":git("rev-parse","HEAD"),"tree":git("rev-parse","HEAD^{tree}"),"parent":git("rev-parse","HEAD^^"),"diff":actual,"files":changes},indent=2)+"\n")
+      - name: Select this independent child for its original checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${{ matrix.child }}" in
+            1) sed -n '2p' results/paths.txt > results/selected.txt ;;
+            2) sed -n '1p' results/paths.txt > results/selected.txt ;;
+          esac
+          test "$(wc -l < results/selected.txt)" = 1
+          mv results/selected.txt results/paths.txt
+      - name: Restore Lean 4.33.1 and the pinned Mathlib cache
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result results
+          installer=harness/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then break; fi
+            test "$attempt" -lt 3
+            sleep 10
+          done
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+          cp result/lean-version.txt results/lean-version.txt
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done <results/packages.tsv
+      - name: Prebuild the genuine parent module and its imported formal conjectures
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          repo="$PWD/canonical"
+          out="$PWD/results"
+          cd formal
+          mkdir -p OMAReductions
+          python3 -I - <<'PYTHON'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          if 'name = "OMAReductions"' not in p.read_text():
+              with p.open("a",encoding="utf-8") as f:
+                  f.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PYTHON
+          lean --run "$repo/tools/oma_stage.lean" "$repo" "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1" >"$out/prerequisite-stage.log" 2>&1
+          lake build "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1" >"$out/prerequisite-build.log" 2>&1 || { tail -100 "$out/prerequisite-build.log"; exit 1; }
+          git -C "$repo" diff --exit-code HEAD
+      - name: Check both candidate files directly from immutable clean fork commit 8d181d2a
+        id: official
+        run: |
+          set -euo pipefail
+          toolchain="$(cd formal && dirname "$(dirname "$("$HOME/.elan/bin/elan" which lean)")")"
+          fsroot="$RUNNER_TEMP/w9061598-rootfs"
+          mkdir -p "$fsroot"/{usr,etc,tmp,repo,out}
+          for link in bin sbin lib lib64; do ln -s "usr/$link" "$fsroot/$link"; done
+          tar -C "$fsroot" -cf - . | docker import - w9061598-stock:local >/dev/null
+          rc_all=0
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            out="$PWD/results/$key"
+            mkdir -p "$out"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"$out/command.txt"
+            rc=0
+            timeout -k 20 5400 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w9061598-stock:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              >"$out/stdout.log" 2>"$out/stderr.log" || rc=$?
+            cat "$out/stdout.log" "$out/stderr.log" >"$out/checker.log"
+            printf '%s\n' "$rc" >"$out/exit.txt"
+            if test -s "$out/verdict.json"; then
+              jq -r '.log // "" | split("\n")[] | select(test("[.]lean:[0-9]+:[0-9]+: warning:"))' "$out/verdict.json" >"$out/style-warnings.txt"
+            fi
+            if test -s "$out/style-warnings.txt"; then rc_all=1; fi
+            if [ "$rc" != 0 ] || ! jq -e --arg f "$file" '.file == $f and .verdict == "accepted" and ((.errors // []) | length == 0)' "$out/verdict.json" >/dev/null; then
+              rc_all=1
+              tail -30 "$out/checker.log"
+              test ! -s "$out/verdict.json" || jq -r ".statusMessage, .reason, .log" "$out/verdict.json" | tail -80
+            fi
+          done < results/paths.txt
+          test "$rc_all" = 0
+      - name: Record the official verdict separately
+        if: ${{ always() && (steps.official.outcome == 'success' || steps.official.outcome == 'failure') }}
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            out=results/$(basename "$file" .lean)
+            jq -r '.verdict' "$out/verdict.json"
+            cat "$out/command.txt" "$out/exit.txt" results/lean-version.txt
+            cat "$out/verdict.json"
+          done <results/paths.txt
+      - name: Locate the first incomplete declaration if stock rejects the source
+        if: ${{ failure() && steps.official.outcome == 'failure' }}
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          original=$(cat results/paths.txt)
+          python3 -I - "$original" <<'PY'
+          from pathlib import Path
+          import re,sys
+          src=(Path('canonical')/sys.argv[1]).read_text()
+          pattern=r'^(?=set_option maxHeartbeats 2000000 in|theorem (?:large_seed_residue|forced_f8_support|cardinality_dichotomy|repeated_cardinality|main)\b)'
+          # Diagnostics occur only in the separate non-submitted copy.
+          def mark(m):
+              tail=src[m.end():m.end()+160]
+              name=re.search(r'theorem (\w+)',tail)[1]
+              return '#print "BEGIN_'+name+'"\n'
+          t=re.sub(pattern,mark,src,flags=re.M)
+          (Path('formal')/'CandidateProfile.lean').write_text(t)
+          PY
+          cd formal
+          timeout 420 lake env lean -j1 --json CandidateProfile.lean > ../results/compiler-progress.jsonl 2> ../results/compiler-progress.stderr || true
+          tail -15 ../results/compiler-progress.jsonl | cut -c1-800
+      - name: Save the canonical stock receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-hex-child-${{ matrix.child }}-8d181d2a-${{ github.sha }}
+          path: results/
+          retention-days: 60
