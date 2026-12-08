@@ -1,0 +1,42 @@
+{
+  "fork": "05f9da0fc5dd66545667fa0dc84187ca9a998b27",
+  "source_blob": "195b0c90930bb8f91595d93b74da47e9a2d97e18",
+  "started_utc": "2026-12-08T14:52:33.332593+00:00",
+  "finished_utc": "2026-12-08T15:12:57.854164+00:00",
+  "command": "OMA_FC=/home/agent/.codex/.arcade-git/aggregate-skills/split-unitary-1417-56fb/a239/formal bash tools/check.sh proofs/oeis-a239207.R1.H1.lean /home/agent/.codex/.arcade-git/aggregate-skills/split-unitary-1417-56fb/a239/results/verdict.json",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "check times: lint=0.99 prepare=0.44 stage=23.00 build=1200.06 total=1224.49\n",
+  "resources": "resource.struct_rusage(ru_utime=19.543781, ru_stime=17.561066, ru_maxrss=733796, ru_ixrss=0, ru_idrss=0, ru_isrss=0, ru_minflt=217493, ru_majflt=24335, ru_nswap=0, ru_inblock=8977120, ru_oublock=18768, ru_msgsnd=0, ru_msgrcv=0, ru_nsignals=0, ru_nvcsw=185371, ru_nivcsw=27298)",
+  "verdict": {
+    "file": "proofs/oeis-a239207.R1.H1.lean",
+    "type": "step",
+    "problem": "oeis-a239207.R1.H1",
+    "ok": true,
+    "kind": "step",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a239207_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a239207_R1.H1",
+    "prerequisite": "reductions/oeis-a239207.R1.lean",
+    "needsReduction": "oeis-a239207.R1",
+    "verdict": "fault",
+    "reason": "could not build imported module OMAReductions.R_oeis_a239207_R1",
+    "log": ""
+  },
+  "candidate_elaborated": false,
+  "recovery": {
+    "command": [
+      "lake",
+      "build",
+      "OMAReductions.R_oeis_a239207_R1"
+    ],
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "state": "The verifier preserves the original full Mathlib dependency and reruns the same stock command after the isolated build."
+  },
+  "hosted_checks": [
+    48039820770,
+    48082101965
+  ]
+}
