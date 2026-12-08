@@ -1,0 +1,81 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "claim": "1361368256d225582fd6aac003c66b6d49553d7a",
+  "original_worker": "W105",
+  "source": {
+    "path": "lemmas/Channel3125Offsets.lean",
+    "git_blob": "8efd48305cd4695d86b754534a1e679f61772409",
+    "sha256": "77f0750d79a35fd5bb20ebd6cbf9b384b9359b1fc5dad77d1178b8811a06b9a9",
+    "bytes": 8163
+  },
+  "original_offsets": {
+    "commit": "270cc32c49e687b22684fbf10478c18538d176e9",
+    "path": "research/pointwise-representability/least-second-3125/small-offset-blockers-3125.json",
+    "git_blob": "8860aafd75e4843119e90c8152bd668bc64ba76f",
+    "number_of_distinct_offsets": 35
+  },
+  "prerequisite": {
+    "module": "lemmas.PrimitiveFinite",
+    "git_blob": "e33cdfafcbcb8ac9259c7b011a8c66512312378c",
+    "olean_sha256": "eb5fdecbb05408c4896cd118d7ab3973cfd2a449b87f457f01afa06e58561c7d"
+  },
+  "CRT": {
+    "C": "1523016903885990408056202026953134212918923799709795968276981738809015086966996846148596517693953499775149168290106433203164954250194073046888048139842393718737637009600964586743",
+    "M": "2181866993870381476885767369562326932778629533753858337322776038251337395182771453007441383877346568801609175062719232018848952598964115206128661672847720138985719090377676555592",
+    "checked_congruences": 37
+  },
+  "compiler_bin": "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/6a9c5f33a3f9/sun-exception-dec8",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "seconds": 0.077,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/Channel3125Offsets.olean",
+        "lemmas/Channel3125Offsets.lean"
+      ],
+      "seconds": 7.784,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.Channel3125Offsets"
+      ],
+      "seconds": 7.689,
+      "exit_code": 0,
+      "stdout": "replaying lemmas.Channel3125Offsets\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Channel3125OffsetsAudit.lean"
+      ],
+      "seconds": 0.315,
+      "exit_code": 0,
+      "stdout": "'SunChannel3125.value_mod8' depends on axioms: [propext]\n'SunChannel3125.value_mod81' depends on axioms: [propext]\n'SunChannel3125.small_offset_excluded' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit_input": "import lemmas.Channel3125Offsets\n#print axioms SunChannel3125.value_mod8\n#print axioms SunChannel3125.value_mod81\n#print axioms SunChannel3125.small_offset_excluded\n",
+  "verified": true,
+  "completed_at": "2026-12-08T05:55:09.242092+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "claim": "1361368256d225582fd6aac003c66b6d49553d7a",
+  "source": "lemmas/Channel3125Mod.lean",
+  "source_sha256": "a5fb3584f5ef3b7a5b46a1e02cb4dea8067c17500a2638ced75bc0357c293e52",
+  "source_git_blob": "e7ea408692a43166644f295f19923e29c3d467be",
+  "started_utc": "2026-12-08T05:54:23.906852+00:00",
+  "imports": [
+    "Init"
+  ],
+  "audit_input": "import lemmas.Channel3125Mod\n#print axioms SunChannel3125.large_exponent_excluded\nexample (n a b c d x y : Nat) (hn : n % 81 = 31) (hb : 2 ≤ b) (hc : c < 2) (hd : d < 5)\n    (hs : 2^c*5^d ≠ 250) : n ≠ (2^a*3^b)^2 + (2^c*5^d)^2 + x^2 + y^2 :=\n  SunChannel3125.large_exponent_excluded n a b c d x y hn hb hc hd hs\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.054
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/Channel3125Mod.olean",
+        "lemmas/Channel3125Mod.lean"
+      ],
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 3.404
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "lemmas.Channel3125Mod"
+      ],
+      "stdout": "replaying lemmas.Channel3125Mod\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 1.578
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Channel3125ModAudit.lean"
+      ],
+      "stdout": "'SunChannel3125.large_exponent_excluded' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 0.308
+    }
+  ],
+  "verified": true
+}
