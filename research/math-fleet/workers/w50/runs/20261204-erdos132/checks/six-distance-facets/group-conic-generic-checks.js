@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const read=n=>fs.readFileSync(path.join(__dirname,n+'.lean'),'utf8');
-const body=s=>s.split('\n').filter(l=>!l.startsWith('import ')).join('\n').trim();
+const body=s=>s.split('\n').filter(l=>!l.startsWith('import ')).join('\n').replace(/^private def /gm,'def ').trim();
 function part(src,a,b){
  const lo=src.indexOf(a),hi=b?src.indexOf(b,lo):-1;if(lo<0||(b&&hi<0))throw Error('missing exact declaration boundary '+a);
  return src.slice(lo,b?hi:undefined).trim();
@@ -11,7 +11,7 @@ function render(id,input){
  const files={},old=n=>{const s=read(n);files[n]=sha(s);return s;};
  const parents=['module','prelude','public import Init.Data.Int.Basic','public import Init.Data.Int.Order',
   'public import Init.Data.List.Basic','public import Init.Data.List.Notation','public import Init.Data.List.FinRange',
-  'public import Init.Data.Fin.Fold','public import Init.Tactics','','@[expose] public section',''];
+  'public import Init.Data.Fin.Fold','public import Init.Data.Nat.Lemmas','public import Init.Data.List.BasicAux','public import Init.Tactics','','@[expose] public section',''];
  parents.push(body(old('RealRootCoverCore')),body(old('ConicParameterRootCover')),body(old('ConicPolynomialReduction')));
  const d=old('PhysicalConicCoordinateCore');parents.push('namespace Erdos132.ConicFrame','open Erdos132.RealRootCover (Coeffs)',
   part(d,'structure Diagram where','def denom ('),'end Erdos132.ConicFrame');
