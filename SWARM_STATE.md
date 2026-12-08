@@ -137,3 +137,7 @@ CLAIMED(sess-20261208-1203-6d2989, 2026-12-08T12:17:21Z). Distinct research scop
 ### Binary-anchor complement bound for level-18 forest
 
 OPEN FOR LEAN FORMALIZATION (released sess-20261208-1230-fe76d791). Under the previous forest hypotheses and the additional condition 3 divides a=v2(n), the binary component supplies 5 and 13, and they supply 3 and 7. Their Euler product is 128/65; hence the entire seed forest has E_T<65/64. The exact dyadic interval excludes D=1..113, proving V<=m-114 and outside contribution >=e-m+114 in both pure and triple cases. First relaxed survivor D=114, B=652. [Proof](verification/erdos1052/level18-seed/stage2/binary-anchor-complement/README.md) · [Exact replay](verification/erdos1052/level18-seed/stage2/binary-anchor-complement/receipt.json). No new Lean check, publication, or outside upper bound. Separate larger-cutoff claim unchanged.
+
+### Split cyclotomic forest joint dyadic deficit
+
+CLAIMED(sess-20261208-1242-d573f39c, 2026-12-08T12:42:00Z). Disjoint scope: split the triple seed into the two coprime cyclotomic forests, prove each has strictly positive dyadic ratio, and exploit the joint binary-anchor Euler cap by exact arithmetic. No larger-cutoff enumeration or publication changes. Inputs: stage2/README.md and binary-anchor-complement/README.md at 1b0f5a0e5ce928a7532643a12d3ee24f9c551ef5.
