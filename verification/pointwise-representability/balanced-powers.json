@@ -1,0 +1,75 @@
+{
+  "verified_utc": "2026-12-08T06:29:16.004078+00:00",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sources": {
+    "lemmas/SunMultiplicativeCrossing.lean": "c52100026fb7258774d7efcda3f99de8c5c96e6e61d99ffb9a0efe0468189921",
+    "lemmas/SunPowerApproximation.lean": "ec3c8a7fe6052369226799d5c1ed3303a757b340572937fae03384f81fa0cb81",
+    "lemmas/SunBalancedPowers.lean": "75adc1af3cef4b64ac614206e9a365e06dd283e2e565bb404dd1f459d0d93073"
+  },
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M610",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunMultiplicativeCrossing.olean",
+        "lemmas/SunMultiplicativeCrossing.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunMultiplicative.cross_ratio' depends on axioms: [propext, Quot.sound]\n'SunMultiplicative.target_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunMultiplicativeCrossing"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M610",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunPowerApproximation.olean",
+        "lemmas/SunPowerApproximation.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunMultiplicative.near_unity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunPowerApproximation"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M610",
+        "-DwarningAsError=true",
+        "-o",
+        "lemmas/SunBalancedPowers.olean",
+        "lemmas/SunBalancedPowers.lean"
+      ],
+      "exit_code": 0,
+      "output": "'SunMultiplicative.balanced_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "lemmas.SunBalancedPowers"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "scope": "Unconditional multiplicative approximation of 2 times a power of 3 by powers of 5, with arbitrary accuracy and lower cutoff on both exponents. Core Lean only."
+}
