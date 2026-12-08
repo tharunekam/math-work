@@ -1,0 +1,51 @@
+{
+  "module": "PrimePathOddQuotient",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "source_sha256": "adbf87e66bbfe3956a699340461d3030f9f2d89cbe473c47b2a8cc8a84c5ee54",
+  "olean_sha256": "93ead26dd1072ce1ce0c780dfe558f79bb5bde8db731219fefd5b2eb254d86d9",
+  "import": "Init",
+  "audit_input": "import PrimePathOddQuotient\n#print axioms PrimePathOddQuotient.quotient_spec\n#print axioms PrimePathOddQuotient.quotient_pos\n#print axioms PrimePathOddQuotient.quotient_gt_one\n#print axioms PrimePathOddQuotient.exists_odd_factor\n#print axioms PrimePathOddQuotient.gcd_two_power\n#print axioms PrimePathOddQuotient.cancel_two_power\n#print axioms PrimePathOddQuotient.cancel_level_power\n\nexample : PrimePathOddQuotient.quotient 2 1 = 3 := by decide\nexample : PrimePathOddQuotient.quotient 4 2 = 205 := by decide\nexample : PrimePathOddQuotient.quotient 8 3 = 233017 := by decide\n",
+  "build": {
+    "argv": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-o",
+      "PrimePathOddQuotient.olean",
+      "PrimePathOddQuotient.lean"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "checks": [
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PrimePathOddQuotient"
+      ],
+      "started_utc": "2026-12-08T22:45:09.807739+00:00",
+      "ended_utc": "2026-12-08T22:46:22.699724+00:00",
+      "exit_code": 0,
+      "stdout": "replaying PrimePathOddQuotient\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "OddQuotientAudit.lean"
+      ],
+      "started_utc": "2026-12-08T22:46:22.699777+00:00",
+      "ended_utc": "2026-12-08T22:46:26.535987+00:00",
+      "exit_code": 0,
+      "stdout": "'PrimePathOddQuotient.quotient_spec' depends on axioms: [propext, Quot.sound]\n'PrimePathOddQuotient.quotient_pos' depends on axioms: [propext, Quot.sound]\n'PrimePathOddQuotient.quotient_gt_one' depends on axioms: [propext, Quot.sound]\n'PrimePathOddQuotient.exists_odd_factor' depends on axioms: [propext, Quot.sound]\n'PrimePathOddQuotient.gcd_two_power' depends on axioms: [propext, Quot.sound]\n'PrimePathOddQuotient.cancel_two_power' depends on axioms: [propext, Quot.sound]\n'PrimePathOddQuotient.cancel_level_power' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}
