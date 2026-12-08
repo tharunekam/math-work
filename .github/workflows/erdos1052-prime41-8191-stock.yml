@@ -107,7 +107,7 @@ jobs:
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
           lake exe cache get >../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake build FormalConjectures.ErdosProblems.1052
+          lake build FormalConjectures.ErdosProblems.«1052»
 
       - name: Run the upstream checker and record the raw verdict
         shell: bash
