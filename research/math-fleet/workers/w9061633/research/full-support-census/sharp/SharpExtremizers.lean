@@ -123,7 +123,9 @@ theorem odd_transversal_forces_twelve (tips rows : List Nat) (B : Nat)
       · exact Or.inr (by simpa only [if_pos matched] using two a ha)
       · exact Or.inl (by simp only [if_neg matched,mass_zero]))
   rw [eq] at all
-  omega
+  have total : mass tips (bit B) + 2*q = 12 := all
+  have parity := congrArg (fun n : Nat => n%2) total
+  simp [Nat.add_mod,odd] at parity
 
 
 private def tips12 : List Nat := (List.range 13).filter (· != 0)
