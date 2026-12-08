@@ -1,0 +1,51 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (576ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (608ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (659ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (864ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyGlobalTripleThinning.olean RamseyGlobalTripleThinning.lean
+RamseyGlobalTripleThinning.lean:19:0: warning: automatically included section variable(s) unused in theorem `RamseyGlobalTripleThinning.good_has_outgoing`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyGlobalTripleThinning.lean:25:0: warning: automatically included section variable(s) unused in theorem `RamseyGlobalTripleThinning.good_has_incoming`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyGlobalTripleThinning.lean:34:0: warning: automatically included section variable(s) unused in theorem `RamseyGlobalTripleThinning.pair_cycle`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyGlobalTripleThinning.lean:128:52: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hip
+of type `i = p → False`
+RamseyGlobalTripleThinning.lean:128:61: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  hiq
+of type `i = q → False`
+RamseyGlobalTripleThinning.lean:255:18: error(lean.unknownIdentifier): Unknown identifier `i`
+'RamseyGlobalTripleThinning.good_has_outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.good_has_incoming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.pair_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.good_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.all_triples_good_iff_degree_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RamseyGlobalTripleThinning.rank_cap_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.witness_of_not_good' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.rank_cap_iff_good' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RamseyGlobalTripleThinning.all_triple_rank_caps_iff_degree_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'RamseyGlobalTripleThinning.single_count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyGlobalTripleThinning.olean', 'RamseyGlobalTripleThinning.lean']' returned non-zero exit status 1.

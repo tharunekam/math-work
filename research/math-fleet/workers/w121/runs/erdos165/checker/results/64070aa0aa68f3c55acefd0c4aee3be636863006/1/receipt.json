@@ -1,0 +1,41 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "64070aa0aa68f3c55acefd0c4aee3be636863006",
+  "source_commit": "b604578cb163c22a4cb41e80c8de15596a4c7fba",
+  "run_id": "47718911940",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyGlobalTripleThinning",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/GlobalTripleThinning.lean",
+      "sha256": "7d0fb253d36b4241c8a9f4b6b470e2ac47e4011365b50db89d5e950d60b59de4",
+      "bytes": 14038
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyGlobalTripleThinning.olean",
+        "RamseyGlobalTripleThinning.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 1,
+  "compiler_log_sha256": "be6413bb170a25eb6bcde217d80e8fa2851353365abe69d224859314e51f09b8"
+}
