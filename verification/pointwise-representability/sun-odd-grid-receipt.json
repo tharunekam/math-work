@@ -1,0 +1,65 @@
+{
+  "source": "SunOddGrid.lean",
+  "source_sha256": "6b8a00427acab6b2e7a042e65982bee4eee630807f41ff274327bb8564189e2f",
+  "description": "Each inert prime other than 3 hits at most one residual in each row or column of the 3-by-3 odd-exponent grid. Six primes are necessary to give two witnesses per cell. For the seven-mod-eight stratum with n different from 1 mod 3, the row product criterion is valid automatically when b is positive.",
+  "session_id": "sess-20261208-1409-cf2b",
+  "source_imports": [
+    "SunRayInert"
+  ],
+  "SunRayInert_source_sha256": "5b020e56ca66685dfdaebb10ee40a87982b116c6d6f6460da160a3f62eeed3d2",
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "runtime_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SunOddGrid\n#print axioms SunOddGrid.row_and_column\n#print axioms SunOddGrid.grid_capacity\n#print axioms SunOddGrid.row_product\n#print axioms SunOddGrid.seven_mod_eight\n#print axioms SunOddGrid.incident_bound\n#print axioms SunOddGrid.six_needed\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start_utc": "2026-12-08T14:27:49.685935+00:00",
+      "seconds_including_queue": 9.828,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunOddGrid.olean",
+        "SunOddGrid.lean"
+      ],
+      "start_utc": "2026-12-08T14:27:59.514185+00:00",
+      "seconds_including_queue": 15.047,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunOddGrid"
+      ],
+      "start_utc": "2026-12-08T14:28:14.561150+00:00",
+      "seconds_including_queue": 12.149,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "start_utc": "2026-12-08T14:28:26.710112+00:00",
+      "seconds_including_queue": 10.695,
+      "exit_code": 0,
+      "stdout": "'SunOddGrid.row_and_column' depends on axioms: [propext, Quot.sound]\n'SunOddGrid.grid_capacity' depends on axioms: [propext, Quot.sound]\n'SunOddGrid.row_product' depends on axioms: [propext, Quot.sound]\n'SunOddGrid.seven_mod_eight' depends on axioms: [propext, Quot.sound]\n'SunOddGrid.incident_bound' depends on axioms: [propext, Quot.sound]\n'SunOddGrid.six_needed' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "object_sha256": "a413fe93ae84f969cc2cc8e5a3ef2b0d6768712f33bf680b17f9dc07c32c4a2c"
+}
