@@ -1,8 +1,12 @@
 'use strict';
-function compileTrace(word,N,gramAlgebra,maxDegree=6){
- const trace={targets:[]},alg=gramAlgebra(word,N,trace);let eliminants=alg.eliminants(),degree=3;
- for(;eliminants.some(x=>!x)&&degree<=maxDegree;){alg.close(degree);eliminants=alg.eliminants();if(eliminants.some(x=>!x))degree++;}
- if(eliminants.some(x=>!x))throw Error('incomplete polynomial consequences');
+function compileTrace(word,N,gramAlgebra,maxDegree=6,requested=null){
+ const trace={targets:[]},alg=gramAlgebra(word,N,trace);let eliminants=[],degree=3;
+ if(requested){trace.targets=alg.consequences(requested);
+   for(;trace.targets.some(x=>!x)&&degree<=maxDegree;){alg.close(degree);trace.targets=alg.consequences(requested);if(trace.targets.some(x=>!x))degree++;}
+   if(trace.targets.some(x=>!x))throw Error('incomplete requested consequences');
+ }else{eliminants=alg.eliminants();
+   for(;eliminants.some(x=>!x)&&degree<=maxDegree;){alg.close(degree);eliminants=alg.eliminants();if(eliminants.some(x=>!x))degree++;}
+   if(eliminants.some(x=>!x))throw Error('incomplete polynomial consequences');}
  const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a,integer=(n,m=0)=>new Map([[m,BigInt(n)]]),one=integer(1);
  function put(p,m,z){if(!z)return;z+=(p.get(m)||0n);if(z)p.set(m,z);else p.delete(m);}
  function add(p,q,c=1n){const r=new Map(p);for(const [m,z]of q)put(r,m,c*z);return r;}
@@ -34,6 +38,6 @@ function compileTrace(word,N,gramAlgebra,maxDegree=6){
  }
  for(const p of trace.targets){if(!p)throw Error('missing target');targetIds.push(make(p,[],flat(p.derivation)));}const n=minors.length;
  const result=rows.map((r,i)=>({...r,terms:r.terms.map(([ref,w])=>[ref.row===undefined?i+ref.minor:i-1-ref.row,w])}));
- return {word,N,degree,eliminants,minors,rows:result,targetPoolIndices:targetIds.map(t=>rows.length-1-t.row)};
+ return {word,N,degree,eliminants,...(requested?{sparseGoals:trace.targets.map(entries)}:{}),minors,rows:result,targetPoolIndices:targetIds.map(t=>rows.length-1-t.row)};
 }
 module.exports=compileTrace;
