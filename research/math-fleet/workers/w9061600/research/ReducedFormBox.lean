@@ -116,7 +116,7 @@ theorem reduced_form_box (a b h k : ℤ)
   have ea : (ai.val : ℤ) - 9 = a := by dsimp [ai]; omega
   have eb : (bi.val : ℤ) - 4 = b := by dsimp [bi]; omega
   have shape := box_shape ai bi
-  dsimp only at shape
+  try dsimp only at shape
   rw [ea, eb] at shape
   have hN : h ^ 2 = 82 * |k| ^ 2 + |a| ^ 3 ∨ h ^ 2 = 82 * |k| ^ 2 - |a| ^ 3 := by
     simp only [sq_abs]

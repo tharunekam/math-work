@@ -1,0 +1,221 @@
+{
+  "rejected_commit": "6bea58c9c59322756fb694bb3c786679f42a604c",
+  "actual_check": "bash tools/check.sh proofs/oeis-a075788.R1.H3.R1.H2.lean /home/runner/work/math-work/math-work/receipt/verdict.json",
+  "exit_status": 1,
+  "elapsed_stock_s": 52.09,
+  "elapsed_lean_s": 39.19,
+  "source": {
+    "sha256": "154054a0194396ec7f4a0173fb8392307ea49a5b38a1928c23149fa19b9bd798",
+    "blob": "96ebdbd4f3515413ec0be30950cc1d1298ba0ecb",
+    "bytes": 45544
+  },
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47974183775/job/147167401264",
+  "artifact_id": 16133505420,
+  "artifact_sha256": "f6842f692bf6a4c89908bbccceb1b95fc9d37b292f7aff7c6b00e4a8d5ee32b2",
+  "verdict": {
+    "file": "proofs/oeis-a075788.R1.H3.R1.H2.lean",
+    "type": "step",
+    "problem": "oeis-a075788.R1.H3.R1.H2",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_oeis_a075788_R1_H3_R1",
+    "errors": [],
+    "target": "OMA.R_oeis_a075788_R1_H3_R1.H2",
+    "prerequisite": "reductions/oeis-a075788.R1.H3.R1.lean",
+    "needsReduction": "oeis-a075788.R1.H3.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_3193.lean:281:4: error: mod_cast has type\n  |c| ≤ 12\nbut is expected to have type\n  |C| ≤ 12\nOMASubmission_3193.lean:282:4: error: mod_cast has type\n  |b - 2 * c| ≤ 8\nbut is expected to have type\n  |B - 2 * C| ≤ 8\nOMASubmission_3193.lean:283:4: error: mod_cast has type\n  |a - 5 * c - b| ≤ 25\nbut is expected to have type\n  |A - 5 * C - B| ≤ 25\nOMASubmission_3193.lean:388:79: error: unexpected token 'set_option'; expected 'lemma'\nOMASubmission_3193.lean:424:56: error: unexpected token 'set_option'; expected 'lemma'\nOMASubmission_3193.lean:557:4: error: `dsimp` made no progress\nOMASubmission_3193.lean:653:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:706:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:707:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:723:4: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_3193.lean:747:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:748:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:832:18: error: unexpected token '|*'; expected '|' or '|ₘ'\nOMASubmission_3193.lean:830:37: error: unsolved goals\ncase bn\na b : ℤ\nhb : b ≠ 0\nhn : -1 ≤ a * a - 82 * b * b ∧ a * a - 82 * b * b ≤ 1\nbp : 1 ≤ |b|\n⊢ 1 ≤ |b|\n\na b : ℤ\nhb : b ≠ 0\nhn : -1 ≤ a * a - 82 * b * b ∧ a * a - 82 * b * b ≤ 1\nbp bn : 1 ≤ |b|\n⊢ |a - 9 * b| < |b| ∨ |a + 9 * b| < |b|\nOMASubmission_3193.lean:1005:22: error: unsolved goals\nA b : ℤ\nE T : Quad\nhe : E * { re := b, im := 1 } ^ 3 = ↑(A ^ 3) * T\n⊢ ({ re := A, im := 0 } ^ 3).re * T.re + 82 * ({ re := A, im := 0 } ^ 3).im * T.im = A ^ 3 * T.re\nOMASubmission_3193.lean:1010:22: error: unsolved goals\nA b : ℤ\nE T : Quad\nhe : E * { re := b, im := 1 } ^ 3 = ↑(A ^ 3) * T\n⊢ ({ re := A, im := 0 } ^ 3).re * T.im + ({ re := A, im := 0 } ^ 3).im * T.re = A ^ 3 * T.im\nOMASubmission_3193.lean:1055:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:1059:72: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nOMASubmission_3193.lean:1094:6: warning: Try `simp at hr` instead of `simpa using hr`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_3193.lean:1082:22: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nOMASubmission_3193.lean:1082:22: warning: Unused tactic linter: `omega` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nOMA_AUDIT_7a918367768d851f65b93d6b7d50c533\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "raw_compiler_errors": [
+    {
+      "caption": "",
+      "data": "mod_cast has type\n  |c| ≤ 12\nbut is expected to have type\n  |C| ≤ 12",
+      "endPos": {
+        "column": 21,
+        "line": 281
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 281
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "mod_cast has type\n  |b - 2 * c| ≤ 8\nbut is expected to have type\n  |B - 2 * C| ≤ 8",
+      "endPos": {
+        "column": 21,
+        "line": 282
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 282
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "mod_cast has type\n  |a - 5 * c - b| ≤ 25\nbut is expected to have type\n  |A - 5 * C - B| ≤ 25",
+      "endPos": {
+        "column": 21,
+        "line": 283
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 283
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unexpected token 'set_option'; expected 'lemma'",
+      "endPos": {
+        "column": 10,
+        "line": 389
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": true,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 79,
+        "line": 388
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unexpected token 'set_option'; expected 'lemma'",
+      "endPos": {
+        "column": 10,
+        "line": 425
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": true,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 56,
+        "line": 424
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "`dsimp` made no progress",
+      "endPos": {
+        "column": 21,
+        "line": 557
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 4,
+        "line": 557
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unexpected token '|*'; expected '|' or '|ₘ'",
+      "endPos": {
+        "column": 20,
+        "line": 832
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": true,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 18,
+        "line": 832
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase bn\na b : ℤ\nhb : b ≠ 0\nhn : -1 ≤ a * a - 82 * b * b ∧ a * a - 82 * b * b ≤ 1\nbp : 1 ≤ |b|\n⊢ 1 ≤ |b|\n\na b : ℤ\nhb : b ≠ 0\nhn : -1 ≤ a * a - 82 * b * b ∧ a * a - 82 * b * b ≤ 1\nbp bn : 1 ≤ |b|\n⊢ |a - 9 * b| < |b| ∨ |a + 9 * b| < |b|",
+      "endPos": {
+        "column": 18,
+        "line": 832
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 37,
+        "line": 830
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\nA b : ℤ\nE T : Quad\nhe : E * { re := b, im := 1 } ^ 3 = ↑(A ^ 3) * T\n⊢ ({ re := A, im := 0 } ^ 3).re * T.re + 82 * ({ re := A, im := 0 } ^ 3).im * T.im = A ^ 3 * T.re",
+      "endPos": {
+        "column": 73,
+        "line": 1005
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 22,
+        "line": 1005
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\nA b : ℤ\nE T : Quad\nhe : E * { re := b, im := 1 } ^ 3 = ↑(A ^ 3) * T\n⊢ ({ re := A, im := 0 } ^ 3).re * T.im + ({ re := A, im := 0 } ^ 3).im * T.re = A ^ 3 * T.im",
+      "endPos": {
+        "column": 73,
+        "line": 1010
+      },
+      "fileName": "/home/runner/work/math-work/math-work/canonical/proofs/oeis-a075788.R1.H3.R1.H2.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 22,
+        "line": 1010
+      },
+      "severity": "error"
+    }
+  ],
+  "repairs": {
+    "cast_aliases": "957b4bac7f8f6e2007d09c93d0d6fc9149fa91fa",
+    "quadratic_units_and_finite_shape": "3c99d0c6073240053192e89919fa6da91ae4fe00",
+    "quadratic_cast_projection": "971e4a69ee490b1d5f13deca97aa3c4634583e8a",
+    "assembly": "Preserve cubic-lift exposition as ordinary comments before the scoped options; declaration docstrings separated by commands rejected in Lean 4.33.1.",
+    "old_certificate_zeta": "Optional dsimp on bad before rewriting witnesses in the original finite certificate."
+  },
+  "new_optimized": {
+    "sha256": "df7e4535709434354516e94bc1a2884f61b70cfc53f47c509c305d6baa7b32ea",
+    "blob": "2f2e4e8a4fd6a86e3ea8a8d2221e71d2c351603d",
+    "bytes": 52182
+  },
+  "new_original_certificate_variant": {
+    "sha256": "717cb0cdd6398a60c0e00eab2c2e529fd5337c235a216f7d46d3b5778161bfbc",
+    "blob": "0114432b3da1ca27c91a3388d3f6c1feb87c9cc2",
+    "bytes": 45729
+  }
+}

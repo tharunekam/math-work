@@ -13,6 +13,8 @@ export function assemble(modules) {
     }
     s = s.replaceAll("Cubic.ext", "Cubic.coord_ext");
     if (name === "CubicLift") {
+      // A declaration doc comment cannot precede a scoped set_option command.
+      s = s.replace(/^\/--/gm, "/-");
       s = s.replace(/^set_option (maxRecDepth 65536|maxHeartbeats 0)\n/gm, "");
       s = s.replace(/^(?=(?:private )?(?:theorem|def) )/gm, "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 0 in\n");
     }

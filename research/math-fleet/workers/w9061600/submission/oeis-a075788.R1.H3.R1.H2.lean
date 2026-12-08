@@ -265,28 +265,39 @@ private theorem upper_reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
   have hcup : c < 9 := by
     by_contra! bad
     nlinarith [mul_nonneg (show 0 ≤ c-9 by linarith) (show 0 ≤ t^2+1 by positivity)]
+  dsimp only [c] at hcneg hcup
   have hci0 : (-1:ℤ) < C := by exact_mod_cast hcneg
   have hci1 : C < (9:ℤ) := by exact_mod_cast hcup
   have ci0 : 0 ≤ C := by omega
   have ci8 : C ≤ 8 := by omega
-  have cr0 : 0 ≤ c := by exact_mod_cast ci0
-  have cr8 : c ≤ 8 := by exact_mod_cast ci8
+  have cr0 : 0 ≤ c := by
+    change (0:ℝ) ≤ (C:ℝ)
+    exact_mod_cast ci0
+  have cr8 : c ≤ 8 := by
+    change (C:ℝ) ≤ 8
+    exact_mod_cast ci8
   have hkt : c*(t-2) ≤ 2 := by
     calc
       _ ≤ 8*(1/4:ℝ) := mul_le_mul cr8 (by linarith) (by linarith) (by norm_num)
       _ = _ := by norm_num
   have hkt0 : 0 ≤ c*(t-2) := mul_nonneg cr0 (sub_nonneg.mpr ht0)
   have hkeq : b-2*c=T+c*(t-2) := by dsimp [T]; ring
-  have ki0 : (-1:ℤ) < B-2*C := by exact_mod_cast (show -1 < b-2*c by linarith)
-  have ki2 : B-2*C < (3:ℤ) := by exact_mod_cast (show b-2*c < 3 by linarith)
+  have klow : -1 < b-2*c := by linarith
+  have khigh : b-2*c < 3 := by linarith
+  dsimp only [b,c] at klow khigh
+  have ki0 : (-1:ℤ) < B-2*C := by exact_mod_cast klow
+  have ki2 : B-2*C < (3:ℤ) := by exact_mod_cast khigh
   have hlt : c*(t^2-5) ≤ 1/2 := by
     calc
       _ ≤ 8*(1/16:ℝ) := mul_le_mul cr8 (by linarith) (sub_nonneg.mpr ht2) (by norm_num)
       _ = _ := by norm_num
   have hlt0 : 0 ≤ c*(t^2-5) := mul_nonneg cr0 (sub_nonneg.mpr ht2)
   have hleq : 2*(a-8*c)=2*X+2*(c*(t^2-5))+t*T := by dsimp [X,T]; ring
-  have li0 : (-2:ℤ) < A-8*C := by exact_mod_cast (show -2 < a-8*c by linarith)
-  have li1 : A-8*C < (2:ℤ) := by exact_mod_cast (show a-8*c < 2 by linarith)
+  have llow : -2 < a-8*c := by linarith
+  have lhigh : a-8*c < 2 := by linarith
+  dsimp only [a,c] at llow lhigh
+  have li0 : (-2:ℤ) < A-8*C := by exact_mod_cast llow
+  have li1 : A-8*C < (2:ℤ) := by exact_mod_cast lhigh
   exact upper_box hn ci0 ci8 (by omega) (by omega) (by omega) (by omega)
 
 private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
@@ -414,7 +425,7 @@ private def triangular : ℕ → ℤ
   | 0 => 0
   | n+1 => triangular n + n
 
-/-- Integral Taylor expansion about the identity through the quadratic term. -/
+/- Integral Taylor expansion about the identity through the quadratic term. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
 private theorem expansion (q : ℤ) (x : Cubic) (n : ℕ) :
@@ -449,7 +460,7 @@ private theorem lift_twenty_nine (s : ℤ) (x : Cubic) (hx : ¬ (29 : ℤ) ∣ x
     change x.c + 29*z.c = 29*j at hj
     linarith
 
-/-- A nonzero first digit in the t² coordinate survives all positive powers,
+/- A nonzero first digit in the t² coordinate survives all positive powers,
 after removing the exact power of 29 in the exponent. -/
 set_option maxRecDepth 65536 in
 set_option maxHeartbeats 0 in
@@ -651,7 +662,7 @@ theorem reduced_form_box (a b h k : ℤ)
   have ea : (ai.val : ℤ) - 9 = a := by dsimp [ai]; omega
   have eb : (bi.val : ℤ) - 4 = b := by dsimp [bi]; omega
   have shape := box_shape ai bi
-  dsimp only at shape
+  try dsimp only at shape
   rw [ea, eb] at shape
   have hN : h ^ 2 = 82 * |k| ^ 2 + |a| ^ 3 ∨ h ^ 2 = 82 * |k| ^ 2 - |a| ^ 3 := by
     simp only [sq_abs]
@@ -951,16 +962,16 @@ private theorem reduce_abs (a b : ℤ) (hb : b ≠ 0)
     (hn : -1 ≤ a*a-82*b*b ∧ a*a-82*b*b ≤ 1) :
     |a-9*b| < |b| ∨ |a+9*b| < |b| := by
   have bp : 1 ≤ |b| := by have := abs_pos.mpr hb; omega
-  have bn : 1 ≤ |b|*|b| := by nlinarith [mul_self_le_mul_self (show (0:ℤ) ≤ 1 by decide) bp]
-  have hab : -1 ≤ |a|^2-82*|b|^2 ∧ |a|^2-82*|b|^2 ≤ 1 := by
+  have bn : 1 ≤ |b| * |b| := by nlinarith [mul_self_le_mul_self (show (0:ℤ) ≤ 1 by decide) bp]
+  have hab : -1 ≤ |a| ^2-82 * |b| ^2 ∧ |a| ^2-82 * |b| ^2 ≤ 1 := by
     simpa only [sq_abs, sq, mul_assoc] using hn
-  have low : 8*|b| < |a| := by
+  have low : 8 * |b| < |a| := by
     by_contra! h
     have hs := mul_self_le_mul_self (abs_nonneg a) h
     nlinarith [hab.1]
-  have high : |a| < 10*|b| := by
+  have high : |a| < 10 * |b| := by
     by_contra! h
-    have hs := mul_self_le_mul_self (show 0 ≤ 10*|b| by positivity) h
+    have hs := mul_self_le_mul_self (show 0 ≤ 10 * |b| by positivity) h
     nlinarith [hab.2]
   by_cases ha : 0 ≤ a
   · by_cases hb' : 0 ≤ b
@@ -1124,12 +1135,16 @@ private theorem box_coefficients (A b : ℤ) (E T : Quad)
     calc
       boxRe b E.re E.im = (E*(⟨b,1⟩ : Quad)^3).re := by
         simp [boxRe,pow_succ,Zsqrtd.re_mul,Zsqrtd.im_mul] <;> ring
-      _ = A^3*T.re := by rw [he]; simp [Zsqrtd.re_mul,Zsqrtd.intCast_val]
+      _ = A^3*T.re := by
+        rw [he]
+        simp only [Zsqrtd.re_mul, Zsqrtd.re_intCast, Zsqrtd.im_intCast, mul_zero, zero_mul, add_zero]
   · refine ⟨T.im, ?_⟩
     calc
       boxIm b E.re E.im = (E*(⟨b,1⟩ : Quad)^3).im := by
         simp [boxIm,pow_succ,Zsqrtd.re_mul,Zsqrtd.im_mul] <;> ring
-      _ = A^3*T.im := by rw [he]; simp [Zsqrtd.im_mul,Zsqrtd.intCast_val]
+      _ = A^3*T.im := by
+        rw [he]
+        simp only [Zsqrtd.im_mul, Zsqrtd.re_intCast, Zsqrtd.im_intCast, zero_mul, add_zero]
 
 /-- Descent by the norm-minus-one units 9 ± √82 reduces every admissible
 leading coefficient to the finite reduced-form box. -/

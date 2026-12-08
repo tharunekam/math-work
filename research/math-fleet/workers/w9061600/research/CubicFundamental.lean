@@ -125,28 +125,39 @@ private theorem upper_reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
   have hcup : c < 9 := by
     by_contra! bad
     nlinarith [mul_nonneg (show 0 ≤ c-9 by linarith) (show 0 ≤ t^2+1 by positivity)]
+  dsimp only [c] at hcneg hcup
   have hci0 : (-1:ℤ) < C := by exact_mod_cast hcneg
   have hci1 : C < (9:ℤ) := by exact_mod_cast hcup
   have ci0 : 0 ≤ C := by omega
   have ci8 : C ≤ 8 := by omega
-  have cr0 : 0 ≤ c := by exact_mod_cast ci0
-  have cr8 : c ≤ 8 := by exact_mod_cast ci8
+  have cr0 : 0 ≤ c := by
+    change (0:ℝ) ≤ (C:ℝ)
+    exact_mod_cast ci0
+  have cr8 : c ≤ 8 := by
+    change (C:ℝ) ≤ 8
+    exact_mod_cast ci8
   have hkt : c*(t-2) ≤ 2 := by
     calc
       _ ≤ 8*(1/4:ℝ) := mul_le_mul cr8 (by linarith) (by linarith) (by norm_num)
       _ = _ := by norm_num
   have hkt0 : 0 ≤ c*(t-2) := mul_nonneg cr0 (sub_nonneg.mpr ht0)
   have hkeq : b-2*c=T+c*(t-2) := by dsimp [T]; ring
-  have ki0 : (-1:ℤ) < B-2*C := by exact_mod_cast (show -1 < b-2*c by linarith)
-  have ki2 : B-2*C < (3:ℤ) := by exact_mod_cast (show b-2*c < 3 by linarith)
+  have klow : -1 < b-2*c := by linarith
+  have khigh : b-2*c < 3 := by linarith
+  dsimp only [b,c] at klow khigh
+  have ki0 : (-1:ℤ) < B-2*C := by exact_mod_cast klow
+  have ki2 : B-2*C < (3:ℤ) := by exact_mod_cast khigh
   have hlt : c*(t^2-5) ≤ 1/2 := by
     calc
       _ ≤ 8*(1/16:ℝ) := mul_le_mul cr8 (by linarith) (sub_nonneg.mpr ht2) (by norm_num)
       _ = _ := by norm_num
   have hlt0 : 0 ≤ c*(t^2-5) := mul_nonneg cr0 (sub_nonneg.mpr ht2)
   have hleq : 2*(a-8*c)=2*X+2*(c*(t^2-5))+t*T := by dsimp [X,T]; ring
-  have li0 : (-2:ℤ) < A-8*C := by exact_mod_cast (show -2 < a-8*c by linarith)
-  have li1 : A-8*C < (2:ℤ) := by exact_mod_cast (show a-8*c < 2 by linarith)
+  have llow : -2 < a-8*c := by linarith
+  have lhigh : a-8*c < 2 := by linarith
+  dsimp only [a,c] at llow lhigh
+  have li0 : (-2:ℤ) < A-8*C := by exact_mod_cast llow
+  have li1 : A-8*C < (2:ℤ) := by exact_mod_cast lhigh
   exact upper_box hn ci0 ci8 (by omega) (by omega) (by omega) (by omega)
 
 private theorem reduced_window (t : ℝ) (ht : t^3+3*t=18) (ht0 : 2 ≤ t)
