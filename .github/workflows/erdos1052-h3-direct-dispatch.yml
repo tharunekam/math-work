@@ -1,0 +1,146 @@
+name: Kernel-check Witeg H3 direct dispatcher rows
+on:
+  workflow_dispatch:
+    inputs:
+      bases:
+        description: Comma-separated registered bases, or leave empty for the index window
+        type: string
+        required: false
+      start:
+        description: Zero-based starting index in the ascending catalog
+        type: number
+        default: 0
+      count:
+        description: Number of rows (zero selects all remaining)
+        type: number
+        default: 0
+      shards:
+        description: Number of weighted shards (1 to 128)
+        type: number
+        default: 64
+      parallel:
+        description: Concurrent hosted shards (1 to 8)
+        type: number
+        default: 4
+      resume_run:
+        description: Optional prior run on the swarm branch using the same shard layout
+        type: string
+        required: false
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-h3-direct-dispatch.yml
+      - verification/erdos1052/witeg-forest/direct-dispatch/request.json
+permissions:
+  contents: read
+  actions: read
+env:
+  MATERIAL: verification/erdos1052/witeg-forest/direct-dispatch
+  SWARM_SESSION_ID: sess-20261208-2219-d425
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+      start: ${{ steps.select.outputs.start }}
+      count: ${{ steps.select.outputs.count }}
+      bases: ${{ steps.select.outputs.bases }}
+      shards: ${{ steps.select.outputs.shards }}
+      parallel: ${{ steps.select.outputs.parallel }}
+      resume: ${{ steps.select.outputs.resume }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/witeg-forest/direct-dispatch
+            verification/erdos1052/witeg-six-holes
+      - id: select
+        run: python3 "$MATERIAL/plan_action.py"
+  check:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      START: ${{ needs.plan.outputs.start }}
+      COUNT: ${{ needs.plan.outputs.count }}
+      BASES: ${{ needs.plan.outputs.bases }}
+      SHARDS: ${{ needs.plan.outputs.shards }}
+      SHARD: ${{ matrix.shard }}
+      RESUME_RUN: ${{ needs.plan.outputs.resume }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/witeg-forest
+            verification/erdos1052/witeg-six-holes
+      - name: Install the exact Lean release
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore prior completions for this shard
+        if: needs.plan.outputs.resume != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          info=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN" --jq '[.path,.head_branch] | join(" ")')
+          test "$info" = ".github/workflows/erdos1052-h3-direct-dispatch.yml swarm/problem-Erdos1052.erdos_1052"
+          name="witeg-direct-$RESUME_RUN-$SHARD"
+          found=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$RESUME_RUN/artifacts?per_page=100" --jq '.artifacts[] | select(.expired == false) | .name' | awk -v n="$name" '$0==n { print n }')
+          if test -n "$found"; then
+            gh run download "$RESUME_RUN" -R "$GITHUB_REPOSITORY" -n "$name" -D resume
+          fi
+      - name: Check dispatcher, exact row binding and transitive axioms
+        run: |
+          python3 "$MATERIAL/run_rows.py" check --start "$START" --count "$COUNT" --bases "$BASES" --shards "$SHARDS" --shard "$SHARD" --jobs 2 --out receipts --resume resume
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: witeg-direct-${{ github.run_id }}-${{ matrix.shard }}
+          path: receipts/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 30
+  summarize:
+    needs: [plan, check]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    env:
+      START: ${{ needs.plan.outputs.start }}
+      COUNT: ${{ needs.plan.outputs.count }}
+      BASES: ${{ needs.plan.outputs.bases }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos1052/witeg-forest
+            verification/erdos1052/witeg-six-holes
+      - name: Verify row coverage and source hashes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p components summary
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p "witeg-direct-$GITHUB_RUN_ID-*" -D components
+          python3 "$MATERIAL/run_rows.py" summarize --start "$START" --count "$COUNT" --bases "$BASES" --artifacts components --out summary
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: witeg-direct-summary-${{ github.run_id }}
+          path: summary/
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 30
