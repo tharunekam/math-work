@@ -37,6 +37,19 @@ set_option maxRecDepth 100000 in
 theorem unique_deficit : ∀ i : Fin 12, ∀ c : Fin 6,
     degree 12 (word 12) i c + (if c.val=closing[i.val]?.getD 6 then 1 else 0)=2 := by decide
 
+/-- In a full graph with degree two at every hue, the new star of the
+punctured word is determined at every old site. -/
+theorem forced_star (star : Fin 12 → Fin 6)
+    (degreeTwo : ∀ i c, degree 12 (word 12) i.val c.val + (if c=star i then 1 else 0)=2) :
+    ∀ i, (star i).val=closing[i.val]?.getD 6 := by
+  intro i
+  have actual := degreeTwo i (star i)
+  have required := unique_deficit i (star i)
+  simp only [if_pos rfl] at actual
+  by_contra different
+  rw [if_neg different] at required
+  omega
+
 set_option maxRecDepth 100000 in
 theorem closed_is_regular : ∀ i j : Fin 13, i≠j →
     closedHue i j=hue 13 (words13[2]?.getD "") i j := by decide
@@ -47,4 +60,5 @@ end Erdos132.CappedTwelveLookup
 #print axioms Erdos132.CappedTwelveLookup.short_polygon_degrees
 #print axioms Erdos132.CappedTwelveLookup.centered_vertex
 #print axioms Erdos132.CappedTwelveLookup.unique_deficit
+#print axioms Erdos132.CappedTwelveLookup.forced_star
 #print axioms Erdos132.CappedTwelveLookup.closed_is_regular
