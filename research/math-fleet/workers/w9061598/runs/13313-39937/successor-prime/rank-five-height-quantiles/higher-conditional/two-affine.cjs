@@ -5,7 +5,8 @@ const C=(2n**3328n+1n)/((2n**256n+1n)*13313n*39937n);
 function binarySearch(s,x){let a=0,b=s.length;while(a<b){const m=(a+b)>>1;if(s[m]<x)a=m+1;else b=m;}return a;}
 function maskProducts(tips,slope,offset,free,where){
   const z=tips.map(v=>Number(BigInt(v)%1024n)),out=new Set();
-  const star=free===null?1:free-1, q=slope-offset;
+  // Reduce each coefficient before multiplying two numeric residues.
+  const star=free===null?1:(free-1)%1024, q=(slope-offset)%1024;
   function go(i,d,e,m){
     if(i===z.length){if(e%64===1&&(q*d+e)%1024===2)out.add(m);return;}
     go(i+1,d,e,m);go(i+1,d*z[i]%1024,e,m|1<<i);go(i+1,d,e*z[i]%1024,m|1<<i);
