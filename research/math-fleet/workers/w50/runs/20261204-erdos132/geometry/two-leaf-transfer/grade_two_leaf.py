@@ -22,7 +22,8 @@ def main():
     build.mkdir(parents=True,exist_ok=True)
     receipt.mkdir(parents=True,exist_ok=True)
     names={"PlanarGram":"c325bd25c4885c1a89353f405b9630ff71045c8f",
-           "TwoLeafTransfer":"962844bb5c9f59927f968ed387312d68cf57bbf3"}
+           "TwoLeafTransfer":"962844bb5c9f59927f968ed387312d68cf57bbf3",
+           "DiameterPathGeometry":"7e79e71cd0244505779d03db27c8edda2afa5692"}
     expected={}
     for name,wanted in names.items():
         file=name+".lean"
@@ -33,10 +34,10 @@ def main():
         assert not re.search(r"\b(?:sorry|admit|sorryAx|native_decide|axiom|unsafe|implemented_by)\b",text)
         expected[name]=re.findall(r"^#print axioms (\S+)$",text,re.M)
         (build/file).write_bytes(data)
-    assert [len(v) for v in expected.values()]==[3,4]
+    assert [len(v) for v in expected.values()]==[3,4,4]
     (receipt/"source.txt").write_bytes(git(src,"rev-parse","HEAD"))
     if "--sources-only" in sys.argv:
-        print("Authenticated seven declarations including the equilateral reference chords and unique left contact.")
+        print("Authenticated eleven declarations for the two-leaf contacts, double-star strip, pentagon and triangle obstruction.")
         return
     revision=git(formal,"rev-parse","HEAD").decode().strip()
     assert revision=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"

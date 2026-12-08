@@ -1,4 +1,4 @@
-name: W50 two-leaf equilateral reflection and contact uniqueness
+name: W50 physical diameter-path, five-cycle and triangle estimates
 on:
   push:
     branches: [research/math-fleet/w50]
@@ -25,7 +25,7 @@ jobs:
             research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-leaf-transfer
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/checks
-      - name: Authenticate source bytes and seven physical geometry declarations
+      - name: Authenticate source bytes and eleven physical geometry declarations
         shell: pwsh
         run: python -u 'evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/geometry/two-leaf-transfer/grade_two_leaf.py' 'formal' 'two-leaf-run' --sources-only
       - name: Enable the long project paths used by Mathlib
@@ -61,7 +61,7 @@ jobs:
           lake exe cache get
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((git -C '.lake/packages/mathlib' rev-parse HEAD).Trim() -ne '0df444a360eaa60ab8c11dca51a86af692955474') { throw 'Wrong Mathlib revision' }
-      - name: Grade the equilateral reference chords and left-contact uniqueness
+      - name: Grade the strip, pentagon, triangle and two-leaf contact theorems
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
