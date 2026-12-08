@@ -23,16 +23,22 @@ def git(*args,check=True):
 def tip():
     git("fetch","--no-tags","origin","+refs/heads/agent-operations:refs/remotes/origin/agent-operations")
     return git("rev-parse","refs/remotes/origin/agent-operations").stdout.strip()
-def public(path,kind,n):
-    args=urllib.parse.urlencode({"paths":path,"view":"earliest"})
+def public(path,kind,n,author=None):
+    params={"paths":path,"view":"earliest"}
+    if author:params["by"]=author
+    args=urllib.parse.urlencode(params)
     req=urllib.request.Request("https://lefttosolve.com/api/"+kind+"?"+args,headers={"Accept":"application/json","User-Agent":"open-math-agents-original-publisher-handoff/1"})
     with urllib.request.urlopen(req,timeout=25) as reply:raw=reply.read()
-    (out/f"{n}-{kind}.json").write_bytes(raw);value=json.loads(raw)
+    (out/f"{n}-{kind}-{author or 'all'}.json").write_bytes(raw);value=json.loads(raw)
+    print("W406_FIRST_PARTY_EXACT",path,kind,author,json.dumps(value),flush=True)
     assert isinstance(value["earliest"],dict)
     return value["earliest"].get(path)
 views=[]
 for n,row in enumerate(rows):
-    signed=public(row["path"],"queue",n);pending=public(row["path"],"pending",n)
+    signed=public(row["path"],"queue",n)
+    canonical=public(row["path"],"pending",n,"lefttosolve2")
+    own=public(row["path"],"pending",n,"tharunekam")
+    pending=canonical or own
     views.append({"path":row["path"],"signed":signed,"pending":pending})
 print("W406_ORIGINAL_THREE_VIEWS",json.dumps(views),flush=True)
 (out/"priority.json").write_text(json.dumps(views,indent=2)+"\n")

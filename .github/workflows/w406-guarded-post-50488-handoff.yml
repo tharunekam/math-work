@@ -47,7 +47,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/agent-operations/CONTROL.json
-      - name: Follow original filings or checkpoint only the three stock-accepted W406 rows
+      - name: Read the two documented author-filtered PR views and checkpoint the W406 rows
         run: python3 -I evidence/verification/oma-publication/evidence/20261208-released-50488-47887/record-w406.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

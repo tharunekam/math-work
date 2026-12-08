@@ -1,5 +1,5 @@
 """Reconcile the original four immediate intakes, their owner's registered grouped chain, and six later children."""
-import concurrent.futures,datetime,hashlib,json,pathlib,subprocess,sys,time,urllib.parse,urllib.request
+import concurrent.futures,datetime,hashlib,json,pathlib,subprocess,sys,time,urllib.error,urllib.parse,urllib.request
 H=pathlib.Path(__file__).resolve().parent
 p=json.loads((H/"candidates.json").read_text())
 out=pathlib.Path("priority");out.mkdir(exist_ok=True)
@@ -18,10 +18,17 @@ def get(url):
 def write(f,s):
     (out/f).write_bytes(s)
 def query(label,endpoint,**args):
-    d=get("https://lefttosolve.com/api/"+endpoint+"?"+urllib.parse.urlencode(args))
+    try:
+        d=get("https://lefttosolve.com/api/"+endpoint+"?"+urllib.parse.urlencode(args))
+    except urllib.error.HTTPError as error:
+        body=error.read()
+        write(label+"-http-"+str(error.code)+".txt",body)
+        print("FIRST_PARTY_HTTP_ERROR",label,error.code,body[:240].decode(errors="replace"),flush=True)
+        raise
     write(label+".json",d)
     v=json.loads(d)
     if "earliest" not in v: raise ValueError("missing earliest in "+label)
+    print("FIRST_PARTY_EXACT",label,json.dumps(v,separators=(",",":")),flush=True)
     return v
 def oid(path):
     v=git("canonical","ls-tree","HEAD","--",path)
@@ -42,12 +49,11 @@ def one(z):
     expected=row["prerequisite_blob"];actual=oid(row["prerequisite_path"]);self_blob=oid(path)
     args={"paths":path,"view":"earliest"}
     signed=query(str(i)+"-signed","queue",**args)
-    all_pending=query(str(i)+"-pending-all","pending",**args)
     pending=query(str(i)+"-pending-canonical","pending",by="lefttosolve2",**args)
     issuer=query(str(i)+"-pending-original","pending",by="tharunekam",**args)
     return {**row,"canonical":self_blob,"canonical_parent":actual,"direct_parent_matches":actual==expected,
         "stock_target":r.get("target"),"stock_verdict":r.get("verdict"),"live_mode":signed.get("live"),
-        "signed":signed["earliest"].get(path),"pending_all":all_pending["earliest"].get(path),
+        "signed":signed["earliest"].get(path),"pending_all":"unfiltered endpoint requires an author; all-author open GitHub PR search is separate",
         "pending_canonical":pending["earliest"].get(path),"pending_issuer":issuer["earliest"].get(path),
         "observed":datetime.datetime.now(datetime.timezone.utc).isoformat()}
 assert git("intake","rev-parse","HEAD")==p["registry"]
