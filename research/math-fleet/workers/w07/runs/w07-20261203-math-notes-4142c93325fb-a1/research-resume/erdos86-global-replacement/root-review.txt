@@ -1,0 +1,124 @@
+ROOT INDEPENDENT MATHEMATICAL REVIEW
+
+Scope: the new Hall replacement and obstruction manuscripts, read in full on
+2026-12-03 UTC. These are written mathematical results, not Lean receipts.
+Neither manuscript proves or disproves the original asymptotic Erdos 86 target.
+
+Audited sources:
+hall-replacement.md
+SHA256 accd4d9afe85efb95a20bbbd14fe2ab8ce7e9eab16d4489d326d31d52dcba672
+stability-obstructions.md
+SHA256 9b3337d3d0be088bc023d2b5b55fee093a29bfe37d72e33d44dc754b1250c5b0
+
+HALL RESULTS
+
+The signed adjacency identity A^2=dI is exact: the two length-two paths to
+each distance-two vertex cancel, while diagonal entries count d directions.
+If the all-ones Rayleigh quotient attains sqrt(d), the all-ones vector is an
+eigenvector with that positive eigenvalue. Hence both parity blocks have
+constant signed degree sqrt(d). This is an equality argument, not an assumed
+regularity property of arbitrary square-free graphs.
+
+For two such signings, C=(B0+B1)/2 has operator norm at most sqrt(d) and row
+sum sqrt(d). Its positive entries are precisely the common positive edges.
+For a row set S and its positive neighbor set T, all entries from S outside T
+are nonpositive. Thus sqrt(d)|S| <= 1_S^T C 1_T <= sqrt(d)sqrt(|S||T|).
+For nonempty S this implies |T|>=|S|; the empty case is immediate. Hall gives
+the stated common perfect matching. Arbitrary deletions from the two facets
+can be charged once each to fully occupied vertical matching pairs. Matching
+pairs have distinct endpoints and distinct horizontal edges, so the charging
+does not silently reuse a deletion.
+
+The identical-facet construction with a checkerboard set of vertical edges
+has odd cardinality in every square and attains 2g(d)+2^(d-1). The added
+elementary proof of optimality in d+1 is sound. With d=r^2 and a a full signed
+degree, a has parity opposite r, so (a-r+1)(a-r-1)>=0. Averaging a^2=d+1
+therefore gives average(a)<=r. The case d=1 is handled directly. This proves
+the claimed value without needing the latest paper's equality classification.
+
+For the single-axis theorem, the full signed degrees D0,D1 include the axis
+edge, so the row sum of the average horizontal matrix is (D0+D1)/2 - nu.
+On missing columns nu=-1, the assumed full-degree lower bound raises this
+row sum to at least sqrt(n-1). A common positive horizontal edge necessarily
+joins opposite axis statuses by the mixed square sign condition. The same
+norm argument therefore applies to arbitrary sets of missing columns.
+The resulting matching pairs use disjoint columns, so their blocking squares
+are vertex-disjoint. Every added axis edge requires an old edge removed from
+its own square. This proves the result for simultaneous additions along one
+axis and arbitrary deletions, exactly as stated.
+
+OBSTRUCTIONS AND SCOPE
+
+The quotient of two fully frustrated signings is a vertex coboundary: square
+relations generate all closed cube walks by exchanging coordinate steps and
+cancelling equal consecutive steps. Consequently positive-edge containment
+is equivalent to having no negative cycle in a fixed signing. It is much
+stronger than an edge-count replacement.
+
+The six middle edges of Q3 are the mod-2 sum of the three squares at its
+bottom vertex. Their sign product is therefore negative. Giving weight 7
+to those six edges and weight 1 to the other six proves only a weighted
+counterexample: the hexagon weighs 42, whereas an odd-square positive graph
+weighs at most 5*7+6=41. It says nothing by itself about the unweighted optimum.
+
+The checkerboard graph has precisely half of all cube edges. Each of the
+binomial(n,3)*2^(n-4) odd-outside-parity three-faces contains a negative
+hexagon, and one edge must be deleted from each for odd-square containment.
+An edge lies in at most binomial(n-1,2) such three-faces. This verifies the
+linear deletion lower bound n*2^(n-4)/3 = |E(Q_n)|/24. Restricting the free
+directions to avoid a facet split gives the analogous (n-1)*2^(n-4)/3 bound
+for every pair of independently chosen odd-square facet signings.
+
+The universal near-extremizer stability claim is indeed refuted without
+assuming Erdos 86. If all near-maximizers were close to the Hall facet family,
+actual maximizers would give extremal density tending to one-half along
+n=4^t+1. Then the checkerboard graphs would be near-maximizers too, contradicting
+their linear deletion distance. This does not refute a claim about a suitably
+chosen exact maximizer, and does not itself settle the extremal density.
+
+Inserting two isolated negative hexagons with disjoint free direction triples
+requires at most 12n old-edge deletions and restores 12 edges. Thus the stated
+x_n-12n+12 bound is conservative and valid. One hexagon avoids any chosen
+split axis; the two together also prevent all necessary additions from being
+confined to one direction. This refutes exact structural membership, not
+approximate membership with a sublinear edge-error budget.
+
+FIRST-FAILURE IDENTITY
+
+The separately read first-failure.md identity is correct: for square-free
+facets A,B the permitted vertical vertex set is exactly an independent set
+of A intersection B. This common graph is bipartite, so Konig gives optimum
+vertical size 2N-matching_number(A intersection B). Substituting the two
+facet edge deficits gives the stated exact test. The compatible odd-square
+vertical signs have the two forms plus or minus parity(x)*phi(x), since the
+ratio of the two horizontal signings is the coboundary of phi. The missing
+step is a sufficiently sharp matching-deficiency estimate for arbitrary
+square-free facets; the identity is not a proof of that estimate.
+
+The later arbitrary-facet averaging addition has also been checked. Counting
+only the 2d facets perpendicular to horizontal axes counts each horizontal
+edge d-1 times and each vertical edge d times. Under first-failure minimality
+this gives (d-1)H+dV<=2d*g_d. With H=2g_d-delta and V=N+t it yields
+t<=(1-1/d)*delta+2g_d/d-N, exactly as stated. Its positive additive slack
+is not silently discarded and does not prove the sharp matching bound.
+
+No finite experimental evidence was needed or added for these results.
+Prior-art priority for the new Hall applications and obstructions is not
+established. The signed adjacency ingredients and existing constructions are
+credited in the author manuscripts.
+
+LATER SOURCE COMPARISON
+
+The independent prior-art-audit.md was read in full. Its stronger distance
+comparison is valid. For the alternating-layer edge set K and n>=2, precisely
+half of all cube edges lie in K and each square meets K in two edges. If F is
+odd-square, both K symmetric-difference F and its complement are odd-square.
+Writing m=|E(Q_n)| and g for the odd-square maximum therefore gives
+|K minus F|=(|K|-|F|+|K symmetric-difference F|)/2>=3m/4-g.
+The published signed spectral bound yields the asymptotic fraction 1/4,
+with explicit correction 1/(2 sqrt(n)). The same comparison applies to
+independent facets once their dimension is at least two. This is an
+elementary implication of cited prior results, not an assertion that the
+exact distance statement was found verbatim or that its priority is ours.
+The earlier 1/24 hexagon count remains a valid local certificate, and can
+be stronger in small dimensions. The original Erdos86 problem remains open.

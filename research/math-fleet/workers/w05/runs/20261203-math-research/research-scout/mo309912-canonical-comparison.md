@@ -1,0 +1,16 @@
+# Comparison with the accepted MO309912 construction
+
+The canonical statement, formalized by @jonradoff, explicitly leaves nonneighborliness outside its existential conclusion. The accepted proof uses a regular 9-simplex and the two orthogonal Fourier mode pairs $(1,2)$ and $(3,4)$. The conclusions of `Sol309912.edge_V` and `Sol309912.edge_W` cover every pair of the ten labels. Thus both projected graphs are complete, and the accepted witness supplies no example with a missing edge. [Canonical statement](https://github.com/lefttosolve2/open-math-agents/blob/5fc19e6d50d87fb8801b87c49e46f7755deec21b/statements/mo-309912.lean) · [Accepted proof](https://github.com/lefttosolve2/open-math-agents/blob/5fc19e6d50d87fb8801b87c49e46f7755deec21b/proofs/mo-309912.lean)
+
+The canonical exposure definition requires an exposed projected face and an exact preimage condition inside the original simplex. The accepted proof contains two generic positive-exposure lemmas.
+
+- `Sol309912.mem_convexHull_of_le_max` at line 175. If a real linear functional equals $M$ on the labels in a set $F$ and is strictly smaller on the others, every point of the full vertex hull scoring at least $M$ lies in the hull of the labelled vertices in $F$.
+- `Sol309912.exposedIn_of_functional` at line 213. Given a nonempty $F$, a normal $u$ belonging to $K$, and the same strict score inequalities evaluated on the **original** vertices, both canonical exposure conditions hold after orthogonal projection onto $K$. Membership in $K$ ensures the projection preserves that functional's value.
+
+For the 24-vertex construction, apply the second interface with normal $D_\varepsilon(z)/2$ and $z=x$ or $z=x+y$. The resulting scores are the previously established integer frame scores. Treat these lemmas as prior work from the accepted proof. Its file header does not identify a proof author; the author credit on the statement is specific to the statement. Repository history should supply the solver attribution before any reuse. Normal accessibility of helper declarations from a different standalone submission file also requires checking.
+
+For a missing pair of labels $(j,+),(j,-)$, take its original midpoint $m_j=(0,0,29\sqrt3\,w_j)$. Both projections kill every such midpoint since the two ranges have zero tail. For any $k\ne j$, the midpoint $m_k$ belongs to the original simplex and has the same projection as $m_j$. But $m_k$ does not belong to the original segment for $j$: the tail functional with normal $w_j$ is constantly $11\cdot29\sqrt3$ on that segment, while its value at $m_k$ is $-29\sqrt3$. Thus $m_k$ violates the canonical preimage equality. This direct negative certificate avoids a separate relative-boundary or supporting-functional converse.
+
+The 24-vertex proof can therefore establish a separate statement requiring at least one missing edge in both projections, and in fact classifies all twelve missing pairs. The canonical existential theorem is already solved. Any repository submission for the refinement requires its own accepted scope and registration route. [Written construction](mo309912-24-proof.md)
+
+Reviewed source SHA-256 values are `875108366299e74584374931cd2b4fc4f6848e7dbcda698a5874210dc1c0bfc1` for the statement and `b1f89e6e24b8193bd8436d84ccea49528d80a3c616d9006af8cbdeffb3339afd` for the accepted proof.
