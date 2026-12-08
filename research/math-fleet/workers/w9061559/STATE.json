@@ -19,7 +19,7 @@
     "erdos711/short-obstructions/",
     "erdos711/PeriodTail.lean"
   ],
-  "next_mathematical_goal": "Use the new transverse K4 rank/divisor cap to investigate triangle and quadrangle clustering, including low-gcd composite directions, and seek a structural link between short-cycle supersaturation and transverse clique extensions; handle clique-sparse/concurrent patterns separately. Uniform prime and general-direction cycle upper caps and polynomial saving remain open. Monitor signed spacing and sparse mod75 pinned runs; parent canonical publication gates H1.",
+  "next_mathematical_goal": "Extend the phase-free triple-gcd moment estimate to dense label families by avoiding the R loss in marked paths, or obtain genuinely stronger bounds for prime and rough residual directions. Keep root IN_PROGRESS. Monitor exact parent landing and queued signed-spacing/mod75 native jobs, then recheck priority and stage H1 only after its prerequisite lands.",
   "w116": {
     "registry_commit": "ecf048554f8e44e1424d43b730910cddf0481578",
     "status": "BLOCKED_BY_EARLIER_EXACT_PARENT_PR",
@@ -2607,6 +2607,112 @@
         "byte_equal": true
       }
     },
+    "root_proved": false
+  },
+  "triple_gcd_label_moment": {
+    "status": "WRITTEN_DEDUCTION_VARNAVIDES_EXACT_JS_FINITE_AUDIT_NOT_LEAN",
+    "proof": "erdos711/kakeya/TripleGcdLabelMoment.md",
+    "proof_commit": "760da8fef6e90d1b37f0ed6fe14b23e7fcd47b8e",
+    "proof_blob": "94ba4bbb5cfc4a800210c53148642e3527d4991b",
+    "checker": "erdos711/kakeya/check_triple_gcd_label_moment.js",
+    "checker_commit": "5dc49a8b4fcce2abedd9f5e6e0ccc5d0a9686617",
+    "checker_blob": "abc200bf4f3e6294c3d45a4121e0cafdfc01363a",
+    "receipt": "erdos711/kakeya/triple-gcd-label-moment-receipt.json",
+    "receipt_commit": "86f05c09a5d93d7bba41bb57bfd6edb7928cd815",
+    "receipt_blob": "043575f45e7129af7bd4ab8b5645bbb0de219f71",
+    "counts": {
+      "scope": "Exact finite JS audit, not Lean or stock acceptance",
+      "source_commit": "5dc49a8b4fcce2abedd9f5e6e0ccc5d0a9686617",
+      "source_blob": "abc200bf4f3e6294c3d45a4121e0cafdfc01363a",
+      "immutable_replay_equal": true,
+      "seed": "0x7118d3",
+      "families": 302,
+      "consecutiveFamilies": 90,
+      "overlappingFamilies": 266,
+      "tripleTerms": 85886,
+      "divisorMomentChecks": 302,
+      "shortIntervalChecks": 170,
+      "overlapPairs": 5642,
+      "expandedSquareChecks": 906,
+      "cancellationChecks": 32545,
+      "noncoprimeCancellationChecks": 18948,
+      "quotientWeightChecks": 32545,
+      "exactKernelChecks": 903,
+      "diagonalChecks": 903,
+      "phaseHitChecks": 903,
+      "arithmeticFamilies": 101,
+      "arithmeticRows": 748,
+      "endpointSlopeChecks": 13823,
+      "fullGcdEndpointChecks": 541,
+      "diagonalIncidenceChecks": 748,
+      "offdiagFibreChecks": 951,
+      "markedPathChecks": 4,
+      "fullGcdMarkedPaths": 1,
+      "negativeControls": 2,
+      "failures": 0
+    },
+    "theorem": "For arbitrary distinct labels q in [P,2P], P comparable X^a, 0<a<1/3, A=R^-3 sum_q sum_{r,s != q} gcd(q,r,s)=R^-3 sum_g phi(g)N_g(N_g-1)^2, sufficient common length X^epsilon max(R,(X/P)^(1/3),X^(1/3)R^(2/3)A^(1/6)/P^(1/2),(X R^2/P)^(2/7)) for arbitrary phases. No coprimality, membership bound, or coloring. For a<1/4, R=O(X^gamma), A=O(X^beta), exponent max((1-a)/3,(1+2gamma-3a/2+beta/2)/3), strict gain if gamma>0 and 2gamma+beta<a. Consecutive labels or R labels in interval length O(R) have A=O(1), even when overlap graph has clique of size floor(R/2). At a=1/5,gamma=3/40, interval exponent 77/60 vs 31/24. Arbitrary cyclic phases transfer at modulus>X(X-1).",
+    "scope": "Marked-group exclusion and cross-label Fourier gcd cancellation; prior midpoint/Varnavides and rectangle estimates inherited. Four positive finite marked paths, one with fully q-divisible differently designated endpoint rows. No unrestricted improvement or stock verdict.",
+    "root_proved": false
+  },
+  "latest_triple_gcd_publication": {
+    "date_utc": "2026-12-08",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "mergeable": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "base": "c2a18ba91b0b5a5b4b354488920730b9a2978a91",
+      "files": 1,
+      "reviews": 0,
+      "comments": 0,
+      "comparison": "internal error; no verified conflict"
+    },
+    "canonical": {
+      "parent": 404,
+      "H1": 404,
+      "prerequisite_blob": "431f808d58515a343c98908540f2550285f11727"
+    },
+    "other_prs": {
+      "177886": "open unmerged",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48029225853": "queued, job 147349618042",
+      "48045662691": "queued, job 147406043979"
+    },
+    "lease": {
+      "operations_blob": "4d44cf6c2b6c60c17f50a9b66228677860bb9219",
+      "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+      "result": "No active 711 entry in either registry, W116 reconciliation preserved; no lease mutation."
+    },
+    "endpoint_replays": {
+      "primary": {
+        "source_blob": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+        "receipt_blob": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+        "byte_equal": true,
+        "configurations": 375,
+        "progression_indices": 51375
+      },
+      "designated": {
+        "source_blob": "83bd19782f111323437bc12f09aa8c6cdaa2672c",
+        "receipt_blob": "727678b6be6a8052fd5673c1128d04e5f7276df9",
+        "byte_equal": true,
+        "markedPaths": 12784,
+        "fibreChecks": 25901
+      },
+      "folded": {
+        "source_blob": "d2089f96faf34c9c1168f71086186d99589e2001",
+        "receipt_blob": "c921ba57e72a17e9e39ac9c4c23f6f49ad631c5b",
+        "byte_equal": true,
+        "markedPaths": 57225,
+        "leftDecodedFibres": 141815
+      }
+    },
+    "priority": "Not freshly established; canonical parent absent; no H1 filing.",
+    "local_lean": "lean/lake/elan absent",
     "root_proved": false
   }
 }
