@@ -36,7 +36,7 @@ def build(mode):
     for i in [0,59,119]:
         blocks.extend([decl(source,"private def residuesPart"+str(i)),decl(source,"private theorem checkedPart"+str(i)),"#print axioms checkedPart"+str(i)])
     blocks+=["end "+bm,""]
-    return "\n\n".join(blocks).replace("ℕ","Nat")
+    return "\n\n".join(blocks).replace("ℕ","Nat").replace("private lemma good_cases","private theorem good_cases")
 out.mkdir(exist_ok=True)
 for variant in ["original","grouped","onepass"]:
     data=build(variant)
