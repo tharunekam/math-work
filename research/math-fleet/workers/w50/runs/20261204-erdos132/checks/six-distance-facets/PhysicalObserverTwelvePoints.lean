@@ -88,5 +88,26 @@ theorem excludes_twelve_points (M : Model) (es : List Entry) (cert : ObserverDia
   · have eq:k=5 := by omega
     simpa only [eq,frame_radius_diameter] using outer
 
+/-- The original geometric cap is impossible for an explicit five-hue core
+box, with all 66 measured pair colors counted on the twelve actual points. -/
+def NoCappedTwelve (M : Model) : Prop :=
+  ∀ (p : Nat → Point) (q : Fin 5 → Point) (r : Nat → ℝ)
+    (spokes : Fin 5 → Nat → Nat) (mutual : Fin 5 → Fin 5 → Nat) (unique : Function.Injective q)
+    (coordinate : ∀ i,i<7 → Represents stride (site M i) (p i))
+    (core : ∀ e∈pairs,dist2 (p e.1) (p e.2)=r (pairHue M e))
+    (colors : ∀ j i,i<7 → spokes j i<6) (seen : ∀ j i,i<7 → dist2 (q j) (p i)=r (spokes j i))
+    (opposite : ∀ a b,mutual a b=mutual b a)
+    (pairsMeasured : ∀ a b,a≠b → mutual a b<6 ∧ dist2 (q a) (q b)=r (mutual a b))
+    (maximum : ∀ x y,among p q x → among p q y → dist2 x y≤r 5)
+    (attain : ∃ x y,among p q x ∧ among p q y ∧ dist2 x y=r 5)
+    (cap : ∀ c,c<6 → (pairs.map (pairHue M) ++
+       arrangementLabels (fun j=>vertices.map (spokes j)) mutual (List.finRange 5) []).count c≤15), False
+
+theorem noCappedTwelve_of_checked (M : Model) (es : List Entry) (cert : ObserverDiameter.Witness)
+    (seeds : seedCharts M=true) (rows : rowCoverage M (es.map Entry.word)=true)
+    (graph : noCappedFive M es=true) (diam : ObserverDiameter.checked M cert=true) : NoCappedTwelve M :=
+  excludes_twelve_points M es cert seeds rows graph diam
+
 end Erdos132.ObserverPatterns
 #print axioms Erdos132.ObserverPatterns.excludes_twelve_points
+#print axioms Erdos132.ObserverPatterns.noCappedTwelve_of_checked
