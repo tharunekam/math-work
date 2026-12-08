@@ -1,0 +1,14 @@
+# Equilateral configurations with a real quadratic normalized metric
+
+Suppose a finite planar set contains an equilateral triangle and that after division by one nonzero squared distance all squared distances lie in F=Q(√m), m positive and squarefree. Since ratios of nonzero field elements are in the field, the scale may be chosen to make the equilateral side one. A similarity (possibly composed with reflection) takes its vertices to 0, 1 and ζ=(1+i√3)/2. For any other point z=x+iy write A=|z|², B=|z−1|² and C=|z−ζ|². Subtraction yields 2x=A−B+1 and √3 y=A+1−C−x. Hence x,y/√3∈F and all points lie in E=F(√−3). Every oriented equal-length edge ratio u belongs to E and satisfies u times its conjugate equal to 1.
+
+At a nonsplit finite place in the quadratic extension E/F, conjugation preserves the valuation, so v(u)=−v(u)=0. All such ratios have nonzero residues and are eligible for the corresponding residue criterion.
+
+* If m is not 5 modulo 8, choose a degree-one prime of F over 2. For m=1 modulo 8 there are two choices. Otherwise the prime is ramified in F/Q. The polynomial X²+X+1 is irreducible over F₂, so adjoining its root gives the unramified quadratic local extension E/F. The phases reduce in F₄×.
+* If m=5 modulo 8 and 3 does not divide m, at any prime of F above 3 one has v(3)=1. The extension by √−3 is ramified quadratic. Conjugation acts trivially on the residue field, so the reduced phases square to 1.
+* If m=3r=5 modulo 8 with r=1 modulo 3, F has a ramified prime over 3 with residue F₃. Since E=F(√(−1/r)) and −1/r is a nonsquare unit in the residue field, E/F is unramified quadratic there. Conjugation acts by t ↦ t³, so every phase satisfies t⁴=1 in F₉.
+* The remaining case has r=2 modulo 3 and m=69 modulo 72. Here the same unit is a square mod 3 and E splits at the ternary prime. It also splits over the dyadic prime whose residue field is F₄.
+
+These are field-theoretic implications. For n≥5 the previously established dyadic and sign-valued criteria apply to the first two classes. The deduction of two rare distances for the third class requires the full characteristic-three, fourth-root-residue geometric theorem. A formal proof of a coordinate identity or computational pass on the census does not certify that geometric input.
+
+Among squarefree 2≤m≤10000 the four counts are 5066, 760, 126 and 130. Relatively to positive squarefree integers their respective asymptotic densities are 40/48, 6/48, 1/48 and 1/48. For example m=3r with r=23 mod 24, squarefree, has density (1/72)∏_{p≥5}(1−1/p²)=1/(8π²) among all integers. Dividing by 6/π² gives 1/48. The inert ternary class similarly uses r=7 modulo 24. For m=5 mod 8 squarefree and prime to 3 the density is (1/8)(2/3)∏_{p≥5}(1−1/p²), giving 6/48 of squarefree integers. The dyadic total follows by subtraction. These are densities of fields, not of configurations.
