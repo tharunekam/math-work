@@ -12,9 +12,9 @@ Problem [Sun’s restricted four-square conjecture](https://lefttosolve.com/p/Oe
 | least_second_root_125 | PROVED(sess-20261208-0427-1c15) | [PrimitiveLeastSecondRoot.lean](lemmas/PrimitiveLeastSecondRoot.lean). An explicit increasing family has least second restricted root exactly 125. |
 | eleven_classes_finite | PROVED(sess-20261208-0427-1c15) | [ModerateExponentWitness.lean](lemmas/ModerateExponentWitness.lean). At 6,009,713,500,803,843,031 a primitive witness exists and every representation excludes eleven exponent classes modulo 27. |
 | least_second_root_250 | PROVED(sess-20261208-0427-1c15) | [PrimitiveSecondRoot250.lean](lemmas/PrimitiveSecondRoot250.lean) constructs an increasing family with minimum second restricted root 250. [Pinned kernel replay](verification/pointwise-representability/least-second-250.json). |
-| base_nine_cover | OPEN | [BaseNineCover.lean](lemmas/BaseNineCover.lean) gives a compact 87-progression certificate for all 44 source rows. Hosted kernel check pending. |
-| finite_least_second_3125 | OPEN | [FiniteLeast3125.lean](lemmas/FiniteLeast3125.lean) states the exact minimum at 582,782,865,204,055. The exhaustive arithmetic certificate passed. Hosted Lean kernel check pending. |
-| joint_valuation_filter | OPEN | [JointValuationFilter.lean](lemmas/JointValuationFilter.lean) states the 13-class restriction on both binary multipliers modulo 81. Hosted kernel check pending. |
+| base_nine_cover | CLAIMED(sess-20261208-0441-98cb4b, 2026-12-08T05:38:47Z) | [BaseNineCover.lean](lemmas/BaseNineCover.lean) gives a compact 87-progression certificate for all 44 source rows. Hosted kernel check pending. |
+| finite_least_second_3125 | CLAIMED(sess-20261208-0441-98cb4b, 2026-12-08T05:38:47Z) | [FiniteLeast3125.lean](lemmas/FiniteLeast3125.lean) states the exact minimum at 582,782,865,204,055. The exhaustive arithmetic certificate passed. Hosted Lean kernel check pending. |
+| joint_valuation_filter | CLAIMED(sess-20261208-0441-98cb4b, 2026-12-08T05:38:47Z) | [JointValuationFilter.lean](lemmas/JointValuationFilter.lean) states the 13-class restriction on both binary multipliers modulo 81. Hosted kernel check pending. |
 | base_nine_retarget | OPEN | [SunBaseNineStep.lean](lemmas/SunBaseNineStep.lean) handles the exponent lift in both directions, the upper-half digit choice, and the stationary prime 11. Hosted kernel check pending. |
 | pointwise_representability | OPEN | For each given natural n > 1, produce an admissible representation, or exhibit a certified counterexample. The universal obligation remains open. |
 
