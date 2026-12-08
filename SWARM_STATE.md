@@ -354,7 +354,9 @@ The exact formal-conjectures and Mathlib imports, including the original Erdős 
 
 All 90 commands of the independent 45-source geometric replay for 11621 passed. The Lean decoder also reconstructed the exact instruction integers for all 473,317 nodes from 154,948 printable characters. The encoding is available for the remaining proofs. [Proof archive](verification/erdos1052/witeg-forest/rejected-d425/dyadic-11621-sources.tar.gz) · [Cold replay](verification/erdos1052/witeg-forest/rejected-d425/dyadic-11621-cold-replay.json) · [Instructions and reproduction](verification/erdos1052/witeg-forest/rejected-d425/dyadic-instruction-reproduction.tar.gz).
 
-CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:30:00Z) — Direct region decomposition for ordinary base 15017 (3,417 states).
+PROVED(sess-20261208-2219-d425) — Ordinary base 15017. All 246 Lean and independent replay commands passed.
+
+CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:35:00Z) — Direct region decomposition for ordinary bases 8161 and 6781.
 
 CLAIMED(sess-20261208-2219-d425, 2026-12-08T23:27:00Z) — One ordinary-mode subset of the rejected mask. Its bases in replay order are 4993, 5653, 8681, 15173, 15809, 19993, 24109, 24421, 7309, 9629, 24133, 8093, 3389, 16481, 20533, 3673, 5881, 10861, 12973, 16633, 20249, 20921, 23957, 14009, 7193, 11393, 17957, 18097, 19717, 22073. Per-base receipts determine the finished subset.
 
@@ -376,7 +378,7 @@ Lean independently checked the short-lookahead pruning theorem and the alternati
 
 [Hosted run 48180152540](https://github.com/tharunekam/math-work/actions/runs/48180152540) is pinned to ef3678a7. The source-bound hosted replay covers all 922 bases in 64 shards, with four simultaneous checks. Only rows with kernel receipts count as complete. [Workflow](.github/workflows/erdos1052-h3-direct-dispatch.yml) · [Runner](verification/erdos1052/witeg-forest/direct-dispatch).
 
-Verified base IDs under this session: 2633, 2657, 2677, 2689, 3037, 5849, 7489, 7529, 7649, 7673, 9209, 9433, 10781, 11621, 11969, 12097, 12637, 12721, 12809, 12821, 12893, 12917, 12941, 13297, 14249, 14389, 14449, 14621, 15877, 15881, 16033, 16229, 16361, 16369, 16453, 16477, 17581, 18401, 18757, 18869, 19289, 19373, 19553, 20021, 20297, 21269, 21277, 21589, 22469, 23173, 23669, 23677, 23689, 23977, 24749. 55 kernel-certified direct witnesses; 867 remain. Source archives and full command receipts are in `verification/erdos1052/witeg-forest/rejected-d425/`.
+Verified base IDs under this session: 2633, 2657, 2677, 2689, 3037, 5849, 7489, 7529, 7649, 7673, 9209, 9433, 10781, 11621, 11969, 12097, 12637, 12721, 12809, 12821, 12893, 12917, 12941, 13297, 14249, 14389, 14449, 14621, 15017, 15877, 15881, 16033, 16229, 16361, 16369, 16453, 16477, 17581, 18401, 18757, 18869, 19289, 19373, 19553, 20021, 20297, 21269, 21277, 21589, 22469, 23173, 23669, 23677, 23689, 23977, 24749. 56 kernel-certified direct witnesses; 866 remain. Source archives and full command receipts are in `verification/erdos1052/witeg-forest/rejected-d425/`.
 
 **Direct dispatcher witness, 1 of 922.** For w = 11621 the pinned Lean kernel proves `(searchMode 11621 53 .ordinary).unresolved = 0`. All 130 nodes, 477 distinct slabs, 122 capacities and 22 terminal bounds are accounted for. Its independent kernel replay and three-axiom audit passed. [Source archive and replay](verification/erdos1052/witeg-forest/rejected-d425/row-11621-sources.tar.gz) · [Exact commands](verification/erdos1052/witeg-forest/rejected-d425/row-11621-receipt.json). The finite assembly lemma also covers all 849 ordinary and 73 six-hole inputs and derives the literal registered premise from their witnesses. [Cover receipt](verification/erdos1052/witeg-forest/rejected-d425/cover-receipt.json). There are 921 remaining direct witnesses. The whole registered H3 is open.
 
