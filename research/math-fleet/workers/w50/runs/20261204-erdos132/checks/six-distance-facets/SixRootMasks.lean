@@ -116,7 +116,40 @@ theorem exact_lift (r : Root) (target : Nat → Nat × Nat) (ok : r.eachLift tar
     accepts 7 4 7 (target t.target).1 (extendedWord r.word t.star)
       (target t.target).2 t.sites t.colors=true := List.all_eq_true.mp ok t ht
 
+def Root.correctMask (r : Root) (lookup : Nat → Nat) : Bool :=
+  (List.range 6).all fun i => (List.range 1024).all fun s => r.maskAgrees lookup i s
+
+def Root.orbitsValid (r : Root) (orders : List (List Nat)) (lookup : Nat → Nat) : Bool :=
+  orders.all fun v => allowed lookup (permSignature r.word v)
+
+set_option maxRecDepth 50000 in
+set_option maxHeartbeats 0 in
+private theorem projection_bounds : (List.range 4096).all (fun s =>
+    (List.range 6).all fun i => decide (projection s i<1024))=true := by decide
+
+/-- Heredity from the six-site bank alone recovers one explicit seven-site lift.
+All color names in an erased six-site word may be independently reindexed. -/
+theorem lift_from_erasures (bank : List Root) (orders : List (List Nat)) (lookup : Nat → Nat)
+    (orbits : bank.all (fun a => a.orbitsValid orders lookup)=true)
+    (r : Root) (mask : r.correctMask lookup=true) (cover : r.cover=true)
+    {s : Nat} (bound : s<4096)
+    (erasures : ∀ i<6,∃ b∈bank,∃ p∈orders,
+      subSignature r.word i (projection s i)=permSignature b.word p) :
+    ∃ t∈r.lifts,t.star=s := by
+  apply recover_lift r cover s bound
+  apply List.all_eq_true.mpr
+  intro i hi
+  obtain ⟨b,hb,p,hp,eq⟩ := erasures i (List.mem_range.mp hi)
+  have orbit := List.all_eq_true.mp (List.all_eq_true.mp orbits b hb) p hp
+  have slot := of_decide_eq_true (List.all_eq_true.mp
+    (List.all_eq_true.mp projection_bounds s (List.mem_range.mpr bound)) i hi)
+  have agrees := of_decide_eq_true (List.all_eq_true.mp
+    (List.all_eq_true.mp mask i hi) (projection s i) (List.mem_range.mpr slot))
+  exact agrees.trans (eq ▸ orbit)
+
+
 end Erdos132.SixRootMasks
 #print axioms Erdos132.SixRootMasks.names_map
 #print axioms Erdos132.SixRootMasks.recover_lift
 #print axioms Erdos132.SixRootMasks.exact_lift
+#print axioms Erdos132.SixRootMasks.lift_from_erasures
