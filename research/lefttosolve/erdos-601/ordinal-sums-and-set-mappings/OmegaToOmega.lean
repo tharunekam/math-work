@@ -8,7 +8,7 @@ namespace OrdinalRay.FinitePowers
 
 open Ordinal SimpleGraph
 
-private abbrev limitOrd : Ordinal.{0} := ω ^ (ω : Ordinal.{0})
+private noncomputable abbrev limitOrd : Ordinal.{0} := ω ^ (ω : Ordinal.{0})
 
 private theorem power_le_limit (n : ℕ) : ω ^ (n+1) ≤ limitOrd := by
   rw [← Ordinal.opow_natCast]
@@ -23,9 +23,11 @@ private theorem cofinal_powers (A : Set ℕ) (largeA : A.Infinite) (β : Ordinal
   have jn : j < n+1 := by
     have hnj : ¬ n < j := fun lt => far (Finset.mem_range.mpr lt)
     omega
-  have hcast : (j : Ordinal) < ((n+1 : ℕ) : Ordinal) := by exact_mod_cast jn
-  have smaller := Ordinal.omega0_opow_mul_nat_lt hcast m
-  rw [Ordinal.opow_natCast] at smaller
+  have hcast : (j : Ordinal.{0}) < ((n + 1 : ℕ) : Ordinal.{0}) := by exact_mod_cast jn
+  have smaller : (ω : Ordinal.{0}) ^ (j : Ordinal.{0}) * (m : Ordinal.{0}) <
+      (ω : Ordinal.{0}) ^ (n + 1) := by
+    rw [← Ordinal.opow_natCast (ω : Ordinal.{0}) (n + 1)]
+    exact Ordinal.opow_mul_lt_opow (Ordinal.natCast_lt_omega0 m) hcast
   exact (bounds n hn).not_gt (hm.trans smaller)
 
 /-- One infinite-rank request selects an independent set containing independent

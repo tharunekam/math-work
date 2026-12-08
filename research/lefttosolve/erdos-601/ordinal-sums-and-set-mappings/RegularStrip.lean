@@ -21,7 +21,11 @@ theorem ray_from_clique_levels {V : Type u} (k : ℕ) (G : SimpleGraph (Fin k ×
   classical
   let liftPoint : (Fin k × ℕ) ↪ (Fin k × V) :=
     { toFun := fun p => (p.1, e p.2)
-      inj' := fun _ _ eq => Prod.ext (congrArg Prod.fst eq) (inject (congrArg Prod.snd eq)) }
+      inj' := by
+        rintro ⟨i, n⟩ ⟨j, m⟩ same
+        change (i, e n) = (j, e m) at same
+        exact Prod.ext (congrArg (fun p : Fin k × V => p.1) same)
+          (inject (congrArg (fun p : Fin k × V => p.2) same)) }
   let P := G.comap liftPoint
   let color (n m : ℕ) (i j : Fin k) := decide (P.Adj (i,n) (j,m))
   obtain ⟨f, c, inj, hom⟩ := homogeneous_pairs color

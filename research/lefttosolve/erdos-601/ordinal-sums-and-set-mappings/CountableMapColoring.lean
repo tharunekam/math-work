@@ -22,7 +22,7 @@ theorem color_countable_set_map {V : Type u} [LinearOrder V] [WellFoundedLT V]
   have chooseColor (x : V) (prev : ∀ y, rel y x → C) :
       ∃ c : C, ∀ y (hy : y ∈ earlier x), c ≠ prev y hy.2 := by
     have small' : (earlier x).Countable := (small x).mono (fun _ hy => hy.1)
-    letI : Countable (earlier x) := small'.to_subtype
+    let _ : Countable (earlier x) := small'.to_subtype
     let used (y : earlier x) := prev y.val y.property.2
     have used_small := Set.countable_range used
     have some_unused : ∃ c : C, c ∉ Set.range used := by

@@ -62,7 +62,10 @@ theorem at_finite_power_of_uncountable_cofinality (κ : Cardinal.{0})
     (hk.le.trans (Ordinal.cof_ord_le _)) (colors.trans_lt hk)
   apply at_of_homogeneous_points
   induction n with
-  | zero => simpa only [Nat.zero_add, pow_one] using base
+  | zero =>
+    change HomogeneousOrderCopies (ℕ × List ℕ) (fun x y : (κ.ord ^ (1 : ℕ)).ToType => x < y)
+    rw [pow_one]
+    exact base
   | succ n ih =>
     rw [pow_succ]
     exact homogeneous_ordinal_mul _ _ ih base
