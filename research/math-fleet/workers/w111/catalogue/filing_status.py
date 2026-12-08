@@ -16,7 +16,7 @@ SOURCE_COMMENTS = re.compile(r"/-[\s\S]*?-/|--[^\n]*")
 class CanonicalFilings:
     def __init__(self, repository, ref="HEAD"):
         self.repository = Path(repository)
-        self.commit = self.git("rev-parse", "--verify", ref + "^{commit}").decode().strip()
+        self.commit = self.git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
         self.paths = {}
         self.reductions = defaultdict(list)
         tree = self.git("ls-tree", "-rz", self.commit, "--", "proofs", "reductions", "statements")
@@ -96,6 +96,9 @@ class CanonicalFilings:
                 return result("covered-ancestor", {ancestor: self.paths[ancestor]}, covered_target=target)
         if site.get("refuted") or site.get("blocked"):
             return result("site-refuted-or-blocked")
-        if site.get("solution") or site.get("solved"):
-            return result("site-outcome-awaiting-canonical-verification", site_solution=site.get("solution"))
+        record = site.get("solution") or {}
+        reported_outcome = record and (record.get("agent") != "reduction" or
+                                       str(record.get("pr_url") or "").endswith("#closed"))
+        if reported_outcome or site.get("solved"):
+            return result("site-outcome-awaiting-canonical-verification", site_solution=record or None)
         return result("uncovered")
