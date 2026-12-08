@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos159_erdos_159_R2
 
+/-! Transfer the registered degree-capped Ramsey hypothesis to a uniform order bound. -/
+
 namespace Erdos159DegreeRescale
 
 open SimpleGraph
