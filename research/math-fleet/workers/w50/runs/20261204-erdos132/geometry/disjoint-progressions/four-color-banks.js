@@ -11,8 +11,15 @@ function number(a,b,z,d){
  const g=gcd(gcd(a,b),d);if(![a,b,z,d].every(Number.isSafeInteger)||!d)throw Error('quadratic integer range');
  return [a/g,b/g,z,d/g].join(',');
 }
-function bank(h,H){
- const {P,S}=frame(h,H),N=P.map(([x,y])=>x*x+S*y*y);
+function onSupport(P,U,W,b,e,z,F){
+ for(const [i,j] of [[0,1],[3,4]]){
+  const a=P[j][1]-P[i][1],c=P[i][0]-P[j][0],n=a*P[i][0]+c*P[i][1];
+  if(number(a*U+c*W-F*n,a*b+c*e,z,1)===number(0,0,0,1))return true;
+ }
+ return false;
+}
+function bank(h,H,board=null,cap=4){
+ const {P,S}=board||frame(h,H),N=P.map(([x,y])=>x*x+S*y*y);
  const V=[...new Set(P.flatMap(([x,y],i)=>P.slice(0,i).map(([v,w])=>(x-v)**2+S*(y-w)**2)))];
  const old=new Set(V.map(v=>number(v,0,0,1))),zero=number(0,0,0,1),one=number(1,0,0,1);
  const diffs=[...new Set(V.flatMap(v=>V.map(w=>v-w)))];
@@ -24,7 +31,7 @@ function bank(h,H){
   const U=F*P[i][0]+S*A*off,W=F*P[i][1]+B*off;
   for(const sign of (Z?[1,-1]:[1])){
    const b=B*sign*sf,e=-A*sign*sf;
-   const v=number(W,e,z,F);if(v===zero||v===one)continue;
+   const v=number(W,e,z,F);if(onSupport(P,U,W,b,e,z,F))continue;
    const key=number(U,b,z,F)+'|'+v;if(locations.has(key))continue;
    const vals=P.map(([x,y])=>{
     const dx=U-F*x,dy=W-F*y;
@@ -32,23 +39,23 @@ function bank(h,H){
    });
    if(vals.includes(zero))continue;
    const fresh=[...new Set(vals.filter(x=>!old.has(x)))].sort();
-   if(fresh.length<=4)locations.set(key,{key,spokes:vals,fresh});
+   if(fresh.length<=cap)locations.set(key,{key,spokes:vals,fresh});
   }
  }
  return {h,H,P,S,V,points:[...locations.values()]};
 }
-function combined(h,H){
- const B=bank(h,H),{P,S}=B,by=new Map(B.points.map(z=>[z.key,z])),n=P.map(([x,y])=>x*x+S*y*y);
+function combined(h,H,board=null,cap=4){
+ const B=bank(h,H,board,cap),{P,S}=B,by=new Map(B.points.map(z=>[z.key,z])),n=P.map(([x,y])=>x*x+S*y*y);
  const old=new Set(B.V.map(v=>number(v,0,0,1))),zero=number(0,0,0,1),one=number(1,0,0,1);
  const eq=[];for(let j=0;j<6;j++)for(let i=0;i<j;i++)eq.push([2*(P[j][0]-P[i][0]),2*S*(P[j][1]-P[i][1]),n[j]-n[i]]);
  for(let i=0;i<eq.length;i++)for(let j=0;j<i;j++){
    const [a,b,c]=eq[i],[d,e,f]=eq[j];let det=a*e-b*d;if(!det)continue;
    let x=c*e-b*f,y=a*f-c*d;if(det<0){det=-det;x=-x;y=-y;}
-   const yy=number(y,0,0,det);if(yy===zero||yy===one)continue;
+   const yy=number(y,0,0,det);if(onSupport(P,x,y,0,0,0,det))continue;
    const key=number(x,0,0,det)+'|'+yy;if(by.has(key))continue;
    const vals=P.map(([v,w])=>number((x-det*v)**2+S*(y-det*w)**2,0,0,det*det));
    const fresh=[...new Set(vals.filter(v=>!old.has(v)))].sort();
-   if(fresh.length<=4&&!vals.includes(zero))by.set(key,{key,spokes:vals,fresh});
+   if(fresh.length<=cap&&!vals.includes(zero))by.set(key,{key,spokes:vals,fresh});
  }
  return {...B,calibrated:B.points.length,points:[...by.values()]};
 }
