@@ -45,12 +45,14 @@ def grade(data):
     groups=[list(map(decode,g)) for g in data["groups"]]
     return project_polynomials(norm, guards, groups)
 
-def project_polynomials(norm, guards, groups, filter_phase=phase_support):
+def project_polynomials(norm, guards, groups, filter_phase=phase_support, components=None):
     if any(not guard for guard in guards):
         return set(),False
     groups=[group for group in groups if all(group)]
     seeds=[norm] if norm else min(groups,key=len) if groups else []
     if not seeds:
+        if components is not None:
+            components["global"]=None
         return set(),True
     values=set()
     for seed in seeds:
@@ -78,11 +80,15 @@ def project_polynomials(norm, guards, groups, filter_phase=phase_support):
                     if q.degree()<1:
                         break
                 if q is None:
-                    return set(),True
+                    if components is None:
+                        return set(),True
+                    key=tuple(sorted((a,int(b)) for a,b in f.to_dict().items()))
+                    components[key]=f
+                    continue
             if q.degree()>0:
                 for t,_ in q.factor()[1]:
                     values.add(tuple(map(int,t)))
-    return values,False
+    return values,bool(components)
 
 if __name__=="__main__":
     wild=[]
@@ -105,3 +111,4 @@ if __name__=="__main__":
     print(json.dumps({'chart':int(sys.argv[1]),'words':words,'wild':wild,
          'factors':len(incidence),'largest':max([len(x)+len(wild) for x in incidence.values()]+[len(wild)]),
          'supports':supports},separators=(',',':')))
+
