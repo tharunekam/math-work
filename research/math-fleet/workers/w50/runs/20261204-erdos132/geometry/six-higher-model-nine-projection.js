@@ -65,5 +65,5 @@ function reduceProjection(chart,idx,swap=false){const {curves,g,D}=countAnchors(
  if(p.length>1)results.set(p.join(),p.map(v=>v.toString()));
  }
  return {idx,anchors,seedHue:R,nonconstantSeeds:n,exactRootUnions:cuts,projectedFactors:[...results.values()]};}
-module.exports={sumCurves,modelNineCurves,reduceProjection};
+module.exports={sumCurves,modelNineCurves,reduceProjection,nztrim,primitiveZ,gcdZ,gbig,divZ,biabs,diffZ};
 if(require.main===module){const {torus}=require('./six-higher-torus-charts.js');const chart=torus(require('./six-circular-angular-sections.json').higherSections[9]);console.log(JSON.stringify(reduceProjection(chart,Number(process.argv[2]))));}
