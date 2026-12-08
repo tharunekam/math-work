@@ -1,0 +1,24 @@
+name: Authenticate the three signed Erdős 1052 divisor-83 submissions
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: [.github/workflows/w852-registered83-signed.yml]
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w852/publication/registered83-5382/authenticate_signed.py
+      - run: python3 -I research/math-fleet/workers/w852/publication/registered83-5382/authenticate_signed.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: signed-65009-65011-source-envelopes
+          path: signed-83-receipts/
+          if-no-files-found: error
