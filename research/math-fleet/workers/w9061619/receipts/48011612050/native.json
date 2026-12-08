@@ -9,7 +9,7 @@
     "distribution": "stock Windows"
   },
   "conclusion": "failure",
-  "scope": "Log-derived receipt; successful module exits inferred from sequential subprocess check_returncode and exact output. Original ZIP copied byte-for-byte from hash-verified runner output, independently decoded and checked for SHA256 and ZIP CRC. Not an acceptance of the placement chain.",
+  "scope": "Complete decoded GitHub job log and original compiler artifact independently validated against the pinned workflow and source. Raw artifact digest, ZIP CRC, original nested archive equality and all six captured stream SHA256 values match. This is not acceptance of the placement chain.",
   "modules": {
     "DoubleCorner10": {
       "source_blob": "2617d9b12b9ccd54d7cf102313a227d55bf74156",
@@ -19,7 +19,11 @@
           "propext",
           "Quot.sound"
         ]
-      }
+      },
+      "source_sha256": "64550b193334207815b38130703466a72ffb900119a34b657626ad646a811b6c",
+      "stdout_sha256": "3b09fa4fb39ea402104bbf5db8b54c338ffa6cf69c04d7ef4a9753ab1775290b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_verified_from": "residual/audit.json"
     },
     "ResidualSignatures": {
       "source_blob": "51a8239b142895e7c203a550b3a4b76ebe867649",
@@ -30,7 +34,11 @@
           "Classical.choice",
           "Quot.sound"
         ]
-      }
+      },
+      "source_sha256": "1b3a43eff1eb79a079036d148a84fffb9d2d5d902b4f4358fb45c43e48ff629c",
+      "stdout_sha256": "b5f4297ea4261a00221b58fac2213cdd0b004ec7656b63c3e19029bb79a6323f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_verified_from": "residual/audit.json"
     },
     "ResidualPlacement": {
       "source_blob": "fec22aa13fc7a9f198ef1f3fd7d98e1e6616e8e0",
@@ -40,7 +48,11 @@
         "PentominoSigned.ResidualPlacement.realize",
         "PentominoSigned.ResidualPlacement.stripe_placement_iff"
       ],
-      "forbidden_axiom": "sorryAx"
+      "forbidden_axiom": "sorryAx",
+      "source_sha256": "955762c93f6d94aa2b2cdfe10fcf4f39d588c6ef7123bb6f849480c0e6dad6dd",
+      "stdout_sha256": "d339d662191dede555091c8c66c4abb9320f5729cd601ab11f3812103fdf000a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_verified_from": "residual/audit.json"
     },
     "DeepResidualPlacement": {
       "source_blob": "8b204dcfc79cb129d38d697088a0b741bf65e711",
@@ -80,5 +92,16 @@
     },
     "status": "proposed; stock replay required"
   },
-  "attribution": "lania980 for the A214294 source; existing W619 proofs and W843 pinned native Windows verifier."
+  "attribution": "lania980 for the A214294 source; existing W619 proofs and W843 pinned native Windows verifier.",
+  "raw_archive": {
+    "path": "research/math-fleet/workers/w9061619/receipts/48011612050/corner-and-residual-kernel-records.zip",
+    "git_blob": "e2690fff8b1fc35d7696f2242bb865279a6ea2a9",
+    "bytes": 4410,
+    "sha256": "44e900b85c57574b9bd057c4db69966ded559439d9cbe8d2a549a9256ee13b2a",
+    "audit_member": "residual/audit.json",
+    "audit_sha256": "064ce0a9cec877c0b5c7220a39caffe14adc7c5cf7bf330719c698af21aa0b82",
+    "audit_git_blob": "5fbf4c2c9bae984c941e05bb37be9ea82cd649be",
+    "stream_hashes_verified": 6,
+    "original_archive_equal": true
+  }
 }
