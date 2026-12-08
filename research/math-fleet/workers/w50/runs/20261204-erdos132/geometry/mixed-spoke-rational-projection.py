@@ -1,7 +1,7 @@
 """Reduce the universal fifth-phase quadratic, including identically vanishing remainders."""
 from importlib.util import spec_from_file_location,module_from_spec
 from pathlib import Path
-import json,subprocess,sys
+import json,os,subprocess,sys
 p=Path(__file__).with_name('circle-host-factor-projection.py');spec=spec_from_file_location('m',p);m=module_from_spec(spec);spec.loader.exec_module(m)
 guard_path=Path(__file__).with_name('circle-phase-curve-guards.py');guard_spec=spec_from_file_location('cg',guard_path);cg=module_from_spec(guard_spec);guard_spec.loader.exec_module(cg)
 R=m.ctx;zero=R.constant(0);one=R.constant(1)
@@ -86,7 +86,10 @@ def solve(row,swap=False):
 if __name__=='__main__':
     kind,lo,hi,out=sys.argv[1:5];reverse=len(sys.argv)>5 and sys.argv[5]=='reverse';rows=[]
     ids=range(int(lo),int(hi)) if kind=='one' else json.loads(Path(__file__).with_name('two-fixed-distinct-ids.json').read_text())[int(lo):int(hi)]
+    target=Path(out)
+    if target.exists() and [v['id'] for v in json.loads(target.read_text())]==list(ids):
+        raise SystemExit(0)
     for i in ids:
         raw=json.loads(subprocess.check_output(['node',str(Path(__file__).with_name('mixed-spoke-phase-systems.js')),kind,str(i)]))
         rows.append(solve(raw,reverse))
-    Path(out).write_text(json.dumps(rows,separators=(',',':'))+'\n')
+    temp=target.with_name(target.name+'.tmp.'+str(os.getpid()));temp.write_text(json.dumps(rows,separators=(',',':'))+'\n');os.replace(temp,target)
