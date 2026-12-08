@@ -12,13 +12,12 @@
 //
 // Start at the seven-site catalogue to reconstruct all later levels without
 // geometric calculations, or at the ten-site catalogue for the short run.
-// Usage: node facet-closure.mjs path/to/L7.json-or-L10.json [output.json]
+// Usage: node facet-closure.mjs path/to/L7.json-or-L10.json [output.json] [5|6]
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 
-function classify(basePatterns, maxSize = 14) {
-  const palette = 6;
+function classify(basePatterns, maxSize = 14, palette = 6) {
   function matrix(word) {
     const n = (1 + Math.sqrt(1 + 8*word.length)) / 2;
     const m = Array.from({length:n}, () => Array(n).fill(-1));
@@ -116,8 +115,8 @@ function classify(basePatterns, maxSize = 14) {
 const file = readFileSync(process.argv[2]);
 const hash = createHash("sha1").update("blob " + file.length + "\0").update(file).digest("hex");
 const sources = {
-  "ab9db2a15ace697740f3dee3af1516301d498f41": {n:7, count:4667, levels:[1565,635,228,62,15,3,0]},
-  "b49a49d183e5d6a8187af99674c472ea651765d8": {n:10, count:228, levels:[62,15,3,0]}
+  "ab9db2a15ace697740f3dee3af1516301d498f41": {n:7, count:4667, levels:[1565,635,228,62,15,3,0], fiveBase:398, fiveLevels:[157,57,19,4,1,0]},
+  "b49a49d183e5d6a8187af99674c472ea651765d8": {n:10, count:228, levels:[62,15,3,0], fiveBase:19, fiveLevels:[4,1,0]}
 };
 assert.ok(Object.hasOwn(sources, hash));
 const expected = sources[hash];
@@ -125,11 +124,15 @@ const base = JSON.parse(file);
 assert.equal(base.n, expected.n);
 assert.equal(base.count, expected.count);
 assert.equal(base.patterns.length, expected.count);
-const levels = classify(base.patterns);
+const palette = Number(process.argv[4] ?? 6);
+assert.ok(palette === 5 || palette === 6);
+const input = base.patterns.filter(word => word.every(colour => colour < palette));
+assert.equal(input.length, palette === 5 ? expected.fiveBase : expected.count);
+const levels = classify(input, 14, palette);
 const report = levels.map(({n,labelledExtensions,patterns}) => {
   const table = {};
   for (const row of patterns) {
-    const spectrum = Array(6).fill(0);
+    const spectrum = Array(palette).fill(0);
     for (const colour of row) spectrum[colour]++;
     const distances = spectrum.filter(x => x > 0).length;
     const rare = spectrum.filter(x => 0 < x && x <= n).length;
@@ -139,6 +142,6 @@ const report = levels.map(({n,labelledExtensions,patterns}) => {
   }
   return {n, survivors:patterns.length, labelledExtensions, histogramByDistancesAndRare:table};
 });
-assert.deepEqual(report.map(r => r.survivors), expected.levels);
+assert.deepEqual(report.map(r => r.survivors), palette === 5 ? expected.fiveLevels : expected.levels);
 console.log(JSON.stringify(report, null, 2));
 if (process.argv[3]) writeFileSync(process.argv[3], JSON.stringify(levels) + "\n");
