@@ -1,0 +1,30 @@
+name: Reproduce the complete Jacobsthal support census through rank 43
+on:
+  push:
+    branches: [research/w388-all-43-maximizing-ranks]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos687.erdos_687.parts.i/complete-rank-maximizers/
+      - name: Compare original input data and verify all 28 additional classifications
+        working-directory: research/lefttosolve/Erdos687.erdos_687.parts.i/complete-rank-maximizers/
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/complete-rank-receipt"
+          mkdir "$receipt"
+          curl --fail --location --silent --show-error --retry 2 --max-time 60 https://arxiv.org/src/1611.03310v2/anc/remainders.txt -o "$RUNNER_TEMP/remainders.txt"
+          curl --fail --location --silent --show-error --retry 2 --max-time 60 https://arxiv.org/src/1903.11973v2/anc/remainders_c.txt -o "$RUNNER_TEMP/remainders_c.txt"
+          sha256sum "$RUNNER_TEMP/remainders.txt" "$RUNNER_TEMP/remainders_c.txt" balanced-input.json complete-census.json support-counts.json verify.py > "$receipt/input-digests"
+          python3 -u verify.py "$RUNNER_TEMP/remainders.txt" "$RUNNER_TEMP/remainders_c.txt" | tee "$receipt/replay.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-jacobsthal-rank-replay
+          path: ${{ runner.temp }}/complete-rank-receipt/
