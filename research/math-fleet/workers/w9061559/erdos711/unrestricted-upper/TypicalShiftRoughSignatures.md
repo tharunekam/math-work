@@ -69,7 +69,19 @@ There is a robust extension: one may additionally fix a residue of a modulo the 
 
 Deterministically, failure of distinct representatives implies at least one row has no rough quotient among the specified k consecutive multipliers for EVERY lift of the offset modulo L; if any lift makes all rows rough, its signatures transfer back. For any single lift the covering of that row's initial small-sieved set by primes p>y is necessary. In particular its medium residue choices must either reduce the surviving candidate count below mu/2, or the large primes must hit every remaining candidate. The probability proof quantitatively constrains these two mechanisms but does not bound their worst-case realizability.
 
-## 6. Reproducibility and scope
+## 6. A quantitative restriction on the lcm of EVERY deficient family
+
+The estimates (3)--(4) hold more generally whenever 2<=y=floor(k^alpha)<k<=n, with fixed 0<alpha<1/2 and k tending to infinity. Define E=c_alpha min(y/(log k)^2,k/log n), reducing c_alpha if necessary. The failure density is at most 2n exp(-E), uniformly conditional on any fixed class modulo L_y, or on that class plus the admissible fixed large-prime factors from section 5.
+
+Suppose D is any Hall-deficient family in an nk-slot window at offset a, and put L_D=lcm(D). Its deficiency is periodic modulo L_D. Inside the offset class a mod L_y, the fraction also congruent to a mod L_D is exactly gcd(L_y,L_D)/L_D, since L_y,L_D divide L and the simultaneous residue system is consistent. Every such offset still fails matching for all periods. Therefore
+
+    log(L_D/gcd(L_D,L_y)) >= E - log(2n).                     (5)
+
+If we additionally fix the full prime powers for any admissible T in section 5, put Q=L_y prod_{p in T}p^{floor(log_p n)}. The same bound holds for log(L_D/gcd(L_D,Q)), with a possibly smaller constant c_alpha. In particular the witness must have many prime factors OUTSIDE the prescribed small-prime and fixed large-prime data. No assumption on the density or shape of D is used.
+
+For k=ceil(n^delta), 0<delta<1, and every fixed 0<alpha<1/2, for sufficiently large n the right side of (5) is >> n^{delta alpha}/(log n)^2. Each distinct prime contributes at most log n to the left. Consequently every deficient family at that polynomial scale must contain >> n^{delta alpha}/(log n)^3 distinct prime factors larger than y in its combined lcm. In particular, for every fixed eta>0, such a witness has at least n^{delta/2-eta} distinct prime factors above a cutoff n^{delta/2-eta} (if eta>=delta/2 this assertion is trivial). This improves the earlier log-lcm witness restriction in period-mean.md at polynomial widths. The conclusion is a uniform deterministic restriction on exceptional families, although the probabilistic proof alone does not rule out a large collection of prime factors. For a prime-only family the earlier midpoint cardinality restriction is stronger; this result is targeted at composite families whose combined prime support is small.
+
+## 7. Reproducibility and scope
 
 Companion exact integer checker tests finite CRT uniformity, conditional means, coordinate-change bounds, and the all-bins-occupied inequality by exhaustive residue enumeration. It also checks the exact gcd-signature construction and descent on the period L. It is not a native Lean verification or a verification of the analytic linear sieve or concentration theorem.
 
