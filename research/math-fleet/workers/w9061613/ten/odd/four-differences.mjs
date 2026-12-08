@@ -1,4 +1,47 @@
-import {pairs,strip,signature} from '../../signed-colors/profiles/signed-transfer.mjs';
+import {scanRows} from '../../nine/row-scan.mjs';
+const pairs = [
+  [[0, 0], [0, 2]], [[0, 0], [2, 0]],
+  [[0, 3], [3, 2]], [[2, 3], [3, 0]],
+];
+function signature(x, y) {
+  const sign = (a) => a % 2 === 0 ? 1 : -1;
+  const c = [0, 1, 2].map(r => y % 3 === r ? sign(x) : 0);
+  const t = [0, 1, 2].map(r => x % 3 === r ? sign(y) : 0);
+  return [c[0] - c[1], c[0] - c[2], t[0] - t[1], t[0] - t[2]];
+}
+
+function strip(d){
+  const transitions=scanRows(d), cache=new Map(), base=2**(d+2), mask=2**d-1;
+  function next(states,holes){
+    const out=new Set();
+    for(const state of states){
+      const key=state+','+holes;
+      if(!cache.has(key))cache.set(key,transitions(state,holes));
+      for(const t of cache.get(key))out.add(t);
+    }
+    return out;
+  }
+  function prefix(points,width){
+    let state=new Set([0]);
+    for(let k=0;k<width;k++){
+      const holes=points.reduce((s,[x,y])=>x===k&&y<d?s|(1<<y):s,0);
+      state=next(state,holes);
+    }
+    return state;
+  }
+  function partners(a){
+    const result=new Set();
+    for(const state of a){
+      const r=Math.floor(state/base),s=state%base;
+      for(let i=0;i<4;i++)for(let j=0;j<4;j++){
+        const x=(mask&~s)|(i<<d),y=(mask&~r)|(j<<d);
+        if(!(x&s)&&!(y&r))result.add(base*x+y);
+      }
+    }
+    return result;
+  }
+  return {next,prefix,partners};
+}
 function diagonalProjection(depth, triples, prior) {
   const z=strip(depth), right=pairs.map(p=>z.partners(z.prefix(p,13)));
   const widths=[51,53,55], oriented=(i,r)=>r?triples[i].map(([x,y])=>[y,x]):triples[i];
