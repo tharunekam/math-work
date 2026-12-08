@@ -398,14 +398,15 @@ theorem finiteHeight {w s : ℕ} (hp : w.Prime) (lo : 2626 ≤ w) (hi : w ≤ 24
     s ≤ 9 ∧ (8 ≤ s → w ∈ ([7681,11777,13313,15361] : List ℕ)) ∧
       (9 ≤ s → w = 13313 ∨ w = 15361) := by
   by_cases h8 : 8 ≤ s
-  · have d512 : 512 ∣ w-1 := (Nat.pow_dvd_pow 2 (show 9 ≤ s+1 by omega)).trans hd
+  · have d512 : 512 ∣ w-1 := Nat.dvd_trans (Nat.pow_dvd_pow 2 (show 9 ≤ s+1 by omega)) hd
     have h := classify512 hp lo hi d512 hb
     have bad (h10 : 10 ≤ s) : False := by
-      have d2048 : 2048 ∣ w-1 := (Nat.pow_dvd_pow 2 (show 11 ≤ s+1 by omega)).trans hd
+      have d2048 : 2048 ∣ w-1 := Nat.dvd_trans (Nat.pow_dvd_pow 2 (show 11 ≤ s+1 by omega)) hd
       rcases h with h|h|h|h <;> subst w <;> revert d2048 <;> decide +kernel
-    refine ⟨by omega, fun _ => ?_, fun h9 => ?_⟩
+    have hs9 : s ≤ 9 := Nat.le_of_not_gt bad
+    refine ⟨hs9, fun _ => ?_, fun h9 => ?_⟩
     · simpa only [List.mem_cons, List.not_mem_nil, or_false] using h
-    · have d1024 : 1024 ∣ w-1 := (Nat.pow_dvd_pow 2 (show 10 ≤ s+1 by omega)).trans hd
+    · have d1024 : 1024 ∣ w-1 := Nat.dvd_trans (Nat.pow_dvd_pow 2 (show 10 ≤ s+1 by omega)) hd
       rcases h with h|h|h|h
       · subst w
         exact False.elim ((by decide : ¬1024 ∣ 7681-1) d1024)
