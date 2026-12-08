@@ -35,7 +35,7 @@ def prepare_tree():
         out.parent.mkdir(exist_ok=True)
         out.write_bytes(data)
         with (result / (item["key"] + "-lint.json")).open("wb") as lint:
-            subprocess.run([sys.executable, "-I", "tools/lint.py", path, "data/catalog.json"],
+            subprocess.run([sys.executable, "-X", "utf8", "-I", "tools/lint.py", path, "data/catalog.json"],
                            check=True, stdout=lint, cwd=canonical)
     save("candidate-bindings.json", inputs)
 
