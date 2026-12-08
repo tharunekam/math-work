@@ -1,0 +1,51 @@
+2026-12-08T02:08:06.0751780Z ##[group]Run set -euo pipefail
+2026-12-08T02:08:06.0751999Z set -euo pipefail
+2026-12-08T02:08:06.0752220Z toolchain="$(cd formal && dirname "$(dirname "$("$HOME/.elan/bin/elan" which lean)")")"
+2026-12-08T02:08:06.0752467Z fsroot="$RUNNER_TEMP/w9061598-rootfs"
+2026-12-08T02:08:06.0752649Z mkdir -p "$fsroot"/{usr,etc,tmp,repo,out}
+2026-12-08T02:08:06.0752889Z for link in bin sbin lib lib64; do ln -s "usr/$link" "$fsroot/$link"; done
+2026-12-08T02:08:06.0753162Z tar -C "$fsroot" -cf - . | docker import - w9061598-stock:local >/dev/null
+2026-12-08T02:08:06.0753365Z rc_all=0
+2026-12-08T02:08:06.0753491Z while IFS= read -r file; do
+2026-12-08T02:08:06.0753647Z   key=$(basename "$file" .lean)
+2026-12-08T02:08:06.0753801Z   out="$PWD/results/$key"
+2026-12-08T02:08:06.0753948Z   mkdir -p "$out"
+2026-12-08T02:08:06.0754376Z   printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"$out/command.txt"
+2026-12-08T02:08:06.0754601Z   rc=0
+2026-12-08T02:08:06.0754792Z   timeout -k 20 5400 docker run --rm --network none --read-only --cap-drop ALL \
+2026-12-08T02:08:06.0755146Z     --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+2026-12-08T02:08:06.0755419Z     --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+2026-12-08T02:08:06.0755633Z     -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+2026-12-08T02:08:06.0755869Z     -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+2026-12-08T02:08:06.0756091Z     -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+2026-12-08T02:08:06.0756343Z     -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+2026-12-08T02:08:06.0756643Z     -w /repo w9061598-stock:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+2026-12-08T02:08:06.0756880Z     >"$out/checker.log" 2>&1 || rc=$?
+2026-12-08T02:08:06.0757047Z   printf '%s\n' "$rc" >"$out/exit.txt"
+2026-12-08T02:08:06.0757217Z   if test -s "$out/verdict.json"; then
+2026-12-08T02:08:06.0757508Z     jq -r '.log // "" | split("\n")[] | select(test("[.]lean:[0-9]+:[0-9]+: warning:"))' "$out/verdict.json" >"$out/style-warnings.txt"
+2026-12-08T02:08:06.0757902Z   fi
+2026-12-08T02:08:06.0758054Z   if test -s "$out/style-warnings.txt"; then rc_all=1; fi
+2026-12-08T02:08:06.0758398Z   if [ "$rc" != 0 ] || ! jq -e --arg f "$file" '.file == $f and .verdict == "accepted" and ((.errors // []) | length == 0)' "$out/verdict.json" >/dev/null; then
+2026-12-08T02:08:06.0758696Z     rc_all=1
+2026-12-08T02:08:06.0758828Z     tail -30 "$out/checker.log"
+2026-12-08T02:08:06.0759082Z     test ! -s "$out/verdict.json" || jq -r ".statusMessage, .reason, .log" "$out/verdict.json" | tail -80
+2026-12-08T02:08:06.0759331Z   fi
+2026-12-08T02:08:06.0759450Z done < results/paths.txt
+2026-12-08T02:08:06.0759594Z test "$rc_all" = 0
+2026-12-08T02:08:06.0785447Z shell: /usr/bin/bash -e {0}
+2026-12-08T02:08:06.0785589Z ##[endgroup]
+2026-12-08T02:11:57.2139379Z ##[group]Run set -euo pipefail
+2026-12-08T02:11:57.2139585Z set -euo pipefail
+2026-12-08T02:11:57.2139743Z file=$(cat results/paths.txt)
+2026-12-08T02:11:57.2139913Z out=results/$(basename "$file" .lean)
+2026-12-08T02:11:57.2140089Z jq -r '.verdict' "$out/verdict.json"
+2026-12-08T02:11:57.2140297Z cat "$out/command.txt" "$out/exit.txt" results/lean-version.txt
+2026-12-08T02:11:57.2140499Z cat "$out/verdict.json"
+2026-12-08T02:11:57.2196931Z shell: /usr/bin/bash -e {0}
+2026-12-08T02:11:57.2197075Z ##[endgroup]
+2026-12-08T02:11:57.2292990Z accepted
+2026-12-08T02:11:57.2311750Z bash /repo/tools/check.sh reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean /out/verdict.json
+2026-12-08T02:11:57.2312095Z 0
+2026-12-08T02:11:57.2312323Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-08T02:11:57.2341469Z {"file": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean", "type": "reduction", "problem": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1", "hypotheses": ["∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →\n    ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →\n    (∀ z ∈ S, 5815 ≤ z ∧ S.card + 3 ≤ z) →\n    ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →\n    3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →\n    (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →\n      ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →\n      (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧\n      ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →\n    (∀ q : ℕ, q.Prime → q ∣ n → q < 2223 → q ∈ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →\n    (∀ U : Finset ℕ, U ⊆ n.primeFactors →\n      (∀ q ∈ U, q ∉ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →\n      (∀ q ∈ U, n.factorization q = 1) →\n      4194304 * ∏ q ∈ U, (1 + q) < 4196191 * ∏ q ∈ U, q) →\n    5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →\n    4 ≤ S.card → S.card ≤ 16 →\n    ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S →\n    (∃ r ∈ S, r ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) ∧\n      r % 3 = 2 ∧ Even (n.factorization r) ∧ r ∣ 2 ^ padicValNat 2 n + 1) →\n    13313 ∣ 2 ^ padicValNat 2 n + 1 →\n    padicValNat 2 n % 512 = 256 → 13 ∣ padicValNat 2 n →\n    (n.factorization 1238926361552897 % 16 = 8 ∨ 64 ∣ n.factorization 1238926361552897) →\n    n.factorization 13313 % 128 = 64 →\n    n.factorization 39937 % 128 = 64 →\n    ∀ p q r s : ℕ, [p,q,r,s].Nodup →\n    p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →\n    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →\n    (∀ x ∈ [p,q,r,s], n.factorization x = 1 ∧ x+1 ∣ 2*n) →\n    padicValNat 2 n ≤ A", "∃ A : ℕ, ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n → ¬ Squarefree (n / 2 ^ padicValNat 2 n) →\n    ∀ S : Finset ℕ, (∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p ^ 2 ∣ n) →\n    (∀ z ∈ S, 5815 ≤ z ∧ S.card + 3 ≤ z) →\n    ∏ z ∈ S, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (S.card : ℚ))) ≤ 2101 / 2097 →\n    3 ∣ n → 5 ∣ n → 7 ∣ n → 19 ∣ n → 31 ∣ n → 223 ∣ n → 607 ∣ n →\n    (∀ N : Finset ℕ, S ⊆ N → (∀ z ∈ N, z.Prime ∧ 128 ≤ z ∧ N.card + 3 ≤ z) →\n      ∏ z ∈ N, (((z : ℚ) + 1) / ((z : ℚ) - 2 - (N.card : ℚ))) ≤ 2101 / 2097 →\n      (∃ z ∈ N, z ∣ 2 ^ padicValNat 2 n + 1 ∧ z % 3 = 2) ∧\n      ∀ z ∈ N, z % 3 = 2 → Even (n.factorization z)) →\n    (∀ q : ℕ, q.Prime → q ∣ n → q < 2223 → q ∈ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →\n    (∀ U : Finset ℕ, U ⊆ n.primeFactors →\n      (∀ q ∈ U, q ∉ ({2, 3, 5, 7, 19, 31, 223, 607} : Finset ℕ)) →\n      (∀ q ∈ U, n.factorization q = 1) →\n      4194304 * ∏ q ∈ U, (1 + q) < 4196191 * ∏ q ∈ U, q) →\n    5001 / 5000 < ∏ z ∈ S, (1 + 5 / (z : ℚ)) →\n    4 ≤ S.card → S.card ≤ 16 →\n    ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S →\n    (∃ r ∈ S, r ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) ∧\n      r % 3 = 2 ∧ Even (n.factorization r) ∧ r ∣ 2 ^ padicValNat 2 n + 1) →\n    13313 ∣ 2 ^ padicValNat 2 n + 1 →\n    padicValNat 2 n % 512 = 256 → 13 ∣ padicValNat 2 n →\n    (n.factorization 1238926361552897 % 16 = 8 ∨ 64 ∣ n.factorization 1238926361552897) →\n    n.factorization 13313 % 128 = 64 →\n    n.factorization 39937 % 128 = 64 →\n    ∀ p q r s : ℕ, [p,q,r,s].Nodup →\n    p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →\n    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →\n    (∃ x ∈ [p,q,r,s], x ∈ S) → 5 ≤ S.card →\n    padicValNat 2 n ≤ A\n\nset_option maxHeartbeats 800000 in"], "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1", "ok": true, "kind": "open", "polarity": "proof", "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1.main", "imports": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1", "errors": [], "target": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.H1", "prerequisite": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.lean", "needsReduction": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1", "verdict": "accepted", "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound", "log": "OMA_AUDIT_8ab17ceae6141d11b5a51132ad77a19a\n'OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"}

@@ -463,6 +463,8 @@ def H2 : Prop :=
     (∃ x ∈ [p,q,r,s], x ∈ S) → 5 ≤ S.card →
     padicValNat 2 n ≤ A
 
+section
+
 set_option maxHeartbeats 800000 in
 theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.H1 := by
   classical
@@ -504,5 +506,7 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_
         (fun hmem => repeated ⟨x,hx,hmem⟩)
     exact (step1 n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
       p q r s hnodup hpa hqa hrb hsb all simple).trans (le_max_left _ _)
+
+end
 
 end OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1_H1_R1
