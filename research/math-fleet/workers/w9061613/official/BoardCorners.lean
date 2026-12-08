@@ -22,8 +22,7 @@ theorem actualCorner_card {n : ℕ} (hn : 9 ≤ n) (holes : Finset (ℕ × ℕ))
     (actualCorner n holes s t).card = cornerCount n holes s t := by
   classical
   unfold actualCorner cornerCount
-  rw [Finset.card_image_of_injective _ (cornerPoint_injective hn s t)]
-  rfl
+  exact Finset.card_image_of_injective _ (cornerPoint_injective hn s t)
 
 theorem actualCorner_subset (n : ℕ) (holes : Finset (ℕ × ℕ)) (s t : Bool) :
     actualCorner n holes s t ⊆ holes := by
