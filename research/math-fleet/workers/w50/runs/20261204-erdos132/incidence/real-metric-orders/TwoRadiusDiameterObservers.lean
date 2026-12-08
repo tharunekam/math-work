@@ -1233,6 +1233,45 @@ theorem diameter_matching_le_spoke_palette (S : Finset Plane) (P Q : Plane)
   have inj : Function.Injective f := fun i j h => first (congrArg Subtype.val h)
   simpa using Fintype.card_le_of_injective f inj
 
+
+private theorem saturated_sum {k : ℕ} (palette : Finset ℝ) (size : palette.card = k)
+    (f : Fin k → ℝ) (inj : Function.Injective f) (mem : ∀ i, f i ∈ palette) :
+    (∑ i, (f i)^2) = ∑ x ∈ palette, x^2 := by
+  classical
+  have cover : Finset.univ.image f = palette := by
+    apply Finset.eq_of_subset_of_card_le
+    · intro x hx
+      obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
+      exact mem i
+    · rw [Finset.card_image_of_injective _ inj,size]
+      simp
+  rw [← cover]
+  exact (Finset.sum_image (f := fun x : ℝ => x^2) inj.injOn).symm
+
+/-- At saturation each pin sees the entire common palette exactly once on each side.
+    On both sides the sum of squared spoke differences therefore vanishes. -/
+theorem saturated_spoke_differences (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q) (k : ℕ)
+    (a : (Fin k × Bool) ↪ Plane) (inside : ∀ t, a t ∈ S)
+    (pins : ∀ t, a t ≠ P ∧ a t ≠ Q)
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q)
+    (palette : Finset ℝ) (size : palette.card = k)
+    (allowed : ∀ t, dist (a t) P ∈ palette ∧ dist (a t) Q ∈ palette) :
+    ∃ b : Fin k → Bool,
+      (∑ i, (dist (a (i,b i)) P)^2 - (dist (a (i,b i)) Q)^2) = 0 ∧
+      (∑ i, (dist (a (i,!(b i))) P)^2 - (dist (a (i,!(b i))) Q)^2) = 0 := by
+  classical
+  obtain ⟨b,upP,upQ,downP,downQ⟩ :=
+    diameter_spokes_injective S P Q Pmem Qmem distinct diam a inside pins edge
+  have cancel (c : Fin k → Bool) (p : Function.Injective (fun i => dist (a (i,c i)) P))
+      (q : Function.Injective (fun i => dist (a (i,c i)) Q)) :
+      (∑ i, (dist (a (i,c i)) P)^2 - (dist (a (i,c i)) Q)^2) = 0 := by
+    rw [Finset.sum_sub_distrib,
+      saturated_sum palette size _ p (fun i => (allowed (i,c i)).1),
+      saturated_sum palette size _ q (fun i => (allowed (i,c i)).2),sub_self]
+  exact ⟨b,cancel b upP upQ,cancel (fun i => !(b i)) downP downQ⟩
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -1249,5 +1288,6 @@ theorem diameter_matching_le_spoke_palette (S : Finset Plane) (P Q : Plane)
 #print axioms upper_spoke_injective
 #print axioms diameter_spokes_injective
 #print axioms diameter_matching_le_spoke_palette
+#print axioms saturated_spoke_differences
 
 end Erdos132.TwoRadiusDiameterObservers
