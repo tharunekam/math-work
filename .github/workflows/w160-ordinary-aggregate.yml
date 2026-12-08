@@ -1,0 +1,339 @@
+{
+  "name": "W160 ten-class sparse-half aggregate",
+  "on": {
+    "push": {
+      "branches": [
+        "research/w160-authenticated-native-six-20261208"
+      ],
+      "paths": [
+        ".github/workflows/w160-ordinary-aggregate.yml",
+        "research/math-fleet/workers/w160/support/ordinary-aggregate/**"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "jobs": {
+    "sources": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 60,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/support/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "evidence",
+            "ref": "5fea72e026cb2478884322aa310bc4f8d81a6fcd",
+            "persist-credentials": true,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/ordinary-991-provenance/\n/research/math-fleet/workers/w160/vega16/ten/polytope.json\n/research/math-fleet/workers/w160/vega16/ten/triangulation.json"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "aggregation",
+            "ref": "3fc00dd6f137b9b321441f6398ab1ba6149a559f",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/vega16/ten/geometric-991/"
+          }
+        },
+        {
+          "name": "Authenticate, materialize and schedule all ordinary certificates",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 control/research/math-fleet/workers/w160/support/ordinary-aggregate/materialize.py\npython3 control/research/math-fleet/workers/w160/support/ordinary-aggregate/emit_atlas.py\nnode aggregation/research/math-fleet/workers/w160/vega16/ten/geometric-991/emit-991.mjs \"$PWD/bundle/final\""
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "w160-source-bundle",
+            "path": "bundle",
+            "if-no-files-found": "error",
+            "retention-days": 45
+          }
+        }
+      ]
+    },
+    "native": {
+      "runs-on": "ubuntu-24.04",
+      "needs": "sources",
+      "timeout-minutes": 320,
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "shard": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/support/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "formal",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "persist-credentials": false,
+            "repository": "google-deepmind/formal-conjectures"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "kernel_setup",
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/face-fan-native/"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Verify the pinned compiler and build the exact mathlib environment",
+          "run": "python3 -I kernel_setup/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "name": "w160-source-bundle",
+            "path": "bundle"
+          }
+        },
+        {
+          "name": "Compile this certificate shard from its authenticated Lean sources",
+          "run": "python3 control/research/math-fleet/workers/w160/support/ordinary-aggregate/native.py shard ${{ matrix.shard }}"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w160-ordinary-${{ matrix.shard }}",
+            "path": "output/\nresult/",
+            "if-no-files-found": "error",
+            "retention-days": 45
+          }
+        }
+      ]
+    },
+    "combine": {
+      "runs-on": "ubuntu-24.04",
+      "needs": "native",
+      "timeout-minutes": 320,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/support/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "formal",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "persist-credentials": false,
+            "repository": "google-deepmind/formal-conjectures"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "kernel_setup",
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/face-fan-native/"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Verify the pinned compiler and build the exact mathlib environment",
+          "run": "python3 -I kernel_setup/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "name": "w160-source-bundle",
+            "path": "bundle"
+          }
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "pattern": "w160-ordinary-[0-9]*",
+            "path": "downloads"
+          }
+        },
+        {
+          "name": "Compile the remaining dependency layers and the 991-cell theorem",
+          "run": "python3 control/research/math-fleet/workers/w160/support/ordinary-aggregate/native.py combine"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w160-ordinary-joined",
+            "path": "output/\nresult/",
+            "if-no-files-found": "error",
+            "retention-days": 45
+          }
+        }
+      ]
+    },
+    "whole": {
+      "runs-on": "ubuntu-24.04",
+      "needs": "combine",
+      "timeout-minutes": 320,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "ref": "${{ github.sha }}",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/support/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "runtime",
+            "ref": "4f7aa61500306d3e59f561a2d277ad9c34fc962e",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/.github/actions/w113-modular-lean/"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "formal",
+            "ref": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+            "persist-credentials": false,
+            "repository": "google-deepmind/formal-conjectures"
+          }
+        },
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "kernel_setup",
+            "ref": "43b14051ad9b0f05c96dfb98284f47549b534bf9",
+            "persist-credentials": false,
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/research/math-fleet/workers/w160/verification/face-fan-native/"
+          }
+        },
+        {
+          "uses": "./runtime/.github/actions/w113-modular-lean"
+        },
+        {
+          "name": "Verify the pinned compiler and build the exact mathlib environment",
+          "run": "python3 -I kernel_setup/research/math-fleet/workers/w160/verification/face-fan-native/prepare.py"
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "name": "w160-source-bundle",
+            "path": "bundle"
+          }
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "pattern": "w160-ordinary-[0-9]*",
+            "path": "downloads"
+          }
+        },
+        {
+          "uses": "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          "with": {
+            "name": "w160-ordinary-joined",
+            "path": "downloads/w160-ordinary-joined"
+          }
+        },
+        {
+          "name": "Compose the ordinary roots with the native geometric router",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}",
+            "ROUTER_RUN": "47983357351"
+          },
+          "run": "python3 control/research/math-fleet/workers/w160/support/ordinary-aggregate/bridge.py"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "w160-original-ten-class",
+            "path": "output/\nresult/",
+            "if-no-files-found": "error",
+            "retention-days": 45
+          }
+        }
+      ]
+    }
+  }
+}
