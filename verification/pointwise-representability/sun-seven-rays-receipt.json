@@ -1,0 +1,68 @@
+{
+  "source": "SunSevenRays.lean",
+  "source_sha256": "57df4db482b21b82dae121eb0f0b5c0cdd94323d2ae1698bfd3ae2858ffb3fb0",
+  "description": "All 79 inputs n=7 mod 8 below 634 have explicit witnesses. For every larger n in this residue class, three standard odd-root residuals are positive, 5 modulo 8, free of 3 and pairwise inert-separated. The per-residual companion-prime obstruction then forces six distinct inert primes.",
+  "session_id": "sess-20261208-1409-cf2b",
+  "source_imports": [
+    "SunOddGrid"
+  ],
+  "dependency_sources_sha256": {
+    "SunOddGrid": "6b8a00427acab6b2e7a042e65982bee4eee630807f41ff274327bb8564189e2f",
+    "SunRayInert": "5b020e56ca66685dfdaebb10ee40a87982b116c6d6f6460da160a3f62eeed3d2"
+  },
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "runtime_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SunSevenRays\n#print axioms SunSevenRays.small_represented\n#print axioms SunSevenRays.select\n#print axioms SunSevenRays.all_inputs\n#print axioms SunSevenRays.six_prime_spectrum\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "start_utc": "2026-12-08T14:32:54.113287+00:00",
+      "seconds_including_queue": 15.318,
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunSevenRays.olean",
+        "SunSevenRays.lean"
+      ],
+      "start_utc": "2026-12-08T14:33:09.431375+00:00",
+      "seconds_including_queue": 17.72,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunSevenRays"
+      ],
+      "start_utc": "2026-12-08T14:33:27.151547+00:00",
+      "seconds_including_queue": 15.96,
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "start_utc": "2026-12-08T14:33:43.112043+00:00",
+      "seconds_including_queue": 30.329,
+      "exit_code": 0,
+      "stdout": "'SunSevenRays.small_represented' depends on axioms: [propext, Quot.sound]\n'SunSevenRays.select' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSevenRays.all_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunSevenRays.six_prime_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "object_sha256": "50ef9bfa202b5d0334c065307cc01a9791e774f61aef9f1a108ab6e14eda4b0d"
+}

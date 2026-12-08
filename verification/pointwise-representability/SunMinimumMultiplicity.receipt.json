@@ -1,0 +1,59 @@
+{
+  "module": "SunMinimumMultiplicity",
+  "source_sha256": "031a5e344481ff414731f7946dfb8b5dac91c365a202c6913be722743512c962",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:33:15.918573+00:00",
+  "imports_sha256": {
+    "lemmas.SunMinimum250": "ed1e90a8f17ae32d11aea555628df0c7fb4375fa41bfc49b4c3a1a9a250c359f"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunMinimumMultiplicity\n#print axioms SunMinimumMultiplicity.many\n#print axioms SunMinimumMultiplicity.density\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 15.74
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunMinimumMultiplicity.olean",
+        "SunMinimumMultiplicity.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 17.13
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunMinimumMultiplicity"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 29.48
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunMinimumMultiplicity.many' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunMinimumMultiplicity.density' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 15.88
+    }
+  ],
+  "olean_sha256": "cfcc21eae936e28f258d14a63a4a35a659806d5a301f47c08aa58fd163ec7cb1"
+}
