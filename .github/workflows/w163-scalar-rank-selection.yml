@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w163-scalar-rank-selection.yml'
       - 'research/math-fleet/workers/w163/affine/scalar-rank-selection/**'
+      - 'research/math-fleet/workers/w163/affine/scalar-rank-quotient/**'
 permissions:
   contents: read
 jobs:
@@ -19,6 +20,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w163/affine/scalar-rank-selection
+            research/math-fleet/workers/w163/affine/scalar-rank-quotient
             research/lefttosolve/mo-455291/solution/checker
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -39,6 +41,7 @@ jobs:
           set -euo pipefail
           results="$GITHUB_WORKSPACE/results"
           src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w163/affine/scalar-rank-selection"
+          srcq="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w163/affine/scalar-rank-quotient"
           mkdir -p "$results"
           git rev-parse HEAD > "$results/formal-commit.txt"
           git -C ../evidence rev-parse HEAD > "$results/research-commit.txt"
@@ -48,31 +51,34 @@ jobs:
           git -C .lake/packages/mathlib rev-parse HEAD | tee "$results/mathlib-commit.txt"
           grep -F '0df444a360eaa60ab8c11dca51a86af692955474' "$results/mathlib-commit.txt"
           node --version > "$results/node-version.txt"
-          sha256sum "$src/"* > "$results/sources.sha256"
+          sha256sum "$src/"* "$srcq/"* > "$results/sources.sha256"
           : > "$results/commands.txt"
           : > "$results/lean.stdout"
           : > "$results/lean.stderr"
           rc=0
-          for module in ScalarRankSelection; do
-            printf '%s\n' "lake env lean -j1 $src/$module.lean" >> "$results/commands.txt"
-            timeout 900 lake env lean -j1 "$src/$module.lean" >> "$results/lean.stdout" 2>> "$results/lean.stderr" || rc=$?
+          for module in "$src/ScalarRankSelection.lean" "$srcq/ScalarRankQuotient.lean"; do
+            printf '%s\n' "lake env lean -j1 $module" >> "$results/commands.txt"
+            timeout 900 lake env lean -j1 "$module" >> "$results/lean.stdout" 2>> "$results/lean.stderr" || rc=$?
           done
           echo "$rc" > "$results/lean.exit"
           cat "$results/lean.stdout" "$results/lean.stderr"
-          for name in audit pruning-audit; do
-            printf '%s\n' "node $src/$name.cjs" >> "$results/commands.txt"
+          for name in audit pruning-audit quotient-audit; do
+            script="$src/$name.cjs"
+            if [ "$name" = quotient-audit ]; then script="$srcq/audit.cjs"; fi
+            printf '%s\n' "node $script" >> "$results/commands.txt"
             rc=0
-            node "$src/$name.cjs" > "$results/$name.stdout" 2> "$results/$name.stderr" || rc=$?
+            node "$script" > "$results/$name.stdout" 2> "$results/$name.stderr" || rc=$?
             echo "$rc" > "$results/$name.exit"
             cat "$results/$name.stdout" "$results/$name.stderr"
           done
-          export SRC="$src" RESULTS="$results"
+          export SRC="$src" SRCQ="$srcq" RESULTS="$results"
           python3 - <<'PY'
           import os,re
           from pathlib import Path
           p=Path(os.environ["RESULTS"])
           s=Path(os.environ["SRC"])
-          for n in ("lean","audit","pruning-audit"):
+          q=Path(os.environ["SRCQ"])
+          for n in ("lean","audit","pruning-audit","quotient-audit"):
               assert (p/(n+".exit")).read_text().strip()=="0",n
           allowed={"propext","Classical.choice","Quot.sound"}
           seen=[]
@@ -82,9 +88,10 @@ jobs:
                   m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
                   assert m and set(m.group(1).split(", "))<=allowed,line
                   seen.append(line)
-          assert len(seen)==5,seen
-          for n in ("audit","pruning-audit"):
-              assert (p/(n+".stdout")).read_bytes()==(s/(n+".stdout")).read_bytes(),n
+          assert len(seen)==7,seen
+          for n in ("audit","pruning-audit","quotient-audit"):
+              expected=q/"audit.stdout" if n=="quotient-audit" else s/(n+".stdout")
+              assert (p/(n+".stdout")).read_bytes()==expected.read_bytes(),n
           print("Exact research helper and audit replay passed.")
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
