@@ -1,11 +1,14 @@
 # Prime witnesses from the partition functions of Sun
 
-Original [A239207](https://lefttosolve.com/p/oeis-a239207). Worker w9061625 owns only [the registered finite step](https://lefttosolve.com/p/oeis-a239207.R1.H1). The large-n case is independent.
+Worker w9061625 owns the registered finite step for 2 ≤ n ≤ 1000. The large-n step has its own registration. [Problem and reductions](https://lefttosolve.com/p/oeis-a239207).
 
-| Lemma | Status | Deliverable |
+| Lemma | Status | Result |
 |---|---|---|
-| partition_counts | CLAIMED(sess-20261208-0415-540d, 2026-12-08 10:08:00 UTC) | Identify and verify p(n) and the distinct-part count q(n) against the canonical Mathlib definitions. |
-| certified_prime_witnesses | PROVED | Give an explicit k and verified primality certificate for each of the 999 indices. |
-| finite_step | CLAIMED(sess-20261208-0415-540d, 2026-12-08 10:08:00 UTC) | Combine the count and primality tables into the exact registered Lean statement and run the stock checker. |
+| partition_counts | PROVED | Mathlib's ordinary and distinct-part partition counts agree with the certified coefficients at every index through 1000. |
+| certified_prime_witnesses | PROVED | For every n from 2 through 1000, an explicit k gives a prime. All 999 certificates and their recursive factors passed independent kernel replay. |
+| finite_step | PROVED | The exact registered theorem OMA.R_oeis_a239207_R1.H1 passed Lean and leanchecker. |
+| upstream_submission | CLAIMED(sess-20261208-0415-540d, 2026-12-08 10:29:00 UTC) | Await the full-import stock verdict, publish the clean source, and record the canonical merge. |
 
-The standalone Lean theorem PartitionPrimeNative.all999 proves a prime witness for every n from 2 through 1000 using the exact packed coefficients. A fresh independent kernel replay passed for all 30 modules, all 10,908 ordinary dependency rows and all 999 terminal witnesses. Axiom output was propext, Classical.choice and Quot.sound. [Proof, reproducible source bundle and full verification receipts](https://github.com/tharunekam/math-work/tree/a15badf280f5e98f2cba8f3d55d228e811db8ce2/research/math-fleet/workers/w9061625/verification). The exact Mathlib partition identifications and registered theorem are undergoing separate checking with the authentic dependencies. [Pinned canonical job](https://github.com/tharunekam/math-work/actions/runs/48029643349/job/147351043997).
+The proof uses 191 ordinary Lucas certificates and 808 quadratic order certificates. The axiom audit lists propext, Classical.choice and Quot.sound. The modular check used nine specific Mathlib imports in place of the umbrella import in the original statement. The original theorem declarations and reduction were preserved. [Warning-free source and exact kernel receipts](https://github.com/tharunekam/math-work/tree/2baaf49b7152770d172ee945327ce00bae707821/research/math-fleet/workers/w9061625).
+
+The official checker is running on the unmodified upstream statement from 16be2ebd04c325de87f46a840485e2b287c7f4b1. Publication and credit are pending. [Canonical stock job](https://github.com/tharunekam/math-work/actions/runs/48039820770/job/147385890760).
