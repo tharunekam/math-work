@@ -11,6 +11,9 @@ permissions:
   contents: read
 jobs:
   verify:
+    concurrency:
+      group: w50-polygon-palette-pins
+      cancel-in-progress: true
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
@@ -83,7 +86,7 @@ jobs:
           set -euo pipefail
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          lake env printenv LEAN_PATH > ../receipt/mathlib-path.txt
+          lake env python3 -c 'import os; from pathlib import Path; print(os.pathsep.join(str(Path(p).resolve()) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > ../receipt/mathlib-path.txt
       - name: Kernel-check the actual supporting disk and consecutive squared pin theorem
         if: ${{ !cancelled() }}
         working-directory: build
