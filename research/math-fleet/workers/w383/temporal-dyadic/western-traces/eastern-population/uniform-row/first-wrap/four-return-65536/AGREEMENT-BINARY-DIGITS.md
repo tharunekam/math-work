@@ -28,6 +28,12 @@ Combining the table with the eight higher odd records excludes forty valuations 
 
 For each of the other forty valuations $r$, take any positive half-size increment $2^r u_r$ with $u_r$ odd. At any fixed positive starting half-size, the resulting $2^{40}$ subset sums give **1,099,511,627,776 distinct circumferences with at most one agreement**. In the difference of any two labeled corners, the least differing side has a valuation distinct from all the other differing sides, so that valuation persists in the sum. This version uses freely chosen odd multipliers at every coordinate. The sixteen-digit test in the opening table uses ordinary binary digits.
 
+## Signed sums on these menus
+
+Give a black center the value $+1$ and a white center $-1$, for both the line and the ring. On either type of menu described above, the line and ring contributions cancel at every non-agreement. Consequently the absolute value of their **combined signed sum is at most 2** over the entire menu, including after restricting to any subset. With arbitrary real coefficients $w_n$ on the menu, the corresponding bound is $2\max_n|w_n|$. This is an unconditional cancellation estimate at the specified sample times.
+
+The short genuine agreement at half-size 4 also passes every later record test used here. Starting the physical right-front row at 1 and applying $x\mapsto x\mathbin{\mathrm{xor}}((2x)\mathbin{\mathrm{or}}(4x))$, its sampled bits at positions 91, 93, 103, 111, 119, 127, 133, 135, 137 are all zero at times 49, 50, 55, 59, 63, 67, 70, 71, 72 respectively. This direct calculation handles records whose sampled sites lie past the short ring's own first-wrap test.
+
 ## Why six linear measurements are needed at rank 40
 
 Exactly ten different nonconstant binary column patterns occur on the 28 screened residues. Their first representatives are 2, 21, 23, 25, 34, 35, 36, 37, 38 and 39. An exhaustive test of their coordinate subsets finds the two six-digit sets above, and no smaller distinguishing set.
