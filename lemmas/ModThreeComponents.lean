@@ -119,7 +119,7 @@ theorem even_component {n p : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
       hb (db.trans half_dvd) (not_two db) (not_root db) rb
 
 /-- The exponent of 53 is even: otherwise its successor component supplies a square of 3. -/
-private theorem exponent_even {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+theorem exponent_even {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : ∀ r, r.Prime ∧ r ≠ 2 ∧ r ^ 2 ∣ n ↔ r = 53) : Even (n.factorization 53) := by
   rcases Nat.even_or_odd (n.factorization 53) with he | ho
   · exact he
