@@ -1,4 +1,4 @@
-name: Check the unlimited Fibonacci axis-doubling step and all-index divisor exclusions
+name: Check four simultaneous Fibonacci axis-doubling steps on the two original inputs
 on:
   push:
     branches: [verification/w47-windows-40-digit-shell-pilot]
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 env:
-  SOURCE_PIN: 168e9186d36a62666be2a2141b873d9bc783bef7
+  SOURCE_PIN: cb01a27955061230ba4876870d9e884fbbdcfe9d
 jobs:
   proof:
     runs-on: macos-26
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 168e9186d36a62666be2a2141b873d9bc783bef7
+          ref: cb01a27955061230ba4876870d9e884fbbdcfe9d
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
