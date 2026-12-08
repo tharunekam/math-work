@@ -87,7 +87,7 @@ def geometry():
         source=(SRC / (name+".lean")).read_bytes()
         assert blob(source)==row["blob"]
         imports=[s.split()[1] for s in source.decode().splitlines() if s.startswith("import ")]
-        if any(i != "Mathlib" and i not in completed for i in imports):
+        if any(i != "Mathlib" and not i.startswith("Mathlib.") and i not in completed for i in imports):
             failures.append(name)
             print("Dependency unavailable:",name,flush=True)
             continue
