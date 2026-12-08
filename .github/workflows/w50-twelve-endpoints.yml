@@ -1,0 +1,39 @@
+name: W50 twelve-endpoint cyclic and length constraints
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-twelve-endpoints.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_twelve_strong.js
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/verify_twelve_quartets.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/twelve-orbits.json
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Search a twelve-endpoint graph shard with exact circle and length constraints
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            git rev-parse HEAD
+            node --version
+            if [[ "${{ matrix.shard }}" == 0 ]]; then python3 verify_twelve_quartets.py; fi
+            node verify_twelve_strong.js "${{ matrix.shard }}" 8 3000
+          } | tee "$RUNNER_TEMP/twelve-endpoints.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: twelve-endpoints-${{ matrix.shard }}
+          path: ${{ runner.temp }}/twelve-endpoints.log
