@@ -67,13 +67,16 @@ def covering_graphs(m):
     return pairs, retained, counts
 
 
-def analyse(m, pairs, graph):
+def analyse(m, pairs, graph, *, domains=None, strong=False):
     index = {edge: i for i, edge in enumerate(pairs)}
 
     def edge(x, y):
         return index[tuple(sorted((x, y)))]
 
-    domains = [{8} if i in graph else set(range(1, 8)) for i in range(len(pairs))]
+    if domains is None:
+        domains = [{8} if i in graph else set(range(1, 8)) for i in range(len(pairs))]
+    else:
+        domains = [set(d) for d in domains]
     arcs = []
     for a, b in pairs:
         for direction in [1, -1]:
@@ -132,6 +135,21 @@ def analyse(m, pairs, graph):
                         if len(domains[i]) > 1 and rank in domains[i]:
                             domains[i].remove(rank)
                             changed = True
+        if strong:
+            for x in range(m):
+                inc = [edge(x, y) for y in range(m) if x != y and domains[edge(x, y)] != {8}]
+                mask = {i: sum(1 << (r-1) for r in domains[i]) for i in inc}
+                for bank in range(1, 127):
+                    forced = sum(not (mask[i] & ~bank) for i in inc)
+                    capacity = 2 * bank.bit_count()
+                    if forced > capacity:
+                        return "hall"
+                    if forced == capacity:
+                        for i in inc:
+                            if (mask[i] & bank) and (mask[i] & ~bank):
+                                domains[i] = {r for r in domains[i] if not (bank & (1 << (r-1)))}
+                                mask[i] &= ~bank
+                                changed = True
         if not changed:
             break
 
@@ -155,7 +173,10 @@ def analyse(m, pairs, graph):
                         break
                     points.update(circles.pop(merged))
                 circles.append(points)
-    return "circle13" if any(len(c) >= 13 for c in circles) else "open"
+    cutoff = 11 if strong else 13
+    if any(len(c) >= cutoff for c in circles):
+        return "circle" + str(cutoff)
+    return domains if strong else "open"
 
 
 def main():
