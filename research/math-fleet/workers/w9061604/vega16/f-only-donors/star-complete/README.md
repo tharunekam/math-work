@@ -17,3 +17,7 @@ The proof also covers the extremal face where the supported graph is a balanced 
 ## Exact replay
 
 Run `python3 -I verify.py` and compare stdout with `receipt.json`. Run `python3 -m unittest discover -p test_verify.py` for rejection checks and `python3 -I count_supports.py` to replay the count on the original graph. The checker uses Python integers and fractions and expands the ordered edge energy directly from the 21 original edges. The supplied certificate is plain JSON. Its SHA-256 is `c85744e15b0575cc33f82d03a5a29673ec5185f0a2c3b9239db98dd80eb17716`. [Certificate](certificate.json) · [Exact verifier](verify.py) · [Receipt](receipt.json)
+
+The proof search can be repeated with `OPENBLAS_NUM_THREADS=1 python3 ../rlt_search.py --mask 16342 --heavy 4,9,12 --alpha 2/5 --order 9,12 --order 8,10 --node-limit 20 --output replay.json`. It uses SciPy/HiGHS for the quadratic relaxation and rational reconstruction for the final duals. [Search implementation](../rlt_search.py)
+
+The independent formalization has two Lean entry points. `StarKernel.lean` uses only Lean's core library and checks all integer coefficients, all capacity bounds and all mixture weights. `StarBind.lean` links the real-weight polynomial identities in `StarCore.lean` to the registered six-row mask-and-pivot assertion. [Standalone integer replay](StarKernel.lean) · [Real-weight proof](StarCore.lean) · [Registered source transfer](StarBind.lean) · [Native Mathlib verification](https://github.com/tharunekam/math-work/actions/runs/47990054751)

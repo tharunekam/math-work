@@ -1,4 +1,3 @@
-import copy
 import json
 from pathlib import Path
 import unittest
@@ -19,7 +18,7 @@ class ProofTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"mixture mass"):
             verify.verify(self.packet)
 
-    def test_changed_edge(self):
+    def test_distinct_witness_energies(self):
         self.assertNotEqual(verify.witness_energy(3, 2),verify.witness_energy(5, 1))
 
 if __name__=="__main__":
