@@ -149,4 +149,4 @@ if(require.main===module){
   assert.deepEqual(result,read("two-spare-r68.json"));
   console.log("E1052_TWO_SPARE_RESIDUAL_UPPER",result.rStrictUpper,"short profiles",result.shortRows.length);
 }
-module.exports={derive,recoverPaired};
+module.exports={derive,recoverPaired,actualStages,charges,sparseSep,terminalBudget};
