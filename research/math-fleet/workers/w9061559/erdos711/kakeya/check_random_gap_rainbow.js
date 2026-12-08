@@ -45,6 +45,7 @@ function audit(){
  }
  family([11,13,17,19],[0n,34n,0n,22n],8,4);
  family([11,19,23,37,13,17,29,31],[0n,22n,60n,106n,154n,120n,62n,0n],8,8);
+ family([11,23,29,13,19,31],[0n,22n,68n,100n,62n,0n],8,6);
  family([2,3,4,6],[0n,0n,0n,0n],8);
  for(let z=0;z<36;z++){const k=8+rnd(3),m=4+rnd(3),isp=z%2===0,ds=[];while(ds.length<m){const d=isp?[11,13,17,19,23,29,31,37,41][rnd(9)]:1+rnd(15);if(!ds.includes(d))ds.push(d)}const shift=z%6===0?10n**50n:0n;family(ds,ds.map(d=>shift+BigInt(rnd(21)-10)*BigInt(z%3===0?1:d)),k)}
  const e=[];for(let u=0;u<4;u++)for(let v=4;v<8;v++)e.push({u,v,row:(u+v)%4,t:1,i:0});const all=cycles(e,8);
