@@ -1,0 +1,54 @@
+{
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "seconds": 0.057,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "cwd": "/tmp/clean/prime",
+  "LEAN_PATH": "/tmp/clean/prime",
+  "ticket": "verify-witness-rule.request",
+  "modules": [
+    {
+      "name": "ProofDataCore",
+      "source_sha256": "652da4d49b4b32f0e7bc4612fdd5d8380c1468fc5291b0e330cde500eefc0dab",
+      "imports": {
+        "PrimeCertificateQuadratic": "1b7b671e936b548f33ba417e5845dc89e05e8e67f5956d9921156006080f2df6",
+        "PackedRows": "cbaa004d03f28543af04e5b551e74ed88801c976b344f7d5fc4792b13de2802e"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "ProofDataCore.olean",
+          "ProofDataCore.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.713,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "ProofDataCore"
+        ],
+        "exit": 0,
+        "seconds": 0.315,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "87876718ccc4612e659715f7ab58eb905c1b91b217f1b7d315e3fb1ea95f30e3"
+    }
+  ]
+}

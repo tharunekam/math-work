@@ -1,0 +1,121 @@
+{
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "seconds": 0.057,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "cwd": "/tmp/clean/prime",
+  "LEAN_PATH": "/tmp/clean/prime",
+  "ticket": "reference-core-002.request",
+  "modules": [
+    {
+      "name": "ProofDataCore",
+      "source_sha256": "9f34275efb1f4d06c6e15841826df5ab9050ed00d61e49efbfa5485e712eedcf",
+      "imports": {
+        "PrimeCertificateQuadratic": "4597c5bca10612f1936ba3ca500b7d441445fc70c15a068814c8e78c72a3913c",
+        "PackedRows": "cbaa004d03f28543af04e5b551e74ed88801c976b344f7d5fc4792b13de2802e"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "ProofDataCore.olean",
+          "ProofDataCore.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.669,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "ProofDataCore"
+        ],
+        "exit": 0,
+        "seconds": 0.492,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "04ec0c05327da22f2e4ac772aa4b5b0035b4b32df9459114c2c835265ced8c1a"
+    },
+    {
+      "name": "PackedCountsCore",
+      "source_sha256": "28d3cfca70d65ef008620fc1152c9972435881b2c64ed550d0e3a71f4dbd2639",
+      "imports": {},
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PackedCountsCore.olean",
+          "PackedCountsCore.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.939,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PackedCountsCore"
+        ],
+        "exit": 0,
+        "seconds": 0.257,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "2fee3167da63a3265a51de3335a3c561bf00942e98c665cbb909e18dd017b9ad"
+    },
+    {
+      "name": "PartitionPrimeSamples",
+      "source_sha256": "ccdba17ef98f29641cf9e1378ab7f2b4cb03e65f3aeb27783cdd0086bb2157a7",
+      "imports": {
+        "ProofDataCore": "04ec0c05327da22f2e4ac772aa4b5b0035b4b32df9459114c2c835265ced8c1a",
+        "PackedCountsCore": "2fee3167da63a3265a51de3335a3c561bf00942e98c665cbb909e18dd017b9ad"
+      },
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "PartitionPrimeSamples.olean",
+          "PartitionPrimeSamples.lean"
+        ],
+        "exit": 0,
+        "seconds": 1.973,
+        "stdout": [],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "PartitionPrimeSamples"
+        ],
+        "exit": 0,
+        "seconds": 2.021,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "c8ba2576b729311f03a9d84e678106b468a81d12777f18a019d39ba163d387bc"
+    }
+  ]
+}
