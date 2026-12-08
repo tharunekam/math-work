@@ -1,0 +1,134 @@
+name: Certify the 124 closed subtrees of the E142 suffix-rank-12 inventory
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-rank12-adaptive-frontier.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  foundations:
+    runs-on: windows-2025
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          artifact-ids: '16204197000'
+          run-id: 48136698279
+          github-token: ${{ github.token }}
+          path: reusable-artifact
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Verify membership and the physical join theorem
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/native.py base
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-rank12-common
+          path: rank12-receipts/
+          if-no-files-found: warn
+          retention-days: 30
+  physical:
+    needs: foundations
+    runs-on: windows-2025
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-rank12-common
+          path: base-artifact
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Check each physical cut independently and join their proofs
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/native.py group "${{ matrix.group }}"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-rank12-physical-${{ matrix.group }}
+          path: |
+            rank12-receipts/Cut*
+            rank12-receipts/Frontier*
+          if-no-files-found: warn
+          retention-days: 30
+  close:
+    needs: physical
+    runs-on: windows-2025
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w382-rank12-common
+          path: base-artifact
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w382-rank12-physical-*
+          path: prefix-artifacts
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Assemble all 124 verified subtrees into the complete rank-12 theorem
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank12-balanced-frontier/native.py join
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-complete-rank12-inventory
+          path: rank12-receipts/AllRank12*
+          if-no-files-found: warn
+          retention-days: 30
