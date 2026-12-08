@@ -1,11 +1,11 @@
 'use strict';
-function fourFreshGlobal(edge,known,zero) {
- const fixed=[0,1,2,3,4,5],extra=new Set([-1]),seen=new Set(),sizes={},second={},minRare={},bad=[];
- const baseCounts=new Map();for(let i=0;i<6;i++)for(const h of edge[i]){if(h===zero||!known.has(h))throw Error('inconsistent fixed seed labels');baseCounts.set(h,(baseCounts.get(h)||0)+1);}
- for(const row of edge)for(const h of row)if(h!==zero&&!known.has(h))extra.add(h);
- let maximum=6;
+function fourFreshGlobal(edge,known,zero,mandatory=6) {
+ const fixed=Array.from({length:mandatory},(_,i)=>i),extra=new Set([-1]),seen=new Set(),sizes={},second={},minRare={},bad=[];
+ const baseCounts=new Map();for(let i=0;i<mandatory;i++)for(const h of edge[i]){if(h===zero||!known.has(h))throw Error('inconsistent fixed seed labels');baseCounts.set(h,(baseCounts.get(h)||0)+1);}
+ for(const row of edge)for(const h of row)if(known.size<8&&h!==zero&&!known.has(h))extra.add(h);
+ let maximum=mandatory;
  for(const h of extra){const ok=t=>t!==zero&&(known.has(t)||t===h),v=[];
-  for(let i=6;i<edge.length;i++)if(fixed.every(j=>ok(edge[i][j])))v.push(i);
+  for(let i=mandatory;i<edge.length;i++)if(fixed.every(j=>ok(edge[i][j])))v.push(i);
   function visit(S,V) {
    maximum=Math.max(maximum,S.length);
    if(S.length>=17){const key=S.join(',');
