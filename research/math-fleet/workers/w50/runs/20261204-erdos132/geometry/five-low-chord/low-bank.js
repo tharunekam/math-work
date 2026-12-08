@@ -1,7 +1,7 @@
 'use strict';
 function lowChordBank(order,gap,K,integerPolynomials,realBoxes) {
- const {O,I:one,C,k,add,sub,mul,zero}=K,F=integerPolynomials(),ival=realBoxes(order===6?[-1n,1n]:[-1n,-2n,1n,1n],F,144),embed=ival.field(ival.boxes.at(-1)),at=a=>embed.at(a),sgn=a=>zero(a)?0:embed.sign(a),two=C(2),four=C(4),sq=a=>mul(a,a),neg=a=>sub(O,a);
- const A=ival,ivk=at(k),old=K.labels.slice(0,3).map(v=>v[0]),pins=K.pins,axes=[],sites=[];
+ const {O,I:one,C,k,add,sub,mul,zero}=K,F=integerPolynomials(),ival=realBoxes(K.minimal||(order===6?[-1n,1n]:[-1n,-2n,1n,1n]),F,144),embed=ival.field(ival.boxes.at(-1)),at=a=>embed.at(a),sgn=a=>zero(a)?0:embed.sign(a),two=C(2),four=C(4),sq=a=>mul(a,a),neg=a=>sub(O,a);
+ const A=ival,ivk=at(k),old=K.old||K.labels.slice(0,3).map(v=>v[0]),pins=K.pins,axes=[],sites=[];
  const dot=(p,q)=>add(mul(p[0],q[0]),mul(k,mul(p[1],q[1]))),minus=(p,q)=>p.map((a,i)=>sub(a,q[i]));
  function radicalSign(a,b,d){const x=sgn(a),y=sgn(b)*Number(sgn(d)!==0);if(!x)return y;if(!y||x===y)return x;return x*sgn(sub(sq(a),mul(sq(b),d)));}
  function eqRad(a,b,d,c,e){const left=radicalSign(a,b,d),right=sgn(c)*Number(sgn(e)!==0);return left===right&&!radicalSign(sub(add(sq(a),mul(sq(b),d)),mul(sq(c),e)),mul(two,mul(a,b)),d);}
@@ -11,7 +11,7 @@ function lowChordBank(order,gap,K,integerPolynomials,realBoxes) {
  function create(a,b,d,den){if(sgn(d)<0)return;const root=A.sqrt(at(d)),q={a,b,d,den,iv:a.map((v,i)=>A.div(A.add(at(v),A.mul(at(b[i]),root)),at(den)))};
   const oldD=old.map(v=>[mul(v,sq(den)),O]),hs=oldD.slice();
   for(let i=0;i<5;i++){const z=oldSq(q,i);if(!hs.some(h=>!radicalSign(sub(z[0],h[0]),sub(z[1],h[1]),d)))hs.push(z);}
-  const rad=normQuad(a,b,d);q.unit=!radicalSign(sub(rad[0],mul(four,sq(den))),rad[1],d);q.fresh=hs.length-3;
+  const rad=normQuad(a,b,d);q.unit=!radicalSign(sub(rad[0],mul(four,sq(den))),rad[1],d);q.fresh=hs.length-old.length;
   if(q.unit&&sites.length>=5)return;
   if(sites.some(r=>q.iv.every((v,i)=>A.overlap(v,r.iv[i]))&&same(q,r)))return;sites.push(q);
  }
