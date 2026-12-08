@@ -1,0 +1,11 @@
+# Capped eleven-site deletions of a twelve-site set
+
+A possible twelve-site shortage with six distinct lengths has one diameter edge and exactly thirteen unordered pairs at each remaining length. Deleting either diameter endpoint gives an eleven-site, five-distance configuration whose five multiplicities are at most thirteen. The geometric reduction in `TwelveDeletedDiameter.lean` forces a maximum subset avoiding its own diameter to have seven, eight or nine sites. The four-colour catalogue leaves 54 roots.
+
+For the 52 roots using four actual core lengths, `check-capped-eleven.mjs` replays 139 choices of mutually distinct outsider words at a common additional radius. Exact Gram ratios exclude 119 choices for using a sixth length. The 20 choices using at most five lengths all have a multiplicity of 18, 20 or 21.
+
+For the remaining two three-colour roots, `check-exceptional-single-site.mjs` tests the entire one-site star against the fixed old length ratios. Root 5471 is the regular hexagon together with its centre. A missing unit spoke leaves four available labels including the diameter. Among the 16,384 resulting words, all 14,197 containing a required diameter spoke contradict the linear Gram equations, the squared-norm equation, or distinctness and positivity of lengths. Every exterior site therefore supplies a unit edge, in addition to the twelve in the core. Four exterior sites force multiplicity at least sixteen.
+
+Root 5483 is the three-distance heptagon pattern. Its projective squared-length ratios are `1,t,(t−1)^2` with `t^3−5t^2+6t−1=0`. The cubic has no rational root. Rank and norm operations use the integral power basis, so every calculation applies to each real embedding. Among the 78,125 words, 61,741 use the required diameter. The 50,400 such words using at least four different labels contradict the exact equations or the distinct positive hue values. At most three radii to seven concyclic sites force the observer to be the circle centre. The equal core moments supply this circle independently of an angular parameterization. At most one observer has that position, while an eleven-site extension would require four distinct observers.
+
+The executable evidence is independent of a native Lean transport receipt. The canonical strength claimed by a checker must be read from that checker's final declaration.
