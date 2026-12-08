@@ -11,8 +11,8 @@ function cluster(Z,ws,eq){const tests=new Map(),sites=[],radii=Array(8).fill(0);
  return {tests,hit:visit(sites.map((_,i)=>i),0)};}
 function buildZ(z){const encode=z.s.free.length===2?V.encode:p=>B.P.nztrim(p.slice());return M.form(z.L.map(encode),z.s.D,encode(z.s.forms[0]),encode(z.s.forms[1]));}
 function solve(z,ws,bank,st,hits){return classifyFace(buildZ(z),z.s.free.length,ws,bank,st,hits,cluster,M.grade);}
-function classifyFace(Z,dim,ws,bank,st,hits,component,at){if(dim>2)throw Error('unresolved three-dimensional spoke section');const origin=component(Z,ws,plain,possible);if(origin.hit)hits.push({kind:'flat'});if(!dim)return;const done=new Set();
- for(const h of origin.tests.values()){if(dim===1){for(const t of bank.roots(h)){st.univariate++;const f=K.field(t,bank);if(at(Z,f.eq,f.pos).hit)hits.push({kind:'scalar',p:t.p.map(String),I:t.I.map(String)});}continue;}onCurve(h);}
+function classifyFace(Z,dim,ws,bank,st,hits,component,at,necessary=null){if(dim>2)throw Error('unresolved three-dimensional spoke section');const origin=component(Z,ws,plain,possible);if(origin.hit)hits.push({kind:'flat'});if(!dim)return;const done=new Set();
+ for(const h of origin.tests.values()){if(dim===1){if(necessary&&!necessary(h))continue;for(const t of bank.roots(h)){st.univariate++;const f=K.field(t,bank);if(at(Z,f.eq,f.pos).hit)hits.push({kind:'scalar',p:t.p.map(String),I:t.I.map(String)});}continue;}onCurve(h);}
  function onCurve(h){const key=h.join();if(done.has(key))return;done.add(key);const memo=new Map();function ident(p){if(!p.length)return true;if(p.length===1)return false;const id=p.join();if(memo.has(id))return memo.get(id);const g=D.gcd(h,p);if(g.length>1&&g.join()!==key){const e=Error('split curve');e.factor=g;throw e;}const b=g.length>1;memo.set(id,b);return b;}
   try{const t=component(Z,ws,ident,possible);if(t.hit)hits.push({kind:'curve',p:B.decode(h).map(a=>a.map(String))});st.curves++;
    for(const q of t.tests.values()){const u=Q.res(B.decode(h),B.decode(q)),v=Q.res(B.decode(D.swap(h)),B.decode(D.swap(q)));if(!u.length||!v.length)continue;
