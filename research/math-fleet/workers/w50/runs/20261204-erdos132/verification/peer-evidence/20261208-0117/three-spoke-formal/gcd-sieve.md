@@ -1,0 +1,13 @@
+# Two gaps without an irreducibility oracle or child-colouring search
+
+This independent sieve proves the same two normalized palettes as the original 27-profile elimination. It replaces general quartic factorization, divisibility over an asserted irreducible field, and the six-vertex child-colouring recursion.
+
+Fix the indices i,j of two outsiders in the same child and their squared separation a∈{1,3}. The equations hitTest, insideTest and outsideTest are the exact integer polynomials whose corresponding real zeros are forced by the actual distances. ThreeSpokeNormTapes derives this implication directly from the actual Euclidean anchor distances.
+
+For four other outsiders, their profiles are distinct common neighbours of i,j and make an admissible triangle among themselves. The three nonempty outsider children provide three eligible profiles with pairwise external lengths. The last triangle need not be selected among the four common neighbours. These are the only finite combinatorial conditions retained. ThreeSpokeConditions proves the underlying six-site implication.
+
+Seed polynomials comprise the nonconstant hit tests and, in the generic-hit case with at least six eligible profiles, the nonconstant edge tests on those profiles. If the true ratio t>1 is not a root of a seed polynomial, every hit or admissible edge of a real witness must satisfy its identically zero alternative. The pure generic check rejects every base.
+
+For a seed f whose value vanishes at t, a tested p can vanish only if the rational polynomial gcd of f and p has positive degree. This follows from the Euclidean algorithm, without any irreducibility assumption. A favourable common factor strictly between 1 and f splits the branch into that factor and its exact quotient. A one-sign nonzero expansion of f(1+X) eliminates positive X. If f divides the nonzero base denominator, it can also be rejected. A remaining finite combinatorial failure is conclusive because all real zero-tests were overapproximated. Only the explicit degree-one or degree-two target polynomials survive. They are resolved at all ordered real roots t>1 using signed exact arithmetic over ℚ(√3).
+
+The three shapes inspect 7,972, 11,881 and 10,979 primitive branch polynomials across 696 base pairs apiece. There is no accepted generic branch. Positive-real restoration yields 12 rational and 3 quadratic base witnesses. The ordered palettes are exactly (1/4,3/4,7/4) and ((2−√3)/2,1/2,(2+√3)/2). The two positive ratios in realized families are 3 and 3+√3. The numbers count normalized base choices, not congruence classes. The JS computation has been run. The physical Lean modules and the reflective univariate exclusion proof have separate kernel statuses.
