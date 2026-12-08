@@ -9,7 +9,8 @@ base two, ruling out every prime power. Coprimality gives four distinct
 new primes, two from each layer, outside all previous fixed seeds.
 Their order constraint and a finite check give the uniform lower bound.
 The two residual steps distinguish four simple sources of unitary factors
-from the presence of a new repeated prime in the support.
+from the presence of a new repeated prime outside all four old generators.
+The latter branch has at least five distinct repeated primes.
 
 The parent reduction, the unitary divisor identity and the earlier seeds
 are due to @ApolloLaboratory. The modular powering recurrence specializes
@@ -61,8 +62,56 @@ private theorem both_fermat_gcd (a b : Nat) (ha : a = ((13313 ^ 64 + 1) / 2 : Na
   · subst b; decide +kernel
   · subst b; dsimp only [residue16]; decide +kernel
 
+private theorem chunk_0 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 1) = 1 := by decide +kernel
+
+private theorem chunk_1 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 4097) = 1 := by decide +kernel
+
+private theorem chunk_2 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 8193) = 1 := by decide +kernel
+
+private theorem chunk_3 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 12289) = 1 := by decide +kernel
+
+private theorem chunk_4 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 16385) = 1 := by decide +kernel
+
+private theorem chunk_5 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 20481) = 1 := by decide +kernel
+
+private theorem chunk_6 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 24577) = 1 := by decide +kernel
+
+private theorem chunk_7 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 28673) = 1 := by decide +kernel
+
+private theorem chunk_8 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 32769) = 1 := by decide +kernel
+
+private theorem chunk_9 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 36865) = 1 := by decide +kernel
+
+private theorem chunk_10 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 40961) = 1 := by decide +kernel
+
+private theorem chunk_11 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 45057) = 1 := by decide +kernel
+
+private theorem chunk_12 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 49153) = 1 := by decide +kernel
+
+private theorem chunk_13 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 53249) = 1 := by decide +kernel
+
+private theorem chunk_14 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 57345) = 1 := by decide +kernel
+
+private theorem chunk_15 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 61441) = 1 := by decide +kernel
+
+private theorem chunk_16 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 65537) = 1 := by decide +kernel
+
+private theorem chunk_17 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 69633) = 1 := by decide +kernel
+
+private theorem chunk_18 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 73729) = 1 := by decide +kernel
+
+private theorem chunk_19 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 77825) = 1 := by decide +kernel
+
+private theorem chunk_20 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 81921) = 1 := by decide +kernel
+
+private theorem chunk_21 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 86017) = 1 := by decide +kernel
+
+private theorem chunk_22 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 90113) = 1 := by decide +kernel
+
+private theorem chunk_23 : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1) (fun t ih j => ih j * ih (j+2^t)) 12 94209) = 1 := by decide +kernel
+
 set_option maxRecDepth 2048 in
-private theorem no_small_factor (k : Nat) (pos : 1 ≤ k) (hi : k < 4097) :
+private theorem no_small_factor (k : Nat) (pos : 1 ≤ k) (hi : k < 98305) :
     ¬ (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) ∧ ¬ (128*k+1) ∣ ((39937 ^ 64 + 1) / 2 : Nat) := by
   let prod (h : Nat) : Nat → Nat := Nat.rec (fun j => 128*j+1)
     (fun t ih j => ih j * ih (j+2^t)) h
@@ -79,19 +128,63 @@ private theorem no_small_factor (k : Nat) (pos : 1 ≤ k) (hi : k < 4097) :
       · exact Nat.dvd_trans (ih start lo left) (Nat.dvd_mul_right _ _)
       · exact Nat.dvd_trans (ih (start+2^h) (by omega) (by rw [Nat.pow_succ] at bound; omega))
           (Nat.dvd_mul_left _ _)
-  have cop : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (prod 12 1) = 1 := by
-    change Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat))
-      (Nat.rec (motive := fun _ => Nat → Nat) (fun j => 128*j+1)
-        (fun t ih j => ih j * ih (j+2^t)) 12 1) = 1
-    decide +kernel
-  have hd := member 12 1 k pos hi
-  have cannot (divides : (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) : False := by
-    have both := Nat.dvd_gcd divides hd
-    rw [cop] at both
-    have eq := Nat.eq_one_of_dvd_one both
-    omega
-  exact ⟨fun h => cannot (Nat.dvd_trans h (Nat.dvd_mul_right _ _)),
-    fun h => cannot (Nat.dvd_trans h (Nat.dvd_mul_left _ _))⟩
+  have checked (start : Nat) (lo : start ≤ k) (up : k < start+4096) (cop : Nat.gcd (((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) (prod 12 start) = 1) :
+      ¬ (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) ∧ ¬ (128*k+1) ∣ ((39937 ^ 64 + 1) / 2 : Nat) := by
+    have hd := member 12 start k lo up
+    have cannot (divides : (128*k+1) ∣ ((13313 ^ 64 + 1) / 2 : Nat) * ((39937 ^ 64 + 1) / 2 : Nat)) : False := by
+      have both := Nat.dvd_gcd divides hd
+      rw [cop] at both
+      have eq := Nat.eq_one_of_dvd_one both
+      omega
+    exact ⟨fun h => cannot (Nat.dvd_trans h (Nat.dvd_mul_right _ _)),
+      fun h => cannot (Nat.dvd_trans h (Nat.dvd_mul_left _ _))⟩
+  by_cases h0 : k < 4097
+  · exact checked 1 (by omega) h0 chunk_0
+  by_cases h1 : k < 8193
+  · exact checked 4097 (by omega) h1 chunk_1
+  by_cases h2 : k < 12289
+  · exact checked 8193 (by omega) h2 chunk_2
+  by_cases h3 : k < 16385
+  · exact checked 12289 (by omega) h3 chunk_3
+  by_cases h4 : k < 20481
+  · exact checked 16385 (by omega) h4 chunk_4
+  by_cases h5 : k < 24577
+  · exact checked 20481 (by omega) h5 chunk_5
+  by_cases h6 : k < 28673
+  · exact checked 24577 (by omega) h6 chunk_6
+  by_cases h7 : k < 32769
+  · exact checked 28673 (by omega) h7 chunk_7
+  by_cases h8 : k < 36865
+  · exact checked 32769 (by omega) h8 chunk_8
+  by_cases h9 : k < 40961
+  · exact checked 36865 (by omega) h9 chunk_9
+  by_cases h10 : k < 45057
+  · exact checked 40961 (by omega) h10 chunk_10
+  by_cases h11 : k < 49153
+  · exact checked 45057 (by omega) h11 chunk_11
+  by_cases h12 : k < 53249
+  · exact checked 49153 (by omega) h12 chunk_12
+  by_cases h13 : k < 57345
+  · exact checked 53249 (by omega) h13 chunk_13
+  by_cases h14 : k < 61441
+  · exact checked 57345 (by omega) h14 chunk_14
+  by_cases h15 : k < 65537
+  · exact checked 61441 (by omega) h15 chunk_15
+  by_cases h16 : k < 69633
+  · exact checked 65537 (by omega) h16 chunk_16
+  by_cases h17 : k < 73729
+  · exact checked 69633 (by omega) h17 chunk_17
+  by_cases h18 : k < 77825
+  · exact checked 73729 (by omega) h18 chunk_18
+  by_cases h19 : k < 81921
+  · exact checked 77825 (by omega) h19 chunk_19
+  by_cases h20 : k < 86017
+  · exact checked 81921 (by omega) h20 chunk_20
+  by_cases h21 : k < 90113
+  · exact checked 86017 (by omega) h21 chunk_21
+  by_cases h22 : k < 94209
+  · exact checked 90113 (by omega) h22 chunk_22
+  exact checked 94209 (by omega) hi chunk_23
 
 theorem first_odd_layer : 2 * ((13313 ^ 64 + 1) / 2 : ℕ) = 13313 ^ 64 + 1 := by decide +kernel
 
@@ -240,7 +333,7 @@ private theorem factor_shape {q b : ℕ} (hq : q.Prime) (hq2 : q ≠ 2)
   exact Nat.pow_pow_add_primeFactors_one_lt (n := 6) hq hq2 hraw
 
 theorem large_shape {q : ℕ} (hq : q.Prime) (hqold : ¬q ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ))
-    (hd : q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∨ q ∣ ((39937 ^ 64 + 1) / 2 : ℕ)) : 524289 < q ∧ q % 128 = 1 := by
+    (hd : q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∨ q ∣ ((39937 ^ 64 + 1) / 2 : ℕ)) : 12582913 < q ∧ q % 128 = 1 := by
   have hq2 : q ≠ 2 := by
     intro eq
     subst q
@@ -250,12 +343,57 @@ theorem large_shape {q : ℕ} (hq : q.Prime) (hqold : ¬q ∣ (2 * 3 * 5 * 7 * 1
     · exact factor_shape hq hq2 h first_odd_layer
     · exact factor_shape hq hq2 h second_odd_layer
   have hk0 : 0 < k := by have := hq.one_lt; omega
-  have hkbig : 4097 ≤ k := by
+  have hkbig : 98305 ≤ k := by
     by_contra hn
     have cut := no_small_factor k hk0 (by omega)
     rw [hk, Nat.mul_comm k 128] at hd
     exact hd.elim cut.1 cut.2
   constructor <;> omega
+
+private theorem five_with_fresh {n x : ℕ} {S : Finset ℕ}
+    (hn : Erdos1052.IsUnitaryPerfect n)
+    (hS : ∀ q, q ∈ S ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n)
+    (hfloor : ∀ q ∈ S, 128 ≤ q) (h3 : 3 ∣ n) (h5 : 5 ∣ n)
+    (marked : ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S)
+    (ha : padicValNat 2 n % 512 = 256) (h13 : 13 ∣ padicValNat 2 n)
+    (hx : x ∈ S) (fresh : ¬ x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) : 5 ≤ S.card := by
+  have h2n := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.even_two_of_48 (n := n) (by omega : 48 ≤ padicValNat 2 n)
+  have seed2 := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.ufac hn Nat.prime_two h2n
+  rw [Nat.factorization_def _ Nat.prime_two] at seed2
+  obtain ⟨u,hu,hu2,hu5,h3u,hd,sep⟩ := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.exists_prime_cofactor_3328
+  have hun := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.odd_dvd_of_two_mul hu hu2
+    ((hd.trans (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.seed_3328_dvd ha h13)).trans seed2)
+  have huS := OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.mem_S_of_mod3_two hn hS hfloor h3 h5 hu hu2 hu5 hun
+    (OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.dvd_one_add_of_mod3_two h3u)
+  have outside : u ∉ ({13313, 39937, 1238926361552897} : Finset ℕ) := by
+    intro mem
+    simp only [Finset.mem_insert, Finset.mem_singleton] at mem
+    rcases mem with h | h | h <;> subst u <;> exact sep (by decide +kernel)
+  have subset : insert u ({13313, 39937, 1238926361552897} : Finset ℕ) ⊆ S := Finset.insert_subset huS marked
+  have xout : x ∉ insert u ({13313, 39937, 1238926361552897} : Finset ℕ) := by
+    intro mem
+    rcases Finset.mem_insert.mp mem with eq | earlier
+    · exact fresh (eq ▸ hd.trans (Nat.dvd_mul_left _ _))
+    · simp only [Finset.mem_insert, Finset.mem_singleton] at earlier
+      rcases earlier with h | h | h <;> subst x <;> exact fresh (by decide +kernel)
+  have cnt : ({13313, 39937, 1238926361552897} : Finset ℕ).card = 3 := by decide +kernel
+  have result := Finset.card_le_card (Finset.insert_subset hx subset)
+  rw [Finset.card_insert_of_notMem xout, Finset.card_insert_of_notMem outside, cnt] at result
+  exact result
+
+
+private theorem simple_successor_of_not_mem {n x : ℕ} {S : Finset ℕ}
+    (hn : Erdos1052.IsUnitaryPerfect n)
+    (hS : ∀ p, p ∈ S ↔ p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n)
+    (hx : x.Prime) (hd : x ∣ n) (hl : 12582913 < x) (hnot : x ∉ S) :
+    n.factorization x = 1 ∧ x+1 ∣ 2*n := by
+  have hne : x ≠ 2 := ne_of_gt (lt_trans (by decide : 2 < 12582913) hl)
+  have hpos : 1 ≤ n.factorization x := hx.factorization_pos_of_dvd hn.2.ne' hd
+  have hlt : n.factorization x < 2 := lt_of_not_ge fun he =>
+    hnot ((hS x).mpr ⟨hx, hne, (hx.pow_dvd_iff_le_factorization hn.2.ne').mpr he⟩)
+  have hone : n.factorization x = 1 := Nat.le_antisymm (Nat.le_of_lt_succ hlt) hpos
+  refine ⟨hone, ?_⟩
+  simpa only [hone, pow_one] using OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.ufac hn hx hd
 
 end E1052SimultaneousSubmission
 
@@ -289,7 +427,7 @@ def H1 : Prop :=
     n.factorization 39937 % 128 = 64 →
     ∀ p q r s : ℕ, [p,q,r,s].Nodup →
     p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →
-    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 524289 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
+    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
     (∀ x ∈ [p,q,r,s], n.factorization x = 1 ∧ x+1 ∣ 2*n) →
     padicValNat 2 n ≤ A
 
@@ -321,10 +459,11 @@ def H2 : Prop :=
     n.factorization 39937 % 128 = 64 →
     ∀ p q r s : ℕ, [p,q,r,s].Nodup →
     p ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → q ∣ ((13313 ^ 64 + 1) / 2 : ℕ) → r ∣ ((39937 ^ 64 + 1) / 2 : ℕ) → s ∣ ((39937 ^ 64 + 1) / 2 : ℕ) →
-    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 524289 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
-    (∃ x ∈ [p,q,r,s], x ∈ S) →
+    (∀ x ∈ [p,q,r,s], x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ)) →
+    (∃ x ∈ [p,q,r,s], x ∈ S) → 5 ≤ S.card →
     padicValNat 2 n ≤ A
 
+set_option maxHeartbeats 800000 in
 theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.H1 := by
   classical
   rintro ⟨A1, step1⟩ ⟨A2, step2⟩
@@ -340,7 +479,7 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_
   obtain ⟨p,q,r,s,⟨hpa,hqa,hrb,hsb⟩,hnodup,hprimes⟩ :=
     E1052SimultaneousSubmission.four_new_primes ha hb
   have all (x : ℕ) (hx : x ∈ [p,q,r,s]) :
-      x.Prime ∧ x ∣ n ∧ 524289 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ) := by
+      x.Prime ∧ x ∣ n ∧ 12582913 < x ∧ x % 128 = 1 ∧ ¬x ∣ (2 * 3 * 5 * 7 * 19 * 31 * 223 * 607 * (2 ^ 3328 + 1) : ℕ) := by
     obtain ⟨hxp,hxn,hxo⟩ := hprimes x hx
     have layer : x ∣ ((13313 ^ 64 + 1) / 2 : ℕ) ∨ x ∣ ((39937 ^ 64 + 1) / 2 : ℕ) := by
       simp at hx
@@ -352,16 +491,17 @@ theorem main : H1 → H2 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_
     obtain ⟨hxlarge,hxmod⟩ := E1052SimultaneousSubmission.large_shape hxp hxo layer
     exact ⟨hxp,hxn,hxlarge,hxmod,hxo⟩
   by_cases repeated : ∃ x ∈ [p,q,r,s], x ∈ S
-  · exact (step2 n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
-      p q r s hnodup hpa hqa hrb hsb all repeated).trans (le_max_right _ _)
+  · have bigger : 5 ≤ S.card := by
+      obtain ⟨x,hx,hxS⟩ := repeated
+      exact E1052SimultaneousSubmission.five_with_fresh hn hS
+        (fun z hz => le_trans (by decide : 128 ≤ 5815) (hfloor z hz).1)
+        h3 h5 hmarked ha513 h13a hxS (all x hx).2.2.2.2
+    exact (step2 n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
+      p q r s hnodup hpa hqa hrb hsb all repeated bigger).trans (le_max_right _ _)
   · have simple (x : ℕ) (hx : x ∈ [p,q,r,s]) : n.factorization x = 1 ∧ x+1 ∣ 2*n := by
       obtain ⟨hxp,hxn,hxl,_,_⟩ := all x hx
-      have hp : 0 < n.factorization x := hxp.factorization_pos_of_dvd hn.2.ne' hxn
-      have hlt : ¬2 ≤ n.factorization x := fun hge => repeated ⟨x,hx,(hS x).mpr
-        ⟨hxp,by omega,(hxp.pow_dvd_iff_le_factorization hn.2.ne').mpr hge⟩⟩
-      have hone : n.factorization x = 1 := by omega
-      refine ⟨hone, ?_⟩
-      simpa only [hone, pow_one] using OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R3_H2_R1_H1_R1_H2_R1.ufac hn hxp hxn
+      exact E1052SimultaneousSubmission.simple_successor_of_not_mem hn hS hxp hxn hxl
+        (fun hmem => repeated ⟨x,hx,hmem⟩)
     exact (step1 n hn hnsf S hS hfloor hadm h3 h5 h7 h19 h31 h223 h607 hEnl hSmall hBudget hthick h4 h16 hmarked hr h13 ha513 h13a hF hA hB
       p q r s hnodup hpa hqa hrb hsb all simple).trans (le_max_left _ _)
 
