@@ -1,0 +1,34 @@
+name: Record the authenticated A330073 signed filing in its existing operations task
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/release-a330073-signed-operations.yml]
+permissions:
+  contents: write
+jobs:
+  register:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 644ec08e72743f9aadc1626e9a7f16ec636dae57
+          path: release
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/evidence/20261208-a330073-replacement
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: b1cf943fdd883ce90d7e9b16d9208fdd8b43be87
+          path: planner
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+            /verification/oma-publication/signed-receipt-65943.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: registry
+          sparse-checkout: research/agent-operations
+      - name: Record the original signed submission and read the protected task back from the remote
+        run: python3 -I release/verification/oma-publication/evidence/20261208-a330073-replacement/signed-65943/record-submitted.py
