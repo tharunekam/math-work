@@ -23,14 +23,19 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/nonagon/lean
-            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout: cleanup/issue84-divisor-density-proof-review/checker
       - name: Verify the certificate identities with stock Lean
         shell: bash
         env:
           FIRST: ${{ matrix.first }}
         run: |
           set -euo pipefail
-          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          installer=bootstrap/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
           bash "$installer" -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH" ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
