@@ -38,7 +38,7 @@ try:
         ("ShiftedDualDerivatives", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shiftedLegendre_dyadic_bounds"),
         ("ShiftedLogDual", 0, "Mathlib", "Fleet687.ClassicalPairs.shiftedLegendre_curvature"),
         ("FirstAEstimate", 4, ("FirstADifference", "FiniteACorrelation"), "Fleet687.ClassicalPairs.log_dyadic_one_sixth"),
-        ("FiniteACorrelation", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.finite_A_of_correlations"),
+        ("FiniteACorrelation", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.finite_A_weighted"),
         ("FirstADifference", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
         ("InitialBCurvature", 3, "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
     ]
