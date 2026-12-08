@@ -1,0 +1,22 @@
+# Unconditional three-prime rational-window bound with exponent 7/10
+
+Let R be the ordinary product of (1−1/p) over independent Bernoulli prime bits of mean 1/p. Fix a rational x in (0,1) and D>0. At a nonattained x use the window |R−x|≤D/H. At any rational x use the strict right window 0<R−x≤D/H. With at most three selections in (P₀,H^(1−o(1))], where 2≤P₀≤(log H)^(1+o(1)), the corresponding unconditional mass is at most H^(−7/10+o(1)). This includes 3/4 and 5/8 on both sides. The full Euler tail is unrestricted.
+
+Begin with a finite cutoff Z≤H^B, fixed B. We use the proved W28 two-factor bounds (tree d18280448816272843deaf317637cb865460abd3, preceding integer-factorization precedent 8a81afdab0792c747234e7061cd5558c117435cd). The P₀-smooth squarefree prefix core v exceeds H with probability ≤H^(−1+o(1)), and the remaining cores number H^o(1). These follow from the fixed-η product moment and smooth-count estimates in that paper. Its fixed-core two-prime estimate, uniform for polynomial-height cores, bounds the sum of 1/φ(wqr) over hits formed from one specified core w and two arbitrary primes by H^(−1+o(1)). This includes the core weight. Indeed, for x=a/b, c=bφ(w), s=c−aw and nonzero j=bφ(wqr)−awqr, one has (sq−c)(sr−c)=c²+s(j−c). The required nonresonances follow from nonattainment or the strict right window. Divide the bound for the possible nonzero j in each dyad by the size of the label, using the divisor bound on each nonzero product. The same earlier paper handles at most two marks.
+
+Write the three primes p<q<r with dyadic sizes P≤Q≤S. The prefix mass per label is at most its reciprocal totient. On a hit, R_v=φ(v)/v≫_x 1, and removing all three primes changes the ratio by O(1/P). Since R_v differs from x, rational separation gives v≫min(P,H).
+
+1. For P≤H^(3/10), prescribe p and apply the two-prime estimate to w=vp. The sum is ≤H^(−7/10+o(1)).
+2. For H^(7/20)≤P≤H, fix q,r. The ratio is an increasing function of p with derivative ≫_x 1/P², so the reciprocal sum of admissible p is O(1/P+P/H). Multiply by 1/φ(v)≪1/P and sum the reciprocal q,r weights, at most O(log² H). For P>H use v≫H and harmonic sums for all three primes. Both bounds suffice.
+3. In the remaining P range, suppose Q≥H^(2/5). The intermediate R_v(1−1/p) lies within O(1/Q+1/H) of x. Its derivative in p is ≫_x P^(−2), so only O(1+P²/Q+P²/H)=O(H^(3/10)) integers p are possible. Apply the same two-prime estimate at each.
+
+For the remaining dyads H^(3/10)≪P≪H^(7/20) and P≲Q≲H^(2/5), fix v and r. Set A=R_v(1−1/r) and s=1−x/A. At a hit sp−1=(p−1)/q+O_x(P/H)>0, s≈1/P. The exact equality graph is q=g(p)=(p−1)/(sp−1). In particular g(p)≈Q and |q−g(p)|≤δ=C_(D,x)Q²/H, using the exact absolute ratio difference A(1−1/p)|q−g(p)|/(qg(p)). The possible p belong to one interval where p≈P and Q/2≤g(p)≤4Q (up to fixed changes of the constants). On this interval |g′|=(1−s)/(sp−1)²≈Q²/P² and g″=2s(1−s)/(sp−1)³≈Q³/P⁴. The interval has length O(P²/Q).
+
+Divide it into pieces of width at most h=c P^(4/3)/Q with c small. This gives O(1+P^(2/3)) pieces. The absolute integer determinant of any three lattice points in one strip piece is O(sup(g″) h³+δh), by subtracting a tangent line from the ordinates. The first term is made arbitrarily small by c, and δh≪QP^(4/3)/H≪H^(−2/15). Thus all points in each piece are collinear. Each integer abscissa has at most one ordinate because δ=o(1). For M≥3 collinear points use the endpoints and a middle point. The vertical gap of g below its chord at that point is at least (inf g″)(p_mid−p_first)(p_last−p_mid)/2, and at most 2δ by the strip thickness. The integer spacing bounds M by O(1+sqrt(δ/inf g″))=O(1+P²/sqrt(HQ)). These counts also apply when h<1.
+
+Multiply by O(1/(vPQ)) for the v,p,q factors, using v≫P and Q≥P. The result per core, dyad and fixed r, before its reciprocal weight, is
+    O(P^(−4/3)/Q + P^(2/3)/(sqrt(H)Q^(3/2)))
+    ≪ P^(−7/3) + H^(−1/2)P^(−5/6) ≪ H^(−7/10).
+Summing the r weights, dyads and H^o(1) cores proves the finite-cutoff estimate.
+
+For the infinite product, truncate at T=H^(1−ε(H)), 0≤ε(H)→0. With error O(H^(−3)), there are at most 10 ceil(log H) selections through H⁴ (exponential Markov), and the multiplicative loss beyond H⁴ is ≤1/H (its mean is ≪H^(−4)). Dropping all selections after T raises the ratio by O(log H/T+1/H), preserving a strict right hit. Apply the finite result at inverse width H′=H^(1−o(1)); its hypotheses on cutoffs still hold. This theorem does not determine the derivative of the unrestricted ordinary law.
