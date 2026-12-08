@@ -94,6 +94,10 @@ def body(source, module, kind):
         start = source.index("theorem registered_mass :")
         finish = source.index("end Fleet687.ClassicalGap", start)
         source = source[:start] + source[finish:]
+    if module == "Expdb.Basic.Asymptotics":
+        # The explanatory text remains an ordinary comment after its notation command is expanded.
+        source = source.replace("/-- `X =o Y` denotes", "/- `X =o Y` denotes")
+        source = source.replace("/-- `X ≤o Y` denotes", "/- `X ≤o Y` denotes")
     if module == "Expdb.Fourier.L2Integral":
         before = "  unfold expSumSq\n  fun_prop"
         if source.count(before) != 1:
