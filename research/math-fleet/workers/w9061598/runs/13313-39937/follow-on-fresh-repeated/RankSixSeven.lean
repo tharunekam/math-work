@@ -454,7 +454,6 @@ theorem cardinality_dichotomy {S : Finset ℕ} {a : ℕ} (ha : a % 512 = 256)
   · exact ⟨five hp, fun no => (no hp).elim⟩
   · exact ⟨by have := six hrv; omega, fun _ => six hrv⟩
 
-#print axioms cardinality_dichotomy
 end E1052Simultaneous.F8Support
 
 namespace E1052FreshRank
