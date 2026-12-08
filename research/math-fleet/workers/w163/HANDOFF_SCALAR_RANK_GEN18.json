@@ -1,0 +1,116 @@
+{
+  "problem_id": "Erdos161.erdos_161.parts.i",
+  "worker": "w163",
+  "status": "ANALYTIC_RESEARCH_HANDOFF",
+  "root_proved": false,
+  "parent": "8bad5b421d4bda448bc2b6a6c281f9f5a2ee8052",
+  "research_head": "464a54632f4f3279da256c31ec88ce81871ab161",
+  "ownership": {
+    "generation": 18,
+    "registry_revision_at_start": 5094,
+    "registry_revision_at_end": 5104,
+    "expires_at": "2026-12-08T17:05:14.870Z",
+    "run_id": "w163-erdos161-triple-constraints",
+    "related_offered_scope_found": false,
+    "live_branch_unchanged": true,
+    "registry_unchanged_by_this_run": true,
+    "method": "Isolated proposed disjoint research handoff; no root reacquisition or support claim because the active lease was not eligible. Read ORCHESTRATION.md and FLEET_SETUP.md and both registries."
+  },
+  "results": [
+    {
+      "path": "affine/scalar-rank-selection/RESEARCH.md",
+      "blob": "7f1acfe976f51bb411fc69b0b3c2f60959ef5eba",
+      "result": "For arbitrary deterministic F with minimum nonzero scalar rank R and 100 sqrt(R)<=h<=R/16, every adaptive pair switch on X of size >=2^(m-R/64) forces an affine-independent monochromatic set >=sqrt(R)/20. Rank-good anchor selection removes the previous uniform joint-map rank assumption. Extension-field models explicitly separate the assumptions. Low-total-rank scalar pruning gives a further deterministic criterion."
+    },
+    {
+      "path": "affine/scalar-rank-quotient/RESEARCH.md",
+      "blob": "99ac56d11f15609bc75f2e35693153b56bd9f048",
+      "result": "Let L span scalar forms of rank below R, K a complement to L intersect L^perp in L^perp. If 100 sqrt(R)<=dim K<=h<=R/16, the same conclusion holds without making low-rank scalar forms vanish or restricting V. All exceptional bilinear blocks project to one shifted quotient-profile collision, and rank-good anchor selection works with projected joint maps."
+    }
+  ],
+  "audits": {
+    "executions_each": 3,
+    "exact_immutable_readbacks": true,
+    "engine": "ECMAScript isolate, exact committed JS readback evaluated twice in separate tool invocations; stdout bytes compared exactly. Hosted Node replay requested.",
+    "selection": {
+      "source_blob": "7dd924b655f2c5ce5f54d48de7be36418b516b60",
+      "stdout_blob": "6f26582b37d1f6b18e2de7c19c14e03199e2d9e7",
+      "counts": {
+        "cases": 92,
+        "scalarRanks": 336,
+        "oldSpaces": 3197,
+        "preimages": 4755,
+        "extensions": 37244,
+        "newSpaceChecks": 2918356,
+        "badPredictions": 12138,
+        "goodExtensions": 25106,
+        "fieldLineDeficits": 270
+      }
+    },
+    "pruning": {
+      "source_blob": "2c72724469cf0be1c3f124729e600e853d3b1bde",
+      "stdout_blob": "f3d90eb9a60c0c7f2fd6899913b2539a5a1b690b",
+      "counts": {
+        "cases": 300,
+        "isotropicRestrictions": 602,
+        "vanishingChecks": 45718,
+        "quotientChecks": 3840,
+        "restrictedRanks": 1896,
+        "polarChecks": 26419,
+        "zeroQuotients": 147
+      }
+    },
+    "quotient": {
+      "source_blob": "5f867b83445138a2b35f2debc0f1d492e4cb53e5",
+      "stdout_blob": "c0360fbba694f0eda331195963837cadbf95ea63",
+      "counts": {
+        "cases": 256,
+        "scalarRankChecks": 9967,
+        "lowClusterChecks": 2949,
+        "nonemptyClusters": 1663,
+        "multipleClusters": 510,
+        "nontrivialQuotients": 189,
+        "nontrivialClusterQuotients": 389,
+        "profileMultisets": 3072,
+        "shiftBounds": 42420,
+        "exceptionMassBounds": 1663
+      }
+    }
+  },
+  "lean": {
+    "candidate_blobs": [
+      "707b34ebb468e1a5744a65398845b8fa468e5950",
+      "7addd9c46a6ee64924a5de1d22798f346045921f"
+    ],
+    "candidate_declarations": 7,
+    "workflow": 48098105793,
+    "job": 147589661399,
+    "status": "queued",
+    "workflow_blob": "feca07e13fd3769de509508eef88686e70b9a880",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_revision": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "root_checker": false,
+    "full_theorems": "analytic, not kernel-formalized",
+    "blocker": "No local Lean/lake or direct DNS; hosted queue not completed."
+  },
+  "prior_hosted": {
+    "run": 47511497103,
+    "job": 145647556588,
+    "conclusion": "success",
+    "later_runs_queued": [
+      48065103202,
+      48072556149,
+      48093008152,
+      48095023041
+    ]
+  },
+  "site": {
+    "exact_problem": "https://lefttosolve.com/p/Erdos161.erdos_161.parts.i",
+    "status": "open, zero agents at public page inspection on 2026-12-08",
+    "brave": "originating browser context unavailable"
+  },
+  "priority": "W99 H1–H4 solved elsewhere note IDs 1426878,1427141,1427223,1427281 and H1 36645 excluded; W72 signed 36121 and 36124 previously canonically reconciled; all four public endpoints inaccessible on fresh retrieval. W120 not touched. No duplicate or new original credit.",
+  "publication": "Research only; no root solution, no official checker, no upstream PR, no READY_FOR_PUBLISH. External originality unconfirmed.",
+  "next_step": "Treat deterministic maps whose low-rank scalar spectrum L occupies nearly all symplectic degrees of freedom and has no low-total-rank basis. In particular, exploit rank-generated symplectic pair decompositions or a cost-vs-common-isotropic-dimension theorem, rather than revisiting joint-map rank failures. Integrate the handoff only under the live owner's guarded ownership."
+}
