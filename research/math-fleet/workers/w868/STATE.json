@@ -24,7 +24,7 @@
   },
   "root_verified": false,
   "checkpoint": {
-    "updated_at": "2026-12-08T12:39:38.650Z",
+    "updated_at": "2026-12-08T13:39:44Z",
     "finite_folkman": {
       "source_commit": "008b166508340af2d105bf8381d1f7e7099ed857",
       "construction": "JaviSoto, upstream PR #2517",
@@ -3609,7 +3609,7 @@
       },
       "verified_individual_indices": 6875,
       "second_wave": {
-        "status": "CONFIGURATION_COMMITTED_AWAITING_RUN_CONFIRMATION",
+        "status": "ACTIVE_NOT_VERIFIED",
         "workflow": ".github/workflows/w868-numeric-production-second-wave.yml",
         "intervals": [
           [
@@ -3623,10 +3623,40 @@
         ],
         "jobs": 2,
         "processes_per_job": 4,
-        "repair": "Exact successful synthesis limits on all second-wave leaves; regenerated source manifest; no proof term modifications."
+        "repair": "Exact successful synthesis limits on all second-wave leaves; regenerated source manifest; no proof term modifications.",
+        "run": 48061938049,
+        "head": "725c9cff74c10c3a22d70677e185a0e02febcf28",
+        "q2": {
+          "job": 147461988146,
+          "status": "queued"
+        },
+        "q3": {
+          "job": 147461987466,
+          "status": "in_progress",
+          "step": "Compile and audit full q3 interval"
+        }
       },
       "root_verified": false,
       "limitations": "No independent ZIP extraction, receipt rehash, local compilation, or final mixed-provenance join yet."
+    },
+    "mixed_provenance_join_draft": {
+      "status": "DRAFT_UNEXECUTED_NOT_ACTIVATED",
+      "driver": "research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-join.py",
+      "review": "research/lefttosolve/Erdos595.erdos_595/w868/native/MixedQuarterJoin.md",
+      "q0_artifact": 16162822632,
+      "q1_artifact": 16164509985,
+      "second_wave_run": 48061938049,
+      "remaining": "Review actual archive member schemas and companion equality, run syntax and negative tests, capture successful Q2/Q3 producer pins and then activate one join. No full numeric or root pass."
+    },
+    "latest_reconciliation_1339": {
+      "canonical_main": "86ad732bde57e0c02644c559b01f32844eaaa524",
+      "coin_PR": "193210 open unmerged, unchanged head bd332363295700b0587aa050c96aaf824f571b6c, zero requested reviewers",
+      "erdos13_PR": "218838 open unmerged, unchanged head 6697433655b00e19ac62dab515badeaa2d43c37c, zero requested reviewers",
+      "older_PR_150826": "merged df27b7cfb09d14b90b0b10648effca0f3580cdad, comparison to latest main not available",
+      "root_file": "fresh root page open; direct root/pin requests yielded 404/429 and internal errors; not fully reconciled",
+      "public_credit": "retrieved older 585 points / 133 proofs (115 merged records); retain last verified 597/135, no change asserted",
+      "signed_priority": "unavailable",
+      "limitations": "No local Lean or independent agent execution, no ZIP extraction or actual final join; remaining targeted replay jobs queued."
     }
   },
   "upstream_submission": null
