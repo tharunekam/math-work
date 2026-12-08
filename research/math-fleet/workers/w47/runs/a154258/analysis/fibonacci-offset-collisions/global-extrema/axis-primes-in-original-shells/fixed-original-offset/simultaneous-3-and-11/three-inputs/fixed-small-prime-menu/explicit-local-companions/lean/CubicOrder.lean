@@ -50,11 +50,11 @@ private theorem two_large_factors {n F : ℕ} (hn : 1<n) (large : n<F^3)
   have qn : q∣n := ⟨l,by rw [eq,Nat.mul_comm]⟩
   have qpos : 1<q := by
     by_contra! small
-    rcases Nat.le_one_iff_eq_zero_or_eq_one.mp small with z|o
+    rcases (show q=0 ∨ q=1 by omega) with z|o
     · simp [z] at eq
       omega
     · have same : n=l := by simpa only [o,Nat.mul_one] using eq
-      exact composite (same ▸ lp)
+      exact composite (by simpa only [same] using lp)
   have ld := factors l lp (Nat.minFac_dvd n)
   have lower : F≤l := (Nat.le_of_dvd (Nat.sub_pos_of_lt lp.one_lt) ld).trans (Nat.sub_le _ _)
   have qp : q.Prime := by
