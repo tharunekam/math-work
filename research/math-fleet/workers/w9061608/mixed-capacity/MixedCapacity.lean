@@ -124,4 +124,35 @@ theorem mixed_short_row (n : Nat) (b : PackedBoard) (u : Fin b.size) (fronts : L
   obtain ⟨real⟩ := placed
   exact (Nat.not_lt_of_ge (minimum_le real rules u)) ((mixed_upper real rules n maximal u fronts).trans_lt short)
 
+theorem many_marks (n : Nat) (b : PackedBoard) (many : 2 < b.diagram.markSet.card) : Excluded n b := by
+  intro V _ G _ a c rules _ placed
+  obtain ⟨real⟩ := placed
+  have bound := at_most_two_marks real.name b.diagram.markSet a c
+    (fun i mem => rules.exceptions _ (marks_two real i mem))
+  exact (Nat.not_lt_of_ge bound) many
+
+theorem adjacent_marks (n : Nat) (b : PackedBoard) (u v : Fin b.size)
+    (hu : u ∈ b.diagram.markSet) (hv : v ∈ b.diagram.markSet)
+    (edge : b.diagram.edge u.val v.val = true) : Excluded n b := by
+  intro V _ G _ a c rules _ placed
+  obtain ⟨real⟩ := placed
+  exact rules.separated _ _ (marks_two real u hu) (marks_two real v hv) (real.holds u v edge)
+
+theorem adjacent_large (n : Nat) (b : PackedBoard) (u v : Fin b.size)
+    (hu : 4 ≤ (b.diagram.knownRow u).card) (hv : 4 ≤ (b.diagram.knownRow v).card)
+    (edge : b.diagram.edge u.val v.val = true) : Excluded n b := by
+  intro V _ G _ a c rules _ placed
+  obtain ⟨real⟩ := placed
+  exact rules.independent _ _ (hu.trans (Diagram.known_degree_le G real u))
+    (hv.trans (Diagram.known_degree_le G real v)) (real.holds u v edge)
+
+theorem marked_near_large (n : Nat) (b : PackedBoard) (u v : Fin b.size)
+    (hu : u ∈ b.diagram.markSet) (hv : 4 ≤ (b.diagram.knownRow v).card)
+    (edge : b.diagram.edge u.val v.val = true) : Excluded n b := by
+  intro V _ G _ a c rules _ placed
+  obtain ⟨real⟩ := placed
+  have cap := rules.near _ _ (marks_two real u hu) (real.holds u v edge)
+  have lower := hv.trans (Diagram.known_degree_le G real v)
+  omega
+
 end W402.LongestPath.Fixed.LocalCertificate.Capacity
