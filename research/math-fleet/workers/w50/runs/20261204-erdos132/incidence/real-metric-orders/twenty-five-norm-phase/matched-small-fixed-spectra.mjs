@@ -15,7 +15,7 @@ const hept=heptagonRoot(),phiSquared=div(add(I(3),sqrt(I(5))),I(2));
 function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9:8,oneExtra=false) {
  const unknown=oneExtra||kind==="unknown"||kind==="pentagonShorts",P=Array.isArray(kind)?kind:exactLongest?[I(1),upper,exactLongest]:kind==="hexagon"?[I(1),I(3),I(4)]:unknown?[I(1),upper||phiSquared]:[I(1),add(I(2),hept),sq(add(I(1),hept))];
  const top=oneExtra?P.length:unknown?2:P.length-1;
- const lower=oneExtra?P.at(-1)[0]:P[1][0];
+ const lower=oneExtra?P.at(-1)[0]:unknown?P[1][0]:null;
  const results=Array.from({length:limit+1},()=>new Map());
  for(let ac=0;ac<P.length;ac++){
   const A=P[ac],fourA=mul(I(4),A),X=[[I(0),I(0)],[mul(I(2),A),I(0)]];
