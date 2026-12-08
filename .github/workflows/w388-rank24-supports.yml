@@ -3,8 +3,12 @@ on:
   push:
     branches: [research/math-fleet/w388]
     paths:
-      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/**'
-      - '.github/workflows/w388-rank24-supports.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/enumerate-balanced.mjs'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/exclude-without-79.py'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-89-97/rank24/balanced/balanced-census.json'
+concurrency:
+  group: w388-rank24-residue-census
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
