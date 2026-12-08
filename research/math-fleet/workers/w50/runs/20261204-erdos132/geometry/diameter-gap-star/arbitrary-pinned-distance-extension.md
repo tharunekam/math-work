@@ -1,0 +1,31 @@
+# Pinned distances outside the minimal convex polygons
+
+For any strictly convex planar m-point set C with m≥8 and exactly s=floor(m/2) distances, every noncentral point outside the regular parent polygon produces at least two distinct distances to C that do not occur in C. Here the parent is the full regular polygon V given by Fishburn: it equals C, or C is V with a single vertex missing. Thus any finite extension with at most one new distance, **at any rank**, is contained in the union of V and its circumcenter. This strengthens [the result for an exceptional maximum](one-new-maximum-convex-palettes.md); it does not require the new distance to be extreme.
+
+## Why three successive pins suffice
+
+Normalize the parent circumradius to one. All s ordinary chord squares are 2−2cos(jθ), j=1,...,s, with θ=2π/|V|. Removing a vertex of an odd polygon retains all its chord lengths. Suppose a noncentral p introduces at most one new pinned value. As m>s+1, two vertices give equal distances and the radial line is a dihedral symmetry axis. Orient the axis in the direction of p. The squared distance to a vertex making angle α∈[0,π] is 1+|p|²−2|p|cos α. The full set of distinct input angles is an arithmetic progression of step θ. It starts either at 0, when the positive ray contains a vertex, or at θ/2 otherwise.
+
+For consecutive α,α+θ the difference of their cosine values is 2 sin(θ/2)sin(α+θ/2). The strict sine gap identity in the companion proof shows that if three consecutive input angles map to three consecutive ordinary chord ranks, their initial angle equals the old initial angle jθ. The scale |p| must then equal 1. Consequently the positive radial ray passes through a vertex, and p is that vertex of V. Any off-V p cannot have such a triple of old matched levels.
+
+For V with one missing vertex, the set of distinct projected levels is still consecutive: a nonfixed missing vertex leaves its reflection partner, and a fixed missing vertex removes just an end level. This leaves either s or s+1 input levels. Remove the single new input level, if any. We can always remove one input arbitrarily if all are old. The resulting L≥s−1 ordinary rows occupy s old ranks with at most one omission. Deleting at most one rank in the input and at most one in the output divides the common ordered list into at most three runs of simultaneous consecutive ranks. When s≥8 there are at least seven surviving rows, so some run has length at least three. This contradicts p outside V.
+
+## All four small orders
+
+For s=4,5,6,7, the adjacent `check-small-pinned-palettes.mjs` evaluates all 456 rank maps. Shape rows include full even vertex and edge-midpoint axes; odd axes with the fixed vertex present or absent and either sign of the signed radius. A puncture away from the odd axis's fixed vertex retains precisely the full angular levels, so no extra case is suppressed. For the full even polygon orient the axis along p, since both choices of its ray have the same angle set.
+
+The exact equation at each old row is 1+ρ²−ρX_i=2−Y_i with X_i,Y_i real cyclotomic traces. The first two rows determine the ratio ρ=P/Q without division. The checker multiplies each remaining equation by Q² and computes its coefficient vector in Z[z]/Φ_N(z). The monic cyclotomic polynomials follow by exact division of z^N−1 by the proper-divisor polynomials. It discards each possible input row, then every possible ordinary rank when one omission is allowed. The only solutions have signed factor +1 and vertex-axis input; there are no midpoint-axis or negative odd-axis solutions. These are precisely parent vertices, including the original missing vertex. The full independent output of all 24 shape-and-size combinations accompanies the source; the computation uses exact integers.
+
+## Distance-count consequence at any rank
+
+If q(A)≤floor(m/2)+1 and a strictly convex m-point subset C, m≥8, omits any distance of A, then Altman's convex lower bound gives q(C)=floor(m/2). Fishburn identifies its parent V, and the result above gives A⊆V∪{O}. The circular vertices have degree at most two at every chord length, so those pairs have multiplicity ≤|A∩V|. Adding O affects at most one length, its common distance to these vertices. Since the circle contributes at least four chord lengths, A has at least three classes of multiplicity ≤|A|. Thus no counterexample has such a subset. Equivalently, in any putative counterexample, every strictly convex subset of size m≥max(8,2q(A)−2) must exhibit **every distance in the entire configuration**. If the omitted value is the global diameter the extension is itself impossible, since none of the points in V∪{O} can introduce a larger distance to these hosts.
+
+## Quantitative bound for any regular parent
+
+The three-row obstruction also applies when p introduces multiple new values. Among all the N=s or s+1 angular levels of a regular k-gon (s=floor(k/2)), let L be the number yielding an old positive chord length. For an off-parent noncentral p lying on a symmetry axis, there are N−L omitted input levels and s−L omitted output ranks, so there are at most 1+N+s−2L runs of simultaneous consecutive indices. Every run has length ≤2. Consequently
+
+    5L ≤ 2(N+s+1).
+
+If C is the full V, the number t of distinct new pinned values satisfies 5t≥3N−2s−2, in particular t≥ceil((s−2)/5). If C is a punctured odd polygon and the fixed vertex remains, the stronger N=s+1 row applies directly; if the fixed vertex is missing, its N=s consecutive remaining rows still give 5t≥s−2 using the same count. When p is off every axis, no two vertices have the same pinned distance, so t≥|C|−s≥s. The exact small-order argument strengthens the weak integer bound to t≥2 in all sizes covered here. The quantitative result extends to a partial regular polygon after subtracting one possible new value for each whole projected level deleted; an individual vertex omission from a two-vertex level costs nothing unless its mate is also removed.
+
+The Fishburn polygon classification and Altman lower bound are the external ordinary inputs. The exact low-order programs are algebraic replays; the separate stock Lean batch audits the support and trigonometric kernel. No claim of full formal verification of the classification or Erdős 132 is made.
