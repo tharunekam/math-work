@@ -1,0 +1,7 @@
+# Separation of variable-layer high slots from a symbolic low prime
+
+For the original twenty-eight 34-entry forms the extra low prime q is 3 mod 4 and less than 2^61. It cannot be a primary divisor at any of the dyadic cyclotomic layers of exponent at least two. Every odd prime dividing such a layer is 1 mod 4.
+
+Suppose a variable layer with base F, P or 10321 has one prime as its primitive layer. Its necessary secondary supply has odd part K=(b^(2^v)+3)/4, as in the original high-slot construction. If all its prime factors were simple primes in the containing pool D together with q, then K would divide Dq because a simple prime occurs only once in the unitary product. For each permitted small v, the exact quotient K/gcd(K,D) already exceeds 2^61. Starting with the first larger v recorded for each base, K is greater than D(2^61−1), and subsequent powers increase. Thus the requisite variable-layer secondary can be taken outside even the augmented symbolic low set. A layer giving a second primary already avoids q by the 1-mod-4 condition. The underlying check that the odd part is coprime to repeated marks is the same fixed-rank condition used for the earlier 524-element containing pool.
+
+The ordinary designated high slots therefore stay distinct from q. Either of the extra fixed-layer A/B secondaries could still coincide with q, and at most one can do so by uniqueness of suppliers. This exception is tracked separately from the variable-layer calculation.
