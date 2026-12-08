@@ -29,7 +29,7 @@ private theorem dense_triple_translates {G:Type*} [AddCommGroup G] [Fintype G]
   have each (x:G) : (1:ℝ)≤bad x+bad (x+s)+bad (x+(s+t)) := by
     by_cases a:x∈A <;> by_cases b:x+s∈A <;> by_cases c:x+(s+t)∈A <;> norm_num [bad,a,b,c]
     exact h ⟨x,a,b,by simpa only [add_assoc] using c⟩
-  have q: (1:ℝ)≤𝔼 x:G,bad x+bad (x+s)+bad (x+(s+t)) := by
+  have q : (1 : ℝ) ≤ (𝔼 x : G, (bad x + bad (x+s) + bad (x+(s+t)))) := by
     simpa only [Fintype.expect_const] using Finset.expect_le_expect (s:=Finset.univ) (fun x _=>each x)
   rw [Finset.expect_add_distrib,Finset.expect_add_distrib,shift,shift] at q
   change (𝔼 x:G,bad x)<1/3 at dense
@@ -41,7 +41,7 @@ theorem dense_derivative_mode_extension {G H:Type*}
     [AddCommGroup G] [Fintype G] [DecidableEq G] [AddCommGroup H]
     (A:Finset G) (g:G→H) (h0:0∈A) (zero:g 0=0)
     (dense:(𝔼 x:G,if x∈A then (0:ℝ) else 1)<1/3)
-    (quad:∀ a∈A,∀ b∈A,∀ c∈A,∀ d∈A,a+b=c+d→g a+g b=g c+g d) :
+    (quad:∀ a∈A,∀ b∈A,∀ c∈A,∀ d∈A,a + b = c + d → g a + g b = g c + g d) :
     ∃ L:G→+H,∀ x∈A,L x=g x := by
   classical
   have pair (s:G) : ∃ a,a∈A ∧ a+s∈A := by

@@ -252,8 +252,8 @@ private lemma offDiagPhase (f : ℕ → ℝ) {K:ℝ} {D R j k:ℕ}
       refine ⟨n+k,Finset.mem_Icc.mpr (by omega),by omega⟩
     · intro m hm
       rw [Finset.mem_Icc] at hm
-      have first:1≤m-j ∧ m-j≤R := by omega
-      have second:1≤m-k ∧ m-k≤R := by omega
+      have first:1 ≤ m - j ∧ m - j ≤ R := by omega
+      have second:1 ≤ m - k ∧ m - k ≤ R := by omega
       have rep:m-j=m-k+d := by omega
       simp only [a,if_pos first,if_pos second,mul_conj_e,rep]
   rw [ident]
@@ -452,7 +452,6 @@ theorem extract_phase_derivative (f:ℕ→ℝ) {A R:ℕ} (hA:1≤A) (hAR:8*A^2�
   have lower:((D:ℝ)*((R:ℝ)/(A:ℝ)))^2=8*(D:ℝ)*(R:ℝ)^2 := by
     rw [da]
     field_simp [apos.ne']
-    <;> ring
   have mid:(D:ℝ)*(R:ℝ)+(D:ℝ)^2*((R:ℝ)/(4*(A:ℝ)^2))=3*(D:ℝ)*(R:ℝ) := by
     rw [da]
     field_simp [apos.ne']

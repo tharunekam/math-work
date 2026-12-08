@@ -20,13 +20,17 @@ theorem disagreement_via_reference {G:Type*} [Fintype G] [DecidableEq G]
     split_ifs <;> simp_all
   calc
     _ = ∑ i,∑ j,∑ k,(u i*v j*w k)*h i j := by
-      simp only [disagreementWeight,h,Finset.sum_mul,Finset.mul_sum]
+      unfold disagreementWeight
+      rw [Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro i _
+      rw [Finset.sum_mul]
       apply Finset.sum_congr rfl
       intro j _
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro k _
+      dsimp only [h]
       ring
     _ ≤ ∑ i,∑ j,∑ k,(u i*v j*w k)*(h i k+h j k) := by
       exact Finset.sum_le_sum (fun i _=>Finset.sum_le_sum (fun j _=>Finset.sum_le_sum
@@ -37,21 +41,30 @@ theorem disagreement_via_reference {G:Type*} [Fintype G] [DecidableEq G]
       congr 1
       · have swap (i:G) : (∑ j,∑ k,(u i*v j*w k)*h i k)=
             ∑ k,∑ j,(u i*v j*w k)*h i k := Finset.sum_comm
-        simp only [swap,disagreementWeight,h,Finset.sum_mul,Finset.mul_sum]
+        simp only [swap]
+        unfold disagreementWeight
+        rw [Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro i _
+        rw [Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro k _
+        rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro j _
+        dsimp only [h]
         ring
-      · simp only [disagreementWeight,h,Finset.sum_mul,Finset.mul_sum]
+      · unfold disagreementWeight
+        rw [Finset.sum_mul]
         apply Finset.sum_congr rfl
         intro i _
+        rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro j _
+        rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro k _
+        dsimp only [h]
         ring
 
 /-- The two endpoint-preserving transports are dominated by the original

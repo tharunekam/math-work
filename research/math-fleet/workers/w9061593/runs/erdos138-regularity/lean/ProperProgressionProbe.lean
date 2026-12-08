@@ -24,7 +24,8 @@ theorem confined_proper_progression_multiples {I G : Type*} [AddCommGroup G]
   have step (j : ℕ) (hj : j < J) : coords (j+1) = coords j + coords 1 := by
     let v := coords (j+1) - coords j - coords 1
     have hz : embed v = 0 := by
-      simp only [v, map_sub, rep (j+1) (by omega), rep j (by omega), step_one, succ_nsmul] <;> abel
+      simp only [v, map_sub, rep (j+1) (by omega), rep j (by omega), step_one, succ_nsmul]
+      abel
     have bound (i : I) : |v i| ≤ 6 * rad i := by
       obtain ⟨al, ar⟩ := abs_le.mp (short (j+1) (by omega) i)
       obtain ⟨bl, br⟩ := abs_le.mp (short j (by omega) i)

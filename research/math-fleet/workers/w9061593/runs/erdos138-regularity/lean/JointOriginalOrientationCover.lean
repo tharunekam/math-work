@@ -8,7 +8,7 @@ open scoped BigOperators
 individual exceptions are measured on the same marked original domain.
 The new family has exactly the product of their sizes; no input density
 is recomputed after choosing an individual model. -/
-theorem joint_original_orientations {I X : Type*} [Fintype I]
+theorem joint_original_orientations {I X : Type*} [Fintype I] [DecidableEq I]
     (S : Finset X) (count : I → ℕ) (exception : I → Finset X)
     (belongs : ∀ i, exception i ⊆ S)
     (fits : (i : I) → X → Fin (count i) → Prop)

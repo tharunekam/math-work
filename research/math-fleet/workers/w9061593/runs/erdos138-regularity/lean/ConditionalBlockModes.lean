@@ -22,7 +22,7 @@ theorem three_conditional_predictions {H : Type*} [Add H] [DecidableEq H]
     (if a + b = c then (0 : ℝ) else 1) ≤ (if x = a then 0 else 1) +
       (if y = b then 0 else 1) + (if x + y = c then 0 else 1) := by
   by_cases ha : x = a <;> by_cases hb : y = b <;> by_cases hc : x + y = c <;>
-    by_cases hd : a + b = c <;> simp_all
+    by_cases hd : a + b = c <;> simp_all <;> norm_num
 
 /-- All three predictions use the same physical collision weighting. -/
 theorem empirical_merge_error {I : Type*} [Fintype I] (weight f g h bad : I → ℝ)

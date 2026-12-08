@@ -14,6 +14,6 @@ theorem raw_high_moment_tail {I : Type*} (T : Finset I) (z : I → ℝ)
 
 theorem high_moment_uniform_transport_budget (a η residual phaseBound tail : ℝ)
     (large : phaseBound ≤ η*a/32) (small : tail ≤ η*a/128)
-    (decompose : residual ≤ phaseBound+2*tail) : residual ≤ η*a/16 := by linarith
+    (decompose : residual ≤ phaseBound+2*tail) (budget_nonnegative : 0 ≤ η*a) : residual ≤ η*a/16 := by linarith
 
 end E138Regularity.Higher

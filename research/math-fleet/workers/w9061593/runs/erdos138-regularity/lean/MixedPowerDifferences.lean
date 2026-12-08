@@ -9,7 +9,7 @@ variable {R : Type*} [CommRing R]
 
 def shiftDiff (d : R) : (R → R) →ₗ[R] (R → R) where
   toFun f := fun x => f (x+d)-f x
-  map_add' f g := by funext x; simp <;> ring
+  map_add' f g := by funext x; simp; ring
   map_smul' c f := by funext x; simp [mul_sub]
 
 noncomputable def differences : List R → (R → R) →ₗ[R] (R → R)
@@ -24,7 +24,7 @@ private theorem shift_pow (d : R) (n : ℕ) :
   change (x+d)^(n+1)-x^(n+1) = _
   rw [add_pow, sum_range_succ]
   simp only [Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one,
-    add_sub_cancel_right, sum_apply, Pi.smul_apply, smul_eq_mul]
+    add_sub_cancel_right, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   apply sum_congr rfl
   intro j _
   ring
@@ -73,7 +73,8 @@ private theorem diff_lower_top (ds : List R) :
           rw [map_smul, low j (mem_range.mp hj), smul_zero]
         rw [smalls, zero_add, map_smul, top]
         funext x
-        simp [Nat.factorial_succ] <;> ring
+        simp [Nat.factorial_succ]
+        ring
 
 theorem mixed_power_top (ds : List R) (x : R) :
     differences ds (fun t : R => t^ds.length) x =

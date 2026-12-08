@@ -52,7 +52,7 @@ theorem normalized_progression_domination {p : ℕ} [NeZero p] (b q : ZMod p)
   unfold progressionMean progressionEndpointMean
   rw [← mul_div_assoc,le_div_iff₀ rhs]
   calc
-    _ = 4*((L:ℝ)*(∑ j∈range L, F (b+q*(j:ZMod p)))) := by field_simp <;> ring
+    _ = 4*((L:ℝ)*(∑ j∈range L, F (b+q*(j:ZMod p)))) := by field_simp; ring
     _ ≤ _ := mul_le_mul_of_nonneg_left bound (by norm_num)
 
 end E138Regularity.Higher

@@ -12,7 +12,7 @@ theorem interpolate_affine_edge_after_anchor {K:Type*} [Field K]
   have e:F=g+(a*z+b):=by linear_combination hz
   rw [e]
   field_simp [sub_ne_zero.mpr hv]
-  <;> ring
+  ring
 
 /-- Once the anchor maps have been localized, this specifies the four
 coefficients of the physical biaffine interpolant without any compatibility
