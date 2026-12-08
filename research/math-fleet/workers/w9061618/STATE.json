@@ -4,7 +4,7 @@
   "worker": "w9061618",
   "worker_branch": "research/math-fleet/w9061618",
   "run_id": "w9061618-dense-sidon",
-  "timestamp": "2026-12-08T05:32:49Z",
+  "timestamp": "2026-12-08T19:42:00Z",
   "status": "IN_PROGRESS",
   "upstream_base": "fba33e7632ba03b130c15311b59d7883ed70c906",
   "working_base": "bee3a79910d951e885998b325393f230663e2c23",
@@ -495,5 +495,46 @@
     "signed_observation_run": 48069662574,
     "public_pr": null,
     "central_commit": "4e5d50c3a540f3e0788d4f4497bbb7ea356a4549"
+  },
+  "prime_word_height_recovery": {
+    "decoded_heights": {
+      "checked_commit": "bbc594879a4c9e840a7e5154be210067d13b48df",
+      "run": 48135188644,
+      "job": 147721654471,
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "radix27_relations": {
+      "source_commit": "02e493564871f39ec1c02b6427e1742d8f18ac6c",
+      "native": 48136423372,
+      "component_result": "Both collision implications elaborated using standard axioms; strict gate failed on two lint diagnostics.",
+      "lint_repair": "69f709b1c595dcd44e111c25631792f7b0d0334b",
+      "retry": 48144260896
+    },
+    "binary": {
+      "source": "b43fad6edcc4e90e662e47173fd662aebd99e757",
+      "bound_source": "research/BinaryHeightBound.lean",
+      "bound": "c=√2−1, B=⌊log₂N⌋, R=⌊√B⌋. N^c ≤ B A(N) [2(R+1)]^(8+c) 2^(3cR+4c+3) for N≥2^(100000²+300000).",
+      "basis": "Strictly positive payload reveals the greater height from the mixed-radix interval. Subtract that height’s marker, read the other height and reconstruct every original digit-pair sum. The marker volume multiplier is at most 2k.",
+      "kernel_status": "Complete candidate, including the infinite Sidon set and density statement, awaits full native result.",
+      "evaluated": {
+        "real_prime_pairs": 143916,
+        "ordered_energy": 589752,
+        "stress_pairs": 4278,
+        "actual_internal_carries": 2460,
+        "payload_columns": 458470
+      },
+      "apple_run": 48141898093
+    },
+    "barrier_repair": "fed256d2ff8af3a1ff48a735f7a685b7b89054d4",
+    "signed_registered": [
+      65606,
+      65607
+    ],
+    "root_status": "Erdős 39 remains open at exponent one half."
   }
 }
