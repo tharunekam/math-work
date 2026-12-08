@@ -11,13 +11,13 @@ namespace Fleet687.ClassicalPairs
 open Finset MeasureTheory intervalIntegral
 open scoped Interval
 
-private noncomputable def windowChar (k : ℤ) (x : ℝ) : ℂ :=
+noncomputable def windowChar (k : ℤ) (x : ℝ) : ℂ :=
   AddCircle.fourier (-k) (x : AddCircle (1:ℝ))
 
 private theorem windowChar_cont (k : ℤ) : Continuous (windowChar k) :=
   (map_continuous (AddCircle.fourier (-k))).comp (AddCircle.continuous_mk' 1)
 
-private theorem windowChar_shift (k : ℤ) (n : ℕ) (x : ℝ) :
+theorem windowChar_shift (k : ℤ) (n : ℕ) (x : ℝ) :
     windowChar k (x+n)=windowChar k x := by
   have hn : ((n:ℝ):AddCircle (1:ℝ))=0 := AddCircle.coe_eq_zero_iff.mpr
     ⟨(n:ℤ),by simp⟩

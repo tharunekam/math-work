@@ -39,6 +39,7 @@ try:
     report["unconditional_exit"] = 0
     candidate_errors = {}
     candidates = [
+        ("FourierModeEstimate", 0, ("SharpPoissonWindow", "PairedModeTail"), "Fleet687.ClassicalPairs.far_window_mode"),
         ("PairedModeTail", 0, ("OscillatoryTail",), "Fleet687.ClassicalPairs.paired_mode_bound"),
         ("SharpPoissonWindow", 0, "Mathlib", "Fleet687.ClassicalPairs.symmetric_poisson_window"),
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
