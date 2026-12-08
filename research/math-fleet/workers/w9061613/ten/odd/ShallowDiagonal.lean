@@ -65,7 +65,7 @@ theorem phase_member {i limit : Nat} (checked : period i=true) (f : Nat→Nat) (
         simpa only [e] using next
   exact walk limit (Nat.le_refl _)
 
-theorem edge_flag {i q n near far : Nat} (large : 50≤n) (kind : q<4)
+theorem edge_flag {i q n near far : Nat} (large : 41≤n) (kind : q<4)
     (checked : soundFlags i=true) (left : near∈fronts i (rep (n-15)))
     (opp : far∈fronts (double q) 13) (joined : far∈PentominoOrdinaryFrontier.farCandidates 5 near) :
     (flag i (n%6)).testBit q=true := by

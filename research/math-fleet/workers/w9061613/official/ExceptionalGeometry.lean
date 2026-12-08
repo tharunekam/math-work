@@ -7,7 +7,7 @@ open PentominoHoleExclusions PentominoPhysical PentominoShallowDiagonal
 private theorem corner146 : triple 146=[(1,0),(2,5),(2,6)] := by decide +kernel
 private theorem corner87 : triple 87=[(0,1),(5,2),(6,2)] := by decide +kernel
 
-theorem impossible_exceptions {n a : Nat} (large : 50≤n) {F : Finset (Finset Cell)}
+theorem impossible_exceptions {n a : Nat} (large : 41≤n) {F : Finset (Finset Cell)}
     (pack : IsPacking n F) (exception : a=146 ∨ a=87)
     (near : ∀ x<15, ∀ y<15, defect (n:=n) F (x,y) ↔ (x,y)∈triple a)
     (west : (zoneHoles n (BoardHoles n F) .west).card=0)

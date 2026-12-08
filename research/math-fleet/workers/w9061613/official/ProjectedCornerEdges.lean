@@ -26,7 +26,7 @@ theorem mate_agrees {q : Nat} (hq : q<4) : mateType q=transposeType q := by
   have finite : q=0 ∨ q=1 ∨ q=2 ∨ q=3 := by omega
   rcases finite with h|h|h|h <;> subst q <;> decide
 
-theorem shallow_side {n i q : Nat} (large : 50≤n) (hi : i<576) (hq : q<4)
+theorem shallow_side {n i q : Nat} (large : 41≤n) (hi : i<576) (hq : q<4)
     {F : Finset (Finset (Nat × Nat))} (pack : IsPacking n F) (swap : Bool)
     (near : ∀ x<15, ∀ y<15, defect (n:=n) F (x,y) ↔ oriented swap x y ∈ triple i)
     (far : ∀ x<15, ∀ y<15, defect (n:=n) F (n-1-x,y) ↔ pattern q x y)
@@ -46,7 +46,7 @@ theorem shallow_side {n i q : Nat} (large : 50≤n) (hi : i<576) (hq : q<4)
     have active := (far (n-1-x) localIndex.1 y (by omega)).mp (by simpa only [refl] using hole)
     exact pattern_outside localIndex.2 active
 
-theorem corner_flags {n i q u : Nat} (large : 50≤n) (hi : i<576) (hq : q<4) (hu : u<4)
+theorem corner_flags {n i q u : Nat} (large : 41≤n) (hi : i<576) (hq : q<4) (hu : u<4)
     {F : Finset (Finset (Nat × Nat))} (pack : IsPacking n F) (s t : Bool)
     (nearby : ∀ x<15, ∀ y<15, defect (n:=n) F (frame n s t (x,y)) ↔ (x,y)∈triple i)
     (vertical : ∀ x<15, ∀ y<15, defect (n:=n) F (frame n (!s) t (x,y)) ↔ pattern q x y)

@@ -28,7 +28,7 @@ theorem shallow_mask {i : Nat} (hi : i<194) (H : Nat × Nat → Prop) (x : Nat)
     classical
     simp [rowMask,PentominoSector18.Encode.gather_bit,small,bit]
 
-theorem physical_shallow_edge {n i q : Nat} (large : 50≤n) (kind : i<194) (ordinary : q<4)
+theorem physical_shallow_edge {n i q : Nat} (large : 41≤n) (kind : i<194) (ordinary : q<4)
     {F : Finset (Finset (Nat × Nat))} (pack : IsPacking n F)
     (near : ∀ x<n-15, ∀ y<5, defect (n:=n) F (x,y) ↔ (bits i x).testBit y=true)
     (far : ∀ x<13, ∀ y<5, defect (n:=n) F (flipPoint n (x,y)) ↔ (bits (double q) x).testBit y=true)
