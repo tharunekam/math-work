@@ -1,4 +1,7 @@
-import ShortProfile
+import Mathlib.Data.Nat.Fib.Basic
+import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Tactic
 import Mathlib.Data.Fintype.Card
 
 namespace A154258.OptimalCover
