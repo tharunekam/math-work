@@ -23,9 +23,8 @@ private theorem near_width {k s : ℕ} (le : k ≤ 4*s) : width k ≤ width s + 
     rw [Nat.pow_add]
     norm_num
     omega
-  have step := (Nat.log2_lt (Nat.succ_ne_zero k)).mpr bound
-  unfold width at *
-  omega
+  change (k + 1).log2 + 1 ≤ width s + 2
+  exact (Nat.log2_lt (show k + 1 ≠ 0 by omega)).mpr bound
 
 private theorem width_nine {k : ℕ} (hk : 256 ≤ k) : 9 ≤ width k := by
   have h : 8 ≤ (k+1).log2 := (Nat.le_log2 (Nat.succ_ne_zero k)).mpr (by norm_num; omega)
@@ -149,7 +148,8 @@ theorem supply_room {V : ℕ → ℕ} (g : Geometry V) {k : ℕ} (hk : 256 ≤ k
   rw [label_gap g hk]
   rw [show deletions V k+(4*width k+6)=4+(width k+width k)+((width k+width k)+(2+deletions V k)) by omega]
   apply le_of_eq
-  simp only [Nat.pow_add] <;> ring
+  simp only [Nat.pow_add]
+  ring
 
 end DenseSidon.MixedRadix.OneWidth
 

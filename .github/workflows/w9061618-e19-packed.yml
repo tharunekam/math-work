@@ -12,6 +12,9 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 60
     steps:
+      - name: Preserve the registered Lean bytes in the Windows checkout
+        shell: pwsh
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
