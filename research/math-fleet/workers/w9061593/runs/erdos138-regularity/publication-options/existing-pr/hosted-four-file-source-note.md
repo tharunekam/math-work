@@ -1,0 +1,5 @@
+### Four-file repair on the source branch
+
+The fork branch now points to `7def0ab427ac865bd3b0d20ca2334b6d915de985`. This revision adds `proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H4.lean` (blob `3e532310b69a428921f6edeb9e2ce1abd1f505e2`) for the four- and five-term density increments, and updates the reduction to blob `8b86cfaada4250575c18bb502921ed79ab307858`. The unchanged stock checker accepted all four paths on that SHA. [Four-file stock verification](https://github.com/tharunekam/math-work/actions/runs/48006959269/job/147275398260)
+
+At 17:59 UTC on December 8 a GitHub-hosted read fetched this PR's advertised head at `47c3f745980bf7be7d63a69b752769ea69f7ff4b`. Its Git diff contained the three files listed above. The same read fetched the repaired fork branch at `7def0ab427ac865bd3b0d20ca2334b6d915de985`. The fourth submission can be counted once the upstream batch fetch resolves the repaired commit. [Hosted REST and Git readback](https://github.com/tharunekam/math-work/actions/runs/48069586865/job/147488546471)
