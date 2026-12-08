@@ -200,8 +200,8 @@ def grade_phase(model,S,co,possible=None,bank=None):
                 if len(set(H))!=7 or 0 in H:
                     break
                 center=(K.scale(linear(S['X']),inv),K.scale(linear(S['Y']),inv))
-                if possible is not None:
-                    required=3 if model=='ap' else 1
+                if possible is not None and model=='ap':
+                    required=3
                     high=rich_screen(pins0,center,H,possible,bank,val,K,k,required)
                     if high is not None and high[1]<required:
                         result.append(dict(seed=r,rich_candidates=high[0],rich_upper=high[1],required=required))
