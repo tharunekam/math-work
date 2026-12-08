@@ -15,8 +15,9 @@ function build(mode) {
   }
   return points.map(i => Uint8Array.from(points, j => label(i,j)));
 }
-function search(table, mode, palette, condition, stats) {
+function search(table, mode, palette, condition, stats, size) {
   const allowed = new Set(palette);
+  const split = new Set([1,2,3,4].filter(h => palette.filter(x => x%5===h).length===2));
   const v = points.filter(x => allowed.has(table[0][x]) && allowed.has(table[1][x]));
   const bits = v.map((_,i) => 1n << BigInt(i));
   const neighbors = v.map(() => 0n);
@@ -28,7 +29,7 @@ function search(table, mode, palette, condition, stats) {
   function triangleAt(x) {
     for (let i=0;i<chosen.length;i++) for (let j=0;j<i;j++) {
       const a=chosen[i], b=chosen[j], h=table[a][x];
-      if (table[b][x]===h && table[a][b]===h) return true;
+      if (split.has(h%5) && table[b][x]===h && table[a][b]===h) return true;
     }
     return false;
   }
@@ -59,7 +60,7 @@ function search(table, mode, palette, condition, stats) {
     return null;
   }
   let mask=(1n<<BigInt(v.length))-1n;
-  if (mode==='ring') return complete(mask,15);
+  if (mode==='ring') return complete(mask,size-2);
   for (let i=0;i<v.length;i++) {
     const [,y,u,w]=decoded[v[i]];
     if (!u&&!w) continue;
@@ -67,7 +68,7 @@ function search(table, mode, palette, condition, stats) {
     chosen.push(v[i]);
     let remaining=mask & neighbors[i];
     if (condition!=='nonaffine' || y===0) {
-      const found=complete(remaining,14);
+      const found=complete(remaining,size-3);
       if (found) return found;
     } else {
       // This moved point fixes the only candidate for the two slopes.
@@ -75,7 +76,7 @@ function search(table, mode, palette, condition, stats) {
         const [,Y,U,W]=decoded[v[j]];
         if (!mod(y*U-Y*u,5) && !mod(y*W-Y*w,5)) continue;
         remaining ^= bits[j]; chosen.push(v[j]);
-        const found=complete(remaining & neighbors[j],13);
+        const found=complete(remaining & neighbors[j],size-4);
         if (found) return found;
         chosen.pop();
       }
@@ -84,7 +85,7 @@ function search(table, mode, palette, condition, stats) {
   }
   return null;
 }
-function run(mode) {
+function run(mode,size) {
   const table=build(mode), options=[];
   for(let h=1;h<=4;h++) {
     const pairs=[];
@@ -96,7 +97,7 @@ function run(mode) {
   for(const a of options[0]) for(const b of options[1])
     for(const c of options[2]) for(const d of options[3]) {
       const palette=[...a,...b,...c,...d]; broad.palettes++;
-      const points=search(table,mode,palette,'any',broad);
+      const points=search(table,mode,palette,'any',broad,size);
       if (points) survivors.push({palette,points});
     }
   const isolation=survivors.every(({palette:p},i)=>survivors.every(({palette:q},j)=>
@@ -106,13 +107,27 @@ function run(mode) {
     // Positive control: checks all pairs for a witnessed unrestricted clique.
     const seen=new Set();
     for(let i=0;i<sample.length;i++) for(let j=0;j<i;j++) seen.add(table[sample[i]][sample[j]]);
-    if(sample.length!==17 || seen.size!==8 || [...seen].some(h=>!palette.includes(h)))
+    if(sample.length!==size || (size===17 && seen.size!==8) || [...seen].some(h=>!palette.includes(h)))
       throw Error('bad positive control');
+    if(size===16 && mode==='ring') continue;
     refined.palettes++;
-    if (search(table,mode,palette,refined.mode,refined)) refined.survivors++;
+    if (search(table,mode,palette,refined.mode,refined,size)) refined.survivors++;
   }
-  if (broad.palettes!==4000 || survivors.length!==8 || !isolation || refined.survivors)
+  if(size===16 && mode==='ring') {
+    const checked=new Set();
+    for(const {palette} of survivors) for(const a of [1,3]) for(const b of [1,2,3])
+      for(const c of [1,2,3]) for(const d of [1,2,3]) {
+        const masks=[a,b,c,d], actual=palette.filter((x,i)=>masks[i>>1]&(1<<(i%2)));
+        const key=actual.join(','); if(checked.has(key)) continue;
+        checked.add(key); refined.palettes++;
+        if(search(table,mode,actual,refined.mode,refined,size)) refined.survivors++;
+      }
+  }
+  const mixed=(size===16 && mode==='ring');
+  if (broad.palettes!==4000 || survivors.length!==(mixed?30:8) || (!mixed&&!isolation) || refined.survivors)
     throw Error('unexpected screen result');
   return {mode,broad,feasible:survivors,isolation,refined};
 }
-console.log(JSON.stringify(['ring','tangent'].map(run),null,2));
+const size=Number(process.argv[2] || 17);
+if (size!==16 && size!==17) throw Error('size must be 16 or 17');
+console.log(JSON.stringify(['ring','tangent'].map(mode=>run(mode,size)),null,2));
