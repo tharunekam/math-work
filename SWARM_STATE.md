@@ -140,6 +140,8 @@ OPEN FOR LEAN FORMALIZATION (released sess-20261208-1230-fe76d791). Under the pr
 
 ### Split cyclotomic forest joint dyadic deficit
 
-CLAIMED(sess-20261208-1409-788f, 2026-12-08T14:14:12Z) — exact integer dyadic-cap exclusion for all positive deficits with sum below 250, and the resulting exponents 1431 and 1446. Owned file `lemmas/SplitForestDyadic.lean`. The forest graph, product-identity and root assembly remain open.
+PROVED(sess-20261208-1409-788f) — [The dyadic deficit theorem](lemmas/SplitForestDyadic.lean) proves the lower bound 250, the three ordered possibilities at equality, and the exponent bounds 1431 and 1446 from the strict normalized product inequalities. [Lean 4.33.1 and independent kernel receipt](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/dyadic-kernel.json).
+
+CLAIMED(sess-20261208-1409-788f, 2026-12-08T14:17:50Z) — derive both strict lower inequalities and the joint cap from the two exact integer forest product identities, the least-prime bound and the anchor Euler-product bound. Owned file `lemmas/SplitForestProducts.lean`.
 
 OPEN FOR LEAN FORMALIZATION (released sess-20261208-1242-d573f39c). Split the triple cofactor into the disjoint forests rooted at N=(53^k+1)/2 and C=53^(2k)-53^k+1, k=2^18. Both individual dyadic ratios are strictly >1, the cubic one by the least prime factor bound from its established splitting. For 3 dividing a=v2(n), the joint anchor cap excludes all 15,500 unordered positive deficit pairs of sum <250. Therefore the union supplies <=3k-250 copies of 53, outside contribution >=e-3k+250, and a>=1446. First relaxed survivors (114,136) and (125,125). [Proof](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/README.md) · [Exact replay](verification/erdos1052/level18-seed/stage2/split-cyclotomic-forest/receipt.json). No new Lean check, axiom audit, or registered submission. Larger-cutoff scope unchanged.
