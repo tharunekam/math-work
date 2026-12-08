@@ -1,4 +1,4 @@
-name: W67 hereditary-bound repair replay
+name: W67 matching-roster repair replay
 on:
   push:
     branches: [research/math-fleet/w67]
@@ -14,14 +14,14 @@ jobs:
       run:
         shell: bash
     env:
-      SOURCE_REV: acba2cfb4b01a569681e3f25a0c6c49f71da7e04
-      PINS_BLOB: e761526f17b62a2bb163f9acbf0aeed9fc879e9a
+      SOURCE_REV: 82dec46a87d18f198814844ac4a76dc888a7dde0
+      PINS_BLOB: 822de0861d024f656db1009b8189371250bf6d09
       RUN_DIR: research/math-fleet/workers/w67/runs/w67-712-r47483022840
     steps:
       - name: Check out the immutable checker and source manifest
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: acba2cfb4b01a569681e3f25a0c6c49f71da7e04
+          ref: 82dec46a87d18f198814844ac4a76dc888a7dde0
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
