@@ -1,0 +1,20 @@
+{
+  "status": "PENDING",
+  "scope": "Owner-scoped isolated research CI, no shared workflow changes",
+  "refresh_pins": true,
+  "prerequisite": "Exact verified Mod17BranchPrime.lean from analysis/Mod17BranchPrime.lean; compile to private .olean and add its directory to Lean search path",
+  "sources": [
+    "FreePrimeJoint.lean"
+  ],
+  "commands": [
+    "lake env lean -o <private>/Mod17BranchPrime.olean <exact copied dependency>",
+    "lake env lean FreePrimeJoint.lean with <private> on LEAN_PATH"
+  ],
+  "axiom_allowlist": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "root_proof": false,
+  "source_sha256": "63c029e02a69f3756ff8a44d99675932d564e14bbb9296bf464d49a7a815337a"
+}
