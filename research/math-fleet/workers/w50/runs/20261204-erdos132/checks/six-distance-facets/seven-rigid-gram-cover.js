@@ -8,7 +8,7 @@ function runWord(row,gramAlgebra,gradeEliminants,boxedGrade){
   if(eliminants.some(p=>!p))throw Error('no eliminant for word '+row.idx);
   const grade=gradeEliminants(row.word,eliminants,boxedGrade,row.idx);
   if(grade.capped)throw Error('capped twelve-site lift for word '+row.idx);
-  return {degree,eliminants,...grade};
+  return {degree,eliminants,idx:grade.idx,tuples:grade.tuples,searchNodes:grade.searchNodes,capped:grade.capped,boxes:grade.boxes.map(b=>({xy:b.xy,stars:b.stars,searchNodes:b.searchNodes,capped:b.capped}))};
 }
 module.exports=runWord;
 if(require.main===module){
