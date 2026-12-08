@@ -1,0 +1,9 @@
+# Unbounded affine certificates for both branches
+
+Every odd prime other than 5 outside the class $p\equiv1\pmod{1260}$ has both weighted divisor witnesses. The new result for $p\equiv1\pmod5$ is stronger: each unit class modulo 1260 other than 1 has a common $x$ for both branches, with $5x-p\le14$. There are 71 such classes, of which 57 use offset 4, eleven use offset 9 and three use offset 14. The formula also works for any integer in one of these 71 classes.
+
+A row is indexed by $r\bmod P$. Write $r+f=5gh_0$ and $P=5gv$ with $f\mid v$, $0<f\le2r$. On input $n=r+Pk$, take $h=h_0+vk$ and $x=gh$. Every chosen divisor is either $u$ or $uh$ for some $u\mid g$. Its residue modulo $f$ is fixed over the entire progression; the residue of $n$ is also fixed. The pair at $k=0$ therefore proves the required divisibility for every $k\ge0$. The same lifting lemma applies to the two branches.
+
+At period 278460 the new search only needs the 192 coprime classes $r\equiv1\pmod{1260}$. It certifies the first branch on 133, the second on 143, both on 126, and their disjunction on 150. Adding all already settled classes modulo 1260, the disjunction is proved on 13,782 of 13,824 unit classes satisfying $r\equiv1\pmod5$. The 42 remaining classes form exactly the Cartesian product $r\bmod13\in\{1,2,3,7,9,10\}$ and $r\bmod17\in\{1,2,5,6,7,9,15\}$ inside $r\equiv1\pmod{1260}$. The first and second branches separately have 59 and 49 residual classes. The residual lists describe the limits of this particular certificate bank.
+
+The 1260 theorem is in VaughanPrimeWheel.lean. The complete larger table includes the numerical offsets, affine factors, two divisors and growth bits for each covered branch. The independent replay checks each chosen certificate by direct divisibility at six progression indices, including 6001. The lifting proof only uses the values at zero and the divisible increment.
