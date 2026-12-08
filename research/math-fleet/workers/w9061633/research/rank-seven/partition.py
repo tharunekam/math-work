@@ -20,6 +20,19 @@ for index,rows in enumerate(examples):
             cells=tuple(sorted(sum(1<<i for i,m in enumerate(ordered) if m>>p&1) for p in range(13)))
             existing=classifications.setdefault(cells,index)
             assert existing==index
+witnesses = [line.split() for line in (root/'rank-seven-colorings.tsv').read_text().splitlines()]
+assert len(witnesses) == len(examples)
+palettes=Counter();verified_lines=0
+for ms,(key,bound,digits) in zip(examples,witnesses,strict=True):
+    assert ','.join(map(str,ms))==key
+    pairs=[e for i in range(13) for j in range(i)
+           if all(((e:=1<<i|1<<j)&m)!=e for m in ms)]
+    full=sorted(ms+pairs);k=int(bound);assert len(full)==len(digits)
+    used=[0]*k
+    for line,c in zip(full,digits):
+        col=int(c,16);assert col<k and not (used[col]&line)
+        used[col]|=line
+    palettes[k]+=1;verified_lines+=len(full)
 stats=Counter();counts=Counter();reached=set()
 def finish(sites):
     base=[sum(s>>i&1 for s in sites) for i in range(6)]
@@ -37,7 +50,6 @@ def finish(sites):
             b=r+z
             if cost+b*(b-1)//2-1>23:continue
             for chosen in combinations(options,r):
-                if sum(m.bit_count() for m in chosen)!=sum(chosen).bit_count():continue
                 # A repeated first-line index gives two intersection points on the seventh line.
                 union=0
                 for m in chosen:
@@ -62,5 +74,5 @@ def augment(left,sites):
 augment((1<<15)-1,())
 assert reached==set(classifications)
 assert len(counts)==13
-result={'labeled_normal_forms':len(reached),'unlabeled_models':len(counts),'forms_by_model':[counts[i] for i in range(13)],'search':dict(stats),'normal_form_sha256':hashlib.sha256(''.join(','.join(map(str,t))+'\n' for t in sorted(reached)).encode()).hexdigest()}
+result={'labeled_normal_forms':len(reached),'unlabeled_models':len(counts),'forms_by_model':[counts[i] for i in range(13)],'search':dict(stats),'checked_coloring_limits':dict(palettes),'verified_lines':verified_lines,'normal_form_sha256':hashlib.sha256(''.join(','.join(map(str,t))+'\n' for t in sorted(reached)).encode()).hexdigest()}
 print(json.dumps(result,indent=2))
