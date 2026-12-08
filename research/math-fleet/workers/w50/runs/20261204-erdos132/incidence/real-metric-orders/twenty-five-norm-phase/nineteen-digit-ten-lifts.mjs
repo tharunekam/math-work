@@ -14,7 +14,7 @@ function cohort(budget,sz,mode) {
  }
  return {mode,budget,sz,broad,feasible};
 }
-function refinedTest(r){
+function refinedTest(r,actualBudget=r.budget){
  const table=build(r.mode),seen=new Set(),stats={nodes:0,tested:0},remain=[];
  for(const {palette} of r.feasible){
    if(r.mode==='tangent'){
@@ -22,7 +22,7 @@ function refinedTest(r){
    }
    const q=[1,2,3,4].map(h=>{const L=palette.filter(x=>x%5===h),v=[];
     for(let m=1;m<1<<L.length;m++){const p=L.filter((_,i)=>m&(1<<i));if(h===1&&!p.includes(1))continue;
-     const unique=Math.max(0,2*p.length-L.length);
+     const unique=Math.max(0,2*p.length-actualBudget[h]);
      for(let g=0;g<1<<p.length;g++){const u=p.filter((_,i)=>g&(1<<i));if(u.length===unique)v.push({p,u});}
     }return v;
    });

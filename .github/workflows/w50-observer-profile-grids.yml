@@ -47,6 +47,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/exact-planar-rigidity.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/ten-old-scale.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveChartGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/twenty-three-digit-lifts.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/twelve-old-complete.mjs
   workflow_dispatch:
 permissions:
   contents: read
@@ -84,6 +86,10 @@ jobs:
           diff -u twenty-five-norm-phase/nineteen-digit-ten-lifts.json /tmp/w50-nineteen-digit-ten.json
           node twenty-five-norm-phase/ten-old-scale.mjs > /tmp/w50-ten-old-scale.json
           diff -u twenty-five-norm-phase/ten-old-scale.json /tmp/w50-ten-old-scale.json
+          node twenty-five-norm-phase/twenty-three-digit-lifts.mjs > /tmp/w50-twenty-three-digit-lifts.json
+          diff -u twenty-five-norm-phase/twenty-three-digit-lifts.json /tmp/w50-twenty-three-digit-lifts.json
+          node twenty-five-norm-phase/twelve-old-complete.mjs > /tmp/w50-twelve-old-complete.json
+          diff -u twenty-five-norm-phase/twelve-old-complete.json /tmp/w50-twelve-old-complete.json
           node five-roots-sixteen/eighteen-clebsch.mjs
           node five-roots-sixteen/nineteen-projections.mjs
           node five-roots-sixteen/nineteen-projections.mjs 20 19

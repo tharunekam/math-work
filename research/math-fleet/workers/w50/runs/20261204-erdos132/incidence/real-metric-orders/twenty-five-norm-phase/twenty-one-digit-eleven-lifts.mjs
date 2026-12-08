@@ -25,6 +25,7 @@ function affineDirectionMasks(B){
  for(let u=0;u<5;u++)for(let v=0;v<5;v++)if(u||v){
   const V=Array.from({length:24},(_,i)=>i+1),code=V.map(a=>{const x=a%5,y=a/5|0;return (x*x+2*y*y)%5+5*((2*x*y*u+4*y*y*v)%5);});
   const banks=[1,2,3,4].map(h=>[...new Set(code.filter(k=>k%5===h))]);
+  if(banks.some(L=>L.length<2))throw Error('singleton norm under a nonzero affine change');
   if(banks.some((L,i)=>L.length>B[i+1]))continue;slopes.push([u,v]);
   const opt=banks.map((L,i)=>{const need=Math.max(0,2*L.length-B[i+1]),q=[];for(let m=0;m<1<<L.length;m++){const s=L.filter((_,j)=>m&(1<<j));if(s.length===need)q.push(s);}return q;});
   for(const a of opt[0])for(const b of opt[1])for(const c of opt[2])for(const d of opt[3]){
