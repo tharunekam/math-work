@@ -1,0 +1,44 @@
+{
+  "compiler": "Lean 4.33.1",
+  "flags": [
+    "-j1",
+    "-M430",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "--json"
+  ],
+  "modules": [
+    {
+      "module": "DyadicEnergy.lean",
+      "sha256": "4d6eb422da1b86841455238648dc4ccca99e72c6aee189063d623d99b54c2e26",
+      "exit": 0,
+      "elapsed_seconds": 1.4841185929999483,
+      "declarations": [
+        "'DenseSidon.DyadicEnergy.dyadic_moment' depends on axioms: [propext, Quot.sound]",
+        "'DenseSidon.DyadicEnergy.simultaneous_cost' depends on axioms: [propext, Quot.sound]"
+      ],
+      "stderr": ""
+    },
+    {
+      "module": "BlockEnergy.lean",
+      "sha256": "6f827d5f2a61d8ffcaf30fa6a40f2603cf69ba8032cf3544451ddf30e6f9901a",
+      "exit": 0,
+      "elapsed_seconds": 4.966212866998831,
+      "declarations": [
+        "'DenseSidon.DyadicEnergy.block_identity' depends on axioms: [propext, Quot.sound]",
+        "'DenseSidon.DyadicEnergy.block_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "stderr": ""
+    }
+  ],
+  "finiteVerification": {
+    "positive_site_limit": 25,
+    "sidon_sets": 28708,
+    "block_partitions": 717700,
+    "dyadic_prefixes": 1636356,
+    "independent_subset_masks": 65536,
+    "independently_identified_sidon_subsets_at_16": 1919
+  },
+  "independentMathReview": "The fourfold recurrence, dyadic budget, normalized threshold exponent and cutoff comparison were independently checked in a second research lane.",
+  "scope": "The two Lean modules certify the integer moment recurrence, simultaneous charge, exact occupancy identity, and no-repeated-short-difference bound. The complete threshold inversion and smoothing argument are proved in the accompanying text."
+}
