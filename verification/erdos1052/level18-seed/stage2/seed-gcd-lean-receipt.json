@@ -1,0 +1,44 @@
+{
+  "source": "SeedGCD.lean",
+  "source_sha256": "b7e8abe9107eab0974c73475b267a4f52dac523f47858de55807c89c1a656586",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "audit_source": "import SeedGCD\n#print axioms SeedGCD.sum_gcd\n#print axioms SeedGCD.no_common_divisor\n#print axioms SeedGCD.no_power_successor\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedGCD.olean",
+        "SeedGCD.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.8352025459998913
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedGCD"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.9983435200001622
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "GCDAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedGCD.sum_gcd' does not depend on any axioms\n'SeedGCD.no_common_divisor' depends on axioms: [propext, Quot.sound]\n'SeedGCD.no_power_successor' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.3109139819998745
+    }
+  ]
+}
