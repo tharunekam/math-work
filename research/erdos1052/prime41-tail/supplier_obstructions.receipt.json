@@ -1,0 +1,27 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_blob": "8e333f8add66c6797b2f11cc8783568ce76ccf1d",
+  "source_sha256": "a4d9afb6ad1d8eca4999fcb1b4fd6e6e6600f74d739af8433836d2160a0f605e",
+  "object_sha256": "ebf1404980e62dd9d9f91ae4dd1abfc3d4b8ce02a285969cf54d9131d18e2f33",
+  "checks": [
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -M 1400 -DElab.async=false -DwarningAsError=true -o supplier_obstructions.olean supplier_obstructions.lean",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py leanchecker supplier_obstructions",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "python ../../lean-runtime/once.py lean -j1 -DwarningAsError=true supplier_obstructions_audit.lean",
+      "exit": 0,
+      "stdout": "'SupplierObstructions.exists_ordinary_supplier' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

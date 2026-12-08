@@ -1,0 +1,71 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:49:02.008925+00:00",
+  "source_sha256": "5e565aa859bafcddda84304cdce17ae0869b5f7bf55499491afceeb328e75d9a",
+  "source_git_blob": "bcfd1d58130034b7276004999c4b3fb6381565f5",
+  "imports": {
+    "Repeated41TailOddMultiplier": "4f32246556ca54069c84c7aef4a4f73da3d03c5e48ce62715cf93e55397ee70d",
+    "Repeated41TailAurifeuille": "22c6be1b26c3cfad3b0500c9ee68c2548b6cfac685584bc6ded297aa32cf64f3"
+  },
+  "pinned_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 6.31
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41TailDivisorClasses.olean",
+        "Repeated41TailDivisorClasses.lean"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 6.89
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Repeated41TailDivisorClasses"
+      ],
+      "launcher": "replay-core-kernel.py",
+      "stdin": "",
+      "stdout": "replaying Repeated41TailDivisorClasses\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 5.29
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "launcher": "once.py",
+      "stdin": "import Repeated41TailDivisorClasses\n#print axioms Repeated41TailDivisorClasses.all_divisors\n#print axioms Repeated41TailDivisorClasses.binary_not_41\n#print axioms Repeated41TailDivisorClasses.supplier_classes\n",
+      "stdout": "'Repeated41TailDivisorClasses.all_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Repeated41TailDivisorClasses.binary_not_41' depends on axioms: [propext, Quot.sound]\n'Repeated41TailDivisorClasses.supplier_classes' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 6.17
+    }
+  ],
+  "object_sha256": "359761c2b2f4ed094f969ea93bfa1a1f33599f7a865d4c584f54c66a07b9e425"
+}

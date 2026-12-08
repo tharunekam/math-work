@@ -1,0 +1,60 @@
+{
+  "module": "Repeated41TailRowsSmall",
+  "source_sha256": "633f24ffe69212b540866e0da0e1f8a9a5288c1ff0d22175a27a2ff76138cf0d",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:50:07.783552+00:00",
+  "imports_sha256": {
+    "Repeated41TailRows": "43c438a313915a3bb4c4a406a9d13c23c32132c64bb1e02643007b21dc7cf8b9"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import Repeated41TailRowsSmall\n#print axioms Repeated41TailRowsSmall.certified\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 4.63
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Repeated41TailRowsSmall.olean",
+        "Repeated41TailRowsSmall.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.23
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "Repeated41TailRowsSmall"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.68
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'Repeated41TailRowsSmall.certified' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 4.74
+    }
+  ],
+  "olean_sha256": "5eb21b14414dc6ec32ebaaa5e698f717819a22ed8a340d4b4feb675292f58858"
+}

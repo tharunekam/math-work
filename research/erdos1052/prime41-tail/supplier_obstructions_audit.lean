@@ -1,0 +1,2 @@
+import supplier_obstructions
+#print axioms SupplierObstructions.exists_ordinary_supplier
