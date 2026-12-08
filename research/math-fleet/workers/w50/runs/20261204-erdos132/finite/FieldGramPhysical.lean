@@ -34,7 +34,7 @@ core measurements from the single primitive branch chosen by the spectrum. -/
 theorem physical_branch {s : System} {prior : Poly} {weights : List Int}
     {h : Primitive} {r : Change} {m : Model} [NeZero m.n] [NeZero s.palette]
     (bound : coordinatesOK s prior weights h r m=true) (checked : s.checkedFrom m.n [prior]=true)
-    (raw : h.check r=true) (changed : r.check=true) (matched : matches r m=true)
+    (raw : h.check r=true) (changed : r.check=true) (matched : «matches» r m=true)
     (closed : ∀ v∈m.palette, Closed m.m v) (indexed : FieldQuota.PairIndices.paletteOK m=true)
     (four : m.palette.length=4) (x : Nat → Plane) (q : Fin s.palette → ℝ)
     (distinct : Function.Injective q) (positive : ∀ c, 0<q c)
