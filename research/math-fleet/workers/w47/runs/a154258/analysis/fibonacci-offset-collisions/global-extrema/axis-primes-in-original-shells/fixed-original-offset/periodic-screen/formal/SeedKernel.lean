@@ -76,7 +76,7 @@ def Gate.Valid (g : Gate) : Prop :=
 
 instance (g : Gate) : Decidable g.Valid := by unfold Gate.Valid; infer_instance
 
-theorem Gate.reduce {g : Gate} (good : g.Valid) (n : ℕ) :
+theorem Gate.reduce (g : Gate) (good : g.Valid) (n : ℕ) :
     fibR (ZMod g.q) n=(fastPair g.q (n%g.period)).1 := by
   obtain ⟨pos,small,c⟩ := good
   rw [fastPair_correct _ _ small] at c
@@ -97,7 +97,7 @@ def Gate.admits (g : Gate) (squared : Bool) (n : ℕ) : Prop :=
 def Gate.accepts (g : Gate) (squared : Bool) (r : ℕ) : Bool :=
   decide (g.term squared (fastPair g.q (r%g.period)).1 ≠ 0)
 
-theorem Gate.accepts_of_admits {g : Gate} (good : g.Valid) (sq : Bool)
+theorem Gate.accepts_of_admits (g : Gate) (good : g.Valid) (sq : Bool)
     (n U : ℕ) (dv : g.period∣U) (allowed : g.admits sq n) :
     g.accepts sq (n%U)=true := by
   unfold Gate.accepts
