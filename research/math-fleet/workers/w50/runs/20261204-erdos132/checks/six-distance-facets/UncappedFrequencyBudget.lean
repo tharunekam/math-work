@@ -4,8 +4,8 @@ import Init.Omega
 namespace Erdos132.UncappedFrequencyBudget
 abbrev Counts := Fin 5 → Nat
 def total (f : Counts) : Nat := f 0+f 1+f 2+f 3+f 4
-def demand (f : Counts) (omit i : Fin 5) : Nat :=
-  if i=omit ∨ f i=0 then 0 else 12-f i
+def demand (f : Counts) (skip i : Fin 5) : Nat :=
+  if i=skip ∨ f i=0 then 0 else 12-f i
 def exhausted (f : Counts) (rest : Nat) : Bool :=
   (List.finRange 5).all fun e=>decide (rest<total (demand f e))
 def Rare (f : Counts) (i : Fin 5) : Prop := 0<f i ∧ f i≤11
@@ -16,7 +16,7 @@ theorem total_mono {f g : Counts} (le : ∀i,f i≤g i) : total f≤total g := b
   have c:=le 2
   have d:=le 3
   have e:=le 4
-  unfold total
+  simp only [total]
   omega
 
 theorem increment {f g : Counts} (le : ∀i,f i≤g i) :
@@ -26,7 +26,7 @@ theorem increment {f g : Counts} (le : ∀i,f i≤g i) :
   have c:=le 2
   have d:=le 3
   have e:=le 4
-  unfold total
+  simp only [total]
   omega
 
 /-- An observed positive colour that is common at eleven sites costs at
