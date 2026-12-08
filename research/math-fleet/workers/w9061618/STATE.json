@@ -42,7 +42,7 @@
     "density_fragment": "k=3,4,5,6 with constant one for one increasing-union set; exact all-k existence remains open.",
     "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
     "normalization": "A bound for 2k absorbs the constants for k; dyadic cutoff suffices for any nondecreasing profile.",
-    "reduction": "Both exact clean-fork files pass the upstream parser. First Windows invocation failed before Lean with a UTF-8 encoding error. Repaired Windows and clean Ubuntu checker runs pending. Local stock import preparation exited 2 before checking the target, reason: could not build imported module OMAReductions.R_Erdos39_erdos_39_R3.",
+    "reduction": "The earlier ordinary-window submission failed its first full stock proof check in 48005993196. The source diagnostics and exact fixes are in original_protocol_replay. The preferred sparse fork has the explicit decidability and cardinality fixes; its clean two-file stock checks are pending.",
     "stock_run": "https://github.com/tharunekam/math-work/actions/runs/48006979266",
     "mixed_radix": {
       "source": "research/PrimeCodeSidon.lean",
@@ -186,7 +186,10 @@
     "prior_clean_equivalent_tree": "897eeb88221c1d03f2a9c8f920032c26778a4fe2",
     "prior_full_git_binary_receipt": "verification/sparse-clean-binary-git.json",
     "verification_status": "PENDING_STOCK",
-    "upstream_pr": null
+    "upstream_pr": null,
+    "fork_local_verification_pr": "https://github.com/tharunekam/open-math-agents/pull/144",
+    "named_stock_run": 48020199302,
+    "checked_status_at": "2026-12-08 09:35:25 UTC"
   },
   "hosted_sparse_checkout": {
     "head": "9a61059ecbfddebc37ded3e03977e42094efa4a6",
@@ -206,5 +209,75 @@
     "same_target_paths": true,
     "preferred_sparse_fork": "batch/w9061618-erdos39-checkpoint-reduction",
     "preferred_clean_stock": 48020199302
+  },
+  "finite_certificates": {
+    "five": {
+      "source": "8d53f25af653ca49a19a3394a20a20dd5cb2f8d0",
+      "members": 2167,
+      "cutoffs": [
+        2,
+        16,
+        512,
+        65536,
+        33554432
+      ],
+      "counts": [
+        2,
+        4,
+        16,
+        116,
+        2167
+      ],
+      "degrees": [
+        4,
+        8,
+        12,
+        14,
+        17
+      ],
+      "verification": "Exhaustive unordered sums, positive differences and separate bitmask replay.",
+      "kernel": [
+        48024437953,
+        48024438023
+      ]
+    },
+    "six": {
+      "source": "1e6e9c187b1510aeaade3e7899302d4992f63c26",
+      "members": 50038,
+      "counts": [
+        2,
+        4,
+        16,
+        116,
+        1528,
+        50038
+      ],
+      "degrees": [
+        4,
+        8,
+        11,
+        12,
+        13,
+        15
+      ],
+      "expanded_points_sha256": "357d112271717275c1e51b4e64045e633e8a1fea5298b29c371a146c4b71a8bf",
+      "verification": "Original and independent immutable-mask reconstructions verified all numeric equations, primitive-generator cycle, separate sum bands and 2,274,987 short upper differences. All upper pairs are covered by the CRT uniqueness argument.",
+      "source_replay": "5d66bf7ab0cffc33978148e8c4986737715222da",
+      "generic_kernel": 48026898548
+    },
+    "scope": "Explicit single-set witnesses for finite horizons. The global existence assertion remains open."
+  },
+  "schedule_obstruction": {
+    "argument": "bc1e149343a15cd1ff0a0d4b13358660b2b8adc2",
+    "lean": "5957eda4a919ee962ae14ed89d27f5af6fa80fe9",
+    "kernel": 48030641105,
+    "status": "MATHEMATICAL_ARGUMENT_COMPLETE_KERNEL_PENDING",
+    "theorem": "For 1≤J≤K with K²≤2J², the normalized square-count sum on J<j≤K is ≤28/3. If r*d(j)≥j² and d(j)>2 throughout, then K−J<10*4^r."
+  },
+  "prescribed_prefix": {
+    "source": "280edf3fc173de18f5b7454e6361b39a1b655c82",
+    "kernel": 48027738975,
+    "status": "KERNEL_PENDING",
+    "theorem": "Any finite positive Sidon seed can be prescribed without changing which families of all-cutoff density exponents are attainable."
   }
 }
