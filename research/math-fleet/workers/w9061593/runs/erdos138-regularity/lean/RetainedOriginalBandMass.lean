@@ -27,7 +27,7 @@ theorem original_weighted_normalization {X : Type*} [Fintype X] (Y k : X → ℝ
 /-- Recover the *absolute original marked mass* of the Freiman graph after
 applying the positive finite-window filter. -/
 theorem positive_original_freiman_graph_mass {X : Type*} [Fintype X] (Y μ k : X → ℝ)
-    (C : Finset X) {θ γ : ℝ} (tp : 0 ≤ θ) (tn : θ ≤ 1)
+    (C : Finset X) {θ γ : ℝ} (tn : θ ≤ 1)
     (yp : ∀ x, 0 ≤ Y x) (dom : ∀ x, Y x ≤ μ x)
     (kp : ∀ x, 0 ≤ k x ∧ k x ≤ 1)
     (mass : γ ≤ ∑ x, Y x*k x)
@@ -58,5 +58,21 @@ theorem positive_original_freiman_graph_mass {X : Type*} [Fintype X] (Y μ k : X
     _ ≤ (1-θ)*(∑ x, Y x*k x) := mul_le_mul_of_nonneg_left mass (sub_nonneg.mpr tn)
     _ ≤ ∑ x ∈ B, Y x*k x := by linarith
     _ ≤ _ := orig
+
+/-- The discarded mass is identical whether zero-kernel vertices are removed
+before or after taking the complement of the core. -/
+theorem actual_band_outside_support {X : Type*} [Fintype X] (Y k : X → ℝ) (C : Finset X)
+    (nonneg : ∀ x, 0 ≤ k x) :
+    (∑ x, if x ∈ C.filter (fun z => 0 < k z) then 0 else Y x*k x) =
+      ∑ x, (if x ∈ C then 0 else Y x)*k x := by
+  classical
+  apply sum_congr rfl
+  intro x _
+  by_cases hc : x ∈ C
+  · by_cases hp : 0 < k x
+    · simp [hc,hp]
+    · have e : k x=0 := le_antisymm (le_of_not_gt hp) (nonneg x)
+      simp [hc,e]
+  · simp [hc]
 
 end E138Regularity.PhysicalProbeSampling

@@ -38,6 +38,12 @@ theorem true_original_common_freiman_six {G Z I : Type*} {m p : ℕ}
       ∀ h ∈ B, ∃ (w : Fin 4096 → (I → ZMod p)) (S : Finset (Z × (I → ZMod p))),
         (∀ j, e/16 ≤ originalMarkWeight A F h (u j,w j)) ∧
         (1-8*ε)*((κ/4)*(τ*Fintype.card Z/2)) ≤ ∑ x ∈ S, originalMarkWeight A F h x ∧
+        (let obs (x : Z × (I → ZMod p)) := observedOriginalWeight (originalMarkWeight A F h) (zipProbe u w) x *
+          bandTriangle (scalarWindow p L) (markProbeEval a x.2-b)
+         (κ/4)*(τ*Fintype.card Z/2) ≤ ∑ x, obs x) ∧
+        (let obs (x : Z × (I → ZMod p)) := observedOriginalWeight (originalMarkWeight A F h) (zipProbe u w) x *
+          bandTriangle (scalarWindow p L) (markProbeEval a x.2-b)
+         (∑ x, if x ∈ S then 0 else obs x) ≤ 8*ε*(∑ x, obs x)) ∧
         (∀ x ∈ S, 0 < observedOriginalWeight (originalMarkWeight A F h) (zipProbe u w) x ∧
           0 < bandTriangle (scalarWindow p L) (markProbeEval a x.2-b)) ∧
         ∃ f : Z → (I → ZMod p), IsAddFreimanHom 6 (S.image Prod.fst : Set Z) Set.univ f ∧
@@ -73,7 +79,7 @@ theorem true_original_common_freiman_six {G Z I : Type*} {m p : ℕ}
     exact (mul_le_mul_of_nonneg_left tSize (by positivity)).trans reach
   · intro h hh
     obtain ⟨i,hi,rfl⟩ := mem_image.mp hh
-    obtain ⟨S,mass,marks,f,law,every⟩ := graphs i hi
-    exact ⟨w i,S,(lifted i).2.1,mass,marks,f,law,every⟩
+    obtain ⟨S,mass,raw,loss,marks,f,law,every⟩ := graphs i hi
+    exact ⟨w i,S,(lifted i).2.1,mass,raw,loss,marks,f,law,every⟩
 
 end E138Regularity.PhysicalProbeSampling

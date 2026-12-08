@@ -31,6 +31,12 @@ theorem common_observed_freiman_six_graphs {H Z I : Type*} [Fintype Z] [AddCommG
     ∃ (a : I → ZMod p) (b : ZMod p) (B : Finset H), B ⊆ D ∧ 3*κ*(D.card:ℝ)/8 ≤ B.card ∧
       ∀ h ∈ B, ∃ S : Finset (Z × (I → ZMod p)),
         (1-8*ε)*((κ/4)*(τ*Fintype.card Z/2)) ≤ ∑ x ∈ S, μ h x ∧
+        (let obs (x : Z × (I → ZMod p)) := observedOriginalWeight (μ h) (s h) x *
+          bandTriangle (scalarWindow p L) (markProbeEval a x.2-b)
+         (κ/4)*(τ*Fintype.card Z/2) ≤ ∑ x, obs x) ∧
+        (let obs (x : Z × (I → ZMod p)) := observedOriginalWeight (μ h) (s h) x *
+          bandTriangle (scalarWindow p L) (markProbeEval a x.2-b)
+         (∑ x, if x ∈ S then 0 else obs x) ≤ 8*ε*(∑ x, obs x)) ∧
         (∀ x ∈ S, 0 < observedOriginalWeight (μ h) (s h) x ∧
           0 < bandTriangle (scalarWindow p L) (markProbeEval a x.2-b)) ∧
         ∃ f : Z → (I → ZMod p), IsAddFreimanHom 6 (S.image Prod.fst : Set Z) Set.univ f ∧
@@ -96,11 +102,12 @@ theorem common_observed_freiman_six_graphs {H Z I : Type*} [Fintype Z] [AddCommG
   have bad : (∑ x, (if x ∈ C h then 0 else Y h x)*k x) ≤ 8*ε*(∑ x, Y h x*k x) := by
     rw [←mul_div_assoc] at lo
     exact (div_le_div_iff_of_pos_right (mp h)).mp lo
-  refine ⟨S,positive_original_freiman_graph_mass (Y h) (μ h) k (C h) (by positivity) tiny
+  refine ⟨S,positive_original_freiman_graph_mass (Y h) (μ h) k (C h) tiny
     (fun x => ((stats h).2.1 x).1) (fun x => ((stats h).2.1 x).2)
-    (fun x => band_triangle_range W wne _) massCut bad,?_,graph⟩
-  intro x hx
-  obtain ⟨inC,hit⟩ := mem_filter.mp hx
-  exact ⟨(cs h).1 x inC,hit⟩
+    (fun x => band_triangle_range W wne _) massCut bad,massCut,?_,?_,graph⟩
+  · exact (actual_band_outside_support (Y h) k (C h) (fun x => (band_triangle_range W wne _).1)).le.trans bad
+  · intro x hx
+    obtain ⟨inC,hit⟩ := mem_filter.mp hx
+    exact ⟨(cs h).1 x inC,hit⟩
 
 end E138Regularity.PhysicalProbeSampling
