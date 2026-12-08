@@ -1,0 +1,124 @@
+name: Verify bounded physical suffix windows in core Lean and read back the released E1052 filing
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-suffix-windows-and-e1052-readback.yml]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 17
+    steps:
+      - name: Read the pinned mathematical source and exact release record
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c9de4b9c518cf4b8673e5cf0cc44b360d2788089
+          path: math
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-width-mask/suffix-windows/
+            /verification/oma-publication/evidence/20261208-batch-priority-refresh/e1052-merged-signer-handoff.json
+            /verification/oma-publication/evidence/20261208-four-filing-readback/check.py
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Bind the signed-publisher intake, original Lean source and certificate verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5a3ddde65ab66e3f644b2ac74b475a2337ff6a7e
+          path: intake
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4604be1399538efbaf821bfef86bd73d2369c1e3
+          path: helper
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w141/cert/signed_receipt.py
+      - name: Observe and authenticate any exact public E1052 receipt; no submission is sent
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p result/site
+          test "$(git -C intake rev-parse HEAD:verification/oma-publication/ready.json)" = a56d7665394253ea9b9893c31e5d9f3d420d847c
+          test "$(git -C helper rev-parse HEAD:research/math-fleet/workers/w141/cert/signed_receipt.py)" = badbf58dd5aee3d40802d306b0ef4c31fb945325
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import hashlib, importlib.util, json, re, subprocess
+          from urllib.parse import urlencode
+          def module(name, path):
+              spec = importlib.util.spec_from_file_location(name, path)
+              value = importlib.util.module_from_spec(spec)
+              spec.loader.exec_module(value)
+              return value
+          public = module("public", "math/verification/oma-publication/evidence/20261208-four-filing-readback/check.py")
+          cert = module("cert", "helper/research/math-fleet/workers/w141/cert/signed_receipt.py")
+          out = Path("result/site")
+          handoff = json.loads(Path("math/verification/oma-publication/evidence/20261208-batch-priority-refresh/e1052-merged-signer-handoff.json").read_text())
+          row = handoff["source_and_verdict"]
+          assert row in json.loads(Path("intake/verification/oma-publication/ready.json").read_text())["files"]
+          assert hashlib.sha256((Path("intake") / row["source"]).read_bytes()).hexdigest() == row["sha256"]
+          assert hashlib.sha256((Path("intake") / row["receipt"]).read_bytes()).hexdigest() == row["receipt_sha256"]
+          raw = public.fetch("/api/queue?" + urlencode({"view": "earliest", "paths": row["path"]}), "earliest", out)
+          assert raw is not None
+          data = json.loads(raw)
+          assert data["live"] is True and set(data["earliest"]) <= {row["path"]}
+          match = data["earliest"].get(row["path"])
+          state = {"intake": handoff["intake_commit"], "path": row["path"], "earliest": match,
+                   "observed_at": public.datetime.now(public.timezone.utc).isoformat()}
+          if match is None:
+              state["status"] = "READY_FOR_PUBLISH"
+          elif match["handle"] != "tharunekam":
+              state["status"] = "OTHER_SIGNED_PRIORITY"
+          else:
+              seq = match["seq"]
+              assert type(seq) is int and seq > 0
+              raw_receipt = public.fetch("/r/" + str(seq), "receipt-" + str(seq), out)
+              assert raw_receipt is not None
+              relative = json.loads(raw_receipt)["submission"]
+              assert re.fullmatch(r"/api/submissions/[0-9a-f]{24}", relative)
+              signed = public.fetch(relative, "signed-submission", out)
+              assert signed is not None
+              keys = cert.fetch("https://github.com/tharunekam.keys")
+              (out / "public-keys.txt").write_bytes(keys)
+              checked = cert.verify(row, raw_receipt, signed, keys)
+              assert checked["sequence"] == seq and checked["received_at"] == match["receivedAt"]
+              state.update(status="SUBMITTED", authenticated_receipt=checked)
+          public.save(out / "observed.json", state)
+          print("E1052_POST_INTAKE_RECEIPT " + json.dumps(state), flush=True)
+          tip = subprocess.check_output(["gh", "api", "repos/lefttosolve2/open-math-agents/git/ref/heads/main",
+                                         "--jq", ".object.sha"], text=True, timeout=30).strip()
+          canonical = {"commit": tip, "target": public.current_blob(row["path"], tip),
+                       "prerequisite": public.current_blob(row["prerequisite_path"], tip)}
+          public.save(out / "canonical.json", canonical)
+          print("E1052_POST_INTAKE_CANONICAL " + json.dumps(canonical), flush=True)
+          PY
+      - name: Exhaust all 23-site physical masks and reproduce the finite rank class
+        run: node math/verification/oma-publication/evidence/20261208-w382-width-mask/suffix-windows/rank-counts.mjs | tee result/exhaustion.json
+      - name: Verify the general clipped-window soundness and twelve explicit boards in pinned Lean
+        run: |
+          set -euo pipefail
+          installer=math/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --version | tee result/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/compiler.txt
+          src=math/verification/oma-publication/evidence/20261208-w382-width-mask/suffix-windows/SuffixWindows.lean
+          sha256sum "$src" | tee result/source-sha256.txt
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean "$src" 2>&1 | tee result/suffix-windows-lean.txt
+          if grep -q sorryAx result/suffix-windows-lean.txt; then exit 1; fi
+      - name: Archive the mathematical and public-signature observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e142-bounded-suffix-windows-and-exact-signed-e1052
+          path: result/
+          retention-days: 30
