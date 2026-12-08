@@ -54,7 +54,7 @@ export function residual(shape,extended=false) {
      }
      return false;
     }
-    if(visit(0,Array(k).fill(0),false,false)){yes=true;break;}
+    yes=visit(0,Array(k).fill(0),false,false);
    }
    labels.push({k,method,possible:yes});
   }
