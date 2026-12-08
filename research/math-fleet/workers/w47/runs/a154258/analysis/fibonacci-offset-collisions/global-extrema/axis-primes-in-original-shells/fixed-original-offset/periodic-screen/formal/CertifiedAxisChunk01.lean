@@ -1,4 +1,4 @@
-import CertifiedAxisChunk00
+import SeedBoundaries
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
@@ -83,7 +83,6 @@ private theorem step022 {n : ℕ} (sq : Bool) (prev : n%15120∈labels021 sq)
   cases sq <;> decide +kernel
 
 def gate023 : Gate := ⟨83,7,168⟩
-def labels023 (sq : Bool) : List ℕ := if sq then [4,1076,1804,2516,3236,3596,3964,4324,5044,5756,6484,7556,7564,8636,9364,10076,10796,11156,11524,11884,12604,13316,14044,15116] else [3,1509,3777,6051,7557,7563,9069,11343,13611,15117]
 private theorem step023 {n : ℕ} (sq : Bool) (prev : n%15120∈labels022 sq)
     (allowed : gate023.admits sq n) : n%15120∈labels023 sq := by
   apply filtered_step (D:=15120) (e:=1) (old:=labels022 sq) (by decide) (by decide) gate023 (by decide +kernel) (by decide) sq _ prev allowed

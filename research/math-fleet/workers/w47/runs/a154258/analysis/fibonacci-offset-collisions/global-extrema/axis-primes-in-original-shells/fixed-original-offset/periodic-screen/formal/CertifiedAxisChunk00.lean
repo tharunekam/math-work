@@ -1,11 +1,10 @@
-import SeedKernel
+import SeedBoundaries
 
 set_option maxRecDepth 1000000
 set_option maxHeartbeats 0
 namespace A154258.AxisDoubling.Seed
 open A154258.AxisDoubling
 
-def labelsBase (sq : Bool) : List ℕ := if sq then [1,2] else [0]
 
 def gate000 : Gate := ⟨3,1,8⟩
 def labels000 (sq : Bool) : List ℕ := if sq then [4,8,16,20] else [3,6,9,15,18,21]
@@ -85,7 +84,6 @@ private theorem step010 {n : ℕ} (sq : Bool) (prev : n%5040∈labels009 sq)
   cases sq <;> decide +kernel
 
 def gate011 : Gate := ⟨241,174,240⟩
-def labels011 (sq : Bool) : List ℕ := if sq then [4,116,124,236,364,476,604,716,724,836,844,956,964,1076,1204,1316,1444,1556,1564,1676,1684,1796,1804,1916,2044,2156,2284,2396,2404,2516,2524,2636,2644,2756,2884,2996,3124,3236,3244,3356,3364,3476,3484,3596,3724,3836,3964,4076,4084,4196,4204,4316,4324,4436,4564,4676,4804,4916,4924,5036] else [3,63,171,177,189,243,291,357,429,543,549,651,717,837,963,1011,1083,1197,1251,1263,1269,1323,1437,1503,1509,1557,1617,1683,1803,1869,1971,2091,2097,2163,2223,2229,2277,2331,2349,2517,2523,2691,2709,2763,2811,2817,2877,2943,2949,3069,3171,3237,3357,3423,3483,3531,3537,3603,3717,3771,3777,3789,3843,3957,4029,4077,4203,4323,4389,4491,4497,4611,4683,4749,4797,4851,4863,4869,4977,5037]
 private theorem step011 {n : ℕ} (sq : Bool) (prev : n%5040∈labels010 sq)
     (allowed : gate011.admits sq n) : n%5040∈labels011 sq := by
   apply filtered_step (D:=5040) (e:=1) (old:=labels010 sq) (by decide) (by decide) gate011 (by decide +kernel) (by decide) sq _ prev allowed
