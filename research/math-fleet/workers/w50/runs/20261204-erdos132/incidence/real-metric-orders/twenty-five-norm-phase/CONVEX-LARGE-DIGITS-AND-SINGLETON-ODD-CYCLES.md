@@ -1,0 +1,17 @@
+# Two rare inner colours in convex large digits
+
+Partition n plane sites into finite groups, at least one of which repeats, and assume the positive lengths occurring inside groups are disjoint from the lengths occurring between groups. Let m be the largest group size and k=floor(m/2). Suppose k≥4 and every group of size 2k or 2k+1 is in convex position. Then at least two different inner lengths each occur on at most n unordered pairs in the whole configuration. All smaller groups can have arbitrary geometry.
+
+The largest inner distance D is rare: on each group where it occurs it is that group's diameter, with at most its size many edges. Suppose all other inner lengths are abundant. If K is the size of the inner palette, the total inner pair count E satisfies E≥(K−1)(n+1)+1. But E=sum binom(w,2)≤n(m−1)/2≤nk. Thus K≤k, while Altman's convex distance theorem on the largest group gives K≥k. In particular every convex group of size 2k or 2k+1 realizes all k inner values including D.
+
+Each such largest group needs only the equality classifications of Altman and Fishburn. On a (2k+1)-point group Altman's odd equality case gives the regular polygon. This group contributes 2k+1 D pairs and (k−1)(2k+1) other pairs. On a 2k-point group Fishburn's even equality theorem for 2k≥8 gives either a regular 2k-gon or a regular (2k+1)-gon minus one vertex. These have respectively k and 2k−1 diameter pairs, so at most binom(2k,2)−k=(k−1)2k other pairs. On *every* smaller group the whole pair count binom(w,2) is already at most (k−1)w. Consequently at most (k−1)n pairs have any of the k−1 inner lengths different from D, contradicting their demand of (k−1)(n+1). The cited convex classifications are Fishburn, *Convex polygons with few intervertex distances*, Theorems 1–2 (1995), DOI 10.1016/0925-7721(94)00020-V.
+
+## A singleton meeting all odd cycles
+
+Let M be the largest length between groups, and form the graph on the groups whose edges carry M. If this graph becomes bipartite after deleting a singleton group {a}, then for m≥8 the configuration already has two rare distances. Two-colour the remaining groups, and put a in both colour classes R and S. Each R–S pair has distance at most M, and every M occurrence is represented once. The Minkowski extreme-vector argument in SINGLETON-THREE-DIGITS-ALL.md yields
+
+    count(M) ≤ h(R)+h(S) ≤ |R|+|S|=n+1,
+
+where h counts exposed vertices. If M is rare it is distinct from the rare D. Otherwise equality forces every site in each covered group to be an extreme point of its containing colour class. Each group is therefore convex, and the inner theorem above supplies the rare lengths. A graph already bipartite admits the sharper n bound using disjoint colour classes.
+
+At a conjugation-stable F25 place, any true cross distance belongs to one residue norm. The sufficient condition can therefore be tested before coordinates are known: for every norm with nonempty edges, either its occupied-digit graph is bipartite or deleting one occupied singleton digit makes it bipartite. The singleton can depend on the norm. This handles both exceptional small supports from BICHROMATIC-DIAMETER-SUPPORTS.md (the equilateral triple and the five-digit full line) whenever either contains a singleton. In the full line each nonempty norm graph is a 5-cycle; a singleton breaks it into a path. At maximum digit size ≤7 both supports are already inside the validated finite t range. This gives all multiplicities for five-digit supports with any singleton.
