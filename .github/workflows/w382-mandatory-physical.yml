@@ -1,0 +1,63 @@
+name: Check mandatory-site certificates and physical propagation with stock Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-mandatory-physical.yml'
+permissions:
+  contents: read
+env:
+  PROOF_REV: ecf7116db8d76335b0afbe18ab4bbe379f61e305
+  PACKAGE: research/math-fleet/workers/w382/native/portable21/mandatory-propagation
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ecf7116db8d76335b0afbe18ab4bbe379f61e305
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/native/portable21/mandatory-propagation/
+      - name: Install pinned ordinary Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$PROOF_REV"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the sources and generic kernel theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/report
+          cp "worker/$PACKAGE/"*.lean build/
+          cd build
+          printf '%s  %s\n' 4dca0da7e74f11f672fba7054740c3ff3ec182499758eecd06e50f1028893a93 MandatoryPhysical.lean 3d15d1f0bc701267e72858b472808cd481378ee0130c9901c0e7afed67c9b1e7 MandatoryPhysicalPilot.lean | sha256sum -c -
+          { echo "$PROOF_REV"; lean --version; echo 'timeout 420 lean -o MandatoryPhysical.olean MandatoryPhysical.lean'; } | tee report/generic.txt
+          /usr/bin/time -p timeout 420 lean -o MandatoryPhysical.olean MandatoryPhysical.lean 2>&1 | tee -a report/generic.txt
+          echo 'exit_status=0' | tee -a report/generic.txt
+      - name: Check both forced-site proof paths on the same four physical sites
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build
+          export LEAN_PATH="$PWD"
+          { echo "$PROOF_REV"; lean --version; echo 'timeout 420 lean -o MandatoryPhysicalPilot.olean MandatoryPhysicalPilot.lean'; } | tee report/pilot.txt
+          /usr/bin/time -p timeout 420 lean -o MandatoryPhysicalPilot.olean MandatoryPhysicalPilot.lean 2>&1 | tee -a report/pilot.txt
+          echo 'exit_status=0' | tee -a report/pilot.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mandatory-physical-${{ github.run_id }}
+          path: |
+            build/*.lean
+            build/*.olean*
+            build/report/
+          retention-days: 30
