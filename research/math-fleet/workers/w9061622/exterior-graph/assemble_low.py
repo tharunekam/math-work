@@ -2,7 +2,10 @@ from hashlib import sha256
 from pathlib import Path
 import json
 root = Path(__file__).resolve().parent
-paths = [root.parent / 'host-cubic' / 'HostCubicBase.lean']
+host = root.parent / 'local-quotient' / 'HostCubicBase.lean'
+if not host.exists():
+    host = root.parent / 'host-cubic' / 'HostCubicBase.lean'
+paths = [host]
 paths += [root / (x + '.lean') for x in ('ExteriorFiniteSum','ExteriorGraphTransfer','ExteriorCoreNorm','ExteriorPairGraph','LowExteriorHosts','ExteriorClassBalance','LowFamilyOrder')]
 paths += [root.parent / 'quotient-spectrum' / 'ExteriorIncidenceCounts.lean']
 paths += [root / (x + '.lean') for x in ('ExteriorWeightProfile','LowQuotientGraph','ActiveExteriorBound','LowHostExclusion')]
