@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-2237-8516",
+  "source_commit": "dd8dd5c275856a1bcca295511ffccba026992f04",
+  "source_path": "lemmas/DirectReturnBounds.lean",
+  "scope": "The two pairs of congruences imply the reported lower bound or a proper divisor, for every natural q. Both numerical endpoints meet their congruences. Endpoint primality is separate.",
+  "sha256": {
+    "DirectReturnBounds.lean": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+    "DirectReturnBounds.olean": "033d67faeb3ca6d1a21c8d0b2ea0589e2e47d04145d92eca6869d20b5c92db4c"
+  },
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "audit_source": "module\nprelude\npublic import DirectReturnBounds\n\n#print axioms DirectReturnBounds.level18\n#print axioms DirectReturnBounds.level24\n#print axioms DirectReturnBounds.endpoint18\n#print axioms DirectReturnBounds.endpoint24\n",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M650",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "DirectReturnBounds.olean",
+        "DirectReturnBounds.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-M650",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'DirectReturnBounds.level18' depends on axioms: [propext]\n'DirectReturnBounds.level24' depends on axioms: [propext]\n'DirectReturnBounds.endpoint18' depends on axioms: [propext]\n'DirectReturnBounds.endpoint24' depends on axioms: [propext]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "-v",
+        "DirectReturnBounds"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying DirectReturnBounds with --fresh\n",
+      "stderr": ""
+    }
+  ]
+}
