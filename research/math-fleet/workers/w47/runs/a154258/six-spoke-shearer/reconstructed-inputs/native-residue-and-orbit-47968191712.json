@@ -1,0 +1,43 @@
+{
+  "run": 47968191712,
+  "job": 147147208903,
+  "source": "a65c94f0c7d46b4f39e34440347ea22c56be493b",
+  "aggregate": "failure",
+  "module_verdicts": {
+    "ResidueClassDivisor": "five exports verified",
+    "FrobeniusOrbitDescent": "noncomputable diagnostic at line 7; repaired at 29ee1e4ca24f0659f006d301834fb025efc92bf2"
+  },
+  "versions": [
+    "2026-12-08T02:44:08.5981425Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "2026-12-08T02:44:08.6009240Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  ],
+  "commands": [
+    [
+      "lake",
+      "env",
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      ".lake/build/lib/lean/ResidueClassDivisor.olean",
+      "ResidueClassDivisor.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-DwarningAsError=true",
+      "ResidueClassDivisorAuditExports.lean"
+    ]
+  ],
+  "native_output": [
+    "2026-12-08T02:45:20.5280212Z FrobeniusOrbitDescent.lean:7:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'commRing', which is 'noncomputable'",
+    "2026-12-08T02:45:27.9198351Z 'A154258.ResidueDivisors.factor_pair_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T02:45:27.9199277Z 'A154258.ResidueDivisors.congruence_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T02:45:27.9200086Z 'A154258.ResidueDivisors.crossing_lower_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T02:45:27.9200952Z 'A154258.ResidueDivisors.odd_trace_interval' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-08T02:45:27.9201734Z 'A154258.ResidueDivisors.trace_discriminant' depends on axioms: [propext, Quot.sound]",
+    "2026-12-08T02:45:32.1754679Z { ncase: 1093085, divs: 89310 }",
+    "2026-12-08T02:46:19.0246552Z Artifact divisor-and-orbit-descent.zip successfully finalized. Artifact ID 16129870145"
+  ],
+  "artifact": 16129870145
+}
