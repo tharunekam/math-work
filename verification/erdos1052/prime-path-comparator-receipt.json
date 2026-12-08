@@ -1,0 +1,231 @@
+{
+  "session": "sess-20261208-0520-6bdc",
+  "source_commit": "68f6d5d8f794c566eea5cca01aca53db91467b6d",
+  "source_repository": "tharunekam/math-work",
+  "source_repair_owner": "sess-20261208-0622-32c9",
+  "checked_at_utc": "2026-12-08T06:38:00Z",
+  "toolchain": "Lean 4.36.0, stable release in the Lean Web Editor and Comparator Live",
+  "status": "VERIFIED on Lean 4.36.0",
+  "targets": [
+    "PrimePathClassification.classified",
+    "PrimePathClassification.even_binary_prime_power"
+  ],
+  "scope": "An independently supplied specification of the abstract prime-path product. These theorem signatures are not the registered uniform Cunningham-run bound or the Erdős 1052 root. Stock 4.33.1 and upstream publication are tracked separately.",
+  "pinned_stock_run": "https://github.com/tharunekam/math-work/actions/runs/48002876226",
+  "verification": {
+    "source_match": "Checked all 17 module source files against the committed git blobs. The only source difference from the first bundle was the positive-right-factor cancellation in PrimePathTwo.lean. The committed repair reads 'refine Nat.le_of_mul_le_mul_right ?_ hp'.",
+    "audit": "Audit.lean concatenates the 17 original modules in dependency order, eliding their internal import lines, retaining namespaces and adding one section per module. It sets warningAsError=true and prints the 33 named axiom reports. The final editor displayed 33 information messages, zero errors and zero warnings.",
+    "comparator": "Solution.lean keeps the dependency closure of both capstones, omits comments and the final axiom-print commands, and contains all proof bodies. Challenge.lean independently states the data definitions and theorem types. Its two intentional theorem placeholders appear only in the Comparator specification; neither solution input contains a placeholder. Comparator marks a locally supplied challenge as untrusted and still independently checks that the solution proves the supplied theorems.",
+    "kernel_results": [
+      {
+        "kernel": "Lean paranoid",
+        "accepted": true
+      },
+      {
+        "kernel": "lean4lean",
+        "accepted": true
+      },
+      {
+        "kernel": "nanoda",
+        "accepted": true
+      },
+      {
+        "kernel": "con-leche",
+        "accepted": true
+      },
+      {
+        "kernel": "con-ron",
+        "accepted": true
+      },
+      {
+        "kernel": "Lean default",
+        "accepted": true
+      }
+    ],
+    "lean4lean_checked_declarations": 3081,
+    "con_leche_and_con_ron_checked_declarations": 3080
+  },
+  "inputs": {
+    "archive": "prime-path-comparator-inputs.tar.gz",
+    "sha256": "5fe75dd960c6fc46e6efe82b91d8cedd3fb3898ab8b829299f12a765d2a04931",
+    "bytes": 35334,
+    "files": [
+      {
+        "file": "Audit.lean",
+        "sha256": "6057d0838f144bab59896d812b5c0b4c011d3c9eee79515138088fd365de9dcd",
+        "bytes": 91311
+      },
+      {
+        "file": "Challenge.lean",
+        "sha256": "d6dcad36f4819d821ab56affb3fdc5b072be6626a539030a36e0f2a7025b9649",
+        "bytes": 2960
+      },
+      {
+        "file": "Solution.lean",
+        "sha256": "6e6923d445e1e3da6e825b8a21137686beadb4770dfff7934bc4c58716f41ea9",
+        "bytes": 63307
+      }
+    ]
+  },
+  "axioms": {
+    "PrimePathClassification.even_binary_prime_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathClassification.classified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathTwo.gap_at_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFour.third_witness": [
+      "propext"
+    ],
+    "PrimePathFour.at_third_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFour.below_fifth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathAllExponents.all_exponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.cofinal_below_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.bypass_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.euler_telescopes": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathSharpness.bypass_vertices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSeedBounds.seven_seed_caps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSeedBounds.prime_path_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSingleTerminal.odd_part_excludes_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSingleTerminal.ratio_lt_of_forbidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathSingleTerminal.critical_divisor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.odd_four_power_single_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.single_path_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.depth_two_divisor": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.odd_power_four": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathCyclotomic.ratio_ge_barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.seed19": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.first_composite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.fermat_return": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.dvd_of_return": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathExamples.fermat_dvd": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimePathBound.euler_lt_at_forbidden": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathFiniteEuler.finite_length_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathEulerLoss.uniform_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathEulerLoss.marked_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathEulerLoss.prefix_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathBarrier.first_departure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimePathBarrier.endpoint_of_factors_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "tool_output": "Resolving dependencies Building Challenge ⚠ [2/4] Replayed Challenge warning: Challenge.lean:114:8: declaration uses `sorry` warning: Challenge.lean:117:8: declaration uses `sorry` Build completed successfully (4 jobs). Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, BranchPathGain.Step.mk.sizeOf_spec, PrimePathClassification.even_binary_prime_power, BranchPathGain.Step.mk.injEq, PrimePathClassification.classified, BranchPathGain.Step.mk.inj, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge Building Solution Build completed successfully (4 jobs). Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, BranchPathGain.Step.mk.sizeOf_spec, PrimePathClassification.even_binary_prime_power, BranchPathGain.Step.mk.injEq, PrimePathClassification.classified, BranchPathGain.Step.mk.inj, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution Running Lean paranoid kernel on solution 👍 Lean paranoid kernel accepts the solution Running lean4lean kernel on solution checked 3081 declarations 👍 lean4lean kernel accepts the solution Running nanoda kernel on solution 👍 nanoda kernel accepts the solution Running con-leche kernel on solution con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file) con-leche: accepted 3080 declarations (--verified) 👍 con-leche kernel accepts the solution Running con-ron kernel on solution con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file) con-ron: accepted 3080 declarations (--verified) 👍 con-ron kernel accepts the solution Running Lean default kernel on solution 👍 Lean default kernel accepts the solution Your solution is okay!",
+  "ui_verdict": "Successfully validated against untrusted challenge.",
+  "release_research": "W154 previously proved the fixed single-terminal obstruction for unitary-perfect components. This classification permits arbitrary even edge multipliers."
+}
