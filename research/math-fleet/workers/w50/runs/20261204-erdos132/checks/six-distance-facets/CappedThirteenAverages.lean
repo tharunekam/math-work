@@ -23,8 +23,8 @@ theorem all_thirteen (freq : Fin 6 → Nat) (card : Fin 13 → Fin 6 → Nat)
         rcases profiles i with u|⟨d,eq⟩
         · exact False.elim (none ⟨i,u⟩)
         · by_cases same : c=d
-          · rw [eq,if_pos same]; decide
-          · rw [eq,if_neg same]; decide
+          · simpa only [eq,if_pos same] using (show (6:Nat)≡0 [MOD 6] by decide)
+          · simpa only [eq,if_neg same] using (show (12:Nat)≡0 [MOD 6] by decide)
       have sum : (∑ i, card i c) ≡ 0 [MOD 6] := Nat.ModEq.sum_zero (fun i _ => zero i)
       rw [mean] at sum
       change (11*freq c)%6=0%6 at sum
@@ -40,8 +40,7 @@ theorem all_thirteen (freq : Fin 6 → Nat) (card : Fin 13 → Fin 6 → Nat)
     intro i _
     rcases profiles i with u|⟨d,eq⟩
     · rw [u c,u e]
-    · rw [eq c,eq e]
-      split <;> split <;> decide
+    · by_cases hc : c=d <;> by_cases he : e=d <;> simp [eq,hc,he,Nat.ModEq]
   have equal (c e : Fin 6) : freq c=freq e := by
     have h := congruent c e
     rw [mean c,mean e] at h
