@@ -54,4 +54,26 @@ function checkPlacements() {
   }
   return {board: 17, representatives: 144, total_words: table.reduce((n, r) => n + r.ordered_residue_words, 0), table};
 }
-console.log(JSON.stringify(checkPlacements(), null, 2));
+function verifyMiddleRows() {
+  const depths = [0, 1, 4, 5, 6, 15, 17, 31, 100];
+  const results = [];
+  for (const depth of depths) {
+    let checked = 0;
+    for (let holes = 1; holes <= 25; holes++) {
+      const n = Math.max(2 * depth + 6, 6 * holes);
+      for (let j = 0; j < holes; j++) {
+        for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+          const x = depth + (r + 6 - depth % 6) % 6;
+          const y = 6 * j + c;
+          if (!(depth <= x && x + depth < n && y < n && x % 6 === r &&
+                y % 6 === c && Math.floor(y / 6) === j)) throw Error("Invalid middle strip");
+          checked++;
+        }
+      }
+    }
+    results.push({depth, checked});
+  }
+  return {maximum_budget: 25, tested: results.reduce((sum, a) => sum + a.checked, 0), depths: results};
+}
+const result = {...checkPlacements(), middle_rows: verifyMiddleRows()};
+console.log(JSON.stringify(result, null, 2));
