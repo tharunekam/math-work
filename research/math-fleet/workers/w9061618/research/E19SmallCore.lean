@@ -124,7 +124,11 @@ theorem seven_contains_six (G : SimpleGraph V) (size : Fintype.card V = 7)
 /-- The conflict graph used by the registered Erdős 19 hypothesis. -/
 def conflict (S : Finset (Finset (Fin 13))) : SimpleGraph ↥S where
   Adj A B := A ≠ B ∧ (A.val ∩ B.val).Nonempty
-  symm := ⟨fun A B h => ⟨h.1.symm,by rwa [Finset.inter_comm]⟩⟩
+  symm := ⟨by
+    intro A B h
+    obtain ⟨v,hv⟩ := h.2
+    obtain ⟨ha,hb⟩ := Finset.mem_inter.mp hv
+    exact ⟨h.1.symm,v,Finset.mem_inter.mpr ⟨hb,ha⟩⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
 theorem six_meeting_blocks (S : Finset (Finset (Fin 13)))
@@ -144,9 +148,9 @@ theorem six_meeting_blocks (S : Finset (Finset (Fin 13)))
     refine ⟨S.erase omit.val,Finset.erase_subset _ _,?_,?_⟩
     · rw [Finset.card_erase_of_mem omit.property,seven]
     · intro a ha b hb ne
-      obtain ⟨na,as⟩ := Finset.mem_erase.mp ha
-      obtain ⟨nb,bs⟩ := Finset.mem_erase.mp hb
-      exact (clique ⟨a,as⟩ ⟨b,bs⟩ (fun eq => na (congrArg Subtype.val eq))
+      obtain ⟨na,haS⟩ := Finset.mem_erase.mp ha
+      obtain ⟨nb,hbS⟩ := Finset.mem_erase.mp hb
+      exact (clique ⟨a,haS⟩ ⟨b,hbS⟩ (fun eq => na (congrArg Subtype.val eq))
         (fun eq => nb (congrArg Subtype.val eq)) (fun eq => ne (congrArg Subtype.val eq))).2
 
 end E19SmallCore
