@@ -35,7 +35,7 @@ private theorem scaled_divisor {q s C m a : ℕ} (hs : 0<s) (hC : 0<C)
     exact ⟨d,Nat.pos_of_dvd_of_pos hd hC,bound,
       by simpa only [Nat.mul_assoc,Nat.one_mul] using (q_class eq).mul_right d⟩
 
-private theorem no_pair {m p q s C t : ℕ} (hs : 0<s) (hC : 0<C)
+theorem no_pair_at_large_representative_gap {m p q s C t : ℕ} (hs : 0<s) (hC : 0<C)
     (eq : s*q=m+1) (hp : p≡t [MOD m]) (ht : 1≤t) (gap : (t+1)*(s*C)<m)
     {a b : ℕ} (ha : Endpoint C q a) (hb : Endpoint C q b) :
     ¬(m∣a+b ∨ m∣a+p*b) := by
@@ -114,7 +114,7 @@ theorem moving_endpoints_fail {s q : ℕ} (large : 3101765943≤q)
   refine ⟨by omega,by omega,?_⟩
   intro a b ha hb
   rw [show 5*((278460+s)/5*q)-(278460*q+1)=m from off]
-  exact no_pair sp cp sqm pm (by omega) gap ha hb
+  exact no_pair_at_large_representative_gap sp cp sqm pm (by omega) gap ha hb
 
 /-- When the index is prime every divisor is an endpoint divisor. -/
 theorem moving_shift_fails {s q : ℕ} (hq : q.Prime) (large : 3101765943≤q)
