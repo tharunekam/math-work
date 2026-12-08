@@ -1,0 +1,74 @@
+name: Check the two base-17 composite cofactors
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'verification/erdos1052/base17/Base17Fermat.lean'
+      - 'verification/erdos1052/base17/Base17ProperDivisor.lean'
+      - 'verification/erdos1052/base17/Base17NotPrime.lean'
+      - '.github/workflows/swarm-base17-proper-divisors.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: verification/erdos1052/base17
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Restore the pinned toolchain and the required Mathlib modules
+        working-directory: mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Data.Nat.Prime.Defs
+      - name: Compile the two cofactor proofs and audit their axioms
+        working-directory: mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence=../evidence/verification/erdos1052/base17
+          mkdir -p ProofObjects
+          cp "$evidence"/{Base17Fermat,Base17ProperDivisor,Base17NotPrime}.lean .
+          lake env bash -euo pipefail -c '
+            export LEAN_PATH="$PWD/ProofObjects:$LEAN_PATH"
+            for name in Base17Fermat Base17ProperDivisor Base17NotPrime; do
+              sha256sum "$name.lean"
+              lean -j1 -DwarningAsError=true -o "ProofObjects/$name.olean" "$name.lean"
+              leanchecker "$name"
+            done
+            echo "import Base17NotPrime" > PrimeAudit.lean
+            echo "#print axioms Base17NotPrime.not_prime512" >> PrimeAudit.lean
+            echo "#print axioms Base17NotPrime.not_prime1024" >> PrimeAudit.lean
+            lean -j1 -DwarningAsError=true PrimeAudit.lean | tee PrimeAxioms.txt
+          '
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          expected = {"not_prime512", "not_prime1024"}
+          seen = set()
+          for line in Path("PrimeAxioms.txt").read_text().splitlines():
+              match = re.fullmatch(r"'Base17NotPrime\.(not_prime\d+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])", line)
+              assert match and (not match[2] or set(match[2].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}), line
+              seen.add(match[1])
+          assert seen == expected, (seen, expected)
+          PY
