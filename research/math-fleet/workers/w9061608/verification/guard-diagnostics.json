@@ -1,0 +1,82 @@
+{
+  "diagnostics": [
+    {
+      "run": 48002931160,
+      "job": 147262163434,
+      "head": "4baaaa45b77a7adbc60f79429dcf90bd37c24315",
+      "scope": "Check the guarded graph endpoints and the order twenty certificate",
+      "errors": [
+        "PackedHelpers.lean:2657:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  b.diagram.guardedPre ?order ?u ?flag\nin the target expression\n  EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size (↑u)\n      (b.diagram.namedMask (b.diagram.guardedPre order u flag)) =\n    b.diagram.cachedSurvivors order u flag\n\nb : PackedBoard\norder : ℕ\nu : Fin b.size\nflag : ℕ → Bool\n⊢ EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size (↑u)\n      (b.diagram.namedMask (b.diagram.guardedPre order u flag)) =\n    b.diagram.cachedSurvivors order u flag\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    u",
+        "PackedHelpers.lean:2682:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  storedPivot ?u ?flag\nin the target expression\n  List.map (BoardEdit.packed b ↑u)\n      (let d := b.diagram;\n      have flag := storedPivot ↑u fun j => d.exposed order j (fronts j);\n      have keep := b.bitSurvivors order u flag;\n      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =\n    b.children order u fronts\n\nb : PackedBoard\norder : ℕ\nu : Fin b.size\nfronts : ℕ → List (List ℕ)\n⊢ List.map (BoardEdit.packed b ↑u)\n      (let d := b.diagram;\n      have flag := storedPivot ↑u fun j => d.exposed order j (fronts j);\n      have keep := b.bitSurvivors order u flag;\n      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) ="
+      ],
+      "artifacts": [
+        16149392612
+      ]
+    },
+    {
+      "run": 48005222448,
+      "job": 147269722434,
+      "head": "316722d042486ef2e051a193264948c811306131",
+      "scope": "Check the complete Erdős 64 graph proof with guarded paths and single-pass distinctness",
+      "errors": [
+        "D:\\a\\math-work\\math-work\\result\\GuardedPathHelpers.lean:31:30: error: This simp argument is unused:\n  Nat.testBit_two_pow\n\nHint: Omit it from the simp argument list.\n  [apply] simp_all [Nat.testBit_or]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nD:\\a\\math-work\\math-work\\result\\GuardedPathHelpers.lean:2694:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  b.diagram.guardedPre ?order ?u ?flag\nin the target expression\n  EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size (↑u)\n      (b.diagram.namedMask (b.diagram.guardedPre order u flag)) =\n    b.diagram.cachedSurvivors order u flag\n\nb : PackedBoard\norder : ℕ\nu : Fin b.size\nflag : ℕ → Bool\n⊢ EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size (↑u)",
+        "D:\\a\\math-work\\math-work\\result\\GuardedPathHelpers.lean:2694:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  b.diagram.guardedPre ?order ?u ?flag\nin the target expression\n  EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size (↑u)\n      (b.diagram.namedMask (b.diagram.guardedPre order u flag)) =\n    b.diagram.cachedSurvivors order u flag\n\nb : PackedBoard\norder : ℕ\nu : Fin b.size\nflag : ℕ → Bool\n⊢ EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size (↑u)\n      (b.diagram.namedMask (b.diagram.guardedPre order u flag)) =\n    b.diagram.cachedSurvivors order u flag\n\nNote: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.\nFull error:\n  Application type mismatch: The argument\n    u",
+        "D:\\a\\math-work\\math-work\\result\\GuardedPathHelpers.lean:2719:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  storedPivot ?u ?flag\nin the target expression\n  List.map (BoardEdit.packed b ↑u)\n      (let d := b.diagram;\n      have flag := storedPivot ↑u fun j => d.exposed order j (fronts j);\n      have keep := b.bitSurvivors order u flag;\n      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =\n    b.children order u fronts\n\nb : PackedBoard\norder : ℕ\nu : Fin b.size\nfronts : ℕ → List (List ℕ)\n⊢ List.map (BoardEdit.packed b ↑u)\n      (let d := b.diagram;\n      have flag := storedPivot ↑u fun j => d.exposed order j (fronts j);\n      have keep := b.bitSurvivors order u flag;\n      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) ="
+      ],
+      "artifacts": [
+        16148325593,
+        16148180920
+      ]
+    }
+  ],
+  "fixed": {
+    "guard": {
+      "sha256": "672600481aa2b1d718b8700e41761de621aa2c75311e56d257ea1a617307c735",
+      "bytes": 523192
+    },
+    "distinct": {
+      "sha256": "0784a14c4e4bd3d2ea7f9dc8624fda66c8b678dd7512cf77d73e920a649d02c7",
+      "bytes": 524247
+    },
+    "byte": {
+      "sha256": "98522fee8a716ad9d3de52d6b91302d54f7bd660dc397d6b8f9a1127bb4483ce",
+      "bytes": 524253
+    },
+    "sparse": {
+      "sha256": "84b4afcc16b1a4b51d1390777199bdc6feda35569d21007636e4638256f6f0fb",
+      "bytes": 523295
+    }
+  },
+  "paired_stock": {
+    "run": 47998228334,
+    "job": 147246727899,
+    "stages_seconds": {
+      "lint": 1.49,
+      "prepare": 0.36,
+      "stage": 1.19,
+      "build": 7.31,
+      "lean": 1813.79,
+      "audit": 1.6,
+      "total": 1825.75
+    },
+    "verdict": {
+      "file": "proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos64_erdos_64_R3_H1_R2_H2_R1_H2_R1_H1_R1.H1",
+      "prerequisite": "reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.lean",
+      "needsReduction": "Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1",
+      "verdict": "rejected",
+      "reason": "timeout: over 30 minutes",
+      "log": "OMASubmission_978.lean:17:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`"
+    },
+    "artifact": 16149505838,
+    "archive_sha256": "26f201171129f6dc665e7f463726cb8f2b4f5adf41e29b19a3337e7c67c6904a"
+  }
+}

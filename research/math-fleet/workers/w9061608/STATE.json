@@ -7,8 +7,8 @@
   "run_id": "w9061608-erdos64-publish-20261208",
   "generation": 2,
   "claim_commit": "fac1f5d306a3dc4a15796f4282f828e2d4d08958",
-  "recorded_at": "2026-12-08T08:28:04Z",
-  "expires_at": "2026-12-08T09:37:13Z",
+  "recorded_at": "2026-12-08T08:30:18Z",
+  "expires_at": "2026-12-08T09:58:13Z",
   "prior_worker": "w402",
   "prior_worker_head": "25234fbeb2169391cf595b16f03a057935e085fb",
   "canonical_base": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
@@ -268,7 +268,8 @@
     "git_blob": "372a0e6cd93245276b32e57be1ecfa2035050e48",
     "canonical_base": "199c20b209870cb0c3ef326eb6412c9c875763af",
     "stock_run": 47998228334,
-    "stock_branch_head": "53adbc01691ca78bb3c3dbe1bffec0eb142bcb70"
+    "stock_branch_head": "53adbc01691ca78bb3c3dbe1bffec0eb142bcb70",
+    "stock_verdict": "Timeout at 1813.79 seconds in Lean, after clean exact signature lint. See verification/guard-diagnostics.json."
   },
   "paired_rotations": {
     "source": "rotation-images/TwoRotationCandidate.lean",
@@ -370,16 +371,17 @@
       "seconds_per_order": 1500,
       "purpose": "Reconstruct the source and all decisions independently, audit all seven common declarations, and obtain a native timing or timeout for the order with the most full endpoint paths.",
       "run": 48002931160
-    }
+    },
+    "native_verdict": "Two failures rewriting under a higher-order predicate or a let-bound pivot."
   },
   "verified_registry_checkpoint": {
-    "commit": "a53b1f9d74ea85676b838fa5acfede893145548e",
-    "revision": 4912,
+    "commit": "4902790a2f32e8b0fbc7f139cc4839ef72cc11f5",
+    "revision": 4925,
     "checkpoint": {
-      "commit": "5556801c24f8e11cf384fbe3e2493d45c60d53bd",
-      "path": "research/math-fleet/workers/w9061608/local-tables/manifest.json"
+      "commit": "bb4432f294a9a697180a831e0de0586cd1e27ed0",
+      "path": "research/math-fleet/workers/w9061608/spanning-capacity/manifest.json"
     },
-    "expires_at": "2026-12-08T09:37:13Z"
+    "expires_at": "2026-12-08T09:58:13Z"
   },
   "path_distinctness": {
     "source": "path-distinctness/Distinct.lean",
@@ -408,7 +410,8 @@
         "source_blob": "64c0c4117c20f709e0a82f1b81cac657d76d5d31",
         "scope": "First compile and verify nine exact-export declarations from the submitted prefix, then invoke the unchanged canonical checker on a clean checkout."
       }
-    }
+    },
+    "native_verdict": "The strict native check found the same two rewrites and an unused simp argument."
   },
   "evaluation_benchmark": {
     "baseline_run": 47992338546,
@@ -692,5 +695,12 @@
     "degree_certificates": 17831,
     "independently_checked_pairs": 430211,
     "status": "Structural Lean source and physical receipts ready for native verification."
+  },
+  "guarded_proof_repair": {
+    "source": "guard-repair/Sparse.lean",
+    "sha256": "84b4afcc16b1a4b51d1390777199bdc6feda35569d21007636e4638256f6f0fb",
+    "bytes": 523295,
+    "receipt": "verification/guard-diagnostics.json",
+    "scope": "Explicit equality transport for predicate normalization and stored pivots; remove the reported unused bit rewrite. All packet data are unchanged."
   }
 }
