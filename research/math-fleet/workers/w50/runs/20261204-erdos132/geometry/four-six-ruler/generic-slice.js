@@ -32,9 +32,9 @@ function atoms(ctx,rows,minimum,forbid){
    if(p!==one)parts.push({p,ids:new Set([i])});}}
  const retained=parts.filter(p=>p.ids.size+free.length>=minimum);return {free:free.length,maximum:parts.reduce((n,p)=>Math.max(n,free.length+p.ids.size),free.length),large:retained.map(g=>({p:ctx.items[g.p].p.map(String),ids:[...g.ids,...free]}))};
 }
-function low(C){
+function low(C,minimum=7){
  const rows=C.rows.map(([a,b])=>[C.diff(a,b),...Array.from({length:6},(_,i)=>[C.diff(a,i),C.diff(b,i)]).flat()]);
- return atoms(C,rows,7,[]);
+ return atoms(C,rows,minimum,[]);
 }
 function high(C,i){
  const seed=C.rows[i],K=[0,1,2,3,4,5,...seed],disc=[];for(let j=0;j<K.length;j++)for(let k=0;k<j;k++)if(j>=6)disc.push(C.diff(K[j],K[k]));
