@@ -115,7 +115,7 @@ theorem exhaustion_spectrum (κ μ ν : Cardinal) (hi : ℵ₀ ≤ κ) (km : κ 
       apply (Cardinal.mk_list_le_max _).trans
       apply max_le hl
       rw [Cardinal.mk_prod,Cardinal.mk_toType,Cardinal.mk_out]
-      exact (mul_le_mul card ml (zero_le _) (zero_le _)).trans_eq (Cardinal.mul_eq_self hl)
+      exact (mul_le_mul card ml bot_le bot_le).trans_eq (Cardinal.mul_eq_self hl)
     have nzν : Nonempty ν.out := Cardinal.mk_ne_zero_iff.mp
       (ne_of_gt ((Cardinal.aleph0_pos.trans_le hl).trans_eq ν.mk_out.symm))
     obtain ⟨i⟩ := nzν
@@ -123,7 +123,7 @@ theorem exhaustion_spectrum (κ μ ν : Cardinal) (hi : ℵ₀ ≤ κ) (km : κ 
       fun x => (copy_degree G x).le.trans (deg x.2),copies_exhaust G i hist⟩
     rw [Cardinal.mk_prod,Cardinal.mk_out]
     apply le_antisymm
-    · exact (mul_le_mul le_rfl sizeV (zero_le _) (zero_le _)).trans_eq (Cardinal.mul_eq_self hl)
+    · exact (mul_le_mul le_rfl sizeV bot_le bot_le).trans_eq (Cardinal.mul_eq_self hl)
     · have one : (1 : Cardinal) ≤ #V := Cardinal.one_le_iff_ne_zero.mpr
         (Cardinal.mk_ne_zero_iff.mpr (show Nonempty V from ⟨[]⟩))
       simpa only [mul_one] using mul_le_mul_of_nonneg_left one (zero_le ν)
