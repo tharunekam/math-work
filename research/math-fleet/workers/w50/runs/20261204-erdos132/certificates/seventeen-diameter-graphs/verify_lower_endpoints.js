@@ -81,7 +81,7 @@ if(argument==="--receipt"){
   const saved=JSON.parse(fs.readFileSync(file,"utf8"));
   if(saved.m!==m)throw Error("endpoint order mismatch");
   const cap=saved.circleCap??saved.cap,limit=saved.limit??saved.nodesPerRoot;
-  if(![7,8].includes(cap)||!Number.isInteger(limit)||limit<1)throw Error("invalid certificate parameters");
+  if(![6,7,8].includes(cap)||!Number.isInteger(limit)||limit<1)throw Error("invalid certificate parameters");
   const expected=saved.rows??[saved],byKey=new Map(records.map(g=>[g.w.join(","),g]));
   const roots=expected.map(v=>{const g=byKey.get(v.edges.join(","));if(!g)throw Error("unscheduled diameter graph");return g;});
   const extra=saved.rectangularSix?require("./six_circle_rectangular.js").sixCircleRectangularTest(m).test:saved.sixPalette?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
@@ -92,7 +92,7 @@ if(argument==="--receipt"){
   console.log(JSON.stringify({m,C,cap,limit,verified:actual.length,closed:actual.filter(x=>x.closed).length}));
 }else{
   const limit=Number(argument),cap=Number(process.argv[4]||8);
-  if(!Number.isInteger(limit)||limit<1||![7,8].includes(cap))throw Error("positive node cap and circle cap 7 or 8 required");
+  if(!Number.isInteger(limit)||limit<1||![6,7,8].includes(cap))throw Error("positive node cap and circle cap 6, 7 or 8 required");
   const selection=process.argv.find(v=>v.startsWith("--orbits="));
   const selected=selection?selection.slice(9).split(",").map(v=>{if(!/^[0-9]+$/.test(v)||!records[Number(v)])throw Error("invalid orbit: "+v);return records[Number(v)];}):records;
   const extra=process.argv.includes("--rectangular-six")?require("./six_circle_rectangular.js").sixCircleRectangularTest(m).test:process.argv.includes("--six-palette")?require("./six_circle_palette.js").sixCirclePaletteTest(m):null;
