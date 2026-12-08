@@ -75,8 +75,14 @@ theorem six_diameter_circle_equality (S : Finset Plane) (size : S.card=15) (D : 
     have someT : T.Nonempty := ⟨_,hx⟩
     obtain ⟨hn,b,hb,norm,placement,full⟩ := Erdos132.CircleRootEnclosure.cover_with_full_spectrum
       pos circle someT (by omega)
-    rw [period] at placement full
-    exact ⟨b,hb,norm,placement,full⟩
+    have transport (n : ℕ) (eq : n=15) (posN : 0<n)
+        (place : T⊆polygonOf n posN (chart.symm O) b hb)
+        (spectrumEq : spectrum T=spectrum (polygonOf n posN (chart.symm O) b hb)) :
+        T⊆polygonOf 15 (by decide) (chart.symm O) b hb ∧
+        spectrum T=spectrum (polygonOf 15 (by decide) (chart.symm O) b hb) := by
+      subst n
+      exact ⟨place,spectrumEq⟩
+    exact ⟨b,hb,norm,transport _ period hn placement full⟩
 
 end Erdos132.NearPerfectMatching
 #print axioms Erdos132.NearPerfectMatching.six_diameter_circle_equality
