@@ -58,7 +58,10 @@ for (const {target,totals} of jobs) {
 }
 // Repaint published large graphs before searching the smaller class sizes.
 if (remaining.length) {
-  const saved = JSON.parse(readFileSync(new URL("./extra-graphs.json", import.meta.url), "utf8"));
+  const tables = ["./extra-graphs.json"];
+  if (last >= 3021) tables.push("./continued-graphs.json");
+  const saved = tables.flatMap(path =>
+    JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8")));
   const requested = new Map(remaining.map(({target, totals}) => [target, new Set(totals)]));
   for (const row of saved) {
     const [target, total, a, b, markers, code] = row;
