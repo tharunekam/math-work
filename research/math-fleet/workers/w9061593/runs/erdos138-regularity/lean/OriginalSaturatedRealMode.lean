@@ -8,7 +8,7 @@ namespace E138Regularity.OriginalFourierDeficit
 def originalRealPhase (s : Bool) : ℂ := if s then 1 else -1
 
 private theorem real_phase_sq (s : Bool) : (originalRealPhase s)^2 = 1 := by
-  cases s <;> norm_num [realPhase]
+  cases s <;> norm_num [originalRealPhase]
 
 /-- Equality of squared character values at two original sites forces the trivial character in
 odd prime characteristic. This includes equality of directions up to opposite real signs. -/
