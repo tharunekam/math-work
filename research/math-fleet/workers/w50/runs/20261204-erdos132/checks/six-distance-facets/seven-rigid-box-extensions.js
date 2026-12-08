@@ -1,5 +1,6 @@
 'use strict';
-function boxedGrade(B, stride=10n**22n){
+function boxedGrade(B, stride=10n**22n, options={}){
+ const cap=options.cap??15;const edgeHistory=[];
  const S=stride,domain=10000000000n,tolerance=3n;
  const mn=(a,b)=>a<b?a:b,mx=(a,b)=>a>b?a:b,fl=(a,b)=>a<0n?-((-a+b-1n)/b):a/b,ce=(a,b)=>-fl(-a,b);
  const cut=(u,v)=>{const a=mx(u[0],v[0]),b=mn(u[1],v[1]);return a>b?null:[a,b];};
@@ -53,11 +54,11 @@ function boxedGrade(B, stride=10n**22n){
  const simple=(v,di)=>{const a=[];for(let i=0;i<5;i++)if(cut(v,K[i]))a.push([i,di]);const d=cut(di,v);if(d)a.push([5,d]);return a;};
  let leaves=0,nodes=0;const full=[];
  function choose(sel,start,di,tally){
-  nodes++;if(sel.length===5){leaves++;if(full.length<10)full.push(sel.map(i=>Z[i].word));return;}
+  nodes++;if(sel.length===5){if(options.visit)options.visit(B.hues,sel.map(i=>Z[i].word),edgeHistory,tally);leaves++;if(full.length<10)full.push(sel.map(i=>Z[i].word));return;}
   for(let i=start;i<=Z.length-(5-sel.length);i++){const z=Z[i],d=cut(di,z.di);if(!d)continue;
-    const n=tally.slice();for(const c of z.word)n[Number(c)]++;if(n.some(v=>v>15))continue;
-    function joins(j,dd){if(j===sel.length){choose([...sel,i],i+1,dd,n);return;}
-      for(const [c,d] of simple(edges[i][sel[j]],dd)){n[c]++;if(n[c]<=15)joins(j+1,d);n[c]--;}
+    const n=tally.slice();for(const c of z.word)n[Number(c)]++;if(n.some(v=>v>cap))continue;const incoming=[];
+    function joins(j,dd){if(j===sel.length){edgeHistory.push(incoming.slice());choose([...sel,i],i+1,dd,n);edgeHistory.pop();return;}
+      for(const [c,d] of simple(edges[i][sel[j]],dd)){n[c]++;if(n[c]<=cap){incoming.push(c);joins(j+1,d);incoming.pop();}n[c]--;}
     }
     joins(0,d);
   }
