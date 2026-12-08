@@ -1,0 +1,92 @@
+name: Check adaptive paths and exact horizon multiplicities at uncountable cofinality
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-path-game-cofinality.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7e84803d17ba82542e212348cf86702442d93f33
+          path: sources
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/research/degree-pruning-spectrum
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
+          path: foundation
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean
+            /research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile all five source files without the ordinal partition-relation donor
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          test "$(git -C sources rev-parse HEAD)" = "7e84803d17ba82542e212348cf86702442d93f33"
+          git -C sources rev-parse HEAD >receipt/source-commit
+          echo "ac040d710c06088aca8667c5c89e3394cbb455772e3518ab043dc4c6bdcaed80  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/DegreePruning.lean" | sha256sum -c -
+          cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/DegreePruning.lean" "formal/DegreePruning.lean"
+          echo "acef8b5a8278a38f21d780db6d84aea465b62f6a98d869ab045043a00902e976  foundation/research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean" | sha256sum -c -
+          cp "foundation/research/lefttosolve/erdos-601/verified-ordinal-families/Ray.lean" "formal/Ray.lean"
+          echo "e15eaf287a9a6184fdf1e86324ebb3f3da469c3a30ee89e87da079ed9a1970c8  foundation/research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean" | sha256sum -c -
+          cp "foundation/research/lefttosolve/erdos-601/verified-ordinal-families/FiniteNeighbors.lean" "formal/FiniteNeighbors.lean"
+          echo "5a0b0144404bc69b708c2aa3b287311aa5d46d8bb4d3590a1f118cb2f009eef8  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/AdaptivePathGameCore.lean" | sha256sum -c -
+          cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/AdaptivePathGameCore.lean" "formal/AdaptivePathGameCore.lean"
+          echo "ff544f812a2ef8ee5b4ed0055143e032349fcaf2ee5ca5fbc328ba586f62ffe5  sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/FiniteHorizonMultiplicity.lean" | sha256sum -c -
+          cp "sources/research/math-fleet/workers/w852/research/degree-pruning-spectrum/FiniteHorizonMultiplicity.lean" "formal/FiniteHorizonMultiplicity.lean"
+          install=foundation/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $install" | sha256sum -c -
+          bash "$install" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean --version | tee ../receipt/lean-version
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../receipt/lean-version
+          lake exe cache get Mathlib >../receipt/cache.log 2>&1 || { tail -50 ../receipt/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          compiler="$(elan which lean)"
+          for mod in DegreePruning Ray FiniteNeighbors AdaptivePathGameCore FiniteHorizonMultiplicity; do
+            printf 'lean -j1 -DElab.async=false -o %s.olean %s.lean\n' "$mod" "$mod" | tee -a ../receipt/commands.txt
+            "$compiler" -j1 -DElab.async=false -o "$mod.olean" "$mod.lean" 2>&1 | tee "../receipt/$mod.log"
+            test -s "$mod.olean"
+          done
+          python3 -I - <<'PY'
+          from pathlib import Path
+          import re
+          allowed={"propext","Classical.choice","Quot.sound"}
+          root=Path("../receipt")
+          audited=0
+          for log in root.glob("*.log"):
+              if log.name=="cache.log": continue
+              s=log.read_text()
+              assert "sorryAx" not in s and "error:" not in s,log
+              for names in re.findall(r"depends on axioms: \[([^\]]*)\]",s):
+                  assert set(map(str.strip,names.split(",")))<=allowed,(log,names)
+                  audited+=1
+          s=(root/"FiniteHorizonMultiplicity.log").read_text()
+          for name in ["exact_horizon_fibers_of_uncountable_cofinality","rayless_horizon_fibers_of_uncountable_cofinality","arbitrarily_large_exact_horizon_fibers","rayless_forces_large_exact_horizon_fibers"]:
+              assert "'DegreePruning."+name+"' depends on axioms:" in s,name
+          print("five source files compiled; four target declarations axiom-audited",audited)
+          PY
+          echo 0 >../receipt/exit-status
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: path-horizon-cofinality-exact
+          path: receipt/

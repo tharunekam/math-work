@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 140
     env:
-      PROOF_SHA: a5ced848c306c1888c4d1b2028d0e65710a8ceb4
+      PROOF_SHA: 7e84803d17ba82542e212348cf86702442d93f33
       EVIDENCE_SHA: e017b9e8e1f9a572152211cdf0bcbf835708f9dd
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -143,14 +143,15 @@ jobs:
           cp "$new/HereditaryPruningSpectrum.lean" stage/
           test "$(git hash-object "$new/LocalPruningPersistence.lean")" = "1da9db90fb67fed5bbe9f66e99b6afc37c9b6106"
           cp "$new/LocalPruningPersistence.lean" stage/
-          test "$(git hash-object "$new/AdaptivePathGame.lean")" = "fd879fe76955fdcce8efb0a5ef05034a223a6161"
-          cp "$new/AdaptivePathGame.lean" stage/
+          test "$(git hash-object "$new/AdaptivePathGame.lean")" = "8b84c605b0b2489c3f9a907f3f1034bf00d95ed3"
+          test "$(git hash-object "$new/AdaptivePathGameCore.lean")" = "d18e6be56ca9b68496376297e8782cca4adfad6f"
+          cp "$new/AdaptivePathGameCore.lean" "$new/AdaptivePathGame.lean" stage/
           test "$(git hash-object "$new/PruningRealization.lean")" = "40a2b74e4c65478d963b4c71e1b9873aedb47cb1"
           cp "$new/PruningRealization.lean" stage/
           test "$(git hash-object "$new/FirstLimitPathGame.lean")" = "f284f26479e68b1c48dc708410c170cd355d75bf"
           cp "$new/FirstLimitPathGame.lean" stage/
           test "$(git hash-object stage/FiniteNeighbors.lean)" = "1201a49be303becbc45bb9cf0335b1d42ba294d9"
-          test "$(git hash-object "$new/FiniteHorizonMultiplicity.lean")" = "4550c3743a50fac59025db96168ada4ae83518e3"
+          test "$(git hash-object "$new/FiniteHorizonMultiplicity.lean")" = "ad057fbeca062c921adc9cceb556dd12fa221431"
           cp "$new/FiniteHorizonMultiplicity.lean" stage/
           python3 -I -u evidence/"$SOURCE"/check.py PrincipalSeparatorObstruction HereditaryPruningSpectrum LocalPruningPersistence AdaptivePathGame FirstLimitPathGame FiniteHorizonMultiplicity
       - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
