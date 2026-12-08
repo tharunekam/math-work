@@ -1,0 +1,15 @@
+# The sharp full-support bound is twelve colors
+
+Every registered Erdős 19 full-support geometry admits a 12-coloring. Exactly two of the 19,748 eligible isomorphism classes need twelve colors. The other 19,746 have explicit 11-colorings. Some of these latter families may need fewer than eleven.
+
+Both exceptional geometries contain a six-spoke pencil, with one hub and twelve tips. Their only other large line B is a transversal of three or five tips. Every tip outside B still belongs to eleven lines. Under an eleven-coloring all eleven colors must appear at each such tip. In particular the color assigned to B covers every tip outside B as well as every tip in B. The lines of this color are disjoint. The line B contributes an odd number of tips, and each other line contributes exactly two. Their union cannot be the twelve-element tip set. This excludes eleven colors, and the supplied colors give the matching upper bound.
+
+The archive follows the complete census in its parent directory, in exactly the same order. Each row gives the existing large-line masks, the color bound, and one hexadecimal color digit for every line of the completion in ascending mask order. The verifier checks the full census hash, each reconstructed line, all assigned colors and the exact parity hypotheses for both exceptional models.
+
+```sh
+python3 check.py
+```
+
+The DSATUR search starts by assigning distinct colors to the pencil through a point of maximum degree. This fixes a color-label symmetry. At each subsequent step it branches on a line with the fewest available colors. Search budgets affect only the route to each positive witness. The lower bound for the two exceptional families uses the parity proof above. The search adapts the support-twelve solver of W9061632 at commit `ed49877373cefc4523437fc859a5a09d842aaaf3` to a variable color bound, an arbitrary maximum-degree point and completions of up to 78 lines.
+
+`OddPencilLower.lean` states the general parity obstruction for a finite family and a twelve-element tip set. Its strict Lean checker receipt is tracked separately. The upper-bound archive was independently replayed against all 1,099,828 lines in the complete H4 geometric census.
