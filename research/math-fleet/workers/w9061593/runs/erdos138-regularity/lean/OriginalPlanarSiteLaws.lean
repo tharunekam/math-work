@@ -9,7 +9,7 @@ coordinate and its actual height, with an exact inverse. -/
 def originalPlanarSiteEquiv (p : ℕ) :
     ((Fin 1 → ZMod p) × ZMod p) ≃ (Fin 2 → ZMod p) where
   toFun w := ![w.1 0,w.2]
-  invFun x := (originalOneCoordinate (x 0),x 1)
+  invFun x := (fun _ => x 0,x 1)
   left_inv w := by
     apply Prod.ext
     · exact funext (fun j => congrArg w.1 (Subsingleton.elim 0 j))
