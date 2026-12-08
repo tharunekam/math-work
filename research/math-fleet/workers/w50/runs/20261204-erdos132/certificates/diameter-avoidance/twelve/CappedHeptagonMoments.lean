@@ -63,7 +63,8 @@ theorem hept_equal_moments {A : Finset Plane} {x : Nat → Plane} {R : Nat → �
       sqDist (site i) (site j) = heptValue R (heptTag i j) := by
     obtain ⟨tag,short⟩ := heptUpperTable i j ij
     have ne : heptTag i j ≠ 3 := by omega
-    simpa only [heptValue,if_neg ne,tag,site] using core i j ij
+    rw [heptValue,if_neg ne,tag]
+    exact core i j ij
   have entry (i j : Fin 7) : sqDist (site i) (site j) = heptValue R (heptTag i j) := by
     rcases lt_trichotomy i j with lt | rfl | gt
     · exact above i j lt

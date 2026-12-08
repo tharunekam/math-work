@@ -49,7 +49,6 @@ theorem degree_lt {m : Modulus} {v : V} (h : Closed m v) :
       exact natDegree_X_add_C _
     have low : (poly ⟨a,0,0,0⟩).natDegree≤0 := by
       simp [poly]
-      <;> compute_degree
     rw [high]
     omega
   | quadratic p q =>
@@ -60,7 +59,7 @@ theorem degree_lt {m : Modulus} {v : V} (h : Closed m v) :
       exact degree_add_linear (show (X^2 : ℚ[X]).natDegree = 2 by simp) _ (by decide)
     have low : (poly ⟨a,b,0,0⟩).natDegree≤1 := by
       simp [poly]
-      <;> compute_degree
+      compute_degree
     rw [high]
     omega
   | cubic p q r =>
@@ -72,7 +71,7 @@ theorem degree_lt {m : Modulus} {v : V} (h : Closed m v) :
       exact degree_add_term (show (X^3 : ℚ[X]).natDegree = 3 by simp) _ (by decide)
     have low : (poly ⟨a,b,c,0⟩).natDegree≤2 := by
       simp [poly]
-      <;> compute_degree
+      compute_degree
     rw [high]
     omega
   | quartic p q r s =>
@@ -83,7 +82,7 @@ theorem degree_lt {m : Modulus} {v : V} (h : Closed m v) :
       exact degree_add_term (show (X^4 : ℚ[X]).natDegree = 4 by simp) _ (by decide)
     have low : (poly ⟨a,b,c,d⟩).natDegree≤3 := by
       simp [poly]
-      <;> compute_degree
+      compute_degree
     rw [high]
     omega
 

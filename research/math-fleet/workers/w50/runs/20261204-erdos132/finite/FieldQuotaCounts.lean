@@ -11,18 +11,22 @@ theorem four_counts_le_length (xs : List Nat) :
   | cons a xs ih =>
     by_cases h0 : a=0
     · subst a
-      simp [List.count_cons] <;> omega
+      simp
+      omega
     by_cases h1 : a=1
     · subst a
-      simp [List.count_cons] <;> omega
+      simp
+      omega
     by_cases h2 : a=2
     · subst a
-      simp [List.count_cons] <;> omega
+      simp
+      omega
     by_cases h3 : a=3
     · subst a
-      simp [List.count_cons] <;> omega
-    simp [List.count_cons,h0,h1,h2,h3,Ne.symm h0,Ne.symm h1,Ne.symm h2,Ne.symm h3]
-    <;> omega
+      simp
+      omega
+    simp [h0,h1,h2,h3]
+    omega
 
 theorem admissible_of_edge_counts (r : Root) (stars outside : List Nat)
     (diameter : observed r stars 4≤7)
@@ -58,15 +62,15 @@ theorem impossible_from_edge_counts (sites : Finset Erdos132.PlanarGram.Plane)
     (diameter : observed r (selectedWords sites word g.stars) 4≤7)
     (old : ∀ c<4, 12≤observed r (selectedWords sites word g.stars) c+outside.count c)
     (budget : outside.length≤sites.card*(sites.card-1)/2) : False := by
-  apply impossible_diameter sites word atAnchor A B C pos ab ac bc spokes bound checked group covers
-    _ count
-  · apply word_injective sites word A B C noncol
+  have injective : Set.InjOn word (sites : Set Erdos132.PlanarGram.Plane) := by
+    apply word_injective sites word A B C noncol
     intro p hp q hq eq
     obtain ⟨pa,pb,pc⟩ := spokes p hp
     obtain ⟨qa,qb,qc⟩ := spokes q hq
     rw [eq] at pa pb pc
     exact ⟨pa.trans qa.symm,pb.trans qb.symm,pc.trans qc.symm⟩
-  · exact admissible_of_edge_counts r _ outside diameter old (by simpa only [count] using budget)
+  exact impossible_diameter sites word atAnchor A B C pos ab ac bc spokes bound checked group covers
+    injective count (admissible_of_edge_counts r _ outside diameter old (by simpa only [count] using budget))
 
 end Erdos132.FieldQuota
 

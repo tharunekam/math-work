@@ -27,7 +27,7 @@ theorem hex_center_radius {x : Nat → Plane} {R : Nat → ℝ}
   have nv : i.val ≠ 0 := fun h => hi (Fin.ext h)
   have lt : (0 : Fin 7) < i := Nat.pos_of_ne_zero nv
   have distEq := core 0 i lt
-  simpa only [hexUnitAtCenter i hi] using distEq
+  simpa only [Fin.val_zero,hexUnitAtCenter i hi] using distEq
 
 theorem hex_exterior_ne_center {A : Finset Plane} {x : Nat → Plane} {p : Plane}
     (hp : p ∈ A \ physicalCore 7 x) : p ≠ x 0 := by
@@ -89,7 +89,12 @@ theorem hex_excludes_of_unit_spoke {A : Finset Plane} {x : Nat → Plane} {R : N
     have hit : dist p (site (mate p)) = R 0 := by
       simpa only [site,mate,dif_pos hp] using (spoke p hp).choose_spec
     exact mem_filter.mpr ⟨mem_offDiag.mpr ⟨inside,ctx.inSet (memSite (mate p)),
-      fun eq => away (eq.symm ▸ memSite (mate p))⟩,hit⟩
+      by
+        change p ≠ site (mate p)
+        intro eq
+        apply away
+        rw [eq]
+        exact memSite (mate p)⟩,hit⟩
   have disj : Disjoint internal arms := by
     apply Finset.disjoint_left.mpr
     intro e he ha
