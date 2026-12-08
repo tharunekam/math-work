@@ -1,0 +1,57 @@
+name: Verify residue rarity capacity and F81 counterexamples
+on:
+  push:
+    branches: [evidence/w50-integral-profile-20261206]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ResidueCapacity.lean'
+      - '.github/workflows/w50-residue-capacity.yml'
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Reproduce witness and verify capacity
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          packet="$PWD/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir results
+          git -C evidence rev-parse HEAD | tee results/worker-head.txt
+          sha256sum "$packet/incidence/ResidueCapacity.lean" "$packet/checks/seven_subgroup_witness.js" "$packet/checks/seven_subgroups.py" | tee results/source-sha256.txt
+          node "$packet/checks/seven_subgroup_witness.js" | tee results/witness.jsonl
+          python "$packet/checks/seven_subgroups.py" 8 10 16 20 > results/subgroups.jsonl
+          diff -u "$packet/checks/seven_subgroups.jsonl" results/subgroups.jsonl
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          cp "$packet/incidence/ResidueCapacity.lean" .
+          lean -j1 -o ResidueCapacity.olean ResidueCapacity.lean 2>&1 | tee ../results/ResidueCapacity.log
+          python "$packet/checks/audit_lean_log.py" ResidueCapacity.lean ../results/ResidueCapacity.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-residue-capacity
+          path: results
