@@ -54,7 +54,7 @@ function jointSix(chart){
     allAtoms.push({polynomial:pack(P),sites:points.map(({x,y,d})=>({x,y,d}))});
   }
   for(const atom of rootAtoms(ring,rows.map(r=>r.p)))visit(atom);
-  const end=extendRootAtoms({h,k,miss,pinnedCount:6,a:allAtoms},ring);
+  const end=extendRootAtoms({h,k,miss,pinnedCount:6,orderCap:16-4*exceptionalAxes.length,a:allAtoms},ring);
   return {h,k,miss,offPolynomials:off.polynomials.length,offRecords,axialRecords,atoms:allAtoms.length,terminal:end.length,
     classes:end.reduce((a,v)=>(a[v.maximum]=(a[v.maximum]||0)+1,a),{}),maximum:Math.max(7+generic.length,...end.map(r=>r.maximum)),
     ...(generic.length?{genericSites:generic.length}:{}),
