@@ -1,0 +1,89 @@
+name: Check the five unitary exclusions and the successor parity theorem
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/swarm-unitary-parity.yml
+      - lemmas/FiveSuccessorExclusions.lean
+      - lemmas/ModThreeRigidity.lean
+      - lemmas/ModThreeComponents.lean
+      - lemmas/SuccessorParity.lean
+      - verification/erdos1052/successor-parity/UnitarySuccessorParity.lean
+      - verification/erdos1052/successor-parity/BinaryReservation.lean
+      - verification/erdos1052/successor-parity/replay-unitary.py
+permissions:
+  contents: read
+concurrency:
+  group: swarm-unitary-parity
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 100
+    env:
+      CLEAN_CASE: unitary
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            lemmas
+            verification/erdos1052/successor-parity
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 69023e111cd1c1d849f9a9a0682a599400293085
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w852/publication/clean-stock-windows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Restore the exact Lean and Mathlib releases
+        shell: python {0}
+        run: |
+          from pathlib import Path
+          import json, runpy
+          area = Path('harness/research/math-fleet/workers/w852/publication/clean-stock-windows')
+          contract = {
+              'formal': '9097e2f90e66d2f6244209cb1c07f7120d17ec53',
+              'mathlib': '0df444a360eaa60ab8c11dca51a86af692955474',
+              'kernel': '819816b2e0a3bf405af45ae5c7af2491d8f5bee6',
+          }
+          (area / 'unitary.json').write_text(json.dumps(contract),encoding='utf-8')
+          runpy.run_path(str(area / 'prepare.py'))['prepare_formal']()
+      - name: Compile both unitary theorems and run independent kernel checks
+        working-directory: formal
+        run: |
+          $env:PATH = "$env:CLEAN_LEAN_BIN;$env:PATH"
+          $work = Join-Path $env:GITHUB_WORKSPACE evidence
+          $script = Join-Path $work 'verification/erdos1052/successor-parity/replay-unitary.py'
+          $out = Join-Path $env:GITHUB_WORKSPACE replay
+          & (Join-Path $env:CLEAN_LEAN_BIN lake.exe) env python -X utf8 -I $script --work $work --output $out
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: successor-parity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            result/
+            replay/verification.json
+          if-no-files-found: warn
