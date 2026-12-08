@@ -8,7 +8,7 @@ open scoped BigOperators
 /-- Some translated copy of any fixed finite list of shifts retains the
 full ambient density of the actual marked set, counting original marks. -/
 theorem original_translate_retains_density {G J : Type*}
-    [AddCommGroup G] [Fintype G] [Fintype J] (A : Finset G) (offset : J → G)
+    [AddCommGroup G] [Fintype G] [DecidableEq G] [Fintype J] (A : Finset G) (offset : J → G)
     {d : ℝ} (mass : d*(Fintype.card G : ℝ) ≤ A.card) :
     ∃ a : G, d*(Fintype.card J : ℝ) ≤
       ((univ.filter (fun j : J => a+offset j ∈ A)).card : ℝ) := by

@@ -2,6 +2,17 @@ import Mathlib
 
 namespace E138Regularity.Higher
 
+private theorem support_of_cast_equality {r K : ℕ} {y : ℤ} (eq : (r : ℤ) = y) :
+    (r < K ↔ 0 ≤ y ∧ y < (K : ℤ)) ∧ (r < K → (r : ℤ) = y) := by
+  subst y
+  constructor
+  · constructor
+    · intro h
+      exact ⟨by positivity, by exact_mod_cast h⟩
+    · intro h
+      exact_mod_cast h.2
+  · exact fun _ => rfl
+
 /-- A cyclic progression whose full drift is no larger than the gap
 outside [0,K) has a single ordinary lift on *all* its supported sites.
 This chooses the lift once for the whole progression, including zeros. -/
@@ -26,8 +37,9 @@ theorem single_lift_on_original_support {p K L q:ℕ} (a:Fin p)
     · have rem:x%p=x-p:=by
         rw [Nat.mod_eq_sub_mod high,Nat.mod_eq_of_lt (by omega)]
       have zz:((x%p:ℕ):ℤ)=(x:ℤ)-(p:ℤ):=by rw [rem,Nat.cast_sub high]
-      change (x%p<K ↔ _) ∧ (x%p<K → _)
-      constructor <;> omega
+      apply support_of_cast_equality (r := x%p)
+      rw [zz, xx]
+      ring
     · have rem:x%p=x:=Nat.mod_eq_of_lt (by omega)
       have above:K≤x:=by dsimp [x];omega
       change (x%p<K ↔ _) ∧ (x%p<K → _)
@@ -37,8 +49,8 @@ theorem single_lift_on_original_support {p K L q:ℕ} (a:Fin p)
     dsimp only
     have below:a.val+j.val*q<p:=lt_of_not_ge (fun h=>crosses ⟨j,h⟩)
     rw [Nat.mod_eq_of_lt below]
-    simp only [Nat.cast_add,Nat.cast_mul]
-    constructor <;> omega
+    apply support_of_cast_equality
+    simp only [Nat.cast_add, Nat.cast_mul]
 
 /-- With the same lift choice, a new-host zero-extended signal is
 literally the original signal restricted to one ordinary index interval. -/
