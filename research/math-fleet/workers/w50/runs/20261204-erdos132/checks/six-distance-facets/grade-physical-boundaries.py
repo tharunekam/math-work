@@ -14,6 +14,12 @@ def blob(raw):
     return sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
 def git(where, *args):
     return subprocess.check_output(["git","-C",str(where),*args],text=True).strip()
+def committed(path):
+    expected = git(path.parent,"rev-parse","HEAD:./"+path.name)
+    raw = subprocess.check_output(["git","-C",str(path.parent),"cat-file","blob",expected])
+    assert blob(raw)==expected,(path,expected)
+    return expected,raw
+
 formal = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
 mathlib = "0df444a360eaa60ab8c11dca51a86af692955474"
 assert git(project,"rev-parse","HEAD") == formal
@@ -51,7 +57,7 @@ if len(sys.argv)>5:
         if attempt["exit_status"]:continue
         d = cached/name
         raw = (d/"RegularDeletion.lean").read_bytes()
-        assert raw in [s.read_bytes() for s in regular_sources]
+        assert raw in [committed(s)[1] for s in regular_sources]
         assert digest(raw)==attempt["source_sha256"]
         assert digest((d/"RegularDeletion.olean").read_bytes())==attempt["olean_sha256"]
         for f in d.glob("RegularDeletion.*"):
@@ -60,16 +66,24 @@ if len(sys.argv)>5:
         roots["SixteenFromFifteen"]=packet/"SixteenFromFifteen.lean"
         break
 
+if "RegularEndpointBoundary" not in roots:
+    roots["RegularDeletion"]=packet/"RegularDeletion.lean"
+    roots["RegularEndpointBoundary"]=packet/"RegularEndpointBoundary.lean"
+    roots["SixteenFromFifteen"]=packet/"SixteenFromFifteen.lean"
+roots["RegularOrbitFibre"]=packet/"RegularOrbitFibre.lean"
+roots["FourteenLatticeCensus"]=run/"finite"/"FourteenLatticeCensus.lean"
+roots["PhysicalAxialRarity"]=packet/"PhysicalAxialRarity.lean"
+
 env = dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[work,project/".lake/build/lib/lean",
     *sorted((project/".lake/packages").glob("*/.lake/build/lib/lean"))])))
 records = {"lean":version,"formal":formal,"mathlib":mathlib,"worker_head":git(packet,"rev-parse","HEAD"),
            "canonical_blob":source_digest,"canonical_artifact":16146042474,"modules":{}}
-okay = {"OMAStatements.S_erdos_132","RegularDeletion"}
+okay = {"OMAStatements.S_erdos_132"}
+if "RegularDeletion" not in roots:
+    okay.add("RegularDeletion")
 approved = {"propext","Classical.choice","Quot.sound"}
 for name, path in roots.items():
-    raw = path.read_bytes()
-    expected = git(path.parent,"rev-parse","HEAD:./"+path.name)
-    assert blob(raw)==expected,(name,expected)
+    expected,raw = committed(path)
     contents = raw.decode()
     local = [part for line in contents.splitlines() if line.startswith("import ")
              for part in line.split()[1:] if part in roots]
