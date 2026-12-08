@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import time
 from split_segment import split_segment
+from public_modules import public_source
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -20,12 +21,13 @@ def run():
     parser.add_argument('--lean',type=Path,required=True)
     parser.add_argument('--base-modules',type=Path,required=True)
     parser.add_argument('--start',type=int,nargs='*')
+    parser.add_argument('--public-modules',action='store_true')
     args=parser.parse_args()
     src=args.generated.resolve()
     root=Path(__file__).resolve().parent
     build=args.build.resolve()
     build.mkdir(parents=True,exist_ok=True)
-    receipt_dir=root/'receipts'
+    receipt_dir=root/('public-receipts' if args.public_modules else 'receipts')
     receipt_dir.mkdir(exist_ok=True)
     env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[build,args.base_modules.resolve()])))
     records=json.loads((src/'segments.json').read_text())
@@ -39,16 +41,30 @@ def run():
         dest=build/(name+'.lean')
         out=build/(name+'.olean')
         evidence=build/(name+'.json')
-        source_sha=digest(path)
+        source=path.read_text()
+        if args.public_modules:
+            source=public_source(source)
+        source_sha=hashlib.sha256(source.encode()).hexdigest()
+        imports=re.findall(r'^(?:public )?import ([.\w]+)',source,re.M)
+        deps={}
+        for dep in imports:
+            ident=build/(dep+'.json')
+            if ident.exists():
+                deps[dep]=json.loads(ident.read_text()).get('identity')
+            else:
+                external=args.base_modules.resolve()/(dep.replace('.','/')+'.olean')
+                if external.exists():
+                    deps[dep]=digest(external)
+        identity=hashlib.sha256(json.dumps([source_sha,deps,version],sort_keys=True).encode()).hexdigest()
         if out.exists() and evidence.exists():
             prior=json.loads(evidence.read_text())
-            if prior['source_sha256']==source_sha and prior['lean']==version:
+            if prior.get('identity')==identity and prior['olean_sha256']==digest(out):
                 return prior
-        shutil.copyfile(path,dest)
+        dest.write_text(source)
         cmd=[str(args.lean),'-j1','-M800','-DwarningAsError=true','-o',out.name,dest.name]
         before=time.monotonic()
         proc=subprocess.run(cmd,cwd=build,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-        entry=dict(module=name,source_sha256=source_sha,lean=version,command=cmd,
+        entry=dict(module=name,source_sha256=source_sha,identity=identity,imports=deps,lean=version,command=cmd,
                    seconds=round(time.monotonic()-before,3),exit_code=proc.returncode,stdout=proc.stdout)
         if proc.returncode:
             print(json.dumps(entry),flush=True)
@@ -56,6 +72,7 @@ def run():
         for axioms in re.findall(r'depends on axioms: \[([^\]]*)\]',proc.stdout):
             if set(axioms.split(', '))-{'propext','Classical.choice','Quot.sound'}:
                 raise ValueError(axioms)
+        entry['olean_sha256']=digest(out)
         evidence.write_text(json.dumps(entry)+'\n')
         return entry
     prereqs=[(n,root) for n in ['SegmentSieveCore','DivisorPages','CertifiedRange']]
