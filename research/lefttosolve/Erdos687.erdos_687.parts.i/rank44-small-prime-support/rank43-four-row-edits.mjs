@@ -57,8 +57,7 @@ function exactSearch(holes, options, initialBudget = 5) {
   return {nodes, found};
 }
 
-function checkOffset(base, offset, from = 0, through = Infinity) {
-  const width = 308;
+function checkOffset(base, offset, from = 0, through = Infinity, width = 308) {
   const primes = primeList(width - 1);
   const positions = Array.from({length:width}, (_, index) => offset + index);
   const owners = positions.map(position => base.reduce((mask, [p, r], row) => {
@@ -114,3 +113,13 @@ for (const packet of cert.reversed_parity.sets) {
   assert.deepEqual(exactSearch(holes,optionsForHoles(holes,primeList(307)),11),
     {nodes:packet.negative_eleven_nodes, found:false});
 }
+
+const frontier = cert.sharp_frontier;
+const sharp = [-1,0,1].map(offset=>checkOffset(base,offset,0,Infinity,306));
+assert.deepEqual(sharp,frontier.actual);
+assert.equal(sharp.reduce((v,r)=>v+r.nodes,0),frontier.total_nodes);
+const entireOldInterior = Array.from({length:305},(_,i)=>i).filter(h=>reversed.every(([p,r])=>h%p!==r));
+assert.equal(entireOldInterior.length,frontier.opposite_core_holes);
+assert.deepEqual(exactSearch(entireOldInterior,optionsForHoles(entireOldInterior,primeList(307)),11),
+  {nodes:frontier.opposite_core_lower_nodes,found:false});
+assert(entireOldInterior.every(h=>cert.reversed_parity.sets[0].twelve_row_witness.some(([p,r])=>mod(h,p)===r)));
