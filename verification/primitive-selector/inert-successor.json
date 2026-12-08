@@ -1,0 +1,107 @@
+{
+  "repository": "tharunekam/math-work",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "/tmp/clean",
+  "environment": [
+    "export LEAN_PATH=.",
+    "export PATH=\"$PWD/lean/bin:$PATH\""
+  ],
+  "published_dependency": {
+    "module": "lemmas.PrimitiveFermat",
+    "source_commit": "5e57c1ae6606f2699542fb6f41c7124b08ab89f8"
+  },
+  "modules": [
+    {
+      "module": "lemmas.PrimitiveInertFactor",
+      "source": {
+        "commit": "9c6285892e01c7deebac7833e43b8c159d883ad6",
+        "path": "lemmas/PrimitiveInertFactor.lean",
+        "git_blob": "7a88e20daf789651d72af35cda9303d1e4f49648",
+        "sha256": "1778b88d60454023aeb17026cf6edf3424d02c1e08a86f37740f9270a7ff1755"
+      },
+      "commands": [
+        {
+          "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveInertFactor.olean lemmas/PrimitiveInertFactor.lean",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        },
+        {
+          "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveInertFactor",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        }
+      ],
+      "object_sha256": "f72810a3feced4c287f1f5c03aba92f6aa6ac85ddb5653e5ef63a7eac4010b8c",
+      "imported_axiom_audit": {
+        "PrimitiveSelector.existsOddInertFactor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "PrimitiveSelector.fiveSum_hasOddInertFactor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertSuccessor",
+      "source": {
+        "commit": "7e64d77645ebd44f9e24acd55af02a5bc68cb89d",
+        "path": "lemmas/PrimitiveInertSuccessor.lean",
+        "git_blob": "e644d2c0a6a1c01f4bfcb877c860446902215b16",
+        "sha256": "51b342c47a27d18bedb1c0064484abcfc8de1a9840f7430d1f26c117c74279ff"
+      },
+      "commands": [
+        {
+          "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveInertSuccessor.olean lemmas/PrimitiveInertSuccessor.lean",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        },
+        {
+          "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveInertSuccessor",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        }
+      ],
+      "object_sha256": "04e0079aa334a561646711406ed5be9b0820790b4a5368468440a4c948798b33",
+      "imported_axiom_audit": {
+        "PrimitiveSelector.existsInertSuccessor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "module": "lemmas.PrimitiveInertGrowth",
+      "source": {
+        "commit": "2932d3df5085d4abf01fa1bfaa137006e02c7763",
+        "path": "lemmas/PrimitiveInertGrowth.lean",
+        "git_blob": "34020dc12133466927462e7ed27af24e481e7128",
+        "sha256": "01985b54b1402cd2ddf4b23c9631acab28087e21b3c0a7c2005b85bd3ad1de36"
+      },
+      "commands": [
+        {
+          "command": "lean -j1 -M 700 -DwarningAsError=true -o lemmas/PrimitiveInertGrowth.olean lemmas/PrimitiveInertGrowth.lean",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        },
+        {
+          "command": "LEAN_PATH=. leanchecker lemmas.PrimitiveInertGrowth",
+          "exit_status": 0,
+          "combined_stdout_stderr": ""
+        }
+      ],
+      "object_sha256": "c2bedccbde27434b0557b7973eb63f105ecbf96fca5ab9aebf5cf4ac4af28924",
+      "imported_axiom_audit": {
+        "PrimitiveSelector.existsGrowingInertSuccessor": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ]
+}
