@@ -36,6 +36,8 @@ jobs:
           cmp smooth-eleven.json "$RUNNER_TEMP/smooth-eleven.json"
           node verify-dyadic-eleven.js > "$RUNNER_TEMP/dyadic-eleven.json"
           cmp dyadic-eleven.json "$RUNNER_TEMP/dyadic-eleven.json"
+          node verify-binary-extension.js > "$RUNNER_TEMP/binary-extension.json"
+          cmp binary-extension.json "$RUNNER_TEMP/binary-extension.json"
           node verify-binary-compounds.js > "$RUNNER_TEMP/binary-compounds.json"
           cmp binary-compounds.json "$RUNNER_TEMP/binary-compounds.json"
           node verify-dyadic-smith.js > "$RUNNER_TEMP/dyadic-smith.json"
