@@ -68,13 +68,13 @@ private theorem blocks (k : Fin 31) : RowBlock k.val ∧ AxisBlock k.val := by
   · exact geometry_block_29
   · exact geometry_block_30
 
-theorem all_rows {i j : ℕ} (ib : i<366) (jb : j<184) : AllRow i j := by
+theorem all_rows {i j : ℕ} (ib : i < 366) (jb : j < 184) : AllRow i j := by
   have r := (blocks ⟨i/12,by omega⟩).1 ⟨i%12,by omega⟩ ⟨j,jb⟩
   change AllRow (12*(i/12)+i%12) j at r
   have e : 12*(i/12)+i%12=i := by omega
   rwa [e] at r
 
-theorem all_axes {i j : ℕ} (ib : i<368) (jb : j<368) : AxisOK i j := by
+theorem all_axes {i j : ℕ} (ib : i < 368) (jb : j < 368) : AxisOK i j := by
   have r := (blocks ⟨i/12,by omega⟩).2 ⟨i%12,by omega⟩ ⟨j,jb⟩
   change AxisOK (12*(i/12)+i%12) j at r
   have e : 12*(i/12)+i%12=i := by omega

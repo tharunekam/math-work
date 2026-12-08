@@ -26,7 +26,7 @@ instance tailDec {R : Type*} [CommRing R] [DecidableEq R] (a bx byy : R) (q : �
   | nil => unfold CheckedTail; infer_instance
   | cons e es ih =>
     unfold CheckedTail
-    letI := ih (if e.twice then k+k else k+1) e.x e.y
+    let _ := ih (if e.twice then k+k else k+1) e.x e.y
     infer_instance
 
 theorem chain_sound {R F : Type*} [CommRing R] [Field F] [DecidableEq F]
@@ -62,7 +62,7 @@ theorem survives {R F : Type*} [CommRing R] [Field F] [DecidableEq F] (f : R →
     (chain : CheckedTail a x y q 1 x y steps) :
     ∃ P : (shortCurve (f a) (f b)).Point, q • P=0 ∧ P≠0 := by
   obtain ⟨P,base,nonzero⟩ := start_point (a:=f a) (b:=f b) (x:=f x) (y:=f y) (w:=f w)
-    (by simpa using congrArg f eqn) (by simpa using congrArg f unit)
+    (by simpa using congrArg f eqn) (by simpa only [map_mul, map_one, hom_two] using congrArg f unit)
   exact ⟨P,chain_sound f base (k:=1) (by simpa only [one_nsmul] using base) chain,nonzero⟩
 
 #print axioms chain_sound

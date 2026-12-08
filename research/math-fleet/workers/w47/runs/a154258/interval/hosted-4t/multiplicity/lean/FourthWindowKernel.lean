@@ -18,7 +18,7 @@ theorem fibPair_eq (i : ℕ) : fibPair i = (Nat.fib i,Nat.fib (i+1)) := by
     rw [Nat.fib_add_two]
 
 def RepresentsWith (n p : ℕ) : Prop :=
-  p.Prime ∧ Odd p ∧ ∃ i j : ℕ, 1<i ∧ 1<j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧
+  p.Prime ∧ Odd p ∧ ∃ i j : ℕ, 1 < i ∧ 1 < j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧
     p+Nat.fib i+(Nat.fib j)^2=n
 
 structure Case where
@@ -32,8 +32,8 @@ def Row (c : Case) (i j : ℕ) : Prop :=
   let u := a+b^2
   let p := c.input-u
   let q := c.divisor i j
-  1<i → 1<j → (a%2=1 ∨ b%2=1) → u≤c.input → 2≤p → p%2=1 →
-    p∈c.primes ∨ (1<q ∧ q<p ∧ p%q=0)
+  1 < i → 1 < j → (a%2=1 ∨ b%2=1) → u≤c.input → 2≤p → p%2=1 →
+    p∈c.primes ∨ (1 < q ∧ q < p ∧ p%q=0)
 
 instance (c : Case) (i j : ℕ) : Decidable (Row c i j) := by unfold Row; infer_instance
 
@@ -43,7 +43,7 @@ instance (c : Case) : Decidable (Checked c) := by unfold Checked; infer_instance
 theorem complete {c : Case} (ok : Checked c) (range : c.input≤4000000000000)
     {p : ℕ} (repr : RepresentsWith c.input p) : p∈c.primes := by
   obtain ⟨hp,odd,i,j,hi,hj,par,eq⟩ := repr
-  have ib : i<62 := by
+  have ib : i < 62 := by
     by_contra! bad
     have m := Nat.fib_mono bad
     have endpoint : Nat.fib 62 = 4052739537881 := by
@@ -51,7 +51,7 @@ theorem complete {c : Case} (ok : Checked c) (range : c.input≤4000000000000)
       simpa only [fibPair_eq] using v
     rw [endpoint] at m
     omega
-  have jb : j<32 := by
+  have jb : j < 32 := by
     by_contra! bad
     have up := Nat.fib_mono bad
     have endpoint : Nat.fib 32 = 2178309 := by

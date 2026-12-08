@@ -1098,23 +1098,23 @@ private theorem pair_fib (i : ℕ) : pair i=(Nat.fib i,Nat.fib (i+1)) := by
     change (Nat.fib (i+1),Nat.fib i+Nat.fib (i+1)) = (Nat.fib (i+1),Nat.fib (i+2))
     rw [Nat.fib_add_two]
 
-theorem fib_value {i : ℕ} (hi : i<368) : fibValue i=Nat.fib i := by
+theorem fib_value {i : ℕ} (hi : i < 368) : fibValue i=Nat.fib i := by
   have check : ∀ j : Fin 368, fibValue j.val=(pair j.val).1 := by decide +kernel
   simpa only [pair_fib] using check ⟨i,hi⟩
 
-theorem large_fib : high<Nat.fib 366 := by
-  rw [← fib_value (by decide : 366<368)]
+theorem large_fib : high < Nat.fib 366 := by
+  rw [← fib_value (by decide : 366 < 368)]
   decide +kernel
 
-theorem large_square : high<(Nat.fib 184)^2 := by
-  rw [← fib_value (by decide : 184<368)]
+theorem large_square : high < (Nat.fib 184)^2 := by
+  rw [← fib_value (by decide : 184 < 368)]
   decide +kernel
 
 def RowOK (h code i j : ℕ) : Prop :=
   let p := center+h-(fibValue i+(fibValue j)^2)
-  1<i → 1<j → i<366 → 2<p → p%2=1 →
+  1 < i → 1 < j → i < 366 → 2 < p → p%2=1 →
   owner p=code ∨ p=center ∨
-  (1<Nat.gcd p smallDivisors ∧ Nat.gcd p smallDivisors<p) ∨ ShortProfile.Negative p 2
+  (1 < Nat.gcd p smallDivisors ∧ Nat.gcd p smallDivisors < p) ∨ ShortProfile.Negative p 2
 
 instance (h code i j : ℕ) : Decidable (RowOK h code i j) := by unfold RowOK; infer_instance
 
@@ -1128,7 +1128,7 @@ def AxisValue (d : ℕ) : Prop :=
 instance (d : ℕ) : Decidable (AxisValue d) := by unfold AxisValue; infer_instance
 
 def AxisOK (i j : ℕ) : Prop :=
-  1<i → i<j → AxisValue (fibValue j-fibValue i) ∧ AxisValue ((fibValue j)^2-(fibValue i)^2)
+  1 < i → i < j → AxisValue (fibValue j-fibValue i) ∧ AxisValue ((fibValue j)^2-(fibValue i)^2)
 
 instance (i j : ℕ) : Decidable (AxisOK i j) := by unfold AxisOK; infer_instance
 

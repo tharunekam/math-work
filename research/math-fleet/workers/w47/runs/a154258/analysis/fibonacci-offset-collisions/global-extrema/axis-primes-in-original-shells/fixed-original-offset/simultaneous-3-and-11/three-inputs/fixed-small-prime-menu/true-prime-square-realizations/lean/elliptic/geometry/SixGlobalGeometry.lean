@@ -6,19 +6,19 @@ def Offset (h : ℕ) : Prop := h=3 ∨ h=11 ∨ h=27
 def code (h : ℕ) : ℕ := if h=3 then 1 else if h=11 then 2 else 3
 
 def Original (h p : ℕ) : Prop :=
-  p.Prime ∧ Odd p ∧ ∃ i j : ℕ, 1<i ∧ 1<j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧
+  p.Prime ∧ Odd p ∧ ∃ i j : ℕ, 1 < i ∧ 1 < j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧
     p+Nat.fib i+(Nat.fib j)^2=center+h
 
 theorem assigned {h p : ℕ} (off : Offset h) (rep : Original h p) : owner p=code h := by
   obtain ⟨prime,odd,i,j,hi,hj,_,eq⟩ := rep
   have hh : h≤27 := by rcases off with e|e|e <;> omega
   have up : center+h≤high := by unfold high; omega
-  have ib : i<366 := by
+  have ib : i < 366 := by
     by_contra! bad
     have large := large_fib
     have co : Nat.fib 366≤Nat.fib i := Nat.fib_mono bad
     omega
-  have jb : j<184 := by
+  have jb : j < 184 := by
     by_contra! bad
     have large := large_square
     have co := Nat.pow_le_pow_left (Nat.fib_mono bad) 2
@@ -30,7 +30,7 @@ theorem assigned {h p : ℕ} (off : Offset h) (rep : Original h p) : owner p=cod
     · exact all.2.1
     · exact all.2.2
   have ep : center+h-(fibValue i+(fibValue j)^2)=p := by
-    rw [fib_value (by omega : i<368),fib_value (by omega : j<368)]
+    rw [fib_value (by omega : i < 368),fib_value (by omega : j < 368)]
     omega
   dsimp only [RowOK] at r
   rw [ep] at r
@@ -50,17 +50,17 @@ private theorem sq_gap {x y : ℕ} (xy : x≤y) : y-x≤y^2-x^2 := by
     have prod : (x+(t+1))^2=x^2+(t+1)+(2*x*(t+1)+t*(t+1)) := by ring
     omega
 
-private theorem above_range {d : ℕ} (big : high<d) : AxisValue d := by
+private theorem above_range {d : ℕ} (big : high < d) : AxisValue d := by
   unfold AxisValue
   have h : center≤high := by unfold high; omega
   constructor <;> intros <;> omega
 
 /-- Every original Fibonacci difference, ordinary or squared, is rejected by the classifier
 when placed on either side of the exact center. The two indices have no upper bound. -/
-theorem axis_for_all {i j : ℕ} (hi : 1<i) (ij : i<j) :
+theorem axis_for_all {i j : ℕ} (hi : 1 < i) (ij : i < j) :
     AxisValue (Nat.fib j-Nat.fib i) ∧ AxisValue ((Nat.fib j)^2-(Nat.fib i)^2) := by
-  by_cases jb : j<368
-  · have ib : i<368 := by omega
+  by_cases jb : j < 368
+  · have ib : i < 368 := by omega
     have v := all_axes ib jb hi ij
     simpa only [fib_value ib,fib_value jb] using v
   · let k := j-2
@@ -71,11 +71,11 @@ theorem axis_for_all {i j : ℕ} (hi : 1<i) (ij : i<j) :
     have small := Nat.fib_mono ki
     have f : Nat.fib j=Nat.fib k+Nat.fib (k+1) := by rw [jk,Nat.fib_add_two]
     have large := large_fib
-    have gap : high<Nat.fib j-Nat.fib i := by omega
+    have gap : high < Nat.fib j-Nat.fib i := by omega
     have square := sq_gap (Nat.fib_mono (Nat.le_of_lt ij))
     exact ⟨above_range gap,above_range (by omega)⟩
 
-def OnAxis (p : ℕ) : Prop := p=center ∨ ∃ i j : ℕ, 1<i ∧ i<j ∧
+def OnAxis (p : ℕ) : Prop := p=center ∨ ∃ i j : ℕ, 1 < i ∧ i < j ∧
   (p=center+(Nat.fib j-Nat.fib i) ∨ p+(Nat.fib j-Nat.fib i)=center ∨
    p=center+((Nat.fib j)^2-(Nat.fib i)^2) ∨ p+((Nat.fib j)^2-(Nat.fib i)^2)=center)
 

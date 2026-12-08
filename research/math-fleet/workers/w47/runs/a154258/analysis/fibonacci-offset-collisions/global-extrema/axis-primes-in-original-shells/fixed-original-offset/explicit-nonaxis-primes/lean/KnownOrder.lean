@@ -18,7 +18,7 @@ theorem prime_of_large_order {n F : ℕ} (hn : 1 < n) (hF : 0 < F)
   by_contra composite
   let l := n.minFac
   have lp : l.Prime := Nat.minFac_prime (ne_of_gt hn)
-  letI : Fact l.Prime := ⟨lp⟩
+  let : Fact l.Prime := ⟨lp⟩
   let f := ZMod.castHom (Nat.minFac_dvd n) (ZMod l)
   have primeFull : (f w)^F = 1 := by
     simpa only [map_pow,map_one] using congrArg f full

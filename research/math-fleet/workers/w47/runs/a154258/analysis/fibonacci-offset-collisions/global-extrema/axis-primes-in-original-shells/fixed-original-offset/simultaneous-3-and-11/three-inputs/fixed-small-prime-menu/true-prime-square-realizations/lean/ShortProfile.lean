@@ -9,7 +9,7 @@ structure Profile where
   hint : ℕ → ℕ
 
 def Factual (r : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Prop :=
-  Odd q.1 ∧ 1<q.2.2.1 ∧ 1<q.2.2.2 ∧
+  Odd q.1 ∧ 1 < q.2.2.1 ∧ 1 < q.2.2.2 ∧
     (Odd (Nat.fib q.2.2.1) ∨ Odd (Nat.fib q.2.2.2)) ∧
     q.1+Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2=r^2+q.2.1
 
@@ -20,7 +20,7 @@ instance (r : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Decidable (Factual r q) := b
 /-- A listed positive falls in the three registered offsets and has
 genuine original Fibonacci shift below the exact finite cutoff. -/
 def InOriginalShortRange (q : ℕ × ℕ × ℕ × ℕ) : Prop :=
-  (q.2.1=3 ∨ q.2.1=11 ∨ q.2.1=27) ∧ Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2<9000
+  (q.2.1=3 ∨ q.2.1=11 ∨ q.2.1=27) ∧ Nat.fib q.2.2.1+(Nat.fib q.2.2.2)^2 < 9000
 
 instance (q : ℕ × ℕ × ℕ × ℕ) : Decidable (InOriginalShortRange q) := by
   unfold InOriginalShortRange
@@ -38,7 +38,7 @@ theorem negative_composite {n w : ℕ} (h : Negative n w) : ¬ n.Prime := by
   intro prime
   rcases h with ⟨lo,hi,zero⟩|⟨bits,unit,failed⟩
   · rcases prime.eq_one_or_self_of_dvd w (Nat.dvd_of_mod_eq_zero zero) with one|self <;> omega
-  · letI : Fact n.Prime := ⟨prime⟩
+  · let : Fact n.Prime := ⟨prime⟩
     exact (power_ne_one (lowBits 512 (n-1)) bits failed) (ZMod.pow_card_sub_one_eq_one unit)
 
 def Row (a : Profile) (h i j : ℕ) : Prop :=
@@ -50,32 +50,32 @@ instance (a : Profile) (h i j : ℕ) : Decidable (Row a h i j) := by unfold Row;
 
 def Checked (a : Profile) : Prop :=
   ∀ h : Fin 28, (h.val = 3 ∨ h.val = 11 ∨ h.val = 27) →
-  ∀ i : Fin 21, ∀ j : Fin 12, 1<i.val → 1<j.val →
+  ∀ i : Fin 21, ∀ j : Fin 12, 1 < i.val → 1 < j.val →
   (Nat.fib i.val+(Nat.fib j.val)^2)%2=1 →
-  Nat.fib i.val+(Nat.fib j.val)^2<9000 → Row a h.val i.val j.val
+  Nat.fib i.val+(Nat.fib j.val)^2 < 9000 → Row a h.val i.val j.val
 
 instance (a : Profile) : Decidable (Checked a) := by unfold Checked; infer_instance
 
-theorem square_composite {r : ℕ} (big : 1<r) : ¬ (r^2).Prime := by
+theorem square_composite {r : ℕ} (big : 1 < r) : ¬ (r^2).Prime := by
   have divides : r ∣ r^2 := ⟨r,by ring⟩
   have small : r < r^2 := by
-    simpa only [pow_two,Nat.mul_one] using Nat.mul_lt_mul_of_pos_left big (show 0<r by omega)
+    simpa only [pow_two,Nat.mul_one] using Nat.mul_lt_mul_of_pos_left big (show 0 < r by omega)
   intro prime
   rcases prime.eq_one_or_self_of_dvd r divides with one|self <;> omega
 
 /-- A certificate covers unbounded indices in the three short-shift fibers. -/
 theorem exact_short_fiber (a : Profile) (verified : Checked a)
-    (rootBig : 1<a.root) (parity : a.root^2%2=1)
-    {h i j n : ℕ} (hh : h=3 ∨ h=11 ∨ h=27) (hi : 1<i) (hj : 1<j)
+    (rootBig : 1 < a.root) (parity : a.root^2%2=1)
+    {h i j n : ℕ} (hh : h=3 ∨ h=11 ∨ h=27) (hi : 1 < i) (hj : 1 < j)
     (prime : n.Prime) (odd : Odd n) (represented : n+Nat.fib i+(Nat.fib j)^2=a.root^2+h)
-    (short : Nat.fib i+(Nat.fib j)^2<9000) : (n,h,i,j) ∈ a.labels := by
+    (short : Nat.fib i+(Nat.fib j)^2 < 9000) : (n,h,i,j) ∈ a.labels := by
   let u := Nat.fib i+(Nat.fib j)^2
   have eq : n+u=a.root^2+h := by dsimp [u]; omega
-  have ib : i<21 := by
+  have ib : i < 21 := by
     by_contra! bad
     have up : 10946≤Nat.fib i := Nat.fib_mono bad
     omega
-  have jb : j<12 := by
+  have jb : j < 12 := by
     by_contra! bad
     have up : 144≤Nat.fib j := Nat.fib_mono bad
     have sq := Nat.pow_le_pow_left up 2

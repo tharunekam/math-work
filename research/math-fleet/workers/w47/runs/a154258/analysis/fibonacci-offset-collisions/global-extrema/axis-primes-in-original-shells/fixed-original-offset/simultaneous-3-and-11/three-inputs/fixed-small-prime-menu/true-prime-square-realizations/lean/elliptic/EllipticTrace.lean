@@ -16,13 +16,26 @@ def ValidAdd {R : Type*} [CommRing R] (a x y u v s w X Y : R) : Prop :=
 instance {R : Type*} [CommRing R] [DecidableEq R] (a x y u v s w X Y : R) :
     Decidable (ValidAdd a x y u v s w X Y) := by unfold ValidAdd; infer_instance
 
+theorem hom_two {R F : Type*} [CommRing R] [Field F] (f : R →+* F) : f (2 : R) = 2 := by
+  calc
+    f (2 : R) = f (1+1) := congrArg f (by norm_num)
+    _ = f 1 + f 1 := map_add f _ _
+    _ = 2 := by norm_num
+
+theorem hom_three {R F : Type*} [CommRing R] [Field F] (f : R →+* F) : f (3 : R) = 3 := by
+  calc
+    f (3 : R) = f (2+1) := congrArg f (by norm_num)
+    _ = f 2 + f 1 := map_add f _ _
+    _ = 3 := by rw [hom_two, map_one]; norm_num
+
 theorem valid_map {R F : Type*} [CommRing R] [Field F] (f : R →+* F)
     {a x y u v s w X Y : R} (h : ValidAdd a x y u v s w X Y) :
     ValidAdd (f a) (f x) (f y) (f u) (f v) (f s) (f w) (f X) (f Y) := by
   obtain ⟨ch,hx,hy⟩ := h
   refine ⟨?_,by simpa using congrArg f hx,by simpa using congrArg f hy⟩
   rcases ch with ⟨xu,yv,unit,sl⟩|⟨unit,sl⟩
-  · exact Or.inl ⟨congrArg f xu,congrArg f yv,by simpa using congrArg f unit,by simpa using congrArg f sl⟩
+  · exact Or.inl ⟨congrArg f xu,congrArg f yv,by simpa only [map_mul, map_one, hom_two] using congrArg f unit,
+      by simpa only [map_mul, map_pow, map_add, hom_two, hom_three] using congrArg f sl⟩
   · exact Or.inr ⟨by simpa using congrArg f unit,by simpa using congrArg f sl⟩
 
 def Encodes {F : Type*} [Field F] (a b x y : F) (P : (shortCurve a b).Point) : Prop :=
@@ -64,7 +77,7 @@ theorem add_sound {F : Type*} [Field F] [DecidableEq F] {a b x y u v s w X Y : F
       refine ⟨fun h => ny h.2,?_⟩
       rw [WeierstrassCurve.Affine.slope_of_Y_ne rfl ny]
       have den' : y-W.negY x y=2*y := by
-        simp [W,shortCurve,WeierstrassCurve.Affine.negY] <;> ring
+        simp [W,shortCurve,WeierstrassCurve.Affine.negY]; ring
       rw [den']
       simpa [W,shortCurve] using ((eq_div_iff den).2 sl).symm
     · have den : x-u≠0 := by intro h; rw [h,zero_mul] at unit; exact zero_ne_one unit
@@ -78,7 +91,7 @@ theorem add_sound {F : Type*} [Field F] [DecidableEq F] {a b x y u v s w X Y : F
   have yy : W.addY x u y (W.slope x u y v)=Y := by
     unfold WeierstrassCurve.Affine.addY WeierstrassCurve.Affine.negY WeierstrassCurve.Affine.negAddY
     rw [xx,g.2,hY]
-    simp [W,shortCurve] <;> ring
+    simp [W,shortCurve]; ring
   have enc : Encodes a b (W.addX x u (W.slope x u y v)) (W.addY x u y (W.slope x u y v))
       (WeierstrassCurve.Affine.Point.some x y hP + WeierstrassCurve.Affine.Point.some u v hQ) :=
     ⟨_,WeierstrassCurve.Affine.Point.add_some g.1⟩

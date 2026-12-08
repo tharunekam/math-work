@@ -22,7 +22,7 @@ def profile : ShortProfile.Profile where
 
 theorem checked : ShortProfile.Checked profile := by decide +kernel
 
-theorem complete {h i j n : ℕ} (hh : h=3 ∨ h=11 ∨ h=27) (hi : 1<i) (hj : 1<j)
+theorem complete {h i j n : ℕ} (hh : h=3 ∨ h=11 ∨ h=27) (hi : 1 < i) (hj : 1 < j)
     (prime : n.Prime) (odd : Odd n) (represented : n+Nat.fib i+(Nat.fib j)^2=profile.root^2+h)
     (short : Nat.fib i+(Nat.fib j)^2<9000) : (n,h,i,j) ∈ profile.labels :=
   ShortProfile.exact_short_fiber profile checked (by decide +kernel) (by decide +kernel)
