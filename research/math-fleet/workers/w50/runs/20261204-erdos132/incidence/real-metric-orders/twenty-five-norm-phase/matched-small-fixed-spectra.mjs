@@ -12,9 +12,9 @@ function sqrt(a){if(a[1]<0n)return null;const L=rootFloor(mx(0n,a[0])*S),R=rootF
 const intersects=(a,b)=>a[0]<=b[1]&&b[0]<=a[1];
 function heptagonRoot(){let lo=S,hi=2n*S;while(hi-lo>1n){const z=(lo+hi)/2n,p=z*z*z+z*z*S-2n*z*S*S-S*S*S;if(p<0n)lo=z;else hi=z;}return[lo,hi];}
 const hept=heptagonRoot(),phiSquared=div(add(I(3),sqrt(I(5))),I(2));
-function catalogue(kind, upper, exactLongest, seenD) {
+function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9:8) {
  const unknown=kind==="unknown"||kind==="pentagonShorts",P=Array.isArray(kind)?kind:exactLongest?[I(1),upper,exactLongest]:kind==="hexagon"?[I(1),I(3),I(4)]:unknown?[I(1),upper||phiSquared]:[I(1),add(I(2),hept),sq(add(I(1),hept))];
- const limit=Array.isArray(kind)?9:8, top=unknown?2:P.length-1;
+ const top=unknown?2:P.length-1;
  const results=Array.from({length:limit+1},()=>new Map());
  for(let ac=0;ac<P.length;ac++){
   const A=P[ac],fourA=mul(I(4),A),X=[[I(0),I(0)],[mul(I(2),A),I(0)]];
@@ -51,7 +51,7 @@ function catalogue(kind, upper, exactLongest, seenD) {
  }return results.map(M=>[...M.values()]);
 }
 
-export {catalogue, I, add, sqrt, phiSquared};
+export {catalogue, I, add, sub, div, sqrt, phiSquared};
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const catalogues = Object.fromEntries(
   ["hexagon", "heptagon", "pentagonShorts"].map(name => [name, catalogue(name)])
