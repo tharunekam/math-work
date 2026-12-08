@@ -59,21 +59,33 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
   }
  }
  picks(w4,4,0,all,0,(R,v1)=>{
+  const capRejected=()=>{const choose=(n,k)=>{let a=1;for(let i=1;i<=k;i++)a=a*(n-i+1)/i;return a;};count+=choose(s-w4,w2)*choose(s-w4-w2,w1);};
   const reach=new Int32Array(5);for(let b=R;b;b&=b-1){const i=31-Math.clz32(b&-b);for(let h=1;h<=4;h++)reach[h]|=near[i][h];}
-  picks(w2,2,0,v1,0,(T2,v2)=>picks(w1,1,0,v2,0,(T1,triples)=>{
+  for(let h=1;h<5;h++)if((reach[h]&R)&&W[h]<6*L)return capRejected();
+   if(w4>=4){let left=R;while(left){let current=left&-left,previous=0;while(current!==previous){previous=current;for(let b=current;b;b&=b-1){const i=31-Math.clz32(b&-b);for(let h=1;h<5;h++)if(W[h]<9*L)current|=near[i][h]&R;}}if(bits(current)>=4)return capRejected();left&=~current;}}
+   picks(w2,2,0,v1,0,(T2,v2)=>picks(w1,1,0,v2,0,(T1,triples)=>{
    count++;let forced=0;for(let h=1;h<=4;h++){
     if(W[h]<4*L||(W[h]<6*L&&(reach[h]&R)))return;
     if(W[h]<5*L)forced|=reach[h]&triples;
    }if(bits(forced)>delta)return;
-   if(delta===0){
-    const mask=R|triples;
-    for(let i=R;i;i&=i-1){const j=31-Math.clz32(i&-i);for(let h=1;h<=4;h++)if(W[h]<6*L&&bits(near[j][h]&mask)>4)return;}
+   function valid(marked){const mask=R|marked;
+    for(let i=R;i;i&=i-1){const j=31-Math.clz32(i&-i);for(let h=1;h<=4;h++)if(W[h]<6*L&&bits(near[j][h]&mask)>4)return false;}
+    if(w4>=4){
+      let left=mask;while(left){let current=left&-left,previous=0;
+       while(current!==previous){previous=current;for(let b=current;b;b&=b-1){const i=31-Math.clz32(b&-b),isR=Boolean(R&(1<<i));
+        for(let h=1;h<=4;h++){
+         if(W[h]<(isR?9:6)*L)current|=near[i][h]&R;
+         if(W[h]<(isR?6:5)*L)current|=near[i][h]&marked;
+        }
+       }}if(bits(current&R)>=4)return false;left&=~current;
+      }
+     }
     let obstruction=windCache.get(mask);
     if(obstruction===undefined){obstruction=[0,1,2,3,4].map(h=>h?winds(U,mask,h):false);windCache.set(mask,obstruction);}
     for(let h=1;h<=4;h++)if(W[h]<5*L){
-     if(obstruction[h])return;
-     let e=0;for(let b=triples;b;b&=b-1){const i=31-Math.clz32(b&-b);e+=bits(near[i][h]&triples);}e/=2;
-     if(W[h]-9*e<Math.max(0,L-3*e)+3*Math.max(0,L-2*e))return;
+     if(obstruction[h])return false;
+     let e=0;for(let b=marked;b;b&=b-1){const i=31-Math.clz32(b&-b);e+=bits(near[i][h]&marked);}e/=2;
+     if(W[h]-9*e<Math.max(0,L-3*e)+3*Math.max(0,L-2*e))return false;
     }
    let allowed=0;
     for(let sig=0;sig<2;sig++)for(let special=0;special<=4;special++){
@@ -83,17 +95,26 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
       for(let axis=0;axis<6&&!can;axis++){
        if(ordinaryClass[axis]!==sig)continue;let ok=true;
        for(let h=1;h<=4;h++){
-        const neighbours=near[i][h]&mask;if(W[h]>=6*L||!neighbours)continue;
+        const isSix=W[h]>=6*L;
+        const neighbours=near[i][h]&(isSix?R:mask);if(W[h]>=7*L||!neighbours)continue;
         const specialNorm=Number(h===2||h===3)!==sig;
         if(specialNorm&&special!==h){ok=false;break;}
         const selected=specialNorm?perp[axis]:axis;let on=false,off=false;
         for(let b=neighbours;b;b&=b-1){const j=31-Math.clz32(b&-b);if(dir[i][j]===selected)on=true;else off=true;}
-        if((specialNorm&&on)||(on&&off)){ok=false;break;}
+        if(((isSix||specialNorm)&&on)||(on&&off)){ok=false;break;}
        }if(ok)can=true;
       }if(!can){good=false;break;}
      }if(good)allowed|=1<<(5*sig+special);
-    }if(!allowed)return;
-   }remaining++;
+    }if(!allowed)return false;
+   
+return true;}
+    function choose(exempt,start,left){
+     if(!left)return valid(triples&~exempt);
+     for(let b=(triples&~exempt)&~((1<<start)-1);b;b&=b-1){const bit=b&-b;if(choose(exempt|bit,32-Math.clz32(bit),left-1))return true;}
+     return false;
+    }
+    if(!choose(forced,0,Math.min(bits(triples),delta)-bits(forced)))return;
+    remaining++;
   }));
  });return [count,remaining];
 }
