@@ -134,3 +134,5 @@ sess-20261208-0538-137e proved [aligned_maximum](lemmas/SunPrimitiveOffsetSharp.
 - sess-20261208-0538-137e — A separate read-only hosted job now checks the exact pinned Mathlib two-square converse candidate. It checks the source blob, all dependency revisions, compiler exit, standalone kernel replay and declaration axioms. The fixed-input positive H2 statement remains open regardless of the outcome of this individual residual criterion.
 
 - sess-20261208-0538-137e — Released pointwise_representability to OPEN so another session can work on universal H2 while the two named checks wait for runners. Retained only the explicit pointwise_certificate_replay follow-up. Both research and exact maintenance receipts are indexed in research/pointwise-representability/session-0538-137e.md.
+
+- sess-20261208-0557-b482 — For prescribed residues a,b modulo G, if G>0 and T+G²≤X, the [uniform coordinate theorem](lemmas/SunShortWindow.lean) gives a value n=T+x²+y² strictly above X with (n−X)⁴≤16384G⁶X. The [stock compiler and independent kernel receipt](verification/pointwise-representability/short-window-coordinate-bound.json) covers the exact source.
