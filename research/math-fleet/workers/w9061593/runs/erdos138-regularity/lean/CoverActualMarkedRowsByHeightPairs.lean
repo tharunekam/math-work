@@ -9,11 +9,12 @@ namespace E138Regularity.PhysicalProbeSampling
 list of actual distinct height pairs covers all but the thin rows and a
 specified remaining number of sites. Both anchor sites are original
 marks of the same horizontal row as the site they certify. -/
-theorem cover_actual_marked_rows_by_height_pairs {X H : Type*} [Fintype X] [Fintype H] [Nonempty H]
+theorem cover_actual_marked_rows_by_sized_height_pairs {X H : Type*} [Fintype X] [Fintype H] [Nonempty H]
     (S : Finset (X × H)) (h T u : ℕ) (up : 0<u)
     (budget : Fintype.card H*Fintype.card H*u≤h*(h-1)*T) :
     ∃ (pairs : List (H × H)) (R : Finset (X × H)), R ⊆ S ∧
       R.card<Fintype.card X*(h-1)+T ∧ pairs.length*u≤S.card ∧
+      (∀ a ∈ pairs, a.1≠a.2 ∧ u≤(univ.filter (fun x : X => (x,a.1) ∈ S ∧ (x,a.2) ∈ S)).card*Fintype.card H) ∧
       ∀ w ∈ S, w ∈ R ∨ ∃ a ∈ pairs, (w.1,a.1) ∈ S ∧ (w.1,a.2) ∈ S ∧ a.1≠a.2 := by
   classical
   let row (x : X) := univ.filter (fun y : H => (x,y) ∈ S)
@@ -41,18 +42,44 @@ theorem cover_actual_marked_rows_by_height_pairs {X H : Type*} [Fintype X] [Fint
       _ ≤ ∑ x, (cut x).card := (card_le_card sub).trans card_biUnion_le
       _ ≤ ∑ _x : X, h-1 := sum_le_sum (fun x _ => bounded x)
       _ = _ := by simp
-  obtain ⟨pairs,E,eSub,small,count,all⟩ := OMA.OriginalChartCover.cover_by_true_height_pairs
+  obtain ⟨pairs,E,eSub,small,count,floors,all⟩ := OMA.OriginalChartCover.cover_by_sized_true_height_pairs
     kept (fun w => row w.1) up (fun _ hw => (mem_filter.mp hw).2) budget
   let R := dropped ∪ E
   have kSub : kept ⊆ S := filter_subset _ _
   have rSub : R ⊆ S := union_subset sdiff_subset (eSub.trans kSub)
   refine ⟨pairs,R,rSub,(card_union_le _ _).trans_lt (Nat.add_lt_add_of_le_of_lt thin small),
-    count.trans (card_le_card kSub),?_⟩
+    count.trans (card_le_card kSub),?_,?_⟩
+  · intro a ha
+    let sites := kept.filter (fun w => a.1 ∈ row w.1 ∧ a.2 ∈ row w.1 ∧ a.1≠a.2)
+    let xs := univ.filter (fun x : X => (x,a.1) ∈ S ∧ (x,a.2) ∈ S)
+    have enough : u≤sites.card := floors a ha
+    obtain ⟨w,hw⟩ := card_pos.mp (up.trans_le enough)
+    have both := (mem_filter.mp hw).2
+    have inside : sites ⊆ xs.product (univ : Finset H) := by
+      intro z hz
+      obtain ⟨h₁,h₂,_⟩ := (mem_filter.mp hz).2
+      exact mem_product.mpr ⟨mem_filter.mpr ⟨mem_univ _,(mem_filter.mp h₁).2,(mem_filter.mp h₂).2⟩,mem_univ _⟩
+    refine ⟨both.2.2,enough.trans ?_⟩
+    simpa only [card_product,card_univ] using card_le_card inside
   intro w hw
   by_cases retained : w ∈ kept
   · rcases all w retained with miss|⟨a,ha,h1,h2,ne⟩
     · exact Or.inl (mem_union_right _ miss)
     · exact Or.inr ⟨a,ha,(mem_filter.mp h1).2,(mem_filter.mp h2).2,ne⟩
   · exact Or.inl (mem_union_left _ (mem_sdiff.mpr ⟨hw,retained⟩))
+
+/-- On an arbitrary original marked subset of a rectangle, a bounded
+list of actual distinct height pairs covers all but the thin rows and a
+specified remaining number of sites. Both anchor sites are original
+marks of the same horizontal row as the site they certify. -/
+theorem cover_actual_marked_rows_by_height_pairs {X H : Type*} [Fintype X] [Fintype H] [Nonempty H]
+    (S : Finset (X × H)) (h T u : ℕ) (up : 0<u)
+    (budget : Fintype.card H*Fintype.card H*u≤h*(h-1)*T) :
+    ∃ (pairs : List (H × H)) (R : Finset (X × H)), R ⊆ S ∧
+      R.card<Fintype.card X*(h-1)+T ∧ pairs.length*u≤S.card ∧
+      ∀ w ∈ S, w ∈ R ∨ ∃ a ∈ pairs, (w.1,a.1) ∈ S ∧ (w.1,a.2) ∈ S ∧ a.1≠a.2 := by
+
+  obtain ⟨pairs,R,sub,small,count,_,all⟩ := cover_actual_marked_rows_by_sized_height_pairs S h T u up budget
+  exact ⟨pairs,R,sub,small,count,all⟩
 
 end E138Regularity.PhysicalProbeSampling
