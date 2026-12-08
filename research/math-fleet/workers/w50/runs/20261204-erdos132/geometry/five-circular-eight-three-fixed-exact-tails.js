@@ -1,0 +1,6 @@
+'use strict';
+const {threeFixedSpokes}=require('./five-circular-eight-three-fixed-spokes.js'),{modelThreeMasks,concurrentMasks}=require('./six-higher-model-three-number-field.js'),{grade}=require('./five-circular-eight-three-fixed-physical.js');
+function exactTails(B,host,direct){const unresolved=direct.results.filter(z=>z.zeroNorm||z.overflow||z.tails?.length),ids=[...new Set(unresolved.map(t=>t.id))],roots=[...new Set(unresolved.map(t=>t.root))];if(!ids.length)return {index:direct.index,roots,ids,factors:[],real:[]};
+ const reduced={...B,build:w=>{const z=B.build(w);return {...z,options:[]};}},mask=modelThreeMasks(reduced,{poly:host.poly,recordIds:ids}),joined=concurrentMasks(mask,1).pieces,active=joined.some(t=>t.wild.length||t.atoms.length),test={index:0,scale:mask.scale,joined},real=active?grade([{...host,realRoots:roots.map(i=>host.realRoots[i])}],[test],36):[];
+ return {index:direct.index,roots,ids,scale:mask.scale,factors:joined,real};}
+module.exports={exactTails,threeFixedSpokes};
