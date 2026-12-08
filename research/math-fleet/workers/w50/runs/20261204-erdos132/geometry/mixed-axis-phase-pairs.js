@@ -14,7 +14,7 @@ function sites(A,word){
   const moving=A.map(t=>dist(t,R));if(![...H,...moving].some(h=>over(h,dist(X,R))))continue;candidates.push(R);}
  return candidates;
 }
-function run(dir,lo,hi){const P=JSON.parse(fs.readFileSync(path.join(dir,'native-physical','supports.json'))).supports,Q=JSON.parse(fs.readFileSync(path.join(dir,'reverse','supports.json'))).supports,torsion=new Set(JSON.parse(fs.readFileSync(path.join(dir,'torsion-traces.json'))).map(v=>v.join())),B=mixedAxisObservers(),qBins=new Map(),points=(row)=>row.realRoots.map((z,i)=>{const t=z.map(BigInt),x=frac(t,2n);return {i,t,p:[x,radical(minus(int(1),square(x)))]};});
+function run(dir,lo,hi,options={}){const P=JSON.parse(fs.readFileSync(path.join(dir,options.first||'native-physical','supports.json'))).supports,Q=JSON.parse(fs.readFileSync(path.join(dir,'reverse','supports.json'))).supports,torsion=new Set(JSON.parse(fs.readFileSync(path.join(dir,'torsion-traces.json'))).map(v=>v.join())),B=options.bank||mixedAxisObservers(),gradeSites=options.sites||sites,qBins=new Map(),points=(row)=>row.realRoots.map((z,i)=>{const t=z.map(BigInt),x=frac(t,2n);return {i,t,p:[x,radical(minus(int(1),square(x)))]};});
  for(const [j,r] of Q.entries())for(const id of r.recordIds){if(!qBins.has(id))qBins.set(id,[]);qBins.get(id).push({j,roots:points(r),tor:torsion.has(r.poly.join())});}
  const out=[];for(let k=lo;k<Math.min(P.length,hi);k++){const row=P[k],pT=torsion.has(row.poly.join()),roots=points(row),res={k,total:0,torsion:0,collision:0,rejected:0,physical:0,upper:0,residual:[]};
  for(const p of roots)for(const id of row.recordIds)for(const qRow of qBins.get(id)||[])for(const q of qRow.roots){
@@ -23,7 +23,7 @@ function run(dir,lo,hi){const P=JSON.parse(fs.readFileSync(path.join(dir,'native
   // vertices have the same first two squared core chord values.
   if((p.t[0]===q.t[0]&&p.t[1]===q.t[1]&&row.poly.join()===Q[qRow.j].poly.join())||
     (p.t[0]===-q.t[1]&&p.t[1]===-q.t[0]&&row.poly.every((v,i)=>BigInt(v)===(i%2===(row.poly.length-1)%2?1n:-1n)*BigInt(Q[qRow.j].poly[i]||0))&&row.poly.length===Q[qRow.j].poly.length)){res.collision+=2;continue;}
-  for(let s=0;s<2;s++){const qpoint=s?zbar(q.p):q.p,A=[p.p,zbar(p.p),qpoint,zbar(qpoint)],R=sites(A,B.records[id].word);if(R&&!R.length){res.rejected++;continue;}let bound=0;
+  for(let s=0;s<2;s++){const qpoint=s?zbar(q.p):q.p,A=[p.p,zbar(p.p),qpoint,zbar(qpoint)],R=gradeSites(A,B.records[id].word);if(R&&!R.length){res.rejected++;continue;}let bound=0;
    if(R){const C=core(p.p,qpoint);for(const phase of R){const n=C.population(phase,null,56);if(n==null||n>=12){bound=12;break;}bound=Math.max(bound,n);}}
    if(R&&bound<12){res.physical++;res.upper=Math.max(res.upper,bound);}else res.residual.push([p.i,id,qRow.j,q.i,s]);}}
  out.push(res);}
