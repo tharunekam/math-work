@@ -1,0 +1,90 @@
+name: W50 check the 32 physical triangular charts against canonical rareDistances
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-five-triangular-models.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/TriangularChartModels.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/classify-triangular-charts.mjs
+permissions:
+  contents: read
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-word-orbits
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+            research/math-fleet/workers/w50/runs/20261204-erdos132/eight
+            research/math-fleet/workers/w50/runs/20261204-erdos132/six
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9ea9cd3a2fd77139a6657180a19f7dff8f8aa728
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the canonical theorem bridge and concrete charts
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p results formal/OMAStatements
+          for source in evidence upstream formal; do git -C "$source" rev-parse HEAD; done | tee results/commits.txt
+          node "$packet/incidence/real-metric-orders/twenty-five-norm-phase/classify-triangular-charts.mjs" | tee results/physical-charts.jsonl
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean --version | tee ../results/lean-version.txt
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -j1 -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          for layout in finite/PlanarGram incidence/EisensteinTernary incidence/EisensteinTriangleFamily incidence/EisensteinPlanarSites finite/TriangularModels finite/LatticeRareExamples incidence/real-metric-orders/TriangularChartModels; do
+            name="${layout##*/}"
+            cp "$packet/$layout.lean" "$name.lean"
+            sha256sum "$name.lean" | tee -a ../results/source-hashes.txt
+            echo "+ lean -j1 -o $name.olean $name.lean" | tee -a ../results/commands.txt
+            lean -j1 -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "../results/$name.log"
+            echo "$name exit 0" | tee -a ../results/commands.txt
+          done
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-f25-physical-chart-lean
+          path: results/
