@@ -67,7 +67,10 @@ theorem three_rare (A : Finset Plane) (size : A.card=12) (levels : (spectrum A).
   rw [sizes.2.2.2.2] at e
   have sum : pairMultiplicity A (value 0)+pairMultiplicity A (value 1)+
       pairMultiplicity A (value 2)+pairMultiplicity A (value 3)+pairMultiplicity A (value 4)=66 := by
-    simpa [add_assoc] using total
+    have double : 2*(pairMultiplicity A (value 0)+pairMultiplicity A (value 1)+
+        pairMultiplicity A (value 2)+pairMultiplicity A (value 3)+pairMultiplicity A (value 4))=132 := by
+      simpa [add_assoc] using total
+    omega
   change 15≤pairMultiplicity A (value 0) at a
   change 24≤pairMultiplicity A (value 1) at b
   change 12≤pairMultiplicity A (value 2) at c
