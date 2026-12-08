@@ -1,0 +1,23 @@
+{
+  "cmd": [
+    "/workspace/scratch/67dd7de704d1/conic-observer-stock/lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "-M",
+    "495",
+    "-s",
+    "65536",
+    "-o",
+    "FirstExceptionalPinBox.olean",
+    "FirstExceptionalPinBox.lean"
+  ],
+  "exit": 0,
+  "accepted": true,
+  "stdout": "'Erdos132.ConicFiber.F0001.m0525_contained' depends on axioms: [propext]\n'Erdos132.ConicFiber.F0001.m0525_interval' depends on axioms: [propext]\n",
+  "source_sha256": "bf885bbf7d7fc52ba0be0e4d7be9691ea336721e3a70cd27813b03cc4219c56e",
+  "olean_sha256": "e1ee7b83cdd2b0dbde0b706d20e277b42eeb11017b5bf0ffe3d53ac08410f024",
+  "commit": "d7cd6781b1f7246562b0ecb1b709b22ad1465b6b",
+  "core_commit": "978c96783cd7d992d9db5363179141a3550bd200",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "source": "import PhysicalConicCoordinatePackets\nimport ConicFiberCoordinateCore\nimport AllExceptionalConicRoots\n\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace Erdos132.ConicFiber.F0001\nopen Erdos132.ConicFiber\n\ndef m0525 : Fiber :=\n  ⟨115792089237316195423570985008687907853269984665640564039457584007913129639936,-432141960148213411981920787104622585051960972909943817500929502130366847493859,-432141960148213411981920787104622585051960972909943817500929502130366847493858,[(5000000000,2886751346),(0,0),(7886751346,7886751346),(-773502692,2886751346),(7886751346,-2113248654),(10000000000,0),(5000000000,8660254038)]⟩\n\ntheorem m0525_contained : valid Erdos132.ConicGram.Cases.c0001 m0525=true := by decide\n\ntheorem m0525_interval : Erdos132.ConicParameterCover.F0001.p000.intervals[1]?.map (fun b=>(b.lo,b.hi,b.bay,b.sign,b.root)) = some (m0525.lo,m0525.hi,true,0,0) ∧ m0525.D=Erdos132.ConicParameterCover.F0001.p000.den := by decide\n\nend Erdos132.ConicFiber.F0001\n#print axioms Erdos132.ConicFiber.F0001.m0525_contained\n#print axioms Erdos132.ConicFiber.F0001.m0525_interval\n"
+}
