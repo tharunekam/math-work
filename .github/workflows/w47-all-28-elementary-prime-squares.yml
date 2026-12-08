@@ -1,0 +1,70 @@
+name: Prove both genuine primes and the full short-fiber theorem for every one of the 28 selected displacements
+on:
+  push:
+    branches: [verification/w47-windows-40-digit-shell-pilot]
+    paths: ['.github/workflows/w47-all-28-elementary-prime-squares.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1,2,3]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: be1110b688ad23586f36921cf135b964523a46d4
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/analysis/prime-square-sieve/sparse-displacement-20261208/whole-B32-shell-lean/KernelPratt.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/explicit-nonaxis-primes/lean/KnownOrder.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/true-prime-square-realizations/lean/ShortProfile.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/true-prime-square-realizations/lean/TrueProfile*.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/true-prime-square-realizations/lean/elliptic/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Compile the entire scalar and primality graph and the exact registered-fiber specialization
+        env:
+          SOURCE_PIN: 'be1110b688ad23586f36921cf135b964523a46d4'
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          python3 -I 'proof/research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/global-extrema/axis-primes-in-original-shells/fixed-original-offset/simultaneous-3-and-11/three-inputs/fixed-small-prime-menu/true-prime-square-realizations/lean/elliptic/check-all28.py' ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w47-28-closed-true-square-outcomes-${{ matrix.lane }}
+          path: results/
+          retention-days: 30
