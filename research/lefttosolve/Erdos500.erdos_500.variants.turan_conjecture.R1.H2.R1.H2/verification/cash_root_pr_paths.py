@@ -9,6 +9,7 @@ import re
 import time
 import types
 import zipfile
+from urllib.error import HTTPError
 
 SHARED = "6c5581274b616b0f85610ffb1176ed9c9d9ae045"
 HEAD = "5340cab5edcc7912b0e2605c426536adf7966d24"
@@ -137,17 +138,33 @@ class Reader:
         return self.wire.query(doc, {**variables, **FILES})
 
     def with_heads(self, nodes):
-        """Resolve all requested paths on each roster head, preserving each completed group."""
-        for start in range(0, len(nodes), 20):
-            group = nodes[start:start + 20]
+        """Resolve all requested paths; bisect an exhausted gateway-failed batch.
+
+        The pinned transport has already applied its bounded retries. A smaller
+        immutable query can recover a gateway failure due to query size. Never
+        split authorization, rate-limit or validation failures; never interpret
+        a failure as an absent path. Singleton failures remain fatal.
+        """
+        def resolve(group):
             heads = list(dict.fromkeys(pr["headRefOid"] for pr in group))
             require(all(oid(h) for h in heads), "invalid roster head")
             variables = {f"h{i}": h for i, h in enumerate(heads)}
-            repo = self.get(self.batches[len(heads)], **variables)["repository"]
+            try:
+                repo = self.get(self.batches[len(heads)], **variables)["repository"]
+            except HTTPError as error:
+                if error.code not in (502, 503, 504) or len(heads) <= 1:
+                    raise
+                mid = len(group) // 2
+                print("CASH_CENSUS_SPLIT", len(heads), error.code, flush=True)
+                yield from resolve(group[:mid])
+                yield from resolve(group[mid:])
+                return
             values = {h: repo[alias] for alias, h in variables.items()}
             for pr in group:
-                tip = values[pr["headRefOid"]]
-                yield pr, tip
+                yield pr, values[pr["headRefOid"]]
+
+        for start in range(0, len(nodes), 20):
+            yield from resolve(nodes[start:start + 20])
 
     def controls(self):
         d = self.one.query(self.one.CONTROL, {"path": self.one.PROOF, "head": HEAD, "base": BASE})

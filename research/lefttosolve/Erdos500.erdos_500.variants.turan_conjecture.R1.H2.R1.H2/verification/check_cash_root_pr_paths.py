@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 new, old = map(Path, sys.argv[1:3])
 api = runpy.run_path(str(new))
@@ -131,6 +132,29 @@ class Cases(unittest.TestCase):
         self.assertEqual(self.norm(d, es, self.r.batches[2], args), d)
         with self.assertRaises(ValueError):
             self.norm(d, es, self.r.batches[2], {**args, "h1": HEAD})
+
+    def test_gateway_batch_bisection_preserves_order_and_all_paths(self):
+        nodes = [node(None, 1), {**node(None, 2), "headRefOid": BASE}]
+        failure = HTTPError("https://api.github.com/graphql", 502, "Bad Gateway", {}, None)
+        with patch.object(self.r, "get", side_effect=[
+                failure, {"repository": {"h0": commit(HEAD)}},
+                {"repository": {"h0": commit(BASE, hodge=entry("hodge"))}}]) as get:
+            result = list(self.r.with_heads(nodes))
+            self.assertEqual([pr for pr, tip in result], nodes)
+            self.assertEqual([tip["oid"] for pr, tip in result], [HEAD, BASE])
+            self.assertIsNone(api["entries"](result[0][1], HEAD, FILES)["hodge"])
+            self.assertEqual(api["entries"](result[1][1], BASE, FILES)["hodge"], entry("hodge"))
+            self.assertEqual([call.args[0] for call in get.call_args_list],
+                             [self.r.batches[2], self.r.batches[1], self.r.batches[1]])
+
+    def test_gateway_singleton_and_non_gateway_failure_remain_fatal(self):
+        nodes = [node(None, 1), {**node(None, 2), "headRefOid": BASE}]
+        for group, code in ((nodes[:1], 502), (nodes, 403), (nodes, 429)):
+            with self.subTest(code=code, count=len(group)), patch.object(self.r, "get", side_effect=
+                    HTTPError("https://api.github.com/graphql", code, "failure", {}, None)) as get:
+                with self.assertRaises(HTTPError):
+                    list(self.r.with_heads(group))
+                self.assertEqual(get.call_count, 1)
 
     def test_actual_immutable_batch_failure_preserves_completed_group(self):
         nodes = [{**node(None, i + 1), "headRefOid": f"{1000+i:040x}"} for i in range(21)]
