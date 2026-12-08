@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {cohort,refinedTest} from './nineteen-digit-ten-lifts.mjs';
 import {build} from './seventeen-digit-lifts.mjs';
 function certifyDirections(size,allowed){const good=new Set(allowed);
@@ -41,4 +42,7 @@ function liftAndDirections(B,size){
  const {slopes,masks}=affineDirectionMasks(B),graphs=masks.map(({D,examples})=>({examples,...certifyDirections(size,D)}));
  if(graphs.some(g=>g.fail))throw Error('unresolved affine mask');return {B,size,lifts,slopes,graphs};
 }
-console.log(JSON.stringify(liftAndDirections([0,2,3,3,3],21),null,2));
+export {certifyDirections,affineDirectionMasks};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+ console.log(JSON.stringify(liftAndDirections([0,2,3,3,3],21),null,2));
+}
