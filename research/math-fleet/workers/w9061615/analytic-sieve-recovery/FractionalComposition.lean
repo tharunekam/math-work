@@ -115,7 +115,7 @@ theorem Y_power_eleven_thirds (x : ℕ) (hx : 2≤x) :
   have c := Nat.pow_le_pow_right cx (by decide : 3≤32)
   have h := Nat.pow_le_pow_right (by omega : 0<x) (by decide : 117*3≤11*32)
   by_contra! bad
-  have badpow := Nat.pow_lt_pow_left bad (by decide : 0<32)
+  have badpow := Nat.pow_lt_pow_left bad (by decide : (32 : ℕ) ≠ 0)
   rw [mul_pow,←pow_mul,←pow_mul] at badpow
   rw [mul_pow,←pow_mul,←pow_mul] at cube
   rw [show 32*3=3*32 by decide] at cube

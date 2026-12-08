@@ -1,0 +1,41 @@
+{
+  "original_check_input": "30b786de28e48f1ce7faf40bb67d177079f1cf97",
+  "original_check_run": 48009429775,
+  "original_check_job": 147283474251,
+  "source_closure": 62,
+  "strict_natural_power": {
+    "lean_repository": "leanprover/lean4",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "path": "src/Init/Data/Nat/Basic.lean",
+    "line": 840,
+    "git_blob": "88cfc9ace257e1d79efaf89815fd7df94f63e03b",
+    "signature": "Nat.pow_lt_pow_left {a b n : Nat} (hab : a < b) (h : n ≠ 0) : a ^ n < b ^ n",
+    "remaining_ill_typed_calls": [
+      "FractionalComposition.Y_power_eleven_thirds (the exponent is 32)"
+    ],
+    "older_native_diagnostic": "47844511588/146716601890, Modulus128.lean:34:45, 0 < N supplied where N ≠ 0 was required",
+    "arithmetic": {
+      "left_exponent": 351,
+      "right_exponent": 352
+    }
+  },
+  "remaining_closed_large_power_decision": {
+    "file": "Density.lean",
+    "comparison": "2 <= 2^2048",
+    "replacement": "2 = 2^1 <= 2^2048 by monotonicity in the exponent",
+    "earlier_diagnostic": "47844511588/146716601890, Packets.lean:32:2, exponentiation threshold 256"
+  },
+  "repaired_files": {
+    "FractionalComposition": {
+      "old": "26f0fa41b1a586ed0420a2f6dfe8a16a4cd1a752",
+      "git_blob": "b7a6cf50bac2530d8c77960e44cc159ee25e5efc",
+      "sha256": "f555acbf58aff60f182e5ea73730fcf5d641976be8d3e5e6cf20dc614f0fdbfe"
+    },
+    "Density": {
+      "old": "34d49cc9850f2a95bde4235aecbb24226f83a5c3",
+      "git_blob": "c63636ee3d6c0a8c3e2ac1f97aec8e0c80d99379",
+      "sha256": "629f486adbefb968d6ce6e8111be58e80a9cbc97f226e8cac3222466f8c071f5"
+    }
+  },
+  "proof_status": "Source-level repairs. The original immutable run and these replacement files have separate identities."
+}
