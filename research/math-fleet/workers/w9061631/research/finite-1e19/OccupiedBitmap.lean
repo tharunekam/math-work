@@ -32,6 +32,9 @@ theorem sound (f : Nat → Bool) (depth base bits t : Nat) (ht : t < 2 ^ depth)
       simp [h] at hb
     let half := 2 ^ depth
     have hh : t < half * 2 := by simpa only [half, Nat.pow_succ] using ht
+    change (if bits = 0 then true else if bits >>> half = 0 then every f depth base bits else
+      every f depth base (bits % 2^half) && every f depth (base+half) (bits >>> half)) = true at hc
+    rw [if_neg nz] at hc
     by_cases highZero : bits >>> half = 0
     · have hlow : t < half := by
         by_cases h : t < half
@@ -40,13 +43,12 @@ theorem sound (f : Nat → Bool) (depth base bits t : Nat) (ht : t < 2 ^ depth)
           have he : (bits >>> half).testBit (t-half) = true := by
             simpa only [Nat.testBit_shiftRight, Nat.add_sub_of_le ge] using hb
           simp [highZero] at he
-      have good : every f depth base bits = true := by
-        simpa only [every, if_neg nz, half, highZero, if_pos rfl] using hc
-      exact ih base bits t hlow hb good
+      rw [if_pos highZero] at hc
+      exact ih base bits t hlow hb hc
     · have branches : every f depth base (bits % 2 ^ half) = true ∧
             every f depth (base+half) (bits >>> half) = true := by
-        apply Bool.and_eq_true_iff.mp
-        simpa only [every, if_neg nz, half, if_neg highZero] using hc
+        rw [if_neg highZero] at hc
+        exact Bool.and_eq_true_iff.mp hc
       by_cases h : t < half
       · have bit : (bits % 2 ^ half).testBit t = true := by
           simpa only [Nat.testBit_mod_two_pow, h, decide_true, Bool.true_and] using hb
