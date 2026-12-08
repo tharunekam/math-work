@@ -1,3 +1,4 @@
+import {threeRhombiChart} from "./three-rhombi-geometry-cut.mjs";
 import {paysNonmedianSeven} from "./nonmedian-seven-hue-tag-cuts.mjs";
 import {compatibleOrdinaryComponents} from "./ordinary-five-component-contacts.mjs";
 import {compatibleCalibratedComponents} from "./calibrated-five-component-lattice.mjs";
@@ -8,6 +9,7 @@ const [t,maxSupport]=process.argv.slice(2,4).map(Number);
 const shape=process.argv[4].split(",").map(Number);
 const selectedOnly=process.argv.includes("--selected");
 const reportCharts=process.argv.includes("--charts");
+const applyThreeRhombi=process.argv.includes("--three-rhombi");
 let chartCount=0;
 if(reportCharts&&!selectedOnly)throw Error("--charts requires --selected");
 if(shape.some(x=>![2,3,4].includes(x))||shape.reduce((v,x)=>v+x-1,0)!==t||maxSupport<shape.length||maxSupport>25)throw Error("invalid marked profile");
@@ -211,7 +213,8 @@ for(let h=1;h<=4;h++)if((W[h]<6*L||(needCalibrated&(1<<h)))&&(reach[h]&marked)){
  const calibratedBits=frameBits&~ordinaryBits;
  if((allowed&calibratedBits)&&(!paysCalibratedFive(pairs,free,L)||!compatibleCalibratedComponents(U,h,R,marked,near)))allowed&=~calibratedBits;
  if(!allowed)return false;
-}if(reportCharts&&allowed){chartCount++;console.log(JSON.stringify({U,R,T2,T1,marked,angles,exactSlack,allowed,W:[...W]}));return false;}
+}if(applyThreeRhombi&&allowed)allowed=threeRhombiChart(U,H,R,T2,T1,marked,angles,exactSlack,allowed,W,L);
+if(reportCharts&&allowed){chartCount++;console.log(JSON.stringify({U,R,T2,T1,marked,angles,exactSlack,allowed,W:[...W]}));return false;}
 return Boolean(allowed);}
     function choose(exempt,start,left){
      if(!left)return valid(triples&~exempt);
