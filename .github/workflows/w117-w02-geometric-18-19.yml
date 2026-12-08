@@ -1,0 +1,167 @@
+name: W117 verify inherited ranks 90-99 W02 original geometric refutations
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-w02-geometric-18-19.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w117-w02-geometric-18-19
+  cancel-in-progress: false
+env:
+  MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+  SOURCE_COMMIT: a769d1e303311f07bb37f2ef6c995f1b2b7216dc
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a769d1e303311f07bb37f2ef6c995f1b2b7216dc
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Independently regenerate and replay exact original and sparse tapes
+        run: |
+          set -euo pipefail
+          cd evidence
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          git fetch --no-tags --depth=1 origin 45189b33ef86e3cff307f2d750d328e6d536655b a04d5cb89b668ae60654f82a8ae8ee722f1e0b6a
+          src="$MATH_DIR/verification/w02-geometric-kernels"
+          node "$src/generate.cjs" "$RUNNER_TEMP/w02-geometric-repro" 90 10 > "$RUNNER_TEMP/w02-geometric-replay.json"
+          python3 - "$src" "$RUNNER_TEMP/w02-geometric-replay.json" <<'PY'
+          import hashlib, json, pathlib, sys
+          expected=json.loads((pathlib.Path(sys.argv[1])/"replay-manifest-18-19.json").read_text())
+          replay=json.loads(pathlib.Path(sys.argv[2]).read_text())
+          generated=pathlib.Path(sys.argv[2]).parent/"w02-geometric-repro"
+          assert hashlib.sha256((pathlib.Path(sys.argv[1])/"generate.cjs").read_bytes()).hexdigest()==expected["source_sha256"]["generator"]
+          for name,info in expected["modules"].items():
+              raw=(generated/name).read_bytes()
+              assert len(raw)==info["bytes"] and hashlib.sha256(raw).hexdigest()==info["sha256"], name
+          for key in ("records","totals","cohort"):
+              assert expected[key]==replay[key], key
+          assert replay["totals"]=={"steps":44523,"full_hints":2252739,"sliced_hints":1024584,"count":10}
+          assert len({r["terminal_id"] for r in replay["records"]})==10
+          assert all(r["original_replayed"] and r["sparse_replayed"] for r in replay["records"])
+          PY
+      - name: Persist hash-matched regenerated Lean sources with guarded fast-forward
+        run: |
+          set -euo pipefail
+          cd evidence
+          src="$MATH_DIR/verification/w02-geometric-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w117-w02-geometric-18-19-source-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            test "$(git rev-parse "$parent:$src/replay-manifest-18-19.json")" = "$(git rev-parse "$SOURCE_COMMIT:$src/replay-manifest-18-19.json")"
+            changed=0
+            for module in W02Geometric18 W02Geometric19; do
+              f="$RUNNER_TEMP/w02-geometric-repro/$module.lean"
+              target="$src/$module.lean"
+              blob=$(git hash-object -w "$f")
+              if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then
+                test "$old" = "$blob"
+              else
+                git update-index --add --cacheinfo "100644,$blob,$target"
+                changed=1
+              fi
+            done
+            if [[ "$changed" == 0 ]]; then echo "$parent" > "$RUNNER_TEMP/w02-materialized-18-19"; exit 0; fi
+            tree=$(git write-tree)
+            commit=$(git -c user.name="Math Fleet W117" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit-tree "$tree" -p "$parent" -m "W117: persist exact hash-matched regenerated ranks 90-99 Lean source")
+            if git push --quiet origin "$commit:$branch"; then echo "$commit" > "$RUNNER_TEMP/w02-materialized-18-19"; exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Ordinary Lean kernel checks
+        run: |
+          set -euo pipefail
+          math="$PWD/evidence/$MATH_DIR"
+          out="$RUNNER_TEMP/w117-w02-geometric-18-19-receipts"
+          mkdir -p "$out"
+          cp "$math/"{KernelBridge,ResidualCases}.lean "$math/coverage/CaseTree.lean" "$math/sparse/SparseCore.lean" formal/
+          cp "$math/frontier/historical-cover/HistoricalMultiCore.lean" "$math/verification/w02-geometric-kernels/"W02Geometric*.lean formal/
+          cp "$RUNNER_TEMP/w02-geometric-repro/"W02Geometric{18,19}.lean formal/
+          cd formal
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for module in KernelBridge ResidualCases CaseTree SparseCore HistoricalMultiCore; do
+            lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean"
+          done
+          for module in W02Geometric18 W02Geometric19 W02GeometricAssembly18_19; do
+            report="$out/$module.receipt"
+            echo "worker=$SOURCE_COMMIT dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+            echo "materialized_source=$(cat "$RUNNER_TEMP/w02-materialized-18-19")" >> "$report"
+            lean --version >> "$report"
+            echo "lake env lean -DwarningAsError=true -o $module.olean $module.lean" >> "$report"
+            lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee -a "$report"
+            python3 "$math/sparse/check_axioms.py" "$report" excludes
+            sha256sum "$module.lean" "$module.olean" >> "$report"
+            echo exit_status=0 >> "$report"
+          done
+      - name: Persist only actual successful receipts on current numeric branch
+        if: always()
+        run: |
+          set -euo pipefail
+          cd evidence
+          out="$RUNNER_TEMP/w117-w02-geometric-18-19-receipts"
+          test -d "$out" || exit 0
+          dest="$MATH_DIR/verification/w02-geometric-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/w117-w02-geometric-18-19-receipt-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            changed=0
+            for module in W02Geometric18 W02Geometric19 W02GeometricAssembly18_19; do
+              f="$out/$module.receipt"
+              test -f "$f" && grep -qx exit_status=0 "$f" || continue
+              if [[ "$module" == W02GeometricAssembly18_19 ]]; then
+                expected=$(git rev-parse "$SOURCE_COMMIT:$dest/$module.lean")
+              else
+                expected=$(git hash-object "$RUNNER_TEMP/w02-geometric-repro/$module.lean")
+              fi
+              test "$(git rev-parse "$parent:$dest/$module.lean")" = "$expected"
+              target="$dest/$module.receipt"
+              blob=$(git hash-object -w "$f")
+              if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then
+                test "$old" = "$blob"
+                continue
+              fi
+              git update-index --add --cacheinfo "100644,$blob,$target"
+              changed=1
+            done
+            test "$changed" = 1 || exit 0
+            tree=$(git write-tree)
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m 'W117: preserve actual ordinary Lean W02 geometric conversion receipts')
+            if git push --quiet origin "$commit:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-w02-geometric-18-19
+          path: ${{ runner.temp }}/w117-w02-geometric-18-19-receipts/
+          retention-days: 30
