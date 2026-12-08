@@ -80,12 +80,37 @@ def lean_files(packet, output):
         "import StarTrie\n" + namespace + opts + "def rules : Array Rule := #[\n" + ",\n".join(rlines) + "]\n" + end)
     def expression(t):
         return f"(.leaf {t})" if isinstance(t, int) else "(.split " + " ".join(map(expression,t)) + ")"
-    for i,t in enumerate(packet["tree"]):
-        name = f"StarRoot5523Page{i}"
-        (output / f"{name}.lean").write_text(
-            "import StarRoot5523Rules\n" + namespace + opts + f"def page{i} : Certificate := " +
-            expression(t) + f"\ntheorem pass{i} : verify rules 1 [(0,{i})] page{i}=true := by decide\n" + end +
-            f"#print axioms Erdos132.StarRoot5523.pass{i}\n")
+    def context(prefix):
+        return "[" + ",".join(f"({i},{prefix[i]})" for i in reversed(range(len(prefix)))) + "]"
+
+    def page_proofs(tree, prefix, declarations):
+        suffix = "".join(map(str, prefix))
+        page, passed = "page" + suffix, "pass" + suffix
+        goal = f"verify rules {len(prefix)} {context(prefix)} {page}=true"
+        if len(prefix) == 3 or isinstance(tree, int):
+            body, proof = expression(tree), "by decide"
+        else:
+            children = [page_proofs(child, prefix + (colour,), declarations)
+                        for colour, child in enumerate(tree)]
+            body = ".split " + " ".join(child[0] for child in children)
+            tests = [f"verify rules {len(prefix) + 1} {context(prefix + (colour,))} {child[0]}"
+                     for colour, child in enumerate(children)]
+            test = tests[-1]
+            for left in reversed(tests[:-1]):
+                test = f"({left} && {test})"
+            rewrites = ",".join(child[1] for child in children)
+            proof = f"by\n  change {test} = true\n  rw [{rewrites}]"
+        declarations.append(f"def {page} : Certificate := {body}\n"
+                            f"theorem {passed} : {goal} := {proof}\n")
+        return page, passed
+
+    for i, tree in enumerate(packet["tree"]):
+        declarations = []
+        _, passed = page_proofs(tree, (i,), declarations)
+        module = f"StarRoot5523Page{i}"
+        (output / f"{module}.lean").write_text(
+            "import StarRoot5523Rules\n" + namespace + opts + "\n".join(declarations) + end +
+            f"#print axioms Erdos132.StarRoot5523.{passed}\n")
     (output / "StarRoot5523.lean").write_text(
         "".join(f"import StarRoot5523Page{i}\n" for i in range(5)) + namespace +
         "def tree : Certificate := .split page0 page1 page2 page3 page4\n" +
