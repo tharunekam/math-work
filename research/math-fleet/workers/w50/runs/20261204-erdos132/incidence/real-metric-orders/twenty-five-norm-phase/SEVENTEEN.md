@@ -1,0 +1,12 @@
+# Two rare distances through seventeen sites in the five-adic norm plane
+
+Every equilateral-free planar configuration under README.md's stable F₂₅ hypotheses has two rare distances whenever 5≤n≤17. In particular this covers finite subsets of Q(√−2,√−7) in their physical complex embedding, and any similar image, through seventeen sites. The proof uses the seven-hue exclusion and the previously cited real seven-distance classification.
+
+In a hypothetical exception, if the deepest grade has only the diameter, SEVEN-HUES.md forces k≥8 abundant new lengths in the next grade. A rich parent then needs at least 2k+2≥18 sites. If the deepest grade itself has a non-diameter hue, README.md forces k=8 or 9 total lengths at that grade. A rich parent needs at least 2k sites. The only possibility for n≤17 is k=8 and a parent with at least sixteen digits. For n=17, if there were only sixteen sites in the large parent, the other site would be a singleton in the deepest partition. All seven abundant lengths belong to that grade. Together they require at least 7·18=126 occurrences whereas sixteen sites give only 120 pairs. Therefore at n=16 or 17 all sites belong to one deepest parent.
+
+Exactly two true hues occur in each of the four norm banks. Each of the three banks not containing the diameter has at least 2(n+1) edges. Write S for the occupied residue digits and T=F₂₅∖S, of size r=25−n. Each norm graph on the whole plane is 6-regular and has 75 unordered edges. Its induced edge counts satisfy e_h(S)=75−6r+e_h(T).
+
+* If n=16 then r=9. Each of the three banks requires e_h(T)≥13, while their union has at most C(9,2)=36 edges, fewer than 39.
+* If n=17 then r=8. Each of those three banks requires e_h(T)≥9, leaving at most one of the 28 complement edges at the fourth norm. No eight digits can have at most one edge of a specified norm. The maximum independent set for that norm has seven digits. The 25 independent seven-sets have largest pairwise intersection four, at every norm (complements.mjs). Deleting either endpoint of a unique edge would give two such independent sets sharing six digits. A set without any edge would exceed the maximum directly.
+
+Run `node complements.mjs` to enumerate each norm's independent seven-sets without any symmetry reduction. All 300 unordered intersections per norm are counted in complements.json. This is a conventional finite-range consequence; no stock Lean receipt for the combined five-adic argument is claimed.
