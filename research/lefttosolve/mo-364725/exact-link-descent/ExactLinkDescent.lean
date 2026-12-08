@@ -84,12 +84,14 @@ theorem residual_exact_iff_link_exact (A : G × H →+ K)
       have hd : D (E t) = 0 := (hnext _).2 ⟨t, rfl⟩
       have hp : E t = ((E t).1, y) := Prod.ext rfl ht
       rw [hp] at hd
-      rw [← split_snd D hz (E t).1 y, hd]
-      rfl
+      calc
+        (D (0, y)).2 = (D ((E t).1, y)).2 := (split_snd D hz (E t).1 y).symm
+        _ = 0 := congrArg Prod.snd hd
   · intro hl y hy
     obtain ⟨t, ht⟩ := (hl y).1 hy
     have hd : D (E t) = 0 := (hnext _).2 ⟨t, rfl⟩
     have hp : E t = ((E t).1, y) := Prod.ext rfl ht
-    exact ⟨(E t).1, hp ▸ hd⟩
+    rw [hp] at hd
+    exact ⟨(E t).1, hd⟩
 
 end MO364725.Resume.ExactLinkDescent
