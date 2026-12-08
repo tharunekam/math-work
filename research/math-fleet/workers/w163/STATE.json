@@ -28,7 +28,7 @@
     "random_linear_cocycles": "An unbiased linear subspace cannot improve the independent-triple first moment.",
     "disjoint_cyclic_orbits": "6c2ae18ed2434426bb969f31079d7a5b5d428197 establishes the separate disjoint-orbit obstruction and small optima."
   },
-  "next_work": "Sequential reveal of actual cut-label kernels gives 6 delta_X+u_X<=binom(n,2), improving universal coefficient to 1/12. Investigate small/light equality blocks and the connection to nonlinear random-template suppression. Root open.",
+  "next_work": "Universal 1/12 coefficient now asymptotically sharp by x^5 graphs over F_(4^r), exact delta=n(n-1)/12-n+1+r(r+1). Do not pursue smaller universal coefficient. Study compatible restrictions and nonlinear template suppression in multiplicity-two line designs. Erdős 161(i) open.",
   "publication": "Research only until the entire mixed triple endpoint is decided and the root explicit answer is verified by the official checker twice.",
   "verified_signed_counts": "catalog/checked-catalog.json",
   "verified_four_parity_identities": "parity/pinned-parity-receipt.json",
@@ -1732,5 +1732,85 @@
       "globalPositive": 3
     },
     "lean_status": "Six research helper candidates, hosted pinned verification requested, not root checker."
+  },
+  "sharp_defect": {
+    "base": "a7441b88bcf22ad185eb5ff26cbe9f6a638fb367",
+    "proof": "research/math-fleet/workers/w163/affine/sharp-defect/RESEARCH.md",
+    "result": "For max direction multiplicity two, delta=L-rank(flat incidence), exact 6delta+u+6rank=binom(n,2). Graph x^5 gives exact delta=n(n-1)/12-n+1+r(r+1) and asymptotic optimality.",
+    "audit": {
+      "fields": [
+        {
+          "r": 1,
+          "n": 4,
+          "L": 1,
+          "R": 1,
+          "delta": 0,
+          "derivativeChecks": 12,
+          "planeSumChecks": 1,
+          "direct": {
+            "delta": 0,
+            "q": 1,
+            "r": 1,
+            "u": 0,
+            "dirs": 3,
+            "planes": 1
+          }
+        },
+        {
+          "r": 2,
+          "n": 16,
+          "L": 20,
+          "R": 9,
+          "delta": 11,
+          "derivativeChecks": 240,
+          "planeSumChecks": 20,
+          "direct": {
+            "delta": 11,
+            "q": 20,
+            "r": 9,
+            "u": 0,
+            "dirs": 60,
+            "planes": 500
+          }
+        },
+        {
+          "r": 3,
+          "n": 64,
+          "L": 336,
+          "R": 51,
+          "delta": 285,
+          "derivativeChecks": 4032,
+          "planeSumChecks": 336,
+          "direct": null
+        },
+        {
+          "r": 4,
+          "n": 256,
+          "L": 5440,
+          "R": 235,
+          "delta": 5205,
+          "derivativeChecks": 65280,
+          "planeSumChecks": 5440,
+          "direct": null
+        },
+        {
+          "r": 5,
+          "n": 1024,
+          "L": 87296,
+          "R": 993,
+          "delta": 86303,
+          "derivativeChecks": 1047552,
+          "planeSumChecks": 87296,
+          "direct": null
+        }
+      ],
+      "genericSets": 1250,
+      "multTwoSets": 947,
+      "genericPositive": 1,
+      "triangleChecks": 54216,
+      "tetrahedronRows": 6755,
+      "monomialChecks": 5460
+    },
+    "lean_status": "Six research candidates, hosted pinned verification requested; no stock root checker."
   }
 }
