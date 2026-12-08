@@ -29,7 +29,7 @@ private theorem dualWeight_hasDerivAt (m : ℕ) (p q : ℝ) {a v : ℝ} (ha : 0 
     have d := ((ih (p+1) q).const_mul p).add ((ih p (q+1)).const_mul (a*q))
     convert d using 1 <;> simp only [dualWeight] <;> ring
 
-private theorem curvature_weight {h v : ℝ} (hv : 0<v) :
+theorem curvature_weight {h v : ℝ} (hv : 0<v) :
     1/(v^2*Real.sqrt (h^2+4/v)) = dualWeight 0 (3/2) (1/2) (h^2) v := by
   have hs : 0 < 4+h^2*v := by positivity
   have root := Real.sqrt_pos.2 hv
