@@ -14,7 +14,7 @@ abbrev Good (m n U : ℕ) (f p : ℕ → ℕ) (w : Witness) : Prop :=
   (f w.s % 2 = 1 ∨ f w.t % 2 = 1) ∧ p w.slot + f w.s + (f w.t)^2 = n
 
 abbrev RowCheck (m U : ℕ) (f p : ℕ → ℕ) (i j : ℕ) (w : Witness) : Prop :=
-  1<i → 1<j → (f i%2=1 ∨ f j%2=1) → f i+(f j)^2≤2*m →
+  1 < i → 1 < j → (f i%2=1 ∨ f j%2=1) → f i+(f j)^2≤2*m →
   Good m (m^2+f i+(f j)^2) U f p w
 
 def Survives (m n : ℕ) : Prop :=
@@ -32,7 +32,8 @@ theorem recover_fib_table (U : ℕ) (f : ℕ → ℕ) (zero : f 0=0) (one : f 1=
     rcases k with _|k
     · simpa only [Nat.fib_zero] using zero
     rcases k with _|k
-    · simpa only [Nat.fib_one] using one
+    · change f 1 = Nat.fib 1
+      simpa only [Nat.fib_one] using one
     change f (k+2) = Nat.fib (k+2)
     calc
       f (k+2) = f k + f (k+1) := step _ hk
@@ -56,7 +57,7 @@ theorem complete_shell {m I J U : ℕ} {f p : ℕ → ℕ}
     (hI : I<U) (hJ : J<U) (edgeI : 2*m < f I) (edgeJ : 2*m < (f J)^2)
     (fib : ∀ k : ℕ, k<U → f k=Nat.fib k) (primes : ∀ k, (p k).Prime)
     (table : ∀ x : Fin I, ∀ y : Fin J, ∃ w : Witness, RowCheck m U f p x.val y.val w)
-    (n i j : ℕ) (cap : n<(m+1)^2) (hi : 1<i) (hj : 1<j)
+    (n i j : ℕ) (cap : n<(m+1)^2) (hi : 1 < i) (hj : 1 < j)
     (eligible : Odd (Nat.fib i) ∨ Odd (Nat.fib j))
     (sum : m^2+Nat.fib i+(Nat.fib j)^2=n) : Survives m n := by
   have cap_eq : (m+1)^2 = m^2+2*m+1 := by ring

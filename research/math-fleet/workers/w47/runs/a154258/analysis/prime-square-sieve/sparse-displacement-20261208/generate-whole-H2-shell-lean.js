@@ -50,7 +50,7 @@ function emitTables(plan,emit){
   let body=names.map(n=>"import "+n).join("\n")+"\n\n"+opts+"\nnamespace "+ns+"\n\nopen A154258.FiniteShell\n";
   body+="theorem cover : ∀ i : Fin 195, ∀ j : Fin 98, ∃ w : Witness, RowCheck root 375 f p i.val j.val w := by\n  intro i\n  fin_cases i\n";
   for(const n of names)body+="  · intro j\n    exact ⟨"+n+".atIndex j.val,"+n+".checked j⟩\n";
-  body+="\ntheorem all_inputs_of_primes (primes : ∀ k, (p k).Prime) (n i j : ℕ)\n    (cap : n < (root+1)^2) (hi : 1<i) (hj : 1<j)\n    (eligible : Odd (Nat.fib i) ∨ Odd (Nat.fib j))\n    (sum : root^2+Nat.fib i+(Nat.fib j)^2=n) : Survives root n :=\n  complete_shell (I:=195) (J:=98) (U:=375) (f:=f) (p:=p) (by decide) (by decide)\n    (by decide +kernel) (by decide +kernel) correct_fibonacci primes cover n i j cap hi hj eligible sum\n\nend "+ns+"\n";
+  body+="\ntheorem all_inputs_of_primes (primes : ∀ k, (p k).Prime) (n i j : ℕ)\n    (cap : n < (root+1)^2) (hi : 1 < i) (hj : 1 < j)\n    (eligible : Odd (Nat.fib i) ∨ Odd (Nat.fib j))\n    (sum : root^2+Nat.fib i+(Nat.fib j)^2=n) : Survives root n :=\n  complete_shell (I:=195) (J:=98) (U:=375) (f:=f) (p:=p) (by decide) (by decide)\n    (by decide +kernel) (by decide +kernel) correct_fibonacci primes cover n i j cap hi hj eligible sum\n\nend "+ns+"\n";
   emit("Shell16Arithmetic.lean",body);
   if(pairs!==16478)throw Error("bad admissible pair count");
   return {indices:[I,J],fibonacci_values:U,pairs,offsets:byOffset.size,modules:names.length+2};
@@ -88,7 +88,7 @@ function emitFinal(plan,infos,emit){
   s+="theorem palette_is_prime (k : ℕ) : (p k).Prime := by\n";
   s+="  have h := equals ⟨k%650,by omega⟩\n  change p (k%650) = (entry (k%650)).val at h\n";
   s+="  have eq : p k = p (k%650) := by simp [p]\n  rw [eq,h]\n  exact (entry (k%650)).property\n\n";
-  s+="theorem entire_prime_square_shell : Nat.Prime root ∧ ∀ n i j : ℕ, n < (root+1)^2 → 1<i → 1<j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → root^2+Nat.fib i+(Nat.fib j)^2=n → A154258.FiniteShell.Survives root n :=\n";
+  s+="theorem entire_prime_square_shell : Nat.Prime root ∧ ∀ n i j : ℕ, n < (root+1)^2 → 1 < i → 1 < j →\n    (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → root^2+Nat.fib i+(Nat.fib j)^2=n → A154258.FiniteShell.Survives root n :=\n";
   s+="  ⟨A154258.CertifiedProth.obstruction_root_16_prime,all_inputs_of_primes palette_is_prime⟩\n\nend "+ns+"\n";
   emit("Shell16Verified.lean",s);
 }

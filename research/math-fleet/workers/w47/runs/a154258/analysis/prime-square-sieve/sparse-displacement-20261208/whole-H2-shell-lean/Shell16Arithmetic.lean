@@ -595,7 +595,7 @@ theorem cover : ∀ i : Fin 195, ∀ j : Fin 98, ∃ w : Witness, RowCheck root 
     exact ⟨Shell16Row194.atIndex j.val,Shell16Row194.checked j⟩
 
 theorem all_inputs_of_primes (primes : ∀ k, (p k).Prime) (n i j : ℕ)
-    (cap : n < (root+1)^2) (hi : 1<i) (hj : 1<j)
+    (cap : n < (root+1)^2) (hi : 1 < i) (hj : 1 < j)
     (eligible : Odd (Nat.fib i) ∨ Odd (Nat.fib j))
     (sum : root^2+Nat.fib i+(Nat.fib j)^2=n) : Survives root n :=
   complete_shell (I:=195) (J:=98) (U:=375) (f:=f) (p:=p) (by decide) (by decide)

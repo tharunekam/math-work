@@ -1,0 +1,15 @@
+{
+  "run": 47990471205,
+  "job": 147221230572,
+  "source": "fe7acd481b693425d7741378ad4927fc2d7090f9",
+  "artifact": 16136853541,
+  "artifact_sha256": "57581f5cc8fc453bf57d54530fede395ca2fe0d485a62af45c66ed8103687fd7",
+  "compiler_excerpt": "2026-12-08T05:01:52.4823240Z Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\r\n2026-12-08T05:02:26.6552618Z FiniteShell exit 1 FiniteShell.lean:17:5: error: unexpected token '→'; expected term\r\n2026-12-08T05:02:26.6553724Z FiniteShell.lean:35:6: error: Type mismatch: After simplification, term\r\n2026-12-08T05:02:26.6558573Z FiniteShell.lean:59:43: error: unexpected token ')'; expected term\r\n2026-12-08T05:02:28.3178103Z ElementaryEC exit 0 \r\n2026-12-08T05:02:53.7202442Z CertifiedProthRoots exit 1 CertifiedProthRoots.lean:39:2: error: Try this: \r\n2026-12-08T05:02:53.7209854Z CertifiedProthRoots.lean:248:663: error: exponent 498 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold\r\n2026-12-08T05:02:54.4219669Z ElementaryEC-audit exit 0 'A154258.ElementaryEC.prime_of_reduced_points' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-08T05:03:20.9065978Z ElementaryECReplay exit 0 \r\n2026-12-08T05:03:44.7717625Z ElementaryECReplay-audit exit 0 'Hex.ECPP.natPrime_of_elementaryStep' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-08T05:04:11.7704258Z Shell16Prime000Checked exit 0 \r\n2026-12-08T05:04:35.7182082Z Shell16Prime000Checked-audit exit 0 'A154258.Shell16Prime000.step010' depends on axioms: [propext, Classical.choice, Quot.sound]\r\n2026-12-08T05:04:37.2562687Z SHA256 digest of uploaded artifact zip is 57581f5cc8fc453bf57d54530fede395ca2fe0d485a62af45c66ed8103687fd7\r",
+  "original_job": "failure",
+  "passed": [
+    "A154258.ElementaryEC.prime_of_reduced_points",
+    "Hex.ECPP.natPrime_of_elementaryStep",
+    "A154258.Shell16Prime000.step010"
+  ],
+  "repair": "Disambiguate the angle operator before index i, normalize the induction base, use the proposition-instance binder suggested by Lean, and permit exact evaluation of exponent 498."
+}

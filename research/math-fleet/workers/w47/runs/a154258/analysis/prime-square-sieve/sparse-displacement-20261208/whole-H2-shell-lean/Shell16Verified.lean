@@ -1317,7 +1317,7 @@ theorem palette_is_prime (k : ℕ) : (p k).Prime := by
   rw [eq,h]
   exact (entry (k%650)).property
 
-theorem entire_prime_square_shell : Nat.Prime root ∧ ∀ n i j : ℕ, n < (root+1)^2 → 1<i → 1<j →
+theorem entire_prime_square_shell : Nat.Prime root ∧ ∀ n i j : ℕ, n < (root+1)^2 → 1 < i → 1 < j →
     (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → root^2+Nat.fib i+(Nat.fib j)^2=n → A154258.FiniteShell.Survives root n :=
   ⟨A154258.CertifiedProth.obstruction_root_16_prime,all_inputs_of_primes palette_is_prime⟩
 

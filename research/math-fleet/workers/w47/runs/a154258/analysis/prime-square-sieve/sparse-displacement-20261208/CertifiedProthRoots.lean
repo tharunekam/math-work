@@ -36,7 +36,7 @@ theorem prime_of_two_power_order (n w e : ℕ) (large : 1<n) (odd : n%2=1)
     have ep : p=2 := by omega
     rw [ep] at divides
     omega
-  letI : NeZero p := ⟨prime.ne_zero⟩
+  let _ : NeZero p := ⟨prime.ne_zero⟩
   have two_nonzero : (2 : ZMod p) ≠ 0 := by
     intro hz
     have d : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp hz
@@ -64,6 +64,7 @@ theorem prime_of_two_power_order (n w e : ℕ) (large : 1<n) (odd : n%2=1)
   have p_bound : p^2≤n := Nat.minFac_sq_le_self (by omega) composite
   omega
 
+set_option exponentiation.threshold 1024
 set_option maxRecDepth 5000
 set_option maxHeartbeats 0
 

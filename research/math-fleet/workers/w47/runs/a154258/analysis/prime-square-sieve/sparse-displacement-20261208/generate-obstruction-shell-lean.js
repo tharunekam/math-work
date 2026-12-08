@@ -37,7 +37,7 @@ private theorem from_prime {m n r s t : ℕ} (hr : r.Prime) (ne : r≠m^2) (sz :
  for(const c of checks)lean+="  · exact @from_prime "+m+" ("+m+"^2+"+c.u+") "+c.prime+" "+c.s+" "+c.t+" "+c.thm+" (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)\n";
  lean+=`
 /-- Every eligible original offset through 16 at this prime square satisfies the original H2 conclusion. -/
-theorem all_eligible_small_offsets (i j : ℕ) (hi : 1<i) (hj : 1<j)
+theorem all_eligible_small_offsets (i j : ℕ) (hi : 1 < i) (hj : 1 < j)
     (eligible : Odd (Nat.fib i) ∨ Odd (Nat.fib j)) (bound : Nat.fib i+(Nat.fib j)^2 ≤ 16) :
     survives ${m} (${m}^2+(Nat.fib i+(Nat.fib j)^2)) := by
   have small_i : i<8 := by
@@ -62,7 +62,7 @@ theorem all_eligible_small_offsets (i j : ℕ) (hi : 1<i) (hj : 1<j)
   exact represented _ (table ⟨i,small_i⟩ ⟨j,small_j⟩ hi hj par bound)
 
 theorem certified_input_and_all_witnesses :
-    Nat.Prime ${m} ∧ ∀ i j : ℕ, 1<i → 1<j →
+    Nat.Prime ${m} ∧ ∀ i j : ℕ, 1 < i → 1 < j →
       (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) → Nat.fib i+(Nat.fib j)^2≤16 →
       survives ${m} (${m}^2+(Nat.fib i+(Nat.fib j)^2)) :=
   ⟨A154258.CertifiedProth.obstruction_root_16_prime, all_eligible_small_offsets⟩
