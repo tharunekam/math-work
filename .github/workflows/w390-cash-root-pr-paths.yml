@@ -51,7 +51,7 @@ jobs:
           done | tee results/source-blobs.txt
           test "$(git hash-object "$SOURCE/pr_head_paths.py")" = 6c5581274b616b0f85610ffb1176ed9c9d9ae045
           test "$(git hash-object "$SOURCE/check_pr_head_paths.py")" = d051bccf6acde0690b4493dc38e9e3940fd2dbbf
-          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = f3e1d9f701b2f8f549aeb408b4192de597c5d22d
+          test "$(git hash-object "$SOURCE/cash_root_pr_paths.py")" = bde1a4dc3f0b9b63abe2f1492c179ae07eca0697
           test "$(git hash-object "$SOURCE/check_cash_root_pr_paths.py")" = b335cf3583a8c9c1746628fd8771cdd516a4b660
           python3 -I "$SOURCE/check_pr_head_paths.py" "$SOURCE/pr_head_paths.py" | tee results/original-fixtures.log
           python3 -I "$SOURCE/check_cash_root_pr_paths.py" "$SOURCE/cash_root_pr_paths.py" "$SOURCE/pr_head_paths.py" 2>&1 | tee results/multi-fixtures.log
