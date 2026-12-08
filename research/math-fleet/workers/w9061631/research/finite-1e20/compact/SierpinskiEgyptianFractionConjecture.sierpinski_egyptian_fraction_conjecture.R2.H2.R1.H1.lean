@@ -994,7 +994,7 @@ private theorem complement_sound {e : BasisPattern} {n : ℕ} (base : n%278460=1
         simp only [Nat.add_mod,Nat.mul_mod,Nat.mod_mod]
       _ = _ := congrArg (fun b : ℕ => b%e.q) nform.symm
   have got := List.all_eq_true.mp table u (List.mem_range.mpr (Nat.mod_lt _ gm))
-  rcases Bool.or_eq_true.mp got with h|h
+  rcases Bool.or_eq_true_iff.mp got with h|h
   · simpa only [red] using h
   · exact (missing (List.any_eq_true.mpr ⟨g,mem,h⟩)).elim
 

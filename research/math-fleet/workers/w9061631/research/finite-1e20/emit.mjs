@@ -69,5 +69,5 @@ const records=[];for(const f of manifest.sha256Files){const bytes=readFileSync(j
 const loadGit=h=>execFileSync("git",["cat-file","blob",h],{encoding:"utf8",maxBuffer:4e6});
 const old=loadGit("c0e7acef16b8fb9d3ab9ed17a4158b0d612e7028"),fix=JSON.parse(loadGit("e162822112ab0fdbd33f63186889384d7b800bb1"));
 const proof=emitTwenty(old,fix,buildIndex(records),readFileSync(join(root,"clip-sound.lean.inc"),"utf8")).src;
-if(createHash("sha256").update(proof).digest("hex")!=="7fa9c008dc7e978e228b0ab372c41355762871789a0d9b0f3df647de37e808f9")throw Error("unexpected generated Lean hash");
+if(createHash("sha256").update(proof).digest("hex")!=="22c9b5c942108ae10cebd1c6b97c4e71b145823c61001eac9cfd6d9d5d45844e")throw Error("unexpected generated Lean hash");
 writeFileSync(out,proof);

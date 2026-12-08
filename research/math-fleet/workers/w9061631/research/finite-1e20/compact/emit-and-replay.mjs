@@ -78,7 +78,7 @@ function replayLiteral(source, rows) {
 const [folder,prior,out]=process.argv.slice(2),m=JSON.parse(readFileSync(join(folder,"coverage-1e20.json"),"utf8"));const rows=[];
 const hash=x=>createHash("sha256").update(x).digest("hex");
 for(const f of m.sha256Files){const text=readFileSync(join(folder,f.file),"utf8");if(hash(text)!==f.sha256)throw Error(f.file);rows.push(...text.trim().split("\n").map(JSON.parse))}
-const source=readFileSync(prior,"utf8");if(hash(source)!=="7fa9c008dc7e978e228b0ab372c41355762871789a0d9b0f3df647de37e808f9")throw Error("expected immutable full 10^20 template");
+const source=readFileSync(prior,"utf8");if(hash(source)!=="22c9b5c942108ae10cebd1c6b97c4e71b145823c61001eac9cfd6d9d5d45844e")throw Error("expected immutable full 10^20 template");
 const result=emitCompact(source,buildCompactRoute(rows,50));
-if(hash(result)!=="f709dfb13681deea868153358bdaff6bd1c50cc356fd69236f74f03a022804cc"||Buffer.byteLength(result)!==310345)throw Error("wrong generated compact Lean bytes");
+if(hash(result)!=="6fba17d8b3b378305f3a9be9c9d692358cdeb1905584a8b486138a99bc010d01"||Buffer.byteLength(result)!==310349)throw Error("wrong generated compact Lean bytes");
 writeFileSync(out,result);console.log(JSON.stringify(replayLiteral(result,rows),null,2));
