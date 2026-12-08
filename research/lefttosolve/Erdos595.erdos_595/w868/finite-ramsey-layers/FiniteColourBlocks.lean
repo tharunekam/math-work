@@ -1,5 +1,8 @@
 import W868Draft.FullChromaticLayers
 
+/-! # Finite resistant colour blocks
+Finite Folkman instances give resistant blocks for the chromatic layer construction. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 

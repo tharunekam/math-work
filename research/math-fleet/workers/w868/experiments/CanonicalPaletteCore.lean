@@ -68,11 +68,11 @@ theorem recolour (G : SimpleGraph V) (c : V → V → ℕ) (safe : W868.TracePre
     by_cases eq : i x = i y
     · apply Finset.mem_union_right
       have same : mark x = mark y := Encodable.encode_injective eq
-      simpa only [d, mix, ite_eq_left eq] using
+      simpa only [d, mix, if_pos eq] using
         Finset.mem_image_of_mem (fun k => 2*k+1) (bounded x y same xy)
     · apply Finset.mem_union_left
       rw [Finset.mem_Iic]
-      simp only [d, mix, ite_eq_right eq]
+      simp only [d, mix, if_neg eq]
       exact Nat.mul_le_mul_left _ (min_le_left _ _)
 
 /-- The existence of a locally finite avoiding colouring is exactly equivalent

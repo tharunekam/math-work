@@ -1,12 +1,13 @@
+import Mathlib
 import W868Draft.TracePrecolouring
-
-set_option autoImplicit false
-set_option warningAsError true
-set_option maxHeartbeats 2000000
 
 /-! The backward-neighbourhood colouring argument appears in the proof of Theorem 4 of
 Komjáth and Shelah, *Forcing constructions for uncountably chromatic graphs* (1988).
 Here each triangle may use either its earlier or its later endpoint. -/
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option maxHeartbeats 2000000
 
 namespace W868.TriangleSplitting
 open SimpleGraph W868.TracePrecolouring

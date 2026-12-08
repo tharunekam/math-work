@@ -208,7 +208,7 @@ private theorem initialCopy_exists {A X L : Type} [LinearOrder A] [WellFoundedLT
   have spec (a : A) (x : X) (he : seq a = some x) : fits a (fun b _ => seq b) x := by
     rw [step a] at he
     by_cases h : ∃ y, fits a (fun b _ => seq b) y
-    · have hxy : h.choose = x := by simpa only [pick, dite_eq_left h, Option.some.injEq] using he
+    · have hxy : h.choose = x := by simpa only [pick, dif_pos h, Option.some.injEq] using he
       exact hxy ▸ h.choose_spec
     · simp [pick, h] at he
   have matchPair {a b : A} {x y : X} (ha : seq a = some x) (hb : seq b = some y) (hab : a < b) :
@@ -293,7 +293,7 @@ theorem smallRamsey {A : Type} [LinearOrder A] [WellFoundedLT A] [Countable A]
   let cutoff (r : ℕ) : L := if h : dead r then h.choose else zero
   let start := ordinalAbove hcNat cutoff
   have absentAt (r : ℕ) (h : dead r) (x : X) (hx : start ≤ x.level) : χ x ≠ r := by
-    have hc : cutoff r = h.choose := dite_eq_left h
+    have hc : cutoff r = h.choose := dif_pos h
     exact h.choose_spec x ((hc ▸ (lt_ordinalAbove hcNat cutoff r).le).trans hx)
   let Good (b d : L) (r : ℕ) : Prop :=
     ∃ p : Partial d r, ∀ a x, b ≤ (x : X).level → x.level < d → ¬ H.Adj x (p.f a)
@@ -423,7 +423,7 @@ theorem smallRamsey {A : Type} [LinearOrder A] [WellFoundedLT A] [Countable A]
   have older (r : ℕ) (a : Set.Iio (p r).stop) : ((p r).f a).level < high := by
     apply lt_of_lt_of_le _ (le_max_left _ _)
     have ha : a.val < (p r).stop := a.property
-    simpa only [bounds, Prod.fst, Prod.snd, dite_eq_left ha] using
+    simpa only [bounds, Prod.fst, Prod.snd, dif_pos ha] using
       lt_ordinalAbove hcD bounds (r, a.val)
   let slots : Set D := {k | k.2 < (p k.1).stop ∧ G.Adj k.2 (p k.1).stop}
   let source (k : slots) : X := (p k.val.1).f ⟨k.val.2, k.property.1⟩

@@ -1,6 +1,9 @@
 import Mathlib
 import W868Draft.LocalHomeConflicts
 
+/-! # Hilbert-space triangle-free covers
+Signed coordinates and local home tags yield countable edge covers. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 2000000
@@ -46,7 +49,7 @@ theorem of_signed_coordinates (G : SimpleGraph V) (f : V → J → ℝ)
     have ii : i ∈ Function.support (f x) := nz vi
     have jj : j ∈ Function.support (f x) := nz vj
     have t : code x ⟨i,ii⟩ = code x ⟨j,jj⟩ := by
-      simpa only [tag,dite_eq_left ii,dite_eq_left jj] using eq
+      simpa only [tag,dif_pos ii,dif_pos jj] using eq
     exact congrArg some (congrArg Subtype.val (inj x t))
   · intro x y z xy xz yz e₁ e₂ _
     obtain ⟨i,hi,vi⟩ := hit xy

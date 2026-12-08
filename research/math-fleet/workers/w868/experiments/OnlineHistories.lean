@@ -2,6 +2,9 @@ import Mathlib
 import W868Draft.TracePrecolouring
 import FormalConjectures.ErdosProblems.«595»
 
+/-! # Online histories and exact coverability
+The definitions and strategy equivalence use the original graph-cover target. -/
+
 set_option autoImplicit false
 set_option warningAsError true
 set_option maxHeartbeats 2000000
@@ -121,10 +124,10 @@ theorem covered_iff_winning_rule : Covered (host I) ↔ ∃ rule : Stage I → I
         paint rule (point G h i) (point G h j) = c (point G h i) (point G h j) := by
       rcases lt_or_gt_of_ne e.ne with l|r
       · change (if i < j then _ else if j < i then _ else _) = _
-        rw [ite_eq_left l]
+        rw [if_pos l]
         exact congrArg (fun u => c u (point G h j)) (point_prefix G h l.le)
       · change (if i < j then _ else if j < i then _ else _) = _
-        rw [ite_eq_right r.not_gt,ite_eq_left r]
+        rw [if_neg r.not_gt,if_pos r]
         exact (congrArg (fun u => c u (point G h i)) (point_prefix G h r.le)).trans (safe.sym _ _)
     intro i j k a ij ik jk p q r
     exact safe.noTri _ _ _ a ((point_adj G h _ _).2 ij) ((point_adj G h _ _).2 ik)
