@@ -36,6 +36,6 @@ theorem centered_original_physical_coordinate {p J b r i n : ℕ}
     a+q*(n:ZMod p)=(a+q*((b:ZMod p)-(2*J:ℕ)))+(q*(r:ZMod p))*(i:ZMod p) := by
   have eq := congrArg (fun t : ℕ => (t:ZMod p)) lift
   push_cast at eq ⊢
-  linear_combination q*eq
+  linear_combination -q*eq
 
 end E138Regularity.PhysicalProbeSampling
