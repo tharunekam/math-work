@@ -1,0 +1,24 @@
+{
+  "input": "All progression-free rank-23 left halves in [0,45), queried for a right continuation with 18 occupied sites.",
+  "result": {
+    "stats": {
+      "boards": 2892,
+      "states": 82734,
+      "max": 901,
+      "root": 115
+    },
+    "e": {
+      "span": 45,
+      "rank": 23,
+      "states": 3791407,
+      "count": 2892,
+      "tile_width": 15,
+      "offsets": [
+        0,
+        5,
+        10
+      ]
+    }
+  },
+  "method": "Left enumeration and right search each use upper bounds from three partitions into at-most-15-site blocks. Every possible four-term progression is excluded by its fourth occupied coordinate. The table of block bounds deletes one of four sites in every existing progression, takes the maximum of the four subproblems and uses population as a base case when the mask is progression-free."
+}
