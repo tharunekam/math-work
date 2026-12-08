@@ -12,9 +12,10 @@ function sqrt(a){if(a[1]<0n)return null;const L=rootFloor(mx(0n,a[0])*S),R=rootF
 const intersects=(a,b)=>a[0]<=b[1]&&b[0]<=a[1];
 function heptagonRoot(){let lo=S,hi=2n*S;while(hi-lo>1n){const z=(lo+hi)/2n,p=z*z*z+z*z*S-2n*z*S*S-S*S*S;if(p<0n)lo=z;else hi=z;}return[lo,hi];}
 const hept=heptagonRoot(),phiSquared=div(add(I(3),sqrt(I(5))),I(2));
-function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9:8) {
- const unknown=kind==="unknown"||kind==="pentagonShorts",P=Array.isArray(kind)?kind:exactLongest?[I(1),upper,exactLongest]:kind==="hexagon"?[I(1),I(3),I(4)]:unknown?[I(1),upper||phiSquared]:[I(1),add(I(2),hept),sq(add(I(1),hept))];
- const top=unknown?2:P.length-1;
+function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9:8,oneExtra=false) {
+ const unknown=oneExtra||kind==="unknown"||kind==="pentagonShorts",P=Array.isArray(kind)?kind:exactLongest?[I(1),upper,exactLongest]:kind==="hexagon"?[I(1),I(3),I(4)]:unknown?[I(1),upper||phiSquared]:[I(1),add(I(2),hept),sq(add(I(1),hept))];
+ const top=oneExtra?P.length:unknown?2:P.length-1;
+ const lower=oneExtra?P.at(-1)[0]:P[1][0];
  const results=Array.from({length:limit+1},()=>new Map());
  for(let ac=0;ac<P.length;ac++){
   const A=P[ac],fourA=mul(I(4),A),X=[[I(0),I(0)],[mul(I(2),A),I(0)]];
@@ -24,7 +25,7 @@ function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9
   const E=X.map((p,i)=>X.map((q,j)=>{
    if(i===j)return null;const d=div(add(sq(sub(p[0],q[0])),sq(sub(p[1],q[1]))),fourA);
    const kinds=P.flatMap((z,k)=>intersects(z,d)?[k]:[]);
-   if(unknown&&i>=2&&j>=2&&d[1]>P[1][0])kinds.push(2);
+   if(unknown&&i>=2&&j>=2&&d[1]>lower)kinds.push(top);
    return kinds.length?{kinds,d}:null;
   }));
   const path=[0,1],counts=Array(top+1).fill(0);counts[ac]=1;
@@ -42,7 +43,8 @@ function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9
     const prev=[...path];if(prev.some(v=>!E[x][v]))continue;
     function assign(j,range){if(j===prev.length){path.push(x);search(x+1,range);path.pop();return;}
      const v=prev[j],e=E[x][v];for(const k of e.kinds){let R=range;
-      if(unknown&&k===2){R=[mx(range[0],e.d[0]),mn(range[1],e.d[1])];if(R[0]>R[1])continue;}
+      if(oneExtra&&k===top&&counts[top]>=1)continue;
+      if(unknown&&k===top){R=[mx(range[0],e.d[0]),mn(range[1],e.d[1])];if(R[0]>R[1])continue;}
       painted[x][v]=painted[v][x]=k;counts[k]++;assign(j+1,R);counts[k]--;painted[x][v]=painted[v][x]=-1;
      }
     }assign(0,D);
