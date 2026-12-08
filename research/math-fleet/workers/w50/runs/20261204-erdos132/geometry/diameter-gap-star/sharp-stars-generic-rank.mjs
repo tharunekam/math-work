@@ -96,4 +96,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(JSON.stringify(result,null,2));
 }
 
-export { PP, Q, Z0, Z1, differences, masks, minus, one, plus, pseudo, rows, scale, times, trim };
+export { A, B, C, DL, HH, HL, L, M, ONE, PP, Q, WL, Z0, Z1, differences, empty, masks, minus, one, plus, pseudo, rows, scale, sq, times, trim, zero };

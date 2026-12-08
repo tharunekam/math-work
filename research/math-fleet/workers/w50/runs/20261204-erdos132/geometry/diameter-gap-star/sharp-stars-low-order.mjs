@@ -119,4 +119,4 @@ result.parameterBoxDenominator=String(SCALE);
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(JSON.stringify(result,null,2));
 }
-export { SCALE, actualLists, ceil, comparisons, deriv, evsign, exactDiv, floor, iAdd, iDiv, iEval, iMul, iPoly, ic, inside, labelsByIndex, permittedRows, primitive, resultants, squareRoot, strip, sturm, survivors, sylvester, variation, zgcd };
+export { SCALE, actualLists, ceil, comparisons, contradictory, deriv, evsign, exactDiv, floor, iAdd, iDiv, iEval, iMul, iPoly, iSub, ic, inside, labelsByIndex, permittedRows, primitive, resultants, squareRoot, strip, sturm, survivors, sylvester, variation, zgcd };
