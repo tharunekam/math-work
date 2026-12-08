@@ -1,0 +1,62 @@
+{
+  "module": "MultiSectorMinimum",
+  "source_sha256": "4ab9641285d19680788b9ce854084194e95854a92a72a6d34adba934b3f12cb1",
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T15:57:26.983555+00:00",
+  "imports_sha256": {
+    "MultiSectorDP": "20ade8f820c94a1819a85956c27fcc4dd863b2c2f2f13dc2685e75f662f3a7f9",
+    "MultiSectorLinear": "69d3be98e5ed5053382f4c08224a2834c944221ef69752709d71dbfcf970502a",
+    "MultiSectorResidues": "3722436a4556c925fed097932f845d57fda70fac802a252009702ed5dde911bf",
+    "MultiSectorWitness": "cbd959a1975097b42dc1b350c2252c8d8069d6ebe953b8c52a0fb8a49c398678"
+  },
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import MultiSectorMinimum\n#print axioms MultiSectorMinimum.lower\n#print axioms MultiSectorMinimum.attainable\n#print axioms MultiSectorMinimum.greatest_lower_bound\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 5.8
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "MultiSectorMinimum.olean",
+        "MultiSectorMinimum.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 7.65
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "MultiSectorMinimum"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 6.37
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'MultiSectorMinimum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MultiSectorMinimum.attainable' depends on axioms: [propext, Quot.sound]\n'MultiSectorMinimum.greatest_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 6.09
+    }
+  ],
+  "olean_sha256": "ab2c79b0f1a006d258cbd55c7e2be249e4d22a2dfdda725dd2c4917ed1bc958a"
+}

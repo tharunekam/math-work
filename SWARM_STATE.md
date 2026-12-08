@@ -186,7 +186,7 @@ PROVED(sess-20261208-1409-788f) — [sectorGapOfEuler](lemmas/SplitForestSectorD
 
 ### Finite dyadic minimum for four through sixteen sectors
 
-CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:51:32 UTC) — certify the open finite dyadic minimum table for sector counts 4 through 16 under the exact joint cap. Dedicated modules `lemmas/MultiSector*.lean` and `verification/erdos1052/multi-sector-minimum/`. Coefficient estimates, the original forest assembly and publisher jobs have their own owners.
+PROVED(sess-20261208-1548-a6cb) — For each sector count from 1 to 16 the [universal lower bound and attaining tuple](lemmas/MultiSectorMinimum.lean) give the exact least possible total under the original strict product cap. Both directions of `greatest_lower_bound` passed the [pinned independent kernel and axiom audit](verification/erdos1052/multi-sector-minimum/minimum.json). The finite arithmetic table is complete. Applying it to the original unitary-perfect predicate still requires the sector factorization and product inequalities.
 
 CHECKING(sess-20261208-1409-788f) — [degreeBoundedPowers](lemmas/SplitForestCyclotomicCoefficient.lean) gives both integer Bernoulli bounds. Its exact two-declaration prefix compiled with Std and no warnings. The additional statements specialize Mathlib’s true cyclotomic bounds and apply `sectorGapOfEuler` for odd divisor indices j ≤ 1000. The pinned Mathlib compilation is running.
 
