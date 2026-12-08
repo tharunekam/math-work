@@ -1,0 +1,11 @@
+'use strict';
+const {threeFixedSpokes}=require('./five-circular-eight-three-fixed-spokes.js'),{onlyNondegenerate,divRows}=require('./six-higher-model-three-step-projection.js'),{gcdV}=require('./six-higher-model-one-reflected-spokes.js'),{geometry}=require('./five-circular-eight-three-fixed-physical.js');
+const {S,int,frac,minus,radical}=require('./six-higher-model-nine-real-census.js'),{square,zadd,zmul,quadrant}=require('./six-higher-model-one-real-intervals.js');
+const O=[int(0),int(0)],lift=t=>[int(t),int(0)],zero=z=>z.every(a=>a[0]<=0n&&a[1]>=0n);function evaluate(P,z){let q=O;for(let i=P.length-1;i>=0;i--)q=zadd(zmul(q,z),P[i]);return q;}
+function normBank(){const B=threeFixedSpokes(),K=B.K,discs=K.D.slice();for(let i=0;i<4;i++)for(let j=0;j<i;j++)discs.push(K.sub(K.D[i],K.D[j]));const cache=new Map();function norm(id){if(cache.has(id))return cache.get(id);const z=B.build(B.records[id].word),guard=[z.off,...z.forbidden,...discs];let M=guard.some(t=>!t.size)?[]:onlyNondegenerate(K.rect(z.r),guard.map(K.rect));if(M.length>1){const deriv=M.slice(1).map((q,j)=>q.map(c=>c*BigInt(j+1))),g=gcdV(M,deriv);if(g.length>1){M=divRows(M,g);if(!M)throw Error('inexact norm squarefree quotient');}}cache.set(id,M);return M;}return {B,norm};}
+function gradeTrace(bank,row,index,maxDepth=30,maxCells=3000){const results=[];for(const [root,box] of row.realRoots.entries()){const T=box.map(BigInt),c=frac(T,2n),P=[c,radical(minus(int(1),square(c)))],grade=geometry(null,T);
+ for(const id of row.recordIds){const N=bank.norm(id),co=N.map(p=>evaluate(p.map(lift),P)),tails=[];let visited=0,upper=0,excluded=0,physical=0,overflow=false;if(co.every(zero)){results.push({root,id,zeroNorm:true});continue;}
+ function run(k,lo,hi,d){if(overflow)return;if(++visited>maxCells){overflow=true;return;}const Q=quadrant(lo,hi,k);if(!zero(evaluate(co,Q))){excluded++;return;}if(d>=18){const v=grade(Q,bank.B,[id]);if(v.upper!==undefined&&v.upper<12){physical++;upper=Math.max(upper,v.upper);return;}}if(d>=maxDepth){tails.push([k,String(lo),String(hi)]);return;}const mid=(lo+hi)>>1n;run(k,lo,mid,d+1);run(k,mid,hi,d+1);}
+ for(let i=0;i<4;i++)run(i,0n,S,0);results.push({root,id,visited,excluded,physical,upper,overflow,tails});}}
+ return {index,trace:row.poly,results};}
+module.exports={normBank,gradeTrace};
