@@ -68,7 +68,8 @@ theorem exhaustion_bounds {κ μ : Cardinal} (hi : ℵ₀ ≤ κ) (hm : ℵ₀ �
     have gone := hδ.1
     rw [← z,zero_layer] at gone
     obtain ⟨v⟩ := nonempty
-    exact (Set.notMem_empty v) (gone ▸ (Set.mem_univ v))
+    have impossible : v ∈ (∅ : Set V) := gone ▸ (Set.mem_univ v)
+    exact impossible
   · by_contra! past
     obtain ⟨v,hv⟩ := hδ.2 _ past
     rw [degree_bound_empty hi hm G hr deg] at hv
