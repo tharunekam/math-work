@@ -32,8 +32,10 @@ theorem distinct_unit_triple_noncollinear {a b c d e f : ℝ}
     rcases ab with hx | hy
     · exact collinear_unit_chord first second third (sub_ne_zero.mpr hx.symm) line
     · have swapped : (d-b)*(e-a)-(c-a)*(f-b)=0 := by linear_combination -line
-      rcases collinear_unit_chord (by simpa only [add_comm] using first)
-        (by simpa only [add_comm] using second) (by simpa only [add_comm] using third)
+      have firstSwap : b^2+a^2=1 := (add_comm _ _).trans first
+      have secondSwap : d^2+c^2=1 := (add_comm _ _).trans second
+      have thirdSwap : f^2+e^2=1 := (add_comm _ _).trans third
+      rcases collinear_unit_chord firstSwap secondSwap thirdSwap
         (sub_ne_zero.mpr hy.symm) swapped with left | right
       · exact Or.inl ⟨left.2,left.1⟩
       · exact Or.inr ⟨right.2,right.1⟩
