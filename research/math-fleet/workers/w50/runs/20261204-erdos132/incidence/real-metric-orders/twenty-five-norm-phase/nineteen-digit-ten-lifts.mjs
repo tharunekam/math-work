@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 import {build,search} from './seventeen-digit-lifts.mjs';
 import {geomExact} from './exact-planar-rigidity.mjs';
 function cohort(budget,sz,mode) {
@@ -97,6 +98,8 @@ function splitSlopes(budget) {
  }
  return hist;
 }
+export {cohort,refinedTest};
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
 const output=[];
 for(const B of [[0,3,3,2,2],[0,3,2,2,3]]) {
  const lifts=[];
@@ -115,3 +118,4 @@ for(const B of [[0,3,3,2,2],[0,3,2,2,3]]) {
  output.push({B,lifts,slopes:splitSlopes(B),graph,affineRemainder:affineResidual(graph.remaining||[])});
 }
 console.log(JSON.stringify(output,null,2));
+}
