@@ -1,0 +1,87 @@
+name: Check finite Fibonacci cover transfers and symbolic residual divisibility
+on:
+  push:
+    branches: [verification/w47-finite-spoke-cover-20261208]
+    paths: ['.github/workflows/w47-finite-spoke-cover.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w47-finite-spoke-cover
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: windows-2025
+    timeout-minutes: 260
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 20cad861ff9c1b94f0ea3d02ab58d9da7200de18
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-lean/windows/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1eba86b95a0c6987c8c32e6bd05d56b2a0c9e52c
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/SpokeCoverCertificate.lean
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/all-free-six-cover.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/all-seven-eight-cover.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 083b1360dad503f91556ab29c6a3559f1a82bf77
+          path: symbolic
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-directed/symbolic/SymbolicResidual.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ad0a2353dcb16203e869e431df2c2211ce2d0395
+          path: registration
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/native-spoke-certificate.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Restore pinned Lean and Mathlib
+        id: prepare
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-six-34-lean/windows/prepare.py
+      - name: Check all 186 rows and the general finite deletion theorem
+        run: python -X utf8 -I registration/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/native-spoke-certificate.py spokes
+      - name: Independently check the four symbolic residual exports
+        if: always() && steps.prepare.outcome == 'success'
+        run: python -X utf8 -I registration/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/native-spoke-certificate.py residual
+      - name: Preserve exact commands, toolchain and compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: native-spoke-cover-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
