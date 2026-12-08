@@ -42,8 +42,8 @@ theorem column_copy_of_independent_levels (κ : Cardinal.{0})
     rw [Ordinal.type_toType]
     apply Cardinal.ord_le.mpr
     have hK : #K = κ := by simp [K]
-    rw [← hK]
-    exact Cardinal.mk_le_of_injective buildInj
+    exact hK.ge.trans (by
+      simpa only [Ordinal.card_type] using Cardinal.mk_le_of_injective buildInj)
   let row (i : I) := (copies i).some
   let f (x : I × K) : I × K := (x.1, (row x.1 x.2).val)
   let L := Prod.Lex (fun i j : I => i < j) (fun x y : K => x < y)

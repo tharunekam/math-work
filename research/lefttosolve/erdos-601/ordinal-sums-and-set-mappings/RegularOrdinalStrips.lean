@@ -19,7 +19,7 @@ theorem cardinal_column_copy (c : Cardinal.{0}) (hc : ℵ₀ ≤ c) (k : ℕ)
   have hK : #K = c := by simp [K]
   obtain ⟨level, inj, apart⟩ := independent_levels_cardinal k G hr c hc hK.ge
   have fit : #(Fin k × K) ≤ #K := by
-    rw [Cardinal.mk_prod, hK]
+    simp only [Cardinal.mk_prod, Cardinal.lift_id, hK]
     apply Cardinal.mul_le_of_le hc _ le_rfl
     exact (Cardinal.lt_aleph0_of_finite (Fin k)).le.trans hc
   obtain ⟨slot⟩ := (Cardinal.le_def _ _).mp fit
@@ -40,8 +40,8 @@ theorem cardinal_column_copy (c : Cardinal.{0}) (hc : ℵ₀ ≤ c) (k : ℕ)
     change typeLT c.ord.ToType ≤ typeLT (B i)
     rw [Ordinal.type_toType]
     apply Cardinal.ord_le.mpr
-    rw [← hK]
-    exact Cardinal.mk_le_of_injective buildInj
+    exact hK.ge.trans (by
+      simpa only [Ordinal.card_type] using Cardinal.mk_le_of_injective buildInj)
   let row (i : Fin k) := (copies i).some
   let f (x : Fin k × K) : Fin k × K := (x.1, (row x.1 x.2).val)
   let L := Prod.Lex (fun a b : Fin k => a < b) (fun x y : K => x < y)
