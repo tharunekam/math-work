@@ -1,0 +1,7 @@
+import {readFileSync} from "node:fs";
+import {build,search} from "./seventeen-digit-lifts.mjs";
+const palettes=JSON.parse(readFileSync(new URL("eighteen-digit-nine-lifts.json",import.meta.url),"utf8")).lifts.find(x=>x.mode==="ring").feasible.map(x=>x.palette);
+function denseD(palettes,m,cap){const t=build('ring'),seen=new Set(),hist={},kept=[],stats={nodes:0};for(const p of palettes)search(t,'ring',p,'any',stats,m,null,null,P=>{const id=[...P].sort((a,b)=>a-b).join();if(seen.has(id))return;seen.add(id);const f=[{},{},{},{},{}],Dedges=[];for(let i=0;i<m;i++)for(let j=0;j<i;j++){const h=t[P[i]][P[j]];f[h%5][h]=(f[h%5][h]||0)+1;if(h===1)Dedges.push([i,j]);}const n=Object.keys(f[1]).length;const k=[n,f[1][1]].join(',');hist[k]=(hist[k]||0)+1;if(n<3||f[1][1]<=cap)kept.push({P,f,Dedges});});return {distinct:seen.size,kept,hist,stats};}
+const {distinct,kept,hist,stats}=denseD(palettes,20,6);const survivors=kept.filter(({f})=>{const d=f[1][1],cap=44-d;if([1,2,3,4].some(h=>Object.keys(f[h]).length!==(h===1?3:2)))return true;return Object.values(f).every(bank=>Object.entries(bank).every(([k,n])=>k==="1"||n<=cap));});
+console.log(JSON.stringify({palettes:palettes.length,distinct,afterDiameter:kept.length,afterOrdinary:survivors.length,diameterCodeFrequency:hist,stats},null,2));
+if(palettes.length!==26||distinct!==778||kept.length!==84||survivors.length)throw Error("unexpected 20-site diameter code census");
