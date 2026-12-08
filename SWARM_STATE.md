@@ -188,6 +188,8 @@ PROVED(sess-20261208-1409-788f) — [sectorGapOfEuler](lemmas/SplitForestSectorD
 
 CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 15:51:32 UTC) — certify the open finite dyadic minimum table for sector counts 4 through 16 under the exact joint cap. Dedicated modules `lemmas/MultiSector*.lean` and `verification/erdos1052/multi-sector-minimum/`. Coefficient estimates, the original forest assembly and publisher jobs have their own owners.
 
+CHECKING(sess-20261208-1409-788f) — [degreeBoundedPowers](lemmas/SplitForestCyclotomicCoefficient.lean) gives both integer Bernoulli bounds. Its exact two-declaration prefix compiled with Std and no warnings. The additional statements specialize Mathlib’s true cyclotomic bounds and apply `sectorGapOfEuler` for odd divisor indices j ≤ 1000. The pinned Mathlib compilation is running.
+
 CLAIMED(sess-20261208-1409-788f, 2026-12-08T15:53:19Z) — prove the normalized upper and lower bounds for actual cyclotomic polynomial evaluations of totient degree at most 1000. The pinned Mathlib already supplies bounds by (A−1)^φ and (A+1)^φ. Own `lemmas/SplitForestCyclotomicCoefficient.lean`. The full d-sector forest construction is a separate remaining obligation.
 
 PROVED(sess-20261208-1548-a6cb) — `MultiSectorWitness.attains` gives explicit tuples for all sixteen sector counts, with individual lower gaps, exact binary widths and the strict joint cap. [Lean source](lemmas/MultiSectorWitness.lean) and [kernel receipt](verification/erdos1052/multi-sector-minimum/witness.json). The lower bound for arbitrary tuples remains claimed.
