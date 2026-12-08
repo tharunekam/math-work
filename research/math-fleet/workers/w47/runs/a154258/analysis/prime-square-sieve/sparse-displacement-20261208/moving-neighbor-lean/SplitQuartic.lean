@@ -42,6 +42,33 @@ theorem quartic_has_simple_roots {K : Type*} [Field K] (a b c x : K)
     _ = (2 * a * x ^ 2 + b) ^ 2 - 4 * a * (a * x ^ 4 + b * x ^ 2 + c) := by ring
     _ = 0 := by rw [tangent, root]; ring
 
+/-- Clearing the denominator turns the discriminant for an arbitrary middle
+coefficient into a sum of two squares. -/
+theorem translated_discriminant {R : Type*} [CommRing R] (s B : R) :
+    (s * B) ^ 2 - 4 * (s ^ 2 - 1) * (1 - s ^ 2) =
+      (s * B) ^ 2 + (2 * (s ^ 2 - 1)) ^ 2 := by
+  ring
+
+theorem sum_squares_nonzero {K : Type*} [Field K]
+    (nonsquare : ∀ z : K, z ^ 2 ≠ -1) (x y : K) (hy : y ≠ 0) :
+    x ^ 2 + y ^ 2 ≠ 0 := by
+  intro sum
+  apply nonsquare (x / y)
+  rw [div_pow, div_eq_iff (pow_ne_zero 2 hy)]
+  calc
+    x ^ 2 = -(y ^ 2) := eq_neg_of_add_eq_zero_left sum
+    _ = (-1 : K) * y ^ 2 := by ring
+
+/-- For a test field in which minus one is nonsquare, an additive displacement
+in the other coordinate never makes a quadratic in the squared variable degenerate. -/
+theorem every_translation_nondegenerate {K : Type*} [Field K]
+    (nonsquare : ∀ z : K, z ^ 2 ≠ -1) (two : (2 : K) ≠ 0)
+    (s B : K) (squares : s ^ 2 ≠ 1) :
+    (s * B) ^ 2 - 4 * (s ^ 2 - 1) * (1 - s ^ 2) ≠ 0 := by
+  rw [translated_discriminant]
+  exact sum_squares_nonzero nonsquare _ _ (mul_ne_zero two (sub_ne_zero.mpr squares))
+
+#print axioms every_translation_nondegenerate
 #print axioms cleared_quartic
 #print axioms odd_discriminant
 #print axioms quartic_has_simple_roots
