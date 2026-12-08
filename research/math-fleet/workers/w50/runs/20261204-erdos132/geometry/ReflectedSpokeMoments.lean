@@ -19,12 +19,14 @@ def average (g x y : ℝ) : ℝ := 1 + x^2 + y^2 - 2*g*x
 
 theorem spoke_sum (g d u v x y : ℝ) :
     (∑ i, spokes g d u v x y i) = 4 * average g x y := by
-  simp [Fin.sum_univ_succ, spokes, average] <;> ring
+  simp [Fin.sum_univ_succ, spokes, average]
+  ring
 
 theorem centered_square_sum (g d u v x y : ℝ) :
     (∑ i, (spokes g d u v x y i - average g x y)^2) =
       16*d^2*x^2 + 8*(u^2+v^2)*y^2 := by
-  simp [Fin.sum_univ_succ, spokes, average] <;> ring
+  simp [Fin.sum_univ_succ, spokes, average]
+  ring
 
 /-- Every observer with the given unordered profile and a different
 squared norm has the same abscissa and the same squared height. -/
