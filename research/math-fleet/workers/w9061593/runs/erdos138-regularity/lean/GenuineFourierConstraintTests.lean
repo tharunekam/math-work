@@ -62,14 +62,14 @@ theorem original_fourier_algebra_affine {H G : Type*} [Fintype H] [AddCommGroup 
     physicalFourierAlgebra (fun x => f (L x+a)) ≤ physicalFourierAlgebra f := by
   classical
   let c (χ : AddChar G ℂ) := fourierCoeff f χ*χ a
-  let λ₀ (χ : AddChar G ℂ) := χ.compAddMonoidHom L
-  have exp (x : H) : f (L x+a)=∑ χ, c χ*λ₀ χ x := by
+  let mode (χ : AddChar G ℂ) := χ.compAddMonoidHom L
+  have exp (x : H) : f (L x+a)=∑ χ, c χ*mode χ x := by
     rw [←fourier_expansion f (L x+a)]
     apply sum_congr rfl
     intro χ _
-    simp only [c,λ₀,AddChar.compAddMonoidHom_apply,AddChar.map_add_eq_mul]
+    simp only [c,mode,AddChar.compAddMonoidHom_apply,AddChar.map_add_eq_mul]
     ring
-  apply (algebra_of_original_character_mixture c λ₀ _ exp).trans_eq
+  apply (algebra_of_original_character_mixture c mode _ exp).trans_eq
   simp only [c,norm_mul,AddChar.norm_apply,mul_one,physicalFourierAlgebra]
 
 theorem genuine_affine_equation_test {H G : Type*} [Fintype H] [AddCommGroup H] [Fintype G]
