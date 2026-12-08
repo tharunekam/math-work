@@ -1,3 +1,11 @@
+## 2026-12-08 05:38 UTC — second complete prime-square shell
+
+The 74-digit root now has a checked competing prime on every one of the 55,279 eligible original inputs, representing all 55,514 given Fibonacci pairs. The complete 1,433 PARI certificates comprise 26,255 elliptic steps. The separate replay re-imported the 90 original certificate blocks, proved the root's Proth congruence, reconstructed every original index equation and checked that zero offsets remain. Exact receipt and full output at 160fb44785fa0b1328daf4793476f8a4350a18bd; the sorted witness stream is e768171d91a9158970201a5a6d30f327747e4cb9c19dbf0e745fbfac4abc7068. This is a finite arithmetic theorem. The general H1 and H2 remain open.
+
+At the 144-digit root, snapshot b5213d22f91092b67d575873b7ec75f7f2206512 has 996 certified 288-digit primes in 83 twelve-prime files, covering 46,864 assigned inputs from 211,139. Native matrix 47991649934 continues. At the 298-digit root, native jobs 147225066084 and 147225066438 certified all 21 of the 596-digit candidates via 1,658 elliptic steps and exact Lucas leaves. Direct original-index translation reaches 1,943 of 902,023 inputs, including all 37 initial targets. Reproducer and exact per-prime allocation are at 15cb53380f4af9aad66a3c351eca497e406e0bd9. Independent GMP replays for all three roots are in progress. The 40-digit aggregate Lean source is still awaiting the repaired kernel verdict; Windows 47991895677 and Linux 47992572181.
+
+The corrected upstream #220573 test merge is f72ea250c9d0bd27794a111ced12ce3ebf661757. Its second parent is the checked two-file repair 459227542fcd2cd9451f40746641c289a05c4417. At upstream main fba33e7632ba03b130c15311b59d7883ed70c906 the submission remains open. Erdős 1052 R3 is signed sequence 64044, SUBMITTED. No duplicate filing is needed.
+
 ## 2026-12-08 05:09 UTC — signed filing and native prime-certificate verdicts
 
 Erdős 1052 R3 passed its official checker and was accepted as signed sequence 64044 in batch 613be19a2578bc5b0387a10e at 04:47:56 UTC. Exact Git blob f6c2aa198460da750ffae43ee95678a032c84ef5, SHA-256 dae307b16e4a8909e473038b1c2724bd0624a18a3d591e3bb9e096fa8adc4e75, project receipt https://lefttosolve.com/r/64044, status SUBMITTED and queued. Its canonical tracking is on math-work main at 305baf612083b38c43cce4b98741b846f7526b41. Upstream #220573 remains open.
