@@ -1,0 +1,53 @@
+{
+  "sha256": "ef40647337203e89f2ade1e5b3e89e0f36cfd2a1b721224bf01c3dd448df0bf1",
+  "git_blob": "2c2638021bfae2715164c273dd9303d3fa951d75",
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "elapsed": 0.619,
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchReverseDecoder.olean",
+        "BranchReverseDecoder.lean"
+      ],
+      "elapsed": 51.854,
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "BranchReverseDecoder"
+      ],
+      "elapsed": 57.497,
+      "exit": 0,
+      "stdout": "replaying BranchReverseDecoder\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/6a9c5f33a3f9/branch-examples-dec8/DecoderReplay.lean"
+      ],
+      "elapsed": 29.857,
+      "exit": 0,
+      "stdout": "'BranchReverseDecoder.decode_complete' depends on axioms: [propext, Quot.sound]\n'BranchReverseDecoder.length_lt_of_pow_not_dvd' depends on axioms: [propext]\n'BranchReverseDecoder.two_pow_length_dvd_prod' depends on axioms: [propext]\n",
+      "stderr": ""
+    }
+  ]
+}

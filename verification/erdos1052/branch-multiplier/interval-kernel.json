@@ -1,0 +1,151 @@
+{
+  "session": "sess-20261208-0441-98cb4b",
+  "purpose": "Independent core Lean module replay on the selected compilation host",
+  "pinned_fc": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "pinned_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "files": {
+    "UnarySupplierPath.lean": {
+      "git_blob": "0c40ced67ca76fe5ba7ed18125e1469f2ff8596f",
+      "sha256": "134d1c148631a382ba91f846ffbcdcd59f6d68280a8bf02ab01d597c4d958fb1",
+      "bytes": 3817
+    },
+    "BranchPathGain.lean": {
+      "git_blob": "72ce326db5eff625efb86a30b0c00cd4c146cc6d",
+      "sha256": "e8ee6250252f6131bd065952e8c1eda8cc986caae6fd4c3a053e66d935d6803a",
+      "bytes": 7496
+    },
+    "BranchMultiplierInterval.lean": {
+      "git_blob": "fa8c2a048b08d3ab3dc289561a997066451d417f",
+      "sha256": "1f3e63319820f019e867d637751ba960d57352317875148b40929e6793da0e73",
+      "bytes": 5965
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "wall_seconds": 0.811
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "UnarySupplierPath.olean",
+        "UnarySupplierPath.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 15.589
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchPathGain.olean",
+        "BranchPathGain.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 33.2
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchMultiplierInterval.olean",
+        "BranchMultiplierInterval.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_seconds": 7.461
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "UnarySupplierPath"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying UnarySupplierPath\n",
+      "stderr": "",
+      "wall_seconds": 26.752
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "BranchPathGain"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying BranchPathGain\n",
+      "stderr": "",
+      "wall_seconds": 37.421
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "BranchMultiplierInterval"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying BranchMultiplierInterval\n",
+      "stderr": "",
+      "wall_seconds": 7.594
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Axioms.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'BranchMultiplierInterval.two_le_factor' depends on axioms: [propext]\n'BranchMultiplierInterval.total_pos' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInterval.endpoint_add_deficit' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInterval.deficit_lt_total' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInterval.endpoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchMultiplierInterval.recover_start' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchMultiplierInterval.total_eq_scale_mul_sideProduct' depends on axioms: [propext, Quot.sound]\n'BranchMultiplierInterval.sideProduct_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchMultiplierInterval.level18_seed_sideProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BranchMultiplierInterval.level18_seed_realization' does not depend on any axioms\n",
+      "stderr": "",
+      "wall_seconds": 20.86
+    }
+  ],
+  "scope": "The modules use Init only, transitively. This is the kernel receipt for the named research lemma.",
+  "audited_theorems": [
+    "BranchMultiplierInterval.two_le_factor",
+    "BranchMultiplierInterval.total_pos",
+    "BranchMultiplierInterval.endpoint_add_deficit",
+    "BranchMultiplierInterval.deficit_lt_total",
+    "BranchMultiplierInterval.endpoint_bounds",
+    "BranchMultiplierInterval.recover_start",
+    "BranchMultiplierInterval.total_eq_scale_mul_sideProduct",
+    "BranchMultiplierInterval.sideProduct_interval",
+    "BranchMultiplierInterval.level18_seed_sideProduct",
+    "BranchMultiplierInterval.level18_seed_realization"
+  ],
+  "audit_input": "import BranchMultiplierInterval\n#print axioms BranchMultiplierInterval.two_le_factor\n#print axioms BranchMultiplierInterval.total_pos\n#print axioms BranchMultiplierInterval.endpoint_add_deficit\n#print axioms BranchMultiplierInterval.deficit_lt_total\n#print axioms BranchMultiplierInterval.endpoint_bounds\n#print axioms BranchMultiplierInterval.recover_start\n#print axioms BranchMultiplierInterval.total_eq_scale_mul_sideProduct\n#print axioms BranchMultiplierInterval.sideProduct_interval\n#print axioms BranchMultiplierInterval.level18_seed_sideProduct\n#print axioms BranchMultiplierInterval.level18_seed_realization\n",
+  "verified": true,
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "c5a3f315b7874cc465b6a5a9fb100b2cff90fd1e",
+    "directory": "lemmas",
+    "remote_blob_validation": "Upstream GitHub Contents API at this exact commit returned all three matching blob SHA-1 values."
+  },
+  "working_directory": "Isolated build directory containing the three source modules from lemmas/ and the generated Axioms.lean.",
+  "environment": {
+    "LEAN_PATH": "absolute path to the isolated build directory",
+    "LEAN_NUM_THREADS": "1",
+    "RAYON_NUM_THREADS": "1",
+    "PATH": "prepend bin of the official leanprover/lean4:v4.33.1 binary distribution"
+  }
+}
