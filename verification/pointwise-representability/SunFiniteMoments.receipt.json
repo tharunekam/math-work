@@ -1,0 +1,57 @@
+{
+  "module": "SunFiniteMoments",
+  "source_sha256": "b7e09bd8c9b4497f87c32155f0055efc2ba224695a31e5434b1758f2283ab9c9",
+  "session": "sess-20261208-1409-cf2b",
+  "utc": "2026-12-08T14:44:07.179129+00:00",
+  "imports_sha256": {},
+  "verified_core_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit": "import SunFiniteMoments\n#print axioms SunFiniteMoments.cauchy\n#print axioms SunFiniteMoments.high_multiplicity\n",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds_with_queue": 6.11
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunFiniteMoments.olean",
+        "SunFiniteMoments.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 5.93
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "SunFiniteMoments"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds_with_queue": 5.42
+    },
+    {
+      "argv": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'SunFiniteMoments.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunFiniteMoments.high_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds_with_queue": 5.3
+    }
+  ],
+  "olean_sha256": "9183f7ba250ddede0013ed037477e7ad1661df57dd2a7bb9ba7fdc6324453e5e"
+}
