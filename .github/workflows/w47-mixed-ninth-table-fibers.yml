@@ -1,0 +1,42 @@
+name: Certify ninth-coordinate fiber bounds over twelve Lucas cofactors
+on:
+  push:
+    branches: [verification/w47-mixed-ninth-table-fibers]
+    paths: ['.github/workflows/w47-mixed-ninth-table-fibers.yml']
+permissions:
+  contents: read
+jobs:
+  certificate:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        index: [3367,4403,4921,5291,5957,6919,7511,7733,8029,8177,9139,9361]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: daa674f00b9bedd5f7f1a65ec60503000789bb8b
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/mixed-ninth-triple-certificates.py
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/nine-exact-triple-ceilings.json
+      - name: Install pinned finite-ring polynomial implementation
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/fiber-arithmetic"
+          "$RUNNER_TEMP/fiber-arithmetic/bin/python" -m pip install --only-binary=:all: python-flint==0.8.0
+      - name: Evaluate complete cross-resultants and count the restricted fibers
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/fiber-arithmetic/bin/python" -I research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/mixed-ninth-triple-certificates.py "$INDEX" receipt.json
+          cat receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ninth-triple-${{ matrix.index }}
+          path: receipt.json
+          retention-days: 90
