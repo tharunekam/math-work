@@ -15,7 +15,7 @@ private theorem square_gap {b c : ℕ} (hb : 0 < b) (hbc : b ≤ c) :
 /-- For a collision F_i + F_j² = F_s + F_t² with both index pairs
 strictly ordered, the upper linear index is within a fixed window of 2t. -/
 theorem collision_index_window {i s t j : ℕ}
-    (ht : 32 ≤ t) (hj : 2 ≤ j) (hjt : j < t) (hs : 2 ≤ s) (hsi : s < i)
+    (ht : 32 ≤ t) (_hj : 2 ≤ j) (hjt : j < t) (hs : 2 ≤ s) (hsi : s < i)
     (collision : Nat.fib i + (Nat.fib j) ^ 2 = Nat.fib s + (Nat.fib t) ^ 2) :
     2 * t ≤ i + 5 ∧ i ≤ 2 * t + 2 := by
   constructor
