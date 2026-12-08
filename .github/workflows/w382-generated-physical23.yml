@@ -1,0 +1,63 @@
+name: Check the generated exact 23-site capacity oracle with stock Lean
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-generated-physical23.yml'
+permissions:
+  contents: read
+env:
+  PROOF_REV: f3db06421f6dacd3282a2eae3814e847d1e2848a
+  PACKAGE: research/math-fleet/workers/w382/finset-package/portable-h2/alternatives/generated-exact
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f3db06421f6dacd3282a2eae3814e847d1e2848a
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w382/finset-package/portable-h2/alternatives/generated-exact/
+      - name: Install pinned ordinary Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$PROOF_REV"
+          curl --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o compiler.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 compiler.tar.zst | sha256sum -c -
+          tar --zstd -xf compiler.tar.zst
+          rm compiler.tar.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check the sources and generic kernel theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/report
+          cp "worker/$PACKAGE/"*.lean build/
+          cd build
+          printf '%s  %s\n' eef1a53b8869b42eab135a0ace388097c0ce4a6629c8f026c718544fc99d9d3c GeneratedPhysical23.lean 38e20fe3e7090c5b73c642a045dad99a70d2239d56292cd4c2465bba665aad18 GeneratedPhysical23Pilot.lean | sha256sum -c -
+          { echo "$PROOF_REV"; lean --version; echo 'timeout 1800 lean -o GeneratedPhysical23.olean GeneratedPhysical23.lean'; } | tee report/generic.txt
+          /usr/bin/time -p timeout 1800 lean -o GeneratedPhysical23.olean GeneratedPhysical23.lean 2>&1 | tee -a report/generic.txt
+          echo 'exit_status=0' | tee -a report/generic.txt
+      - name: Evaluate the generated page bank in the kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd build
+          export LEAN_PATH="$PWD"
+          { echo "$PROOF_REV"; lean --version; echo 'timeout 1800 lean -o GeneratedPhysical23Pilot.olean GeneratedPhysical23Pilot.lean'; } | tee report/pilot.txt
+          /usr/bin/time -p timeout 1800 lean -o GeneratedPhysical23Pilot.olean GeneratedPhysical23Pilot.lean 2>&1 | tee -a report/pilot.txt
+          echo 'exit_status=0' | tee -a report/pilot.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: generated-physical23-${{ github.run_id }}
+          path: |
+            build/*.lean
+            build/*.olean*
+            build/report/
+          retention-days: 30
