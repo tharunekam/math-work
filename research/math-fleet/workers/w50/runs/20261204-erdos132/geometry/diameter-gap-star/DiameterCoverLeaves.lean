@@ -68,6 +68,40 @@ theorem ordinary_pendant {c a b x : Plane} {A : Set Plane}
   intro y hy yc
   exact unit_or_larger_ring (by norm_num : (1:ℝ)≤1) ab ra rx rb mid yc.symm (oa y hy) (ob y hy)
 
+/-- A farthest pair of the finite hub-neighbor set supplies the two exceptional
+sites. Its existence requires no cyclic ordering or geometric selection oracle. -/
+theorem ordinary_extremes (A S : Finset Plane) (c : Plane) (sub : S⊆A)
+    (one : ∀ x∈S, sqDist c x=1) (ord : ∀ x∈S, ∀ y∈A, sqDist y x≤1) :
+    ∃ P : Finset Plane, P⊆S ∧ P.card≤2 ∧
+      ∀ x∈S, x∉P → ∀ y∈A, y≠c → sqDist y x<1 := by
+  classical
+  by_cases ne : S.Nonempty
+  · obtain ⟨z,hz⟩ := ne
+    have pairs : (S.product S).Nonempty := ⟨(z,z),Finset.mem_product.mpr ⟨hz,hz⟩⟩
+    obtain ⟨⟨a,b⟩,hab,far⟩ := (S.product S).exists_max_image (fun pair => sqDist pair.1 pair.2) pairs
+    obtain ⟨ha,hb⟩ := Finset.mem_product.mp hab
+    refine ⟨{a,b},?_,Finset.card_le_two,?_⟩
+    · intro t ht
+      rcases Finset.mem_insert.mp ht with h | h
+      · simpa only [h] using ha
+      · simpa only [Finset.mem_singleton.mp h] using hb
+    · intro x hx hnot
+      have ax : a≠x := by intro eq; exact hnot (by simp [eq])
+      have bx : b≠x := by intro eq; exact hnot (by simp [eq])
+      have xa := far (a,x) (Finset.mem_product.mpr ⟨ha,hx⟩)
+      have xb := far (b,x) (Finset.mem_product.mpr ⟨hb,hx⟩)
+      change sqDist a x≤sqDist a b at xa
+      change sqDist b x≤sqDist a b at xb
+      have ab : a≠b := by
+        intro eq
+        have zero : sqDist a b=0 := by rw [eq]; simp [sqDist]
+        linarith only [zero,xa,sqDist_pos ax]
+      exact ordinary_pendant (A:=(A : Set Plane)) (one a ha) (one b hb) (one x hx)
+        ab ax bx (ord b hb a (sub ha)) xa xb (ord a ha) (ord b hb)
+  · have empty : S=∅ := Finset.not_nonempty_iff_eq_empty.mp ne
+    subst S
+    exact ⟨∅,by simp,by simp,by simp⟩
+
 /-- An active ordinary point may use a mate of any diameter status to expose it
 in the ordinary set. This also applies to each successive length rank. -/
 theorem active_rank_exposes {S : Set Plane} {x : Plane} {r : ℝ}
@@ -96,12 +130,27 @@ theorem original_cover {n k f z edges touch : Nat} (rich : n<edges)
 theorem maximal_matching {n k f touch matching : Nat} (cover : n+4+3*f≤9*k+touch)
     (ends : k≤2*matching) : n+4+3*f≤18*matching+touch := by omega
 
+/-- The disjoint endpoint slots and the ordinary disk-boundary excess give the
+second finite budget. Each multiple contact charges one common-disk boundary corner. -/
+theorem disk_budget {n k f z total inside ordinary multi critical reserved : Nat}
+    (decomposition : total+z+k≤n+f+inside+ordinary+multi)
+    (slots : inside+reserved≤2*k) (endpoints : ordinary≤reserved)
+    (singletons : multi≤critical) (corners : critical≤k) :
+    total+z≤n+2*k+f := by omega
+
+theorem combined_cover {n k f z edges touch : Nat} (rich : n<edges)
+    (first : edges+z+f≤n+3*k) (second : edges+z≤n+2*k+f)
+    (minimum : n<3*z+touch) : 2*n+8≤15*k+2*touch := by omega
+
 end Erdos132.DiameterCover
 
 #print axioms Erdos132.DiameterCover.dot_distance
 #print axioms Erdos132.DiameterCover.between_of_farthest
 #print axioms Erdos132.DiameterCover.ordinary_pendant
+#print axioms Erdos132.DiameterCover.ordinary_extremes
 #print axioms Erdos132.DiameterCover.active_rank_exposes
 #print axioms Erdos132.DiameterCover.cover_budget
 #print axioms Erdos132.DiameterCover.original_cover
 #print axioms Erdos132.DiameterCover.maximal_matching
+#print axioms Erdos132.DiameterCover.disk_budget
+#print axioms Erdos132.DiameterCover.combined_cover
