@@ -24,6 +24,14 @@ const totals={ordinaryCharts:0,calibratedCharts:0,genericPins:{},exceptionalPins
 sixHueRhombusPoses(p=>{
  if(p.rows.length===2){totals.calibratedCharts++;return;}
  const r=chart(p);totals.ordinaryCharts++;
+ // A generic triangle pin could acquire its fourth radius only at a new parameter.
+ // Check every such specialization before using the rhombus frequency table.
+ for(const pin of r.points){const [i,j,k]=pin.r;
+  const fourth=add(sub(add(r.P[j],r.P[k]),r.P[i]),ca);
+  for(const d of r.P){const eq=norm(sub(fourth,d)),degree=eq.findLastIndex(z=>z!==0);
+   if(degree>=0&&eq[degree]%5===0&&!Object.hasOwn(r.others,eq.join(",")))throw Error("new exceptional fourth radius");
+  }
+ }
  for(const eq of [null,...Object.keys(r.others)]){
   if(eq&&eq!=="1,-30,0"&&eq!=="1,30,0")throw Error("unclassified negative-valuation root "+eq);
   const A=bankStats(r,eq,false),B=bankStats(r,eq,true);
