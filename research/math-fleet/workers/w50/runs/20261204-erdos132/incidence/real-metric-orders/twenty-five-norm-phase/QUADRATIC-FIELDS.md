@@ -1,0 +1,11 @@
+# Real quadratic metric fields through seventeen sites
+
+For 5≤n≤17 the two-rare-distance assertion holds for every planar configuration whose squared distances, after a common scaling, lie in Q(√14). In the discriminant census it now holds in 4,435 of the 6,082 real quadratic fields Q(√m) with 2≤m≤10,000 squarefree. The count includes the previously covered 3,746 fields at all n and 689 additional fields in this finite range.
+
+For a noncollinear configuration, normalize two sites to zero and one. The real coordinates are in the metric field F after subtracting squared distances, and the other coordinate direction gives a single imaginary quadratic extension E/F. Under a one-rare hypothesis the signed valuation and real embedding obstructions leave only the unramified CM extensions described in ../real-quadratic-metric-discriminants.md. For real quadratic F, each candidate is a biquadratic field E=Q(√d,√e) for two coprime negative fundamental discriminants with de=disc F. Collinear configurations have at most n−1 unordered pairs at any positive distance.
+
+Apply the previous all-size degree-one dyadic and ternary conditions first. For the remaining candidates, if neither d nor e is −3, the three quadratic subfields cannot contain Q(√−3); thus the physical sites are equilateral-free. If their quadratic characters at five include −1 and exclude +1, there is a degree-one prime of F above five inert in E/F. Precisely as in the earlier sieve, the residue field of E is F₂₅ and conjugation is fifth-power Frobenius. The seventeen-site result therefore excludes the candidate. This also applies when five ramifies in the real subfield.
+
+At m=14, disc F=56=(−7)(−8) admits just this candidate, and both characters at five are negative. The other new radicands below 101 are 30,35,46,94. The pair enumeration removes 970 of the 2,818 candidates surviving the two- and three-adic tests. A real field is counted only after **all** its candidates are removed. Still unexcluded below 101 are 23,47,62,69,71,77,78,95. The finite calculation enumerates discriminant pairs in two loops and checks the previous baseline counts. Run `node quadratic-fields.mjs`.
+
+These are conventional consequences of the signed, residue, physical classification, and arithmetic arguments cited above. They do not supply an unrestricted Lean proof.
