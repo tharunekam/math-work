@@ -1,4 +1,4 @@
-name: Verify the Sierpinski prime-index moving-offset obstruction
+name: Verify the Sierpinski dominant-prime moving-offset obstruction
 on:
   push:
     branches: ['research/math-fleet/w9061631']
@@ -55,7 +55,7 @@ jobs:
           set -euo pipefail
           lake exe cache get
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Verify prime-order certificates and the registered bounded-witness conclusion
+      - name: Check the cofactor divisor classification and both original weighted tests
         shell: bash
         run: |
           set -euo pipefail
@@ -70,6 +70,9 @@ jobs:
           diff -u "$src/moving-offsets.json" evidence/computed.json
           node "$src/moving-offsets-hyperbola.mjs" >evidence/hyperbola.json
           diff -u "$src/moving-offsets-hyperbola.json" evidence/hyperbola.json
+          node "$src/dominant-prime.mjs" >evidence/dominant-prime.json
+          diff -u "$src/dominant-prime.json" evidence/dominant-prime.json
+          printf '\n#print axioms Sierpinski.MovingOffsets.dominant_factor_72\n#print axioms Sierpinski.MovingOffsets.remaining_scale_divides_cofactor\n' >>formal/MovingOffsets.lean
           cd formal
           lake env bash -c '
             set -euo pipefail
