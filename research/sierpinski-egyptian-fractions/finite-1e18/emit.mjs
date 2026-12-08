@@ -54,17 +54,20 @@ function splitModules(out) {
   return modules;
 }
 
+function minimalSeek(source,depth){const needle="private def collectPositions :";const old="let i := Nat.log2 bits";if(source.split(needle).length!==2 || source.split(old).length!==2)throw Error("Unrecognized index scanner");return source.replace(needle,"def seekTop (bits : Nat) : Nat → Nat → Nat\n  | 0, acc => acc\n  | steps+1, acc =>\n    let trial := acc + (1 <<< steps)\n    if bits >>> trial = 0 then seekTop bits steps acc else seekTop bits steps trial\n\n"+needle).replace(old,"let i := seekTop bits "+depth+" 0")}
+
+
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const [mode,...paths]=process.argv.slice(2);
 if(mode==='generate'&&paths.length===4){
   const root=readFileSync(paths[0],'utf8'),leaf=readFileSync(paths[1],'utf8');
   if(hash(root)!=='972c149e2d385ba5bf3ead79f34c0002b24b30e75f7df2b085234e11b803f5e1'||hash(leaf)!=='d1410c2743e521c979eb963606faee29f120d9ed12c981c875c20ec181677823')throw Error('Unexpected reference source');
-  const proof=emitEighteen(root,leaf,JSON.parse(readFileSync(paths[2],'utf8')));
-  if(hash(proof)!=='66c3b5bb855041087e3ad450815b9f8ee963b76d8afcdfc81e8b62672a7df68d')throw Error('Unexpected generated proof');
+  const proof=minimalSeek(emitEighteen(root,leaf,JSON.parse(readFileSync(paths[2],'utf8'))),17);
+  if(hash(proof)!=='e4b21e83851797c74cf28b4e7172cd3f91b27801ccbb94149be058ce7229acae')throw Error('Unexpected generated proof');
   writeFileSync(paths[3],proof);
 }else if(mode==='split'&&paths.length===2){
   const source=readFileSync(paths[0],'utf8');
-  if(hash(source)!=='66c3b5bb855041087e3ad450815b9f8ee963b76d8afcdfc81e8b62672a7df68d')throw Error('Incorrect source digest');
+  if(!['66c3b5bb855041087e3ad450815b9f8ee963b76d8afcdfc81e8b62672a7df68d','e4b21e83851797c74cf28b4e7172cd3f91b27801ccbb94149be058ce7229acae'].includes(hash(source)))throw Error('Incorrect source digest');
   mkdirSync(paths[1],{recursive:true});
   for(const [name,body] of Object.entries(splitModules(source)))writeFileSync(join(paths[1],name),body);
 }else throw Error('generate <reference> <leaf> <dictionary> <output>, or split <proof> <directory>');

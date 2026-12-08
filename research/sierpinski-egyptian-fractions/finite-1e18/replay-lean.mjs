@@ -127,7 +127,7 @@ function replayBitmap(source) {
 if(process.argv.length!==5)throw Error("node replay-lean.mjs RangeEighteen.lean arithmetic-completion.json output.json");
 const source=readFileSync(process.argv[2],"utf8"), summary=JSON.parse(readFileSync(process.argv[3],"utf8"));
 const digest=createHash("sha256").update(source).digest("hex");
-if(digest!=="66c3b5bb855041087e3ad450815b9f8ee963b76d8afcdfc81e8b62672a7df68d")throw Error("Unexpected Lean source");
+if(!["66c3b5bb855041087e3ad450815b9f8ee963b76d8afcdfc81e8b62672a7df68d","e4b21e83851797c74cf28b4e7172cd3f91b27801ccbb94149be058ce7229acae"].includes(digest))throw Error("Unexpected Lean source");
 const result=replayBitmap(source);
 if(result.positions!==summary.masked||result.families!==summary.total_families||!result.shardHashes.every((s,i)=>s===summary.shard_hashes[i]))throw Error("Independent sieve discrepancy");
 writeFileSync(process.argv[4], JSON.stringify({source_sha256:digest,...result},null,2)+"\n");
