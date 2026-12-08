@@ -15,7 +15,7 @@ def Profiles (d : ℕ → ℕ) : Prop :=
 need not satisfy a quantitative lower bound on d(j). -/
 theorem few_fast_indices (d : ℕ → ℕ) (profiles : Profiles d)
     {J K r : ℕ} (start : 1≤J) (geo : K*K ≤ 2*(J*J)) :
-    (active d r J K).card < 10*4^r := by
+    (active d r J K).card < 5*4^r := by
   classical
   let B := active d r J K
   let S := B.image (fun j => j-2)
@@ -40,8 +40,8 @@ theorem few_fast_indices (d : ℕ → ℕ) (profiles : Profiles d)
     rw [prefix_card_eq_ncard A pos]
     apply hit _ _ (degree n hn)
     exact Nat.pow_le_pow_right (by decide : 0<2) (Nat.mul_le_mul (ends n hn).2 (ends n hn).2)
-  have size := fast_schedule_size S a (fun n => d (n+2)) r
-    (sidon_square_window A J K S geo ends support hs) degree slope localHit
+  have size := fast_schedule_size_five S a (fun n => d (n+2)) r
+    (sidon_square_window_sharp A J K S geo ends support hs) degree slope localHit
   have inject : B.card ≤ S.card := by
     apply Finset.card_le_card_of_injOn (fun j : ℕ => j-2)
     · intro j hj
@@ -55,8 +55,8 @@ theorem few_fast_indices (d : ℕ → ℕ) (profiles : Profiles d)
 /-- For any fixed positive density scale, only logarithmically many indices
 up to K can meet that scale, even with independently chosen horizon witnesses. -/
 theorem profiles_log_count (d : ℕ → ℕ) (profiles : Profiles d) (r K : ℕ) :
-    (active d r 4 K).card ≤ (30*4^r)*Nat.clog 2 K := by
-  have bound := count_le_ceiling_log d r (10*4^r) (fun J K hJ _ geo =>
+    (active d r 4 K).card ≤ (15*4^r)*Nat.clog 2 K := by
+  have bound := count_le_ceiling_log d r (5*4^r) (fun J K hJ _ geo =>
     few_fast_indices d profiles hJ (by simpa only [pow_two] using geo)) K
   simpa only [← Nat.mul_assoc] using bound
 

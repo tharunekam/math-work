@@ -1,5 +1,5 @@
 import SidonBlockMoments
-import SquareWindowEnergy
+import SquareWindowFive
 
 namespace DenseSidon.WindowEnergy
 open Finset DenseSidon.Blocks
@@ -15,10 +15,10 @@ private theorem grid_align {i j : ℕ} (h : i≤j) : grid i ∣ grid j :=
 
 /-- The area bound applied to actual counts of a finite Sidon set. The entire
 range of endpoints fits in [1, grid J squared]. -/
-theorem sidon_square_window (A : Finset ℕ) (J K : ℕ) (S : Finset ℕ)
+theorem sidon_square_window_sharp (A : Finset ℕ) (J K : ℕ) (S : Finset ℕ)
     (geo : K*K ≤ 2*(J*J)) (indices : ∀ n ∈ S, J≤n+1 ∧ n+2≤K)
     (support : A ⊆ Finset.Icc 1 (grid K)) (hs : IsSidon (A : Set ℕ)) :
-    (∑ n ∈ S, ((countPrefix A (grid (n+2))).card : ℚ)^2 / (2:ℚ)^((n+2)*(n+2))) ≤ 28/3 := by
+    (∑ n ∈ S, ((countPrefix A (grid (n+2))).card : ℚ)^2 / (2:ℚ)^((n+2)*(n+2))) ≤ 153/32 := by
   classical
   let W := grid J
   have hW : 0<W := Nat.pow_pos (by decide : 0<2)
@@ -49,11 +49,22 @@ theorem sidon_square_window (A : Finset ℕ) (J K : ℕ) (S : Finset ℕ)
   have area : (∑ i ∈ Finset.range W, (c i)^2) ≤ 4*(W:ℚ) := by
     dsimp only [c]
     exact_mod_cast (block_moments W A full hs).2.2
-  have prev (n : ℕ) (_hn : n ∈ S) : (P n)^2 ≤ 4*(2:ℚ)^((n+1)*(n+1)) := by
-    have bound : (countPrefix A (grid (n+1))).card^2 ≤ 4*(2:ℕ)^((n+1)*(n+1)) :=
-      prefix_square_le_four A positive hs _
+  have prev (n : ℕ) (_hn : n ∈ S) : (P n)^2 ≤ 3*(2:ℚ)^((n+1)*(n+1)) := by
+    have bound : (countPrefix A (grid (n+1))).card^2 ≤ 3*(2:ℕ)^((n+1)*(n+1)) :=
+      prefix_square_le_three A positive hs _
     dsimp only [P]
     exact_mod_cast bound
+  have late (n : ℕ) (hn : n ∈ S) : 2≤n := by
+    have ⟨lo,hi⟩ := indices n hn
+    by_cases zero : n=0
+    · have jj : J*J≤1*1 := Nat.mul_le_mul (by omega) (by omega)
+      have kk : 2*2≤K*K := Nat.mul_le_mul (by omega) (by omega)
+      omega
+    by_cases one : n=1
+    · have jj : J*J≤2*2 := Nat.mul_le_mul (by omega) (by omega)
+      have kk : 3*3≤K*K := Nat.mul_le_mul (by omega) (by omega)
+      omega
+    omega
   have counts (n : ℕ) (hn : n ∈ S) :
       ((countPrefix A (grid (n+2))).card : ℚ) = P n + ∑ i ∈ B n, c i := by
     have low := (indices n hn).1
@@ -65,8 +76,14 @@ theorem sidon_square_window (A : Finset ℕ) (J K : ℕ) (S : Finset ℕ)
   calc
     _ = ∑ n ∈ S, (P n + ∑ i ∈ B n, c i)^2 / (2:ℚ)^((n+2)*(n+2)) :=
       Finset.sum_congr rfl (fun n hn => by rw [counts n hn])
-    _ ≤ _ := square_window_bound (Finset.range W) S B disjoint sub c P (by exact_mod_cast hW)
+    _ ≤ _ := square_window_bound_from_two (Finset.range W) S B late disjoint sub c P (by exact_mod_cast hW)
       width area prev
+
+theorem sidon_square_window (A : Finset ℕ) (J K : ℕ) (S : Finset ℕ)
+    (geo : K*K ≤ 2*(J*J)) (indices : ∀ n ∈ S, J≤n+1 ∧ n+2≤K)
+    (support : A ⊆ Finset.Icc 1 (grid K)) (hs : IsSidon (A : Set ℕ)) :
+    (∑ n ∈ S, ((countPrefix A (grid (n+2))).card : ℚ)^2 / (2:ℚ)^((n+2)*(n+2))) ≤ 28/3 :=
+  (sidon_square_window_sharp A J K S geo indices support hs).trans (by norm_num)
 
 /-- On the finite-witness hypothesis used in the exact sparse reduction, a
 whole interval of degrees with r*d(j) ≥ j² must be shorter than 10*4^r. -/
@@ -102,5 +119,6 @@ theorem necessary_schedule_bound (d : ℕ → ℕ)
   rwa [cardinal] at size
 
 end DenseSidon.WindowEnergy
+#print axioms DenseSidon.WindowEnergy.sidon_square_window_sharp
 #print axioms DenseSidon.WindowEnergy.sidon_square_window
 #print axioms DenseSidon.WindowEnergy.necessary_schedule_bound

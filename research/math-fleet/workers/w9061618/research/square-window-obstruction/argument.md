@@ -4,17 +4,17 @@ Let A(n) count the elements in [1,n] of a Sidon set, with uniqueness of unordere
 
 **Window bound.** Put N(j)=2^(j²). If 1≤J<K and K²≤2J², then
 
-    Σ_{j=J+1}^K A(N(j))²/N(j) < 10.
+    Σ_{j=J+1}^K A(N(j))²/N(j) ≤ 153/32 < 5.
 
 Consequently, if d(j)>2 on the entire window and one set satisfies N(j)^(d(j)−2) ≤ A(N(j))^(2d(j)) there, then its schedule obeys
 
-    Σ_{j=J+1}^K 2^(−2j²/d(j)) < 10.
+    Σ_{j=J+1}^K 2^(−2j²/d(j)) ≤ 153/32 < 5.
 
-In particular, if an integer r≥1 satisfies r·d(j)≥j² and d(j)>2 throughout the window, then K−J < 10·4^r. For K=floor(sqrt(2)J) with K−J>10, some j in the window has d(j)<2j²/log₂((K−J)/10). This excludes uniformly faster schedules and is compatible with many slowly divergent ones.
+In particular, if an integer r≥1 satisfies r·d(j)≥j² and d(j)>2 throughout the window, then K−J < 5·4^r. For K=floor(sqrt(2)J) with K−J>5, some j in the window has d(j)<2j²/log₂((K−J)/5). This excludes uniformly faster schedules and is compatible with many slowly divergent ones.
 
 ## Difference count
 
-All positive differences between distinct members of A are distinct. Indeed x−y=u−v>0 implies x+v=u+y, and exchanging endpoints in the trivial reversed case would force x=y. Therefore b=A(n) satisfies b(b−1)≤2(n−1). For b≥2 this gives b²≤2b(b−1)≤4n. For b≤1 the same b²≤4n follows directly when n≥1.
+All positive differences between distinct members of A are distinct. Indeed x−y=u−v>0 implies x+v=u+y, and exchanging endpoints in the trivial reversed case would force x=y. Therefore b=A(n) satisfies b(b−1)≤2(n−1). Since b≤n, adding b gives b²≤3n for every positive n. In particular b²≤4n.
 
 Fix W=N(J) and partition [1,W²] into W consecutive intervals of W integers each. Let c_i count A in interval i. All within-interval positive differences taken over every interval together are distinct and at most W−1. Hence Σ_i c_i(c_i−1)≤2(W−1). Since A(W²)≤2W, we have Σ_i c_i²≤4W−2≤4W.
 
@@ -24,11 +24,11 @@ Every N(j) under consideration is a multiple of W, and N(K)≤W². Write H_j=A(N
 
     H_j² / N(j) ≤ (1/W) Σ_{i in that shell} c_i².
 
-Summing disjoint shells yields Σ H_j²/N(j) ≤ 4. Meanwhile A(N(j−1))²≤4N(j−1). Applying (u+v)²≤2u²+2v² and summing now gives
+Summing disjoint shells yields Σ H_j²/N(j) ≤ 4. Every eligible j is at least 4. If j=2 then J≤1 and K≥2 contradict K²≤2J². If j=3 then J≤2 and K≥3 also contradict it. The old count P_j=A(N(j−1)) therefore satisfies
 
-    Σ A(N(j))²/N(j) ≤ 8 + 8 Σ 2^(−(2j−1)).
+    Σ P_j²/N(j) ≤ 3 Σ_{j≥4} 2^(−(2j−1)) = 1/32.
 
-Since J≥1, the last geometric series is at most Σ_{j≥2} 2^(−(2j−1)) = 1/6. The left side is at most 28/3, hence strictly less than 10.
+The identity (H−8P)²≥0 gives (H+P)²≤(9/8)H²+9P². Summing with the two preceding budgets yields 9·4/8+9/32=153/32, which is strictly less than 5. All mass terms are nonnegative, so the same bound holds on any subset of the indicated indices.
 
 ## Consequence for arbitrary finite horizons
 
@@ -38,6 +38,6 @@ The proof uses the classical short-difference method behind upper bounds for inf
 
 ## Number of fast checkpoints
 
-The argument applies to any subset of indices in the same window. Choose precisely the j with d(j)>2 and r·d(j)≥j². Each contributes at least 4^(−r) to the normalized square-count sum, so fewer than 10·4^r qualify, regardless of the degrees at the other checkpoints. This statement applies directly to the criterion with a fresh finite set at each horizon.
+The argument applies to any subset of indices in the same window. Choose precisely the j with d(j)>2 and r·d(j)≥j². Each contributes at least 4^(−r) to the normalized square-count sum, so fewer than 5·4^r qualify, regardless of the degrees at the other checkpoints. This statement applies directly to the criterion with a fresh finite set at each horizon.
 
-For each positive integer p the intervals (4p,5p], (5p,6p] and (6p,8p] each satisfy the squared-endpoint condition. Summing their bounds gives at most 30·4^r fast indices in (4p,8p]. Taking p=1,2,4,… gives at most 30·4^r·t indices in (4,4·2^t]. Hence the number through arbitrary K, after excluding the first four indices, is at most 30·4^r·ceil(log₂ K) for K≥1. At fixed r these high exponents have natural density zero. The conjecture only requires d(j) to diverge, so slower choices remain possible.
+For each positive integer p the intervals (4p,5p], (5p,6p] and (6p,8p] each satisfy the squared-endpoint condition. Summing their bounds gives at most 15·4^r fast indices in (4p,8p]. Taking p=1,2,4,… gives at most 15·4^r·t indices in (4,4·2^t]. Hence the number through arbitrary K, after excluding the first four indices, is at most 15·4^r·ceil(log₂ K) for K≥1. At fixed r these high exponents have natural density zero. The conjecture only requires d(j) to diverge, so slower choices remain possible.
