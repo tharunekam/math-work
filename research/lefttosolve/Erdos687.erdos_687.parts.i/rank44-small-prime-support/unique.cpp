@@ -49,7 +49,7 @@ struct ExtremalSearch {
     if (std::count_if(open.begin(),open.end(),[&](int x){return !canServe[x];}) > 4) return;
     std::sort(later.begin(),later.end(),std::greater<int>());
     if (toChoose>1 && later[toChoose-2]<2) return;
-    const int cap = std::accumulate(later.begin(),later.begin()+toChoose-1,4);
+    const int cap = std::accumulate(later.begin(),later.begin()+(toChoose-1),4);
     const int skip = later.size() >= static_cast<unsigned>(toChoose) ? later[toChoose-1] : 0;
     const Prime& q = rest[index];
     if (cap+std::max(skip,*std::max_element(first.begin(),first.end()))<n) return;
