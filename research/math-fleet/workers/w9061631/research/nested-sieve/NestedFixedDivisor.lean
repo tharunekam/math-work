@@ -22,7 +22,7 @@ private theorem swapped_dvd {m u v n : ℕ} (conductor : m+1 = 5*u*v) :
         _ = (5*u*v)*n+5*v := by ring
         _ = (n+5*v)+m*n := by rw [← conductor]; ring
     rw [identity] at combined
-    exact (Nat.dvd_add_iff_left (show m ∣ m*n from ⟨n,rfl⟩)).mp combined
+    exact (Nat.dvd_add_iff_left (show m ∣ m*n from ⟨n,rfl⟩)).mpr combined
   · intro divides
     have combined := dvd_mul_of_dvd_right divides u
     have identity : u*(n+5*v) = (u*n+1)+m := by
@@ -30,7 +30,7 @@ private theorem swapped_dvd {m u v n : ℕ} (conductor : m+1 = 5*u*v) :
         _ = u*n+5*u*v := by ring
         _ = (u*n+1)+m := by rw [← conductor]; omega
     rw [identity] at combined
-    exact (Nat.dvd_add_iff_left (dvd_refl m)).mp combined
+    exact (Nat.dvd_add_iff_left (dvd_refl m)).mpr combined
 
 /-- The excluded classes are exactly the failures witnessed by this specific
 value of the registered divisor. -/
