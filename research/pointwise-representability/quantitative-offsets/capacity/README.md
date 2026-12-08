@@ -26,3 +26,24 @@ The Python implementation chooses the successive base-p digits of n. At depth e 
     python3 capacity.py > small.json
     g++ -std=c++17 -O3 -Wall -Wextra -Werror replay.cpp -o /tmp/sun-capacity
     /tmp/sun-capacity > small-replay.txt
+
+## Larger input range
+
+For n above 160,000,000,000 the same argument allows every offset through that cutoff. The six capacities now establish the following bounds.
+
+| Input class r | Offsets N | Odd-valuation incidences required | Necessary distinct primes | Largest k−1 capacities |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 755 | 1,510 | 66 | 1,506 |
+| 2 | 975 | 1,950 | 82 | 1,948 |
+| 3 | 471 | 942 | 52 | 937 |
+| 5 | 755 | 1,510 | 66 | 1,506 |
+| 6 | 910 | 1,820 | 77 | 1,817 |
+| 7 | 308 | 616 | 40 | 612 |
+
+Primes with capacity at least three must divide two differences from a common anchor. In `large.py` each positive difference d is tested using its gcd with the product of all other positive differences at that anchor. All prime divisors of these gcds are enumerated. A prime outside this list contributes at most two incidences and cannot enter the first k of any row. The smallest retained capacity in each row is at least four. The independent C++ version factors every positive difference and counts how many unordered pairs it divides. Three coincident offsets would give three such pairs. It computes individual occupancy and exact capacities for qualifying primes.
+
+    python3 large.py > full.json
+    g++ -std=c++17 -O3 -Wall -Wextra -Werror replay-large.cpp -o /tmp/sun-full-capacity
+    /tmp/sun-full-capacity > full-replay.txt
+
+This yields **at least 40** distinct obstructing primes for every primitive counterexample above the larger cutoff. Extending this to all putative counterexamples uses Lin's computation through 160,000,000,000 reported in [OEIS A308734](https://oeis.org/A308734). The fully independent kernel small-range verification supplies the corresponding conclusion of at least 20 without relying on that wider reported computation.
