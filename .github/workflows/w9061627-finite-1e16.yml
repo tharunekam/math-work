@@ -44,7 +44,7 @@ jobs:
           test "$(git -C parent rev-parse HEAD)" = f174bf3fe32504980d836f7fc08fc0063673a3af
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
-          test "$(git -C worker hash-object 'research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean')" = c408299b8fd14f9deb5b135e191a7577938f476d
+          test "$(git -C worker hash-object 'research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean')" = df157990ebb419e60066d121c36a22d4fe1ac2dc
           echo '341e645da559bbc8bd476065014e20e43e0729f8f72c0876de7b51da07030013  worker/research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean' | shasum -a 256 -c -
           git -C worker rev-parse HEAD >evidence/worker-commit.txt
           git -C parent rev-parse HEAD >evidence/upstream-commit.txt
@@ -94,9 +94,9 @@ jobs:
           cd formal
           cat '../worker/research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean' >RangeSixteen.lean
           printf '\n#print axioms SierpinskiRangeSixteen\n' >>RangeSixteen.lean
-          printf '%s\n' 'lake env lean RangeSixteen.lean' >../evidence/command.txt
+          printf '%s\n' 'lake env lean -DwarningAsError=true RangeSixteen.lean' >../evidence/command.txt
           rc=0
-          lake env lean RangeSixteen.lean >../evidence/stdout.txt 2>../evidence/stderr.txt || rc=$?
+          lake env lean -DwarningAsError=true RangeSixteen.lean >../evidence/stdout.txt 2>../evidence/stderr.txt || rc=$?
           echo "$rc" >../evidence/exit.txt
           cat ../evidence/stdout.txt ../evidence/stderr.txt
           test "$rc" -eq 0
