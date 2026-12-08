@@ -1,0 +1,64 @@
+name: Reconcile seven signed prerequisites for 52 held Lean files
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - .github/workflows/check-seven-signed-prerequisites.yml
+      - verification/oma-publication/evidence/20261208-seven-signed-prerequisites/check.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/evidence/20261208-seven-signed-prerequisites/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          ref: c835540206ba2ffe1bd616b15a32a4325297760e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w47/runs/20261207-publication-reconciliation/signed-ancestors.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: archive
+          ref: 2add69d3d5cd58be4f9e843c8420ff32d9c8532c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+            /verification/oma-publication/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.H4.R1.lean
+            /verification/oma-publication/reductions/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /verification/oma-publication/reductions/Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.lean
+            /verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H2.R1.H1.R2.lean
+            /verification/oma-publication/reductions/OeisA247824.conjecture_2.R2.H4.R1.H1.R1.H4.R1.lean
+            /verification/oma-publication/reductions/opg-exact-colorings-of-graphs.R2.H2.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: helper
+          ref: 4604be1399538efbaf821bfef86bd73d2369c1e3
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w141/cert/signed_receipt.py
+      - name: Verify the exact seven signed manifests and read current canonical bytes for each prerequisite
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          verifier=research/math-fleet/workers/w141/cert/signed_receipt.py
+          test "$(git -C helper rev-parse HEAD:"$verifier")" = badbf58dd5aee3d40802d306b0ef4c31fb945325
+          python3 -I audit/verification/oma-publication/evidence/20261208-seven-signed-prerequisites/check.py audit/verification/oma-publication/evidence/20261208-seven-signed-prerequisites/targets.json "helper/$verifier" archive original/research/math-fleet/workers/w47/runs/20261207-publication-reconciliation/signed-ancestors.json results
+      - name: Preserve signed public receipts and exact canonical observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-signed-prerequisites-and-canonical
+          path: results/
+          retention-days: 30
