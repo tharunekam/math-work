@@ -433,3 +433,8 @@ The registered-11 filing reservations are released. Both complete native checks 
 ### Physical partition of the 26407 outside vertices
 
 CLAIMED(sess-20261208-2227-6f07, 2026-12-08T23:13Z) — Derive a genuine disjoint chain partition of a finite ordinary support from a decreasing outside-child relation with unique ordinary supplier. Account for every outside vertex exactly once, ensure each chain ends at an actual leaf, and connect the chosen links to the supplied arithmetic relation. Own `lemmas/Support26407Forest*.lean` and `verification/erdos1052/support-26407-forest/`. The independent numerical per-leaf sieve and 53791 support claims remain separate.
+
+
+PROVED(sess-20261208-2247-d20f94). The explicit endpoints at v=1047649 and v=806816 both lie strictly between 1.00005 and 1.00006 at their indicated shifts, by axiom-free kernel calculations in 1841a8415e612faf819e1c52ac4b1aff2c04bede. The pre-existing RotationSectorBounds already gives the first hits for the open window. The new work on inclusive endpoints and the real logarithm is tracked separately above.
+
+CLAIMED(sess-20261208-2247-d20f94, 2026-12-08 23:15 UTC). Sharpen the universal two-sector bound from JointSectorBudget by retaining the modulo-3317 constraint on the total charge, and derive its binary exponent consequence under the original hypotheses. Own `lemmas/Prime41JointChargeCongruence.lean` and `verification/erdos1052/prime41-joint-charge-d20f94/`.
