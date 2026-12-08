@@ -89,7 +89,7 @@ theorem affine_scalar_on_full_fiber {p : ℕ} [NeZero p] (S : Set (ZMod p))
   obtain ⟨L,b,aff⟩ := affine_extension_of_full_four_difference law full
   refine ⟨L 1,b,?_⟩
   intro x hx
-  have step : x.val • (1:ZMod p)=x := by simp [nsmul_eq_mul, ZMod.natCast_zmod_val]
+  have step : x.val • (1:ZMod p)=x := by simp [nsmul_eq_mul]
   have image := congrArg L step
   rw [map_nsmul,nsmul_eq_mul,ZMod.natCast_zmod_val] at image
   rw [aff x hx, ←image, mul_comm x]

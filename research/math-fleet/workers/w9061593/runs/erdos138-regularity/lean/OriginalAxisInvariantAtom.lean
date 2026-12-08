@@ -81,7 +81,8 @@ theorem original_axis_invariant_atom {I G V : Type*} [Fintype I] [DecidableEq I]
     apply h.trans
     apply card_le_card
     intro y hy
-    obtain ⟨hy,all⟩ := mem_filter.mp hy
+    obtain ⟨hy,all⟩ := (@Finset.mem_filter (I → G) (on l)
+      (fun u => Classical.propDecidable (on l u)) R y).mp hy
     exact mem_filter.mpr ⟨hy,fun j hj => all ⟨j,hj⟩⟩
   have many := branch_thick_original_lines R label t a ha enough
     (fun i x hx y hy same => invariant i x (sub hx) y (sub hy) same)

@@ -65,7 +65,9 @@ theorem true_band_fourier_loss_budget {δ κ : ℝ} (dp : 0 < δ) (small : δ �
     calc
       _ = δ^458922*τ*δ := by
         dsimp only [τ]
-        rw [show (463020:ℕ)=458922+(4096+1)+1 by decide,pow_succ,pow_add,pow_succ]
+        calc
+          δ^463020 = δ^(458922+4097)*δ := pow_succ δ (458922+4097)
+          _ = δ^458922*(δ^4096*δ)*δ := by rw [pow_add δ 458922 4097,pow_succ δ 4096]
       _ ≤ (κ*τ)*(1/8) := mul_le_mul (mul_le_mul_of_nonneg_right k tp.le) eight dp.le
         (mul_nonneg ((pow_pos dp _).le.trans k) tp.le)
       _ = _ := by dsimp only [raw]; ring

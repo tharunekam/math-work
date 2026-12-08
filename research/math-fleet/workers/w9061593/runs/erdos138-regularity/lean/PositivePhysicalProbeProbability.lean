@@ -18,7 +18,7 @@ theorem positive_good_probe_probability {S : Type*} [Fintype S]
   let good (s : S) := β/2 ≤ b s ∧ U s ≤ ε^2*(b s)^2
   let c := 4/(ε^2*β^2)
   have cp : 0 ≤ c := by dsimp only [c]; positivity
-  have unit : c*(ε^2*(β/2)^2)=1 := by dsimp only [c]; field_simp [ep.ne', bp.ne'] <;> ring
+  have unit : c*(ε^2*(β/2)^2)=1 := by dsimp only [c]; field_simp [ep.ne', bp.ne']; ring
   have point (s : S) : b s ≤ β/2+(if good s then 1 else 0)+c*U s := by
     have nonneg := mul_nonneg cp (nu s)
     by_cases valid : good s
@@ -51,7 +51,7 @@ theorem positive_good_probe_probability {S : Type*} [Fintype S]
   have bound : c*(∑ s, P s*U s) ≤ β/4 := by
     calc
       _ ≤ c*(ε^2*β^3/16) := mul_le_mul_of_nonneg_left second cp
-      _ = _ := by dsimp only [c]; field_simp [ep.ne', bp.ne'] <;> ring
+      _ = _ := by dsimp only [c]; field_simp [ep.ne', bp.ne']; ring
   change β/4 ≤ ∑ s : S, if good s then P s else 0
   linarith
 

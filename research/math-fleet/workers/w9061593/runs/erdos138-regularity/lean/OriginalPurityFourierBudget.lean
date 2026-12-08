@@ -19,7 +19,8 @@ theorem original_purity_pays_for_observable_spectrum {r u a ε : ℝ}
     have p := pow_le_pow_left₀ (by linarith only [up] : 0 ≤ u/2) half 2
     nlinarith only [p]
   refine ⟨(half_pos up).trans_le half,au.trans u1,by linarith,?_⟩
-  exact loss.trans ((by simpa only [mul_one] using
-    (mul_le_mul_of_nonneg_left u1 (mul_nonneg (by norm_num : (0:ℝ) ≤ 8) ep))).trans (basic.trans second))
+  have weighted : 8*ε*u ≤ 8*ε := by
+    simpa only [mul_one] using mul_le_mul_of_nonneg_left u1 (mul_nonneg (by norm_num : (0:ℝ)≤8) ep)
+  exact loss.trans (weighted.trans (basic.trans second))
 
 end E138Regularity.PhysicalProbeSampling

@@ -36,10 +36,14 @@ theorem representatives_of_projection {G H : Type*} (C : Finset (G × H)) :
 its small difference and its actual projection, without a lower bound on
 the smallest individual output weight. At order six this is K^14. -/
 theorem multivalued_vertical_defect_bound {G H : Type*} [AddCommGroup G] [AddCommGroup H]
-    [DecidableEq G] [DecidableEq H] (C : Finset (G × H)) (nonempty : C.Nonempty)
+    [dg : DecidableEq G] [dh : DecidableEq H] (C : Finset (G × H)) (nonempty : C.Nonempty)
     (K : ℚ≥0) (small : ((C-C).card:ℚ≥0) ≤ K*(C.card:ℚ≥0))
     (projection : (C.card:ℚ≥0) ≤ K*((C.image Prod.fst).card:ℚ≥0)) (q : ℕ) :
     ((horizontalFiber (q • C - q • C) 0).card:ℚ≥0) ≤ K^(q+q+2) := by
+  have sameG : dg=Classical.decEq G := Subsingleton.elim _ _
+  have sameH : dh=Classical.decEq H := Subsingleton.elim _ _
+  subst dg
+  subst dh
   classical
   obtain ⟨R,sub,inj,card⟩ := representatives_of_projection C
   let F := q • C - q • C

@@ -76,6 +76,10 @@ noncomputable def validOriginalOrigins {G H : Type*} [AddCommGroup G] [Fintype G
   classical
   exact univ.filter fun x => ∀ v : Fin m → Bool, (actualCorner v x (x+h),z) ∈ A
 
+private theorem cancel_original_card_means (s h n : ℝ) (hn : h≠0) (nn : n≠0) :
+    s/n/h*(h*n)=s := by
+  field_simp
+
 set_option maxHeartbeats 1600000 in
 /-- Retain the *total* original origin mass across all heights on every selected
 direction. This allows low-weight atoms to be discarded before selecting heights. -/
@@ -116,7 +120,7 @@ theorem popular_original_direction_total {G H : Type*} [AddCommGroup G] [Fintype
     have sumRows := Finset.sum_congr (s₁ := univ) rfl (fun z _ => one z)
     change (𝔼 z, row h z)*_= _
     rw [Fintype.expect_eq_sum_div_card,sumRows,← Finset.sum_div]
-    field_simp [nz,nx]
+    exact cancel_original_card_means _ _ _ nz nx
   calc
     _ = d^(2^m)/2*((Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (mem_filter.mp hh).2 (by positivity)
