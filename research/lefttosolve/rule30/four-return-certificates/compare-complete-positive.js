@@ -37,7 +37,9 @@ function compareComplete(wide, cone, extra) {
   }
   for(const ss of [wide.samples,cone.samples])
     if(nextGate(BigInt('0x'+ss.find(s=>s.time===2**37).state))!==48) throw Error('endpoint plus four');
-  return {width:100,ticks:wide.time,ordinary_snapshots:cone.samples.length,independent_checkpoint_snapshots:checked.size-cone.samples.length,all_snapshots:checked.size,first_failed_test_at_endpoint_plus_four:48};
+  const next = nextGate(BigInt('0x'+wide.samples.find(s=>s.time===wide.time).state));
+  if(nextGate(BigInt('0x'+cone.samples.find(s=>s.time===cone.time).state))!==next)throw Error('different terminal continuation');
+  return {width:100,ticks:wide.time,ordinary_snapshots:cone.samples.length,independent_checkpoint_snapshots:checked.size-cone.samples.length,all_snapshots:checked.size,first_failed_test_at_endpoint_plus_four:next};
 }
 if(typeof module!=='undefined'&&require.main===module){
   const fs=require('node:fs'),read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
