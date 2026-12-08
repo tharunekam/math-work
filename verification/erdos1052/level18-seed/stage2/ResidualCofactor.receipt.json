@@ -1,0 +1,31 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "ResidualCofactor.lean": "7c1ac31fbc63e0c0587ad65e930b4cd60c63ac6f5009e664c30b95cdebb0ac23",
+    "ResidualCofactor.olean": "95edc009564399bdb641b0e2928686ad4ddd2d4f66ae7ef7492492ca3f1276f2"
+  },
+  "commands": [
+    {
+      "command": "lean -DwarningAsError=true -o ResidualCofactor.olean ResidualCofactor.lean",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "lean -DwarningAsError=true check-only/ResidualCofactorAudit.lean",
+      "exit_code": 0,
+      "stdout": "'ResidualCofactor.residual_order' depends on axioms: [propext, Quot.sound]\n'ResidualCofactor.level18' depends on axioms: [propext, Quot.sound]\n'ResidualCofactor.excluded_by_gcd' depends on axioms: [propext, Quot.sound]\n'ResidualCofactor.mod_four' depends on axioms: [propext, Quot.sound]\n'ResidualCofactor.mod_twenty_four' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "leanchecker --fresh ResidualCofactor",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "audit_sources": {
+    "check-only/ResidualCofactorAudit.lean": "import ResidualCofactor\n#print axioms ResidualCofactor.residual_order\n#print axioms ResidualCofactor.level18\n#print axioms ResidualCofactor.excluded_by_gcd\n#print axioms ResidualCofactor.mod_four\n#print axioms ResidualCofactor.mod_twenty_four\n"
+  }
+}
