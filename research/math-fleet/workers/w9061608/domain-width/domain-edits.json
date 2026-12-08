@@ -1,0 +1,22 @@
+[
+  [
+    "structure Domain where\n  vertex : Nat\n  degree : Nat\n  mask : Nat",
+    "structure Domain where\n  vertex : Nat\n  degree : Nat\n  mask : Nat\n  width : Nat"
+  ],
+  [
+    "    ⟨i, degree, mask⟩",
+    "    ⟨i, degree, mask, countBits 21 mask⟩"
+  ],
+  [
+    "  let m := countBits 21 a.mask\n  let n := countBits 21 b.mask\n  if n < m ∨ (n = m ∧ a.degree < b.degree) then b else a",
+    "  if b.width < a.width ∨ (b.width = a.width ∧ a.degree < b.degree) then b else a"
+  ],
+  [
+    "    let width := countBits 21 chosen.mask\n    let j := nthBit 21 chosen.mask (code%width) 0",
+    "    let width := chosen.width\n    let j := nthBit 21 chosen.mask (code%width) 0"
+  ],
+  [
+    "        let available := d.mask - (if d.mask.testBit j then 2^j else 0)\n        let neighbors := if (s.row chosen.vertex).testBit d.vertex then available &&& t.row j else available\n        some {d with mask := neighbors}",
+    "        let occupied := d.mask.testBit j\n        let available := d.mask - (if occupied then 2^j else 0)\n        let neighbors := if (s.row chosen.vertex).testBit d.vertex then available &&& t.row j else available\n        let width := if neighbors = available then d.width - (if occupied then 1 else 0)\n          else countBits 21 neighbors\n        some {d with mask := neighbors, width := width}"
+  ]
+]
