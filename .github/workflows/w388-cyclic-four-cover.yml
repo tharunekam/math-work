@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Replay all prime residues
         run: python3 -I research/math-fleet/workers/w388/research/reserve-exchange/four-sites/cyclic/verify.py
       - name: Install pinned ARM release and kernel-check the six declarations
@@ -37,7 +37,7 @@ jobs:
           assert "sorryAx" not in p and "Lean.ofReduceBool" not in p
           PY
           sha256sum CyclicFourCover.lean results/CyclicFourCover.olean results/lean.log > results/sha256.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w388-cyclic-four-check
