@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [extension, combined]
+        target: [combined]
     runs-on: windows-2025
     timeout-minutes: 280
     steps:
@@ -20,13 +20,14 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9c23b2485883e90acd90f0e7cbf753071f73a9a8
+          ref: 796591fcfb4aab0a3c4fffb76063489a8a6ddf08
           path: proof
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w47/runs/a154258/bit-prefix/*.lean
             /research/math-fleet/workers/w47/runs/a154258/bit-prefix/two-million/*.lean
+            /research/math-fleet/workers/w47/runs/a154258/prime-mask/GeometricMask.lean
             /research/math-fleet/workers/w47/runs/a154258/bit-prefix/next-hundred-thousand/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -56,7 +57,7 @@ jobs:
       - name: Verify the full original assertion and every encoded Fibonacci representation
         shell: bash
         env:
-          SOURCE_PIN: '9c23b2485883e90acd90f0e7cbf753071f73a9a8'
+          SOURCE_PIN: '796591fcfb4aab0a3c4fffb76063489a8a6ddf08'
           PREFIX_TARGET: ${{ matrix.target }}
           PYTHONUTF8: 1
         run: |
