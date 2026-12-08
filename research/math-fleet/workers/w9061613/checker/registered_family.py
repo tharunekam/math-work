@@ -107,7 +107,8 @@ def build(name):
     compile_one(source,name)
     active.remove(name)
     completed.add(name)
-targets = {"two_zero":("UniqueTripleZero","PentominoPhysicalZones.unique_triple_zero"),
+targets = {"ten_all":("RegisteredTenAll","PentominoPhysicalZones.registered_ten"),
+           "two_zero":("UniqueTripleZero","PentominoPhysicalZones.unique_triple_zero"),
            "small10":("RegisteredSmallTen","PentominoPhysicalZones.registered_small_ten"),
            "side30":("ThirtyRegistered","PentominoThirty.registered_ten30"),
            "side29":("TwentyNineRegistered","PentominoTwentyNine.registered_eleven29"),
