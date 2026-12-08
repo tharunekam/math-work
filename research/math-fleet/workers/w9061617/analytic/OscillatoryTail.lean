@@ -9,24 +9,25 @@ its total variation is bounded by its endpoint values.
 namespace Fleet687.ClassicalPairs
 open Set MeasureTheory Filter Topology
 
-theorem oscillatory_tail (E E' : ℝ → ℂ) (w v : ℝ → ℝ) {a b U L : ℝ}
+theorem oscillatory_weight_error (E E' F : ℝ → ℂ) (w v : ℝ → ℝ) {a b U L : ℝ}
     (ab : a ≤ b) (hU : 0<U)
     (dE : ∀ x ∈ uIcc a b, HasDerivAt E (E' x) x)
     (dw : ∀ x ∈ uIcc a b, HasDerivAt w (v x) x)
     (cv : ContinuousOn v (uIcc a b))
-    (phase : ∀ x ∈ uIcc a b, (w x:ℂ)*E' x = (Complex.I*(U:ℂ))*E x)
+    (cF : ContinuousOn F (uIcc a b))
+    (phase : ∀ x ∈ uIcc a b, (w x:ℂ)*E' x = (Complex.I*(U:ℂ))*F x)
     (unit : ∀ x ∈ uIcc a b, ‖E x‖ = 1)
     (amp : ∀ x ∈ uIcc a b, |w x| ≤ L)
     (sign : (∀ x ∈ uIcc a b, 0 ≤ v x) ∨ (∀ x ∈ uIcc a b, v x ≤ 0)) :
-    ‖∫ x in a..b, E x‖ ≤ 4*L/U := by
+    ‖∫ x in a..b, F x‖ ≤ 4*L/U := by
   let D := Complex.I*(U:ℂ)
   have ce : ContinuousOn E (uIcc a b) := fun x hx ↦ (dE x hx).continuousAt.continuousWithinAt
   have cA : ContinuousOn (fun x ↦ (v x:ℂ)*E x) (uIcc a b) :=
     (Complex.continuous_ofReal.comp_continuousOn cv).mul ce
-  have cB : ContinuousOn (fun x ↦ D*E x) (uIcc a b) := continuousOn_const.mul ce
+  have cB : ContinuousOn (fun x ↦ D*F x) (uIcc a b) := continuousOn_const.mul cF
   have prod (x : ℝ) (hx : x ∈ uIcc a b) :
-      HasDerivAt (fun y ↦ (w y:ℂ)*E y) ((v x:ℂ)*E x+D*E x) x := by
-    rw [show D*E x=(w x:ℂ)*E' x from (phase x hx).symm]
+      HasDerivAt (fun y ↦ (w y:ℂ)*E y) ((v x:ℂ)*E x+D*F x) x := by
+    rw [show D*F x=(w x:ℂ)*E' x from (phase x hx).symm]
     exact (dw x hx).ofReal_comp.mul (dE x hx)
   have ft := intervalIntegral.integral_eq_sub_of_hasDerivAt prod (cA.add cB).intervalIntegrable
   rw [intervalIntegral.integral_add cA.intervalIntegrable cB.intervalIntegrable,
@@ -52,7 +53,7 @@ theorem oscillatory_tail (E E' : ℝ → ℂ) (w v : ℝ → ℝ) {a b U L : ℝ
     rw [norm_mul,norm_mul,unit b right_mem_uIcc,unit a left_mem_uIcc,
         mul_one,mul_one,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs]
     linarith [amp a left_mem_uIcc,amp b right_mem_uIcc]
-  have eq : D*(∫ x in a..b, E x) =
+  have eq : D*(∫ x in a..b, F x) =
       ((w b:ℂ)*E b-(w a:ℂ)*E a) - ∫ x in a..b, (v x:ℂ)*E x := by
     rw [← ft]
     abel
@@ -62,6 +63,19 @@ theorem oscillatory_tail (E E' : ℝ → ℂ) (w v : ℝ → ℝ) {a b U L : ℝ
   rw [normD] at bound
   apply (le_div_iff₀ hU).2
   nlinarith
+
+theorem oscillatory_tail (E E' : ℝ → ℂ) (w v : ℝ → ℝ) {a b U L : ℝ}
+    (ab : a ≤ b) (hU : 0<U)
+    (dE : ∀ x ∈ uIcc a b, HasDerivAt E (E' x) x)
+    (dw : ∀ x ∈ uIcc a b, HasDerivAt w (v x) x)
+    (cv : ContinuousOn v (uIcc a b))
+    (phase : ∀ x ∈ uIcc a b, (w x:ℂ)*E' x = (Complex.I*(U:ℂ))*E x)
+    (unit : ∀ x ∈ uIcc a b, ‖E x‖ = 1)
+    (amp : ∀ x ∈ uIcc a b, |w x| ≤ L)
+    (sign : (∀ x ∈ uIcc a b, 0 ≤ v x) ∨ (∀ x ∈ uIcc a b, v x ≤ 0)) :
+    ‖∫ x in a..b, E x‖ ≤ 4*L/U := by
+  exact oscillatory_weight_error E E' E w v ab hU dE dw cv
+    (fun x hx ↦ (dE x hx).continuousAt.continuousWithinAt) phase unit amp sign
 
 #print axioms oscillatory_tail
 end Fleet687.ClassicalPairs
