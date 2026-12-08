@@ -48,3 +48,5 @@ The seventeen coordinates generate a [Galois field with dihedral group of order 
 The [field-of-moduli computation](labelled-orbit.md) identifies the biquadratic subfield fixing the geometric isomorphism class. A nontrivial order-two or order-four Frobenius on the diagonal needs respectively a fourfold or eightfold extension to split all vertices of a descended weighted graph.
 
 The [Schur Jacobian and lifting counts](smooth-orbit.md) give 272 distinct smooth rank-twelve residue points at each of seven explicit primes. Each residue class contains exactly p^(2m−2) determinantal lifts modulo pᵐ, with exactly one retaining any graph symmetry.
+
+The [effective surface count](surface-count.md) gives at least q²/2 pairwise-distinct-coordinate rank-twelve fits. Over the seven given primes, odd exponents at least 9 at 139 and at least 7 elsewhere suffice for these fits to be minimizers.

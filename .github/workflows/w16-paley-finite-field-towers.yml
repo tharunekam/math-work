@@ -67,6 +67,8 @@ jobs:
           diff --strip-trailing-cr -u labelled-orbit.json "$RUNNER_TEMP/labelled-orbit.json"
           node verify-smooth-orbit.js > "$RUNNER_TEMP/smooth-orbit.json"
           diff --strip-trailing-cr -u smooth-orbit.json "$RUNNER_TEMP/smooth-orbit.json"
+          node verify-surface-count.js > "$RUNNER_TEMP/surface-count.json"
+          diff --strip-trailing-cr -u surface-count.json "$RUNNER_TEMP/surface-count.json"
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
