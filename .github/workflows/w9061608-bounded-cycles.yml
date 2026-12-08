@@ -1,4 +1,4 @@
-name: Check the Erdős 64 proof using directly decoded endpoint rotations
+name: Check the complete Erdős 64 graph proof with guarded paths and single-pass distinctness
 on:
   push:
     branches: [research/w9061608-stock-window-pruned-20261208]
@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 199c20b209870cb0c3ef326eb6412c9c875763af
+          ref: 743601f7009f3498236a8864c7548f930a01162d
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -51,6 +51,19 @@ jobs:
           sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
       - name: Reconstruct the clean proof and restore the locked Lean project
         run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/checker/prepare.py
+      - name: Verify the nine path and graph declarations on the exact candidate prefix
+        run: python -X utf8 -I harness/research/math-fleet/workers/w9061608/checker/verify_path_helpers.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: guarded-path-mathematics-${{ github.run_id }}
+          path: |
+            result/GuardedPathHelpers.*
+            result/platform.json
+            result/clean-tree.json
+            result/lint.json
+          if-no-files-found: warn
+          retention-days: 30
       - name: Install the POSIX tools used by the unchanged checker
         run: |
           $env:MSYSTEM = 'MSYS'
@@ -77,7 +90,7 @@ jobs:
         with:
           path: formal/.lake/build/lib/lean
           key: w9061608-canonical-windows-da083d3adcda56045cf016ff1e210796080f31e94db4cd2d6ef8cb6934ecdd50
-      - name: Check the rotation-based graph submission with the official verifier
+      - name: Check the full guarded-path graph submission with the official verifier
         run: |
           $env:MSYSTEM = 'MSYS'
           $env:CHERE_INVOKING = '1'
