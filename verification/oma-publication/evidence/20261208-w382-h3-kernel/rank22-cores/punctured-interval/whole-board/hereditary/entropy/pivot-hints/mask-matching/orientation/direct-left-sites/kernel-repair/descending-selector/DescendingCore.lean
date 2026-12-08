@@ -518,7 +518,8 @@ def checkRank (test : Nat → Bool) (k : Nat) : Bool :=
 theorem rank_covers {s : Nat → Bool} (free : Free s 90) (left : count s 0 45 = 23)
     (k : Nat) (size : count s 22 23 = k) (test : Nat → Bool) {P : Prop}
     (finish : ∀ w, Known s w → test w = true → P) (checked : checkRank test k = true) : P := by
-  have split := count_append s 0 22 23
+  have split : count s 0 45 = count s 0 22 + count s 22 23 := count_append s 0 22 23
+  rw [left, size] at split
   have front : count s 0 22 = 23-k := by omega
   have empty : Known s 0 := by intro j bit; simp at bit
   refine choose_sound (start := 22) free
@@ -533,7 +534,3 @@ theorem rank_covers {s : Nat → Bool} (free : Free s 90) (left : count s 0 45 =
 end Erdos142Interval90.LeftTwentyThree
 
 end OMA.Erdos142P23Suffix
-
-#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.DirectionalAvailability.supports
-#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.LeftTwentyThree.choose_sound
-#print axioms OMA.Erdos142P23Suffix.Erdos142Interval90.LeftTwentyThree.rank_covers
