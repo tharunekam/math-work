@@ -1,6 +1,6 @@
 # Completing capped odd polygons from even deletion profiles
 
-Let \(k\ge5\), and suppose a configuration \(A\) of \(2k+1\) points uses at most \(k\) distances, each with at most \(2k+3\) unordered pairs. For the following assertion assume that it uses exactly \(k\) distances. Assume every one-point deletion has one of these three geometric forms up to similarity:
+Let \(k\ge5\), and suppose a configuration \(A\) of \(2k+1\) points uses at most \(k\) distances, each with at most \(2k+3\) unordered pairs. It necessarily uses exactly \(k\) distances, since \((k-1)(2k+3)=k(2k+1)-3\) leaves three pairs unaccounted for. Assume every one-point deletion has one of these three geometric forms up to similarity:
 
 * a regular \((2k+1)\)-gon with one vertex removed;
 * a regular \((2k-1)\)-gon with its center, where its center distance is distinct from the polygon chord lengths;
