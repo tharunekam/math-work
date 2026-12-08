@@ -6,7 +6,7 @@
  * This partitions the witness search and gives disjoint-edge packing a
  * stronger bound on the potential omissions.
  */
-function checkFirstOmission(board,window,cap,limit,maxStates=Infinity) {
+function checkFirstOmission(board,window,cap,limit,maxStates=Infinity,extraPacking=null) {
   const [a,n]=window;
   const vertices=board.live.filter(i=>i<a||i>=a+n);
   let lo=0,hi=0;
@@ -33,6 +33,10 @@ function checkFirstOmission(board,window,cap,limit,maxStates=Infinity) {
       if((takenLo&r.rl)||(takenHi&r.rh))continue;
       matching.push([r.e.a,r.e.d]);takenLo|=r.rl;takenHi|=r.rh;
       if(matching.length>remaining){packed++;return [1,matching];}
+    }
+    if(extraPacking){
+      const stronger=extraPacking(rows,remaining+1);
+      if(stronger){packed++;return [1,stronger];}
     }
     const shortest=rows[0].free.length;
     let pivot=rows[0];
