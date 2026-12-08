@@ -58,6 +58,19 @@ theorem three_unmatched_concentric_full (S : Finset Plane) (m : ℕ) (many : 5�
       exact noncentral ⟨y,ys,ne,yf⟩
     exact H.not_one_free (by omega) size high xs xf (fun y ys yf=>(each y ys yf).trans (each x xs xf).symm)
 
+/-- For six or more matched diameters the core already accounts for every
+global hue in a hypothetical one-rare configuration. -/
+theorem three_unmatched_concentric (S : Finset Plane) (m : ℕ) (many : 6≤m)
+    (size : S.card=2*m+3) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀t,a t∈S)
+    (pairs : ∀i,dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀p∈S,∀q∈S,dist p q≤D) (O : Plane) (circle : ∀p∈ends a,dist p O=D/2) :
+    2≤(rareDistances S).card := by
+  by_contra! fail
+  have scarce : (rareDistances S).card≤1 := by omega
+  obtain ⟨same,_⟩ := three_unmatched_core_spectrum S m many size D a inside pairs upper scarce
+  have enough := three_unmatched_concentric_full S m (by omega) size D a inside pairs upper O circle same
+  omega
+
 /-- In every remaining three-unmatched configuration the m−1 largest squared
 short lengths have mean above half the squared global diameter. -/
 theorem three_unmatched_necessary_mean (S : Finset Plane) (m : ℕ) (many : 7≤m)
@@ -82,19 +95,6 @@ theorem three_unmatched_necessary_spokes (S : Finset Plane) (m : ℕ) (many : 6�
     have yes := three_unmatched_concentric S m many size D a inside pairs upper O circle
     omega
   exact (three_unmatched_spoke_defects S m (by omega) size D a inside pairs upper scarce noncircle).2
-
-/-- For six or more matched diameters the core already accounts for every
-global hue in a hypothetical one-rare configuration. -/
-theorem three_unmatched_concentric (S : Finset Plane) (m : ℕ) (many : 6≤m)
-    (size : S.card=2*m+3) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀t,a t∈S)
-    (pairs : ∀i,dist (a (i,false)) (a (i,true))=D)
-    (upper : ∀p∈S,∀q∈S,dist p q≤D) (O : Plane) (circle : ∀p∈ends a,dist p O=D/2) :
-    2≤(rareDistances S).card := by
-  by_contra! fail
-  have scarce : (rareDistances S).card≤1 := by omega
-  obtain ⟨same,_⟩ := three_unmatched_core_spectrum S m many size D a inside pairs upper scarce
-  have enough := three_unmatched_concentric_full S m (by omega) size D a inside pairs upper O circle same
-  omega
 
 end Erdos132.NearPerfectMatching
 #print axioms Erdos132.NearPerfectMatching.three_unmatched_concentric_full
