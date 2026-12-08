@@ -1,4 +1,4 @@
-name: Verify the cyclotomic orbit and divisor-class descent theorems
+name: Check corrected orbit descent and twenty Fibonacci diagonal exports
 on:
   push:
     branches: [verification/w47-native-divisor-orbit-descent]
@@ -50,47 +50,37 @@ jobs:
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done <results/packages.tsv
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a65c94f0c7d46b4f39e34440347ea22c56be493b
+          ref: 29ee1e4ca24f0659f006d301834fb025efc92bf2
           path: proofs
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/ResidueClassDivisor.lean
             /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/FrobeniusOrbitDescent.lean
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/DiagonalFibonacciConic.lean
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/PellConicGap.lean
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/DiagonalModularGap.lean
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/FibonacciRecurrenceRanks.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 1ee4e28f423a9965c3a8aa594d0e83be50779053
+          ref: 077f1960c4a0897d1713b3ad83f8de3a295d6818
           path: audit
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/native-divisor-and-orbit-audits.py
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-partial-orders.json
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/test-lenstra-class-divisors.js
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/lenstra-class-divisors.js
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-lenstra-coset-0.json
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-lenstra-coset-1.json
-            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-lenstra-coset-2.json
-      - name: Check both formal modules and every downstream export
+            /research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py
+      - name: Check all five formal modules and every downstream export
         shell: bash
         run: |
           set -euo pipefail
           export FIBONACCI_NATIVE_LAKE="$(cd formal && "$HOME/.elan/bin/elan" which lake)"
           failed=0
-          for entry in orbit residue; do python3 -I audit/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/native-divisor-and-orbit-audits.py "$entry" || failed=1; done
+          for entry in orbit diagonal gap bridge rank; do python3 -I audit/research/math-fleet/workers/w47/runs/a154258/local-density-height/native-diagonal-and-orbit-followthrough.py "$entry" || failed=1; done
           exit "$failed"
-      - name: Replay the divisor search and its exhaustive small-input regression
-        if: ${{ !cancelled() }}
-        run: |
-          set -euo pipefail
-          mkdir -p result
-          node audit/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/test-lenstra-class-divisors.js | tee result/small-input-regression.log
-          node audit/research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/lenstra-class-divisors.js | tee result/scaled-lenstra-search.log
-      - name: Save compiler output, axiom audits and exact divisor search
+      - name: Save compiler output, axiom audits
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: divisor-and-orbit-descent
+          name: corrected-orbit-and-diagonal-exports
           path: |
             result/
             !result/cache.log
