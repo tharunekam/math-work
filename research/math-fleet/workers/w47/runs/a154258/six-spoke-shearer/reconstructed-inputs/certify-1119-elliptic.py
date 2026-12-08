@@ -46,9 +46,9 @@ def link(n,q,a,b,x,y):
     assert affine(n,a,b,(x,y),q) is None
     return {key:str(val) for key,val in zip(("n","q","a","b","x","y"),(n,q,a%n,b%n,x%n,y%n))}
 
-def gp_suffix():
+def gp_suffix(subject):
     path=Path("receipt/pari-suffix.txt").resolve()
-    code=f'c=primecert({endpoint});\nif(type(c)!="t_VEC"||!primecertisvalid(c),error("invalid PARI certificate"));\nwrite("{path}",c);\nprint("PARI certificate accepted, links ",#c);\nquit\n'
+    code=f'c=primecert({subject});\nif(type(c)!="t_VEC"||!primecertisvalid(c),error("invalid PARI certificate"));\nwrite("{path}",c);\nprint("PARI certificate accepted, links ",#c);\nquit\n'
     proc=subprocess.run(["gp","-fq","-s","512M","-D","parisizemax=5G"],input=code,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
     print(proc.stdout,flush=True)
     if proc.returncode or "PARI certificate accepted" not in proc.stdout or not path.is_file():
@@ -114,15 +114,8 @@ def verify_lucas(n,rows):
         prod*=p**e
     assert prod==n-1
 
-def main():
-    Path("receipt").mkdir(exist_ok=True)
-    suffix=gp_suffix()
-    expected=N; assembled=[]
-    for rec in prefix["path"]:
-        row=rec["link"]; n,q,a,b,x,y=(int(row[k]) for k in ("n","q","a","b","x","y"))
-        assert n==expected and q==int(rec["order"]["q"])
-        assembled.append(link(n,q,a,b,x,y)); expected=q
-    assert expected==endpoint
+def verify_pari_suffix(suffix, expected):
+    assembled=[]
     for n,t,s,a,P in suffix:
         m=n+1-t
         assert expected==n and t*t<4*n and s>0 and m%s==0
@@ -133,6 +126,19 @@ def main():
         assembled.append(link(n,q,a,b,*Q)); expected=q
     assert 1<expected<2**64
     lucas={};make_lucas(expected,lucas);verify_lucas(expected,lucas)
+    return assembled,expected,lucas
+
+def main():
+    Path("receipt").mkdir(exist_ok=True)
+    suffix=gp_suffix(endpoint)
+    expected=N; assembled=[]
+    for rec in prefix["path"]:
+        row=rec["link"]; n,q,a,b,x,y=(int(row[k]) for k in ("n","q","a","b","x","y"))
+        assert n==expected and q==int(rec["order"]["q"])
+        assembled.append(link(n,q,a,b,x,y)); expected=q
+    assert expected==endpoint
+    suffix_links,expected,lucas=verify_pari_suffix(suffix,expected)
+    assembled.extend(suffix_links)
     doc={"prime":str(N),"leaf":str(expected),"links":assembled,"lucas_leaf_certificate":lucas,"prefix_links":29,"pari_suffix_links":len(suffix),"source_prefix":"478b0f07ef69d63ee85c901795ab74b57804ed71","run":__import__("os").environ.get("GITHUB_RUN_ID")}
     Path("receipt/prime-1119-elliptic.json").write_text(json.dumps(doc,separators=(",",":"))+"\n")
     print(json.dumps({"subject_digits":len(str(N)),"elliptic_links":len(assembled),"pari_suffix_links":len(suffix),"lucas_leaf":str(expected),"lucas_nodes":len(lucas),"result":"prime"}),flush=True)
