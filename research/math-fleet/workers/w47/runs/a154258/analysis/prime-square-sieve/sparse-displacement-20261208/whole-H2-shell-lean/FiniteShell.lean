@@ -64,12 +64,12 @@ theorem complete_shell {m I J U : ℕ} {f p : ℕ → ℕ}
   have bound : Nat.fib i+(Nat.fib j)^2≤2*m := by omega
   have iI : i<I := by
     by_contra bad
-    have le := Nat.fib_mono (show I≤i by omega)
+    have le := Nat.fib_mono (show I ≤ i by omega)
     rw [fib I hI] at edgeI
     omega
   have jJ : j<J := by
     by_contra bad
-    have le := Nat.pow_le_pow_left (Nat.fib_mono (show J≤j by omega)) 2
+    have le := Nat.pow_le_pow_left (Nat.fib_mono (show J ≤ j by omega)) 2
     rw [fib J hJ] at edgeJ
     omega
   obtain ⟨w,hw⟩ := table ⟨i,iI⟩ ⟨j,jJ⟩
