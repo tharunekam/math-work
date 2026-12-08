@@ -1,7 +1,7 @@
 'use strict';
 function fourFreshBank(data,K,P,which) {
  const {r,chart}=data,{plus,minus,scale,times}=P,{C,O,k}=K;
- const common=r.den.length&&r.den[0]; // seed and center are inserted in exactly the same frame as pin reconstructions
+ // Seed and center use the common pin reconstruction frame.
  let frame=K.I;
  for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)for(let l=j+1;l<5;l++){
   const e=K.pins[j].map((x,n)=>K.sub(x,K.pins[i][n])),f=K.pins[l].map((x,n)=>K.sub(x,K.pins[i][n]));
@@ -36,7 +36,7 @@ function fourFreshCritical(B,P) {
  return {colors,known,edge,plain,classes,blockers,tests:[...rootPairs].map(s=>P.minus(colors[Math.floor(s/colors.length)],colors[s%colors.length]))};
 }
 function fourFreshMax(edge,known,stop=Infinity) {
- const n=edge.length,base=[0,1,2,3,4,5],hues=new Set([-1]);for(let i=1;i<n;i++)for(const h of edge[i])if(!known.has(h))hues.add(h);
+ const n=edge.length,base=[0,1,2,3,4,5],hues=new Set([-1]);for(let i=1;i<n;i++)for(const h of edge[i])if(known.size<8&&!known.has(h))hues.add(h);
  let maximum=6;
  for(const h of hues){const ok=z=>known.has(z)||z===h,eligible=[];
   for(let i=6;i<n;i++)if(base.every(j=>ok(edge[i][j])))eligible.push(i);
