@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
-function canonicalSurvivors(parentSource, bound, low) {
+function canonicalSurvivors(parentSource, bound, exclusiveLower, wheelPrimes=[19,23,29,43,47]) {
   const stride = 278460n;
   const moduli = parentSource.slice(parentSource.lastIndexOf('def H2 : Prop :='))
     .match(/\(\[\(11,1594\)(.*?)\] : List \(ℕ × ℕ\)\)/s);
@@ -15,7 +15,6 @@ function canonicalSurvivors(parentSource, bound, low) {
     return {q,allowed,hits:allowed.reduce((a,b)=>a+b,0)};
   });
   if(tests.length!==25 || new Set(tests.map(e=>e.q)).size!==25) throw Error('Unexpected extended mask list');
-  const wheelPrimes=[19,23,29,43,47];
   let wheel=[0], period=1;
   for(const q of wheelPrimes) {
     const {allowed}=tests.find(t=>t.q===q), next=[];
@@ -23,9 +22,9 @@ function canonicalSurvivors(parentSource, bound, low) {
     wheel=next; period*=q;
   }
   const tail=tests.filter(t=>!wheelPrimes.includes(t.q)).sort((a,b)=>a.hits/a.q-b.hits/b.q);
-  const firstBand = Math.floor(Number(low/stride)/period);
+  const firstBand = Math.floor(Number(exclusiveLower/stride)/period);
   const bands=Math.floor(kLast/period)-firstBand+1, cap=(1n<<BigInt(bands))-1n;
-  // For a fixed wheel residue r, bit t represents index k=r+t*period.
+  // For a fixed wheel residue r, bit t represents k=r+(firstBand+t)*period.
   // Each remaining congruence has period q in t. Repeat its q-bit block exactly.
   for(const test of tail) {
     const {q,allowed}=test, copies=Math.ceil(bands/q);
@@ -46,7 +45,7 @@ function canonicalSurvivors(parentSource, bound, low) {
     while(bits!==0n) {
       const low=bits&(-bits), bit=low.toString(2).length-1;
       const k=r+period*(firstBand+bit);
-      if(k<=kLast && stride*BigInt(k)+1n>low) indices.push(k);
+      if(k<=kLast && stride*BigInt(k)+1n>exclusiveLower) indices.push(k);
       bits^=low;
     }
   }
@@ -175,6 +174,10 @@ function auditWindow(parent, leaf, shard) {
   if(!Number.isInteger(shard)||shard<0||shard>9)throw Error('Expected a decimal shard from 0 through 9');
   const low=BigInt(shard)*10n**17n, high=low+10n**17n;
   const {indices,metadata}=canonicalSurvivors(parent,high,low);
+  const alternate=canonicalSurvivors(parent,high,low,[23,43,29,19,59]);
+  if(indices.length!==alternate.indices.length || indices.some((v,i)=>v!==alternate.indices[i]))
+    throw Error('The two wheels disagree on their complete ordered survivor lists');
+  if(shard===0 && indices.length!==136897)throw Error('Failed the checked 10^17 reference count');
   const familyCode=leaf.match(/private def families : List \(ℕ × ℕ × ℕ\) :=\s*\[([^\]]+)\]/);
   if(!familyCode)throw Error('Finite certificate is missing its family dictionary');
   const rules=Array.from(familyCode[1].matchAll(/\((\d+),(\d+),(\d+)\)/g),m=>{
@@ -211,7 +214,7 @@ function auditWindow(parent, leaf, shard) {
     remaining=next;
   }
   if(counts.unit+counts.seed+counts.extension+remaining.length!==indices.length)throw Error('Incomplete ledger');
-  return {exclusive_lower:String(low),inclusive_upper:String(high),sieve:metadata,masked_in_shard:indices.length,counts,
+  return {exclusive_lower:String(low),inclusive_upper:String(high),sieve:metadata,independent_wheel:alternate.metadata,masked_in_shard:indices.length,counts,
     surviving_index_lines_sha256:digest.digest('hex'),supplementary_families:[...extra],unresolved:remaining.map(String)};
 }
 if(process.argv.length!==6)throw Error('node extend.mjs registered-reducer.lean finite-leaf.lean shard output.json');
