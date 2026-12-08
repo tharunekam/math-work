@@ -1,0 +1,98 @@
+name: A214294 full kernel proof of odd ten-hole sides from the physical packing
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - '.github/workflows/w9061613-registered-odd.yml'
+permissions:
+  contents: read
+jobs:
+  registered:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: bash
+    timeout-minutes: 350
+    steps:
+      - name: Preserve exact source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061613/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 14ebec77f56fa7c0ff364ff67653f77ea794cd93
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/oeis-a214294.lean
+            /reductions/oeis-a214294.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: native-loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5477b375a22379e89bfe75936d5c3e1e965c5df5
+          path: geometry-input
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061613/signed-colors/
+      - name: Authenticate pinned dependencies and sources
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          python - <<'PY'
+          import pathlib, runpy, subprocess
+          root=pathlib.Path.cwd()
+          path=root/'native-loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py'
+          blob=subprocess.check_output(['git','hash-object',str(path)],text=True).strip()
+          if blob != '8c0b8fb00eb8392100d37c716d3695d96b1bbb6f':
+              raise ValueError('loader digest differs')
+          api=runpy.run_path(str(path))
+          api['TEMP'].mkdir(exist_ok=True)
+          lean=api['toolchain']()
+          (root/'results/lean-bin.txt').write_text(str(lean.parent),encoding='utf-8')
+          PY
+          export PATH="$(cygpath -au "$(cat results/lean-bin.txt)"):$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json | tr -d '\r' > results/package-pins.tsv
+          while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile and audit the exact registered family
+        run: |
+          set -euo pipefail
+          export PATH="$(cygpath -au "$(cat results/lean-bin.txt)"):$PATH"
+          export LEAN_PATH="$(cygpath -aw "$PWD/formal")"
+          python -X utf8 -I evidence/research/math-fleet/workers/w9061613/checker/registered_odd.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: registered-odd-ten-${{ github.sha }}
+          path: results/
+          retention-days: 30
