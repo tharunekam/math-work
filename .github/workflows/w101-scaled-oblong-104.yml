@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 94b2dd2e918b7454738b0ccbe1eb726e4e046aba
+          ref: ${{ github.sha }}
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -44,12 +44,12 @@ jobs:
           git -C work rev-parse HEAD | tee results/work.sha
           git -C upstream rev-parse HEAD | tee results/upstream.sha
           git -C formal rev-parse HEAD | tee results/formal.sha
-          test "$(cat results/work.sha)" = 94b2dd2e918b7454738b0ccbe1eb726e4e046aba
+          test "$(cat results/work.sha)" = "$GITHUB_SHA"
           test "$(cat results/upstream.sha)" = b5e5328b95fd573da1ae6e0464c7d6c0395b071f
           test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(git hash-object upstream/statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
           test "$(git hash-object upstream/tools/check.sh)" = 811104a5e4640936c6756b6af84cebb84c13f9bc
-          test "$(git hash-object "$source_dir/ScaledDomino104.lean")" = aba83f774308c0d9ab2dc761af81a82cd12778a6
+          test "$(git hash-object "$source_dir/ScaledDomino104.lean")" = 30c8cf00885cb6dd7a621919d4fc322ee856dffe
           test "$(git hash-object "$source_dir/PairedTemplateDilation.lean")" = 66f54252c4c13b9ce7afd31029550a333a32dda0
           sha256sum "$source_dir"/*.lean upstream/statements/mo-314229.lean upstream/tools/check.sh | tee results/source.sha256
           test "$(jq -r '.packages[] | select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474

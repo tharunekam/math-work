@@ -159,7 +159,7 @@ private def labels (t : ℕ) := Finset.univ.image (key t)
 private lemma labels_eq (t : ℕ) : labels t = inventory (t + 2) := by
   have hp : key t = (encode (t + 2)) ∘ tag := funext (key_eq t)
   unfold labels inventory
-  rw [hp, ← tags, Finset.image_image] <;> rfl
+  rw [hp, ← tags, Finset.image_image]
 
 private lemma coefficients :
     (∑ i : Fin 24, (lengthKey i).base * ((lengthKey i).base + 1)) = 43264 ∧
@@ -208,46 +208,62 @@ private lemma separated (t k : ℕ) (hk : k ∈ labels t) (l : ℕ) (hl : l ∈ 
   · exact Or.inr (Or.inr (Or.inl (by simpa only [Y, Rot, pick_key, top_eval] using eval_le h t)))
   · exact Or.inr (Or.inr (Or.inr (by simpa only [Y, Rot, pick_key, top_eval] using eval_le h t)))
 
-private noncomputable def cells (t k : ℕ) : Finset (ℕ × ℕ) :=
-  Finset.Ico (X t k) (X t k + wd k (Rot t k)) ×ˢ
-    Finset.Ico (Y t k) (Y t k + ht k (Rot t k))
-
-private lemma mem_cells {t k i j : ℕ} : (i,j) ∈ cells t k ↔
-    X t k ≤ i ∧ i < X t k + wd k (Rot t k) ∧ Y t k ≤ j ∧ j < Y t k + ht k (Rot t k) := by
-  simp [cells, and_assoc]
-
-private lemma area_cells (t k : ℕ) : (cells t k).card = k * (k+1) := by
-  cases h : Rot t k <;> simp [cells, Finset.card_product, wd, ht, h, Nat.mul_comm]
-
-private theorem exact_at (t : ℕ) : CoversSquare (labels t) (104 * (t + 2)) := by
-  let s := 104 * (t + 2)
+/-- Full area and separation give exact coverage, proved for an abstract
+inventory to prevent elaboration from unfolding the concrete 24-slot image. -/
+set_option maxHeartbeats 2000000 in
+private theorem exact_cover (A : Finset ℕ) (s : ℕ) (x y : ℕ → ℕ)
+    (rot : ℕ → Bool)
+    (hb : ∀ k ∈ A, x k + wd k (rot k) ≤ s ∧ y k + ht k (rot k) ≤ s)
+    (hs : ∀ k ∈ A, ∀ l ∈ A, k ≠ l →
+      x k + wd k (rot k) ≤ x l ∨ x l + wd l (rot l) ≤ x k ∨
+      y k + ht k (rot k) ≤ y l ∨ y l + ht l (rot l) ≤ y k)
+    (ha : (∑ k ∈ A, k * (k + 1)) = s * s) : CoversSquare A s := by
+  let footprint (k : ℕ) : Finset (ℕ × ℕ) :=
+    Finset.Ico (x k) (x k + wd k (rot k)) ×ˢ
+      Finset.Ico (y k) (y k + ht k (rot k))
   let board := Finset.range s ×ˢ Finset.range s
-  have disj : ((labels t) : Set ℕ).PairwiseDisjoint (cells t) := by
+  have memFoot {k i j : ℕ} : (i,j) ∈ footprint k ↔
+      x k ≤ i ∧ i < x k + wd k (rot k) ∧
+      y k ≤ j ∧ j < y k + ht k (rot k) := by
+    simp [footprint, and_assoc]
+  have cardFoot (k : ℕ) : (footprint k).card = k * (k + 1) := by
+    cases h : rot k <;> simp [footprint, Finset.card_product, wd, ht, h, Nat.mul_comm]
+  have disj : (A : Set ℕ).PairwiseDisjoint footprint := by
     intro k hk l hl hne
     apply Finset.disjoint_left.mpr
     rintro ⟨i,j⟩ h1 h2
-    have a := mem_cells.mp h1
-    have b := mem_cells.mp h2
-    rcases separated t k hk l hl hne with h | h | h | h <;> omega
-  have inside : (labels t).biUnion (cells t) ⊆ board := by
+    have a := memFoot.mp h1
+    have b := memFoot.mp h2
+    rcases hs k hk l hl hne with h | h | h | h <;> omega
+  have inside : A.biUnion footprint ⊆ board := by
     rintro ⟨i,j⟩ h
     obtain ⟨k,hk,hmem⟩ := Finset.mem_biUnion.mp h
-    have hc := mem_cells.mp hmem
-    have hb := bounds t k hk
-    simpa [board] using (show i < s ∧ j < s by dsimp [s]; omega)
-  have covers : (labels t).biUnion (cells t) = board := by
-    apply Finset.eq_of_subset_of_card_le inside
+    have hc := memFoot.mp hmem
+    have hh := hb k hk
+    exact Finset.mem_product.mpr
+      ⟨Finset.mem_range.mpr (by omega), Finset.mem_range.mpr (by omega)⟩
+  have cardUnion : (A.biUnion footprint).card = s * s := by
     rw [Finset.card_biUnion disj]
-    simp [board, s, Finset.card_product, area_cells, area]
-  refine ⟨X t, Y t, Rot t, bounds t, ?_⟩
+    simpa only [cardFoot] using ha
+  have cardBoard : board.card = s * s := by
+    simp [board, Finset.card_product]
+  have coverEq : A.biUnion footprint = board := by
+    apply Finset.eq_of_subset_of_card_le inside
+    rw [cardBoard, cardUnion]
+  refine ⟨x, y, rot, hb, ?_⟩
   intro i hi j hj
-  have m : (i,j) ∈ (labels t).biUnion (cells t) := by
-    simpa [covers, board, s] using And.intro hi hj
+  have m : (i,j) ∈ A.biUnion footprint := by
+    rw [coverEq]
+    exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr hi, Finset.mem_range.mpr hj⟩
   obtain ⟨k,hk,hcell⟩ := Finset.mem_biUnion.mp m
-  refine ⟨k,⟨hk,mem_cells.mp hcell⟩,?_⟩
+  refine ⟨k, ⟨hk, memFoot.mp hcell⟩, ?_⟩
   rintro l ⟨hl,hm⟩
   by_contra hne
-  exact Finset.disjoint_left.mp (disj hl hk hne) (mem_cells.mpr hm) hcell
+  exact Finset.disjoint_left.mp (disj hl hk hne) (memFoot.mpr hm) hcell
+
+private theorem exact_at (t : ℕ) : CoversSquare (labels t) (104 * (t + 2)) :=
+  exact_cover (labels t) (104 * (t + 2)) (X t) (Y t) (Rot t)
+    (bounds t) (separated t) (area t)
 
 theorem mem_inventory (r k : ℕ) :
     k ∈ inventory r ↔ ∃ j ∈ scales, k = r*j-1 ∨ k = r*j := by
