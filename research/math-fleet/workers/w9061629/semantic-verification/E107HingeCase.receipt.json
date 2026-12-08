@@ -1,0 +1,56 @@
+{
+  "lean_version": {
+    "argv": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "seconds": 0.037,
+    "stdout": [
+      "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    ],
+    "stderr": []
+  },
+  "cwd": "/tmp/clean/prime",
+  "LEAN_PATH": "/tmp/clean/prime",
+  "ticket": "012-e107-hinge-case.priority",
+  "modules": [
+    {
+      "name": "E107HingeCase",
+      "source_sha256": "6e65f7d94cae777d0e4b249dcbd8e30cb3169465abb239d6d87a15a5caf28d41",
+      "imports": {},
+      "dependency_closure": {},
+      "compile": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-M",
+          "900",
+          "-DwarningAsError=true",
+          "-o",
+          "E107HingeCase.olean",
+          "E107HingeCase.lean"
+        ],
+        "exit": 0,
+        "seconds": 0.344,
+        "stdout": [
+          "'OMA.E107ReachBridge.positiveThenNegative' depends on axioms: [propext]",
+          "'OMA.E107ReachBridge.negativeThenPositive' depends on axioms: [propext]",
+          "'OMA.E107ReachBridge.case266' depends on axioms: [propext]"
+        ],
+        "stderr": []
+      },
+      "checker": {
+        "argv": [
+          "leanchecker",
+          "E107HingeCase"
+        ],
+        "exit": 0,
+        "seconds": 0.253,
+        "stdout": [],
+        "stderr": []
+      },
+      "object_sha256": "54b6ec726599c2e59ee9ab7175875b7e8b65441261dfd7ed5b9a872c7d5ee2e0"
+    }
+  ]
+}
