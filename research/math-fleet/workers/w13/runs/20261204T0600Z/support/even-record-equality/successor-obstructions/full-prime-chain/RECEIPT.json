@@ -1,0 +1,54 @@
+{
+  "root_solved": false,
+  "kernel_checked": false,
+  "artifact_parent": "8c061f0b8082988a0b7133ffa73f0a572efb3eb4",
+  "observed_upstream_head": "b454b06cc2acb3ebba243656bde07909b8b112f3",
+  "sha256_local_execution": {
+    "replay.py": "292814eeddb42960797927b7cd95d33aed8d1053491845853e1478a76fef3dea",
+    "families.py": "f09d9b9a4111e1039dbaf2068a47314f8dc06c7ffdd379a8b06e42155713f43d",
+    "independent.js": "71f8e4ec4a67397de51789771ebf1d3e0d7d9f892be8ca2b32c93e75e162f9bf",
+    "FullPrimeChain.lean": "5a57c99e433e4b7304f0dd0c1aa6884da961377c357c1b4fe035a38b5ccb3bfb",
+    "chain.stdout.json": "c6bf2189b2836842cb1980cc6faae7f51db0db47006a00816944b93c1b4883d2",
+    "families.stdout.json": "77f8c9730e2b56982dd08c744f1d606b51ab0392f3a8c792eeeac7ed92bf0641",
+    "node.stdout.json": "1504c519b80db50abf42a8f6658a49560422b7c2fea1f382864933961d366a60",
+    "lean.stdout.log": "0c1fe2095d72b1e355c4f3868bcd1bb63ae0732430b017ffcd33df506a463950",
+    "lean.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+  },
+  "python": {
+    "version": "3.13.5",
+    "commands": [
+      "python replay.py",
+      "python families.py"
+    ],
+    "exit": 0
+  },
+  "node": {
+    "version": "22.16.0",
+    "command": "node independent.js",
+    "exit": 0,
+    "agreement": "Parsed JSON exact equality with both Python outputs"
+  },
+  "lean": {
+    "command": "lake env lean FullPrimeChain.lean",
+    "exit": 127,
+    "version": "unavailable",
+    "log": "lean.stdout.log",
+    "required": "Pinned current upstream kernel verification; draft only"
+  },
+  "tests": {
+    "joint_lifts": 21600,
+    "passing": 17050,
+    "profiles": 100,
+    "conditional_24_profiles": 100,
+    "all_shift_checks": 9830400,
+    "failures": 0
+  },
+  "blockers": [
+    "missing lake/lean",
+    "git DNS failure",
+    "authenticated site ownership not refreshed",
+    "subagent tool unavailable"
+  ],
+  "owner_unchanged": true,
+  "scope": "support only"
+}
