@@ -1,0 +1,3 @@
+const {enumerateProfiles,highMatrices,rowTable,localMatrix}=require('./high.cjs');const integerIncoming=require('./incoming.cjs');const {strongTable,canonicalHigh}=require('./high-tri.cjs');
+function scan(i,P,L,eng,kept,deep){const O=eng.O,raw=rowTable(P,L,O),table=new Map,cnt=[0,0,0,0,0,0],samples=[];highMatrices(P,L,O,M=>{cnt[0]++;if(!canonicalHigh(P,M))return;cnt[1]++;if(!table.has(M[0]))table.set(M[0],strongTable(P,L,eng,M[0],kept));const t=table.get(M[0]),s=localMatrix(P,L,M,t,true);if(s){cnt[2]++;return;}cnt[3]++;if(deep){const a=integerIncoming(P,L,M,t);if(a.empty){cnt[4]++;return;}cnt[5]++;if(samples.length<2)samples.push([M.slice(),a.D.map(z=>z.length)]);}},Infinity,raw);return {cnt,samples};}
+module.exports=scan;

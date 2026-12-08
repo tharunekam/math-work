@@ -1,3 +1,3 @@
-# Two further E270 root-33 exclusions
+# Twenty-two excluded E270 multisets for marked root 33
 
-Profile 117 contributes 3,152 high-row matrices and profile 123 contributes 1,250. The enhanced triangle model produces contradictions for all settings, with independent RUP traces of 164 and 846 lines. `node replay.cjs` rebuilds both CNFs and rechecks those proofs. The 17 earlier exclusions, all original models and the star machinery are under `parent/`. The complete remaining multiset indices are 92, 109, 118, 119, 126, 129 and 135.
+Run `node replay.cjs` for profiles 92,109,135. The `previous` directory contains nineteen earlier refutations. Four of the original twenty-six remain, numbered 118,119,126,129. All four outneighbors delete to E217/A67/H16. Of these outneighbors, two are six-rows in profiles 118,126 and three are six-rows in 119,129. Each CNF is produced from its original canonical high-state inputs and every learned clause is checked by unit propagation. These statements concern root 33 only.

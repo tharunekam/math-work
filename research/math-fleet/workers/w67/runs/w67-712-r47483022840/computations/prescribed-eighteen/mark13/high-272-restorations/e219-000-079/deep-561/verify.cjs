@@ -1,0 +1,1 @@
+const a=require('node:assert/strict'),f=require('node:fs'),p=require('node:path'),w=f.readFileSync(p.join(__dirname,'word.txt'),'ascii').trim(),x=require('./refinements.cjs').coloured(require('./physical.cjs').lattice(16),Uint8Array.from(w,Number));a.deepEqual(x,JSON.parse(f.readFileSync(p.join(__dirname,'receipt.json'),'utf8')));console.log(JSON.stringify(x));

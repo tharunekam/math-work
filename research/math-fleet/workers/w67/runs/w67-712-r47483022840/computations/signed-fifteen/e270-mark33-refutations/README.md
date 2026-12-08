@@ -1,3 +1,3 @@
-# Twenty-two excluded E270 multisets for marked root 33
+# Mark 33 forces exactly three six-row destinations
 
-Run `node replay.cjs` for profiles 92,109,135. The `previous` directory contains nineteen earlier refutations. Four of the original twenty-six remain, numbered 118,119,126,129. All four outneighbors delete to E217/A67/H16. Of these outneighbors, two are six-rows in profiles 118,126 and three are six-rows in 119,129. Each CNF is produced from its original canonical high-state inputs and every learned clause is checked by unit propagation. These statements concern root 33 only.
+Starting from the 26 candidate multisets, twenty-four are excluded. The two left are 119 and 129. Run `node replay.cjs` to verify the latest refutations of profiles 118 and 126 using their physically generated CNF and the independent unit-propagation verifier. The other 22 proofs are in `previous`. The four marked destinations consist of exactly three six-rows and one five-row, all deleting to E217/A67/H16.

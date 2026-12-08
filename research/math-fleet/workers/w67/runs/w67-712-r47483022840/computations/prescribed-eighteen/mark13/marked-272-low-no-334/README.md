@@ -1,0 +1,3 @@
+# No 334-edge restoration above the fifteen lower-deletion types
+
+Every E272/c11 family whose largest ordinary fourteen-deletion is 218 is one of the fifteen listed in the complete catalogue 1ff8acb685ffc3e027c6adcba795a4c6ba65dbfa. A second outsider addition y preserving the mark and producing E334 would have degree 62. The true-twin-ordered bit-mask growth in this packet exhausts every such physical link. The two triangle-cover algorithms matched after all 189644800 fixed-spoke patterns; none of the fifteen parents has even one valid E334 extension. Thus at rank sixteen, any E334/c11 family that loses an outsider to a marked E272 must have a fourteen-subset with at least 219 edges inside that E272 deletion. Run node verify.cjs.
