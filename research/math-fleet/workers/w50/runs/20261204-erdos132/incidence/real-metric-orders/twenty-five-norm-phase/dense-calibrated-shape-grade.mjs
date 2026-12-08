@@ -78,7 +78,8 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
     if(W[h]<4*L||(W[h]<6*L&&(reach[h]&R)))return;
     if(W[h]<5*L)forced|=reach[h]&triples;
    }if(bits(forced)>delta)return;
-   function valid(marked){const mask=R|marked;
+   function valid(marked){const mask=R|marked,exactSlack=delta===w3-bits(marked),angles=exactSlack?(triples&~marked):0;
+    for(let h=1;h<=4;h++)if(W[h]<6*L&&(reach[h]&marked)&&(reach[h]&angles))return false;
     for(let i=R;i;i&=i-1){const j=31-Math.clz32(i&-i);for(let h=1;h<=4;h++)if(W[h]<6*L&&bits(near[j][h]&mask)>4)return false;}
     if(w4>=4){
       let left=mask;while(left){let current=left&-left,previous=0;
@@ -124,7 +125,7 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
        }if(ok)can=true;
       }if(!can){good=false;break;}
      }if(good&&special&&W[special]>=6*L&&W[special]<7*L&&(reach[special]&R)){let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;cap+=(mask&(1<<i|1<<j))?1:wi*wj;}if(cap<L)good=false;}if(good&&special&&W[special]<6*L&&(reach[special]&marked)){let max49=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===special){const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;if((marked>>i&1)&&(marked>>j&1))max49++;
-     else if(delta===0&&(((marked>>i&1)&&(T2>>j&1))||((marked>>j&1)&&(T2>>i&1))))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;
+     else if(exactSlack&&(((marked>>i&1)&&(T2>>j&1))||((marked>>j&1)&&(T2>>i&1))))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;
  }if(good)allowed|=1<<(5*sig+special);
     }if(!allowed)return false;
 for(let h=1;h<=4;h++)if(W[h]<7*L&&(reach[h]&R)){
@@ -144,11 +145,15 @@ for(let h=1;h<=4;h++){
   if((marked&ai)&&(marked&aj)){thin++;tag+=3;pairedShapes++;weighted+=8;markedMass+=9;}
   else if((R&ai)&&(R&aj)){thin+=16;tag+=4;pairedShapes++;weighted+=14;markedMass+=16;bonus[i][dir[i][j]]++;bonus[j][dir[i][j]]++;}
   else if(((marked&ai)&&(R&aj))||((R&ai)&&(marked&aj))){thin+=2;tag+=3;pairedShapes++;weighted+=10;markedMass+=12;bonus[(R&ai)?i:j][dir[i][j]]++;}
-  else if(marked&ai){thin+=Math.min(2,wj);tag+=wj;weighted+=3*wj;}else if(marked&aj){thin+=Math.min(2,wi);tag+=wi;weighted+=3*wi;}
-  else if(R&ai){thin+=Math.min(4,2*wj);tag+=wj;weighted+=4*wj;bonus[i][dir[i][j]]+=wj;}
-  else if(R&aj){thin+=Math.min(4,2*wi);tag+=wi;weighted+=4*wi;bonus[j][dir[i][j]]+=wi;}else{thin+=wi*wj;tag+=wi*wj;freeEdges+=wi*wj;weighted+=2*wi*wj;}
+  else if(marked&ai){thin+=Math.min(2,wj);tag+=wj;weighted+=(angles&aj)?8:3*wj;}else if(marked&aj){thin+=Math.min(2,wi);tag+=wi;weighted+=(angles&ai)?8:3*wi;}
+  else if(R&ai){thin+=Math.min(4,2*wj);tag+=wj;weighted+=(angles&aj)?11:4*wj;bonus[i][dir[i][j]]+=wj;}
+  else if(R&aj){thin+=Math.min(4,2*wi);tag+=wi;weighted+=(angles&ai)?11:4*wi;bonus[j][dir[i][j]]+=wi;}else{thin+=wi*wj;tag+=wi*wj;freeEdges+=wi*wj;if(!exactSlack)weighted+=2*wi*wj;
+   else if(wi===3&&wj===3)weighted+=10;
+   else if(wi===3||wj===3)weighted+=Math.min(wi,wj)===2?7:4;
+   else if(wi===2&&wj===2)weighted+=6;
+   else weighted+=wi+wj;}
  }
- const forceSix=Boolean(reach[h]&R)||Boolean(reach[h]&marked)&&thin<L;
+ const forceSix=Boolean(reach[h]&R)||Boolean((reach[h]&marked)&&(reach[h]&angles))||Boolean(reach[h]&marked)&&thin<L;
  if(forceSix&&W[h]<6*L)return false;
  const singleCoset=freeEdges<L&&(W[h]<8*L||W[h]<10*L&&W[h]-markedMass<3*L);
  if(pairedShapes&&singleCoset){
@@ -174,7 +179,7 @@ for(let h=1;h<=4;h++)if((W[h]<6*L||(needCalibrated&(1<<h)))&&(reach[h]&marked)){
   const wi=R>>i&1?4:triples>>i&1?3:T2>>i&1?2:1,wj=R>>j&1?4:triples>>j&1?3:T2>>j&1?2:1;
   if(!ti&&!tj){free+=wi*wj;continue;}
   let key;if(ti&&tj)key=ti===tj?ti+tj:"TR";
-  else{const w=ti?wj:wi;key=(ti||tj)+(w===2&&delta===0?"2s":String(w));}
+  else{const w=ti?wj:wi;key=(ti||tj)+(w===2&&exactSlack?"2s":String(w));}
   pairs[key]=(pairs[key]||0)+1;
  }
  if(W[h]<6*L&&(allowed&ordinaryBits)&&(!paysOrdinaryFive(pairs,free,L)||!compatibleOrdinaryComponents(U,h,R,marked,near)))allowed&=~ordinaryBits;
@@ -187,8 +192,9 @@ for(let h=1;h<=4;h++)if((W[h]<6*L||(needCalibrated&(1<<h)))&&(reach[h]&marked)){
      for(let b=(triples&~exempt)&~((1<<start)-1);b;b&=b-1){const bit=b&-b;if(choose(exempt|bit,32-Math.clz32(bit),left-1))return true;}
      return false;
     }
-    if(!choose(forced,0,Math.min(bits(triples),delta)-bits(forced)))return;
-    remaining++;
+    for(let exempt=bits(forced);exempt<=Math.min(w3,delta);exempt++){
+     if(choose(forced,0,exempt-bits(forced))){remaining++;return;}
+    }
   }));
  });return [count,remaining];
 }
