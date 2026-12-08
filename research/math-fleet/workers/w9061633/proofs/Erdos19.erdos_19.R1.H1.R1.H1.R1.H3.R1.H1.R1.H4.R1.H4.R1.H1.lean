@@ -1,0 +1,609 @@
+import OMAReductions.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1
+
+namespace E19PairBudget
+open Finset
+open scoped BigOperators
+
+theorem total_pairs {n : ℕ} (L : Finset (Finset (Fin n)))
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (cover : ∀ i j : Fin n, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b) :
+    ∑ b ∈ L, b.card.choose 2 = n.choose 2 := by
+  classical
+  have disjoint : (L : Set (Finset (Fin n))).PairwiseDisjoint (fun b => b.powersetCard 2) := by
+    intro a ha b hb ne
+    apply Finset.disjoint_left.mpr
+    intro p pa pb
+    obtain ⟨sa,two⟩ := Finset.mem_powersetCard.mp pa
+    obtain ⟨sb,_⟩ := Finset.mem_powersetCard.mp pb
+    have sub : p ⊆ a ∩ b := fun v hv => Finset.mem_inter.mpr ⟨sa hv,sb hv⟩
+    have le := Finset.card_le_card sub
+    have bound := linear a ha b hb ne
+    omega
+  have allPairs : L.biUnion (fun b => b.powersetCard 2) = (Finset.univ : Finset (Fin n)).powersetCard 2 := by
+    ext p
+    constructor
+    · intro hp
+      obtain ⟨b,_,inB⟩ := Finset.mem_biUnion.mp hp
+      exact Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _,(Finset.mem_powersetCard.mp inB).2⟩
+    · intro hp
+      have two := (Finset.mem_powersetCard.mp hp).2
+      obtain ⟨i,j,ne,rfl⟩ := Finset.card_eq_two.mp two
+      obtain ⟨b,hb,hi,hj⟩ := cover i j ne
+      apply Finset.mem_biUnion.mpr
+      exact ⟨b,hb,Finset.mem_powersetCard.mpr ⟨Finset.insert_subset_iff.mpr ⟨hi,Finset.singleton_subset_iff.mpr hj⟩,two⟩⟩
+  have count := congrArg Finset.card allPairs
+  simpa only [Finset.card_biUnion disjoint,Finset.card_powersetCard,Finset.card_univ,Fintype.card_fin] using count
+
+def cost (b : Finset (Fin 13)) := b.card.choose 2 - 1
+
+theorem savings (L : Finset (Finset (Fin 13)))
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (cover : ∀ i j : Fin 13, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b) :
+    (∑ b ∈ L.filter (fun b => 3 ≤ b.card), cost b) + L.card = 78 := by
+  classical
+  have removeDoubles : ∑ b ∈ L.filter (fun b => 3 ≤ b.card), cost b = ∑ b ∈ L, cost b := by
+    apply Finset.sum_filter_of_ne
+    intro b hb nonzero
+    have lower := minimum b hb
+    by_contra! small
+    have two : b.card = 2 := by omega
+    exact nonzero (by simp [cost,two])
+  have term (b : Finset (Fin 13)) (hb : b ∈ L) : cost b + 1 = b.card.choose 2 := by
+    have pos := Nat.choose_pos (minimum b hb)
+    unfold cost
+    omega
+  calc
+    _ = (∑ b ∈ L, cost b) + ∑ _b ∈ L, 1 := by simp [removeDoubles]
+    _ = ∑ b ∈ L, (cost b + 1) := Finset.sum_add_distrib.symm
+    _ = ∑ b ∈ L, b.card.choose 2 := Finset.sum_congr rfl term
+    _ = 78 := (total_pairs L linear cover).trans (by decide)
+
+theorem budget_23 (L : Finset (Finset (Fin 13)))
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (cover : ∀ i j : Fin 13, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b)
+    (size : 55 ≤ L.card) : ∑ b ∈ L.filter (fun b => 3 ≤ b.card), cost b ≤ 23 := by
+  have exactTotal := savings L minimum linear cover
+  omega
+
+theorem six_size_sum (S : Finset (Finset (Fin 13)))
+    (small : ∀ b ∈ S, 3 ≤ b.card ∧ b.card ≤ 5)
+    (six : S.card = 6) (budget : ∑ b ∈ S, cost b ≤ 23) :
+    ∑ b ∈ S, b.card ≤ 21 := by
+  have each {r : ℕ} (lo : 3 ≤ r) (hi : r ≤ 5) : 3*r ≤ r.choose 2 - 1 + 7 := by
+    interval_cases r <;> decide
+  have linearBound : 3 * (∑ b ∈ S, b.card) ≤ (∑ b ∈ S, cost b) + 42 := by
+    rw [Finset.mul_sum]
+    calc
+      _ ≤ ∑ b ∈ S, (cost b + 7) :=
+        Finset.sum_le_sum fun b hb => each (small b hb).1 (small b hb).2
+      _ = _ := by simp [Finset.sum_add_distrib,six]
+  omega
+
+end E19PairBudget
+
+
+/-! Incidence lemmas for the six intersecting large lines of Erdős 19.
+The lines in a pencil all contain its center. A line missing the center
+crosses the pencil at as many distinct points as there are pencil lines. -/
+
+namespace E19Pencil
+open Finset
+
+variable {V : Type*} [DecidableEq V]
+
+theorem pencil_crossing (P : Finset (Finset V)) (b : Finset V) (v : V)
+    (hv : ∀ e ∈ P, v ∈ e) (hbv : v ∉ b)
+    (hlin : ∀ e ∈ P, ∀ f ∈ P, e ≠ f → (e ∩ f).card ≤ 1)
+    (hmeet : ∀ e ∈ P, (b ∩ e).Nonempty) :
+    P.card ≤ (b ∩ P.biUnion id).card := by
+  classical
+  let pick (e : Finset V) (he : e ∈ P) := Classical.choose (hmeet e he)
+  have hp (e : Finset V) (he : e ∈ P) : pick e he ∈ b ∩ e :=
+    Classical.choose_spec (hmeet e he)
+  let fn : Finset V → V := fun e => if h : e ∈ P then pick e h else v
+  apply Finset.card_le_card_of_injOn fn
+  · intro e he
+    have mem := Finset.mem_inter.mp (hp e he)
+    simp only [fn, dif_pos he]
+    exact Finset.mem_inter.mpr ⟨mem.1, Finset.mem_biUnion.mpr ⟨e, he, mem.2⟩⟩
+  · intro e he f hf eq
+    by_contra hne
+    have ee : pick e he = pick f hf := by simpa only [fn, dif_pos he, dif_pos hf] using eq
+    have xne : pick e he ≠ v := fun h => hbv (h ▸ (Finset.mem_inter.mp (hp e he)).1)
+    have happy : ({pick e he, v} : Finset V) ⊆ e ∩ f := by
+      intro w hw
+      rcases Finset.mem_insert.mp hw with hx | hz
+      · subst w
+        exact Finset.mem_inter.mpr
+          ⟨(Finset.mem_inter.mp (hp e he)).2, by rw [ee]; exact (Finset.mem_inter.mp (hp f hf)).2⟩
+      · have hz' := Finset.mem_singleton.mp hz
+        subst w
+        exact Finset.mem_inter.mpr ⟨hv e he, hv f hf⟩
+    have lower := Finset.card_le_card happy
+    rw [Finset.card_pair xne] at lower
+    have upper := hlin e he f hf hne
+    omega
+
+theorem pencil_union (P : Finset (Finset V)) (v : V)
+    (hv : ∀ e ∈ P, v ∈ e) :
+    (P.biUnion id).card + P.card ≤ (∑ e ∈ P, e.card) + 1 := by
+  classical
+  induction P using Finset.induction_on with
+  | empty => simp
+  | @insert e P he ih =>
+    have hold : ∀ f ∈ P, v ∈ f := fun f hf => hv f (Finset.mem_insert_of_mem hf)
+    have hone : v ∈ e := hv e (Finset.mem_insert_self ..)
+    by_cases hP : P.Nonempty
+    · obtain ⟨f, hf⟩ := hP
+      have hu : v ∈ P.biUnion id := Finset.mem_biUnion.mpr ⟨f, hf, hold f hf⟩
+      have hi : 1 ≤ (e ∩ P.biUnion id).card :=
+        Finset.card_pos.mpr ⟨v, Finset.mem_inter.mpr ⟨hone, hu⟩⟩
+      have hu' := Finset.card_union_add_card_inter e (P.biUnion id)
+      have prev := ih hold
+      simp only [Finset.biUnion_insert, id_eq, Finset.card_insert_of_notMem he,
+        Finset.sum_insert he]
+      omega
+    · have emp := Finset.not_nonempty_iff_eq_empty.mp hP
+      subst P
+      simp
+end E19Pencil
+
+/-! W9061633. An incidence bound for nonconcurrent cliques of six linear blocks.
+The pencil crossing and pencil union lemmas are due to the W9061632 argument. -/
+namespace E19FullSupport
+open Finset
+variable {V : Type*} [DecidableEq V]
+
+theorem outside_union (U : Finset V) (Q : Finset (Finset V)) (m : ℕ)
+    (hits : ∀ b ∈ Q, m ≤ (U ∩ b).card) :
+    (U ∪ Q.biUnion id).card + m * Q.card ≤ U.card + ∑ b ∈ Q, b.card := by
+  classical
+  induction Q using Finset.induction_on with
+  | empty => simp
+  | @insert b Q hb ih =>
+    have old := ih (fun c hc => hits c (Finset.mem_insert_of_mem hc))
+    have small := hits b (Finset.mem_insert_self ..)
+    have grow : U ∩ b ⊆ (U ∪ Q.biUnion id) ∩ b := by
+      intro x hx
+      exact Finset.mem_inter.mpr ⟨Finset.mem_union_left _ (Finset.mem_inter.mp hx).1,
+        (Finset.mem_inter.mp hx).2⟩
+    have lower := small.trans (Finset.card_le_card grow)
+    have card := Finset.card_union_add_card_inter (U ∪ Q.biUnion id) b
+    have eq : U ∪ (insert b Q).biUnion id = (U ∪ Q.biUnion id) ∪ b := by
+      simp only [Finset.biUnion_insert, id_eq, Finset.union_assoc, Finset.union_left_comm,
+        Finset.union_comm]
+    rw [eq, Finset.card_insert_of_notMem hb, Nat.mul_add, Nat.mul_one, Finset.sum_insert hb]
+    omega
+
+/-- A point lying on at least two and at most five of six mutually intersecting
+linear lines forces nine repeated incidences. -/
+theorem nonconcurrent_excess (S : Finset (Finset V)) (v : V)
+    (six : S.card=6)
+    (linear : ∀ a ∈ S, ∀ b ∈ S, a≠b → (a ∩ b).card≤1)
+    (clique : ∀ a ∈ S, ∀ b ∈ S, a≠b → (a ∩ b).Nonempty)
+    (two : 2≤(S.filter (fun e => v∈e)).card)
+    (five : (S.filter (fun e => v∈e)).card≤5) :
+    (S.biUnion id).card+9 ≤ ∑ e ∈ S, e.card := by
+  classical
+  let P := S.filter (fun e => v∈e)
+  let Q := S \ P
+  have sub : P⊆S := Finset.filter_subset _ _
+  have all : P∪Q=S := by
+    rw [Finset.union_comm, Finset.sdiff_union_of_subset sub]
+  have dis : Disjoint P Q := Finset.disjoint_sdiff
+  have incl : ∀ e∈P, v∈e := fun e h => (Finset.mem_filter.mp h).2
+  have keep := E19Pencil.pencil_union P v incl
+  have nP : 2≤P.card := two
+  have mP : P.card≤5 := five
+  have cardQ : Q.card=6-P.card := by simpa [Q,six] using Finset.card_sdiff_of_subset sub
+  have crossed (b : Finset V) (hb : b∈Q) : P.card≤((P.biUnion id)∩b).card := by
+    have hh := Finset.mem_sdiff.mp hb
+    have outside : v∉b := fun inB => hh.2 (Finset.mem_filter.mpr ⟨hh.1,inB⟩)
+    rw [Finset.inter_comm]
+    apply E19Pencil.pencil_crossing P b v incl outside
+      (fun e he f hf ne => linear e (sub he) f (sub hf) ne)
+    intro e he
+    exact clique b hh.1 e (sub he) (fun eq => hh.2 (eq ▸ he))
+  have outer := outside_union (P.biUnion id) Q P.card crossed
+  have joined : P.biUnion id ∪ Q.biUnion id = S.biUnion id := by
+    rw [←Finset.union_biUnion,all]
+  rw [joined,cardQ] at outer
+  have sum : (∑ e∈P,e.card)+(∑ e∈Q,e.card)=∑ e∈S,e.card := by
+    rw [←Finset.sum_union dis,all]
+  have arith : 10≤P.card+P.card*(6-P.card) := by
+    have options : P.card=2 ∨ P.card=3 ∨ P.card=4 ∨ P.card=5 := by omega
+    rcases options with h|h|h|h <;> rw [h] <;> decide
+  omega
+
+/-- A six-clique on thirteen points with at most 21 total incidences has a hub. -/
+theorem six_concurrent (S : Finset (Finset V)) (six : S.card=6)
+    (linear : ∀ a ∈ S, ∀ b ∈ S, a≠b → (a∩b).card≤1)
+    (clique : ∀ a ∈ S, ∀ b ∈ S, a≠b → (a∩b).Nonempty)
+    (support : (S.biUnion id).card=13) (incidence : (∑ e ∈ S,e.card)≤21) :
+    ∃ v : V, ∀ b∈S, v∈b := by
+  classical
+  obtain ⟨a,ha,b,hb,diff⟩ := Finset.one_lt_card.mp (show 1<S.card by omega)
+  obtain ⟨v,hv⟩ := clique a ha b hb diff
+  let P := S.filter (fun e => v∈e)
+  have pair : ({a,b}:Finset (Finset V))⊆P := by
+    intro c hc
+    rcases Finset.mem_insert.mp hc with x|x
+    · subst c; exact Finset.mem_filter.mpr ⟨ha,(Finset.mem_inter.mp hv).1⟩
+    · have eq := Finset.mem_singleton.mp x
+      subst c; exact Finset.mem_filter.mpr ⟨hb,(Finset.mem_inter.mp hv).2⟩
+  have two := Finset.card_le_card pair
+  rw [Finset.card_pair diff] at two
+  by_cases five : P.card≤5
+  · have bad := nonconcurrent_excess S v six linear clique two five
+    omega
+  · have eq : P=S := Finset.eq_of_subset_of_card_le (Finset.filter_subset _ _) (by omega)
+    exact ⟨v,fun b hb => (Finset.mem_filter.mp (eq.symm ▸ hb : b∈P)).2⟩
+
+end E19FullSupport
+
+
+namespace E19FullSupport
+open Finset
+
+/-- A nonedge permits the only color identification needed on six vertices. -/
+theorem six_clique {V : Type*} [DecidableEq V] (S : Finset (Finset V)) (six : S.card=6)
+    (hard : ¬∃ c : S → Fin 5, ∀ a b : S, a≠b → (a.val ∩ b.val).Nonempty → c a≠c b) :
+    ∀ a∈S, ∀ b∈S, a≠b → (a∩b).Nonempty := by
+  classical
+  intro a ha b hb ab
+  by_contra disj
+  have q : Fintype.card (S.erase a)=5 := by
+    rw [Fintype.card_coe,Finset.card_erase_of_mem ha,six]
+  let colors : (S.erase a) ≃ Fin 5 := Fintype.equivFinOfCardEq q
+  let fold (x : S) : S.erase a :=
+    if h : x.val=a then ⟨b,Finset.mem_erase.mpr ⟨ab.symm,hb⟩⟩
+    else ⟨x.val,Finset.mem_erase.mpr ⟨h,x.property⟩⟩
+  apply hard
+  refine ⟨fun x => colors (fold x),?_⟩
+  intro x y xy meet eq
+  have same := congrArg Subtype.val (colors.injective eq)
+  by_cases hx : x.val=a
+  · by_cases hy : y.val=a
+    · exact xy (Subtype.ext (hx.trans hy.symm))
+    · have by' : b=y.val := by simpa only [fold,dif_pos hx,dif_neg hy] using same
+      exact disj (by simpa only [hx,←by'] using meet)
+  · by_cases hy : y.val=a
+    · have xb : x.val=b := by simpa only [fold,dif_neg hx,dif_pos hy] using same
+      exact disj (by simpa only [xb,hy,Finset.inter_comm b a] using meet)
+    · exact xy (Subtype.ext (by simpa only [fold,dif_neg hx,dif_neg hy] using same))
+
+/-- Erasing the hub separates the disjoint petals of a linear pencil. -/
+theorem erased_pairwise (S : Finset (Finset (Fin 13))) (v : Fin 13)
+    (linear : ∀ a∈S, ∀ b∈S, a≠b → (a∩b).card≤1)
+    (hub : ∀ a∈S, v∈a) : (S : Set _).PairwiseDisjoint (fun b => b.erase v) := by
+  classical
+  intro a ha b hb ne
+  apply Finset.disjoint_left.mpr
+  intro t ta tb
+  obtain ⟨tv,ta'⟩ := Finset.mem_erase.mp ta
+  have tb' := (Finset.mem_erase.mp tb).2
+  exact tv (Finset.card_le_one.mp (linear a ha b hb ne) t (Finset.mem_inter.mpr ⟨ta',tb'⟩)
+    v (Finset.mem_inter.mpr ⟨hub a ha,hub b hb⟩))
+
+/-- Six disjoint petals, each of size at least two, fill the twelve non-hub
+points. In particular every line has exactly two tips. -/
+theorem two_tips (S : Finset (Finset (Fin 13))) (six : S.card=6) (v : Fin 13)
+    (linear : ∀ a∈S, ∀ b∈S, a≠b → (a∩b).card≤1)
+    (hub : ∀ a∈S, v∈a) (big : ∀ a∈S, 3≤a.card) :
+    ∀ a∈S, (a.erase v).card=2 := by
+  classical
+  have inside : S.biUnion (fun a => a.erase v) ⊆ Finset.univ.erase v := by
+    intro t ht
+    obtain ⟨a,_,mem⟩ := Finset.mem_biUnion.mp ht
+    exact Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp mem).1,Finset.mem_univ _⟩
+  have cap := Finset.card_le_card inside
+  rw [Finset.card_biUnion (erased_pairwise S v linear hub),
+    Finset.card_erase_of_mem (Finset.mem_univ v),Finset.card_univ,Fintype.card_fin] at cap
+  have lower (a : Finset (Fin 13)) (ha : a∈S) : 2≤(a.erase v).card := by
+    rw [Finset.card_erase_of_mem (hub a ha)]
+    have := big a ha
+    omega
+  intro a ha
+  have left : ∑ b∈S.erase a,(2 : ℕ) ≤ ∑ b∈S.erase a,(b.erase v).card :=
+    Finset.sum_le_sum fun b hb => lower b (Finset.mem_of_mem_erase hb)
+  have rest : 10≤∑ b∈S.erase a,(b.erase v).card := by
+    simpa only [Finset.sum_const,Finset.card_erase_of_mem ha,six,smul_eq_mul] using left
+  have all := Finset.add_sum_erase S (fun b : Finset (Fin 13) => (b.erase v).card) ha
+  have pos := lower a ha
+  omega
+
+end E19FullSupport
+
+
+namespace E19FullSupport
+open Finset
+
+def canonicalTriple (j : Fin 6) : Finset (Fin 13) :=
+  {Fin.last 12, (finProdFinEquiv (j,(0:Fin 2))).castSucc,
+                 (finProdFinEquiv (j,(1:Fin 2))).castSucc}
+
+/-- Label the six disjoint pairs of tips by consecutive pairs with the hub last. -/
+theorem pencil_coordinates (S : Finset (Finset (Fin 13))) (six : S.card=6)
+    (v : Fin 13) (hub : ∀ a∈S, v∈a) (two : ∀ a∈S,(a.erase v).card=2)
+    (disj : (S : Set _).PairwiseDisjoint (fun a => a.erase v)) :
+    ∃ e : Fin 13 ≃ Fin 13, S.image (fun a => a.map e.toEmbedding) =
+      Finset.univ.image canonicalTriple := by
+  classical
+  let line : Fin 6 ≃ S := (Fintype.equivFinOfCardEq
+    (by simpa only [Fintype.card_coe] using six : Fintype.card S=6)).symm
+  let pick (j : Fin 6) : Fin 2 ≃ ((line j).val.erase v) := (Fintype.equivFinOfCardEq
+    (by simpa only [Fintype.card_coe] using two _ (line j).property)).symm
+  let tip (z : Fin 6 × Fin 2) : Fin 13 := ((pick z.1) z.2).val
+  have mem (j : Fin 6) (t : Fin 2) : tip (j,t)∈(line j).val.erase v := ((pick j) t).property
+  have diff (z : Fin 6 × Fin 2) : tip z≠v := (Finset.mem_erase.mp (mem z.1 z.2)).1
+  have inj : Function.Injective tip := by
+    rintro ⟨j,a⟩ ⟨k,b⟩ eq
+    by_cases jk : j=k
+    · subst k
+      exact Prod.ext rfl ((pick j).injective (Subtype.ext eq))
+    · have lines : (line j).val≠(line k).val := fun h => jk (line.injective (Subtype.ext h))
+      have dis := disj (line j).property (line k).property lines
+      exact False.elim (Finset.disjoint_left.mp dis (mem j a) (eq.symm ▸ mem k b))
+  let fn : Fin 13 → Fin 13 := Fin.lastCases v (fun t : Fin 12 => tip (finProdFinEquiv.symm t))
+  have endVal : fn (Fin.last 12)=v := Fin.lastCases_last
+  have other (t : Fin 12) : fn t.castSucc = tip (finProdFinEquiv.symm t) := Fin.lastCases_castSucc _
+  have one : Function.Injective fn := by
+    intro x y
+    induction x using Fin.lastCases with
+    | last =>
+      induction y using Fin.lastCases with
+      | last => intro _; rfl
+      | cast y => intro eq; exact False.elim (diff _ ((other y).symm.trans (eq.symm.trans endVal)))
+    | cast x =>
+      induction y using Fin.lastCases with
+      | last => intro eq; exact False.elim (diff _ ((other x).symm.trans (eq.trans endVal)))
+      | cast y =>
+        intro eq
+        exact congrArg Fin.castSucc (finProdFinEquiv.symm.injective
+          (inj ((other x).symm.trans (eq.trans (other y)))))
+  let coords : Fin 13 ≃ Fin 13 := Equiv.ofBijective fn one.bijective_of_finite
+  have center : coords (Fin.last 12)=v := endVal
+  have tipVal (j : Fin 6) (t : Fin 2) : coords (finProdFinEquiv (j,t)).castSucc=tip (j,t) := by
+    change fn _=_
+    rw [other,Equiv.symm_apply_apply]
+  have mapped (j : Fin 6) : ((line j).val.map coords.symm.toEmbedding) = canonicalTriple j := by
+    ext x
+    rw [Finset.mem_map_equiv]
+    change coords x∈(line j).val ↔ x∈canonicalTriple j
+    constructor
+    · intro hx
+      by_cases h : coords x=v
+      · have : x=Fin.last 12 := coords.injective (h.trans center.symm)
+        simp [canonicalTriple,this]
+      · have hx' : coords x∈(line j).val.erase v := Finset.mem_erase.mpr ⟨h,hx⟩
+        obtain ⟨t,ht⟩ := (pick j).surjective (⟨coords x,hx'⟩ : (line j).val.erase v)
+        have eq := coords.injective ((tipVal j t).trans (congrArg Subtype.val ht))
+        have choices : t=0 ∨ t=1 := by omega
+        rcases choices with choice|choice <;> subst t <;> simp [canonicalTriple,←eq]
+    · intro hx
+      simp only [canonicalTriple,Finset.mem_insert,Finset.mem_singleton] at hx
+      rcases hx with yes|yes|yes
+      · rw [yes,center]
+        exact hub _ (line j).property
+      · rw [yes,tipVal]
+        exact Finset.mem_of_mem_erase (mem j 0)
+      · rw [yes,tipVal]
+        exact Finset.mem_of_mem_erase (mem j 1)
+  refine ⟨coords.symm,?_⟩
+  ext a
+  constructor
+  · rintro ha
+    obtain ⟨b,hb,rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨j,hj⟩ := line.surjective (⟨b,hb⟩ : S)
+    exact Finset.mem_image.mpr ⟨j,Finset.mem_univ _,(mapped j).symm.trans
+      (congrArg (fun z : S => z.val.map coords.symm.toEmbedding) hj)⟩
+  · intro ha
+    obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp ha
+    exact Finset.mem_image.mpr ⟨(line j).val,(line j).property,mapped j⟩
+
+end E19FullSupport
+
+
+/-! Pulling an explicit coloring of a canonical block family back to a finite linear space. -/
+namespace E19Certificate
+
+abbrev Point := Fin 13
+abbrev Block := Finset Point
+abbrev Family := Finset Block
+
+def large (L : Family) : Family := L.filter fun b => 3 ≤ b.card
+
+/-- Add every two-point block that is not covered by a large line. -/
+def completion (S : Family) : Family :=
+  S ∪ Finset.univ.filter (fun b : Block => b.card = 2 ∧ ∀ a ∈ S, ¬ b ⊆ a)
+
+private theorem mem_large {L : Family} {a : Block} :
+    a ∈ large L ↔ a ∈ L ∧ 3 ≤ a.card := Finset.mem_filter
+
+private theorem clash {L : Family}
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    {a b : Block} (ha : a ∈ L) (hb : b ∈ L) (two : a.card = 2)
+    (big : 3 ≤ b.card) : ¬ a ⊆ b := by
+  intro sub
+  have ne : a ≠ b := by
+    intro eq
+    rw [eq] at two
+    omega
+  have bound := linear a ha b hb ne
+  rw [Finset.inter_eq_left.mpr sub,two] at bound
+  omega
+
+theorem completion_large {L : Family}
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (cover : ∀ i j : Point, i ≠ j → ∃ b ∈ L, i ∈ b ∧ j ∈ b) :
+    completion (large L) = L := by
+  classical
+  ext a
+  constructor
+  · intro ha
+    rcases Finset.mem_union.mp ha with h | h
+    · exact (mem_large.mp h).1
+    obtain ⟨two,free⟩ := (Finset.mem_filter.mp h).2
+    obtain ⟨i,j,ne,eq⟩ := Finset.card_eq_two.mp two
+    obtain ⟨b,hb,hi,hj⟩ := cover i j ne
+    have sub : a ⊆ b := by
+      rw [eq]
+      exact Finset.insert_subset_iff.mpr ⟨hi,Finset.singleton_subset_iff.mpr hj⟩
+    by_cases big : 3 ≤ b.card
+    · exact False.elim (free b (mem_large.mpr ⟨hb,big⟩) sub)
+    · have same : a = b := Finset.eq_of_subset_of_card_le sub (by omega)
+      exact same.symm ▸ hb
+  · intro ha
+    by_cases big : 3 ≤ a.card
+    · exact Finset.mem_union_left _ (mem_large.mpr ⟨ha,big⟩)
+    · have lo := minimum a ha
+      have two : a.card = 2 := by omega
+      apply Finset.mem_union_right
+      exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,fun b hb =>
+        clash linear ha (mem_large.mp hb).1 two (mem_large.mp hb).2⟩
+
+private theorem reflects_subset (e : Point ↪ Point) {a b : Block}
+    (h : a.map e ⊆ b.map e) : a ⊆ b := by
+  intro v hv
+  have image : e v ∈ b.map e := h (Finset.mem_map.mpr ⟨v,hv,rfl⟩)
+  obtain ⟨w,hw,eq⟩ := Finset.mem_map.mp image
+  exact e.injective eq ▸ hw
+
+theorem mapped_mem (e : Point ↪ Point) {L S : Family}
+    (form : (large L).image (fun b => b.map e) = S)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    {a : Block} (ha : a ∈ L) : a.map e ∈ completion S := by
+  classical
+  subst S
+  by_cases big : 3 ≤ a.card
+  · exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨a,mem_large.mpr ⟨ha,big⟩,rfl⟩)
+  · have lo := minimum a ha
+    have two : a.card = 2 := by omega
+    apply Finset.mem_union_right
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_,?_⟩
+    · simpa using two
+    · intro u hu sub
+      obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hu
+      exact clash linear ha (mem_large.mp hv).1 two (mem_large.mp hv).2 (reflects_subset e sub)
+
+def decode (mask : ℕ) : Block := Finset.univ.filter fun v : Point => mask.testBit v.val
+
+/-- Coverage is tested only on the supplied large lines and at most 78 unordered pairs. -/
+theorem cover_completion {k : ℕ} {S : Family} (rows : Finset (ℕ × Fin k))
+    (big : ∀ b ∈ S, ∃ t ∈ rows, decode t.1 = b)
+    (pairs : ∀ i j : Point, i < j → (∀ a ∈ S, ¬ ({i,j} : Block) ⊆ a) →
+      ∃ t ∈ rows, decode t.1 = {i,j}) :
+    ∀ b ∈ completion S, ∃ t ∈ rows, decode t.1 = b := by
+  intro b hb
+  rcases Finset.mem_union.mp hb with h | h
+  · exact big b h
+  obtain ⟨two,free⟩ := (Finset.mem_filter.mp h).2
+  obtain ⟨i,j,ne,rfl⟩ := Finset.card_eq_two.mp two
+  rcases lt_or_gt_of_ne ne with lt | gt
+  · exact pairs i j lt free
+  · have swap : ({j,i} : Block) = {i,j} := Finset.pair_comm _ _
+    obtain ⟨t,ht,eq⟩ := pairs j i gt (by rwa [swap])
+    exact ⟨t,ht,eq.trans swap⟩
+
+/-- The table need only cover each block; the proof never assumes that masks or rows are unique. -/
+theorem color_of_table {k : ℕ} (e : Point ↪ Point) {L S : Family}
+    (form : (large L).image (fun b => b.map e) = S)
+    (minimum : ∀ a ∈ L, 2 ≤ a.card)
+    (linear : ∀ a ∈ L, ∀ b ∈ L, a ≠ b → (a ∩ b).card ≤ 1)
+    (rows : Finset (ℕ × Fin k))
+    (covered : ∀ b ∈ completion S, ∃ t ∈ rows, decode t.1 = b)
+    (sound : ∀ t ∈ rows, ∀ u ∈ rows, t.2 = u.2 → t.1 ≠ u.1 →
+      Disjoint (decode t.1) (decode u.1)) :
+    ∃ c : L → Fin k, ∀ A B : L, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B := by
+  classical
+  have rep (A : L) := covered (A.val.map e) (mapped_mem e form minimum linear A.property)
+  let row (A : L) := Classical.choose (rep A)
+  have spec (A : L) : row A ∈ rows ∧ decode (row A).1 = A.val.map e :=
+    Classical.choose_spec (rep A)
+  refine ⟨fun A => (row A).2,?_⟩
+  intro A B different meet sameColor
+  have differentKeys : (row A).1 ≠ (row B).1 := by
+    intro eq
+    have sameMap := (spec A).2.symm.trans ((congrArg decode eq).trans (spec B).2)
+    exact different (Subtype.ext (le_antisymm
+      (reflects_subset e sameMap.le) (reflects_subset e sameMap.ge)))
+  have dis := sound _ (spec A).1 _ (spec B).1 sameColor differentKeys
+  rw [(spec A).2,(spec B).2] at dis
+  obtain ⟨v,hv⟩ := meet
+  obtain ⟨ha,hb⟩ := Finset.mem_inter.mp hv
+  exact Finset.disjoint_left.mp dis (Finset.mem_map.mpr ⟨v,ha,rfl⟩)
+    (Finset.mem_map.mpr ⟨v,hb,rfl⟩)
+
+end E19Certificate
+
+namespace E19FullSupport
+open E19Certificate
+
+def pencilSpokes : Family :=
+  (([4099,4108,4144,4288,4864,7168] : List ℕ).map decode).toFinset
+
+def pencilRows : Finset (ℕ × Fin 13) :=
+  ([(4099,1), (4108,5), (4144,9), (4288,0), (4864,4), (7168,8), (5,2), (6,3), (9,3), (10,4), (17,4), (18,5), (20,6), (24,7), (33,5), (34,6), (36,7), (40,8), (65,6), (66,7), (68,8), (72,9), (80,10), (96,11), (129,7), (130,8), (132,9), (136,10), (144,11), (160,12), (257,8), (258,9), (260,10), (264,11), (272,12), (288,0), (320,1), (384,2), (513,9), (514,10), (516,11), (520,12), (528,0), (544,1), (576,2), (640,3), (1025,10), (1026,11), (1028,12), (1032,0), (1040,1), (1056,2), (1088,3), (1152,4), (1280,5), (1536,6), (2049,11), (2050,12), (2052,0), (2056,1), (2064,2), (2080,3), (2112,4), (2176,5), (2304,6), (2560,7)] : List (ℕ × Fin 13)).toFinset
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+private theorem pencilBig : ∀ b ∈ pencilSpokes, ∃ t ∈ pencilRows, decode t.1=b := by
+  decide +kernel
+
+private theorem pencilPairs : ∀ i j : Point, i<j →
+    (∀ a ∈ pencilSpokes, ¬({i,j} : Block) ⊆ a) → ∃ t∈pencilRows,decode t.1={i,j} := by
+  decide +kernel
+
+private theorem pencilSound : ∀ t∈pencilRows,∀ u∈pencilRows,t.2=u.2 → t.1≠u.1 →
+    Disjoint (decode t.1) (decode u.1) := by
+  decide +kernel
+
+theorem pencil_coloring (e : Point ↪ Point) {L : Family}
+    (form : (large L).image (fun b => b.map e) = pencilSpokes)
+    (minimum : ∀ a∈L,2≤a.card)
+    (linear : ∀ a∈L, ∀ b∈L, a≠b → (a∩b).card≤1) :
+    ∃ c : L → Fin 13, ∀ A B : L, A≠B → (A.val∩B.val).Nonempty → c A≠c B :=
+  color_of_table e form minimum linear pencilRows
+    (cover_completion pencilRows pencilBig pencilPairs) pencilSound
+
+end E19FullSupport
+
+namespace E19PencilFinset
+
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
+theorem masks_eq_spokes :
+    ([4099,4108,4144,4288,4864,7168].map (fun m : Nat =>
+      (Finset.univ : Finset (Fin 13)).filter (fun v => m.testBit v.val))).toFinset =
+      (Finset.univ : Finset (Fin 6)).image (fun j =>
+        ({Fin.last 12, (finProdFinEquiv (j,(0 : Fin 2))).castSucc,
+          (finProdFinEquiv (j,(1 : Fin 2))).castSucc} : Finset (Fin 13))) := by
+  decide +kernel
+
+end E19PencilFinset
+
+theorem OMA.solution : OMA.R_Erdos19_erdos_19_R1_H1_R1_H1_R1_H3_R1_H1_R1_H4_R1_H4_R1.H1 := by
+  classical
+  intro L minimum linear cover total six sizes hard fullSupport
+  let S := L.filter (fun a => 3≤a.card)
+  have subsetL : S⊆L := Finset.filter_subset _ _
+  have big : ∀ a∈S,3≤a.card := fun a ha => (Finset.mem_filter.mp ha).2
+  have restrictLin : ∀ a∈S,∀ b∈S,a≠b → (a∩b).card≤1 :=
+    fun a ha b hb => linear a (subsetL ha) b (subsetL hb)
+  have incidence := E19PairBudget.six_size_sum S
+    (fun a ha => ⟨big a ha,sizes a (subsetL ha)⟩) six
+    (E19PairBudget.budget_23 L minimum linear cover total)
+  have clique := E19FullSupport.six_clique S six hard
+  obtain ⟨v,hub⟩ := E19FullSupport.six_concurrent S six restrictLin clique fullSupport incidence
+  have two := E19FullSupport.two_tips S six v restrictLin hub big
+  obtain ⟨e,coords⟩ := E19FullSupport.pencil_coordinates S six v hub two
+    (E19FullSupport.erased_pairwise S v restrictLin hub)
+  apply E19FullSupport.pencil_coloring e.toEmbedding _ minimum linear
+  exact coords.trans E19PencilFinset.masks_eq_spokes.symm
+
