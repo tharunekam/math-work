@@ -52,9 +52,9 @@ theorem reduced_prime_order_le {ℓ q : ℕ} [Fact ℓ.Prime] (hq : q.Prime)
     (W : WeierstrassCurve.Affine (ZMod ℓ)) (P : W.Point) (annihilates : q • P=0)
     (live : P≠0) : q≤2*ℓ+1 := by
   classical
-  haveI : Fact q.Prime := ⟨hq⟩
+  have : Fact q.Prime := ⟨hq⟩
   obtain ⟨decode, onto⟩ := affinePointCode_surjective W
-  haveI : Finite W.Point := Finite.of_surjective decode onto
+  have : Finite W.Point := Finite.of_surjective decode onto
   have order : addOrderOf P=q := addOrderOf_eq_prime annihilates live
   calc
     q = addOrderOf P := order.symm
@@ -85,7 +85,7 @@ theorem prime_of_small_factor_curve_order {n q : ℕ} (hn : 2≤n) (hq : q.Prime
   by_contra composite
   let ℓ := n.minFac
   have prime : ℓ.Prime := Nat.minFac_prime (by omega)
-  haveI : Fact ℓ.Prime := ⟨prime⟩
+  have : Fact ℓ.Prime := ⟨prime⟩
   have small : ℓ^2≤n := Nat.minFac_sq_le_self (by omega) composite
   exact no_small_factor_curve_order hq large small (witness ℓ prime (Nat.minFac_dvd n) small)
 

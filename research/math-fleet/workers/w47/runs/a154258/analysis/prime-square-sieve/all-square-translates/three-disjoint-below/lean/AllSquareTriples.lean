@@ -14,7 +14,9 @@ private theorem fib_pair (k : ℕ) : fibs k = (Nat.fib k, Nat.fib (k+1)) := by
     change (Nat.fib (k+1), Nat.fib k + Nat.fib (k+1)) = (Nat.fib (k+1), Nat.fib (k+2))
     rw [Nat.fib_add_two]
 
-theorem fib_eq (k : ℕ) : fib k = Nat.fib k := congrArg Prod.fst (fib_pair k)
+theorem fib_eq (k : ℕ) : fib k = Nat.fib k := by
+  unfold fib
+  rw [fib_pair]
 
 def Origin (h i j : ℕ) : Prop :=
   1 < i ∧ 1 < j ∧ (Odd (Nat.fib i) ∨ Odd (Nat.fib j)) ∧ Nat.fib i + (Nat.fib j)^2 = h
