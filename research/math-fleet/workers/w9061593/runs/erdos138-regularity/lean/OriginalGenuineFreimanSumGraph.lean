@@ -42,7 +42,7 @@ theorem planar_triangulation_arithmetic (h N B E T M : ℚ)
     h*(h+1)/2*N-h^2+1≤M := by
   rw [edges,triangles] at count
   have bound := mul_le_mul_of_nonneg_left boundary
-    (show 0≤h*(h-1)/2 by positivity)
+    (div_nonneg (mul_nonneg (by linarith only [nonneg]) (sub_nonneg.mpr nonneg)) (by norm_num))
   nlinarith only [count,bound]
 
 end E138Regularity.Higher.FreimanRank

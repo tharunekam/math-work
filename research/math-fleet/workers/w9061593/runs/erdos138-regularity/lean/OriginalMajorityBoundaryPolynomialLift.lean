@@ -37,7 +37,7 @@ theorem degree_adjoinPhysicalAxis {ι K : Type*} [Field K] (a b : MvPolynomial �
     · rw [absent]
       omega
     · apply (degreeOf_mul_le none _ _).trans
-      rw [absent,degreeOf_X]
+      rw [absent,degreeOf_X_self]
       omega
   | some i =>
     apply max_le

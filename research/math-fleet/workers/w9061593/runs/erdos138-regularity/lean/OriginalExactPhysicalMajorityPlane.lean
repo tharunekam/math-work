@@ -41,7 +41,8 @@ theorem exact_physical_majority_plane {X Y K : Type*} [Fintype X] [Fintype Y]
   have budget := physical_floor_majority_budget (Fintype.card X) (Fintype.card Y) dX dY
     shorter (Nat.le_refl _) (Nat.le_refl _)
   change (L+1+2≤2*dX) ∧ L<2*dY ∧ (L:ℚ)-1<(dY:ℚ)*(2*(dX:ℚ)-L-1) at budget
-  have sum1 : (L:ℚ)+3≤2*(dX:ℚ) := by exact_mod_cast budget.1
+  have sumNat : L + 3 ≤ 2 * dX := by omega
+  have sum1 : (L : ℚ) + 3 ≤ 2 * (dX : ℚ) := by exact_mod_cast sumNat
   have ac : (dY:ℚ)*((dX:ℚ)-1)≤(A.card:ℚ)*((L:ℚ)-1) := by
     have h : (dY:ℚ)*((dX-1:ℕ):ℚ)≤(A.card:ℚ)*((L-1:ℕ):ℚ) := by exact_mod_cast anchor
     simpa only [Nat.cast_sub (by omega : 1≤dX),Nat.cast_sub (by omega : 1≤L),Nat.cast_one] using h
