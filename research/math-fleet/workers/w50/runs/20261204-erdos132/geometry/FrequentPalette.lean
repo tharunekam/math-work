@@ -39,8 +39,9 @@ theorem max_on_relation (A : Finset Plane) (rel : Plane → Plane → Prop)
     by_contra! many
     exact (not_le_of_gt many) (budget _ (dist_pos.mpr ne) upper
       (fun x hx y hy eq => coherent a ha b hb ne selected x hx y hy many eq))
-  exact ⟨a,ha,b,hb,ne,selected,mem_filter.mpr
-    ⟨mem_image.mpr ⟨(a,b),mem_offDiag.mpr ⟨ha,hb,ne⟩,rfl⟩,dist_pos.mpr ne,small⟩,upper⟩
+  have hd : dist a b ∈ A.offDiag.image (fun e => dist e.1 e.2) :=
+    mem_image.mpr ⟨(a,b),mem_offDiag.mpr ⟨ha,hb,ne⟩,rfl⟩
+  exact ⟨a,ha,b,hb,ne,selected,mem_filter.mpr ⟨hd,CollinearRare.realized_pos hd,small⟩,upper⟩
 
 /-- A represented sum of zero in an elementary binary group. The tags may
 be arbitrary here because zero is recognized by equality of the two tags. -/
