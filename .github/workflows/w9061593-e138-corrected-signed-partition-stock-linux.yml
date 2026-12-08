@@ -1,0 +1,167 @@
+name: Verify the corrected Erdős 138 signed-partition reduction and child on their four-file parent
+on:
+  push:
+    branches: [verification/w9061593-e138-corrected-signed-partition-stock-linux]
+    paths: ['.github/workflows/w9061593-e138-corrected-signed-partition-stock-linux.yml']
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: w9061593-e138-corrected-signed-stock-linux
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 30b94e4e64988e718eadad408b4272aa7bdcaa25
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/observe-original-batch-head.py
+            /research/math-fleet/workers/w9061593/runs/erdos138-regularity/publication-options/after-four-file/signed-partition/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 7def0ab427ac865bd3b0d20ca2334b6d915de985
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos138.erdos_138.variants.upper.R2.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H4.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H1.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H3.lean
+            /reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean
+            /reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.lean
+            /proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Observe real original pull head and exact batch file enumeration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
+        run: python3 -X utf8 -I evidence/research/math-fleet/workers/w9061593/runs/erdos138-regularity/verification/windows/observe-original-batch-head.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e138-original-pull-222000-hosted-readback
+          path: results/upstream-222000-observation.json
+          retention-days: 30
+      - name: Materialize the exact required four-file parent reduction and two child candidates
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs canonical/reductions
+          python3 -I - <<'PYTHON'
+          from pathlib import Path
+          import hashlib,json,subprocess
+          rows=[["reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.lean","67120f213b2d5527c7be6b11a5d8f6149a7ffe5c","publication-options/after-four-file/signed-partition"],["proofs/Erdos138.erdos_138.variants.upper.R2.H2.R1.H2.R1.H2.lean","119f2271a66792be23acd473a4844b06530ddbf2","publication-options/after-four-file/signed-partition"]]
+          def git(repo,*args):
+              return subprocess.check_output(['git','-C',repo,*args],text=True).strip()
+          assert git('canonical','rev-parse','HEAD')=='7def0ab427ac865bd3b0d20ca2334b6d915de985'
+          assert git('evidence','rev-parse','HEAD')=='30b94e4e64988e718eadad408b4272aa7bdcaa25'
+          assert git('formal','rev-parse','HEAD')=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          assert json.loads(Path('canonical/data/catalog.json').read_bytes())['meta']['upstreamCommit']=='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          assert Path('formal/lean-toolchain').read_text().strip()=='leanprover/lean4:v4.33.1'
+          assert git('canonical','rev-parse','HEAD:reductions/Erdos138.erdos_138.variants.upper.R2.lean')=='f6d591ff53fe0549f56226298e4c16884b015b44'
+          assert git('canonical','rev-parse','HEAD^{tree}')=='a831b6e738c9a6c919e89599280ce75cb7fde356'
+          assert git('canonical','rev-parse','HEAD:reductions/Erdos138.erdos_138.variants.upper.R2.H2.R1.lean')=='8b86cfaada4250575c18bb502921ed79ab307858'
+          paths=[]
+          for name,blob,source in rows:
+              data=(Path('evidence')/'research/math-fleet/workers/w9061593/runs/erdos138-regularity/'/source/name).read_bytes()
+              dest=Path('canonical')/name
+              assert not dest.exists(), name+' already exists upstream'
+              dest.write_bytes(data)
+              assert git('canonical','hash-object',name)==blob
+              git('canonical','add','--sparse','--',name)
+              paths.append(name)
+          assert set(git('canonical','diff','--cached','--name-status','--no-renames','HEAD').splitlines())=={'A\t'+p for p in paths}
+          tree=git('canonical','write-tree')
+          assert git('canonical','rev-parse','HEAD:tools/check.sh')=='811104a5e4640936c6756b6af84cebb84c13f9bc'
+          print('Authenticated both corrected source blobs against the four-file parent',tree)
+          meta={'base':'7def0ab427ac865bd3b0d20ca2334b6d915de985','archive':'30b94e4e64988e718eadad408b4272aa7bdcaa25','formal':'9097e2f90e66d2f6244209cb1c07f7120d17ec53','tree':tree,'files':rows}
+          Path('results/manifest.json').write_text(json.dumps(meta,indent=2)+'\n')
+          Path('results/paths.txt').write_text('\n'.join(paths)+'\n')
+          PYTHON
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >"results/$key.lint.json"
+          done < results/paths.txt
+          (cd canonical && sha256sum tools/check.sh tools/lint.py data/catalog.json) >results/stock-checker.sha256
+          git -C canonical diff --cached --name-status HEAD >results/exact-diff.txt
+      - name: Restore the genuine Lean and formal dependency pins once
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>results/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          jq -r '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json >results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = '0df444a360eaa60ab8c11dca51a86af692955474'
+      - name: Run the unchanged checker separately for each submitted file
+        run: |
+          set -euo pipefail
+          toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
+          fsroot="$RUNNER_TEMP/e138-rootfs"
+          mkdir -p "$fsroot"/{usr,etc,tmp,repo,out}
+          for link in bin sbin lib lib64; do ln -s "usr/$link" "$fsroot/$link"; done
+          tar -C "$fsroot" -cf - . | docker import - e138-stock:local >/dev/null
+          rc_all=0
+          while IFS= read -r file; do
+            key=$(basename "$file" .lean)
+            out="$PWD/results/$key"
+            mkdir -p "$out"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" >"$out/command.txt"
+            rc=0
+            timeout -k 20 5400 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+              -e OMA_NO_LOCAL_CHECKS -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo e138-stock:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              >"$out/checker.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" >"$out/exit.txt"
+            if test -s "$out/verdict.json"; then
+              jq -r '.log // "" | split("\n")[] | select(test("[.]lean:[0-9]+:[0-9]+: warning:"))' "$out/verdict.json" >"$out/style-warnings.txt"
+            fi
+            if [ "$rc" != 0 ] || [ -s "$out/style-warnings.txt" ] || ! jq -e --arg f "$file" '.file == $f and .verdict == "accepted" and ((.errors // []) | length == 0)' "$out/verdict.json" >/dev/null; then
+              rc_all=1
+              tail -30 "$out/checker.log"
+              test ! -s "$out/verdict.json" || jq -r ".statusMessage, .reason, .log" "$out/verdict.json" | tail -80
+            else
+              jq -c '{file,verdict,errors,statusMessage}' "$out/verdict.json"
+              cat "$out/command.txt" "$out/exit.txt"
+            fi
+          done < results/paths.txt
+          test "$rc_all" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w9061593-e138-signed-partition-exact-stock-${{ github.sha }}
+          path: results/
+          retention-days: 30
+
