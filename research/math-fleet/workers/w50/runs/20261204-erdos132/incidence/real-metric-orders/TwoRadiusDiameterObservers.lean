@@ -1055,6 +1055,184 @@ theorem upper_spoke_injective {ι : Type*} (S : Finset Point) (Pmem : (0:Point) 
       (capC j) (diam _ (cs j) _ Qmem) (other j) (diam _ (cs j) _ (us i))
     exact (ne_of_lt below (edges j)).elim
 
+
+
+private def nearPin (right : Bool) : Point := if right then rightPin else leftPin
+private def farPin (right : Bool) : Point := if right then leftPin else rightPin
+private def spokeFrame (right lower : Bool) (p : Point) : Point :=
+  (if right then 1/2-p.1 else p.1+1/2, if lower then -p.2 else p.2)
+
+private theorem frame_square (right lower : Bool) (p q : Point) :
+    squareDist (spokeFrame right lower p) (spokeFrame right lower q) = squareDist p q := by
+  cases right <;> cases lower <;> dsimp [spokeFrame,squareDist] <;> ring
+
+private theorem frame_injective (right lower : Bool) : Function.Injective (spokeFrame right lower) := by
+  intro p q h
+  apply zero_squareDist
+  rw [← frame_square right lower p q,h]
+  simp [squareDist]
+
+private theorem frame_near (right lower : Bool) : spokeFrame right lower (nearPin right) = 0 := by
+  cases right <;> cases lower <;> apply Prod.ext <;> norm_num [spokeFrame,nearPin,leftPin,rightPin]
+
+private theorem frame_far (right lower : Bool) : spokeFrame right lower (farPin right) = (1,0) := by
+  cases right <;> cases lower <;> apply Prod.ext <;> norm_num [spokeFrame,farPin,leftPin,rightPin]
+
+private theorem oriented_indices {ι : Type*} (S : Finset Point) (Pmem : leftPin ∈ S)
+    (Qmem : rightPin ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, squareDist p q ≤ 1)
+    (a : (ι × Bool) ↪ Point) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ leftPin ∧ a k ≠ rightPin)
+    (edge : ∀ i, squareDist (a (i,false)) (a (i,true)) = 1) :
+    ∃ b : ι → Bool, ∀ i, 0 < (a (i,b i)).2 ∧ (a (i,!(b i))).2 < 0 := by
+  have L (k) := diam (a k) (inside k) leftPin Pmem
+  have R (k) := diam (a k) (inside k) rightPin Qmem
+  have x (k) := interior (pins k).1 (pins k).2 (L k) (R k)
+  have pair (i : ι) : ∃ b : Bool, 0 < (a (i,b)).2 ∧ (a (i,!b)).2 < 0 := by
+    rcases opposite_ordinates (x (i,false)) (x (i,true))
+      (L (i,false)) (R (i,false)) (L (i,true)) (R (i,true)) (edge i) with h|h
+    · exact ⟨false,h.1,h.2⟩
+    · exact ⟨true,h.2,h.1⟩
+  choose b hb using pair
+  exact ⟨b,hb⟩
+
+private theorem selected_spokes_injective {ι : Type*} (S : Finset Point) (Pmem : leftPin ∈ S)
+    (Qmem : rightPin ∈ S) (diam : ∀ p ∈ S, ∀ q ∈ S, squareDist p q ≤ 1)
+    (a : (ι × Bool) ↪ Point) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ leftPin ∧ a k ≠ rightPin)
+    (edge : ∀ i, squareDist (a (i,false)) (a (i,true)) = 1)
+    (right below : Bool) (b : ι → Bool) (upper : ∀ i, 0 < (spokeFrame right below (a (i,b i))).2) :
+    Function.Injective (fun i => squareDist (a (i,b i)) (nearPin right)) := by
+  classical
+  let shift := spokeFrame right below
+  let T := S.image shift
+  have fp : shift (nearPin right) = 0 := frame_near right below
+  have fq : shift (farPin right) = (1,0) := frame_far right below
+  have L : nearPin right ∈ S := by cases right <;> first | exact Pmem | exact Qmem
+  have R : farPin right ∈ S := by cases right <;> first | exact Pmem | exact Qmem
+  have excluded (k) : a k ≠ nearPin right := by cases right <;> first | exact (pins k).1 | exact (pins k).2
+  have mem {x : Point} (hx : x ∈ S) : shift x ∈ T := Finset.mem_image.mpr ⟨x,hx,rfl⟩
+  let u := fun i => shift (a (i,b i))
+  let c := fun i => shift (a (i,!(b i)))
+  have au : Function.Injective u := fun i j h => congrArg Prod.fst (a.injective (frame_injective right below h))
+  have cap : ∀ x ∈ T, ∀ y ∈ T, squareDist x y ≤ 1 := by
+    intro x hx y hy
+    obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨w,hw,rfl⟩ := Finset.mem_image.mp hy
+    change squareDist (spokeFrame right below _) (spokeFrame right below _) ≤ 1
+    rw [frame_square]
+    exact diam _ hv _ hw
+  have ei (i : ι) : squareDist (c i) (u i) = 1 := by
+    change squareDist (shift (a (i,!(b i)))) (shift (a (i,b i))) = 1
+    change squareDist (spokeFrame right below _) (spokeFrame right below _) = 1
+    rw [frame_square]
+    cases h : b i with
+    | false => exact (squareDist_comm _ _).trans (edge i)
+    | true => exact edge i
+  have inj := upper_spoke_injective T (fp ▸ mem L) (fq ▸ mem R) cap u c au
+    (fun i => mem (inside _)) (fun i => mem (inside _)) upper
+    (fun i h => excluded _ (frame_injective right below (h.trans fp.symm))) ei
+  have spoke (x : Point) : normSq (shift x) = squareDist x (nearPin right) := calc
+    _ = squareDist (shift x) 0 := by simp [normSq,squareDist]
+    _ = squareDist (shift x) (shift (nearPin right)) := by rw [fp]
+    _ = _ := frame_square right below x (nearPin right)
+  intro i j h
+  apply inj
+  change normSq (shift (a (i,b i))) = normSq (shift (a (j,b j)))
+  rw [spoke,spoke]
+  exact h
+
+private theorem native_chart (P Q : Plane) (distinct : P ≠ Q) :
+    ∃ f : Plane → Point, Function.Injective f ∧ f P = leftPin ∧ f Q = rightPin ∧
+      (∀ x y, squareDist (f x) (f y) = dist x y^2 / dist P Q^2) ∧
+      ∀ y, f (P+Q-y) = -f y := by
+  let d := dist P Q^2
+  have hd : 0 < d := pow_pos (dist_pos.mpr distinct) 2
+  have len : squareDist (xy P) (xy Q) = d := squareDist_xy P Q
+  let f := fun x : Plane => adapt (xy P) (xy Q) d (xy x)
+  have measure (x y : Plane) : squareDist (f x) (f y) = dist x y^2/d := by
+    have eq := adapt_square hd.ne' (xy P) (xy Q) (xy x) (xy y)
+    rw [len,squareDist_xy] at eq
+    change squareDist (f x) (f y)*d^2 = d*dist x y^2 at eq
+    apply (eq_div_iff hd.ne').mpr
+    apply mul_right_cancel₀ hd.ne'
+    nlinarith only [eq]
+  have inj : Function.Injective f := by
+    intro x y h
+    have eq := measure x y
+    rw [h] at eq
+    have z : dist x y^2/d = 0 := by simpa [squareDist] using eq.symm
+    have zz := (div_eq_iff hd.ne').mp z
+    exact dist_eq_zero.mp (by simpa using zz)
+  exact ⟨f,inj,adapt_left _ _ _,adapt_right hd.ne' len,measure,
+    fun y => adapt_reflect hd.ne' len (xy y)⟩
+
+
+/-- For every matching of further diameters there is one common choice of endpoints, one
+    from each edge, such that the distances to P are all different and the distances to Q
+    are all different. Both assertions also hold for the complementary endpoints. -/
+theorem diameter_spokes_injective {ι : Type*} (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q)
+    (a : (ι × Bool) ↪ Plane) (inside : ∀ k, a k ∈ S)
+    (pins : ∀ k, a k ≠ P ∧ a k ≠ Q)
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q) :
+    ∃ b : ι → Bool, Function.Injective (fun i => dist (a (i,b i)) P) ∧
+      Function.Injective (fun i => dist (a (i,b i)) Q) ∧
+      Function.Injective (fun i => dist (a (i,!(b i))) P) ∧
+      Function.Injective (fun i => dist (a (i,!(b i))) Q) := by
+  classical
+  obtain ⟨f,inj,fp,fq,measure,_⟩ := native_chart P Q distinct
+  let T := S.image f
+  let A : (ι × Bool) ↪ Point := a.trans ⟨f,inj⟩
+  have mem {x : Plane} (hx : x ∈ S) : f x ∈ T := Finset.mem_image.mpr ⟨x,hx,rfl⟩
+  have L : leftPin ∈ T := fp ▸ mem Pmem
+  have R : rightPin ∈ T := fq ▸ mem Qmem
+  have hd : 0 < dist P Q^2 := pow_pos (dist_pos.mpr distinct) 2
+  have cap : ∀ p ∈ T, ∀ q ∈ T, squareDist p q ≤ 1 := by
+    intro x hx y hy
+    obtain ⟨v,hv,rfl⟩ := Finset.mem_image.mp hx
+    obtain ⟨w,hw,rfl⟩ := Finset.mem_image.mp hy
+    rw [measure]
+    exact (div_le_one hd).mpr (sq_monotone dist_nonneg (diam v hv w hw))
+  have members (k) : A k ∈ T := mem (inside k)
+  have separate (k) : A k ≠ leftPin ∧ A k ≠ rightPin :=
+    ⟨fun h => (pins k).1 (inj (h.trans fp.symm)),fun h => (pins k).2 (inj (h.trans fq.symm))⟩
+  have diameters (i) : squareDist (A (i,false)) (A (i,true)) = 1 := by
+    change squareDist (f (a (i,false))) (f (a (i,true))) = 1
+    rw [measure,edge i]
+    exact div_self hd.ne'
+  obtain ⟨b,sides⟩ := oriented_indices T L R cap A members separate diameters
+  have native (right below : Bool) (c : ι → Bool)
+      (positive : ∀ i, 0 < (spokeFrame right below (A (i,c i))).2) :
+      Function.Injective (fun i => dist (a (i,c i)) (if right then Q else P)) := by
+    have si := selected_spokes_injective T L R cap A members separate diameters right below c positive
+    have near : f (if right then Q else P) = nearPin right := by
+      cases right <;> first | exact fp | exact fq
+    intro i j eq
+    apply si
+    change squareDist (f (a (i,c i))) (nearPin right) =
+      squareDist (f (a (j,c j))) (nearPin right)
+    rw [← near,measure,measure]
+    exact congrArg (fun t : ℝ => t^2/dist P Q^2) eq
+  exact ⟨b,native false false b (fun i => (sides i).1),native true false b (fun i => (sides i).1),
+    native false true (fun i => !(b i)) (fun i => neg_pos.mpr (sides i).2),
+    native true true (fun i => !(b i)) (fun i => neg_pos.mpr (sides i).2)⟩
+
+/-- Each distinct spoke radius at a single pin can account for at most one further
+    disjoint diameter. This numerical consequence has no restriction on the palette size. -/
+theorem diameter_matching_le_spoke_palette (S : Finset Plane) (P Q : Plane)
+    (Pmem : P ∈ S) (Qmem : Q ∈ S) (distinct : P ≠ Q)
+    (diam : ∀ p ∈ S, ∀ q ∈ S, dist p q ≤ dist P Q) (k : ℕ)
+    (a : (Fin k × Bool) ↪ Plane) (inside : ∀ t, a t ∈ S)
+    (pins : ∀ t, a t ≠ P ∧ a t ≠ Q)
+    (edge : ∀ i, dist (a (i,false)) (a (i,true)) = dist P Q)
+    (palette : Finset ℝ) (allowed : ∀ t, dist (a t) P ∈ palette) : k ≤ palette.card := by
+  classical
+  obtain ⟨b,first,_⟩ := diameter_spokes_injective S P Q Pmem Qmem distinct diam a inside pins edge
+  let f : Fin k → ↥palette := fun i => ⟨dist (a (i,b i)) P,allowed _⟩
+  have inj : Function.Injective f := fun i j h => first (congrArg Subtype.val h)
+  simpa using Fintype.card_le_of_injective f inj
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -1069,5 +1247,7 @@ theorem upper_spoke_injective {ι : Type*} (S : Finset Point) (Pmem : (0:Point) 
 #print axioms two_oriented_rigidity
 #print axioms two_at_diameter_pins
 #print axioms upper_spoke_injective
+#print axioms diameter_spokes_injective
+#print axioms diameter_matching_le_spoke_palette
 
 end Erdos132.TwoRadiusDiameterObservers
