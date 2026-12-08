@@ -1,0 +1,50 @@
+name: W50 complete 4639 exact spoke rows and all capped observer extensions on 757 cores
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-physical-observer-extensions.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - name: Install the exact released stock Lean binary
+        env:
+          EXPECTED: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "$EXPECTED  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Prove the exhaustive spoke row tables and cap-15 five-observer graph exclusion
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/observer-extensions"
+          mkdir -p "$out"
+          node render-physical-observer-extensions.js "$SHARD" "$out/generated" 16 > "$out/render.json"
+          python3 -u grade-physical-observer-extensions.py "$PWD" "$out/generated" "$RUNNER_TEMP/kernel-work" "$out/receipts" | tee "$out/kernel.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-observer-extension-${{ github.run_id }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/observer-extensions
