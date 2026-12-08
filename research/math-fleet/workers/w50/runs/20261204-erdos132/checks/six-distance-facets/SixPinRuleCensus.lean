@@ -102,7 +102,7 @@ theorem SingleBank.classifies {b : SingleBank} (ok : b.valid=true) (all : b.exha
   rcases Bool.or_eq_true_iff.mp choices with known|banned
   · exact Or.inl (List.contains_iff_mem.mp known)
   · obtain ⟨g,hg,h⟩:=List.any_eq_true.mp banned
-    obtain ⟨r,hr,p,v,m⟩:=g.witness (List.all_eq_true.mp ok g hg) h
+    obtain ⟨r,hr,p,v,m⟩:=Column.witness (g:=g) (List.all_eq_true.mp ok g hg) h
     exact Or.inr ⟨g,hg,r,hr,p,v,m⟩
 
 end Erdos132.SixPinRules
