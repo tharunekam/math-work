@@ -57,13 +57,11 @@ private theorem prime_coprime {p x : ℕ} (hp : p.Prime) (hx : 0<x) (xp : x<p) :
 
 /-- The first branch forces a Vaughan congruence. The original first
 denominator is exactly s*t*k and the reduced divisors are coprime. -/
-theorem first_normalized {p : ℕ} (hp : p.Prime) {x a b : ℕ} (low : p<5*x)
-    (high : 5*x≤3*p) (da : a∣x) (db : b∣x) (div : 5*x-p∣a+b) :
+theorem first_primitive {p x a b : ℕ} (cop : x.Coprime p) (low : p<5*x) (da : a∣x) (db : b∣x) (div : 5*x-p∣a+b) :
     ∃ r s t k : ℕ, 0<r ∧ 0<s ∧ 0<t ∧ 0<k ∧ s.Coprime k ∧
       x=s*t*k ∧ (5*r*s*t-1)*k=r*p+s := by
   have hx : 0<x := by omega
-  have xp : x<p := by omega
-  obtain ⟨s,k,t,hs,hk,ht,hsk,shape,h⟩ := normalize_divisors hx low (prime_coprime hp hx xp)
+  obtain ⟨s,k,t,hs,hk,ht,hsk,shape,h⟩ := normalize_divisors hx low cop
     da db (L:=1) (by simpa only [Nat.one_mul] using div)
   have fit : 5*x-p∣s+k := by simpa only [Nat.one_mul] using h
   obtain ⟨r,er⟩ := fit
@@ -80,27 +78,33 @@ theorem first_normalized {p : ℕ} (hp : p.Prime) {x a b : ℕ} (low : p<5*x)
   rw [Nat.add_mul,Nat.one_mul] at d
   exact ⟨r,s,t,k,hr,hs,ht,hk,hsk,shape,by omega⟩
 
+theorem first_normalized {p : ℕ} (hp : p.Prime) {x a b : ℕ} (low : p<5*x)
+    (high : 5*x≤3*p) (da : a∣x) (db : b∣x) (div : 5*x-p∣a+b) :
+    ∃ r s t k : ℕ, 0<r ∧ 0<s ∧ 0<t ∧ 0<k ∧ s.Coprime k ∧
+      x=s*t*k ∧ (5*r*s*t-1)*k=r*p+s :=
+  first_primitive (prime_coprime hp (by omega) (by omega)) low da db div
+
 /-- The second branch forces the Type-I congruences with the same x and
 F = 5x-p. The original upper bound gives F ≤ 2p. -/
-theorem second_normalized {p : ℕ} (hp : p.Prime) (five : 5<p)
-    {x a b : ℕ} (low : p<5*x) (high : 5*x≤3*p) (da : a∣x) (db : b∣x)
+theorem second_primitive {p x a b : ℕ} (cop : x.Coprime p) (low : p<5*x) (high : 5*x≤3*p) (da : a∣x) (db : b∣x)
     (div : 5*x-p∣a+p*b) :
     ∃ A D F u : ℕ, 0<A ∧ 0<D ∧ 0<F ∧ 0<u ∧ F≤2*p ∧ F=5*x-p ∧
       x=A*D*u ∧ p+F=5*A*D*u ∧ F∣5*A^2*D+1 := by
   have hx : 0<x := by omega
-  have xp : x<p := by omega
   obtain ⟨u,A,D,hu,hA,hD,_,shape,hit⟩ := normalize_divisors hx low
-    (prime_coprime hp hx xp) da db div
+    cop da db div
   let F := 5*x-p
   have add : p+F=5*x := by dsimp [F]; omega
   have step : p+F=5*A*D*u := by rw [add,shape]; ring
-  have nd : ¬p∣F := by
-    intro d
-    have pp : p∣5*x := by rw [←add]; exact Nat.dvd_add (dvd_refl _) d
-    rcases hp.dvd_mul.mp pp with small | big
-    · exact (Nat.not_le_of_lt five) (Nat.le_of_dvd (by decide : 0<5) small)
-    · exact (Nat.not_le_of_lt xp) (Nat.le_of_dvd hx big)
-  have fp : F.Coprime p := (hp.coprime_iff_not_dvd.mpr nd).symm
+  have dux : u∣x := ⟨D*A,by rw [shape]; ring⟩
+  have ucp : u.Coprime p := Nat.Coprime.coprime_dvd_left dux cop
+  let g := F.gcd p
+  have gf : g∣F := Nat.gcd_dvd_left _ _
+  have gp : g∣p := Nat.gcd_dvd_right _ _
+  have gsum : g∣u+p*A := gf.trans hit
+  have gu : g∣u := (Nat.dvd_add_iff_left (dvd_mul_of_dvd_left gp A)).mpr gsum
+  have g1 : g∣1 := by rw [←ucp.gcd_eq_one]; exact Nat.dvd_gcd gu gp
+  have fp : F.Coprime p := Nat.eq_one_of_dvd_one g1
   obtain ⟨w,ew⟩ := hit
   change u+p*A=F*w at ew
   have rhs : F∣p*(5*A^2*D+1)+F := by
@@ -112,16 +116,22 @@ theorem second_normalized {p : ℕ} (hp : p.Prime) (five : 5<p)
   exact ⟨A,D,F,u,hA,hD,by dsimp [F]; omega,hu,by dsimp [F]; omega,rfl,
     by rw [shape]; ring,step,fp.dvd_of_dvd_mul_left prod⟩
 
+theorem second_normalized {p : ℕ} (hp : p.Prime) {x a b : ℕ}
+    (low : p<5*x) (high : 5*x≤3*p) (da : a∣x) (db : b∣x) (div : 5*x-p∣a+p*b) :
+    ∃ A D F u : ℕ, 0<A ∧ 0<D ∧ 0<F ∧ 0<u ∧ F≤2*p ∧ F=5*x-p ∧
+      x=A*D*u ∧ p+F=5*A*D*u ∧ F∣5*A^2*D+1 :=
+  second_primitive (prime_coprime hp (by omega) (by omega)) low high da db div
+
 theorem first_to_vaughan {p : ℕ} (hp : p.Prime) (H : branch p 1) : vaughan p := by
   obtain ⟨x,a,b,low,high,da,db,hit⟩ := H
   have h : 5*x-p∣a+b := by simpa only [Nat.one_mul] using hit
   obtain ⟨r,s,t,k,hr,hs,ht,_,_,_,er⟩ := first_normalized hp low high da db h
   exact ⟨r,s,t,hr,hs,ht,k,er.symm⟩
 
-theorem second_to_typeI {p : ℕ} (hp : p.Prime) (five : 5<p) (H : branch p p) :
+theorem second_to_typeI {p : ℕ} (hp : p.Prime) (H : branch p p) :
     typeI p := by
   obtain ⟨x,a,b,low,high,da,db,hit⟩ := H
-  obtain ⟨A,D,F,u,hA,hD,hF,_,cap,_,_,step,fac⟩ := second_normalized hp five low high da db hit
+  obtain ⟨A,D,F,u,hA,hD,hF,_,cap,_,_,step,fac⟩ := second_normalized hp low high da db hit
   exact ⟨A,D,F,hA,hD,hF,cap,fac,u,step⟩
 
 theorem typeI_to_second {p : ℕ} (H : typeI p) : branch p p := by
@@ -143,8 +153,8 @@ theorem typeI_to_second {p : ℕ} (H : typeI p) : branch p p := by
     ⟨D*u,by dsimp [x]; ring⟩,?_⟩
   simpa only [delta] using hit
 
-theorem second_iff_typeI {p : ℕ} (hp : p.Prime) (five : 5<p) :
-    branch p p ↔ typeI p := ⟨second_to_typeI hp five,typeI_to_second⟩
+theorem second_iff_typeI {p : ℕ} (hp : p.Prime) :
+    branch p p ↔ typeI p := ⟨second_to_typeI hp,typeI_to_second⟩
 
 theorem vaughan_to_first {p : ℕ} (H : vaughan p) : branch p 1 := by
   obtain ⟨r,s,t,hr,hs,ht,k,ev⟩ := H
@@ -166,13 +176,13 @@ theorem vaughan_to_first {p : ℕ} (H : vaughan p) : branch p 1 := by
 theorem first_iff_vaughan {p : ℕ} (hp : p.Prime) : branch p 1 ↔ vaughan p :=
   ⟨first_to_vaughan hp,vaughan_to_first⟩
 
-theorem weighted_iff_normal_forms {p : ℕ} (hp : p.Prime) (five : 5<p) :
+theorem weighted_iff_normal_forms {p : ℕ} (hp : p.Prime) :
     SierpinskiVaughan.weighted p ↔ vaughan p ∨ typeI p := by
   constructor
   · rintro ⟨x,lo,hi,a,b,da,db,h | h⟩
     · exact Or.inl ((first_iff_vaughan hp).mp
         ⟨x,a,b,lo,hi,da,db,by simpa only [Nat.one_mul] using h⟩)
-    · exact Or.inr ((second_iff_typeI hp five).mp ⟨x,a,b,lo,hi,da,db,h⟩)
+    · exact Or.inr ((second_iff_typeI hp).mp ⟨x,a,b,lo,hi,da,db,h⟩)
   · rintro (h | h)
     · obtain ⟨x,a,b,lo,hi,da,db,h⟩ := vaughan_to_first h
       exact ⟨x,lo,hi,a,b,da,db,Or.inl (by simpa only [Nat.one_mul] using h)⟩
