@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w9061618-bertrand-block-chain.yml'
       - 'research/math-fleet/workers/w9061618/research/BertrandSidonChain.lean'
       - 'research/math-fleet/workers/w9061618/research/ForbiddenDifferenceDeletion.lean'
+      - 'research/math-fleet/workers/w9061618/research/NearOptimalSidonExtension.lean'
 permissions:
   contents: read
 jobs:
@@ -52,7 +53,7 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           root="$PWD"
-          modules=(GreedyProfile BlockGluing SeparatedGluing PrimeParabola PrefixCompactness NormalizeDensity SquareGrid DiagonalWindows SparseSidonCriterion BertrandSidonChain SeparatedDifferenceGluing ForbiddenDifferenceDeletion)
+          modules=(GreedyProfile BlockGluing SeparatedGluing PrimeParabola PrefixCompactness NormalizeDensity SquareGrid DiagonalWindows SparseSidonCriterion BertrandSidonChain SeparatedDifferenceGluing ForbiddenDifferenceDeletion NearOptimalSidonExtension)
           for m in "${modules[@]}"; do cp "evidence/$SOURCE/$m.lean" stage/; done
           git -C evidence rev-parse HEAD >results/checked-commit.txt
           cd formal
