@@ -1,0 +1,89 @@
+{
+  "kernel": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "input_blob": "e68960b8220300bc6ad06d8b5486ed29272cbc4d",
+  "corrected_blob": "eddb87063e0222b6f499cd3bf6ee2d21150ec1c3",
+  "corrected_sha256": "0c5b0347f98bd2115aee69dc7de65fdb425e778d5ab04401174614555f35ac9a",
+  "size": 443304,
+  "cases": {
+    "before": {
+      "source": "prelude\nimport Init.Prelude\nnamespace EuclideanMidpointRigidity\nopen SmoothPolynomial\ntheorem axialDiagnostic : True := True.intro\nend EuclideanMidpointRigidity\n#print axioms EuclideanMidpointRigidity.axialDiagnostic\n",
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M400",
+        "--json",
+        "AxialOpenbefore.lean"
+      ],
+      "exit": 1,
+      "messages": [
+        {
+          "caption": "",
+          "data": "unknown namespace `SmoothPolynomial`",
+          "endPos": {
+            "column": 21,
+            "line": 4
+          },
+          "fileName": "AxialOpenbefore.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 5,
+            "line": 4
+          },
+          "severity": "error"
+        },
+        {
+          "caption": "",
+          "data": "'EuclideanMidpointRigidity.axialDiagnostic' does not depend on any axioms",
+          "endPos": {
+            "column": 6,
+            "line": 7
+          },
+          "fileName": "AxialOpenbefore.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 7
+          },
+          "severity": "information"
+        }
+      ],
+      "stderr": ""
+    },
+    "after": {
+      "source": "prelude\nimport Init.Prelude\nnamespace EuclideanMidpointRigidity\ntheorem axialDiagnostic : True := True.intro\nend EuclideanMidpointRigidity\n#print axioms EuclideanMidpointRigidity.axialDiagnostic\n",
+      "argv": [
+        "/tmp/w47-sun-kernel/bin/lean",
+        "-j1",
+        "-M400",
+        "--json",
+        "AxialOpenafter.lean"
+      ],
+      "exit": 0,
+      "messages": [
+        {
+          "caption": "",
+          "data": "'EuclideanMidpointRigidity.axialDiagnostic' does not depend on any axioms",
+          "endPos": {
+            "column": 6,
+            "line": 6
+          },
+          "fileName": "AxialOpenafter.lean",
+          "isSilent": false,
+          "keepFullRange": false,
+          "kind": "[anonymous]",
+          "pos": {
+            "column": 0,
+            "line": 6
+          },
+          "severity": "information"
+        }
+      ],
+      "stderr": ""
+    }
+  },
+  "scope": "Native Lean 4.33.1 minimal command reproduction. Full restored submission requires the stock job."
+}
