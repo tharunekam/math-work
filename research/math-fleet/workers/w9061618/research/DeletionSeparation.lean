@@ -12,7 +12,7 @@ private theorem member_abs {z : Int} {n : Nat} (hz : z ∈ signedCoefficients n)
     rcases hz with rfl | rfl | earlier
     · exact Nat.le_refl _
     · exact Nat.le_refl _
-    · exact Nat.le_step (ih earlier)
+    · exact Nat.le_succ_of_le (ih earlier)
 
 /-- All list entries, including the values that do not come from collisions,
 are small enough for the large-prime divisor test. -/
@@ -39,7 +39,7 @@ theorem large_prime_square {k Y A B : Nat} (hk : 32≤k)
     2*(A*B) < (2^((7*((k-1)*(k-1)))/17-1))*(2^((7*((k-1)*(k-1)))/17-1)) := by
   have ab := Nat.mul_le_mul_left 2 (Nat.mul_le_mul ap bp)
   have id : 2*(2^(7*(k*k)/17)*2^(7*Y/17))=2^(1+(7*(k*k)/17+7*Y/17)) := by
-    rw [Nat.pow_add,Nat.pow_add]; rfl
+    rw [Nat.pow_add 2 1 ((7*(k*k)/17)+(7*Y/17)),Nat.pow_add 2 (7*(k*k)/17) (7*Y/17)]
   rw [id] at ab
   rw [←Nat.pow_add]
   apply Nat.lt_of_le_of_lt ab
@@ -48,7 +48,7 @@ theorem large_prime_square {k Y A B : Nat} (hk : 32≤k)
   | zero => omega
   | succ n =>
     have sq := Nat.mul_le_mul_right n (show 31≤n by omega)
-    simp only [Nat.succ_sub_one,Nat.succ_eq_add_one,Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one] at *
+    simp only [Nat.succ_sub_one,Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one] at *
     omega
 
 end DenseSidon.MixedRadix
