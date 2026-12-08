@@ -82,3 +82,33 @@ For finite positive $\lambda_0$, if $p$ is the prime above $\sqrt X$, then on th
  \ \Longrightarrow\ \max(U_1,\ldots,U_j)
 \]
 for independent uniform $U_i$. Indeed the sum of the logarithms of the mesoscopic primes lies between the largest such logarithm and $j$ times that largest logarithm. The other contributions to $\log(X/p)$ are negligible on this scale. The fixed-core radical is tight, the tilted log of the additional powers has expectation at most $43/\delta=O(\ell)$, and the uniform prime-endpoint comparison makes $\log(X/M)$ tight. The same log expression converges to zero when $J=0$. Thus the cubic law gives both the limiting number of these factors and the logarithmic deficit they produce in the largest prime.
+
+
+### A finite reduction for the constants and the largest prime in the limiting law
+
+For fixed $\theta\ge1$, set $w_q=q^{-\theta}/\log q$. Use $F_0=F$ and define
+\[
+ C_r(\theta)=\sum_{\omega(K)=44-r}F_r(K)\prod_{q\mid K}w_q,\qquad
+ B_r(\theta)=\sum_{\substack{\omega(S)=44-r\\P^+(S)\le307}}
+       F_r(S)\prod_{p\mid S}w_p\quad(0\le r\le4).
+\]
+All sums run over squarefree products. Thus $C_r(1)=C_r$ and each $B_r$ is a finite sum. Write $e_i$ for the elementary symmetric sum of degree $i$ in the indicated prime weights, with $e_0=1$. Then
+\[
+ C_r(\theta)=\sum_{j=r}^4 B_j(\theta)\,e_{j-r}(w_q:q>307).
+\]
+In particular the five coefficients require coverage tests only on the primes at most 307. The four-large classification gives $B_4(\theta)=48\prod_{p\mid D}w_p$.
+
+To prove the identity, let $K=SQ$ where $Q$ is a product of $s$ distinct primes above 307 and $S$ is 307-smooth. In any unit start modulo $S$, the next 615 sites contain at least $r+s$ units. Otherwise one could assign at most $r+s-1$ fresh primes above 615 to the survivors and pad to rank 43, in contradiction to $H(43)=610$. This argument applies when $r+s>0$, and the zero case is immediate. If either $F_r(SQ)$ or $F_{r+s}(S)$ is positive, fresh primes above 615 complete the indicated phase to a 44-prime gap of width at least 616. The finite classification then forces $2\mid S$ and at least forty primes below 307 in $S$, so $r+s\le4$. Here the notation $F_{r+s}$ can be read directly as its factorial times the defining count even for $r+s>4$, in which case the count vanishes.
+
+Relative to a unit start modulo this even $S$, all surviving offsets are among $2,4,\ldots,614$. Together with the start, these offsets have distinct residues at each $q>307$, since dividing their differences by two gives integers of absolute value at most 307. Each added label therefore removes at most one survivor. Exactly $r$ can remain only when $S$ had exactly $r+s$ and every new label removes a different site. There are $(r+s)!/r!$ choices of targets for the $s$ labeled primes. Each uniquely determines their residues and preserves the unit start. Multiplying by $r!$ proves $F_r(SQ)=F_{r+s}(S)$ and summing over unordered $Q$ proves the formula. The four physical offsets for one orientation of $D$ are $268,306,336,388$, with the other obtained by reflection. Enumerating all nonzero starting residues successively at $311,313,317,331$ gives respectively $1,4,12,24,24$ surviving assignments at depths zero through four that remove one site at each step. Including the opposite orientation, the factorial-weighted count equals 48 at every depth.
+
+Give a radical $R$ its limiting fixed-$\theta$ mass $F(R)\prod_{q\mid R}w_q/C_0(\theta)$. With $j$ factors above 307, its small core and its unordered set of large primes are independent conditional on $j$. The small-core weights are $F_j(S)\prod_{p\mid S}w_p$, the large-set weights are $\prod_{q\mid Q}w_q$, and the mass of level $j$ is $B_j(\theta)e_j(w_q:q>307)/C_0(\theta)$.
+
+For $Y>307$, let $N_Y$ count the factors above $Y$ and put $W_\theta(Y)=\sum_{q>Y}w_q$. For $1\le m\le4$,
+\[
+ \Pr(N_Y\ge m)\sim \frac{C_m(\theta)}{m!\,C_0(\theta)}
+                          W_\theta(Y)^m \qquad(Y\to\infty).
+\]
+Indeed the unnormalized factorial moment $\mathbb E\binom{N_Y}{m}\,C_0(\theta)$ sums over unordered marked sets of $m$ primes. After their removal the residual mass equals $C_m(\theta)$ with these primes excluded. The exclusion error is $O_\theta(m\max_{q>Y}w_q)$ uniformly by the preceding finite expansion. Also $e_m(w_q:q>Y)\sim W_\theta(Y)^m/m!$, since the prime number theorem gives $\max_{q>Y}w_q=o(W_\theta(Y))$. At most four primes can be marked, so the terms with more than $m$ marked primes contribute $O_\theta(W_\theta(Y)^{m+1})$. This proves the tail formula.
+
+The prime number theorem and partial summation give $W_1(Y)\sim1/\log Y$ and $W_\theta(Y)\sim Y^{1-\theta}/((\theta-1)(\log Y)^2)$ for fixed $\theta>1$. Thus at the physical full-period weight, conditional on $P^+(R)>Y$, the probability that $\log P^+(R)>t\log Y$ tends to $1/t$ for each $t\ge1$. At fixed $\theta>1$ the probability that $P^+(R)>tY$ under the same condition tends to $t^{1-\theta}$. These limits first pass to the radical law for $X\to\infty$ and then let $Y$ tend to infinity.
