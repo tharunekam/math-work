@@ -1,9 +1,9 @@
 """Check fixed five-chord boards whose sites all have at most two fresh spokes."""
-from itertools import combinations
+from itertools import combinations,chain
 from functools import lru_cache
 from pathlib import Path
 import json,runpy,sys
-from flint import fmpz_poly,nmod_poly
+from flint import fmpz_poly,nmod_poly,fmpz
 here=Path(__file__).resolve().parent
 cover=runpy.run_path(str(here/'five-chord-weak-cover.py'))
 weak=runpy.run_path(str(here/'weak-old-fibers.py'))
@@ -31,7 +31,8 @@ def grade(model,row,records):
             tests.extend((z,t,A*t*t-v*t*z+c*z*z))
         lines.append((x,y,A,qp,sum(zero(a*y-b*x) for a,b in pins)))
     truth=[zero(g) for g in tests]
-    for prime in (1009,2017,2521,3373,7561,10009,15121,20161,65521,65537,131071,524287,998244353):
+    initial=(1009,2017,2521,3373,7561,10009,15121,20161,65521,65537,131071,524287,998244353)
+    for prime in chain(initial,(v for v in range(1201,60000,2) if v not in initial and fmpz(v).is_prime())):
         for rt,_ in nmod_poly(row['phase'],prime).roots():
             u=int(rt);v=lambda t:weak['ev'](t,u,prime)
             if [v(g)==0 for g in tests]!=truth:continue
