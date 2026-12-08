@@ -1,0 +1,182 @@
+name: Recheck the public Erdős 1052 odd-multiplier fork head
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - verification/erdos1052/odd-multiplier-fork/fork-request.json
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  fork:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      PACKET: research/verification/erdos1052/odd-multiplier-reduction
+      FORK_PACKET: research/verification/erdos1052/odd-multiplier-fork
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - name: Check out the submitted sources and their verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            verification/erdos1052/odd-multiplier-reduction
+            verification/erdos1052/odd-multiplier-fork
+          persist-credentials: false
+
+      - name: Read the requested upstream and formal-conjectures revisions
+        id: pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C research rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p results
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          packet = Path(os.environ["PACKET"])
+          request = json.loads((packet / "request.json").read_bytes())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              for key in ("base", "formal"):
+                  value = request[key]
+                  if not re.fullmatch(r"[0-9a-f]{40}", value):
+                      raise ValueError(f"Invalid {key} revision")
+                  print(f"{key}={value}", file=output)
+              new = Path(os.environ["FORK_PACKET"]) / "fork-request.json"
+              fork = json.loads(new.read_bytes())
+              head = fork["fork_head"]
+              run_id = fork["stock_run_id"]
+              if not isinstance(head, str) or not re.fullmatch(r"[0-9a-f]{40}", head):
+                  raise ValueError("Invalid fork head")
+              if type(run_id) is not int or run_id < 1:
+                  raise ValueError("Invalid stock run ID")
+              print(f"fork_head={head}", file=output)
+              print(f"stock_run_id={run_id}", file=output)
+          Path("results/fork-request.json").write_bytes(new.read_bytes())
+          Path("results/request.json").write_bytes((packet / "request.json").read_bytes())
+          PY
+
+      - name: Verify the first stock run and both accepted inputs
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOCK_RUN_ID: ${{ steps.pins.outputs.stock_run_id }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$STOCK_RUN_ID" >results/stock-run.json
+          label="$(python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          run = json.loads(Path("results/stock-run.json").read_text())
+          expected = {"id": int(os.environ["STOCK_RUN_ID"]), "status": "completed", "conclusion": "success",
+                      "path": ".github/workflows/erdos1052-odd-multiplier-stock.yml",
+                      "head_branch": "swarm/problem-Erdos1052.erdos_1052"}
+          if any(run.get(k) != v for k, v in expected.items()):
+              raise ValueError("The first stock run has not passed for this workflow and branch")
+          print("erdos1052-odd-multiplier-stock-" + run["head_sha"] + "-" + str(run["run_attempt"]))
+          PY
+          )"
+          gh run download "$STOCK_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$label" --dir "$RUNNER_TEMP/first-stock"
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          out = Path("results")
+          packet = Path(os.environ["PACKET"])
+          first = Path(os.environ["RUNNER_TEMP"]) / "first-stock"
+          request = json.loads((out / "request.json").read_bytes())
+          summary_bytes = (first / "summary.json").read_bytes()
+          summary = json.loads(summary_bytes)
+          run = json.loads((out / "stock-run.json").read_bytes())
+          if summary["evidence"] != run["head_sha"] or str(summary["run"]) != str(run["id"]):
+              raise ValueError("First stock receipt does not match its GitHub run")
+          if (first / "request.json").read_bytes() != (out / "request.json").read_bytes():
+              raise ValueError("Original and current submission requests differ")
+          if any(summary[k] != request[k] for k in ("base", "formal", "session")):
+              raise ValueError("First stock receipt pins differ")
+          kinds = ["reduction", "proof"]
+          if [r["kind"] for r in summary["accepted"]] != kinds:
+              raise ValueError("First stock receipt does not record both files in order")
+          for row, kind in zip(summary["accepted"], kinds):
+              source = (packet / (kind + ".lean")).read_bytes()
+              verdict = (first / kind / "verdict.json").read_bytes()
+              if row["exit"] != 0 or hashlib.sha256(source).hexdigest() != row["sha256"] or row["sha256"] != request[kind + "_sha256"]:
+                  raise ValueError("The submitted bytes do not match the accepted " + kind)
+              if hashlib.sha256(verdict).hexdigest() != row["verdict_sha256"] or json.loads(verdict)["verdict"] != "accepted":
+                  raise ValueError("First stock verdict does not match its receipt")
+              (out / ("first-stock-" + kind + "-verdict.json")).write_bytes(verdict)
+          (out / "first-stock-summary.json").write_bytes(summary_bytes)
+          PY
+
+      - name: Check out the exact public fork head with both commit parents
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.pins.outputs.fork_head }}
+          path: checker
+          sparse-checkout: |
+            tools
+            data
+          fetch-depth: 3
+          persist-credentials: false
+
+      - name: Check out the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.pins.outputs.formal }}
+          path: formal
+          persist-credentials: false
+
+      - name: Verify the compiler and restore the project dependencies
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ steps.pins.outputs.fork_head }}
+          EXPECTED_BASE: ${{ steps.pins.outputs.base }}
+          EXPECTED_FORMAL: ${{ steps.pins.outputs.formal }}
+        run: |
+          set -euo pipefail
+          test "$(git -C checker rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git -C checker rev-parse HEAD~2)" = "$EXPECTED_BASE"
+          git -C checker log -3 --format='%H %T %P' >results/fork-commit-chain.txt
+          git -C checker diff --exit-code "$EXPECTED_BASE" HEAD -- tools data
+          test "$(git -C formal rev-parse HEAD)" = "$EXPECTED_FORMAL"
+          test "$(python3 -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')" = "$EXPECTED_FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          release=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check | tee results/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/$release/bin:$PATH"
+          echo "$RUNNER_TEMP/$release/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version.txt
+          grep -Fq '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          (cd formal && lake exe cache get) >results/cache.stdout 2>results/cache.stderr || {
+            tail -50 results/cache.stderr
+            exit 1
+          }
+
+      - name: Check both exact public fork commits with the stock checker
+        env:
+          FORK_HEAD: ${{ steps.pins.outputs.fork_head }}
+        run: python3 "$FORK_PACKET/check_batch.py" --fork-head "$FORK_HEAD"
+
+      - name: Save submitted sources, lint output and raw checker verdicts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-odd-multiplier-fork-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
