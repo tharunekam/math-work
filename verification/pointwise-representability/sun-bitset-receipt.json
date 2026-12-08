@@ -1,0 +1,53 @@
+{
+  "source": "SunBitset.lean",
+  "source_sha256": "dc15fd5c519cf1743b9d7fbbcfdcc901e320ff212c74b7b87191c3ea784c4293",
+  "audit_input": "import SunBitset\n#print axioms SunBitset.offsetMask_spec\n#print axioms SunBitset.squarePairMask_spec\n#print axioms SunBitset.representedMask_spec\n#print axioms SunBitset.covers_interval\n",
+  "started_utc": "2026-12-08T14:15:43.354913+00:00",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "elapsed_s_including_wait": 4.516
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SunBitset.olean",
+        "SunBitset.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_wait": 5.852
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SunBitset"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_wait": 5.493
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunBitset.offsetMask_spec' depends on axioms: [propext, Quot.sound]\n'SunBitset.squarePairMask_spec' depends on axioms: [propext, Quot.sound]\n'SunBitset.representedMask_spec' depends on axioms: [propext, Quot.sound]\n'SunBitset.covers_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_s_including_wait": 5.892
+    }
+  ]
+}
