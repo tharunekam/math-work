@@ -1,0 +1,16 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "candidate_commit": "31d509fd013ae5f5c5f7532aab26ca75106aa321",
+  "candidate_git_blob": "00374c439a1dd1c16977deea83c6009be4e11372",
+  "source": "AssignWidth.lean",
+  "source_sha256": "ee75f4696b3b73f36018c915679424676150fe0656ef2a5b61e19cdc9bfd56c6",
+  "requires": "CountDelete.olean, compiled from the pinned branch's CountDelete.lean",
+  "command": "LEAN_PATH=. lean -j1 -DwarningAsError=true AssignWidth.lean",
+  "stdout": "'W402.LongestPath.Adaptive.assign_cached' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W402.LongestPath.Adaptive.imageWord_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "exit": 0,
+  "scope": "Cached.assignMap equals the original for all source/target graphs, fuels, input codes, output seeds, and bounded original domain masks with correct widths. The public Cached.imageWord equality for all orders and codes requires only that the target has at most 21 rows. The proof derives the initial invariants from domain construction and the stable narrower fold and proves their preservation by both filtering and mask intersection.",
+  "original_candidate_sha256": "ee798cc234ec461bfe616ca862c34eaa2f72d8f18671c373562e0c6093d3e89e",
+  "cached_candidate_sha256": "a909112ba30e94b325fe842aaba85354e9ecd9c363a6ebe5c145ca07ec0daf60",
+  "declaration_comparison": "The two actual immutable candidate sources match the extracted SmallGraph, countBits, degree/signature/fits, complete domains and narrower, nthBit, assignMap, and imageWord text. Reproduce with python3 check_sources.py original.lean cached-width.lean."
+}
