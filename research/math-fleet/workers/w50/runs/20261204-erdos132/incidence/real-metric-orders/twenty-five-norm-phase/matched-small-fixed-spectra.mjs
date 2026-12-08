@@ -53,7 +53,7 @@ function catalogue(kind, upper, exactLongest, seenD, limit=Array.isArray(kind)?9
  }return results.map(M=>[...M.values()]);
 }
 
-export {catalogue, I, add, sub, div, sqrt, phiSquared};
+export {catalogue, I, add, sub, mul, div, sqrt, phiSquared};
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const catalogues = Object.fromEntries(
   ["hexagon", "heptagon", "pentagonShorts"].map(name => [name, catalogue(name)])
