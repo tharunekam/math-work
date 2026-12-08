@@ -1,0 +1,39 @@
+name: Check the discrete occupancy comparison for the Erickson 482m bound
+on:
+  push:
+    branches: [research/erickson-direction-palette-20261208]
+    paths:
+      - research/math-fleet/workers/w842/support/far-ratio-audit/ForwardOccupancy.lean
+      - research/math-fleet/workers/w842/support/far-ratio-audit/windows_occupancy.py
+      - .github/workflows/erickson-four-role-occupancy.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Keep committed source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w842/support/far-ratio-audit
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: loader
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - name: Authenticate the release, compile the proof and re-import it
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w842/support/far-ratio-audit/windows_occupancy.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erickson-occupancy-${{ github.sha }}
+          path: result/receipt.json
