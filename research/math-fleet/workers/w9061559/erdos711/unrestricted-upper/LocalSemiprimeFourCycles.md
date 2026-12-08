@@ -121,6 +121,50 @@ exclude this or prove the needed general bound. The local common-span
 hypothesis is essential to the triple-label uniqueness proof. No global
 independent-placement or unrestricted modular theorem is claimed.
 
+## Remove the high-concurrency sites before counting cycles
+
+The preceding obstruction can be strengthened to exclude concentration of
+all the required four-cycles on a few highly concurrent sites. Put I=mk
+and Z=ceil(2 M3/I). Remove all sites with z_x>Z. Since
+e_x<=z_x^2/2<=z_x^3/(2Z) on the removed sites, the number of removed
+incidences is at most M3/(2Z)<=I/4. Let C_low be the four-cycle count on
+retained sites, and I_low their total incidences. Then I_low>=3I/4.
+The graph inequality (1) applies to these sites alone (it only used
+the incidence sum, not the row length). Consequently either
+
+  I^2 <= 64 s M3,
+
+or
+
+  I^12 <= 2^30 M3^4 C_low^3 s^5.                              (5)
+
+Indeed the alternatives (2) for the retained sites, using I_low>=I/2,
+give (5) on replacing their s and M3 by the original upper bounds.
+In the second alternative, the same asymptotic lower bound as (4)
+holds for C_low instead of C4. The simpler constants in (5) cost no
+exponent.
+
+For balanced primes and bounded phases (G=O(X^(1/2)), at
+k=floor(X^(1/3-eta)), 0<eta<1/30, a deficient family must therefore have
+C_low >>_eps X^(5/3-11eta-eps) four-cycles at sites with at most
+
+  Z <<_eps X^(1/6+4eta+eps)
+
+incident labels, by the sparse midpoint lower bound on m. Each such
+site has at most 3 binom(Z,4) <= Z^4 unoriented four-cycles. It follows
+that at least
+
+  >>_eps X^(1-27eta-eps)
+
+distinct occupied sites must themselves contain a four-cycle with at most
+Z incident labels (relabel the arbitrarily small eps). Thus the required
+cycle structure is spread among polynomially many sites, even when a
+single aligned site contains every label in the global graph.
+This is a necessary obstruction, not a proof that such configurations
+cannot exist. The exponent for the number of sites is informative for
+eta<1/27, including the entire stated range. No extra hypothesis on
+phases is used beyond the label count bound.
+
 ## Exact arithmetic audit
 
 The companion checker exhausts all simple graphs on up to six vertices,
