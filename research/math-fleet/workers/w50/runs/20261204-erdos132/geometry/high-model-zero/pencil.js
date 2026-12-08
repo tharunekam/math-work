@@ -1,15 +1,15 @@
 'use strict';
 // Relative to the middle pin u, let Y=w/u and Z=conjugate(w)*u.
 // All physical squared spokes at relative phase t equal B-Y/t-Z*t.
-function modelZeroPencil(){
+function modelZeroPencil(host){
   const m=(a,b,c=1n)=>new Map([[256*a+b,c]]), one=m(0,0), two=m(0,0,2n);
   function add(...terms){const s=new Map();for(const t of terms)for(const [k,c] of t){const n=(s.get(k)||0n)+c;if(n)s.set(k,n);else s.delete(k);}return s;}
   const neg=p=>new Map([...p].map(([k,c])=>[k,-c])),sub=(p,q)=>add(p,neg(q));
   function mul(p,q){const s=new Map();for(const [j,c] of p)for(const [k,d] of q){const h=j+k,n=(s.get(h)||0n)+c*d;if(n)s.set(h,n);else s.delete(h);}return s;}
   const mon=(p,a,b)=>mul(p,m(a,b)),scale=(p,c)=>mul(p,m(0,0,c));
   const T=add(m(1,0),m(-1,0)),E=sub(two,T),L=sub(m(1,0),m(-1,0));
-  const M=scale(mul(E,L),2n), relative=[[2,0],[0,1],[1,1]];
-  const H=[[1,0],[2,0],[3,0],[-2,1],[-1,1],[0,1],[1,1],[2,1]];
+  const M=scale(mul(E,L),2n), relative=host?.relative||[[2,0],[0,1],[1,1]];
+  const H=host?.H||[[1,0],[2,0],[3,0],[-2,1],[-1,1],[0,1],[1,1],[2,1]];
   const D=H.map(([a,b])=>sub(sub(two,m(a,b)),m(-a,-b)));
   function build(i,j,k){
     const a=D[i],b=D[j],c=D[k],mid=sub(add(a,c),mul(T,b)),x=sub(add(a,c),scale(b,2n)),d=mul(E,sub(c,a)),lx=mul(L,x);
