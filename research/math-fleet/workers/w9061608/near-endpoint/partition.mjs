@@ -61,8 +61,8 @@ function incrementalExposures(n,ambient,opts={}){
  const candidates=Array.from({length:n-2},(_,i)=>i+2).filter(i=>![3,7,15].includes(i));
  const assumptions=[];
  if(opts.firstChord!==undefined){
-  const index=candidates.indexOf(opts.firstChord);if(index<0)throw Error("impossible chord");
-  for(const v of candidates.slice(0,index))assumptions.push(-board.edges[0][v]);assumptions.push(board.edges[0][opts.firstChord]);
+  const index=opts.firstChord===0?candidates.length:candidates.indexOf(opts.firstChord);if(index<0)throw Error("impossible chord");
+  for(const v of candidates.slice(0,index))assumptions.push(-board.edges[0][v]);if(opts.firstChord!==0)assumptions.push(board.edges[0][opts.firstChord]);
   for(const a of assumptions)db.push([a])
  }
  const keys=new Set(db.map(c=>c.slice().sort((a,b)=>a-b).join(',')));
@@ -540,8 +540,48 @@ function produce(n,z){
  const source=markModule(n,z.packet,g,q);return {hist:g.hist,source}
 }
 
+function pivots(packet,variables){
+ const clauses=packet.physical.concat(packet.rows.map(r=>r.clause));
+ const masks=clauses.map(c=>{let p=0n,q=0n;for(const l of c){const v=1n<<BigInt(Math.abs(l));if(l>0)p|=v;else q|=v}return [p,q]});
+ const proof=[],stats={rows:packet.rows.length,hints:0,positive:0,negative:0,conflicts:0,scan_literals:0,bitset_tests:0};
+ for(const [offset,line] of packet.rows.entries()){
+  const id=packet.base+offset,as=new Int8Array(variables+1),steps=[];
+  for(const l of line.clause){if(as[Math.abs(l)])throw Error("repeated premise");as[Math.abs(l)]=-Math.sign(l)}
+  let ended=false;
+  for(const j of line.hints){if(j>=id||ended)throw Error("bad row order");let x=0,hits=0;
+   for(const l of clauses[j]){stats.scan_literals++;const t=as[Math.abs(l)]*Math.sign(l);if(t>0)throw Error("satisfied clause");if(t===0){x=l;hits++}}
+   if(hits>1)throw Error("not unit");
+   if(!hits){steps.push([j,0]);ended=true;stats.conflicts++}
+   else{steps.push([j,x]);as[Math.abs(x)]=Math.sign(x);if(x>0)stats.positive++;else stats.negative++}stats.hints++
+  }
+  if(!ended)throw Error("missing conflict");
+  // Independent replay by bitwise difference, without reading any literal list.
+  let [neg,pos]=masks[id];for(const [j,x] of steps){const [a,b]=masks[j];const left=a&~neg,right=b&~pos;stats.bitset_tests+=2;
+   if(x===0){if(left||right)throw Error("false empty")}else{const bit=1n<<BigInt(Math.abs(x));
+     if(x>0){if(left!==bit||right!==0n)throw Error("false positive");pos|=bit}
+     else{if(right!==bit||left!==0n)throw Error("false negative");neg|=bit}}
+  }
+  proof.push(steps)
+ }
+ if(masks.at(-1)[0]||masks.at(-1)[1])throw Error("nonempty conclusion");return {proof,stats}
+}
+
+function verifiedFirstChord(n,j,opts={}){
+ const z=incrementalExposures(n,n+4,{firstChord:j,proof:true,width:3,limit:opts.limit??110000,models:opts.models??2400});
+ if(!z.packet)return z;
+ const p=z.packet,q=exposedCnf(n,n+4),caseUnits=new Set(z.report.assumptions);
+ q.clauses=p.physical;const geometric=[],assumed=[];
+ for(let i=0;i<q.clauses.length;i++){const c=q.clauses[i];if(c.length===1&&caseUnits.has(c[0]))assumed.push(i);else geometric.push(i)}
+ const g=graphReasons(q,geometric,powerCycles),checked=verifyReasons(q,q.clauses,g,true);
+ if(JSON.stringify(checked)!==JSON.stringify(g.hist))throw Error("invalid physical replay");
+ const verified=pivots(p,q.variables).stats;
+ if(geometric.length+assumed.length!==p.base||verified.hints!==p.hints)throw Error("missing clauses");
+ const report={...z.report,physical:geometric.length,assumptions_used:assumed.map(i=>q.clauses[i][0]),graph_reasons:g.hist,bitset:verified};
+ return opts.full?{report,packet:p,assumed,evidence:g.evidence,geometric}:report
+}
+
 const [arg,which,dest]=process.argv.slice(2),n=Number(arg),v=Number(which);
-if(!dest||!Number.isInteger(n)||n<3||n>21)throw Error('usage: node partition.mjs ORDER FIRST_CHORD OUTPUT');
-const z=incrementalExposures(n,n+4,{firstChord:v,proof:true,limit:200000,width:3,models:5000});
+if(!dest||!Number.isInteger(n)||n<3||n>21)throw Error('usage: node partition.mjs ORDER FIRST_CHORD_OR_ZERO OUTPUT');
+const z=verifiedFirstChord(n,v,{full:true,limit:250000,models:6000});
 if(!z.packet)throw Error('unresolved branch '+JSON.stringify(z));
 writeFileSync(dest,JSON.stringify(z)+'\n');console.log(JSON.stringify(z.report));
