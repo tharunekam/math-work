@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "A single root permutation with binary roots followed by flattened sector groups recovers each prime root multiset, pairwise disjointness, binary-root exclusion, the joint Euler bound and the seven binary anchor bits.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "28d6c00a37b5690bdf93ccd85d132c54d3f63af1",
+  "sha256": "a7cbf5cb15dfb4cb8eac2099bce3766304a70332d14bd01008965201d95547ec",
+  "bytes": 3208,
+  "audit_source": "import SplitForestRootGroups\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.groupRootData\n#print axioms Erdos1052.SplitForestDyadic.OrdinaryForest.groupAnchorBounds\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.278
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestRootGroups.olean",
+        "SplitForestRootGroups.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 9.125
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestRootGroups"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestRootGroups\n",
+      "stderr": "",
+      "seconds": 1.819
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestRootGroupsAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.OrdinaryForest.groupRootData' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.OrdinaryForest.groupAnchorBounds' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.674
+    }
+  ],
+  "import_sources": {
+    "SplitForestManySelections": "ef339075df03f0ab25467cfabd576d2c0e60a15d"
+  },
+  "verified_at": "2026-12-08T16:20:59.099761+00:00",
+  "source_commit": "fdcdfa5c6dafdcbf578682af532320f1f3c9e7d7"
+}
