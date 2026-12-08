@@ -1,0 +1,16 @@
+{
+  "status": "FAILED_SOURCE_REPAIRED_AWAITING_STOCK",
+  "source_commit": "69ef22a0fd36494ad8d2926ff01fa0ad5aa8d86c",
+  "run": 47974528131,
+  "job": 147168535851,
+  "command": "lean -j1 -o DiametralSites.olean DiametralSites.lean",
+  "failed_source_sha256": "97deb115ede15c7391450ce514808911882865fc593330249c63d2147a4db3b0",
+  "exit_status": 1,
+  "stdout": "DiametralSites.lean:48:22: error(lean.unknownIdentifier): Unknown identifier `a`\n'Erdos132.DiametralSites.short_degree' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos132.DiametralSites.rare_eq_spectrum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos132.DiametralSites.linear_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'Erdos132.DiametralSites.endpoints_rare' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n##[error]Process completed with exit code 1.",
+  "official_artifact": {
+    "id": 16134496491,
+    "sha256": "8113c20e6af957a993c18cccd764e1b6c2e4925e8b87ffded630dccff1b15047",
+    "bytes": 7180
+  },
+  "repair": "Keep both point variables in the contradiction proof and rewrite the measured length by the equality m=a before applying symmetry."
+}

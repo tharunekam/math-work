@@ -44,8 +44,8 @@ theorem short_degree {A : Finset Plane} {D d : ℝ} (positive : 0<d) (short : d<
     have nz : x≠z := by rintro rfl; linarith only [az,rad,short]
     obtain ⟨m,hm,diam⟩ := covered x inside
     have ma : m≠a := by
-      rintro rfl
-      rw [dist_comm x a,rad] at diam
+      intro equal
+      rw [equal,dist_comm x a,rad] at diam
       linarith only [diam,short]
     refine ⟨m,hm,diam,pos x inside na,pos m hm ma,?_⟩
     by_cases mz : m=z
