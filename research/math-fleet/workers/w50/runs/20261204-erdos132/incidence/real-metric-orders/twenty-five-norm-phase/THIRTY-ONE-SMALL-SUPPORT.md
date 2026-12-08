@@ -1,5 +1,7 @@
 # Three occupied digits in the 31-extra grade
 
+> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+
 The remaining small-support three-digit cases are (3,7,24), (4,6,24), (4,5,25), (10,12,12), (11,11,12). The first two are excluded by the 24-site reflection/near-packing argument at 739ccc8b8b4a4e337591a21f84ea19313ea4f877, and the third by the 25-site graded fork cut at 2255b216b7fffef1fd5b2d602e5c56c7aec3567f.
 
 For the last two the inner palette has six values. There are 34 sites, so each of the five ordinary values consumes at least 35 unordered pairs. The (10,12,12) shape has 177 inner pairs, leaving at most two diameter pairs and at most 36 pairs for any one ordinary value. For (11,11,12) the corresponding numbers are 176, one and 35.

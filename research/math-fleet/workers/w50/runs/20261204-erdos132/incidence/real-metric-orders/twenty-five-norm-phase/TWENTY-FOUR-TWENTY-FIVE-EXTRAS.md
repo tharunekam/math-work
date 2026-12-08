@@ -1,5 +1,7 @@
 # Twenty-four and twenty-five extra sites on all stable F25 supports
 
+> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+
 Let a finite normalized planar configuration occupy s residue digits at a conjugation-stable F25 place with Frobenius conjugation. At n=s+24 and n=s+25 it has two true distances occurring at most n times. This includes all digit multiplicities. The pure matching is already in matched-joint-orders.json.
 
 Apply the methods of NINETEEN-TWENTY-EXTRAS.md and TWENTY-ONE-THROUGH-TWENTY-THREE-EXTRAS.md. Run `inner-diameter-cover.mjs --profiles T T --g8`, then `filter-triangle-support-profiles.mjs profiles.txt --g8`, `low-support-cross-spectra.mjs filtered.txt 20000`, and `classified-inner-spectra.mjs placements.json --g8`, each with Node and its output captured for the next step. The extended switch uses g(7)=16 and g(8)=19. One mixed-bank bound deserves mention: if at least one diameter rhombus belongs to a set of T short-triangle digits, all T−1 other digits give incident triangle-rhombus or rhombus-rhombus edges. At a single residue vertex a norm has at most six neighbors. At least ceil((T−1)/6) banks must therefore have at least five true hues, in addition to the six-hue bound for each bank represented by two rhombi.

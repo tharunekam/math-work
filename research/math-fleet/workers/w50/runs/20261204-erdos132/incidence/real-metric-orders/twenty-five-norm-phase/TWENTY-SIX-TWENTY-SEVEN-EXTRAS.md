@@ -1,5 +1,7 @@
 # Twenty-six and twenty-seven extra sites on all stable F25 supports
 
+> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+
 Let n finite real planar sites be normalized at a conjugation-stable place whose residue field is F25 and on which conjugation acts by Frobenius. If s residue digits occur and n−s equals 26 or 27, there are two distinct positive distances of unordered multiplicity at most n. Together with the earlier cases this establishes all 0≤n−s≤27, for all possible positive digit multiplicities and n≥5.
 
 Use the diameter-cover and triangle support screens of TWENTY-FOUR-TWENTY-FIVE-EXTRAS.md. All cross lengths must be abundant because the largest true inside length is rare. A planar 13-point six-distance set is one of three known shapes; only the triangular hexagram survives the root-of-unity restriction at the place. Its squared spectrum is 1,3,4,7,9,12. Under the complete 14-, 15-, 16-point seven-distance classifications, the only surviving squared spectra are the triangular 1,3,4,7,9,12,13 and the chords of a regular 15-gon. The latter occurs only at orders 14 and 15. All seven chords up to scale are computed using cos(24°)=(cos(36°)+√3 sin(36°))/2 and the Chebyshev recurrence. The fixed-palette enumerator uses outward dyadic intervals of denominator 2^112 throughout.

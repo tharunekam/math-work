@@ -1,5 +1,7 @@
 # Seven extra sites on every stable F25 support
 
+> **Scope correction.** See [EIGHT-DISTANCE-SCOPE-CORRECTION.md](EIGHT-DISTANCE-SCOPE-CORRECTION.md) for the eight-distance hypothesis, the retained t≤23 range, and conservative regrading. Historical aggregate coverage at t≥24 is conditional until the listed inputs have been regraded.
+
 Let a finite real planar configuration of at least five sites have a conjugation-stable place with residue F25 on which conjugation acts by Frobenius. Normalize its top difference scale and let s count the occupied digits. Whenever n=s+7, at least two of its distinct true distances have unordered multiplicities at most n.
 
 For nonmatching multiplicities, the previously proved inner-diameter and unit-incidence bounds in `inner-diameter-cover.mjs --profiles 7 7 --g8` leave just (4,5), (2,4,4), and (3,3,4). Running `low-support-cross-spectra.mjs` on those lines rules out all 2, 12, and 12 normalized ordered placements, respectively. The largest true internal distance is rare by the local Euclidean diameter bound, so all cross lengths would have to occur at least n+1 times.
