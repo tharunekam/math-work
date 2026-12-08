@@ -57,13 +57,13 @@ jobs:
         run: |
           set -euo pipefail
           root="$PWD"
-          cp "evidence/$SOURCE/"{MixedRadixSidon,SparseHeightTags,MixedRadixRigidity,ModulusBlocks,PrimeCodeSidon,CodeCounting,PrimeHeight,DyadicPrimeSupply,PrimeWordBuilder,PrimeDigits,DyadicPrimeCount,ConcretePrimeCode,CollisionWitness,CollisionList,AlterationCount,CollisionCoordinates,SurvivingWords,DeletionSeparation,DeletionTables,CompleteDeletionBound,CoordinatesBounds,CriticalSidonBudget,CriticalSidonHeight,LogCriticalBudget,ActualModulusBudget,ActualModulusHeight,ActualModulusWords,ActualModulusDensity,SparseHeightWords,SparseHeightEquivalence,SparseHeightCapacity,SparseHeightDensity,SparseHeightEffective,SparseHeightTernary}.lean stage/
+          cp "evidence/$SOURCE/"{MixedRadixSidon,SparseHeightTags,MixedRadixRigidity,ModulusBlocks,PrimeCodeSidon,CodeCounting,PrimeHeight,DyadicPrimeSupply,PrimeWordBuilder,PrimeDigits,DyadicPrimeCount,ConcretePrimeCode,CollisionWitness,CollisionList,AlterationCount,CollisionCoordinates,SurvivingWords,DeletionSeparation,DeletionTables,CompleteDeletionBound,CoordinatesBounds,CriticalSidonBudget,CriticalSidonHeight,LogCriticalBudget,ActualModulusBudget,ActualModulusHeight,ActualModulusWords,ActualModulusDensity,SparseHeightRelations,SparseHeightWords,SparseHeightEquivalence,SparseHeightCapacity,SparseHeightDensity,SparseHeightEffective,SparseHeightTernary}.lean stage/
           git -C evidence rev-parse HEAD >results/checked-commit.txt
           cd formal
           project_path="$(lake env printenv LEAN_PATH)"
           project_path="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
           export LEAN_PATH="$root/stage:$project_path"
-          for m in MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply PrimeWordBuilder PrimeDigits DyadicPrimeCount ConcretePrimeCode CollisionWitness CollisionList AlterationCount CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds CriticalSidonBudget CriticalSidonHeight LogCriticalBudget ActualModulusBudget ActualModulusHeight ActualModulusWords ActualModulusDensity SparseHeightWords SparseHeightEquivalence SparseHeightCapacity SparseHeightDensity SparseHeightEffective SparseHeightTernary; do
+          for m in MixedRadixSidon SparseHeightTags MixedRadixRigidity ModulusBlocks PrimeCodeSidon CodeCounting PrimeHeight DyadicPrimeSupply PrimeWordBuilder PrimeDigits DyadicPrimeCount ConcretePrimeCode CollisionWitness CollisionList AlterationCount CollisionCoordinates SurvivingWords DeletionSeparation DeletionTables CompleteDeletionBound CoordinatesBounds CriticalSidonBudget CriticalSidonHeight LogCriticalBudget ActualModulusBudget ActualModulusHeight ActualModulusWords ActualModulusDensity SparseHeightRelations SparseHeightWords SparseHeightEquivalence SparseHeightCapacity SparseHeightDensity SparseHeightEffective SparseHeightTernary; do
             (cd "$root/stage" && shasum -a 256 "$m.lean") >"$root/results/$m.sha256"
             printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" >"$root/results/$m.command"
             (cd "$root/stage" && lean -j2 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean") >"$root/results/$m.jsonl" 2>&1 || { cat "$root/results/$m.jsonl"; exit 1; }
@@ -75,8 +75,9 @@ jobs:
           import json, pathlib, re
           for mod,names in {
               "SparseHeightTags":["unordered_of_tags","decode_pair"],
-              "SparseHeightWords":["collision_reflects","taggedSet_sidon"],
-              "SparseHeightEquivalence":["collision_iff","equal_quadruples"],
+              "SparseHeightRelations":["collision_reflects","collision_iff"],
+              "SparseHeightWords":["taggedSet_sidon"],
+              "SparseHeightEquivalence":["equal_quadruples"],
               "SparseHeightCapacity":["tagged_below","next_entropy_ceiling"],
               "SparseHeightDensity":["logarithmic_stage_count"],
               "SparseHeightEffective":["effective_all_cutoffs","explicit_quantitative_sidon"],
