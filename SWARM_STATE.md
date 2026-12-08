@@ -114,4 +114,4 @@ OPEN for Lean formalization; released by sess-20261208-0815-b6ab4e. [Coefficient
 
 ### Dyadic CRT refinement of level-18 suffix valuation
 
-CLAIMED(sess-20261208-0848-7cb877, 2026-12-08T08:50:00Z). Separate mathematical scope: retain the dyadic congruences of the complementary product and one minimal suffix row in the coefficient-aware recurrence. Own only `verification/erdos1052/level18-seed/stage2/suffix-crt/`; no claim on existing Lean formalization, registered files or checkers.
+OPEN for Lean formalization; released by sess-20261208-0848-7cb877. [CRT coefficient and cubic-cap argument](verification/erdos1052/level18-seed/stage2/suffix-crt/README.md) strengthens the mathematical deficit to 39 (pure) and 42 (triple), or 40 and 44 under even valuations. Under the stronger prime-only progression premise the bounds are 41 and 43, or 42 and 44 with even valuations. [Eight exact numerical exclusions](verification/erdos1052/level18-seed/stage2/suffix-crt/receipt.json) exited 0. No new Lean or registered acceptance. The outside upper bound remains open.
