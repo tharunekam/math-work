@@ -12,6 +12,7 @@ on:
       - 'lemmas/BinaryLeastPrimeCertificates.lean'
       - 'lemmas/BinaryResidualFiniteBound.lean'
       - 'lemmas/BinaryFourPrimeFiniteBound.lean'
+      - 'lemmas/BinaryResidualMultiplicities.lean'
       - 'verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py'
       - 'lemmas/ExtendedSeed53.lean'
       - '.github/workflows/swarm-e1052-binary-residual.yml'
@@ -168,16 +169,19 @@ jobs:
           sha256sum BinaryResidualLucasIdentities.lean >> ../results/source.sha256
           sha256sum BinaryResidualLucasIdentities.olean >> ../results/object.sha256
           python3 "$root/verification/erdos1052/coprime-cofactors/binary/residual-factors/triple-exclusion/prepare_sources.py" "$RUNNER_TEMP/triple"
-          cp BinaryResidualTripleExclusions.lean BinaryLeastPrimeCertificates.lean BinaryResidualFiniteBound.lean BinaryFourPrimeFiniteBound.lean "$RUNNER_TEMP/triple/"
+          cp BinaryResidualTripleExclusions.lean BinaryLeastPrimeCertificates.lean BinaryResidualFiniteBound.lean BinaryFourPrimeFiniteBound.lean BinaryResidualMultiplicities.lean "$RUNNER_TEMP/triple/"
           cd "$RUNNER_TEMP/triple"
           export LEAN_PATH="$PWD:$library_path"
           while IFS= read -r module; do
             lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean"
           done < order.txt
           lean -j1 -DwarningAsError=true -o BinaryFourPrimeFiniteBound.olean BinaryFourPrimeFiniteBound.lean
+          lean -j1 -DwarningAsError=true -o BinaryResidualMultiplicities.olean BinaryResidualMultiplicities.lean
           leanchecker BinaryResidualTripleExclusions 2>&1 | tee "$root/results/triple-kernel.log"
           cat > TripleAudit.lean <<'LEAN'
           import BinaryFourPrimeFiniteBound
+          import BinaryResidualMultiplicities
+          #print axioms BinaryResidualMultiplicities.exclusions
           #print axioms BinaryFourPrimeFiniteBound.prime_gt_4096
           #print axioms BinaryLeastPrime53.finite_alternatives_unconditional
           #print axioms BinaryResidualTripleExclusions.excludes_7971_of_support
@@ -188,11 +192,12 @@ jobs:
           #print axioms BinaryResidualTripleExclusions.exclusions
           LEAN
           lean -j1 -DwarningAsError=true TripleAudit.lean | tee "$root/results/triple-axioms.txt"
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt")" = 8
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' "$root/results/triple-axioms.txt")" = 9
           leanchecker BinaryResidualFiniteBound 2>&1 | tee "$root/results/finite-kernel.log"
           leanchecker BinaryFourPrimeFiniteBound 2>&1 | tee "$root/results/four-prime-kernel.log"
-          sha256sum BinaryFourPrimeFiniteBound.lean BinaryResidualFiniteBound.lean BinaryLeastPrimeCertificates.lean BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"
-          sha256sum BinaryResidualTripleExclusions.olean BinaryFourPrimeFiniteBound.olean >> "$root/results/object.sha256"
+          leanchecker BinaryResidualMultiplicities 2>&1 | tee "$root/results/multiplicities-kernel.log"
+          sha256sum BinaryResidualMultiplicities.lean BinaryFourPrimeFiniteBound.lean BinaryResidualFiniteBound.lean BinaryLeastPrimeCertificates.lean BinaryResidualTripleExclusions.lean >> "$root/results/source.sha256"
+          sha256sum BinaryResidualMultiplicities.olean BinaryResidualTripleExclusions.olean BinaryFourPrimeFiniteBound.olean >> "$root/results/object.sha256"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
