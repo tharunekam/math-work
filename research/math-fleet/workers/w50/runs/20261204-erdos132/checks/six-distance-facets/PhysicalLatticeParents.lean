@@ -69,11 +69,12 @@ theorem physical_frequency {A : Finset EuclideanPlane} {xs : List Point}
   congr 1
   apply List.filter_congr
   intro e _
+  change (distSq e.1 e.2 == t) = decide (dist (r.place e.1) (r.place e.2) = radius)
   by_cases eq : distSq e.1 e.2=t
   · have yes := (exactLevel e.1 e.2).mpr eq
-    simp [Function.comp_def,edgeDistance,eq,yes,radius] at *
+    simp [eq,yes]
   · have no : dist (r.place e.1) (r.place e.2) ≠ radius := fun h => eq ((exactLevel e.1 e.2).mp h)
-    simp [Function.comp_def,edgeDistance,eq,no,radius] at *
+    simp [eq,no]
 
 /-- Every physical image of any of the fifteen listed fifteen-site lattice
 parents has a realized distance with at least twenty-seven occurrences. -/
