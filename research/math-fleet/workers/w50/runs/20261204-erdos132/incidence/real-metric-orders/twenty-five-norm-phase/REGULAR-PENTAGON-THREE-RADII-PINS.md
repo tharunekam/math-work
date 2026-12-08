@@ -1,0 +1,9 @@
+# At most six pins see a regular pentagon on three common levels
+
+Fix a regular pentagon of circumradius R>0 and any set P of at most three positive true lengths. The total number of points Y in the plane whose five distances to the pentagon all belong to P is at most six.
+
+The center accounts for at most one point. For a noncentral point write ρ=|Y−O|>0. Equal distances to two distinct pentagon vertices place Y on their perpendicular bisector, a symmetry axis of the pentagon. At least one equality is necessary by pigeonhole. The five vertices on such an axis give exactly three distinct distances, all three values of P. Let γ=cos(π/5), which satisfies 0<γ<1. On the half-axis directed toward a pentagon vertex, the cosine values range from −γ to 1; on the opposite half-axis they range from −1 to γ. The span of squared distances in either case is 2ρR(1+γ). Thus P uniquely determines ρ for all noncentral pins.
+
+At that common radius the minimum squared distance in the first orientation is ρ²+R²−2ρR, and in the second it is ρ²+R²−2ρRγ. They are different. All noncentral pins must therefore use the same orientation type of half-axis and occupy at most the five points of one concentric regular pentagon. This proves the bound, with no restrictions on the shape formed by the pins, planarity and a fixed physical three-colour palette being the only assumptions.
+
+Consequently a digit containing one ordinary regular pentagon cannot have two other disjoint digits of total size ≥7 in the same three-colour norm bank. On a fully occupied affine five-digit line with ≥4 sites per digit and six top colours, its two banks each require three (the two-radius cross bound). Every child has two ≥4 neighbours in either bank, so even one regular pentagon is impossible. This strengthens the two-regular-pentagon saturation used in SATURATED-PENTAGON-CROSS-PALETTE.md.
