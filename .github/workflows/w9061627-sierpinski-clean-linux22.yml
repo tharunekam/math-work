@@ -2,7 +2,8 @@ name: Check the original clean Sierpiński reduction and its explicit child on n
 on:
   push:
     branches: ['research/math-fleet/w9061627']
-    paths: ['.github/workflows/w9061627-sierpinski-clean-linux22.yml']
+    paths:
+      - '.github/workflows/w9061627-sierpinski-clean-linux22.yml'
 permissions:
   contents: read
 jobs:
@@ -10,8 +11,8 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 155
     env:
-      CLEAN: de75c1f71e1a1c72392ad332342919824509f557
-      BASE: 0ebbb3265c3467ec0be01059e64d7a3db930561d
+      CLEAN: e6ce4df14e473ca21b5fc4526764c91a81dc017d
+      BASE: bd86bdee34a2c77d42485717c46a7efcc55367c3
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
