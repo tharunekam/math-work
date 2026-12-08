@@ -8,7 +8,7 @@ open scoped Classical
 open OMA.S_erdos_132 (rareDistances)
 open Erdos132.ScarceColourCover (Plane spectrum)
 
-private theorem arc_circle {N k : ℕ} {T : Finset Plane} (arc : E51.IsRegularArc N k T) :
+theorem arc_circle {N k : ℕ} {T : Finset Plane} (arc : E51.IsRegularArc N k T) :
     ∃ (O : Plane) (R : ℝ), ∀ p∈T, dist p O=R := by
   obtain ⟨O,R,phase,positive,coords⟩ := arc
   refine ⟨O,R,?_⟩
@@ -101,6 +101,7 @@ theorem matching_covers_all_but_two (S : Finset Plane) (m : ℕ) (many : 5≤S.c
   · exact Erdos132.NineTenComplete.nine_and_ten.1 S (by omega)
 
 end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.arc_circle
 #print axioms E133.rEven
 #print axioms Erdos132.NearPerfectMatching.extremal_even_circle
 #print axioms Erdos132.NearPerfectMatching.two_unmatched

@@ -29,9 +29,9 @@ theorem AntipodalCore.not_one_free (H : AntipodalCore S T O D m) (many : 4≤m)
   have tu : T⊆U := by
     intro z hz
     refine mem_erase.mpr ⟨?_,H.subset hz⟩
-    rintro rfl
+    intro equal
     obtain ⟨q,hq,e⟩ := H.covered z hz
-    exact xf q (H.subset hq) e
+    exact xf q (H.subset hq) (equal ▸ e)
   have cov (z : Plane) (zu : z∈U) : ∃q∈U,dist z q=D := by
     obtain ⟨nz,zs⟩ := mem_erase.mp zu
     have has : ∃q∈S,dist z q=D := by
@@ -39,8 +39,8 @@ theorem AntipodalCore.not_one_free (H : AntipodalCore S T O D m) (many : 4≤m)
       exact nz (unique z zs none)
     obtain ⟨q,hq,e⟩ := has
     refine ⟨q,mem_erase.mpr ⟨?_,hq⟩,e⟩
-    rintro rfl
-    exact xf z zs ((dist_comm x z).trans e)
+    intro equal
+    exact xf z zs ((dist_comm x z).trans (equal ▸ e))
   have cap (z : Plane) (hz : z∈U) (q : Plane) (hq : q∈U) : dist z q≤D :=
     H.upper z (us hz) q (us hq)
   obtain ⟨p,pt⟩ := card_pos.mp (by rw [H.cardinality]; omega : 0<T.card)

@@ -28,15 +28,14 @@ theorem one_missing_square_sum {k : ℕ} (B : Finset ℝ) (size : B.card=k+1)
     obtain ⟨i,_,rfl⟩ := mem_image.mp hx
     exact inside i
   have cardI : I.card=k := by simp [I,card_image_of_injective _ inj]
-  have positive : 0<(B\I).card := by rw [card_sdiff_of_subset sub,size,cardI]; omega
+  have positive : 0<(B\I).card := by rw [card_sdiff_of_subset sub,size,cardI] <;> omega
   obtain ⟨c,hc⟩ := card_pos.mp positive
   obtain ⟨cB,cI⟩ := mem_sdiff.mp hc
   have eq : I=B.erase c := by
     apply eq_of_subset_of_card_le
     · intro x hx
       exact mem_erase.mpr ⟨fun h=>cI (h ▸ hx),sub hx⟩
-    · rw [card_erase_of_mem cB,size,cardI]
-      omega
+    · rw [card_erase_of_mem cB,size,cardI] <;> omega
   have total := sum_erase_add B (fun x : ℝ=>x^2) cB
   rw [←eq] at total
   change (∑ x∈univ.image f,x^2)+c^2=∑x∈B,x^2 at total

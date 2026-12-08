@@ -47,7 +47,7 @@ jobs:
           cd "$GITHUB_WORKSPACE/formal"
           set +e
           outcome=0
-          for module in NearPerfectGeometry NearPerfectCapacity NearPerfectCircle; do
+          for module in NearPerfectGeometry NearPerfectCapacity NearPerfectCircle AntipodalObserverShell; do
             cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/near-perfect-diameter/$module.lean" "$module.lean" || exit 1
             sha256sum "$module.lean" | tee "../receipts/$module.sha256"
             echo "lean -j1 -o $module.olean $module.lean" | tee "../receipts/$module.command.txt"

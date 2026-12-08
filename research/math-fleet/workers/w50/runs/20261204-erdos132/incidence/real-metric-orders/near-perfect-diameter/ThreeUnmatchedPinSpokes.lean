@@ -51,8 +51,7 @@ theorem three_unmatched_spoke_defects (S : Finset Plane) (m : ℕ) (many : 5≤m
   let B := (spectrum S).erase D
   have bs : B.card=m := by
     dsimp only [B]
-    rw [card_erase_of_mem dmem,count]
-    omega
+    rw [card_erase_of_mem dmem,count] <;> omega
   let F := (univ : Finset (Fin m)).filter (fun i => ¬(B⊆pinSpokes a i))
   have sub : F⊆dirtyPins a D := by
     intro i hi

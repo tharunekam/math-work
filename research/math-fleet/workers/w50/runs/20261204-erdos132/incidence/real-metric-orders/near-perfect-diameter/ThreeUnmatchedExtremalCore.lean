@@ -60,7 +60,7 @@ theorem three_unmatched_extremal_core (S : Finset Plane) (m : ℕ) (many : 6≤m
   have dp : 0<D := (pairs i) ▸ dist_pos.mpr nev
   have dmem : D∈spectrum S := Finset.mem_image.mpr
     ⟨(a (i,false),a (i,true)),Finset.mem_offDiag.mpr ⟨inside _,inside _,nev⟩,pairs i⟩
-  have bsize : B.card=m := by dsimp only [B]; rw [Finset.card_erase_of_mem dmem,count]; omega
+  have bsize : B.card=m := by dsimp only [B]; rw [Finset.card_erase_of_mem dmem,count] <;> omega
   obtain ⟨p,hp⟩ := Finset.card_pos.mp (show 0<T.card by omega)
   obtain ⟨q,hq,pq⟩ := covered p hp
   obtain ⟨O,R,circle,observer⟩ := extremal_core_observer many S T sub tsize
