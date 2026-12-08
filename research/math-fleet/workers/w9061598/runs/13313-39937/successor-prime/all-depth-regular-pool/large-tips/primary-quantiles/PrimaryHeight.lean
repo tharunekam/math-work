@@ -20,13 +20,13 @@ theorem product_at_most (B : ℕ) (hB : 0 < B) (k : ℕ) (xs : List ℕ)
       have hx : x ≤ B := hf x (by simp)
       have hxs : xs.prod ≤ B ^ k := by
         apply ih xs
-        · simpa using hlen
+        · exact Nat.le_of_succ_le_succ hlen
         · intro p hp
           exact hf p (List.mem_cons_of_mem x hp)
       rw [List.prod_cons, Nat.pow_succ, Nat.mul_comm (B ^ k) B]
       exact Nat.mul_le_mul hx hxs
 
-/-- Every factor larger than B may be retained or removed independently. -/
+/-- A product above the joint bound forces a factor above its individual bound. -/
 theorem some_factor_large (B : ℕ) (hB : 0 < B) (k : ℕ) (xs : List ℕ)
     (hlen : xs.length ≤ k) (hprod : B ^ k < xs.prod) : ∃ p ∈ xs, B < p := by
   by_contra h
