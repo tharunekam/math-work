@@ -17,7 +17,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-          sparse-checkout: research/math-fleet/workers/w9061613/nine
+          sparse-checkout: research/math-fleet/workers/w9061613
       - name: Rebuild and check the exact shallow profile tables
         run: |
           set -euxo pipefail
@@ -27,6 +27,16 @@ jobs:
           jq -S . results/reproduced.json > results/sorted.json
           jq -S .runs "$source_dir/shallow-frontier-results.json" > results/expected.json
           diff -u results/expected.json results/sorted.json
+          python3 "$source_dir/close_multiple_six.py" > results/multiple-six.json
+          python3 - "$source_dir/multiple-six-results.json" <<'PY'
+          import json, pathlib, sys
+          result = json.loads(pathlib.Path('results/multiple-six.json').read_text())
+          expected = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          def canonical(rows):
+              return sorted(json.dumps(row, sort_keys=True) for row in rows)
+          assert not result['double_survivors']
+          assert canonical(result['triples']) == canonical(expected['explicit_two_edge_tests'])
+          PY
           echo "$GITHUB_SHA" > results/commit.txt
       - name: Check the three Lean modules with the pinned kernel
         run: |
@@ -41,8 +51,9 @@ jobs:
           out="$GITHUB_WORKSPACE/results"
           lean --version | tee "$out/lean-version.txt"
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 "$out/lean-version.txt"
+          cp ../../official/ShallowSeam.lean .
           sha256sum *.lean > "$out/source.sha256"
-          for module in ShallowStrip ShallowTables ShallowPeriod; do
+          for module in ShallowStrip ShallowSeam ShallowTables ShallowPeriod; do
             cmd=(lean -j1 -DwarningAsError=true -o "$module.olean" "$module.lean")
             printf '%q ' "${cmd[@]}" >> "$out/commands.txt"
             printf '\n' >> "$out/commands.txt"
@@ -57,7 +68,7 @@ jobs:
           import pathlib, re, sys
           out = pathlib.Path(sys.argv[1])
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          for module, declarations in [('ShallowTables', ['prefix_cycle_seed', 'finite_exclusions']), ('ShallowPeriod', ['all_nonzero'])]:
+          for module, declarations in [('ShallowTables', ['prefix_cycle_seed', 'finite_exclusions']), ('ShallowPeriod', ['all_nonzero']), ('ShallowSeam', ['seam_included'])]:
               lines = (out / (module + '.log')).read_text().splitlines()
               for decl in declarations:
                   key = "'PentominoShallow." + decl + "' "
