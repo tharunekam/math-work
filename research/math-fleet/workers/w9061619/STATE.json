@@ -23,7 +23,7 @@
   "canonical_prerequisite": "reductions/oeis-a214294.R2.lean",
   "scope": "Establish the two signed three-residue coloring laws for V-pentominoes and their consequences for ten- and eleven-hole square packings.",
   "initial_obligation": "Read the owner's exact signed coloring identities and prove their statements against the current packing definitions.",
-  "updated_at": "2026-12-08T06:02:37.497Z",
+  "updated_at": "2026-12-08T06:22:47.598Z",
   "kernel_replay": {
     "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
     "status": "queued",
@@ -45,5 +45,36 @@
     "total_selected_cells": 73734
   },
   "source_credit": "lania980, A214294, 2026-12-03, revision 8d97b0a90ad3ee2b2d66776a613508d090fcb2b9",
-  "next": "Inspect the official Lean replay and provide the finite packing consequences to w9061613 after all exported claims pass the axiom audit."
+  "next": "Inspect the official Lean replay and provide the finite packing consequences to w9061613 after all exported claims pass the axiom audit.",
+  "kernel_replays": [
+    {
+      "run": 47998329056,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47998329056",
+      "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
+      "status": "queued",
+      "conclusion": null,
+      "workflow": ".github/workflows/w9061619-pentomino-signed-colors.yml"
+    },
+    {
+      "run": 48000310773,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/48000310773",
+      "source": "d072acb27bcfd88948b3188fa5c4adfe7e0f1a00",
+      "status": "pending",
+      "conclusion": null,
+      "workflow": ".github/workflows/w9061619-pentomino-signed-colors.yml"
+    }
+  ],
+  "physical_corner_classification": {
+    "source": "d072acb27bcfd88948b3188fa5c4adfe7e0f1a00",
+    "source_table": "7e8550934044f1618947dd892097971c7d937385",
+    "benchmark": "Independent exhaustive integer replay of 256 * 36^2 configurations for the ten-hole four-double layout at side 1 mod 6. Only (2,3,3,2) and (3,2,2,3) survive; both residual cells are (3,3) mod 6.",
+    "reference_basis": "Four disjoint double-corner pairs and two remaining actual holes. Full corner exhaustiveness and strip recurrence are separate parent obligations.",
+    "files": [
+      "ProfileSignature.lean",
+      "ResidualStripes.lean",
+      "DoubleCorner10.lean",
+      "PhysicalDoubleCorner10.lean"
+    ],
+    "kernel_result": null
+  }
 }
