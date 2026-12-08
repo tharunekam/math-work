@@ -60,7 +60,9 @@ private theorem equal_rec {u w : ℕ → ℕ} (a : Rec u) (b : Rec w)
     | succ m ih =>
       have f := a m
       have g := b m
-      exact ⟨ih.2.1,ih.2.2,by omega⟩
+      refine ⟨ih.2.1,ih.2.2,?_⟩
+      change u (m+3)=w (m+3)
+      omega
   exact (triple j).1
 
 def coords (phase : Fin 3) (position : Fin 6) : ℕ × ℕ := match phase.val,position.val with
