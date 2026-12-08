@@ -1,0 +1,163 @@
+name: Check the registered Erdős 1052 repeated-41 forced factor 8191
+
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/erdos1052-prime41-8191-stock.yml
+      - research/erdos1052/prime41-8191/stock-input/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H1.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stock:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      BASE: c16dac26a3b27ce3d2480d31d3de7dc9a2be98a8
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      PARENT_BLOB: 8c0262b39c929c656f937c54e255ff106da63e8b
+      ID: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H1
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          sparse-checkout: research/erdos1052/prime41-8191/stock-input
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: checker
+          sparse-checkout: |
+            tools
+            data
+          persist-credentials: false
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+
+      - name: Verify input identities and run upstream lint
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C checker rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(python3 -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')" = "$FC"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          export proof="proofs/$ID.lean" parent="reductions/${ID%.H1}.lean"
+          export candidate="research/erdos1052/prime41-8191/stock-input/$ID.lean"
+          test "$(git -C checker rev-parse "HEAD:$parent")" = "$PARENT_BLOB"
+          test "$(git -C evidence hash-object "$candidate")" = "$(git -C evidence rev-parse "HEAD:$candidate")"
+          mkdir -p results checker/reductions checker/proofs
+          (cd checker && python3 -I - <<'PYCODE'
+          import os, runpy
+          helper = runpy.run_path("tools/proof_checkout.py")
+          helper["restore"](helper["lint_prerequisites"](os.environ["proof"]), "HEAD")
+          PYCODE
+          )
+          test "$(git -C checker hash-object "$parent")" = "$PARENT_BLOB"
+          cp "evidence/$candidate" "checker/$proof"
+          cp "checker/$proof" results/submitted.lean
+          (
+            cd checker
+            sha256sum "$proof" "$parent" tools/lint.py tools/check.sh data/catalog.json
+            git hash-object "$proof"
+            echo "evidence=$GITHUB_SHA upstream=$BASE formal=$FC parent=$PARENT_BLOB"
+          ) | tee results/source-identity.txt
+          (cd checker && python3 -I tools/lint.py "$proof" data/catalog.json) | tee results/lint.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          lint = json.loads(Path("results/lint.json").read_text())
+          ns = "R_" + os.environ["ID"].removesuffix(".H1").replace(".", "_")
+          assert lint["ok"] and lint["file"] == os.environ["proof"], lint
+          assert lint["theorem"] == "OMA.solution" and lint["target"] == "OMA." + ns + ".H1", lint
+          assert lint["imports"] == "OMAReductions." + ns, lint
+          PY
+
+      - name: Restore the pinned Lean and Mathlib environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux
+          archive="$RUNNER_TEMP/$release.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check | tee results/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/$release/bin:$PATH"
+          echo "$RUNNER_TEMP/$release/bin" >> "$GITHUB_PATH"
+          lean --version | tee results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          cd formal
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get >../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures.ErdosProblems.1052
+
+      - name: Run the upstream checker and record the raw verdict
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd checker
+          set +e
+          bash tools/check.sh "proofs/$ID.lean" ../results/verdict.json >../results/check.stdout 2>../results/check.stderr
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../results/check.exit
+          cat ../results/check.stdout ../results/check.stderr
+          test -f ../results/verdict.json && cat ../results/verdict.json
+          test "$rc" = 0
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          verdict = json.loads(Path("../results/verdict.json").read_text())
+          assert verdict["ok"] and verdict["verdict"] == "accepted", verdict
+          assert verdict["theorem"] == "OMA.solution" and verdict["file"] == f"proofs/{os.environ['ID']}.lean", verdict
+          PY
+
+      - name: Independently recompile the proof and check its declared type and axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "../checker/proofs/$ID.lean" Force8191Checked.lean
+          lake env lean -j1 -DwarningAsError=true -o Force8191Checked.olean Force8191Checked.lean
+          (
+            echo 'import Force8191Checked'
+            ns=${ID%.H1}
+            echo "example : _root_.OMA.R_${ns//./_}.H1 := _root_.OMA.solution"
+            echo '#print axioms _root_.OMA.solution'
+          ) > Force8191Audit.lean
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -j1 -DwarningAsError=true Force8191Audit.lean | tee ../results/independent-axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          report = Path("../results/independent-axioms.txt").read_text().strip()
+          m = re.fullmatch(r"'OMA\.solution' (?:does not depend on any axioms|depends on axioms: \[([^\]]+)\])", report)
+          assert m and (not m[1] or set(m[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}), report
+          PY
+
+      - name: Preserve exact input, receipts and diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos1052-prime41-8191-stock-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
