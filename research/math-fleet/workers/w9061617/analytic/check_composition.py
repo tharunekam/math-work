@@ -28,6 +28,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("StationaryApproximation", 0, ("FirstDerivativeIntegral", "FiniteFresnel"), "Fleet687.ClassicalPairs.stationary_interval_approx"),
         ("FirstDerivativeIntegral", 0, ("CoarseStationaryPhase", "OscillatoryTail"), "Fleet687.ClassicalPairs.first_derivative_integral"),
         ("MixedDifferenceMVT", 0, "Mathlib", "Fleet687.ClassicalPairs.forwardDiff_magnitude"),
         ("FiniteFresnel", 0, ("CoarseStationaryPhase", "OscillatoryTail"), "Fleet687.ClassicalPairs.fresnelBlock_bound"),
@@ -43,17 +44,33 @@ try:
     report["candidate_lemmas"] = {}
     for name, component, original_module, theorem in candidates:
         candidate = (here / (name + ".lean")).read_text(encoding="utf-8")
-        if isinstance(original_module, tuple):
-            imports = "".join(f"import {name}\n" for name in original_module)
-            assert candidate.startswith(imports)
-            dependencies = []
-            for name_in_import in original_module:
-                _, source = (here / (name_in_import + ".lean")).read_text(encoding="utf-8").split("\n", 1)
-                dependencies.append(source)
-            body = "\n".join([*dependencies, candidate[len(imports):]])
-        else:
-            first, body = candidate.split("\n", 1)
-            assert first == "import " + original_module
+        imported = {}
+
+        def assemble(module, permitted_external, ancestry=()):
+            if module in ancestry:
+                raise ValueError("Local Lean import cycle: " + " -> ".join((*ancestry, module)))
+            if module in imported:
+                return ""
+            source_bytes = (here / (module + ".lean")).read_bytes()
+            source = source_bytes.decode()
+            header, lines = [], source.splitlines(keepends=True)
+            while lines and lines[0].startswith("import "):
+                header.append(lines.pop(0).removeprefix("import ").strip())
+            if module == name:
+                expected = original_module if isinstance(original_module, tuple) else (original_module,)
+                assert tuple(header) == expected, (module, header, expected)
+            parents = []
+            for dep in header:
+                if (here / (dep + ".lean")).is_file():
+                    parents.append(assemble(dep, permitted_external, (*ancestry, module)))
+                elif dep not in permitted_external:
+                    raise ValueError(f"Unexpected external Lean import {dep} in {module}")
+            imported[module] = hashlib.sha256(source_bytes).hexdigest()
+            return "\n".join([*parents, "".join(lines)])
+
+        permitted = {0: {"Mathlib"}, 3: {"CanonicalPhases", "Expdb.ExponentialSums.ExponentPairs"},
+                     4: {"CanonicalPhases"}}
+        body = assemble(name, permitted[component])
         trial = output / (name + ".lean")
         candidate_namespace = f"W843Replay.Source{component}"
         if component == 4:
@@ -63,7 +80,9 @@ try:
                                body + f"\nend {candidate_namespace}\n").encode())
         else:
             trial.write_bytes(("import Mathlib\n" + body).encode())
-        entry = {"sha256": hashlib.sha256(candidate.encode()).hexdigest(), "theorem": theorem}
+        entry = {"sha256": hashlib.sha256(candidate.encode()).hexdigest(), "theorem": theorem,
+                 "local_module_sha256": imported,
+                 "compiled_source_sha256": hashlib.sha256(trial.read_bytes()).hexdigest()}
         report["candidate_lemmas"][name] = entry
         try:
             out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", trial], formal, name)
