@@ -55,7 +55,7 @@ jobs:
           $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
           if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
           "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Compile the general direct selector, branching soundness and rank coverage
+      - name: Compile the general direct selector and retain UTF-8 Lean diagnostics
         id: core
         run: python -I verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/direct-left-sites/kernel-repair/descending-selector/native.py DescendingCore "$env:E142_NATIVE"
       - name: Certify all 31 physical words at suffix rank 14

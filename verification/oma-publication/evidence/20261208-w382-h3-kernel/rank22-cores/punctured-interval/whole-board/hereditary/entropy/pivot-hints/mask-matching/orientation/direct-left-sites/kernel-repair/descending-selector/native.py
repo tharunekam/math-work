@@ -1,5 +1,6 @@
 """Run the new two-block descending proof and inspect every named axiom dependency."""
 import base64,hashlib,json,os,pathlib,re,subprocess,sys,time,zipfile
+sys.stdout.reconfigure(encoding="utf-8")
 HERE=pathlib.Path(__file__).resolve().parent
 out=pathlib.Path("descending-checked").resolve();out.mkdir(exist_ok=True)
 if sys.argv[1]=="recover-owner-source":
