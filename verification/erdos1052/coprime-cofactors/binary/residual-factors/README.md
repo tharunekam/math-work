@@ -2,6 +2,17 @@
 
 Assume n is unitary perfect, 53 is its only repeated odd prime, 13 divides n, and v₂(n)=2m with m odd. Let M be the largest divisor of m all of whose prime factors are 17 modulo 24. Write v₅₃(n)=2ᵏt with t odd, and let U be the largest divisor of t supported on primes that are 2 modulo 3. Write τ for the positive divisor count. These arguments apply to a hypothetical n without assuming that such an n exists.
 
+## Triple multiples ruled out
+
+**New conclusion.** If a unitary-perfect integer has at most one repeated odd prime, v₂(n)=2m and m is odd, then neither 3·2657 nor 3·3761 divides m. This applies regardless of which odd prime can repeat and requires no assumption that 13 divides n. For the repeated-53, 13|n branch, the two original residuals are consequently needed only when 3 does not divide m. The earlier bounds below under 3|m record valid intermediate implications now superseded by impossibility.
+
+If 3p divides m, its odd quotient ensures 4^(3p)+1 divides 4^m+1. Each indicated odd prime dividing it is a divisor of n. For an ordinary prime q the component q+1 divides 2n. Two distinct simple-prime components supplying r force r²|n. Write z for the only possible repeated odd prime, using z=0 for squarefree odd part.
+
+* For p=2657, the prime 159421 divides 4^7971+1. Unless z is among {159421,79,1009,5}, the factorization 159422=2·79·1009 forces distinct ordinary primes 79 and 1009. Both 80 and 1010 supply 5. Independently, the prime 235734677622601 divides the same binary factor and its successor is divisible by 17. Since 17+1=18 is divisible by 9, this forces z into {235734677622601,17,3}. The two sets are disjoint.
+* For p=3761, the prime 781505713 divides 4^11283+1. Its successor supplies 11 and 12539, and 12540 is also divisible by 11. This forces z into {781505713,12539,11}. The independent prime 91211773 divides the same binary factor and has the ordinary path 91211773→45605887→44537. Since 44538 is divisible by 3, and 5 is supplied by the binary component and its successor 6 is also divisible by 3, z would have to belong to {91211773,45605887,44537,5,3}. These sets too are disjoint.
+
+Both base-4 modular powers and all four primalities were independently recomputed by exact arithmetic. Candidate factors were located in FactorDB's public records for the triple-index numbers. The arithmetic and supplier arguments do not rely on the database's primality labels. The remaining case is p|m with 3∤m.
+
 ## The count
 
 There are at least
