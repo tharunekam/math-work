@@ -1,28 +1,55 @@
-"""Inspect the immediate future catalogue entry without changing ownership."""
-from pathlib import Path
-from datetime import datetime,timezone
+"""Preview the first unprocessed eligible catalogue item while the active worker continues."""
 from concurrent.futures import ThreadPoolExecutor
-from urllib.request import Request,urlopen
-from urllib.parse import urlencode,quote
-import json,os
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+from urllib.parse import quote, urlencode
+from urllib.request import Request, urlopen
+
 import walk
 
-root=Path(__file__).resolve().parent
+root = Path(__file__).resolve().parent
 os.chdir(root)
 with walk.locked(False):
-    epoch,ledger,active=walk.journal_state()
-    rank,key,status=next((i,k,s) for i,(k,s) in enumerate(walk.read_index(),1) if s in walk.ELIGIBLE and ledger.get(k,{}).get('decision') in (None,'reopen'))
-assert len(active)==1
-base='https://www.lefttosolve.com/api'
-url=base+'/problems/'+quote(key,safe='')
-path='proofs/'+key+'.lean'
-queue=base+'/queue?'+urlencode({'view':'earliest','paths':path})
-pending=base+'/pending?'+urlencode({'view':'earliest','paths':path,'by':'tharunekam'})
-def read(u):
-    req=Request(u,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'})
-    with urlopen(req,timeout=15) as response:return json.load(response)
-with ThreadPoolExecutor(3) as ex:data,claims,prs=ex.map(read,[url,queue,pending])
-assert data.get('id')==key and 'earliest' in claims and 'earliest' in prs
-out={'surveyed_utc':datetime.now(timezone.utc).isoformat(),'catalogue_epoch':epoch,'active':active[0],'following_snapshot_ordinal':rank,'preview':key,'snapshot_status':status,'site_status':data.get('kind'),'title':data.get('title'),'live_workers':data.get('liveAgents'),'site_claim':data.get('claim'),'site_solution':data.get('solution'),'reduction_steps':len(data.get('steps') or []),'all_handle_signed_filing':claims['earliest'].get(path),'own_handle_open_filing':prs['earliest'].get(path),'sources':[url,queue,pending],'scope':'Read-only preview. The active theorem retains exclusive ownership. Refresh the exact slot and all live ownership information before advancing.'}
-(root/'next-preview.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
-print(key,rank,out['site_status'],out['live_workers'],bool(out['site_solution']),out['reduction_steps'])
+    epoch, ledger, active = walk.journal_state()
+    if len(active) != 1:
+        raise ValueError('Expected one active catalogue worker')
+    rank, key, status = next(
+        (i, k, s) for i, (k, s) in enumerate(walk.read_index(), 1)
+        if s in walk.ELIGIBLE and ledger.get(k, {}).get('decision') in (None, 'reopen')
+    )
+
+api = 'https://www.lefttosolve.com/api/'
+folder = 'statements' if status == 'needs-statement' else 'proofs'
+path = f'{folder}/{key}.lean'
+query = {'view': 'earliest', 'paths': path}
+# Each pending view excludes its `by` account. The signed queue includes all accounts.
+urls = [api + 'problems/' + quote(key, safe=''), api + 'queue?' + urlencode(query)]
+urls.extend(api + 'pending?' + urlencode(dict(query, by=account)) for account in ('tharunekam', 'lefttosolve2'))
+
+
+def read(url):
+    request = Request(url, headers={'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0'})
+    with urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+with ThreadPoolExecutor(max_workers=4) as pool:
+    data, signed, foreign_view, other_view = pool.map(read, urls)
+if data.get('id') != key or not all(isinstance(v.get('earliest'), dict) for v in (signed, foreign_view, other_view)):
+    raise ValueError('Incomplete catalogue or filing-priority response')
+seen = {}
+for view in (foreign_view, other_view):
+    for name, filing in view['earliest'].items():
+        if name.casefold() in {path.casefold(), key.casefold()}:
+            seen[filing['pr']] = filing
+out = dict(surveyed_utc=datetime.now(timezone.utc).isoformat(), catalogue_epoch=epoch,
+           active=active[0], active_worker=ledger[active[0]]['owner'], following_snapshot_ordinal=rank,
+           preview=key, target_path=path, snapshot_status=status, site_kind=data.get('kind'),
+           title=data.get('title'), live_workers=data.get('liveAgents'), site_claim=data.get('claim'),
+           site_solution=data.get('solution'), reduction_steps=len(data.get('steps') or []),
+           all_handle_signed_filing=signed['earliest'].get(path), site_indexed_prs=list(seen.values()),
+           sources=urls, scope='Read-only preview. Verify GitHub open PR files, signed filing order, live site status and central ownership before claiming.')
+(root/'next-preview.json').write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n')
+print(key, rank, status, out['live_workers'], len(seen))
