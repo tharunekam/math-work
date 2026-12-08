@@ -32,6 +32,9 @@ for item in manifest["modules"]:
     imports = [m[1] for s in lines if (m := re.fullmatch(r"(?:(?:public|private|meta) )*import (\S+)", s.strip()))]
     module_imports[name] = [n for n in imports if n in modules]
     claims[name] = [s.partition("#print axioms ")[2].strip() for s in lines if s.startswith("#print axioms ")]
+    namespace = {"PrimeDigits":"DenseSidon.PrimeDigits", "DyadicPrimeCount":"DenseSidon.PrimeCount"}.get(name)
+    if namespace:
+        claims[name] = [namespace + "." + c for c in claims[name]]
     if not claims[name]:
         raise ValueError(f"{name} has no declared axioms audit")
     (stage / src.name).write_bytes(data)
