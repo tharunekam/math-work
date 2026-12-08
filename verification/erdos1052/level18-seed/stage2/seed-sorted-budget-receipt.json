@@ -1,0 +1,57 @@
+{
+  "module": "SeedSortedBudget",
+  "utc": "2026-12-08T07:28:18.589690+00:00",
+  "source_sha256": {
+    "SeedSortedBudget.lean": "2c1b1ffaa32e02cf1b72764805fea5f3eba281c0e4c5e578579112e2c46f5da4",
+    "SeedValuationGrowth.lean": "d56a964e82e62299949f95df49cedcc8bf8a5e8f5b25e02233d3e2293827aae8",
+    "SeedValuationSplit.lean": "78f24a8f2d543c2ca672dc2b9aa2fd4d8cd35494c4e39b8a4c6998dcb94771a8"
+  },
+  "audit_input": "import SeedSortedBudget\n#print axioms SeedSortedBudget.growth_bound\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedSortedBudget.olean",
+        "SeedSortedBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 13.431
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedSortedBudget"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 16.443
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedSortedBudget.growth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 21.104
+    },
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 10.78
+    }
+  ]
+}
