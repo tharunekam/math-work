@@ -1,0 +1,89 @@
+{
+  "scope": "Nine-square corner counts ≥2; odd n≥50 and exactly ten uncovered cells on an n×n board.",
+  "classification": "6d28e3e6a13ce452db9cc591a5153d6db7750cbe",
+  "odd_count_lemma": "865b84ad027ecf3e10e9ef7f64020cebe592b03c",
+  "checker_source": "d1b55aa706ed850ae494263b9a162a11419e586b",
+  "command": "python3 ten/odd_diagonal.py",
+  "observed": "Independent JavaScript exhaustive transfer, signed and parity differences, and open-boundary depth-22 exact cover. Python is a second implementation of the same checks.",
+  "reason": "At odd widths, each edge between two double corners needs an extra hole. A nine-square floor of two in each of four disjoint fifteen-corners and total budget ten force exactly two diagonal triples, all holes inside corners. Reflect their common diagonal to NW and SE. Every candidate larger odd width has the same signatures and exact periodic frontiers as one of the three representatives; area enforces n divisible by five.",
+  "stable_after": 41,
+  "periods": [
+    6
+  ],
+  "distinct_endpoint_projections": 194,
+  "classes": [
+    {
+      "width": 55,
+      "mod6": 1,
+      "after_four_edges": 220,
+      "after_signed_parity": 0,
+      "indices": []
+    },
+    {
+      "width": 65,
+      "mod6": 5,
+      "after_four_edges": 24,
+      "after_signed_parity": 2,
+      "indices": [
+        [
+          146,
+          2,
+          2,
+          146
+        ],
+        [
+          87,
+          3,
+          3,
+          87
+        ]
+      ]
+    },
+    {
+      "width": 75,
+      "mod6": 3,
+      "after_four_edges": 40,
+      "after_signed_parity": 0,
+      "indices": []
+    }
+  ],
+  "checks22": {
+    "corner_indices": [
+      87,
+      146
+    ],
+    "triples": [
+      [
+        [
+          0,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ]
+    ],
+    "nodes_together": 14414,
+    "both_unsatisfiable": true
+  },
+  "kernel_checked": false
+}
