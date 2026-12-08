@@ -89,7 +89,9 @@ theorem Coordinates.discard_has_witness (F : Coordinates) (P : Nat → Prop)
   refine ⟨s,ba,range,?_⟩
   apply collisionList_covers lo hi (coprime_moduli _ cop _ _) (coprime_moduli _ cop _ _) (positive a pa).1
     bd ac pr low high lpos hpos maxab maxac
-  exact sh.symm ▸ contains d pd
+  change d ∈ labels (F.height b)
+  rw [sh]
+  exact contains d pd
 
 end DenseSidon.MixedRadix
 #print axioms DenseSidon.MixedRadix.Coordinates.survivors_sidon
