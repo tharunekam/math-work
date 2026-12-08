@@ -1,0 +1,76 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "SplitForestAnchors helper in the split-forest inequality for Erdos 1052.",
+  "canonical_observed": "caa499a172d123e90e1f1a221b9729f526644477",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "95ebf77ca7fb22f838729003ba62902289d21bea",
+  "sha256": "92329b35f25a984c7c99bbcf508e3eb293445a73cf723c9c5dba739293d8d7a1",
+  "bytes": 4456,
+  "audit_source": "import SplitForestAnchors\n#print axioms Erdos1052.SplitForestDyadic.anchorEuler\n#print axioms Erdos1052.SplitForestDyadic.anchorBinary\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.091
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestAnchors.olean",
+        "SplitForestAnchors.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 25.981
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestAnchors"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestAnchors\n",
+      "stderr": "",
+      "seconds": 13.563
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestAnchorsAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.anchorEuler' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.anchorBinary' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 2.105
+    }
+  ],
+  "import_sources": {
+    "SplitForestDyadic": "842ff7ea991cbad374f6966781a5c3425d168e68",
+    "SplitForestProducts": "3cc7220c149abf9c081b7f4396d67ac38fb7685a",
+    "SplitForestValuations": "ea9de79c4cfb535e63a982432fcbad13d5bd1774",
+    "SplitForestCancellation": "0325b905ec616aaa22482685023e739a44e65ed4"
+  },
+  "verified_at": "2026-12-08T14:30:49.011646+00:00"
+}
