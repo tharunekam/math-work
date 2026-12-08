@@ -1,0 +1,7 @@
+# High-residue exact chord filter
+
+For unequal splits a<b of a fixed positive near-terminal squared distance D, put delta=b-a and M=2^delta. Normalize the directed steps separately to odd units x,b' and y,d', so x*b'=y*d'=U is the exact odd part of D. The chord has grade k-delta and normalized product W=(x-My)(Mb'-d'). Clearing unit denominators gives
+Wxy = U(2Mxy-M^2 y^2-x^2).
+This is a universal commutative ring identity, not restricted to modulus eight. Thus for any precision h, direct tags (split, first unit mod 2^h) restrict the allowed realized chord labels via this exact congruence. Every real star gives a clique in the refined pair graph and a compatible triple in the exact Gram hypergraph. At grades K and K-1 there is at most one neighbor per split, as before, so the refined clique number bounds degree and may certify a positive rare label. Projection to mod 8 gives a valid coarse clique; the refined bound is no larger.
+
+The replay compares h=3 with h=8, both using the real upper bound and exact BigInt Gram triple filter, on the same deterministic 13,289 configurations. Coordinates in Q(sqrt(-7)) are embedded into the two split binary charts modulo 2^26; the lift and precision bounds are checked. All candidate congruences are exact small-integer computations. The theorem is conditional on the normalized split charts, and the Lean declarations are candidates, not stock-accepted results.
