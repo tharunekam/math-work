@@ -16,7 +16,7 @@ jobs:
       - name: Read the exact registered child, signed prerequisite and original stock driver
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: de6fc63afe3b2a6bc8347e77373e62856dbf6b50
+          ref: ${{ github.sha }}
           path: evidence
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -25,13 +25,14 @@ jobs:
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/stock-case.py
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/stock-case.json
 
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/independent-hint-replay.cjs
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/ThreeBounds.lean
             /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean
       - name: Read the current upstream checker and stock ancestors
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 270f30b51e4f99e8e2644da7c6c10f432efee1ee
+          ref: 216eaf6abc5eb4aa752f72f3fda887abe2ada88f
           path: canonical
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -60,6 +61,8 @@ jobs:
           persist-credentials: false
       - name: Stage and identify the signed predecessor
         run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/stock-case.py prepare
+      - name: Read every compact witness from the actual Lean and enumerate the two physical half-boards
+        run: node evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/independent-hint-replay.cjs evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/proofs/Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H3.lean | tee intel-stock/numerical-replay.json
       - name: Enforce the pinned stock linter and preserve the full stdout
         run: python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/complete-h3/stock-case.py lint
       - name: Archive the immutable source digest and actual static verdict
@@ -67,7 +70,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w382-hinted-H3-static
-          path: intel-stock/stock-lint.json
+          path: |
+            intel-stock/stock-lint.json
+            intel-stock/numerical-replay.json
           if-no-files-found: warn
           retention-days: 30
       - name: Install the official Linux 4.33.1 release and prepare the isolated stock environment
