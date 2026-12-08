@@ -342,7 +342,7 @@ function extendRootAtoms(data,R){
         }
       }
       expand([],extra.filter(x=>banks.get(x).length<=8),base);
-      leaves.push({p:pack(P),candidates:sites.length,distinct:spectra.length,visits,maximum});
+      leaves.push({p:pack(P),candidates:sites.length,distinct:spectra.length,visits,maximum,...(data.criticalSize&&maximum>=data.criticalSize?{sites}:{} )});
     }catch(e){
       if(e!==SPLIT)throw e;
       run(SPLIT.poly,sites);run(quo(P,SPLIT.poly),sites);
