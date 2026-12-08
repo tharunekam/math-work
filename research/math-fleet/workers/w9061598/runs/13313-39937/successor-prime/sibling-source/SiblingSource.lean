@@ -39,10 +39,10 @@ theorem sibling_column {N k h t u M a b r D B : ℤ}
 
 def residualC : ℤ := (2^3328+1)/((2^256+1)*13313*39937)
 
-/-- Column 772 excludes a product at least two to the 2277 for two sibling factors. -/
 set_option exponentiation.threshold 4096 in
 set_option maxRecDepth 16384 in
 set_option maxHeartbeats 2000000 in
+/-- Column 772 excludes a product at least two to the 2277 for two sibling factors. -/
 theorem fixed_C_column_772 {k h t u : ℤ} (hk : 0<k) (hkN : k≤residualC)
     (hkh : k<h) (htu : 0<t*u) (hN : residualC+k=h*(t*u))
     (ht : (2:ℤ)^772 ∣ t+1) (hu : (2:ℤ)^772 ∣ u+1) : t*u < (2:ℤ)^2277 := by
