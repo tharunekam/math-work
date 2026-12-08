@@ -1430,6 +1430,52 @@ theorem six_axes_of_four_cross_hues (k : ℕ) (m n : Point) (centers : m ≠ n)
     have sign : dot2 (n-m) (v i) = -dot2 (m-n) (v i) := by dsimp [dot2] <;> ring
     simpa only [sign,neg_sq] using e
 
+
+def axisEnd (m v : Point) (upper : Bool) : Point := if upper then m+v else m-v
+
+/-- Two disjoint diameters of the same planar set have nonparallel direction vectors. -/
+theorem disjoint_diameter_directions (m n v w : Point) (length : normSq v = normSq w)
+    (separate : m+v ≠ n+w ∧ m+v ≠ n-w)
+    (cap : ∀ s t, squareDist (axisEnd m v s) (axisEnd n w t) ≤ 4*normSq v) :
+    det2 v w ≠ 0 := by
+  intro h
+  rcases parallel_equal_norm length h with eq|eq
+  · subst w
+    have same := opposite_caps (m := m) (n := n) (v := v) (cap true false) (cap false true)
+    exact separate.1 (congrArg (fun z : Point => z+v) same)
+  · subst w
+    have a := cap true true
+    have b := cap false false
+    change squareDist (m+v) (n+ -v) ≤ 4*normSq v at a
+    change squareDist (m-v) (n- -v) ≤ 4*normSq v at b
+    rw [add_neg_eq_sub] at a
+    rw [sub_neg_eq_add] at b
+    have same := opposite_caps a b
+    exact separate.2 (by rw [same,sub_neg_eq_add])
+
+/-- The nonparallel requirement in the four-hue bound follows when the endpoints form
+    an injectively indexed physical diameter matching. -/
+theorem six_disjoint_diameters_of_four_cross_hues (k : ℕ) (m n : Point) (centers : m ≠ n)
+    (base v : Fin k → Point) (length : ∀ i j, normSq (v i) = normSq (v j))
+    (endpoints : Function.Injective (fun p : Fin k × Bool => axisEnd (base p.1) (v p.1) p.2))
+    (cap : ∀ i j s t, squareDist (axisEnd (base i) (v i) s) (axisEnd (base j) (v j) t)
+      ≤ 4*normSq (v i)) (hue : Fin 4 → ℝ)
+    (mixed : ∀ i, ∃ w σ, (base i = m ∧ FourCross m n (v i) w hue σ) ∨
+      (base i = n ∧ FourCross n m (v i) w hue σ)) : k ≤ 6 := by
+  refine six_axes_of_four_cross_hues k m n centers v length ?_ hue ?_
+  · intro i j flat
+    by_contra ne
+    have sep (b : Bool) : axisEnd (base i) (v i) true ≠ axisEnd (base j) (v j) b := by
+      intro h
+      have eq : (i,true) = (j,b) := endpoints h
+      exact ne (congrArg Prod.fst eq)
+    exact disjoint_diameter_directions (base i) (base j) (v i) (v j) (length i j)
+      ⟨sep true,sep false⟩ (cap i j) flat
+  · intro i
+    obtain ⟨w,σ,h|h⟩ := mixed i
+    · exact ⟨w,σ,Or.inl h.2⟩
+    · exact ⟨w,σ,Or.inr h.2⟩
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -1453,5 +1499,7 @@ theorem six_axes_of_four_cross_hues (k : ℕ) (m n : Point) (centers : m ≠ n)
 #print axioms axes_le_twice_projection_levels
 #print axioms six_axes_of_three_projections
 #print axioms six_axes_of_four_cross_hues
+#print axioms disjoint_diameter_directions
+#print axioms six_disjoint_diameters_of_four_cross_hues
 
 end Erdos132.TwoRadiusDiameterObservers
