@@ -1,0 +1,125 @@
+name: E1052 exact residual progression over the forced slope-four window
+on:
+  push:
+    branches: [verification/w9061598-exact-r63-affine-window]
+    paths: ['.github/workflows/e1052-r63-exact-window.yml']
+permissions:
+  contents: read
+jobs:
+  screen:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: 0, host: ubuntu-26.04-arm, lo: '0', hi: '28123504158'}
+          - {part: 1, host: macos-15-intel, lo: '28123504158', hi: '56247008317'}
+          - {part: 2, host: ubuntu-26.04, lo: '56247008317', hi: '84370512476'}
+          - {part: 3, host: macos-26-intel, lo: '84370512476', hi: '112494016635'}
+          - {part: 4, host: ubuntu-24.04, lo: '112494016635', hi: '140617520794'}
+          - {part: 5, host: macos-15, lo: '140617520794', hi: '168741024953'}
+          - {part: 6, host: ubuntu-24.04-arm, lo: '168741024953', hi: '196864529112'}
+          - {part: 7, host: macos-26, lo: '196864529112', hi: '224988033271'}
+          - {part: 8, host: ubuntu-26.04-arm, lo: '224988033271', hi: '253111537430'}
+          - {part: 9, host: macos-15-intel, lo: '253111537430', hi: '281235041589'}
+          - {part: 10, host: ubuntu-26.04, lo: '281235041589', hi: '309358545748'}
+          - {part: 11, host: macos-26-intel, lo: '309358545748', hi: '337482049907'}
+          - {part: 12, host: ubuntu-24.04, lo: '337482049907', hi: '365605554066'}
+          - {part: 13, host: macos-15, lo: '365605554066', hi: '393729058225'}
+          - {part: 14, host: ubuntu-24.04-arm, lo: '393729058225', hi: '421852562384'}
+          - {part: 15, host: macos-26, lo: '421852562384', hi: '449976066543'}
+          - {part: 16, host: ubuntu-26.04-arm, lo: '449976066543', hi: '478099570702'}
+          - {part: 17, host: macos-15-intel, lo: '478099570702', hi: '506223074861'}
+          - {part: 18, host: ubuntu-26.04, lo: '506223074861', hi: '534346579020'}
+          - {part: 19, host: macos-26-intel, lo: '534346579020', hi: '562470083179'}
+          - {part: 20, host: ubuntu-24.04, lo: '562470083179', hi: '590593587338'}
+          - {part: 21, host: macos-15, lo: '590593587338', hi: '618717091497'}
+          - {part: 22, host: ubuntu-24.04-arm, lo: '618717091497', hi: '646840595656'}
+          - {part: 23, host: macos-26, lo: '646840595656', hi: '674964099815'}
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12122d451b5bbd6474323ec65cd34dd2cbc42b47
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/affine-r63-window.cpp
+      - name: Compile and confirm the independent ordinary-power pilot
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 12122d451b5bbd6474323ec65cd34dd2cbc42b47
+          test "$(git hash-object 'research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/affine-r63-window.cpp')" = 64516b6549bf7bc9e2d332228c648748c99ead90
+          mkdir -p result
+          c++ --version | head -3 >result/compiler-${{ matrix.part }}.txt
+          c++ -std=c++17 -O3 -DNDEBUG 'research/math-fleet/workers/w9061598/runs/13313-39937/successor-prime/rank-five-height-quantiles/higher-conditional/affine-r63-window.cpp' -o sweep
+          ./sweep 0 50000 > result/pilot-${{ matrix.part }}.json
+          python3 -I - result/pilot-${{ matrix.part }}.json <<'PY'
+          import json,math,sys
+          first,step=13014351736390810625,39936
+          primes=[p for p in range(2,8192) if step%p and all(p%d for d in range(2,math.isqrt(p)+1))]
+          live=bytearray([1])*50000
+          for p in primes:
+              for a,b in [(step,first),(4*step,4*first-1)]:
+                  j=(-b*pow(a,-1,p))%p
+                  for k in range(j,len(live),p):
+                      live[k]=0
+          ns=[first+step*i for i,v in enumerate(live) if v]
+          digest=sum((pow(2,3328,n)*(1<<64))%n for n in ns)%(1<<64)
+          r=json.load(open(sys.argv[1],encoding="utf-8"))
+          assert len(primes)==r["sieve_primes"] and len(ns)==r["survivors"] and str(digest)==r["montgomery_residue_sum_mod_2_64"]
+          assert r["matches"]==[str(n) for n in ns if pow(2,3328,n)==n-1]
+          print("E1052_DIRECT_PILOT",len(ns),digest)
+          PY
+      - name: Exhaust this disjoint part of the arithmetic progression
+        shell: bash
+        run: |
+          set -euo pipefail
+          time ./sweep '${{ matrix.lo }}' '${{ matrix.hi }}' | tee result/part-${{ matrix.part }}.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e1052-r63-window-${{ matrix.part }}
+          path: result/
+          retention-days: 90
+  reconcile:
+    needs: screen
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e1052-r63-window-*
+          path: combined
+          merge-multiple: true
+      - name: Check exact consecutive endpoints and every reported positive
+        shell: python
+        run: |
+          import json,pathlib
+          first,last,step,total=13014351736390810625,13041307102680982529,39936,674964099815
+          C=(2**3328+1)//((2**256+1)*13313*39937)
+          assert first+(total-1)*step==last
+          files=pathlib.Path("combined")
+          seen,checksums,survivors,matches=0,0,0,[]
+          for j in range(24):
+              x=json.loads((files/f"part-{j}.json").read_bytes());p=json.loads((files/f"pilot-{j}.json").read_bytes())
+              assert x["lo"]==seen==total*j//24 and x["hi"]==total*(j+1)//24
+              assert int(x["first"])==first and int(x["last"])==last and x["stride"]==step and x["candidate_count"]==total
+              assert x["prime_limit"]==8191 and x["sieve_primes"]==1025
+              assert p["survivors"]==1771 and p["montgomery_residue_sum_mod_2_64"]=="1340031152852756762"
+              for s in x["matches"]:
+                  n=int(s)
+                  assert first+step*x["lo"]<=n<first+step*x["hi"] and (n-first)%step==0 and pow(2,3328,n)==n-1
+                  matches.append({"r":s,"dividesC":C%n==0,"q":str(4*n-1)})
+              seen=x["hi"];survivors+=x["survivors"];checksums=(checksums+int(x["montgomery_residue_sum_mod_2_64"]))%(1<<64)
+          assert seen==total
+          result={"registered_source":"12122d451b5bbd6474323ec65cd34dd2cbc42b47","blob":"64516b6549bf7bc9e2d332228c648748c99ead90","first":str(first),"last":str(last),"count":total,"shards":24,"survivors":survivors,"residue_sum_mod_2_64":str(checksums),"matches":matches}
+          (files/"combined-result.json").write_text(json.dumps(result,indent=2)+"\n")
+          print("E1052_EXHAUSTIVE_NATIVE_WINDOW",json.dumps(result))
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-e1052-raw-window
+          path: combined/
+          retention-days: 90
