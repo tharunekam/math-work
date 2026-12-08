@@ -18,7 +18,7 @@ theorem complex_trace_witness (R : Subring ℂ) (M : ℕ) (s : ℂ)
     (hf : (s + 1) / (s - 1) ∈ R) (hb : (s - 1) / (s + 1) ∈ R) :
     ∃ t ∈ R, (M : ℂ) * t = 1 := by
   let t := 2 - (s + 1) / (s - 1) - (s - 1) / (s + 1)
-  have ht : t ∈ R := R.sub_mem (R.sub_mem (R.natCast_mem 2) hf) hb
+  have ht : t ∈ R := R.sub_mem (R.sub_mem (ofNat_mem R 2) hf) hb
   have hprod : t * ((s - 1) * (s + 1)) = -4 := by
     dsimp [t]
     field_simp [hm, hp] <;> ring
