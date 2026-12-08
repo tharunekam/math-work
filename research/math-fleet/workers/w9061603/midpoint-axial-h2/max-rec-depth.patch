@@ -1,0 +1,10 @@
+--- a/proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean
++++ b/proofs/arxiv-2609.07551.R1.H2.R1.H1.R1.H4.R1.H2.lean
+@@ -9473,6 +9473,7 @@
+ 
+ 
+ 
++set_option maxRecDepth 16384 in
+ theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H2 := by
+   change ∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),
+     (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) → MidpointInvariant Ω B → _
