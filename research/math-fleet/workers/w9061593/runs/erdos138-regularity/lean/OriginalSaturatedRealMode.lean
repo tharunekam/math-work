@@ -5,9 +5,9 @@ open scoped BigOperators
 
 namespace E138Regularity.OriginalFourierDeficit
 
-private def realPhase (s : Bool) : ℂ := if s then 1 else -1
+def originalRealPhase (s : Bool) : ℂ := if s then 1 else -1
 
-private theorem real_phase_sq (s : Bool) : (realPhase s)^2 = 1 := by
+private theorem real_phase_sq (s : Bool) : (originalRealPhase s)^2 = 1 := by
   cases s <;> norm_num [realPhase]
 
 /-- Equality of squared character values at two original sites forces the trivial character in
@@ -30,7 +30,7 @@ theorem trivial_mode_of_saturated_real_row {p : ℕ} [Fact p.Prime] (two : (2 : 
     (χ : AddChar (ZMod p) ℂ) (w : ZMod p → ℝ) (positive : ∀ x, 0 ≤ w x)
     (sign : ZMod p → Bool) (phase : ℂ) (unit : phase ≠ 0) {u v : ZMod p}
     (different : v ≠ u) (wu : 0 < w u) (wv : 0 < w v)
-    (exactFit : ∑ x, w x * Complex.normSq (realPhase (sign x)-phase*χ x) = 0) : χ = 1 := by
+    (exactFit : ∑ x, w x * Complex.normSq (originalRealPhase (sign x)-phase*χ x) = 0) : χ = 1 := by
   have terms := (Finset.sum_eq_zero_iff_of_nonneg
     (fun x (_ : x ∈ (Finset.univ : Finset (ZMod p))) =>
       mul_nonneg (positive x) (Complex.normSq_nonneg _))).mp exactFit
