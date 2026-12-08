@@ -1,0 +1,87 @@
+name: Verify all seventy-two Sierpinski shifted-divisor criteria and the complete unit-group classification
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths:
+      - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/RegisteredShiftFamily.lean'
+      - '.github/workflows/w9061631-seventy-two-offsets.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 95
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nonresidue-growth/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Verify prime-order certificates and the registered bounded-witness conclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          src='worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/'
+          git -C worker rev-parse HEAD | tee evidence/source-commit.txt
+          for mod in OffsetDivisors ScaledResidueGrowth RegisteredShiftFamily; do
+            cp "$src/$mod.lean" "formal/$mod.lean"
+            shasum -a 256 "$src/$mod.lean" >>evidence/source-sha256.txt
+          done
+          printf '\n#print axioms Sierpinski.RegisteredShiftFamily.immediate\n#print axioms Sierpinski.RegisteredShiftFamily.growth_cap\n' >>formal/RegisteredShiftFamily.lean
+          node "$src/verify-offset-groups.mjs" >evidence/computed.json
+          diff -u "$src/fixed-shifts-72.json" evidence/computed.json
+          cd formal
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+            for mod in OffsetDivisors ScaledResidueGrowth RegisteredShiftFamily; do
+              rc=0
+              lean -DwarningAsError=true -o "$mod.olean" "$mod.lean" >"../evidence/$mod.log" 2>&1 || rc=$?
+              cat "../evidence/$mod.log"
+              echo "$rc" >"../evidence/$mod.exit"
+              test "$rc" -eq 0
+            done'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-seventy-two-offsets-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
