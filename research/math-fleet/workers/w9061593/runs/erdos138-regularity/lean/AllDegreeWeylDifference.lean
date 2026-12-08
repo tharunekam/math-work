@@ -32,7 +32,7 @@ theorem actual_polynomial_difference {R:Type*} [CommRing R] (s:ℕ) (h:R)
       dsimp only [F]
       rw [coeff_sub,taylor_monomial,coeff_C_mul,coeff_X_add_C_pow,coeff_monomial]
       rcases lt_trichotomy j s with lo|eq|hi
-      · simp [Nat.choose_eq_zero_of_lt lo,lo.ne,lo.ne',show j≠s+1 by omega]
+      · simp [Nat.choose_eq_zero_of_lt lo,lo.ne,show j≠s+1 by omega]
       · subst j;simp
       · have same:j=s+1:=by omega
         subst j
