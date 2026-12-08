@@ -1,0 +1,107 @@
+name: Verify all 2892 E142 weighted-cover trees and their affine counting rule
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-complete-weighted-cover-windows.yml]
+permissions:
+  contents: read
+jobs:
+  integral-proof:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Preserve the exact stored Lean and Git source bytes on Windows
+        run: git config --global core.autocrlf false
+      - name: Checkout the complete immutable mathematical proofs and read-only recovery tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0ad07665374ec8bdb9a6c5d213354dec8b0d2b0b
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/all-h3/
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/verify-integer-tree.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/WholeBoardInequalities.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/check-native-whole-board.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/enumerate-free-halves.cjs
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/recover-child-trees.py
+            /verification/oma-publication/evidence/20261208-upstream-and-workers/open-fleet-prs.json
+            /verification/oma-publication/evidence/20261208-upstream-and-workers/read-open-pr-paths.py
+      - name: Read the two filing records only while the earlier dedicated readers still await a runner
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $oldDone = $false
+          foreach ($job in @(147429255734,147440853704)) {
+            $record = gh api "repos/tharunekam/math-work/actions/jobs/$job" | ConvertFrom-Json
+            if ($LASTEXITCODE -eq 0 -and $record.status -eq 'completed' -and $record.conclusion -eq 'success') { $oldDone = $true }
+          }
+          if ($oldDone) { Write-Host 'An earlier reader produced an accepted response.'; exit 0 }
+          python -I evidence/verification/oma-publication/evidence/20261208-upstream-and-workers/read-open-pr-paths.py pair
+          exit $LASTEXITCODE
+      - name: Save the serialized first-party E1191 observations when present
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W1191-source-authorized-priority
+          path: release-readback/E1191.json
+          if-no-files-found: ignore
+      - name: Read the exact two E1052 Lean sources at their original immutable release
+        if: ${{ !cancelled() }}
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a51d27bd3bf25a8b70465e68b928607e5e24fa37
+          path: original-children
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w9061598/runs/13313-39937/verification/child-residue-windows
+            research/math-fleet/workers/w9061598/runs/13313-39937/follow-on-fresh-repeated
+            research/math-fleet/workers/w9061598/runs/13313-39937/follow-on-five-simple
+      - name: Reconstruct the requested two-child Git trees without any fork writes
+        if: ${{ !cancelled() }}
+        run: python -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/packed-visit/recover-child-trees.py
+      - name: Save the authenticated two-child fork-object pack
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W9061598-physical-two-child-tree-objects
+          path: child-tree-objects/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Replay all 85089 integer row bounds across every dense-23 left half
+        if: ${{ !cancelled() }}
+        run: |
+          node evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/all-h3/verify.cjs | Tee-Object -FilePath weighted-integer-replay.txt
+          exit $LASTEXITCODE
+      - name: Install the digest-pinned official Lean 4.33.1 Windows distribution
+        if: ${{ !cancelled() }}
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe -fL --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-Item $archive).Length -ne 842456015) { throw 'Unexpected Lean archive size' }
+          if ((Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Unexpected Lean archive digest' }
+          7z x -y "-o$env:RUNNER_TEMP" $archive 'lean-4.33.1-windows/bin/*' 'lean-4.33.1-windows/lib/lean/*' | Out-Null
+          exit $LASTEXITCODE
+      - name: Kernel-check the affine sampling and weighted physical counting rules
+        if: ${{ !cancelled() }}
+        run: |
+          $lean = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          python -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/check-native-whole-board.py $lean evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/WholeBoardInequalities.lean
+          exit $LASTEXITCODE
+      - name: Save the original kernel output and whole-board proof replay
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W382-complete-dense23-integer-certificates-and-affine-kernel
+          path: |
+            weighted-integer-replay.txt
+            whole-board-kernel/
+          if-no-files-found: warn
+          retention-days: 30
