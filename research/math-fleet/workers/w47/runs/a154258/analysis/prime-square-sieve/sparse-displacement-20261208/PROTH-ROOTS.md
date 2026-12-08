@@ -1,0 +1,7 @@
+# Explicit Proth-certified roots of the simultaneous sparse displacement progressions
+
+The four certificates in proth-simultaneous.json were found in the exact reduced progressions of SIMULTANEOUS.md. For each row the modulus Q=P((P-1)^2-2) has odd part q and 2-adic valuation v, and b=Q-(P-1). Since P is even, (P-1)^2-2 is odd and b=1 mod 2^v. Choose a>=v with F=2^a>q(T+2), for T=20000. Solve k=(b-1)F^(-1) mod q, then search positive odd k in that class, k<F. Each resulting m=1+Fk is in the desired progression. Sieve the progression by small primes and use Jacobi symbols only to select a candidate witness w. Acceptance requires the exact modular power w^((m-1)/2)=-1 mod m.
+
+For any prime divisor l of such m, the multiplicative order of w mod l divides m-1=Fk, but does not divide (m-1)/2. Consequently the order is a multiple of F, so l>=F+1. Since 0<k<F, m<F^2, contradicting l<=sqrt(m) if m is composite. This is an elementary deterministic primality proof; the search's Jacobi tests and preliminary sieve are not premises of verification.
+
+The independent JS replay recomputes eligible Fibonacci shifts, all signed even displacements, the modulus and residue, the Proth modular power, and a proper divisor of every corresponding residual. All original H2 input bounds hold. These finite witnesses do not disprove the original pointwise assertion; they exclude nearby prime residuals only. No Lean kernel verdict is claimed.
