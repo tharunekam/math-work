@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Complex.Basic
+import Mathlib.Tactic.LinearCombination
 
 namespace Erdos132.ReflectedCoreChord
 
