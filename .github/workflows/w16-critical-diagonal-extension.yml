@@ -42,7 +42,13 @@ jobs:
           sparse-checkout: |
             /research/lefttosolve/Erdos77.erdos_77/Support.lean
             /research/lefttosolve/Erdos77.erdos_77/ExtensionPatterns.lean
-            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1e4cfbabe508737e9c80d89604e8714f1dd7354f
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -81,7 +87,7 @@ jobs:
           for name in Support ExtensionPatterns; do
             git -C ../originals show "HEAD:$root/$name.lean" > "../staged/$name.lean"
           done
-          git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
+          git -C ../checker show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
           for name in RamseyHollowRank RamseyCriticalDiagonalExtension; do
             git -C ../patch show "HEAD:research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/$name.lean" > "../staged/$name.lean"
           done
