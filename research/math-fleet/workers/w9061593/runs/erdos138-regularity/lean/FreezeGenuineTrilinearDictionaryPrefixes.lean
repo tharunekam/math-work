@@ -30,7 +30,7 @@ def originalTrilinearGridSizes (m J : ℕ) : OriginalTrilinearGridSizes :=
   let w := 64*k*N
   ⟨k,u,T,A,v,S,E,N,w,originalTaylorHorizon m w⟩
 
-private theorem original_taylor_horizon_positive (m u : ℕ) (up : 0<u) : 0<originalTaylorHorizon m u := by
+theorem original_taylor_horizon_positive (m u : ℕ) (up : 0<u) : 0<originalTaylorHorizon m u := by
   unfold originalTaylorHorizon
   split
   · decide
