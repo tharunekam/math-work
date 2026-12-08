@@ -19,12 +19,15 @@ NAME = "open-math-agents"
 SROOT = "SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture"
 SUBJECTS = {
     "Sierpinski-H1": [SROOT+".R1.H2.R2.H1", SROOT+".R1.H2", SROOT],
+    "Sierpinski-R2-H2": [SROOT+".R2.H2", SROOT],
     "E358-prime-mass": ["Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1",
                         "Erdos358.erdos_358.variants.prime_set_density_representation"],
 }
 PATHS = sorted({p for seq in SUBJECTS.values() for p in
                 [*("proofs/"+elem+".lean" for elem in seq),
-                 *(f"reductions/{seq[0]}.R{k}.lean" for k in range(1,5))]})
+                 *(f"reductions/{seq[0]}.R{k}.lean" for k in range(1,5))]} | {
+    "proofs/" + SROOT + ".R1.H2.R2.H1.R1.H1.lean",
+})
 
 
 def stamp():
