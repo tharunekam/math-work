@@ -48,25 +48,28 @@ os.environ["GIT_INDEX_FILE"] = str(root / ".git" / "pentomino-checkpoint-index")
 git("config", "--local", "core.sparseCheckout", "false")
 git("config", "user.name", "github-actions[bot]")
 git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-for attempt in range(5):
+for attempt in range(12):
     git("fetch", "--no-tags", "--depth=1", "--filter=blob:none", "origin",
         "+" + modern + ":refs/checkpoint/modern", "+" + earlier + ":refs/checkpoint/legacy")
     parent = text("rev-parse", "refs/checkpoint/modern")
     legacy_head = text("rev-parse", "refs/checkpoint/legacy")
     state = git("show", parent + ":" + path)
     existing = json.loads(state)["tasks"]["lefttosolve:" + key]
-    if existing["run_id"] != run or existing["generation"] != 15 or existing["phase"] != "work":
+    if existing["run_id"] != run or existing["generation"] < 15 or existing["phase"] != "work":
         raise ValueError("this worker no longer owns the pentomino proof")
-    if existing.get("checkpoint") == {"commit": checkpoint, "path": evidence}:
+    now = dt.datetime.now(dt.UTC)
+    live = claims.live(existing["expires_at"], now)
+    if live and existing.get("checkpoint") == {"commit": checkpoint, "path": evidence}:
         print("Checkpoint already recorded", parent)
         break
-    action = dict(op="heartbeat", track="lefttosolve", task=key, run_id=run, generation=15,
-                  now=dt.datetime.now(dt.UTC).isoformat().replace("+00:00", "Z"),
+    operation = "heartbeat" if live else "claim"
+    action = dict(op=operation, track="lefttosolve", task=key, run_id=run,
+                  generation=existing["generation"], now=claims.timestamp(now),
                   checkpoint={"commit": checkpoint, "path": evidence})
     plan = claims.plan(state, action, parent, text("rev-parse", parent + ":" + path),
                        legacy_raw=git("show", legacy_head + ":" + legacy_path),
                        legacy_head=legacy_head, legacy_blob=text("rev-parse", legacy_head + ":" + legacy_path))
-    if plan["status"] != "heartbeat" or not plan["changed"]:
+    if plan["status"] != operation or not plan["changed"]:
         raise ValueError("registry rejected worker checkpoint: " + plan["status"])
     blob = git("hash-object", "-w", "--stdin", data=plan["content"].encode()).decode().strip()
     assert blob == plan["new_blob"]
@@ -87,7 +90,12 @@ for attempt in range(5):
         pushed.check_returncode()
     git("fetch", "--no-tags", "--depth=2", "origin", "+" + modern + ":refs/checkpoint/confirmed")
     confirmed = json.loads(git("show", "refs/checkpoint/confirmed:" + path))["tasks"]["lefttosolve:" + key]
-    if confirmed["checkpoint"] != action["checkpoint"] or confirmed["run_id"] != run or confirmed["generation"] != 15:
+    if confirmed["run_id"] != run or confirmed["generation"] != plan["generation"]:
+        raise ValueError("received a different owner after push")
+    if operation == "claim":
+        print("renewed expired ownership", commit, confirmed["generation"])
+        continue
+    if confirmed["checkpoint"] != action["checkpoint"]:
         raise ValueError("received a different checkpoint after push")
     print("recorded", commit, blob, confirmed["expires_at"])
     break
