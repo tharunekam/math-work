@@ -38,7 +38,8 @@ jobs:
           set -euo pipefail
           mkdir -p ../build ../receipt
           git -C ../evidence rev-parse HEAD > ../receipt/source.txt
-          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git rev-parse HEAD > ../receipt/formal-project.txt
+          test "$(cat ../receipt/formal-project.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(cat lean-toolchain)" = "$ELAN_TOOLCHAIN"
           root="../evidence/$RUN_SOURCE"
           test "$(git hash-object "$root/geometry/diameter-gap-star/QuadrantDiameterPins.lean")" = da9b72c64d651437e690ca64ed1d7fcfd8d6f1a1
