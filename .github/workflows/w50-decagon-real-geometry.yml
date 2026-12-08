@@ -4,6 +4,9 @@ on:
     branches: [evidence/erdos-132-w50-extreme-layer-count]
     paths: [.github/workflows/w50-decagon-real-geometry.yml]
   workflow_dispatch:
+concurrency:
+  group: w50-decagon-real-independent
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -31,7 +34,7 @@ jobs:
       - name: Restore pinned imports
         working-directory: formal
         run: |
-          lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Data.Matrix.Notation Mathlib.Data.Finset.Sort Mathlib.Tactic
+          lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Data.Fin.VecNotation Mathlib.Data.Finset.Sort Mathlib.Tactic
       - name: Run independent arithmetic and geometry modules
         shell: bash
         run: |
