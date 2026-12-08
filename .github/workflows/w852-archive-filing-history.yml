@@ -1,0 +1,37 @@
+name: Reconcile the verified archive with signed history and all contributor pull requests
+on:
+  push:
+    branches: [research/math-fleet/w852]
+    paths: ['.github/workflows/w852-archive-filing-history.yml', 'research/math-fleet/workers/w852/publication/complete-archive-filing-history.py']
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w852/publication/complete-archive-filing-history.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: bd880de4237f5fb4c5bcabd40358eeb6a18584aa
+          path: archive
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
+      - name: Read the continuous journal, live queues and contributor PR files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I -u control/research/math-fleet/workers/w852/publication/complete-archive-filing-history.py archive/verification/oma-publication/ready.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-archive-full-filing-history
+          path: receipt/
