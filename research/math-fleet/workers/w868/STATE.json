@@ -3607,9 +3607,9 @@
           "expires_at": "2026-12-22T11:43:19Z"
         }
       },
-      "verified_individual_indices": 10763,
+      "verified_individual_indices": 14664,
       "second_wave": {
-        "status": "ACTIVE_NOT_VERIFIED",
+        "status": "BOTH_QUARTERS_VERIFIED",
         "workflow": ".github/workflows/w868-numeric-production-second-wave.yml",
         "intervals": [
           [
@@ -3628,7 +3628,19 @@
         "head": "725c9cff74c10c3a22d70677e185a0e02febcf28",
         "q2": {
           "job": 147461988146,
-          "status": "in_progress"
+          "status": "STRICT_SHARD_VERIFIED",
+          "indices": 3901,
+          "receipt": "research/lefttosolve/Erdos595.erdos_595/w868/native/hosted-48061938049-q2-audit.json",
+          "artifact": {
+            "id": 16193418320,
+            "name": "w868-production-four-q2-1",
+            "digest": "sha256:d69a41d0d7034be0b2ecd6ddc0a60dcfb0e44567e15a1d197597f6be2197de6e",
+            "size_in_bytes": 207553911,
+            "expires_at": "2027-01-07T17:34:16Z"
+          },
+          "bundle_sha256": "73bc4dde8bf8bbb9e10443c597c589dab9e6b476c41d1497f3bda09e92bf9b8e",
+          "clean_axiom_audits": 4206,
+          "bundle_zip_independently_extracted": false
         },
         "q3": {
           "job": 147461987466,
@@ -3650,7 +3662,7 @@
         }
       },
       "root_verified": false,
-      "limitations": "No independent ZIP extraction, receipt rehash, local compilation, or final mixed-provenance join yet."
+      "limitations": "All four individual quarter theorems passed; final mixed-provenance ordinary import join not yet run. No graph or infinite original proof."
     },
     "mixed_provenance_join_draft": {
       "status": "DRAFT_UNEXECUTED_NOT_ACTIVATED",
@@ -3659,7 +3671,8 @@
       "q0_artifact": 16162822632,
       "q1_artifact": 16164509985,
       "second_wave_run": 48061938049,
-      "remaining": "Review actual archive member schemas and companion equality, run syntax and negative tests, capture successful Q2/Q3 producer pins and then activate one join. No full numeric or root pass."
+      "remaining": "Both Q2/Q3 successful producer pins available; review actual archive schemas, syntax/negative tests, and activate one final join.",
+      "wave_pins": "research/lefttosolve/Erdos595.erdos_595/w868/native/mixed-quarter-wave-pins.json"
     },
     "latest_reconciliation_1339": {
       "canonical_main": "86ad732bde57e0c02644c559b01f32844eaaa524",
