@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "session_id": "sess-20261208-0538-137e",
+  "problem_id": "OeisA308734.conjecture",
+  "source_base": "cbe9ec3036bc818b171ec75dc8b14841a533d5c7",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "files": [
+    {
+      "path": "lemmas/SunHalfOffsetFamily.lean",
+      "git_blob": "45f31d8166d833e76343dbfabbc87935f12c2f7c",
+      "sha256": "499089a09d17cd18d09da0d2e526fbd4012912a7fd20a1808525d0431d8f82b9",
+      "lean_command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-M450",
+        "-o",
+        "lemmas/SunHalfOffsetFamily.olean",
+        "lemmas/SunHalfOffsetFamily.lean"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout_stderr": "",
+      "axiom_audit_command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-M450",
+        "FamilyAudit.lean"
+      ],
+      "audit_source": "module\nprelude\nimport lemmas.SunHalfOffsetFamily\n#print axioms SunHalfOffsetFamily.odd_pair\n#print axioms SunHalfOffsetFamily.explicit_family\n",
+      "audit_exit_code": 0,
+      "audit_stdout_stderr": "'SunHalfOffsetFamily.odd_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunHalfOffsetFamily.explicit_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "lemmas/SunHalfOffsetExclusion.lean",
+      "git_blob": "8e6aaadae56d69d3ffed78c836f8274e6b785c42",
+      "sha256": "0752dcc654d00a1ca78988f4967469ebbe70e098740709585d4ccb28ea663dc8",
+      "lean_command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-M450",
+        "-o",
+        "lemmas/SunHalfOffsetExclusion.olean",
+        "lemmas/SunHalfOffsetExclusion.lean"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout_stderr": "",
+      "axiom_audit_command": [
+        "lean",
+        "-j1",
+        "-M450",
+        "-DwarningAsError=true",
+        "ExclusionAudit.lean"
+      ],
+      "audit_source": "module\nprelude\nimport lemmas.SunHalfOffsetExclusion\n#print axioms SunHalfOffsetExclusion.excluded_family\n#print axioms SunHalfOffsetExclusion.even_exponents_stratum\n",
+      "audit_exit_code": 0,
+      "audit_stdout_stderr": "'SunHalfOffsetExclusion.excluded_family' depends on axioms: [propext, Quot.sound]\n'SunHalfOffsetExclusion.even_exponents_stratum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "path": "lemmas/SunPrimitiveOffsetBound.lean",
+      "git_blob": "edbbb3ceaedfd35737d9196b532890f437b89740",
+      "sha256": "a1d6f83dbca8c687426c54129607fbacedf1c1b9f3607298a6c9ad6918a11c3e",
+      "lean_command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-M450",
+        "-o",
+        "lemmas/SunPrimitiveOffsetBound.olean",
+        "lemmas/SunPrimitiveOffsetBound.lean"
+      ],
+      "compile_exit_code": 0,
+      "compile_stdout_stderr": "",
+      "axiom_audit_command": [
+        "lean",
+        "-j1",
+        "-M450",
+        "-DwarningAsError=true",
+        "BoundAudit.lean"
+      ],
+      "audit_source": "module\nprelude\nimport lemmas.SunPrimitiveOffsetBound\n#print axioms SunPrimitiveOffsetBound.exists_large_offset\n#print axioms SunPrimitiveOffsetBound.maximum_lower_bound\n",
+      "audit_exit_code": 0,
+      "audit_stdout_stderr": "'SunPrimitiveOffsetBound.exists_large_offset' depends on axioms: [propext, Quot.sound]\n'SunPrimitiveOffsetBound.maximum_lower_bound' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "scope": "Three helper modules. The exact catalog conjecture remains open.",
+  "kernel_replay": {
+    "command": [
+      "leanchecker",
+      "--verbose",
+      "lemmas"
+    ],
+    "exit_code": 0,
+    "stdout_stderr": "replaying lemmas.SunHalfOffsetExclusion\nreplaying lemmas.SunPrimitiveOffsetBound\nreplaying lemmas.SunHalfOffsetFamily\n",
+    "environment": {
+      "LEAN_PATH": ".",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_SYSROOT": "/tmp/sun-offset-kernel-sysroot"
+    },
+    "sysroot_contents": "lib/lean/Init and lib/lean/Init.* link to exact official Lean 4.33.1 core modules. The replay search prefix selected the three generated helper modules."
+  }
+}
