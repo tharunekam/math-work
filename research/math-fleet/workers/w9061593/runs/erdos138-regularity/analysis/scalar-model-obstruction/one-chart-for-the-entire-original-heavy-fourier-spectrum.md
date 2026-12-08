@@ -1,0 +1,27 @@
+# One physical multiaffine list gives the entire actual heavy spectrum on a dense chart
+
+Let n≥2, 0<d,λ≤1, and f: F_p→C satisfy |f|≤1. On an arbitrary set S⊆F_p^n of size ≥d p^n suppose every actual n-direction derivative has some normalized Fourier coefficient of modulus ≥λ. Let H(h) be its ENTIRE set of frequencies with modulus ≥λ. For all sufficiently large primes in terms of n,d,λ there is a single ordinary equal-side common-step physical box B, a set D⊆S∩B, and at most K=⌊λ^(−2)⌋ physical multiaffine field polynomials P₁,…,P_K such that
+
+    H(h)={P₁(h),…,P_K(h)} for every h∈D.
+
+Repeated list values are allowed. If the true coefficients were ordered by amplitude in advance, with any prescribed tie-breaking, the ordered list at every retained direction is the same ordered polynomial tuple (repeat its first entry to fill the list). In particular P₁ is the actually prescribed maximizer on every retained physical direction. Every listed value is truly heavy in its own derivative. The result also applies to any prescribed K simultaneous frequency maps, possibly for different bounded functions, at pointwise amplitude thresholds λ₁,…,λ_K on the same d-dense set. In that formulation write Γ=∏λ_j. With Γ=λ^K for the entire spectrum, one may take
+
+    side(B)≥p^Δ,    |D|/|B|≥Δ,    Δ=(min(d,Γ,1/2)/16)^(2^(2^(n+9))).
+
+The lower threshold on p is not claimed to be the finite reserve of the E138 signed child. The separate finite signed-indicator argument at 45fbd1cd addresses its registered reserve. The present result concerns the original Fourier graph family itself. No separately Freiman, filtered, or near-maximizing surrogate is assumed.
+
+## The genuine vector graph has Gowers's product property
+
+Work first with K actual selectors, one per function f_j. For any coordinate and any r of its one-coordinate restrictions, fix their other coordinates y_b. On their common domain E fix any nonnegative weights w(u). In Gowers, GAFA (2001), Proposition 12.1, use the Kr bounded functions indexed by (j,b), given by the partial derivatives Δ(f_j;y_b). The selected one-dimensional frequency on the final increment u is the actual marked frequency φ_j(y_b,u). Symmetry of directional derivatives lets any coordinate play this role. On E the product of the Kr squared normalized Fourier moduli is at least Γ^(2r). Consequently in the notation of that proposition take α=Γ^(2r)(Σw)/p. The resulting sum of w(a)w(b)w(c)w(d) over quadruples satisfying all Kr output relations and a−b=c−d is ≥Γ^(8r)(Σw)^4/p.
+
+Those are precisely simultaneously additive quadruples for the r restrictions of the one vector map Φ=(φ₁,…,φ_K). Any linear functional applied to Φ preserves each of these equalities; the weights are nonnegative, so its scalar graph has the same Γ-product property. This direct expansion is important: taking the product of rK independent lower bounds on the counts of unrelated sets of quadruples would not justify their intersection. The published proposition establishes the intersection itself. The bound holds for every scalar linear test, including the one selected for finite interpolation.
+
+## Lift an actual scalar chart and retain every coordinate
+
+Use the one-scalar local-interpolation argument at e2d06d2a: replace the universal evaluation map there by the specified actual Φ:S→F_p^K. Its list of candidate interpolation discrepancies at a physical site is constructed independently of any scalar test, using ≤2^n physical monomial anchors and the smaller predetermined side length. Each nonzero error vector is killed by exactly a 1/p proportion of all scalar forms. The same averaging and large-parent/small-child tiling give one test which detects every needed discrepancy except on the controllable o(1) proportion of ambient sites.
+
+Apply the scalar product-property single-piece extraction from the proof of Gowers's Theorem 16.2 to that chosen scalar graph, with product parameter min(1/2,Γ) and projection density d. The quantitative single-piece calculation at 23d374e8 gives the stated Δ (the scalar extraction's tolerance is selected before the probe). Interpolation on a basis of physical anchor monomials lifts the fitted scalar class to its actual vector Φ; projecting the resulting vector polynomial gives the K individual P_j. Positivity at each coordinate and its actual value are inherited on precisely the same D. This uses the published single-simple-piece induction as in 23d374e8; its internal Lean proof remains outstanding.
+
+Finally Parseval gives |H(h)|≤⌊λ^(−2)⌋ uniformly since each derivative has modulus at most one. Sort H(h) however prescribed and repeat its first element after exhausting distinct entries. The multi-selector argument proves exact equality of the resulting complete support sets and gives the original ordered maximizer. As an optional consequence, partition each nonzero coefficient phase into eight equal angular sectors and select one of the at most 8^K joint sector classes on D. On a further fraction ≥8^(−K) of D, each polynomial has its own single fixed complex unit rotation under which the real part of its actual normalized Fourier coefficient is ≥λ cos(π/8). There is no phase summation or cancellation assertion outside that class.
+
+Reference: W. T. Gowers, *A new proof of Szemerédi's theorem*, Proposition 12.1, the definition preceding Lemma 14.2, and the single piece stated in the proof of Theorem 16.2, https://www.cs.umd.edu/users/gasarch/TOPICS/vdw/sz-thm-gowers-proof.pdf .
