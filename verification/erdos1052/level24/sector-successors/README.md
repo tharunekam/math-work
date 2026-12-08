@@ -15,3 +15,5 @@ The common sector now splits at level 24. For `25,49,95,185` dividing `t`, the p
 At level 24, if t = 1 the common sector has at least two distinct primes. If t = 5 or 7, the common sector and the [previously certified sector for 5 or 7](../fermat-indices/cyclotomic.md) each have at least two. All three multipliers meet the size bound. Therefore 2ω(R)+4 gives at least 8, 12, and 12 distinct odd prime factors, respectively. Rounding to 2 modulo 4 gives lower bounds of 10, 14, and 14 on v₂(n). The existence of a unitary-perfect number in each case remains open.
 
 The [dyadic bridge](../../../../lemmas/SectorSuccessor53.lean) passed the [pinned compiler and kernel](dyadic-kernel.json). The [Mathlib replay](https://github.com/tharunekam/math-work/actions/runs/48009230728) checks the prime-order and outside-prime conclusions against the upstream pin.
+
+The [native Lean receipt](native-mathlib.json) records the seven source blob identities, Lean 4.33.1, pinned Mathlib, and the successful independent `leanchecker -v UnitarySmallSectorSuccessor` replay. The public stride and outside-prime theorems use only `propext`, `Classical.choice`, and `Quot.sound`.
