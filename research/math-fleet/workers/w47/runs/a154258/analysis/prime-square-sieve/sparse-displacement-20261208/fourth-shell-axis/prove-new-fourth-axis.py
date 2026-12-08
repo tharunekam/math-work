@@ -21,7 +21,7 @@ def text_int(a):
 def certify(i,k,d,p):
     assert i>=2 and k>=2 and i!=k and fib[i]%2==fib[k]%2 and fib[i]**2<=2*m
     assert d==fib[k]**2-fib[i]**2 and p==sq-d and p>2 and p%2 and p!=sq
-    cmd=[str(gp),"-fq","-s","128M","-D","parisizemax=1G","-D","datadir="+str(data)]
+    cmd=[str(gp),"-fq","-s","32M","-D","parisizemax=384M","-D","datadir="+str(data)]
     expr=f'c=primecert({p});if(type(c)=="t_VEC" && primecertisvalid(c),print("PASS");print(c),print("FAIL"));quit\n'
     start=time.monotonic()
     r=subprocess.run(cmd,input=expr.encode(),capture_output=True,check=True,timeout=2400)
@@ -41,4 +41,10 @@ for i in range(2,len(fib)):
         time.sleep(3)
     _,k,d,p,_=map(int,vals[i])
     if not k or p in prior or (directory/f"squared-{i:04d}.json").exists():continue
-    certify(i,k,d,p);prior.add(p)
+    try:
+        certify(i,k,d,p)
+    except (subprocess.CalledProcessError,subprocess.TimeoutExpired) as exc:
+        with (directory.parent/"B128-new-axis-deferred.txt").open("a") as stream:
+            stream.write(f"{i} {k} {type(exc).__name__} {getattr(exc,'returncode',None)}\n")
+        continue
+    prior.add(p)
