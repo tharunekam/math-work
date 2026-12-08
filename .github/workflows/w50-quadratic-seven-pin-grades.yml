@@ -1,0 +1,37 @@
+name: W50 finite quadratic extension grades
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-quadratic-seven-pin-grades.yml']
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Check all 44 cyclotomic models and quadratic observers
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/checks/six-distance-facets
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/grades"
+          mkdir -p "$d"
+          node --version | tee "$d/node-version"
+          git rev-parse HEAD | tee "$d/head"
+          sha256sum seven-lower-cyclotomic-anchors.json seven-real-radical-field.js seven-lower-extensions.js | tee "$d/manifest.sha256"
+          node seven-lower-extensions.js > "$d/seven-lower-extensions.json"
+          cmp seven-lower-extensions.json "$d/seven-lower-extensions.json"
+          echo "44 models checked; no capped twelve-site extension" | tee "$d/result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w50-quadratic-anchors-${{ github.run_id }}
+          path: ${{ runner.temp }}/grades
