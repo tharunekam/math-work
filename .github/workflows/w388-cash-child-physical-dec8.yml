@@ -1,0 +1,32 @@
+name: Inventory original, submission-fork and worker paths for six newly registered prize-linked children
+on:
+  push:
+    branches: [verification/w388-current-original-intake]
+    paths:
+      - '.github/workflows/w388-cash-child-physical-dec8.yml'
+      - 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout/physical.py'
+permissions:
+  contents: read
+jobs:
+  physical:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [workers, fork, author470, author19]
+    name: Read ${{ matrix.mode }} frozen branches
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout'
+          persist-credentials: false
+      - name: Read all exact paths and ownership records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I 'research/math-fleet/workers/w388/publication/fresh-cash-child-scout/physical.py' '${{ matrix.mode }}'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cash-children-${{ matrix.mode }}
+          path: result/
