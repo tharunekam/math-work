@@ -56,7 +56,8 @@ theorem mixed_vanishes (A : Anchor) (L : Pencil) (t z : ℝ)
     (circle : val t A.c₀+val t A.c₁*z+val t A.c₂*z^2=0) (spoke : evalP t z L=0) :
     val t (mixed A L)=0 := by
   simp only [mixed,val_add,val_sub,val_mul]
-  exact quadratic_linear _ _ _ _ _ z circle spoke
+  have h:=quadratic_linear _ _ _ _ _ z circle spoke
+  linear_combination h
 
 theorem pair_vanishes (L R : Pencil) (t z : ℝ) (a : evalP t z L=0) (b : evalP t z R=0) :
     val t (pair L R)=0 := by
