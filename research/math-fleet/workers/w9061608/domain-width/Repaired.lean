@@ -988,7 +988,7 @@ theorem contradiction_of_checked_roots {V : Type*} [Fintype V] (G : SimpleGraph 
       ¬ Nonempty ((pathDiagram order).Real G.Adj (fun v => G.degree v))) : False := by
   obtain ⟨xs, longest, lower, upper⟩ := exists_bounded_longest G vertex floor cap
   exact closed xs.length lower upper longest.maximal
-    (real_pathDiagram G.degree (fun h => h.symm) longest)
+    (real_pathDiagram (fun v => G.degree v) (fun h => h.symm) longest)
 
 end W402.LongestPath
 
@@ -2444,7 +2444,8 @@ private theorem fold_remove_bit (used t : Nat) (xs : List Nat) (active : Nat) :
   | cons head tail ih =>
     rw [List.foldl_cons, ih, removeOne_bit]
     by_cases eq : head=t <;> by_cases contains : t ∈ tail <;>
-      cases flag : used.testBit t <;> simp_all <;> omega
+      cases flag : used.testBit t <;> simp_all
+    omega
 
 private theorem last_eq (neighbors : Nat → List Nat) (masks : Nat → Nat)
     (rows : ∀ v t, (masks v).testBit t = true ↔ t ∈ neighbors v)

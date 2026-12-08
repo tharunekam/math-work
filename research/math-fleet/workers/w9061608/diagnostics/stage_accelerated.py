@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import re
 
-CANDIDATE_SHA = "9cf3a7609c1cd3e74fe6d9b8869069db1c03918aaaa89635162169bf1c463734"
+CANDIDATE_SHA = "a611ea504218a46a567f85a8d2a6f29fe734c62b05131705c4eba771b66fb141"
 VERIFIER_BLOB = "fa11c9467f3f6fd4de9623065566a78c1806f903"
 DECLARATIONS = [
     "W402.LongestPath.PackedBoard.rowBits_mem",
