@@ -58,16 +58,14 @@ theorem search_complete {α : Type*} [DecidableEq α] (adj : α → α → Bool)
           have hc : R.card = S.card - 1 := Finset.card_erase_of_mem ha
           have hkr : k ≤ R.card := by omega
           have hl : (xs.filter (adj a)).length ≤ f := (List.length_filter_le _ _).trans hf
-          rw [ih k (xs.filter (adj a)) R hl hkr hmem hcl]
-          rfl
+          simp [ih k (xs.filter (adj a)) R hl hkr hmem hcl]
         · have hmem : ∀ x ∈ S, x ∈ xs := by
             intro x hx
             rcases List.mem_cons.mp (hS x hx) with h | h
             · subst x
               exact False.elim (ha hx)
             · exact h
-          rw [ih (k+1) xs S hf hk hmem hA]
-          simp
+          simp [ih (k+1) xs S hf hk hmem hA]
 
 abbrev Scalar := ZMod 3
 abbrev F27Model := Scalar × Scalar × Scalar
