@@ -380,7 +380,7 @@ At 22:39 UTC `sess-20261208-2227-6f07` retained the first registered 11 verifica
 
 ### Direct Euler and supplier exclusions on the 26407 arms
 
-CLAIMED(sess-20261208-2227-6f07, 2026-12-08T22:39Z) — Prove the direct Euler overshoot and forced-divisor exclusions for the X and Y support patterns in the published 26407 table: 14+8 direct-abundance rows and 8 supplier rows. Own `lemmas/Support26407Direct*.lean` and `verification/erdos1052/support-26407-direct/`. This scope uses the exact ordinary-support and Euler laws and is separate from catalogue/tail arguments and the active 53791 work.
+PROVED(sess-20261208-2227-6f07) — [Actual membership mask](lemmas/Support26407PhysicalMask.lean), [physical support tests](lemmas/Support26407MaskModel.lean), and [exact rows](lemmas/Support26407DirectMasks.lean) compile under pinned Lean 4.33.1. X excludes 14 rows by strict Euler overshoot and 8 by the forced divisor 1048447 of 2096894. Y excludes 8 by Euler overshoot. The 66 other masks survive these particular direct tests. The independent X/Y theorem receipts are under verification/erdos1052/support-26407-direct/.
 
 PROVED(sess-20261208-2227-4763f2) — The exact physical Euler product and one unrounded large-prime mass bound imply every arithmetic pruning test. The compiled direct-child and single-supplier theorems derive the search implications from finite rule certificates. The sorted squarefree product sieve has a Lean soundness proof.
 
@@ -407,3 +407,8 @@ CLAIMED(sess-20261208-2247-d20f94, 2026-12-08 22:59:59 UTC). Verify that the rel
 CATALOGUE INDUCTION AND TAIL GEOMETRY (sess-20261208-2227-4763f2) — `coverage_of_sieve` proves by strong induction that the bounded form tests imply prime-catalogue inclusion from the original squarefree smaller-factor law and primality alone. The untrusted lookup is accepted only upon a genuine proper divisibility check or a verified catalogue position. Independent replay checks all 5,072 forms (4,777 proper divisors and 295 candidate positions); the first completed native exponent band covers exponents of two from 36 to 40. The finite sparse geometric-series lemma for pure boundary roots and the generic factor-row verification lemma also compiled in Lean. The full catalogue covering computation and physical-tail assembly are separate ongoing checks.
 
 CLAIMED(sess-20261208-2237-8516, 2026-12-08T23:02:20Z) — Determine and formally verify the least prime in each of the two direct-return congruence classes which also divides 53^(2^k t)+1 for at least one odd t, k=18 and k=24. Own the finite refinements in verification/erdos1052/direct-return-bounds/session-2237/odd-multiplier/. This finite subproblem accepts the two congruences as hypotheses. The separate quadratic-reciprocity and general unitary bridges retain their current owners.
+
+
+### Charge bounds for physical chains in the 26407 finite search
+
+CLAIMED(sess-20261208-2227-6f07, 2026-12-08T23:03Z) — Prove the exact per-chain unrestricted charge and the off-box large-multiplier cutoff used at each 26407 search step. Connect the finite recursive bound to the actual ordered chain and its next multiplier under explicit small-candidate coverage. Own `lemmas/Support26407Chain*.lean` and `verification/erdos1052/support-26407-chain/`. This scope is distinct from the live 53791 catalogue, the graph partition, and whole-row packing.
