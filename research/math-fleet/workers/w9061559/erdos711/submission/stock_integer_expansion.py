@@ -9,7 +9,7 @@ lift = "proofs/Erdos711.erdos_711.parts.i.R3.H2.R1.H2.R1.H2.lean"
 stock.child = candidate
 stock.expected.pop("proofs/" + stock.problem + ".H2.R1.H1.lean")
 stock.expected[candidate] = "9fd434de55b7cf6e0ae2e0aee08885d40ec7e79b644d52a9dad94c3bf4ebfaf6"
-stock.expected[lift] = "1be28bf063d4085b6b99854e6fb88b1013068e6932782cd1d00a341c690c3b66"
+stock.expected[lift] = "eba0c56513b6b754d3f088fe7af3b5b51296fb882a292275e24ead53759a6d61"
 namespace = stock.target_root + "_H2_R1"
 stock.submissions["child"] = (candidate, "reduction", namespace + "_H2_R1.main",
                               namespace + ".H2", stock.parent)
