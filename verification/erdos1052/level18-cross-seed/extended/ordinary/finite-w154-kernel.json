@@ -1,0 +1,60 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "scope": "Exact 263-constant conclusion conditional only on the W154 path equations, its two terminal theorems, and conversion of the elementary prime predicate. No finite primality or route hypotheses remain.",
+  "files": {
+    "Level18W154Finite.lean": "5621f044c671bb5165e9f7aaf7d4b1682c296777088b1d7759959f61a59184ee",
+    "Level18W154Finite.olean": "cfe31236cde3ba347276c2e0ed12338e290616580de2676e2a1ec7b2be212cf0",
+    "FiniteW154Audit.lean": "7ff5eef4b5cca8e5bdbe098bb5eb283a25aed9c74a35cd04b6ad403599f88e16"
+  },
+  "inputs": {
+    "Extended53CanonicalDivisors.olean": "fde1c3ba6ab745b81cd1abc303657219ff55058c523bdc2de0062daf7631d247",
+    "Extended53RoutePrimeDomain.olean": "0a8b10e702ede0e0b4b9166cb71b77a26ef43ae92853fb8332a17e93ceca3480"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Level18W154Finite.olean",
+        "Level18W154Finite.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "Level18W154Finite"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying Level18W154Finite\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "FiniteW154Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Level18W154Finite.exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

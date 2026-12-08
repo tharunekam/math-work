@@ -22,9 +22,9 @@ def row_proof(row):
 
 
 def append_proofs(proofs):
-    result = proofs[-1]
-    for proof in reversed(proofs[:-1]):
-        result = f'(appendRows {proof} {result})'
+    result = proofs[0]
+    for proof in proofs[1:]:
+        result = f'(appendRows {result} {proof})'
     return result
 
 
@@ -58,7 +58,17 @@ def render(table, stage, route_dir):
                 lines.extend(row_proof(row))
             lines.extend(['  exact noRows', ''])
         lines.extend(['end Extended53OrdinaryRows',''])
-        (stage/f'Extended53OrdinaryPart{section}.lean').write_text('\n'.join(lines))
+        text = '\n'.join(lines)
+        if section == 3:
+            def compact(match):
+                group, body = match[1], match[2]
+                pairs = re.findall(r'^  apply consRow \(w := (.*?)\)\n  · exact (.*)$', body, re.M)
+                proof = [f'theorem ordinary{group} : Covered group{group} :=']
+                proof.extend(f'  consRow (w := {value}) {term} (' for value, term in pairs)
+                proof.append('  noRows' + ')' * len(pairs))
+                return '\n'.join(proof)
+            text = re.sub(r'theorem ordinary(\d+) : Covered group\d+ := by\n(.*?)  exact noRows', compact, text, flags=re.S)
+        (stage/f'Extended53OrdinaryPart{section}.lean').write_text(text)
         name = f'ordinarySection{section}'
         final.extend([
             f'private theorem {name} : Covered section{section} :=',

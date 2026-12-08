@@ -54,24 +54,23 @@ def replay(fleet_root, stage):
         if sha(path) != digest:
             raise ValueError(f'{name} differs from the bound Lucas source')
         shutil.copy2(path, stage)
-    for m in ['Extended53RoutePrimeSupport', 'Extended53RouteSeedBridge']:
+    for m in ['Extended53RoutePrimeSupport', 'Extended53RouteSeedBridge', 'Extended53CanonicalDivisors', 'Extended53OrdinaryExclusions']:
         shutil.copy2(fleet_root/'lemmas'/(m+'.lean'),stage)
     last = generate_primes.source(table,stage)
     generate_domains.render(table,stage,stage)
+    if sha(stage/'Extended53RoutePrimeDomain.lean') != sha(fleet_root/'lemmas'/'Extended53RoutePrimeDomain.lean'):
+        raise ValueError('Generated prime-domain proof differs from the checked source')
     names = ['Level18RouteCriterion', *[f'Level18RouteBlock{i:02}' for i in range(22)],
              *[f'Level18RouteSection{i}' for i in range(4)], 'Extended53Routes', 'ExtendedSeed53',
              *BASE_MODULES, 'Extended53RouteSeedBridge','Extended53RoutePrimeSupport',
              *[f'Extended53PrimeFacts{i}' for i in range(last+1)],
-             *[f'Extended53OrdinaryPart{i}' for i in range(4)], 'Extended53RoutePrimeDomain']
+             *[f'Extended53OrdinaryPart{i}' for i in range(4)], 'Extended53RoutePrimeDomain',
+             'Extended53CanonicalDivisors', 'Extended53OrdinaryExclusions']
     for name in names:
         print(name, flush=True)
         run(['lean','-j1','-DElab.async=false','-DwarningAsError=true','-o',name+'.olean',name+'.lean'])
         run(['leanchecker','--verbose',name])
-    source = 'import Extended53RoutePrimeDomain\n\n/-! Audit the canonical seed correspondence and the finite-domain implication. -/\n'
-    source += '\n'.join('#print axioms '+n for n in [
-        'Extended53RouteSeedBridge.seed_table','Extended53RouteSeedBridge.component',
-        'Extended53RoutePrimeDomain.ordinary','Extended53RoutePrimeDomain.exclusions'])+'\n'
-    (stage/'OrdinaryAudit.lean').write_text(source)
+    shutil.copy2(HERE/'OrdinaryAudit.lean',stage)
     axioms = run(['lean','-j1','-DwarningAsError=true','OrdinaryAudit.lean'])
     if 'sorryAx' in axioms:
         raise ValueError(axioms)
