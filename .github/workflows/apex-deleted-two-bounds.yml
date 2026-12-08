@@ -1,0 +1,57 @@
+{
+  "name": "Verify the committed apex-deleted sparse-half certificates",
+  "on": {
+    "push": {
+      "branches": [
+        "proof/erdos128-apex-deleted-two-bounds"
+      ],
+      "paths": [
+        "research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/**",
+        ".github/workflows/apex-deleted-two-bounds.yml"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "replay": {
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 90,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "sparse-checkout": "research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds",
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Replay the published exact certificates and reject corrupted witnesses",
+          "run": "python3 -I research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/check_published.py"
+        },
+        {
+          "name": "Install the numerical search dependencies",
+          "run": "python3 -m venv cert-venv && cert-venv/bin/pip install numpy scipy sympy",
+          "if": "github.event_name == 'workflow_dispatch'"
+        },
+        {
+          "name": "Construct both witnesses and verify every coefficient over the rationals",
+          "run": "cert-venv/bin/python research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/replay.py verified-certificates",
+          "if": "github.event_name == 'workflow_dispatch'"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "apex-deleted-exact-certificates",
+            "path": "verified-certificates",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          },
+          "if": "github.event_name == 'workflow_dispatch'"
+        }
+      ]
+    }
+  }
+}
