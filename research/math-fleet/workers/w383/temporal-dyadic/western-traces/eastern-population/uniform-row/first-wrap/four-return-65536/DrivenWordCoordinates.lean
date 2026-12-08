@@ -62,7 +62,9 @@ theorem driven_word_coordinates (p q : Signal) (n : Nat) :
       change false.xor (valueList (topTerms gs) x) =
         trajectory p q (graft (w+1) (fun _ => false) (prepend false x)) n w at h
       rw [top_split] at h
-      simpa only [prepend,tail,Bool.false_xor] using h
+      have hx : tail (prepend false x)=x := by funext i; rfl
+      rw [hx] at h
+      simpa only [prepend,Bool.false_xor] using h
     rw [←Rule30Control.read_word_root w gs hv,eq,measured_coefficient]
     simp
   | w+1,gs,hv,he,i+1,hi => by
