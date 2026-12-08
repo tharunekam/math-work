@@ -1,0 +1,41 @@
+{
+  "source_commit": "85728bc23ef81fae4cd09b0e4715285750ac8e09",
+  "lean_version": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6), x86_64-unknown-linux-gnu, Release",
+  "official_linux_release_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "sha256": {
+    "Level18Donors.lean": "2b94b952aca218529a068b167c18c8a2c30a69033554d9aed187689327dee10e",
+    "Level18Donors.olean": "7ffea4b743600d746bcdc117c2c488d068bd5e7cb5e806ee2b9ce5d054a032bf",
+    "DonorBudget.lean": "cad81920ef85cf9b351a7d755bb9b8d19e5157f0d5a33d2579bb166405678901",
+    "ResidualFull.lean": "a51c63e4e4de3449041cb4f37c466e71edf5a0b4cfa5e37789c0458154900eb5"
+  },
+  "audit_source": "import Level18Donors\n#print axioms Level18Donors.outside\n",
+  "commands": [
+    {
+      "command": "lean -j1 -DwarningAsError=true -o Level18Donors.olean Level18Donors.lean",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker Level18Donors",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "leanchecker --fresh DonorBudget",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "lean -j1 -DwarningAsError=true check-only/Level18DonorsAudit.lean",
+      "exit_code": 0,
+      "output": "'Level18Donors.outside' depends on axioms: [propext, Quot.sound]\n"
+    }
+  ],
+  "dependency_receipts": [
+    "donor-budget-receipt.json",
+    "ResidualFull.receipt.json",
+    "ResidualCofactor.receipt.json",
+    "residual-bound-receipt.json"
+  ],
+  "scope": "Level18Donors.outside combines the kernel-evaluated residual bound with a product and a valuation balance. The application to a unitary perfect integer uses the divisor conditions, factorization, two or four factors, and valuation balance explained in README.md."
+}

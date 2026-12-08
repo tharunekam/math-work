@@ -62,7 +62,21 @@ Let $U=53^{786432}+1$. For any divisor $q>1$ of $U$ with $q\equiv1\pmod{524288}$
 
 Two GMP programs checked all 257 integers $c\equiv1\pmod4$ from 1 to 1,025. One used modular exponentiation. The other formed each full integer power before reducing. All 33 batch gcds were 1 and the batch fingerprints agreed. Therefore **$c>1025$**. The result bounds the product left after removing 2 and the chosen power of 53. If the product is composite, its individual prime factors can be smaller. [Modular source](cofactor-residual.cpp) · [Direct source](check-only/direct-cofactor.cpp) · [Exact commands, controls and output](cofactor-residual.json)
 
-Lean separately evaluated the 65 gcds through 257 in its kernel. The numerical table uses no axioms. The theorem combining the table with the modular argument gives $c>257$ under the stated hypotheses. [Kernel table](ResidualTable.lean) · [Combined theorem](ResidualBound.lean) · [Source-pinned kernel replay](residual-bound-receipt.json)
+Lean 4.33.1 evaluated the same 257 gcds in two kernel computations, covering 1 through 257 and 261 through 1,025 in steps of four. Both numerical tables use no axioms. The combined theorem proves $c>1025$ from the divisor, congruence and factorization hypotheses and uses only Lean's `propext` and `Quot.sound`. Since $c\equiv1\pmod4$, the first remaining candidate is 1,029. [First table](ResidualTable.lean) · [First kernel replay](residual-bound-receipt.json) · [Full bound](ResidualFull.lean) · [Full kernel replay](ResidualFull.receipt.json)
+
+## Valuation of 53 outside the seed primes
+
+Write $e=v_{53}(n)$. Take $m=2^{18}$ in the pure case and $m=3\cdot2^{18}$ in the triple case, with $e/m$ an odd integer. Let $Q$ be the distinct primes of $F=(53^m+1)/2$. The earlier splitting argument gives $|Q|\ge2$ in the pure case and $|Q|\ge4$ in the triple case. Since $F\mid n$ is odd and coprime to 53, it is squarefree. Every $q\in Q$ is $1\bmod 524288$ by the order of 53 modulo $q$. Set $s_q=v_{53}(q+1)$ and write $q+1=2c_q53^{s_q}$. The residual bound gives $c_q\ge1029$, hence $q\ge2057\cdot53^{s_q}$. With $S=\sum_{q\in Q}s_q$ this yields
+$
+53^m+1=2\prod_{q\in Q}q\ \ge\ 2\cdot2057^{|Q|}\cdot53^S.
+$
+The inequalities $2\cdot2057^2>53^4+1$ and $2\cdot2057^4>53^7+1$ give $S+5\le m$ in the pure case and $S+8\le m$ in the triple case. [Lean proof of the product bounds](DonorBudget.lean) · [Kernel and axiom receipt](donor-budget-receipt.json)
+
+Let $a=v_2(n)$. Taking the 53-adic valuation in the unitary-perfect identity gives the exact remaining contribution
+$
+v_{53}(2^a+1)+\sum_{\substack{p\mid n,\ p\text{ odd prime}\\ p\ne53,\ p\notin Q}}v_{53}(p+1)=e-S.
+$
+Here $53^e+1$ contributes zero to the valuation. The binary component and the ordinary odd primes outside $Q$ must therefore have **combined 53-adic valuation at least $e-m+5$ in the pure case and $e-m+8$ in the triple case**. The combined Lean theorem derives these bounds from the divisor conditions, the finite factorization and the valuation balance above. A uniform upper bound on the outside contribution remains open. Several powers of 53 can come from a single prime. [Combined theorem](Level18Donors.lean) · [Verification receipt](level18-donors-receipt.json)
 
 ## Lean verification
 
