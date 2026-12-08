@@ -99,6 +99,7 @@ theorem correlationRatio_curvature (F : ℕ → ℝ → ℝ) (hs : List ℕ) {P 
         _ = 18*(2*((Real.sqrt X)^2*μ)+5)/(Real.sqrt X*Real.sqrt λ₀) := by rw [Real.sq_sqrt Xpos.le]
         _ = _ := by field_simp [Xs.ne',ls.ne'] <;> ring
     rw [split]
+    apply le_of_eq
     field_simp [pp.ne',Xs.ne',ls.ne'] <;> ring
   · unfold correlationRatio
     rw [Finset.Icc_eq_empty_of_lt (Nat.lt_of_not_ge ab),Finset.sum_empty,norm_zero,zero_div]
