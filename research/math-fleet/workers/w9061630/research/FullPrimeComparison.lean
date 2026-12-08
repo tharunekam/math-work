@@ -90,5 +90,88 @@ theorem full_count_le_odd_add (x L : ℕ) (large : 2*x < L*L) :
     card_filter_add_card_filter_not (s:=fullBlocks x) pred
   omega
 
+/-- The strict weight cutoff also leaves room to increment both endpoint indices. -/
+theorem last_prime_le_weight {a b : ℕ} (h : a < b) :
+    Nat.nth Nat.Prime b ≤ total b - total a := by
+  obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : b ≠ 0)
+  have ha : a ≤ k := by omega
+  have split := sum_range_add_sum_Ico (fun i => Nat.nth Nat.Prime (i+1)) ha
+  change total a + _ = total k at split
+  have step : total (k+1) = total k + Nat.nth Nat.Prime (k+1) := sum_range_succ _ _
+  rw [step]
+  omega
+
+/-- Exactly the positive-start full-prime blocks correspond to the odd-prime blocks. -/
+theorem count_positive_starts (x : ℕ) :
+    ((fullBlocks x).filter (fun q => q.1 ≠ 0)).card = (blocks x).card := by
+  classical
+  apply Nat.le_antisymm
+  · apply card_le_card_of_injOn (fun q : ℕ × ℕ => (q.1-1,q.2-1))
+    · intro q h
+      obtain ⟨hf,hq⟩ := mem_filter.mp h
+      obtain ⟨hr,lt,wt⟩ := mem_filter.mp hf
+      have hi := mem_range.mp (mem_product.mp hr).2
+      have lo := mem_range.mp (mem_product.mp hr).1
+      have sh := full_weight_shift (a:=q.1) (b:=q.2) (by omega) (by omega)
+      exact mem_filter.mpr ⟨mem_product.mpr ⟨mem_range.mpr (by omega),mem_range.mpr (by omega)⟩,
+        by change q.1-1<q.2-1; omega, by change total (q.2-1)-total (q.1-1)<x; omega⟩
+    · intro q hq r hr h
+      have q0 : q.1≠0 := (mem_filter.mp hq).2
+      have r0 : r.1≠0 := (mem_filter.mp hr).2
+      have qlt := (mem_filter.mp (mem_filter.mp hq).1).2.1
+      have rlt := (mem_filter.mp (mem_filter.mp hr).1).2.1
+      have h1 : q.1-1=r.1-1 := congrArg Prod.fst h
+      have h2 : q.2-1=r.2-1 := congrArg Prod.snd h
+      exact Prod.ext (by omega) (by omega)
+  · apply card_le_card_of_injOn (fun q : ℕ × ℕ => (q.1+1,q.2+1))
+    · intro q h
+      obtain ⟨_,hlt,hwt⟩ := mem_filter.mp h
+      have end_prime := last_prime_le_weight hlt
+      have endpoint_bound := Nat.add_two_le_nth_prime q.2
+      apply mem_filter.mpr
+      refine ⟨mem_filter.mpr ⟨mem_product.mpr ⟨mem_range.mpr (by change q.1+1<x; omega),
+        mem_range.mpr (by change q.2+1<x; omega)⟩, by change q.1+1<q.2+1; omega, ?_⟩, by simp⟩
+      change fullTotal (q.2+1) - fullTotal (q.1+1) < x
+      rwa [full_shift,full_shift,Nat.add_sub_add_left]
+    · intro q hq r hr h
+      have h1 : q.1+1=r.1+1 := congrArg Prod.fst h
+      have h2 : q.2+1=r.2+1 := congrArg Prod.snd h
+      exact Prod.ext (by omega) (by omega)
+
+/-- The entire discrepancy is counted by prefix sums which begin with 2. -/
+theorem exact_prefix_correction (x : ℕ) :
+    (fullBlocks x).card = (blocks x).card +
+      ((range x).filter (fun b => 0<b ∧ fullTotal b<x)).card := by
+  classical
+  let starts := (fullBlocks x).filter (fun q => q.1=0)
+  let ends := (range x).filter (fun b => 0<b ∧ fullTotal b<x)
+  have exact_starts : starts.card = ends.card := by
+    apply Nat.le_antisymm
+    · apply card_le_card_of_injOn (fun q : ℕ × ℕ => q.2)
+      · intro q hq
+        obtain ⟨hf,h0⟩ := mem_filter.mp hq
+        obtain ⟨hr,hlt,hwt⟩ := mem_filter.mp hf
+        have hz : q.1=0 := h0
+        apply mem_filter.mpr
+        refine ⟨(mem_product.mp hr).2, by omega, ?_⟩
+        simpa [hz,fullTotal] using hwt
+      · intro q hq r hr heq
+        exact Prod.ext ((mem_filter.mp hq).2.trans (mem_filter.mp hr).2.symm) heq
+    · apply card_le_card_of_injOn (fun b : ℕ => (0,b))
+      · intro b hb
+        obtain ⟨hr,hb,hwt⟩ := mem_filter.mp hb
+        have hx := mem_range.mp hr
+        apply mem_filter.mpr
+        refine ⟨mem_filter.mpr ⟨mem_product.mpr ⟨mem_range.mpr (by change 0<x; omega),hr⟩,hb,?_⟩,rfl⟩
+        simpa [fullTotal] using hwt
+      · intro b hb c hc h
+        exact congrArg Prod.snd h
+  have sums := card_filter_add_card_filter_not (s:=fullBlocks x) (fun q => q.1=0)
+  change starts.card + ((fullBlocks x).filter (fun q => q.1≠0)).card = _ at sums
+  rw [count_positive_starts,exact_starts] at sums
+  change _ = _ + ends.card
+  omega
+
 end Erdos358PrimeBlocks
 #print axioms Erdos358PrimeBlocks.full_count_le_odd_add
+#print axioms Erdos358PrimeBlocks.exact_prefix_correction
