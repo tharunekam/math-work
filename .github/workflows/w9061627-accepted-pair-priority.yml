@@ -1,0 +1,25 @@
+name: At the point of filing verify the signed and public priority for both accepted Sierpiński files
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths: ['.github/workflows/w9061627-accepted-pair-priority.yml']
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-slim
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061627/verification/clean-priority.py
+          persist-credentials: false
+      - name: Query the live desk, received signed submissions and both pending feeds
+        run: python3 'research/math-fleet/workers/w9061627/verification/clean-priority.py'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: accepted-pair-filing-priority-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
