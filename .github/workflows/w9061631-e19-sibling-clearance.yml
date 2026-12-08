@@ -1,0 +1,38 @@
+name: Read all exact E19 Fin-13 sibling and ancestor ownership paths
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths:
+      - 'research/math-fleet/workers/w9061631/verification/e19-sibling-clearance.py'
+      - '.github/workflows/w9061631-e19-sibling-clearance.yml'
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: lane
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/verification/e19-sibling-clearance.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: historical
+          ref: 969090249fece3a5393be3f85558b3861665a456
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w388/publication/fresh-cash-child-scout/physical.py
+      - name: Read the original site, canonical main, both claim registers, all claims and all three complete forks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: python -I lane/research/math-fleet/workers/w9061631/verification/e19-sibling-clearance.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: exact-sibling-clearance-${{ github.run_id }}
+          path: e19-readback
+          retention-days: 30
