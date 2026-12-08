@@ -1,0 +1,74 @@
+{
+  "session": "sess-20261208-1409-788f",
+  "scope": "The exact three-sector dyadic system, its attaining tuple, and its binary-exponent consequences.",
+  "canonical_observed": "b7ca7aee659e2e9f0b3431b02ca448adbba692da",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "dependencies": "Std, from the specified toolchain, and the explicitly listed local source blobs",
+  "git_blob": "539e2c7433dd47e597ff2888b15248aa8fc6ad84",
+  "sha256": "390e6e95ad59cce2a512a6c984b2333425dc0c9faf8b7e1585b5d3080d7fce5b",
+  "bytes": 4978,
+  "audit_source": "import SplitForestThreeDeficit\n#print axioms Erdos1052.SplitForestDyadic.threeDeficit\n#print axioms Erdos1052.SplitForestDyadic.threeDeficitWitness\n#print axioms Erdos1052.SplitForestDyadic.threeSectorExponents\n",
+  "required_axioms_subset": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "commands": [
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.23
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/6a9c5f33a3f9/forest-build-1409/SplitForestThreeDeficit.olean",
+        "SplitForestThreeDeficit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-1409/lemmas",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 155.321
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/leanchecker",
+        "-v",
+        "SplitForestThreeDeficit"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "replaying SplitForestThreeDeficit\n",
+      "stderr": "",
+      "seconds": 95.144
+    },
+    {
+      "command": [
+        "/home/agent/.codex/.arcade-git/aggregate-skills/swarm-lean-4.33.1.Q2rKxH/lean-4.33.1-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "SplitForestThreeDeficitAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/6a9c5f33a3f9/forest-build-1409",
+      "exit_status": 0,
+      "stdout": "'Erdos1052.SplitForestDyadic.threeDeficit' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos1052.SplitForestDyadic.threeDeficitWitness' does not depend on any axioms\n'Erdos1052.SplitForestDyadic.threeSectorExponents' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 89.665
+    }
+  ],
+  "import_sources": {
+    "SplitForestDyadic": "842ff7ea991cbad374f6966781a5c3425d168e68"
+  },
+  "verified_at": "2026-12-08T15:46:07.669351+00:00",
+  "source_commit": "d91f761f17152862ec6e749c14fdda12250ee8c2"
+}
