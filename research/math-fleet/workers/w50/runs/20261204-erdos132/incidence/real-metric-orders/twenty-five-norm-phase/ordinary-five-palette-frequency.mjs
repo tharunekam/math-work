@@ -18,6 +18,8 @@ if(exception){const v=exception.split(',').map(Number),g=gcd(v[0],v[1]),p=-v[0]/
  if(X%q||Y%q)throw Error('nonaffine pin');pts.push({x:X/q,y:Y/q,k:mod5(X/q)+','+mod5(Y/q),v:[i,j,k]});}den=3*L*q;
 }else for(const p of r.points)pts.push({x:p.x[0],y:p.y[0],s:[p.x[1],p.y[1]],k:mod5(p.x[1])+','+mod5(p.y[1]),v:p.r});
 const by={};for(const p of pts)(by[p.k]??=[]).push(p);const out={};for(const G of Object.values(by)){if(!exception&&new Set(G.map(p=>p.s.join(','))).size!==1)throw Error('nonconstant group');for(let mask=1;mask<1<<G.length;mask++){const vv=G.filter((_,i)=>mask>>i&1),w=vv.length,df=vv.flatMap((v,i)=>vv.slice(0,i).map(u=>Q(v.x-u.x,v.y-u.y))),f=Array(5).fill(0);for(const p of vv)for(const j of p.v)f[j]++;const rr=(L*den)**2;const typ=w===3&&df.every(d=>d===rr)?'T':w===4&&df.every(d=>d===rr||d===3*rr)&&df.filter(d=>d===rr).length===5?'R':null;for(const k of [String(w),...(typ?[typ]:[])]){out[k]??=Array(5).fill(0);out[k]=out[k].map((a,i)=>Math.max(a,f[i]));}}}return {num:pts.length,out};}
+export {chart,L,Q,gcd,ca,norm,sub,add,checked};
+if(process.argv[1]&&import.meta.url===(await import("node:url")).pathToFileURL(process.argv[1]).href){
 const poses=[];examine(rhombus,5,p=>poses.push(p));const totals={genericCharts:0,exceptionalChartValues:0,specialCharts:0,degreeOneExceptions:{},genericPins:{},exceptionalPins:{}};for(const p of poses){
  if(p.rows.length===2){totals.specialCharts++;continue;}
  const r=chart(p);totals.genericCharts++;
@@ -27,3 +29,4 @@ const poses=[];examine(rhombus,5,p=>poses.push(p));const totals={genericCharts:0
   const ok=[0,1,2,3,4].filter(j=>out.T[j]<=1&&out.R[j]<=1&&out[1][j]<=1&&Object.entries(out).filter(([k])=>+k>=2).every(([,freq])=>freq[j]<=2));
   if(!ok.length)throw Error("no common thin colour");
  }}if(totals.genericCharts!==72||totals.specialCharts!==48||totals.exceptionalChartValues!==48)throw Error("missing charts");console.log(JSON.stringify(totals));
+}
