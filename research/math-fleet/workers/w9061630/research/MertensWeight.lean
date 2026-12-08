@@ -1,7 +1,7 @@
 /-
 Copyright (c) the PrimeNumberTheoremAnd contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Adapted from PrimeNumberTheoremAnd/Mertens.lean at 55270df807213fc3584523d09e0311d7dc073ff5.
+Adapted from PrimeNumberTheoremAnd/IEANTN/Mertens.lean at 55270df807213fc3584523d09e0311d7dc073ff5.
 -/
 import Mathlib
 
