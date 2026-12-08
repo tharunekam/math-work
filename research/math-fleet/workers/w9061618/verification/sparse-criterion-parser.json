@@ -1,0 +1,49 @@
+{
+  "base": "da2dd24efc8e09bee941c355ba291320407c7f44",
+  "reduction": {
+    "file": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+    "type": "reduction",
+    "problem": "Erdos39.erdos_39.R3.H2.R1",
+    "hypotheses": [
+      "∀ f : ℕ → ℕ → Bool, ∃ a : ℕ → Bool, ∀ width cutoff : ℕ,\n    ∃ m : ℕ, cutoff ≤ m ∧ ∀ j : ℕ, j < width → f m j = a j",
+      "∃ d : ℕ → ℕ, (∀ k : ℕ, ∃ J : ℕ, ∀ j : ℕ, J ≤ j → k ≤ d j) ∧\n    ∀ m : ℕ, ∃ S : Finset ℕ, S ⊆ Finset.Icc 1 m ∧ IsSidon (S : Set ℕ) ∧\n      ∀ j : ℕ, 2^(j*j) ≤ m → 2 < d j →\n        (2^(j*j))^(d j-2) ≤ (Set.Icc 1 (2^(j*j)) ∩ (S : Set ℕ)).ncard^(2*d j)"
+    ],
+    "module": "OMAReductions.R_Erdos39_erdos_39_R3_H2_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_Erdos39_erdos_39_R3_H2_R1.main",
+    "imports": "OMAReductions.R_Erdos39_erdos_39_R3",
+    "errors": [],
+    "target": "OMA.R_Erdos39_erdos_39_R3.H2",
+    "prerequisite": "reductions/Erdos39.erdos_39.R3.lean",
+    "needsReduction": "Erdos39.erdos_39.R3"
+  },
+  "proof": {
+    "file": "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+    "type": "step",
+    "problem": "Erdos39.erdos_39.R3.H2.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos39_erdos_39_R3_H2_R1",
+    "errors": [],
+    "target": "OMA.R_Erdos39_erdos_39_R3_H2_R1.H1",
+    "prerequisite": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+    "needsReduction": "Erdos39.erdos_39.R3.H2.R1"
+  },
+  "draft_files": [
+    "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+    "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean"
+  ],
+  "reduction_sha256": "b226aa88a124dde7736741ae16a1fd3c4b64d8d5099146f18a0d1b2898192259",
+  "proof_sha256": "1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2",
+  "status": "PARSER_ACCEPTED_STOCK_PENDING",
+  "related_upstream": [
+    "Erdos39.erdos_39.R1 uses compactness and a real counting envelope",
+    "Erdos39.erdos_39.R2 uses dyadic blocks and compactness",
+    "Erdos329.erdos_329.variants.lower_bound and kruckeberg_1961 already establish related cofinal square-root density, separately from eventual growth."
+  ],
+  "new_content": "One prescribed exponent per square-power checkpoint on each finite horizon. Only that one inequality per grid point is necessary and sufficient. Pure Lean forward and converse are verified in research/SparseSidonCriterion.lean. Publish at most one version at the shared target path; the original stock-clean branch remains under test."
+}
