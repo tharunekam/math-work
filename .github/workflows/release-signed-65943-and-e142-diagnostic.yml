@@ -1,0 +1,96 @@
+name: Authenticate A330073 signed receipt 65943 and isolate the E142 kernel diagnostics
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/release-signed-65943-and-e142-diagnostic.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: macos-15-intel
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5ef907239e9e5b6c8381c1a3ffc75d9b2441114f
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-a330073-replacement/signed-65943/verify.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/Reflection.lean
+      - name: Reconcile the signed ledger, accepted file hash, public envelope and SSH signer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I verification/oma-publication/evidence/20261208-a330073-replacement/signed-65943/verify.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a330073-authenticated-signed-65943
+          path: signed-65943/
+          if-no-files-found: warn
+      - name: Recover the first full compiler errors of both E142 implementations
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, io, json, os, pathlib, re, urllib.request, zipfile
+          req=urllib.request.Request("https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16189169143/zip",headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+          with urllib.request.urlopen(req,timeout=80) as r: data=r.read()
+          assert hashlib.sha256(data).hexdigest()=="817649dd320c0f1a7190692cd9745189785c6e01050b70d01b59d3c0d1a2813c"
+          out=pathlib.Path("first-errors");out.mkdir()
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              for path in z.namelist():
+                  if not path.endswith("/compiler.log"): continue
+                  source=z.read(path.replace("compiler.log","Paired.lean")).decode().splitlines()
+                  raw=z.read(path);log=raw.decode().splitlines()
+                  first=[i for i,s in enumerate(log) if re.search(r'Paired\.lean:\d+:\d+: (?:error|warning):',s)]
+                  seen=set()
+                  for i in first:
+                      m=re.search(r'Paired\.lean:(\d+):(\d+): (?:error|warning): (.*)',log[i]); index=int(m[1])-1
+                      if m[3] in seen: continue
+                      seen.add(m[3]);print(path,log[i]);print("SOURCE",index+1,source[index][:220])
+                      for line in log[i+1:i+9]: print(line[:330])
+                  (out/(path.split("/")[-2]+".log")).write_bytes(raw)
+          PY
+      - name: Get the digest-pinned official x86_64 Lean 4.33.1 release
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 3 --output "$archive" 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst'
+          test "$(stat -f %z "$archive")" = '559073951'
+          echo "93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf  $archive" | shasum -a 256 -c -
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          zstd -dq -c "$archive" | tar -x -f - -C "$RUNNER_TEMP"
+      - name: Stock-check the five general finite reflection and support-transfer theorems
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          mkdir -p reflection
+          cp verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/punctured-interval/whole-board/hereditary/entropy/pivot-hints/mask-matching/orientation/Reflection.lean reflection/
+          cd reflection
+          compiler="$RUNNER_TEMP/lean-4.33.1-darwin/bin/lean"
+          "$compiler" --version | tee version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 version.txt
+          set +e
+          "$compiler" -o Reflection.olean Reflection.lean >kernel.log 2>&1
+          code=$?
+          set -e
+          echo "$code" >exit.txt
+          cat kernel.log
+          test "$code" -eq 0
+          test "$(grep -c "^'OMA.Erdos142P23Suffix" kernel.log)" = 5
+          if grep -F sorryAx kernel.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e142-kernel-first-errors-and-five-reflection-theorems
+          path: |
+            first-errors/
+            reflection/*.log
+            reflection/*.lean
+            reflection/*.txt
+          if-no-files-found: warn
