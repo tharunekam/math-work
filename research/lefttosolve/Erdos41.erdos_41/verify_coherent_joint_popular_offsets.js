@@ -164,3 +164,48 @@ function verifyCoherentJointOffsets(){
  return out;
 }
 console.log(JSON.stringify(verifyCoherentJointOffsets()));
+
+// Additional planted positive spacing-loss tests with exact integer B3 rows.
+function plantedSpacingReplay(){
+ const out={genuine_triples:0,planted_trials:0,offending_pairs:0,accepted_positive_deletions:0,surviving_main_common_offsets:0,rejected_main_common_offsets:0};
+ const ok=(x,m)=>{if(!x)throw Error(m)};
+ const B=128n;
+ function block(start,t){
+  const P=Array.from({length:16},(_,i)=>B**BigInt(start+i+1)),[e1,e2,e3,e4,e5,e6]=P,L=P[14],H=P[15];
+  const a=H+e1,b=L+e2,c=H+e3,d=a+b-c-t,e=H+e4,f=L+e5,g=H+e6,h=t-e+f+g;
+  const low=[b,d,L+P[6],L+P[7],f,h,L+P[8],L+P[9]],high=[a,c,H+P[10],H+P[11],e,g,H+P[12],H+P[13]];
+  const selected=[];
+  for(let cl=0;cl<2;cl++)for(let x=0;x<2;x++)for(let y=0;y<2;y++)for(let u=0;u<2;u++){
+   let v=y^(x&u),i=cl*4+x*2+y,j=cl*4+u*2+v;
+   selected.push({cl,i,j,z:cl===0?low[i]+high[j]:high[j]-low[i]});
+  }
+  ok(new Set([...low,...high]).size===16,"distinct planted sites");
+  ok(selected.filter(x=>x.cl===0&&x.i===0&&x.j===0)[0].z-selected.filter(x=>x.cl===0&&x.i===1&&x.j===1)[0].z===t,"U planted");
+  ok(selected.filter(x=>x.cl===1&&x.i===4&&x.j===4)[0].z-selected.filter(x=>x.cl===1&&x.i===5&&x.j===5)[0].z===t,"V planted");
+  return{sites:[...low,...high],selected};
+ }
+ function genuine(A){
+  let s=new Set();
+  for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++)for(let k=j;k<A.length;k++){
+   const z=A[i]+A[j]+A[k];ok(!s.has(z),"planted spacing row genuine B3");s.add(z);out.genuine_triples++;
+  }
+ }
+ // Both close planted comparisons are deleted, with spacing quota still accepted.
+ {
+  let A=block(0,1n);genuine(A.sites);let bad=new Set(),count=0;
+  for(let i=0;i<A.selected.length;i++)for(let j=i+1;j<A.selected.length;j++){let a=A.selected[i],b=A.selected[j],d=a.z>b.z?a.z-b.z:b.z-a.z;if(d<=1n){bad.add(a);bad.add(b);count++}}
+  ok(count===2&&bad.size===4,"exact two planted close comparisons");
+  ok(A.selected.filter(x=>x.cl===0&&!bad.has(x)).length===6&&A.selected.filter(x=>x.cl===1&&!bad.has(x)).length===6,"positive-deletion quota");
+  out.planted_trials++;out.offending_pairs+=count;out.accepted_positive_deletions++;out.rejected_main_common_offsets++;
+ }
+ // A compatible main witness at t=13 survives two actual auxiliary offences.
+ {
+  let A=block(0,13n),C=block(16,1n);genuine([...A.sites,...C.sites]);let all=[...A.selected,...C.selected],bad=new Set(),count=0;
+  for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){let a=all[i],b=all[j],d=a.z>b.z?a.z-b.z:b.z-a.z;if(d<=1n){bad.add(a);bad.add(b);count++}}
+  ok(count===2&&bad.size===4&&A.selected.every(e=>!bad.has(e)),"surviving compatible main and positive auxiliary loss");
+  for(let c=0;c<2;c++)ok(C.selected.filter(e=>e.cl===c&&!bad.has(e)).length===6,"aux retained quota");
+  out.planted_trials++;out.offending_pairs+=count;out.accepted_positive_deletions++;out.surviving_main_common_offsets++;
+ }
+ return out;
+}
+console.log(JSON.stringify(plantedSpacingReplay()));
