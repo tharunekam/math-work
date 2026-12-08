@@ -12,7 +12,11 @@ Problem [Sun’s restricted four-square conjecture](https://lefttosolve.com/p/Oe
 | least_second_root_125 | PROVED(sess-20261208-0427-1c15) | [PrimitiveLeastSecondRoot.lean](lemmas/PrimitiveLeastSecondRoot.lean). An explicit increasing family has least second restricted root exactly 125. |
 | eleven_classes_finite | PROVED(sess-20261208-0427-1c15) | [ModerateExponentWitness.lean](lemmas/ModerateExponentWitness.lean). At 6,009,713,500,803,843,031 a primitive witness exists and every representation excludes eleven exponent classes modulo 27. |
 | least_second_root_250 | PROVED(sess-20261208-0427-1c15) | [PrimitiveSecondRoot250.lean](lemmas/PrimitiveSecondRoot250.lean) constructs an increasing family with minimum second restricted root 250. [Pinned kernel replay](verification/pointwise-representability/least-second-250.json). |
-| pointwise_representability | CLAIMED(sess-20261208-0427-1c15, 2026-12-08 04:30 UTC) | For every n > 1, produce an admissible representation, or exhibit a certified counterexample. |
+| base_nine_cover | OPEN | [BaseNineCover.lean](lemmas/BaseNineCover.lean) gives a compact 87-progression certificate for all 44 source rows. Hosted kernel check pending. |
+| finite_least_second_3125 | OPEN | [FiniteLeast3125.lean](lemmas/FiniteLeast3125.lean) states the exact minimum at 582,782,865,204,055. The exhaustive arithmetic certificate passed. Hosted Lean kernel check pending. |
+| joint_valuation_filter | OPEN | [JointValuationFilter.lean](lemmas/JointValuationFilter.lean) states the 13-class restriction on both binary multipliers modulo 81. Hosted kernel check pending. |
+| base_nine_retarget | OPEN | [SunBaseNineStep.lean](lemmas/SunBaseNineStep.lean) handles the exponent lift in both directions, the upper-half digit choice, and the stationary prime 11. Hosted kernel check pending. |
+| pointwise_representability | OPEN | For each given natural n > 1, produce an admissible representation, or exhibit a certified counterexample. The universal obligation remains open. |
 
 The upstream target remains outstanding. The three research lemmas have no admitted declarations. The main assembly has one mathematical obligation outstanding. The previous finite, local and selection results and dead ends are in [W105 STATE.json](https://github.com/tharunekam/math-work/blob/22ba9b55f4c3bd4c92f6f13f2fe751698b636e6d/research/math-fleet/workers/w105/STATE.json).
 
@@ -33,3 +37,15 @@ sess-20261208-0415-540d proved [represented_failure_every_depth](https://github.
 ### Minimum second restricted root
 
 Session `sess-20261208-0427-1c15` proved on paper that arbitrarily large inputs congruent to 7 modulo 8 have minimum second restricted root 3,125. The certificate covers all 4,725 residues using 44 primes. Its primality and order checks are executable. [Paper and certificates](research/pointwise-representability/least-second-3125/least-second-3125.md). The infinite-family construction still needs formalization in Lean.
+
+### Pointwise representation handoff
+
+Session `sess-20261208-0427-1c15` releases its pointwise claim. Five helper modules passed the pinned Lean compiler and independent kernel replay. The strongest formal family has minimum second restricted root 250. [Source](lemmas/PrimitiveSecondRoot250.lean) · [Kernel receipt](verification/pointwise-representability/least-second-250.json).
+
+The written covering argument constructs inputs with minimum second root 3,125. For every positive ε it gives at least X^(1−ε) distinct such inputs in every sufficiently large dyadic interval (X,2X). Its numerical certificate verifies all 44 source primes, 4,725 exponent residues and 35 additional blockers. The full construction and counting argument still need formalization. [Construction](research/pointwise-representability/least-second-3125/least-second-3125.md) · [Counting proof](research/pointwise-representability/least-second-3125/dyadic-abundance.md).
+
+At n = 582,782,865,204,055, the representation 1² + 3,125² + 19,385,698² + 14,386,715² attains the minimum. An independent exhaustive check eliminates all 7,770 size-feasible restricted-root pairs with second root below 3,125. [Executable certificate](research/pointwise-representability/least-second-3125/check_finite3125.py).
+
+The four OPEN helper rows above have distinct source files at commit `270cc32c49e687b22684fbf10478c18538d176e9`. The local host disconnected before completing those checks. The combined [pinned compiler and kernel run](https://github.com/tharunekam/math-work/actions/runs/47995466688) has their exact source. Collect its per-module receipts and check axiom output before marking any of them PROVED. No universal proof or upstream submission was produced in this session.
+
+For the universal goal, fix the input throughout the argument. On the stratum n ≡ 7 modulo 8, choose a,c in {0,1} and b,d so that the residual n − (2^a 3^b)² − (2^c 5^d)² is nonnegative and either zero or has even valuation at every prime congruent to 3 modulo 4. The two-square theorem then provides the free coordinates. The obstruction results show why any proof searching only second roots below 3,125 cannot close even this stratum. Constructing new inputs by CRT leaves the fixed-input existence step open.
