@@ -217,8 +217,83 @@ private theorem axis_collapse {r s t u : ℝ} (rs : r+s = 1) (height : t+u = 1)
   rcases ht with ht|ht <;> rw [half] at ht <;> linarith
 
 
+/-- Two triples in the upper half-plane, with the lower triple reflected through the origin.
+    Three distinct matched cross-distances cannot all be diameter distances. -/
+theorem no_three_oriented {r s : ℝ} {u v : Fin 3 → Point}
+    (ui : Function.Injective u) (vi : Function.Injective v)
+    (uy : ∀ i, 0 < (u i).2) (vy : ∀ i, 0 < (v i).2)
+    (pu : ∀ i, Palette r s (u i)) (pv : ∀ i, Palette r s (v i))
+    (edge : ∀ i, sumSq (u i) (v i) = 1) (cap : ∀ i j, sumSq (u i) (v j) ≤ 1) : False := by
+  have uc := column_injective ui uy vy pu edge cap
+  have vc := column_injective vi vy uy pv
+    (fun i => (sumSq_comm _ _).trans (edge i))
+    (fun i j => (sumSq_comm _ _).le.trans (cap j i))
+  have ucovers : Function.Surjective (fun i => column (u i)) := by
+    first | exact Finite.surjective_of_injective uc | exact Finite.injective_iff_surjective.mp uc
+  have vcovers : Function.Surjective (fun i => column (v i)) := by
+    first | exact Finite.surjective_of_injective vc | exact Finite.injective_iff_surjective.mp vc
+  obtain ⟨a,ha⟩ := ucovers 0
+  obtain ⟨b,hb⟩ := vcovers 0
+  have ax := ne_of_lt ((column_negative (u a)).mp ha)
+  have bx := ne_of_lt ((column_negative (v b)).mp hb)
+  have common := off_column_unique (pu a) (pv b) (uy a) (vy b) ax bx (ha.trans hb.symm)
+  have upper : 4*((r+s)/2-1/4) ≤ 1 := by
+    have d := cap a b
+    rw [← common] at d
+    have n := (off_axis (pu a) ax).2
+    unfold normSq at n
+    unfold sumSq at d
+    nlinarith
+  obtain ⟨i,hi⟩ := ucovers 1
+  obtain ⟨j,hj⟩ := vcovers 1
+  have ix := (column_axis (u i)).mp hi
+  have jx := (column_axis (v j)).mp hj
+  have uoff : ∀ k, k ≠ i → (u k).1 ≠ 0 := fun k ne hz =>
+    ne (uc (((column_axis (u k)).mpr hz).trans hi.symm))
+  have voff : ∀ k, k ≠ j → (v k).1 ≠ 0 := fun k ne hz =>
+    ne (vc (((column_axis (v k)).mpr hz).trans hj.symm))
+  obtain ⟨k,ki,kj⟩ := spare i j
+  have lower : 1 ≤ 4*((r+s)/2-1/4) := by
+    have p := (off_axis (pu k) (uoff k ki)).2
+    have q := (off_axis (pv k) (voff k kj)).2
+    have d := edge k
+    unfold normSq at p q
+    unfold sumSq at d
+    nlinarith [sq_nonneg ((u k).1-(v k).1),sq_nonneg ((u k).2-(v k).2)]
+  have radius : (r+s)/2-1/4 = 1/4 := by linarith
+  have rs : r+s = 1 := by linarith
+  have ij : i = j := by
+    by_contra ne
+    have viNorm := ((off_axis (pv i) (voff i ne)).2).trans radius
+    have ujNorm := ((off_axis (pu j) (uoff j (Ne.symm ne))).2).trans radius
+    have high := axis_high ix (uy i) (voff i ne) viNorm (edge i)
+    have high' := axis_high jx (vy j) (uoff j (Ne.symm ne)) ujNorm
+      ((sumSq_comm _ _).trans (edge j))
+    have far := sq_strict (show (0:ℝ) ≤ 1 by norm_num)
+      (show (1:ℝ) < (u i).2 + (v j).2 by linarith)
+    have d := cap i j
+    unfold sumSq at d
+    rw [ix,jx] at d
+    nlinarith
+  subst j
+  have d := edge i
+  unfold sumSq at d
+  rw [ix,jx] at d
+  have heights : ((u i).2+(v i).2)^2 = (1:ℝ)^2 := by nlinarith
+  have height : (u i).2+(v i).2 = 1 := by
+    rcases sq_equal heights with h|h
+    · exact h
+    · linarith [uy i,vy i]
+  have equal := axis_collapse rs height (axis_radius (pu i) ix) (axis_radius (pv i) jx)
+  have zero := (off_axis (pu a) ax).1
+  rw [equal] at zero
+  apply ax
+  simpa using zero
+
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
+#print axioms no_three_oriented
 
 end Erdos132.TwoRadiusDiameterObservers
