@@ -1,0 +1,1 @@
+Branch by the smallest unfixed physical lag and each available label. The original four-block prices and integer assignment duals are evaluated on every accepted low-energy leaf. Run `node run.js a b depth fixedJSON`, where the required initial assignments are f(a)=1 and f(b)=2.

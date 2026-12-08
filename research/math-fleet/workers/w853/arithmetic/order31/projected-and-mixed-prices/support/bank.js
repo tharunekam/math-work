@@ -1,0 +1,2 @@
+'use strict';
+module.exports=function bank(st,fast,refs){return refs.map(w=>{const old=st.get('energy-dual-check').prices(w.profile,w.weights),z=fast.get('energy-dual-check').prices(w.profile,w.weights);if(old.base!==z.base||old.cost.some((r,i)=>r.some((c,j)=>c!==z.cost[i][j])))throw Error('matrix disagreement');const base=Number(z.base),cost=z.cost.map(r=>r.map(Number)),mus=w.mus.map(Number);if(!Number.isSafeInteger(base)||cost.some(r=>r.some(c=>!Number.isSafeInteger(c)))||mus.some(m=>!Number.isSafeInteger(m)||m<0))throw Error('noninteger');return{base,cost,mus};});};

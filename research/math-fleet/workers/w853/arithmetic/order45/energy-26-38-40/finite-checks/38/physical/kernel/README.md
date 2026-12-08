@@ -1,0 +1,1 @@
+For odd n=45 the reflected 23 site indices have multiplicities 2,...,2,1. Fuse the exact Taylor site prices with the unconditional physical box at matching energy, squared scale cap and endpoints. All assignment objectives run on the true n45 exact-energy graph. The complete reflected denominator is 45*10^6.\n

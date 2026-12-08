@@ -1,0 +1,1 @@
+'use strict';const x=require('./engine/run'),B=require('./bank')(x.st,x.fast,require('./donors/bank.json')),F=JSON.parse(process.argv[2]),n=Number(process.argv[3]);const p=require('./sweep')(B,x.as,F,n),r=require('./audit')(B,p);console.log(JSON.stringify({p,r}));

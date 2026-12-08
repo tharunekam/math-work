@@ -1,0 +1,3 @@
+'use strict';
+function apply(raw,fast){const key='kernel/inputs/prior/graph-sources-and-inputs.json',all=JSON.parse(raw[key]),name=Object.keys(all).find(k=>k.endsWith('/four-block-certificate.js'));const negative='if(loss[0]>=loss[1]||nums.some(v=>v<0n))return {status:"outside comparison"};',insert='for(let d=0;d<n;d++){contributions[d]=[nums[d],totalDen];}';if(fast.split(negative).length!==2||fast.split(insert).length!==2)throw Error('binding');all[name]=fast.replace(negative,'').replace(insert,insert+'\n  if(loss[0]>=loss[1]||contributions.some(x=>x[0]<0n))return {status:"outside comparison"};');return {...raw,[key]:JSON.stringify(all)};}
+module.exports={apply};
