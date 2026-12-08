@@ -26,6 +26,8 @@ HERE=Path(__file__).resolve().parent
 TARGET=Fraction(4196191,4194304)
 
 def find_file(repo,name):
+    canonical=repo/'lemmas'/name
+    if canonical.is_file():return canonical
     matches=sorted((repo/'verification/erdos1052').rglob(name))
     if not matches:raise FileNotFoundError(name)
     contents={sha256(f.read_bytes()).hexdigest() for f in matches}

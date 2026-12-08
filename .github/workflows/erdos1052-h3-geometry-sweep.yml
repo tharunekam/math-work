@@ -1,0 +1,127 @@
+name: Kernel-check Erdos 1052 finite prime-covering geometry
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths: [verification/erdos1052/witeg-forest/prime-cover/geometry-sweep.json]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Smoke bases or the full 922-base manifest
+        type: choice
+        options: [smoke, full]
+        default: smoke
+      arithmetic_run:
+        description: Successful arithmetic run ID whose trace should be reused (optional)
+        required: false
+      catalog_run:
+        description: Require completion of this catalog run before starting (optional)
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      scope: ${{ steps.plan.outputs.scope }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052
+      - name: Bind the run to the checked archive and manifest
+        id: plan
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUESTED_SCOPE: ${{ inputs.scope }}
+          ARITHMETIC_RUN: ${{ inputs.arithmetic_run }}
+          CATALOG_RUN: ${{ inputs.catalog_run }}
+        run: |
+          set -euo pipefail
+          area=verification/erdos1052/witeg-forest
+          scripts="$area/prime-cover"
+          prereq=$scripts/geometry-sweep.json
+          scope="${REQUESTED_SCOPE:-$(jq -r .scope "$prereq")}"
+          arith="${ARITHMETIC_RUN:-$(jq -r .arithmetic_run "$prereq")}"
+          catalog="${CATALOG_RUN:-$(jq -r .catalog_run "$prereq")}"
+          mkdir inputs
+          for run_id in "$catalog" "$arith"; do
+            if [[ -n "$run_id" ]]; then
+              [[ "$run_id" =~ ^[0-9]+$ ]]
+              verdict=$(gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --json conclusion,status --jq '[.status,.conclusion]|join(":")')
+              [[ "$verdict" == "completed:success" ]]
+            fi
+          done
+          if [[ -n "$arith" ]]; then
+            arith_sha=$(gh run view "$arith" --repo "$GITHUB_REPOSITORY" --json headSha --jq .headSha)
+            gh run download "$arith" --repo "$GITHUB_REPOSITORY" --name "h3-prune-trace-$arith_sha" --dir inputs
+          else
+            curl --fail --location --retry 3 --output "$RUNNER_TEMP/even_abundance.py" https://raw.githubusercontent.com/witeg4/open-math-agents/034fdec6eba2c93598a0d676314e1681242430b4/research/erdos1052-cross-suppliers/even_abundance.py
+            echo "2110105f5bd663dea4e567cfc813dbc956aa6e840a3049e039239e72b6100fc3  $RUNNER_TEMP/even_abundance.py" | sha256sum -c -
+            material=verification/erdos1052/witeg-six-holes
+            python3 "$material/generate_prune.py" "$RUNNER_TEMP/even_abundance.py" "$material/replay.json" --archive inputs/row-arithmetic.jsonl.gz --workers 2
+          fi
+          actual=$(gzip -cd inputs/row-arithmetic.jsonl.gz | sha256sum | cut -d ' ' -f 1)
+          [[ "$actual" == 1d7785416d9fe38f65d27128f885800e5e8cd57d014149a67886f914f3acef76 ]]
+          python3 "$scripts/geometry_sweep.py" plan --manifest "$area/922-rows/arithmetic-state-joins.json" --scope "$scope" >inputs/geometry-plan.json
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -c .matrix inputs/geometry-plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-geometry-input-${{ github.sha }}
+          path: |
+            inputs/geometry-plan.json
+            inputs/row-arithmetic.jsonl.gz
+          overwrite: true
+          if-no-files-found: error
+  smoke:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [smoke-5849, smoke-7873]
+    uses: ./.github/workflows/erdos1052-h3-geometry-worker.yml
+    with:
+      slot: ${{ matrix.slot }}
+      scope: ${{ needs.prepare.outputs.scope }}
+  remaining:
+    if: needs.prepare.outputs.scope == 'full'
+    needs: [prepare, smoke]
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        slot: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    uses: ./.github/workflows/erdos1052-h3-geometry-worker.yml
+    with:
+      slot: ${{ format('{0}', matrix.slot) }}
+      scope: full
+  reconcile:
+    if: always() && needs.prepare.result == 'success' && needs.smoke.result == 'success' && (needs.remaining.result == 'success' || (needs.prepare.outputs.scope == 'smoke' && needs.remaining.result == 'skipped'))
+    needs: [prepare, smoke, remaining]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/witeg-forest
+      - name: Require the exact checked base set and edge counts
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GEOMETRY_SCOPE: ${{ needs.prepare.outputs.scope }}
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern "h3-geometry-kernel-$GITHUB_SHA-*" --dir parts
+          area=verification/erdos1052/witeg-forest
+          python3 "$area/prime-cover/geometry_sweep.py" summary --scope "$GEOMETRY_SCOPE" --manifest "$area/922-rows/arithmetic-state-joins.json" --parts parts --out summary/geometry.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: h3-geometry-complete-${{ github.sha }}
+          path: summary/
+          overwrite: true
+          if-no-files-found: error
