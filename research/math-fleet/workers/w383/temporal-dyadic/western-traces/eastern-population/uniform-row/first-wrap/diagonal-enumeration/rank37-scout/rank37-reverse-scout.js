@@ -62,8 +62,12 @@ function sample(env,state,from,t) {
   return {time:t,a:a.toString(16),b:b.toString(16),white:low(a),returnWidth:low(a|((b^1n)<<1n))}
 }
 function screen(samples,r) {
-  const p=2**r, width=samples.find(x=>x.time===p).returnWidth
-  if(width>=44)throw Error('return width reaches truncation')
+  const p=2**r, atReturn=samples.find(x=>x.time===p), width=atReturn.returnWidth
+  if(width===44) {
+    // The stored A indices are 0..43. The other disjunct at index 44
+    // is B_43, which is still represented. Its one is an exact witness.
+    if(!(BigInt('0x'+atReturn.b)&(1n<<43n)))throw Error('return escapes the 44-pair representation');
+  } else if(width>44)throw Error('malformed truncated width')
   const values=[]
   for(const z of samples) {
     if(z.time>=p||z.white<width)continue
