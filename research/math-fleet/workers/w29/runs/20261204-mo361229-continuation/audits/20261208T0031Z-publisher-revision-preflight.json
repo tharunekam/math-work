@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "observed_run_utc": "2026-12-08T00:31:18Z",
+  "purpose": "Revalidate publisher implementation drift and exact canonical family before dependent signed releases; not a new compiler run or signed submission.",
+  "worker_head": "3e68cb903cb46006d0d01324818a25e10415a649",
+  "owner": {
+    "generation": 11,
+    "run_id": "w29-signed-resume-dec07-2232",
+    "expires_at": "2026-12-08T02:01:18Z",
+    "registry_revision": 4545
+  },
+  "canonical": {
+    "commit": "2e00619fb80593e06039a766a3bf5bf95bf4e74d",
+    "statement_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef",
+    "landed": [
+      {
+        "path": "reductions/mo-361229.R1.lean",
+        "blob": "1076c1f64ae39fd3b80a5a03865465e818357253"
+      },
+      {
+        "path": "proofs/mo-361229.R1.H1.lean",
+        "blob": "07a0bb11bfc8b422d0c4af6fc813245718b260ab"
+      }
+    ],
+    "absent_http_404": [
+      "proofs/mo-361229.R1.H2.R1.H1.lean",
+      "proofs/mo-361229.R1.H2.R1.H2.lean",
+      "proofs/mo-361229.R1.H2.R1.H3.lean",
+      "proofs/mo-361229.R1.H3.R1.H2.lean",
+      "reductions/mo-361229.R1.H2.R1.lean",
+      "reductions/mo-361229.R1.H3.R1.lean",
+      "reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+      "proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean",
+      "proofs/mo-361229.R1.H3.R1.H1.R1.H3.lean",
+      "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+      "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H1.lean",
+      "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean",
+      "proofs/mo-361229.lean"
+    ]
+  },
+  "publisher": {
+    "previous_site_batch_blob": "cb291e2ad697c0956fa3eb3adc12370c35b1fc5e",
+    "current_site_batch_blob": "171f1c371aa55c9cd249b88e68cf70e4a8e0cc46",
+    "current_batch_lib_blob": "31ca9db73c5c3294bd863d5b5fa10c1053127dc8",
+    "current_verdict_one_blob": "5cbc7896780605eb19eb0a96fb6d5d316ecae673",
+    "observations": [
+      {
+        "lines": "1259-1285",
+        "finding": "Same-submission proof/prerequisite exception remains, with rejection of premature proofs from distinct submissions. Old implementation has corresponding logic at 1066-1070."
+      },
+      {
+        "lines": "1502-1560",
+        "finding": "New priority pass may first check files requiring local/alone checks and their prerequisite chains; an all pass follows. This is not a general guarantee of topological ordering across reductions of equal kind."
+      },
+      {
+        "lines": "1561-1637",
+        "finding": "Each kind's todo is checked on a single TIP and accepted files are installed only after the kind's checks. Old implementation at 1301-1367 uses the same core phase barrier. Keep separate wave-three and wave-four reduction releases."
+      },
+      {
+        "lines": "1665-1687",
+        "finding": "Landing rechecks changed paths and remote prerequisite contexts against live main, including environment mismatch and prerequisites reaching main after claim began. A stale archive is not a fresh canonical-parent verification."
+      },
+      {
+        "lines": "37,763-785",
+        "finding": "Default 48-hour credit hold is separate from landing, calculated from statement/prerequisite addition; old blob has same default and held_due logic. Do not conflate merge with credited closure."
+      }
+    ],
+    "decision": "Retain 3+3 signed dependency order. Do not submit until exact H3.R1 parent lands; then fresh all-author duplicate check and official proof check on canonical parent. Never use the priority pass as a way to bypass the dependency or filing-order gate."
+  },
+  "wave_two": {
+    "pr": 221207,
+    "state": "open",
+    "merged": false,
+    "mergeability": "unknown",
+    "head": "5c059a81d5ff459e38e239e7374450945d1b90f5",
+    "changed_files": 6,
+    "signed_envelope": "df2bf25049e9c7ba2a682fb0",
+    "live_envelope_read": "unavailable",
+    "stock_replay": {
+      "run": 47813939077,
+      "job": 146611171900,
+      "status": "queued"
+    },
+    "review_count": 0,
+    "issue_comments": 0,
+    "review_comments": 0
+  },
+  "historical_prs": [
+    {
+      "number": 177886,
+      "state": "open",
+      "mergeability": "unknown"
+    },
+    {
+      "number": 179310,
+      "state": "open",
+      "mergeability": "unknown"
+    },
+    {
+      "number": 193210,
+      "state": "open",
+      "mergeability": "clean"
+    }
+  ],
+  "scope": "No new Lean verdict, public credit, or upstream merge established. No signed files refiled; no new workflows or modifications to registered proof files."
+}
