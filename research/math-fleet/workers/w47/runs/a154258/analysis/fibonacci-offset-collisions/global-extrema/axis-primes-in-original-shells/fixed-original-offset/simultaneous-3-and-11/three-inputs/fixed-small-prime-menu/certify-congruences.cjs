@@ -1,0 +1,16 @@
+function certifyLocalClass(seed,menu,y,spare){
+ const require=(b,m)=>{if(!b)throw Error(m)},mod=(x,n)=>(x%n+n)%n;
+ function inv(a,n){let u=1n,v=0n,b=n;a=mod(a,n);while(b){let q=a/b;[a,b]=[b,a%b];[u,v]=[v,u-q*v]}require(a===1n,"inverse");return mod(u,n)}
+ const factors=new Map;for(const stage of seed.stages)for(const g of stage.additional){let p=Number(g.q);require(Number.isSafeInteger(p),"field");factors.set(p,{mod:BigInt(p),r:BigInt(g.m),role:"seed"})}
+ const prime=[];for(let n=2;n<=3*y;n++){let ok=true;for(const p of prime){if(p*p>n)break;if(n%p===0){ok=false;break}}if(ok)prime.push(n)}
+ const ds=menu.rows.map(x=>x.d),assigned=new Map,byD=new Map;
+ for(const d of ds){if(d===spare)continue;let row;for(const p of prime){if(p<=y||p>2*y||assigned.has(p)||factors.has(p)||ds.some(e=>e!==d&&(e-d)%p===0))continue;for(let a=1;a<p;a++)if((a*a+d)%p===0){row=[p,a];break}if(row)break}require(row,"assigned "+d);const [p,r]=row;assigned.set(p,d);byD.set(d,p);const P=BigInt(p),R=BigInt(r),wanted=P-BigInt(d),delta=(wanted-R*R)/P;require((wanted-R*R)%P===0n,"root mod q");const lift=R+P*mod(delta*inv(2n*R,P),P);require(mod(lift*lift+BigInt(d),P*P)===P,"valuation");factors.set(p,{mod:P*P,r:lift,role:"assigned"})}
+ for(const p of prime){if(p>2*y)break;if(assigned.has(p))continue;let pp=p;while(pp*p<=2*y)pp*=p;const old=factors.get(p);let r;if(old){r=Number(old.r);require(ds.every(d=>Number(mod(BigInt(r)**2n+BigInt(d),BigInt(p)))!==0),"old overlap")}else{for(let a=1;a<p;a++)if(ds.every(d=>(a*a+d)%p!==0)){r=a;break}require(r!==undefined,"new root "+p)}factors.set(p,{mod:BigInt(pp),r:BigInt(r),role:old?"seed and small":"small"})}
+ function append(a,M,b,N){return[a+M*mod((b-a)*inv(M,N),N),M*N]}
+ let R=0n,T=1n;for(const g of factors.values())[R,T]=append(R,T,g.r,g.mod);
+ let B=R*R%T,Q=T,other=[];for(const ell of prime){if(ell<=2*y||factors.has(ell)||ds.some(d=>d%ell===0))continue;const E=BigInt(ell);[B,Q]=append(B,Q,E,E*E);other.push(ell)}
+ require(B%T===R*R%T,"CRT matched");require(other.length>0,"baseline composite");for(const ell of other){const p=BigInt(ell);require(B%(p*p)===p,"baseline valuation")}
+ const outcomes=[];for(const d of ds){const p0=byD.get(d)??null;let first;for(const p of prime){if(p>2*y)break;if(mod(B+BigInt(d),BigInt(p))===0n){first=p;break}}require((first??null)===p0,"least factor "+d);if(p0){const p=BigInt(p0);require(mod(R*R+BigInt(d),p*p)===p&&mod(B+BigInt(d),p*p)===p,"factor to first power")}outcomes.push([d,p0])}
+ for(let k=1;k<=2*y;k++)require((B-R*R)%BigInt(k)===0n,"all small moduli");
+ return {y,unassigned:spare,small_moduli_tested:2*y,designated_exact_least_factors:outcomes,simultaneous_seed_fields:seed.stages.reduce((s,x)=>s+x.additional.length,0),center_square_modulus_digits:String(T).length,free_center_modulus_digits:String(Q).length,primes_dividing_nonsquare_center_to_first_power:other.length,extra_begin:other[0],extra_end:other.at(-1),crt_root:String(R),crt_shared_modulus:String(T),crt_free_center:String(B),crt_free_modulus:String(Q),exit:0}}
+const fs=require("node:fs");const [seed,menu]=process.argv.slice(2,4).map(p=>JSON.parse(fs.readFileSync(p)));console.log(JSON.stringify(certifyLocalClass(seed,menu,Number(process.argv[4]),process.argv[5]==="all"?null:Number(process.argv[5]))));
