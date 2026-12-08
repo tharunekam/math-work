@@ -21,20 +21,23 @@ def main():
     receipt=parent/"receipt"
     build.mkdir(parents=True,exist_ok=True)
     receipt.mkdir(parents=True,exist_ok=True)
-    names={"DiameterGapStar":"5d8dea9762e6715ac5f71a55e746bdc20ee74bcb"}
+    names={"PlanarGram":"c325bd25c4885c1a89353f405b9630ff71045c8f",
+           "DiameterGapStar":"5d8dea9762e6715ac5f71a55e746bdc20ee74bcb",
+           "DiameterGoldenPhysical":"9103b2b7abe5179a6d0ff92986e71c137fcf2e63"}
     expected={}
     for name,wanted in names.items():
         file=name+".lean"
-        data=git(src,"show","HEAD:./"+file)
+        source_dir=src.parent.parent/"finite" if name=="PlanarGram" else src
+        data=git(source_dir,"show","HEAD:./"+file)
         assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==wanted
         text=data.decode()
         assert not re.search(r"\b(?:sorry|admit|sorryAx|native_decide|axiom|unsafe|implemented_by)\b",text)
         expected[name]=re.findall(r"^#print axioms (\S+)$",text,re.M)
         (build/file).write_bytes(data)
-    assert [len(v) for v in expected.values()]==[6]
+    assert [len(v) for v in expected.values()]==[3,6,5]
     (receipt/"source.txt").write_bytes(git(src,"rev-parse","HEAD"))
     if "--sources-only" in sys.argv:
-        print("Authenticated the six diameter-gap declarations.")
+        print("Authenticated fourteen declarations including the actual PlanarGram path and unique fourth site.")
         return
     revision=git(formal,"rev-parse","HEAD").decode().strip()
     assert revision=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
