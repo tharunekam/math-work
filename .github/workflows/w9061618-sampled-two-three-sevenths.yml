@@ -1,10 +1,13 @@
-name: Verify the seeded two-sevenths and three-sevenths Sidon construction
+name: Verify the seeded Sidon exponent family and its two-sevenths specialization
 on:
   push:
     branches: [research/math-fleet/w9061618]
     paths:
       - .github/workflows/w9061618-sampled-two-three-sevenths.yml
       - research/math-fleet/workers/w9061618/research/SampledSidonScales.lean
+      - research/math-fleet/workers/w9061618/research/SampledSidonExponentParameters.lean
+      - research/math-fleet/workers/w9061618/research/SampledSidonTradeoffFamily.lean
+      - research/math-fleet/workers/w9061618/research/sampled-exponent-family/**
       - research/math-fleet/workers/w9061618/research/SampledSidonTradeoff.lean
       - research/math-fleet/workers/w9061618/research/sampled-two-three-sevenths/**
 permissions:
@@ -67,7 +70,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for suite in sampled-difference-deletion sampled-two-three-sevenths; do
+          for suite in sampled-difference-deletion sampled-two-three-sevenths sampled-exponent-family; do
             node "evidence/$SOURCE/$suite/verify.mjs" | tee "result/$suite.json"
             diff -u "evidence/$SOURCE/$suite/finite-checks.json" "result/$suite.json"
           done
@@ -78,14 +81,14 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           lake build FormalConjecturesForMathlib.Combinatorics.Basic 2>&1 | tee ../result/predicate-build.log
-      - name: Check the immutable eight-module closure and final axiom report
+      - name: Check the ten-module closure and all family and specialization axiom reports
         shell: bash
         run: |
           set -euo pipefail
           root="$PWD"
           mkdir -p stage
-          modules=(GreedyProfile SampledSidonScales SeparatedDifferenceGluing ForbiddenDifferenceDeletion SampledDifferenceDeletion ExponentialBlock PrimeCRTBlock SampledSidonTradeoff)
-          pins=(2159498319ff058393fd1515687322e846fcbbe7 9e929209ea30ee3ee7dee021b380ae9b83be7382 99906eb76ddad2f44d38895bac1003d888653578 2590eed15ad546e91918c8c0a3eee4fea2c54255 b5199d2e3f2d1b65338ab277bc71ac639d1ace23 c8a6e5ca9b6154f11bcfed5f3a1f78451b3e7c21 368496a4b2f7fffeabb12f447b37c6024efa714b 930003e696bb4b34db5d60d7a6a4be9f7582eab4)
+          modules=(GreedyProfile SampledSidonScales SeparatedDifferenceGluing ForbiddenDifferenceDeletion SampledDifferenceDeletion ExponentialBlock PrimeCRTBlock SampledSidonExponentParameters SampledSidonTradeoffFamily SampledSidonTradeoff)
+          pins=(2159498319ff058393fd1515687322e846fcbbe7 9e929209ea30ee3ee7dee021b380ae9b83be7382 99906eb76ddad2f44d38895bac1003d888653578 2590eed15ad546e91918c8c0a3eee4fea2c54255 b5199d2e3f2d1b65338ab277bc71ac639d1ace23 c8a6e5ca9b6154f11bcfed5f3a1f78451b3e7c21 368496a4b2f7fffeabb12f447b37c6024efa714b 716a447d6190bbdde00572ef34f18933c8c16940 b8d9554046a48a4a7e5bd1430f1df7bbdc82a102 39976cc2b24defd7d4b48a91f9d60c8c70f4c835)
           git -C evidence rev-parse HEAD > result/checked-commit.txt
           for i in "${!modules[@]}"; do
             file="$SOURCE/${modules[$i]}.lean"
@@ -110,16 +113,28 @@ jobs:
             if [[ "$rc" != 0 ]] || grep -F sorryAx "$results/$m.jsonl"; then failed=1; fi
           done
           test "$failed" = 0
-          python3 - "$root/result/SampledSidonTradeoff.jsonl" <<'PY'
-          import json, re, sys
-          names = {"DenseSidon.SampledTradeoff.exists_two_sevenths_and_three_sevenths",
-                   "DenseSidon.SampledTradeoff.seeded_two_sevenths_and_three_sevenths"}
-          reports = [str(json.loads(row).get("data","")) for row in open(sys.argv[1], encoding="utf-8") if row.strip()]
-          for name in sorted(names):
-              match = next((re.search(r"depends on axioms:\s*\[([^\]]+)\]", row) for row in reports if name in row), None)
-              assert match, (name, reports)
-              axioms = {s.strip() for s in match[1].split(",")}
-              assert axioms <= {"propext","Classical.choice","Quot.sound"}, (name, axioms)
+          python3 - "$root/result" <<'PY'
+          import json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          audits = {
+            "SampledDifferenceDeletion": ("DenseSidon.Blocks", [
+              "count_samples_realizing_difference", "prune_forbidden_by_sampling",
+              "prune_forbidden_by_pair_budget", "glue_after_sampling_differences", "glue_square_sample"]),
+            "SampledSidonExponentParameters": ("DenseSidon.SampledFamily.Exponents", [
+              "next_mass_range", "fit_parameter", "regular", "peak"]),
+            "SampledSidonTradeoffFamily": ("DenseSidon.SampledFamily.Construction", [
+              "seeded_sidon_exponent_tradeoff"]),
+            "SampledSidonTradeoff": ("DenseSidon.SampledTradeoff", [
+              "exists_two_sevenths_and_three_sevenths", "seeded_two_sevenths_and_three_sevenths"])
+          }
+          for module, (space, names) in audits.items():
+              rows = [json.loads(r).get("data","") for r in (root/(module+".jsonl")).read_text().splitlines() if r.strip()]
+              for name in names:
+                  fullname = space+"."+name
+                  match = next((re.search(r"depends on axioms:\s*\[([^\]]+)\]", r) for r in rows if fullname in r), None)
+                  assert match, (fullname, rows)
+                  axioms = {x.strip() for x in match[1].split(",")}
+                  assert axioms <= {"propext","Classical.choice","Quot.sound"}, (fullname, axioms)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
