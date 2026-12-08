@@ -701,9 +701,10 @@ theorem getD_map_range (f : Nat → Nat) (N n : Nat) (hn : n < N) :
   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hi]
   simp
 
-theorem valuesBound (v : Nat) (n : Nat) :
-    (v / 2^(112*n)) % 2^112 < 2^1001 := by
-  exact Nat.lt_trans (Nat.mod_lt _ (Nat.two_pow_pos 112)) (by decide)
+theorem valuesBound (v n width upper : Nat) (h : width < upper) :
+    (v / 2^(width*n)) % 2^width < 2^upper := by
+  exact Nat.lt_trans (Nat.mod_lt _ (Nat.two_pow_pos width))
+    (Nat.pow_lt_pow_right (by decide : 1 < 2) h)
 
 private theorem digit_packedValues (f : Nat → Nat) (bound : ∀ i, f i < 2^1001)
     (n : Nat) (hn : n ≤ 1000) : digit 1001 (packedValues f) n = f n := by
@@ -721,11 +722,11 @@ theorem counts_correct (n : Nat) (_hn : 1 < n) (hn : n ≤ 1000) :
   · have hp : OMA.S_oeis_a239207.pt n = digit 1001 (computedP 1001 1000) n :=
       partitionCount_eq_fast 1001 1000 n (by decide) hn
     rw [ordinary_match] at hp
-    exact hp.trans (digit_packedValues pValue (fun i => valuesBound _ i) n hn)
+    exact hp.trans (digit_packedValues pValue (fun i => valuesBound _ i 112 1001 (by decide)) n hn)
   · have hq : OMA.S_oeis_a239207.q n = digit 1001 (computedQ 1001 1000) n :=
       strictPartitionCount_eq_packed 1001 1000 n (by decide) hn
     rw [strict_match] at hq
-    exact hq.trans (digit_packedValues qValue (fun i => valuesBound _ i) n hn)
+    exact hq.trans (digit_packedValues qValue (fun i => valuesBound _ i 112 1001 (by decide)) n hn)
 
 end A239207Counts
 
@@ -1924,7 +1925,16 @@ open A239207Counts
 
 
 private def oBlock (b : Nat) := checkBlock ordinaryOK ordinaryCount 64 b
-private def oSplit {b : Nat} := @coverEight ordinaryOK ordinaryCount 8 b (by decide)
+private theorem oSplit {b : Nat} :
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+0) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+1) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+2) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+3) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+4) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+5) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+6) = true →
+    checkBlock ordinaryOK ordinaryCount 8 (8*b+7) = true →
+    oBlock b = true := @coverEight ordinaryOK ordinaryCount 8 b (by decide)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
@@ -2618,7 +2628,16 @@ private def targetOK (n : Nat) : Bool :=
   if n < 2 then true else witnessOK pValue qValue n
 
 private def wBlock (b : Nat) := checkBlock targetOK 1001 8 b
-private def wSplit {b : Nat} := @coverEight targetOK 1001 1 b (by decide)
+private theorem wSplit {b : Nat} :
+    checkBlock targetOK 1001 1 (8*b+0) = true →
+    checkBlock targetOK 1001 1 (8*b+1) = true →
+    checkBlock targetOK 1001 1 (8*b+2) = true →
+    checkBlock targetOK 1001 1 (8*b+3) = true →
+    checkBlock targetOK 1001 1 (8*b+4) = true →
+    checkBlock targetOK 1001 1 (8*b+5) = true →
+    checkBlock targetOK 1001 1 (8*b+6) = true →
+    checkBlock targetOK 1001 1 (8*b+7) = true →
+    wBlock b = true := @coverEight targetOK 1001 1 b (by decide)
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
