@@ -86,18 +86,28 @@ theorem of_six_certificates
     (small11 : ∀ n ∈ ([19, 21, 24, 26, 29, 31, 34, 36, 39, 41, 44, 46, 49, 51, 54, 56, 59, 61, 64, 66] : List ℕ), Excluded n 11)
     (large11 : ∀ n ≥ 68, Excluded n 11) : OMA.R_oeis_a214294_R2.H2 := by
   intro n hn F pack
-  dsimp only
   intro count _ _
   have ha : HoleCount n F + 5 * F.card = n ^ 2 := area pack
   rcases count with h | h | h
   · by_cases bound : n < 30
-    · exact small9 n (nine_small_sides n F.card hn bound (h ▸ ha)) F pack h
+    · change HoleCount n F = 9 at h
+      rw [h] at ha
+      exact small9 n (nine_small_sides n F.card hn bound ha) F pack h
     · exact large9 n (by omega) F pack h
   · by_cases bound : n < 50
-    · exact small10 n (ten_small_sides n F.card hn bound (h ▸ ha)) F pack h
+    · change HoleCount n F = 10 at h
+      rw [h] at ha
+      exact small10 n (ten_small_sides n F.card hn bound ha) F pack h
     · exact large10 n (by omega) F pack h
   · by_cases bound : n < 68
-    · exact small11 n (eleven_small_sides n F.card hn bound (h ▸ ha)) F pack h
+    · change HoleCount n F = 11 at h
+      rw [h] at ha
+      exact small11 n (eleven_small_sides n F.card hn bound ha) F pack h
     · exact large11 n (by omega) F pack h
 
 end PentominoHoleExclusions
+
+#print axioms PentominoHoleExclusions.nine_small_sides
+#print axioms PentominoHoleExclusions.ten_small_sides
+#print axioms PentominoHoleExclusions.eleven_small_sides
+#print axioms PentominoHoleExclusions.of_six_certificates
