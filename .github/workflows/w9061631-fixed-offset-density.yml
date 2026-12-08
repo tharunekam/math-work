@@ -64,7 +64,7 @@ jobs:
             sha256sum "$dir/$module.lean" | tee -a evidence/source.sha256
             cp "$dir/$module.lean" "formal/$module.lean"
           done
-          printf '\n#print axioms Sierpinski.FixedOffsetDensity.bounded_divisors_density_one\n' >> formal/FixedOffsetDensity.lean
+          printf '\n#print axioms Sierpinski.FixedOffsetDensity.bounded_divisors_density_one\n#print axioms Sierpinski.FixedOffsetDensity.opposite19_iff_binary\n' >> formal/FixedOffsetDensity.lean
           cd formal
           lake env bash -c '
             set -euo pipefail
