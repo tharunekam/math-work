@@ -1,0 +1,92 @@
+{
+  "run": 47844048159,
+  "job": 146714964341,
+  "source_commit": "9071479cec208abe2060900d277cd207823576c8",
+  "execution_status": "failed after one successful module",
+  "compiler": "2026-12-07T23:45:50.1250520Z Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "start": {
+    "source_commit": "9071479cec208abe2060900d277cd207823576c8",
+    "compiler": {
+      "argv": [
+        "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+        "--version"
+      ],
+      "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+      "stdout": "Lean (version 4.33.1, x86_64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "exit": 0
+    },
+    "requested_modules": [
+      "AllFiveCodegrees",
+      "MarkedCoreEnvelope"
+    ],
+    "modules_in_plan": 19
+  },
+  "modules": [
+    {
+      "name": "MarkedRelabelling",
+      "source": "FleetHelpers/MarkedRelabelling.lean",
+      "blob": "10fae5cc7d8a6a7ef5f622db6b0746dfa1c2da93",
+      "started": "2026-12-07T23:45:50.650653+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpqx496gsm/FleetHelpers/MarkedRelabelling.olean",
+          "FleetHelpers/MarkedRelabelling.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.MarkedRelabelling.markedEightMaps' depends on axioms: [propext]\n'FleetHelpers.MarkedRelabelling.markedNineMaps' depends on axioms: [propext]\n",
+        "exit": 0
+      },
+      "audit_source": "prelude\nimport FleetHelpers.MarkedRelabelling\n#print axioms FleetHelpers.MarkedRelabelling.markedEightMaps\n#print axioms FleetHelpers.MarkedRelabelling.markedNineMaps\n",
+      "audit": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpqx496gsm/AxiomAudit.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "'FleetHelpers.MarkedRelabelling.markedEightMaps' depends on axioms: [propext]\n'FleetHelpers.MarkedRelabelling.markedNineMaps' depends on axioms: [propext]\n",
+        "exit": 0
+      },
+      "axioms": [
+        "propext"
+      ],
+      "unexpected_axioms": [],
+      "missing_audit_names": [],
+      "finished": "2026-12-07T23:46:01.747215+00:00"
+    },
+    {
+      "name": "MarkedCore",
+      "source": "FleetHelpers/MarkedCore.lean",
+      "blob": "0437f206607354f9bef9e8fb68b6d299fb29b4a7",
+      "started": "2026-12-07T23:46:01.788637+00:00",
+      "compile": {
+        "argv": [
+          "/Users/runner/work/_temp/w67-compiler/lean-4.33.1-darwin/bin/lean",
+          "-j1",
+          "-DElab.async=false",
+          "-o",
+          "/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/tmpqx496gsm/FleetHelpers/MarkedCore.olean",
+          "FleetHelpers/MarkedCore.lean"
+        ],
+        "cwd": "/Users/runner/work/math-work/math-work/research/math-fleet/workers/w67/runs/w67-712-r47483022840",
+        "stdout": "FleetHelpers/MarkedCore.lean:50:51: error(lean.unknownIdentifier): Unknown constant `Nat.one_add`\nFleetHelpers/MarkedCore.lean:52:19: error: Application type mismatch: The argument\n  List.mem_map.mpr (Exists.intro (pickMask p xs) ⟨ih, rfl⟩)\nhas type\n  ?m.71 (pickMask p xs) ∈ List.map ?m.71 (coverChoices xs (pickCount p xs))\nbut is expected to have type\n  x ||| pickMask p xs ∈\n    match 1 + pickCount p xs with\n    | 0 => []\n    | k.succ => List.map (fun m => x ||| m) (coverChoices xs k)\nin the application\n  Or.inr (List.mem_map.mpr (Exists.intro (pickMask p xs) ⟨ih, rfl⟩))\n'FleetHelpers.MarkedCore.choicesComplete' depends on axioms: [propext, sorryAx]\n'FleetHelpers.MarkedCore.markedSeven' depends on axioms: [propext]\n'FleetHelpers.MarkedCore.signatures' depends on axioms: [propext]\n'FleetHelpers.MarkedCore.classifiedCore' depends on axioms: [propext]\n'FleetHelpers.MarkedCore.coverUnique' depends on axioms: [propext, Quot.sound]\n",
+        "exit": 1
+      },
+      "finished": "2026-12-07T23:49:20.159894+00:00"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16118121772,
+      "name": "w67-pinned-core-47844048159-1",
+      "digest": "sha256:a58213c9148c11737142358361966a082b5a53a7cfc21a2db7722d763f09a3da",
+      "bytes": 10399
+    }
+  ],
+  "repair_blob": "2464a66e17c138d6672237782ee09132e2ee5625"
+}

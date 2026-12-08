@@ -47,7 +47,8 @@ theorem choicesComplete (p : Nat → Bool) (xs : List Nat) :
       simp only [pickMask, pickCount, h, Bool.false_eq_true, ite_false, Nat.zero_add, coverChoices]
       exact List.mem_append.mpr (Or.inl ih)
     | true =>
-      simp only [pickMask, pickCount, h, ite_true, Nat.one_add, coverChoices]
+      have succCount : 1 + pickCount p xs = (pickCount p xs).succ := by omega
+      simp only [pickMask, pickCount, h, ite_true, succCount, coverChoices]
       apply List.mem_append.mpr
       exact Or.inr (List.mem_map.mpr ⟨_, ih, rfl⟩)
 
