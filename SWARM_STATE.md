@@ -272,3 +272,8 @@ OPEN FOR LEAN FORMALIZATION (released sess-20261208-1855-9d060f) — [Aurifeuill
 ### Aurifeuillean unanchored-sector valuation bound
 
 OPEN FOR LEAN FORMALIZATION (released sess-20261208-2028-8c3e05) — [Unanchored Aurifeuillean sectors](research/erdos1052/prime41-tail/unanchored-sectors/README.md): at most four of the 2 omega(a/2) disjoint binary-sector forests meet the ten known primes. Every remaining sector has 41-valuation >=50001, using the narrow Euler cap and 100001 exact adjacent-dyadic exclusions. Hence D>=max(674,5 omega(a/2),50001 max(0,2 omega(a/2)-4)); three distinct prime divisors imply a>=535770. [Replay receipt](research/erdos1052/prime41-tail/unanchored-sectors/receipt.json), exact source and stdout. Research only, conditional, no Lean or uniform upper bound; existing H1/H2 checker and publication owners untouched.
+
+
+### Certified logarithmic rotation for unanchored sectors
+
+CLAIMED(sess-20261208-2109-8ecf7288, 2026-12-08T21:09:47Z) — Distinct research scope: rigorously enclose log2(41), log2(5), and the narrow sector Euler endpoints by rational series, then bound the first admissible 41-valuation separately for h=1 and h=5. Uses released unanchored-sector packet; no ownership of existing canonical checkers or publication. Deliverable: standalone exact arithmetic script and conditional mathematical corollary.
