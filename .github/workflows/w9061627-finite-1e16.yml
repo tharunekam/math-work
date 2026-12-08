@@ -45,7 +45,7 @@ jobs:
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
           test "$(git -C worker hash-object 'research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean')" = c408299b8fd14f9deb5b135e191a7577938f476d
-          echo '7148a191d24e628109ba68ad760544018a8489d01bb97d2cc99c4b58327acba5  worker/research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean' | shasum -a 256 -c -
+          echo '341e645da559bbc8bd476065014e20e43e0729f8f72c0876de7b51da07030013  worker/research/math-fleet/workers/w9061627/research/finite-1e16/RangeSixteen.lean' | shasum -a 256 -c -
           git -C worker rev-parse HEAD >evidence/worker-commit.txt
           git -C parent rev-parse HEAD >evidence/upstream-commit.txt
       - name: Install the exact native Lean release and GNU tools
@@ -101,7 +101,8 @@ jobs:
           cat ../evidence/stdout.txt ../evidence/stderr.txt
           test "$rc" -eq 0
           grep -F SierpinskiRangeSixteen ../evidence/stdout.txt
-          ! grep -E 'sorryAx|Lean.trustCompiler|Lean.ofReduceBool' ../evidence/stdout.txt
+          if grep -E 'warning:|sorryAx|Lean.trustCompiler|Lean.ofReduceBool' ../evidence/stdout.txt ../evidence/stderr.txt; then exit 1; fi
+          test ! -s ../evidence/stderr.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -1,7 +1,7 @@
 import OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2
 import Mathlib.Tactic.Tauto
 
-/- The bit-sieve soundness proof and prefix enumeration are adapted from the project's accepted
+/-! The bit-sieve soundness proof and prefix enumeration are adapted from the project's accepted
    root.R2.H1 finite proof, Git blob 1c112edc1f5d3a5e5fbb61d2c9ce14f8a6f30292.
    This file independently generates and checks the larger width, new residue positions and
    a fresh type I or compositeness certificate for every one of the 13,824 mask survivors. -/
@@ -444,121 +444,121 @@ def pat47 : BasisPattern := ⟨47,18835637523434,7,0x12956a64bc2f252ad4c9785e4a5
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid47 : basisValid stride width pat47 = true := by decide +kernel
+theorem valid47 : basisValid stride width pat47 = true := by decide +kernel
 
 def pat11 : BasisPattern := ⟨11,1594,5,0x3d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a4f49e93d27a⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid11 : basisValid stride width pat11 = true := by decide +kernel
+theorem valid11 : basisValid stride width pat11 = true := by decide +kernel
 
 def pat89 : BasisPattern := ⟨89,46407209737292398989844478,27,0xc96cf3f95ecced135dd15064b679fcaf667689aee8a8325b3cfe57b33b44d77454192d9e7f2bd99da26bba2a0c96cf3f95ecced135dd15064b679fcaf667689aee8a8325b3cfe57b33b44d77454192d9e7f2bd99da26bba2a0c96cf3f95ecced135dd15064b679fcaf667689aee8a8325b3cfe57b33b44d77454192d9e7f2bd99da26bba2a0c96cf3f95ecced135dd15064b679fcaf667689aee8a⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid89 : basisValid stride width pat89 = true := by decide +kernel
+theorem valid89 : basisValid stride width pat89 = true := by decide +kernel
 
 def pat37 : BasisPattern := ⟨37,12048781294,7,0x1afc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852bafc7b4295d7e3da14aebf1ed0a575f8f6852ba⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid37 : basisValid stride width pat37 = true := by decide +kernel
+theorem valid37 : basisValid stride width pat37 = true := by decide +kernel
 
 def pat31 : BasisPattern := ⟨31,1916651182,12,0x437f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0dfd171e1bfa2e3c37f45c786fe8b8f0⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid31 : basisValid stride width pat31 = true := by decide +kernel
+theorem valid31 : basisValid stride width pat31 = true := by decide +kernel
 
 def pat67 : BasisPattern := ⟨67,3660145826484698782,4,0x5df8ab0baed83f05fbbf156175db07e0bf77e2ac2ebb60fc17eefc5585d76c1f82fddf8ab0baed83f05fbbf156175db07e0bf77e2ac2ebb60fc17eefc5585d76c1f82fddf8ab0baed83f05fbbf156175db07e0bf77e2ac2ebb60fc17eefc5585d76c1f82fddf8ab0baed83f05fbbf156175db07e0bf77e2ac2ebb60fc17eefc5585d76c1f82fddf8ab0baed83f05fbbf156175db07e0bf77e⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid67 : basisValid stride width pat67 = true := by decide +kernel
+theorem valid67 : basisValid stride width pat67 = true := by decide +kernel
 
 def pat41 : BasisPattern := ⟨41,1867241186814,34,0x15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0afdf897c6857efc4be342bf7e25f1a15fbf12f8d0⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid41 : basisValid stride width pat41 = true := by decide +kernel
+theorem valid41 : basisValid stride width pat41 = true := by decide +kernel
 
 def pat83 : BasisPattern := ⟨83,1257535800131598351022014,70,0x3c5bcabdbef68995b6bdc78b7957b7ded132b6d7b8f16f2af6fbda2656daf71e2de55edf7b44cadb5ee3c5bcabdbef68995b6bdc78b7957b7ded132b6d7b8f16f2af6fbda2656daf71e2de55edf7b44cadb5ee3c5bcabdbef68995b6bdc78b7957b7ded132b6d7b8f16f2af6fbda2656daf71e2de55edf7b44cadb5ee3c5bcabdbef68995b6bdc78b7957b7ded132b6d7b8f16f2af6fbda2656da⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid83 : basisValid stride width pat83 = true := by decide +kernel
+theorem valid83 : basisValid stride width pat83 = true := by decide +kernel
 
 def pat53 : BasisPattern := ⟨53,1235138021096878,12,0x167559fff6ac5ab3aacfffb562d59d567ffdab16aceab3ffed58b567559fff6ac5ab3aacfffb562d59d567ffdab16aceab3ffed58b567559fff6ac5ab3aacfffb562d59d567ffdab16aceab3ffed58b567559fff6ac5ab3aacfffb562d59d567ffdab16aceab3ffed58b567559fff6ac5ab3aacfffb562d59d567ffdab16aceab3ffed58b567559fff6ac5ab3aacfffb562d59d567ffda⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid53 : basisValid stride width pat53 = true := by decide +kernel
+theorem valid53 : basisValid stride width pat53 = true := by decide +kernel
 
 def pat73 : BasisPattern := ⟨73,801827491959699061758,62,0x17bb34dee2dd6a8fabfbdd9a6f716eb547d5fdeecd37b8b75aa3eafef7669bdc5bad51f57f7bb34dee2dd6a8fabfbdd9a6f716eb547d5fdeecd37b8b75aa3eafef7669bdc5bad51f57f7bb34dee2dd6a8fabfbdd9a6f716eb547d5fdeecd37b8b75aa3eafef7669bdc5bad51f57f7bb34dee2dd6a8fabfbdd9a6f716eb547d5fdeecd37b8b75aa3eafef7669bdc5bad51f57f7bb34dee2dd6a8⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid73 : basisValid stride width pat73 = true := by decide +kernel
+theorem valid73 : basisValid stride width pat73 = true := by decide +kernel
 
 def pat97 : BasisPattern := ⟨97,13273208295288282532824480766,24,0x6e1f7bd0db27b69ffbfdef4e370fbde86d93db4ffdfef7a71b87def436c9eda7feff7bd38dc3ef7a1b64f6d3ff7fbde9c6e1f7bd0db27b69ffbfdef4e370fbde86d93db4ffdfef7a71b87def436c9eda7feff7bd38dc3ef7a1b64f6d3ff7fbde9c6e1f7bd0db27b69ffbfdef4e370fbde86d93db4ffdfef7a71b87def436c9eda7feff7bd38dc3ef7a1b64f6d3ff7fbde9c6e1f7bd0db27b69ffbfde⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid97 : basisValid stride width pat97 = true := by decide +kernel
+theorem valid97 : basisValid stride width pat97 = true := by decide +kernel
 
 def pat107 : BasisPattern := ⟨107,1534246092520493449164376367102,8,0x3ef6fef57cfe33fff6bf009fc7d7dedfdeaf9fc67ffed7e013f8fafbdbfbd5f3f8cfffdafc027f1f5f7b7f7abe7f19fffb5f804fe3ebef6fef57cfe33fff6bf009fc7d7dedfdeaf9fc67ffed7e013f8fafbdbfbd5f3f8cfffdafc027f1f5f7b7f7abe7f19fffb5f804fe3ebef6fef57cfe33fff6bf009fc7d7dedfdeaf9fc67ffed7e013f8fafbdbfbd5f3f8cfffdafc027f1f5f7b7f7abe7f19fffb5f8⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid107 : basisValid stride width pat107 = true := by decide +kernel
+theorem valid107 : basisValid stride width pat107 = true := by decide +kernel
 
 def pat127 : BasisPattern := ⟨127,4624538610445492180189527913733283838,36,0x5fbf4bcffbab275debdf9cf93fb63bfdbf7e979ff7564ebbd7bf39f27f6c77fb7efd2f3feeac9d77af7e73e4fed8eff6fdfa5e7fdd593aef5efce7c9fdb1dfedfbf4bcffbab275debdf9cf93fb63bfdbf7e979ff7564ebbd7bf39f27f6c77fb7efd2f3feeac9d77af7e73e4fed8eff6fdfa5e7fdd593aef5efce7c9fdb1dfedfbf4bcffbab275debdf9cf93fb63bfdbf7e979ff7564ebbd7bf39f27f6c77fb7e⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid127 : basisValid stride width pat127 = true := by decide +kernel
+theorem valid127 : basisValid stride width pat127 = true := by decide +kernel
 
 def pat103 : BasisPattern := ⟨103,216860567636961622674791858174,61,0x2af06f5fd9ffbaa7efdd6dfdeb55e0debfb3ff754fdfbadbfbd6abc1bd7f67feea9fbf75b7f7ad57837afecffdd53f7eeb6fef5aaf06f5fd9ffbaa7efdd6dfdeb55e0debfb3ff754fdfbadbfbd6abc1bd7f67feea9fbf75b7f7ad57837afecffdd53f7eeb6fef5aaf06f5fd9ffbaa7efdd6dfdeb55e0debfb3ff754fdfbadbfbd6abc1bd7f67feea9fbf75b7f7ad57837afecffdd53f7eeb6fef5aaf06⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid103 : basisValid stride width pat103 = true := by decide +kernel
+theorem valid103 : basisValid stride width pat103 = true := by decide +kernel
 
 def pat109 : BasisPattern := ⟨109,131160268505048864256579317530622,95,0xfff3fdf37ad9fac1bff5caf4efe7ff9fef9bd6cfd60dffae57a77f3ffcff7cdeb67eb06ffd72bd3bf9ffe7fbe6f5b3f5837feb95e9dfcfff3fdf37ad9fac1bff5caf4efe7ff9fef9bd6cfd60dffae57a77f3ffcff7cdeb67eb06ffd72bd3bf9ffe7fbe6f5b3f5837feb95e9dfcfff3fdf37ad9fac1bff5caf4efe7ff9fef9bd6cfd60dffae57a77f3ffcff7cdeb67eb06ffd72bd3bf9ffe7fbe6f5b3f58⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid109 : basisValid stride width pat109 = true := by decide +kernel
+theorem valid109 : basisValid stride width pat109 = true := by decide +kernel
 
 def pat101 : BasisPattern := ⟨101,2182831581441917915888233737982,46,0xe77ffc5fbaffb7d7f5a3bd33e73bffe2fdd7fdbebfad1de99f39dfff17eebfedf5fd68ef4cf9cefff8bf75ff6fafeb477a67ce77ffc5fbaffb7d7f5a3bd33e73bffe2fdd7fdbebfad1de99f39dfff17eebfedf5fd68ef4cf9cefff8bf75ff6fafeb477a67ce77ffc5fbaffb7d7f5a3bd33e73bffe2fdd7fdbebfad1de99f39dfff17eebfedf5fd68ef4cf9cefff8bf75ff6fafeb477a67ce77ffc5fba⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid101 : basisValid stride width pat101 = true := by decide +kernel
+theorem valid101 : basisValid stride width pat101 = true := by decide +kernel
 
 def pat61 : BasisPattern := ⟨61,2273613226524528638,42,0x166ff7d7df78fd6db37fbebefbc7eb6d9bfdf5f7de3f5b6cdfefafbef1fadb66ff7d7df78fd6db37fbebefbc7eb6d9bfdf5f7de3f5b6cdfefafbef1fadb66ff7d7df78fd6db37fbebefbc7eb6d9bfdf5f7de3f5b6cdfefafbef1fadb66ff7d7df78fd6db37fbebefbc7eb6d9bfdf5f7de3f5b6cdfefafbef1fadb66ff7d7df78fd6db37fbebefbc7eb6d9bfdf5f7de3f5b6cdfefafbef1fa⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid61 : basisValid stride width pat61 = true := by decide +kernel
+theorem valid61 : basisValid stride width pat61 = true := by decide +kernel
 
 def pat113 : BasisPattern := ⟨113,2086600993532990144149029168045694,107,0x1fb71a7fefbebaebc777effdf9eb5fdb8d3ff7df5d75e3bbf7fefcf5afedc69ffbefaebaf1ddfbff7e7ad7f6e34ffdf7d75d78eefdffbf3d6bfb71a7fefbebaebc777effdf9eb5fdb8d3ff7df5d75e3bbf7fefcf5afedc69ffbefaebaf1ddfbff7e7ad7f6e34ffdf7d75d78eefdffbf3d6bfb71a7fefbebaebc777effdf9eb5fdb8d3ff7df5d75e3bbf7fefcf5afedc69ffbefaebaf1ddfbff7e7ad7f6e34⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid113 : basisValid stride width pat113 = true := by decide +kernel
+theorem valid113 : basisValid stride width pat113 = true := by decide +kernel
 
 def pat79 : BasisPattern := ⟨79,90262783041439694060286,28,0x6fddf6b7afed7ba3efdedfbbed6f5fdaf747dfbdbf77dadebfb5ee8fbf7b7eefb5bd7f6bdd1f7ef6fddf6b7afed7ba3efdedfbbed6f5fdaf747dfbdbf77dadebfb5ee8fbf7b7eefb5bd7f6bdd1f7ef6fddf6b7afed7ba3efdedfbbed6f5fdaf747dfbdbf77dadebfb5ee8fbf7b7eefb5bd7f6bdd1f7ef6fddf6b7afed7ba3efdedfbbed6f5fdaf747dfbdbf77dadebfb5ee8fbf7b7eefb5bd7f6⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid79 : basisValid stride width pat79 = true := by decide +kernel
+theorem valid79 : basisValid stride width pat79 = true := by decide +kernel
 
 def pat71 : BasisPattern := ⟨71,1904538357533391683582,56,0x76ee3ee5bddfeffcfeeddc7dcb7bbfdff9fddbb8fb96f77fbff3fbb771f72deeff7fe7f76ee3ee5bddfeffcfeeddc7dcb7bbfdff9fddbb8fb96f77fbff3fbb771f72deeff7fe7f76ee3ee5bddfeffcfeeddc7dcb7bbfdff9fddbb8fb96f77fbff3fbb771f72deeff7fe7f76ee3ee5bddfeffcfeeddc7dcb7bbfdff9fddbb8fb96f77fbff3fbb771f72deeff7fe7f76ee3ee5bddfeffcfeeddc⟩
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def valid71 : basisValid stride width pat71 = true := by decide +kernel
+theorem valid71 : basisValid stride width pat71 = true := by decide +kernel
 
 def tables : List BasisPattern := [pat47,pat11,pat89,pat37,pat31,pat67,pat41,pat83,pat53,pat73,pat97,pat107,pat127,pat103,pat109,pat101,pat61,pat113,pat79,pat71]
 
@@ -887,7 +887,7 @@ lemma verified_sound {n r : ℕ} (hn : n ≤ bound) (hm : n % stride = r)
     omega
   have hb : (bitmap r).testBit t = true := by
     apply intersection_bit
-    · simp only [Nat.shiftLeft_eq, one_mul, Nat.testBit_two_pow_sub_one, hcap, decide_true]
+    · simp only [Nat.testBit_two_pow_sub_one, hcap, decide_true]
     · intro B hB
       obtain ⟨e,he,rfl⟩ := List.mem_map.mp hB
       rw [row_sound he ht, ← heq]
@@ -1026,2881 +1026,2881 @@ def residues0 : List ℕ := [1]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked0 : residues0.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked0 : residues0.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues1 : List ℕ := [12809161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked1 : residues1.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked1 : residues1.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues2 : List ℕ := [16150681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked2 : residues2.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked2 : residues2.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues3 : List ℕ := [24782941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked3 : residues3.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked3 : residues3.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues4 : List ℕ := [41769001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked4 : residues4.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked4 : residues4.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues5 : List ℕ := [69615001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked5 : residues5.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked5 : residues5.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues6 : List ℕ := [75462661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked6 : residues6.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked6 : residues6.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues7 : List ℕ := [101637901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked7 : residues7.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked7 : residues7.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues8 : List ℕ := [144242281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked8 : residues8.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked8 : residues8.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues9 : List ℕ := [147305341]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked9 : residues9.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked9 : residues9.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues10 : List ℕ := [152317621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked10 : residues10.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked10 : residues10.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues11 : List ℕ := [192137401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked11 : residues11.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked11 : residues11.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues12 : List ℕ := [216363421]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked12 : residues12.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked12 : residues12.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues13 : List ℕ := [216920341]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked13 : residues13.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked13 : residues13.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues14 : List ℕ := [227501821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked14 : residues14.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked14 : residues14.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues15 : List ℕ := [236134081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked15 : residues15.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked15 : residues15.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues16 : List ℕ := [261195481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked16 : residues16.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked16 : residues16.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues17 : List ℕ := [280966141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked17 : residues17.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked17 : residues17.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues18 : List ℕ := [287370721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked18 : residues18.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked18 : residues18.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues19 : List ℕ := [300179881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked19 : residues19.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked19 : residues19.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues20 : List ℕ := [333038161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked20 : residues20.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked20 : residues20.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues21 : List ℕ := [338050441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked21 : residues21.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked21 : residues21.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues22 : List ℕ := [351416521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked22 : residues22.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked22 : residues22.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues23 : List ℕ := [387616321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked23 : residues23.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked23 : residues23.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues24 : List ℕ := [395691661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked24 : residues24.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked24 : residues24.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues25 : List ℕ := [408500821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked25 : residues25.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked25 : residues25.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues26 : List ℕ := [421866901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked26 : residues26.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked26 : residues26.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues27 : List ℕ := [422702281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked27 : residues27.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked27 : residues27.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues28 : List ℕ := [472546621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked28 : residues28.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked28 : residues28.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues29 : List ℕ := [499557241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked29 : residues29.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked29 : residues29.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues30 : List ℕ := [511531021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked30 : residues30.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked30 : residues30.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues31 : List ℕ := [515707921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked31 : residues31.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked31 : residues31.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues32 : List ℕ := [542997001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked32 : residues32.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked32 : residues32.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues33 : List ℕ := [563603041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked33 : residues33.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked33 : residues33.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues34 : List ℕ := [608435101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked34 : residues34.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked34 : residues34.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues35 : List ℕ := [626813461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked35 : residues35.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked35 : residues35.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues36 : List ℕ := [650204101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked36 : residues36.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked36 : residues36.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues37 : List ℕ := [652431781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked37 : residues37.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked37 : residues37.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues38 : List ℕ := [685290061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked38 : residues38.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked38 : residues38.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues39 : List ℕ := [695036161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked39 : residues39.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked39 : residues39.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues40 : List ℕ := [697263841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked40 : residues40.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked40 : residues40.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues41 : List ℕ := [703111501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked41 : residues41.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked41 : residues41.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues42 : List ℕ := [722882161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked42 : residues42.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked42 : residues42.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues43 : List ℕ := [742931281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked43 : residues43.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked43 : residues43.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues44 : List ℕ := [747943561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked44 : residues44.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked44 : residues44.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues45 : List ℕ := [755740441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked45 : residues45.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked45 : residues45.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues46 : List ℕ := [767157301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked46 : residues46.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked46 : residues46.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues47 : List ℕ := [767714221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked47 : residues47.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked47 : residues47.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues48 : List ℕ := [771891121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked48 : residues48.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked48 : residues48.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues49 : List ℕ := [818393941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked49 : residues49.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked49 : residues49.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues50 : List ℕ := [819786241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked50 : residues50.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked50 : residues50.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues51 : List ℕ := [831760021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked51 : residues51.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked51 : residues51.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues52 : List ℕ := [835936921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked52 : residues52.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked52 : residues52.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues53 : List ℕ := [838164601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked53 : residues53.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked53 : residues53.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues54 : List ℕ := [844012261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked54 : residues54.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked54 : residues54.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues55 : List ℕ := [888844321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked55 : residues55.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked55 : residues55.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues56 : List ℕ := [890236621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked56 : residues56.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked56 : residues56.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues57 : List ℕ := [914462641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked57 : residues57.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked57 : residues57.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues58 : List ℕ := [925601041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked58 : residues58.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked58 : residues58.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues59 : List ℕ := [959294701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked59 : residues59.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked59 : residues59.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues60 : List ℕ := [970433101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked60 : residues60.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked60 : residues60.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues61 : List ℕ := [978508441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked61 : residues61.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked61 : residues61.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues62 : List ℕ := [998279101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked62 : residues62.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked62 : residues62.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues63 : List ℕ := [1029745081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked63 : residues63.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked63 : residues63.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues64 : List ℕ := [1030302001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked64 : residues64.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked64 : residues64.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues65 : List ℕ := [1043111161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked65 : residues65.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked65 : residues65.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues66 : List ℕ := [1050351121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked66 : residues66.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked66 : residues66.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues67 : List ℕ := [1066501801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked67 : residues67.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked67 : residues67.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues68 : List ℕ := [1095183181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked68 : residues68.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked68 : residues68.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues69 : List ℕ := [1111333861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked69 : residues69.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked69 : residues69.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues70 : List ℕ := [1114396921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked70 : residues70.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked70 : residues70.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues71 : List ℕ := [1119409201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked71 : residues71.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked71 : residues71.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues72 : List ℕ := [1143356761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked72 : residues72.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked72 : residues72.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues73 : List ℕ := [1164241261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked73 : residues73.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked73 : residues73.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues74 : List ℕ := [1165633561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked74 : residues74.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked74 : residues74.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues75 : List ℕ := [1189859581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked75 : residues75.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked75 : residues75.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues76 : List ℕ := [1191251881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked76 : residues76.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked76 : residues76.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues77 : List ℕ := [1203225661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked77 : residues77.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked77 : residues77.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues78 : List ℕ := [1236083941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked78 : residues78.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked78 : residues78.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues79 : List ℕ := [1258639201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked79 : residues79.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked79 : residues79.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues80 : List ℕ := [1261702261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked80 : residues80.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked80 : residues80.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues81 : List ℕ := [1277852941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked81 : residues81.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked81 : residues81.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues82 : List ℕ := [1305142021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked82 : residues82.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked82 : residues82.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues83 : List ℕ := [1306534321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked83 : residues83.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked83 : residues83.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues84 : List ℕ := [1322685001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked84 : residues84.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked84 : residues84.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues85 : List ℕ := [1325748061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked85 : residues85.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked85 : residues85.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues86 : List ℕ := [1329089581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked86 : residues86.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked86 : residues86.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues87 : List ℕ := [1341898741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked87 : residues87.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked87 : residues87.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues88 : List ℕ := [1376984701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked88 : residues88.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked88 : residues88.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues89 : List ℕ := [1388958481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked89 : residues89.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked89 : residues89.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues90 : List ℕ := [1393135381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked90 : residues90.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked90 : residues90.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues91 : List ℕ := [1401767641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked91 : residues91.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked91 : residues91.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues92 : List ℕ := [1452447361]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked92 : residues92.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked92 : residues92.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues93 : List ℕ := [1463585761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked93 : residues93.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked93 : residues93.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues94 : List ℕ := [1466648821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked94 : residues94.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked94 : residues94.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues95 : List ℕ := [1510088581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked95 : residues95.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked95 : residues95.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues96 : List ℕ := [1511480881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked96 : residues96.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked96 : residues96.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues97 : List ℕ := [1536263821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked97 : residues97.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked97 : residues97.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues98 : List ℕ := [1537099201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked98 : residues98.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked98 : residues98.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues99 : List ℕ := [1553249881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked99 : residues99.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked99 : residues99.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues100 : List ℕ := [1581095881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked100 : residues100.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked100 : residues100.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues101 : List ℕ := [1638180181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked101 : residues101.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked101 : residues101.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues102 : List ℕ := [1652381641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked102 : residues102.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked102 : residues102.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues103 : List ℕ := [1668532321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked103 : residues103.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked103 : residues103.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues104 : List ℕ := [1694150641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked104 : residues104.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked104 : residues104.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues105 : List ℕ := [1721996641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked105 : residues105.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked105 : residues105.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues106 : List ℕ := [1738982701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked106 : residues106.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked106 : residues106.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues107 : List ℕ := [1764601021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked107 : residues107.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked107 : residues107.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues108 : List ℕ := [1772676361]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked108 : residues108.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked108 : residues108.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues109 : List ℕ := [1799686981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked109 : residues109.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked109 : residues109.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues110 : List ℕ := [1809433081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked110 : residues110.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked110 : residues110.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues111 : List ℕ := [1811660761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked111 : residues111.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked111 : residues111.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues112 : List ℕ := [1857328201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked112 : residues112.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked112 : residues112.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues113 : List ℕ := [1873478881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked113 : residues113.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked113 : residues113.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues114 : List ℕ := [1879883461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked114 : residues114.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked114 : residues114.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues115 : List ℕ := [1888515721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked115 : residues115.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked115 : residues115.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues116 : List ℕ := [1952561521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked116 : residues116.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked116 : residues116.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues117 : List ℕ := [1985419801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked117 : residues117.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked117 : residues117.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues118 : List ℕ := [1997393581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked118 : residues118.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked118 : residues118.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues119 : List ℕ := [2003241241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked119 : residues119.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked119 : residues119.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues120 : List ℕ := [2039997961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked120 : residues120.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked120 : residues120.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues121 : List ℕ := [2048073301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked121 : residues121.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked121 : residues121.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues122 : List ℕ := [2072020861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked122 : residues122.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked122 : residues122.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues123 : List ℕ := [2074248541]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked123 : residues123.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked123 : residues123.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues124 : List ℕ := [2080096201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked124 : residues124.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked124 : residues124.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues125 : List ℕ := [2084830021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked125 : residues125.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked125 : residues125.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues126 : List ℕ := [2119915981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked126 : residues126.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked126 : residues126.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues127 : List ℕ := [2131889761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked127 : residues127.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked127 : residues127.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues128 : List ℕ := [2144142001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked128 : residues128.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked128 : residues128.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues129 : List ℕ := [2144698921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked129 : residues129.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked129 : residues129.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues130 : List ℕ := [2188974061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked130 : residues130.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked130 : residues130.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues131 : List ℕ := [2195378641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked131 : residues131.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked131 : residues131.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues132 : List ℕ := [2208744721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked132 : residues132.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked132 : residues132.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues133 : List ℕ := [2244944521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked133 : residues133.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked133 : residues133.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues134 : List ℕ := [2265829021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked134 : residues134.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked134 : residues134.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues135 : List ℕ := [2278638181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked135 : residues135.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked135 : residues135.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues136 : List ℕ := [2279195101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked136 : residues136.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked136 : residues136.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues137 : List ℕ := [2350480861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked137 : residues137.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked137 : residues137.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues138 : List ℕ := [2395312921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked138 : residues138.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked138 : residues138.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues139 : List ℕ := [2400325201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked139 : residues139.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked139 : residues139.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues140 : List ℕ := [2419538941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked140 : residues140.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked140 : residues140.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues141 : List ℕ := [2427335821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked141 : residues141.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked141 : residues141.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues142 : List ℕ := [2430677341]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked142 : residues142.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked142 : residues142.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues143 : List ℕ := [2439309601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked143 : residues143.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked143 : residues143.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues144 : List ℕ := [2443486501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked144 : residues144.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked144 : residues144.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues145 : List ℕ := [2464371001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked145 : residues145.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked145 : residues145.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues146 : List ℕ := [2484141661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked146 : residues146.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked146 : residues146.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues147 : List ℕ := [2491381621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked147 : residues147.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked147 : residues147.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues148 : List ℕ := [2503355401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked148 : residues148.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked148 : residues148.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues149 : List ℕ := [2536213681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked149 : residues149.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked149 : residues149.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues150 : List ℕ := [2542618261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked150 : residues150.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked150 : residues150.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues151 : List ℕ := [2554592041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked151 : residues151.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked151 : residues151.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues152 : List ℕ := [2566844281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked152 : residues152.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked152 : residues152.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues153 : List ℕ := [2577982681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked153 : residues153.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked153 : residues153.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues154 : List ℕ := [2580210361]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked154 : residues154.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked154 : residues154.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues155 : List ℕ := [2613068641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked155 : residues155.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked155 : residues155.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues156 : List ℕ := [2622814741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked156 : residues156.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked156 : residues156.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues157 : List ℕ := [2625042421]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked157 : residues157.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked157 : residues157.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues158 : List ℕ := [2625877801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked158 : residues158.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked158 : residues158.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues159 : List ℕ := [2630890081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked159 : residues159.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked159 : residues159.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues160 : List ℕ := [2650660741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked160 : residues160.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked160 : residues160.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues161 : List ℕ := [2675722141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked161 : residues161.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked161 : residues161.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues162 : List ℕ := [2695492801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked162 : residues162.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked162 : residues162.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues163 : List ℕ := [2714706541]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked163 : residues163.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked163 : residues163.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues164 : List ℕ := [2746172521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked164 : residues164.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked164 : residues164.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues165 : List ℕ := [2747564821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked165 : residues165.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked165 : residues165.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues166 : List ℕ := [2763715501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked166 : residues166.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked166 : residues166.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues167 : List ℕ := [2765943181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked167 : residues167.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked167 : residues167.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues168 : List ℕ := [2766778561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked168 : residues168.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked168 : residues168.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues169 : List ℕ := [2771790841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked169 : residues169.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked169 : residues169.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues170 : List ℕ := [2811610621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked170 : residues170.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked170 : residues170.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues171 : List ℕ := [2816622901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked171 : residues171.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked171 : residues171.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues172 : List ℕ := [2853379621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked172 : residues172.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked172 : residues172.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues173 : List ℕ := [2855607301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked173 : residues173.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked173 : residues173.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues174 : List ℕ := [2887073281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked174 : residues174.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked174 : residues174.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues175 : List ℕ := [2900439361]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked175 : residues175.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked175 : residues175.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues176 : List ℕ := [2914083901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked176 : residues176.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked176 : residues176.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues177 : List ℕ := [2926057681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked177 : residues177.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked177 : residues177.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues178 : List ℕ := [2930234581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked178 : residues178.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked178 : residues178.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues179 : List ℕ := [2957523661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked179 : residues179.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked179 : residues179.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues180 : List ℕ := [2978129701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked180 : residues180.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked180 : residues180.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues181 : List ℕ := [2994280381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked181 : residues181.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked181 : residues181.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues182 : List ℕ := [3021569461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked182 : residues182.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked182 : residues182.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues183 : List ℕ := [3022961761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked183 : residues183.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked183 : residues183.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues184 : List ℕ := [3039112441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked184 : residues184.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked184 : residues184.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues185 : List ℕ := [3041340121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked185 : residues185.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked185 : residues185.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues186 : List ℕ := [3047187781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked186 : residues186.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked186 : residues186.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues187 : List ℕ := [3093412141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked187 : residues187.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked187 : residues187.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues188 : List ℕ := [3115967401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked188 : residues188.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked188 : residues188.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues189 : List ℕ := [3117638161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked189 : residues189.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked189 : residues189.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues190 : List ℕ := [3119030461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked190 : residues190.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked190 : residues190.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues191 : List ℕ := [3162470221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked191 : residues191.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked191 : residues191.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues192 : List ℕ := [3163862521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked192 : residues192.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked192 : residues192.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues193 : List ℕ := [3173608621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked193 : residues193.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked193 : residues193.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues194 : List ℕ := [3181683961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked194 : residues194.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked194 : residues194.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues195 : List ℕ := [3186417781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked195 : residues195.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked195 : residues195.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues196 : List ℕ := [3188645461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked196 : residues196.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked196 : residues196.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues197 : List ℕ := [3232920601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked197 : residues197.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked197 : residues197.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues198 : List ℕ := [3234312901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked198 : residues198.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked198 : residues198.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues199 : List ℕ := [3246286681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked199 : residues199.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked199 : residues199.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues200 : List ℕ := [3250463581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked200 : residues200.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked200 : residues200.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues201 : List ℕ := [3304763281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked201 : residues201.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked201 : residues201.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues202 : List ℕ := [3320913961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked202 : residues202.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked202 : residues202.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues203 : List ℕ := [3367416781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked203 : residues203.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked203 : residues203.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues204 : List ℕ := [3368809081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked204 : residues204.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked204 : residues204.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues205 : List ℕ := [3374378281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked205 : residues205.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked205 : residues205.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues206 : List ℕ := [3380225941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked206 : residues206.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked206 : residues206.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues207 : List ℕ := [3393035101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked207 : residues207.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked207 : residues207.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues208 : List ℕ := [3394427401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked208 : residues208.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked208 : residues208.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues209 : List ℕ := [3464877781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked209 : residues209.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked209 : residues209.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues210 : List ℕ := [3481028461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked210 : residues210.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked210 : residues210.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues211 : List ℕ := [3508874461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked211 : residues211.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked211 : residues211.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues212 : List ℕ := [3509709841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked212 : residues212.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked212 : residues212.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues213 : List ℕ := [3525860521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked213 : residues213.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked213 : residues213.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues214 : List ℕ := [3528923581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked214 : residues214.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked214 : residues214.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues215 : List ℕ := [3545074261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked215 : residues215.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked215 : residues215.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues216 : List ℕ := [3565958761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked216 : residues216.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked216 : residues216.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues217 : List ℕ := [3580160221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked217 : residues217.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked217 : residues217.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues218 : List ℕ := [3596310901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked218 : residues218.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked218 : residues218.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues219 : List ℕ := [3621929221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked219 : residues219.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked219 : residues219.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues220 : List ℕ := [3666761281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked220 : residues220.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked220 : residues220.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues221 : List ℕ := [3692379601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked221 : residues221.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked221 : residues221.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues222 : List ℕ := [3700454941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked222 : residues222.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked222 : residues222.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues223 : List ℕ := [3714656401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked223 : residues223.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked223 : residues223.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues224 : List ℕ := [3727465561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked224 : residues224.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked224 : residues224.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues225 : List ℕ := [3737211661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked225 : residues225.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked225 : residues225.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues226 : List ℕ := [3739439341]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked226 : residues226.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked226 : residues226.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues227 : List ℕ := [3740274721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked227 : residues227.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked227 : residues227.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues228 : List ℕ := [3756425401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked228 : residues228.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked228 : residues228.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues229 : List ℕ := [3784271401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked229 : residues229.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked229 : residues229.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues230 : List ℕ := [3807662041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked230 : residues230.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked230 : residues230.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues231 : List ℕ := [3816294301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked231 : residues231.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked231 : residues231.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues232 : List ℕ := [3880340101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked232 : residues232.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked232 : residues232.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues233 : List ℕ := [3897326161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked233 : residues233.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked233 : residues233.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues234 : List ℕ := [3913198381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked234 : residues234.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked234 : residues234.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues235 : List ℕ := [3925172161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked235 : residues235.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked235 : residues235.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues236 : List ℕ := [3931019821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked236 : residues236.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked236 : residues236.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues237 : List ℕ := [3931576741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked237 : residues237.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked237 : residues237.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues238 : List ℕ := [3942158221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked238 : residues238.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked238 : residues238.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues239 : List ℕ := [3967776541]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked239 : residues239.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked239 : residues239.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues240 : List ℕ := [3975851881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked240 : residues240.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked240 : residues240.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues241 : List ℕ := [4002027121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked241 : residues241.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked241 : residues241.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues242 : List ℕ := [4014836281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked242 : residues242.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked242 : residues242.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues243 : List ℕ := [4047694561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked243 : residues243.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked243 : residues243.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues244 : List ℕ := [4052706841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked244 : residues244.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked244 : residues244.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues245 : List ℕ := [4071920581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked245 : residues245.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked245 : residues245.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues246 : List ℕ := [4083058981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked246 : residues246.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked246 : residues246.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues247 : List ℕ := [4116752641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked247 : residues247.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked247 : residues247.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues248 : List ℕ := [4123157221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked248 : residues248.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked248 : residues248.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues249 : List ℕ := [4136523301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked249 : residues249.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked249 : residues249.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues250 : List ℕ := [4155737041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked250 : residues250.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked250 : residues250.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues251 : List ℕ := [4200569101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked251 : residues251.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked251 : residues251.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues252 : List ℕ := [4230364321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked252 : residues252.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked252 : residues252.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues253 : List ℕ := [4278259441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked253 : residues253.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked253 : residues253.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues254 : List ℕ := [4288005541]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked254 : residues254.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked254 : residues254.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues255 : List ℕ := [4303042381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked255 : residues255.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked255 : residues255.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues256 : List ℕ := [4323091501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked256 : residues256.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked256 : residues256.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues257 : List ℕ := [4347317521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked257 : residues257.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked257 : residues257.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues258 : List ℕ := [4367088181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked258 : residues258.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked258 : residues258.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues259 : List ℕ := [4399946461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked259 : residues259.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked259 : residues259.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues260 : List ℕ := [4411920241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked260 : residues260.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked260 : residues260.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues261 : List ℕ := [4416097141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked261 : residues261.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked261 : residues261.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues262 : List ℕ := [4419160201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked262 : residues262.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked262 : residues262.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues263 : List ℕ := [4424172481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked263 : residues263.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked263 : residues263.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues264 : List ℕ := [4463992261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked264 : residues264.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked264 : residues264.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues265 : List ℕ := [4470396841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked265 : residues265.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked265 : residues265.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues266 : List ℕ := [4481813701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked266 : residues266.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked266 : residues266.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues267 : List ℕ := [4482370621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked267 : residues267.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked267 : residues267.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues268 : List ℕ := [4494622861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked268 : residues268.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked268 : residues268.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues269 : List ℕ := [4507988941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked269 : residues269.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked269 : residues269.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues270 : List ℕ := [4550593321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked270 : residues270.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked270 : residues270.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues271 : List ℕ := [4552821001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked271 : residues271.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked271 : residues271.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues272 : List ℕ := [4558668661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked272 : residues272.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked272 : residues272.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues273 : List ℕ := [4603500721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked273 : residues273.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked273 : residues273.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues274 : List ℕ := [4609905301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked274 : residues274.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked274 : residues274.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues275 : List ℕ := [4623271381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked275 : residues275.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked275 : residues275.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues276 : List ℕ := [4667546521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked276 : residues276.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked276 : residues276.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues277 : List ℕ := [4673951101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked277 : residues277.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked277 : residues277.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues278 : List ℕ := [4693721761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked278 : residues278.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked278 : residues278.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues279 : List ℕ := [4694557141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked279 : residues279.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked279 : residues279.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues280 : List ℕ := [4744401481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked280 : residues280.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked280 : residues280.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues281 : List ℕ := [4757767561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked281 : residues281.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked281 : residues281.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues282 : List ℕ := [4771412101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked282 : residues282.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked282 : residues282.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues283 : List ℕ := [4781158201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked283 : residues283.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked283 : residues283.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues284 : List ℕ := [4783385881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked284 : residues284.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked284 : residues284.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues285 : List ℕ := [4814851861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked285 : residues285.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked285 : residues285.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues286 : List ℕ := [4825990261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked286 : residues286.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked286 : residues286.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues287 : List ℕ := [4829053321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked287 : residues287.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked287 : residues287.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues288 : List ℕ := [4834065601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked288 : residues288.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked288 : residues288.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues289 : List ℕ := [4841862481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked289 : residues289.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked289 : residues289.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues290 : List ℕ := [4853836261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked290 : residues290.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked290 : residues290.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues291 : List ℕ := [4858013161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked291 : residues291.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked291 : residues291.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues292 : List ℕ := [4878897661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked292 : residues292.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked292 : residues292.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues293 : List ℕ := [4898668321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked293 : residues293.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked293 : residues293.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues294 : List ℕ := [4905908281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked294 : residues294.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked294 : residues294.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues295 : List ℕ := [4917882061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked295 : residues295.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked295 : residues295.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues296 : List ℕ := [4922058961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked296 : residues296.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked296 : residues296.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues297 : List ℕ := [4950740341]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked297 : residues297.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked297 : residues297.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues298 : List ℕ := [4957144921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked298 : residues298.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked298 : residues298.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues299 : List ℕ := [4966891021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked299 : residues299.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked299 : residues299.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues300 : List ℕ := [4969118701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked300 : residues300.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked300 : residues300.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues301 : List ℕ := [4973295601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked301 : residues301.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked301 : residues301.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues302 : List ℕ := [4974966361]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked302 : residues302.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked302 : residues302.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues303 : List ℕ := [5014786141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked303 : residues303.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked303 : residues303.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues304 : List ℕ := [5019798421]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked304 : residues304.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked304 : residues304.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues305 : List ℕ := [5021190721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked305 : residues305.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked305 : residues305.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues306 : List ℕ := [5043745981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked306 : residues306.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked306 : residues306.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues307 : List ℕ := [5045416741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked307 : residues307.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked307 : residues307.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues308 : List ℕ := [5056555141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked308 : residues308.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked308 : residues308.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues309 : List ℕ := [5090248801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked309 : residues309.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked309 : residues309.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues310 : List ℕ := [5091641101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked310 : residues310.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked310 : residues310.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues311 : List ℕ := [5103614881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked311 : residues311.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked311 : residues311.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues312 : List ℕ := [5116424041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked312 : residues312.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked312 : residues312.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues313 : List ℕ := [5129233201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked313 : residues313.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked313 : residues313.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues314 : List ℕ := [5160699181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked314 : residues314.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked314 : residues314.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues315 : List ℕ := [5162091481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked315 : residues315.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked315 : residues315.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues316 : List ℕ := [5178242161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked316 : residues316.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked316 : residues316.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues317 : List ℕ := [5181305221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked317 : residues317.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked317 : residues317.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues318 : List ℕ := [5197455901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked318 : residues318.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked318 : residues318.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues319 : List ℕ := [5224744981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked319 : residues319.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked319 : residues319.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues320 : List ℕ := [5226137281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked320 : residues320.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked320 : residues320.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues321 : List ℕ := [5242287961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked321 : residues321.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked321 : residues321.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues322 : List ℕ := [5250363301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked322 : residues322.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked322 : residues322.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues323 : List ℕ := [5302156861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked323 : residues323.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked323 : residues323.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues324 : List ℕ := [5322205981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked324 : residues324.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked324 : residues324.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues325 : List ℕ := [5344761241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked325 : residues325.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked325 : residues325.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues326 : List ℕ := [5352836581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked326 : residues326.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked326 : residues326.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues327 : List ℕ := [5367038041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked327 : residues327.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked327 : residues327.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues328 : List ℕ := [5392656361]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked328 : residues328.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked328 : residues328.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues329 : List ℕ := [5408807041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked329 : residues329.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked329 : residues329.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues330 : List ℕ := [5436096121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked330 : residues330.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked330 : residues330.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues331 : List ℕ := [5436653041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked331 : residues331.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked331 : residues331.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues332 : List ℕ := [5437488421]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked332 : residues332.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked332 : residues332.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues333 : List ℕ := [5453639101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked333 : residues333.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked333 : residues333.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues334 : List ℕ := [5507938801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked334 : residues334.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked334 : residues334.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues335 : List ℕ := [5524089481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked335 : residues335.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked335 : residues335.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues336 : List ℕ := [5549707801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked336 : residues336.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked336 : residues336.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues337 : List ℕ := [5571984601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked337 : residues337.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked337 : residues337.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues338 : List ℕ := [5594539861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked338 : residues338.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked338 : residues338.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues339 : List ℕ := [5596210621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked339 : residues339.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked339 : residues339.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues340 : List ℕ := [5597602921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked340 : residues340.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked340 : residues340.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues341 : List ℕ := [5664990241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked341 : residues341.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked341 : residues341.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues342 : List ℕ := [5667217921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked342 : residues342.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked342 : residues342.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues343 : List ℕ := [5700076201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked343 : residues343.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked343 : residues343.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues344 : List ℕ := [5712049981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked344 : residues344.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked344 : residues344.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues345 : List ℕ := [5724302221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked345 : residues345.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked345 : residues345.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues346 : List ℕ := [5735440621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked346 : residues346.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked346 : residues346.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues347 : List ℕ := [5783335741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked347 : residues347.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked347 : residues347.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues348 : List ℕ := [5788904941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked348 : residues348.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked348 : residues348.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues349 : List ℕ := [5799486421]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked349 : residues349.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked349 : residues349.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues350 : List ℕ := [5808118681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked350 : residues350.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked350 : residues350.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues351 : List ℕ := [5825104741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked351 : residues351.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked351 : residues351.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues352 : List ℕ := [5852950741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked352 : residues352.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked352 : residues352.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues353 : List ℕ := [5858798401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked353 : residues353.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked353 : residues353.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues354 : List ℕ := [5859355321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked354 : residues354.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked354 : residues354.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues355 : List ℕ := [5895555121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked355 : residues355.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked355 : residues355.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues356 : List ℕ := [5903630461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked356 : residues356.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked356 : residues356.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues357 : List ℕ := [5940387181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked357 : residues357.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked357 : residues357.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues358 : List ℕ := [5943450241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked358 : residues358.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked358 : residues358.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues359 : List ℕ := [5959600921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked359 : residues359.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked359 : residues359.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues360 : List ℕ := [5980485421]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked360 : residues360.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked360 : residues360.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues361 : List ℕ := [6010837561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked361 : residues361.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked361 : residues361.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues362 : List ℕ := [6044531221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked362 : residues362.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked362 : residues362.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues363 : List ℕ := [6071541841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked363 : residues363.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked363 : residues363.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues364 : List ℕ := [6083515621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked364 : residues364.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked364 : residues364.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues365 : List ℕ := [6134195341]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked365 : residues365.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked365 : residues365.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues366 : List ℕ := [6145333741]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked366 : residues366.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked366 : residues366.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues367 : List ℕ := [6158142901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked367 : residues367.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked367 : residues367.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues368 : List ℕ := [6160370581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked368 : residues368.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked368 : residues368.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues369 : List ℕ := [6170952061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked369 : residues369.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked369 : residues369.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues370 : List ℕ := [6179027401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked370 : residues370.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked370 : residues370.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues371 : List ℕ := [6206038021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked371 : residues371.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked371 : residues371.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues372 : List ℕ := [6218011801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked372 : residues372.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked372 : residues372.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues373 : List ℕ := [6230820961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked373 : residues373.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked373 : residues373.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues374 : List ℕ := [6250870081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked374 : residues374.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked374 : residues374.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues375 : List ℕ := [6275096101]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked375 : residues375.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked375 : residues375.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues376 : List ℕ := [6294866761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked376 : residues376.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked376 : residues376.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues377 : List ℕ := [6319928161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked377 : residues377.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked377 : residues377.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues378 : List ℕ := [6327725041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked378 : residues378.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked378 : residues378.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues379 : List ℕ := [6339698821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked379 : residues379.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked379 : residues379.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues380 : List ℕ := [6343875721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked380 : residues380.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked380 : residues380.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues381 : List ℕ := [6346103401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked381 : residues381.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked381 : residues381.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues382 : List ℕ := [6351951061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked382 : residues382.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked382 : residues382.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues383 : List ℕ := [6391770841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked383 : residues383.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked383 : residues383.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues384 : List ℕ := [6403744621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked384 : residues384.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked384 : residues384.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues385 : List ℕ := [6410149201]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked385 : residues385.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked385 : residues385.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues386 : List ℕ := [6467233501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked386 : residues386.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked386 : residues386.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues387 : List ℕ := [6478371901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked387 : residues387.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked387 : residues387.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues388 : List ℕ := [6480599581]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked388 : residues388.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked388 : residues388.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues389 : List ℕ := [6481434961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked389 : residues389.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked389 : residues389.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues390 : List ℕ := [6486447241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked390 : residues390.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked390 : residues390.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues391 : List ℕ := [6526267021]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked391 : residues391.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked391 : residues391.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues392 : List ℕ := [6531279301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked392 : residues392.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked392 : residues392.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues393 : List ℕ := [6537683881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked393 : residues393.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked393 : residues393.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues394 : List ℕ := [6550493041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked394 : residues394.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked394 : residues394.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues395 : List ℕ := [6551049961]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked395 : residues395.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked395 : residues395.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues396 : List ℕ := [6570263701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked396 : residues396.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked396 : residues396.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues397 : List ℕ := [6601729681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked397 : residues397.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked397 : residues397.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues398 : List ℕ := [6615095761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked398 : residues398.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked398 : residues398.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues399 : List ℕ := [6622335721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked399 : residues399.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked399 : residues399.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues400 : List ℕ := [6667167781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked400 : residues400.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked400 : residues400.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues401 : List ℕ := [6672180061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked401 : residues401.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked401 : residues401.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues402 : List ℕ := [6699190681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked402 : residues402.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked402 : residues402.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues403 : List ℕ := [6708936781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked403 : residues403.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked403 : residues403.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues404 : List ℕ := [6711164461]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked404 : residues404.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked404 : residues404.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues405 : List ℕ := [6753768841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked405 : residues405.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked405 : residues405.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues406 : List ℕ := [6755996521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked406 : residues406.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked406 : residues406.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues407 : List ℕ := [6761844181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked407 : residues407.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked407 : residues407.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues408 : List ℕ := [6781614841]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked408 : residues408.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked408 : residues408.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues409 : List ℕ := [6814473121]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked409 : residues409.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked409 : residues409.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues410 : List ℕ := [6826446901]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked410 : residues410.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked410 : residues410.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues411 : List ℕ := [6830623801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked411 : residues411.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked411 : residues411.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues412 : List ℕ := [6833686861]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked412 : residues412.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked412 : residues412.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues413 : List ℕ := [6849837541]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked413 : residues413.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked413 : residues413.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues414 : List ℕ := [6877126621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked414 : residues414.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked414 : residues414.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues415 : List ℕ := [6878518921]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked415 : residues415.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked415 : residues415.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues416 : List ℕ := [6884923501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked416 : residues416.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked416 : residues416.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues417 : List ℕ := [6894669601]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked417 : residues417.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked417 : residues417.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues418 : List ℕ := [6896897281]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked418 : residues418.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked418 : residues418.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues419 : List ℕ := [6897732661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked419 : residues419.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked419 : residues419.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues420 : List ℕ := [6901074181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked420 : residues420.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked420 : residues420.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues421 : List ℕ := [6902744941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked421 : residues421.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked421 : residues421.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues422 : List ℕ := [6947577001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked422 : residues422.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked422 : residues422.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues423 : List ℕ := [6948969301]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked423 : residues423.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked423 : residues423.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues424 : List ℕ := [6960943081]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked424 : residues424.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked424 : residues424.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues425 : List ℕ := [6973195321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked425 : residues425.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked425 : residues425.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues426 : List ℕ := [6986561401]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked426 : residues426.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked426 : residues426.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues427 : List ℕ := [7018027381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked427 : residues427.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked427 : residues427.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues428 : List ℕ := [7019419681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked428 : residues428.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked428 : residues428.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues429 : List ℕ := [7082073181]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked429 : residues429.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked429 : residues429.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues430 : List ℕ := [7088477761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked430 : residues430.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked430 : residues430.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues431 : List ℕ := [7089034681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked431 : residues431.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked431 : residues431.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues432 : List ℕ := [7109083801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked432 : residues432.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked432 : residues432.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues433 : List ℕ := [7125234481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked433 : residues433.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked433 : residues433.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues434 : List ℕ := [7172294221]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked434 : residues434.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked434 : residues434.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues435 : List ℕ := [7202089441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked435 : residues435.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked435 : residues435.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues436 : List ℕ := [7224366241]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked436 : residues436.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked436 : residues436.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues437 : List ℕ := [7248592261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked437 : residues437.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked437 : residues437.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues438 : List ℕ := [7249984561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked438 : residues438.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked438 : residues438.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues439 : List ℕ := [7259730661]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked439 : residues439.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked439 : residues439.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues440 : List ℕ := [7272539821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked440 : residues440.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked440 : residues440.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues441 : List ℕ := [7280615161]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked441 : residues441.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked441 : residues441.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues442 : List ℕ := [7293424321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked442 : residues442.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked442 : residues442.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues443 : List ℕ := [7294816621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked443 : residues443.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked443 : residues443.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues444 : List ℕ := [7320434941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked444 : residues444.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked444 : residues444.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues445 : List ℕ := [7332408721]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked445 : residues445.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked445 : residues445.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues446 : List ℕ := [7336585621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked446 : residues446.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked446 : residues446.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues447 : List ℕ := [7365267001]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked447 : residues447.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked447 : residues447.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues448 : List ℕ := [7381417681]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked448 : residues448.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked448 : residues448.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues449 : List ℕ := [7387822261]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked449 : residues449.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked449 : residues449.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues450 : List ℕ := [7429312801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked450 : residues450.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked450 : residues450.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues451 : List ℕ := [7435717381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked451 : residues451.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked451 : residues451.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues452 : List ℕ := [7445463481]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked452 : residues452.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked452 : residues452.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues453 : List ℕ := [7451868061]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked453 : residues453.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked453 : residues453.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues454 : List ℕ := [7453538821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked454 : residues454.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked454 : residues454.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues455 : List ℕ := [7460500321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked455 : residues455.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked455 : residues455.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues456 : List ℕ := [7522318441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked456 : residues456.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked456 : residues456.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues457 : List ℕ := [7592768821]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked457 : residues457.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked457 : residues457.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues458 : List ℕ := [7594996501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked458 : residues458.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked458 : residues458.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues459 : List ℕ := [7595831881]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked459 : residues459.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked459 : residues459.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues460 : List ℕ := [7611982561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked460 : residues460.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked460 : residues460.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues461 : List ℕ := [7627854781]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked461 : residues461.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked461 : residues461.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues462 : List ℕ := [7639271641]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked462 : residues462.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked462 : residues462.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues463 : List ℕ := [7639828561]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked463 : residues463.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked463 : residues463.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues464 : List ℕ := [7640663941]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked464 : residues464.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked464 : residues464.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues465 : List ℕ := [7652080801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked465 : residues465.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked465 : residues465.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues466 : List ℕ := [7656814621]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked466 : residues466.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked466 : residues466.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues467 : List ℕ := [7716683521]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked467 : residues467.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked467 : residues467.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues468 : List ℕ := [7752883321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked468 : residues468.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked468 : residues468.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues469 : List ℕ := [7780729321]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked469 : residues469.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked469 : residues469.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues470 : List ℕ := [7786576981]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked470 : residues470.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked470 : residues470.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues471 : List ℕ := [7797715381]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked471 : residues471.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked471 : residues471.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues472 : List ℕ := [7800778441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked472 : residues472.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked472 : residues472.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues473 : List ℕ := [7823333701]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked473 : residues473.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked473 : residues473.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues474 : List ℕ := [7831409041]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked474 : residues474.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked474 : residues474.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues475 : List ℕ := [7868165761]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked475 : residues475.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked475 : residues475.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues476 : List ℕ := [7870393441]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked476 : residues476.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked476 : residues476.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues477 : List ℕ := [7915225501]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked477 : residues477.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked477 : residues477.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues478 : List ℕ := [7938616141]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked478 : residues478.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked478 : residues478.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 def residues479 : List ℕ := [7972309801]
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def checked479 : residues479.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
+theorem checked479 : residues479.all (fun r => scan restMasks prefixMod r) = true := by decide +kernel
 
 lemma append_scans (xs ys : List ℕ)
     (hx : xs.all (fun r => scan restMasks prefixMod r) = true)
@@ -3912,270 +3912,270 @@ def block0 : List ℕ := residues0 ++ residues1 ++ residues2 ++ residues3 ++ res
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked0 : block0.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked0 : block0.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues0 (residues1 ++ residues2 ++ residues3 ++ residues4 ++ residues5 ++ residues6 ++ residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked0 (append_scans residues1 (residues2 ++ residues3 ++ residues4 ++ residues5 ++ residues6 ++ residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked1 (append_scans residues2 (residues3 ++ residues4 ++ residues5 ++ residues6 ++ residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked2 (append_scans residues3 (residues4 ++ residues5 ++ residues6 ++ residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked3 (append_scans residues4 (residues5 ++ residues6 ++ residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked4 (append_scans residues5 (residues6 ++ residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked5 (append_scans residues6 (residues7 ++ residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked6 (append_scans residues7 (residues8 ++ residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked7 (append_scans residues8 (residues9 ++ residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked8 (append_scans residues9 (residues10 ++ residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked9 (append_scans residues10 (residues11 ++ residues12 ++ residues13 ++ residues14 ++ residues15) checked10 (append_scans residues11 (residues12 ++ residues13 ++ residues14 ++ residues15) checked11 (append_scans residues12 (residues13 ++ residues14 ++ residues15) checked12 (append_scans residues13 (residues14 ++ residues15) checked13 (append_scans residues14 (residues15) checked14 checked15)))))))))))))))
 
 def block1 : List ℕ := residues16 ++ residues17 ++ residues18 ++ residues19 ++ residues20 ++ residues21 ++ residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked1 : block1.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked1 : block1.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues16 (residues17 ++ residues18 ++ residues19 ++ residues20 ++ residues21 ++ residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked16 (append_scans residues17 (residues18 ++ residues19 ++ residues20 ++ residues21 ++ residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked17 (append_scans residues18 (residues19 ++ residues20 ++ residues21 ++ residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked18 (append_scans residues19 (residues20 ++ residues21 ++ residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked19 (append_scans residues20 (residues21 ++ residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked20 (append_scans residues21 (residues22 ++ residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked21 (append_scans residues22 (residues23 ++ residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked22 (append_scans residues23 (residues24 ++ residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked23 (append_scans residues24 (residues25 ++ residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked24 (append_scans residues25 (residues26 ++ residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked25 (append_scans residues26 (residues27 ++ residues28 ++ residues29 ++ residues30 ++ residues31) checked26 (append_scans residues27 (residues28 ++ residues29 ++ residues30 ++ residues31) checked27 (append_scans residues28 (residues29 ++ residues30 ++ residues31) checked28 (append_scans residues29 (residues30 ++ residues31) checked29 (append_scans residues30 (residues31) checked30 checked31)))))))))))))))
 
 def block2 : List ℕ := residues32 ++ residues33 ++ residues34 ++ residues35 ++ residues36 ++ residues37 ++ residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked2 : block2.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked2 : block2.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues32 (residues33 ++ residues34 ++ residues35 ++ residues36 ++ residues37 ++ residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked32 (append_scans residues33 (residues34 ++ residues35 ++ residues36 ++ residues37 ++ residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked33 (append_scans residues34 (residues35 ++ residues36 ++ residues37 ++ residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked34 (append_scans residues35 (residues36 ++ residues37 ++ residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked35 (append_scans residues36 (residues37 ++ residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked36 (append_scans residues37 (residues38 ++ residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked37 (append_scans residues38 (residues39 ++ residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked38 (append_scans residues39 (residues40 ++ residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked39 (append_scans residues40 (residues41 ++ residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked40 (append_scans residues41 (residues42 ++ residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked41 (append_scans residues42 (residues43 ++ residues44 ++ residues45 ++ residues46 ++ residues47) checked42 (append_scans residues43 (residues44 ++ residues45 ++ residues46 ++ residues47) checked43 (append_scans residues44 (residues45 ++ residues46 ++ residues47) checked44 (append_scans residues45 (residues46 ++ residues47) checked45 (append_scans residues46 (residues47) checked46 checked47)))))))))))))))
 
 def block3 : List ℕ := residues48 ++ residues49 ++ residues50 ++ residues51 ++ residues52 ++ residues53 ++ residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked3 : block3.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked3 : block3.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues48 (residues49 ++ residues50 ++ residues51 ++ residues52 ++ residues53 ++ residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked48 (append_scans residues49 (residues50 ++ residues51 ++ residues52 ++ residues53 ++ residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked49 (append_scans residues50 (residues51 ++ residues52 ++ residues53 ++ residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked50 (append_scans residues51 (residues52 ++ residues53 ++ residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked51 (append_scans residues52 (residues53 ++ residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked52 (append_scans residues53 (residues54 ++ residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked53 (append_scans residues54 (residues55 ++ residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked54 (append_scans residues55 (residues56 ++ residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked55 (append_scans residues56 (residues57 ++ residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked56 (append_scans residues57 (residues58 ++ residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked57 (append_scans residues58 (residues59 ++ residues60 ++ residues61 ++ residues62 ++ residues63) checked58 (append_scans residues59 (residues60 ++ residues61 ++ residues62 ++ residues63) checked59 (append_scans residues60 (residues61 ++ residues62 ++ residues63) checked60 (append_scans residues61 (residues62 ++ residues63) checked61 (append_scans residues62 (residues63) checked62 checked63)))))))))))))))
 
 def block4 : List ℕ := residues64 ++ residues65 ++ residues66 ++ residues67 ++ residues68 ++ residues69 ++ residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked4 : block4.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked4 : block4.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues64 (residues65 ++ residues66 ++ residues67 ++ residues68 ++ residues69 ++ residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked64 (append_scans residues65 (residues66 ++ residues67 ++ residues68 ++ residues69 ++ residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked65 (append_scans residues66 (residues67 ++ residues68 ++ residues69 ++ residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked66 (append_scans residues67 (residues68 ++ residues69 ++ residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked67 (append_scans residues68 (residues69 ++ residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked68 (append_scans residues69 (residues70 ++ residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked69 (append_scans residues70 (residues71 ++ residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked70 (append_scans residues71 (residues72 ++ residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked71 (append_scans residues72 (residues73 ++ residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked72 (append_scans residues73 (residues74 ++ residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked73 (append_scans residues74 (residues75 ++ residues76 ++ residues77 ++ residues78 ++ residues79) checked74 (append_scans residues75 (residues76 ++ residues77 ++ residues78 ++ residues79) checked75 (append_scans residues76 (residues77 ++ residues78 ++ residues79) checked76 (append_scans residues77 (residues78 ++ residues79) checked77 (append_scans residues78 (residues79) checked78 checked79)))))))))))))))
 
 def block5 : List ℕ := residues80 ++ residues81 ++ residues82 ++ residues83 ++ residues84 ++ residues85 ++ residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked5 : block5.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked5 : block5.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues80 (residues81 ++ residues82 ++ residues83 ++ residues84 ++ residues85 ++ residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked80 (append_scans residues81 (residues82 ++ residues83 ++ residues84 ++ residues85 ++ residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked81 (append_scans residues82 (residues83 ++ residues84 ++ residues85 ++ residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked82 (append_scans residues83 (residues84 ++ residues85 ++ residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked83 (append_scans residues84 (residues85 ++ residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked84 (append_scans residues85 (residues86 ++ residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked85 (append_scans residues86 (residues87 ++ residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked86 (append_scans residues87 (residues88 ++ residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked87 (append_scans residues88 (residues89 ++ residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked88 (append_scans residues89 (residues90 ++ residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked89 (append_scans residues90 (residues91 ++ residues92 ++ residues93 ++ residues94 ++ residues95) checked90 (append_scans residues91 (residues92 ++ residues93 ++ residues94 ++ residues95) checked91 (append_scans residues92 (residues93 ++ residues94 ++ residues95) checked92 (append_scans residues93 (residues94 ++ residues95) checked93 (append_scans residues94 (residues95) checked94 checked95)))))))))))))))
 
 def block6 : List ℕ := residues96 ++ residues97 ++ residues98 ++ residues99 ++ residues100 ++ residues101 ++ residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked6 : block6.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked6 : block6.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues96 (residues97 ++ residues98 ++ residues99 ++ residues100 ++ residues101 ++ residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked96 (append_scans residues97 (residues98 ++ residues99 ++ residues100 ++ residues101 ++ residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked97 (append_scans residues98 (residues99 ++ residues100 ++ residues101 ++ residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked98 (append_scans residues99 (residues100 ++ residues101 ++ residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked99 (append_scans residues100 (residues101 ++ residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked100 (append_scans residues101 (residues102 ++ residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked101 (append_scans residues102 (residues103 ++ residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked102 (append_scans residues103 (residues104 ++ residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked103 (append_scans residues104 (residues105 ++ residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked104 (append_scans residues105 (residues106 ++ residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked105 (append_scans residues106 (residues107 ++ residues108 ++ residues109 ++ residues110 ++ residues111) checked106 (append_scans residues107 (residues108 ++ residues109 ++ residues110 ++ residues111) checked107 (append_scans residues108 (residues109 ++ residues110 ++ residues111) checked108 (append_scans residues109 (residues110 ++ residues111) checked109 (append_scans residues110 (residues111) checked110 checked111)))))))))))))))
 
 def block7 : List ℕ := residues112 ++ residues113 ++ residues114 ++ residues115 ++ residues116 ++ residues117 ++ residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked7 : block7.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked7 : block7.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues112 (residues113 ++ residues114 ++ residues115 ++ residues116 ++ residues117 ++ residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked112 (append_scans residues113 (residues114 ++ residues115 ++ residues116 ++ residues117 ++ residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked113 (append_scans residues114 (residues115 ++ residues116 ++ residues117 ++ residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked114 (append_scans residues115 (residues116 ++ residues117 ++ residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked115 (append_scans residues116 (residues117 ++ residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked116 (append_scans residues117 (residues118 ++ residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked117 (append_scans residues118 (residues119 ++ residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked118 (append_scans residues119 (residues120 ++ residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked119 (append_scans residues120 (residues121 ++ residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked120 (append_scans residues121 (residues122 ++ residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked121 (append_scans residues122 (residues123 ++ residues124 ++ residues125 ++ residues126 ++ residues127) checked122 (append_scans residues123 (residues124 ++ residues125 ++ residues126 ++ residues127) checked123 (append_scans residues124 (residues125 ++ residues126 ++ residues127) checked124 (append_scans residues125 (residues126 ++ residues127) checked125 (append_scans residues126 (residues127) checked126 checked127)))))))))))))))
 
 def block8 : List ℕ := residues128 ++ residues129 ++ residues130 ++ residues131 ++ residues132 ++ residues133 ++ residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked8 : block8.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked8 : block8.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues128 (residues129 ++ residues130 ++ residues131 ++ residues132 ++ residues133 ++ residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked128 (append_scans residues129 (residues130 ++ residues131 ++ residues132 ++ residues133 ++ residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked129 (append_scans residues130 (residues131 ++ residues132 ++ residues133 ++ residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked130 (append_scans residues131 (residues132 ++ residues133 ++ residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked131 (append_scans residues132 (residues133 ++ residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked132 (append_scans residues133 (residues134 ++ residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked133 (append_scans residues134 (residues135 ++ residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked134 (append_scans residues135 (residues136 ++ residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked135 (append_scans residues136 (residues137 ++ residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked136 (append_scans residues137 (residues138 ++ residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked137 (append_scans residues138 (residues139 ++ residues140 ++ residues141 ++ residues142 ++ residues143) checked138 (append_scans residues139 (residues140 ++ residues141 ++ residues142 ++ residues143) checked139 (append_scans residues140 (residues141 ++ residues142 ++ residues143) checked140 (append_scans residues141 (residues142 ++ residues143) checked141 (append_scans residues142 (residues143) checked142 checked143)))))))))))))))
 
 def block9 : List ℕ := residues144 ++ residues145 ++ residues146 ++ residues147 ++ residues148 ++ residues149 ++ residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked9 : block9.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked9 : block9.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues144 (residues145 ++ residues146 ++ residues147 ++ residues148 ++ residues149 ++ residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked144 (append_scans residues145 (residues146 ++ residues147 ++ residues148 ++ residues149 ++ residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked145 (append_scans residues146 (residues147 ++ residues148 ++ residues149 ++ residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked146 (append_scans residues147 (residues148 ++ residues149 ++ residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked147 (append_scans residues148 (residues149 ++ residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked148 (append_scans residues149 (residues150 ++ residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked149 (append_scans residues150 (residues151 ++ residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked150 (append_scans residues151 (residues152 ++ residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked151 (append_scans residues152 (residues153 ++ residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked152 (append_scans residues153 (residues154 ++ residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked153 (append_scans residues154 (residues155 ++ residues156 ++ residues157 ++ residues158 ++ residues159) checked154 (append_scans residues155 (residues156 ++ residues157 ++ residues158 ++ residues159) checked155 (append_scans residues156 (residues157 ++ residues158 ++ residues159) checked156 (append_scans residues157 (residues158 ++ residues159) checked157 (append_scans residues158 (residues159) checked158 checked159)))))))))))))))
 
 def block10 : List ℕ := residues160 ++ residues161 ++ residues162 ++ residues163 ++ residues164 ++ residues165 ++ residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked10 : block10.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked10 : block10.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues160 (residues161 ++ residues162 ++ residues163 ++ residues164 ++ residues165 ++ residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked160 (append_scans residues161 (residues162 ++ residues163 ++ residues164 ++ residues165 ++ residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked161 (append_scans residues162 (residues163 ++ residues164 ++ residues165 ++ residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked162 (append_scans residues163 (residues164 ++ residues165 ++ residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked163 (append_scans residues164 (residues165 ++ residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked164 (append_scans residues165 (residues166 ++ residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked165 (append_scans residues166 (residues167 ++ residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked166 (append_scans residues167 (residues168 ++ residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked167 (append_scans residues168 (residues169 ++ residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked168 (append_scans residues169 (residues170 ++ residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked169 (append_scans residues170 (residues171 ++ residues172 ++ residues173 ++ residues174 ++ residues175) checked170 (append_scans residues171 (residues172 ++ residues173 ++ residues174 ++ residues175) checked171 (append_scans residues172 (residues173 ++ residues174 ++ residues175) checked172 (append_scans residues173 (residues174 ++ residues175) checked173 (append_scans residues174 (residues175) checked174 checked175)))))))))))))))
 
 def block11 : List ℕ := residues176 ++ residues177 ++ residues178 ++ residues179 ++ residues180 ++ residues181 ++ residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked11 : block11.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked11 : block11.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues176 (residues177 ++ residues178 ++ residues179 ++ residues180 ++ residues181 ++ residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked176 (append_scans residues177 (residues178 ++ residues179 ++ residues180 ++ residues181 ++ residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked177 (append_scans residues178 (residues179 ++ residues180 ++ residues181 ++ residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked178 (append_scans residues179 (residues180 ++ residues181 ++ residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked179 (append_scans residues180 (residues181 ++ residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked180 (append_scans residues181 (residues182 ++ residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked181 (append_scans residues182 (residues183 ++ residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked182 (append_scans residues183 (residues184 ++ residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked183 (append_scans residues184 (residues185 ++ residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked184 (append_scans residues185 (residues186 ++ residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked185 (append_scans residues186 (residues187 ++ residues188 ++ residues189 ++ residues190 ++ residues191) checked186 (append_scans residues187 (residues188 ++ residues189 ++ residues190 ++ residues191) checked187 (append_scans residues188 (residues189 ++ residues190 ++ residues191) checked188 (append_scans residues189 (residues190 ++ residues191) checked189 (append_scans residues190 (residues191) checked190 checked191)))))))))))))))
 
 def block12 : List ℕ := residues192 ++ residues193 ++ residues194 ++ residues195 ++ residues196 ++ residues197 ++ residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked12 : block12.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked12 : block12.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues192 (residues193 ++ residues194 ++ residues195 ++ residues196 ++ residues197 ++ residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked192 (append_scans residues193 (residues194 ++ residues195 ++ residues196 ++ residues197 ++ residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked193 (append_scans residues194 (residues195 ++ residues196 ++ residues197 ++ residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked194 (append_scans residues195 (residues196 ++ residues197 ++ residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked195 (append_scans residues196 (residues197 ++ residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked196 (append_scans residues197 (residues198 ++ residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked197 (append_scans residues198 (residues199 ++ residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked198 (append_scans residues199 (residues200 ++ residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked199 (append_scans residues200 (residues201 ++ residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked200 (append_scans residues201 (residues202 ++ residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked201 (append_scans residues202 (residues203 ++ residues204 ++ residues205 ++ residues206 ++ residues207) checked202 (append_scans residues203 (residues204 ++ residues205 ++ residues206 ++ residues207) checked203 (append_scans residues204 (residues205 ++ residues206 ++ residues207) checked204 (append_scans residues205 (residues206 ++ residues207) checked205 (append_scans residues206 (residues207) checked206 checked207)))))))))))))))
 
 def block13 : List ℕ := residues208 ++ residues209 ++ residues210 ++ residues211 ++ residues212 ++ residues213 ++ residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked13 : block13.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked13 : block13.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues208 (residues209 ++ residues210 ++ residues211 ++ residues212 ++ residues213 ++ residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked208 (append_scans residues209 (residues210 ++ residues211 ++ residues212 ++ residues213 ++ residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked209 (append_scans residues210 (residues211 ++ residues212 ++ residues213 ++ residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked210 (append_scans residues211 (residues212 ++ residues213 ++ residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked211 (append_scans residues212 (residues213 ++ residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked212 (append_scans residues213 (residues214 ++ residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked213 (append_scans residues214 (residues215 ++ residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked214 (append_scans residues215 (residues216 ++ residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked215 (append_scans residues216 (residues217 ++ residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked216 (append_scans residues217 (residues218 ++ residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked217 (append_scans residues218 (residues219 ++ residues220 ++ residues221 ++ residues222 ++ residues223) checked218 (append_scans residues219 (residues220 ++ residues221 ++ residues222 ++ residues223) checked219 (append_scans residues220 (residues221 ++ residues222 ++ residues223) checked220 (append_scans residues221 (residues222 ++ residues223) checked221 (append_scans residues222 (residues223) checked222 checked223)))))))))))))))
 
 def block14 : List ℕ := residues224 ++ residues225 ++ residues226 ++ residues227 ++ residues228 ++ residues229 ++ residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked14 : block14.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked14 : block14.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues224 (residues225 ++ residues226 ++ residues227 ++ residues228 ++ residues229 ++ residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked224 (append_scans residues225 (residues226 ++ residues227 ++ residues228 ++ residues229 ++ residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked225 (append_scans residues226 (residues227 ++ residues228 ++ residues229 ++ residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked226 (append_scans residues227 (residues228 ++ residues229 ++ residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked227 (append_scans residues228 (residues229 ++ residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked228 (append_scans residues229 (residues230 ++ residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked229 (append_scans residues230 (residues231 ++ residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked230 (append_scans residues231 (residues232 ++ residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked231 (append_scans residues232 (residues233 ++ residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked232 (append_scans residues233 (residues234 ++ residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked233 (append_scans residues234 (residues235 ++ residues236 ++ residues237 ++ residues238 ++ residues239) checked234 (append_scans residues235 (residues236 ++ residues237 ++ residues238 ++ residues239) checked235 (append_scans residues236 (residues237 ++ residues238 ++ residues239) checked236 (append_scans residues237 (residues238 ++ residues239) checked237 (append_scans residues238 (residues239) checked238 checked239)))))))))))))))
 
 def block15 : List ℕ := residues240 ++ residues241 ++ residues242 ++ residues243 ++ residues244 ++ residues245 ++ residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked15 : block15.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked15 : block15.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues240 (residues241 ++ residues242 ++ residues243 ++ residues244 ++ residues245 ++ residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked240 (append_scans residues241 (residues242 ++ residues243 ++ residues244 ++ residues245 ++ residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked241 (append_scans residues242 (residues243 ++ residues244 ++ residues245 ++ residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked242 (append_scans residues243 (residues244 ++ residues245 ++ residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked243 (append_scans residues244 (residues245 ++ residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked244 (append_scans residues245 (residues246 ++ residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked245 (append_scans residues246 (residues247 ++ residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked246 (append_scans residues247 (residues248 ++ residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked247 (append_scans residues248 (residues249 ++ residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked248 (append_scans residues249 (residues250 ++ residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked249 (append_scans residues250 (residues251 ++ residues252 ++ residues253 ++ residues254 ++ residues255) checked250 (append_scans residues251 (residues252 ++ residues253 ++ residues254 ++ residues255) checked251 (append_scans residues252 (residues253 ++ residues254 ++ residues255) checked252 (append_scans residues253 (residues254 ++ residues255) checked253 (append_scans residues254 (residues255) checked254 checked255)))))))))))))))
 
 def block16 : List ℕ := residues256 ++ residues257 ++ residues258 ++ residues259 ++ residues260 ++ residues261 ++ residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked16 : block16.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked16 : block16.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues256 (residues257 ++ residues258 ++ residues259 ++ residues260 ++ residues261 ++ residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked256 (append_scans residues257 (residues258 ++ residues259 ++ residues260 ++ residues261 ++ residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked257 (append_scans residues258 (residues259 ++ residues260 ++ residues261 ++ residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked258 (append_scans residues259 (residues260 ++ residues261 ++ residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked259 (append_scans residues260 (residues261 ++ residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked260 (append_scans residues261 (residues262 ++ residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked261 (append_scans residues262 (residues263 ++ residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked262 (append_scans residues263 (residues264 ++ residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked263 (append_scans residues264 (residues265 ++ residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked264 (append_scans residues265 (residues266 ++ residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked265 (append_scans residues266 (residues267 ++ residues268 ++ residues269 ++ residues270 ++ residues271) checked266 (append_scans residues267 (residues268 ++ residues269 ++ residues270 ++ residues271) checked267 (append_scans residues268 (residues269 ++ residues270 ++ residues271) checked268 (append_scans residues269 (residues270 ++ residues271) checked269 (append_scans residues270 (residues271) checked270 checked271)))))))))))))))
 
 def block17 : List ℕ := residues272 ++ residues273 ++ residues274 ++ residues275 ++ residues276 ++ residues277 ++ residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked17 : block17.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked17 : block17.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues272 (residues273 ++ residues274 ++ residues275 ++ residues276 ++ residues277 ++ residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked272 (append_scans residues273 (residues274 ++ residues275 ++ residues276 ++ residues277 ++ residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked273 (append_scans residues274 (residues275 ++ residues276 ++ residues277 ++ residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked274 (append_scans residues275 (residues276 ++ residues277 ++ residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked275 (append_scans residues276 (residues277 ++ residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked276 (append_scans residues277 (residues278 ++ residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked277 (append_scans residues278 (residues279 ++ residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked278 (append_scans residues279 (residues280 ++ residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked279 (append_scans residues280 (residues281 ++ residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked280 (append_scans residues281 (residues282 ++ residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked281 (append_scans residues282 (residues283 ++ residues284 ++ residues285 ++ residues286 ++ residues287) checked282 (append_scans residues283 (residues284 ++ residues285 ++ residues286 ++ residues287) checked283 (append_scans residues284 (residues285 ++ residues286 ++ residues287) checked284 (append_scans residues285 (residues286 ++ residues287) checked285 (append_scans residues286 (residues287) checked286 checked287)))))))))))))))
 
 def block18 : List ℕ := residues288 ++ residues289 ++ residues290 ++ residues291 ++ residues292 ++ residues293 ++ residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked18 : block18.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked18 : block18.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues288 (residues289 ++ residues290 ++ residues291 ++ residues292 ++ residues293 ++ residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked288 (append_scans residues289 (residues290 ++ residues291 ++ residues292 ++ residues293 ++ residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked289 (append_scans residues290 (residues291 ++ residues292 ++ residues293 ++ residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked290 (append_scans residues291 (residues292 ++ residues293 ++ residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked291 (append_scans residues292 (residues293 ++ residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked292 (append_scans residues293 (residues294 ++ residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked293 (append_scans residues294 (residues295 ++ residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked294 (append_scans residues295 (residues296 ++ residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked295 (append_scans residues296 (residues297 ++ residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked296 (append_scans residues297 (residues298 ++ residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked297 (append_scans residues298 (residues299 ++ residues300 ++ residues301 ++ residues302 ++ residues303) checked298 (append_scans residues299 (residues300 ++ residues301 ++ residues302 ++ residues303) checked299 (append_scans residues300 (residues301 ++ residues302 ++ residues303) checked300 (append_scans residues301 (residues302 ++ residues303) checked301 (append_scans residues302 (residues303) checked302 checked303)))))))))))))))
 
 def block19 : List ℕ := residues304 ++ residues305 ++ residues306 ++ residues307 ++ residues308 ++ residues309 ++ residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked19 : block19.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked19 : block19.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues304 (residues305 ++ residues306 ++ residues307 ++ residues308 ++ residues309 ++ residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked304 (append_scans residues305 (residues306 ++ residues307 ++ residues308 ++ residues309 ++ residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked305 (append_scans residues306 (residues307 ++ residues308 ++ residues309 ++ residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked306 (append_scans residues307 (residues308 ++ residues309 ++ residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked307 (append_scans residues308 (residues309 ++ residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked308 (append_scans residues309 (residues310 ++ residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked309 (append_scans residues310 (residues311 ++ residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked310 (append_scans residues311 (residues312 ++ residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked311 (append_scans residues312 (residues313 ++ residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked312 (append_scans residues313 (residues314 ++ residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked313 (append_scans residues314 (residues315 ++ residues316 ++ residues317 ++ residues318 ++ residues319) checked314 (append_scans residues315 (residues316 ++ residues317 ++ residues318 ++ residues319) checked315 (append_scans residues316 (residues317 ++ residues318 ++ residues319) checked316 (append_scans residues317 (residues318 ++ residues319) checked317 (append_scans residues318 (residues319) checked318 checked319)))))))))))))))
 
 def block20 : List ℕ := residues320 ++ residues321 ++ residues322 ++ residues323 ++ residues324 ++ residues325 ++ residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked20 : block20.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked20 : block20.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues320 (residues321 ++ residues322 ++ residues323 ++ residues324 ++ residues325 ++ residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked320 (append_scans residues321 (residues322 ++ residues323 ++ residues324 ++ residues325 ++ residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked321 (append_scans residues322 (residues323 ++ residues324 ++ residues325 ++ residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked322 (append_scans residues323 (residues324 ++ residues325 ++ residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked323 (append_scans residues324 (residues325 ++ residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked324 (append_scans residues325 (residues326 ++ residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked325 (append_scans residues326 (residues327 ++ residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked326 (append_scans residues327 (residues328 ++ residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked327 (append_scans residues328 (residues329 ++ residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked328 (append_scans residues329 (residues330 ++ residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked329 (append_scans residues330 (residues331 ++ residues332 ++ residues333 ++ residues334 ++ residues335) checked330 (append_scans residues331 (residues332 ++ residues333 ++ residues334 ++ residues335) checked331 (append_scans residues332 (residues333 ++ residues334 ++ residues335) checked332 (append_scans residues333 (residues334 ++ residues335) checked333 (append_scans residues334 (residues335) checked334 checked335)))))))))))))))
 
 def block21 : List ℕ := residues336 ++ residues337 ++ residues338 ++ residues339 ++ residues340 ++ residues341 ++ residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked21 : block21.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked21 : block21.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues336 (residues337 ++ residues338 ++ residues339 ++ residues340 ++ residues341 ++ residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked336 (append_scans residues337 (residues338 ++ residues339 ++ residues340 ++ residues341 ++ residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked337 (append_scans residues338 (residues339 ++ residues340 ++ residues341 ++ residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked338 (append_scans residues339 (residues340 ++ residues341 ++ residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked339 (append_scans residues340 (residues341 ++ residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked340 (append_scans residues341 (residues342 ++ residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked341 (append_scans residues342 (residues343 ++ residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked342 (append_scans residues343 (residues344 ++ residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked343 (append_scans residues344 (residues345 ++ residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked344 (append_scans residues345 (residues346 ++ residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked345 (append_scans residues346 (residues347 ++ residues348 ++ residues349 ++ residues350 ++ residues351) checked346 (append_scans residues347 (residues348 ++ residues349 ++ residues350 ++ residues351) checked347 (append_scans residues348 (residues349 ++ residues350 ++ residues351) checked348 (append_scans residues349 (residues350 ++ residues351) checked349 (append_scans residues350 (residues351) checked350 checked351)))))))))))))))
 
 def block22 : List ℕ := residues352 ++ residues353 ++ residues354 ++ residues355 ++ residues356 ++ residues357 ++ residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked22 : block22.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked22 : block22.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues352 (residues353 ++ residues354 ++ residues355 ++ residues356 ++ residues357 ++ residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked352 (append_scans residues353 (residues354 ++ residues355 ++ residues356 ++ residues357 ++ residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked353 (append_scans residues354 (residues355 ++ residues356 ++ residues357 ++ residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked354 (append_scans residues355 (residues356 ++ residues357 ++ residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked355 (append_scans residues356 (residues357 ++ residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked356 (append_scans residues357 (residues358 ++ residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked357 (append_scans residues358 (residues359 ++ residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked358 (append_scans residues359 (residues360 ++ residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked359 (append_scans residues360 (residues361 ++ residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked360 (append_scans residues361 (residues362 ++ residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked361 (append_scans residues362 (residues363 ++ residues364 ++ residues365 ++ residues366 ++ residues367) checked362 (append_scans residues363 (residues364 ++ residues365 ++ residues366 ++ residues367) checked363 (append_scans residues364 (residues365 ++ residues366 ++ residues367) checked364 (append_scans residues365 (residues366 ++ residues367) checked365 (append_scans residues366 (residues367) checked366 checked367)))))))))))))))
 
 def block23 : List ℕ := residues368 ++ residues369 ++ residues370 ++ residues371 ++ residues372 ++ residues373 ++ residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked23 : block23.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked23 : block23.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues368 (residues369 ++ residues370 ++ residues371 ++ residues372 ++ residues373 ++ residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked368 (append_scans residues369 (residues370 ++ residues371 ++ residues372 ++ residues373 ++ residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked369 (append_scans residues370 (residues371 ++ residues372 ++ residues373 ++ residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked370 (append_scans residues371 (residues372 ++ residues373 ++ residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked371 (append_scans residues372 (residues373 ++ residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked372 (append_scans residues373 (residues374 ++ residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked373 (append_scans residues374 (residues375 ++ residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked374 (append_scans residues375 (residues376 ++ residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked375 (append_scans residues376 (residues377 ++ residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked376 (append_scans residues377 (residues378 ++ residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked377 (append_scans residues378 (residues379 ++ residues380 ++ residues381 ++ residues382 ++ residues383) checked378 (append_scans residues379 (residues380 ++ residues381 ++ residues382 ++ residues383) checked379 (append_scans residues380 (residues381 ++ residues382 ++ residues383) checked380 (append_scans residues381 (residues382 ++ residues383) checked381 (append_scans residues382 (residues383) checked382 checked383)))))))))))))))
 
 def block24 : List ℕ := residues384 ++ residues385 ++ residues386 ++ residues387 ++ residues388 ++ residues389 ++ residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked24 : block24.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked24 : block24.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues384 (residues385 ++ residues386 ++ residues387 ++ residues388 ++ residues389 ++ residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked384 (append_scans residues385 (residues386 ++ residues387 ++ residues388 ++ residues389 ++ residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked385 (append_scans residues386 (residues387 ++ residues388 ++ residues389 ++ residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked386 (append_scans residues387 (residues388 ++ residues389 ++ residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked387 (append_scans residues388 (residues389 ++ residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked388 (append_scans residues389 (residues390 ++ residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked389 (append_scans residues390 (residues391 ++ residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked390 (append_scans residues391 (residues392 ++ residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked391 (append_scans residues392 (residues393 ++ residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked392 (append_scans residues393 (residues394 ++ residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked393 (append_scans residues394 (residues395 ++ residues396 ++ residues397 ++ residues398 ++ residues399) checked394 (append_scans residues395 (residues396 ++ residues397 ++ residues398 ++ residues399) checked395 (append_scans residues396 (residues397 ++ residues398 ++ residues399) checked396 (append_scans residues397 (residues398 ++ residues399) checked397 (append_scans residues398 (residues399) checked398 checked399)))))))))))))))
 
 def block25 : List ℕ := residues400 ++ residues401 ++ residues402 ++ residues403 ++ residues404 ++ residues405 ++ residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked25 : block25.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked25 : block25.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues400 (residues401 ++ residues402 ++ residues403 ++ residues404 ++ residues405 ++ residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked400 (append_scans residues401 (residues402 ++ residues403 ++ residues404 ++ residues405 ++ residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked401 (append_scans residues402 (residues403 ++ residues404 ++ residues405 ++ residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked402 (append_scans residues403 (residues404 ++ residues405 ++ residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked403 (append_scans residues404 (residues405 ++ residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked404 (append_scans residues405 (residues406 ++ residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked405 (append_scans residues406 (residues407 ++ residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked406 (append_scans residues407 (residues408 ++ residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked407 (append_scans residues408 (residues409 ++ residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked408 (append_scans residues409 (residues410 ++ residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked409 (append_scans residues410 (residues411 ++ residues412 ++ residues413 ++ residues414 ++ residues415) checked410 (append_scans residues411 (residues412 ++ residues413 ++ residues414 ++ residues415) checked411 (append_scans residues412 (residues413 ++ residues414 ++ residues415) checked412 (append_scans residues413 (residues414 ++ residues415) checked413 (append_scans residues414 (residues415) checked414 checked415)))))))))))))))
 
 def block26 : List ℕ := residues416 ++ residues417 ++ residues418 ++ residues419 ++ residues420 ++ residues421 ++ residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked26 : block26.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked26 : block26.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues416 (residues417 ++ residues418 ++ residues419 ++ residues420 ++ residues421 ++ residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked416 (append_scans residues417 (residues418 ++ residues419 ++ residues420 ++ residues421 ++ residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked417 (append_scans residues418 (residues419 ++ residues420 ++ residues421 ++ residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked418 (append_scans residues419 (residues420 ++ residues421 ++ residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked419 (append_scans residues420 (residues421 ++ residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked420 (append_scans residues421 (residues422 ++ residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked421 (append_scans residues422 (residues423 ++ residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked422 (append_scans residues423 (residues424 ++ residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked423 (append_scans residues424 (residues425 ++ residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked424 (append_scans residues425 (residues426 ++ residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked425 (append_scans residues426 (residues427 ++ residues428 ++ residues429 ++ residues430 ++ residues431) checked426 (append_scans residues427 (residues428 ++ residues429 ++ residues430 ++ residues431) checked427 (append_scans residues428 (residues429 ++ residues430 ++ residues431) checked428 (append_scans residues429 (residues430 ++ residues431) checked429 (append_scans residues430 (residues431) checked430 checked431)))))))))))))))
 
 def block27 : List ℕ := residues432 ++ residues433 ++ residues434 ++ residues435 ++ residues436 ++ residues437 ++ residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked27 : block27.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked27 : block27.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues432 (residues433 ++ residues434 ++ residues435 ++ residues436 ++ residues437 ++ residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked432 (append_scans residues433 (residues434 ++ residues435 ++ residues436 ++ residues437 ++ residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked433 (append_scans residues434 (residues435 ++ residues436 ++ residues437 ++ residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked434 (append_scans residues435 (residues436 ++ residues437 ++ residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked435 (append_scans residues436 (residues437 ++ residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked436 (append_scans residues437 (residues438 ++ residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked437 (append_scans residues438 (residues439 ++ residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked438 (append_scans residues439 (residues440 ++ residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked439 (append_scans residues440 (residues441 ++ residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked440 (append_scans residues441 (residues442 ++ residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked441 (append_scans residues442 (residues443 ++ residues444 ++ residues445 ++ residues446 ++ residues447) checked442 (append_scans residues443 (residues444 ++ residues445 ++ residues446 ++ residues447) checked443 (append_scans residues444 (residues445 ++ residues446 ++ residues447) checked444 (append_scans residues445 (residues446 ++ residues447) checked445 (append_scans residues446 (residues447) checked446 checked447)))))))))))))))
 
 def block28 : List ℕ := residues448 ++ residues449 ++ residues450 ++ residues451 ++ residues452 ++ residues453 ++ residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked28 : block28.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked28 : block28.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues448 (residues449 ++ residues450 ++ residues451 ++ residues452 ++ residues453 ++ residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked448 (append_scans residues449 (residues450 ++ residues451 ++ residues452 ++ residues453 ++ residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked449 (append_scans residues450 (residues451 ++ residues452 ++ residues453 ++ residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked450 (append_scans residues451 (residues452 ++ residues453 ++ residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked451 (append_scans residues452 (residues453 ++ residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked452 (append_scans residues453 (residues454 ++ residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked453 (append_scans residues454 (residues455 ++ residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked454 (append_scans residues455 (residues456 ++ residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked455 (append_scans residues456 (residues457 ++ residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked456 (append_scans residues457 (residues458 ++ residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked457 (append_scans residues458 (residues459 ++ residues460 ++ residues461 ++ residues462 ++ residues463) checked458 (append_scans residues459 (residues460 ++ residues461 ++ residues462 ++ residues463) checked459 (append_scans residues460 (residues461 ++ residues462 ++ residues463) checked460 (append_scans residues461 (residues462 ++ residues463) checked461 (append_scans residues462 (residues463) checked462 checked463)))))))))))))))
 
 def block29 : List ℕ := residues464 ++ residues465 ++ residues466 ++ residues467 ++ residues468 ++ residues469 ++ residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def block_checked29 : block29.all (fun r => scan restMasks prefixMod r) = true := by
+theorem block_checked29 : block29.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans residues464 (residues465 ++ residues466 ++ residues467 ++ residues468 ++ residues469 ++ residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked464 (append_scans residues465 (residues466 ++ residues467 ++ residues468 ++ residues469 ++ residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked465 (append_scans residues466 (residues467 ++ residues468 ++ residues469 ++ residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked466 (append_scans residues467 (residues468 ++ residues469 ++ residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked467 (append_scans residues468 (residues469 ++ residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked468 (append_scans residues469 (residues470 ++ residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked469 (append_scans residues470 (residues471 ++ residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked470 (append_scans residues471 (residues472 ++ residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked471 (append_scans residues472 (residues473 ++ residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked472 (append_scans residues473 (residues474 ++ residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked473 (append_scans residues474 (residues475 ++ residues476 ++ residues477 ++ residues478 ++ residues479) checked474 (append_scans residues475 (residues476 ++ residues477 ++ residues478 ++ residues479) checked475 (append_scans residues476 (residues477 ++ residues478 ++ residues479) checked476 (append_scans residues477 (residues478 ++ residues479) checked477 (append_scans residues478 (residues479) checked478 checked479)))))))))))))))
 
 def residues : List ℕ := block0 ++ block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
-def all_chunks : residues.all (fun r => scan restMasks prefixMod r) = true := by
+theorem all_chunks : residues.all (fun r => scan restMasks prefixMod r) = true := by
   exact (append_scans block0 (block1 ++ block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked0 (append_scans block1 (block2 ++ block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked1 (append_scans block2 (block3 ++ block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked2 (append_scans block3 (block4 ++ block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked3 (append_scans block4 (block5 ++ block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked4 (append_scans block5 (block6 ++ block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked5 (append_scans block6 (block7 ++ block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked6 (append_scans block7 (block8 ++ block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked7 (append_scans block8 (block9 ++ block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked8 (append_scans block9 (block10 ++ block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked9 (append_scans block10 (block11 ++ block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked10 (append_scans block11 (block12 ++ block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked11 (append_scans block12 (block13 ++ block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked12 (append_scans block13 (block14 ++ block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked13 (append_scans block14 (block15 ++ block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked14 (append_scans block15 (block16 ++ block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked15 (append_scans block16 (block17 ++ block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked16 (append_scans block17 (block18 ++ block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked17 (append_scans block18 (block19 ++ block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked18 (append_scans block19 (block20 ++ block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked19 (append_scans block20 (block21 ++ block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked20 (append_scans block21 (block22 ++ block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked21 (append_scans block22 (block23 ++ block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked22 (append_scans block23 (block24 ++ block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked23 (append_scans block24 (block25 ++ block26 ++ block27 ++ block28 ++ block29) block_checked24 (append_scans block25 (block26 ++ block27 ++ block28 ++ block29) block_checked25 (append_scans block26 (block27 ++ block28 ++ block29) block_checked26 (append_scans block27 (block28 ++ block29) block_checked27 (append_scans block28 (block29) block_checked28 block_checked29)))))))))))))))))))))))))))))
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 1 = true := by decide +kernel
+theorem prefix_inner0_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 1 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 12809161 = true := by decide +kernel
+theorem prefix_inner0_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 12809161 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 57641221 = true := by decide +kernel
+theorem prefix_inner0_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 57641221 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 64045801 = true := by decide +kernel
+theorem prefix_inner0_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 64045801 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 89664121 = true := by decide +kernel
+theorem prefix_inner0_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 89664121 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 134496181 = true := by decide +kernel
+theorem prefix_inner0_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 134496181 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 147305341 = true := by decide +kernel
+theorem prefix_inner0_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 147305341 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 160114501 = true := by decide +kernel
+theorem prefix_inner0_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 160114501 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 192137401 = true := by decide +kernel
+theorem prefix_inner0_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 192137401 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 204946561 = true := by decide +kernel
+theorem prefix_inner0_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 204946561 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 224160301 = true := by decide +kernel
+theorem prefix_inner0_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 224160301 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner0_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 268992361 = true := by decide +kernel
+theorem prefix_inner0_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 268992361 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def prefix_piece0 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 1 = true := by
+theorem prefix_piece0 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 1 = true := by
   change (List.range 43).all (fun t =>
     if fastBit 340798646 ((1+278460*23*t)%43) then
       walk (fun r => decide (r ∈ residues)) [(29,6588774)]
@@ -4230,55 +4230,55 @@ def prefix_piece0 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 9746101 = true := by decide +kernel
+theorem prefix_inner1_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 9746101 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 16150681 = true := by decide +kernel
+theorem prefix_inner1_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 16150681 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 41769001 = true := by decide +kernel
+theorem prefix_inner1_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 41769001 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 86601061 = true := by decide +kernel
+theorem prefix_inner1_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 86601061 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 99410221 = true := by decide +kernel
+theorem prefix_inner1_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 99410221 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 112219381 = true := by decide +kernel
+theorem prefix_inner1_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 112219381 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 144242281 = true := by decide +kernel
+theorem prefix_inner1_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 144242281 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 157051441 = true := by decide +kernel
+theorem prefix_inner1_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 157051441 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 176265181 = true := by decide +kernel
+theorem prefix_inner1_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 176265181 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 221097241 = true := by decide +kernel
+theorem prefix_inner1_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 221097241 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 227501821 = true := by decide +kernel
+theorem prefix_inner1_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 227501821 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner1_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 240310981 = true := by decide +kernel
+theorem prefix_inner1_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 240310981 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def prefix_piece1 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 3341521 = true := by
+theorem prefix_piece1 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 3341521 = true := by
   change (List.range 43).all (fun t =>
     if fastBit 340798646 ((3341521+278460*23*t)%43) then
       walk (fun r => decide (r ∈ residues)) [(29,6588774)]
@@ -4333,55 +4333,55 @@ def prefix_piece1 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 17821441 = true := by decide +kernel
+theorem prefix_inner2_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 17821441 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 62653501 = true := by decide +kernel
+theorem prefix_inner2_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 62653501 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 75462661 = true := by decide +kernel
+theorem prefix_inner2_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 75462661 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 88271821 = true := by decide +kernel
+theorem prefix_inner2_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 88271821 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 120294721 = true := by decide +kernel
+theorem prefix_inner2_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 120294721 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 133103881 = true := by decide +kernel
+theorem prefix_inner2_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 133103881 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 152317621 = true := by decide +kernel
+theorem prefix_inner2_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 152317621 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 197149681 = true := by decide +kernel
+theorem prefix_inner2_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 197149681 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 203554261 = true := by decide +kernel
+theorem prefix_inner2_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 203554261 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 216363421 = true := by decide +kernel
+theorem prefix_inner2_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 216363421 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 261195481 = true := by decide +kernel
+theorem prefix_inner2_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 261195481 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner2_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 267600061 = true := by decide +kernel
+theorem prefix_inner2_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 267600061 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def prefix_piece2 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 5012281 = true := by
+theorem prefix_piece2 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 5012281 = true := by
   change (List.range 43).all (fun t =>
     if fastBit 340798646 ((5012281+278460*23*t)%43) then
       walk (fun r => decide (r ∈ residues)) [(29,6588774)]
@@ -4436,55 +4436,55 @@ def prefix_piece2 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 5569201 = true := by decide +kernel
+theorem prefix_inner3_0 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 5569201 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 11973781 = true := by decide +kernel
+theorem prefix_inner3_1 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 11973781 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 24782941 = true := by decide +kernel
+theorem prefix_inner3_2 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 24782941 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 69615001 = true := by decide +kernel
+theorem prefix_inner3_3 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 69615001 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 76019581 = true := by decide +kernel
+theorem prefix_inner3_4 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 76019581 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 101637901 = true := by decide +kernel
+theorem prefix_inner3_5 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 101637901 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 146469961 = true := by decide +kernel
+theorem prefix_inner3_6 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 146469961 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 159279121 = true := by decide +kernel
+theorem prefix_inner3_7 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 159279121 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 172088281 = true := by decide +kernel
+theorem prefix_inner3_8 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 172088281 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 204111181 = true := by decide +kernel
+theorem prefix_inner3_9 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 204111181 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 216920341 = true := by decide +kernel
+theorem prefix_inner3_10 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 216920341 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 10000000 in
-def prefix_inner3_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 236134081 = true := by decide +kernel
+theorem prefix_inner3_11 : walk (fun r => decide (r ∈ residues)) [(29,6588774)] (278460*23*43) 236134081 = true := by decide +kernel
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def prefix_piece3 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 5569201 = true := by
+theorem prefix_piece3 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)] (278460*23) 5569201 = true := by
   change (List.range 43).all (fun t =>
     if fastBit 340798646 ((5569201+278460*23*t)%43) then
       walk (fun r => decide (r ∈ residues)) [(29,6588774)]
@@ -4539,7 +4539,7 @@ def prefix_piece3 : walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 1000000 in
-def prefix_checked : walk (fun r => decide (r ∈ residues)) prefixMasks 278460 1 = true := by
+theorem prefix_checked : walk (fun r => decide (r ∈ residues)) prefixMasks 278460 1 = true := by
   change (List.range 23).all (fun t =>
     if fastBit 4178 ((1+278460*t)%23) then
       walk (fun r => decide (r ∈ residues)) [(43,340798646),(29,6588774)]
