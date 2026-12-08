@@ -1,0 +1,395 @@
+PackedHelpers.lean:782:31: error: Application type mismatch: The argument
+  Function.Embedding.injective names eq
+has type
+  ⟨↑i, hi⟩ = ⟨↑j, hj⟩
+but is expected to have type
+  i = j
+in the application
+  congrArg Fin.val (Function.Embedding.injective names eq)
+PackedHelpers.lean:815:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  names i
+in the target expression
+  R (names i) (names j)
+
+case refine_1.inl
+V : Type u_1
+R : V → V → Prop
+degree : V → ℕ
+d : Diagram
+real : d.Real R degree
+u : Fin d.size
+w : V
+fresh : ∀ (i : Fin d.size), real.name i ≠ w
+edge : R (real.name u) w
+symm : ∀ {x y : V}, R x y → R y x
+names : Fin (d.size + 1) ↪ V := extendNames real.name w fresh
+oldValue : ∀ (i : Fin (d.size + 1)) (hi : ↑i < d.size), names i = real.name ⟨↑i, hi⟩
+newValue : ∀ (j : Fin (d.size + 1)), ↑j = d.size → names j = w
+forward : ∀ (i j : Fin (d.size + 1)), ↑i = ↑u → ↑j = d.size → R (names i) (names j)
+i j : Fin (d.addFresh ↑u).size
+h : (d.addFresh ↑u).edge ↑i ↑j = true
+old : (decide (↑i < d.size ∧ ↑j < d.size) && d.edge ↑i ↑j) = true
+inside : decide (↑i < d.size ∧ ↑j < d.size) = true
+known : d.edge ↑i ↑j = true
+hi : ↑i < d.size
+hj : ↑j < d.size
+⊢ R (names i) (names j)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    names
+  has type
+    Function.Embedding (Fin (d.size + 1)) V
+  but is expected to have type
+    Function.Embedding (Fin (d.addFresh ↑u).size) V
+  in the application
+    ⇑names
+PackedHelpers.lean:823:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  names i
+in the target expression
+  degree (names i) = 2
+
+case refine_2
+V : Type u_1
+R : V → V → Prop
+degree : V → ℕ
+d : Diagram
+real : d.Real R degree
+u : Fin d.size
+w : V
+fresh : ∀ (i : Fin d.size), real.name i ≠ w
+edge : R (real.name u) w
+symm : ∀ {x y : V}, R x y → R y x
+names : Fin (d.size + 1) ↪ V := extendNames real.name w fresh
+oldValue : ∀ (i : Fin (d.size + 1)) (hi : ↑i < d.size), names i = real.name ⟨↑i, hi⟩
+newValue : ∀ (j : Fin (d.size + 1)), ↑j = d.size → names j = w
+forward : ∀ (i j : Fin (d.size + 1)), ↑i = ↑u → ↑j = d.size → R (names i) (names j)
+i : Fin (d.addFresh ↑u).size
+h : (d.addFresh ↑u).marked ↑i = true
+inside : decide (↑i < d.size) = true
+known : d.marked ↑i = true
+hi : ↑i < d.size
+⊢ degree (names i) = 2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    names
+  has type
+    Function.Embedding (Fin (d.size + 1)) V
+  but is expected to have type
+    Function.Embedding (Fin (d.addFresh ↑u).size) V
+  in the application
+    ⇑names
+PackedHelpers.lean:838:60: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.Real G.Adj G.degree
+PackedHelpers.lean:848:33: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  child.Real G.Adj G.degree
+PackedHelpers.lean:852:2: error: unsolved goals
+case inl
+V : Type u_1
+inst✝¹ : Fintype V
+G : SimpleGraph V
+inst✝ : DecidableRel G.Adj
+d : Diagram
+real : d.Real G.Adj sorry
+u : Fin d.size
+markAllowed freshAllowed : Bool
+oldAllowed : ℕ → Bool
+floor : 2 ≤ G.degree (real.name u)
+short : (d.knownRow u).card < 3
+cap : Fintype.card V ≤ 21
+markOK : (d.knownRow u).card = 2 → G.degree (real.name u) = 2 → markAllowed = true
+oldOK : ∀ (i : Fin d.size), d.edge ↑u ↑i = false → G.Adj (real.name u) (real.name i) → oldAllowed ↑i = true
+freshOK : d.size < 21 → ∀ (w : V), G.Adj (real.name u) w → (∀ (i : Fin d.size), real.name i ≠ w) → freshAllowed = true
+two : (d.knownRow u).card = 2 ∧ (G.neighborFinset (real.name u)).card = 2
+degreeTwo : G.degree (real.name u) = 2
+⊢ markAllowed = true
+PackedHelpers.lean:930:60: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.Real G.Adj G.degree
+PackedHelpers.lean:937:60: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.Real G.Adj G.degree
+PackedHelpers.lean:962:60: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.Real G.Adj G.degree
+PackedHelpers.lean:988:49: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  (pathDiagram order).Real G.Adj G.degree
+PackedHelpers.lean:1123:60: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.Real G.Adj G.degree
+PackedHelpers.lean:1134:4: error: Type mismatch: After simplification, term
+  bound
+ has type
+  ↑k < order
+but is expected to have type
+  ↑j < order
+PackedHelpers.lean:1163:60: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.Real G.Adj G.degree
+PackedHelpers.lean:1173:69: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  child.Real G.Adj G.degree
+PackedHelpers.lean:2030:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d.cachedSurvivors ?order ?u ?flag
+in the target expression
+  (have flag := fun j => d.exposed order j (fronts j);
+    have keep := d.cachedSurvivors order u flag;
+    d.children (↑u) (d.markTest u) (decide (d.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =
+    have flag := fun j => d.exposed order j (fronts j);
+    have keep := d.survivors order u flag;
+    d.children (↑u) (d.markTest u) (decide (d.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j
+
+d : Diagram
+order : ℕ
+u : Fin d.size
+fronts : ℕ → List (List ℕ)
+⊢ (have flag := fun j => d.exposed order j (fronts j);
+    have keep := d.cachedSurvivors order u flag;
+    d.children (↑u) (d.markTest u) (decide (d.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =
+    have flag := fun j => d.exposed order j (fronts j);
+    have keep := d.survivors order u flag;
+    d.children (↑u) (d.markTest u) (decide (d.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j
+PackedHelpers.lean:2235:68: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 22
+  e ≥ 0
+  0 ≤ d ≤ 21
+  d - e ≤ -1
+  c ≥ 0
+  0 ≤ a ≤ 20
+  a - c ≥ 1
+where
+ a := ↑b.size
+ c := ↑↑u
+ d := ↑↑j
+ e := ↑(b.addFresh ↑u).diagram.size
+ f := ↑b.diagram.size
+PackedHelpers.lean:2309:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.map (BoardEdit.diagram ?d ?u) (BoardEdit.choices (Diagram.size ?d) ?m ?f ?keep)
+in the target expression
+  List.map (BoardEdit.diagram b.diagram ↑u)
+      (let d := b.diagram;
+      have flag := fun j => d.exposed order j (fronts j);
+      have keep := d.cachedSurvivors order u flag;
+      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =
+    b.diagram.expansion order u fronts
+
+b : PackedBoard
+order : ℕ
+u : Fin b.size
+fronts : ℕ → List (List ℕ)
+⊢ List.map (BoardEdit.diagram b.diagram ↑u)
+      (let d := b.diagram;
+      have flag := fun j => d.exposed order j (fronts j);
+      have keep := d.cachedSurvivors order u flag;
+      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =
+    b.diagram.expansion order u fronts
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Fin b.size
+  but is expected to have type
+    Fin d.size
+  in the application
+    d.cachedSurvivors order u
+PackedHelpers.lean:2312:72: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  b.diagram.Real G.Adj G.degree
+PackedHelpers.lean:2322:76: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  child.diagram.Real G.Adj G.degree
+PackedHelpers.lean:2420:28: error: Application type mismatch: The argument
+  row.right
+has type
+  allBits (fun j => t.diagram.edge (image i) (image j)) 22 (s.rowBits i) = true
+but is expected to have type
+  allBits (t.diagram.edge (image i)) ?m.68 ?m.69 = true
+in the application
+  allBits_hit (t.diagram.edge (image i)) ?m.68 ?m.69 (image j) row.right
+PackedHelpers.lean:2440:36: error: Application type mismatch: The argument
+  Function.Embedding.injective placed.name same
+has type
+  idx i = idx j
+but is expected to have type
+  i = j
+in the application
+  congrArg Fin.val (Function.Embedding.injective placed.name same)
+PackedHelpers.lean:2475:22: error: unsolved goals
+case neg.false
+used t head : ℕ
+tail : List ℕ
+active : ℕ
+ih : ∀ (active : ℕ), (List.foldl (removeOne used) active tail).testBit t = active.testBit t
+eq : ¬head = t
+contains : t ∉ tail
+flag : used.testBit t = false
+⊢ active.testBit t = true → ¬t = head
+PackedHelpers.lean:2570:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b.bitSurvivors ?order ?u ?flag
+in the target expression
+  List.map (BoardEdit.packed b ↑u)
+      (let d := b.diagram;
+      have flag := fun j => d.exposed order j (fronts j);
+      have keep := b.bitSurvivors order u flag;
+      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =
+    List.map (BoardEdit.packed b ↑u)
+      (let d := b.diagram;
+      have flag := fun j => d.exposed order j (fronts j);
+      have keep := d.cachedSurvivors order u flag;
+      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j)
+
+b : PackedBoard
+order : ℕ
+u : Fin b.size
+fronts : ℕ → List (List ℕ)
+⊢ List.map (BoardEdit.packed b ↑u)
+      (let d := b.diagram;
+      have flag := fun j => d.exposed order j (fronts j);
+      have keep := b.bitSurvivors order u flag;
+      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j) =
+    List.map (BoardEdit.packed b ↑u)
+      (let d := b.diagram;
+      have flag := fun j => d.exposed order j (fronts j);
+      have keep := d.cachedSurvivors order u flag;
+      BoardEdit.choices b.size (d.markTest u) (decide (b.size < 21 ∧ flag ↑u = false)) fun j => keep.testBit j)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Fin b.size
+  but is expected to have type
+    Fin d.size
+  in the application
+    d.markTest u
+PackedHelpers.lean:2617:14: error: Type mismatch: After simplification, term
+  found
+ has type
+  (if d.diagram.marked label = false ∧ (d.diagram.knownRow ⟨label, inside⟩).card < 3 then
+      some (SlotMemo.Action.split (d.fastChildren order ⟨label, inside⟩ fronts), next)
+    else none) =
+    some (SlotMemo.Action.split children, after)
+but is expected to have type
+  some (SlotMemo.Action.split (d.fastChildren order u fronts), next) = some (SlotMemo.Action.split children, after)
+PackedHelpers.lean:2620:8: error: unsolved goals
+case neg
+order : ℕ
+read : Read
+d : PackedBoard
+position offset after : ℕ
+children : List PackedBoard
+next label : ℕ
+fronts : ℕ → List (List ℕ)
+data : read d position offset = some (Instruction.pivot label fronts, next)
+inside : label < d.size
+u : Fin d.size := ⟨label, inside⟩
+good : ¬(d.diagram.marked label = false ∧ (d.diagram.knownRow u).card < 3)
+found :
+  (if d.diagram.marked label = false ∧ (d.diagram.knownRow ⟨label, inside⟩).card < 3 then
+      some (SlotMemo.Action.split (d.fastChildren order ⟨label, inside⟩ fronts), next)
+    else none) =
+    some (SlotMemo.Action.split children, after)
+⊢ ∃ u fronts, d.diagram.marked ↑u = false ∧ (d.diagram.knownRow u).card < 3 ∧ children = d.fastChildren order u fronts
+PackedHelpers.lean:2620:51: error: This simp argument is unused:
+  if_neg good
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decode, data, dif_pos inside, reduceCtorEq] at found
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PackedHelpers.lean:2620:64: error: This simp argument is unused:
+  reduceCtorEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decode, data, dif_pos inside, if_neg good] at found
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PackedHelpers.lean:2637:40: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  root.diagram.Real G.Adj G.degree
+PackedHelpers.lean:2639:68: error: Application type mismatch: The argument
+  G.degree
+has type
+  (v : V) → [Fintype ↑(G.neighborSet v)] → ℕ
+but is expected to have type
+  V → ℕ
+in the application
+  d.diagram.Real G.Adj G.degree
+PackedHelpers.lean:2657:8: error: declaration uses `sorry`
+'W402.LongestPath.PackedBoard.rowBits_mem' depends on axioms: [propext, Quot.sound]
+'W402.LongestPath.PackedBoard.embedding_of_positive' depends on axioms: [propext, sorryAx, Quot.sound]
+'W402.LongestPath.PackedBoard.real_included' depends on axioms: [propext, sorryAx, Quot.sound]
+'W402.EndpointMasks.sweepRowsAll_eq' depends on axioms: [propext, sorryAx, Quot.sound]
+'W402.LongestPath.PackedBoard.fastChildren_eq' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W402.LongestPath.Fixed.not_real_of_visit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'W402.LongestPath.Fixed.bounded_two_defects_of_wire' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
