@@ -28,6 +28,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("FiniteACorrelation", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.finite_A_of_correlations"),
         ("FirstADifference", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
         ("InitialBCurvature", 3, "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
     ]
@@ -37,8 +38,11 @@ try:
         first, body = candidate.split("\n", 1)
         assert first == "import " + original_module
         trial = output / (name + ".lean")
-        trial.write_bytes((f"import W843Replay.Component{component}\nnamespace W843Replay.Source{component}\n" +
-                           body + f"\nend W843Replay.Source{component}\n").encode())
+        candidate_namespace = f"W843Replay.Source{component}"
+        if component == 4:
+            candidate_namespace += ".Fleet687.ZeroFreeRegion"
+        trial.write_bytes((f"import W843Replay.Component{component}\nnamespace {candidate_namespace}\n" +
+                           body + f"\nend {candidate_namespace}\n").encode())
         entry = {"sha256": hashlib.sha256(candidate.encode()).hexdigest(), "theorem": theorem}
         report["candidate_lemmas"][name] = entry
         try:
