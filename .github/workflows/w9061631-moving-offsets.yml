@@ -65,9 +65,11 @@ jobs:
             cp "$src/$mod.lean" "formal/$mod.lean"
             shasum -a 256 "$src/$mod.lean" >>evidence/source-sha256.txt
           done
-          printf '\n#print axioms Sierpinski.MovingOffsets.fixed_or_moving\n#print axioms Sierpinski.MovingOffsets.moving_shift_fails\n' >>formal/MovingOffsets.lean
+          printf '\n#print axioms Sierpinski.MovingOffsets.registered_unbounded_endpoint_obstruction\n#print axioms Sierpinski.MovingOffsets.moving_shift_fails\n' >>formal/MovingOffsets.lean
           node "$src/moving-offsets.mjs" >evidence/computed.json
           diff -u "$src/moving-offsets.json" evidence/computed.json
+          node "$src/moving-offsets-hyperbola.mjs" >evidence/hyperbola.json
+          diff -u "$src/moving-offsets-hyperbola.json" evidence/hyperbola.json
           cd formal
           lake env bash -c '
             set -euo pipefail
