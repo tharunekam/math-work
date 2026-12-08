@@ -1356,6 +1356,80 @@ theorem six_axes_of_three_projections (k : ℕ) (z : Point) (nz : z ≠ 0)
   change k ≤ 2*(insert a (insert b ({c} : Finset ℝ))).card at bound
   omega
 
+
+private theorem pair_partitions_four : ∀ i j k l : Fin 4,
+    i ≠ j → i ≠ k → i ≠ l → j ≠ k → j ≠ l → k ≠ l →
+    (({i,j} : Finset (Fin 4)) = {0,1} ∧ ({k,l} : Finset (Fin 4)) = {2,3}) ∨
+    (({i,j} : Finset (Fin 4)) = {2,3} ∧ ({k,l} : Finset (Fin 4)) = {0,1}) ∨
+    (({i,j} : Finset (Fin 4)) = {0,2} ∧ ({k,l} : Finset (Fin 4)) = {1,3}) ∨
+    (({i,j} : Finset (Fin 4)) = {1,3} ∧ ({k,l} : Finset (Fin 4)) = {0,2}) ∨
+    (({i,j} : Finset (Fin 4)) = {0,3} ∧ ({k,l} : Finset (Fin 4)) = {1,2}) ∨
+    (({i,j} : Finset (Fin 4)) = {1,2} ∧ ({k,l} : Finset (Fin 4)) = {0,3}) := by decide
+
+private def partitionLevel (hue : Fin 4 → ℝ) (a b : Finset (Fin 4)) : ℝ :=
+  (((∑ i ∈ a, hue i) - (∑ j ∈ b, hue j))/8)^2
+
+private theorem level_swap (hue : Fin 4 → ℝ) (a b : Finset (Fin 4)) :
+    partitionLevel hue a b = partitionLevel hue b a := by
+  unfold partitionLevel
+  ring
+
+private theorem four_partition_levels (hue : Fin 4 → ℝ) (σ : Equiv.Perm (Fin 4)) :
+    let x := partitionLevel hue {σ 0,σ 1} {σ 2,σ 3}
+    x = partitionLevel hue {0,1} {2,3} ∨
+      x = partitionLevel hue {0,2} {1,3} ∨ x = partitionLevel hue {0,3} {1,2} := by
+  dsimp only
+  have part := pair_partitions_four (σ 0) (σ 1) (σ 2) (σ 3)
+    (σ.injective.ne (by decide)) (σ.injective.ne (by decide)) (σ.injective.ne (by decide))
+    (σ.injective.ne (by decide)) (σ.injective.ne (by decide)) (σ.injective.ne (by decide))
+  rcases part with ⟨p,q⟩|⟨p,q⟩|⟨p,q⟩|⟨p,q⟩|⟨p,q⟩|⟨p,q⟩ <;> rw [p,q]
+  · exact Or.inl rfl
+  · exact Or.inl (level_swap _ _ _)
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inr (Or.inl (level_swap _ _ _))
+  · exact Or.inr (Or.inr rfl)
+  · exact Or.inr (Or.inr (level_swap _ _ _))
+
+/-- The four actual cross squared distances, in row order, are some permutation of
+    the same four global squared hue values. -/
+def FourCross (m n v w : Point) (hue : Fin 4 → ℝ) (σ : Equiv.Perm (Fin 4)) : Prop :=
+  squareDist (m+v) (n+w) = hue (σ 0) ∧ squareDist (m+v) (n-w) = hue (σ 1) ∧
+  squareDist (m-v) (n+w) = hue (σ 2) ∧ squareDist (m-v) (n-w) = hue (σ 3)
+
+private theorem four_row_levels (m n v w : Point) (hue : Fin 4 → ℝ) (σ : Equiv.Perm (Fin 4))
+    (actual : FourCross m n v w hue σ) :
+    (dot2 (m-n) v)^2 = partitionLevel hue {0,1} {2,3} ∨
+      (dot2 (m-n) v)^2 = partitionLevel hue {0,2} {1,3} ∨
+      (dot2 (m-n) v)^2 = partitionLevel hue {0,3} {1,2} := by
+  obtain ⟨aa,ab,ba,bb⟩ := actual
+  have row := opposite_row_difference m n v w
+  rw [aa,ab,ba,bb] at row
+  have chosen : (dot2 (m-n) v)^2 = partitionLevel hue {σ 0,σ 1} {σ 2,σ 3} := by
+    unfold partitionLevel
+    rw [Finset.sum_pair (σ.injective.ne (by decide : (0:Fin 4) ≠ 1)),
+      Finset.sum_pair (σ.injective.ne (by decide : (2:Fin 4) ≠ 3))]
+    have value : dot2 (m-n) v = (hue (σ 0)+hue (σ 1)-(hue (σ 2)+hue (σ 3)))/8 := by linarith
+    rw [value]
+  rw [chosen]
+  exact four_partition_levels hue σ
+
+/-- If every axis participates in an actual four-hue cross rectangle between the same
+    two distinct centers, there are at most six pairwise nonparallel axes of one length.
+    Each participating axis may be based at either of the two centers. -/
+theorem six_axes_of_four_cross_hues (k : ℕ) (m n : Point) (centers : m ≠ n)
+    (v : Fin k → Point) (length : ∀ i j, normSq (v i) = normSq (v j))
+    (distinct : ∀ i j, det2 (v i) (v j) = 0 → i = j) (hue : Fin 4 → ℝ)
+    (mixed : ∀ i, ∃ w σ, FourCross m n (v i) w hue σ ∨ FourCross n m (v i) w hue σ) :
+    k ≤ 6 := by
+  apply six_axes_of_three_projections k (m-n) (sub_ne_zero.mpr centers) v length distinct
+    (partitionLevel hue {0,1} {2,3}) (partitionLevel hue {0,2} {1,3}) (partitionLevel hue {0,3} {1,2})
+  intro i
+  obtain ⟨w,σ,h|h⟩ := mixed i
+  · exact four_row_levels m n (v i) w hue σ h
+  · have e := four_row_levels n m (v i) w hue σ h
+    have sign : dot2 (n-m) (v i) = -dot2 (m-n) (v i) := by dsimp [dot2] <;> ring
+    simpa only [sign,neg_sq] using e
+
 #print axioms interior
 #print axioms opposite_ordinates
 #print axioms palette_turn
@@ -1378,5 +1452,6 @@ theorem six_axes_of_three_projections (k : ℕ) (z : Point) (nz : z ≠ 0)
 #print axioms opposite_row_difference
 #print axioms axes_le_twice_projection_levels
 #print axioms six_axes_of_three_projections
+#print axioms six_axes_of_four_cross_hues
 
 end Erdos132.TwoRadiusDiameterObservers
