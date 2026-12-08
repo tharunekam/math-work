@@ -1,0 +1,26 @@
+# All 36-extra profiles in the stable F25 chart
+
+Let n≥5 distinct planar sites admit a normalized chart at a conjugation-stable place over 5 whose residue field is F25 and on which conjugation induces Frobenius. If the first residue level occupies s digits and n−s=36, at least two distinct positive distances each occur at most n times. Together with THIRTY-FIVE-EXTRAS-COMPLETE.md this establishes the same restricted conclusion for every 0≤n−s≤36. This is an ordinary mathematical and finite-computation result. The unrestricted Erdős problem and its end-to-end Lean proof remain outstanding.
+
+The reproduction command is `node stable-thirty-six-summary.mjs`; the accompanying complete profile-count receipt is stable-thirty-six-receipt.json. The geometric reductions keep their characteristic, residue, and physical palette hypotheses. The unrestricted eight-distance result g(8)=19 is used as a size bound; it supplies no classification of all 17–19-point eight-distance sets.
+
+## Root and physical branches
+
+The sharp root cover and triangle/capacity filter leave 1,636 weight profiles. Bipartite-support arguments cover two and four digits. At s=3 the low-support grade tests 83 profiles / 1,828 weighted placements and initially retains 210. At s=5 it tests 229 profiles / 711,700 placements and initially retains 3,905. The classified physical palette test leaves 32 distinct triples and the single five-root shape (1,2,6,7,25). The all-order singleton theorem covers the singleton triples. THIRTY-SIX-EIGHT-COLOUR-TWO-LARGE.md covers the eight-colour alternatives, including intermediate supports. THIRTY-SIX-NINE-COLOUR-THREE-PARENTS.md covers the nine remaining nine-colour triple alternatives with middle size at least ten, and THIRTY-SIX-LARGE-NESTED-DIGITS.md covers all 26 nine- to eleven-colour alternatives of the fourteen triples with middle size at most nine. THIRTY-SIX-HEAVY-SHELLS.md excludes the five-root shape and all heavy profiles at s≥6.
+
+## Forty dense profiles
+
+There are 546,577,940,529 normalized-support weight assignments in all. Multiplicities of the large early rejection blocks are computed combinatorially. For the 36 profiles with at least four short rhombi the frame and bank obstructions reject all 546,493,450,529 assignments. The two profiles with fifteen equilateral candidates and two rhombi contribute 130,016 and 1,059,984 assignments at s=17,18, both with no survivors. The remaining two profiles have three rhombi, thirteen triples, one double, and zero or one singleton. They account for 9,101,120 assignments at s=17 and 74,198,880 at s=18.
+
+The ordinary five-distance bank now has 120 charts (72 parameter families and their 48 exceptional instances), which yield three joint histograms and two oriented contact tables per norm. In any nonmedian bank containing a marked pair that uses one coarse coset, six abundant lengths require a crowded first-order tag. Using weights (2,0,1,1,0) centered on that tag lowers the capacity of every triangle–triangle pair from nine to eight, every triangle–rhombus pair from twelve to ten and every rhombus–rhombus pair from sixteen to fourteen. An equivalent necessary inequality is W−E_TT−2E_TR−2E_RR+F≥6(n+1), with F the free edge mass. The exact five-colour calibration, including its physical component lattice, still applies if the bank has nominal mass for six colours but fails this joint six-colour requirement. See ORDINARY-COMPONENTS-AND-WEIGHTED-TAGS.md and BRANCH-FORCED-FIVE-COLOURS.md.
+
+When the short-edge deficit is exhausted, every unmarked triple has two short sides and a 120° angle, and the double is short. A five-colour T,R bank cannot also contain a rhombus opposite a 120° triple. SHORT-EDGE-DEFICIT-AND-ANGLES.md proves and replays this fact and the angle-dependent weighted capacities. The checker enumerates the possible exact numbers of exempt triples, including zero.
+
+The specialized fast screen allows a conservative 4-unit bonus at s=17 in the crowded-tag bound relative to treating all triples as equilateral: replacing one triple by the 120° shape can recover at most one weight on each of its three possible rhombus contacts and at most one against the double. At s=18 only a double–singleton contact supplies the one possible extra unit. A genuine T,R contact survives one exemption whenever there are more than three naive T,R incidences. Losing one full triangle can free at most 72 marked-pair incidences (six norm neighbors of size at most four at three sites per neighbor). The calibrated sum of the two squared levels 9 and 39 contributes exactly w on T against w, and the remaining R contacts and possible exemption use the explicit upper bounds in the source. These inequalities can only enlarge the surviving set. The full geometric checker is then invoked separately on every surviving assignment.
+
+| Support | Represented assignments | After the fast screen | After all geometric checks |
+|---:|---:|---:|---:|
+| 17 | 9,101,120 | 39,728 | 0 |
+| 18 | 74,198,880 | 4 | 0 |
+
+The four support-18 assignments share support [0,1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18], rhombus mask 145 and singleton mask 16384. The possible double masks are 2,512,65536,131072. All four fail. This completes the 36-extra grade.
