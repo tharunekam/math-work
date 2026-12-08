@@ -1,3 +1,4 @@
+import {paysNonmedianSeven} from "./nonmedian-seven-hue-tag-cuts.mjs";
 import {compatibleOrdinaryComponents} from "./ordinary-five-component-contacts.mjs";
 import {compatibleCalibratedComponents} from "./calibrated-five-component-lattice.mjs";
 import {paysOrdinaryFive} from "./ordinary-five-weighted-cuts.mjs";
@@ -129,7 +130,8 @@ let count=0,remaining=0;const windCache=new Map();const W=Int16Array.from(base),
      else if(exactSlack&&(((marked>>i&1)&&(T2>>j&1))||((marked>>j&1)&&(T2>>i&1))))max49++;else if(mask>>i&1)max49+=Math.min(2,wj);else if(mask>>j&1)max49+=Math.min(2,wi);else max49+=wi*wj;}if(max49<L)good=false;
  }if(good)allowed|=1<<(5*sig+special);
     }if(!allowed)return false;
-for(let h=1;h<=4;h++)if(W[h]<7*L&&(reach[h]&R)){
+let needSeven=0;
+for(let h=1;h<=4;h++)if(reach[h]&R){
  let cap=0;for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){
   const ai=1<<i,aj=1<<j,wi=R&ai?4:triples&ai?3:T2&ai?2:1,wj=R&aj?4:triples&aj?3:T2&aj?2:1;
   if((R&ai)&&(R&aj))cap+=2;
@@ -137,7 +139,7 @@ for(let h=1;h<=4;h++)if(W[h]<7*L&&(reach[h]&R)){
   else if(R&ai)cap+=Math.min(2,wj);else if(R&aj)cap+=Math.min(2,wi);
   else if(marked&ai)cap+=Math.min(3,wj);else if(marked&aj)cap+=Math.min(3,wi);
   else cap+=wi*wj;
- }if(cap<L)return false;
+ }if(cap<L){if(W[h]<7*L)return false;needSeven|=1<<h;}
 }
 let impossibleNonmedian=0,needCalibrated=0;
 for(let h=1;h<=4;h++){
@@ -159,6 +161,15 @@ for(let h=1;h<=4;h++){
  const singleCoset=freeEdges<L&&(W[h]<8*L||W[h]<10*L&&W[h]-markedMass<3*L);
  if(pairedShapes&&singleCoset){
   for(let m=R;m;m&=m-1)tag+=Math.max(...bonus[31-Math.clz32(m&-m)]);
+  if(needSeven&(1<<h)){
+   const pairs={};
+   for(let i=0;i<s;i++)for(let j=0;j<i;j++)if(H[i][j]===h){
+    const kind=u=>R>>u&1?"R":marked>>u&1?"T":angles>>u&1?"V":exactSlack&&(T2>>u&1)?"S":"P";
+    const a=kind(i),b=kind(j),wi=a==="P"?(triples>>i&1?3:T2>>i&1?2:1):1,wj=b==="P"?(triples>>j&1?3:T2>>j&1?2:1):1;
+    pairs[a+b]=(pairs[a+b]||0)+wi*wj;
+   }
+   if(!paysNonmedianSeven(pairs,L))impossibleNonmedian|=1<<h;
+  }
   if(tag<2*L||weighted<6*L){
    if(forceSix)impossibleNonmedian|=1<<h;
    else if(reach[h]&marked){
