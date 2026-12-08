@@ -1,0 +1,70 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:38:53.328958+00:00",
+  "source_sha256": "37784464e1e0ef620e63e3f0d99d5e4c32b30360e30a8ca4bed1be2043395b50",
+  "source_git_blob": "767985e64a229ad6c92548543596f183443b64be",
+  "imports": {
+    "Force8191Forest": "e0451032c63509352ea1cb0476153c8d52b603adf57ee282e24352d26619fbe0"
+  },
+  "pinned_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 16.95
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191Tail.olean",
+        "Force8191Tail.lean"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 88.93
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Force8191Tail"
+      ],
+      "launcher": "replay-core-kernel.py",
+      "stdin": "",
+      "stdout": "replaying Force8191Tail\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 74.27
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "launcher": "once.py",
+      "stdin": "import Force8191Tail\n#print axioms Force8191Tail.tail_bound\n",
+      "stdout": "'Force8191Tail.tail_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 22.02
+    }
+  ],
+  "object_sha256": "d77ccfbfaa8fc4f92a3d9cb7fbda300c4248e2a9b0cc1bc45ee90ee285a30d71"
+}

@@ -232,6 +232,8 @@ CHECKING(sess-20261208-1548-a6cb) — A [mathematical proof](research/erdos1052/
 
 LINT_ACCEPTED(sess-20261208-1548-a6cb) — [Unmodified stock linter](verification/erdos1052/prime41-8191/stock-lint.json) recognized the open H1, proof polarity and exact `OMA.solution` for e3a0d508. Exit 0, no errors; full Lean verdict is pending in [run 48107935966](https://github.com/tharunekam/math-work/actions/runs/48107935966). The assembler now also finds committed modules in the repository’s `lemmas` directory.
 
+PROVED(sess-20261208-1548-a6cb) — The pinned Lean kernel [replayed all eight arithmetic modules](verification/erdos1052/prime41-8191/source-review-native.json) individually. The [source review](verification/erdos1052/prime41-8191/source-review.md) recomputes all 1,000 sieve entries and the exact Euler margin. Stock compilation of the three canonical adapters is pending.
+
 ### Registered repeated-41 H2 tail with 8191
 
 CLAIMED(sess-20261208-1548-a6cb, 2026-12-08 16:39:46 UTC) — [registered H2](https://lefttosolve.com/p/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H2.R2.H2.R1.H2.R1.H2.R1.H4.R1.H2) asks for a uniform bound on the binary exponent after 8191 is included and ordinary primes through 18128 are restricted. The original H1 is awaiting the exact stock runner. Own the finite ordinary-prime and Euler interval search in `research/erdos1052/prime41-tail/` and `lemmas/Repeated41Tail*.lean`. Preserve the canonical parent's reduction and the separate H1 checker.

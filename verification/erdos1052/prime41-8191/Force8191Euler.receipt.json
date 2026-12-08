@@ -1,0 +1,68 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:38:52.901189+00:00",
+  "source_sha256": "25999e589e96f52b896876986d62cad66cd6bae25bd70691024f5612c6b1e076",
+  "source_git_blob": "d25b826844d19d6eac0b6d14ebbcbb261df6c52e",
+  "imports": {},
+  "pinned_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 11.53
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191Euler.olean",
+        "Force8191Euler.lean"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 87.93
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Force8191Euler"
+      ],
+      "launcher": "replay-core-kernel.py",
+      "stdin": "",
+      "stdout": "replaying Force8191Euler\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 76.3
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "launcher": "once.py",
+      "stdin": "import Force8191Euler\n#print axioms Force8191Euler.product_bound\n#print axioms Force8191Euler.residual_bound\n#print axioms Force8191Euler.impossible\n",
+      "stdout": "'Force8191Euler.product_bound' depends on axioms: [propext, Quot.sound]\n'Force8191Euler.residual_bound' depends on axioms: [propext, Quot.sound]\n'Force8191Euler.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 21.48
+    }
+  ],
+  "object_sha256": "ca0f8375c5d301a2587050c84320982d05c734dc68977ec9ef77d4e16aa73864"
+}

@@ -1,0 +1,71 @@
+{
+  "session": "sess-20261208-1548-a6cb",
+  "utc": "2026-12-08T16:38:53.755245+00:00",
+  "source_sha256": "61c8a9b25d6196d789923e592875903bede93871684d6b20cbd8ed0c996363f1",
+  "source_git_blob": "f65e1ef6a1e579eb2a8e70c85bd509a6d2c02655",
+  "imports": {
+    "Force8191Euler": "25999e589e96f52b896876986d62cad66cd6bae25bd70691024f5612c6b1e076",
+    "Force8191ForestSupport": "3851dac41c97b4c449fb1ec984432686eb623b9438544822a165976fdd651524"
+  },
+  "pinned_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "checks": [
+    {
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 22.45
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "Force8191Reduced.olean",
+        "Force8191Reduced.lean"
+      ],
+      "launcher": "once.py",
+      "stdin": "",
+      "stdout": "",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 88.26
+    },
+    {
+      "argv": [
+        "leanchecker",
+        "-v",
+        "Force8191Reduced"
+      ],
+      "launcher": "replay-core-kernel.py",
+      "stdin": "",
+      "stdout": "replaying Force8191Reduced\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 74.81
+    },
+    {
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "launcher": "once.py",
+      "stdin": "import Force8191Reduced\n#print axioms Force8191Reduced.residual\n",
+      "stdout": "'Force8191Reduced.residual' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "exit": 0,
+      "seconds": 23.07
+    }
+  ],
+  "object_sha256": "a6765555022c0c828f7f5292324abc7217393c3561b925217911cc6dd2d8d1b0"
+}
