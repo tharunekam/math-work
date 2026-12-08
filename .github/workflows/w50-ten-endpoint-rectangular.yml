@@ -1,0 +1,37 @@
+name: W50 ten-endpoint residual six-circle pattern
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - '.github/workflows/w50-ten-endpoint-rectangular.yml'
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    strategy:
+      fail-fast: false
+      matrix:
+        orbits: ['50,64,76,88,100,112', '51,65,77,89,101,113', '53,66,78,90,102,114', '54,67,79,91,103', '56,68,80,92,104', '57,69,81,93,105', '58,70,82,94,106', '59,71,83,95,107', '60,72,84,96,108', '61,73,85,97,109', '62,74,86,98,110', '63,75,87,99,111']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+      - name: Run the exact diameter-rank search
+        working-directory: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs
+        env:
+          ORBITS: ${{ matrix.orbits }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --version
+          git rev-parse HEAD
+          node verify_lower_endpoints.js 10 14000 7 --rectangular-six "--orbits=$ORBITS" | tee graded.jsonl
+      - name: Retain every mathematical result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ten-endpoints-rectangular-${{ matrix.orbits }}
+          path: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/seventeen-diameter-graphs/graded.jsonl
