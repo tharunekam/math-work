@@ -22,7 +22,7 @@ function regression() {
     return [...new Set([primes[0],primes[primes.length-1]])];
   };
   const block=p => Array.from({length:p},(_,i)=>2*p*p+2*p*i+(i*i)%p);
-  let seeds=0,extensions=0,pairs=0,cutoffs=0,plateaus=0,endpointChecks=0;
+  let seeds=0,extensions=0,pairs=0,cutoffs=0,plateaus=0,endpointChecks=0,gapChecks=0;
   for (let mask=0;mask<64;++mask) {
     const seed=Array.from({length:6},(_,i)=>i+1).filter(x=>mask&(1<<(x-1)));
     if (!checkSidon(seed)) continue;
@@ -43,12 +43,15 @@ function regression() {
           cutoffs+=to-from+1;
           ++plateaus;
         }
+        const gap=e*e, before=all.filter(x=>x<=gap);
+        if (before.length!==partial.length || before.length**4>gap) throw Error("matching upper bound at the squared cap");
+        ++gapChecks;
         ++extensions;
         endpointChecks+=2;
         pairs+=all.length*(all.length+1)/2;
       }
     }
   }
-  return {seed_bound:6,subsets:64,sidon_seeds:seeds,two_block_extensions:extensions,unordered_sums_including_diagonals:pairs,cofinal_endpoint_checks:endpointChecks,integer_cutoffs_checked_by_monotonicity:cutoffs,constant_count_plateaus:plateaus,prime_choices:'Both extreme primes in each Bertrand interval.',result:'pass'};
+  return {seed_bound:6,subsets:64,sidon_seeds:seeds,two_block_extensions:extensions,unordered_sums_including_diagonals:pairs,cofinal_endpoint_checks:endpointChecks,matching_fourth_power_gap_checks:gapChecks,integer_cutoffs_checked_by_monotonicity:cutoffs,constant_count_plateaus:plateaus,prime_choices:'Both extreme primes in each Bertrand interval.',result:'pass'};
 }
 console.log(JSON.stringify(regression(),null,2));

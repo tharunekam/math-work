@@ -179,19 +179,78 @@ private theorem all_cutoffs (s : Stage) {N : ℕ} (large : (stages s 1).cap ≤ 
     _ = 256*p^4 := by ring
     _ ≤ 256*A^4 := Nat.mul_le_mul_left 256 (Nat.pow_le_pow_left seen 4)
 
+private theorem cap_monotone (s : Stage) {n m : ℕ} (h : n≤m) :
+    (stages s n).cap ≤ (stages s m).cap := by
+  induction h with
+  | refl => exact le_rfl
+  | step i ih => exact ih.trans (cap_increases s i).le
+
+/-- The following block starts strictly past the square of the current cap.
+All later stages leave the entire intervening interval empty. -/
+private theorem through_squared_cap (s : Stage) (n : ℕ) {x : ℕ}
+    (low : x ≤ (stages s n).cap^2) : members s x ↔ (stages s n).mem x := by
+  constructor
+  · rintro ⟨m,hm⟩
+    by_cases early : m≤n
+    · exact persists s early hm
+    · have strip (k : ℕ) : (stages s (n+k)).mem x → (stages s n).mem x := by
+        induction k with
+        | zero => exact fun h => h
+        | succ k ih =>
+          rintro (old | ⟨b,_,eq⟩)
+          · exact ih old
+          · let p := nextPrime (stages s (n+k))
+            have cap := cap_monotone s (Nat.le_add_right n k)
+            have above : (stages s (n+k)).cap < p := (next_spec _).2.1
+            have sq := Nat.pow_le_pow_left (cap.trans above.le) 2
+            have pos : 0<p*p := Nat.mul_pos (by omega) (by omega)
+            change x = 2*p*p+b at eq
+            nlinarith
+      exact strip (m-n) (by simpa only [Nat.add_sub_of_le (by omega : n≤m)] using hm)
+  · exact fun hx => ⟨n,hx⟩
+
+private theorem gap_count (s : Stage) (n : ℕ) :
+    (count (members s) ((stages s (n+1)).cap^2))^4 ≤ (stages s (n+1)).cap^2 := by
+  let D := (stages s n).cap
+  let p := nextPrime (stages s n)
+  let N := (stages s (n+1)).cap^2
+  let g := fun i => 2*p*p + parabola p i
+  let allPoints := (List.range D).map Nat.succ ++ (List.range p).map g
+  have subset : points (members s) N ⊆ allPoints := by
+    intro x hx
+    have info : x≤N ∧ 0<x ∧ members s x := by
+      simpa [points,Nat.lt_succ_iff] using hx
+    have alive := (through_squared_cap s (n+1) info.1).mp info.2.2
+    rcases alive with old | ⟨b,⟨i,hi,rfl⟩,eq⟩
+    · have bound : x≤D := ((stages s n).bounded x old).2
+      have pos := info.2.1
+      exact List.mem_append_left _ (List.mem_map.mpr
+        ⟨x-1,List.mem_range.mpr (by omega),by omega⟩)
+    · exact List.mem_append_right _ (List.mem_map.mpr ⟨i,List.mem_range.mpr hi,eq.symm⟩)
+  have uniq : (points (members s) N).Nodup := List.nodup_range.filter _
+  have cnt : count (members s) N ≤ D+p := by
+    simpa [count,allPoints] using uniq.length_le_of_subset subset
+  have old : D<p := (next_spec _).2.1
+  have atMost : count (members s) N ≤ 2*p := by omega
+  calc
+    (count (members s) N)^4 ≤ (2*p)^4 := Nat.pow_le_pow_left atMost 4
+    _ = (stages s (n+1)).cap^2 := by rw [cap_step]; dsimp [p]; ring
+
 /-- Every prescribed finite positive Sidon seed extends to one unbounded Sidon
 set attaining a fourth-power bound everywhere beyond a threshold and the
-square-root bound of constant one half on arbitrarily large endpoints. -/
-theorem seeded_fourth_power_and_square_root (P : ℕ → Prop) (B : ℕ)
+square-root bound of constant one half on arbitrarily large endpoints. At other
+arbitrarily large cutoffs, the fourth-power order is sharp for that same set. -/
+theorem seeded_quarter_and_half_exact (P : ℕ → Prop) (B : ℕ)
     (bounded : ∀ x, P x → 0<x ∧ x≤B) (ps : Sidon P) :
     ∃ A : ℕ → Prop, (∀ x, x≤B → (A x ↔ P x)) ∧ Sidon A ∧
       (∀ M, ∃ x, M<x ∧ A x) ∧
       (∃ T, ∀ N, T≤N → N≤256*(count A N)^4) ∧
-      ∀ M, ∃ N, M<N ∧ N≤4*(count A N)^2 := by
+      (∀ M, ∃ N, M<N ∧ N≤4*(count A N)^2) ∧
+      ∀ M, ∃ N, M<N ∧ (count A N)^4≤N := by
   let s : Stage := ⟨P,max 2 B,le_max_left _ _,
     fun x hx => ⟨(bounded x hx).1,(bounded x hx).2.trans (le_max_right _ _)⟩,ps⟩
   refine ⟨members s, fun x hx => seed_prefix s (hx.trans (le_max_right 2 B)),
-    union_sidon s, ?_, ⟨(stages s 1).cap,fun _ h => all_cutoffs s h⟩, ?_⟩
+    union_sidon s, ?_, ⟨(stages s 1).cap,fun _ h => all_cutoffs s h⟩, ?_, ?_⟩
   · intro M
     let p := nextPrime (stages s M)
     have above : (stages s M).cap < p := (next_spec _).2.1
@@ -206,6 +265,26 @@ theorem seeded_fourth_power_and_square_root (P : ℕ → Prop) (B : ℕ)
       (stages s (M+1)).cap = 4*(nextPrime (stages s M))^2 := cap_step s M
       _ ≤ _ := Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (points_at_end s M) 2)
 
+  · intro M
+    let D := (stages s (M+1)).cap
+    have ge : M+1≤D := cap_ge_index s (M+1)
+    refine ⟨D^2, ?_, gap_count s M⟩
+    nlinarith [Nat.le_mul_self D]
+
+/-- Every prescribed finite positive Sidon seed extends to one unbounded Sidon
+set attaining a fourth-power bound everywhere beyond a threshold and the
+square-root bound of constant one half on arbitrarily large endpoints. -/
+theorem seeded_fourth_power_and_square_root (P : ℕ → Prop) (B : ℕ)
+    (bounded : ∀ x, P x → 0<x ∧ x≤B) (ps : Sidon P) :
+    ∃ A : ℕ → Prop, (∀ x, x≤B → (A x ↔ P x)) ∧ Sidon A ∧
+      (∀ M, ∃ x, M<x ∧ A x) ∧
+      (∃ T, ∀ N, T≤N → N≤256*(count A N)^4) ∧
+      ∀ M, ∃ N, M<N ∧ N≤4*(count A N)^2 := by
+  obtain ⟨A,seed,sidon,infinite,lower,peaks,_⟩ :=
+    seeded_quarter_and_half_exact P B bounded ps
+  exact ⟨A,seed,sidon,infinite,lower,peaks⟩
+
 end DenseSidon.BertrandChain
 
+#print axioms DenseSidon.BertrandChain.seeded_quarter_and_half_exact
 #print axioms DenseSidon.BertrandChain.seeded_fourth_power_and_square_root
