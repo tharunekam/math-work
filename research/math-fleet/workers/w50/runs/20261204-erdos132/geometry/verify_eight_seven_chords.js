@@ -174,7 +174,7 @@ function axialCircleFamily(order,layers,omitted,axis,phase,R,pinnedCount=8,inclu
   for(let d=1;d<=2*(layers-1);d++)bad=times(bad,minus(shift([one],2*order*d),[one]));
   return matchOutside(R,s,old,proj,bad,freshLimit??(8-old.length),includeGeneric);
 }
-function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8,collect=null,freshLimit=null) {
+function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8,collect=null,freshLimit=null,includeGeneric=false) {
   const {one,zero,root,plus,minus,times,shift,gcd,without,pack}=R;
   const scale=layers-1,S=shift([one],scale),A=[],B=[],coords=[],old=[];
   for(let a=0;a<layers;a++)for(let j=0;j<order;j++)if(!omitted.includes(a*order+j)){
@@ -220,7 +220,7 @@ function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8,collect=null,f
         function visit(P,i,unused){
           if(P.length===1)return;
           if(i===test.length){
-            if(!P.length){output.add("GENERIC");return}
+            if(!P.length){output.add("GENERIC");if(includeGeneric&&collect)collect({p:"",x:pack(X),y:pack(Y),d:pack(D)});return}
             P=without(P,circle);for(const p of axes)P=without(P,p);
             if(P.length>1){output.add(pack(P));if(collect)collect({p:pack(P),x:pack(X),y:pack(Y),d:pack(D)});}return;
           }
