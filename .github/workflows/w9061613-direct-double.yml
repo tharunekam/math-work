@@ -1,0 +1,45 @@
+name: A214294 direct double-corner certificate
+on:
+  push:
+    branches: [research/math-fleet/w9061613]
+    paths:
+      - '.github/workflows/w9061613-direct-double.yml'
+      - 'research/math-fleet/workers/w9061613/checker/check_direct_double.py'
+      - 'research/math-fleet/workers/w9061613/nine/direct/DoubleAll.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 300
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061613
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 45ecdb333556e439fd8042dd7b0b94da522bcafa
+          path: sector
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061613/signed-colors/finite18/SectorSearch.lean
+      - name: Check all 3236 refutations with the native Lean kernel
+        run: python -X utf8 -I evidence/research/math-fleet/workers/w9061613/checker/check_direct_double.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: A214294-direct-double-${{ github.sha }}
+          path: results/
+          retention-days: 30
