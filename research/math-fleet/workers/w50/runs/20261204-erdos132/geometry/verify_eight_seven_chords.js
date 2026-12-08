@@ -349,7 +349,7 @@ function extendRootAtoms(data,R){
     }
   }
   for(const atom of data.a){
-    if(atom.sites.length<16-pinnedCount){leaves.push({p:atom.polynomial,candidates:atom.sites.length,maximum:pinnedCount+1+atom.sites.length,short:true});continue}
+    if(atom.sites.length<(data.orderCap??16)-pinnedCount){leaves.push({p:atom.polynomial,candidates:atom.sites.length,maximum:pinnedCount+1+atom.sites.length,short:true});continue}
     run(parse(atom.polynomial),atom.sites);
   }
   return leaves;
