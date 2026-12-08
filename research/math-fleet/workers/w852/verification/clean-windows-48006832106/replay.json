@@ -1,0 +1,40 @@
+{
+  "run": 48006832106,
+  "source": "c5370ef3d7101860ca110d4d64b85656cbf70c83",
+  "entries": [
+    {
+      "case": "e552",
+      "job": 147275010125,
+      "runner_conclusion": "success",
+      "stock_verdict": "accepted",
+      "target": "OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1.H1",
+      "console_sha256": "90f8b5a70c9a81a6e61dc8a5eec14e58d6bbee0aee38fb66df678eccd1111295",
+      "timing": "2026-12-08T09:29:39.0749416Z check times: lint=1.16 prepare=0.34 stage=0.88 build=651.61 lean=27.97 audit=0.31 total=682.26"
+    },
+    {
+      "case": "h3",
+      "job": 147275010438,
+      "runner_conclusion": "success",
+      "stock_verdict": "accepted",
+      "target": "OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1_H2_R1.H3",
+      "console_sha256": "861f0b4d085a51a113a57db198c8f570a434dccae759e8957fcbaf74c05c2efc",
+      "timing": "2026-12-08T09:43:52.1783987Z check times: lint=1.06 prepare=0.28 stage=0.98 build=952.45 lean=157.97 audit=0.30 total=1113.05"
+    },
+    {
+      "case": "h4",
+      "job": 147275010463,
+      "runner_conclusion": "failure",
+      "stock_verdict": "fault",
+      "target": "OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1_H2_R1.H4",
+      "console_sha256": "27ddf91ea3a93d2832bf610b2c018b7e67b993dfa09a3a47672bb6562ca294d6",
+      "timing": "2026-12-08T09:46:04.7550949Z check times: lint=1.54 prepare=0.44 stage=1.45 build=1201.17 total=1204.60"
+    }
+  ],
+  "prior_complete_acceptance": 47992892419,
+  "signed_receipts": [
+    59222,
+    59223,
+    59224
+  ],
+  "finding": "E552 and H3 were accepted again. H4 used 1201.17 seconds in the unchanged prerequisite build, before the checker judged its proof. H4 had already passed on the same clean source in the prior complete run. Prebuilding the pinned aggregate imports leaves the official checker and signed files unchanged. New archived receipts no longer trigger extra matrix builds."
+}

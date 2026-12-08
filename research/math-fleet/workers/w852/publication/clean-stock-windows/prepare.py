@@ -74,6 +74,12 @@ def prepare_formal():
     for name, rev in pins.items():
         assert git(formal / ".lake/packages" / name, "rev-parse", "HEAD") == rev, name
     assert pins["mathlib"] == inputs["mathlib"]
+    # Build the locked aggregate imports before the stock checker starts its
+    # separate prerequisite deadline. The checker still checks the unchanged submission.
+    with (result / "formal-prerequisites.log").open("wb") as out:
+        subprocess.run([lean.parent / "lake.exe", "build", "+FormalConjecturesForMathlib",
+                        "+FormalConjecturesUtil"], cwd=formal, stdout=out,
+                       stderr=subprocess.STDOUT, check=True)
     save("platform.json", {"lean": version, "formal": inputs["formal"], "packages": pins})
     with Path(os.environ["GITHUB_ENV"]).open("a", encoding="utf-8") as out:
         print("CLEAN_LEAN_BIN=" + str(lean.parent), file=out)
