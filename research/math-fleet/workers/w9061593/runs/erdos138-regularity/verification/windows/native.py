@@ -91,7 +91,7 @@ def geometry():
             failures.append(name)
             print("Dependency unavailable:",name,flush=True)
             continue
-        suffix="\n"+"".join("#print axioms "+d+"\n" for d in row["audits"])
+        suffix="\nset_option pp.fullNames true\n"+"".join("#print axioms "+d+"\n" for d in row["audits"])
         (RESULT/(name+".lean")).write_bytes(source+suffix.encode())
         args=[str(binpath/"lean.exe"),"-j2","--root=.","-DwarningAsError=true","-DautoImplicit=false","-o",str(objs/(name+".olean")),name+".lean"]
         proc=subprocess.run(args,cwd=RESULT,env=env,capture_output=True,text=True,encoding="utf-8",timeout=1100)

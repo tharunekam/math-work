@@ -39,7 +39,7 @@ theorem corner_insert_update (x h : I → G) (S : Finset I) (i : I) :
   by_cases hj : j = i
   · subst j
     simp [corner]
-  · simp [corner, Function.update_of_ne hj, hj]
+  · simp [corner, hj]
 
 theorem matched_lower_update (x y h : I → G) (S : Finset I) (i : I)
     (hi : i ∉ S) (hxy : ∀ j, j ≠ i → x j = y j) :
