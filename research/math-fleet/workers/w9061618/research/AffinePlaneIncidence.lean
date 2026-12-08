@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Field.ZMod
-import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.Sum
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
