@@ -167,9 +167,9 @@ end DenseSidon.MixedRadix
 
 namespace DenseSidon.MixedRadix
 
+set_option exponentiation.threshold 600 in
 /-- After the exceptional prime labels are discarded, the counting function
 keeps the prime supply up to its original logarithmic denominator. -/
-set_option exponentiation.threshold 600 in
 theorem survivingSet_logarithmic_stage_count {k N : ℕ} (hk : 4000 ≤ k)
     (low : stageCutoff k ≤ N) :
     let L := 7*(k*k)/17
@@ -230,7 +230,27 @@ theorem survivingSet_logarithmic_endpoint {k N : ℕ} (hk : 4000 ≤ k)
     rw [Nat.pow_add]
     exact Nat.mul_le_mul_right _ lower))
 
+/-- At the stage boundary itself the linear loss is 21k+50. -/
+theorem survivingSet_logarithmic_boundary {k : ℕ} (hk : 4000 ≤ k) :
+    let L := 7*(k*k)/17
+    (stageCutoff k)^7 ≤
+      (L*(Set.Icc 1 (stageCutoff k) ∩ survivingSet).ncard)^17 * 2^(21*k+50) := by
+  let L := 7*(k*k)/17
+  have sq := Nat.mul_le_mul_right k hk
+  have lost : 7*(k*k) ≤ 17*(L-2)+50 := by dsimp [L]; omega
+  have ex : (k*k+3*k)*7 ≤ (L-2)*17+(21*k+50) := by omega
+  have lower := Nat.pow_le_pow_left
+    (survivingSet_logarithmic_stage_count (N:=stageCutoff k) hk le_rfl) 17
+  change ((2:ℕ)^(L-2))^17 ≤ _ at lower
+  rw [←Nat.pow_mul] at lower
+  unfold stageCutoff
+  rw [←Nat.pow_mul]
+  exact (Nat.pow_le_pow_right (by decide : 0<2) ex).trans (by
+    rw [Nat.pow_add]
+    exact Nat.mul_le_mul_right _ lower)
+
 end DenseSidon.MixedRadix
 
 #print axioms DenseSidon.MixedRadix.survivingSet_logarithmic_stage_count
 #print axioms DenseSidon.MixedRadix.survivingSet_logarithmic_endpoint
+#print axioms DenseSidon.MixedRadix.survivingSet_logarithmic_boundary
