@@ -1,0 +1,33 @@
+{
+  "theorem": "VegaBandIntegral.sparse_half",
+  "scope": "Nonnegative rational weightings of the induced Vega donor on labels 0 through 13 with total weight one, at least half the mass on labels 0 through 7, and maximum independent-set mass at most 11/31. Integers encode the common denominator. The result is a rational sparse half.",
+  "checked_at_utc": "2026-12-08 04:57:18 UTC",
+  "lean": "Lean 4.33.1 x86_64-unknown-linux-gnu",
+  "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "lean_source_blob": "cb61c7842d859c26193753e2e25ae3c23ffcc354",
+  "lean_source_sha256": "a94bdd911d4740559a7d988732870c817bf3c414095154e775d4bca6cac7a2e0",
+  "olean_sha256": "6e4f815c5f3133d50529556faded641fc10302d71657b9b96bdc7e668be826cc",
+  "compile": {
+    "command": "lean -j1 -t0 -o ApexBandRational.olean ApexBandRational.lean",
+    "exit": 0,
+    "stdout": "'VegaBandIntegral.sparse_half' depends on axioms: [propext, Quot.sound]\n",
+    "stdout_sha256": "953fc3d3414801221eb1993e988db55212b26be0b42c8209599fd15498350af3"
+  },
+  "fresh_import": {
+    "source": "import ApexBandRational\n#check VegaBandIntegral.sparse_half\n#print axioms VegaBandIntegral.sparse_half\n",
+    "command": "LEAN_PATH=\"$PWD\" lean -j1 -t0 FreshApexBand.lean",
+    "exit": 0,
+    "stdout": "VegaBandIntegral.sparse_half (w : VegaBandIntegral.W) (n : Int) (pos : 0 < n) (hn : ∀ (i : Nat), i < 14 → 0 ≤ w i)\n  (mass : w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7 + w 8 + w 9 + w 10 + w 11 + w 12 + w 13 = n)\n  (core : n ≤ 2 * (w 0 + w 1 + w 2 + w 3 + w 4 + w 5 + w 6 + w 7))\n  (indep : ∀ (mask : Nat), VegaBandIntegral.independent mask = true → 31 * VegaBandIntegral.weighted mask w ≤ 11 * n) :\n  VegaBandIntegral.HasHalf w n\n'VegaBandIntegral.sparse_half' depends on axioms: [propext, Quot.sound]\n",
+    "stdout_sha256": "302ca34fb649886f5a6d2d2756312659071389d7b511046363d4716ea3fec9be"
+  },
+  "axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "diagnostics": {
+    "warnings": 0,
+    "errors": 0
+  },
+  "independent_rational_certificate": "https://github.com/tharunekam/math-work/commit/6472dcb964e5b735abc0d4543ddd012283c4dee7"
+}
