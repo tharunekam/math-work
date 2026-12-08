@@ -3019,5 +3019,93 @@
       }
     },
     "root_proved": false
+  },
+  "central_pair_exclusions": {
+    "status": "WRITTEN_ELEMENTARY_PROOF_EXACT_NATIVE_PYTHON_AUDIT_NOT_LEAN",
+    "theorem": "Put u=phi(M), D=tau(M), c(M)=min_{t|M,t>1}(M/t)J(t), L0=M u/(M+2u). For fixed epsilon>0 and large M, K(M)<=M-floor(min(c(M),L0-C_epsilon M^epsilon)). In particular K(M)<=M-(1-o(1))phi(M) when phi(M)/M->0. For odd low-totient M the complement is asymptotically at least phi(M)/2 rather than phi(M)/3. Exact finite theorem: K(M)=(M+M/p)/2 for every odd 3<=M<=3003, using the preceding high-totient theorem and 29 new low-totient certificates.",
+    "proof": "erdos711/kakeya/CentralPairExclusions.md",
+    "proof_commit": "d2e29b6af48ffb042d59cba895a6483d1a6aaab0",
+    "proof_blob": "11fab58f503cca5436ef687b193bf1bce2050855",
+    "checker": "erdos711/kakeya/check_central_pair_exclusions.py",
+    "checker_commit": "383f3c2cfdc531e16cad27a677670527d05e2fe3",
+    "checker_blob": "95bb80507930f9396733a01f0791b7ff42d3ad7c",
+    "checker_sha256": "0f3d68bf41da9d95f568054601c58ed01e0929140d4fadc0b0c4e9dd63d11932",
+    "receipt": "erdos711/kakeya/central-pair-exclusions-receipt.json",
+    "receipt_commit": "ef7d2c0f3c4ae24f58faf8bf4a35624675f966f1",
+    "receipt_blob": "92511c2e616030f363621bbcbe3fbace83dbdfda",
+    "receipt_sha256": "03a95942ddbd5dd24662adcd91a9a8a6f0b90d9451d9d7603edcaed9c30833c9",
+    "counts": {
+      "bound": 3003,
+      "low_totient_moduli": 29,
+      "nodes": 27723449,
+      "pruned": 27679676,
+      "pair_masks": 14892,
+      "max_depth": 5,
+      "sharp_controls": 29,
+      "actual_unit_mask_checks": 14760,
+      "central_stratum_checks": 3216,
+      "large_order_checks": 10013,
+      "mask_profiles": 738,
+      "negative_controls": 4,
+      "pair_fibre_checks": 14473,
+      "failures": 0
+    },
+    "replay": "Two identical native Python executions; committed checker and receipt refetched at immutable revisions, blob hashes equal local executed source and produced receipt. Exact disjoint subtree weights 2^(ell-1) for each modulus; forward and inverse masks agree.",
+    "scope": "Near-saturation only; no new growing-length or unrestricted polynomial exponent. Saturated-coset implication inherits preceding written CRT proof. General odd sharp conjecture beyond cutoff unresolved.",
+    "root_proved": false
+  },
+  "latest_central_pair_publication": {
+    "date_utc": "2026-12-08",
+    "parent": {
+      "pr": 220990,
+      "state": "open",
+      "merged": false,
+      "head": "19cfc5db33a51cf5a30783866e7623a7506b7481",
+      "base": "c2a18ba91b0b5a5b4b354488920730b9a2978a91",
+      "files": 1,
+      "reviews": 0,
+      "mergeable": false,
+      "comparison": "not freshly checked; no conflict established"
+    },
+    "canonical": {
+      "parent": 429,
+      "H1": 429
+    },
+    "other_prs": {
+      "177886": "open unmerged",
+      "193210": "open unmerged",
+      "206831": "open unmerged"
+    },
+    "jobs": {
+      "48029225853": "queued job 147349618042",
+      "48045662691": "queued job 147406043979"
+    },
+    "endpoint_replays": {
+      "primary": {
+        "source": "26e8daaacf6f71c28e93717bfaffff1ef9a70c3e",
+        "receipt": "06782e528f0a7f6aa6a95aaf6d161ef8e4b0c90b",
+        "byte_equal": true,
+        "configurations": 375,
+        "progression_indices": 51375
+      },
+      "designated": {
+        "source": "83bd19782f111323437bc12f09aa8c6cdaa2672c",
+        "receipt": "727678b6be6a8052fd5673c1128d04e5f7276df9",
+        "byte_equal": true,
+        "markedPaths": 12784,
+        "fibreChecks": 25901
+      },
+      "folded": {
+        "source": "d2089f96faf34c9c1168f71086186d99589e2001",
+        "receipt": "c921ba57e72a17e9e39ac9c4c23f6f49ad631c5b",
+        "byte_equal": true,
+        "markedPaths": 57225,
+        "leftDecodedFibres": 141815
+      }
+    },
+    "lease": "Fresh live registry paths not resolved; no lease or shared registry mutation. Local CLAIM preserved.",
+    "priority": "Not freshly established; no canonical landing confirmed; no H1 filing",
+    "local_lean": "lean/lake not on PATH",
+    "root_proved": false
   }
 }
