@@ -1,4 +1,5 @@
-import PuncturedTwelveOrbit
+import PuncturedWalkSteps
+import WalkDisplacement
 
 namespace Erdos132.OddClosedWalk
 open Erdos132.CircleChordProgressions (sq sq_pos sq_mul)
