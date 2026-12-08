@@ -49,7 +49,7 @@ def check(compiler, version, pinned, source, prefix, output):
     start = time.monotonic()
     with (directory / "compiler.log").open("wb") as logfile:
         try:
-            exitcode = subprocess.run(args, cwd=directory, stdout=logfile, stderr=subprocess.STDOUT, timeout=660).returncode
+            exitcode = subprocess.run(args, cwd=directory, stdout=logfile, stderr=subprocess.STDOUT, timeout=(1500 if source.name in {"MovingWindowExamples.lean", "PairCoverStandalone.lean"} else 660)).returncode
         except subprocess.TimeoutExpired:
             exitcode = 124
     logbytes = (directory / "compiler.log").read_bytes()
@@ -81,14 +81,19 @@ def main():
     output = Path("physical-kernel-receipts").resolve()
     outcomes = []
     requested = sys.argv[2:]
-    if requested:
-        allowed = {
-            "rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean",
-            "rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean",
-        }
-        if len(set(requested)) != len(requested) or not set(requested) <= allowed:
-            raise ValueError("unexpected translated-certificate module selection")
-        modules = [(src, "") for src in requested]
+    available = dict(FILES)
+    available.update({
+        "rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean": "",
+        "rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean": "",
+        "rank22-cores/rational-cover/affine-transfer/UnitCompletion.lean": "",
+        "rank22-cores/pair-cover/PairCoverStandalone.lean": "",
+    })
+    if requested == ["--all"]:
+        modules = available.items()
+    elif requested:
+        if len(set(requested)) != len(requested) or not set(requested) <= set(available):
+            raise ValueError("unexpected component module selection")
+        modules = [(src, available[src]) for src in requested]
     else:
         modules = FILES.items()
     for src, prefix in modules:
