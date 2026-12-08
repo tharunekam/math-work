@@ -23,7 +23,7 @@
   "canonical_prerequisite": "reductions/oeis-a214294.R2.lean",
   "scope": "Establish the two signed three-residue coloring laws for V-pentominoes and their consequences for ten- and eleven-hole square packings.",
   "initial_obligation": "Read the owner's exact signed coloring identities and prove their statements against the current packing definitions.",
-  "updated_at": "2026-12-08T09:48:42Z",
+  "updated_at": "2026-12-08T09:56:11Z",
   "kernel_replay": {
     "source": "d36f92a668760803d3634bab0b84127d7ebf8756",
     "status": "queued",
@@ -80,8 +80,18 @@
     {
       "run": 48010159447,
       "source": "69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "superseded_by": 48034477466,
+      "jobs": 0
+    },
+    {
+      "run": 48034477466,
+      "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
       "status": "pending",
-      "conclusion": null
+      "conclusion": null,
+      "supersedes": 48010159447,
+      "scope": "Original 14-module audit automatically triggered by the corrected Lean source; no separate manual rerun."
     }
   ],
   "physical_corner_classification": {
@@ -130,10 +140,11 @@
       "corner_layouts": 1536
     },
     "stock_kernel": {
-      "run": "https://github.com/tharunekam/math-work/actions/runs/48010159447",
-      "source": "69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8",
+      "run": 48034477466,
+      "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
       "status": "pending",
-      "modules": 14
+      "modules": 14,
+      "supersedes": 48010159447
     },
     "independent_stock_kernel": {
       "run": 48011612050,
@@ -160,10 +171,11 @@
     "ordered_words_replayed": 1727605,
     "source_prior": "e403d545163f7e93f4ff922ce2f4cbea22c1ef80",
     "kernel": {
-      "run": "https://github.com/tharunekam/math-work/actions/runs/48010159447",
-      "source": "69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8",
+      "run": 48034477466,
+      "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
       "status": "pending",
-      "modules": 14
+      "modules": 14,
+      "supersedes": 48010159447
     },
     "depth_fifteen": {
       "source": "DeepResidualPlacement.lean",
@@ -173,10 +185,11 @@
       "general_dimensions": "2 d + 6 <= n and 6 h <= n",
       "arithmetic_checks": 105300,
       "stock_kernel": {
-        "run": "https://github.com/tharunekam/math-work/actions/runs/48010159447",
-        "source": "69a96bc5fa07b4daf07a68f8c7db6ce8c18e6fc8",
+        "run": 48034477466,
+        "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
         "status": "pending",
-        "modules": 14
+        "modules": 14,
+        "supersedes": 48010159447
       }
     },
     "independent_stock_kernel": {
@@ -185,7 +198,12 @@
       "exit": 1,
       "receipt": "receipts/48011612050/native.json",
       "repair_blob": "c3a26983f346b502a4daade88376580fa25096c9",
-      "replay_status": "requested"
+      "replay_status": "requested",
+      "replay": {
+        "run": 48034477400,
+        "source": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
+        "status": "queued"
+      }
     }
   },
   "previous_run_id": "w9061619-a214294-signed-colors",
@@ -197,6 +215,9 @@
     "source_repair_blob": "c3a26983f346b502a4daade88376580fa25096c9",
     "workflow": ".github/workflows/w9061619-core-and-corner-receipt.yml",
     "workflow_source": "exact push commit (GITHUB_SHA), with all four source blobs checked",
-    "status": "requested; not yet verified"
+    "status": "targeted replay queued; full audit pending; no acceptance yet",
+    "source_commit": "f75a756b6dc4d8409da69aa72f5d61b5be449ad9",
+    "targeted_run": 48034477400,
+    "full_audit_run": 48034477466
   }
 }
