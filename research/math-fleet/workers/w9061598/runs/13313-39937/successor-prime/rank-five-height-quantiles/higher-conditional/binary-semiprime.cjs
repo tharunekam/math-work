@@ -1,5 +1,5 @@
 "use strict";
-const {integerRoot}=require("./semiprime.cjs");
+const {firstProgressionAbove}=require("./progression-root.cjs");
 const O=[13313n,39937n,1238926361552897n,93461639715357977769163558199606896584051237541638188580280321n];
 const C=(2n**3328n+1n)/((2n**256n+1n)*O[0]*O[1]);
 function lower(arr,value){let a=0,b=arr.length;while(a<b){const m=(a+b)>>1;if(arr[m]<value)a=m+1;else b=m;}return a;}
@@ -35,8 +35,7 @@ function binarySource(tips,d,bitsStart,bitsEnd,fromP=0,toP=1000,interval=null){
             const c=co*ab[k];
             if((c*(d?BigInt(d)*13313n-1n:1n)*(t%2?13313n:1n)-C-13313n)%39936n)continue;
             row.roots++;
-            const x=integerRoot(C/(c*BigInt(d??1)),t+(d?1:0))+1n,lo=x>low?x:low;
-            for(let r=lo+(13313n-lo%39936n+39936n)%39936n;r<=high;r+=39936n){
+            for(let r=firstProgressionAbove(C,c,d,t,low,high);r<=high;r+=39936n){
               const value=c*(d?BigInt(d)*r-1n:1n)*r**BigInt(t);
               if(value>U)break;
               if(value<=C)continue;
