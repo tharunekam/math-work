@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3a212031c9ac86230de1c89f74b688b9c5cb7ed6
+          ref: e6a7b1e699ca90d23b0049a149c07f1c73b45225
           path: evidence
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           mkdir -p ../results
           test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-          test "$(git -C ../evidence rev-parse HEAD)" = 3a212031c9ac86230de1c89f74b688b9c5cb7ed6
+          test "$(git -C ../evidence rev-parse HEAD)" = e6a7b1e699ca90d23b0049a149c07f1c73b45225
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           installer="$GITHUB_WORKSPACE/evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh"
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
