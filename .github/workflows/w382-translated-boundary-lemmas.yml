@@ -1,0 +1,45 @@
+name: Check E142 translated covers and five new movable-window bounds
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-translated-boundary-lemmas.yml]
+permissions:
+  contents: read
+jobs:
+  translated-bounds:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 37
+    steps:
+      - name: Check out the exact mathematical inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 130f6f3482b4442c71a77a0964e4d0b48a8ce2b1
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean
+      - name: Install the official pinned Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          test "$(stat -c %s lean.tar.zst)" = 570405234
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst' | sha256sum --check --strict
+          tar --zstd -xf lean.tar.zst
+      - name: Recheck both component files, all ten printed declarations and their axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/check-physical-components.py "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" rank22-cores/rational-cover/hereditary/translated/TranslatedCover.lean rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean
+      - name: Preserve the kernel receipts and raw output for both independent sources
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W382-two-boundary-proofs-and-five-rank22-cases
+          path: physical-kernel-receipts/
+          if-no-files-found: warn
+          retention-days: 30
