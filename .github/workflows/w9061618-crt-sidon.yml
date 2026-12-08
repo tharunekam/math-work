@@ -1,0 +1,80 @@
+name: Verify the six-horizon certificate and its cyclic Sidon template
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - '.github/workflows/w9061618-crt-sidon.yml'
+      - 'research/math-fleet/workers/w9061618/research/ExponentialBlock.lean'
+      - 'research/math-fleet/workers/w9061618/research/finite-six-square-checkpoints/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE: research/math-fleet/workers/w9061618/research
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          persist-credentials: false
+          path: formal
+      - name: Replay the full six-horizon certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 -I "evidence/$SOURCE/finite-six-square-checkpoints/verify.py" | tee results/six-horizon.json
+      - name: Restore the exact compiler and project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results stage
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          (cd formal && elan toolchain install leanprover/lean4:v4.33.1 && lean --version) | tee results/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/compiler.txt
+          (cd formal && lake exe cache get Mathlib.Algebra.Field.ZMod Mathlib.GroupTheory.OrderOfElement Mathlib.Data.Nat.ModEq Mathlib.Tactic.Ring Mathlib.Tactic.NormNum && lake build FormalConjecturesForMathlib.Combinatorics.Basic)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the generic CRT argument and the instantiated 185,309-field block
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          root="$PWD"
+          cp "evidence/$SOURCE/ExponentialBlock.lean" stage/
+          git -C evidence rev-parse HEAD >results/checked-commit.txt
+          cd formal
+          project_path="$(lake env printenv LEAN_PATH)"
+          project_path="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
+          export LEAN_PATH="$root/stage:$project_path"
+          for m in ExponentialBlock; do
+            (cd "$root/stage" && sha256sum "$m.lean") >"$root/results/$m.sha256"
+            printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" >"$root/results/$m.command"
+            (cd "$root/stage" && elan run leanprover/lean4:v4.33.1 lean -j2 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean") >"$root/results/$m.jsonl" 2>&1 || { cat "$root/results/$m.jsonl"; exit 1; }
+            cat "$root/results/$m.jsonl"
+            if grep -F 'sorryAx' "$root/results/$m.jsonl"; then exit 1; fi
+            echo 0 >"$root/results/$m.exit"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: six-horizon-crt-${{ github.run_id }}
+          path: results/
+          retention-days: 30
