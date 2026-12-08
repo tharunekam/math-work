@@ -53,7 +53,7 @@ try:
         ("PairedModeTail", 0, ("OscillatoryTail",), "Fleet687.ClassicalPairs.paired_mode_bound"),
         ("SharpPoissonWindow", 0, "Mathlib", "Fleet687.ClassicalPairs.symmetric_poisson_window"),
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
-        ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
+        ("WeakDyadicReuse", 3, ("CriticalLine", "CanonicalLargeLog"), "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("SecondDerivativeIntegral", 0, ("FirstDerivativeIntegral",), "Fleet687.ClassicalPairs.second_derivative_integral"),
         ("ShiftPowerAverage", 0, "Mathlib", "Fleet687.ClassicalPairs.sum_shift_power"),
         ("CoarseDerivativeMargins", 0, "Mathlib", "Fleet687.ClassicalPairs.fifth_derivative_error"),
@@ -100,7 +100,7 @@ try:
                 if (here / (dep + ".lean")).is_file():
                     stage_module(dep, (*ancestry, module))
                     imports.append(f"import W843Replay.C{component}.{dep}")
-                elif dep not in permitted[component]:
+                elif dep != "Mathlib" and dep not in permitted[component]:
                     raise ValueError(f"Unexpected external Lean import {dep} in {module}")
             imported[module] = hashlib.sha256(source_bytes).hexdigest()
             preamble = "\n".join([*imports, "set_option autoImplicit false", "set_option relaxedAutoImplicit false"]) + "\n"

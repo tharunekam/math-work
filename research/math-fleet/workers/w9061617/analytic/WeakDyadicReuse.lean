@@ -1,4 +1,5 @@
 import CriticalLine
+import CanonicalLargeLog
 
 /-!
 The zero-free component calls the older one-fifth dyadic estimate twice.
@@ -35,7 +36,7 @@ theorem weak_dyadic_large {t : ℝ} (ht : 1024 ≤ t) {P m : ℕ} (hp : 1 ≤ P)
     ‖∑ n ∈ Icc P m, É.æ (É.Ý (t/(2*Real.pi)) n)‖^2 ≤
       2000*(P:ℝ)*(t^((1:ℝ)/5))^2 := by
   obtain ⟨c1,ct,pr⟩ := height_scale ht range
-  have sum := É.w843_large_dyadic (by linarith : 0<t/(2*Real.pi)) hp left right (ct.trans large) pr
+  have sum := large_log_in_original_phase (by linarith : 0<t/(2*Real.pi)) hp left right (ct.trans large) pr
   have s := pow_le_pow_left₀ (norm_nonneg _) sum 2
   have exactSquare : (64*Real.sqrt (P:ℝ))^2=4096*(P:ℝ) := by
     rw [mul_pow,Real.sq_sqrt (Nat.cast_nonneg P)]
