@@ -102,10 +102,16 @@ if scope in {"five","canonical12"}:
     sys.path[:0]=[str(primary/"certificates"),str(primary/"checks")]
     from restore_field_shards import api
     classifier=provider/"certificates/five-colour/four-colour-amalgamation"
-    compact=api("actions/runs/47775313861")
+    import importlib.util
+    compact_spec=importlib.util.spec_from_file_location("w50_compact_release",own/"checks/verify_eleven_residuals.py")
+    compact_release=importlib.util.module_from_spec(compact_spec)
+    compact_spec.loader.exec_module(compact_release)
+    compact=api(f"actions/runs/{compact_release.COMPACT_RUN}")
+    if (compact["head_sha"]!=compact_release.COMPACT_WORKFLOW_COMMIT or
+            compact["path"]!=".github/workflows/w50-compact-four-colour-physical.yml"):
+        raise ValueError("unexpected compact classification producer")
     if compact["conclusion"]=="success":
-        from verify_eleven_residuals import load_compact
-        locations.insert(0,load_compact(evidence,primary,provider,work,receipt))
+        locations.insert(0,compact_release.load_compact(evidence,primary,provider,work,receipt))
     else:
         generated=work/"classification"
         generated.mkdir()
