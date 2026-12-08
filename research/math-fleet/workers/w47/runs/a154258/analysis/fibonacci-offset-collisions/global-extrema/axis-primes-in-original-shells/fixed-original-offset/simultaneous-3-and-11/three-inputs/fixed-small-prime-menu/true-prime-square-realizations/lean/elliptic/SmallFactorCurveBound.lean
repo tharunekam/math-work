@@ -6,13 +6,12 @@ import Mathlib.Tactic
 
 namespace A154258.Elliptic
 
-/-- The nonsingular point group, including the point at infinity, has at
-most two points above each field element and one further point. This applies
-to the short model with coefficients (0,0,0,A,B) in every characteristic. -/
-theorem affinePointCard_le {ℓ : ℕ} [Fact ℓ.Prime]
-    (W : WeierstrassCurve.Affine (ZMod ℓ)) : Nat.card W.Point ≤ 2*ℓ+1 := by
+/-- A finite code for every original nonsingular point. The sign distinguishes
+the two points of any occupied vertical fiber. -/
+private theorem affinePointCode_surjective {ℓ : ℕ} [Fact ℓ.Prime]
+    (W : WeierstrassCurve.Affine (ZMod ℓ)) :
+    ∃ decode : Option (ZMod ℓ × Bool) → W.Point, Function.Surjective decode := by
   classical
-  letI : Fintype W.Point := Fintype.ofEquiv _ W.nonsingularPointEquiv.symm
   let anchor (x : ZMod ℓ) : W.Point :=
     if h : ∃ y : ZMod ℓ, W.Nonsingular x y then .some x h.choose h.choose_spec else .zero
   let decode : Option (ZMod ℓ × Bool) → W.Point
@@ -34,18 +33,28 @@ theorem affinePointCard_le {ℓ : ℕ} [Fact ℓ.Prime]
       rcases alternatives with first | second
       · exact ⟨some (x,true),first.symm⟩
       · exact ⟨some (x,false),second.symm⟩
-  rw [Nat.card_eq_fintype_card]
+  exact ⟨decode, onto⟩
+
+/-- The nonsingular point group, including the point at infinity, has at
+most two points above each field element and one further point. This applies
+to the short model with coefficients (0,0,0,A,B) in every characteristic. -/
+theorem affinePointCard_le {ℓ : ℕ} [Fact ℓ.Prime]
+    (W : WeierstrassCurve.Affine (ZMod ℓ)) : Nat.card W.Point ≤ 2*ℓ+1 := by
+  obtain ⟨decode, onto⟩ := affinePointCode_surjective W
   calc
-    _ ≤ Fintype.card (Option (ZMod ℓ × Bool)) := Fintype.card_le_of_surjective decode onto
-    _ = 2*ℓ+1 := by simp [Fintype.card_option,Fintype.card_prod,ZMod.card,Nat.mul_comm]
+    _ ≤ Nat.card (Option (ZMod ℓ × Bool)) := Nat.card_le_card_of_surjective decode onto
+    _ = 2*ℓ+1 := by
+      rw [Nat.card_eq_fintype_card]
+      simp [Fintype.card_option, Fintype.card_prod, ZMod.card, Nat.mul_comm]
 
 /-- A nonzero reduced point annihilated by the prime q has exact order q. -/
 theorem reduced_prime_order_le {ℓ q : ℕ} [Fact ℓ.Prime] (hq : q.Prime)
     (W : WeierstrassCurve.Affine (ZMod ℓ)) (P : W.Point) (annihilates : q • P=0)
     (live : P≠0) : q≤2*ℓ+1 := by
   classical
-  letI : Fact q.Prime := ⟨hq⟩
-  letI : Fintype W.Point := Fintype.ofEquiv _ W.nonsingularPointEquiv.symm
+  haveI : Fact q.Prime := ⟨hq⟩
+  obtain ⟨decode, onto⟩ := affinePointCode_surjective W
+  haveI : Finite W.Point := Finite.of_surjective decode onto
   have order : addOrderOf P=q := addOrderOf_eq_prime annihilates live
   calc
     q = addOrderOf P := order.symm
@@ -76,7 +85,7 @@ theorem prime_of_small_factor_curve_order {n q : ℕ} (hn : 2≤n) (hq : q.Prime
   by_contra composite
   let ℓ := n.minFac
   have prime : ℓ.Prime := Nat.minFac_prime (by omega)
-  letI : Fact ℓ.Prime := ⟨prime⟩
+  haveI : Fact ℓ.Prime := ⟨prime⟩
   have small : ℓ^2≤n := Nat.minFac_sq_le_self (by omega) composite
   exact no_small_factor_curve_order hq large small (witness ℓ prime (Nat.minFac_dvd n) small)
 
