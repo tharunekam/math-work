@@ -19,7 +19,7 @@ private theorem count_erase (s : Nat → Bool) (p i n : Nat) (hp : s p = true) :
       simp only [count, erasePoint, if_neg heq, iffTail]
       omega
 
-private theorem count_append (s : Nat → Bool) (i m n : Nat) :
+theorem count_append (s : Nat → Bool) (i m n : Nat) :
     count s i (m + n) = count s i m + count s (i+m) n := by
   induction m generalizing i with
   | zero => simp [count]
