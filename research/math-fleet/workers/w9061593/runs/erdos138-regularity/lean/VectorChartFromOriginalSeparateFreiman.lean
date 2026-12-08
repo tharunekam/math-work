@@ -3,7 +3,7 @@ import VectorSingleOriginalPlanarPackage
 namespace E138Regularity.PhysicalProbeSampling
 open Finset E138Regularity.Higher
 
-/-- A genuinely positive registered two-dimensional model follows
+/-- A genuinely positive simultaneous vector-valued model follows
 from a dense original sparse set and its two separate six-term Freiman
 laws. All remaining assumptions are explicit scalar host inequalities.
 There are no assumed boxes, models, actual frequency lists, rows,
@@ -32,8 +32,7 @@ theorem vector_chart_from_original_separate_freiman {I : Type} [Fintype I] {p ou
       (v:ℝ)≤trueGeneratorMass ((e/16)^4096*(radius^2/128)^2) ((T:ℝ)/p) 1*p →
       0≤b → (u:ℝ)≤b*(a-T) → η*(p:ℝ)≤v → η*(p:ℝ)*p≤u →
       (∀ m : ℕ, (m:ℝ)*v*radius^2≤1024*(p:ℝ) → Nonempty (OriginalPlanarNumericBudget p l B m η η)) →
-      ∃ Γ : OriginalChartCertificate p 2 B A ξ (η/192),
-        Γ.cellCount=1 ∧ (Γ.alternatives:ℝ)*η^3≤8192 := by
+      ∃ Γ : OriginalVectorPlanarChart p out B A ξ (η/48), (Γ.J:ℝ)*η^3≤8192 := by
   classical
   intro μ α e β τ ε N L κ radius b a T v u large tp vp up modelFloor bpos massFloor hz vz budgets
   let D := originalPlanarSites A

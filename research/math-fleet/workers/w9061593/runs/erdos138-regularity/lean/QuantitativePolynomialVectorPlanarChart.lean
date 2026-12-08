@@ -8,7 +8,7 @@ open Finset E138Regularity.Higher
 
 /-- For any fixed positive original density and prescribed chart side,
 a prime polynomially large in the prescribed side supports a genuinely positive registered
-planar chart for each separately Freiman-six scalar map on an arbitrary
+vector-valued planar chart for each separately Freiman-six map on an arbitrary
 sparse original domain. Both the retained density and the list bound
 are independent of the host prime and prescribed chart side. -/
 theorem quantitative_polynomial_vector_planar_chart (d : ℝ) (dp : 0<d) (du : d≤1) :
@@ -26,7 +26,6 @@ theorem quantitative_polynomial_vector_planar_chart (d : ℝ) (dp : 0<d) (du : d
   let e := α^4*α^4
   let β := e^2/32
   let τ := β^4096*β
-  let ε := β^4194304
   let N := ⌈16384/τ^8⌉₊
   let κ₀ := (1:ℝ)/(1024*((N^14:ℕ):ℝ))
   let r₀ := (κ₀/4)*(τ/2)
