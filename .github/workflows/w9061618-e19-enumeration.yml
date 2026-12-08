@@ -1,0 +1,72 @@
+name: Check complete signature-subset enumeration, mask reconstruction and the five-cycle join bound
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-enumeration.yml
+      - research/math-fleet/workers/w9061618/research/E19Select.lean
+      - research/math-fleet/workers/w9061618/research/E19Transpose.lean
+      - research/math-fleet/workers/w9061618/research/E19CycleJoin.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Rebuild the dependencies and check all three proofs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          kernel="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$kernel" --version | tee evidence/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 evidence/lean-version.txt
+          cd evidence
+          export LEAN_PATH=.
+          status=0
+          for name in E19Incidence E19Canonical E19MaskKey E19Select E19Transpose E19CycleJoin; do
+            cp "../research/math-fleet/workers/w9061618/research/$name.lean" .
+            sha256sum "$name.lean" >> sources.sha256
+            printf '%s\n' "LEAN_PATH=. $kernel -j1 -DwarningAsError=true -DElab.async=false --json -o $name.olean $name.lean" > "$name.command"
+            rc=0
+            "$kernel" -j1 -DwarningAsError=true -DElab.async=false --json -o "$name.olean" "$name.lean" > "$name.stdout" 2> "$name.stderr" || rc=$?
+            echo "$rc" > "$name.exit"
+            cat "$name.stdout" "$name.stderr"
+            if [ "$rc" != 0 ]; then status=1; fi
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import json,re
+          allowed={'propext','Classical.choice','Quot.sound'}
+          targets={'E19Select':['select_spec','extensions_spec'],'E19Transpose':['reconstruct'],'E19CycleJoin':['support_le_eleven']}
+          for module, names in targets.items():
+              output=[json.loads(x) for x in Path(module+'.stdout').read_text().splitlines() if x]
+              assert all(m['severity']=='information' for m in output),module
+              for name in names:
+                  matching=[m['data'] for m in output if "'"+module+'.'+name+"'" in m['data']]
+                  assert len(matching)==1,(module,name)
+                  audit=re.search(r'depends on axioms: \[([^\]]*)\]',matching[0])
+                  assert 'does not depend on any axioms' in matching[0] or (audit and set(audit[1].split(', '))<=allowed), matching
+          PY
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: e19-enumeration-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/*.lean
+            evidence/*.command
+            evidence/*.exit
+            evidence/*.stdout
+            evidence/*.stderr
+            evidence/*.txt
+            evidence/*.sha256
