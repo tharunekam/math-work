@@ -104,7 +104,7 @@ def extendedWord (base star : Nat) : Nat :=
 def Root.eachLift (r : Root) (target : Nat → Nat × Nat) : Bool :=
   r.lifts.all fun t =>
     let w := target t.target
-    accepts 7 4 7 w.1 (extendedWord r.word t.star) w.2 t.sites t.colors
+    decide (t.target<37) && accepts 7 4 7 w.1 (extendedWord r.word t.star) w.2 t.sites t.colors
 
 theorem recover_lift (r : Root) (allStars : r.cover=true) (star : Nat)
     (bound : star<4096) (possible : r.possible star=true) : ∃ t∈r.lifts,t.star=star := by
@@ -114,7 +114,11 @@ theorem recover_lift (r : Root) (allStars : r.cover=true) (star : Nat)
 theorem exact_lift (r : Root) (target : Nat → Nat × Nat) (ok : r.eachLift target=true)
     {t : Lift} (ht : t∈r.lifts) :
     accepts 7 4 7 (target t.target).1 (extendedWord r.word t.star)
-      (target t.target).2 t.sites t.colors=true := List.all_eq_true.mp ok t ht
+      (target t.target).2 t.sites t.colors=true := (Bool.and_eq_true_iff.mp (List.all_eq_true.mp ok t ht)).2
+
+theorem target_bound (r : Root) (target : Nat → Nat × Nat) (ok : r.eachLift target=true)
+    {t : Lift} (ht : t∈r.lifts) : t.target<37 :=
+  of_decide_eq_true (Bool.and_eq_true_iff.mp (List.all_eq_true.mp ok t ht)).1
 
 def Root.correctMask (r : Root) (lookup : Nat → Nat) : Bool :=
   (List.range 6).all fun i => (List.range 1024).all fun s => r.maskAgrees lookup i s
