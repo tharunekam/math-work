@@ -1,0 +1,122 @@
+{
+  "session_id": "sess-20261208-2231-4844",
+  "state": "CANDIDATE_PENDING_TRUE_W154_AND_263_BUILD",
+  "historical_job": "https://github.com/tharunekam/math-work/actions/runs/47988842574/job/147215845019",
+  "historical_verified_source_scope": "The full merged reduction and these three sources compiled in the earlier 23-case workflow. The new final theorem has not been compiled by that workflow.",
+  "canonical": "14ebec77f56fa7c0ff364ff67653f77ea794cd93",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "w154": {
+    "Repeated53Levels": {
+      "path": "research/math-fleet/workers/w154/valuation53/Repeated53Levels.lean",
+      "sha256": "48051836f75e85b0688e983db26d51cee3e24d705ee440a70062e482b93d48b5",
+      "git_blob": "95456554e3cf51df74272fadec2e7688e4425dea",
+      "historical_command": {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Repeated53Levels.olean",
+          "Repeated53Levels.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/stage",
+        "exit_code": 0,
+        "stdout": "compile-Repeated53Levels.stdout",
+        "stderr": "compile-Repeated53Levels.stderr"
+      }
+    },
+    "UnitaryOrdinaryPaths": {
+      "path": "research/math-fleet/workers/w154/valuation53/UnitaryOrdinaryPaths.lean",
+      "sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30",
+      "git_blob": "855c2f0c7be3cdf31ec796dff1ef3de647ed7880",
+      "historical_command": {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "UnitaryOrdinaryPaths.olean",
+          "UnitaryOrdinaryPaths.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/stage",
+        "exit_code": 0,
+        "stdout": "compile-UnitaryOrdinaryPaths.stdout",
+        "stderr": "compile-UnitaryOrdinaryPaths.stderr"
+      }
+    },
+    "Unitary53OddPaths": {
+      "path": "research/math-fleet/workers/w154/valuation53/Unitary53OddPaths.lean",
+      "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+      "git_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b",
+      "historical_command": {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Unitary53OddPaths.olean",
+          "Unitary53OddPaths.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/stage",
+        "exit_code": 0,
+        "stdout": "compile-Unitary53OddPaths.stdout",
+        "stderr": "compile-Unitary53OddPaths.stderr"
+      }
+    }
+  },
+  "prime_definition": {
+    "commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "path": "Mathlib/Data/Nat/Prime/Defs.lean",
+    "blob": "5a4bb9cd22784d65a0ade53b88c3641f38c19f85",
+    "line": 98,
+    "statement": "theorem prime_def {p : \u2115} : Prime p \u2194 2 \u2264 p \u2227 \u2200 m, m \u2223 p \u2192 m = 1 \u2228 m = p := by"
+  },
+  "local_attempts": {
+    "W154_bindings": {
+      "exit": 1,
+      "output": "Level18W154Bindings.lean:1:0: error: unknown module prefix 'Unitary53OddPaths'",
+      "scope": "Missing local compiled original W154 dependency. No declaration in the adapter was reached."
+    },
+    "MathlibOrdinaryBridge": {
+      "exit": 137,
+      "stdout_stderr": "",
+      "scope": "The narrow pinned Mathlib import was terminated by SIGKILL without a compiler diagnostic."
+    },
+    "public_Mathlib_only_probe": {
+      "source": "module\npublic import Mathlib.Data.Nat.Prime.Defs\n\n/-! Convert an exact certificate on all natural divisors to Mathlib's prime predicate. -/\npublic theorem Level18PrimeViaMathlib.of_divisors {p : Nat} (positive : 1 < p)\n    (divisors : \u2200 r, r \u2223 p \u2192 r = 1 \u2228 r = p) : Nat.Prime p :=\n  Nat.prime_def.mpr \u27e8positive, divisors\u27e9\n",
+      "exit": 137,
+      "stdout_stderr": "",
+      "scope": "Isolated public module importing only Mathlib.Data.Nat.Prime.Defs. Terminated before compiler diagnostics."
+    },
+    "certified_prime_rhs_shape": {
+      "source": "prelude\nimport Extended53RoutePrimeSupport\n\n/-! Check the exact right-hand side of Mathlib's prime_def with the certified local predicate. -/\ntheorem Level18PredicateShape.toPrimeDefRhs {p : Nat} (hp : Extended53RoutePrimeSupport.Ordinary p) :\n    (2 \u2264 p \u2227 \u2200 m, m \u2223 p \u2192 m = 1 \u2228 m = p) \u2227 p \u2260 2 \u2227 p \u2260 53 :=\n  \u27e8hp.1, hp.2\u27e9\n",
+      "source_sha256": "48487226e6edcf71746e2a1696997d6639194a070bd38f13c4ee58ad93467599",
+      "object_sha256": "8bed8271790ab4543d2bed6d73f562a014414c41fa027420c1aaff3086bfd250",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "DataPredicateShape.olean",
+        "DataPredicateShape.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "scope": "Kernel elaboration of the exact right hand side of Mathlib Nat.prime_def from a certified ordinary vertex. The source does not import the Mathlib theorem itself.",
+      "kernel": {
+        "argv": [
+          "leanchecker",
+          "--verbose",
+          "DataPredicateShape"
+        ],
+        "exit": 137,
+        "stdout_stderr": ""
+      }
+    }
+  },
+  "candidate_source_sha256": {
+    "Level18AllUnitaryExclusions.lean": "6e8c76bf841de92f47eff6374593b4e66ddbbac0343f0109c776ea3c37b5ae02",
+    "Level18W154Bindings.lean": "1bb8cd8908eb522fad8fe071927e88845f11704f5076ddbf0b58f1b4fc9fcd83",
+    "MathlibOrdinaryBridge.lean": "841d5e9f2ea76d2b2fd8b5b4ab3d6eec30dc4e9c74e164a4a997057333bcc95a"
+  }
+}
