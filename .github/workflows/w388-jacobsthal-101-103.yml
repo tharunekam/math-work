@@ -1,0 +1,53 @@
+name: Generate and prove the exact finite cutoffs at 101 and 103
+on:
+  push:
+    branches: [verification/w388-jacobsthal-101-103]
+    paths: ['.github/workflows/w388-jacobsthal-101-103.yml', 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/generate.py', 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/verify.py']
+permissions:
+  contents: write
+jobs:
+  certificate:
+    runs-on: macos-26-intel
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: scipy==1.15.3
+      - name: Generate integer upper trees and recheck all leaves from scratch
+        working-directory: research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          python -I generate.py 101
+          python -I verify.py 101
+          python -I generate.py 103
+          python -I verify.py 103
+      - name: Preserve exact already verified certificates on their isolated work branch
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for p in 101 103; do
+            if test -s 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/verified-'"$p"'.json'; then
+              git add 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/weights-'"$p"'.json' 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/verified-'"$p"'.json'
+            fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preserve the separately integer-verified cutoff certificates'
+            git push origin 'HEAD:refs/heads/verification/w388-jacobsthal-101-103'
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w388-integer-certificates
+          path: |
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/weights-*.json
+            research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-101-103/verified-*.json
+          if-no-files-found: warn
