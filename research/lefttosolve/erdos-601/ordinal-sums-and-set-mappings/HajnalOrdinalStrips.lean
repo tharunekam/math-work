@@ -32,7 +32,7 @@ theorem at_initial_times_countable_above_aleph_one (κ : Cardinal.{0}) (big : �
   apply ordinal_of_full_copy L _ value
   intro G noRay
   classical
-  letI : Countable β.ToType := Cardinal.mk_le_aleph0_iff.mp (by simpa using countable)
+  let _ : Countable β.ToType := Cardinal.mk_le_aleph0_iff.mp (by simpa using countable)
   obtain ⟨F, _, cover⟩ :=
     OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation _ G noRay
   obtain ⟨pick, inj, apart⟩ := countable_independent_columns_above_aleph_one κ big β.ToType G F cover

@@ -28,7 +28,7 @@ theorem singular_free_set_of_countable_map {V : Type} [LinearOrder V] [WellFound
   let Z := cutCard.ord.ToType
   have cardZ : #Z = cutCard := by simp [Z]
   have cofZ : Order.cof Z = cutCard := (Ordinal.cof_toType cutCard.ord).trans cutRegular.cof_ord
-  letI : Nonempty Z := Cardinal.mk_ne_zero_iff.mp (by rw [cardZ]; exact cutRegular.ne_zero)
+  let _ : Nonempty Z := Cardinal.mk_ne_zero_iff.mp (by rw [cardZ]; exact cutRegular.ne_zero)
   let m (i : I) := Order.succ (max (d i) cutCard)
   have mreg (i : I) : (m i).IsRegular :=
     Cardinal.isRegular_succ (cutRegular.aleph0_le.trans (le_max_right _ _))
