@@ -1,0 +1,42 @@
+{
+  "kind": "merged ancestor build fault before the candidate check",
+  "canonical_base": "bd86bdee34a2c77d42485717c46a7efcc55367c3",
+  "candidate_commit": "48650d95300db8f321020a5c1b31d4bf7310a77d",
+  "ancestor_path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean",
+  "ancestor_blob": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+  "ancestor_bytes": 237099,
+  "lean_subprocess_exit": 137,
+  "elapsed_seconds_reported_by_lake": 1172,
+  "stock_candidate_verdict": null,
+  "full_prerequisite_log_sha256": "8ed21bb066485bf6ff90608e1224446232511c04edf422c4f2cae2f4e65486a4",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_sha256": "5f184c88778fab03715bf7a236194b8a49f11350a1d6acbb6ba445a9546f85bb",
+  "archive": "linux-prerequisite-fault.zip",
+  "archive_sha256": "274b5bcb389c0fc3fb056a9876ea4617cb162f4998527af1dd3db14a7982d08f",
+  "first_serial_configuration_attempt": {
+    "classification": "temporary local project configuration fault; fixed before retry",
+    "runtime": {
+      "argv": [
+        "bash",
+        "tools/check.sh",
+        "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R3.H2.R1.lean",
+        "/home/agent/.codex/.arcade-git/aggregate-skills/odd-multiplier-stock-1409/native-stock-serial/reduction-verdict.json"
+      ],
+      "exit": 2,
+      "seconds": 21.535,
+      "peak_child_rss_kib": 635836,
+      "source_commit": "48650d95300db8f321020a5c1b31d4bf7310a77d",
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "merged_dependency_scheduling": "OMAReductions weakLeanArgs -j1 -DElab.async=false; unchanged proof, theorem, checker and Mathlib source."
+    },
+    "stderr": "check times: lint=0.88 prepare=0.28 stage=20.25 build=0.12 total=21.52\n",
+    "stock_verdict": "fault",
+    "reason": "could not build imported module OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R3",
+    "log": "error: lakefile.toml:79:0: error: cannot redefine value key `lean_lib.leanOptions`",
+    "correction": "Put the dependency scheduling setting after the original adjacent globs and leanOptions so stock configure_library preserves the existing keys."
+  },
+  "canonical_rechecked": "0fecaa679a9e72d62e40e90ea5dd64e39e66ef38",
+  "canonical_input_changes": []
+}
