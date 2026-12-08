@@ -1,0 +1,66 @@
+name: Verify the original W382 combined declarations and read the E1052 parent receipt
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths: [.github/workflows/w382-owner-rank14-integration.yml]
+permissions:
+  contents: read
+jobs:
+  finite-bound:
+    runs-on: windows-2025
+    timeout-minutes: 80
+    steps:
+      - name: Enable long Git paths
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/
+      - name: Read the upstream trees for the original signed E1052 parent and both children
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R3.H2.R1.H1.R1.H2.R1.H1.R1.H1.R1.lean
+      - name: Read receipt 64044, both live pending feeds and the two dependent paths
+        continue-on-error: true
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/current-64044.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w9061598-parent-64044-and-children-at-rank14
+          path: signed-64044-current/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Restore the official native Windows Lean 4.33.1 kernel
+        id: compiler
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows.zip'
+          curl.exe --fail --location --retry 3 --output $archive 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip'
+          if ($LASTEXITCODE -ne 0 -or (Get-Item $archive).Length -ne 842456015) { throw 'Incomplete Lean download' }
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler digest changed' }
+          7z.exe x $archive "-o$env:RUNNER_TEMP" -y | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
+          if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
+          "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+      - name: Check both original W382 declarations in the same canonical namespace
+        run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/owner-integrated.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-owner-combined-rank14
+          path: right14-verified/
+          retention-days: 30
+          if-no-files-found: warn
+

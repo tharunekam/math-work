@@ -1,0 +1,44 @@
+"""Kernel-check the genuine rank-14 right bound after independently auditing all its numerical premises."""
+import hashlib,json,os,pathlib,re,subprocess,sys,time
+sys.stdout.reconfigure(encoding="utf-8")
+root=pathlib.Path("right14-verified").resolve();root.mkdir(exist_ok=True)
+lean=pathlib.Path(os.environ["E142_NATIVE"]).resolve()
+version=subprocess.check_output([str(lean),"--version"],text=True).strip();assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in version
+source=subprocess.check_output(["git","cat-file","blob","HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/OwnerRankFourteenRight.lean"])
+cases=json.loads(subprocess.check_output(["git","cat-file","blob","HEAD:verification/oma-publication/evidence/20261208-w382-h3-kernel/rank14-right-completion/both/cases.json"]))
+assert len(cases["oriented_words"])==62 and len(cases["input_cores"])==48
+assert sorted(w for c in cases["input_cores"] for w in c["extends_to"])==cases["oriented_words"]
+for c in cases["input_cores"]:
+    assert c["witness"].encode() in source
+    assert all(w&c["core_word"]==c["core_word"] for w in c["extends_to"])
+text=source.decode()
+directive="set_option maxRecDepth 131072 in\nset_option maxHeartbeats 0 in\nprivate def suffix14Core"
+assert directive in text
+prefix=text.split(directive,1)[0]
+# Cut only the physical input definitions.  The general right helper is exactly the one in the canonical candidate.
+helper_names=["OMA.Erdos142.Omission."+s for s in ["wordSite_eq","wordRow_eq","wordAvailable_eq","verify_sound","hintedSound"]]
+prefix=prefix[prefix.index("namespace OMA.Erdos142.Omission"):]
+helper="module\nprelude\npublic import Lean\npublic section\n"+prefix+"\nend OMA.Erdos142.Omission\n"+"\n".join("#print axioms "+n for n in helper_names)+"\n"
+results={}
+def check(name,raw,names,limit):
+    path=root/(name+".lean");path.write_bytes(raw)
+    cmd=[str(lean),"-j1","-M4096","-o",name+".olean",path.name];start=time.monotonic()
+    with (root/(name+".log")).open("wb") as output:
+        try:code=subprocess.run(cmd,cwd=root,stdout=output,stderr=subprocess.STDOUT,timeout=limit).returncode
+        except subprocess.TimeoutExpired:code=124
+    stdout=(root/(name+".log")).read_bytes();lines=stdout.decode(errors="replace").splitlines()
+    found={}
+    for n in names:
+        pat=r"^'"+re.escape(n)+r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+        matching=re.findall(pat,stdout.decode(errors="replace"),re.M)
+        if len(matching)==1:found[n]=[x.strip() for x in matching[0].split(",") if x.strip()]
+    passed=code==0 and set(found)==set(names) and all(set(a)<={"propext","Quot.sound","Classical.choice"} for a in found.values())
+    result={"target":name,"version":version,"command":cmd,"exit":code,"kernel_seconds":round(time.monotonic()-start,3),"source_sha256":hashlib.sha256(raw).hexdigest(),"stdout_sha256":hashlib.sha256(stdout).hexdigest(),"axioms":found,"passed":passed}
+    if passed: result["object_sha256"]=hashlib.sha256((root/(name+".olean")).read_bytes()).hexdigest()
+    for i,l in enumerate(lines):
+        if ": error" in l:print("RIGHT14_DIAGNOSTIC",name,"\n"+"\n".join(lines[i:i+15]),flush=True)
+    (root/(name+".json")).write_text(json.dumps(result,indent=2)+"\n")
+    print("RIGHT14_KERNEL_RESULT",json.dumps(result),flush=True)
+    return passed
+
+assert check("RankFourteenRight",source,["OMA.Erdos142.Omission.hintedSound","OMA.Erdos142P23Suffix.Erdos142Interval90.WholeRight23.bothInCatalogue",cases["checked_theorem"],"OMA.Erdos142.Omission.suffix14Catalogue","OMA.Erdos142P23Suffix.FourTermInterval.opposite23_at_fourteen"],3900)
