@@ -1,5 +1,6 @@
 import NearConvexRigidity
-import NearPerfectConvex
+import DiametralSites
+import Mathlib.Analysis.Convex.Independent
 import NearDiameterCore
 import DiameterIndependentHalf
 
@@ -10,6 +11,31 @@ open Erdos132.FieldTables (avoids)
 open OMA.S_erdos_132 (rareDistances)
 open scoped Classical
 
+/-- The mate of each diameter endpoint supplies a linear functional with a
+strict maximum there, hence every endpoint is extreme in the diameter support. -/
+theorem endpoints_extreme {A : Finset Plane} {D : ℝ} (upper : Upper A D) :
+    Erdos132.NearConvex.extreme (Erdos132.DiametralSites.endpoints A D) := by
+  classical
+  let E := Erdos132.DiametralSites.endpoints A D
+  have ea : E⊆A := Finset.filter_subset _ _
+  intro p hp hull
+  obtain ⟨_,q,qa,edge⟩ := Finset.mem_filter.mp hp
+  let f := Erdos132.ThirteenDiameterMatching.projection p q
+  have linear : IsLinearMap ℝ f := by
+    constructor
+    · intro x y
+      change (p 0-q 0)*(x 0+y 0)+(p 1-q 1)*(x 1+y 1) =
+        ((p 0-q 0)*x 0+(p 1-q 1)*x 1)+((p 0-q 0)*y 0+(p 1-q 1)*y 1)
+      ring
+    · intro r x
+      change (p 0-q 0)*(r*x 0)+(p 1-q 1)*(r*x 1) = r*((p 0-q 0)*x 0+(p 1-q 1)*x 1)
+      ring
+  have side : (↑(E.erase p) : Set Plane) ⊆ {v | f v<f p} := by
+    intro v hv
+    obtain ⟨ne,ve⟩ := Finset.mem_erase.mp hv
+    exact Erdos132.ThirteenDiameterMatching.strict_projection qa edge upper (ea ve) ne
+  exact (lt_irrefl (f p)) ((convexHull_min side (convex_halfSpace_lt linear (f p))) hull)
+
 /-- The sites on some diameter form a strictly convex subset. If there is
 at most one rare distance, at least two sites avoid every diameter. -/
 theorem isolated_pair (A : Finset Plane) (D : ℝ) (many : 5≤A.card)
@@ -18,15 +44,7 @@ theorem isolated_pair (A : Finset Plane) (D : ℝ) (many : 5≤A.card)
   classical
   let E := Erdos132.DiametralSites.endpoints A D
   have ea : E⊆A := Finset.filter_subset _ _
-  have cov (p : Plane) (hp : p∈E) : ∃ q∈E,dist p q=D := by
-    obtain ⟨pA,q,qA,pq⟩ := Finset.mem_filter.mp hp
-    exact ⟨q,Finset.mem_filter.mpr ⟨qA,p,pA,(dist_comm q p).trans pq⟩,pq⟩
-  have strict : Erdos132.NearConvex.extreme E := by
-    have ci := Erdos132.NearPerfectMatching.covered_convexIndependent
-      (fun p hp q hq => upper p (ea hp) q (ea hq)) cov
-    intro p hp
-    simpa only [Finset.coe_erase] using
-      (convexIndependent_set_iff_notMem_convexHull_sdiff.mp ci) p hp
+  have strict : Erdos132.NearConvex.extreme E := endpoints_extreme upper
   have two : 2≤(A\E).card := by
     have difference := Finset.card_sdiff_add_card_eq_card ea
     by_contra! tiny
@@ -86,6 +104,7 @@ theorem even (A : Finset Plane) (D : ℝ) (m : ℕ) (many : 5≤A.card)
   exact ⟨J∪H,ba,by omega,free⟩
 
 end Erdos132.RareDiameterAvoidance
+#print axioms Erdos132.RareDiameterAvoidance.endpoints_extreme
 #print axioms Erdos132.RareDiameterAvoidance.isolated_pair
 #print axioms Erdos132.RareDiameterAvoidance.odd
 #print axioms Erdos132.RareDiameterAvoidance.even

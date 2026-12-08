@@ -50,12 +50,7 @@ theorem even_isolated_triple (A : Finset Plane) (D : ℝ) (many : 5≤A.card)
     have cov (p : Plane) (hp : p∈E) : ∃ q∈E,dist p q=D := by
       obtain ⟨pa,q,qa,edge⟩ := Finset.mem_filter.mp hp
       exact ⟨q,Finset.mem_filter.mpr ⟨qa,p,pa,(dist_comm q p).trans edge⟩,edge⟩
-    have strict : Erdos132.NearConvex.extreme E := by
-      have ci := Erdos132.NearPerfectMatching.covered_convexIndependent
-        (fun p hp q hq => upper p (ea hp) q (ea hq)) cov
-      intro p hp
-      simpa only [Finset.coe_erase] using
-        (convexIndependent_set_iff_notMem_convexHull_sdiff.mp ci) p hp
+    have strict : Erdos132.NearConvex.extreme E := endpoints_extreme upper
     obtain ⟨u,hu⟩ := Finset.card_pos.mp (show 0<E.card by omega)
     obtain ⟨v,hv,edge⟩ := cov u hu
     have ne : u≠v := by rintro rfl; exact pos.ne (by simpa using edge)
