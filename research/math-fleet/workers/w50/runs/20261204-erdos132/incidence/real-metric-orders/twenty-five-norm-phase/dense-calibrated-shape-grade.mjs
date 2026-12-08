@@ -7,6 +7,9 @@ import {paysCalibratedFive} from "./calibrated-five-weighted-cuts.mjs";
 const [t,maxSupport]=process.argv.slice(2,4).map(Number);
 const shape=process.argv[4].split(",").map(Number);
 const selectedOnly=process.argv.includes("--selected");
+const reportCharts=process.argv.includes("--charts");
+let chartCount=0;
+if(reportCharts&&!selectedOnly)throw Error("--charts requires --selected");
 if(shape.some(x=>![2,3,4].includes(x))||shape.reduce((v,x)=>v+x-1,0)!==t||maxSupport<shape.length||maxSupport>25)throw Error("invalid marked profile");
 const V=Array.from({length:25},(_,i)=>i),mod=x=>(x%5+5)%5,pack=(x,y)=>mod(x)+5*mod(y);
 const bits=x=>{x-=x>>>1&0x55555555;x=(x&0x33333333)+(x>>>2&0x33333333);return ((x+(x>>>4)&0x0f0f0f0f)*0x01010101)>>>24;};
@@ -198,7 +201,8 @@ for(let h=1;h<=4;h++)if((W[h]<6*L||(needCalibrated&(1<<h)))&&(reach[h]&marked)){
  const calibratedBits=frameBits&~ordinaryBits;
  if((allowed&calibratedBits)&&(!paysCalibratedFive(pairs,free,L)||!compatibleCalibratedComponents(U,h,R,marked,near)))allowed&=~calibratedBits;
  if(!allowed)return false;
-}return Boolean(allowed);}
+}if(reportCharts&&allowed){chartCount++;console.log(JSON.stringify({U,R,T2,T1,marked,angles,exactSlack,allowed,W:[...W]}));return false;}
+return Boolean(allowed);}
     function choose(exempt,start,left){
      if(!left)return valid(triples&~exempt);
      for(let b=(triples&~exempt)&~((1<<start)-1);b;b&=b-1){const bit=b&-b;if(choose(exempt|bit,32-Math.clz32(bit),left-1))return true;}
@@ -219,11 +223,12 @@ if(selectedOnly){
   if(n!==maxSupport||new Set(U).size!==n||U.some(x=>!Number.isInteger(x)||x<0||x>=25))throw Error("invalid selected support");
   if([rhombi,doubles,singles].some(m=>!Number.isInteger(m)||m<0||m>=(1<<n))||(rhombi&doubles)||(rhombi&singles)||(doubles&singles))throw Error("invalid selected masks");
   if(bits(rhombi)!==shape.filter(w=>w===4).length||bits(doubles)!==shape.filter(w=>w===2).length||bits(singles)!==n-shape.length)throw Error("wrong selected weights");
-  checked++;const result=denseTriangles(U,shape,t+n,{1:singles,2:doubles,4:rhombi});
+  checked++;const prior=chartCount,result=denseTriangles(U,shape,t+n,{1:singles,2:doubles,4:rhombi});
   if(result[1]>1)throw Error("selected weight placement duplicated");
-  surviving+=result[1];
+  surviving+=reportCharts?Number(chartCount>prior):result[1];
  }
- console.log(JSON.stringify({t,s:maxSupport,shape,selected:checked,surviving}));
+ if(reportCharts)console.error(JSON.stringify({t,s:maxSupport,shape,selected:checked,surviving,chartCount}));
+ else console.log(JSON.stringify({t,s:maxSupport,shape,selected:checked,surviving}));
 }else{
 const out=all[maxSupport].reduce(([checked,surviving],U)=>{const [a,b]=denseTriangles(U,shape,t+maxSupport);return [checked+a,surviving+b];},[0,0]);
 console.log(JSON.stringify({t,s:maxSupport,shape,checked:out[0],surviving:out[1]}));
