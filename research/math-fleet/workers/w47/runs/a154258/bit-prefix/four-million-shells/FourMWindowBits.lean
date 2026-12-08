@@ -1,4 +1,7 @@
-import Init.Data.Nat.Bitwise.Lemmas
+module
+
+public import Init.Data.Nat.Bitwise.Lemmas
+@[expose] public section
 namespace A154258.Bits.Windows
 structure Counts where
   one : Nat

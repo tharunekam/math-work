@@ -1,11 +1,13 @@
-import FourMWindowBits
-import Init.Omega
-import Init.RCases
+module
+
+public import MultiplicityMasks
+public import FourMWindowBits
+public import Init.Omega
+public import Init.RCases
+@[expose] public section
 namespace A154258.Bits.Windows
 
-def fullMarks (P : Nat) : List Nat → Counts
-  | [] => ⟨0,0,0⟩
-  | u :: us => stepBits (P <<< u) (fullMarks P us)
+abbrev fullMarks := A154258.Bits.Multiplicity.marks
 
 theorem window_bit {P base width u i : Nat} (hi : i < width) :
     (windowBits P base width u).testBit i = (P <<< u).testBit (base+i) := by
@@ -43,9 +45,9 @@ theorem window_spec (P base width i : Nat) (hi : i<width) (us : List Nat) :
     (windowMarks P base width us).two.testBit i = (fullMarks P us).two.testBit (base+i) ∧
     (windowMarks P base width us).three.testBit i = (fullMarks P us).three.testBit (base+i) := by
   induction us with
-  | nil => simp [windowMarks, fullMarks, Nat.zero_testBit]
+  | nil => simp [windowMarks, fullMarks, Multiplicity.marks, Nat.zero_testBit]
   | cons u us ih =>
-    simp only [window_cons, fullMarks, stepBits, Nat.testBit_or, Nat.testBit_and,
+    simp only [window_cons, fullMarks, Multiplicity.marks, stepBits, Nat.testBit_or, Nat.testBit_and,
       window_bit hi, ih.1, ih.2.1, ih.2.2, and_self]
 
 theorem global_of_window {P base width n : Nat} {us : List Nat}
