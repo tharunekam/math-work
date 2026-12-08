@@ -1,0 +1,53 @@
+{
+  "root_solved": false,
+  "kernel_checked": false,
+  "proof_status": "Ordinary proof and independent exact arithmetic",
+  "local_sha256": {
+    "census.py": "dfd55d55b1a93be902525b62659401a088067462608590bd09346aee81a467b5",
+    "independent.cpp": "cf40681353cb526583a78489fe095fa714cb4a755f65336c559eb81cf3da63ca",
+    "python.stdout.log": "b1df27778832a27a6555702e5d6fb0b59f778361893b20648fc66173bdda90c2",
+    "cpp.stdout.log": "7b06b11c7114d8beeb328d3405106236064d6e9bb1c5dcf24b90bc1c131b5bb9",
+    "OneRepair.lean": "0c99c231bb6fa57b2332bf66c7c21df78a859e2c8805cc6fc577df22250485f0",
+    "lean.stdout.log": "e36b14c0ed107e9db68d4a8dc8adb5c6713bdcebbbbaff67a687ddc2d3d0919f",
+    "lean.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+  },
+  "expected_git_blobs": {
+    "census.py": "cca81c2a7bbb5d8b6d560221ed3122f463d6aeb2",
+    "independent.cpp": "82162b21438255628c1f182a313cd6b859751879",
+    "python.stdout.log": "1ead50c71b9c8200887e58653b7330c020217756",
+    "cpp.stdout.log": "80118ee282b08b942f60a9b3ccd339c5aed90c37",
+    "OneRepair.lean": "1e7957cfef4836b2d5fe4a44c1ddd36d98350f63",
+    "lean.stdout.log": "43aa68709bd4b97b5310fe4d7757165721c4c6a8",
+    "lean.exit": "c75acbe2ff1053360e76c0ff6012517cbd1dec9b"
+  },
+  "python": {
+    "command": "python census.py > python.stdout.log",
+    "version": "Python 3.13.5",
+    "exit": 0
+  },
+  "cpp": {
+    "command": "g++ -O3 -std=c++17 independent.cpp -o independent && ./independent > cpp.stdout.log",
+    "version": "g++ (Debian 14.2.0-19) 14.2.0",
+    "exit": 0
+  },
+  "independent_agreement": [
+    "profiles",
+    "normal",
+    "excess",
+    "survivors",
+    "total"
+  ],
+  "lean": {
+    "command": "lake env lean OneRepair.lean",
+    "exit": 127,
+    "stdout": "lean.stdout.log",
+    "archive_pins": {
+      "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "current_pins": "unconfirmed; git DNS failed",
+    "upstream_head_observed": "481dce17db59d7b46128d3f5dc1569b8cd0371cc"
+  },
+  "subagents": "No callable subagent; independent exact implementation instead"
+}
