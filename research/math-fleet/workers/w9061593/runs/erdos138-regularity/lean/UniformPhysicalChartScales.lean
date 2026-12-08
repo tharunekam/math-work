@@ -17,7 +17,10 @@ theorem ordinary_window_uniform_density {P D : ℕ} (dp : 0<D) (room : 2*D ≤ P
   apply (div_le_div_iff₀ (by positivity) (by exact_mod_cast pp)).mpr
   have real : (P:ℝ) ≤ 2*((D:ℝ)*L) := by exact_mod_cast twice
   change 1*(P:ℝ) ≤ (L:ℝ)*(2*D)
-  linarith only [real]
+  calc
+    1*(P:ℝ) = P := one_mul _
+    _ ≤ 2*((D:ℝ)*L) := real
+    _ = _ := by ring
 
 /-- Quantities for the greedy original frequency cover have uniform positive
 lower bounds in the ambient modulus. These bounds can be used in every
@@ -37,8 +40,11 @@ theorem uniform_physical_chart_scales {N p : ℕ} (np : 0<N) (large : 1024*N^14 
   intro κ κ₀ r r₀ H₀ V₀ Γ₀
   have lower := ordinary_window_uniform_density (D:=512*N^14) (P:=p) (by positivity)
     (by simpa only [←Nat.mul_assoc] using large)
+  have den : 2*((512*N^14:ℕ):ℝ)=1024*(N:ℝ)^14 := by push_cast; ring
   have kc : κ₀≤κ := by
-    simpa only [κ₀,κ,Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,←mul_assoc] using lower
+    dsimp only [κ₀,κ]
+    rw [←den]
+    exact lower
   have kp : 0<κ₀ := by dsimp only [κ₀]; positivity
   have rp : 0<r₀ := by dsimp only [r₀]; positivity
   have rcap : r₀≤r := mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right kc (by norm_num)) (by positivity)
