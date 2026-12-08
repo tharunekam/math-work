@@ -1,0 +1,66 @@
+{
+  "source": "NonDonorBudget.lean",
+  "source_sha256": "8ee797035dd75b7d3bd99be9f7b6d413f6fc9035ad1cf5f0039c804eebbd7b85",
+  "dependencies": {
+    "DonorBudget.lean": "cad81920ef85cf9b351a7d755bb9b8d19e5157f0d5a33d2579bb166405678901"
+  },
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import NonDonorBudget\n#print axioms NonDonorBudget.distinguished_product_bound\n#print axioms NonDonorBudget.level18_deficits\n#print axioms NonDonorBudget.outside_level18\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "DonorBudget.olean",
+        "DonorBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "NonDonorBudget.olean",
+        "NonDonorBudget.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "NonDonorBudget"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'NonDonorBudget.distinguished_product_bound' depends on axioms: [propext, Quot.sound]\n'NonDonorBudget.level18_deficits' depends on axioms: [propext, Quot.sound]\n'NonDonorBudget.outside_level18' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
