@@ -51,6 +51,7 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/twenty-five-norm-phase/twelve-old-complete.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicLiftAlgebra.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/LiftCliqueCertificate.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/FiveAdicRingCertificate.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -132,7 +133,7 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
           failed=0
-          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace EighteenClebsch NineteenProjection FourElementTrace FourElementPlace CyclotomicTrace ClebschDiameterDegree FiveAdicComplement DenseResidueDirections FiveAdicBankBudget FiveChartGeometry FiveAdicLiftAlgebra LiftCliqueCertificate; do
+          for mod in DiamondProfiles TriangleProfiles BisectorMatching FourthSpecialization TernaryNeighborhood EquilateralMetricField ExceptionalQuadratic FourthRootAlgebra MetricPhaseTrace TwoPhaseWitness EightSiteTraceExamples PrimeFieldTrace MetricPrimePlace EighteenClebsch NineteenProjection FourElementTrace FourElementPlace CyclotomicTrace ClebschDiameterDegree FiveAdicComplement DenseResidueDirections FiveAdicBankBudget FiveChartGeometry FiveAdicLiftAlgebra LiftCliqueCertificate FiveAdicRingCertificate; do
             cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/$mod.lean" "$mod.lean"
             sha256sum "$mod.lean" | tee -a ../receipts/sources.txt
             echo "lake env lean -o $mod.olean $mod.lean" | tee -a ../receipts/commands.txt
@@ -148,7 +149,7 @@ jobs:
           python3 - <<'PY'
           import re
           from pathlib import Path
-          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1),('EighteenClebsch',4),('NineteenProjection',4),('FourElementTrace',6),('FourElementPlace',1),('CyclotomicTrace',3),('ClebschDiameterDegree',2),('FiveAdicComplement',5),('DenseResidueDirections',4),('FiveAdicBankBudget',4),('FiveChartGeometry',2),('FiveAdicLiftAlgebra',4),('LiftCliqueCertificate',4)]:
+          for mod, expected in [('DiamondProfiles',5),('TriangleProfiles',4),('BisectorMatching',5),('FourthSpecialization',4),('TernaryNeighborhood',2),('EquilateralMetricField',2),('ExceptionalQuadratic',6),('FourthRootAlgebra',2),('MetricPhaseTrace',5),('TwoPhaseWitness',3),('EightSiteTraceExamples',2),('PrimeFieldTrace',5),('MetricPrimePlace',1),('EighteenClebsch',4),('NineteenProjection',4),('FourElementTrace',6),('FourElementPlace',1),('CyclotomicTrace',3),('ClebschDiameterDegree',2),('FiveAdicComplement',5),('DenseResidueDirections',4),('FiveAdicBankBudget',4),('FiveChartGeometry',2),('FiveAdicLiftAlgebra',4),('LiftCliqueCertificate',4),('FiveAdicRingCertificate',1)]:
               assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',Path(mod+'.lean').read_text())
               rows=[l for l in Path('../receipts',mod+'.stdout').read_text().splitlines() if 'axioms' in l]
               assert len(rows)==expected,rows
