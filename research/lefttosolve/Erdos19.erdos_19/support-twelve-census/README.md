@@ -2,7 +2,7 @@
 
 The catalogue child is `Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H3`. It asks for a proper thirteen-coloring of a linear space on thirteen points. Its large lines cover twelve points, every pair belongs to a line, there are at least 55 lines, and the large lines alone have no five-coloring. A large line has three, four or five points.
 
-For every family of large lines, restore the uncovered pairs as two-point lines. A line with (s) vertices replaces `s*(s-1)/2` pair lines. Thus the total loss `sum(s*(s-1)/2-1)` is at most 23. The point outside the large lines is numbered 12 in the data. The low thirteen bits encode membership.
+For every family of large lines, restore the uncovered pairs as two-point lines. A line with `s` vertices replaces `s*(s-1)/2` pair lines. Thus the total loss `sum(s*(s-1)/2-1)` is at most 23. The point outside the large lines is numbered 12 in the data. The low thirteen bits encode membership.
 
 | Number of large lines | Inequivalent large-line families with support at most 12 | Support exactly 12 and no five-coloring | Deletion-minimal obstructions on support at most 12 |
 |---:|---:|---:|---:|
@@ -25,3 +25,7 @@ Kirchweger, Peitl and Szeider proved the EFL statement for all thirteen-vertex l
 The cost constraint forces all eleven lines to have size three. Their eleven costs total at least 22, and replacing one triple with a four-point line raises that total by three. The streaming enumeration on twelve occupied points examines 3,783,743 normalized augmentations of 113,973 ten-triple prefixes. After removing equivalent extensions there are 338,731 eleven-triple families with exactly twelve occupied points. Exactly 2,494 fail five-colorability on the triples. Of these, 88 become five-colorable after every single deletion. Adding the 45 uncovered pairs gives 56 lines in each completion. All 139,664 assignments across those 2,494 completions have been checked individually. The displayed assignments use twelve colors in 2,337 cases and thirteen in 157 cases.
 
 Run `bash rank11-run/run.sh` for the disk-backed enumeration and `python3 verify-eleven.py` for the separately implemented verification of the masks, every assigned color, and the criticality classification. The latter reconstructs the 45 pair lines from geometry and uses unlabeled partition search to test five-colorability. This completes the computational census of all 8,931 indicated families at six through eleven large lines. A kernel proof that every admissible input occurs in the enumeration remains open.
+
+## Exact criticality of the listed families
+
+Lean 4.33.1 rejected five-colorings on all 224 listed families. On the same masks it verified a proper five-coloring after each of the 2,254 individual line deletions. The 28 negative and 28 positive modules use `decide +kernel` and include axiom audits. The modules certify each example individually. Run `python3 core-obstruction-audit/replay.py` to rebuild them with the pinned Lean release. The two JSON receipts in that directory record the hashes and axiom reports of the actual native builds.
