@@ -4,7 +4,7 @@ Isolated delegated W13 support reserved at 8dd8ba1dd397f95b9d8772f6610bfe387d058
 
 ## Uniform support budget
 
-Use the verified earlier structural reduction (q7-q11-exclusion and q7-q11-quintic): ell>13 prime, tau(r)=2 ell^5, n=r+2 ell^5-2, W=360360 divides n, r=q B^(ell-1), q=7 or 11, ell divides r, 2 divides B, and ell=1 mod4. Each distinct prime other than q in B costs at least one of the five degree units. Elevated existing exponents cost more, never less. The q7 case additionally forces 5,11,ell in B; the q11 case forces 3,ell in B. In particular B>=6*ell in either case. Assume the standard shift budget at all 0<j<n, namely tau(n-j)<=j+2.
+Use the earlier ordinary-mathematical structural reduction (its new Lean modules remain uncompiled) from q7-q11-exclusion and q7-q11-quintic: ell>13 prime, tau(r)=2 ell^5, n=r+2 ell^5-2, W=360360 divides n, r=q B^(ell-1), q=7 or 11, ell divides r, 2 divides B, and ell=1 mod4. Each distinct prime other than q in B costs at least one of the five degree units. Elevated existing exponents cost more, never less. The q7 case additionally forces 5,11,ell in B; the q11 case forces 3,ell in B. In particular B>=6*ell in either case. Assume the standard shift budget at all 0<j<n, namely tau(n-j)<=j+2.
 
 Let P be any finite set of primes outside W, q, ell, with p-1 dividing ell-1 for each p in P. By Fermat,
 n mod p = (2 ell^5-2) mod p if p divides B, and (q+2 ell^5-2) mod p otherwise.
