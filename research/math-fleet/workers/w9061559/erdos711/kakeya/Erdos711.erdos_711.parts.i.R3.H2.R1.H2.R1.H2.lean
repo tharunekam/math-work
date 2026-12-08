@@ -2,8 +2,6 @@ import OMAReductions.R_Erdos711_erdos_711_parts_i_R3_H2_R1_H2_R1
 
 /-! Finite simultaneous lift via one unoccupied block. Credit: @tharunekam. -/
 
-namespace OMA
-
 /-- Cutting immediately after an empty block of width B gives every occupied
 site B−1 free slots before the new right endpoint. -/
 private theorem clearance {p B i z : ℕ} (hB : 0 < B)
@@ -29,7 +27,7 @@ private theorem lift_term {p a r u : ℕ} (h : (a%p+r)%p+u < p) :
     _ = ((a%p+r)%p+u)%p := by simp only [Nat.mod_add_mod]
     _ = (a%p+r)%p+u := Nat.mod_eq_of_lt h
 
-theorem solution : OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1_H2_R1.H2 := by
+theorem OMA.solution : OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1_H2_R1.H2 := by
   classical
   intro n k hk
   let B := n*k+1
@@ -72,7 +70,7 @@ theorem solution : OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1_H2_R1.H2 := by
     refine ⟨lift (a%p), ?_⟩
     intro t ht
     have off : t*(d.val+1) ≤ n*k := calc
-      t*(d.val+1) ≤ k*n := Nat.mul_le_mul (Nat.le_of_lt ht) d.isLt
+      t*(d.val+1) ≤ k*n := Nat.mul_le_mul (Nat.le_of_lt ht) (Nat.succ_le_of_lt d.isLt)
       _ = n*k := Nat.mul_comm _ _
     have clear := space (a%p) first
     have fits : (a%p+r)%p+t*(d.val+1) < p :=
@@ -81,4 +79,3 @@ theorem solution : OMA.R_Erdos711_erdos_711_parts_i_R3_H2_R1_H2_R1.H2 := by
   have size : U.card ≤ A.card := Finset.card_image_le
   exact ⟨U, size, rows⟩
 
-end OMA
