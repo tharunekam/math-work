@@ -26,7 +26,7 @@ function gradeFourPhase(B, support) {
     K, records: B.records.map((_, i) => ({ word: i })),
     build(i) {
       const z = B.build(i);
-      return { r: z.norm, off: K.one, central: K.one, forbidden: z.guards, options: z.groups };
+      return { r: z.norm, off: K.one, central: K.one, forbidden: z.guards, options: B.forced ? [...z.groups, [B.forced]] : z.groups };
     },
   };
   const masks = [];
@@ -52,10 +52,11 @@ function gradeFourPhase(B, support) {
 module.exports = { gradeFourPhase };
 if (require.main === module) {
   const data = JSON.parse(fs.readFileSync(process.argv[2]));
-  const B = fourSeedPencil(require('./cover-4.json').terminal[1], data.chart);
+  const B = fourSeedPencil(require('./cover-4.json').terminal[1], data.chart, false, data.merge || null);
   const first = Number(process.argv[3] || 0);
   const end = process.argv[4] ? Number(process.argv[4]) : data.supports.length;
   const results = data.supports.slice(first, end).map(s => gradeFourPhase(B, s));
-  console.log(JSON.stringify({ chart: data.chart, first, end, results }));
+  console.log(JSON.stringify({ chart: data.chart, ...(data.merge ? { merge: data.merge } : {}), first, end, results }));
 }
+
 
