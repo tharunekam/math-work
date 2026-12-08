@@ -1,0 +1,23 @@
+# Twenty-one through twenty-three extra sites on every stable F25 support
+
+For each t=21,22,23, every normalized planar configuration at a conjugation-stable F25 place with Frobenius conjugation, occupying s digits and having n=s+t sites, realizes two distances of multiplicity at most n. The pure-matching family is in matched-joint-orders.json. The arbitrary multiplicities are treated below.
+
+Run the four commands in NINETEEN-TWENTY-EXTRAS.md with T set to the desired number and the maximum number of samples set to 30000. The diameter cover, triangle-bank estimates, projected pin tests and already classified inner spectra give the following exact census.
+
+| t | Examined placements | Residual placements | Distinct residual profiles | Profiles requiring additional analysis |
+|---:|---:|---:|---:|---|
+|21|1,845,193|632|24|(11,12)|
+|22|4,603,147|483|25|(12,12), (1,12,12)|
+|23|6,958,583|440|27|(6,19), (12,13)|
+
+The largest internal length always has total mass at most n: only digits in which it is a local diameter contribute, with at most their respective numbers of sites. Thus under unique rarity it equals the global diameter D. All other internal hues need n+1 copies.
+
+At t=21 the unresolved six-color profile (11,12) has 121 internal pairs on n=23 sites. D occurs exactly once and each of the five smaller hues exactly 24 times. The digit free of D has eleven or twelve sites with only the five ordinary hues, hence their stable squared ratios are 1,3,4,7,9. For the affected digit, choose two anchors away from the one exceptional pair; every site is at ordinary squared distances from both unless it is an anchor. Use the fixed-palette position catalogue, allowing one common extra length above the largest prescribed squared level only between two nonanchors. Its squared value in the chosen scale is at most 36 by the triangle inequality through either anchor. With the exception in the eleven-site digit there are 15 affected frequency rows and one ordinary twelve-site row. With the exception in the twelve-site digit there are two affected rows and three ordinary eleven-site rows. No pair gives 24 in every ordinary color.
+
+For the two t=22 profiles and the (12,13) t=23 profile, the preceding shared inner checks leave exactly six internal colors. The complete sorted frequency rows for twelve and thirteen sites with at most six distances are recorded in the W50 module checks/six-distance-facets/DeletionAverages.lean. A zero is retained for a missing color. Try every possible local frequency of D in each row. For the five remaining frequencies, pair the first row in ascending order with the second in descending order. If any matching attains the lower bound n+1 coordinatewise then this opposite ordering does also, as seen by exchanging inversions.
+
+No pair is feasible at n=25 for (1,12,12). For (12,12) at n=24 all six unordered row/diameter matches contain the twelve-site frequency row [2,4,10,13,15,22]. It has exactly one abstract colored word in the twelve-site catalogue. Four equal-length edges from vertices {0,1} to {4,8} give a parallelogram midpoint equality. Comparing its squared-distance sums at five pairs of pins forces the global squared palette 1,3,4,7,9,12, up to scale. The word, exact labels and integer identities are in checks/six-distance-facets/TwelveHexagramPalette.lean and its supporting data. For (12,13) at n=25 all feasible sorted matches require the thirteen-site hexagram, with the same palette and increasing frequency vector [24,18,15,12,6,3]. On this fixed palette all admissible twelve-site rows have at most six copies of squared level nine. That level is therefore realized but rare in either configuration, in addition to D.
+
+The remaining (6,19) profile is excluded in ODD-REGULAR-POLYGON-EXTENSION.md. The 19-site digit must use eight internal lengths. At most four diameter edges are available, so deleting one endpoint of each yields at least 15 sites on seven lengths. A regular 15-gon cannot receive just one new largest distance, by the reflection-axis and chord-gap argument. Among the fifteen lattice models the six having more than 29 shortest edges are already impossible. Across the other nine exact distance triples leave at most one possible additional point per model, whereas four distinct new points are required.
+
+Run `node shared-eleven-through-thirteen-spectra.mjs` for the fixed-catalogue, matching and frequency computations. The nineteen-site extension command is in the odd-polygon note. The full placement and arithmetic tables are in twenty-one-through-twenty-three-extra-receipt.json. This is an ordinary finite and geometric argument; it uses the published small distance-set classifications described in the cited W50 modules.
