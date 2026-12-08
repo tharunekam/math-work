@@ -1,0 +1,166 @@
+name: Verify the original Sierpinski reducer and child plus the combined progression theorem
+on:
+  push:
+    branches: ['research/math-fleet/w9061627']
+    paths:
+      - '.github/workflows/w9061627-original-and-majority-intel.yml'
+      - 'research/math-fleet/workers/w9061627/research/CombinedProgressions.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 145
+    env:
+      CLEAN: e6dfed3194ccd64a51f8bc097517b57b88759f0c
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      WORKER: research/math-fleet/workers/w9061627
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061627/verification/child-fork-stock.py
+            /research/math-fleet/workers/w9061627/verification/clean-priority.py
+            /research/math-fleet/workers/w9061627/research/Residue17.lean
+            /research/math-fleet/workers/w9061627/research/QuadraticDivisor.lean
+            /research/math-fleet/workers/w9061627/research/QuadraticMajority.lean
+            /research/math-fleet/workers/w9061627/research/QuadraticMajorityCover.lean
+            /research/math-fleet/workers/w9061627/research/CombinedProgressions.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: priority-source
+          ref: ba07c94e85674be64ba7b876662e9dadd16927b0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/verification/unbounded-child-preflight.py
+      - name: Read both original signed scopes and the full dependent-target source census
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY'
+          import concurrent.futures, os, pathlib, subprocess
+          base=pathlib.Path.cwd()
+          prog=base/'priority-source/research/math-fleet/workers/w9061631/verification/unbounded-child-preflight.py'
+          def scope(s):
+              p=base/'evidence'/'priority'/s
+              p.mkdir(parents=True,exist_ok=True)
+              if s=='w27':
+                  cmd=['python3',str(base/'worker'/os.environ['WORKER']/'verification/clean-priority.py')]
+              else:
+                  cmd=['python3',str(prog),s]
+              result=subprocess.run(cmd,cwd=p,timeout=1200,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+              (p/'run.log').write_bytes(result.stdout)
+              print('PRIORITY_STAGE',s,result.returncode,result.stdout.decode(errors='replace')[-12000:],flush=True)
+              return result.returncode
+          with concurrent.futures.ThreadPoolExecutor(3) as pool:
+              codes=list(pool.map(scope,['canonical','w27','workers','fork','original']))
+          assert not any(codes),codes
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.CLEAN }}
+          fetch-depth: 3
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.lean
+            /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H1.R1.lean
+            /proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H1.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run both original stock checks on the authenticated named two-file fork
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/evidence"
+          formal="$PWD/formal"
+          target='reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R1.H2.R2.H1.R1.lean'
+          test "$(git -C checker rev-parse HEAD)" = "$CLEAN"
+          test "$(git -C checker rev-parse HEAD^^)" = bd86bdee34a2c77d42485717c46a7efcc55367c3
+          test "$(git -C checker hash-object "$target")" = a049f5f05df904e5426f3f41b9175cd979debd3f
+          git -C checker rev-parse HEAD HEAD^{tree} HEAD^ HEAD^^ >"$out/fork-commits.txt"
+          git -C checker diff --name-only HEAD^^ HEAD >"$out/fork-files.txt"
+          printf '%s\n' "bash tools/check.sh $target $out/reducer-verdict.json" >"$out/reducer-command.txt"
+          rc=0
+          (cd checker && OMA_FC="$formal" bash tools/check.sh "$target" "$out/reducer-verdict.json") >"$out/reducer.stdout" 2>"$out/reducer.stderr" || rc=$?
+          printf '%s\n' "$rc" >"$out/reducer-exit.txt"
+          cat "$out/reducer.stdout" "$out/reducer.stderr"
+          if [ -f "$out/reducer-verdict.json" ]; then cat "$out/reducer-verdict.json"; fi
+          child=0
+          python3 "worker/$WORKER/verification/child-fork-stock.py" || child=$?
+          test "$rc" -eq 0
+          test "$child" -eq 0
+          python3 -c 'import json; v=json.load(open("evidence/reducer-verdict.json")); assert v["verdict"]=="accepted" and not v["errors"]'
+      - name: Compile all five genuine progression modules and audit the combined theorem
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          for module in Residue17 QuadraticDivisor QuadraticMajority QuadraticMajorityCover CombinedProgressions; do
+            cp "worker/$WORKER/research/$module.lean" "formal/$module.lean"
+            shasum -a 256 "worker/$WORKER/research/$module.lean" >>evidence/progression-sources.sha256
+          done
+          printf '\n#print axioms SierpinskiProgressions.covered\n#print axioms SierpinskiProgressions.strict_thirtythree_of_thirtyfour\n' >>formal/CombinedProgressions.lean
+          cd formal
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+            for module in Residue17 QuadraticDivisor QuadraticMajority QuadraticMajorityCover CombinedProgressions; do
+              rc=0
+              lean -DwarningAsError=true -o "$module.olean" "$module.lean" >"../evidence/$module.log" 2>&1 || rc=$?
+              cat "../evidence/$module.log"
+              echo "$rc" >"../evidence/$module.exit"
+              test "$rc" -eq 0
+            done'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-stock-and-combined-research-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
