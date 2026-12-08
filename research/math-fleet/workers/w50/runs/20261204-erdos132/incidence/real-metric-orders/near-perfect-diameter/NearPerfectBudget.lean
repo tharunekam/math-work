@@ -99,13 +99,19 @@ theorem odd_budget {S : Finset Plane} {m : ℕ} (many : 5≤m) (size : S.card=2*
   have sum := Finset.sum_le_sum per
   have split := Finset.sum_erase_add (fun c => (edges S c).card) dmem
   rw [← all,twice_multiplicity] at split
-  simp only [Finset.sum_const,smul_eq_mul,count,size] at sum
-  rw [Finset.offDiag_card,size] at split
+  have constsum : ((spectrum S).erase D).card * (2*(S.card+1)) ≤
+      ∑ c∈(spectrum S).erase D, (edges S c).card := by
+    simpa only [Finset.sum_const,nsmul_eq_mul] using sum
+  have total : S.offDiag.card = (2*m+1)*(2*m) := by
+    rw [Finset.offDiag_card,size]
+    calc
+      _ = (2*m+1)*((2*m+1)-1) := by rw [Nat.mul_sub,Nat.mul_one]
+      _ = _ := by rw [show 2*m+1-1=2*m by omega]
+  have left := Nat.add_le_add_right constsum (2*pairMultiplicity S D)
+  rw [split,total,count,size] at left
   have m1 : m-1+1=m := by omega
-  have left : 2*(m-1)*(2*m+2)+2*pairMultiplicity S D ≤ (2*m+1)*(2*m) := by
-    have card := Finset.offDiag_card (s:=S)
-    omega
-  nlinarith only [left,congrArg (fun z : ℕ => z*(2*m+2)) m1]
+  have expanded := congrArg (fun z : ℕ => z*(2*m+2)) m1
+  nlinarith only [left,expanded]
 
 /-- Out of at most two diameter edges beyond the matching, at most four matching
     indices can be incident to an extra edge, as witnessed by its first oriented endpoint. -/
