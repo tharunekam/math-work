@@ -1,9 +1,28 @@
-# Exact two-sector valuation and binary witnesses
+# Exact minimum for the repeated-41 two-sector budget
 
-Two distinct factor-five sectors with 41-exponents **1,029,055** and **1,035,689** attain a sum of **2,064,744** under the original joint ambient Euler inequality. They also realize binary parameters **b = 11,061,974** and **a = 11,061,978** with the required gap and residue modulo four. The denominator binary powers are **5,513,218** and **5,548,760**, and both numerator binary powers are zero.
+Under the original `JointSectorBudget.Admissible` and `Ambient` hypotheses, any list of at least two sectors has total 41-exponent at least **2,064,744**. Two distinct sectors attain equality. The previous lower bound was **2,063,620**. Under the original disjointness, binary budget, gap, and residue hypotheses, the minimum admissible value of **a** is **11,061,978**. The previous bound was **11,055,954**.
 
-The Lean construction checks positivity and the two individual inequalities, then compares the product against the exact forced-prime budget. The two ordinary ratios are 35,701/35,700 and 36,901/36,900. These witnesses establish attainment within the admissible-sector model. Constructing a unitary-perfect number would additionally require the underlying multiplicative and support constraints.
+## Why the bound improves
 
-The module `Prime41JointChargeAttained` gives the two rows. The module `Prime41JointBinaryAttained` proves the strict binary bracket and the simultaneous existence statement. The bracket is axiom-free. Both existence results use only `propext`. The `receipts` directory records the successful warnings-as-errors compiles on Lean 4.33.1 and the independent kernel replays. `dependency-blobs.txt` pins the six original dependencies at shared commit f1e592466e7e7a26fe5c2d98bf077f3d22be8e96.
+The existing joint Euler inequality implies that any family below the new cutoff would have exactly two rows, both with five in the numerator. Write `v` for their total 41-exponent, and `B,r` for their total numerator and denominator binary exponents. The individual charge inequalities and the common upper bound force the exact equality
 
-Session `sess-20261208-2247-d20f94`.
+```text
+17771 v + 15402 + 3317 B = 3317 r.
+```
+
+The coefficient of `v` has inverse 2794 modulo 3317. Therefore `v ≡ 1570 (mod 3317)`. The first integer in this class at or above 2,063,620 is 2,064,744. The checked bracket `2^11061973 < 41^2064744 < 2^11061974` gives the least possible binary budget `b = 11061974`. Combining `b + 2 ≤ a` and `a ≡ 2 (mod 4)` gives the stated cutoff on `a`.
+
+## Witnesses
+
+| Sector | Factor of five | Numerator shift | 41-exponent | Denominator shift | Ordinary factor |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First | 1 | 0 | 1,029,055 | 5,513,218 | 35,701 / 35,700 |
+| Second | 1 | 0 | 1,035,689 | 5,548,760 | 36,901 / 36,900 |
+
+Lean checks each row's positivity and inequalities and the original shared Euler-product bound. Together the rows attain `D = 2064744`, `b = 11061974`, and `a = 11061978`. The witness establishes sharpness in this precise sector model. A solution of the parent number-theoretic problem would also need the underlying multiplicative and support constraints.
+
+## Replay
+
+Install the official Lean 4.33.1 release and run `bash replay.sh` in this directory. The script compiles the dependency closure and invokes the independent kernel checker. The three new proof files are `Prime41JointChargeCongruence.lean`, `Prime41JointChargeAttained.lean`, and `Prime41JointBinaryAttained.lean`. The first provides the universal bounds, the second provides the rows, and the third proves the binary bracket and simultaneous attainment. The `receipts` directory records successful strict compiler and kernel runs. The numerical bracket has no axiom dependencies. The existence proofs use only `propext`. The two lower-bound theorems use `propext`, `Classical.choice`, and `Quot.sound`.
+
+The six earlier dependency blobs are pinned in `dependency-blobs.txt`. The shared problem commit for the new universal bounds is ac809115bc5f48140e494f0adf53bf5cffa35784. Session `sess-20261208-2247-d20f94`.
