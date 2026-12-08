@@ -1,0 +1,130 @@
+name: Characteristic-two Ramsey edit bounds and exact Paley profiles
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/**'
+      - '.github/workflows/w16-characteristic-two-edits.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w16-characteristic-two-edits-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve compiler input bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results staged
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: patch
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1e4cfbabe508737e9c80d89604e8714f1dd7354f
+          path: originals
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 83037de001734c4b80bcc62b77e2e69368d74c05
+          path: independence
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/critical-field-rank/lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Replay 25,328 field matrices and all 33,686,016 Paley masks
+        working-directory: patch/research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/
+        run: |
+          set -euo pipefail
+          node paley17_ternary_lift.js > "$RUNNER_TEMP/p17-ternary-lift.json"
+          diff --strip-trailing-cr -u paley17-ternary-lift.json "$RUNNER_TEMP/p17-ternary-lift.json"
+          node paley17_ternary_orbits.js > "$RUNNER_TEMP/p17-ternary-orbits.json"
+          diff --strip-trailing-cr -u paley17-ternary-orbits.json "$RUNNER_TEMP/p17-ternary-orbits.json"
+          node paley17_precision_audit.js > "$RUNNER_TEMP/p17-precision.json"
+          diff --strip-trailing-cr -u paley17-precision-audit.json "$RUNNER_TEMP/p17-precision.json"
+          node paley17_binary_diagonals.js > "$RUNNER_TEMP/p17-diagonals.json"
+          diff --strip-trailing-cr -u paley17-binary-diagonals.json "$RUNNER_TEMP/p17-diagonals.json"
+          node bockstein_graph_audit.js > "$RUNNER_TEMP/bockstein.json"
+          diff --strip-trailing-cr -u bockstein-graph-audit.json "$RUNNER_TEMP/bockstein.json"
+          node smith_lift_audit.js > "$RUNNER_TEMP/smith-lift.json"
+          diff --strip-trailing-cr -u smith-lift-audit.json "$RUNNER_TEMP/smith-lift.json"
+          node two_adic_audit.js > "$RUNNER_TEMP/two-adic.json"
+          diff --strip-trailing-cr -u two-adic-audit.json "$RUNNER_TEMP/two-adic.json"
+          node field_rank_audit.js > "$RUNNER_TEMP/field-rank.json"
+          diff --strip-trailing-cr -u field-rank-audit.json "$RUNNER_TEMP/field-rank.json"
+          node paley_edit_audit.js > "$RUNNER_TEMP/paley.json"
+          diff --strip-trailing-cr -u paley-edit-audit.json "$RUNNER_TEMP/paley.json"
+      - name: Install the hash-pinned Windows Lean release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          test -f "$bin/lean.exe"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+          "$bin/lean.exe" --version | tee results/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/toolchain.txt
+      - name: Restore source-pinned Mathlib
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test -d .lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix
+      - name: Compile thirteen modules and audit every named declaration
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          git -C ../originals show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
+          git -C ../independence show HEAD:research/lefttosolve/Erdos77.erdos_77/critical-field-rank/lean/RamseyBlockSquares.lean > ../staged/RamseyBlockSquares.lean
+          git -C ../independence show HEAD:research/lefttosolve/Erdos77.erdos_77/critical-field-rank/lean/RamseyGreedyIndependence.lean > ../staged/RamseyGreedyIndependence.lean
+          git -C ../independence show HEAD:research/lefttosolve/Erdos77.erdos_77/critical-field-rank/lean/RamseyErrorCounting.lean > ../staged/RamseyErrorCounting.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyFixedPartRank.lean > ../staged/RamseyFixedPartRank.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyBinaryCap.lean > ../staged/RamseyBinaryCap.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyCleanSizeTransfer.lean > ../staged/RamseyCleanSizeTransfer.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyAffineOccupancy.lean > ../staged/RamseyAffineOccupancy.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPaleySeventeen.lean > ../staged/RamseyPaleySeventeen.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPaleyNine.lean > ../staged/RamseyPaleyNine.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseySymmetricLift.lean > ../staged/RamseySymmetricLift.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPrecisionBudget.lean > ../staged/RamseyPrecisionBudget.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseySaturatedLift.lean > ../staged/RamseySaturatedLift.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/RamseyPaleyTernary.lean > ../staged/RamseyPaleyTernary.lean
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/characteristic-two-edit-bound/sources.json > ../staged/spencer-sources.json
+          python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-characteristic-two-edits-${{ env.SOURCE_SHA }}
+          path: |
+            results/toolchain.txt
+            results/native/verdict.json
+            results/native/logs/
+          if-no-files-found: warn
