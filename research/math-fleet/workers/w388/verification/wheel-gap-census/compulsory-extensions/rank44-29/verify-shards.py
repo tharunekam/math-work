@@ -105,6 +105,28 @@ def audit_shard(filename, binary, require_full):
             assert proof["phase"] == phase
             if check_weights(phase, proof["certificate"]):
                 waiting.remove(phase)
+    lift_states = {}
+    for phase in list(waiting):
+        lf = HERE / "lifts" / f"{phase}.json"
+        if not lf.is_file():
+            continue
+        cert = json.loads(lf.read_text())
+        assert cert["phase"] == phase
+        branches = dict(cert["branches"])
+        assert len(branches) == len(cert["branches"])
+        if cert["unfinished"]:
+            continue
+        assert sorted(branches) == [phase + t*PERIOD for t in range(23)]
+        # The root splits into exactly 23 different residues of the mandatory prime.
+        for a, nodes in branches.items():
+            if binary:
+                run = subprocess.run([binary, "--lift", str(a), str(cert["budget"])],
+                                     check=True, capture_output=True, text=True)
+                assert list(map(int, run.stdout.split())) == [0, nodes]
+            else:
+                assert not require_full, "use --native for the complete lift audit"
+        waiting.remove(phase)
+        lift_states[phase] = 1 + sum(branches.values())
     if require_full:
         assert not waiting, f"unresolved {sorted(waiting)}"
     assert data["representatives"] == data["rootRejected"] + data["completeDirectPhases"] + len(unknown)
@@ -113,8 +135,9 @@ def audit_shard(filename, binary, require_full):
     return {"lo": lo, "hi": hi, "representatives": data["representatives"],
             "uncapped": data["completeDirectPhases"], "weighted": len(unknown) - len(waiting),
             "not_yet_resolved": len(waiting), "rejected_at_root": data["rootRejected"],
-            "states": data["certifiedRepresentativeStates"] + len(unknown) - len(waiting),
-            "nodes": expected}
+            "states": data["certifiedRepresentativeStates"] + len(unknown) - len(waiting)
+                      + sum(n - 1 for n in lift_states.values()),
+            "nodes": {**expected, **lift_states}}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

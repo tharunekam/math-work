@@ -73,17 +73,18 @@ struct Search {
     if(row.p!=23&&cap+other[slots-1]>=n)return visit(stock,index+1,slots,needs);
     return 0;
   }
-  int phase(int a){
-    std::vector<Need> needs(fixed.size(),Need{2,{}});
+  int phase(int a,bool with23=false){
+    std::vector<int> base(fixed.begin(),fixed.end()); if(with23) base.push_back(23);
+    std::vector<Need> needs(base.size(),Need{2,{}});
     std::vector<int> stock;
     for(int x=1;x<=width;++x){
       unsigned hits=0,last=0;
-      for(unsigned i=0;i<fixed.size();++i)if((a+x)%fixed[i]==0){++hits;last=i;}
+      for(unsigned i=0;i<base.size();++i)if((a+x)%base[i]==0){++hits;last=i;}
       if(!hits)stock.push_back(x);
       else if(hits==1)needs[last].sites.push_back(x);
     }
     for(const auto& req:needs)if(req.sites.size()<2){nodes=1;return 0;}
-    return visit(stock,0,budgetSlots,needs);
+    return visit(stock,with23 ? 1 : 0,budgetSlots-static_cast<int>(with23),needs);
   }
 };
 struct Window {
@@ -119,6 +120,10 @@ struct Window {
 
 int main(int argc,char** argv){
   if(argc!=4)return 2;
+  if(std::string(argv[1])=="--lift"){
+    int a=std::stoi(argv[2]); Search search(std::stoull(argv[3])); int result=search.phase(a,true);
+    std::cout<<result<<" "<<search.nodes<<"\n"; return 0;
+  }
   const int lo=std::stoi(argv[1]),hi=std::stoi(argv[2]);const auto budget=std::stoull(argv[3]);
   if(lo<0||hi<lo||hi>period||budget==0)return 2;
   Window window(lo,hi);std::uint64_t reps=0,cheap=0;
