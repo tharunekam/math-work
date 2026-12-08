@@ -1,0 +1,87 @@
+{
+  "source_commit": "43fb798da6ba7b2d0d62a60e01b4b023a32915bd",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sources": {
+    "SeedResidues": {
+      "blob": "949a1d3421037fc81c43fc6d3ce26bd08e892ab1",
+      "expected": "949a1d3421037fc81c43fc6d3ce26bd08e892ab1",
+      "sha256": "aca9c302ac6bb4021d697bbcf525be90e570bf3b9a83e9754c37fe10ca1a14ee"
+    },
+    "SeedExponent": {
+      "blob": "3c5e877e97045eecf7b0439844c523d9776901f0",
+      "expected": "3c5e877e97045eecf7b0439844c523d9776901f0",
+      "sha256": "b43c57a3c091fc5a75c6e2cb7f02fee248c2614cf45992a3e5a71f39455f5144"
+    },
+    "SeedOrder": {
+      "blob": "6013b900c4966ee89d3f714f8af48daeea0ff74b",
+      "expected": "6013b900c4966ee89d3f714f8af48daeea0ff74b",
+      "sha256": "91fb9269d5c499a96909d4d4a9608b738ea1fd239e2a741ae9b191439612caac"
+    },
+    "NonDonorCore": {
+      "blob": "d43d323b7a4c0e04020f90e661d3b3b277b36d3b",
+      "expected": "d43d323b7a4c0e04020f90e661d3b3b277b36d3b",
+      "sha256": "3ef1a5f4c97f61bd1a7f7949150a5e62042cacae3c9b05ed7382c95caf9a760c"
+    },
+    "NonDonorPrime": {
+      "blob": "8e3b4485693e332af5a3114bdb9ab2903d810e51",
+      "expected": "8e3b4485693e332af5a3114bdb9ab2903d810e51",
+      "sha256": "e1eb722f7fca12c5869654540d73dcd9fbbd4507ed00dacbce76a4a839938e2a"
+    }
+  },
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit": 0,
+      "seconds": 0.08,
+      "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "../build/NonDonorCore.olean",
+        "NonDonorCore.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.37,
+      "output": ""
+    },
+    {
+      "command": [
+        "env",
+        "LEAN_PATH=/workspace/scratch/cafda5ffe0c2/reciprocity/build",
+        "leanchecker",
+        "--verbose",
+        "NonDonorCore"
+      ],
+      "exit": 0,
+      "seconds": 5.09,
+      "output": "replaying NonDonorCore\n"
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-DElab.async=false",
+        "-o",
+        "../build/NonDonorPrime.olean",
+        "NonDonorPrime.lean"
+      ],
+      "exit": -9,
+      "seconds": 41.76,
+      "output": ""
+    }
+  ],
+  "scope": "Source-sliced NonDonorCore prerequisites; exact original NonDonorPrime with its three pinned Mathlib imports.",
+  "reduced_core": {
+    "sha256": "53f3f70120c00f8b839e41d807ac8b881c04143f469397da5a24329dbaeb5641",
+    "olean_sha256": "7ce8e3a392dc9537471cffd5ddae2595baf13a4929a220f5ff8687215533c762"
+  }
+}

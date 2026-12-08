@@ -8,7 +8,7 @@ namespace NonDonorPrime
 /-- A distinguished prime of the pure level-18 seed sees 53 as a nonsquare. -/
 theorem base_nonsquare {p : ℕ} (prime : p.Prime) (seed : p ∣ 53^(2^18) + 1)
     (res : p % 1048576 = 524289) : ¬ IsSquare (53 : ZMod p) := by
-  letI : Fact p.Prime := ⟨prime⟩
+  have hpFact : Fact p.Prime := ⟨prime⟩
   have lb := Nat.mod_le p 1048576
   rw [res] at lb
   have bound := Nat.lt_of_lt_of_le (by decide : 53 < 524289) lb
@@ -37,8 +37,8 @@ theorem base_nonsquare {p : ℕ} (prime : p.Prime) (seed : p ∣ 53^(2^18) + 1)
 /-- Reciprocity at the prime 53 shows that p is a quadratic nonresidue mod 53. -/
 theorem prime_nonsquare_mod53 {p : ℕ} (prime : p.Prime) (seed : p ∣ 53^(2^18) + 1)
     (res : p % 1048576 = 524289) : ¬ IsSquare (p : ZMod 53) := by
-  letI : Fact p.Prime := ⟨prime⟩
-  letI : Fact (Nat.Prime 53) := ⟨by decide⟩
+  have hpFact : Fact p.Prime := ⟨prime⟩
+  have h53Fact : Fact (Nat.Prime 53) := ⟨by decide⟩
   have lb := Nat.mod_le p 1048576
   rw [res] at lb
   have p2 := Nat.ne_of_gt (Nat.lt_of_lt_of_le (by decide : 2 < 524289) lb)
