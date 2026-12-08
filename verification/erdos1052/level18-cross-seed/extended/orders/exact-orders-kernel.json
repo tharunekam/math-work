@@ -1,0 +1,62 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "original_table": "lemmas/ExtendedSeed53.lean",
+  "table_sha256": "730e0794f43c86abcbdba91b1463125fa61b59871fd76e1504434ce68a6eae36",
+  "rows": 263,
+  "compilation_inputs": {
+    "ExtendedSeed53OrderData.olean": "68e47c4549f19e23e656f569de6ad931603a6ac020f900f32bb73828375a819c",
+    "ExtendedSeed53Orders.lean": "beface0e092c5fe5e8dda49de50718fe7d75395af227f7cc32f2bbeedd970897",
+    "ExtendedSeed53Orders.olean": "db36ae1e06f92373678c121d43c6defc19cb475c5373596735a567e0058e429e",
+    "DyadicSeedPeriodLaw.olean": "14a488396134873e3f91c3e97ced564291cf721f4dca8db127371c24216901dc",
+    "DyadicPeriodDivisors.olean": "f09eed8e1146a95a00e47667c28d8c606a247096b6b60c75d7cbbc8fe5584f78",
+    "Level18OddCofactor.olean": "9d4177fe23bcf1d2c9749d9423f20cd7d2d519d9519b0636459818d9f91d5aa1",
+    "OrderAudit.lean": "339050e729f3f8da66e79f317be87816797c8868e9bc5622da86c93d2e142052"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtendedSeed53Orders.olean",
+        "ExtendedSeed53Orders.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ExtendedSeed53Orders"
+      ],
+      "exit_code": 0,
+      "stdout": "replaying ExtendedSeed53Orders\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "OrderAudit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'ExtendedSeed53Orders.full_order' depends on axioms: [propext, Quot.sound]\n'ExtendedSeed53Orders.seed_iff_exponent' depends on axioms: [propext, Quot.sound]\n'ExtendedSeed53Orders.seed_iff_dvd_cofactor' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}

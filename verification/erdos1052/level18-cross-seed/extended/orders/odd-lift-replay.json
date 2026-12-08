@@ -1,0 +1,42 @@
+{
+  "session": "sess-20261208-2231-4844",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": "dca235e3874ae0bf78a29fe2a7a1d6cb4284b15c88848efb57b99353b447cc0e",
+  "object_sha256": "f8b2366d1df12003008c08095a7f21c21b6acd3fa93f5b15e8518723489da4bd",
+  "audit": "prelude\nimport ExtendedSeed53Multiples\n\n/-! Type and axiom audit for the positive odd-multiple lift. -/\nexample {d q v : Nat} (mem : (d,q) \u2208 ExtendedSeed53.seeds) :\n    q \u2223 53^((262144*d)*(2*v+1))+1 := ExtendedSeed53.seed_dvd_odd_multiple mem\n#print axioms ExtendedSeed53.seed_dvd_odd_multiple\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "ExtendedSeed53Multiples.olean",
+        "ExtendedSeed53Multiples.lean"
+      ],
+      "combined_output": "",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--verbose",
+        "ExtendedSeed53Multiples"
+      ],
+      "combined_output": "replaying ExtendedSeed53Multiples\n",
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "OddLiftAudit.lean"
+      ],
+      "combined_output": "'ExtendedSeed53.seed_dvd_odd_multiple' depends on axioms: [propext, Quot.sound]\n",
+      "exit_code": 0
+    }
+  ]
+}
