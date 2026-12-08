@@ -39,8 +39,9 @@ function transcript(row) {
   if(acc!==null)throw Error("nonzero scalar product");
   return {inverses,disc:String(inverse(4n*a*a*a+27n*b*b))};
 }
-function generate(data,emit) {
-  const digits=data.prime.length,prefix="Prime"+digits;
+function generate(data,emit,requestedPrefix) {
+  const digits=data.prime.length,prefix=requestedPrefix || "Prime"+digits;
+  if (!/^[A-Za-z][A-Za-z0-9_]*$/.test(prefix)) throw Error("Invalid Lean module prefix");
   const header="set_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n";
   let prev=prefix+"Base",subject=data.leaf, inverseCount=0,bytes=0;
   function output(name,src){bytes+=src.length;emit(name+".lean",src);}
