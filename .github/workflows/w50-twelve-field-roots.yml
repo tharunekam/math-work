@@ -1,0 +1,82 @@
+name: Verify all 52 nonexceptional Euclidean model exclusions for twelve points
+on:
+  push:
+    branches: [evidence/w50-capped-kernel-20261208]
+    paths:
+      - .github/workflows/w50-twelve-field-roots.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/grade_twelve_field_roots_windows.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/field-roots-sources.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 355
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: root
+          persist-credentials: false
+          ref: dde0471714c987887996ecbb8989461db8fb15ef
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: own
+          persist-credentials: false
+          ref: 0ca47941e4167d872dc9e6103b1b0690d5d1b3ba
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          persist-credentials: false
+          ref: 226d2a5d3e680b67ea2c3a18ffacc8b31b426df7
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: legacy
+          persist-credentials: false
+          ref: b911e3058a333962266010341efc58c06f80eb45
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          persist-credentials: false
+          ref: a70c833f611dce032da1f20f5d94ffe4f0662726
+          repository: lefttosolve2/open-math-agents
+          sparse-checkout: statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          persist-credentials: false
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          repository: google-deepmind/formal-conjectures
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: native-loader
+          persist-credentials: false
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+      - name: Check the 151-module closure and every original field exclusion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -X utf8 -I harness/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/diameter-avoidance/twelve/witnesses/axes/grade_twelve_field_roots_windows.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-twelve-field-roots-${{ github.run_id }}
+          path: ${{ runner.temp }}/twelve-field-root-exclusions/
+          if-no-files-found: error
+          retention-days: 30
