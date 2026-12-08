@@ -43,7 +43,7 @@ theorem true_band_fourier_loss_budget {δ κ : ℝ} (dp : 0 < δ) (small : δ �
     let ε := δ^4194304
     let raw := (κ/4)*(τ/2)
     (1:ℝ)/(1024*(N^14:ℕ)) ≤ κ →
-    δ^458922 ≤ κ ∧ δ^463100 ≤ raw ∧ 256*ε ≤ raw^8 := by
+    δ^458922 ≤ κ ∧ δ^463100 ≤ raw ∧ 1024*ε ≤ raw^8 := by
   intro τ N ε raw mean
   have d1 : δ ≤ 1 := by linarith
   have tp : 0 < τ := mul_pos (pow_pos dp _) dp
@@ -71,13 +71,13 @@ theorem true_band_fourier_loss_budget {δ κ : ℝ} (dp : 0 < δ) (small : δ �
       _ = _ := by dsimp only [raw]; ring
   have abs : δ^463100 ≤ raw :=
     (pow_le_pow_of_le_one dp.le d1 (by decide : (463020:ℕ) ≤ 463100)).trans first
-  have eps : 256*ε ≤ (δ^463100)^8 := by
+  have eps : 1024*ε ≤ (δ^463100)^8 := by
     have shift : δ^4194304 ≤ δ^(463100*8+2) :=
       pow_le_pow_of_le_one dp.le d1 (by decide)
-    have absorb : 256*δ^2 ≤ 1 := by nlinarith only [scale,sq_nonneg δ]
+    have absorb : 1024*δ^2 ≤ 1 := scale
     calc
-      _ ≤ 256*δ^(463100*8+2) := mul_le_mul_of_nonneg_left shift (by norm_num)
-      _ = δ^(463100*8)*(256*δ^2) := by rw [pow_add]; ring
+      _ ≤ 1024*δ^(463100*8+2) := mul_le_mul_of_nonneg_left shift (by norm_num)
+      _ = δ^(463100*8)*(1024*δ^2) := by rw [pow_add]; ring
       _ ≤ δ^(463100*8)*1 := mul_le_mul_of_nonneg_left absorb (pow_nonneg dp.le _)
       _ = _ := by rw [mul_one,pow_mul]
   exact ⟨k,abs,eps.trans (pow_le_pow_left₀ (pow_nonneg dp.le _) abs 8)⟩
