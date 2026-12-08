@@ -1,0 +1,38 @@
+name: W50 independent regular-hexagon boundary and orbit audits
+on:
+  push:
+    branches: ['research/math-fleet/w50']
+    paths: ['.github/workflows/w50-hexagon-independent.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.14.0'
+      - name: Verify exact root guards, orbit completeness and rare spectra
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/geometry
+          d="$RUNNER_TEMP/hexagon-independent"
+          mkdir -p "$d"
+          node --version | tee "$d/node-version"
+          git rev-parse HEAD | tee "$d/commit"
+          node audit_hexagon_axial_sturm.js > "$d/axial.json"
+          node audit_hexagon_initial_orbits.js > "$d/initial.json"
+          cmp "$d/axial.json" hexagon-axial-sturm-v8.json
+          cmp "$d/initial.json" hexagon-initial-orbits-v8.json
+          echo "All checks passed" | tee "$d/result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w50-hexagon-independent-${{ github.run_id }}
+          path: ${{ runner.temp }}/hexagon-independent
