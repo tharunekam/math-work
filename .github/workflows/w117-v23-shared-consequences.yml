@@ -1,0 +1,156 @@
+name: W117 verify shared V23 original-only consequences
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-v23-shared-consequences.yml']
+permissions:
+  contents: write
+concurrency:
+  group: w117-v23-shared-consequences
+  cancel-in-progress: false
+env:
+  MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+  SOURCE_COMMIT: 64e0afa4836769ab5b3a6a6c6c956fbe10693c7c
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 64e0afa4836769ab5b3a6a6c6c956fbe10693c7c
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Regenerate source-bound sparse shared tape
+        run: |
+          set -euo pipefail
+          cd evidence
+          test "$(git rev-parse HEAD)" = "$SOURCE_COMMIT"
+          node "$MATH_DIR/verification/composition/v23-shared-consequences.cjs" "$MATH_DIR" "$RUNNER_TEMP/v23-source" > "$RUNNER_TEMP/v23-replay.json"
+          python3 - "$MATH_DIR/verification/v23-kernels/replay-manifest.json" "$RUNNER_TEMP/v23-replay.json" <<'PY'
+          import json,sys
+          a,b=map(lambda p:json.load(open(p)),sys.argv[1:])
+          for k in ("full_rows_replayed","original_origin_ids","dependency_ids","target_ids","sparse_steps","sparse_hints","groups","modules","conditional_dependencies","expected_sources"):
+              assert a[k]==b[k],k
+          assert b["target_rows"]==31 and not b["conditional_dependencies"]
+          PY
+      - name: Materialize authenticated Lean sources on existing worker branch
+        run: |
+          set -euo pipefail
+          cd evidence
+          dest="$MATH_DIR/verification/v23-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/v23-source-index"
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            for f in "$dest/ConsequenceCore.lean" "$dest/replay-manifest.json" "$MATH_DIR/verification/composition/v23-shared-consequences.cjs"; do
+              test "$(git rev-parse "$parent:$f")" = "$(git rev-parse "$SOURCE_COMMIT:$f")"
+            done
+            for f in "$RUNNER_TEMP/v23-source/"*.lean; do
+              target="$dest/$(basename "$f")"
+              blob=$(git hash-object -w "$f")
+              if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then test "$old" = "$blob"; fi
+              git update-index --add --cacheinfo "100644,$blob,$target"
+            done
+            tree=$(git write-tree)
+            if test "$tree" = "$(git rev-parse "$parent^{tree}")"; then exit 0; fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "W117: materialize authenticated V23 shared consequence sources")
+            if git push --quiet origin "$commit:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get Mathlib.Tactic
+      - name: Ordinary Lean kernel check of all 31 consequences using shared proof steps
+        run: |
+          set -euo pipefail
+          math="$PWD/evidence/$MATH_DIR"
+          out="$RUNNER_TEMP/v23-receipts"
+          mkdir -p "$out"
+          cp "$math/"{KernelBridge,ResidualCases}.lean "$math/sparse/SparseCore.lean" "$math/verification/v23-kernels/ConsequenceCore.lean" formal/
+          cp "$RUNNER_TEMP/v23-source/"*.lean formal/
+          cd formal
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for module in KernelBridge ResidualCases SparseCore; do
+            lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean"
+          done
+          check() {
+            local module="$1" theorem="$2" report="$out/$1.receipt"
+            echo "worker=$SOURCE_COMMIT dependency=9097e2f90e66d2f6244209cb1c07f7120d17ec53 run=$GITHUB_RUN_ID" > "$report"
+            lean --version >> "$report"
+            echo "lake env lean -DwarningAsError=true -o $module.olean $module.lean" >> "$report"
+            lake env lean -DwarningAsError=true -o "$module.olean" "$module.lean" 2>&1 | tee -a "$report"
+            python3 "$math/sparse/check_axioms.py" "$report" "$theorem"
+            if test "$module" = ConsequenceCore; then python3 "$math/sparse/check_axioms.py" "$report" origin_sat; fi
+            sha256sum "$module.lean" "$module.olean" >> "$report"
+            echo exit_status=0 >> "$report"
+          }
+          check ConsequenceCore sound
+          check V23ConsequenceBase sat0
+          mapfile -t modules < <(python3 -c 'import json,sys; print("\n".join(g["module"] for g in json.load(open(sys.argv[1]))["groups"]))' "$RUNNER_TEMP/v23-replay.json")
+          n=0
+          for module in "${modules[@]}"; do
+            n=$((n+1))
+            check "$module" "sat$n"
+          done
+          check V23ConsequenceAssembly all_consequences
+      - name: Persist only actual successful kernel receipts
+        if: always()
+        run: |
+          set -euo pipefail
+          cd evidence
+          dir="$RUNNER_TEMP/v23-receipts"
+          test -d "$dir" || exit 0
+          dest="$MATH_DIR/verification/v23-kernels"
+          branch=refs/heads/research/math-fleet/w117
+          export GIT_INDEX_FILE="$RUNNER_TEMP/v23-receipt-index"
+          shopt -s nullglob
+          for attempt in {1..12}; do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            for f in "$dir/"*.receipt; do
+              grep -qx exit_status=0 "$f" || continue
+              module=$(basename "$f" .receipt)
+              if test "$module" = ConsequenceCore; then
+                test "$(git rev-parse "$parent:$dest/$module.lean")" = "$(git rev-parse "$SOURCE_COMMIT:$dest/$module.lean")"
+              else
+                test "$(git rev-parse "$parent:$dest/$module.lean")" = "$(git hash-object "$RUNNER_TEMP/v23-source/$module.lean")"
+              fi
+              target="$dest/$module.receipt"
+              blob=$(git hash-object -w "$f")
+              if old=$(git rev-parse --verify "$parent:$target" 2>/dev/null); then test "$old" = "$blob"; fi
+              git update-index --add --cacheinfo "100644,$blob,$target"
+            done
+            tree=$(git write-tree)
+            if test "$tree" = "$(git rev-parse "$parent^{tree}")"; then exit 0; fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "W117: persist actual V23 shared consequence kernel receipts")
+            if git push --quiet origin "$commit:$branch"; then exit 0; fi
+            sleep 3
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-V23-shared-consequence-receipts
+          path: ${{ runner.temp }}/v23-receipts/
+          retention-days: 30
