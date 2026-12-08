@@ -2718,7 +2718,7 @@
       "limitations": "No new native execution or independent agent review. Exact upstream root absent; direct upstream repo has no top-level Lean project, formal-conjectures toolchain/manifest independently re-read; checker configuration not yet rechecked."
     },
     "production_four_gate": {
-      "status": "CANARY_PASSED_PRODUCTION_ACTIVATION_COMMITTED",
+      "status": "CANARY_PASSED_PRODUCTION_QUEUED",
       "run": 47903773274,
       "job": 147153564760,
       "canary_interval": [
@@ -2801,6 +2801,19 @@
         47956153582,
         47965501421,
         47767547321
+      ],
+      "production_run": 47989204283,
+      "production_jobs": [
+        {
+          "name": "q0",
+          "id": 147217046290,
+          "status": "queued"
+        },
+        {
+          "name": "q1",
+          "id": 147217046660,
+          "status": "queued"
+        }
       ]
     },
     "native_recovery_20261208_0445": {
@@ -2853,7 +2866,48 @@
           "modules": 28,
           "axiom_audits": 88
         },
-        "deduplication": "Cycles and online suites share three modules; cycle manifest preserved and no separate cycle rerun. Both use the exact common formal source and checker revisions. Online canonical catalogue remains pinned to its original source. No new full theorem claimed."
+        "deduplication": "Cycles and online suites share three modules; cycle manifest preserved and no separate cycle rerun. Both use the exact common formal source and checker revisions. Online canonical catalogue remains pinned to its original source. No new full theorem claimed.",
+        "runs": {
+          "resilient": 47989590435,
+          "consolidated": 47989590452,
+          "status": "queued",
+          "automatic_broad": 47989424825
+        }
+      },
+      "source_repair_commit": "677edf58fda03b27914cf14d31172e523900ca97",
+      "replay_configuration_commit": "74e31a49058824b9ed8efe3a9fcece1923b7030d",
+      "reconciliation": {
+        "canonical_main": "688c48fe95ba7b37479061ef2a411c9549fb66c4",
+        "root_status": "HTTP 404 at pinned head; public original open",
+        "pr193210": {
+          "state": "open",
+          "head": "bd332363295700b0587aa050c96aaf824f571b6c",
+          "mergeable": null,
+          "reviews": 0,
+          "comments": "Only prior author review and checker notes, no requested changes"
+        },
+        "pr218838": {
+          "state": "open",
+          "head": "6697433655b00e19ac62dab515badeaa2d43c37c",
+          "mergeable": null,
+          "reviews": 0,
+          "comments": 0
+        },
+        "related_open_prs": [
+          197982,
+          192800,
+          25296
+        ],
+        "public_credit": {
+          "points": 584,
+          "lean_proofs": 132,
+          "snapshot": "2026-12-08T04:22:00Z",
+          "url": "https://lefttosolve.com/a/tharunekam"
+        },
+        "signed_priority": "API unavailable",
+        "older_ancestry": "Fresh compare endpoint failed; previous recorded merge reconciliation preserved",
+        "root_verified": false,
+        "limitations": "No independent agent spawning or local canonical compiler. No independent artifact ZIP extraction; producer/reader gate used exact archived digests and actual job logs. Repaired source hashes checked against readback; manifests and workflow configs read back. Two old finite modules still require repair."
       }
     }
   },
