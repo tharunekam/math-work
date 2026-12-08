@@ -65,12 +65,14 @@ function lowerGrade(m,C,roots,bits,limit,circleCap=8){
  }
  return all;
 }
+const withoutFive=bits=>{let out='',count=0;for(let i=0;i<bits.length;i++){let n=parseInt(bits[i],16);for(let j=0;j<4;j++)if(n&(1<<j)){const q=4*i+j,s=new Set(Array.from({length:6},(_,h)=>(q>>(3*h))&7));if(s.size===5)n^=1<<j;else count++;}out+=n.toString(16);}return {count,bits:out}};
 const fs=require("node:fs");
 const m=Number(process.argv[2]),argument=process.argv[3]||"65";
 const factors={7:3,8:5,9:7,10:9,11:11,12:13,13:16},known={7:1,8:10,9:36,10:115,11:259,12:462,13:522};
 if(!factors[m])throw Error("expected endpoint order 7 to 13");
 const C=factors[m];if(!(m*m*49>(C+1)*484))throw Error("perimeter factor");
 const [table]=absoluteQuartets([C]),{records}=diameterOrbits(m);
+if(process.argv.includes("--no-five"))table.bits=withoutFive(table.bits).bits;
 if(records.length!==known[m])throw Error("graph enumeration mismatch");
 if(argument==="--receipt"){
   const file=process.argv[4];if(!file)throw Error("a receipt path is required");
