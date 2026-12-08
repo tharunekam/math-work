@@ -1,0 +1,56 @@
+{
+  "kind": "Native named-theorem preflight",
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H2",
+  "checked_at": "2026-12-08T07:26Z",
+  "candidate": {
+    "path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.H2.lean",
+    "sha256": "ce26765644ebed0601633aaa6032ed896e54b54a1b1782c583ecbe7aca530fbc",
+    "git_blob": "64266eca5c00f66ecdc2a61d3785c2ae24c53d85",
+    "bytes": 2182
+  },
+  "toolchain": {
+    "lean": "v4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "upstream_revision": "95f5707d65e049d514f2be7bbe4992577feb2ab7"
+  },
+  "canonical_inputs": {
+    "reductions/Erdos1052.erdos_1052.R1.lean": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean": "dd8a4a6af2d243cac340f70e7afbbe40cb9192bb",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.lean": "f8a45ed409ecd994fdd0ad3d387956387a3cb379",
+    "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.H1.R2.H1.R1.lean": "43757d2667fc2eeb042d5a655fc40ef9ccd05c44"
+  },
+  "formal_conjectures_1052_blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0",
+  "scope": "The proof body after the catalogue import is byte-for-byte the candidate body. FastDiag includes the original parent H2 proposition and the original prod_eq_two_mul proof in their canonical namespaces. It imports original definition/declaration slices for properUnitaryDivisors, IsUnitaryPerfect, the unitary-divisor product formula and simple_of_unique_repeated. The full parent reduction and its unused declarations were omitted in this preflight. A stock-check result is separately required. The named theorem uses only the canonical declarations needed by this proof.",
+  "portable_sources_sha256": {
+    "L18Imports.lean": "23e62df906317e564028043001893cfe0df5d7e197694decc09f22187265a4d2",
+    "FormalConjectures/ErdosProblems/1052.lean": "a1dce2974fb6d60dda0136cc623af1b2fa17dbadd0af6353a9ba5f9d2b4088ba",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1.lean": "351fa890d4098e9db1a8f57762a91b1b6186c302bdec70cc295c002949a549b1",
+    "OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1.lean": "1fbdc7a8f831f23e891c417d39414ecf5e93f641f0740cf7c487ca5bfbbe4fcd",
+    "FastDiag.lean": "11913a75a587e5c28f7c1613fe666441dfad37fdd41469b3df2f508cf4878679"
+  },
+  "compile": {
+    "command": "lean -j1 -DwarningAsError=true -o FastDiag.olean FastDiag.lean",
+    "exit_code": 0,
+    "diagnostics": [],
+    "output": [
+      "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "olean_sha256": "fc8d48c4b5d01e74eab165e80ca11575e94a8ac2b8b989e7cb4a33d4eb810fa5",
+    "olean_bytes": 182176,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "independent_kernel_replay": {
+    "command": "leanchecker -v FastDiag",
+    "exit_code": 0,
+    "output": [
+      "replaying FastDiag"
+    ],
+    "checked_olean_sha256": "fc8d48c4b5d01e74eab165e80ca11575e94a8ac2b8b989e7cb4a33d4eb810fa5"
+  }
+}
