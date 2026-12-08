@@ -13,252 +13,48 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Physical hypergraph star moments, exact Stirling conversion, sharp collision losses for all ranks, the rooted seven-point inequality, and finite-support and pair-codegree restrictions. The registered root remains open.",
+  "purpose": "Independent cyclic construction private clique witness uniqueness and physical completion, five exact modules; no exact root claim.",
   "helpers": [
     {
-      "module": "FleetHelpers.BoxProductMean",
-      "git_blob": "379b3d4a8bb691b932474ec1f6c789a1ed5d4aef",
+      "module": "FleetHelpers.CycleLemma",
+      "git_blob": "f8eedbeeeada8c525682493e10e5e8475b7bf4a2",
       "exports": [
-        "FleetHelpers.BoxProductMean.constant",
-        "FleetHelpers.BoxProductMean.nonneg",
-        "FleetHelpers.BoxProductMean.affine",
-        "FleetHelpers.BoxProductMean.scale_right",
-        "FleetHelpers.BoxProductMean.support_pow",
-        "FleetHelpers.BoxProductMean.jensen",
-        "FleetHelpers.BoxProductMean.finite_comm",
-        "FleetHelpers.BoxProductMean.prod_comm"
+        "FleetHelpers.CycleLemma.exists_unique_good"
       ]
     },
     {
-      "module": "FleetHelpers.StationaryPairMargin",
-      "git_blob": "683261645c6e0c157ef9be2d9187c7e182043526",
+      "module": "FleetHelpers.CyclicOccupancy",
+      "git_blob": "9fe135850948d24b44682b24e7079543dc7a7753",
       "exports": [
-        "FleetHelpers.StationaryPairMargin.polynomial",
-        "FleetHelpers.StationaryPairMargin.monotone",
-        "FleetHelpers.StationaryPairMargin.strict_cut"
+        "FleetHelpers.CyclicOccupancy.shift_sum",
+        "FleetHelpers.CyclicOccupancy.full_sum",
+        "FleetHelpers.CyclicOccupancy.exists_unique_admissible"
       ]
     },
     {
-      "module": "FleetHelpers.RootedSevenBound",
-      "git_blob": "488794900f76076b0e18512da4a0ff17b53b1a36",
+      "module": "FleetHelpers.NestedSelection",
+      "git_blob": "60faa46d38277e5038091bf371bfe82d09cce5db",
       "exports": [
-        "FleetHelpers.RootedSevenBound.cutoff",
-        "FleetHelpers.RootedSevenBound.combine",
-        "FleetHelpers.RootedSevenBound.strict"
+        "FleetHelpers.NestedSelection.select"
       ]
     },
     {
-      "module": "FleetHelpers.BoxProductForcing",
-      "git_blob": "3500b3fcb8e20781d270bf87705cb6778662c203",
+      "module": "FleetHelpers.SidorenkoCover",
+      "git_blob": "b40f5dfb908115082b31874e75579206da3b78ad",
       "exports": [
-        "FleetHelpers.BoxProductForcing.product_pos",
-        "FleetHelpers.BoxProductForcing.expand",
-        "FleetHelpers.BoxProductForcing.law_comm",
-        "FleetHelpers.BoxProductForcing.line_mean",
-        "FleetHelpers.BoxProductForcing.sheet_mean",
-        "FleetHelpers.BoxProductForcing.forced",
-        "FleetHelpers.BoxProductForcing.finite_forced"
+        "FleetHelpers.SidorenkoCover.freq_total",
+        "FleetHelpers.SidorenkoCover.colour_at_offset",
+        "FleetHelpers.SidorenkoCover.window_eq_card",
+        "FleetHelpers.SidorenkoCover.exists_missing",
+        "FleetHelpers.SidorenkoCover.edges_free"
       ]
     },
     {
-      "module": "FleetHelpers.OrderedTripleCount",
-      "git_blob": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
+      "module": "FleetHelpers.SidorenkoPrivateWitness",
+      "git_blob": "c201475aceaa032a5268eab3882c680bde058a8c",
       "exports": [
-        "FleetHelpers.OrderedTripleCount.card_records",
-        "FleetHelpers.OrderedTripleCount.recover",
-        "FleetHelpers.OrderedTripleCount.injective_on",
-        "FleetHelpers.OrderedTripleCount.bound"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PhysicalBoxDensity",
-      "git_blob": "df507b1da1bdf2f929f850ffe5240c166d9ccef6",
-      "exports": [
-        "FleetHelpers.PhysicalBoxDensity.uniform_avg",
-        "FleetHelpers.PhysicalBoxDensity.uniform_comm",
-        "FleetHelpers.PhysicalBoxDensity.ordered_mean",
-        "FleetHelpers.PhysicalBoxDensity.edge_lower",
-        "FleetHelpers.PhysicalBoxDensity.registered_family"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Blowup",
-      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
-      "exports": [
-        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges",
-        "FleetHelpers.Blowup.clique_projects",
-        "FleetHelpers.Blowup.liftFamily_clique_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupCount",
-      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
-      "exports": [
-        "FleetHelpers.Blowup.mem_sectionEdge",
-        "FleetHelpers.Blowup.card_sectionEdge",
-        "FleetHelpers.Blowup.image_sectionEdge",
-        "FleetHelpers.Blowup.sectionEdge_mem_liftFamily",
-        "FleetHelpers.Blowup.card_mul_pow_le_liftFamily",
-        "FleetHelpers.Blowup.card_le_extremal_of_equiv",
-        "FleetHelpers.Blowup.balanced_count_le_extremal"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupDensity",
-      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
-      "exports": [
-        "FleetHelpers.exists_cliqueExtremalNumber_family",
-        "FleetHelpers.extremal_mul_pow_le_extremal_mul",
-        "FleetHelpers.family_factorial_mul_choose_le_extremal",
-        "FleetHelpers.blowupDensity_le_of_tendsto",
-        "FleetHelpers.extremalDensity_le_of_tendsto"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Density",
-      "git_blob": "2a08c05d09c145378f0e3f19d3bac10740c77ae4",
-      "exports": [
-        "FleetHelpers.Erdos712.density_unique",
-        "FleetHelpers.Erdos712.tetrahedron_of_answer",
-        "FleetHelpers.Erdos712.density_le_of_finite_counts",
-        "FleetHelpers.Erdos712.le_density_of_finite_counts"
-      ]
-    },
-    {
-      "module": "FleetHelpers.FiniteClique",
-      "git_blob": "463cdc992b05248fe25502031ced34e5f92fa171",
-      "exports": [
-        "FleetHelpers.cliqueExtremalNumber_le_choose_sub_one",
-        "FleetHelpers.cliqueExtremalNumber_on_clique_size",
-        "FleetHelpers.cliqueExtremalNumber_of_lt",
-        "FleetHelpers.cliqueExtremalNumber_uniformity_eq_clique_size",
-        "FleetHelpers.not_containsCompleteHypergraph_of_color_injective",
-        "FleetHelpers.pow_le_cliqueExtremalNumber_mul"
-      ]
-    },
-    {
-      "module": "FleetHelpers.MissingDensity",
-      "git_blob": "63981f8ee6011955ecafdc8852426197a7da1933",
-      "exports": [
-        "FleetHelpers.Erdos712.edgeDensity_succ_le",
-        "FleetHelpers.Erdos712.density_le_finite",
-        "FleetHelpers.Erdos712.density_le_one_sub_inv_choose",
-        "FleetHelpers.Erdos712.tetrahedron_density_le_three_quarters"
-      ]
-    },
-    {
-      "module": "FleetHelpers.DensityError",
-      "git_blob": "4f52415e2f641ffe064f6693265ce8916f20647e",
-      "exports": [
-        "FleetHelpers.Erdos712.falling_factorial_collision_bound",
-        "FleetHelpers.Erdos712.extremal_le_choose",
-        "FleetHelpers.Erdos712.density_error_le"
-      ]
-    },
-    {
-      "module": "FleetHelpers.CodegreeSampling",
-      "git_blob": "03da74c48714af4699c916e0459ce75770db124f",
-      "exports": [
-        "FleetHelpers.CodegreeSampling.link_mean",
-        "FleetHelpers.CodegreeSampling.proper_count",
-        "FleetHelpers.CodegreeSampling.fifth_falling",
-        "FleetHelpers.CodegreeSampling.normalized_loss",
-        "FleetHelpers.CodegreeSampling.physical_fifth"
-      ]
-    },
-    {
-      "module": "FleetHelpers.StarIncidence",
-      "git_blob": "6c29f6d4524ce6a6c8f47112f02d2dbd60ba67bb",
-      "exports": [
-        "FleetHelpers.StarIncidence.separate",
-        "FleetHelpers.StarIncidence.recover",
-        "FleetHelpers.StarIncidence.completion_count",
-        "FleetHelpers.StarIncidence.completion_size",
-        "FleetHelpers.StarIncidence.incidence",
-        "FleetHelpers.StarIncidence.literal"
-      ]
-    },
-    {
-      "module": "FleetHelpers.UnorderedCodegree",
-      "git_blob": "4390c536aedffc3527857e470ca758adcfc2a134",
-      "exports": [
-        "FleetHelpers.UnorderedCodegree.triples_through",
-        "FleetHelpers.UnorderedCodegree.sum_codegrees",
-        "FleetHelpers.UnorderedCodegree.codegree_le",
-        "FleetHelpers.UnorderedCodegree.binomial_fifth"
-      ]
-    },
-    {
-      "module": "FleetHelpers.UnorderedStarDensity",
-      "git_blob": "b6a45fa9a76fcce6cd7bef31f9cd2491ae8d434a",
-      "exports": [
-        "FleetHelpers.UnorderedStarDensity.sample_avg",
-        "FleetHelpers.UnorderedStarDensity.finite_star"
-      ]
-    },
-    {
-      "module": "FleetHelpers.AllRankStars",
-      "git_blob": "87d7c3c904176bc31baea41731059ccf639e83d1",
-      "exports": [
-        "FleetHelpers.AllRankStars.edges_through",
-        "FleetHelpers.AllRankStars.sum_links",
-        "FleetHelpers.AllRankStars.link_le",
-        "FleetHelpers.AllRankStars.collision",
-        "FleetHelpers.AllRankStars.normalized"
-      ]
-    },
-    {
-      "module": "FleetHelpers.AllRankStarDensity",
-      "git_blob": "4c14ed5a5fce75e5a1e50c65c5aed299f7bb79ea",
-      "exports": [
-        "FleetHelpers.AllRankStarDensity.finite"
-      ]
-    },
-    {
-      "module": "FleetHelpers.StarPartitions",
-      "git_blob": "c3505e93fb159532e957568b5612a8f2fcb38885",
-      "exports": [
-        "FleetHelpers.StarPartitions.lower_one",
-        "FleetHelpers.StarPartitions.raw",
-        "FleetHelpers.StarPartitions.physical"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SharpStarCollision",
-      "git_blob": "f2b2be89eea172afd952316904a905c5de5b83a8",
-      "exports": [
-        "FleetHelpers.SharpStarCollision.desc_mono",
-        "FleetHelpers.SharpStarCollision.first_leaf",
-        "FleetHelpers.SharpStarCollision.sharp",
-        "FleetHelpers.SharpStarCollision.physical"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SharpStarDensity",
-      "git_blob": "9dcc029e467f1a9094012336a2ba07faef0f3642",
-      "exports": [
-        "FleetHelpers.SharpStarDensity.normalized",
-        "FleetHelpers.SharpStarDensity.finite"
-      ]
-    },
-    {
-      "module": "FleetHelpers.SupportPriceArithmetic",
-      "git_blob": "cd395948c8b294cd934c4e2a5dfa9517d53a7c02",
-      "exports": [
-        "FleetHelpers.SupportPriceArithmetic.two_large_for_small_third",
-        "FleetHelpers.SupportPriceArithmetic.three_low_price",
-        "FleetHelpers.SupportPriceArithmetic.two_low_price",
-        "FleetHelpers.SupportPriceArithmetic.single_penalty",
-        "FleetHelpers.SupportPriceArithmetic.large_third_price",
-        "FleetHelpers.SupportPriceArithmetic.higher_price_margins"
-      ]
-    },
-    {
-      "module": "FleetHelpers.E270PairCodegrees",
-      "git_blob": "df0a48e3259139a31a1351b724661d5d3ccbcebc",
-      "exports": [
-        "Erdos712.E270Pair.signed_codegree_at_most_seven",
-        "Erdos712.E270Pair.common_hole_of_two_five_row_targets"
+        "FleetHelpers.SidorenkoPrivateWitness.unique_missing_of_window_extension",
+        "FleetHelpers.SidorenkoPrivateWitness.complete_of_private_extension"
       ]
     }
   ]
