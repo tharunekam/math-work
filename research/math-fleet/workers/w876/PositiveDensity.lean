@@ -44,7 +44,7 @@ theorem eventually_power_le {C : ℕ → ℝ} (hC : ∀ n, 0 ≤ C n) {c : ℝ}
       _ = b.toReal * (n : ℝ) ^ (1 / 2 : ℝ) := mul_comm _ _
       _ ≤ (C n / (n : ℝ) ^ (1 / 2 : ℝ) * (b.toReal * (n : ℝ) ^ ε)) *
           (n : ℝ) ^ (1 / 2 : ℝ) := mul_le_mul_of_nonneg_right hbound hroot.le
-      _ = _ := by field_simp [hroot.ne'] <;> ring
+      _ = _ := by field_simp [hroot.ne']
   rw [Real.rpow_sub hn₀]
   exact (div_le_iff₀ hεpow).2 ((mul_le_mul_iff_of_pos_right hb').1 hprod)
 
@@ -57,7 +57,6 @@ theorem implies_erdos39 (h : type_of% @Erdos1191.erdos_1191.parts.ii) :
   have h := eventually_power_le (C := fun n ↦ ((A ∩ Icc 1 n).ncard : ℝ))
     (by intro n; positivity) hlim hε
   filter_upwards [h] with n hn
-  change ‖(n : ℝ) ^ (1 / 2 - ε)‖ ≤ 1 * ‖(((Icc 1 n) ∩ A).ncard : ℝ)‖
   rw [one_mul, Real.norm_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg n) _),
     Real.norm_of_nonneg (Nat.cast_nonneg _), Set.inter_comm (Icc 1 n) A]
   exact hn
