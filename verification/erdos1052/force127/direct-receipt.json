@@ -1,0 +1,35 @@
+{
+  "candidate": "proof-direct.lean",
+  "sha256": "e0c679f04d87f6d2b7b99b0a6c4aa316f3044f350007318ec44e1bc0655c7278",
+  "bytes": 516108,
+  "upstream_snapshot": "199c20b209870cb0c3ef326eb6412c9c875763af",
+  "static_lint": "direct-lint.json",
+  "static_lint_passed": true,
+  "total_states": 7105,
+  "no107": 6754,
+  "with107": 351,
+  "terminal_tests": 4426,
+  "complete_child_list_tests": 2679,
+  "named_groups": 649,
+  "mode": "A separate Lean arithmetic decision checks each proposed state. Identifier abbreviations expand to natural-number literals.",
+  "pilot": {
+    "source": "DirectPilot.lean",
+    "sha256": "860ddcc519d9e072d0ecabb0c6beb522796f06017f85841878329fb91c7b1329",
+    "w20_forest": "with107",
+    "preorder_indices": [
+      1,
+      19
+    ],
+    "size": 19,
+    "statement": "Inductive acceptance of the complete subtree by the extracted branch and leaf rules.",
+    "lean": "4.33.1",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "verification": "lean -j1 -DElab.async=false DirectPilot.lean",
+    "exit": 0,
+    "output": "'_private.work.verification.erdos1052.force127.DirectPilot.0.DirectForest.hb1' depends on axioms: [propext, Quot.sound]",
+    "rebuild": "python3 direct_plan.py proof-factor.lean PLANS DirectPilot.lean --core NumericReplay.lean --pilot 1"
+  },
+  "rebuild_candidate": "python3 direct_plan.py proof-factor.lean PLANS proof-direct.lean",
+  "standalone_full": "python3 direct_plan.py proof-factor.lean PLANS DirectFull.lean --core NumericReplay.lean",
+  "full_OMA_kernel_verdict": "pending"
+}
