@@ -1,0 +1,75 @@
+name: Verify the complete bounded seven-row exclusion with the six cyclic masks on Windows 2022
+on:
+  push:
+    branches: [verification/w47-small-positive-mask-windows-2022]
+    paths: ['.github/workflows/w47-small-positive-mask-windows-2022.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 180
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Preserve source bytes and long Git paths
+        run: |
+          git config --global core.longpaths true
+          git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 852457c217381e61b03ee0e90baf8c23d6903bd5
+          path: proof
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/PatternReduction.lean
+            /research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Windows toolchain
+        working-directory: formal
+        run: |
+          $bundle = Join-Path $env:RUNNER_TEMP 'w47-elan.zip'
+          $stage = Join-Path $env:RUNNER_TEMP 'w47-elan'
+          Invoke-WebRequest 'https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-pc-windows-msvc.zip' -OutFile $bundle
+          if ((Get-FileHash $bundle -Algorithm SHA256).Hash -ne '299606d5465efeb44be5601366c4867e668ca0bad96cf3d4e25654f8e271853c') { throw 'unexpected elan archive' }
+          Expand-Archive $bundle -DestinationPath $stage
+          & "$stage/elan-init.exe" -y --default-toolchain none --no-modify-path
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $bin = Join-Path $env:USERPROFILE '.elan/bin'
+          $bin | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+          $version = (Get-Content lean-toolchain -Raw).Trim()
+          if ($version -ne 'leanprover/lean4:v4.33.1') { throw 'unexpected project toolchain' }
+          & "$bin/elan.exe" toolchain install $version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Restore the exact Mathlib prerequisites
+        working-directory: formal
+        run: |
+          lake exe cache get Mathlib.Algebra.Ring.Parity Mathlib.Data.Finset.Max Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Tactic.Choose Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Check all 137 modules and audit both exact theorem declarations
+        run: |
+          $proof = (Resolve-Path proof).Path
+          $formal = (Resolve-Path formal).Path
+          $out = Join-Path $env:GITHUB_WORKSPACE 'results'
+          $checker = Join-Path $proof 'research/math-fleet/workers/w47/runs/a154258/analysis/fibonacci-offset-collisions/long-progressions/maximum-common-prime/modular-small/check.py'
+          Push-Location $formal
+          $lean = (elan which lean).Trim()
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Pop-Location
+          python -I -X utf8 $checker --math-work $proof --formal $formal --out $out --lean $lean --grouped-rows
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-2022-six-mask-positive-shifts-through-thirty-million
+          path: |
+            results/receipts/
+            results/summary.json
+          retention-days: 30
