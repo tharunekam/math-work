@@ -30,7 +30,7 @@ theorem veto_sound (board : PackedBoard) (u v : Nat) (xs : List Nat)
   have simple := List.nodup_cons.mp (of_decide_eq_true distinct)
   have avoids (x : Nat) (mem : x ∈ xs) : (2^u : Nat).testBit x = false := by
     have ne : u ≠ x := fun eq => simple.1 (eq.symm ▸ mem)
-    simp [Nat.testBit_two_pow, ne]
+    exact Nat.testBit_two_pow_of_ne ne
   have path := (endpoints_iff board.diagram.neighbors xs.length u (2^u) v).mpr
     ⟨xs,rfl,simple.2,avoids,route_of_follows board v u xs linked⟩
   simp only [forbiddenEndpoints, Nat.testBit_or, Bool.or_eq_true_iff]
@@ -47,12 +47,13 @@ theorem vetoMask_sound (board : PackedBoard) (u v : Nat) (paths : List (List Nat
     (forbiddenEndpoints board.diagram.neighbors u).testBit v = true := by
   obtain ⟨part,member,active⟩ := (member_unionMasks _ v).mp hit
   obtain ⟨xs,_,rfl⟩ := List.mem_map.mp member
+  change ((if veto board u (xs.getLastD u) xs = true then 2^(xs.getLastD u) else 0) : Nat).testBit v = true at active
   by_cases yes : veto board u (xs.getLastD u) xs = true
-  · have one : (2^(xs.getLastD u) : Nat).testBit v = true := by simpa [yes] using active
-    rw [Nat.testBit_two_pow] at one
-    have eq : xs.getLastD u = v := of_decide_eq_true one
+  · rw [if_pos yes,Nat.testBit_two_pow] at active
+    have eq : xs.getLastD u = v := of_decide_eq_true active
     exact eq ▸ veto_sound board u (xs.getLastD u) xs yes
-  · simp [yes] at active
+  · rw [if_neg yes,Nat.zero_testBit] at active
+    contradiction
 
 private theorem old_inside_local (size : Nat) (m f : Bool) (k : Nat → Bool) (v : Nat)
     (h : BoardEdit.old v ∈ BoardEdit.choices size m f k) : v < size := by
@@ -120,8 +121,9 @@ theorem split (order : Nat) (board : PackedBoard) (pivot : Fin board.size)
       | false => rfl
       | true =>
         have hit := vetoMask_sound board pivot i vetoes mark
+        have hp : pivot.val < d.size := pivot.isLt
         have edge : G.Adj (d.label real (real.name pivot) pivot) (d.label real (real.name pivot) i) := by
-          simpa only [Diagram.label, dif_pos pivot.isLt, dif_pos i.isLt] using actual
+          simpa only [Diagram.label, dif_pos hp, dif_pos i.isLt] using actual
         have absent := Diagram.real_target_survives_cycles G real (real.name pivot) pivot.isLt rules.free edge
         rw [hit] at absent
         contradiction

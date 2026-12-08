@@ -1,0 +1,73 @@
+{
+  "run": 48014869772,
+  "job": 147301358151,
+  "head": "abc9510a414c51c81514f594f3a97daa853e657c",
+  "verified_rules": {
+    "command": [
+      "D:\\a\\_temp\\w843-lean-48014869772\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "LocalRules.olean",
+      "LocalRules.lean"
+    ],
+    "cwd": "D:\\a\\math-work\\math-work\\result\\local-modules",
+    "exit": 0,
+    "seconds": 12.203,
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "worker_commit": "abc9510a414c51c81514f594f3a97daa853e657c",
+    "source_sha256": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+    "module": "LocalRules",
+    "passed": true,
+    "object_sha256": "3eec6c35b839235a247bb42c58441b52ec02f0d036ed964b2ed2fd6d621ac4c9",
+    "audit": {
+      "command": [
+        "D:\\a\\_temp\\w843-lean-48014869772\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+        "-j1",
+        "-DwarningAsError=true",
+        "AuditLocal.lean"
+      ],
+      "cwd": "D:\\a\\math-work\\math-work\\result\\local-modules",
+      "exit": 0,
+      "seconds": 10.875,
+      "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "worker_commit": "abc9510a414c51c81514f594f3a97daa853e657c",
+      "source_sha256": "56a1426d23e842fba38920d0b8f4143c3a7c731fe431f469538d0f107cce6a41",
+      "module": "LocalRules"
+    },
+    "axioms": {
+      "W402.LongestPath.Fixed.LocalCertificate.split": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "W402.LongestPath.Fixed.LocalCertificate.copy": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "compilation": {
+    "command": [
+      "D:\\a\\_temp\\w843-lean-48014869772\\toolchain\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "WitnessRoutes.olean",
+      "WitnessRoutes.lean"
+    ],
+    "cwd": "D:\\a\\math-work\\math-work\\result\\local-modules",
+    "exit": 1,
+    "seconds": 11.359,
+    "lean": "Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "worker_commit": "abc9510a414c51c81514f594f3a97daa853e657c",
+    "source_sha256": "f49cadd4fcb11ea5a6f2e5bed6ad02db28be324656147f5267dc5b9cdd5f905b",
+    "module": "WitnessRoutes"
+  },
+  "diagnostics": "WitnessRoutes.lean:33:10: error: This simp argument is unused:\n  Nat.testBit_two_pow\n\nHint: Omit it from the simp argument list.\n  [apply] simp [ne]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nWitnessRoutes.lean:51:64: error: Type mismatch: After simplification, term\n  active\n has type\n  (if veto board u (xs.getLast?.getD u) xs = true then 2 ^ xs.getLast?.getD u else 0).testBit v = true\nbut is expected to have type\n  (2 ^ xs.getLast?.getD u).testBit v = true\nWitnessRoutes.lean:55:2: error: unsolved goals\ncase neg\nboard : PackedBoard\nu v : ℕ\npaths : List (List ℕ)\nhit : (vetoMask board u paths).testBit v = true\nxs : List ℕ\nleft✝ : xs ∈ paths\nmember :\n  (if veto board u (xs.getLastD u) xs = true then 2 ^ xs.getLastD u else 0) ∈\n    List.map (fun xs => if veto board u (xs.getLastD u) xs = true then 2 ^ xs.getLastD u else 0) paths\nyes : ¬veto board u (xs.getLastD u) xs = true\nactive : (if veto board u (xs.getLast?.getD u) xs = true then 2 ^ xs.getLast?.getD u else 0).testBit v = true\n⊢ (forbiddenEndpoints board.diagram.neighbors u).testBit v = true\nWitnessRoutes.lean:55:10: error: This simp argument is unused:\n  yes\n\nHint: Omit it from the simp argument list.\n  [apply] simp at active\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nWitnessRoutes.lean:124:10: error: Type mismatch: After simplification, term\n  actual\n has type\n  G.Adj (real.name pivot) (real.name i)\nbut is expected to have type\n  G.Adj (if h : ↑pivot < d.size then real.name ⟨↑pivot, h⟩ else real.name pivot) (real.name ⟨↑i, ⋯⟩)\n ",
+  "correction": "The power-of-two bit is eliminated by its inequality lemma. The conditional is named at exactly its original type and rewritten in both branches. The Fin pivot now carries an explicit bound in the local diagram."
+}
