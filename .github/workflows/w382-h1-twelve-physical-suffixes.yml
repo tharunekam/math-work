@@ -1,0 +1,52 @@
+name: Check all twelve physical suffixes for Erdős 142 population 21
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-h1-twelve-physical-suffixes.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      SOURCE_REV: 092b6c034ce8377144a526c2cee2834faf0bbfab
+      SUITE: research/math-fleet/workers/w382/finset-package/population21-repair
+      PROOF: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: ${{ env.SOURCE_REV }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/population21-repair
+      - name: Verify the numerical extrema and original source
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$SOURCE_REV"
+          dir="worker/$SUITE/suffix-fourteen"
+          mkdir -p receipt build
+          g++ -std=c++20 -O3 -Wall -Wextra -Werror "$dir/physical-enumeration.cpp" -o verify
+          ./verify | tee receipt/extrema.tsv
+          node "worker/$SUITE/shard.mjs" "worker/$SUITE/$PROOF" build
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.zst' | sha256sum -c -
+          tar --zstd -xf lean.zst
+          rm lean.zst
+          echo "$PWD/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile the generic bridge, twelve cases and final theorem
+        run: |
+          set -euo pipefail
+          dir="worker/$SUITE/suffix-fourteen"
+          python3 -I "$dir/replay.py" "$dir/PhysicalSuffixFourteen.lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: twelve-physical-suffixes-${{ github.sha }}
+          path: receipt/
+          if-no-files-found: error
+          retention-days: 30
