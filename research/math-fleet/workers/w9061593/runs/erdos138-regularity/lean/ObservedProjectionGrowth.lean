@@ -29,7 +29,7 @@ theorem retained_weight_le_physical_projection {Z V : Type*} [Fintype Z] [Fintyp
     _ = ∑ q : Z × V, if q ∈ C then Y q else 0 := by simp
     _ = ∑ z : Z, ∑ v : V, if (z,v) ∈ C then Y (z,v) else 0 := Fintype.sum_prod_type _
     _ ≤ ∑ z : Z, if z ∈ A then (1:ℝ) else 0 := sum_le_sum (fun z _ => one z)
-    _ = _ := by simp [A]
+    _ = (A.card:ℝ) := by simp
 
 theorem retained_weight_after_cut {X : Type*} [Fintype X]
     (Y : X → ℝ) (C : Finset X) {b ε : ℝ} (total : b=∑ x, Y x)
@@ -54,7 +54,7 @@ theorem normalized_core_ratios {p b τ c proj diff : ℝ}
     diff ≤ (16384/τ^8)*c ∧ c ≤ (16384/τ^8)*proj := by
   have z : 0 < (τ*p/4)*(τ*p/2)^2 := by positivity
   have diffBound : diff ≤ 4096*p/τ^7 := by
-    apply (mul_le_mul_iff_right₀ z).mp
+    apply (mul_le_mul_iff_left₀ z).mp
     calc
       _ ≤ diff*((b/2)*(τ*p/2)^2) := by
         apply mul_le_mul_of_nonneg_left _ dn

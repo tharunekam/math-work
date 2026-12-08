@@ -10,6 +10,7 @@ open OMA.AP4Counting
 variable {G V K : Type*} [AddCommGroup G] [AddCommGroup V] [AddCommGroup K]
   [DecidableEq G] [DecidableEq V] [DecidableEq K]
 
+omit [DecidableEq G] [DecidableEq V] [DecidableEq K] in
 private theorem sum_of_centered_outputs (l : V →+ K) (b : K) (s : Multiset (G × V)) :
     (s.map (fun x => l x.2-b)).sum=l s.sum.2-s.card • b := by
   induction s using Multiset.induction_on with

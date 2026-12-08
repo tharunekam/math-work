@@ -31,8 +31,9 @@ theorem interaction_eq_sum_pair_squares {p : ℝ} (pp : p ≠ 0) (μ : K → ℝ
   apply sum_congr rfl
   intro s _
   dsimp only [R,normalizedPairSums]
-  field_simp [pp] <;> ring
+  field_simp [pp]
 
+omit [Fintype K] in
 theorem card_pair_representation [DecidableEq K] (B : Finset K) (s : K) :
     ((B ×ˢ B).filter fun u => u.1+u.2=s).card =
       (B.filter fun x => s-x ∈ B).card := by
@@ -63,9 +64,11 @@ theorem heavy_subset_supplies_weighted_energy [DecidableEq K] {p η : ℝ}
     let D := B.filter fun x => s-x∈B
     calc
       _ = ∑ _x ∈ D, η^2 := by simp [D,mul_comm]
-      _ ≤ ∑ x ∈ D, μ x*μ(s-x) := sum_le_sum (fun x hx =>
-        by rw [pow_two]; exact mul_le_mul (heavy x (mem_filter.mp hx).1)
-          (heavy _ (mem_filter.mp hx).2) hp (np x))
+      _ ≤ ∑ x ∈ D, μ x*μ (s-x) := by
+        apply sum_le_sum
+        intro x hx
+        rw [pow_two]
+        exact mul_le_mul (heavy x (mem_filter.mp hx).1) (heavy _ (mem_filter.mp hx).2) hp (np x)
       _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun x _ _ => mul_nonneg (np x) (np _))
   rw [interaction_eq_sum_pair_squares pp.ne',addEnergy_eq_sum_sq,Nat.cast_sum,mul_sum]
   apply sum_le_sum

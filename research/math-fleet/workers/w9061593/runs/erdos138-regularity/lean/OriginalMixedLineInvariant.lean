@@ -31,7 +31,7 @@ theorem split_signed_corner_sum (T : Finset I) (i : I) (hi : i ∉ T)
     omega
   have hupp : (insert i T).card - (insert i S).card = T.card - S.card := by
     simp [hi, hn]
-  simp [hlow, hupp, pow_succ, smul_sub, sub_eq_add_neg, add_comm]
+  simp [hlow, hupp, pow_succ, sub_eq_add_neg, add_comm]
 
 theorem corner_insert_update (x h : I → G) (S : Finset I) (i : I) :
     Function.update (corner x h S) i (x i + h i) = corner x h (insert i S) := by
@@ -91,8 +91,10 @@ theorem mixed_eq_original_faces [Fintype I] {Z : Type*}
     (F : (I → G) → Z → V) (x h : I → G) (z : Z) :
     mixed (fun w => F w z) x h = OMA.MixedDifferenceFaces.mixed F x (x+h) z := by
   classical
-  simp [mixed, signedCornerSum, OMA.MixedDifferenceFaces.mixed, OMA.MixedDifferenceFaces.term,
-    corner, OMA.MixedDifferenceFaces.vertex, Pi.add_apply]
+  have same (S : Finset I) : corner x h S=OMA.MixedDifferenceFaces.vertex S x (x+h) := by
+    funext i
+    rfl
+  simp [mixed,signedCornerSum,OMA.MixedDifferenceFaces.mixed,OMA.MixedDifferenceFaces.term,same]
 
 /-- The genuine full mixed mark is constant along every line of good origins. -/
 theorem original_mixed_line_invariant [Fintype I]

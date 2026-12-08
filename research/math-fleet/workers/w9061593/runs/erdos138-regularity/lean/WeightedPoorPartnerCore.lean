@@ -42,7 +42,7 @@ theorem trim_weighted_poor_partners {X : Type*} [Fintype X]
       · have zero : Y x=0 := le_antisymm (le_of_not_gt live) (np x)
         simp [zero]
   refine ⟨C,(fun x hx => (mem_filter.mp hx).2.1),?_,?_⟩
-  · apply (mul_le_mul_iff_right₀ (mul_pos ep bp)).mp
+  · apply (mul_le_mul_iff_left₀ (mul_pos ep bp)).mp
     calc
       _ = ∑ x : X, (if x ∈ C then 0 else Y x)*(ε*b) := sum_mul _ _ _
       _ ≤ ∑ x, Y x*deg x := sum_le_sum (fun x _ => point x)
@@ -82,8 +82,8 @@ theorem popular_original_common_neighbors {I : Type*} [Fintype I]
         by_contra! both
         exact h (mem_filter.mpr ⟨mem_univ _,both⟩)
       rcases either with hr | hs
-      · exact (by simpa using mul_le_mul_of_nonneg_left (cs i) (nr i)).trans hr.le
-      · exact (by simpa using mul_le_mul_of_nonneg_right (cr i) (ns i)).trans hs.le
+      · exact (show r i*s i ≤ r i by simpa using mul_le_mul_of_nonneg_left (cs i) (nr i)).trans hr.le
+      · exact (show r i*s i ≤ s i by simpa using mul_le_mul_of_nonneg_right (cr i) (ns i)).trans hs.le
   have both := common.trans (sum_le_sum (fun i _ => point i))
   rw [sum_add_distrib,←mul_sum] at both
   have cost := mul_le_mul_of_nonneg_left mass (div_nonneg tp (by norm_num : (0:ℝ)≤4))

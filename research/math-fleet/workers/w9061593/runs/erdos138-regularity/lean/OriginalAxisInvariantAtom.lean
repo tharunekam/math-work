@@ -70,7 +70,7 @@ theorem original_axis_invariant_atom {I G V : Type*} [Fintype I] [DecidableEq I]
   have rem (i : I) : Fintype.card {j : I // j ≠ i}=Fintype.card I-1 := by
     simpa only [Fintype.card_subtype_eq] using Fintype.card_subtype_compl (fun j : I => j=i)
   have lines : Fintype.card Line = (Fintype.card I)*(Fintype.card G)^(Fintype.card I-1) := by
-    simp [Line,Fintype.card_sigma,Fintype.card_fun,rem]
+    simp [Line,Fintype.card_sigma,rem]
   obtain ⟨R,nonempty,sub,core⟩ := nonempty_thick_original_core S (univ : Finset Line) on t
     (by simpa only [card_univ,lines] using surplus)
   obtain ⟨a,ha⟩ := nonempty
@@ -78,15 +78,11 @@ theorem original_axis_invariant_atom {I G V : Type*} [Fintype I] [DecidableEq I]
       t ≤ (R.filter (fun y => ∀ j, j ≠ i → y j=x j)).card := by
     let l : Line := ⟨i,fun j => x j.val⟩
     have h := core l (mem_univ _) x hx (fun _ => rfl)
-    have eq : R.filter (on l)=R.filter (fun y => ∀ j, j ≠ i → y j=x j) := by
-      ext y
-      simp only [mem_filter]
-      constructor
-      · rintro ⟨hy,all⟩
-        exact ⟨hy,fun j hj => all ⟨j,hj⟩⟩
-      · rintro ⟨hy,all⟩
-        exact ⟨hy,fun j => all j.val j.property⟩
-    rwa [eq] at h
+    apply h.trans
+    apply card_le_card
+    intro y hy
+    obtain ⟨hy,all⟩ := mem_filter.mp hy
+    exact mem_filter.mpr ⟨hy,fun j hj => all ⟨j,hj⟩⟩
   have many := branch_thick_original_lines R label t a ha enough
     (fun i x hx y hy same => invariant i x (sub hx) y (sub hy) same)
   exact ⟨a,sub ha,many.trans (card_le_card (fun y hy =>

@@ -1,0 +1,377 @@
+Repository tharunekam/math-work
+Native workflow 47992491494 job 147227823282
+Source c3fe6606334d0971be6ce1542c6e287cc2cc3ffd
+Platform Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Command per module: lean.exe -j2 --root=. -DwarningAsError=true -DautoImplicit=false -o <output>.olean <source>.lean
+MixedDifferenceFaces 0  
+OriginalFaceFreimanLaws 1 OriginalFaceFreimanLaws.lean:32:4: error: Type mismatch: After simplification, term
+  widen
+ has type
+  @IsAddFreimanHom G V inst✝¹.toAddCommMonoid inst✝.toAddCommMonoid m D Set.univ (f a + fun x => ∑ a ∈ t, f a x)
+but is expected to have type
+  @IsAddFreimanHom G V inst✝¹.toAddCommMonoid inst✝.toAddCommMonoid m D Set.univ fun x => f a x + ∑ a ∈ t, f a x
+OriginalFaceFreimanLaws.lean:80:18: error: invalid `▸` notation, expected result type of cast is 
+  u ∈ {u | (Function.update (vertex S a w) i u, z) ∈ A}
+however, the equality 
+  commutes u
+of type 
+  vertex S a (Function.update w i u) = Function.update (vertex S a w) i u
+does not contain the expected result type on either the left or the right hand side
+'OMA.MixedDifferenceFaces.original_vertical_face_laws' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ 
+PeelThinOriginalLines 0 'OMA.OriginalRectangleMass.nonempty_thick_original_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 
+OriginalAxisInvariantAtom 1 OriginalAxisInvariantAtom.lean:89:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  filter (on l) R
+in the target expression
+  t ≤ #(filter (on l) R)
+
+I : Type u_1
+G : Type u_2
+V : Type u_3
+inst✝² : Fintype I
+inst✝¹ : DecidableEq I
+inst✝ : Fintype G
+S : Finset (I → G)
+label : (I → G) → V
+t : ℕ
+surplus : Fintype.card I * Fintype.card G ^ (Fintype.card I - 1) * (t - 1) < #S
+invariant : ∀ (i : I), ∀ x ∈ S, ∀ y ∈ S, (∀ (j : I), j ≠ i → y j = x j) → label y = label x
+Line : Type (max u_1 u_1 u_2) := (i : I) × ({ j // j ≠ i } → G)
+on : Line → (I → G) → Prop := fun l x => ∀ (j : { j // j ≠ l.fst }), x ↑j = l.snd j
+rem : ∀ (i : I), Fintype.card { j // j ≠ i } = Fintype.card I - 1
+lines : Fintype.card Line = Fintype.card I * Fintype.card G ^ (Fintype.card I - 1)
+R : Finset (I → G)
+sub : R ⊆ S
+core : ∀ i ∈ univ, ∀ x ∈ R, on i x → t ≤ #(filter (on i) R)
+a : I → G
+ha : a ∈ R
+i : I
+x : I → G
+hx : x ∈ R
+l : Line := ⟨i, fun j => x ↑j⟩
+h : t ≤ #(filter (on l) R)
+eq : filter (on l) R = {y ∈ R | ∀ (j : I), j ≠ i → y j = x j}
+⊢ t ≤ #({y ∈ R | ∀ (j : I), j ≠ i → y j = x j})
+OriginalAxisInvariantAtom.lean:73:34: error: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Line, Fintype.card_sigma, rem]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.OriginalRectangleMass.original_axis_invariant_atom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ 
+GenuineAllDimensionalRectangleMass 0 'OMA.OriginalRectangleMass.genuine_rectangle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 
+ActualAllDimensionalRectangleGeometry 0 'OMA.OriginalRectangleMass.empirical_original_direction_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+PopularActualRectangleDirections 1 PopularActualRectangleDirections.lean:118:4: error: Tactic `simp` failed with a nested error:
+(deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+PopularActualRectangleDirections.lean:79:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'OMA.OriginalRectangleMass.popular_actual_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+ 
+OriginalMixedLineInvariant 1 OriginalMixedLineInvariant.lean:34:30: error: This simp argument is unused:
+  smul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hlow, hupp, pow_succ, sub_eq_add_neg, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OriginalMixedLineInvariant.lean:42:18: error: This simp argument is unused:
+  Function.update_of_ne hj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [corner, hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OriginalMixedLineInvariant.lean:92:79: error: unsolved goals
+I : Type u_1
+G : Type u_2
+V : Type u_3
+inst✝³ : DecidableEq I
+inst✝² : AddCommGroup G
+inst✝¹ : AddCommGroup V
+inst✝ : Fintype I
+Z : Type u_4
+F : (I → G) → Z → V
+x h : I → G
+z : Z
+⊢ ∑ S, (-1) ^ (Fintype.card I - #S) • F (corner x h S) z =
+    ∑ S, (-1) ^ (Fintype.card I - #S) • F (OMA.MixedDifferenceFaces.vertex S x (x + h)) z
+OriginalMixedLineInvariant.lean:95:4: error: This simp argument is unused:
+  corner
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixed, signedCornerSum, OMA.MixedDifferenceFaces.mixed, OMA.MixedDifferenceFaces.term,
+    OMA.MixedDifferenceFaces.vertex, Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OriginalMixedLineInvariant.lean:95:12: error: This simp argument is unused:
+  OMA.MixedDifferenceFaces.vertex
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixed, signedCornerSum, OMA.MixedDifferenceFaces.mixed, OMA.MixedDifferenceFaces.term, corner,
+    Pi.add_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OriginalMixedLineInvariant.lean:95:45: error: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mixed, signedCornerSum, OMA.MixedDifferenceFaces.mixed, OMA.MixedDifferenceFaces.term, corner,
+    OMA.MixedDifferenceFaces.vertex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'E138Regularity.OriginalMixedMark.mixed_eq_original_faces' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'E138Regularity.OriginalMixedMark.original_mixed_line_invariant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+Dependency unavailable: OriginalModalVerticalFiber
+Dependency unavailable: OriginalModalDensity
+Dependency unavailable: PositiveOriginalModalDensity
+Dependency unavailable: TotalThinOriginalAtoms
+Dependency unavailable: FrequentOriginalModalModels
+Dependency unavailable: GenuineModalQuadrupleEnergy
+OriginalWeightedNeighborhood 0 'E138Regularity.OriginalWeightedNeighborhood.visible_neighborhood_from_original_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+OriginalPairEnergyIdentity 1 OriginalPairEnergyIdentity.lean:34:22: error: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+OriginalPairEnergyIdentity.lean:36:0: error: automatically included section variable(s) unused in theorem `E138Regularity.OriginalWeightedNeighborhood.card_pair_representation`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+OriginalPairEnergyIdentity.lean:66:24: error: unexpected token '('; expected ':='
+OriginalPairEnergyIdentity.lean:66:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ (K → ℝ) ?m.138
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+OriginalPairEnergyIdentity.lean:62:88: error: unsolved goals
+case calc.step
+K : Type u_1
+inst✝² : Fintype K
+inst✝¹ : AddCommGroup K
+inst✝ : DecidableEq K
+p η : ℝ
+pp : 0 < p
+hp : 0 ≤ η
+μ : K → ℝ
+np : ∀ (i : K), 0 ≤ μ i
+B : Finset K
+heavy : ∀ i ∈ B, η ≤ μ i
+s : K
+D : Finset K := {x ∈ B | s - x ∈ B}
+⊢ ∑ x ∈ D, sorry ≤ ∑ i, μ i * μ (s - i)
+OriginalPairEnergyIdentity.lean:60:74: error: unsolved goals
+K : Type u_1
+inst✝² : Fintype K
+inst✝¹ : AddCommGroup K
+inst✝ : DecidableEq K
+p η : ℝ
+pp : 0 < p
+hp : 0 ≤ η
+μ : K → ℝ
+np : ∀ (i : K), 0 ≤ μ i
+B : Finset K
+heavy : ∀ i ∈ B, η ≤ μ i
+lower : ∀ (s : K), η ^ 2 * ↑(#({x ∈ B | s - x ∈ B})) ≤ ∑ i, μ i * μ (s - i)
+⊢ η ^ 4 * ↑(B.addEnergy B) ≤ p * interaction μ μ (normalizedPairSums p μ)
+'E138Regularity.OriginalWeightedNeighborhood.heavy_subset_supplies_weighted_energy' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+ 
+Dependency unavailable: OriginalGraphWeight
+ActualCommonProbeMoments 0 'E138Regularity.PhysicalProbeSampling.common_tuple_first_moment' depends on axioms: [propext, choice, Quot.sound]
+'E138Regularity.PhysicalProbeSampling.common_tuple_bad_pair_moment' depends on axioms: [propext, choice, Quot.sound]
+ 
+Dependency unavailable: PositivePhysicalProbeProbability
+Dependency unavailable: SharedPhysicalProbes
+NormalizePhysicalNeighborhood 0 'E138Regularity.PhysicalProbeSampling.normalize_original_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ 
+Dependency unavailable: NormalizedOriginalProbeRow
+Dependency unavailable: OriginalSharedPhysicalProbes
+CubicInverseCore 0  
+WeightedPoorPartnerCore 1 Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+WeightedPoorPartnerCore.lean:50:15: error: unsolved goals
+X : Type u_1
+inst✝ : Fintype X
+Y : X → ℝ
+poor : X → X → Prop
+ε : ℝ
+ep : 0 < ε
+np : ∀ (x : X), 0 ≤ Y x
+bp : 0 < ∑ x, Y x
+badMass : (∑ x, ∑ y, if poor x y then Y x * Y y else 0) ≤ ε ^ 2 * (∑ x, Y x) ^ 2
+b : ℝ := ∑ x, Y x
+deg : X → ℝ := fun x => ∑ w, if poor x w then Y w else 0
+C : Finset X := {x | 0 < Y x ∧ deg x ≤ ε * b}
+nd : ∀ (x : X), 0 ≤ deg x
+total : ∑ x, Y x * deg x ≤ ε ^ 2 * b ^ 2
+point : ∀ (x : X), (if x ∈ C then 0 else Y x) * (ε * b) ≤ Y x * deg x
+⊢ ε ^ 2 * b ^ 2 = ?m.546
+WeightedPoorPartnerCore.lean:47:6: error: invalid 'calc' step, left-hand side is
+  (∑ i, if i ∈ C then 0 else Y i) * (ε * b) : ℝ
+but is expected to be
+  (ε * ∑ x, Y x) * ∑ x, if x ∈ C then 0 else Y x : ℝ
+WeightedPoorPartnerCore.lean:85:15: error: invalid 'by' tactic, expected type has not been provided
+WeightedPoorPartnerCore.lean:86:15: error: invalid 'by' tactic, expected type has not been provided
+'E138Regularity.PhysicalProbeSampling.trim_weighted_poor_partners' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+'E138Regularity.PhysicalProbeSampling.popular_original_common_neighbors' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+ 
+Dependency unavailable: WeightedSmallDifferenceCore
+WeightedVerticalDefectCount 1 WeightedVerticalDefectCount.lean:14:40: error: unsolved goals
+case this
+G : Type u_1
+H : Type u_2
+C : Finset (G × H)
+A : Finset G := image Prod.fst C
+⊢ ?m.26
+
+G : Type u_1
+H : Type u_2
+C : Finset (G × H)
+A : Finset G := image Prod.fst C
+this : ?m.26 := ?this
+⊢ ∃ R ⊆ C, Set.InjOn Prod.fst ↑R ∧ #R = #(image Prod.fst C)
+WeightedVerticalDefectCount.lean:17:14: error: unexpected token '('; expected command
+WeightedVerticalDefectCount.lean:18:34: error: unexpected token '∈'; expected command
+WeightedVerticalDefectCount.lean:18:50: error: unexpected token ')'; expected command
+WeightedVerticalDefectCount.lean:21:2: error: unexpected token 'have'; expected command
+WeightedVerticalDefectCount.lean:21:40: error: unexpected token ':='; expected command
+WeightedVerticalDefectCount.lean:33:2: error: unexpected token '·'; expected command
+WeightedVerticalDefectCount.lean:59:11: error: invalid 'by' tactic, expected type has not been provided
+WeightedVerticalDefectCount.lean:68:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q + q + 2
+in the target expression
+  K ^ (q + q + 1) * (K * ↑(#(image Prod.fst C))) = ?m.416
+
+G : Type u_1
+H : Type u_2
+inst✝³ : AddCommGroup G
+inst✝² : AddCommGroup H
+inst✝¹ : DecidableEq G
+inst✝ : DecidableEq H
+C : Finset (G × H)
+nonempty : C.Nonempty
+K : ℚ≥0
+small : ↑(#(C - C)) ≤ K * ↑(#C)
+projection : ↑(#C) ≤ K * ↑(#(image Prod.fst C))
+q : ℕ
+R : Finset (G × H)
+sub : R ⊆ C
+inj : Set.InjOn Prod.fst ↑R
+card : #R = #(image Prod.fst C)
+F : Finset (G × H) := q • C - q • C
+cpos : 0 < ↑(#C)
+apos : 0 < ↑(#(image Prod.fst C))
+grow : ↑(#((q + 1) • C - q • C)) ≤ (↑(#(C - C)) / ↑(#C)) ^ (q + q + 1) * ↑(#C)
+expo : q + 1 + q = q + q + 1
+adj : C + F = (q + 1) • C - q • C
+total : ↑(#(C + F)) ≤ K ^ (q + q + 1) * ↑(#C)
+lb : ↑(#(image Prod.fst C)) * ↑(#(horizontalFiber F 0)) ≤ ↑(#(C + F))
+⊢ K ^ (q + q + 1) * (K * ↑(#(image Prod.fst C))) = ?m.416
+WeightedVerticalDefectCount.lean:64:4: error: invalid 'calc' step, left-hand side is
+  ↑(Finset.card.{u_2} (horizontalFiber F 0)) * ↑(#(image Prod.fst C)) : ℚ≥0
+but is expected to be
+  ↑(Finset.card.{u_1} (image Prod.fst C)) * ↑(#(horizontalFiber (q • C - q • C) 0)) : ℚ≥0
+WeightedVerticalDefectCount.lean:70:0: error: Invalid name after `end`: Expected `same`, but found `E138Regularity.PhysicalProbeSampling`
+'E138Regularity.PhysicalProbeSampling.multivalued_vertical_defect_bound' depends on axioms: [propext,
+ sorryAx,
+ choice,
+ Quot.sound]
+ 
+Dependency unavailable: ObservedOriginalSmallDifference
+ObservedProjectionGrowth 1 ObservedProjectionGrowth.lean:32:13: error: unsolved goals
+Z : Type u_1
+V : Type u_2
+inst✝¹ : Fintype Z
+inst✝ : Fintype V
+μ Y : Z × V → ℝ
+C : Finset (Z × V)
+np : ∀ (i : Z × V), 0 ≤ μ i
+dom : ∀ (i : Z × V), Y i ≤ μ i
+marg : ∀ (z : Z), ∑ v, μ (z, v) ≤ 1
+A : Finset Z := image Prod.fst C
+one : ∀ (z : Z), (∑ v, if (z, v) ∈ C then Y (z, v) else 0) ≤ if z ∈ A then 1 else 0
+⊢ #{x | ∃ x_1, (x, x_1) ∈ C} = #(image Prod.fst C)
+ObservedProjectionGrowth.lean:60:8: error: Tactic `apply` failed: could not unify the type of `mul_le_mul_of_nonneg_left ?m.293 dn`
+  diff * ?m.290 ≤ diff * ?m.291
+with the goal
+  τ * p / 4 * (τ * p / 2) ^ 2 * diff ≤ diff * (b / 2 * (τ * p / 2) ^ 2)
+
+p b τ c proj diff : ℝ
+pp : 0 < p
+tp : 0 < τ
+bp : τ * p / 2 ≤ b
+projCap : b / 2 ≤ proj
+dom : proj ≤ c
+inDiff : c ≤ diff
+paths : diff * (b / 2 * (τ * p / 2) ^ 2) ≤ (4 * p / τ) ^ 4
+dn : 0 ≤ diff
+z : 0 < τ * p / 4 * (τ * p / 2) ^ 2
+⊢ τ * p / 4 * (τ * p / 2) ^ 2 * diff ≤ diff * (b / 2 * (τ * p / 2) ^ 2)
+'E138Regularity.PhysicalProbeSampling.normalized_core_ratios' depends on axioms: [propext, sorryAx, choice, Quot.sound]
+ 
+Dependency unavailable: ActualObservedVerticalDefects
+SelectedVectorBandFreiman 1 SelectedVectorBandFreiman.lean:13:8: error: automatically included section variable(s) unused in theorem `_private.SelectedVectorBandFreiman.0.E138Regularity.PhysicalProbeSampling.sum_of_centered_outputs`:
+  [DecidableEq G]
+  [DecidableEq V]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [DecidableEq V] [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'E138Regularity.PhysicalProbeSampling.separated_original_band_freiman' depends on axioms: [propext, choice, Quot.sound]
+ 
+UniformScalarProbe 0 'E138Regularity.PhysicalProbeSampling.bad_original_scalar_probes' depends on axioms: [propext, choice, Quot.sound]
+ 
+Accepted: ['ActualAllDimensionalRectangleGeometry', 'CubicInverseCore', 'GenuineAllDimensionalRectangleMass', 'MixedDifferenceFaces', 'NormalizePhysicalNeighborhood', 'OriginalWeightedNeighborhood', 'PeelThinOriginalLines'] failed or skipped: ['OriginalFaceFreimanLaws', 'OriginalAxisInvariantAtom', 'PopularActualRectangleDirections', 'OriginalMixedLineInvariant', 'OriginalModalVerticalFiber', 'OriginalModalDensity', 'PositiveOriginalModalDensity', 'TotalThinOriginalAtoms', 'FrequentOriginalModalModels', 'GenuineModalQuadrupleEnergy', 'OriginalPairEnergyIdentity', 'OriginalGraphWeight', 'ActualCommonProbeMoments', 'PositivePhysicalProbeProbability', 'SharedPhysicalProbes', 'NormalizedOriginalProbeRow', 'OriginalSharedPhysicalProbes', 'WeightedPoorPartnerCore', 'WeightedSmallDifferenceCore', 'WeightedVerticalDefectCount', 'ObservedOriginalSmallDifference', 'ObservedProjectionGrowth', 'ActualObservedVerticalDefects', 'SelectedVectorBandFreiman', 'UniformScalarProbe']
+Traceback (most recent call last):
+  File "D:\a\math-work\math-work\harness\research\math-fleet\workers\w9061593\runs\erdos138-regularity\verification\windows\native.py", line 152, in <module>
+    {"prepare":prepare,"geometry":geometry,"stock-base":prepare_stock}[sys.argv[1]]()
+  File "D:\a\math-work\math-work\harness\research\math-fleet\workers\w9061593\runs\erdos138-regularity\verification\windows\native.py", line 112, in geometry
+    if failures: raise ValueError("module check incomplete")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: module check incomplete
+
+Full official job: https://github.com/tharunekam/math-work/actions/runs/47992491494/job/147227823282

@@ -76,6 +76,7 @@ noncomputable def validOriginalOrigins {G H : Type*} [AddCommGroup G] [Fintype G
   classical
   exact univ.filter fun x => ∀ v : Fin m → Bool, (actualCorner v x (x+h),z) ∈ A
 
+set_option maxHeartbeats 1600000 in
 /-- Retain the *total* original origin mass across all heights on every selected
 direction. This allows low-weight atoms to be discarded before selecting heights. -/
 theorem popular_original_direction_total {G H : Type*} [AddCommGroup G] [Fintype G]
@@ -112,10 +113,10 @@ theorem popular_original_direction_total {G H : Type*} [AddCommGroup G] [Fintype
   have nx : (Fintype.card (Fin m → G):ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   have exactCount : dir h*((Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ)) =
       ∑ z : H, ((validOriginalOrigins A h z).card:ℝ) := by
-    dsimp only [dir]
-    simp_rw [one]
-    rw [Fintype.expect_eq_sum_div_card,← Finset.sum_div]
-    field_simp [nz,nx] <;> ring
+    have sumRows := Finset.sum_congr (s₁ := univ) rfl (fun z _ => one z)
+    change (𝔼 z, row h z)*_= _
+    rw [Fintype.expect_eq_sum_div_card,sumRows,← Finset.sum_div]
+    field_simp [nz,nx]
   calc
     _ = d^(2^m)/2*((Fintype.card H:ℝ)*(Fintype.card (Fin m → G):ℝ)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (mem_filter.mp hh).2 (by positivity)

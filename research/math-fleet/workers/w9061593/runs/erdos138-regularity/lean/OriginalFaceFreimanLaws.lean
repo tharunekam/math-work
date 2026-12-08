@@ -29,7 +29,11 @@ private theorem sum_preserves_law {A : Type*} {m : ℕ} {D : Set G}
     have h := (laws a (mem_insert_self a t)).add
       (ih (fun b hb => laws b (mem_insert_of_mem hb)))
     have widen := h.superset (Set.subset_univ _)
-    simpa only [sum_insert fresh, Pi.add_apply] using widen
+    have eq : (f a + (fun x => ∑ b ∈ t, f b x)) = (fun x => f a x + ∑ b ∈ t, f b x) := by
+      funext x
+      rfl
+    rw [eq] at widen
+    simpa only [sum_insert fresh] using widen
 
 /-- Integer alternating sums and each grouped proper face retain the
 original Freiman order on their common actual domain. This also applies
@@ -76,8 +80,11 @@ theorem original_horizontal_face_laws {m : ℕ} (A : Set ((I → G) × H)) (F : 
       · subst k
         simp [vertex,h]
       · simp [vertex,Function.update_of_ne eq]
-    have inside : T ⊆ {u | (Function.update (vertex S a w) i u,z) ∈ A} :=
-      fun u hu => commutes u ▸ actual u hu S
+    have inside : T ⊆ {u | (Function.update (vertex S a w) i u,z) ∈ A} := by
+      intro u hu
+      change (Function.update (vertex S a w) i u,z) ∈ A
+      rw [←commutes u]
+      exact actual u hu S
     have law := IsAddFreimanHom.subset inside (source i (vertex S a w) z)
       (fun _ _ => Set.mem_univ _)
     simpa only [commutes] using law
