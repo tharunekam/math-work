@@ -1,6 +1,7 @@
 // Fixed seven ordinary squared lengths of the normalized triangular lattice, plus one globally larger distance.
 // Two ordinary anchors have no incident diameter edges. Enumerate every pair of candidate points exactly.
-const P=[1,3,4,7,9,12,13],limit=Number(process.argv[2]||14),maxD=Number(process.argv[3]||11);
+const binaryMode=process.argv.includes("--one-three");
+const P=binaryMode?[1,3]:[1,3,4,7,9,12,13],limit=Number(process.argv[2]||14),maxD=Number(process.argv[3]||11);
 const leading=new Set();
 const profiles=new Map(),gcd=(a,b)=>b?gcd(b,a%b):a;
 function sqfree(t){let a=1;for(let p=2;p*p<=t;p++)while(t%(p*p)===0){a*=p;t/=p*p;}return [a,t];}
@@ -18,11 +19,11 @@ function expose(A){
   if(rad===1){a+=coef;coef=0;}
   const old=coef===0&&P.includes(a/den);
   if(old){edges[i][j]=edges[j][i]=a/den===1?"s":"o";oldCount++;continue;}
-  if(!exceed(a-13*den,coef,rad))continue;
+  if(!exceed(a-P.at(-1)*den,coef,rad))continue;
   const g=gcd(gcd(Math.abs(a),Math.abs(coef)),den),id=[a/g,coef/g,coef?rad:1,den/g].join("/");
   edges[i][j]=edges[j][i]=id;let pool=groups.get(id);if(!pool)groups.set(id,pool=[]);pool.push([j,i]);
  }
- function record(size,d,short,D){if(size<limit)return;if(size===19)leading.add(D);const k=[size,d].join(),v=profiles.get(k);if(!v||short<v.short)profiles.set(k,{size,d,short,D});}
+ function record(size,d,short,D){if(size<limit)return;if(size===(binaryMode?5:19))leading.add(D);const k=[size,d].join(),v=profiles.get(k);if(!v||short<v.short)profiles.set(k,{size,d,short,D});}
  function list(allowed,seed,shortBase,diamBase,checkStart){
   const compat=(a,b)=>{const h=edges[a][b];return h==="s"||h==="o"||h===allowed;};
   const poss=[];for(let i=0;i<n;i++)if(!seed.includes(i)&&seed.every(u=>compat(i,u)))poss.push(i);
@@ -42,4 +43,4 @@ function expose(A){
  for(const [D,pairs]of groups)for(const [a,b]of pairs)list(D,[a,b],Number(A===1)+pts[a].short+pts[b].short,1,a*n+b);
 }
 for(const A of P)expose(A);
-console.log(JSON.stringify({nineteen:[...leading],profiles:[...profiles.values()].sort((u,v)=>u.size-v.size||u.d-v.d)},null,2));
+console.log(JSON.stringify({[binaryMode?"five":"nineteen"]:[...leading],profiles:[...profiles.values()].sort((u,v)=>u.size-v.size||u.d-v.d)},null,2));
