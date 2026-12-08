@@ -72,10 +72,11 @@ theorem selected_bound (rows : List Row) (choice target : Nat → Nat) (n d k : 
   have lower := total_mono n covered
   rw [total_scale] at lower
   have upper := combine rows choice n valid
-  by_contra tooLarge
-  have above : k+1 ≤ total target n := by omega
-  have contradiction := Nat.mul_le_mul_left d above
-  omega
+  by_cases done : total target n ≤ k
+  · exact done
+  · have above : k+1 ≤ total target n := by omega
+    have contradiction := Nat.mul_le_mul_left d above
+    omega
 
 /-- Occupied left sites and previously fixed right sites have known linear-form weight. -/
 theorem selected_bound_with_credit (rows : List Row) (choice target credit : Nat → Nat)
@@ -87,10 +88,11 @@ theorem selected_bound_with_credit (rows : List Row) (choice target credit : Nat
   have lower := total_mono n covered
   rw [total_add, total_scale] at lower
   have upper := combine rows choice n valid
-  by_contra tooLarge
-  have above : k+1 ≤ total target n := by omega
-  have threshold := Nat.mul_le_mul_left d above
-  omega
+  by_cases done : total target n ≤ k
+  · exact done
+  · have above : k+1 ≤ total target n := by omega
+    have threshold := Nat.mul_le_mul_left d above
+    omega
 
 /-- How often a physical interval uses the given site. -/
 def occurrence : List Nat → Nat → Nat

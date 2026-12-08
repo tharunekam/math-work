@@ -72,10 +72,11 @@ theorem selected_bound (rows : List Row) (choice target : Nat → Nat) (n d k : 
   have lower := total_mono n covered
   rw [total_scale] at lower
   have upper := combine rows choice n valid
-  by_contra tooLarge
-  have above : k+1 ≤ total target n := by omega
-  have contradiction := Nat.mul_le_mul_left d above
-  omega
+  by_cases done : total target n ≤ k
+  · exact done
+  · have above : k+1 ≤ total target n := by omega
+    have contradiction := Nat.mul_le_mul_left d above
+    omega
 
 end OMA.Erdos142Dense23.WeightedCover
 
