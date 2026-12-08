@@ -1,0 +1,104 @@
+name: Critical Ramsey diagonal extension
+on:
+  pull_request:
+    paths:
+      - 'research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/**'
+      - '.github/workflows/w16-critical-diagonal-extension.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w16-diagonal-extension-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: bash
+    env:
+      SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve compiler input bytes
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+          mkdir -p results staged
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: patch
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f967d6be7255f12a0b0a9eb7f10290da2dfdaa6d
+          path: originals
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/Support.lean
+            /research/lefttosolve/Erdos77.erdos_77/ExtensionPatterns.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1e4cfbabe508737e9c80d89604e8714f1dd7354f
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the hash-pinned Windows Lean release
+        run: |
+          set -euo pipefail
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
+          echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
+          rm "$archive"
+          bin="$install_dir/lean-4.33.1-windows/bin"
+          test -f "$bin/lean.exe"
+          cygpath -aw "$bin" >> "$GITHUB_PATH"
+          echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
+          "$bin/lean.exe" --version | tee results/toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/toolchain.txt
+      - name: Restore Mathlib and compile the exact Formal Conjectures Ramsey import
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
+          lake exe cache get > ../results/mathlib-cache.log 2>&1 || { tail -80 ../results/mathlib-cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey > ../results/ramsey-import.log 2>&1 || { tail -100 ../results/ramsey-import.log; exit 1; }
+      - name: Compile both prerequisites and both new modules, checking all twelve named audits
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          root='research/lefttosolve/Erdos77.erdos_77'
+          for name in Support ExtensionPatterns; do
+            git -C ../originals show "HEAD:$root/$name.lean" > "../staged/$name.lean"
+          done
+          git -C ../checker show HEAD:research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/first-moment-field-rank/public-interface/check_spencer.py > ../staged/check_spencer.py
+          for name in RamseyHollowRank RamseyCriticalDiagonalExtension; do
+            git -C ../patch show "HEAD:research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/$name.lean" > "../staged/$name.lean"
+          done
+          git -C ../patch show HEAD:research/lefttosolve/Erdos77.erdos_77/diagonal-extension-rank/sources.json > ../staged/spencer-sources.json
+          python -I ../staged/check_spencer.py --formal . --external . --rank . --worker . --work ../results/native --lean "$NATIVE_LEAN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w16-critical-diagonal-extension-${{ env.SOURCE_SHA }}
+          path: |
+            results/toolchain.txt
+            results/native/verdict.json
+            results/native/logs/
+          if-no-files-found: warn
