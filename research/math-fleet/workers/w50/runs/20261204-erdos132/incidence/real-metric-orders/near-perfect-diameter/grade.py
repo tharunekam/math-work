@@ -60,9 +60,9 @@ def visit(name):
     ordered.append((name, path))
 
 visit("TwoUnmatched")
-visit("NearPerfectConcyclic")
+visit("NearPerfectConvex")
 targets = {"NearPerfectGeometry", "NearPerfectCircle", "NearPerfectBudget", "NearPerfectCenter", "NearPerfectMatching",
-           "TwoUnmatchedBudget", "TwoUnmatched", "NearPerfectConcyclic"}
+           "TwoUnmatchedBudget", "TwoUnmatched", "NearPerfectConcyclic", "NearPerfectConvex"}
 if not targets.issubset(set(name for name, _ in ordered)):
     raise ValueError("own declared modules must be graded from the current source tree")
 records = []
