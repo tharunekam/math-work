@@ -1,0 +1,29 @@
+# Cubic leave cycles and families with two exterior neighbors
+
+Let G be a finite simple C4-free graph. Its leave joins two different vertices when they have no common neighbor in G. Write S for a union of p all-odd C4 components of the leave. The W9061569 small-component theorem identifies a common odd host degree D, an internal alternating matching on each component, and either zero or a matching between each two components. Write Q for the graph of nonzero cross matchings.
+
+## A single cubic leave cycle determines the entire host
+
+If one component C of the leave is a C4 with all four host degrees equal to three, the entire host has order 10 or 11, and each order gives one graph up to isomorphism. No assumption on the remainder of the leave is needed.
+
+Index C by 0, 1, 2, 3 in cyclic leave order and take its original matching to be 01 and 23. Each opposite pair has a unique common neighbor outside C. Denote these two vertices by H0 and H1 according to the parity of the core vertex. They differ because consecutive leave vertices have no common neighbor. Each core vertex i has exactly one more neighbor, denoted si. The si are pairwise distinct. An equality between opposite vertices' si would give a second common neighbor, and an equality between neighboring vertices' si would give a first one. The same arguments distinguish the si from the two hubs.
+
+Each exterior vertex has exactly one common neighbor with every i in C, since C is a whole leave component. For a boundary vertex w among H0, H1, s0, s1, s2, s3, the three potential common neighbors with i are its internal matching partner, its hub, and si. Let w=H0. At the odd i the internal partner already meets H0, so H0 misses H1, s1 and s3. At the even i the internal partner misses H0, so looplessness forces edges H0s0 and H0s2. The mirrored conclusions hold for H1. Taking w=si next forces s0s3 and s1s2 as the only edges among the four si. These six boundary vertices therefore induce C6.
+
+Every remaining vertex must meet each opposite pair via its hub or both of its singles. Each same-side pair of singles already shares its hub. C4-freeness therefore forces a remaining vertex to see H0 and H1 and none of the singles. At most one vertex can occupy this role, since two would give the hubs two common neighbors. This determines every edge. Direct calculation in the ten-vertex graph and its eleven-vertex extension verifies a C4-free host with the four marked cubic vertices forming a whole leave component. In both cases the four singles form a second cubic leave cycle. This recovers the G16 examples under a strictly weaker local assumption and excludes every such cubic component at order above eleven.
+
+`CubicCycleBoundary.lean` encodes the incidence and the unique-common-neighbor equations on the four core vertices, proves uniqueness of the six boundary rows, and identifies the only possible row of an additional vertex. The finite row inputs are explicitly stated; the reduction from an arbitrary graph to those inputs is given above.
+
+## Exactly two exterior neighbors
+
+Suppose each vertex of components i and j has exactly two neighbors outside S. Those two neighbors consist of the unique hub shared with its opposite vertex and a singleton. All four singleton neighbors within a component are different. Thus the exterior multiplicity vector di, which counts original neighbors in component i for each exterior vertex, has precisely two entries 2 and four entries 1, so its squared norm equals 12.
+
+There are 16 two-walks between i and j. Intermediate vertices in i and j contribute 8a, where a is their adjacency indicator in Q. Each common Q-neighbor contributes four. All remaining intermediate vertices contribute the dot product of the exterior vectors. Thus 16 = 8a + 4c + di·dj, where c is the quotient codegree. Twice the dot product is at most the sum of the squared norms. Equality holds exactly when the two multiplicity vectors coincide. In particular two nonadjacent components have c at least one, with c=1 forcing identical multiplicity vectors.
+
+At most two components have a given multiplicity vector of this form. Fix any one of the four common singleton labels. In each component it supplies one neighbor, and that neighbor sees one of the same two hubs. The singleton and each hub can share at most one common neighbor. It follows that the nonadjacent pairs of quotient codegree one form a matching among all components having exterior degree two, irrespective of other components' exterior degrees.
+
+If every component has exterior degree two, Q is regular of degree q=D−3 and every nonneighbor has codegree at least two apart from at most one. Counting the q(q−1) nonreturning two-walks from any chosen vertex gives q(q−1) ≥ 2(p−1−q)−1. Since q(q−1) is even, it follows that 2p ≤ q(q+1)+2.
+
+Fix a two-exterior component i. If an exterior vertex w has no neighbors in any component in the closed Q-neighborhood of i, its unique common neighbor with each vertex of i must be exterior. For each opposite pair this forces w to see its hub or both of its singleton witnesses. No two such w can realize the same one of the four signatures, since each signature uses at least two boundary vertices. The signature using all four singles shares two witnesses with each mixed signature. Hence at most three such w can occur. If the whole family has exterior degree two, every other exterior vertex lies in the boundary of at least one of the q+1 components in this closed neighborhood. This yields |V(G)∖S| ≤ 6(q+1)+3 and |V(G)| ≤ 2q²+8q+13.
+
+`TwoExteriorCycle.lean` verifies the squared-norm overlap inequality with equality criterion, the nonadjacent-codegree implication, the two-hub pigeonhole obstruction, and the four-signature obstruction. Quotient walk counting and the translation of graph neighborhoods into signatures appear in the preceding proof.
