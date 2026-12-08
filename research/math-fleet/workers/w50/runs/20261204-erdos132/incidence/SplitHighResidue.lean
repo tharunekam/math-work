@@ -19,7 +19,10 @@ theorem residue_chord (q : ℕ) (M x b y d D W : ℤ)
     (W : ZMod q)*(x : ZMod q)*(y : ZMod q) =
        (D : ZMod q)*(2*(M : ZMod q)*(x : ZMod q)*(y : ZMod q)-
         (M : ZMod q)^2*(y : ZMod q)^2-(x : ZMod q)^2) := by
-  exact_mod_cast cleared_chord M x b y d D W h₁ h₂ hW
+  have hh := congrArg (fun z : ℤ => (z : ZMod q))
+    (cleared_chord M x b y d D W h₁ h₂ hW)
+  push_cast at hh
+  exact hh
 
 end Erdos132.SplitHighResidue
 #print axioms Erdos132.SplitHighResidue.cleared_chord
