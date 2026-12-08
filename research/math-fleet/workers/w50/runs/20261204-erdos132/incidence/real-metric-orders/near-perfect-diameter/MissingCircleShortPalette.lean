@@ -55,7 +55,7 @@ theorem missing_circle_short_palette {S T : Finset Plane} (sub : T⊆S) (three :
       (Erdos132.CollinearRare.realized_pos ds) dt (high d (mem_erase.mpr ⟨dd,ds⟩))).2
   obtain ⟨d,ds,dt⟩ : ∃d∈spectrum S,d∉spectrum T := by
     by_contra! all
-    exact missing (Subset.antisymm (matching_spectrum_mono sub) all)
+    exact missing (Subset.antisymm (matching_spectrum_mono sub) (fun z hz=>all z hz))
   have eq := newRadius d ds dt
   subst d
   have no : R^2∉shortSquares T D := by
