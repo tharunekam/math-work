@@ -1,0 +1,21 @@
+# Singleton first-wrap comparison through circumference 515,396,075,527
+
+The rank-40 necessary screen gives six positive candidates other than the known agreement at circumference 8 before half-size 257,698,037,764. The physical 160-cell orbit rejects all six. The sixth candidate is half-size 202,926,718,980. The first 51 sampled boundary cells are white and the next cell is black. Its physical observation reads bit 103 after 51 additional updates. Thus **8 is the unique positive first-wrap agreement through circumference 515,396,075,527**.
+
+| Half-circumference | First failed test $j$ | Physical bit $2j+1$ |
+|---:|---:|---:|
+| 30,643,585,028 | 47 | 95 |
+| 68,719,476,740 | 47 | 95 |
+| 120,259,084,288 | 46 | 93 |
+| 120,259,084,292 | 46 | 93 |
+| 137,438,953,476 | 48 | 97 |
+| 202,926,718,980 | 51 | 103 |
+
+The fixed 160-bit state at the sixth candidate is `4562fe19be0bbc68b33efa95f7c0000000000191` in hexadecimal, with low-order bit zero representing the first moving-front coordinate. Applying the one-step Rule 30 recurrence $b'_i=b_i\mathbin{\mathrm{xor}}(b_{i-1}\mathbin{\mathrm{or}}b_{i-2})$ to this row recovers the table entry directly. The next rank-40 candidate gives the endpoint $2\cdot257698037764-1$. The complete singleton integration reaching 206,158,430,208 updates is stored in Git blob `345d0bd4e93b5654138625bd1c2bd1d019c56fc3`; its eight-tick source is blob `efda5bbcd7af32824ab43d091067b5e02611e734`.
+
+The independently developed 100-cell physical evolution covers the first five failed cells. The new sixth failure requires four more cells than its width. A 112-cell truth-table replay splits the trajectory into 48 adjacent intervals, each of length $2^{32}$. Each interval starts from its archived candidate state and independently evolves through the next archived state. Equality at every boundary, starting from the exact singleton, certifies the whole history by induction. The 112-cell replay is in progress; its source and raw 160-cell citation are provided below.
+
+- [160-cell source and checkpoint](https://github.com/tharunekam/math-work/commit/9ebc339420c0b95c78bffa1a1f60f4a6e879cdd7)
+- [112-cell independent replayer](https://github.com/tharunekam/math-work/commit/0ded574b37b4c5f94ea1dada206c0d108d1509f9)
+
+The exact rank-40 result and its two independent reconstructions remain the basis for all phases omitted from the table. The test at bit 103 here excludes one physical half-size. The global upper Banach density estimate of $25/2^{49}$ uses separate phase-wide exclusions established earlier.
