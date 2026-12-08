@@ -113,11 +113,12 @@ theorem odd_budget {S : Finset Plane} {m : ℕ} (many : 5≤m) (size : S.card=2*
   have expanded := congrArg (fun z : ℕ => z*(2*m+2)) m1
   nlinarith only [left,expanded]
 
-/-- Out of at most two diameter edges beyond the matching, at most four matching
-    indices can be incident to an extra edge, as witnessed by its first oriented endpoint. -/
-theorem clean_pins {S : Finset Plane} {m : ℕ} (many : 5≤m) (D : ℝ)
+/-- If each chosen matching pair has an extra diameter to another chosen pair, its
+    first endpoint witnesses one of m distinct directed diameter edges outside the
+    2m matching orientations. -/
+theorem clean_pins_of_double_lt_triple {S : Finset Plane} {m : ℕ} (D : ℝ)
     (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
-    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D) (few : pairMultiplicity S D≤m+2) :
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D) (few : 2*pairMultiplicity S D < 3*m) :
     ∃ i, ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D := by
   classical
   let E := edges S D
@@ -161,6 +162,14 @@ theorem clean_pins {S : Finset Plane} {m : ℕ} (many : 5≤m) (D : ℝ)
   rw [Finset.card_sdiff_of_subset sub,esize,msize] at bound
   omega
 
+/-- The frequent-pair budget in the odd near-perfect case gives this specialization. -/
+theorem clean_pins {S : Finset Plane} {m : ℕ} (many : 5≤m) (D : ℝ)
+    (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D) (few : pairMultiplicity S D≤m+2) :
+    ∃ i, ∀ b (t : Fin m × Bool), t.1≠i → dist (a (i,b)) (a t) ≠ D :=
+  clean_pins_of_double_lt_triple D a inside pairs (by omega)
+
+#print axioms clean_pins_of_double_lt_triple
 #print axioms even_matching
 #print axioms odd_budget
 #print axioms clean_pins

@@ -85,6 +85,16 @@ theorem two_unmatched_clean (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2) (
   · exact Erdos132.SmallCardinalities.five_through_eight S many small
   · exact (Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)).2
 
+/-- Only diameters between matched endpoints count in this criterion. There is
+    no restriction on diameters involving either of the two outside sites. -/
+theorem two_unmatched_sparse_internal (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2)
+    (many : 5≤S.card) (D : ℝ) (a : (Fin m × Bool) ↪ Plane) (inside : ∀ t, a t∈S)
+    (pairs : ∀ i, dist (a (i,false)) (a (i,true))=D)
+    (upper : ∀ p∈S, ∀ q∈S, dist p q≤D) (sparse : 2*pairMultiplicity (ends a) D < 3*m) :
+    2≤(rareDistances S).card := by
+  obtain ⟨i,clean⟩ := clean_pins_of_double_lt_triple D a (end_mem a) pairs sparse
+  exact two_unmatched_clean S m size many D a inside pairs upper i clean
+
 /-- The clean pair exists whenever at most two actual diameters lie outside the
     prescribed matching. In particular this includes the pure diameter matching. -/
 theorem two_unmatched_few_diameters (S : Finset Plane) (m : ℕ) (size : S.card=2*m+2)
@@ -100,6 +110,7 @@ theorem two_unmatched_few_diameters (S : Finset Plane) (m : ℕ) (size : S.card=
   · exact (Erdos132.NineTenComplete.nine_and_ten.2 S (by omega)).2
 
 end Erdos132.NearPerfectMatching
+#print axioms Erdos132.NearPerfectMatching.two_unmatched_sparse_internal
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_clean_large
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_clean
 #print axioms Erdos132.NearPerfectMatching.two_unmatched_few_diameters
