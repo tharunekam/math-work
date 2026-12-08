@@ -67,9 +67,9 @@ def pplus(P,Q,p,quad,lin):
     z=(t*t-quad-x-u)%p
     return z,(t*(x-z)-y)%p
 
-def good(v,branch,extra):
+def good(v,branch,extra,shift=None):
     for p,l,r,a,b,pts in extra:
-        lin=l*r%p;quad=(l+r)%p;T=None
+        lin=l*r%p;quad=(l+r)%p;T=modpoint(shift,p)
         for k,P in zip(v,pts):
             if P is None:continue
             if k<0:k=-k;P=(P[0],-P[1]%p)
