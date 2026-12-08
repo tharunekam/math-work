@@ -1,4 +1,4 @@
-import PositiveRectangle
+import Mathlib.Data.Nat.Fib.Basic
 set_option maxHeartbeats 0
 set_option maxRecDepth 200000
 namespace A154258.MaximumCommonPrime.Positive
