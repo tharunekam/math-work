@@ -15,7 +15,7 @@ int main(int argc,char** argv) {
     std::ifstream input(argv[2]); if(!input)throw std::runtime_error("cannot open indexed input");
     const int first=std::stoi(argv[3]),count=std::stoi(argv[4]);
     if(first<0||count<1) throw std::runtime_error("invalid range");
-    std::ofstream out(argv[5]); if(!out)throw std::runtime_error("cannot open output");
+    std::ofstream out(argv[5],std::ios::binary); if(!out)throw std::runtime_error("cannot open output");
     std::vector<Int> f{0,1};
     while(f.back()<=square+2*m)f.push_back(f[f.size()-1]+f[f.size()-2]);
     std::vector<Int> y;for(const auto& v:f)y.push_back(v*v);
