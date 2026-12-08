@@ -4,7 +4,9 @@ function Z(s){const enc=s.dim===2?V.encode:p=>B.P.nztrim(p.slice());return {...U
 function admissible(f,eq,pos){const {L,D,T,C,H,mixed}=f;return pos(T)&&!eq(T)&&pos(H)&&!eq(H)&&(!mixed||eq(C)||pos(C))&&(mixed||eq(sub([D],T))||pos(sub([D],T)))&&L.every(q=>pos(q)&&!eq(q))&&!L.some((q,i)=>L.slice(0,i).some(p=>eq(sub(p,q))));}
 function measurements(s){const Z=[],L=s.L;for(let r=0;r<8;r++)for(let h=0;h<2;h++)for(let i=0;i<8;i++){const e=h?s.T:[s.D,...Array(s.dim).fill(0n)];for(let j=0;j<8;j++){let v;if(h===0&&s.mixed)v=G.sub(G.add(L[i],L[j]),G.sc(G.add(L[r],e),2));else v=G.sub(G.add(G.add(L[j],L[r]),G.sc(L[i],-2)),G.sc(e,2));Z.push({v:G.canon(v),tag:[r,h,i]});}}
  return Z;}
-function words(tags,cap){const arms=Array.from({length:8},()=>[new Set(),new Set()]);for(const [r,h,i]of tags)arms[r][h].add(i);const out=[];let upper=0;for(let r=0;r<8;r++){upper+=Math.min(cap[r],arms[r][0].size*arms[r][1].size);for(const i of arms[r][0])for(const j of arms[r][1])out.push([r,i,j]);}return {out,upper};}
+const pop=Array.from({length:256},(_,n)=>n.toString(2).replace(/0/g,'').length);
+function words(tags,cap){const bits=Array(16).fill(0);for(const [r,h,i]of tags)bits[2*r+h]|=1<<i;let upper=0;for(let r=0;r<8;r++)upper+=Math.min(cap[r],pop[bits[2*r]]*pop[bits[2*r+1]]);const out=[];
+ if(upper>=12)for(let r=0;r<8;r++)for(let i=0;i<8;i++)if(bits[2*r]&(1<<i))for(let j=0;j<8;j++)if(bits[2*r+1]&(1<<j))out.push([r,i,j]);return {out,upper};}
 function cell(f,ws,eq,pos){const tests=new Map(),sites=[],count=Array(8).fill(0);function put(p){const q=B.P.primitiveZ(p);if(q.length>1)tests.set(q.join(),q);}if(!admissible(f,eq,pos))return {hit:false,tests,n:0};
  for(const [r,i,j]of ws){const X=sub(add(f.L[r],[f.D]),f.L[i]),Y=sub(add(f.L[r],f.T),f.L[j]);if(eq(sub(sc(Y,f.D),mul(f.C,X)))||eq(sub(mul(f.T,X),mul(f.C,Y))))continue;const norm=sub(f.metric(X,Y),sc(mul(f.L[r],f.H),4n*f.D));if(!eq(norm)){put(norm);continue;}sites.push({r,X,Y});count[r]++;}
  if(count.reduce((n,x,i)=>n+Math.min(f.cap[i],x),0)<12)return {hit:false,tests,n:sites.length};
