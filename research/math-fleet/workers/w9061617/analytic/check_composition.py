@@ -23,21 +23,22 @@ try:
     with (formal / "lakefile.toml").open("a", encoding="utf-8") as config:
         config.write('\n[[lean_lib]]\nname = "W843Replay"\nglobs = ["W843Replay.+"]\n')
         config.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
-    run([lake, "build", "W843Replay.Component3"], formal, "original-component-3")
+    for i in (3, 4):
+        run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
     candidate_errors = {}
     candidates = [
-        ("DirectTrivialPair", "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
-        ("FirstADifference", "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
-        ("InitialBCurvature", "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
+        ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("FirstADifference", 4, "CanonicalPhases", "Fleet687.ClassicalPairs.log_correlation_bound"),
+        ("InitialBCurvature", 3, "CanonicalPhases", "Fleet687.ClassicalPairs.sqrt_height_of_second_difference"),
     ]
     report["candidate_lemmas"] = {}
-    for name, original_module, theorem in candidates:
+    for name, component, original_module, theorem in candidates:
         candidate = (here / (name + ".lean")).read_text(encoding="utf-8")
         first, body = candidate.split("\n", 1)
         assert first == "import " + original_module
         trial = output / (name + ".lean")
-        trial.write_bytes(("import W843Replay.Component3\nnamespace W843Replay.Source3\n" +
-                           body + "\nend W843Replay.Source3\n").encode())
+        trial.write_bytes((f"import W843Replay.Component{component}\nnamespace W843Replay.Source{component}\n" +
+                           body + f"\nend W843Replay.Source{component}\n").encode())
         entry = {"sha256": hashlib.sha256(candidate.encode()).hexdigest(), "theorem": theorem}
         report["candidate_lemmas"][name] = entry
         try:
@@ -51,7 +52,7 @@ try:
         except (subprocess.CalledProcessError, AssertionError) as error:
             candidate_errors[name] = str(error)
             entry["failure"] = str(error)
-    for i in (1, 2, 4):
+    for i in (1, 2):
         run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
     run([lake, "build", "W843Replay.MassBridge"], formal, "bridge-module")
     out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", output / "RegisteredMass.lean"],
