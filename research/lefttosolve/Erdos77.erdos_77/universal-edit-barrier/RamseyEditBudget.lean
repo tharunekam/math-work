@@ -36,7 +36,7 @@ theorem third_ball (m : ℕ) : (ball m (m/3))^192 ≤ 2^(177*m) := by
       _ = ((3 : ℕ)^192)^m := by rw [← pow_mul,← pow_mul,Nat.mul_comm m 192]
       _ ≤ ((2 : ℕ)^305)^m :=
         Nat.pow_le_pow_left (by decide +kernel : (3 : ℕ)^192 ≤ 2^305) m
-      _ = 2^(128*m)*2^(177*m) := by rw [← pow_mul,← pow_add]; congr 1 <;> omega
+      _ = 2^(128*m)*2^(177*m) := by rw [← pow_mul,← pow_add]; congr 1; omega
   exact Nat.le_of_mul_le_mul_left h (pow_pos (by decide) _)
 
 /-- Integer form of the one-quarter radius entropy bound. -/
@@ -57,7 +57,7 @@ theorem quarter_ball (m : ℕ) : (ball m (m/4))^16 ≤ 2^(13*m) := by
       _ = (2 : ℕ)^(19*m)*2^(13*m) := by
         change (((2 : ℕ)^2)^m)^16 = _
         rw [← pow_mul,← pow_mul,← pow_add]
-        congr 1 <;> omega
+        congr 1; omega
   exact Nat.le_of_mul_le_mul_left h (pow_pos (by decide) _)
 
 /-- Counting all supports and their one-third-radius Hamming balls leaves
@@ -78,7 +78,7 @@ theorem quarter_support_budget (m profiles : ℕ) (h : profiles ≤ 2^((m+5)/6))
     calc
       _ = ((ball m (m/4))^16)^3 := pow_mul ..
       _ ≤ ((2 : ℕ)^(13*m))^3 := raised
-      _ = 2^(39*m) := by rw [← pow_mul]; congr 1 <;> omega
+      _ = 2^(39*m) := by rw [← pow_mul]; congr 1; omega
   rw [mul_pow]
   calc
     _ ≤ (2^((m+5)/6))^48 * 2^(39*m) := Nat.mul_le_mul (Nat.pow_le_pow_left h _) side
