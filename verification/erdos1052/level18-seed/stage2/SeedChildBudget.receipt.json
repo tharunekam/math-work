@@ -1,0 +1,83 @@
+{
+  "module": "SeedChildBudget",
+  "official_lean_4_33_1_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_runtime_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "source_sha256": {
+    "SeedChildBudget.lean": "86cad520d40cf273f0ed79972181934bd621eeb6a06835fdb3fd1cbe2355c692",
+    "MarkedNonDonors.lean": "24745c2c0be701baaaa0abef1e4e4e56838d71590ea87f3acd6fabbd8f960d21",
+    "DonorBudget.lean": "cad81920ef85cf9b351a7d755bb9b8d19e5157f0d5a33d2579bb166405678901",
+    "SeedChildResidues.lean": "614c1c2e7634e7e78ca0a5dc86942e64bd7278e42faef454db0a5ce0a85a3cec",
+    "SeedProductResidue.lean": "1df55737742dc45b47d8bfd42939f00ca0e5f6258633e0d8fa96fb4a1b5ddc26",
+    "ResidualFull.lean": "a51c63e4e4de3449041cb4f37c466e71edf5a0b4cfa5e37789c0458154900eb5",
+    "ResidualTable.lean": "2e57bab682a4c1ab3a80a2258476ca938779910557f11acf844ab9584d6f750f",
+    "ResidualCofactor.lean": "7c1ac31fbc63e0c0587ad65e930b4cd60c63ac6f5009e664c30b95cdebb0ac23"
+  },
+  "audit_source": "import SeedChildBudget\n#print axioms SeedChildBudget.class50_lower\n#print axioms SeedChildBudget.outside_of_thresholds\n#print axioms SeedChildBudget.outside\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedChildBudget.olean",
+        "SeedChildBudget.lean"
+      ],
+      "start_utc": "2026-12-08T07:07:45.576501+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_shared_queue": 14.65
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "start_utc": "2026-12-08T07:08:00.230086+00:00",
+      "exit_code": 0,
+      "stdout": "'SeedChildBudget.class50_lower' depends on axioms: [propext, Quot.sound]\n'SeedChildBudget.outside_of_thresholds' depends on axioms: [propext, Quot.sound]\n'SeedChildBudget.outside' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": "",
+      "elapsed_s_including_shared_queue": 12.53
+    },
+    {
+      "command": [
+        "leanchecker",
+        "--fresh",
+        "SeedChildBudget"
+      ],
+      "start_utc": "2026-12-08T07:08:12.764924+00:00",
+      "exit_code": 247,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_shared_queue": 235.17
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedChildBudget"
+      ],
+      "start_utc": "2026-12-08T07:12:38.577990+00:00",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_s_including_shared_queue": 143.99
+    }
+  ],
+  "status": "standalone kernel verified; whole-import fresh replay exited 247",
+  "olean_sha256": "9650a30502346d5e00ab131a0fddf8d104ca3cba90e71d4cda4d3247a4c426fc",
+  "residual_table_fresh_check": {
+    "receipt": "ResidualFull.receipt.json",
+    "receipt_sha256": "830381223206d86dca8d11d352f232852db311112989ddf53b1e44633bf31395",
+    "olean_sha256": "d9bb23a7c4d9c8dc87032adda72b4fce88dd977737242758213cc05f8be04f0b",
+    "fresh_check": {
+      "command": "leanchecker --fresh ResidualFull",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "wall_time_s": 322.0
+    }
+  }
+}

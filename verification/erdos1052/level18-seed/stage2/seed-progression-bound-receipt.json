@@ -1,0 +1,106 @@
+{
+  "source": "SeedProgressionBound.lean",
+  "source_sha256": "7c8ea43fa8398edb2d6203fe5db1c4023f618bb06b208fe9b4e3a2ed2017fd2d",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "indices": {
+    "first": 1,
+    "last": 65536,
+    "count": 65536
+  },
+  "audit_source": "import SeedProgressionBound\n#print axioms SeedProgressionBound.index_coprime\n#print axioms SeedProgressionBound.index_exclusion\n#print axioms SeedProgressionBound.all_residue_checks\n#print axioms SeedProgressionBound.divisor_lower_bound\n",
+  "direct_replay_source": "import SeedProgressionBound\n#eval (List.range 65536).all (fun i => SeedProgressionBound.residueTest (i+1))\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.10677415899954212
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M",
+        "900",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedProgressionBlocks.olean",
+        "SeedProgressionBlocks.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.808214142998622
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedProgressionBlocks"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 4.134273408999434
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-M",
+        "900",
+        "-DwarningAsError=true",
+        "-o",
+        "SeedProgressionBound.olean",
+        "SeedProgressionBound.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 7.980258520999996
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SeedProgressionBound"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 5.804612654999801
+    },
+    {
+      "command": [
+        "lean",
+        "-M",
+        "900",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SeedProgressionBound.index_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedProgressionBound.index_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedProgressionBound.all_residue_checks' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SeedProgressionBound.divisor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.6554809959998238
+    },
+    {
+      "command": [
+        "lean",
+        "-M",
+        "900",
+        "-DwarningAsError=true",
+        "Direct.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "true\n",
+      "stderr": "",
+      "seconds": 1.9443328819997987
+    }
+  ],
+  "source_dependencies_sha256": {
+    "SeedProgressionBlocks.lean": "01bc5471b4ed2b8db8aad416312f02fa5212ef408b298ef049771a39f6d8d9c5"
+  }
+}

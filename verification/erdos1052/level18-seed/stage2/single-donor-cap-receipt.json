@@ -1,0 +1,54 @@
+{
+  "source": "SingleDonorCap.lean",
+  "source_sha256": "9a7a4d3f4091a5182782a7cf3a443fe1ab72dd4283bf6aaeebf8e7b32f3c4d25",
+  "official_toolchain_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "verified_core_archive_sha256": "e0c6e1929ff8142ef4c91a236040fe6f9888b221b0071501fed7af6a9512ca38",
+  "audit_source": "import SingleDonorCap\n#print axioms SingleDonorCap.complementary_divisibility\n#print axioms SingleDonorCap.single_donor_cap\n#print axioms SingleDonorCap.cubic_donor_cap\n",
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+      "stderr": "",
+      "seconds": 0.05447800300134986
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SingleDonorCap.olean",
+        "SingleDonorCap.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.8595487950005918
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SingleDonorCap"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 1.3912590380004985
+    },
+    {
+      "command": [
+        "lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SingleDonorCap.complementary_divisibility' depends on axioms: [propext, Quot.sound]\n'SingleDonorCap.single_donor_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SingleDonorCap.cubic_donor_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "seconds": 0.8978062740006862
+    }
+  ]
+}
