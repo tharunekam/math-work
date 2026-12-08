@@ -76,7 +76,7 @@ def geometry():
     binpath=Path(os.environ["E138_WIN_BIN"])
     env={**os.environ,"PATH": str(binpath)+os.pathsep+os.environ["PATH"]}
     assert git(ROOT / "sources", "rev-parse", "HEAD") == LOCK["source"]
-    default=command([binpath/"lake.exe","env","printenv","LEAN_PATH"], FORMAL, env)
+    default=command([binpath/"lake.exe","env",sys.executable,"-I","-c","import os; print(os.environ['LEAN_PATH'])"], FORMAL, env)
     objs=RESULT/"modules"
     objs.mkdir(exist_ok=True)
     env["LEAN_PATH"]=os.pathsep.join([str(objs),*(str((FORMAL/x).resolve()) for x in default.split(os.pathsep) if x)])
