@@ -32,7 +32,7 @@ jobs:
           $exe = Join-Path $env:RUNNER_TEMP 'lean-4.33.1-windows/bin/lean.exe'
           if (-not (Test-Path $exe)) { throw 'Native Lean unavailable' }
           "E142_NATIVE=$exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-      - name: Check the two-window upper bound and its 31 physical rank-14 words
+      - name: Check 64 bounded kernel pages, their universal capacity, and all 31 rank-14 words
         run: python -I -X utf8 verification/oma-publication/evidence/20261208-w382-h3-kernel/twelve-physical-window/native.py
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
