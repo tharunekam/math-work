@@ -109,7 +109,7 @@ function circleField(order) {
   const pack = a=>a.map(x=>x.map(String).join(",")).join(";");
   return {zero,one,root,scale,multiply,plus,minus,times,shift,primitive,gcd,quo,without,constPoly,pack};
 }
-function matchOutside(R,s,old,proj,bad,holes){
+function matchOutside(R,s,old,proj,bad,holes,includeGeneric=false){
   const {plus,minus,times,gcd,without,pack}=R;
   const verdict=new Map();
   let seeds=0;
@@ -138,7 +138,7 @@ function matchOutside(R,s,old,proj,bad,holes){
       const visit=(P,k)=>{
         if(P.length===1)return;
         if(k===test.length){
-          if(!P.length)throw Error("generic");
+          if(!P.length&&!includeGeneric)throw Error("generic");
           const key=[pack(P),pack(N),pack(D)].join("|");verdict.set(key,{p:pack(P),n:pack(N),d:pack(D)});return;
         }
         const pol=rel[test[k]].filter((_,i)=>i!==v&&i!==w);
@@ -155,7 +155,7 @@ function matchOutside(R,s,old,proj,bad,holes){
   }
   return {seeds,records:[...verdict.values()]};
 }
-function axialCircleFamily(order,layers,omitted,axis,phase,R,pinnedCount=8){
+function axialCircleFamily(order,layers,omitted,axis,phase,R,pinnedCount=8,includeGeneric=false){
   const {one,root,plus,minus,times,shift,pack}=R;
   const exponent=2*(layers-1),s=shift([one],exponent);
   const mono=(k,j)=>shift([root(j)],k);
@@ -172,7 +172,7 @@ function axialCircleFamily(order,layers,omitted,axis,phase,R,pinnedCount=8){
   }
   let bad=shift([one],1);
   for(let d=1;d<=2*(layers-1);d++)bad=times(bad,minus(shift([one],2*order*d),[one]));
-  return matchOutside(R,s,old,proj,bad,8-old.length);
+  return matchOutside(R,s,old,proj,bad,8-old.length,includeGeneric);
 }
 function offaxisCircleFamily(order,layers,omitted,R,pinnedCount=8,collect=null) {
   const {one,zero,root,plus,minus,times,shift,gcd,without,pack}=R;
