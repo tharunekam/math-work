@@ -1,4 +1,4 @@
-import CoreInheritedResiduePartition
+import CoreDisjointFrozenRowCover
 import Mathlib
 
 namespace E138Regularity.Higher
@@ -15,6 +15,22 @@ structure OrdinaryAPPartition (N : ℕ) where
   value : ∀ i t, (index ⟨i,t⟩).val=start i+t.val*stride i
 
 attribute [instance] OrdinaryAPPartition.finite
+
+/-- Positive cell widths turn the verified original grid into the finite
+index family used by the marked-density and Fourier arguments. -/
+noncomputable def OrdinaryAPPartition.ofCore {N : ℕ}
+    (R : E138Regularity.PhysicalProbeSampling.CorePhysicalGrid N) (positive : ∀ c, 0<R.length c) :
+    OrdinaryAPPartition N := by
+  let pick (c : R.Cell) := R.put ⟨c,⟨0,positive c⟩⟩
+  have inj : Function.Injective pick := by
+    intro i j eq
+    have e : (⟨i,⟨0,positive i⟩⟩ : (c : R.Cell) × Fin (R.length c))=⟨j,⟨0,positive j⟩⟩ :=
+      (R.get_put _).symm.trans ((congrArg R.get eq).trans (R.get_put _))
+    exact congrArg Sigma.fst e
+  exact { Label := R.Cell, finite := Fintype.ofInjective pick inj, start := R.start,
+          stride := R.stride, length := R.length,
+          index := { toFun := R.put, invFun := R.get, left_inv := R.get_put, right_inv := R.put_get },
+          value := R.value }
 
 /-- A prescribed residue step partitions all sites, absorbing the final
 short tails into the last block of their respective residue classes. -/
