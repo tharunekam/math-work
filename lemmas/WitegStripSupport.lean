@@ -50,9 +50,9 @@ theorem residual_one_iff {n w z : ℕ} (hn : n ≠ 0) (hw : w.Prime) (hz : z.Pri
     have member := supported (Nat.mem_primeFactors.mpr ⟨prime, dvd_trans ca intoN, hn⟩)
     simp only [Finset.mem_insert,Finset.mem_singleton] at member
     rcases member with eq | eq | eq
-    · exact Nat.not_dvd_ordCompl Nat.prime_two hn (eq ▸ ca)
-    · exact Nat.not_dvd_ordCompl hw ha (eq ▸ cb)
-    · exact Nat.not_dvd_ordCompl hz hb (eq ▸ dq)
+    · exact Nat.not_dvd_ordCompl Nat.prime_two hn ((congrArg (fun t => t ∣ a) eq).mp ca)
+    · exact Nat.not_dvd_ordCompl hw ha ((congrArg (fun t => t ∣ b) eq).mp cb)
+    · exact Nat.not_dvd_ordCompl hz hb ((congrArg (fun t => t ∣ residual w z n) eq).mp dq)
 
 /-- The exponents are those of the original successor, even though the
 cofactors are formed in order. Its entire odd part is recovered. -/
@@ -75,13 +75,13 @@ theorem split_successor {p w z : ℕ} (hw2 : w ≠ 2) (hz2 : z ≠ 2) (hzw : z �
     have same : a.factorization w = n.factorization w := by
       change (ordCompl[2] n).factorization w = _
       rw [Nat.factorization_ordCompl, Finsupp.erase_ne hw2]
-    simpa only [same] using e
+    exact e.trans (congrArg (fun t => w^t * b) same)
   have fz : b = z^n.factorization z * residual w z n := by
     have e := (Nat.ordProj_mul_ordCompl_eq_self b z).symm
     have same : b.factorization z = n.factorization z := by
       change (ordCompl[w] (ordCompl[2] n)).factorization z = _
       rw [Nat.factorization_ordCompl,Finsupp.erase_ne hzw,Nat.factorization_ordCompl,Finsupp.erase_ne hz2]
-    simpa only [same] using e
+    exact e.trans (congrArg (fun t => z^t * residual w z n) same)
   have tail := fw.trans (congrArg (fun t => w^n.factorization w * t) fz)
   have odd : a % 2 = 1 := by
     have h : a % 2 ≠ 0 := fun zero => (Nat.not_dvd_ordCompl Nat.prime_two hn) (Nat.dvd_of_mod_eq_zero zero)

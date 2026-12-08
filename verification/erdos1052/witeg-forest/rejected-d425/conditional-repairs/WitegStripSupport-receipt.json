@@ -1,0 +1,38 @@
+{
+  "session": "sess-20261208-2219-d425",
+  "module": "WitegStripSupport",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "original_source_sha256": "2fbcb8c070f336d579aebc1941d52c4c7604e33bc12cf337d85f464823344ab6",
+  "original_git_blob": "5283a522100dd3308fdaacd2b5507cbb6a10958b",
+  "source_packet_sha256": "ffd45d4c9d30add7075c629722978e6d839db9ae438886a41811bf4d3fbb64fb",
+  "fixed_source_sha256": "effe2ad92d80630044723bd1c4250db4574789a742b7a0d390455596a03cc011",
+  "fixed_git_blob": "3753815d45e317fe25cdc9d7c6938b9edc429227",
+  "unchanged_theorem_signatures": {
+    "outside_dvd": "private theorem outside_dvd {q n w z : \u2115} (prime : q.Prime) (hw : w.Prime) (hz : z.Prime)\n    (q2 : q \u2260 2) (qw : q \u2260 w) (qz : q \u2260 z) (dv : q \u2223 n) :\n    q \u2223 residual w z n",
+    "residual_one_iff": "theorem residual_one_iff {n w z : \u2115} (hn : n \u2260 0) (hw : w.Prime) (hz : z.Prime) :\n    residual w z n = 1 \u2194 n.primeFactors \u2286 ({2,w,z} : Finset \u2115)",
+    "split_successor": "theorem split_successor {p w z : \u2115} (hw2 : w \u2260 2) (hz2 : z \u2260 2) (hzw : z \u2260 w)\n    (evenSucc : 2 \u2223 p+1) :\n    let n := p+1\n    let k := n.factorization 2\n    let i := n.factorization w\n    let j := n.factorization z\n    0 < k \u2227 (w^i * (z^j * residual w z n)) % 2 = 1 \u2227\n      n = 2^k * (w^i * (z^j * residual w z n))"
+  },
+  "upstream_parent_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a",
+  "initial_lean_errors": "WitegStripSupport.lean:53:56: error: Type mismatch\n  ca\nhas type\n  q \u2223 a\nbut is expected to have type\n  q \u2223 n / q ^ n.factorization q\nWitegStripSupport.lean:54:45: error: Type mismatch\n  cb\nhas type\n  q \u2223 b\nbut is expected to have type\n  q \u2223 a / q ^ a.factorization q\nWitegStripSupport.lean:78:4: error: Type mismatch: After simplification, term\n  e\n has type\n  a = w ^ n.factorization w * (a / w ^ n.factorization w)\nbut is expected to have type\n  a = w ^ n.factorization w * b\nWitegStripSupport.lean:84:4: error: Type mismatch: After simplification, term\n  e\n has type\n  b = z ^ n.factorization z * (b / z ^ n.factorization z)\nbut is expected to have type\n  b = z ^ n.factorization z * residual w z n\n'WitegStripSupport.residual_one_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n'WitegStripSupport.split_successor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]\n",
+  "repair": "Transport divisibility only in the divisor argument. Transport factorization exponents only in the explicit power, holding its cofactor fixed.",
+  "lean_args": [
+    "lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "-o",
+    "WitegStripSupport.olean",
+    "WitegStripSupport.lean"
+  ],
+  "compile_exit": 0,
+  "compile_peak_rss_KiB": 864656,
+  "compiler_stdout": "'WitegStripSupport.residual_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'WitegStripSupport.split_successor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "replay_command": [
+    "leanchecker",
+    "-v",
+    "WitegStripSupport"
+  ],
+  "replay_seconds": 9.828,
+  "replay_exit": 0,
+  "replay_stdout": "replaying WitegStripSupport\n"
+}
