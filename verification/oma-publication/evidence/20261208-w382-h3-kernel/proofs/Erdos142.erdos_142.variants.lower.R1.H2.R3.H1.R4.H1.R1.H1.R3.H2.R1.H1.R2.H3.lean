@@ -292,7 +292,7 @@ private theorem rows_bound {s : Nat → Bool} (u : List Nat) (un : u.Nodup) (rs 
         (fun i => r.weight*(if s i && (points r).contains i then 1 else 0) +
           (if s i then coefficient rs i else 0)) := by
       funext i
-      cases e : s i <;> by_cases f : i ∈ points r <;> simp [coefficient, e, f]
+      cases e : s i <;> by_cases f : i ∈ points r <;> simp [coefficient, f]
     rw [split, mass_add, mass_mul, mass_bit]
     exact Nat.add_le_add one tail
 
@@ -598,7 +598,8 @@ theorem accepted {w : Nat} {t : Certificate} (h : accepts (w,t) = true) : Contin
     count_agrees _ _ _ _ (fun j _ h => by simp only [cut, trim, if_pos (show j < 45 by omega)])
   have right : count cut 45 45 = count s 45 45 :=
     count_agrees _ _ _ _ (fun j h _ => by simp only [cut, trim, if_neg (show ¬ j < 45 by omega)])
-  have both := count_append cut 0 45 45
+  have both : count cut 0 90 = count cut 0 45 + count cut 45 45 := count_append cut 0 45 45
+  rw [left,size',right] at both
   omega
 
 def Family (rs : List (Nat × Certificate)) : Prop := ∀ r ∈ rs, Continuation r.1
@@ -1094,7 +1095,8 @@ def validGroup (n w code : Nat) : Bool :=
 private theorem drop_one {s : Nat → Bool} {i : Nat} (xs : List Nat)
     (member : i ∈ xs) (off : s i = false) : xs.countP s < xs.length := by
   have upper : xs.countP s ≤ xs.length := List.countP_le_length
-  by_contra h
+  apply Classical.byContradiction
+  intro h
   have equal : xs.countP s = xs.length := by omega
   have selected : s i = true := List.countP_eq_length.mp equal i member
   exact Bool.noConfusion (off.symm.trans selected)
@@ -1108,7 +1110,8 @@ theorem group_capacity {n w : Nat} {s : Nat → Bool} (free : Free s n)
   · have facts : 0<c%32 ∧ c/32+3*(c%32)<n ∧ (residue w c).length=2 := by
       simpa only [validGroup,if_neg single,decide_eq_true_eq] using valid
     have omission : ∃ i ∈ residue w c, s i = false := by
-      by_contra! none
+      apply Classical.byContradiction
+      intro none
       have on (i : Nat) (member : i ∈ sites c) : s i = true := by
         cases hit : w.testBit i with
         | true => exact (fixed _ hit).2
@@ -1116,7 +1119,7 @@ theorem group_capacity {n w : Nat} {s : Nat → Bool} (free : Free s n)
           have inside : i ∈ residue w c := List.mem_filter.mpr ⟨member,by simp [hit]⟩
           cases h : s i with
           | true => rfl
-          | false => exact False.elim (by simpa [h] using none i inside)
+          | false => exact False.elim (none ⟨i,inside,h⟩)
       exact free (c/32) (c%32) facts.1 facts.2.1
         (on _ (by simp [sites])) (on _ (by simp [sites])) (on _ (by simp [sites])) (on _ (by simp [sites]))
     obtain ⟨i,mem,off⟩ := omission
