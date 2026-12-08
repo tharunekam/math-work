@@ -1,0 +1,44 @@
+/** Recompute the complete deterministic pilot and its 45-bit containment counts. */
+import {readFileSync} from 'node:fs';
+import {dirname,resolve,join} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import {unpackZDD} from '../../zdd.mjs';
+import {originalSeeds} from '../minimal-seeds/source.mjs';
+import {physicalCuts,physicalUpper23} from '../audit.mjs';
+import {choosePilot,pilotReductions} from './reduce.mjs';
+import {dictionaryCoverage} from './coverage.mjs';
+import {verifyDictionary} from './verify.mjs';
+import {encodePilot} from './codec.mjs';
+const here=dirname(fileURLToPath(import.meta.url)),cover=dirname(here),zdd=dirname(cover);
+const digest=b=>createHash('sha256').update(b).digest('hex');
+const readJson=p=>JSON.parse(readFileSync(p,'utf8'));
+const source=readJson(join(zdd,'manifest.json')),plans=readJson(join(cover,'complete.json'));
+const data=Buffer.concat(source.parts.map(p=>{const bytes=readFileSync(join(zdd,p.file));
+  if(digest(bytes)!==p.sha256||bytes.length!==p.bytes)throw Error(p.file);return bytes;}));
+const tree=unpackZDD(source,i=>{const l=source.levels[i],part=data.subarray(l.offset,l.offset+l.bytes);
+  if(digest(part)!==l.sha256)throw Error('layer');return part;});
+const rows=plans.packets.map(([a])=>readJson(join(cover,'output',String(a).padStart(7,'0')+'.json')));
+const physical=originalSeeds(tree,j=>{const r=rows[j],b=Buffer.from(readFileSync(join(cover,'output',String(r.lo).padStart(7,'0')+'.b64'),'utf8').trim(),'base64');
+  if(digest(b)!==plans.packets[j][4]||digest(b)!==r.sha256)throw Error('packet '+j);return b;},rows);
+
+const dir=process.argv[2];if(!dir)throw Error('provide the pinned worker footprint20 directory');
+const {decodeFootprint}=await import(pathToFileURL(resolve(dir,'codec.mjs')));
+const binary=Buffer.from(readFileSync(resolve(dir,'decision.b64'),'utf8').trim(),'base64');
+if(digest(binary)!=='51068771971973fc4beb3338e8c6f1a8164d182afaba2af173a069227bccca81')throw Error('positive footprint input');
+const positive=decodeFootprint(binary).yes.map(r=>r[0]);
+const sizes=new Map();for(let i=0;i<physical.seeds.length;i++)sizes.set(physical.seeds[i],physical.sizes[i]);
+const selected=choosePilot(physical.seeds,sizes,1024),cap=physicalUpper23();
+if(digest(cap)!=='511ce8dcfb0d3f8dddde86a7bafcba41d5185943ff7c9fc67d1538a937e3a110')throw Error('width capacities');
+const study=pilotReductions(selected.groups,positive,cap,physicalCuts);
+const raw=Buffer.from(encodePilot(study)),published=Buffer.from(readFileSync(join(here,'pilot.b64'),'utf8').trim(),'base64');
+const receipt=readJson(join(here,'result.json'));
+if(!raw.equals(published)||digest(raw)!==receipt.binary_sha256||raw.length!==receipt.binary_bytes)throw Error('pilot reproducibility');
+const check=verifyDictionary(study,positive,cap,physicalCuts);
+if(JSON.stringify(check)!==JSON.stringify(receipt.independent_geometry))throw Error('independent witness verification');
+const bankFile=Buffer.from(readFileSync(join(zdd,'..','first-cut-33840','words.b64'),'utf8').trim(),'base64');
+if(digest(bankFile)!=='68740a7ef29147f93a467caa613a878ec74b00d7d058a89bc7b97f03b303a481')throw Error('bank input');
+const bank=[];let prior=0,d=0,place=1;for(const b of bankFile){d+=(b&127)*place;if(b&128){place*=128;continue;}bank.push(prior+=d);d=0;place=1;}
+const coverResult=dictionaryCoverage(study.states.map(r=>r[0]),tree,bank,sizes);
+if(JSON.stringify(coverResult)!==JSON.stringify(receipt.cover))throw Error('physical coverage mismatch');
+console.log(JSON.stringify({inputs:study.rows.length,premises:study.states.length,physical:coverResult.union,seed_hits:coverResult.seed_hits,sha256:digest(raw)}));
