@@ -1,0 +1,93 @@
+name: Replay the Erdős 142 population-21 window cover and seven rank samples
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-population21-window-samples.yml'
+      - 'research/math-fleet/workers/w382/finset-package/population21-repair/windows/*.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - name: Preserve source bytes
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/population21-repair/windows
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: prior
+          ref: f3c4a89dee1fbd8806331b998ae5e8e5f9484ed7
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w382/finset-package/population21-repair
+      - name: Download and verify Lean 4.33.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          curl.exe --fail --location --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.zip --output lean.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler download failed' }
+          if ((Get-FileHash lean.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d') { throw 'Compiler archive digest mismatch' }
+          7z.exe x lean.zip '-olean-native' '-bso0' '-bsp0'
+          if ($LASTEXITCODE -ne 0) { throw 'Compiler extraction failed' }
+          $compiler = (Get-ChildItem lean-native -Filter lean.exe -Recurse | Select-Object -First 1).FullName
+          if (-not $compiler) { throw 'Missing compiler' }
+          "W382_LEAN=$compiler" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Rebuild the helpers and verify the cover and examples
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, shutil, subprocess, time
+          root = pathlib.Path.cwd()
+          part = pathlib.Path('research/math-fleet/workers/w382/finset-package/population21-repair')
+          source = root / 'current' / part / 'windows'
+          prior = root / 'prior' / part
+          build = root / 'build'
+          build.mkdir()
+          def rev(folder):
+              return subprocess.check_output(['git', '-C', str(root / folder), 'rev-parse', 'HEAD'], text=True).strip()
+          assert rev('current') == os.environ['GITHUB_SHA']
+          assert rev('prior') == 'f3c4a89dee1fbd8806331b998ae5e8e5f9484ed7'
+          original = prior / 'Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1.R2.H1.lean'
+          subprocess.run(['node', str(prior / 'shard.mjs'), str(original), str(build)], check=True)
+          for name in ('H1WindowSplit', 'H1RankExamples'):
+              shutil.copyfile(source / (name + '.lean'), build / (name + '.lean'))
+          compiler = os.environ['W382_LEAN']
+          env = dict(os.environ, LEAN_PATH=str(build))
+          version = subprocess.check_output([compiler, '--version'], text=True).strip()
+          assert '4.33.1' in version
+          audited = {'H1WindowSplit': ['pool_contains', 'WindowFront.join', 'opposite_of_cells'],
+                     'H1RankExamples': ['accepted' + str(rank) for rank in range(8, 15)]}
+          receipt = {'head': rev('current'), 'helper_commit': rev('prior'), 'version': version, 'modules': []}
+          for module in ('H1Physical', 'H1Masks', 'H1Left', 'H1Right', 'H1Test', 'H1WindowSplit', 'H1RankExamples'):
+              command = [compiler, '-j1', '-M3000', '-o', module + '.olean', module + '.lean']
+              started = time.monotonic()
+              test = subprocess.run(command, cwd=build, env=env, capture_output=True)
+              log = test.stdout + test.stderr
+              (build / (module + '.log')).write_bytes(log)
+              decoded = log.decode('utf-8', errors='replace')
+              sysout = decoded.encode('ascii', errors='backslashreplace').decode()
+              print(module, test.returncode, sysout[:3000], flush=True)
+              data = {'module': module, 'command': command[1:], 'exit': test.returncode,
+                      'seconds': round(time.monotonic()-started, 3),
+                      'source_sha256': hashlib.sha256((build / (module + '.lean')).read_bytes()).hexdigest(),
+                      'log_sha256': hashlib.sha256(log).hexdigest()}
+              receipt['modules'].append(data)
+              (build / 'receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
+              assert test.returncode == 0 and (build / (module + '.olean')).stat().st_size > 0
+              assert 'sorryAx' not in decoded and 'error:' not in decoded and 'warning:' not in decoded
+              for theorem in audited.get(module, []):
+                  matches = re.findall(r"'[^']*\." + re.escape(theorem) + r"' depends on axioms:\s*\[([^\]]+)\]", decoded)
+                  assert len(matches) == 1 and set(x.strip() for x in matches[0].split(',')) == {'propext', 'Classical.choice', 'Quot.sound'}, theorem
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: population21-window-kernel-${{ github.sha }}
+          path: |
+            build/*.log
+            build/receipt.json
+          retention-days: 30
