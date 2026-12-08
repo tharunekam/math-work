@@ -4,13 +4,13 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261208t1038z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-08T10:51:00Z",
+  "updated_at": "2026-12-08T10:53:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
   "operations_generation": 21,
-  "operations_claim_commit": "f6c2279995a93afbda057669cf3b59390d66e799",
+  "operations_claim_commit": "e033004e4e47ffb87350f245c7580a47f23c7d86",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -29,7 +29,7 @@
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "Generation 20 restored original generation 19 log and verified exact new upper unsigned-64-bit wheel-47 census, min 9 on 18,922 targets; full target open.",
+  "research_checkpoint": "Generation 21 exact weighted wheel obstruction: infinitely many local admissible Catalan rows for odd R with <=18 and even R with <=27 odd prime factors. Full original conjecture remains open.",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -74,7 +74,7 @@
     "run": "https://github.com/tharunekam/math-work/actions/runs/47418628691"
   },
   "exact_finite_count_status": "Kernel checked: =3 at 166783506456973, 436077899932483 and 923076444540835; =4 at 84946903395355.",
-  "theory_checkpoint": "Independently checked48/55-prime weighted wheels; written restricted-window arguments, not Lean-verified and not root proof",
+  "theory_checkpoint": "Generation 21 weighted wheel exact arithmetic certificate; written deduction from existing Catalan support results, not Lean or independent analytic review. Previous 14/18 thresholds strengthened to 19/28, and finite A excluded below thresholds.",
   "external_claim_refreshed": {
     "observed_at": "2026-12-04T23:31:00Z",
     "problem": "oeis-a154404",
@@ -218,9 +218,9 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "cc68eb106dd981dd5da099e47d7eb89370b2b809",
-    "generation": 20,
-    "expires_at": "2026-12-08T05:04:32.052028Z"
+    "commit": "29687ec098395c42c38e65b8da6c9d0c113aefc8",
+    "generation": 21,
+    "expires_at": "2026-12-08T12:17:57.112976Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -545,8 +545,8 @@
   "fresh_witness_blob": "48e70b24d38dc39c6124d8812b0baf7418d74d31",
   "two_odd_support_status": "reviewed_written_proof",
   "minimum_odd_prime_factors_for_complete_progression_obstruction": {
-    "odd_target": 14,
-    "even_target": 18
+    "odd_target": 19,
+    "even_target": 28
   },
   "sixth_row_sharp_status": "repaired_after_elaboration_errors",
   "sixth_row_sharp_offset": 196550,
@@ -1329,6 +1329,18 @@
       "85652041/28579408",
       "1956599947/660595078"
     ],
-    "status": "written argument and exact certificate, two arithmetic implementations; not Lean or full target"
+    "status": "written argument and exact certificate, two arithmetic implementations; not Lean or full target",
+    "proof_commit": "fa6a3791f2e7d660ad862dc5253246864045eaf1"
+  },
+  "recovery_generation21": {
+    "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+    "artifact": 16101399571,
+    "artifact_sha256": "4463f5ef3db2caf7b21b873fcb1e931f288c8af4830f85cd764dd14921d9d991",
+    "expected_head": "0b2f25941edf459509124014e0dc7d22baefbeec",
+    "expected_blob": "d63bacf7787df2a482b3897e02c711a5e112e9c9",
+    "legacy_head": "63d3f59ac103feafde38fedb322f1d92ba9dec4a",
+    "legacy_blob": "4646d2c48bd2b5151452c9f455488d76f9c89022",
+    "proposal_blob": "8e5dc60b6c00c18ac97310b96bfc616f4b778f91",
+    "method": "Unmodified archived original Python planner on exact reconstructed Git snapshots; stale earlier proposal discarded, fresh hashes matched and guarded update/readback passed."
   }
 }
