@@ -28,6 +28,7 @@ try:
     candidate_errors = {}
     candidates = [
         ("DirectTrivialPair", 3, "Expdb.ExponentialSums.ExponentPairs", "Expdb.direct_zero_one_pair"),
+        ("CoarseStationaryPhase", 0, "Mathlib", "Fleet687.ClassicalPairs.local_quadratic_integral"),
         ("ShiftedDualDerivatives", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shiftedLegendre_dyadic_bounds"),
         ("ShiftedLogDual", 0, "Mathlib", "Fleet687.ClassicalPairs.shiftedLegendre_curvature"),
         ("FirstAEstimate", 4, ("FirstADifference", "FiniteACorrelation"), "Fleet687.ClassicalPairs.log_dyadic_one_sixth"),
