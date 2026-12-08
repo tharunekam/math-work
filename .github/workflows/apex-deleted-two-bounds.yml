@@ -1,5 +1,5 @@
 {
-  "name": "Rebuild the two apex-deleted weighted sparse-half bounds",
+  "name": "Verify the committed apex-deleted sparse-half certificates",
   "on": {
     "push": {
       "branches": [
@@ -28,12 +28,18 @@
           }
         },
         {
+          "name": "Replay the published exact certificates and reject corrupted witnesses",
+          "run": "python3 -I research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/check_published.py"
+        },
+        {
           "name": "Install the numerical search dependencies",
-          "run": "python3 -m venv cert-venv && cert-venv/bin/pip install numpy scipy sympy"
+          "run": "python3 -m venv cert-venv && cert-venv/bin/pip install numpy scipy sympy",
+          "if": "github.event_name == 'workflow_dispatch'"
         },
         {
           "name": "Construct both witnesses and verify every coefficient over the rationals",
-          "run": "cert-venv/bin/python research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/replay.py verified-certificates"
+          "run": "cert-venv/bin/python research/math-fleet/workers/w9061605/verification/apex-deleted-two-bounds/replay.py verified-certificates",
+          "if": "github.event_name == 'workflow_dispatch'"
         },
         {
           "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
@@ -42,7 +48,8 @@
             "path": "verified-certificates",
             "if-no-files-found": "error",
             "retention-days": 90
-          }
+          },
+          "if": "github.event_name == 'workflow_dispatch'"
         }
       ]
     }

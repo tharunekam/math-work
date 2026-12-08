@@ -12,7 +12,7 @@ out = Path(sys.argv[1]).resolve()
 out.mkdir(parents=True, exist_ok=True)
 args = ["--mask","16383","--heavy","0,1,2,3,4,5,6,7","--order","8,9","--order","8,11","--order","8,12"]
 env = {**os.environ, "OPENBLAS_NUM_THREADS":"1"}
-for alpha, bound in [("9/25", Fraction(27,800)), ("3/8", Fraction(1,25))]:
+for alpha, bound in [("9/25", Fraction(27,800)), ("3/8", Fraction(5,128))]:
     packet = out / ("certificate-"+alpha.replace("/","-")+".json")
     subprocess.run([sys.executable, "search.py", *args, "--alpha", alpha, "--node-limit","2400","--output",str(packet)], cwd=here, env=env, check=True)
     checked = subprocess.run([sys.executable, "check.py", *args, "--alpha",alpha,"--certificate",str(packet)], cwd=here, check=True, text=True, capture_output=True)
