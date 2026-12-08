@@ -1,0 +1,61 @@
+name: Replay Erdős 687 source bounds and inspect registered hypotheses
+on:
+  push:
+    branches: [research/math-fleet/w9061617]
+    paths:
+      - '.github/workflows/w9061617-analytic-review.yml'
+      - 'research/math-fleet/workers/w9061617/verification/*.py'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Preserve exact source bytes
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061617/verification
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: original
+          ref: 0b5f68aaeff06978d7cfd58ebc235d9aaaed727c
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w843/verification/analytic-complete-47722743205/reconstruction/full-sources.zip
+            /research/math-fleet/workers/w843/verification/analytic-source-closure/object-analysis.zip
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R3.H1*.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R3.H1*.lean
+            /proofs/oeis-a075788.R1.H3.R1.H2.lean
+      - name: Reproduce the declaration and line counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          base=original/research/math-fleet/workers/w843/verification
+          python -I work/research/math-fleet/workers/w9061617/verification/proof_cuts.py "$base/analytic-complete-47722743205/reconstruction/full-sources.zip" "$base/analytic-source-closure/object-analysis.zip" > evidence/dependency-cuts.json
+          cat evidence/dependency-cuts.json
+      - name: Inspect the canonical cuts and current signed records
+        if: always()
+        run: python -I work/research/math-fleet/workers/w9061617/verification/inspect_lineage.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: source-and-lineage-review
+          path: evidence/
+          if-no-files-found: error
