@@ -1,0 +1,52 @@
+name: W382 three hereditary rank-22 cases
+on:
+  push:
+    branches: [verification/fleet-pr-metadata-20261207]
+    paths:
+      - '.github/workflows/w382-rank22-cores.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: windows-2025
+    timeout-minutes: 175
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - name: Retain exact UTF-8 sources
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9a7cabf4d195bebebb1469f29120f36aed597cf8
+          path: evidence
+          sparse-checkout: verification/oma-publication/evidence/20261208-w382-h3-kernel
+          persist-credentials: false
+      - name: Read outstanding public signed receipts
+        shell: pwsh
+        run: python -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/read-receipts.py
+      - name: Save first-party response bodies
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-signed-states-${{ github.run_id }}
+          path: signed-receipt-readback/
+          if-no-files-found: warn
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf
+          path: loader
+          sparse-checkout: research/math-fleet/workers/w843/late-primes/admissible-components/review/windows
+          persist-credentials: false
+      - name: Compile the affine soundness proof and three explicit continuation certificates
+        shell: pwsh
+        run: |
+          python -I evidence/verification/oma-publication/evidence/20261208-w382-h3-kernel/rank22-cores/verify_windows.py loader/research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Save native compilation reports and exact axiom readbacks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-rank22-kernel-${{ github.run_id }}
+          path: w382-core-results/
+          if-no-files-found: warn
