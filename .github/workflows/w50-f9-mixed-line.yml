@@ -1,0 +1,42 @@
+name: W50 F9 mixed line kernel
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths: [.github/workflows/w50-f9-mixed-line.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    env:
+      SRC: research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/real-metric-orders/nine-residue-projection
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ${{ env.SRC }}
+      - name: Install stock Lean
+        run: |
+          curl --retry 3 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check finite rows and their global sum
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$SRC"
+          lean --version | tee lean-version.log
+          git rev-parse HEAD | tee source-commit.log
+          sha256sum MixedLineBudget.lean mixed-line.mjs | tee source-hashes.log
+          node mixed-line.mjs > reproduced.json
+          cmp mixed-line-replay.json reproduced.json
+          printf 'lean -j1 -o MixedLineBudget.olean MixedLineBudget.lean\n' | tee command.log
+          lean -j1 -o MixedLineBudget.olean MixedLineBudget.lean 2>&1 | tee kernel.log
+          printf 'exit_status=0\n' | tee exit.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f9-line-kernel-${{ github.run_id }}
+          path: |
+            ${{ env.SRC }}/*.log
+            ${{ env.SRC }}/reproduced.json
