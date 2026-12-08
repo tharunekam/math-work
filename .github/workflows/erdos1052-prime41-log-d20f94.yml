@@ -1,0 +1,83 @@
+name: Replay the prime-41 logarithm enclosures and rotation
+on:
+  push:
+    branches:
+      - verification/prime41-log-d20f94
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - name: Read the exact branch commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/CertifiedLogRotation.lean
+            /lemmas/Prime41LogEnclosures*.lean
+            /verification/erdos1052/prime41-log-enclosures-d20f94/replay.sh
+      - name: Read pinned Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB_PIN }}
+          path: mathlib
+          persist-credentials: false
+
+      - name: Authenticate the Linux release and restore the four import roots
+        shell: bash
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          receipt="$GITHUB_WORKSPACE/receipts"
+          mkdir -p "$receipt"
+          test "$(git -C ../evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$MATHLIB_PIN"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(uname -m)" = x86_64
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --silent --show-error --location --retry 3 \
+            --output "$archive" \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$archive" |
+            sha256sum --check | tee "$receipt/release-check.log"
+          printf '%s\n' "$LEAN_RELEASE_SHA256" >"$receipt/lean-release.sha256"
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          compiler_bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          export PATH="$compiler_bin:$PATH"
+          echo "$compiler_bin" >>"$GITHUB_PATH"
+          lean --version | tee "$receipt/lean-version.txt"
+          lake exe cache get \
+            Mathlib/Analysis/SpecialFunctions/Log/Basic.lean \
+            Mathlib/Tactic/Linarith.lean \
+            Mathlib/Tactic/NormNum.lean \
+            Mathlib/Tactic/Ring.lean 2>&1 | tee "$receipt/cache-get.log"
+
+      - name: Compile the six modules, audit theorem axioms and replay their objects
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash evidence/verification/erdos1052/prime41-log-enclosures-d20f94/replay.sh \
+            "$GITHUB_WORKSPACE/evidence" "$GITHUB_WORKSPACE/mathlib" \
+            "$RUNNER_TEMP/prime41-log-build" "$GITHUB_WORKSPACE/receipts"
+
+      - name: Save compilation and replay receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prime41-log-d20f94-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
