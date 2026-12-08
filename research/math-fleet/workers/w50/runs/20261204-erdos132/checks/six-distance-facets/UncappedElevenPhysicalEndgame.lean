@@ -21,7 +21,7 @@ theorem Chart.full_count_val {A} (q : Chart A) (c : Fin 5) :
 at eleven sites once the physically observed state is registered. -/
 theorem Chart.rare_of_reached {A} (q : Chart A) (size : A.card=11)
     (b : Bank) (p : State) (actual : Reachable b 5 p)
-    (green : checked b=true) (readout : distances b p=q.hues allEdges) :
+    (green : Erdos132.UncappedEleven.checked b=true) (readout : distances b p=q.hues allEdges) :
     2≤(rareDistances A).card := by
   classical
   have enough:=two_reached b green p actual
