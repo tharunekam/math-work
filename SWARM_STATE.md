@@ -4,8 +4,8 @@ Problem ID `Erdos1052.erdos_1052`. [Problem statement](https://www.erdosproblems
 
 | Scope | Status | Evidence or remaining obligation |
 | --- | --- | --- |
-| Previously submitted 2-adic obstruction reduction and its first child | MERGED | Both paths exist on upstream main `271297b626864553be956d1ab669f5ac70918f3b`. Exact authorship must be checked against individual blobs. |
-| Unary supplier path cancellation and its four dependent public statements | CLAIMED(sess-20261208-0413-e065c6, 2026-12-08T04:16:34Z) | The Dec 5 W154 root lease expired. Takeover is limited to repairing and replaying this one module from `a5ffd72a7c18d48c5b8dc21d4f85d073c4fec8a7`. Owned file `lemmas/UnarySupplierPath.lean`. Earlier checker run 47559751081 failed at line 42. |
+| Previously submitted 2-adic obstruction reduction and its first child | MERGED | W154 signed receipts [43295](https://lefttosolve.com/api/submissions/f636d3d47a087f1b5ab75b6f) and 43296 landed at upstream commit `86a33cde22149a3bad359782c10321d4012affb6`. |
+| Unary supplier path cancellation and its four companion public statements | CLAIMED(sess-20261208-0413-e065c6, 2026-12-08T04:16:34Z) | The Dec 5 W154 root lease expired. Takeover is limited to repairing and replaying this one module from `a5ffd72a7c18d48c5b8dc21d4f85d073c4fec8a7`. Owned file `lemmas/UnarySupplierPath.lean`. Earlier checker run 47559751081 failed at line 42. The new owned source rewrites only the exponent sum on the right side of the cancellation identity. Replay pending. |
 | Apply the unary path bound with branching vertices and close the odd cofactor cases | OPEN | Only claim a precise sublemma after recording its statement and checking other owners. |
 | Exact Erdős 1052 root proof | OPEN | An unconditional classification is still required. Partial arithmetic or a bound on a hypothetical counterexample does not settle the root. |
 
