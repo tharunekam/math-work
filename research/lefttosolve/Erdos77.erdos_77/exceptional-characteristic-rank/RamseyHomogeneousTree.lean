@@ -20,11 +20,13 @@ def Realizes (G : SimpleGraph V) (q : ℕ) : Pattern → Finset V → Prop
       (if red then Cross G A B else Cross Gᶜ A B) ∧
       Realizes G q left A ∧ Realizes G q right B
 
+omit [DecidableEq V] in
 private theorem enlarge {G : SimpleGraph V} {A W : Finset V} {n : ℕ}
     (h : Witness G A n) (sub : A ⊆ W) : Witness G W n := by
   obtain ⟨s,hs,clique⟩ := h
   exact ⟨s,hs.trans sub,clique⟩
 
+omit [DecidableEq V] in
 private theorem choose_max {G : SimpleGraph V} {A B W : Finset V} {q a b : ℕ}
     (wa : Witness G A (q*a)) (wb : Witness G B (q*b)) (aW : A ⊆ W) (bW : B ⊆ W) :
     Witness G W (q * max a b) := by
@@ -47,7 +49,7 @@ theorem join_witness {G : SimpleGraph V} {A B W : Finset V} {a b : ℕ}
     rcases Finset.mem_union.mp hu with us | ut <;> rcases Finset.mem_union.mp hv with vs | vt
     · exact cs.isClique us vs ne
     · exact cross u (hs us) v (ht vt)
-    · exact G.symm (cross v (hs vs) u (ht ut))
+    · exact G.adj_symm (cross v (hs vs) u (ht ut))
     · exact ct.isClique ut vt ne
   · rw [Finset.card_union_of_disjoint dst,cs.card_eq,ct.card_eq]
 
@@ -57,7 +59,7 @@ theorem realized_witnesses (G : SimpleGraph V) (q : ℕ) (T : Pattern) (W : Fins
     (real : Realizes G q T W) :
     Witness G W (q*redOrder T) ∧ Witness Gᶜ W (q*blueOrder T) := by
   induction T generalizing W with
-  | leaf => simpa only [redOrder,blueOrder,Nat.mul_one] using real
+  | leaf => simpa only [redOrder, blueOrder, Nat.mul_one, Realizes] using real
   | node color l r il ir =>
     obtain ⟨A,B,aW,bW,dis,cross,rl,rr⟩ := real
     obtain ⟨redl,bluel⟩ := il A rl
@@ -72,6 +74,7 @@ theorem realized_witnesses (G : SimpleGraph V) (q : ℕ) (T : Pattern) (W : Fins
       rw [Nat.mul_add]
       exact ⟨join_witness redl redr aW bW dis cross, choose_max bluel bluer aW bW⟩
 
+omit [DecidableEq V] in
 private theorem lower {G : SimpleGraph V} {W : Finset V} {a b : ℕ}
     (h : a ≤ b) (w : Witness G W b) : Witness G W a := by
   obtain ⟨s,sw,cs⟩ := w
@@ -88,6 +91,7 @@ theorem realized_forces_clique (G : SimpleGraph V) (q k : ℕ) (T : Pattern) (W 
   · exact Or.inl (lower (width.trans (Nat.mul_le_mul_left q h)) red)
   · exact Or.inr (lower (width.trans (Nat.mul_le_mul_left q h)) blue)
 
+omit [DecidableEq V] in
 /-- Iterating an order-only rectangular extraction rule produces an actual
 pattern with the prescribed number of leaves. -/
 theorem tree_of_splits (G : SimpleGraph V) (q : ℕ) (M : ℕ → ℕ)
