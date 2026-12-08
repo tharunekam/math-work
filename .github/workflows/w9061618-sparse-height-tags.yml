@@ -37,7 +37,7 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $version -notmatch '819816b2e0a3bf405af45ae5c7af2491d8f5bee6') { throw 'Incorrect kernel version' }
           $version | Tee-Object -FilePath evidence/lean-version.txt
           $src = 'research/math-fleet/workers/w9061618/research/SparseHeightTags.lean'
-          python -I -c "import hashlib,pathlib,subprocess; p='$src'; s=subprocess.check_output(['git','show','HEAD:'+p]); assert hashlib.sha256(s).hexdigest()=='5ad540f5f69192a6bbfff6569df8279072f9708fec88b099b328ab7c9da27e4d'; assert hashlib.sha1(b'blob '+str(len(s)).encode()+bytes([0])+s).hexdigest()=='2bbdf970976e5fb0d03201bded496ecf23bee97b'; pathlib.Path('evidence/SparseHeightTags.lean').write_bytes(s)"
+          python -I -c "import hashlib,pathlib,subprocess; p='$src'; s=subprocess.check_output(['git','show','HEAD:'+p]); assert hashlib.sha256(s).hexdigest()=='cb603d887058c068ec05160f0155107780a884487ab8e408c51d2789deb40f60'; assert hashlib.sha1(b'blob '+str(len(s)).encode()+bytes([0])+s).hexdigest()=='2cb9b377d86cffd7320d7b28daaccded3cde5377'; pathlib.Path('evidence/SparseHeightTags.lean').write_bytes(s)"
           if ($LASTEXITCODE -ne 0) { throw 'Source mismatch' }
           git rev-parse HEAD | Out-File evidence/commit.txt
           'lean -DwarningAsError=true evidence/SparseHeightTags.lean' | Out-File evidence/command.txt

@@ -1,6 +1,6 @@
 prelude
+import Init
 import Init.Omega
-import Init.Data.Nat.Lemmas
 
 /-! Recover unordered pairs of block lengths using three binary columns at each
 power of two. Pair addition takes place independently in each radix-three column. -/
@@ -36,9 +36,10 @@ theorem tag_small (h t : Nat) : tag h t ≤ 13 := by
 
 theorem tag_expired {h t : Nat} (hh : h<2^t) : tag h t=0 := by
   have sq : h*h < 2^(2*t) := by
-    rw [two_mul,Nat.pow_add]
-    exact (Nat.mul_le_mul_left h hh.le).trans_lt (Nat.mul_lt_mul_of_pos_right hh (Nat.pow_pos (by decide : 0<2)))
-  have sq' : h*h < 2^(2*t+1) := sq.trans_le (Nat.pow_le_pow_right (by decide) (by omega))
+    rw [show 2*t=t+t by omega,Nat.pow_add]
+    exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left h (Nat.le_of_lt hh))
+      (Nat.mul_lt_mul_of_pos_right hh (Nat.pow_pos (by decide : 0<2)))
+  have sq' : h*h < 2^(2*t+1) := Nat.lt_of_lt_of_le sq (Nat.pow_le_pow_right (by decide) (by omega))
   simp [tag,bit_eq_zero hh,bit_eq_zero sq,bit_eq_zero sq']
 
 theorem tag_columns {a b c d t : Nat} (h : tag a t+tag b t=tag c t+tag d t) :
@@ -112,11 +113,13 @@ theorem unordered_of_tags {a b c d : Nat} (same : ∀ t, tag a t+tag b t=tag c t
     induction m with
     | zero => decide
     | succ m ih => rw [Nat.pow_succ]; have pos : 0 < (2:Nat)^m := Nat.pow_pos (by decide : 0<2); omega
-  have big := grow n
+  have bound {m : Nat} (le : m≤n) : m<2^n := Nat.lt_of_le_of_lt le (grow n)
   have col := fun t => tag_columns (same t)
   apply unordered_of_moments
-  · apply sum_of_columns n <;> first | (dsimp [n] at *; omega) | exact fun t _ => (col t).1
-  · apply sum_of_columns n <;> try (dsimp [n] at *; omega)
+  · exact sum_of_columns n a b c d (bound (by dsimp [n]; omega)) (bound (by dsimp [n]; omega))
+      (bound (by dsimp [n]; omega)) (bound (by dsimp [n]; omega)) (fun t _ => (col t).1)
+  · apply sum_of_columns n (a*a) (b*b) (c*c) (d*d) (bound (by dsimp [n]; omega))
+      (bound (by dsimp [n]; omega)) (bound (by dsimp [n]; omega)) (bound (by dsimp [n]; omega))
     intro t _
     by_cases e : t%2=0
     · simpa [show 2*(t/2)=t by omega] using (col (t/2)).2.1
