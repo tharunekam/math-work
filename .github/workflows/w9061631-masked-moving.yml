@@ -1,0 +1,129 @@
+name: Kernel-check the all-size masked moving-offset obstruction
+on:
+  push:
+    branches: ['research/math-fleet/w9061631']
+    paths:
+      - '.github/workflows/w9061631-masked-moving.yml'
+      - 'research/math-fleet/workers/w9061631/research/nonresidue-growth/MaskedMoving.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15-intel
+    timeout-minutes: 170
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/nonresidue-growth/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: accepted
+          ref: 9051e712dde6033249c51b0131ad0f718852a832
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/sierpinski-egyptian-fractions/finite-1e16/RangeSixteen.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: f174bf3fe32504980d836f7fc08fc0063673a3af
+          path: parent
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the exact registered reduction and new finite proof
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          test "$(git -C parent rev-parse HEAD)" = f174bf3fe32504980d836f7fc08fc0063673a3af
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          test "$(git -C accepted hash-object 'research/sierpinski-egyptian-fractions/finite-1e16/RangeSixteen.lean')" = c408299b8fd14f9deb5b135e191a7577938f476d
+          git -C worker rev-parse HEAD >evidence/worker-commit.txt
+          git -C parent rev-parse HEAD >evidence/upstream-commit.txt
+      - name: Install the exact native Lean release and GNU tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          if ! brew list --versions coreutils >/dev/null; then brew install coreutils; fi
+          if ! command -v zstd >/dev/null; then brew install zstd; fi
+          gnu="$(brew --prefix coreutils)/libexec/gnubin"
+          "$gnu/timeout" --version
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c -
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee evidence/toolchain.txt
+          grep -F "$LEAN_REV" evidence/toolchain.txt
+          printf '%s\n' "$gnu" "$native" >> "$GITHUB_PATH"
+      - name: Populate pinned Mathlib using its official cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Stage the registered mathlib prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p formal/OMAReductions
+          cp 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' 'formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean'
+          cd formal
+          cat >>lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+          TOML
+          lake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt
+      - name: Compile the exact accepted guard and the all-size moving-offset theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          node worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/replay-masked-moving.mjs accepted/research/sierpinski-egyptian-fractions/finite-1e16/RangeSixteen.lean >evidence/replay.json
+          diff -u worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/masked-moving-replay.json evidence/replay.json
+          cp accepted/research/sierpinski-egyptian-fractions/finite-1e16/RangeSixteen.lean formal/RangeSixteen.lean
+          cp worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/MovingOffsets.lean formal/MovingOffsets.lean
+          cp worker/research/math-fleet/workers/w9061631/research/nonresidue-growth/MaskedMoving.lean formal/MaskedMoving.lean
+          shasum -a 256 formal/{RangeSixteen,MovingOffsets,MaskedMoving}.lean >evidence/source-sha256.txt
+          printf '\n#print axioms Sierpinski.MaskedMoving.masked_endpoints_impossible\n#print axioms Sierpinski.MaskedMoving.masked_prime_moving_impossible\n' >>formal/MaskedMoving.lean
+          cd formal
+          lake env bash -c '
+            set -euo pipefail
+            export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+            for mod in RangeSixteen MovingOffsets MaskedMoving; do
+              opts=()
+              if [[ "$mod" != RangeSixteen ]]; then opts+=(-DwarningAsError=true); fi
+              printf "lean %s -o %s.olean %s.lean\n" "${opts[*]}" "$mod" "$mod" >"../evidence/$mod-command.txt"
+              rc=0
+              lean "${opts[@]}" -o "$mod.olean" "$mod.lean" >"../evidence/$mod.stdout" 2>"../evidence/$mod.stderr" || rc=$?
+              echo "$rc" >"../evidence/$mod.exit"
+              cat "../evidence/$mod.stdout" "../evidence/$mod.stderr"
+              test "$rc" -eq 0
+            done'
+          grep -F masked_prime_moving_impossible ../evidence/MaskedMoving.stdout
+          if grep -E 'sorryAx|Lean.trustCompiler|Lean.ofReduceBool' ../evidence/MaskedMoving.stdout; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-masked-moving-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence
+          retention-days: 30
