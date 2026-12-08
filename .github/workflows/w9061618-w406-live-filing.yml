@@ -1,0 +1,60 @@
+name: Authenticate three newly unblocked Erdős 1052 submissions and live filing order
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - 'research/math-fleet/workers/w9061618/publication/registry-audit/w406-open.py'
+      - '.github/workflows/w9061618-w406-live-filing.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/publication/registry-audit/w406-open.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: publisher
+          ref: b40fd17f19a1ee476bbe1085d8d5425e234ffd33
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /tests/
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.json
+            /verification/oma-publication/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H4.json
+            /verification/oma-publication/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean
+            /verification/oma-publication/receipts/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: 70391892df8e7e832a38acc69b5d58a4bd94b674
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+      - name: Authenticate source and live signed and public priority
+        run: python3 -I 'worker/research/math-fleet/workers/w9061618/publication/registry-audit/w406-open.py'
+      - name: Run the publisher regression suite against the merged registry cleanup
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          cd publisher
+          python3 -m unittest discover -s tests -p 'test_oma_publish*.py' -v 2>&1 | tee ../result/publisher-tests.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w406-live-priority-and-stock-${{ github.run_id }}
+          path: result/
+          retention-days: 30
