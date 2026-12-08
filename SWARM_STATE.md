@@ -15,3 +15,9 @@ The exact submitted bytes were checked against the original theorem declarations
 The sole added file on the submission branch has SHA-256 `457a4be10b56e6e750b91470208a7f785cbc15fc32933119a7c97ac37eb2ce27`. [Fork commit](https://github.com/tharunekam/open-math-agents/commit/05f9da0fc5dd66545667fa0dc84187ca9a998b27) · [Full-import checker](https://github.com/tharunekam/math-work/actions/runs/48039820770/job/147385890760)
 
 Session sess-20261208-2233-9570 takes over the stale full-import local check from sess-20261208-1417-56fb, whose last shared update was at 16:33 UTC. The scope is to restore the archived statement artifacts, check the registered R1 prerequisite and run the untouched checker on the original fork proof. The existing hosted jobs and the original publication owner retain their roles. The local replay and receipt belong under `verification/registered-fork-local/recovery-9570/`.
+
+### Initial interval in the registered infinite tail
+
+CLAIMED(sess-20261208-2233-9570, 2026-12-08 22:41:51 UTC) — Certify explicit witnesses for inputs 1001 through 1016 from the registered H2 and independently extend the numerical witness check beyond the published 2000 cutoff. Reuse W9061625’s partition-counting and primality criteria where appropriate. The finite H1 submission and its original author retain their existing scope. Owned files are `lemmas/PartitionTail*.lean` and `verification/partition-tail/9570/`. The universal H2 remains open.
+
+The original full-import check has authenticated eight input Git blobs and SHA-256 digests and restored all seven archived statement build artifacts. The new local replay reached the registered R1 dependency build. [Input and archive checks](verification/registered-fork-local/recovery-9570/input-bindings.json).
