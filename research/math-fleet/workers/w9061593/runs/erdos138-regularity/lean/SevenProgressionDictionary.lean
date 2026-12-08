@@ -113,6 +113,9 @@ theorem seven_original_dictionary_reduction (s t : Fin 7 → ℕ) (n : ℕ) (x d
   have near := true_row_near_truncated_center (n := n) (m := m) (s := s i) (t := t i) large
   have high : originalHigh m (s i) (t i) = originalHigh m (s 0) (t 0) := (all i).2.2
   rw [arithmetic i,high] at near
-  convert near using 1 <;> ring
+  have reorder : (5*x - originalHigh m (s 0) (t 0))/φ^n + (i.val : ℝ)*(5*d/φ^n) =
+      (5*(x+(i.val:ℝ)*d) - originalHigh m (s 0) (t 0))/φ^n := by ring
+  rw [reorder]
+  exact near
 
 end A154258.SevenProgression
