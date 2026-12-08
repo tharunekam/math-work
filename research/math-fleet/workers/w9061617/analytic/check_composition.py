@@ -39,6 +39,7 @@ try:
     report["unconditional_exit"] = 0
     candidate_errors = {}
     candidates = [
+        ("LogDerivativeChain", 0, ("ShiftedLogDual",), "Fleet687.ClassicalPairs.shifted_curvature_range"),
         ("FrequencyWindowBounds", 0, ("ShiftPowerAverage",), "Fleet687.ClassicalPairs.endpoint_error_total"),
         ("StationaryModeBlock", 3, ("CriticalLine", "ShiftedDualDerivatives"), "Fleet687.ClassicalPairs.stationary_mode_block"),
         ("TruncatedPoisson", 0, ("FourierModeEstimate", "BilateralWindowTail"), "Fleet687.ClassicalPairs.truncated_poisson_window"),
