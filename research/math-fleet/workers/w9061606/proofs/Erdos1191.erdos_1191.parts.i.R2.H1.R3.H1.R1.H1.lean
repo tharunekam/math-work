@@ -1052,14 +1052,14 @@ theorem weighted_code {A : Set ℕ} {b : ℕ → ℕ}
     _ = ∑ i ∈ observed A N N, Nat.sqrt (N / b i) := (sum_image inj).symm
     _ = ∑ i ∈ Icc 1 N, Nat.sqrt (N / b i) := by
       apply sum_subset inc
-      intro i hi omit
+      intro i hi hmissing
       obtain ⟨ip, le⟩ := mem_Icc.mp hi
       rcases Nat.eq_zero_or_pos (b i) with z | positive
       · simp [z]
       · have ht := (rep i ip (b i-1)).mp (by omega)
         have big : N < b i := by
           by_contra! low
-          exact omit (mem_observed.mpr ⟨ip, le, b i-1, ht.1, by omega, ht.2⟩)
+          exact hmissing (mem_observed.mpr ⟨ip, le, b i-1, ht.1, by omega, ht.2⟩)
         simp [Nat.div_eq_of_lt big]
 
 private theorem cardinal_id {A : Set ℕ} (positive : ∀ a ∈ A, 1 ≤ a) (N : ℕ) :
