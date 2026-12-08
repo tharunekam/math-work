@@ -1,0 +1,52 @@
+name: Independently replay the complete 1119-digit Lucas primality proof
+on:
+  push:
+    branches: [verification/w47-complete-lucas-6409-primality]
+    paths: ['.github/workflows/w47-complete-lucas-6409-primality.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f95605bbf0c3040175fddf1208ac30fc923d0205
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-primality.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-partial-orders.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-diagonal-witnesses.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-cyclotomic-degree.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/normal-gaussian-certificates.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/joint-cyclotomic-census.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/audit-streaming-crt.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/lenstra-class-divisors.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/independent-lenstra-norm-audit.js
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-partial-orders.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-scaled-lenstra-plan-and-exclusion.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-synchronized-degree-*.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-normal-degree-*.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-cap-three-normal-degree-*.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-lenstra-coset-*.json
+            /research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/1119-independent-lenstra-*.json
+      - name: Recompute every ring equation and both complete divisor-class exclusions
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          git rev-parse HEAD | tee receipt/source.txt
+          test "$(cat receipt/source.txt)" = f95605bbf0c3040175fddf1208ac30fc923d0205
+          node --version | tee receipt/runtime.txt
+          printf '%s\n' 'node --max-old-space-size=6000 research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-primality.js' >receipt/command.txt
+          node --max-old-space-size=6000 'research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/verify-1119-primality.js' | tee receipt/primality.json
+          jq -e '.result == "prime" and .cofactor_digits == 1119 and .classes == 257040 and .distinct_primitive_prime_factors == 2' receipt/primality.json
+          sha256sum 'research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/'*.js 'research/math-fleet/workers/w47/runs/a154258/six-spoke-shearer/reconstructed-inputs/'*.json >receipt/input-hashes.txt
+          printf '0\n' >receipt/exit.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: primality-certificate-1119-complete-replay
+          path: receipt/
+          retention-days: 90
