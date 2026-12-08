@@ -1,0 +1,19 @@
+# Four primitive prime factors suffice at index 6409
+
+Let N be the published 1,119-digit cofactor of P_6409 after division by 192271. Every prime divisor of N belongs to one of 257,040 simultaneous residue classes modulo the 284-digit M in 1119-cap-four-joint-period-census.json. The only class representative that divides N below M+1 could be 1, which is not prime. Consequently each prime divisor exceeds M. The strict inequality (M+1)^4>N bounds the number of prime factors of N, counted with multiplicity, by three. Including the removed factor gives at most four primitive prime factors of P_6409. This does not certify primality of N.
+
+## Normal cyclotomic-period certificate
+
+Work over A=Z/NZ. For each selected degree d take a prime s congruent to 1 modulo d, and a primitive root g mod s. In A[Z]/(Phi_s) the nonzero powers Z^j, 1≤j<s, form an A-basis: multiplying the usual basis by Z is invertible. Partition those powers by the d multiplicative cosets of H=<g^d> in F_s^*. The sums eta_i over the individual cosets form a free A-basis of the H-invariants, since a fixed element has constant coefficients on each coset. This is a subalgebra. The scalar 1 is minus the sum of all eta_i. The map sigma induced by Z to Z^N acts as a single d-cycle on these basis elements; the conductor test checks the shift is relatively prime to d. Its fixed elements consequently have all coefficients equal and are scalars in A. This last assertion requires no division by d.
+
+For each listed rational prime r the data provide an element beta_r of this algebra satisfying beta_r^r=1 and 1+beta_r+...+beta_r^(r-1)=0. Every such r is coprime to N. Map the algebra to an algebraic closure of F_p for any prime divisor p of N, by sending Z to an s-th primitive root. Each beta_r maps to an element of exact order r: its image cannot be 1 because its geometric sum would be r. Thus B=product beta_r has exact order M_d=product r in every such residue field. The certificate verifies sigma(B)=B^(N mod M_d) as an identity of the entire algebra over A. Iterating gives sigma^j(B)=B^(N^j mod M_d).
+
+The coefficients of product over 0≤j<d of (T-sigma^j(B)) are fixed under sigma and hence scalars in A. Its reduction modulo p lies in F_p[T] and has the image of B as a root. Applying Frobenius shows B^p is another root. The polynomial is explicitly split in the chosen algebraic closure, so B^p equals B^(N^j) for a single j. Therefore p≡N^j modulo the entire product M_d. The shared exponent across markers is crucial to the simultaneous CRT count. This argument holds for arbitrary composite N satisfying the displayed ring identities.
+
+Witness generation uses cyclic convolution in the group ring with packed integers. The replay checks each coefficient by direct convolution, subtracts the constant coefficient using 1=-sum eta_i, recomputes the geometric sums, and checks the full joint identity. The newly audited degrees are 40, 48, 68 and 70. They supplement 23 previously certified ordinary Gaussian extension rows.
+
+## Exhaustive CRT check
+
+Two independent constructions lift the base order constraints together with all 27 joint constraints. Both give exactly 257,040 distinct classes. Their product over positive representatives other than 1 has gcd one with N. If p≤M were a divisor of N, p would itself be the positive representative of one such class and would divide this product. Exact integer powers give (M+1)^3≤N<(M+1)^4. The ambient group and the actual cofactor remain fully explicit in the input JSON files.
+
+Run `node replay-1119-cap-four.js` in this directory to audit the 23 old field certificates, directly check every new normal marker, recompute the CRT census and compare both independent results with the committed numbers. This is an exact computational proof of the factor bound. The general Lean kernel certificate for this full computation is outstanding.
