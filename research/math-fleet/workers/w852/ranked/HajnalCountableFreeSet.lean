@@ -28,7 +28,7 @@ theorem singular_free_set_of_countable_map {V : Type} [LinearOrder V] [WellFound
   let Z := cutCard.ord.ToType
   have cardZ : #Z = cutCard := by simp [Z]
   have cofZ : Order.cof Z = cutCard := (Ordinal.cof_toType cutCard.ord).trans cutRegular.cof_ord
-  letI : Nonempty Z := Cardinal.mk_ne_zero_iff.mp (by rw [cardZ]; exact cutRegular.ne_zero)
+  let _ : Nonempty Z := Cardinal.mk_ne_zero_iff.mp (by rw [cardZ]; exact cutRegular.ne_zero)
   let m (i : I) := Order.succ (max (d i) cutCard)
   have mreg (i : I) : (m i).IsRegular :=
     Cardinal.isRegular_succ (cutRegular.aleph0_le.trans (le_max_right _ _))
@@ -37,6 +37,7 @@ theorem singular_free_set_of_countable_map {V : Type} [LinearOrder V] [WellFound
   have width (i : I) : #({j : I // j < i}) < κ.ord.cof := by
     have h := Cardinal.mk_Iio_lt i
       (by change (#κ.ord.cof.ord.ToType).ord = typeLT κ.ord.cof.ord.ToType; simp)
+    change #(Set.Iio i) < κ.ord.cof
     simpa only [I, Cardinal.mk_toType, Cardinal.card_ord] using h
   let R (i : I) := (m i).ord.ToType
   have total : κ ≤ #(Σ i : I, R i) := by
@@ -46,7 +47,8 @@ theorem singular_free_set_of_countable_map {V : Type} [LinearOrder V] [WellFound
       intro x y h
       exact eq_of_heq (Sigma.mk.inj h).2
     have row : m i ≤ #(Sigma R) := by
-      simpa [R] using Cardinal.mk_le_of_injective ini
+      have hcard : #(R i) = m i := by simp only [R, Cardinal.mk_toType, Cardinal.card_ord]
+      exact hcard.ge.trans (Cardinal.mk_le_of_injective ini)
     exact (Order.lt_succ (#(Sigma R))).not_ge
       (hi.trans ((le_max_left _ _).trans ((Order.le_succ _).trans row)))
   apply free_set_from_cofinal_rows (I := I) (Z := Z) κ

@@ -1,6 +1,8 @@
 import FiniteColorObservations
 import FiniteFullIndependentSelection
 
+/-! Simultaneous full-cardinality independent selection for finitely many overlapping sets. -/
+
 namespace OrdinalRay
 
 open Set Cardinal SimpleGraph

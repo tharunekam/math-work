@@ -1,6 +1,8 @@
 import FiniteInitialPresentation
 import CofinalOrdinalSum
 
+/-! Positive partition relations for finite sums of infinite initial ordinals and cofinal tails. -/
+
 namespace OrdinalRay
 
 open Cardinal Ordinal

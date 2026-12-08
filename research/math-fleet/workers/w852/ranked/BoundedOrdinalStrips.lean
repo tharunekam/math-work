@@ -16,7 +16,7 @@ theorem mk_projectedNeighbors_le {I K : Type} (μ : Cardinal.{0}) (infinite : �
   let row (i : I) := Prod.snd '' (↑(F (i,x)) : Set (I × K))
   have finiteRow (i : I) : #(row i) ≤ μ := by
     have h : (row i).Countable := (F (i,x)).finite_toSet.countable.image Prod.snd
-    letI : Countable (row i) := h.to_subtype
+    let _ : Countable (row i) := h.to_subtype
     exact Cardinal.mk_le_aleph0.trans infinite
   change #(⋃ i, row i) ≤ μ
   exact (Cardinal.mk_iUnion_le row).trans

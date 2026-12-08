@@ -75,7 +75,7 @@ theorem countable_column_copy (κ : Cardinal.{0}) (cof : ℵ₁ < κ.ord.cof)
         ∀ x, e x ∈ S := by
   classical
   let I := β.ToType
-  letI : Countable β.ToType := Cardinal.mk_le_aleph0_iff.mp (by simpa using countable)
+  let _ : Countable β.ToType := Cardinal.mk_le_aleph0_iff.mp (by simpa using countable)
   obtain ⟨F, _, cover⟩ :=
     OMA.R_Erdos601_erdos_601_variants_erdos_hajnal_milner_1970_R1.finiteOrientation _ G noRay
   obtain ⟨pick, inj, apart⟩ := countable_independent_columns κ cof I G F cover

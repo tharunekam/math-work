@@ -20,7 +20,7 @@ theorem free_set_of_countable_map {V : Type u} [LinearOrder V] [WellFoundedLT V]
     ∃ A : Set V, κ ≤ #A ∧ ∀ x ∈ A, ∀ y ∈ A, x ≠ y → y ∉ F x := by
   let C := (ℵ₁ : Cardinal.{u}).ord.ToType
   have sizeC : #C = ℵ₁ := by simp [C]
-  letI : Uncountable C := Cardinal.aleph0_lt_mk_iff.mp (by
+  let _ : Uncountable C := Cardinal.aleph0_lt_mk_iff.mp (by
     rw [sizeC]
     exact Cardinal.aleph0_lt_aleph_one)
   obtain ⟨color, proper⟩ := color_countable_set_map F small C
