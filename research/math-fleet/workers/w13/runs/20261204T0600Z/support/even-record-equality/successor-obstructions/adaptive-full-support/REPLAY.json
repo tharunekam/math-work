@@ -1,0 +1,46 @@
+{
+  "status": "ORDINARY_MATH_AND_EXACT_REPLAYS_LEAN_PENDING",
+  "root_solved": false,
+  "scope": "isolated delegated support, no owner transfer",
+  "source_git_blobs": {
+    "README.md": "f1b5d5e290e8d38c132516030e987e7a44808f4f",
+    "AdaptiveFullSupport.lean": "cae230809a9861e436e4d71f43f044da8d374b16",
+    "replay.py": "87e9aab288aa44aab04d1b3691a2959ae0c3c802",
+    "independent_check.js": "4826540b3b543a848079c868451e56ae4cb896b3",
+    "python.stdout.json": "9cc6066313aa25153d0c4b058addb33b8ecd2eef",
+    "javascript.stdout.json": "9cc6066313aa25153d0c4b058addb33b8ecd2eef",
+    "lean.stdout.log": "2e400543134d6fd43c915942cea15049d3cc0659",
+    "lean.exit": "c75acbe2ff1053360e76c0ff6012517cbd1dec9b"
+  },
+  "sha256": {
+    "README.md": "1352a6c0ab4c62349a13bee6e57f5c9db0e72cb646a80541b61bee02f4759f0b",
+    "AdaptiveFullSupport.lean": "d453a166bfee9462c296bc8d950bf24429ef14e70437a7a8869c926f95cd14fa",
+    "replay.py": "f3590cdbc8819929507d9fbf68dd6ca0dcaac8f4e4714a4d3066a8356ca8d783",
+    "independent_check.js": "b190ac4e8cd3bf636f976fa8388a4c7daf5d1f258239bccf208441b5abb81800",
+    "python.stdout.json": "5ba12c3a7b3b5df9f5851aedb8d9fcc9352240687ccc0b2e0215481a90b811cc",
+    "javascript.stdout.json": "5ba12c3a7b3b5df9f5851aedb8d9fcc9352240687ccc0b2e0215481a90b811cc",
+    "lean.stdout.log": "6986b7cc99d8249a5f29fbb90806e03b6732fe6f3a3bf7d6cf109bf1a29de172",
+    "lean.exit": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+  },
+  "commands": [
+    "python replay.py > python.stdout.json",
+    "node independent_check.js > javascript.stdout.json",
+    "cmp python.stdout.json javascript.stdout.json",
+    "lake env lean AdaptiveFullSupport.lean"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    127
+  ],
+  "compiler_version": null,
+  "compiler_output": "bash: line 196: lake: command not found",
+  "required_pins": "refresh from upstream when verification resumes; previous archived Lean 4.33.1",
+  "canonical_r2_h1": "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos647.erdos_647.R2.H1.lean",
+  "fixed_tests": 11520,
+  "adaptive_tests": 24,
+  "table_rows": 58,
+  "formal_verified": false,
+  "source_parent": "9f5b7e572c07692d761e374fb37aaf4268d894cf"
+}
