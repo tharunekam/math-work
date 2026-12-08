@@ -54,7 +54,10 @@ jobs:
           echo "$status" | tee ../receipts/exit.txt
           test "$status" -eq 0
           python3 "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py" TwoRadiusDiameterObservers.lean ../receipts/stdout.txt
-          test "$(grep -c '^#print axioms' TwoRadiusDiameterObservers.lean)" -eq "$(grep -cE \"^'.*' (depends on axioms:|does not depend on any axioms)\" ../receipts/stdout.txt)"
+          expected=$(grep -c '^#print axioms' TwoRadiusDiameterObservers.lean)
+          witnessed=$(grep -cE "^'.*' (depends on axioms:|does not depend on any axioms)" ../receipts/stdout.txt)
+          test "$expected" -eq "$witnessed"
+          if grep -q 'warning:' ../receipts/stdout.txt; then exit 1; fi
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
