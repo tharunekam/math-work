@@ -1,0 +1,5 @@
+# Ten remaining thirteen-endpoint diameter graphs at order seventeen
+
+The 92 open orbits from the radial-order grade were subjected to the two end-gap bounds, cyclic quartet support, monotone side branching and fixed mixed Gram minors. Eighty-two more orbits close. The complete records for those orbits total 24,243 visited search nodes, with terminal contradictions from the nine-point circle implication, the span of principal Gram determinants, mixed Gram determinants, or the span of two mixed minors. The machine-readable file identifies every orbit by the indices of its diameter edges in lexicographic pair order on vertices 0 through 12. The bounds and algebra are recorded in thirteen-rank-gap-chart.md.
+
+Of the original 522, 512 are excluded. Every one of the ten survivors has diameter graph vertex cover number six. Five have ten diameter edges, four have nine, and one has eight. In particular all cover-number-four and cover-number-five graphs with thirteen diameter endpoints have been excluded in the ordinary search. Survivors are finite search branches and do not assert real realizability. The root theorem and the general order-seventeen case remain open.
