@@ -87,6 +87,8 @@ def main():
         "rank22-cores/rational-cover/hereditary/translated/MovingWindowExamples.lean": "",
         "rank22-cores/rational-cover/affine-transfer/UnitCompletion.lean": "",
         "rank22-cores/pair-cover/PairCoverStandalone.lean": "",
+        "rank22-cores/punctured-interval/PuncturedInterval.lean": "",
+        "rank22-cores/punctured-interval/PuncturedExamples.lean": "",
     })
     if requested == ["--all"]:
         modules = available.items()
