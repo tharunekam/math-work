@@ -42,9 +42,13 @@ theorem physical_affine_phase_step {p : ℕ} [Fact p.Prime] (m : ℕ)
     simp only [B,Int.cast_mul,Int.cast_pow,Int.cast_natCast,ZMod.natCast_zmod_val]
     ring
   have first : |((A i*(d:ℤ):ℤ):ℝ)/p-u i| ≤ (Q:ℝ)⁻¹ := by
-    convert (good i).1 using 1 <;> push_cast <;> ring_nf
+    have eq : ((A i*(d:ℤ):ℤ):ℝ)/p-u i=(A i:ℝ)/p*d-u i := by push_cast; ring
+    rw [eq]
+    exact (good i).1
   have second : |((B i*(d:ℤ)^2:ℤ):ℝ)/p-w i| ≤ (Q:ℝ)⁻¹ := by
-    convert (good i).2 using 1 <;> push_cast <;> ring_nf
+    have eq : ((B i*(d:ℤ)^2:ℤ):ℝ)/p-w i=(B i:ℝ)/p*(d:ℝ)^2-w i := by push_cast; ring
+    rw [eq]
+    exact (good i).2
   constructor
   · rw [zmod_character_eq_standard,lin]
     exact (standard_int_phase_displacement _ (u i)).trans (mul_le_mul_of_nonneg_left first (by positivity))
