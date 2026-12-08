@@ -53,7 +53,7 @@ theorem six_montgomery_squares {G : Type*} [CommGroup G] (g : G) :
     step (step (step (step (step (step (g^11)))))) = (g^3328)⁻¹ := by
   dsimp only
   have step (e : ℤ) : (g ^ e) ^ 2 / g ^ (64 : ℕ) = g ^ (e+e-64) := by
-    rw [pow_two, zpow_sub, zpow_add] <;> norm_num
+    rw [pow_two, zpow_sub, zpow_add, div_eq_mul_inv] <;> norm_num
   have h0 : g ^ (11 : ℕ) = g ^ (11 : ℤ) := by norm_num
   rw [h0, step, step, step, step, step, step] <;> norm_num
 

@@ -10,7 +10,7 @@ def scanPower {G : Type*} [Group G] (a : G) : ℕ → G
 
 theorem radix_step {G : Type*} [Group G] (a : G) (e : ℤ) :
     a ^ e * a ^ e / a ^ (64 : ℤ) = a ^ (e+e-64) := by
-  rw [zpow_sub, zpow_add]
+  rw [zpow_sub, zpow_add, div_eq_mul_inv]
 
 theorem six_squares {G : Type*} [Group G] (a : G) :
     scanPower a 6 = a ^ (-3328 : ℤ) := by
