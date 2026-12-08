@@ -79,14 +79,14 @@ structure RationalFormula where
   num : Polynomial ℚ
   den : Polynomial ℚ
 
-def RationalFormula.value (F : RationalFormula) (k : ℕ) : ℚ := F.num.eval k/F.den.eval k
-def RationalFormula.quotient (F : RationalFormula) : Polynomial ℚ := F.num/F.den
+noncomputable def RationalFormula.value (F : RationalFormula) (k : ℕ) : ℚ := F.num.eval k/F.den.eval k
+noncomputable def RationalFormula.quotient (F : RationalFormula) : Polynomial ℚ := F.num/F.den
 
-def ratioSum : List RationalFormula → ℕ → ℝ
+noncomputable def ratioSum : List RationalFormula → ℕ → ℝ
   | [], _ => 0
   | F::Fs, k => ((F.value k:ℝ))⁻¹+ratioSum Fs k
 
-def ratioHits (Fs : List RationalFormula) (m P : ℕ) (k : ℕ) : Prop :=
+noncomputable def ratioHits (Fs : List RationalFormula) (m P : ℕ) (k : ℕ) : Prop :=
   (∀F∈Fs, F.den.eval k≠0 ∧ ∃ z : ℤ, 0<z ∧ F.value k=z) ∧
     ratioSum Fs k=(m:ℝ)/(1+(P:ℝ)*k)
 

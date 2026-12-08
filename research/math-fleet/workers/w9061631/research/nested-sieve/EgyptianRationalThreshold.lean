@@ -6,7 +6,7 @@ progression based at one. Any larger exact number is possible by dyadic splits. 
 
 namespace EgyptianPolynomialRigidity
 
-def coefficientSum : List ℕ → ℝ
+noncomputable def coefficientSum : List ℕ → ℝ
   | [] => 0
   | c::cs => (c:ℝ)⁻¹+coefficientSum cs
 
@@ -18,7 +18,7 @@ private theorem double_coefficients (cs : List ℕ) :
     simp only [List.map_cons,coefficientSum,Nat.cast_mul,Nat.cast_ofNat,mul_inv_rev,ih]
     ring
 
-def dyadicCoefficients : ℕ → List ℕ
+noncomputable def dyadicCoefficients : ℕ → List ℕ
   | 0 => [1]
   | k+1 => 2::(dyadicCoefficients k).map (fun c => 2*c)
 
@@ -60,7 +60,7 @@ theorem coefficients_for_exact_length {m h : ℕ} (hp : 0<m) (room : m≤h) :
   · rw [leading_ones,sum]
     exact_mod_cast (show r+1=m by dsimp [r]; omega)
 
-def scaledFormula (P c : ℕ) : RationalFormula :=
+noncomputable def scaledFormula (P c : ℕ) : RationalFormula :=
   ⟨Polynomial.C (c:ℚ)*(1+Polynomial.C (P:ℚ)*Polynomial.X),1⟩
 
 private theorem scaled_at (P c k : ℕ) :
