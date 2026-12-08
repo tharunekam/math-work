@@ -17,16 +17,16 @@ theorem translated_occupancy (S T : Finset G) (d : ℕ)
   have columns (b : G) : (∑ g : G, if g+b ∈ T then (1 : ℕ) else 0) = T.card := by
     calc
       _ = ∑ g : G, if g ∈ T then (1 : ℕ) else 0 :=
-        (Equiv.addRight b).sum_comp (fun g : G => if g ∈ T then (1 : ℕ) else 0)
-      _ = _ := by simp [← Finset.sum_filter]
+        Fintype.sum_equiv (Equiv.addRight b) _ _ (fun _ => rfl)
+      _ = _ := by simp
   have rows (g : G) : (∑ b ∈ S, if g+b ∈ T then (1 : ℕ) else 0) =
-      (S.filter (fun b => g+b ∈ T)).card := by simp [← Finset.sum_filter]
+      (S.filter (fun b => g+b ∈ T)).card := by simp
   calc
     _ = ∑ b ∈ S, ∑ g : G, if g+b ∈ T then (1 : ℕ) else 0 := by
-      simp [columns, nsmul_eq_mul]
+      simp [columns]
     _ = ∑ g : G, ∑ b ∈ S, if g+b ∈ T then (1 : ℕ) else 0 := Finset.sum_comm
     _ ≤ ∑ _g : G, d := Finset.sum_le_sum (fun g _ => (rows g).le.trans (hcap g))
-    _ = _ := by simp [nsmul_eq_mul]
+    _ = _ := by simp
 
 variable {F V : Type*} [Field F] [AddCommGroup V] [Module F V] [Module.Finite F V]
 
@@ -47,7 +47,7 @@ theorem translated_rank_bound (v : G → V) (U : Submodule F V) (S : Finset G)
   let inclusion : A → S := fun a => ⟨a.val, (Finset.mem_filter.mp a.property).1⟩
   have hinj : Function.Injective inclusion := by
     intro a b h
-    exact Subtype.ext (congrArg Subtype.val h)
+    exact Subtype.ext (congrArg (fun z : S => (z : G)) h)
   have subset : ∀ a : A, v (g+(a : G)) ∈ U := by
     intro a
     have h := (Finset.mem_filter.mp a.property).2

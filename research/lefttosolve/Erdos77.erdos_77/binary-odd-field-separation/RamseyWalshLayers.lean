@@ -18,6 +18,7 @@ theorem identity_add_ones_kernel (x : I → F)
     exact hs
   have hz := (mul_eq_zero.mp hp).resolve_left hc
   funext i
+  change x i = 0
   simpa only [hz, add_zero] using h i
 
 /-- Identify a fixed layer of a product index set with the common label set. -/

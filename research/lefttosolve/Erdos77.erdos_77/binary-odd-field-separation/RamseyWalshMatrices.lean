@@ -5,6 +5,7 @@ namespace RamseyWalshMatrices
 
 variable {F I J : Type*} [Field F] [Fintype I] [Fintype J]
 
+omit [Fintype I] in
 /-- Matrix rank subadditivity on finite rectangular cuts. -/
 theorem rank_sum_le (A B : Matrix I J F) : (A+B).rank ≤ A.rank+B.rank := by
   classical

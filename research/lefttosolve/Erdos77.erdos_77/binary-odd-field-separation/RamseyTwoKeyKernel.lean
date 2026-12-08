@@ -51,7 +51,7 @@ def keyKernelEquiv (a : X → A) (d : Y → D) (x₀ : A → X) (y₀ : D → Y)
 private theorem table_dimension (I J : Type*) [Fintype I] [Fintype J] :
     Module.finrank F (I → J → F) = Fintype.card I * Fintype.card J := by
   rw [Module.finrank_pi_fintype]
-  simp [Module.finrank_pi, nsmul_eq_mul]
+  simp
 
 /-- Exact codimension identity for the image of two finite overlapping bit
 tables, counted using the two lists' numbers of distinct keys. -/
