@@ -55,3 +55,19 @@ cat "$out/stdout" "$out/stderr"
 test "$rc" = 0
 cat "$out/verdict.json"
 python -I -c 'import json,sys; j=json.load(open(sys.argv[1])); assert j["ok"] and j["verdict"]=="accepted" and not j["errors"] and j["theorem"]=="OMA.solution" and j["file"]==sys.argv[2] and j["target"]=="OMA.R_Erdos853_erdos_853_parts_i_R1.H1" and "sorryAx" not in j["log"], j' "$out/verdict.json" "$path"
+python -I - "$out/verdict.json" <<'PY'
+import json
+import re
+import sys
+from pathlib import Path
+
+verdict = json.loads(Path(sys.argv[1]).read_bytes())
+EXPECTED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+audit = re.findall(r"^'OMA[.]solution' depends on axioms: \[([^\]]*)\]$", verdict["log"], re.MULTILINE)
+assert len(audit) == 1, audit
+assert set(audit[0].split(", ")) == EXPECTED_AXIOMS, audit
+assert verdict["needsReduction"] == "Erdos853.erdos_853.parts.i.R1"
+assert verdict["prerequisite"] == "reductions/Erdos853.erdos_853.parts.i.R1.lean"
+assert verdict["polarity"] == "proof" and verdict["type"] == "step"
+print("Exact signature, required reduction and all three audited axioms confirmed.")
+PY
