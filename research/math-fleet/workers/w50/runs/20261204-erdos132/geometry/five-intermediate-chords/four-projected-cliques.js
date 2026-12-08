@@ -23,6 +23,31 @@ function maxOrder(marked, candidates, distance) {
   return maximum;
 }
 
+function largeMultiplicities(marked,candidates,metric) {
+  const points=marked.concat(candidates), totals=new Map();
+  const edges=points.map((x,i)=>points.slice(0,i).map(y=>metric(x,y)));
+  const initial=Array.from({length:marked.length},(_,i)=>i);
+  const tally=new Map();
+  for (const i of initial) for (const k of edges[i]) tally.set(k,1+(tally.get(k)||0));
+  function check(chosen,start,freq) {
+    if (chosen.length>=17) {
+      const rare=Array.from(freq.values()).filter(c=>c<=chosen.length).length;
+      const key=[chosen.length,rare].join(',');
+      totals.set(key,1+(totals.get(key)||0));
+    }
+    for (let i=start; i<points.length && chosen.length+points.length-i>=17; i++) {
+      const next=new Map(freq);
+      for (const j of chosen) {
+        const d=edges[i][j];
+        next.set(d,1+(next.get(d)||0));
+      }
+      if(next.size<=8) check(chosen.concat(i),i+1,next);
+    }
+  }
+  check(initial,marked.length,tally);
+  return Array.from(totals,([k,n])=>[...k.split(',').map(Number),n]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+}
+
 function prime(q) {
   for (let z = 2; z * z <= q; z++) if (q % z === 0) return false;
   return q > 1;
@@ -73,8 +98,12 @@ function gradeAP(B, source, field, atom) {
         extra.push([m(x*inv),m(y*inv)]);
       }
       if (!good) continue;
-      const maximum = maxOrder(marked, extra, (x,y) => m((x[0]-y[0])*(x[1]-y[1])));
-      if (maximum < 17) return { prime: P, scaledPhase: t, seed: v, records: atom.ids.length, maximum };
+      const metric=(x,y) => m((x[0]-y[0])*(x[1]-y[1]));
+      const maximum = maxOrder(marked, extra, metric);
+      const receipt={ prime: P, scaledPhase: t, seed: v, records: atom.ids.length, maximum };
+      if (maximum < 17) return receipt;
+      const large=largeMultiplicities(marked,extra,metric);
+      if(large.every(([,rare])=>rare>=2)) return {...receipt,large};
     }
   }
   throw Error('no good residue proves this seed has order below 17');
@@ -82,7 +111,7 @@ function gradeAP(B, source, field, atom) {
 
 if (require.main === module) {
   const d = JSON.parse(fs.readFileSync(process.argv[2]));
-  const B = fourSeedPencil(require('./cover-4.json').terminal[1], d.chart);
+  const B = fourSeedPencil(require('./cover-4.json').terminal[1], d.chart, false, d.merge || null);
   const grades = [];
   for (const row of d.results) for (const field of row.eligible) {
     if (field.wild.length >= 10) throw Error('unrestricted fiber');
@@ -92,4 +121,5 @@ if (require.main === module) {
   }
   console.log(JSON.stringify({ chart: d.chart, grades }));
 }
-module.exports = { maxOrder, gradeAP };
+module.exports = { maxOrder, largeMultiplicities, gradeAP };
+
