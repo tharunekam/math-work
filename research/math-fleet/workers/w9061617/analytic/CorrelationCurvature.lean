@@ -13,7 +13,7 @@ private theorem scaled_difference (hs : List ℕ) (f : ℝ → ℝ) (n : ℕ) :
     simp only [naturalDiff,List.map_cons,forwardDiff,ih,Nat.cast_add]
     ring
 
-private theorem canonical_radian (x : ℝ) : É.æ (x / (2*Real.pi)) = cisPhase x := by
+theorem canonical_radian (x : ℝ) : É.æ (x / (2*Real.pi)) = cisPhase x := by
   unfold É.æ cisPhase
   rw [show 2*Real.pi*(x/(2*Real.pi))=x by field_simp [Real.pi_ne_zero] <;> ring]
   rw [mul_comm]

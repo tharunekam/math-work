@@ -24,46 +24,48 @@ try:
     with (formal / "lakefile.toml").open("a", encoding="utf-8") as config:
         config.write('\n[[lean_lib]]\nname = "W843Replay"\nglobs = ["W843Replay.+"]\n')
         config.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
-    for i in (3, 4):
-        run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
-    for i in (1, 2):
-        run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
-    run([lake, "build", "W843Replay.MassBridge"], formal, "bridge-module")
-    out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", output / "RegisteredMass.lean"],
-              formal, "unconditional-registered-mass")
-    print(out, flush=True)
-    match = re.search(r"W843Replay.registered_mass' depends on axioms:\s*\[([^\]]*)\]", out)
-    assert match, out
-    report["unconditional_axioms"] = sorted(x.strip() for x in match[1].split(","))
-    assert set(report["unconditional_axioms"]) <= context["kernel"]["ALLOWED"]
-    report["unconditional_type"] = staging["MASS"]
-    report["unconditional_exit"] = 0
     candidate_errors = {}
-    try:
-        projection = runpy.run_path(str(here / "mass_projection.py"))
-        native_archive = Path("original-objects/research/math-fleet/workers/w843/verification"
-                              "/analytic-complete-47722743205/reconstruction/full-sources.zip")
-        with zipfile.ZipFile(native_archive) as original:
-            density = original.read("DensityTail.lean")
-        original_h4 = (context["upstream"] / "proofs" /
-                       "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean").read_bytes()
-        mass_source = projection["signed_replay"](density, original_h4)
-        trial = output / "MassOnlyWindow.lean"
-        trial.write_bytes(mass_source)
-        out = run([lake, "env", "lean", "-j1", "-DautoImplicit=true",
-                   "-DrelaxedAutoImplicit=true", trial], formal, "mass-only-window")
-        match = re.search(r"w843_mass_window' depends on axioms:\s*\[([^\]]*)\]", out)
+
+    def check_registered_mass():
+        for i in (1, 2, 3, 4):
+            run([lake, "build", f"W843Replay.Component{i}"], formal, f"original-component-{i}")
+        run([lake, "build", "W843Replay.MassBridge"], formal, "bridge-module")
+        out = run([lake, "env", "lean", "-j1", "-DautoImplicit=false", output / "RegisteredMass.lean"],
+                  formal, "unconditional-registered-mass")
+        print(out, flush=True)
+        match = re.search(r"W843Replay.registered_mass' depends on axioms:\s*\[([^\]]*)\]", out)
         assert match, out
-        axioms = sorted(x.strip() for x in match[1].split(","))
-        assert set(axioms) <= context["kernel"]["ALLOWED"]
-        report["mass_only_window"] = {"source_sha256": hashlib.sha256(mass_source).hexdigest(),
-                                      "axioms": axioms, "exit_code": 0}
-    except (subprocess.CalledProcessError, AssertionError) as error:
-        candidate_errors["MassOnlyWindow"] = str(error)
+        report["unconditional_axioms"] = sorted(x.strip() for x in match[1].split(","))
+        assert set(report["unconditional_axioms"]) <= context["kernel"]["ALLOWED"]
+        report["unconditional_type"] = staging["MASS"]
+        report["unconditional_exit"] = 0
+        try:
+            projection = runpy.run_path(str(here / "mass_projection.py"))
+            native_archive = Path("original-objects/research/math-fleet/workers/w843/verification"
+                                  "/analytic-complete-47722743205/reconstruction/full-sources.zip")
+            with zipfile.ZipFile(native_archive) as original:
+                density = original.read("DensityTail.lean")
+            original_h4 = (context["upstream"] / "proofs" /
+                           "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean").read_bytes()
+            mass_source = projection["signed_replay"](density, original_h4)
+            trial = output / "MassOnlyWindow.lean"
+            trial.write_bytes(mass_source)
+            out = run([lake, "env", "lean", "-j1", "-DautoImplicit=true",
+                       "-DrelaxedAutoImplicit=true", trial], formal, "mass-only-window")
+            match = re.search(r"w843_mass_window' depends on axioms:\s*\[([^\]]*)\]", out)
+            assert match, out
+            axioms = sorted(x.strip() for x in match[1].split(","))
+            assert set(axioms) <= context["kernel"]["ALLOWED"]
+            report["mass_only_window"] = {"source_sha256": hashlib.sha256(mass_source).hexdigest(),
+                                          "axioms": axioms, "exit_code": 0}
+        except (subprocess.CalledProcessError, AssertionError) as error:
+            candidate_errors["MassOnlyWindow"] = str(error)
+
     candidates = [
         ("WeakDyadicReuse", 3, "CriticalLine", "Fleet687.ClassicalPairs.weak_dyadic_eventually"),
         ("CoarseLargeLog", 0, ("DiscreteCurvatureTest", "LogWindowPhase"), "Fleet687.ClassicalPairs.coarse_large_log"),
         ("CoarseCanonicalLog", 3, ("CanonicalPhases", "CoarseLargeLog"), "Fleet687.ClassicalPairs.coarse_large_log_in_original_phase"),
+        ("AdjustableDerivativeTest", 4, ("CorrelationCurvature", "ShiftBoxWeights"), "Fleet687.ClassicalPairs.adjustable_derivative_test"),
         ("CorrelationCurvature", 4, ("FiniteAIteration", "MixedCurvature"), "Fleet687.ClassicalPairs.correlationRatio_curvature"),
         ("ShiftBoxWeights", 4, ("FiniteAIteration", "ShiftPowerAverage"), "Fleet687.ClassicalPairs.average_terminal_halves"),
         ("FiniteAIteration", 4, ("AveragedCorrelation", "FiniteACorrelation"), "Fleet687.ClassicalPairs.iterate_finite_A"),
@@ -168,6 +170,7 @@ try:
                        "Erdos687.erdos_687.parts.iii.R3.H1.R1.H1.R2.H4.lean").read_bytes()
                 reused = output / "ReusableZeroFree.lean"
                 reused.write_bytes(rewrite(raw, "signed"))
+                run([lake, "build", "W843Replay.Component2"], formal, "zero-free-B-component")
                 checked = run([lake, "env", "lean", "-j1", "-DautoImplicit=true",
                                "-DrelaxedAutoImplicit=true", reused], formal, "reused-unconditional-zero-free")
                 print(checked, flush=True)
@@ -181,6 +184,9 @@ try:
         except (subprocess.CalledProcessError, AssertionError) as error:
             candidate_errors[name] = str(error)
             entry["failure"] = str(error)
+        if name == "WeakDyadicReuse":
+            (result / "dyadic-reuse-receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+            check_registered_mass()
     if candidate_errors:
         raise RuntimeError("Auxiliary candidate diagnostics: " + json.dumps(candidate_errors))
 finally:
