@@ -51,8 +51,13 @@ for group, remote, names in groups:
         target = work / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+evidence_repo = Path(command(["git", "rev-parse", "--show-toplevel"], packet)).resolve()
 for name in ["FactoryAsymptotic.lean", "PowerAsymptotic.lean"]:
-    shutil.copyfile(packet / name, work / name)
+    path = (packet / name).relative_to(evidence_repo).as_posix()
+    blob = command(["git", "rev-parse", "HEAD:" + path], evidence_repo)
+    assert blob == manifest["files"][name]["blob"], (name, blob)
+    data = subprocess.check_output(["git", "cat-file", "blob", blob], cwd=evidence_repo)
+    (work / name).write_bytes(data)
 
 for name, expected in manifest["files"].items():
     data = (work / name).read_bytes()
