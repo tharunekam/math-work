@@ -40,8 +40,7 @@ theorem measurement_labels {α : Type} (index : Observer → α) (spokes : α �
     have first:=agree a (.head _)
     have rest:=ih (a::prior) (fun u hu=>agree u (.tail _ hu))
     simp only [remainingLabels,List.map_cons,arrangementLabels,List.map_map,Function.comp_def,first]
-    rw [rest]
-    rfl
+    rw [rest] <;> rfl
 
 theorem physical_counts_are_checked {α : Type} (M : Model) (index : Observer → α)
     (spokes : α → List Nat) (edge : α → α → Nat) (symm : ∀ a b,edge a b=edge b a)
