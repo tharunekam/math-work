@@ -6,6 +6,10 @@ import KernelPratt
 namespace A154258.Pocklington
 open A154258.KernelPratt
 
+def lowBits : ℕ → ℕ → List Bool
+  | 0, _ => []
+  | k+1, n => decide (n%2=1) :: lowBits k (n/2)
+
 /-- A unit-difference certificate keeps the requisite order modulo every prime divisor. -/
 theorem prime_of_large_order {n F : ℕ} (hn : 1 < n) (hF : 0 < F)
     (large : n < F^2) (w : ZMod n) (full : w^F = 1)
