@@ -1,0 +1,27 @@
+# Ten distances for the eight forced sites at every parameter
+
+In the nonsymmetric sharp disconnected two-star geometry, the eight sites a,c,x,u,v,b,d₀,y used in [the generic-ratio proof](sharp-stars-finite-algebraic-ratios.md) always determine at least ten distinct distances. The first seven sites, without y, already determine at least nine. Combined with the independent symmetric proof, this covers all sharp disconnected stars for n≤20. For n≤19 there are at most 9n pairs; for n=20, nine nonrare classes plus four diameters need 193 pairs, exceeding 190.
+
+## Strict orders on the seven-point distances
+
+Use the labels of the preceding proof. For a target p in c,x,u,v (and later y), bp means distance from the first low leaf to p, and mp means distance from the second low leaf to p's reflection. The four fixed squared-length rows without y are 1,D²,xu²,uv². The eight variable rows are bc,mc,bx,mx,bu,mu,bv,mv, interpreted as squared lengths in the program; squaring preserves the strict orders below. Every variable row is strictly less than one. For bc this is strict angular monotonicity below the high-leaf contact. For bv it is the within-family bound. For bu it is strict monotonicity away from the low–low unit pair. For bx it follows from the fact that the common equilateral switch x has only a,c as unit mates. Reflection supplies the other four. Thus the rows 1 and D² use two separate colors absent from the remaining ten.
+
+Write t=(D²−1)/2, H=√(3/4+t−t²) and h=H−√3/2. Here 0<h<t/√3 by rationalization. Hence xu²=t²+h²<4t²=uv². Both bx and mx strictly exceed xu since the direction of x as seen from either hub is π/3, strictly above both leaf arcs. Both bu and mu strictly exceed uv by opposite-family angular monotonicity.
+
+Both opposite-hub distances bc and mc strictly exceed uv=D²−1. Indeed, tan(θ₀/2)>(D−1)/((D+1)tan(λ/2)) since the opposite low angle is strictly below λ. At the right-hand limiting half-angle tangent, the cosine is D(3−D²)/2, using tan²(λ/2)=(2−D)/(2+D). Its squared distance from c on the D-circle is therefore (D²−1)², and this distance increases strictly with the leaf angle.
+
+For the first low leaf there are strict inequalities bv<bx<bu, and reflection gives mv<mx<mu. For bx<bu, note that u−x=(−t,h) and |u−a|=|x−a|=1. Since the leaf angle θ<π/3, t b_x>h b_y. For bv<bx, the difference bx²−bv² equals 2D(t cos θ+h sin θ)−2t. On [0,λ] the displayed function is concave and strictly positive at both ends: at zero it is 2t(D−1), and at λ it equals |v−x|².
+
+Finally if θ₀<φ₀ then bc<mc, bx>mx, bu>mu and bv>mv. The first target distance strictly increases with the angle and the other three strictly decrease. If the angles are reversed, reverse all four inequalities. The symmetric case was settled separately.
+
+## Elimination over Z[k]
+
+Take the ten rows other than 1 and D². There are 44 candidate pair equalities after excluding xu=uv. The integer pseudo-divisions of the [generic checker](sharp-stars-generic-rank.mjs) removed only factors impossible in this geometry. These seven-point coefficients contain no radical S. The [exact eliminator](sharp-stars-low-order.mjs) removes their polynomial contents after a Sturm test confirms that no such content vanishes in the physical open interval ( (√2−1)/√3, 1/3 ).
+
+The program takes all 946 pairwise resultants in the free low-leaf parameter T by fraction-free Bareiss elimination. Ten of these resultants vanish identically, and the program preserves all ten as unconstrained pairs. For other resultants, it removes known physical endpoint factors and factors with no physical zero, using the slightly larger rational interval (23/100,1/3). The only removed nonrational endpoint polynomial is 9k⁴−18k²+1, whose smallest positive root is exactly the lower physical endpoint and whose next positive root is greater than 1/3.
+
+Any four independent equality edges among the ten rows would require all six pairwise resultants of those four equalities to vanish, or to be identically zero. Taking their rational polynomial gcds and applying Sturm leaves 55 forest choices across two polynomial candidates. Every one contradicts the strict row order for either choice of the lower leaf angle. No four such independent edges are possible. Thus the original twelve rows take at least nine distinct values.
+
+If all eight sites yielded at most nine distances, three independent equalities among the ten seven-point short rows would be necessary. The corresponding gcd and Sturm procedure leaves 161 forests across 28 candidate polynomials before imposing geometry. After the strict orders, 22 forests in nine polynomial candidates remain. Each polynomial has exactly one real root in the rational enclosure. For each, 57 Sturm bisections enclose k and the positive radical S is enclosed by integer square root. The program subdivides 0≤T≤1/3, rejecting cells where an exact selected comparison misses zero, and counting pairwise disjoint intervals for the full sixteen squared distances on every other cell. The intervals are outward rounded at denominator 2⁷². Every remaining cell has at least ten disjoint distance intervals, with at most seven T bisections. The [replay](sharp-stars-low-order-replay.json) gives the integer bounds and cell counts.
+
+The certificate uses integer arithmetic; the explanatory order bounds use Euclidean geometry in the specified two-star frame. No native Lean grade has been claimed for this elimination.

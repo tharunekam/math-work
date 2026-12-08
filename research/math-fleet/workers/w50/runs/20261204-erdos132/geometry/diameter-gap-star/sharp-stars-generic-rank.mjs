@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+
 // Integer coefficients in k, ascending order. The second basis coordinate is S,
 // where S² is the explicit polynomial giving the height of the lower axial switch.
 const trim=a=>{while(a.length&&a.at(-1)===0n)a.pop();return a};
@@ -90,4 +92,8 @@ result.maximumCoefficientWeight=Math.max(...differences.flatMap(d=>d.p.map(([a,b
 result.maximumLeafDegree=Math.max(...differences.map(d=>d.p.length-1));
 result.removedFactors=differences.reduce((h,d)=>(h[d.factors.length]=(h[d.factors.length]||0)+1,h),{});
 if(result.bad.length || result.maximumCoefficientWeight!==21 || result.maximumLeafDegree!==4)throw Error('Failed rank or degree certificate');
-console.log(JSON.stringify(result,null,2));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(result,null,2));
+}
+
+export { PP, differences, minus, one, plus, rows, scale, times, trim };
