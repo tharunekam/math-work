@@ -104,7 +104,7 @@ function heptagonExtensions(F,base){
   }
   walk([],points,[]);
  }
- return {labels:K.length,seeds:base.seed.length,pool:pool.length,maxInitial,maximum,lineAllowance:margin===3?4:0,visits};
+ return {labels:K.length,seeds:base.seed.length,pool:pool.length,maxInitial,maximum,lineAllowance:margin===3?8:0,visits};
 }
 
 function certifiedPrime(){
