@@ -1,0 +1,7 @@
+# Checked Erickson avoidance down to 400,000
+
+Every integer target `m ≥ 400000` and total `c > m` admits an exact `c`-edge-coloring of the countably infinite complete graph for which no infinite induced clique has exactly `m` colors. The [preceding certificate](../balanced-gap-bridge-20261208/README.md) covers `m ≥ 435000`. The [triangular-interval proof](../balanced-low-targets/TRIANGULAR-INTERVALS.md) covers 29,481 targets in the new interval. Native scans cover its remaining 5,519 targets.
+
+The verifier splits each target interval at every change in the triangular predicate. For targets with `T(k−1) ≤ m < T(k)`, it applies the earlier theorem at `k ≥ 74` whenever `k` is even, `k` is divisible by three, or `m ≤ T(k+1)−2 floor(3k/4)+1`. The complementary runs use the [same C++ scanner and Python verifier](../balanced-gap-bridge-20261208/) checked in the preceding certificate. They performed 167,958,610 CRT residual checks and covered 24,069,921 individual target–gap pairs. The computational interval is research support for the Erickson conjecture.
+
+Build `scan.cpp` from the linked directory using `g++ -std=c++17 -O3 -Wall -Wextra -Werror scan.cpp -o scan`. For each entry of [coverage.json](coverage.json), run `python3 -I check.py lower upper width /path/to/scan /path/to/balance.py` with the recorded coordinates. The driver uses a fresh temporary CSV file, checks subprocess exit codes, and returns the target partition and the raw digest of each complementary scan. [Range verifier](check.py)
