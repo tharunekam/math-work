@@ -1,6 +1,6 @@
 import {catalogue,I} from "./matched-small-fixed-spectra.mjs";
 
-const shapes=[[10,12,12],[11,11,12]];
+const shapes=[[10,12,12],[11,11,12],[11,12,12],[12,12,12]];
 for(const palette of [[1,3,4,7,9,12],[1,3,4,7,9,13]]){
  const rows=catalogue(palette.map(I),null,null,null,12);
  for(const shape of shapes){
