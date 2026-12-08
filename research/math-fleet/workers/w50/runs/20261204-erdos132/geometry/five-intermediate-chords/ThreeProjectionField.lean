@@ -1,5 +1,6 @@
 prelude
-import Init.Grind.Ring.Field
+import Init.Grind
+import Init.Tactics
 
 namespace Erdos132.ThreeProjectionField
 
