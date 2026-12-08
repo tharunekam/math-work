@@ -21,7 +21,13 @@ noncomputable def make_inherited_axis_blocks {H q L : ℕ}
     (qp : 0 < q) (lp : 0 < L) (room : q*L ≤ H) : InheritedAxisBlocks H q L := by
   classical
   let chain (e : Fin q) := H/q+(if e.val<H%q then 1 else 0)
-  obtain ⟨len, shape, valid, inj, onto⟩ := full_inherited_residue_partition qp lp room
+  have witness := full_inherited_residue_partition qp lp room
+  let len := Classical.choose witness
+  have data := Classical.choose_spec witness
+  have shape := data.1
+  have valid := data.2.1
+  have inj := data.2.2.1
+  have onto := data.2.2.2
   let B := (e : Fin q) × Fin (chain e/L)
   let length (b : B) := len b.1 b.2
   let start (b : B) := b.1.val+q*(b.2.val*L)
